@@ -64,24 +64,24 @@ export const CardCompetition = ({
       ) : (
         <div
           {...props}
-          className={`card ${outlined ? 'card--outlined' : ''} ${
+          className={`card relative ${outlined ? 'card--outlined' : ''} ${
             className || ''
           } home-events-card cursor-pointer`}
           onClick={() => handleClick(id)}
           aria-hidden
         >
+          {blocked === 'ACTIVE' ? (
+            <></>
+          ) : (
+            <Icon
+              className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 transform"
+              viewBox="0 0 68 68"
+              width={px(68)}
+              height={px(68)}
+              type={TypesIcon.BIGLOCK}
+            />
+          )}
           <div className="relative mx-auto">
-            {blocked === 'ACTIVE' ? (
-              <></>
-            ) : (
-              <Icon
-                className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 transform"
-                viewBox="0 0 68 68"
-                width={px(68)}
-                height={px(68)}
-                type={TypesIcon.BIGLOCK}
-              />
-            )}
             {image || competitionImage ? (
               <img
                 src={`${competitions ? competitionImage : image}`}

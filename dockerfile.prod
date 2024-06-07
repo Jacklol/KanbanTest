@@ -1,7 +1,13 @@
-FROM --platform=linux/amd64 node:20-alpine AS build-stage
+FROM --platform=linux/amd64 node:20.11.1-alpine3.19 AS build
+
 WORKDIR /app
-COPY package.json .
+
+COPY package.json ./
+
 RUN npm install --legacy-peer-deps
+
+ENV PATH /app/node_modules/.bin:$PATH
+
 COPY . .
 
 ARG VITE_REACT_APP_STATIC_URL
@@ -11,9 +17,11 @@ ARG VITE_REACT_APP_API_ADMIN
 
 RUN npm run build
 
-FROM busybox:1.35
-RUN adduser -D static
-USER static
-WORKDIR /home/static
-COPY --from=build-stage /app/dist .
-CMD ["busybox", "httpd", "-f", "-v", "-p", "8080"]
+FROM nginx:1.25.4-alpine3.18
+
+COPY ./nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist /var/www/html/
+
+EXPOSE 3000
+
+ENTRYPOINT ["nginx","-g","daemon off;"]

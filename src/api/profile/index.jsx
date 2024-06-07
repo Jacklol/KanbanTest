@@ -1,5 +1,6 @@
 export { deleteBiometric } from './delete-biometric';
 export { deleteProfile } from './delete-profile';
+export { deleteProfileAvatar } from './delete-profile-avatar';
 export { emailEnd } from './email-end';
 export { emailStart } from './email-start';
 export { getProfile } from './get-profile';

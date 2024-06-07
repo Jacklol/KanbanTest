@@ -476,12 +476,12 @@ export const AddLoyalCardPage = () => {
                 id: 11,
                 title: { label: 'Обслуживание клиентов' },
                 text: [
-                  {
+                  /* {
                     value: event?.EventContact?.mainPhone,
                   },
                   {
                     value: event?.EventContact?.secondaryPhone,
-                  },
+                  }, */
                   {
                     label: 'Email:',
                     value: event?.EventContact?.email,
@@ -498,7 +498,13 @@ export const AddLoyalCardPage = () => {
             borderRadius={0}
             marginTop={20}
             marginBottom={20}
-            disabled={disabledButtonCreate}
+            disabled={
+              values.generalInformation === '' ||
+              values.applicationScope === '' ||
+              values.agreement === '' ||
+              values.useTerms === '' ||
+              disabledButtonCreate
+            }
           >
             Создать
           </Button>

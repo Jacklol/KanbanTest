@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router';
 
 import { DatePicker } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
-import { AreaAndDistrictOptions, timeDate } from '../../../../../constants/Component';
+import { AreaAndDistrictOptions, timeDateProfile } from '../../../../../constants/Component';
 import { authActiveType } from '../../../../../selectors/auth';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import {
@@ -102,7 +102,7 @@ export const CompetitionForm = ({ competition }) => {
         title="Время. Период"
         setShow={setShow}
         show={show}
-        data={timeDate}
+        data={timeDateProfile}
         setPickerValue={
           id === 6 && isPeriod === 'start'
             ? setMainPhoneStartTime

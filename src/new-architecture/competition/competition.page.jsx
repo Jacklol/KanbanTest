@@ -1,3 +1,4 @@
+/* eslint-disable sonarjs/no-duplicate-string */
 /* eslint-disable consistent-return */
 /* eslint-disable sonarjs/no-nested-template-literals */
 /* eslint-disable import/no-unresolved */
@@ -540,18 +541,24 @@ export const CompetitionPage = () => {
                                 Телефон 1
                               </span>
                               {cabinet?.contacts?.mainPhoneStartTime &&
-                                cabinet?.contacts?.mainPhoneEndTime && (
+                                cabinet?.contacts?.mainPhoneEndTime &&
+                                cabinet?.contacts?.mainPhoneStartTime !== '-' &&
+                                cabinet?.contacts?.mainPhoneEndTime !== '-' && (
                                   <span className="inline-block">{`${
-                                    cabinet?.contacts?.mainPhoneStartTime === 'Время.'
+                                    cabinet?.contacts?.mainPhoneStartTime === 'Время.' ||
+                                    cabinet?.contacts?.mainPhoneEndTime === 'Круглосуточно'
                                       ? ''
                                       : cabinet?.contacts?.mainPhoneStartTime
                                   } ${
                                     cabinet?.contacts?.mainPhoneStartTime === 'Время.' ||
-                                    cabinet?.contacts?.mainPhoneEndTime === 'Период'
+                                    cabinet?.contacts?.mainPhoneEndTime === 'Период' ||
+                                    cabinet?.contacts?.mainPhoneEndTime === 'Круглосуточно' ||
+                                    cabinet?.contacts?.mainPhoneStartTime === 'Круглосуточно'
                                       ? ''
                                       : '-'
                                   } ${
-                                    cabinet?.contacts?.mainPhoneEndTime === 'Период'
+                                    cabinet?.contacts?.mainPhoneEndTime === 'Период' ||
+                                    cabinet?.contacts?.mainPhoneStartTime === 'Круглосуточно'
                                       ? ''
                                       : cabinet?.contacts?.mainPhoneEndTime
                                   }`}</span>
@@ -577,18 +584,24 @@ export const CompetitionPage = () => {
                                 Телефон 2
                               </span>
                               {cabinet?.contacts?.secondaryPhoneStartTime &&
-                                cabinet?.contacts?.secondaryPhoneEndTime && (
+                                cabinet?.contacts?.secondaryPhoneEndTime &&
+                                cabinet?.contacts?.secondaryPhoneStartTime !== '-' &&
+                                cabinet?.contacts?.secondaryPhoneEndTime !== '-' && (
                                   <span className="inline-block">{`${
-                                    cabinet?.contacts?.secondaryPhoneStartTime === 'Время.'
+                                    cabinet?.contacts?.secondaryPhoneStartTime === 'Время.' ||
+                                    cabinet?.contacts?.secondaryPhoneEndTime === 'Круглосуточно'
                                       ? ''
                                       : cabinet?.contacts?.secondaryPhoneStartTime
                                   } ${
                                     cabinet?.contacts?.secondaryPhoneStartTime === 'Время.' ||
-                                    cabinet?.contacts?.secondaryPhoneEndTime === 'Период'
+                                    cabinet?.contacts?.secondaryPhoneEndTime === 'Период' ||
+                                    cabinet?.contacts?.secondaryPhoneEndTime === 'Круглосуточно' ||
+                                    cabinet?.contacts?.secondaryPhoneStartTime === 'Круглосуточно'
                                       ? ''
                                       : '-'
                                   } ${
-                                    cabinet?.contacts?.secondaryPhoneEndTime === 'Период'
+                                    cabinet?.contacts?.secondaryPhoneEndTime === 'Период' ||
+                                    cabinet?.contacts?.secondaryPhoneStartTime === 'Круглосуточно'
                                       ? ''
                                       : cabinet?.contacts?.secondaryPhoneEndTime
                                   }`}</span>

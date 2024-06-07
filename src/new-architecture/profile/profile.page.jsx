@@ -2,7 +2,12 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { getProfile, getProfileById, profileAvatar } from '../../actions/profile';
+import {
+  deleteProfileAvatar,
+  getProfile,
+  getProfileById,
+  profileAvatar,
+} from '../../actions/profile';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
 import { Banner } from '../../components/banner';
 import { Icon } from '../../components/Icon';
@@ -98,6 +103,7 @@ const OPTIONS = [
     viewBox: '0 0 25.827 25.827',
     link: 'subscriptions',
     bottom: px(23.6),
+    personal: true,
   },
   {
     id: 9,
@@ -278,7 +284,7 @@ export const ProfilePage = () => {
           style={{ paddingTop: `${px(29)}` }}
         >
           <div aria-hidden onClick={() => setShowAvatarLoaderModal(true)}>
-            {profile?.profileImage?.url ? (
+            {profile?.avatar?.url ? (
               <img
                 alt="avatar"
                 style={{
@@ -286,7 +292,7 @@ export const ProfilePage = () => {
                   height: px(40),
                   borderRadius: px(40),
                 }}
-                src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${profile?.profileImage?.url}`}
+                src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${profile?.avatar?.url}`}
               />
             ) : (
               <Icon
@@ -300,15 +306,26 @@ export const ProfilePage = () => {
           </div>
           <ImageLoaderModal
             show={showAvatarLoaderModal}
-            noDelete
             onClose={() => setShowAvatarLoaderModal(false)}
             onChange={async ({ avatar }) => {
+              console.log(avatar);
               try {
                 if (avatar?.src) {
                   const formData = new FormData();
                   formData.append('files', await urlToBlob(avatar?.src));
                   formData.append('files', await urlToBlob(avatar?.src));
                   await dispatch(profileAvatar({ data: formData, id: profile?.id }));
+                  await dispatch(
+                    activeType === 'administeredProfile'
+                      ? getProfileById({ id: activeId })
+                      : getProfile(),
+                  );
+                } else {
+                  await dispatch(
+                    deleteProfileAvatar({
+                      id: activeType === 'administeredProfile' ? activeId : profile?.id,
+                    }),
+                  );
                   await dispatch(
                     activeType === 'administeredProfile'
                       ? getProfileById({ id: activeId })
@@ -323,11 +340,9 @@ export const ProfilePage = () => {
               {
                 label: 'Аватар',
                 key: 'avatar',
-                image: profile?.profileImage?.url
+                image: profile?.avatar?.url
                   ? {
-                      src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${
-                        profile?.profileImage?.url
-                      }`,
+                      src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${profile?.avatar?.url}`,
                     }
                   : undefined,
                 crop: {

@@ -11,7 +11,7 @@ import { request } from '../../../helpers/api/request';
 export const getProfile = async ({ objectId, activeType }) => {
   try {
     const subscriptions = await request({
-      url: `subscriptions`,
+      url: `subscriptions?entityId=${objectId}`,
     }).then(({ data }) => data);
 
     if (activeType === 'object' || activeType === 'administeredObject') {

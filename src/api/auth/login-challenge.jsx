@@ -6,7 +6,7 @@ export const loginChallenge = async data => {
     url: `auth/login/challenge`,
     method: 'POST',
     headers: {
-      'content-type': 'application/cbor',
+      'content-type': 'application/json',
       Accept: 'application/cbor',
     },
     responseType: 'arraybuffer',

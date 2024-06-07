@@ -79,7 +79,12 @@ export const ClubCardsPage = () => {
     }
     if (sortOption.id === 7) {
       return cards && cards.length > 0
-        ? cards.filter(card => card.openUntill !== null && new Date(card.openUntill) <= new Date() && c.status !== 'BLOCKED')
+        ? cards.filter(
+            card =>
+              card.openUntill !== null &&
+              new Date(card.openUntill) <= new Date() &&
+              c.status !== 'BLOCKED',
+          )
         : [];
     }
     return cards
@@ -261,7 +266,7 @@ export const ClubCardsPage = () => {
                       id: 5,
                       title: { label: 'Обслуживание клиентов' },
                       text: [
-                        {
+                        /* {
                           value: sortedCards?.filter(card => card.status !== 'INVITED')?.[
                             activeIndex
                           ]?.card?.event?.EventContact?.mainPhone,
@@ -270,7 +275,7 @@ export const ClubCardsPage = () => {
                           value: sortedCards?.filter(card => card.status !== 'INVITED')?.[
                             activeIndex
                           ]?.card?.event?.EventContact?.secondaryPhone,
-                        },
+                        }, */
                         {
                           label: 'Email:',
                           value: sortedCards?.filter(card => card.status !== 'INVITED')?.[
@@ -280,11 +285,11 @@ export const ClubCardsPage = () => {
                       ],
                       disabled:
                         sortedCards?.filter(card => card.status !== 'INVITED')?.[activeIndex]?.card
-                          ?.event?.EventContact?.EventContact?.email === '' &&
-                        sortedCards?.filter(card => card.status !== 'INVITED')?.[activeIndex]?.card
+                          ?.event?.EventContact?.EventContact?.email === '',
+                      /* sortedCards?.filter(card => card.status !== 'INVITED')?.[activeIndex]?.card
                           ?.event?.EventContact?.EventContact?.mainPhone === '' &&
                         sortedCards?.filter(card => card.status !== 'INVITED')?.[activeIndex]?.card
-                          ?.event?.EventContact?.EventContact?.secondaryPhone === '',
+                          ?.event?.EventContact?.EventContact?.secondaryPhone === '', */
                     },
                   ]}
                   dropDown

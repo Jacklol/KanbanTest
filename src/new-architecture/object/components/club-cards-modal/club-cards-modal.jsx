@@ -193,22 +193,6 @@ export const ClubCardsModal = ({ show, onClose }) => {
                           text: clubCards?.[activeIndex]?.useTerms,
                           disabled: clubCards?.[activeIndex]?.useTerms === '',
                         },
-                        /* {
-                          id: 5,
-                          title: { label: 'Обслуживание клиентов' },
-                          text: [
-                            {
-                              label: 'Email:',
-                              value: object?.EventContact?.email,
-                            },
-                            {
-                              value: object?.EventContact?.mainPhone,
-                            },
-                            {
-                              value: object?.EventContact?.secondaryPhone,
-                            },
-                          ],
-                        }, */
                       ]}
                       dropDown
                     />

@@ -1,15 +1,55 @@
 /* eslint-disable camelcase */
-import React from 'react';
+import React, { useMemo } from 'react';
 
 import { Button } from '../../../../../components';
 import { px } from '../../../../utils';
-import mockImage from '../../mock/lv0B4l.svg';
 
 export const SubscriptionCard = props => {
-  const { status, onClick, owned } = props;
+  const { onClick, owned, image, fields, rates, type } = props;
 
   const color = owned ? '#39CA24' : '#0A84FE';
   const statusTitle = owned ? 'Активная' : 'Подключить';
+
+  console.log('FIELDS', fields);
+
+  const status = useMemo(() => {
+    if (type === 'OBJECT_SUB') {
+      return fields?.status;
+    }
+
+    if (!fields || !rates) {
+      return 0;
+    }
+
+    const multiplied =
+      fields.status *
+      (fields.cooperation === '1 месяц'
+        ? 1
+        : fields.cooperation === '3 месяца'
+          ? 3
+          : fields.cooperation === '6 месяцев'
+            ? 6
+            : fields.cooperation === '12 месяцев'
+              ? 12
+              : 0);
+
+    return (
+      multiplied -
+      (rates[
+        fields.cooperation === '1 месяц'
+          ? 0
+          : fields.cooperation === '3 месяца'
+            ? 1
+            : fields.cooperation === '6 месяцев'
+              ? 2
+              : fields.cooperation === '12 месяцев'
+                ? 3
+                : 0
+      ].persantage /
+        100) *
+        multiplied
+    );
+  }, [fields, rates]);
 
   return (
     <div
@@ -19,7 +59,7 @@ export const SubscriptionCard = props => {
       }}
       className="justify-center rounded-lg border border-black"
     >
-      <img className="w-full" src={mockImage} alt="Sunset in the mountains" />
+      <img className="w-full" src={image} alt="Sunset in the mountains" />
       <div
         style={{
           padding: px(15),

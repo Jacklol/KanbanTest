@@ -227,7 +227,12 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
               creation ? selectedLocation : undefined,
               creation ? undefined : defaultSector?.id,
             )
-              ?.then(() => updateProfile()?.then(onClose))
+              ?.then(() =>
+                updateProfile().then(() => {
+                  console.log('TEST THERE');
+                  onClose();
+                }),
+              )
               .finally(() => setLoading(false));
           }}
         >

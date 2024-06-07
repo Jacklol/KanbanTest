@@ -540,18 +540,24 @@ export const GuidePage = () => {
                                 Телефон 1
                               </span>
                               {cabinet?.contact?.mainPhoneStartTime &&
-                                cabinet?.contact?.mainPhoneEndTime && (
+                                cabinet?.contact?.mainPhoneEndTime &&
+                                cabinet?.contact?.mainPhoneStartTime !== '-' &&
+                                cabinet?.contact?.mainPhoneEndTime !== '-' && (
                                   <span className="inline-block">{`${
-                                    cabinet?.contact?.mainPhoneStartTime === 'Время.'
+                                    cabinet?.contact?.mainPhoneStartTime === 'Время.' ||
+                                    cabinet?.contact?.mainPhoneEndTime === 'Круглосуточно'
                                       ? ''
                                       : cabinet?.contact?.mainPhoneStartTime
                                   } ${
                                     cabinet?.contact?.mainPhoneStartTime === 'Время.' ||
-                                    cabinet?.contact?.mainPhoneEndTime === 'Период'
+                                    cabinet?.contact?.mainPhoneEndTime === 'Период' ||
+                                    cabinet?.contact?.mainPhoneEndTime === 'Круглосуточно' ||
+                                    cabinet?.contact?.mainPhoneStartTime === 'Круглосуточно'
                                       ? ''
                                       : '-'
                                   } ${
-                                    cabinet?.contact?.mainPhoneEndTime === 'Период'
+                                    cabinet?.contact?.mainPhoneEndTime === 'Период' ||
+                                    cabinet?.contact?.mainPhoneStartTime === 'Круглосуточно'
                                       ? ''
                                       : cabinet?.contact?.mainPhoneEndTime
                                   }`}</span>
@@ -577,18 +583,24 @@ export const GuidePage = () => {
                                 Телефон 2
                               </span>
                               {cabinet?.contact?.secondaryPhoneStartTime &&
-                                cabinet?.contact?.secondaryPhoneEndTime && (
+                                cabinet?.contact?.secondaryPhoneEndTime &&
+                                cabinet?.contact?.secondaryPhoneStartTime !== '-' &&
+                                cabinet?.contact?.secondaryPhoneEndTime !== '-' && (
                                   <span className="inline-block">{`${
-                                    cabinet?.contact?.secondaryPhoneStartTime === 'Время.'
+                                    cabinet?.contact?.secondaryPhoneStartTime === 'Время.' ||
+                                    cabinet?.contact?.secondaryPhoneEndTime === 'Круглосуточно'
                                       ? ''
                                       : cabinet?.contact?.secondaryPhoneStartTime
                                   } ${
                                     cabinet?.contact?.secondaryPhoneStartTime === 'Время.' ||
-                                    cabinet?.contact?.secondaryPhoneEndTime === 'Период'
+                                    cabinet?.contact?.secondaryPhoneEndTime === 'Период' ||
+                                    cabinet?.contact?.secondaryPhoneEndTime === 'Круглосуточно' ||
+                                    cabinet?.contact?.secondaryPhoneStartTime === 'Круглосуточно'
                                       ? ''
                                       : '-'
                                   } ${
-                                    cabinet?.contact?.secondaryPhoneEndTime === 'Период'
+                                    cabinet?.contact?.secondaryPhoneEndTime === 'Период' ||
+                                    cabinet?.contact?.secondaryPhoneStartTime === 'Круглосуточно'
                                       ? ''
                                       : cabinet?.contact?.secondaryPhoneEndTime
                                   }`}</span>

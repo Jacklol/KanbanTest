@@ -77,8 +77,9 @@ export const ObjectPage = () => {
   };
 
   const openBooking = () => {
-    navigate('/booking');
+    navigate(`/booking/${object?.id}`);
   };
+
   useEffect(() => {
     if (window.location.hash === '#ad') {
       toggleLockClass();
@@ -603,7 +604,7 @@ export const ObjectPage = () => {
                       }}
                     >
                       <img
-                        src={`${import.meta.env.VITE_REACT_APP_SITE_URL}${clubCardsObject}`}
+                        src={`${clubCardsObject}`}
                         alt="club-cards-object"
                         style={{ width: px(320), height: px(290) }}
                       />

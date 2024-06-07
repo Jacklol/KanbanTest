@@ -924,11 +924,14 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                                 data-name="20"
                                 transform="translate(155 252)"
                                 fill="#fff"
-                                fontSize="10"
+                                fontSize={promotion > 99 ? 8 : 10}
                                 fontFamily="Helvetica-Bold, Helvetica"
                                 fontWeight="700"
                               >
-                                <tspan x={`${promotion > 9 ? 0 : 3}`} y="0">
+                                <tspan
+                                  x={`${promotion > 9 ? (promotion <= 99 ? 0 : -1) : 3}`}
+                                  y="0"
+                                >
                                   {promotion}
                                 </tspan>
                               </text>
@@ -937,10 +940,13 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                                 data-name="%"
                                 transform="translate(166 252)"
                                 fill="#fff"
-                                fontSize="10"
+                                fontSize={promotion > 99 ? 8 : 10}
                                 fontFamily="Helvetica"
                               >
-                                <tspan x={`${promotion > 9 ? 0 : -3}`} y="0">
+                                <tspan
+                                  x={`${promotion > 9 ? (promotion <= 99 ? 0 : 1) : -3}`}
+                                  y="0"
+                                >
                                   %
                                 </tspan>
                               </text>

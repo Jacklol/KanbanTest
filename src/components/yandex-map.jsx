@@ -12,10 +12,10 @@ import { getCompetitions } from '../actions/competition';
 import { locationEvent } from '../actions/event';
 import { addFavourites, deleteFavourites, getFavourites } from '../actions/favourites';
 import { getGuides } from '../actions/guide';
-import defaultMarkComp from '../assets/images/placemarks/default.svg';
-import defaultMarkCompFav from '../assets/images/placemarks/default-fav.svg';
-import defaultMarkGuide from '../assets/images/placemarks/sport.svg';
-import defaultMarkGuideFav from '../assets/images/placemarks/sport-fav.svg';
+import defaultMarkComp from '../assets/images/placemarks/default.svg?react';
+import defaultMarkCompFav from '../assets/images/placemarks/default-fav.svg?react';
+import defaultMarkGuide from '../assets/images/placemarks/sport.svg?react';
+import defaultMarkGuideFav from '../assets/images/placemarks/sport-fav.svg?react';
 import { px } from '../constants/Px';
 // eslint-disable-next-line import/no-cycle
 import { BackButton, CircleButton } from '../new-architecture/shared';
@@ -53,8 +53,8 @@ const defaultMark = `<svg xmlns="http://www.w3.org/2000/svg" width="50" height="
       </g>
     </g>
     <g id="Личная_информация" data-name="Личная информация" transform="translate(82.93 425.979)">
-      <text id="percent" data-name="20" transform="translate(155 252)" fill="#fff" font-size="10" font-family="SegoeUI-Bold, Segoe UI" font-weight="700"><tspan x="0" y="0">20</tspan></text>
-      <text id="_" data-name="%" transform="translate(166 252)" fill="#fff" font-size="10" font-family="SegoeUI, Segoe UI"><tspan x="0" y="0">%</tspan></text>
+      <text id="percent" data-name="20" transform="translate(155 252)" fill="#fff" font-size="10" font-family="SegoeUI-Bold, Segoe UI" font-weight="700"><tspan id="pn" x="0" y="0">20</tspan></text>
+      <text id="_" data-name="%" transform="translate(166 252)" fill="#fff" font-size="10" font-family="SegoeUI, Segoe UI"><tspan id="pp" x="0" y="0">%</tspan></text>
     </g>
   </g>
 </g>
@@ -122,7 +122,11 @@ const generateIcon = (favouritesCards, EventContact, id, Location) => {
   }
 
   if (promo === 0) svg.querySelector('#redplashka').style.display = 'none';
-  else svg.querySelector('#percent').innerHTML = promo;
+  else svg.querySelector('#pn').innerHTML = promo;
+  svg.querySelector('#percent').setAttribute('font-size', `${promo > 99 ? '8' : '10'}`);
+  svg.querySelector('#_').setAttribute('font-size', `${promo > 99 ? '8' : '10'}`);
+  svg.querySelector('#pn')?.setAttribute('x', `${promo > 9 ? (promo <= 99 ? '0' : '-1') : '3'}`);
+  svg.querySelector('#pp')?.setAttribute('x', `${promo > 9 ? (promo <= 99 ? '0' : '1') : '-3'}`);
 
   const svgString = new XMLSerializer().serializeToString(svg);
 
@@ -331,7 +335,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                   street={selectedCard?.EventContact?.street}
                   image={
                     selectedCard?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
-                      ? `${import.meta.env?.REACT_APP_STATIC_URL}${
+                      ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                           selectedCard?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')
                             ?.imageUrl
                         }`
@@ -352,7 +356,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                   street={selectedCard?.contacts?.street}
                   image={
                     selectedCard?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
-                      ? `${import.meta.env?.REACT_APP_STATIC_URL}${
+                      ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                           selectedCard?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
                         }`
                       : selectedCard?.image
@@ -371,7 +375,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                   address={selectedCard?.contact?.town}
                   image={
                     selectedCard?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
-                      ? `${import.meta.env?.REACT_APP_STATIC_URL}${
+                      ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                           selectedCard?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
                         }`
                       : selectedCard?.image

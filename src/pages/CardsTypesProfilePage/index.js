@@ -233,12 +233,12 @@ export const CardsTypesProfilePage = () => {
                         id: 5,
                         title: { label: 'Обслуживание клиентов' },
                         text: [
-                          {
+                          /* {
                             value: sortedCards?.[activeIndex]?.card?.EventContact?.mainPhone,
                           },
                           {
                             value: sortedCards?.[activeIndex]?.card?.EventContact?.secondaryPhone,
-                          },
+                          }, */
                           {
                             label: 'Email:',
                             value: sortedCards?.[activeIndex]?.card?.event?.EventContact?.mail,
