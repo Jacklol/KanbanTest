@@ -228,7 +228,7 @@ export const AccessReservation = () => {
                 >
                   {el.label}
                 </span>
-                {el.value ? (
+                {el.required ? (
                   <div style={{ width: px(17), height: px(17), backgroundColor: '#0A84FE' }} />
                 ) : (
                   <div
@@ -304,8 +304,7 @@ export const AccessReservation = () => {
           </Link>
         </div>
         <button
-          // TODO: Add if user have club cart buton is active alwase
-          disabled={isAllRulesComplies && inputValue}
+          disabled={userHaveClubCart ?? (isAllRulesComplies && inputValue)}
           style={{
             width: px(290),
             height: px(60),
@@ -314,7 +313,7 @@ export const AccessReservation = () => {
             color: 'white',
             fontSize: px(20),
             cursor: 'pointer',
-            opacity: isAllRulesComplies && inputValue ? '100%' : '50%',
+            opacity: userHaveClubCart ?? (isAllRulesComplies && inputValue) ? '100%' : '50%',
           }}
           type="button"
           onClick={() => {
