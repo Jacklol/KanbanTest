@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 
 import { CheckboxFieldGroup } from '../../../../shared/checkbox-field-group';
-import SunIcon from '../../../../shared/icon/icons/sun-moon.svg?react';
+import SunIcon from '../../../../shared/icon/icons/sun-moon.svg';
 import { px } from '../../../../utils';
 import { SubscriptionCooperationTitle } from '../subscription-cooperation-title';
 import { SubscriptionPeriod } from '../subscription-period';
@@ -169,8 +169,8 @@ export const SubscriptionMoneyCooperation = props => {
                 <div>
                   <p>Автоматически</p>
                   <p style={{ fontSize: px(15), lineHeight: px(20) }}>
-                    <span className="!text-[#0A84FE]">Подключите вашу карту</span> Оплачивайте вашу
-                    подписку не позже срока действия текущей
+                    <span className="!text-[#0A84FE]">Подключите вашу карту</span> к системе
+                    и наслаждайтесь работой
                   </p>
                 </div>
               ),

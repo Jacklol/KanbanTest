@@ -39,10 +39,12 @@ export const VerifyFaceIdPage = () => {
       const response = await signupChallenge(encode({}));
       console.log('response', response);
 
-      const parsedOptions = await decodeFirst(response?.data);
+      const parsedOptions = await decodeFirst(new Uint8Array(response?.data));
+
+      console.log('parsedOptions', parsedOptions);
 
       const credential = await navigator.credentials.create({
-        publicKey: parsedOptions,
+        publicKey: parsedOptions?.[0],
       });
       console.log(' credential', credential);
 
