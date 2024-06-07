@@ -121,6 +121,8 @@ export const BookingPage = () => {
     { type: 'FISHING', countClick: 0 },
     { type: 'REST', countClick: 0 },
     { type: 'SERVICE', countClick: 0 },
+    { type: 'PAUSE', countClick: 0 },
+    { type: 'SPORT', countClick: 0 },
   ]);
 
   // TODO: remove demonstrate state show start
@@ -143,27 +145,34 @@ export const BookingPage = () => {
     arrayOfOffers.map(el => (
       <button
         disabled={el.type !== 'PAUSE' || el.type !== 'SPORT' ? false : !fishingFound(el.type)}
-        onClick={() => {
+        onClick={event => {
           const clickIndex = countClicks.findIndex(item => item.type === el.type);
-          const { countClick: countClickFound } = countClicks[clickIndex];
+          const { countClick: countClickFound } = countClicks[clickIndex] ?? {};
+          const locationsFound = locations?.find(item => item.type === el.type);
+          setDropdownSelected(locationsFound?.id);
 
-          setDropdownSelected(locations?.find(item => item.type === el.type).id);
-
-          if (el.type === 'FISHING' && isUserOwnerObject && countClickFound === 0) {
-            setArrayOfOffers(arrayOfOffersOwnerFishing);
-          }
-
-          if (el.type === 'REST' && isUserOwnerObject && countClickFound === 0) {
-            setArrayOfOffers(arrayOfOffersOwnerRest);
-          }
-
-          if (countClickFound) {
+          if (!isUserOwnerObject && dropdownSelected === locationsFound?.id) {
             navigate(el.href);
+          }
+
+          if (isUserOwnerObject) {
+            if (countClickFound === 0) {
+              if (el.type === 'FISHING') {
+                setArrayOfOffers(arrayOfOffersOwnerFishing);
+              }
+
+              if (el.type === 'REST' && isUserOwnerObject) {
+                setArrayOfOffers(arrayOfOffersOwnerRest);
+              }
+            }
+
+            if (el.type === 'PAUSE' || el.type === 'SPORT') {
+              navigate(el.href);
+            }
           }
 
           // eslint-disable-next-line no-return-assign, no-param-reassign
           countClicks.map(item => (item.countClick = 0));
-
           setCountClicks(countClicks);
           countClicks[clickIndex].countClick = 1;
           setCountClicks(countClicks);
@@ -198,7 +207,7 @@ export const BookingPage = () => {
               key={item}
               style={{
                 color: 'white',
-                fontSize: 10,
+                fontSize: px(10),
                 textAlign: 'center',
                 lineHeight: 'normal',
               }}
