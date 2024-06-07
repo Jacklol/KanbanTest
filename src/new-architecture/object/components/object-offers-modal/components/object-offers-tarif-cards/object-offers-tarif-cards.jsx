@@ -1,7 +1,6 @@
+import { TariffCard } from '@components';
+import { px } from '@utils';
 import React from 'react';
-
-import { TariffCard } from '../../../../../../components';
-import { px } from '../../../../../utils';
 
 const fillEmptyTariffCards = tariffCards => {
   const maxTariffCards = 3;
@@ -50,18 +49,23 @@ export const ObjectOffersTariffCards = ({ tariffCards }) => {
 
   return (
     <div className="flex items-center justify-center" style={{ gap: px(10), height: px(150) }}>
-      {filledTariffCards.map(tariff => (
-        <TariffCard
-          key={tariff?.id}
-          price={tariff.cost}
-          time={tariff.periodStart}
-          endTime={tariff.periodEnd}
-          typeTime={tariff.priceType}
-          disabled={tariff.disabled}
-          bgClassName="transparent rounded-[15%] border-[1px] border-solid border-[#444444]"
-          priceColor="#0A84FE"
-        />
-      ))}
+      {filledTariffCards.map(tariff => {
+        if (tariff?.id) {
+          return (
+            <TariffCard
+              key={tariff?.id}
+              price={tariff.cost}
+              time={tariff.periodStart}
+              endTime={tariff.periodEnd}
+              typeTime={tariff.priceType}
+              disabled={tariff.disabled}
+              bgClassName="transparent rounded-[15%] border-[1px] border-solid border-[#444444]"
+              priceColor="#0A84FE"
+            />
+          );
+        }
+        return null;
+      })}
     </div>
   );
 };
