@@ -78,7 +78,7 @@
   },
   "scripts": {
     "start": "vite",
-    "build": "vite build",
+    "build": "vite build --base=/",
     "preview": "vite build && vite preview",
     "lint": "eslint \"**/*.+(js|jsx|ts|tsx)\"",
     "lint:fix": "eslint --fix \"**/*.+(js|jsx|ts|tsx)\"",
