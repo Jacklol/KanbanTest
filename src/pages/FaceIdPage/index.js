@@ -48,20 +48,18 @@ export const FaceIdPage = () => {
 
   const loginByKey = async e => {
     try {
-      const credentialRequestOptions = await loginChallenge(
-        encode({
-          biometricToken: isBiometric,
-        }),
-      );
+      const credentialRequestOptions = await loginChallenge({
+        biometricToken: isBiometric,
+      });
 
       console.log('credentialRequestOptions', credentialRequestOptions);
 
-      const parsedOptions = await decodeFirst(credentialRequestOptions?.data);
+      const parsedOptions = await decodeFirst(new Uint8Array(credentialRequestOptions?.data));
 
       console.log('parsedOptions', parsedOptions);
 
       const credential = await navigator.credentials.get({
-        publicKey: parsedOptions,
+        publicKey: parsedOptions?.[0],
       });
 
       console.log('credential', credential);
