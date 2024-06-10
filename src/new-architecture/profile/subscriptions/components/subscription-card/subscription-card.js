@@ -63,6 +63,7 @@ export const SubscriptionCard = props => {
       <div
         style={{
           padding: px(15),
+          marginTop: px(10),
         }}
         className="flex items-center justify-between"
       >
@@ -80,7 +81,7 @@ export const SubscriptionCard = props => {
         onClick={onClick}
         height={38}
         borderRadius={20}
-        marginTop={20}
+        marginTop={12}
         bgColor={color}
         color="#ffffff"
         style={{ marginLeft: px(15) }}

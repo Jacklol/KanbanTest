@@ -12,26 +12,19 @@ export const SearchInputResults = ({
   setSearchInputOpen,
   clearSearchInput,
   setShowSearch,
-}) => (
-  <div className="search-input-results-container-overflow">
-    <div
-      className={`search-input-results-container ${
-        [
-          ...searchInputResults.events,
-          ...searchInputResults.competitions,
-          ...searchInputResults.guides,
-        ].length <= 0 && 'no-items'
-      }`}
-    >
-      {[
-        ...searchInputResults.events,
-        ...searchInputResults.competitions,
-        ...searchInputResults.guides,
-      ]
+  type = '',
+  handler = null,
+}) => {
+  const { events, competitions, guides } = searchInputResults ?? {};
+  const noResultsFound = () => events.length <= 0 && competitions.length <= 0 && guides.length <= 0;
+
+  const renderResultItem = objectResult => {
+    if (objectResult) {
+      return objectResult
         .filter(result => !result.deletedAt)
-        .map((searchInputResult, key) => (
+        .map(searchInputResult => (
           <SearchInputResultsItem
-            key={key}
+            key={searchInputResult.id}
             svg={searchInputResult.svg}
             title={searchInputResult.name}
             location={
@@ -42,13 +35,27 @@ export const SearchInputResults = ({
             object={searchInputResult}
             eventTypeId={searchInputResult.eventTypeId}
             setShowSearch={setShowSearch}
+            handler={handler}
           />
-        ))}
-      {[
-        ...searchInputResults.events,
-        ...searchInputResults.competitions,
-        ...searchInputResults.guides,
-      ].length <= 0 && <SearchInputResultsNoItem />}
+        ));
+    }
+    return null;
+  };
+
+  return (
+    <div className="search-input-results-container-overflow">
+      <div className={`search-input-results-container ${noResultsFound() ?? 'no-items'}`}>
+        {type ? (
+          renderResultItem(searchInputResults?.[type])
+        ) : (
+          <>
+            {renderResultItem(searchInputResults?.events)}
+            {renderResultItem(searchInputResults?.guides)}
+            {renderResultItem(searchInputResults?.competitions)}
+          </>
+        )}
+        {noResultsFound() ?? <SearchInputResultsNoItem />}
+      </div>
       <ScrollButtonsContainer>
         <CircleButton
           onClick={() => {
@@ -66,5 +73,5 @@ export const SearchInputResults = ({
         />
       </ScrollButtonsContainer>
     </div>
-  </div>
-);
+  );
+};
