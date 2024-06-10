@@ -334,12 +334,14 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
   ];
 
   useEffect(() => {
-    if (caughtValue === '0' || caughtValue === '') setCurrentPriceGroup({ isCaught: false });
+    if (caughtValue === '0' || caughtValue === '')
+      setCurrentPriceGroup({ isCaught: false, isHelp: false });
     if (withNormValue === '0' || withNormValue === '') setCurrentPriceGroup({ isWithNorm: false });
     if (withoutNormValue === '0' || withoutNormValue === '')
       setCurrentPriceGroup({ isWithoutNorm: false });
     if (helpValue === '0' || helpValue === '') setCurrentPriceGroup({ isHelp: false });
-  }, [caughtValue, withNormValue, withoutNormValue, helpValue]);
+    if (!isCaught) setCurrentPriceGroup({ isHelp: false });
+  }, [caughtValue, withNormValue, withoutNormValue, helpValue, isCaught]);
 
   useEffect(() => {
     if (locationType === 'FISHING') {
@@ -608,6 +610,7 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
                               item.id === 2 &&
                                 helpValue !== '0' &&
                                 helpValue &&
+                                isCaught &&
                                 setCurrentPriceGroup({ isHelp: !isHelp });
                               item.id === 3 &&
                                 withoutNormValue !== '0' &&
