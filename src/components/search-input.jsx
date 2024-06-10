@@ -16,6 +16,8 @@ export const SearchInput = ({
   setSearchValue,
   clearSearchInput,
   setShowSearch,
+  type = '',
+  handler = null,
 }) => {
   const { dragControls } = useContext(StateContext);
 
@@ -49,6 +51,8 @@ export const SearchInput = ({
           searchInputResults={searchInputResult}
           setSearchInputOpen={setSearchInputOpen}
           setShowSearch={setShowSearch}
+          type={type}
+          handler={handler}
         />
       )}
     </div>

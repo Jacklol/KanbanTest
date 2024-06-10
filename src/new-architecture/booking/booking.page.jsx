@@ -1,8 +1,8 @@
 import bgBlue from '@assets/images/bg-blue.jpg';
 import { isObject } from 'lodash';
-import React, { useLayoutEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
 import { getProfile } from '../../actions/profile';
@@ -11,6 +11,7 @@ import { Dropdown, Icon } from '../shared';
 import { px } from '../utils';
 import { useBooking } from './hooks';
 import { Header } from './shared/header';
+import { SearchSportModal } from './shared/search-sport-modal';
 
 const fisshingOffer = {
   name: 'РЫБАЛКА',
@@ -114,12 +115,23 @@ export const BookingPage = () => {
   const [isUserOwnerObject, setIsUserOwnerObject] = useState(null);
   const [arrayOfOffers, setArrayOfOffers] = useState(arrayOfOffersClient);
   const [dropdownSelected, setDropdownSelected] = useState();
+  const { pathname } = useLocation();
   const dispatch = useDispatch();
   const [countClicks, setCountClicks] = useState([
     { type: 'FISHING', countClick: 0 },
     { type: 'REST', countClick: 0 },
     { type: 'SERVICE', countClick: 0 },
+    { type: 'PAUSE', countClick: 0 },
+    { type: 'SPORT', countClick: 0 },
   ]);
+
+  // TODO: remove demonstrate state show start
+  const [show, setShow] = useState(false);
+  // TODO: remove demonstrate state show end
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   const fishingFound = type => {
     if (locations) {
@@ -133,27 +145,34 @@ export const BookingPage = () => {
     arrayOfOffers.map(el => (
       <button
         disabled={el.type !== 'PAUSE' || el.type !== 'SPORT' ? false : !fishingFound(el.type)}
-        onClick={() => {
+        onClick={event => {
           const clickIndex = countClicks.findIndex(item => item.type === el.type);
-          const { countClick: countClickFound } = countClicks[clickIndex];
+          const { countClick: countClickFound } = countClicks[clickIndex] ?? {};
+          const locationsFound = locations?.find(item => item.type === el.type);
+          setDropdownSelected(locationsFound?.id);
 
-          setDropdownSelected(locations?.find(item => item.type === el.type).id);
-
-          if (el.type === 'FISHING' && isUserOwnerObject && countClickFound === 0) {
-            setArrayOfOffers(arrayOfOffersOwnerFishing);
-          }
-
-          if (el.type === 'REST' && isUserOwnerObject && countClickFound === 0) {
-            setArrayOfOffers(arrayOfOffersOwnerRest);
-          }
-
-          if (countClickFound) {
+          if (!isUserOwnerObject && dropdownSelected === locationsFound?.id) {
             navigate(el.href);
+          }
+
+          if (isUserOwnerObject) {
+            if (countClickFound === 0) {
+              if (el.type === 'FISHING') {
+                setArrayOfOffers(arrayOfOffersOwnerFishing);
+              }
+
+              if (el.type === 'REST' && isUserOwnerObject) {
+                setArrayOfOffers(arrayOfOffersOwnerRest);
+              }
+            }
+
+            if (el.type === 'PAUSE' || el.type === 'SPORT') {
+              navigate(el.href);
+            }
           }
 
           // eslint-disable-next-line no-return-assign, no-param-reassign
           countClicks.map(item => (item.countClick = 0));
-
           setCountClicks(countClicks);
           countClicks[clickIndex].countClick = 1;
           setCountClicks(countClicks);
@@ -188,7 +207,7 @@ export const BookingPage = () => {
               key={item}
               style={{
                 color: 'white',
-                fontSize: 10,
+                fontSize: px(10),
                 textAlign: 'center',
                 lineHeight: 'normal',
               }}
@@ -225,8 +244,9 @@ export const BookingPage = () => {
       />
       <div
         style={{
-          height: '100vh',
           backgroundImage: `url(${bgBlue})`,
+          backgroundRepeat: 'no-repeat',
+          minHeight: px(568),
           backgroundSize: '100%',
         }}
       >
@@ -290,13 +310,38 @@ export const BookingPage = () => {
               color: '#0A84FE',
               fontWeight: 400,
               lineHeight: px(18),
+              padding: px(10),
+              borderWidth: px(1),
+              borderColor: 'blue',
+              marginBottom: px(2),
             }}
             to={`/booking/${object?.id}/access-reservation`}
           >
-            acets
+            Demonstration Acets
           </Link>
         </div>
       ) : null}
+
+      <button
+        style={{
+          fontSize: px(15),
+          fontWeight: 400,
+          lineHeight: px(18),
+          color: '#0A84FE',
+          padding: px(10),
+          borderWidth: px(1),
+          borderColor: 'blue',
+          marginBottom: px(2),
+        }}
+        type="button"
+        onClick={() => {
+          setShow(true);
+        }}
+      >
+        Demonstration Search Sport Modal
+      </button>
+      {show && <SearchSportModal />}
+
       {/* TODO: remove this test code end */}
     </main>
   );
