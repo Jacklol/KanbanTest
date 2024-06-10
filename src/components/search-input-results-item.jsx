@@ -1,9 +1,16 @@
+import { isFunction } from 'lodash';
 import React from 'react';
 import { useNavigate } from 'react-router';
 
 import { ImgLogoHeader } from './header-component/img-logo-header';
 
-export const SearchInputResultsItem = ({ title, location, object, setShowSearch }) => {
+export const SearchInputResultsItem = ({
+  title,
+  location,
+  object,
+  setShowSearch,
+  handler = null,
+}) => {
   const navigate = useNavigate();
 
   return (
@@ -11,6 +18,12 @@ export const SearchInputResultsItem = ({ title, location, object, setShowSearch 
       className="search-input-results-item-container"
       onClick={() => {
         setShowSearch(false);
+
+        if (isFunction(handler)) {
+          handler(object.id);
+          return;
+        }
+
         if (object.EventContact) navigate(`/object/${object?.id}`);
         if (object.contacts) navigate(`/competition/${object?.id}`);
         if (object.contact) navigate(`/guide/${object?.id}`);

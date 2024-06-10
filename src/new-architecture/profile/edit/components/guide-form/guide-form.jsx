@@ -98,6 +98,7 @@ export const GuideForm = ({ guide }) => {
     <>
       <DatePicker
         singleItem
+        period
         title="Время. Период"
         setShow={setShow}
         show={show}

@@ -3,9 +3,9 @@ import { useLocation } from 'react-router-dom';
 
 export const useLockBodyScroll = () => {
   useEffect(() => {
-    document.documentElement.classList.add('hidden-scroll');
+    document.documentElement.classList.add('lock');
     return () => {
-      document.documentElement.classList.remove('hidden-scroll');
+      document.documentElement.classList.remove('lock');
     };
   }, []);
 };

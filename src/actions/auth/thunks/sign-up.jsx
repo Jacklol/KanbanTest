@@ -20,6 +20,18 @@ const onFail = error => async dispatch => {
       }),
     );
   }
+  if (error.message === 'Request failed with status code 403') {
+    await dispatch(
+      addModal({
+        id: 18,
+        data: {
+          title: 'Данный телефон уже зарегистрирован',
+          buttonLeftText: 'Ok',
+          single: true,
+        },
+      }),
+    );
+  }
 };
 export const signUp = createAsyncThunk(
   SIGNUP,

@@ -129,6 +129,7 @@ export const ObjectForm = ({ object }) => {
     <>
       <DatePicker
         singleItem
+        period
         title="Время. Период"
         setShow={setShow}
         show={show}
