@@ -7,7 +7,7 @@ import { createRootReducer } from '../reducers';
 const makeStore = () =>
   configureStore({
     reducer: createRootReducer(),
-    devTools: process.env.NODE_ENV !== 'production',
+    devTools: import.meta.env.NODE_ENV !== 'production',
     // TODO: dellete coment after 03.06.2024
     // devTools: process.env.NODE_ENV === 'production' ? import.meta.env.VITE_REACT_APP_SITE_URL : '/',
     middleware: getDefaultMiddleware =>
