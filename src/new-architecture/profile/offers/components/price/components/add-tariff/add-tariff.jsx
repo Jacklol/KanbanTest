@@ -24,12 +24,12 @@ export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
     updateFunction: updateProfile,
   } = useProfile();
 
-  console.log(checkedDay, checked, checkedNight);
-
-  const selectedLocation = useMemo(
+  /* const selectedLocation = useMemo(
     () => locations?.find(location => location.id === selectedLocationId) || locations[0],
     [locations, selectedLocationId, useProfile],
-  );
+  ); */
+
+  const [loc, setLoc] = useState(selectedLocationId);
 
   useEffect(() => {
     const newArr = [];
@@ -101,9 +101,9 @@ export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
                   ?.filter(location => location.type === 'FISHING')
                   ?.map(({ name: label, id: value }) => ({ label, value }))}
                 // eslint-disable-next-line unicorn/consistent-destructuring
-                value={selectedLocation?.id}
+                value={loc}
                 onChange={id => {
-                  setProfile({ selectedLocationId: locations?.find(i => i?.id === id)?.id });
+                  setLoc(locations?.find(i => i?.id === id)?.id);
                 }}
               />
               <div
@@ -174,7 +174,7 @@ export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
                     onClick={async () => {
                       await dispatch(
                         createCustomRates({
-                          locationId: selectedLocationId,
+                          locationId: loc,
                           name: tariffName,
                           types: array,
                         }),
