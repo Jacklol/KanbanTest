@@ -65,9 +65,13 @@ export const Price = ({ locationCategory }) => {
     if (priceDiscountAction === 'price')
       return selectedLocation?.sections?.every(section => section.priceId);
     if (priceDiscountAction === 'action')
-      return selectedLocation?.sections?.every(section => section.promotionId);
+      return selectedLocation?.sections?.every(
+        section => section.promotionId || section.discountId,
+      );
     if (priceDiscountAction === 'discount')
-      return selectedLocation?.sections?.every(section => section.discountId);
+      return selectedLocation?.sections?.every(
+        section => section.discountId || section.promotionId,
+      );
     return null;
   }, [selectedLocation, priceDiscountAction]);
 

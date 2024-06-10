@@ -12,6 +12,7 @@ export const CheckboxField = ({
   noCheckbox,
   redIfZero,
   allowance,
+  style,
 }) => {
   const [checked, setChecked] = useState();
   const [showPicker, setShowPicker] = useState(false);
@@ -34,6 +35,7 @@ export const CheckboxField = ({
     <div
       aria-hidden
       className={`search-menu-filter-block-item ${checked ? 'selected' : ''}`}
+      style={style}
       onClick={e => !noCheckbox && !showPicker && handleChange(!checked)}
     >
       <h5

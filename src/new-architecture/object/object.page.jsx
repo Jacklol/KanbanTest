@@ -28,7 +28,6 @@ import {
 import { favouritesSelector } from '../../selectors/favourites';
 import { TypesIcon } from '../../types/TypesIcon';
 import { CircleButton, Icon } from '../shared';
-import { ScrollButtonsContainer } from '../shared/scroll-buttons-container/scroll-buttons-container';
 import { ClubCardsModal } from './components/club-cards-modal/club-cards-modal';
 import { GetDirectionsModal } from './components/get-directions-modal';
 import { ObjectOffersModal } from './components/object-offers-modal';
@@ -736,10 +735,6 @@ export const ObjectPage = () => {
                           <Map
                             style={{ height: px(290) }}
                             defaultState={{
-                              /* center: [
-                                event?.EventContact?.coordinates?.[0]?.split?.(',')?.[0]?.trim?.(),
-                                event?.EventContact?.coordinates?.[0]?.split?.(',')?.[1]?.trim?.(),
-                              ], */
                               center: [
                                 object?.EventContact?.coordinates?.[0],
                                 object?.EventContact?.coordinates?.[1],

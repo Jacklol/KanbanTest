@@ -1,3 +1,4 @@
+/* eslint-disable no-restricted-syntax */
 /* eslint-disable no-unsafe-optional-chaining */
 /* eslint-disable unicorn/no-lonely-if */
 /* eslint-disable no-shadow */
@@ -53,18 +54,47 @@ export const PriceRate = ({
     if (locationType === 'FISHING') {
       const priceArray = [];
       if (priceInfo?.isCaught && priceInfo?.caughtValue !== '0' && priceInfo?.caughtValue)
-        priceArray.push(+priceInfo.caughtValue);
+        priceArray.push(
+          +priceInfo.caughtValue +
+            (priceInfo?.cost !== '0' && priceInfo?.cost ? +priceInfo?.cost : 0),
+        );
       if (priceInfo?.isHelp && priceInfo?.helpValue !== '0' && priceInfo?.helpValue)
-        priceArray.push(+priceInfo.helpValue);
+        priceArray.push(
+          +priceInfo.helpValue +
+            (priceInfo?.cost !== '0' && priceInfo?.cost ? +priceInfo?.cost : 0),
+        );
       if (priceInfo?.isWithNorm && priceInfo?.withNormValue !== '0' && priceInfo?.withNormValue)
-        priceArray.push(+priceInfo.withNormValue);
+        priceArray.push(
+          +priceInfo.withNormValue +
+            (priceInfo?.cost !== '0' && priceInfo?.cost ? +priceInfo?.cost : 0),
+        );
       if (
         priceInfo?.isWithoutNorm &&
         priceInfo?.withoutNormValue !== '0' &&
         priceInfo?.withoutNormValue
       )
-        priceArray.push(+priceInfo.withoutNormValue);
-      if (priceInfo?.cost !== '0' && priceInfo?.cost) priceArray.push(+priceInfo.cost);
+        priceArray.push(
+          +priceInfo.withoutNormValue +
+            (priceInfo?.cost !== '0' && priceInfo?.cost ? +priceInfo?.cost : 0),
+        );
+      if (priceInfo?.customRates) {
+        for (const cr of priceInfo?.customRates) {
+          if (cr.checked && cr?.value !== '0' && cr?.value !== 0)
+            priceArray.push(
+              +cr?.value + (priceInfo?.cost !== '0' && priceInfo?.cost ? +priceInfo?.cost : 0),
+            );
+        }
+      }
+      if (
+        priceInfo?.cost !== '0' &&
+        priceInfo?.cost &&
+        !priceInfo?.isCaught &&
+        !priceInfo?.isHelp &&
+        !priceInfo?.isWithNorm &&
+        !priceInfo?.isWithoutNorm &&
+        Math?.min(...priceInfo?.customRates.map(cr => Number(cr.checked && Number(cr.value)))) === 0
+      )
+        priceArray.push(+priceInfo.cost);
       if (priceArray?.length > 0) setPriceValue(Math.min(...priceArray));
       else setPriceValue(0);
     } else {
@@ -74,89 +104,345 @@ export const PriceRate = ({
 
   useEffect(() => {
     if (setDiscount) {
-      let promo = 0;
-      if (
-        discountInfo?.isCaught &&
-        discountInfo?.caughtValue &&
-        discountInfo?.caughtValue !== '0 %'
-      ) {
-        if (+discountInfo?.caughtValue.slice(0, -1) > promo) {
-          promo = discountInfo?.caughtValue.slice(0, -1);
-        }
-      }
-      if (discountInfo?.helpValue && discountInfo?.isHelp && discountInfo?.helpValue !== '0 %') {
-        if (+discountInfo?.helpValue.slice(0, -1) > promo) {
-          promo = discountInfo.helpValue?.slice(0, -1);
-        }
-      }
-      if (
-        discountInfo?.withoutNormValue &&
-        discountInfo?.isWithoutNorm &&
-        discountInfo?.withoutNormValue !== '0 %'
-      ) {
-        if (+discountInfo?.withoutNormValue.slice(0, -1) > promo) {
-          promo = discountInfo?.withoutNormValue.slice(0, -1);
-        }
-      }
-      if (
-        discountInfo?.withNormValue &&
-        discountInfo?.isWithNorm &&
-        discountInfo?.withNormValue !== '0 %'
-      ) {
-        if (+discountInfo?.withNormValue.slice(0, -1) > promo) {
-          promo = discountInfo?.withNormValue.slice(0, -1);
-        }
-      }
-      if (discountInfo?.cost && discountInfo?.cost !== '0 %') {
-        if (+discountInfo?.cost.slice(0, -1) > promo) {
-          promo = discountInfo?.cost.slice(0, -1);
+      const promo = [];
+      if (priceInfo?.isCaught && priceInfo?.caughtValue !== '0' && priceInfo?.caughtValue) {
+        if (
+          discountInfo?.isCaught &&
+          discountInfo?.caughtValue &&
+          discountInfo?.caughtValue !== '0 %'
+        ) {
+          promo.push(
+            +priceInfo.caughtValue * ((100 - +discountInfo?.caughtValue.slice(0, -1)) / 100) +
+              (priceInfo?.cost !== '0' && priceInfo?.cost
+                ? +priceInfo?.cost *
+                  (discountInfo?.cost && discountInfo?.cost !== '0 %'
+                    ? (100 - +discountInfo?.cost.slice(0, -1)) / 100
+                    : 1)
+                : 0),
+          );
+        } else {
+          promo.push(
+            +priceInfo.caughtValue +
+              (priceInfo?.cost !== '0' && priceInfo?.cost
+                ? +priceInfo?.cost *
+                  (discountInfo?.cost && discountInfo?.cost !== '0 %'
+                    ? (100 - +discountInfo?.cost.slice(0, -1)) / 100
+                    : 1)
+                : 0),
+          );
         }
       }
 
-      setDiscount(promo);
+      if (priceInfo?.isHelp && priceInfo?.helpValue !== '0' && priceInfo?.helpValue) {
+        if (discountInfo?.isHelp && discountInfo?.helpValue && discountInfo?.helpValue !== '0 %') {
+          promo.push(
+            +priceInfo.helpValue * ((100 - +discountInfo?.helpValue.slice(0, -1)) / 100) +
+              (priceInfo?.cost !== '0' && priceInfo?.cost
+                ? +priceInfo?.cost *
+                  (discountInfo?.cost && discountInfo?.cost !== '0 %'
+                    ? (100 - +discountInfo?.cost.slice(0, -1)) / 100
+                    : 1)
+                : 0),
+          );
+        } else {
+          promo.push(
+            +priceInfo.helpValue +
+              (priceInfo?.cost !== '0' && priceInfo?.cost
+                ? +priceInfo?.cost *
+                  (discountInfo?.cost && discountInfo?.cost !== '0 %'
+                    ? (100 - +discountInfo?.cost.slice(0, -1)) / 100
+                    : 1)
+                : 0),
+          );
+        }
+      }
+
+      if (
+        priceInfo?.isWithoutNorm &&
+        priceInfo?.withoutNormValue !== '0' &&
+        priceInfo?.withoutNormValue
+      ) {
+        if (
+          discountInfo?.isWithoutNorm &&
+          discountInfo?.withoutNormValue &&
+          discountInfo?.withoutNormValue !== '0 %'
+        ) {
+          promo.push(
+            +priceInfo.withoutNormValue *
+              ((100 - +discountInfo?.withoutNormValue.slice(0, -1)) / 100) +
+              (priceInfo?.cost !== '0' && priceInfo?.cost
+                ? +priceInfo?.cost *
+                  (discountInfo?.cost && discountInfo?.cost !== '0 %'
+                    ? (100 - +discountInfo?.cost.slice(0, -1)) / 100
+                    : 1)
+                : 0),
+          );
+        } else {
+          promo.push(
+            +priceInfo.withoutNormValue +
+              (priceInfo?.cost !== '0' && priceInfo?.cost
+                ? +priceInfo?.cost *
+                  (discountInfo?.cost && discountInfo?.cost !== '0 %'
+                    ? (100 - +discountInfo?.cost.slice(0, -1)) / 100
+                    : 1)
+                : 0),
+          );
+        }
+      }
+
+      if (priceInfo?.isWithNorm && priceInfo?.withNormValue !== '0' && priceInfo?.withNormValue) {
+        if (
+          discountInfo?.isWithNorm &&
+          discountInfo?.withNormValue &&
+          discountInfo?.withNormValue !== '0 %'
+        ) {
+          promo.push(
+            +priceInfo.withNormValue * ((100 - +discountInfo?.withNormValue.slice(0, -1)) / 100) +
+              (priceInfo?.cost !== '0' && priceInfo?.cost
+                ? +priceInfo?.cost *
+                  (discountInfo?.cost && discountInfo?.cost !== '0 %'
+                    ? (100 - +discountInfo?.cost.slice(0, -1)) / 100
+                    : 1)
+                : 0),
+          );
+        } else {
+          promo.push(
+            +priceInfo.withNormValue +
+              (priceInfo?.cost !== '0' && priceInfo?.cost
+                ? +priceInfo?.cost *
+                  (discountInfo?.cost && discountInfo?.cost !== '0 %'
+                    ? (100 - +discountInfo?.cost.slice(0, -1)) / 100
+                    : 1)
+                : 0),
+          );
+        }
+      }
+
+      if (discountInfo?.customRates) {
+        for (const cr of discountInfo?.customRates) {
+          if (
+            priceInfo?.customRates?.find(item => item.name === cr.name)?.checked &&
+            priceInfo?.customRates?.find(item => item.name === cr.name)?.value !== '0' &&
+            priceInfo?.customRates?.find(item => item.name === cr.name)?.value
+          ) {
+            if (cr.checked && cr.value && cr.value !== '0 %') {
+              promo.push(
+                +priceInfo?.customRates?.find(item => item.name === cr.name)?.value *
+                  ((100 - +cr.value.slice(0, -1)) / 100) +
+                  (priceInfo?.cost !== '0' && priceInfo?.cost
+                    ? +priceInfo?.cost *
+                      (discountInfo?.cost && discountInfo?.cost !== '0 %'
+                        ? (100 - +discountInfo?.cost.slice(0, -1)) / 100
+                        : 1)
+                    : 0),
+              );
+            } else {
+              promo.push(
+                +priceInfo?.customRates?.find(item => item.name === cr.name)?.value +
+                  (priceInfo?.cost !== '0' && priceInfo?.cost
+                    ? +priceInfo?.cost *
+                      (discountInfo?.cost && discountInfo?.cost !== '0 %'
+                        ? (100 - +discountInfo?.cost.slice(0, -1)) / 100
+                        : 1)
+                    : 0),
+              );
+            }
+          }
+        }
+      }
+
+      if (
+        priceInfo?.cost !== '0' &&
+        priceInfo?.cost &&
+        !priceInfo?.isCaught &&
+        !priceInfo?.isHelp &&
+        !priceInfo?.isWithNorm &&
+        !priceInfo?.isWithoutNorm &&
+        // проверить
+        Math?.min(...priceInfo?.customRates.map(cr => Number(cr.checked && Number(cr.value)))) === 0
+      ) {
+        if (discountInfo?.cost && discountInfo?.cost !== '0 %') {
+          promo.push(+priceInfo.cost * ((100 - +discountInfo?.cost.slice(0, -1)) / 100));
+        } else {
+          promo.push(+priceInfo.cost);
+        }
+      }
+
+      if (promo?.length > 0) setDiscount(Math.min(...promo));
+      else setDiscount(0);
     }
 
     if (setPromotion) {
-      let promo = 0;
-      if (
-        promotionInfo?.isCaught &&
-        promotionInfo?.caughtValue &&
-        promotionInfo?.caughtValue !== '0 %'
-      ) {
-        if (+promotionInfo?.caughtValue.slice(0, -1) > promo) {
-          promo = promotionInfo?.caughtValue.slice(0, -1);
-        }
-      }
-      if (promotionInfo?.isHelp && promotionInfo?.helpValue && promotionInfo?.helpValue !== '0 %') {
-        if (+promotionInfo?.helpValue.slice(0, -1) > promo) {
-          promo = promotionInfo?.helpValue.slice(0, -1);
-        }
-      }
-      if (
-        promotionInfo?.isWithoutNorm &&
-        promotionInfo?.withoutNormValue &&
-        promotionInfo?.withoutNormValue !== '0 %'
-      ) {
-        if (+promotionInfo?.withoutNormValue.slice(0, -1) > promo) {
-          promo = promotionInfo?.withoutNormValue.slice(0, -1);
-        }
-      }
-      if (
-        promotionInfo?.isWithNorm &&
-        promotionInfo?.withNormValue &&
-        promotionInfo?.withNormValue !== '0 %'
-      ) {
-        if (+promotionInfo?.withNormValue.slice(0, -1) > promo) {
-          promo = promotionInfo?.withNormValue.slice(0, -1);
-        }
-      }
-      if (promotionInfo?.cost && promotionInfo?.cost !== '0 %') {
-        if (+promotionInfo?.cost.slice(0, -1) > promo) {
-          promo = promotionInfo?.cost.slice(0, -1);
+      const promo = [];
+      if (priceInfo?.isCaught && priceInfo?.caughtValue !== '0' && priceInfo?.caughtValue) {
+        if (
+          promotionInfo?.isCaught &&
+          promotionInfo?.caughtValue &&
+          promotionInfo?.caughtValue !== '0 %'
+        ) {
+          promo.push(
+            +priceInfo.caughtValue * ((100 - +promotionInfo?.caughtValue.slice(0, -1)) / 100) +
+              (priceInfo?.cost !== '0' && priceInfo?.cost
+                ? +priceInfo?.cost *
+                  (promotionInfo?.cost && promotionInfo?.cost !== '0 %'
+                    ? (100 - +promotionInfo?.cost.slice(0, -1)) / 100
+                    : 1)
+                : 0),
+          );
+        } else {
+          promo.push(
+            +priceInfo.caughtValue +
+              (priceInfo?.cost !== '0' && priceInfo?.cost
+                ? +priceInfo?.cost *
+                  (promotionInfo?.cost && promotionInfo?.cost !== '0 %'
+                    ? (100 - +promotionInfo?.cost.slice(0, -1)) / 100
+                    : 1)
+                : 0),
+          );
         }
       }
 
-      setPromotion(promo);
+      if (priceInfo?.isHelp && priceInfo?.helpValue !== '0' && priceInfo?.helpValue) {
+        if (
+          promotionInfo?.isHelp &&
+          promotionInfo?.helpValue &&
+          promotionInfo?.helpValue !== '0 %'
+        ) {
+          promo.push(
+            +priceInfo.helpValue * ((100 - +promotionInfo?.helpValue.slice(0, -1)) / 100) +
+              (priceInfo?.cost !== '0' && priceInfo?.cost
+                ? +priceInfo?.cost *
+                  (promotionInfo?.cost && promotionInfo?.cost !== '0 %'
+                    ? (100 - +promotionInfo?.cost.slice(0, -1)) / 100
+                    : 1)
+                : 0),
+          );
+        } else {
+          promo.push(
+            +priceInfo.helpValue +
+              (priceInfo?.cost !== '0' && priceInfo?.cost
+                ? +priceInfo?.cost *
+                  (promotionInfo?.cost && promotionInfo?.cost !== '0 %'
+                    ? (100 - +promotionInfo?.cost.slice(0, -1)) / 100
+                    : 1)
+                : 0),
+          );
+        }
+      }
+
+      if (
+        priceInfo?.isWithoutNorm &&
+        priceInfo?.withoutNormValue !== '0' &&
+        priceInfo?.withoutNormValue
+      ) {
+        if (
+          promotionInfo?.isWithoutNorm &&
+          promotionInfo?.withoutNormValue &&
+          promotionInfo?.withoutNormValue !== '0 %'
+        ) {
+          promo.push(
+            +priceInfo.withoutNormValue *
+              ((100 - +promotionInfo?.withoutNormValue.slice(0, -1)) / 100) +
+              (priceInfo?.cost !== '0' && priceInfo?.cost
+                ? +priceInfo?.cost *
+                  (promotionInfo?.cost && promotionInfo?.cost !== '0 %'
+                    ? (100 - +promotionInfo?.cost.slice(0, -1)) / 100
+                    : 1)
+                : 0),
+          );
+        } else {
+          promo.push(
+            +priceInfo.withoutNormValue +
+              (priceInfo?.cost !== '0' && priceInfo?.cost
+                ? +priceInfo?.cost *
+                  (promotionInfo?.cost && promotionInfo?.cost !== '0 %'
+                    ? (100 - +promotionInfo?.cost.slice(0, -1)) / 100
+                    : 1)
+                : 0),
+          );
+        }
+      }
+
+      if (priceInfo?.isWithNorm && priceInfo?.withNormValue !== '0' && priceInfo?.withNormValue) {
+        if (
+          promotionInfo?.isWithNorm &&
+          promotionInfo?.withNormValue &&
+          promotionInfo?.withNormValue !== '0 %'
+        ) {
+          promo.push(
+            +priceInfo.withNormValue * ((100 - +promotionInfo?.withNormValue.slice(0, -1)) / 100) +
+              (priceInfo?.cost !== '0' && priceInfo?.cost
+                ? +priceInfo?.cost *
+                  (promotionInfo?.cost && promotionInfo?.cost !== '0 %'
+                    ? (100 - +promotionInfo?.cost.slice(0, -1)) / 100
+                    : 1)
+                : 0),
+          );
+        } else {
+          promo.push(
+            +priceInfo.withNormValue +
+              (priceInfo?.cost !== '0' && priceInfo?.cost
+                ? +priceInfo?.cost *
+                  (promotionInfo?.cost && promotionInfo?.cost !== '0 %'
+                    ? (100 - +promotionInfo?.cost.slice(0, -1)) / 100
+                    : 1)
+                : 0),
+          );
+        }
+      }
+
+      if (promotionInfo?.customRates) {
+        for (const cr of promotionInfo?.customRates) {
+          if (
+            priceInfo?.customRates?.find(item => item.name === cr.name)?.checked &&
+            priceInfo?.customRates?.find(item => item.name === cr.name)?.value !== '0' &&
+            priceInfo?.customRates?.find(item => item.name === cr.name)?.value
+          ) {
+            if (cr.checked && cr.value && cr.value !== '0 %') {
+              promo.push(
+                +priceInfo?.customRates?.find(item => item.name === cr.name)?.value *
+                  ((100 - +cr.value.slice(0, -1)) / 100) +
+                  (priceInfo?.cost !== '0' && priceInfo?.cost
+                    ? +priceInfo?.cost *
+                      (promotionInfo?.cost && promotionInfo?.cost !== '0 %'
+                        ? (100 - +promotionInfo?.cost.slice(0, -1)) / 100
+                        : 1)
+                    : 0),
+              );
+            } else {
+              promo.push(
+                +priceInfo?.customRates?.find(item => item.name === cr.name)?.value +
+                  (priceInfo?.cost !== '0' && priceInfo?.cost
+                    ? +priceInfo?.cost *
+                      (promotionInfo?.cost && promotionInfo?.cost !== '0 %'
+                        ? (100 - +promotionInfo?.cost.slice(0, -1)) / 100
+                        : 1)
+                    : 0),
+              );
+            }
+          }
+        }
+      }
+
+      if (
+        priceInfo?.cost !== '0' &&
+        priceInfo?.cost &&
+        !priceInfo?.isCaught &&
+        !priceInfo?.isHelp &&
+        !priceInfo?.isWithNorm &&
+        !priceInfo?.isWithoutNorm &&
+        // проверить
+        Math?.min(...priceInfo?.customRates.map(cr => Number(cr.checked && Number(cr.value)))) === 0
+      ) {
+        if (promotionInfo?.cost && promotionInfo?.cost !== '0 %') {
+          promo.push(+priceInfo.cost * ((100 - +promotionInfo?.cost.slice(0, -1)) / 100));
+        } else {
+          promo.push(+priceInfo.cost);
+        }
+      }
+
+      if (promo?.length > 0) setPromotion(Math.min(...promo));
+      else setPromotion(0);
     }
     setTimeout(() => updateProfile(), 100);
   }, []);
@@ -214,10 +500,18 @@ export const PriceRate = ({
         />
       )}
       {checked && priceDiscountAction === 'action' && (
-        <PromotionInfo locationType={locationType} setPromotion={setPromotion} />
+        <PromotionInfo
+          locationType={locationType}
+          setPromotion={setPromotion}
+          priceInfo={priceInfo}
+        />
       )}
       {checked && priceDiscountAction === 'discount' && (
-        <DiscountInfo locationType={locationType} setPromotion={setDiscount} />
+        <DiscountInfo
+          locationType={locationType}
+          setPromotion={setDiscount}
+          priceInfo={priceInfo}
+        />
       )}
     </div>
   );

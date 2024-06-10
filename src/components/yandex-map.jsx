@@ -1,3 +1,4 @@
+/* eslint-disable no-unsafe-optional-chaining */
 /* eslint-disable sonarjs/no-duplicate-string */
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable unicorn/prefer-array-flat-map */
@@ -97,17 +98,26 @@ const generateIcon = (favouritesCards, EventContact, id, Location) => {
     ?.flat();
   let promo = 0;
 
-  const findMax = value => {
-    if (value && value !== '0 %' && +value.slice(0, -1) > promo) promo = value.slice(0, -1);
+  const findMax = (value, checked) => {
+    if (
+      (checked || checked === undefined) &&
+      value &&
+      value !== '0 %' &&
+      +value.slice(0, -1) > promo
+    )
+      promo = value.slice(0, -1);
   };
 
   if (promotionArr) {
     for (const pr of promotionArr) {
-      findMax(pr?.caughtValue);
-      findMax(pr?.withNormValue);
-      findMax(pr?.withoutNormValue);
-      findMax(pr?.helpValue);
+      findMax(pr?.caughtValue, pr?.isCaught);
+      findMax(pr?.withNormValue, pr?.isCaught);
+      findMax(pr?.withoutNormValue, pr?.isCaught);
+      findMax(pr?.helpValue, pr?.isCaught);
       findMax(pr?.cost);
+      for (const cr of pr?.customRates) {
+        findMax(cr?.value, cr?.checked);
+      }
     }
   }
 
