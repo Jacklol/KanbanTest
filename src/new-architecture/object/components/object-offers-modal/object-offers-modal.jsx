@@ -184,7 +184,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
           }
         }
       }
-      const promoValues = promotionArr
+      /* const promoValues = promotionArr
         .map(pr => {
           if (pr.isCaught && pr.caughtValue && pr.caughtValue !== '0 %') {
             return +pr.caughtValue.slice(0, -1);
@@ -205,7 +205,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
         })
         .filter(value => value > 0);
 
-      promo = promoValues.length > 0 ? Math.max(...promoValues) : 0;
+      promo = promoValues.length > 0 ? Math.max(...promoValues) : 0; */
     }
 
     setPromotion(promo);
