@@ -98,11 +98,10 @@ export const PriceSettings = ({ data, type, priceDiscountAction, firstSector }) 
         />
       )}
 
-      {priceGroup && (
+      {priceGroup && type === 'FISHING' && (
         <PriceRate
           priceDiscountAction={priceDiscountAction}
           locationType={type}
-          /* priceInfo={priceGroup?.rates?.find(item => item.type === 'NIGHT')} */
           priceInfo={
             priceDiscountAction === 'price'
               ? data?.rates?.find(item => item.type === 'NIGHT')
@@ -116,11 +115,10 @@ export const PriceSettings = ({ data, type, priceDiscountAction, firstSector }) 
         />
       )}
 
-      {priceGroup && (
+      {priceGroup && type !== 'FISHING' && (
         <PriceRate
           priceDiscountAction={priceDiscountAction}
           locationType={type}
-          /* priceInfo={priceGroup?.rates?.find(item => item.type === 'HOUR')} */
           priceInfo={
             priceDiscountAction === 'price'
               ? data?.rates?.find(item => item.type === 'HOUR')

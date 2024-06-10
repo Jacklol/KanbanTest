@@ -79,6 +79,15 @@ export const Sector = ({ sector, active, onClick, id }) => {
             promo = pr.cost.slice(0, -1);
           }
         }
+        if (pr.customRates) {
+          for (const cr of pr.customRates) {
+            if (cr.checked && cr?.value !== '0 %')
+              if (+cr.value.slice(0, -1) > promo) {
+                promo = cr?.value.slice(0, -1);
+              }
+            // priceArray.push(+cr.value + (cost !== '0' && cost ? +cost : 0));
+          }
+        }
       }
     }
 

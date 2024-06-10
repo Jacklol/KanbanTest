@@ -1,3 +1,7 @@
+export { AddTariff } from './add-tariff';
+export { CustomDiscountRate } from './custom-discount-rate';
+export { CustomPromotionRate } from './custom-promotion-rate';
+export { CustomRate } from './custom-rate';
 export { GroupModal } from './group-modal';
 export { PriceGroup } from './price-group';
 export { PriceInfo } from './price-info';

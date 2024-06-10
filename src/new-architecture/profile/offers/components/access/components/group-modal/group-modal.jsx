@@ -128,14 +128,18 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
                 ? hideIfInAGroup
                   ? locations
                       ?.filter(item => item.id === selectedLocationId)[0]
-                      ?.sections.filter(section => !section?.promotionId)
-                  : locations?.filter(item => item.id === selectedLocationId)[0]?.sections
+                      ?.sections.filter(section => !section?.promotionId && !section?.discountId)
+                  : locations
+                      ?.filter(item => item.id === selectedLocationId)[0]
+                      ?.sections.filter(section => !section?.discountId)
                 : price === 'discount'
                   ? hideIfInAGroup
                     ? locations
                         ?.filter(item => item.id === selectedLocationId)[0]
-                        ?.sections.filter(section => !section?.discountId)
-                    : locations?.filter(item => item.id === selectedLocationId)[0]?.sections
+                        ?.sections.filter(section => !section?.promotionId && !section?.discountId)
+                    : locations
+                        ?.filter(item => item.id === selectedLocationId)[0]
+                        ?.sections.filter(section => !section?.promotionId)
                   : hideIfInAGroup
                     ? locations
                         ?.filter(item => item.id === selectedLocationId)[0]
