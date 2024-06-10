@@ -1,8 +1,9 @@
+import offersBackground from '@assets/images/offers-bg.png';
+import { Icon } from '@components/Icon';
+import { Slider } from '@components/slider';
+import { px } from '@utils';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
-import offersBackground from '../../../../assets/images/offers-bg.png';
-import { Icon } from '../../../../components/Icon';
-import { Slider } from '../../../../components/slider';
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { sortOptions } from '../../../constants/sort-options';
 import {
@@ -29,7 +30,6 @@ import {
 } from '../../../profile/offers/components/fishing-menu/components/sector/icons';
 import { BoatIcon } from '../../../profile/offers/components/fishing-menu/components/sector/icons/boat';
 import { CircleButton, Dropdown, Modal, ScrollButtonsContainer } from '../../../shared';
-import { px } from '../../../utils';
 import { useObject } from '../../hooks';
 import {
   FieldGroupView,
@@ -38,13 +38,25 @@ import {
   ObjectOffersTariffCards,
   SortModal,
 } from './components';
-
-const priceType = {
-  TWHOUR: 'СУТКИ',
-  DAY: 'ДЕНЬ',
-  NIGHT: 'НОЧЬ',
-  HOUR: 'ЧАС',
-};
+import {
+  accessConditions,
+  additionalConditionsForFishing,
+  conditionsSector,
+  disciplines,
+  discounts,
+  fishingTypes,
+  landscape,
+  LocationTypes,
+  paymentTypes,
+  PriceType,
+  recreationalServices,
+  sectorsLoacationFishing,
+  sectorsLoacationRest,
+  services,
+  typesOfAquaZones,
+  typesOfFish,
+  typesOfFishingDestinations,
+} from './types';
 
 const countPrice = (price, eventType) => {
   const priceArray = [];
@@ -59,10 +71,10 @@ const countPrice = (price, eventType) => {
   const fishingPrice = priceArray.length > 0 ? Math.min(...priceArray) : '0000';
   return {
     id: price?.id,
-    priceType: priceType[price?.type],
+    priceType: PriceType[price?.type],
     periodStart: price?.periodStart,
     periodEnd: price?.periodEnd,
-    cost: eventType === 'FISHING' ? fishingPrice : price?.cost,
+    cost: eventType === LocationTypes.FISHING ? fishingPrice : price?.cost,
     disabled: !price?.periodStart || !price?.periodEnd || !price?.cost,
   };
 };
@@ -86,15 +98,16 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     data: { locations, object, selectedLocation },
     setData: setObject,
   } = useObject();
-
+  const { sections: sectors } = selectedLocation || [];
   const locationsSelector = useMemo(
     () => locations?.filter(location => location?.type === eventType),
     [locations, eventType],
   );
+
   useEffect(() => {
     setObject({ selectedLocation: locationsSelector[0] });
   }, [show]);
-  const { sections: sectors } = selectedLocation || [];
+
   const sortedSectors = useMemo(
     () => sectors?.sort(sortOption?.cb),
     [sortOption, locations, selectedLocation],
@@ -106,50 +119,55 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     )?.rates;
     let promo = 0;
     if (promotionArr) {
-      for (const pr of promotionArr) {
-        if (
-          pr.isCaught &&
-          pr.caughtValue &&
-          pr.caughtValue !== '0 %' &&
-          +pr.caughtValue.slice(0, -1) > promo
-        ) {
-          promo = pr.caughtValue.slice(0, -1);
-        }
-        if (
-          pr.isWithNorm &&
-          pr.withNormValue &&
-          pr.withNormValue !== '0 %' &&
-          +pr.withNormValue.slice(0, -1) > promo
-        ) {
-          promo = pr.withNormValue.slice(0, -1);
-        }
-        if (
-          pr.isWithoutNorm &&
-          pr.withoutNormValue &&
-          pr.withoutNormValue !== '0 %' &&
-          +pr.withoutNormValue.slice(0, -1) > promo
-        ) {
-          promo = pr.withoutNormValue.slice(0, -1);
-        }
-        if (
-          pr.isHelp &&
-          pr.helpValue &&
-          pr.helpValue !== '0 %' &&
-          +pr.helpValue.slice(0, -1) > promo
-        ) {
-          promo = pr.helpValue.slice(0, -1);
-        }
-        if (pr.cost && pr.cost !== '0 %' && +pr.cost.slice(0, -1) > promo) {
-          promo = pr.cost.slice(0, -1);
-        }
-      }
+      const promoValues = promotionArr
+        .map(pr => {
+          if (pr.isCaught && pr.caughtValue && pr.caughtValue !== '0 %') {
+            return +pr.caughtValue.slice(0, -1);
+          }
+          if (pr.isWithNorm && pr.withNormValue && pr.withNormValue !== '0 %') {
+            return +pr.withNormValue.slice(0, -1);
+          }
+          if (pr.isWithoutNorm && pr.withoutNormValue && pr.withoutNormValue !== '0 %') {
+            return +pr.withoutNormValue.slice(0, -1);
+          }
+          if (pr.isHelp && pr.helpValue && pr.helpValue !== '0 %') {
+            return +pr.helpValue.slice(0, -1);
+          }
+          if (pr.cost && pr.cost !== '0 %') {
+            return +pr.cost.slice(0, -1);
+          }
+          return 0;
+        })
+        .filter(value => value > 0);
+
+      promo = promoValues.length > 0 ? Math.max(...promoValues) : 0;
     }
 
     setPromotion(promo);
   }, [locationsSelector, selectedLocation, currentSector, promotion]);
 
-  const icons = useMemo(
-    () => [
+  const icons = useMemo(() => {
+    const { place, objects, direction, services: servicesArray } = currentSector ?? {};
+    const placeNamesArray = place?.map(item => item.name);
+
+    const arrayOfAllConditions = [
+      ...(placeNamesArray || []),
+      ...(objects || []),
+      ...(direction || []),
+      ...(servicesArray || []),
+    ];
+
+    const isFound = arrayConditions => {
+      if (arrayOfAllConditions.length > 0) {
+        const foundConditions = arrayConditions.some(condition =>
+          arrayOfAllConditions.includes(condition),
+        );
+
+        return !!foundConditions;
+      }
+    };
+
+    return [
       {
         id: 1,
         element: (
@@ -162,20 +180,22 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
           />
         ),
         active:
-          eventType === 'FISHING'
-            ? !currentSector?.place?.some(item => item.name === 'winterFromIce') &&
-              !currentSector?.place?.some(item => item.name === 'free') &&
-              !currentSector?.objects?.includes('cottage') &&
-              !currentSector?.objects?.includes('bath') &&
-              !currentSector?.objects?.includes('safari') &&
-              !currentSector?.objects?.includes('house') &&
-              !currentSector?.objects?.includes('ecoHouse') &&
-              !currentSector?.objects?.includes('trailer') &&
-              !currentSector?.objects?.includes('alcove') &&
-              !currentSector?.objects?.includes('tent') &&
-              !currentSector?.direction.includes('winter')
+          eventType === LocationTypes.FISHING
+            ? !isFound([
+                'winterFromIce',
+                'free',
+                'cottage',
+                'bath',
+                'safari',
+                'house',
+                'ecoHouse',
+                'trailer',
+                'alcove',
+                'tent',
+                'winter',
+              ])
             : false,
-        visible: eventType === 'FISHING',
+        visible: eventType === LocationTypes.FISHING,
         label:
           currentSector?.place?.bridge === 'true'
             ? 'Мостик'
@@ -190,41 +210,6 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
       {
         id: 2,
         element: (
-          <FreeZoneIcon
-            style={{
-              width: '100%',
-              height: '100%',
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-        active:
-          eventType === 'FISHING' ? currentSector?.place.some(item => item.name === 'free') : false,
-        visible: eventType === 'FISHING',
-        label: 'FREE ZONE',
-      },
-      {
-        id: 3,
-        element: (
-          <IceIcon
-            style={{
-              width: '100%',
-              height: '100%',
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-        active:
-          eventType === 'FISHING'
-            ? currentSector?.place.some(item => item.name === 'winterFromIce') ||
-              currentSector?.direction.includes('winter')
-            : false,
-        visible: eventType === 'FISHING',
-        label: 'ЗИМНЯЯ СО ЛЬДА',
-      },
-      {
-        id: 4,
-        element: (
           <CanopyIcon
             style={{
               width: '100%',
@@ -234,23 +219,25 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
           />
         ),
         active:
-          eventType === 'FISHING'
+          eventType === LocationTypes.FISHING
             ? !currentSector?.place?.free &&
               !currentSector?.place?.ice &&
-              !currentSector?.objects?.includes('cottage') &&
-              !currentSector?.objects?.includes('bath') &&
-              !currentSector?.objects?.includes('safari') &&
-              !currentSector?.objects?.includes('house') &&
-              !currentSector?.objects?.includes('ecoHouse') &&
-              !currentSector?.objects?.includes('trailer') &&
-              !currentSector?.objects?.includes('alcove') &&
-              currentSector?.objects?.includes('tent')
+              !isFound([
+                'cottage',
+                'bath',
+                'safari',
+                'house',
+                'ecoHouse',
+                'trailer',
+                'alcove',
+                'tent',
+              ])
             : false,
-        visible: eventType === 'FISHING',
+        visible: eventType === LocationTypes.FISHING,
         label: 'Навес, шатер, зонт,...',
       },
       {
-        id: 5,
+        id: 3,
         element: (
           <HouseIcon
             style={{
@@ -261,31 +248,53 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
           />
         ),
         active:
-          eventType === 'FISHING'
+          eventType === LocationTypes.FISHING
             ? !currentSector?.place?.free &&
               !currentSector?.place?.ice &&
-              !currentSector?.objects?.includes('cottage') &&
-              !currentSector?.objects?.includes('bath') &&
-              !currentSector?.objects?.includes('safari') &&
-              (currentSector?.objects?.includes('house') ||
-                currentSector?.objects?.includes('ecoHouse') ||
-                currentSector?.objects?.includes('trailer'))
-            : eventType === 'REST'
-              ? (!currentSector?.objects?.includes('cottage') &&
-                  !currentSector?.objects?.includes('bath') &&
-                  !currentSector?.objects?.includes('safari') &&
-                  currentSector?.objects?.includes('house')) ||
-                currentSector?.objects?.includes('ecoHouse') ||
-                currentSector?.objects?.includes('trailer')
+              !isFound(['cottage', 'bath', 'safari']) &&
+              isFound(['house', 'ecoHouse', 'trailer'])
+            : eventType === LocationTypes.REST
+              ? (!isFound(['cottage', 'bath', 'safari']) && isFound(['house'])) ||
+                isFound(['ecoHouse', 'trailer'])
               : false,
-        label: currentSector?.objects?.includes('house')
+        label: isFound(['house'])
           ? 'Домик'
-          : currentSector?.objects?.includes('ecoHouse')
+          : isFound(['ecoHouse'])
             ? 'Эко-домик'
-            : currentSector?.objects?.includes('trailer')
+            : isFound(['trailer'])
               ? 'Вагончик'
               : false,
-        visible: eventType === 'FISHING' || eventType === 'REST',
+        visible: eventType === LocationTypes.FISHING || eventType === LocationTypes.REST,
+      },
+      {
+        id: 4,
+        element: (
+          <FreeZoneIcon
+            style={{
+              width: '100%',
+              height: '100%',
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+        active: eventType === LocationTypes.FISHING ? isFound(['free']) : false,
+        visible: eventType === LocationTypes.FISHING,
+        label: 'FREE ZONE',
+      },
+      {
+        id: 5,
+        element: (
+          <IceIcon
+            style={{
+              width: '100%',
+              height: '100%',
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+        active: eventType === LocationTypes.FISHING ? isFound(['winterFromIce', 'winter']) : false,
+        visible: eventType === LocationTypes.FISHING,
+        label: 'ЗИМНЯЯ СО ЛЬДА',
       },
       {
         id: 6,
@@ -299,26 +308,15 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
           />
         ),
         active:
-          eventType === 'FISHING'
+          eventType === LocationTypes.FISHING
             ? !currentSector?.place?.free &&
               !currentSector?.place?.ice &&
-              !currentSector?.objects?.includes('cottage') &&
-              !currentSector?.objects?.includes('bath') &&
-              !currentSector?.objects?.includes('safari') &&
-              !currentSector?.objects?.includes('house') &&
-              !currentSector?.objects?.includes('ecoHouse') &&
-              !currentSector?.objects?.includes('trailer') &&
-              currentSector?.objects?.includes('alcove')
-            : eventType === 'REST'
-              ? !currentSector?.objects?.includes('cottage') &&
-                !currentSector?.objects?.includes('bath') &&
-                !currentSector?.objects?.includes('safari') &&
-                !currentSector?.objects?.includes('house') &&
-                !currentSector?.objects?.includes('ecoHouse') &&
-                !currentSector?.objects?.includes('trailer') &&
-                currentSector?.objects?.includes('alcove')
+              !isFound(['cottage', 'bath', 'safari', 'house', 'ecoHouse', 'trailer', 'alcove'])
+            : eventType === LocationTypes.REST
+              ? !isFound(['cottage', 'bath', 'safari', 'house', 'ecoHouse', 'trailer']) &&
+                isFound(['alcove'])
               : false,
-        visible: eventType === 'FISHING' || eventType === 'REST',
+        visible: eventType === LocationTypes.FISHING || eventType === LocationTypes.REST,
         label: 'Беседка',
       },
       {
@@ -333,16 +331,15 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
           />
         ),
         active:
-          eventType === 'FISHING'
+          eventType === LocationTypes.FISHING
             ? !currentSector?.place?.free &&
               !currentSector?.place?.ice &&
-              !currentSector?.objects?.includes('cottage') &&
-              currentSector?.objects?.includes('bath')
-            : eventType === 'REST'
-              ? !currentSector?.objects?.includes('cottage') &&
-                currentSector?.objects?.includes('bath')
+              !isFound(['cottage']) &&
+              isFound(['bath'])
+            : eventType === LocationTypes.REST
+              ? !isFound(['cottage']) && isFound(['bath'])
               : false,
-        visible: eventType === 'FISHING' || eventType === 'REST',
+        visible: eventType === LocationTypes.FISHING || eventType === LocationTypes.REST,
         label: 'Баня, сауна',
       },
       {
@@ -357,20 +354,18 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
           />
         ),
         active:
-          eventType === 'FISHING'
+          eventType === LocationTypes.FISHING
             ? !currentSector?.place?.free &&
               !currentSector?.place?.ice &&
-              !currentSector?.objects?.includes('cottage') &&
-              !currentSector?.objects?.includes('bath') &&
-              currentSector?.objects?.includes('safari')
-            : eventType === 'REST'
+              !isFound(['cottage', 'bath']) &&
+              isFound(['safari'])
+            : eventType === LocationTypes.REST
               ? !currentSector?.place?.free &&
                 !currentSector?.place?.ice &&
-                !currentSector?.objects?.includes('cottage') &&
-                !currentSector?.objects?.includes('bath') &&
-                currentSector?.objects?.includes('tent')
+                !isFound(['cottage', 'bath']) &&
+                isFound(['tent'])
               : false,
-        visible: eventType === 'FISHING' || eventType === 'REST',
+        visible: eventType === LocationTypes.FISHING || eventType === LocationTypes.REST,
         label: 'Сафари - тент,лодж,...',
       },
       {
@@ -385,12 +380,12 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
           />
         ),
         active:
-          eventType === 'FISHING'
-            ? !currentSector?.place?.free && currentSector?.objects?.includes('cottage')
-            : eventType === 'REST'
-              ? currentSector?.objects?.includes('cottage')
+          eventType === LocationTypes.FISHING
+            ? !currentSector?.place?.free && isFound(['cottage'])
+            : eventType === LocationTypes.REST
+              ? isFound(['cottage'])
               : false,
-        visible: eventType === 'FISHING' || eventType === 'REST',
+        visible: eventType === LocationTypes.FISHING || eventType === LocationTypes.REST,
         label: 'Коттедж',
       },
       {
@@ -404,8 +399,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
             }}
           />
         ),
-        active: eventType === 'REST' && currentSector?.objects?.includes('hotel'),
-        visible: eventType === 'REST',
+        active: eventType === LocationTypes.REST && isFound(['hotel']),
+        visible: eventType === LocationTypes.REST,
         label: 'Отель',
       },
       {
@@ -419,13 +414,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
             }}
           />
         ),
-        active:
-          eventType === 'SERVICE'
-            ? currentSector?.services?.includes('boat') ||
-              currentSector?.services?.includes('myBoat')
-            : false,
-        visible: eventType === 'SERVICE',
-        label: currentSector?.services?.includes('myBoat') ? 'Со своей лодкой' : 'Прокат лодки',
+        active: eventType === LocationTypes.SERVICE ? isFound(['boat', 'myBoat']) : false,
+        visible: eventType === LocationTypes.SERVICE,
+        label: isFound(['myBoat']) ? 'Со своей лодкой' : 'Прокат лодки',
       },
       {
         id: 12,
@@ -438,15 +429,11 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
             }}
           />
         ),
-        active:
-          eventType === 'SERVICE'
-            ? currentSector?.services?.includes('dinghy') ||
-              currentSector?.services?.includes('myDinghy')
-            : false,
-        visible: eventType === 'SERVICE',
-        label: currentSector?.services?.includes('dinghy')
+        active: eventType === LocationTypes.SERVICE ? isFound(['dinghy', 'myDinghy']) : false,
+        visible: eventType === LocationTypes.SERVICE,
+        label: isFound(['dinghy'])
           ? 'Аренда кораблика'
-          : currentSector?.services?.includes('myDinghy')
+          : isFound(['myDinghy'])
             ? 'Со своим корабликом'
             : '',
       },
@@ -461,8 +448,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
             }}
           />
         ),
-        active: eventType === 'SERVICE' ? currentSector?.services?.includes('fishMat') : false,
-        visible: eventType === 'SERVICE',
+        active: eventType === LocationTypes.SERVICE ? isFound(['fishMat']) : false,
+        visible: eventType === LocationTypes.SERVICE,
         label: 'Аренда мата для рыбы',
       },
       {
@@ -476,8 +463,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
             }}
           />
         ),
-        active: eventType === 'SERVICE' ? currentSector?.services?.includes('fishingRod') : false,
-        visible: eventType === 'SERVICE',
+        active: eventType === LocationTypes.SERVICE ? isFound(['fishingRod']) : false,
+        visible: eventType === LocationTypes.SERVICE,
         label: 'Аренда удилища',
       },
       {
@@ -491,8 +478,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
             }}
           />
         ),
-        active: eventType === 'SERVICE' ? currentSector?.services?.includes('spinning') : false,
-        visible: eventType === 'SERVICE',
+        active: eventType === LocationTypes.SERVICE ? isFound(['spinning']) : false,
+        visible: eventType === LocationTypes.SERVICE,
         label: 'Аренда спининга',
       },
       {
@@ -506,8 +493,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
             }}
           />
         ),
-        active: eventType === 'SERVICE' ? currentSector?.services?.includes('landingNet') : false,
-        visible: eventType === 'SERVICE',
+        active: eventType === LocationTypes.SERVICE ? isFound(['landingNet']) : false,
+        visible: eventType === LocationTypes.SERVICE,
         label: 'Аренда подсака',
       },
       {
@@ -521,8 +508,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
             }}
           />
         ),
-        active: eventType === 'SERVICE' ? currentSector?.services?.includes('cage') : false,
-        visible: eventType === 'SERVICE',
+        active: eventType === LocationTypes.SERVICE ? isFound(['cage']) : false,
+        visible: eventType === LocationTypes.SERVICE,
         label: 'Садок',
       },
       {
@@ -536,8 +523,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
             }}
           />
         ),
-        active: eventType === 'SERVICE' ? currentSector?.services?.includes('float') : false,
-        visible: eventType === 'SERVICE',
+        active: eventType === LocationTypes.SERVICE ? isFound(['float']) : false,
+        visible: eventType === LocationTypes.SERVICE,
         label: 'Аренда маркер.поплавка',
       },
       {
@@ -551,8 +538,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
             }}
           />
         ),
-        active: eventType === 'SERVICE' ? currentSector?.services?.includes('instructor') : false,
-        visible: eventType === 'SERVICE',
+        active: eventType === LocationTypes.SERVICE ? isFound(['instructor']) : false,
+        visible: eventType === LocationTypes.SERVICE,
         label: 'Инструктор',
       },
       {
@@ -566,8 +553,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
             }}
           />
         ),
-        active: eventType === 'SERVICE' ? currentSector?.services?.includes('grill') : false,
-        visible: eventType === 'SERVICE',
+        active: eventType === LocationTypes.SERVICE ? isFound(['grill']) : false,
+        visible: eventType === LocationTypes.SERVICE,
         label: 'Аренда мангала',
       },
       {
@@ -582,35 +569,29 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
           />
         ),
         active:
-          eventType === 'SERVICE'
-            ? currentSector?.services?.includes('lure1') ||
-              currentSector?.services?.includes('lure2') ||
-              currentSector?.services?.includes('lure3') ||
-              currentSector?.services?.includes('lure4') ||
-              currentSector?.services?.includes('lure5') ||
-              currentSector?.services?.includes('lure6') ||
-              currentSector?.services?.includes('lure7')
+          eventType === LocationTypes.SERVICE
+            ? isFound(['lure1', 'lure2', 'lure3', 'lure4', 'lure5', 'lure6', 'lure7'])
             : false,
-        visible: eventType === 'SERVICE',
-        label: currentSector?.services?.includes('lure1')
+        visible: eventType === LocationTypes.SERVICE,
+        label: isFound(['lure1'])
           ? 'Прикормка 1'
-          : currentSector?.services?.includes('lure2')
+          : isFound(['lure2'])
             ? 'Прикормка 2'
-            : currentSector?.services?.includes('lure3')
+            : isFound(['lure3'])
               ? 'Прикормка 3'
-              : currentSector?.services?.includes('lure4')
+              : isFound(['lure4'])
                 ? 'Прикормка 4'
-                : currentSector?.services?.includes('lure5')
+                : isFound(['lure5'])
                   ? 'Прикормка 5'
-                  : currentSector?.services?.includes('lure6')
+                  : isFound(['lure6'])
                     ? 'Прикормка 6'
-                    : currentSector?.services?.includes('lure7')
+                    : isFound(['lure7'])
                       ? 'Прикормка 7'
                       : '',
       },
-    ],
-    [currentSector, eventType],
-  );
+    ];
+  }, [currentSector, eventType]);
+
   const objectData = useMemo(
     () => ({
       name: object?.name,
@@ -631,15 +612,14 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
   ); */
 
   const tariffCards = useMemo(() => {
-    const returnedArray = [];
+    let returnedArray = [];
     const enteredArray = locationsSelector?.[0]?.prices?.find(
       item => item.id === currentSector?.priceId,
     )?.rates;
     if (enteredArray) {
-      returnedArray[0] = enteredArray.find(item => item.type === 'HOUR');
-      returnedArray[1] = enteredArray.find(item => item.type === 'DAY');
-      returnedArray[2] = enteredArray.find(item => item.type === 'TWHOUR');
-      returnedArray[3] = enteredArray.find(item => item.type === 'NIGHT');
+      returnedArray = ['HOUR', 'DAY', 'TWHOUR', 'NIGHT'].map(type =>
+        enteredArray.find(item => item.type === type),
+      );
     }
 
     return returnedArray.map(price => countPrice(price, eventType));
@@ -669,6 +649,114 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
       }, 300);
   }, [show]);
 
+  const renderEyeIcon = () => {
+    if (eyeOpen) {
+      return (
+        <div
+          aria-hidden
+          onClick={() => setEyeOpen(false)}
+          className="text-[#0A84FE]"
+          style={{ paddingTop: px(12.2), marginRight: px(39.53) }}
+        >
+          <Icon
+            type={TypesIcon.EYEOPEN}
+            width={px(26.47)}
+            height={px(16.87)}
+            viewBox="0 0 26.47 16.87"
+          />
+        </div>
+      );
+    }
+
+    return (
+      <div
+        aria-hidden
+        onClick={() => setEyeOpen(true)}
+        className="text-[#0A84FE]"
+        style={{ paddingTop: px(15), marginRight: px(39.53) }}
+      >
+        <Icon
+          type={TypesIcon.EYECLOSE}
+          width={px(26.47)}
+          height={px(16.87)}
+          viewBox="0 0 26.47 16.87"
+        />
+      </div>
+    );
+  };
+
+  const renderPromotionIcon = () => {
+    if (promotion) {
+      return (
+        <div
+          style={{
+            left: px(0),
+            top: px(14),
+          }}
+          className="absolute "
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width={px(21.622)}
+            height={px(23.801)}
+            viewBox="0 0 21.622 23.801"
+          >
+            <g id="Group_3198" data-name="Group 3198" transform="translate(-236.309 -665.069)">
+              <g
+                id="Group_2650"
+                data-name="Group 2650"
+                transform="translate(925.674 429.009) rotate(90)"
+              >
+                <g id="insignia" transform="translate(236.06 689.366) rotate(-90)">
+                  <path
+                    id="Union_24"
+                    data-name="Union 24"
+                    d="M10.255,17.454,0,23.8V0H21.078V23.8Z"
+                    transform="translate(0 0)"
+                    fill="red"
+                  />
+                </g>
+              </g>
+              <g
+                id="Личная_информация"
+                data-name="Личная информация"
+                transform="translate(82.93 425.979)"
+              >
+                <text
+                  id="_20"
+                  data-name="20"
+                  transform="translate(155 252)"
+                  fill="#fff"
+                  fontSize={promotion > 99 ? 8 : 10}
+                  fontFamily="Helvetica-Bold, Helvetica"
+                  fontWeight="700"
+                >
+                  <tspan x={`${promotion > 9 ? (promotion <= 99 ? 0 : -1) : 3}`} y="0">
+                    {promotion}
+                  </tspan>
+                </text>
+                <text
+                  id="_"
+                  data-name="%"
+                  transform="translate(166 252)"
+                  fill="#fff"
+                  fontSize={promotion > 99 ? 8 : 10}
+                  fontFamily="Helvetica"
+                >
+                  <tspan x={`${promotion > 9 ? (promotion <= 99 ? 0 : 1) : -3}`} y="0">
+                    %
+                  </tspan>
+                </text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      );
+    }
+
+    return null;
+  };
+
   return (
     <>
       <Modal show={show} onClose={onClose} title={title}>
@@ -691,7 +779,6 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
               }}
               ref={topRef}
             />
-
             {eyeOpen && (
               <div className="relative">
                 <img
@@ -716,36 +803,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       height: px(39),
                     }}
                   >
-                    {eyeOpen && (
-                      <div
-                        aria-hidden
-                        onClick={() => setEyeOpen(false)}
-                        className="text-[#0A84FE]"
-                        style={{ paddingTop: px(12.2), marginRight: px(39.53) }}
-                      >
-                        <Icon
-                          type={TypesIcon.EYEOPEN}
-                          width={px(26.47)}
-                          height={px(16.87)}
-                          viewBox="0 0 26.47 16.87"
-                        />
-                      </div>
-                    )}
-                    {!eyeOpen && (
-                      <div
-                        aria-hidden
-                        onClick={() => setEyeOpen(true)}
-                        className="text-[#0A84FE]"
-                        style={{ paddingTop: px(15), marginRight: px(39.53) }}
-                      >
-                        <Icon
-                          type={TypesIcon.EYECLOSE}
-                          width={px(26.47)}
-                          height={px(16.87)}
-                          viewBox="0 0 26.47 16.87"
-                        />
-                      </div>
-                    )}
+                    {renderEyeIcon()}
                     <div style={{ marginRight: px(42.5) }}>
                       <Icon
                         fill="#707070"
@@ -790,75 +848,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       }
                       light
                     />
-                    {promotion !== 0 && (
-                      <div
-                        style={{
-                          left: px(0),
-                          top: px(14),
-                        }}
-                        className="absolute "
-                      >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width={px(21.622)}
-                          height={px(23.801)}
-                          viewBox="0 0 21.622 23.801"
-                        >
-                          <g
-                            id="Group_3198"
-                            data-name="Group 3198"
-                            transform="translate(-236.309 -665.069)"
-                          >
-                            <g
-                              id="Group_2650"
-                              data-name="Group 2650"
-                              transform="translate(925.674 429.009) rotate(90)"
-                            >
-                              <g id="insignia" transform="translate(236.06 689.366) rotate(-90)">
-                                <path
-                                  id="Union_24"
-                                  data-name="Union 24"
-                                  d="M10.255,17.454,0,23.8V0H21.078V23.8Z"
-                                  transform="translate(0 0)"
-                                  fill="red"
-                                />
-                              </g>
-                            </g>
-                            <g
-                              id="Личная_информация"
-                              data-name="Личная информация"
-                              transform="translate(82.93 425.979)"
-                            >
-                              <text
-                                id="_20"
-                                data-name="20"
-                                transform="translate(155 252)"
-                                fill="#fff"
-                                fontSize="10"
-                                fontFamily="Helvetica-Bold, Helvetica"
-                                fontWeight="700"
-                              >
-                                <tspan x={`${promotion > 9 ? 0 : 3}`} y="0">
-                                  {promotion}
-                                </tspan>
-                              </text>
-                              <text
-                                id="_"
-                                data-name="%"
-                                transform="translate(166 252)"
-                                fill="#fff"
-                                fontSize="10"
-                                fontFamily="Helvetica"
-                              >
-                                <tspan x={`${promotion > 9 ? 0 : -3}`} y="0">
-                                  %
-                                </tspan>
-                              </text>
-                            </g>
-                          </g>
-                        </svg>
-                      </div>
-                    )}
+                    {renderPromotionIcon()}
                   </div>
                   <ObjectOffersSectors
                     sectors={sortedSectors}
@@ -869,6 +859,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                 </div>
               </div>
             )}
+
             <div className="relative">
               {!eyeOpen && (
                 <img
@@ -885,37 +876,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                 className="z-2 relative flex w-full items-center justify-center"
                 style={{ paddingTop: px(5), paddingBottom: px(10) }}
               >
-                {!eyeOpen && (
-                  <div
-                    aria-hidden
-                    onClick={() => setEyeOpen(true)}
-                    className="flex items-center justify-center text-[#0A84FE]"
-                    style={{ height: px(52), width: px(50) }}
-                  >
-                    <Icon
-                      type={TypesIcon.EYECLOSE}
-                      width={px(26.47)}
-                      height={px(17)}
-                      viewBox="0 0 26.47 16.87"
-                    />
-                  </div>
-                )}
-                {eyeOpen && (
-                  <div
-                    aria-hidden
-                    onClick={() => setEyeOpen(false)}
-                    className="flex items-center justify-center text-[#0A84FE]"
-                    style={{ height: px(50), width: px(50) }}
-                  >
-                    <Icon
-                      type={TypesIcon.EYEOPEN}
-                      width={px(26.47)}
-                      height={px(16.87)}
-                      viewBox="0 0 26.47 16.87"
-                    />
-                  </div>
-                )}
+                {renderEyeIcon()}
               </div>
+
               <div
                 className="z-2 relative flex w-full flex-col items-center justify-center"
                 style={{
@@ -999,7 +962,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   )}
                 </div>
               </div>
-              {eventType !== 'SERVICE' && (
+              {eventType !== LocationTypes.SERVICE && (
                 <div style={{ paddingTop: px(20) }}>
                   <p
                     className="container text-white"
@@ -1085,61 +1048,37 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   {currentSector?.landscape?.length > 0 && (
                     <FieldGroupView
                       title="Ландшафт"
-                      items={[
-                        { label: 'Поле, равнина', value: 'field' },
-                        { label: 'Редкие деревья', value: 'tree' },
-                        { label: 'Лесопосадка', value: 'trees' },
-                        { label: 'Лес', value: 'forest' },
-                        { label: 'Газон', value: 'lawn' },
-                        { label: 'Возвышенность', value: 'hill' },
-                        { label: 'Низменность', value: 'lowland' },
-                      ].filter(item => currentSector?.landscape?.includes(item?.value))}
+                      items={landscape.filter(item =>
+                        currentSector?.landscape?.includes(item?.value),
+                      )}
                     />
                   )}
-                  {eventType === 'FISHING' && currentSector?.conditions?.length > 0 && (
+                  {eventType === LocationTypes.FISHING && currentSector?.conditions?.length > 0 && (
                     <FieldGroupView
                       title="Условия на месте"
-                      items={[
-                        { id: 1, label: 'Стоянка у места ловли', value: 'parking' },
-                        { id: 2, label: 'Электричество', value: 'electricity' },
-                        { id: 3, label: 'Wi-Fi', value: 'wifi' },
-                        { id: 4, label: 'Видеонаблюдение', value: 'video' },
-                        { id: 5, label: 'Туалет', value: 'toilet' },
-                        { id: 6, label: 'Уборка мусора', value: 'cleaning' },
-                      ].filter(item => currentSector?.conditions?.includes(item?.value))}
+                      items={conditionsSector.filter(item =>
+                        currentSector?.conditions?.includes(item?.value),
+                      )}
                     />
                   )}
                   {currentSector?.objects?.length > 0 && (
                     <FieldGroupView
                       title={`${
-                        eventType === 'FISHING'
+                        eventType === LocationTypes.FISHING
                           ? 'Объект на берегу'
-                          : eventType === 'REST'
+                          : eventType === LocationTypes.REST
                             ? 'Объект'
                             : ''
                       }`}
                       items={
-                        eventType === 'FISHING'
-                          ? [
-                              { label: 'Навес, шатер, зонт,...', value: 'tent' },
-                              { label: 'Беседка', value: 'alcove' },
-                              { label: 'Домик', value: 'house' },
-                              { label: 'Эко-Домик', value: 'ecoHouse' },
-                              { label: 'Вагончик', value: 'trailer' },
-                              { label: 'Сафари - тент,лодж,...', value: 'safari' },
-                              { label: 'Коттедж', value: 'cottage' },
-                              { label: 'Баня, сауна, ...', value: 'bath' },
-                            ].filter(item => currentSector?.objects?.includes(item?.value))
-                          : eventType === 'REST'
-                            ? [
-                                { label: 'Отель', value: 'hotel' },
-                                { label: 'Коттедж', value: 'cottage' },
-                                { label: 'Домик', value: 'house' },
-                                { label: 'Эко - Домик', value: 'ecoHouse' },
-                                { label: 'Беседка', value: 'alcovObject' },
-                                { label: 'Сафари - тент,лодж,...', value: 'safariTent' },
-                                { label: 'Баня,сауна,...', value: 'bath' },
-                              ].filter(item => currentSector?.objects?.includes(item?.value))
+                        eventType === LocationTypes.FISHING
+                          ? sectorsLoacationFishing.filter(item =>
+                              currentSector?.objects?.includes(item?.value),
+                            )
+                          : eventType === LocationTypes.REST
+                            ? sectorsLoacationRest.filter(item =>
+                                currentSector?.objects?.includes(item?.value),
+                              )
                             : []
                       }
                     />
@@ -1149,7 +1088,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       <FieldGroupView
                         title="Тип объекта"
                         items={
-                          eventType === 'FISHING'
+                          eventType === LocationTypes.FISHING
                             ? [
                                 { label: 'Открытый', value: 'opened' },
                                 { label: 'Закрытый', value: 'closed' },
@@ -1163,7 +1102,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                                   currentSector?.objectType[item.value] === 'true' ||
                                   (item.value === 'capacity' && currentSector?.objectType.number),
                               )
-                            : eventType === 'REST'
+                            : eventType === LocationTypes.REST
                               ? [
                                   { label: 'Открытый', value: 'opened' },
                                   { label: 'Закрытый', value: 'closed' },
@@ -1187,7 +1126,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         }
                       />
                     )}
-                  {eventType === 'FISHING' && currentSector?.conveniences?.length > 0 ? (
+                  {eventType === LocationTypes.FISHING &&
+                  currentSector?.conveniences?.length > 0 ? (
                     <FieldGroupView
                       title="Удобства в объекте"
                       items={[
@@ -1222,7 +1162,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         ),
                       )}
                     />
-                  ) : eventType === 'REST' && currentSector?.conveniences?.length > 0 ? (
+                  ) : eventType === LocationTypes.REST &&
+                    currentSector?.conveniences?.length > 0 ? (
                     <FieldGroupView
                       title="Удобства в объекте"
                       items={[
@@ -1260,198 +1201,71 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   ) : (
                     ''
                   )}
-                  {eventType === 'FISHING' && currentSector?.fishingType && (
+                  {eventType === LocationTypes.FISHING && currentSector?.fishingType && (
                     <FieldGroupView
                       radio
                       title="Рыбалка"
-                      items={[
-                        { label: 'Спортивная', value: 'sport' },
-                        { label: 'Любительская', value: 'love' },
-                      ].filter(item => currentSector?.fishingType === item?.value)}
+                      items={fishingTypes.filter(
+                        item => currentSector?.fishingType === item?.value,
+                      )}
                     />
                   )}
-                  {eventType === 'FISHING' && currentSector?.discipline?.length > 0 && (
+                  {eventType === LocationTypes.FISHING && currentSector?.discipline?.length > 0 && (
                     <FieldGroupView
                       title="Дисциплина"
-                      items={[
-                        { label: 'Карпфишинг', value: 'carpfishing' },
-                        { label: 'Ловля форели', value: 'troutFishing' },
-                        { label: 'Фидер. Донка ', value: 'fider' },
-                        { label: 'Матч', value: 'match' },
-                        { label: 'Поплавок', value: 'float' },
-                        { label: 'Спиннинг с берега', value: 'spinningShore' },
-                        { label: 'Спиннинг с лодок', value: 'spinningBoat' },
-                        { label: 'Троллинг', value: 'trolling' },
-                        { label: 'Джиг', value: 'jig' },
-                        { label: 'Квок', value: 'kvock' },
-                        { label: 'На живца', value: 'forLiveBait' },
-                        { label: 'Нахлыст', value: 'flyFishing' },
-                        { label: 'Тенкара', value: 'tenkara' },
-                        { label: 'Херабуна', value: 'herabuna' },
-                        { label: 'Танаго', value: 'tanago' },
-                        { label: 'Подводная охота', value: 'spearfishing' },
-                      ].filter(item => currentSector?.discipline?.includes(item?.value))}
+                      items={disciplines.filter(item =>
+                        currentSector?.discipline?.includes(item?.value),
+                      )}
                     />
                   )}
-                  {eventType === 'FISHING' && currentSector?.direction?.length > 0 && (
+                  {eventType === LocationTypes.FISHING && currentSector?.direction?.length > 0 && (
                     <FieldGroupView
                       title="Направление"
-                      items={[
-                        { label: 'Платная', value: 'pay' },
-                        { label: 'Трофейная (от 20 кг)', value: 'trofei' },
-                        { label: 'Зимняя со льда', value: 'winter' },
-                        { label: 'В городе', value: 'city' },
-                        { label: 'Дикие места', value: 'wildPlace' },
-                        { label: 'На реках с берега', value: 'river' },
-                        { label: 'На реках с лодки', value: 'riverBoat' },
-                        { label: 'На озерах с берега', value: 'lake' },
-                        { label: 'На озерах с лодки', value: 'lakeBoat' },
-                        { label: 'Морская с пляжа', value: 'sea' },
-                        { label: 'Морская в море', value: 'seaSea' },
-                        { label: 'На затонувших судах', value: 'suda' },
-                        { label: 'Морская на рифах', value: 'rifs' },
-                      ].filter(item => currentSector?.direction?.includes(item?.value))}
+                      items={typesOfFishingDestinations.filter(item =>
+                        currentSector?.direction?.includes(item?.value),
+                      )}
                     />
                   )}
-                  {eventType === 'FISHING' && currentSector?.additionalConditions?.length > 0 && (
-                    <FieldGroupView
-                      title="Доп. условия"
-                      items={[
-                        { label: 'Использовать кораблик', value: 'boat' },
-                        { label: 'Со своей лодкой', value: 'yourBoat' },
-                        { label: 'Со своей палаткой', value: 'yourTent' },
-                      ].filter(item => currentSector?.additionalConditions?.includes(item?.value))}
-                    />
-                  )}
-                  {eventType === 'FISHING' && currentSector?.fishType?.length > 0 && (
+                  {eventType === LocationTypes.FISHING &&
+                    currentSector?.additionalConditions?.length > 0 && (
+                      <FieldGroupView
+                        title="Доп. условия"
+                        items={additionalConditionsForFishing.filter(item =>
+                          currentSector?.additionalConditions?.includes(item?.value),
+                        )}
+                      />
+                    )}
+                  {eventType === LocationTypes.FISHING && currentSector?.fishType?.length > 0 && (
                     <FieldGroupView
                       title="Виды рыб"
-                      items={[
-                        { label: 'Карп', value: 'carp' },
-                        { label: 'Сазан', value: 'sazan' },
-                        { label: 'Белый амур', value: 'whiteAmur' },
-                        { label: 'Черный амур', value: 'blackAmur' },
-                        { label: 'Сом обыковенный', value: 'commonCatfish' },
-                        { label: 'Сом канальный', value: 'channelCatfish' },
-                        { label: 'Толстолобик', value: 'silverCarp' },
-                        { label: 'Форель радужная', value: 'rainbowTrout' },
-                        { label: 'Форель золотая', value: 'goldenTrout' },
-                        { label: 'Щука', value: 'pike' },
-                        { label: 'Осетр', value: 'sturgeon' },
-                        { label: 'Белуга', value: 'belugaSturgeon' },
-                        { label: 'Линь', value: 'tench' },
-                        { label: 'Сиг', value: 'sig' },
-                        { label: 'Судак', value: 'zander' },
-                        { label: 'Карась', value: 'crucianCarp' },
-                        { label: 'Окунь', value: 'perch' },
-                        { label: 'Жерех', value: 'roach' },
-                        { label: 'Лещ', value: 'bream' },
-                        { label: 'Хариус европейский', value: 'EuropeanChub' },
-                        { label: 'Таймень', value: 'taimen' },
-                        { label: 'Налим', value: 'salmon' },
-                        { label: 'Язь', value: 'grayling' },
-                        { label: 'Нельма', value: 'nelma' },
-                        { label: 'Плотва', value: 'plotva' },
-                        { label: 'Муксун', value: 'muksun' },
-                        { label: 'Пелядь', value: 'vendace' },
-                        { label: 'Красноперка', value: 'ruffe' },
-                        { label: 'Морской карась', value: 'seaBream' },
-                        { label: 'Каранакс', value: 'crappie' },
-                        { label: 'Марлин', value: 'marlin' },
-                        { label: 'Желтохвост', value: 'yellowtail' },
-                        { label: 'Ваху', value: 'wahoo' },
-                        { label: 'Корифена (махи-махи)', value: 'dorado' },
-                        { label: 'Луциан-кубера', value: 'cuberaSnapper' },
-                        { label: 'Красный луциан', value: 'redSnapper' },
-                        { label: 'Снук', value: 'snook' },
-                        { label: 'Пермит', value: 'permit' },
-                        { label: 'Тунец', value: 'tuna' },
-                        { label: 'Камбала', value: 'flounder' },
-                        { label: 'Кобия', value: 'cobia' },
-                        { label: 'Королевская макрель', value: 'kingMackerel' },
-                        { label: 'Горбыль', value: 'mullet' },
-                        { label: 'Амберджек', value: 'amberjack' },
-                        { label: 'Рыба-петух', value: 'triggerfish' },
-                        { label: 'Желтопёрый групер', value: 'yellowfinGrouper' },
-                        { label: 'Парусник', value: 'sailfish' },
-                        { label: 'Пятнистая форель', value: 'speckledTrout' },
-                        { label: 'Барракуда', value: 'barracuda' },
-                        { label: 'Бонито', value: 'bonito' },
-                        { label: 'Спинорог', value: 'spinnerShark' },
-                        { label: 'Черноперая акула', value: 'blacktipShark' },
-                      ].filter(item => currentSector?.fishType?.includes(item?.value))}
+                      items={typesOfFish.filter(item =>
+                        currentSector?.fishType?.includes(item?.value),
+                      )}
                     />
                   )}
 
-                  {eventType === 'REST' && currentSector?.aquazone?.length > 0 && (
+                  {eventType === LocationTypes.REST && currentSector?.aquazone?.length > 0 && (
                     <FieldGroupView
                       title="Аквазона"
-                      items={[
-                        { label: 'Бассейн', value: 'pool' },
-                        { label: 'Водопад', value: 'waterFall' },
-                        { label: 'Выход к реке,озеру,...', value: 'toRiver' },
-                        { label: 'Гейзер', value: 'geizer' },
-                        { label: 'Гидромассаж', value: 'hydroMassage' },
-                        { label: 'Горка', value: 'gorka' },
-                        { label: 'Джакузи', value: 'jacusi' },
-                        { label: 'Душ', value: 'showerAqua' },
-                        { label: 'Купель', value: 'cupel' },
-                        { label: 'Ледяной бассейн', value: 'icePool' },
-                        { label: 'Сауна с морской водой', value: 'seaSpa' },
-                        { label: 'Теплый бассейн', value: 'wormPool' },
-                        { label: 'Ушат', value: 'ushat' },
-                        { label: 'Чан', value: 'chan' },
-                      ].filter(item => currentSector?.aquazone?.includes(item?.value))}
+                      items={typesOfAquaZones.filter(item =>
+                        currentSector?.aquazone?.includes(item?.value),
+                      )}
                     />
                   )}
-                  {eventType === 'REST' && currentSector?.forRest?.length > 0 && (
+                  {eventType === LocationTypes.REST && currentSector?.forRest?.length > 0 && (
                     <FieldGroupView
                       title="Для отдыха"
-                      items={[
-                        { label: 'Ароматы для парной', value: 'aroma' },
-                        { label: 'Аудио-видео аппаратура', value: 'audioVideo' },
-                        { label: 'Банные принадлежности', value: 'bathAccessories' },
-                        { label: 'Бар', value: 'bar' },
-                        { label: 'Бесплатный Wi-Fi', value: 'freeWiFi' },
-                        { label: 'Веники', value: 'dust' },
-                        { label: 'Камин', value: 'hearth' },
-                        { label: 'Кондиционер', value: 'conditionerForRest' },
-                        { label: 'Летняя веранда', value: 'summerHouse' },
-                        { label: 'Мангал', value: 'grill' },
-                        { label: 'Парковка', value: 'parkingForRest' },
-                        { label: 'Со своей едой', value: 'yourFood' },
-                        { label: 'Солярий', value: 'sunroom' },
-                        { label: 'Бильярд', value: 'billiards' },
-                        { label: 'Теннис', value: 'tennis' },
-                        { label: 'Услуги банщика', value: 'rubber' },
-                        { label: 'Настольные игры', value: 'boardgame' },
-                      ].filter(item => currentSector?.forRest?.includes(item?.value))}
+                      items={recreationalServices.filter(item =>
+                        currentSector?.forRest?.includes(item?.value),
+                      )}
                     />
                   )}
-                  {eventType === 'SERVICE' && currentSector?.services?.length > 0 && (
+                  {eventType === LocationTypes.SERVICE && currentSector?.services?.length > 0 && (
                     <FieldGroupView
                       title="Услуги"
-                      items={[
-                        { label: 'Прокат лодки', value: 'boat' },
-                        { label: 'Со своей лодкой', value: 'myBoat' },
-                        { label: 'Аренда кораблика', value: 'dinghy' },
-                        { label: 'Со своим корабликом', value: 'myDinghy' },
-                        { label: 'Аренда мата для рыбы', value: 'fishMat' },
-                        { label: 'Аренда удилища', value: 'fishingRod' },
-                        { label: 'Аренда спиннинга', value: 'spinning' },
-                        { label: 'Аренда подсака', value: 'landingNet' },
-                        { label: 'Садок', value: 'cage' },
-                        { label: 'Аренда маркер. поплавка', value: 'float' },
-                        { label: 'Инструктор', value: 'instructor' },
-                        { label: 'Аренда мангала', value: 'grill' },
-                        { label: 'Прикормка № 1', value: 'lure1' },
-                        { label: 'Прикормка № 2', value: 'lure2' },
-                        { label: 'Прикормка № 3', value: 'lure3' },
-                        { label: 'Прикормка № 4', value: 'lure4' },
-                        { label: 'Прикормка № 5', value: 'lure5' },
-                        { label: 'Прикормка № 6', value: 'lure6' },
-                        { label: 'Прикормка № 7', value: 'lure7' },
-                      ].filter(item => currentSector?.services?.includes(item?.value))}
+                      items={services.filter(item =>
+                        currentSector?.services?.includes(item?.value),
+                      )}
                     />
                   )}
                   <FieldGroupView
@@ -1465,11 +1279,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   {currentSector?.accessGroup?.payment.length > 0 && (
                     <FieldGroupView
                       title="Оплата при заезде"
-                      items={[
-                        { label: 'Банковские карты', value: 'card' },
-                        { label: 'Денежные переводы', value: 'money' },
-                        { label: 'Наличная оплата', value: 'cash' },
-                      ].filter(item => currentSector?.accessGroup?.payment.includes(item?.value))}
+                      items={paymentTypes.filter(item =>
+                        currentSector?.accessGroup?.payment.includes(item?.value),
+                      )}
                     />
                   )}
                   {currentSector?.accessGroup?.prepayment && (
@@ -1515,13 +1327,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     <FieldGroupView
                       title="Скидки при бронировании"
                       options={{ fontLabel: 20, noHide: true }}
-                      items={[
-                        { label: 'Клубные Карты', value: 'card' },
-                        { label: 'Подарочные сертификаты', value: 'cert' },
-                        { label: 'Клубные Карты', value: 'club' },
-                        { label: 'Промокоды', value: 'promo' },
-                        { label: 'Купоны', value: 'ticket' },
-                      ].filter(item =>
+                      items={discounts.filter(item =>
                         currentSector?.accessGroup?.discounts?.includes(item?.value),
                       )}
                     />
@@ -1530,14 +1336,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     <FieldGroupView
                       title="Бронирование при наличии"
                       options={{ fontLabel: 20, noHide: true }}
-                      items={[
-                        { label: 'Фото ваших выездов', value: 'tripsPhoto' },
-                        { label: 'Клубная карта', value: 'card' },
-                        { label: 'Рекомендации', value: 'recomendation' },
-                        { label: 'Спортивная команда', value: 'team' },
-                        { label: 'Спортивный клуб', value: 'club' },
-                        { label: 'Книжка спортсмена', value: 'book' },
-                      ].filter(item => currentSector?.accessGroup?.booking?.includes(item?.value))}
+                      items={accessConditions.filter(item =>
+                        currentSector?.accessGroup?.booking?.includes(item?.value),
+                      )}
                     />
                   )}
                 </div>

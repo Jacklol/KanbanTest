@@ -48,7 +48,7 @@ export const RegistrationPage = () => {
         if (payload?.data?.verificationCode) {
           alert(`Ваш код ${payload?.data?.verificationCode}`);
         }
-        if (payload?.statusCode === 403) {
+        /* if (payload?.statusCode === 403) {
           const response = await dispatch(
             signUpCodeRefresh({ phone: `+${phone.replaceAll(/\D/g, '')}` }),
           );
@@ -58,7 +58,7 @@ export const RegistrationPage = () => {
           if (payload?.data?.verificationCode) {
             alert(`Ваш код ${response?.payload?.data?.verificationCode}`);
           }
-        } else if (payload?.status === 201) {
+        } else */ if (payload?.status === 201) {
           setIsCode(true);
         }
       }

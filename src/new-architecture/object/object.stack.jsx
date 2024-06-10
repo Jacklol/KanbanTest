@@ -33,7 +33,7 @@ const Stack = () => {
       setUpdateObjectFunction(() => getData);
       getData();
     }
-  }, [onStack]);
+  }, [onStack, activeId]);
 
   return (
     <Routes>

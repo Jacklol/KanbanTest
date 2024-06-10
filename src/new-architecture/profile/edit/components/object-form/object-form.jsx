@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router';
 import { DatePicker } from '../../../../../components';
 import { Icon } from '../../../../../components/Icon';
 import { StyledInput } from '../../../../../components/styled-input';
-import { AreaAndDistrictOptions, timeDate } from '../../../../../constants/Component';
+import { AreaAndDistrictOptions, timeDateProfile } from '../../../../../constants/Component';
 import { addLeadingZeros } from '../../../../../constants/Function';
 import { authActiveType } from '../../../../../selectors/auth';
 import { schemaObjectSelector } from '../../../../../selectors/get-event';
@@ -129,10 +129,11 @@ export const ObjectForm = ({ object }) => {
     <>
       <DatePicker
         singleItem
+        period
         title="Время. Период"
         setShow={setShow}
         show={show}
-        data={timeDate}
+        data={timeDateProfile}
         setPickerValue={setPikerValue}
         pickerValue={{
           hour:

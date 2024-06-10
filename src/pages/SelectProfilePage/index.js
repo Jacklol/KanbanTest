@@ -106,8 +106,8 @@ export const SelectProfile = () => {
 
   useEffect(() => {
     if (profile?.id) {
-      // TODO
-      dispatch(getProfileById({ id: activeId }));
+      if (activeId && activeId !== 100_000_000 && activeType === 'administeredProfile')
+        dispatch(getProfileById({ id: activeId }));
     } else {
       dispatch(getProfile());
     }

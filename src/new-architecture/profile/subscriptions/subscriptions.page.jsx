@@ -46,9 +46,11 @@ export const SubscriptionsPage = () => {
   console.log('ACTIVE TYPE', activeType, activeId);
 
   const {
-    data: { subscriptions: defaultSubscriptions, loading },
+    data: { subscriptions: defaultSubscriptions, loading, object },
     updateFunction: updateProfile,
   } = useProfile();
+
+  console.log('OBJECT', object);
 
   const subscriptions = useMemo(
     () =>
@@ -247,6 +249,45 @@ export const SubscriptionsPage = () => {
     }
   };
 
+  const calculatedStatus = useMemo(() => {
+    if (type === 'OBJECT_SUB') {
+      return fields?.status;
+    }
+
+    if (!fields || !subscription?.rates) {
+      return 0;
+    }
+
+    const multiplied =
+      fields.status *
+      (fields.cooperation === '1 месяц'
+        ? 1
+        : fields.cooperation === '3 месяца'
+          ? 3
+          : fields.cooperation === '6 месяцев'
+            ? 6
+            : fields.cooperation === '12 месяцев'
+              ? 12
+              : 0);
+
+    return (
+      multiplied -
+      (subscription.rates[
+        fields.cooperation === '1 месяц'
+          ? 0
+          : fields.cooperation === '3 месяца'
+            ? 1
+            : fields.cooperation === '6 месяцев'
+              ? 2
+              : fields.cooperation === '12 месяцев'
+                ? 3
+                : 0
+      ].persantage /
+        100) *
+        multiplied
+    );
+  }, [fields, subscription?.rates]);
+
   const cardInformationData = useMemo(
     () => [
       {
@@ -257,7 +298,7 @@ export const SubscriptionsPage = () => {
       {
         id: 2,
         title: { label: 'Статус подписки' },
-        value: <span className="text-[#F70303]">{fields?.status}</span>,
+        value: <span className="text-[#F70303]">{calculatedStatus}</span>,
       },
       {
         id: 3,
@@ -454,7 +495,7 @@ export const SubscriptionsPage = () => {
                       );
                     }}
                     {...item}
-                    status={fieldsArray[index]?.status}
+                    fields={fieldsArray[index]}
                   />
                 </SwiperSlide>
               ))}
@@ -502,7 +543,11 @@ export const SubscriptionsPage = () => {
               marginBottom={20}
               bgColor="#0A84FE"
               color="#ffffff"
-              disabled={(!!subscription?.owned && unchanged) || fetchLoading}
+              disabled={
+                (!!subscription?.owned && unchanged) ||
+                fetchLoading ||
+                (type === 'OBJECT_SUB' && !subscription?.owned)
+              }
             >
               {type === 'OBJECT_SUB'
                 ? 'Подтвердить'

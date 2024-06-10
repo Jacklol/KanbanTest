@@ -69,6 +69,12 @@ export const AddLocation = ({ onClose }) => {
     if (onClose) onClose();
   };
 
+  useEffect(() => {
+    document.documentElement.classList.add('lock');
+
+    return () => document.documentElement.classList.remove('lock');
+  }, []);
+
   return (
     <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
       <p

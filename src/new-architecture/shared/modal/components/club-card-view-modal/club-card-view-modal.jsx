@@ -414,17 +414,16 @@ export const ClubCardViewModal = ({
                         {
                           id: 5,
                           title: { label: 'Обслуживание клиентов' },
-                          disabled:
-                            event?.EventContact?.email === '' &&
-                            event?.EventContact?.mainPhone === '' &&
-                            event?.EventContact?.secondaryPhone === '',
+                          disabled: event?.EventContact?.email === '',
+                          /* event?.EventContact?.mainPhone === '' &&
+                            event?.EventContact?.secondaryPhone === '' */
                           text: [
-                            {
+                            /* {
                               value: clubCardData?.contacts?.mainPhone,
                             },
                             {
                               value: clubCardData?.contacts?.secondaryPhone,
-                            },
+                            }, */
                             {
                               label: 'Email:',
                               value: clubCardData?.contacts?.email,

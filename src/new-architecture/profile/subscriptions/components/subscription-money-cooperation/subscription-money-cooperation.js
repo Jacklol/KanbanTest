@@ -129,13 +129,16 @@ export const SubscriptionMoneyCooperation = props => {
             </p>
           </div>
         ))}
-        <a
-          className="text-black underline"
-          style={{ fontSize: px(15), lineHeight: px(20) }}
-          href="test"
-        >
-          Условия и Правила
-        </a>
+        <div style={{ marginBottom: px(20) }}>
+          <a
+            className="text-black underline"
+            style={{ fontSize: px(15), lineHeight: px(20) }}
+            href="test"
+          >
+            Условия и Правила
+          </a>
+        </div>
+
         <SubscriptionCooperationTitle
           title="Способы оплат"
           description="Оплачивайте подписку как вам удобно и пользуйтесь всеми возможностями личного кабинета"
@@ -144,6 +147,7 @@ export const SubscriptionMoneyCooperation = props => {
           scrollDisable
           withIcon={false}
           radio
+          containerStyles={{ marginTop: px(-23) }}
           contentStyles={{ paddingLeft: '0px', paddingRight: '20px' }}
           value={fields?.paymentMethod}
           items={[
@@ -165,8 +169,8 @@ export const SubscriptionMoneyCooperation = props => {
                 <div>
                   <p>Автоматически</p>
                   <p style={{ fontSize: px(15), lineHeight: px(20) }}>
-                    <span className="!text-[#0A84FE]">Подключите вашу карту</span> Оплачивайте вашу
-                    подписку не позже срока действия текущей
+                    <span className="!text-[#0A84FE]">Подключите вашу карту</span> к системе
+                    и наслаждайтесь работой
                   </p>
                 </div>
               ),
@@ -175,10 +179,12 @@ export const SubscriptionMoneyCooperation = props => {
           ]}
           onChange={paymentMethod => setFields({ paymentMethod })}
         />
-        <SubscriptionPeriod
-          period={items[activeId].period}
-          startDate={subscription?.owned?.startDate}
-        />
+        <div style={{ marginTop: px(-20) }}>
+          <SubscriptionPeriod
+            period={items[activeId].period}
+            startDate={subscription?.owned?.startDate}
+          />
+        </div>
       </div>
     </div>
   );

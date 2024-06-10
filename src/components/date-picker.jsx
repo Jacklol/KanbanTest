@@ -1,5 +1,5 @@
 /* eslint-disable no-unsafe-optional-chaining */
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Picker from 'react-mobile-picker';
 import { useLocation } from 'react-router';
 
@@ -29,13 +29,13 @@ export const DatePicker = ({
   changeDocumentType,
   setDataPickerId,
   isLine,
+  period,
 }) => {
   const { pathname } = useLocation();
 
   const modifierData = isDate ? getData(pickerValue) : data;
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const [type, setType] = useState('');
-
 
   useEffect(() => {
     const handleResize = () => {
@@ -65,7 +65,7 @@ export const DatePicker = ({
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-
+  console.log(period);
   return (
     <Modal
       isOpen={show}
@@ -107,10 +107,11 @@ export const DatePicker = ({
                   key={option}
                   value={option}
                   style={{
-                    justifyContent: isDate && index === 0 ? 'flex-start' : 'flex-end',
+                    justifyContent: isDate && index === 0 ? 'flex-start' : period ? 'center' : 'flex-end',
                     fontSize: px(32),
                     lineHeight: px(20),
                     height: px(43),
+                    minWidth: period ? px(80) : 0,
                     width: isDate && index === 0 && px(140.08),
                   }}
                 >

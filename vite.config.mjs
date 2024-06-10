@@ -46,6 +46,7 @@ export default defineConfig({
       '@': path.resolve(__dirname, 'src/'),
       '@actions': path.resolve(__dirname, 'src/actions'),
       '@api': path.resolve(__dirname, 'src/api'),
+      '@utils': path.resolve(__dirname, 'src/new-architecture/utils'),
       '@assets': path.resolve(__dirname, 'src/assets'),
       '@components': path.resolve(__dirname, 'src/components'),
       '@constants': path.resolve(__dirname, 'src/constants'),

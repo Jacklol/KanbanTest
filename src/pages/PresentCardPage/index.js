@@ -192,7 +192,6 @@ export const PresentCardPage = () => {
     }
   };
 
-  console.log(values);
   useEffect(() => {
     if (state?.cardId) {
       dispatch(findCard({ cardId: state?.cardId }));

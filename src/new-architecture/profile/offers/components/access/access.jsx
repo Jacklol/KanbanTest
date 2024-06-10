@@ -66,6 +66,13 @@ export const Access = ({ locationCategory }) => {
     [type],
   );
 
+  useEffect(() => {
+    console.log('USE EFFECT');
+    document.documentElement.classList.add('lock');
+
+    return () => document.documentElement.classList.remove('lock');
+  }, []);
+
   return (
     <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
       <p

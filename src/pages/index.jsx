@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom';
 
 import { StateProvider } from '../components';
 import { routes } from '../constants/Routes';
+import { BookingStack } from '../new-architecture/booking/booking.stack';
 import { CompetitionStack } from '../new-architecture/competition';
 import { GuideStack } from '../new-architecture/guide/guide.stack';
 import { ObjectStack } from '../new-architecture/object';
@@ -16,7 +17,6 @@ import { AddLoyalCardPage } from './AddLoyalCardPage';
 import { AppealsPage } from './AppealsPage';
 import { BlockedPage } from './BlockedPage';
 import { BlockTheAccountPage } from './BlockTheAccountPage';
-import { BookingPage } from './BookingPage';
 import { CardsTypesProfilePage } from './CardsTypesProfilePage';
 import { CardsTypesPage } from './CardTypesPage';
 import { CashPage } from './CashPage';
@@ -457,7 +457,6 @@ export const Router = () => (
       <Route path={routes.faceId} element={<FaceIdPage />} />
       <Route path={routes.map} element={<MapPage />} />
       <Route path={routes.itemFilter} element={<ItemFilterPage />} />
-      <Route path={routes.booking} element={<BookingPage />} />
       <Route path={routes.addAdministrator} element={<AddAdministratorPage />} />
       <Route path={routes.preferences} element={<PreferencesPage />} />
       <Route path={routes.slider} element={<SliderPage />} />
@@ -468,5 +467,6 @@ export const Router = () => (
     <ObjectStack />
     <CompetitionStack />
     <GuideStack />
+    <BookingStack />
   </StateProvider>
 );
