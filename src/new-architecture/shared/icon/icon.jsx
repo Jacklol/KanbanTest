@@ -10,6 +10,7 @@ import addPlus from './icons/add-plus.svg?react';
 import addProfile from './icons/add-profile.svg?react';
 import adminControl from './icons/admin-control.svg?react';
 import adminList from './icons/admin-list.svg?react';
+import alcove from './icons/alcove.svg?react';
 import alcoveAvatar from './icons/alcove_avatar.svg?react';
 import alphabet from './icons/alphabet.svg?react';
 import analytics from './icons/analytics.svg?react';
@@ -40,6 +41,7 @@ import building from './icons/building.svg?react';
 import burgerMenu from './icons/burger-menu.svg?react';
 import call from './icons/call.svg?react';
 import camera from './icons/camera.svg?react';
+import canopy from './icons/canopy.svg?react';
 import canopyAvatar from './icons/canopy_avatar.svg?react';
 import cardBack from './icons/card-back.svg?react';
 import card from './icons/card-icon.svg?react';
@@ -102,6 +104,7 @@ import home from './icons/home.svg?react';
 import hotelKey from './icons/hotel-key.svg?react';
 import house from './icons/house.svg?react';
 import houseAvatar from './icons/house_avatar.svg?react';
+import houseObject from './icons/house-object.svg?react';
 import Human from './icons/human.svg?react';
 import ice from './icons/ice.svg?react';
 import info from './icons/info.svg?react';
@@ -170,6 +173,7 @@ import sertificate from './icons/sertificate.svg?react';
 import settings from './icons/settings.svg?react';
 import settingsFilter from './icons/settings_filter.svg?react';
 import seven from './icons/seven.svg?react';
+import shore from './icons/shore.svg?react';
 import shoreLandscapeAvatar from './icons/shore_landscape_avatar.svg?react';
 import smallBasket from './icons/small-basket.svg?react';
 import something from './icons/something.svg?react';
@@ -202,6 +206,10 @@ import whatsup from './icons/whatsUp.svg?react';
 import whiteLock from './icons/white-lock.svg?react';
 import whiteSearch from './icons/white-seach.svg?react';
 import youtube from './icons/youtube.svg?react';
+import freeZoneIcon from './icons/free-zone-icon.svg?react';
+import cottageIcon from './icons/cottage-icon.svg?react';
+import awningIcon from './icons/awning-icon.svg?react';
+import bathIcon from './icons/bath-icon.svg?react';
 
 const sprite = {
   [TypesIcon.HAND]: hand,
@@ -577,6 +585,14 @@ const sprite = {
   [TypesIcon.REPAIR]: repair,
   [TypesIcon.COMPETITION]: competition,
   [TypesIcon.ERRORATTENTION]: errorAttention,
+  [TypesIcon.SHORE]: shore,
+  [TypesIcon.CANOPY]: canopy,
+  [TypesIcon.HOUSEOBJECT]: houseObject,
+  [TypesIcon.ALCOVE]: alcove,
+  [TypesIcon.FREEZONEICON]: freeZoneIcon,
+  [TypesIcon.COTTAGEICON]: cottageIcon,
+  [TypesIcon.AWNINGICON]: awningIcon,
+  [TypesIcon.BATHICON]: bathIcon,
 };
 
 export const Icon = props => {

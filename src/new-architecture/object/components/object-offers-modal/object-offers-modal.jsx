@@ -1,5 +1,4 @@
 import offersBackground from '@assets/images/offers-bg.png';
-import { Icon } from '@components/Icon';
 import { Slider } from '@components/slider';
 import { px } from '@utils';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -30,6 +29,7 @@ import {
 } from '../../../profile/offers/components/fishing-menu/components/sector/icons';
 import { BoatIcon } from '../../../profile/offers/components/fishing-menu/components/sector/icons/boat';
 import { CircleButton, Dropdown, Modal, ScrollButtonsContainer } from '../../../shared';
+import { Icon } from '../../../shared/icon';
 import { useObject } from '../../hooks';
 import {
   FieldGroupView,
@@ -58,37 +58,45 @@ import {
   typesOfFishingDestinations,
 } from './types';
 
+const { FISHING, REST, SERVICE } = LocationTypes;
+
 const countPrice = (price, eventType) => {
+  const {
+    isCaught,
+    caughtValue,
+    isHelp,
+    helpValue,
+    isWithNorm,
+    withNormValue,
+    cost,
+    isWithoutNorm,
+    withoutNormValue,
+    id,
+    type,
+    periodStart,
+    periodEnd,
+  } = price ?? {};
   const priceArray = [];
-  if (price.isCaught && price.caughtValue !== '0' && price.caughtValue)
-    priceArray.push(+price.caughtValue);
-  if (price.isHelp && price.helpValue !== '0' && price.helpValue) priceArray.push(+price.helpValue);
-  if (price.isWithNorm && price.withNormValue !== '0' && price.withNormValue)
-    priceArray.push(+price.withNormValue);
-  if (price.isWithoutNorm && price.withoutNormValue !== '0' && price.withoutNormValue)
-    priceArray.push(+price.withoutNormValue);
-  if (price.cost !== '0' && price.cost) priceArray.push(+price.cost);
+  if (isCaught && caughtValue !== '0' && caughtValue) priceArray.push(+caughtValue);
+  if (isHelp && helpValue !== '0' && helpValue) priceArray.push(+helpValue);
+  if (isWithNorm && withNormValue !== '0' && withNormValue) priceArray.push(+withNormValue);
+  if (isWithoutNorm && withoutNormValue !== '0' && withoutNormValue)
+    priceArray.push(+withoutNormValue);
+  if (cost !== '0' && cost) priceArray.push(+cost);
   const fishingPrice = priceArray.length > 0 ? Math.min(...priceArray) : '0000';
   return {
-    id: price?.id,
-    priceType: PriceType[price?.type],
-    periodStart: price?.periodStart,
-    periodEnd: price?.periodEnd,
-    cost: eventType === LocationTypes.FISHING ? fishingPrice : price?.cost,
-    disabled: !price?.periodStart || !price?.periodEnd || !price?.cost,
+    id,
+    priceType: PriceType[type],
+    periodStart,
+    periodEnd,
+    cost: eventType === FISHING ? fishingPrice : cost,
+    disabled: !periodStart || !periodEnd || !cost,
   };
 };
 
 export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventType }) => {
   const topRef = useRef();
-  useEffect(() => {
-    if (show) {
-      document.documentElement.classList.add('lock');
-    } else {
-      document.documentElement.classList.remove('lock');
-    }
-    return () => document.documentElement.classList.remove('lock');
-  }, [show]);
+
   const [eyeOpen, setEyeOpen] = useState(true);
   const [sortOption, setSortOption] = useState(sortOptions[0]);
   const [showSortModal, setShowSortModal] = useState(false);
@@ -103,6 +111,15 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     () => locations?.filter(location => location?.type === eventType),
     [locations, eventType],
   );
+
+  useEffect(() => {
+    if (show) {
+      document.documentElement.classList.add('lock');
+    } else {
+      document.documentElement.classList.remove('lock');
+    }
+    return () => document.documentElement.classList.remove('lock');
+  }, [show]);
 
   useEffect(() => {
     setObject({ selectedLocation: locationsSelector[0] });
@@ -150,6 +167,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     const { place, objects, direction, services: servicesArray } = currentSector ?? {};
     const placeNamesArray = place?.map(item => item.name);
 
+    const { ice, free, bridge, pontoon, english, wild } = place ?? {};
+
     const arrayOfAllConditions = [
       ...(placeNamesArray || []),
       ...(objects || []),
@@ -165,22 +184,31 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
 
         return !!foundConditions;
       }
+
+      return false;
+    };
+
+    const isFreeOrIce = ice || free;
+
+    const iconStyle = {
+      width: '100%',
+      height: '100%',
+      color: '#FFFFFF',
     };
 
     return [
       {
-        id: 1,
+        id: 0,
         element: (
-          <ShoreIcon
-            style={{
-              width: '100%',
-              height: '100%',
-              color: '#FFFFFF',
-            }}
+          <Icon
+            type={TypesIcon.SHORE}
+            width={px(30.31)}
+            height={px(28.63)}
+            viewBox="0 0 30.31 28.63"
           />
         ),
         active:
-          eventType === LocationTypes.FISHING
+          eventType === FISHING
             ? !isFound([
                 'winterFromIce',
                 'free',
@@ -195,33 +223,31 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                 'winter',
               ])
             : false,
-        visible: eventType === LocationTypes.FISHING,
+        visible: eventType === FISHING,
         label:
-          currentSector?.place?.bridge === 'true'
+          bridge === 'true'
             ? 'Мостик'
-            : currentSector?.place?.pontoon === 'true'
+            : pontoon === 'true'
               ? 'Пантон'
-              : currentSector?.place?.english === 'true'
+              : english === 'true'
                 ? 'Английский'
-                : currentSector?.place?.wild === 'true'
+                : wild === 'true'
                   ? 'Дикий берег'
                   : '',
       },
       {
-        id: 2,
+        id: 1,
         element: (
-          <CanopyIcon
-            style={{
-              width: '100%',
-              height: '100%',
-              color: '#FFFFFF',
-            }}
+          <Icon
+            type={TypesIcon.CANOPY}
+            width={px(34.01)}
+            height={px(26.71)}
+            viewBox="0 0 34.01 26.71"
           />
         ),
         active:
-          eventType === LocationTypes.FISHING
-            ? !currentSector?.place?.free &&
-              !currentSector?.place?.ice &&
+          eventType === FISHING
+            ? !isFreeOrIce &&
               !isFound([
                 'cottage',
                 'bath',
@@ -233,27 +259,25 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                 'tent',
               ])
             : false,
-        visible: eventType === LocationTypes.FISHING,
+        visible: eventType === FISHING,
         label: 'Навес, шатер, зонт,...',
       },
       {
-        id: 3,
+        id: 2,
         element: (
-          <HouseIcon
-            style={{
-              width: '100%',
-              height: '100%',
-              color: '#FFFFFF',
-            }}
+          <Icon
+            type={TypesIcon.HOUSEOBJECT}
+            width={px(26.6)}
+            height={px(29.89)}
+            viewBox="0 0 26.6 29.89"
           />
         ),
         active:
-          eventType === LocationTypes.FISHING
-            ? !currentSector?.place?.free &&
-              !currentSector?.place?.ice &&
+          eventType === FISHING
+            ? !isFreeOrIce &&
               !isFound(['cottage', 'bath', 'safari']) &&
               isFound(['house', 'ecoHouse', 'trailer'])
-            : eventType === LocationTypes.REST
+            : eventType === REST
               ? (!isFound(['cottage', 'bath', 'safari']) && isFound(['house'])) ||
                 isFound(['ecoHouse', 'trailer'])
               : false,
@@ -264,173 +288,112 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
             : isFound(['trailer'])
               ? 'Вагончик'
               : false,
-        visible: eventType === LocationTypes.FISHING || eventType === LocationTypes.REST,
+        visible: eventType === FISHING || eventType === REST,
+      },
+      {
+        id: 3,
+        element: (
+          <Icon
+            type={TypesIcon.ALCOVE}
+            width={px(34.01)}
+            height={px(26.69)}
+            viewBox="0 0 34.01 26.69"
+          />
+        ),
+        active:
+          eventType === FISHING
+            ? !isFreeOrIce &&
+              !isFound(['cottage', 'bath', 'safari', 'house', 'ecoHouse', 'trailer', 'alcove'])
+            : eventType === REST
+              ? !isFound(['cottage', 'bath', 'safari', 'house', 'ecoHouse', 'trailer']) &&
+                isFound(['alcove'])
+              : false,
+        visible: eventType === FISHING || eventType === REST,
+        label: 'Беседка',
       },
       {
         id: 4,
         element: (
-          <FreeZoneIcon
-            style={{
-              width: '100%',
-              height: '100%',
-              color: '#FFFFFF',
-            }}
-          />
+          <Icon type={TypesIcon.FREEZONEICON} width={px(29)} height={px(28)} viewBox="0 0 29 28" />
         ),
-        active: eventType === LocationTypes.FISHING ? isFound(['free']) : false,
-        visible: eventType === LocationTypes.FISHING,
+        active: eventType === FISHING ? isFound(['free']) : false,
+        visible: eventType === FISHING,
         label: 'FREE ZONE',
       },
       {
         id: 5,
         element: (
-          <IceIcon
-            style={{
-              width: '100%',
-              height: '100%',
-              color: '#FFFFFF',
-            }}
+          <Icon
+            type={TypesIcon.COTTAGEICON}
+            width={px(47.54)}
+            height={px(26.71)}
+            viewBox="0 0 47.54 26.71"
           />
         ),
-        active: eventType === LocationTypes.FISHING ? isFound(['winterFromIce', 'winter']) : false,
-        visible: eventType === LocationTypes.FISHING,
-        label: 'ЗИМНЯЯ СО ЛЬДА',
+        active:
+          eventType === FISHING
+            ? !free && isFound(['cottage'])
+            : eventType === REST
+              ? isFound(['cottage'])
+              : false,
+        visible: eventType === FISHING || eventType === REST,
+        label: 'Коттедж',
       },
       {
         id: 6,
         element: (
-          <AlcoveIcon
-            style={{
-              width: '100%',
-              height: '100%',
-              color: '#FFFFFF',
-            }}
+          <Icon
+            type={TypesIcon.AWNINGICON}
+            width={px(31)}
+            height={px(25.68)}
+            viewBox="0 0 31 25.68"
           />
         ),
         active:
-          eventType === LocationTypes.FISHING
-            ? !currentSector?.place?.free &&
-              !currentSector?.place?.ice &&
-              !isFound(['cottage', 'bath', 'safari', 'house', 'ecoHouse', 'trailer', 'alcove'])
-            : eventType === LocationTypes.REST
-              ? !isFound(['cottage', 'bath', 'safari', 'house', 'ecoHouse', 'trailer']) &&
-                isFound(['alcove'])
+          eventType === FISHING
+            ? !isFreeOrIce && !isFound(['cottage', 'bath']) && isFound(['safari'])
+            : eventType === REST
+              ? !isFreeOrIce && !isFound(['cottage', 'bath']) && isFound(['tent'])
               : false,
-        visible: eventType === LocationTypes.FISHING || eventType === LocationTypes.REST,
-        label: 'Беседка',
+        visible: eventType === FISHING || eventType === REST,
+        label: 'Сафари - тент,лодж,...',
       },
       {
         id: 7,
         element: (
-          <BathIcon
-            style={{
-              width: '100%',
-              height: '100%',
-              color: '#FFFFFF',
-            }}
+          <Icon
+            type={TypesIcon.BATHICON}
+            width={px(35.94)}
+            height={px(32.92)}
+            viewBox="0 0 35.94 32.92"
           />
         ),
         active:
-          eventType === LocationTypes.FISHING
-            ? !currentSector?.place?.free &&
-              !currentSector?.place?.ice &&
-              !isFound(['cottage']) &&
-              isFound(['bath'])
-            : eventType === LocationTypes.REST
+          eventType === FISHING
+            ? !isFreeOrIce && !isFound(['cottage']) && isFound(['bath'])
+            : eventType === REST
               ? !isFound(['cottage']) && isFound(['bath'])
               : false,
-        visible: eventType === LocationTypes.FISHING || eventType === LocationTypes.REST,
+        visible: eventType === FISHING || eventType === REST,
         label: 'Баня, сауна',
       },
+
       {
-        id: 8,
-        element: (
-          <AwningIcon
-            style={{
-              width: '100%',
-              height: '100%',
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-        active:
-          eventType === LocationTypes.FISHING
-            ? !currentSector?.place?.free &&
-              !currentSector?.place?.ice &&
-              !isFound(['cottage', 'bath']) &&
-              isFound(['safari'])
-            : eventType === LocationTypes.REST
-              ? !currentSector?.place?.free &&
-                !currentSector?.place?.ice &&
-                !isFound(['cottage', 'bath']) &&
-                isFound(['tent'])
-              : false,
-        visible: eventType === LocationTypes.FISHING || eventType === LocationTypes.REST,
-        label: 'Сафари - тент,лодж,...',
-      },
-      {
-        id: 9,
-        element: (
-          <CottageIcon
-            style={{
-              width: '100%',
-              height: '100%',
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-        active:
-          eventType === LocationTypes.FISHING
-            ? !currentSector?.place?.free && isFound(['cottage'])
-            : eventType === LocationTypes.REST
-              ? isFound(['cottage'])
-              : false,
-        visible: eventType === LocationTypes.FISHING || eventType === LocationTypes.REST,
-        label: 'Коттедж',
-      },
-      {
-        id: 10,
-        element: (
-          <HotelIcon
-            style={{
-              width: '100%',
-              height: '100%',
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-        active: eventType === LocationTypes.REST && isFound(['hotel']),
-        visible: eventType === LocationTypes.REST,
+        element: <HotelIcon style={iconStyle} />,
+        active: eventType === REST && isFound(['hotel']),
+        visible: eventType === REST,
         label: 'Отель',
       },
       {
-        id: 11,
-        element: (
-          <DinghyIcon
-            style={{
-              width: '100%',
-              height: '100%',
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-        active: eventType === LocationTypes.SERVICE ? isFound(['boat', 'myBoat']) : false,
-        visible: eventType === LocationTypes.SERVICE,
+        element: <DinghyIcon style={iconStyle} />,
+        active: eventType === SERVICE ? isFound(['boat', 'myBoat']) : false,
+        visible: eventType === SERVICE,
         label: isFound(['myBoat']) ? 'Со своей лодкой' : 'Прокат лодки',
       },
       {
-        id: 12,
-        element: (
-          <BoatIcon
-            style={{
-              width: '100%',
-              height: '100%',
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-        active: eventType === LocationTypes.SERVICE ? isFound(['dinghy', 'myDinghy']) : false,
-        visible: eventType === LocationTypes.SERVICE,
+        element: <BoatIcon style={iconStyle} />,
+        active: eventType === SERVICE ? isFound(['dinghy', 'myDinghy']) : false,
+        visible: eventType === SERVICE,
         label: isFound(['dinghy'])
           ? 'Аренда кораблика'
           : isFound(['myDinghy'])
@@ -438,141 +401,60 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
             : '',
       },
       {
-        id: 13,
-        element: (
-          <FishMatIcon
-            style={{
-              width: '100%',
-              height: '100%',
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-        active: eventType === LocationTypes.SERVICE ? isFound(['fishMat']) : false,
-        visible: eventType === LocationTypes.SERVICE,
+        element: <FishMatIcon style={iconStyle} />,
+        active: eventType === SERVICE ? isFound(['fishMat']) : false,
+        visible: eventType === SERVICE,
         label: 'Аренда мата для рыбы',
       },
       {
-        id: 14,
-        element: (
-          <FishingRodIcon
-            style={{
-              width: '100%',
-              height: '100%',
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-        active: eventType === LocationTypes.SERVICE ? isFound(['fishingRod']) : false,
-        visible: eventType === LocationTypes.SERVICE,
+        element: <FishingRodIcon style={iconStyle} />,
+        active: eventType === SERVICE ? isFound(['fishingRod']) : false,
+        visible: eventType === SERVICE,
         label: 'Аренда удилища',
       },
       {
-        id: 15,
-        element: (
-          <SpinningIcon
-            style={{
-              width: '100%',
-              height: '100%',
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-        active: eventType === LocationTypes.SERVICE ? isFound(['spinning']) : false,
-        visible: eventType === LocationTypes.SERVICE,
+        element: <SpinningIcon style={iconStyle} />,
+        active: eventType === SERVICE ? isFound(['spinning']) : false,
+        visible: eventType === SERVICE,
         label: 'Аренда спининга',
       },
       {
-        id: 16,
-        element: (
-          <LandingNetIcon
-            style={{
-              width: '100%',
-              height: '100%',
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-        active: eventType === LocationTypes.SERVICE ? isFound(['landingNet']) : false,
-        visible: eventType === LocationTypes.SERVICE,
+        element: <LandingNetIcon style={iconStyle} />,
+        active: eventType === SERVICE ? isFound(['landingNet']) : false,
+        visible: eventType === SERVICE,
         label: 'Аренда подсака',
       },
       {
-        id: 17,
-        element: (
-          <CageIcon
-            style={{
-              width: '100%',
-              height: '100%',
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-        active: eventType === LocationTypes.SERVICE ? isFound(['cage']) : false,
-        visible: eventType === LocationTypes.SERVICE,
+        element: <CageIcon style={iconStyle} />,
+        active: eventType === SERVICE ? isFound(['cage']) : false,
+        visible: eventType === SERVICE,
         label: 'Садок',
       },
       {
-        id: 18,
-        element: (
-          <FloatIcon
-            style={{
-              width: '100%',
-              height: '100%',
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-        active: eventType === LocationTypes.SERVICE ? isFound(['float']) : false,
-        visible: eventType === LocationTypes.SERVICE,
+        element: <FloatIcon style={iconStyle} />,
+        active: eventType === SERVICE ? isFound(['float']) : false,
+        visible: eventType === SERVICE,
         label: 'Аренда маркер.поплавка',
       },
       {
-        id: 19,
-        element: (
-          <InstructorIcon
-            style={{
-              width: '100%',
-              height: '100%',
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-        active: eventType === LocationTypes.SERVICE ? isFound(['instructor']) : false,
-        visible: eventType === LocationTypes.SERVICE,
+        element: <InstructorIcon style={iconStyle} />,
+        active: eventType === SERVICE ? isFound(['instructor']) : false,
+        visible: eventType === SERVICE,
         label: 'Инструктор',
       },
       {
-        id: 20,
-        element: (
-          <GrillIcon
-            style={{
-              width: '100%',
-              height: '100%',
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-        active: eventType === LocationTypes.SERVICE ? isFound(['grill']) : false,
-        visible: eventType === LocationTypes.SERVICE,
+        element: <GrillIcon style={iconStyle} />,
+        active: eventType === SERVICE ? isFound(['grill']) : false,
+        visible: eventType === SERVICE,
         label: 'Аренда мангала',
       },
       {
-        id: 21,
-        element: (
-          <LureIcon
-            style={{
-              width: '100%',
-              height: '100%',
-              color: '#FFFFFF',
-            }}
-          />
-        ),
+        element: <LureIcon style={iconStyle} />,
         active:
-          eventType === LocationTypes.SERVICE
+          eventType === SERVICE
             ? isFound(['lure1', 'lure2', 'lure3', 'lure4', 'lure5', 'lure6', 'lure7'])
             : false,
-        visible: eventType === LocationTypes.SERVICE,
+        visible: eventType === SERVICE,
         label: isFound(['lure1'])
           ? 'Прикормка 1'
           : isFound(['lure2'])
@@ -588,6 +470,12 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     : isFound(['lure7'])
                       ? 'Прикормка 7'
                       : '',
+      },
+      {
+        element: <IceIcon style={iconStyle} />,
+        active: eventType === FISHING ? isFound(['winterFromIce', 'winter']) : false,
+        visible: eventType === FISHING,
+        label: 'ЗИМНЯЯ СО ЛЬДА',
       },
     ];
   }, [currentSector, eventType]);
@@ -962,7 +850,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   )}
                 </div>
               </div>
-              {eventType !== LocationTypes.SERVICE && (
+              {eventType !== SERVICE && (
                 <div style={{ paddingTop: px(20) }}>
                   <p
                     className="container text-white"
@@ -1053,7 +941,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       )}
                     />
                   )}
-                  {eventType === LocationTypes.FISHING && currentSector?.conditions?.length > 0 && (
+                  {eventType === FISHING && currentSector?.conditions?.length > 0 && (
                     <FieldGroupView
                       title="Условия на месте"
                       items={conditionsSector.filter(item =>
@@ -1064,18 +952,18 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   {currentSector?.objects?.length > 0 && (
                     <FieldGroupView
                       title={`${
-                        eventType === LocationTypes.FISHING
+                        eventType === FISHING
                           ? 'Объект на берегу'
-                          : eventType === LocationTypes.REST
+                          : eventType === REST
                             ? 'Объект'
                             : ''
                       }`}
                       items={
-                        eventType === LocationTypes.FISHING
+                        eventType === FISHING
                           ? sectorsLoacationFishing.filter(item =>
                               currentSector?.objects?.includes(item?.value),
                             )
-                          : eventType === LocationTypes.REST
+                          : eventType === REST
                             ? sectorsLoacationRest.filter(item =>
                                 currentSector?.objects?.includes(item?.value),
                               )
@@ -1088,7 +976,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       <FieldGroupView
                         title="Тип объекта"
                         items={
-                          eventType === LocationTypes.FISHING
+                          eventType === FISHING
                             ? [
                                 { label: 'Открытый', value: 'opened' },
                                 { label: 'Закрытый', value: 'closed' },
@@ -1102,7 +990,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                                   currentSector?.objectType[item.value] === 'true' ||
                                   (item.value === 'capacity' && currentSector?.objectType.number),
                               )
-                            : eventType === LocationTypes.REST
+                            : eventType === REST
                               ? [
                                   { label: 'Открытый', value: 'opened' },
                                   { label: 'Закрытый', value: 'closed' },
@@ -1126,8 +1014,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         }
                       />
                     )}
-                  {eventType === LocationTypes.FISHING &&
-                  currentSector?.conveniences?.length > 0 ? (
+                  {eventType === FISHING && currentSector?.conveniences?.length > 0 ? (
                     <FieldGroupView
                       title="Удобства в объекте"
                       items={[
@@ -1162,8 +1049,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         ),
                       )}
                     />
-                  ) : eventType === LocationTypes.REST &&
-                    currentSector?.conveniences?.length > 0 ? (
+                  ) : eventType === REST && currentSector?.conveniences?.length > 0 ? (
                     <FieldGroupView
                       title="Удобства в объекте"
                       items={[
@@ -1174,6 +1060,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         { id: 5, label: 'Кондиционер', value: 'conditioner' },
                         { id: 6, label: 'Отопление', value: 'heating' },
                         {
+                          id: 7,
                           label: 'Спальное место',
                           value: 'bed',
                           number: currentSector?.conveniences.find(
@@ -1201,7 +1088,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   ) : (
                     ''
                   )}
-                  {eventType === LocationTypes.FISHING && currentSector?.fishingType && (
+                  {eventType === FISHING && currentSector?.fishingType && (
                     <FieldGroupView
                       radio
                       title="Рыбалка"
@@ -1210,7 +1097,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       )}
                     />
                   )}
-                  {eventType === LocationTypes.FISHING && currentSector?.discipline?.length > 0 && (
+                  {eventType === FISHING && currentSector?.discipline?.length > 0 && (
                     <FieldGroupView
                       title="Дисциплина"
                       items={disciplines.filter(item =>
@@ -1218,7 +1105,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       )}
                     />
                   )}
-                  {eventType === LocationTypes.FISHING && currentSector?.direction?.length > 0 && (
+                  {eventType === FISHING && currentSector?.direction?.length > 0 && (
                     <FieldGroupView
                       title="Направление"
                       items={typesOfFishingDestinations.filter(item =>
@@ -1226,16 +1113,15 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       )}
                     />
                   )}
-                  {eventType === LocationTypes.FISHING &&
-                    currentSector?.additionalConditions?.length > 0 && (
-                      <FieldGroupView
-                        title="Доп. условия"
-                        items={additionalConditionsForFishing.filter(item =>
-                          currentSector?.additionalConditions?.includes(item?.value),
-                        )}
-                      />
-                    )}
-                  {eventType === LocationTypes.FISHING && currentSector?.fishType?.length > 0 && (
+                  {eventType === FISHING && currentSector?.additionalConditions?.length > 0 && (
+                    <FieldGroupView
+                      title="Доп. условия"
+                      items={additionalConditionsForFishing.filter(item =>
+                        currentSector?.additionalConditions?.includes(item?.value),
+                      )}
+                    />
+                  )}
+                  {eventType === FISHING && currentSector?.fishType?.length > 0 && (
                     <FieldGroupView
                       title="Виды рыб"
                       items={typesOfFish.filter(item =>
@@ -1244,7 +1130,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     />
                   )}
 
-                  {eventType === LocationTypes.REST && currentSector?.aquazone?.length > 0 && (
+                  {eventType === REST && currentSector?.aquazone?.length > 0 && (
                     <FieldGroupView
                       title="Аквазона"
                       items={typesOfAquaZones.filter(item =>
@@ -1252,7 +1138,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       )}
                     />
                   )}
-                  {eventType === LocationTypes.REST && currentSector?.forRest?.length > 0 && (
+                  {eventType === REST && currentSector?.forRest?.length > 0 && (
                     <FieldGroupView
                       title="Для отдыха"
                       items={recreationalServices.filter(item =>
@@ -1260,7 +1146,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       )}
                     />
                   )}
-                  {eventType === LocationTypes.SERVICE && currentSector?.services?.length > 0 && (
+                  {eventType === SERVICE && currentSector?.services?.length > 0 && (
                     <FieldGroupView
                       title="Услуги"
                       items={services.filter(item =>
