@@ -98,6 +98,7 @@ export const CompetitionForm = ({ competition }) => {
   return (
     <>
       <DatePicker
+      period
         singleItem
         title="Время. Период"
         setShow={setShow}
