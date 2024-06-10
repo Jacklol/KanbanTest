@@ -156,7 +156,10 @@ export const CustomPromotionRate = ({ customRate, index }) => {
             style={{
               fontSize: px(20),
               lineHeight: px(26),
-              color: customRates?.[index]?.value ? '#0a84fe' : 'black',
+              color:
+                customRates?.[index]?.value && customRates?.[index]?.value !== '0%'
+                  ? '#0a84fe'
+                  : 'black',
             }}
             className="font-normal"
           >

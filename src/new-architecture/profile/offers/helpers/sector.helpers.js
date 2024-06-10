@@ -87,25 +87,37 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
                 }) =>
                   Math?.min(
                     ...[
-                      Number(cost),
+                      Number(
+                        locations?.find(loc => loc?.id === selectedLocationId).type !== 'FISHING' &&
+                          cost,
+                      ),
                       Number(isCaught && caughtValue),
                       Number(isHelp && helpValue),
                       Number(isWithNorm && withNormValue),
                       Number(isWithoutNorm && withoutNormValue),
+                      Math?.min(
+                        ...customRates.map(cr =>
+                          Number(cr.checked && Number(cr.value) + Number(cost)),
+                        ),
+                      ),
                     ].filter(item => item !== 0),
                   ) === Number.POSITIVE_INFINITY
                     ? 0
                     : Math?.min(
                         ...[
-                          !isCaught &&
+                          /* !isCaught &&
                           !isHelp &&
                           !isWithNorm &&
                           !isWithoutNorm &&
                           Math?.min(
                             ...customRates.map(cr => Number(cr.checked && Number(cr.value))),
-                          ) === 0
+                          ) === Number.POSITIVE_INFINITY
                             ? Number(cost)
-                            : 0,
+                            : 0, */
+                          Number(
+                            locations?.find(loc => loc?.id === selectedLocationId).type !==
+                              'FISHING' && cost,
+                          ),
                           Number(isCaught && Number(caughtValue) + Number(cost)),
                           Number(isHelp && Number(helpValue) + Number(cost)),
                           Number(isWithNorm && Number(withNormValue) + Number(cost)),

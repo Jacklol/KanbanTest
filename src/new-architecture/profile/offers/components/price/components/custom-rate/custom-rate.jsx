@@ -137,7 +137,7 @@ export const CustomRate = ({ customRate, index }) => {
               fontSize: px(15),
               lineHeight: px(20),
             }}
-            className="font-normal"
+            className="font-normal hover:text-[#0a84fe]"
           >
             <span aria-hidden onClick={() => setShowAlert(true)}>
               {customRate?.name}

@@ -77,11 +77,13 @@ export const PriceRate = ({
           +priceInfo.withoutNormValue +
             (priceInfo?.cost !== '0' && priceInfo?.cost ? +priceInfo?.cost : 0),
         );
-      for (const cr of priceInfo?.customRates) {
-        if (cr.checked && cr?.value !== '0' && cr?.value !== 0)
-          priceArray.push(
-            +cr?.value + (priceInfo?.cost !== '0' && priceInfo?.cost ? +priceInfo?.cost : 0),
-          );
+      if (priceInfo?.customRates) {
+        for (const cr of priceInfo?.customRates) {
+          if (cr.checked && cr?.value !== '0' && cr?.value !== 0)
+            priceArray.push(
+              +cr?.value + (priceInfo?.cost !== '0' && priceInfo?.cost ? +priceInfo?.cost : 0),
+            );
+        }
       }
       if (
         priceInfo?.cost !== '0' &&

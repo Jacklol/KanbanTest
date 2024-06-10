@@ -160,7 +160,7 @@ export const DiscountInfo = ({ locationType, setPromotion, priceInfo }) => {
             {
               customRateId: currentCustomRate.id,
               name: currentCustomRate.name,
-              value: '0 %',
+              value: '0%',
               checked: false,
             },
           ],
@@ -188,36 +188,36 @@ export const DiscountInfo = ({ locationType, setPromotion, priceInfo }) => {
       const promo = [];
       // поймал-отпусти
       if (priceInfo?.isCaught && priceInfo?.caughtValue !== '0' && priceInfo?.caughtValue) {
-        if (isCaught && caughtValue && caughtValue !== '0 %') {
+        if (isCaught && caughtValue && caughtValue !== '0%') {
           promo.push(
             +priceInfo.caughtValue * ((100 - +caughtValue.slice(0, -1)) / 100) +
               (priceInfo?.cost !== '0' && priceInfo?.cost
-                ? +priceInfo?.cost * (cost && cost !== '0 %' ? (100 - +cost.slice(0, -1)) / 100 : 1)
+                ? +priceInfo?.cost * (cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1)
                 : 0),
           );
         } else {
           promo.push(
             +priceInfo.caughtValue +
               (priceInfo?.cost !== '0' && priceInfo?.cost
-                ? +priceInfo?.cost * (cost && cost !== '0 %' ? (100 - +cost.slice(0, -1)) / 100 : 1)
+                ? +priceInfo?.cost * (cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1)
                 : 0),
           );
         }
       }
       // помощник
       if (priceInfo?.isHelp && priceInfo?.helpValue !== '0' && priceInfo?.helpValue) {
-        if (isHelp && helpValue && helpValue !== '0 %') {
+        if (isHelp && helpValue && helpValue !== '0%') {
           promo.push(
             +priceInfo.helpValue * ((100 - +helpValue.slice(0, -1)) / 100) +
               (priceInfo?.cost !== '0' && priceInfo?.cost
-                ? +priceInfo?.cost * (cost && cost !== '0 %' ? (100 - +cost.slice(0, -1)) / 100 : 1)
+                ? +priceInfo?.cost * (cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1)
                 : 0),
           );
         } else {
           promo.push(
             +priceInfo.helpValue +
               (priceInfo?.cost !== '0' && priceInfo?.cost
-                ? +priceInfo?.cost * (cost && cost !== '0 %' ? (100 - +cost.slice(0, -1)) / 100 : 1)
+                ? +priceInfo?.cost * (cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1)
                 : 0),
           );
         }
@@ -228,36 +228,36 @@ export const DiscountInfo = ({ locationType, setPromotion, priceInfo }) => {
         priceInfo?.withoutNormValue !== '0' &&
         priceInfo?.withoutNormValue
       ) {
-        if (isWithoutNorm && withoutNormValue && withoutNormValue !== '0 %') {
+        if (isWithoutNorm && withoutNormValue && withoutNormValue !== '0%') {
           promo.push(
             +priceInfo.withoutNormValue * ((100 - +withoutNormValue.slice(0, -1)) / 100) +
               (priceInfo?.cost !== '0' && priceInfo?.cost
-                ? +priceInfo?.cost * (cost && cost !== '0 %' ? (100 - +cost.slice(0, -1)) / 100 : 1)
+                ? +priceInfo?.cost * (cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1)
                 : 0),
           );
         } else {
           promo.push(
             +priceInfo.withoutNormValue +
               (priceInfo?.cost !== '0' && priceInfo?.cost
-                ? +priceInfo?.cost * (cost && cost !== '0 %' ? (100 - +cost.slice(0, -1)) / 100 : 1)
+                ? +priceInfo?.cost * (cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1)
                 : 0),
           );
         }
       }
       // с нормой
       if (priceInfo?.isWithNorm && priceInfo?.withNormValue !== '0' && priceInfo?.withNormValue) {
-        if (isWithNorm && withNormValue && withNormValue !== '0 %') {
+        if (isWithNorm && withNormValue && withNormValue !== '0%') {
           promo.push(
             +priceInfo.withNormValue * ((100 - +withNormValue.slice(0, -1)) / 100) +
               (priceInfo?.cost !== '0' && priceInfo?.cost
-                ? +priceInfo?.cost * (cost && cost !== '0 %' ? (100 - +cost.slice(0, -1)) / 100 : 1)
+                ? +priceInfo?.cost * (cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1)
                 : 0),
           );
         } else {
           promo.push(
             +priceInfo.withNormValue +
               (priceInfo?.cost !== '0' && priceInfo?.cost
-                ? +priceInfo?.cost * (cost && cost !== '0 %' ? (100 - +cost.slice(0, -1)) / 100 : 1)
+                ? +priceInfo?.cost * (cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1)
                 : 0),
           );
         }
@@ -270,13 +270,13 @@ export const DiscountInfo = ({ locationType, setPromotion, priceInfo }) => {
             priceInfo?.customRates?.find(item => item.name === cr.name)?.value !== '0' &&
             priceInfo?.customRates?.find(item => item.name === cr.name)?.value
           ) {
-            if (cr.checked && cr.value && cr.value !== '0 %') {
+            if (cr.checked && cr.value && cr.value !== '0%') {
               promo.push(
                 +priceInfo?.customRates?.find(item => item.name === cr.name)?.value *
                   ((100 - +cr.value.slice(0, -1)) / 100) +
                   (priceInfo?.cost !== '0' && priceInfo?.cost
                     ? +priceInfo?.cost *
-                      (cost && cost !== '0 %' ? (100 - +cost.slice(0, -1)) / 100 : 1)
+                      (cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1)
                     : 0),
               );
             } else {
@@ -284,7 +284,7 @@ export const DiscountInfo = ({ locationType, setPromotion, priceInfo }) => {
                 +priceInfo?.customRates?.find(item => item.name === cr.name)?.value +
                   (priceInfo?.cost !== '0' && priceInfo?.cost
                     ? +priceInfo?.cost *
-                      (cost && cost !== '0 %' ? (100 - +cost.slice(0, -1)) / 100 : 1)
+                      (cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1)
                     : 0),
               );
             }
@@ -301,7 +301,7 @@ export const DiscountInfo = ({ locationType, setPromotion, priceInfo }) => {
         // проверить
         Math?.min(...priceInfo?.customRates.map(cr => Number(cr.checked && Number(cr.value)))) === 0
       ) {
-        if (cost && cost !== '0 %') {
+        if (cost && cost !== '0%') {
           promo.push(+priceInfo.cost * ((100 - +cost.slice(0, -1)) / 100));
         } else {
           promo.push(+priceInfo.cost);
@@ -444,7 +444,7 @@ export const DiscountInfo = ({ locationType, setPromotion, priceInfo }) => {
                         caughtValue: interestData.interest,
                       }}
                       onChange={({ caughtValue }) => setCurrentPromotionGroup({ caughtValue })}
-                      value={caughtValue || '0 %'}
+                      value={caughtValue || '0%'}
                       button
                       isLine
                     />
@@ -461,7 +461,7 @@ export const DiscountInfo = ({ locationType, setPromotion, priceInfo }) => {
                       onChange={({ withoutNormValue }) =>
                         setCurrentPromotionGroup({ withoutNormValue })
                       }
-                      value={withoutNormValue || '0 %'}
+                      value={withoutNormValue || '0%'}
                       button
                       isLine
                     />
@@ -476,7 +476,7 @@ export const DiscountInfo = ({ locationType, setPromotion, priceInfo }) => {
                         withNormValue: interestData.interest,
                       }}
                       onChange={({ withNormValue }) => setCurrentPromotionGroup({ withNormValue })}
-                      value={withNormValue || '0 %'}
+                      value={withNormValue || '0%'}
                       button
                       isLine
                     />
@@ -491,7 +491,7 @@ export const DiscountInfo = ({ locationType, setPromotion, priceInfo }) => {
                         helpValue: interestData.interest,
                       }}
                       onChange={({ helpValue }) => setCurrentPromotionGroup({ helpValue })}
-                      value={helpValue || '0 %'}
+                      value={helpValue || '0%'}
                       button
                       isLine
                     />
@@ -573,7 +573,7 @@ export const DiscountInfo = ({ locationType, setPromotion, priceInfo }) => {
                 cost: interestData.interest,
               }}
               onChange={({ cost }) => setCurrentPromotionGroup({ cost })}
-              value={cost || '0 %'}
+              value={cost || '0%'}
               button
               isLine
             />

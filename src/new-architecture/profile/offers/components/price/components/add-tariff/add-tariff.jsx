@@ -24,6 +24,8 @@ export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
     updateFunction: updateProfile,
   } = useProfile();
 
+  console.log(checkedDay, checked, checkedNight);
+
   const selectedLocation = useMemo(
     () => locations?.find(location => location.id === selectedLocationId) || locations[0],
     [locations, selectedLocationId, useProfile],
@@ -95,7 +97,9 @@ export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
               }}
             >
               <Dropdown
-                items={locations?.map(({ name: label, id: value }) => ({ label, value }))}
+                items={locations
+                  ?.filter(location => location.type === 'FISHING')
+                  ?.map(({ name: label, id: value }) => ({ label, value }))}
                 // eslint-disable-next-line unicorn/consistent-destructuring
                 value={selectedLocation?.id}
                 onChange={id => {
@@ -131,15 +135,24 @@ export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
                   </p>
                   <div className="flex justify-between" style={{ marginBottom: px(20) }}>
                     <p>День</p>
-                    <CheckboxField checked={checkedDay} onChange={prev => setCheckedDay(!prev)} />
+                    <CheckboxField
+                      style={{ height: px(25), width: px(25) }}
+                      checked={checkedDay}
+                      onChange={prev => setCheckedDay(!prev)}
+                    />
                   </div>
                   <div className="flex justify-between" style={{ marginBottom: px(20) }}>
                     <p>Сутки</p>
-                    <CheckboxField checked={checked} onChange={prev => setChecked(!prev)} />
+                    <CheckboxField
+                      style={{ height: px(25), width: px(25) }}
+                      checked={checked}
+                      onChange={prev => setChecked(!prev)}
+                    />
                   </div>
                   <div className="flex justify-between" style={{ marginBottom: px(20) }}>
                     <p>Ночь</p>
                     <CheckboxField
+                      style={{ height: px(25), width: px(25) }}
                       checked={checkedNight}
                       onChange={prev => setCheckedNight(!prev)}
                     />
