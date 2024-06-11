@@ -97,6 +97,7 @@ const Stack = () => {
       .finally(() => setProfile({ loading: false }));
   };
 
+  // HARD RELOAD ON HISTORY POP ACTION (BROWSER BACK BUTTON)
   useEffect(() => {
     const handlePopAction = event => {
       const historyTraversal =
