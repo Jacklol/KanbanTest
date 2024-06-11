@@ -500,8 +500,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
               ) : sector?.watersideObject?.includes?.('hotel') ? (
                 <HotelIcon
                   style={{
-                    height: px(32),
-                    width: px(32),
+                    height: px(34.262),
+                    width: px(29.446),
                     color: active ? '#000000' : '#FFFFFF',
                   }}
                 />
