@@ -98,11 +98,29 @@ const Stack = () => {
   };
 
   useEffect(() => {
+    const handlePopAction = event => {
+      const historyTraversal =
+        event.persisted ||
+        // eslint-disable-next-line unicorn/no-typeof-undefined
+        (typeof window.performance !== 'undefined' && window.performance.navigation.type === 2);
+      if (historyTraversal) {
+        // Handle page restore.
+        window.location.reload();
+      }
+    };
+    window.addEventListener('pageshow', handlePopAction);
+
+    return () => {
+      window.removeEventListener('pageshow', handlePopAction);
+    };
+  }, []);
+
+  useEffect(() => {
     if (onStack) {
       setUpdateProfileFunction(() => getData);
       getData();
     }
-  }, [onStack, navType === 'POP']);
+  }, [onStack]);
 
   return (
     <Routes>
