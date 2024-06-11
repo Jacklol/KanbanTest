@@ -1,6 +1,13 @@
 import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
-import { matchRoutes, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import {
+  matchRoutes,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigationType,
+} from 'react-router-dom';
 
 import { AccountControl } from '../../pages/AccountControlPage';
 import { UserCompetitionPage } from '../../pages/UserCompetition';
@@ -75,6 +82,7 @@ const Stack = () => {
   const activeType = useSelector(authActiveType);
   const location = useLocation();
   const onStack = !!matchRoutes(ROUTES, location);
+  const navType = useNavigationType();
 
   const {
     data: profileData,
@@ -88,6 +96,25 @@ const Stack = () => {
       .then(setProfile)
       .finally(() => setProfile({ loading: false }));
   };
+
+  // HARD RELOAD ON HISTORY POP ACTION (BROWSER BACK BUTTON)
+  useEffect(() => {
+    const handlePopAction = event => {
+      const historyTraversal =
+        event.persisted ||
+        // eslint-disable-next-line unicorn/no-typeof-undefined
+        (typeof window.performance !== 'undefined' && window.performance.navigation.type === 2);
+      if (historyTraversal) {
+        // Handle page restore.
+        window.location.reload();
+      }
+    };
+    window.addEventListener('pageshow', handlePopAction);
+
+    return () => {
+      window.removeEventListener('pageshow', handlePopAction);
+    };
+  }, []);
 
   useEffect(() => {
     if (onStack) {
