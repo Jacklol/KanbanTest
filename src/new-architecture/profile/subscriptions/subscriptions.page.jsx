@@ -239,7 +239,7 @@ export const SubscriptionsPage = () => {
 
       console.log('RESPONSE', response);
 
-      if (response?.payment_link) window.open(response?.payment_link, '_self');
+      if (response?.payment_link) window.open(response?.payment_link, '_parent');
 
       await updateProfile();
       setFetchLoading(false);
