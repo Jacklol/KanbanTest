@@ -42,7 +42,6 @@ export const FaceIdPage = () => {
 
   const onClickButtonSubmit = () => {
     navigate('/login');
-    setCode('');
   };
 
   const handleClose = () => {};
