@@ -114,7 +114,7 @@ export const userCompetitionData = props => [
     width: 24.964,
     height: 25.423,
     viewBox: '0 0 24.964 25.423',
-    link: 'user-competition',
+    link: 'chat-with-support',
     bottom: px(23),
   },
   {
