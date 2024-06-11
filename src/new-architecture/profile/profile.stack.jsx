@@ -1,6 +1,13 @@
 import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
-import { matchRoutes, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import {
+  matchRoutes,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigationType,
+} from 'react-router-dom';
 
 import { AccountControl } from '../../pages/AccountControlPage';
 import { UserCompetitionPage } from '../../pages/UserCompetition';
@@ -75,6 +82,7 @@ const Stack = () => {
   const activeType = useSelector(authActiveType);
   const location = useLocation();
   const onStack = !!matchRoutes(ROUTES, location);
+  const navType = useNavigationType();
 
   const {
     data: profileData,
@@ -94,7 +102,7 @@ const Stack = () => {
       setUpdateProfileFunction(() => getData);
       getData();
     }
-  }, [onStack]);
+  }, [onStack, navType === 'POP']);
 
   return (
     <Routes>
