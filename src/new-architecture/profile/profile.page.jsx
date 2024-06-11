@@ -308,7 +308,6 @@ export const ProfilePage = () => {
             show={showAvatarLoaderModal}
             onClose={() => setShowAvatarLoaderModal(false)}
             onChange={async ({ avatar }) => {
-              console.log(avatar);
               try {
                 if (avatar?.src) {
                   const formData = new FormData();
