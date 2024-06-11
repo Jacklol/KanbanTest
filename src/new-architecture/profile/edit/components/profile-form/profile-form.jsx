@@ -33,9 +33,6 @@ export const ProfileForm = ({ profile }) => {
   const [rec1Error, setRec1Error] = useState(false);
   const [rec2Error, setRec2Error] = useState(false);
 
-  const [other1, setOther1] = useState('');
-  const [other2, setOther2] = useState('');
-
   useEffect(() => {
     const rec1 = fields?.recommends?.[0];
     const rec2 = fields?.recommends?.[1];
@@ -546,6 +543,7 @@ export const ProfileForm = ({ profile }) => {
             style={{
               marginRight: px(-15),
               marginLeft: px(-15),
+              marginBottom: px(24),
             }}
           >
             <DynamicImageSlider
@@ -564,36 +562,6 @@ export const ProfileForm = ({ profile }) => {
             />
           </div>
 
-          <SettingProfileTitles
-            gap={px(21.9)}
-            bottom={px(22)}
-            top={px(24)}
-            iconType={TypesIcon.PASSPORT}
-            iconViewBox="0 0 26.116 34.821"
-            iconWidth={px(26.116)}
-            iconHeight={px(34.821)}
-            title="Другое"
-          />
-          <InputWithMask
-            title="Что-то другое"
-            mask="99 99 999999"
-            maskChar="X"
-            value={other1 || ''}
-            onChange={value => setOther1(value)}
-            style={{
-              marginBottom: px(10),
-            }}
-          />
-          <InputWithMask
-            title="Что-то другое"
-            mask="******..."
-            maskChar="O"
-            value={other2 || ''}
-            onChange={value => setOther2(value)}
-            style={{
-              marginBottom: px(10),
-            }}
-          />
           <StyledInput
             title="Дата регистрации"
             placeholder=""
