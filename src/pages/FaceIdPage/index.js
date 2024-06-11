@@ -289,7 +289,7 @@ export const FaceIdPage = () => {
           onClickButtonClose={onClickButtonClose}
           buttonLeftText="Отмена"
           buttonRightText="Выйти"
-          height={px(150)}
+          // height={px(150)}
           paddingLeftRight={px(10)}
         />
       )}
