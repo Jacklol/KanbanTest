@@ -1,3 +1,4 @@
+/* eslint-disable sonarjs/no-duplicate-string */
 /* eslint-disable consistent-return */
 /* eslint-disable import/no-unresolved */
 import map1 from '@assets/images/apples-maps.png';
@@ -730,6 +731,50 @@ export const ObjectPage = () => {
                       >
                         Карта местности
                       </p>
+                      <div className="relative">
+                        <div
+                          className="absolute flex"
+                          style={{ left: px(75), gap: px(10), top: px(116), zIndex: 5 }}
+                        >
+                          <CircleButton
+                            onClick={openBooking}
+                            icon={{
+                              type: TypesIcon.CHAIR,
+                              viewBox: '0 0 24.1 26.8',
+                              width: px(24.1),
+                              height: px(26.8),
+                            }}
+                            className="!bg-[#0A84FE]"
+                          />
+                          <CircleButton
+                            onClick={() => setShowAdPopup(true)}
+                            icon={{
+                              type: TypesIcon.DIRECTION,
+                              viewBox: '0 0 23.4 23.4',
+                              width: px(23.4),
+                              height: px(23.4),
+                              fill: '#0A84FE',
+                            }}
+                          />
+                          <CircleButton
+                            onClick={handleFavourites}
+                            icon={{
+                              type: TypesIcon.STAR,
+                              viewBox: '0 0 27.5 26.233',
+                              width: px(27.5),
+                              height: px(26.233),
+                              fill: favouritesCards?.some(item => item?.eventId === object?.id)
+                                ? 'white'
+                                : '#0a84fe',
+                            }}
+                            className={`${
+                              favouritesCards?.some(item => item?.eventId === object?.id)
+                                ? '!bg-[#39CA1C]'
+                                : ''
+                            }`}
+                          />
+                        </div>
+                      </div>
                       <YMaps className="w-full" style={{ height: px(290) }}>
                         <div style={{ height: px(290) }}>
                           <Map
@@ -746,13 +791,218 @@ export const ObjectPage = () => {
                         </div>
                       </YMaps>
                       <div
-                        style={{ paddingBottom: px(80), paddingTop: px(19), paddingLeft: px(15) }}
+                        className="flex flex-col"
+                        style={{
+                          paddingBottom: px(80),
+                          paddingTop: px(19),
+                          paddingLeft: px(15),
+                          gap: px(18),
+                        }}
                       >
                         <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                           ID кабинета: {id}
                         </p>
+                        {object?.EventContact?.mainPhone && (
+                          <div>
+                            <p
+                              className="opacity-50"
+                              style={{
+                                fontSize: px(20),
+                                lineHeight: px(26),
+                                fontWeight: 400,
+                              }}
+                            >
+                              <span className="inline-block" style={{ width: px(118) }}>
+                                Телефон 1
+                              </span>
+                              {object?.EventContact?.mainPhoneStartTime &&
+                                object?.EventContact?.mainPhoneEndTime && (
+                                  <span className="inline-block">{`${
+                                    object?.EventContact?.mainPhoneStartTime === 'Время.'
+                                      ? ''
+                                      : object?.EventContact?.mainPhoneStartTime
+                                  } ${
+                                    object?.EventContact?.mainPhoneStartTime === 'Время.' ||
+                                    object?.EventContact?.mainPhoneEndTime === 'Период'
+                                      ? ''
+                                      : '-'
+                                  } ${
+                                    object?.EventContact?.mainPhoneEndTime === 'Период'
+                                      ? ''
+                                      : object?.EventContact?.mainPhoneEndTime
+                                  }`}</span>
+                                )}
+                            </p>
+                            <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
+                              {object?.EventContact?.mainPhone}
+                            </p>
+                          </div>
+                        )}
+
+                        {object?.EventContact?.secondaryPhone && (
+                          <div>
+                            <p
+                              className="opacity-50"
+                              style={{
+                                fontSize: px(20),
+                                lineHeight: px(26),
+                                fontWeight: 400,
+                              }}
+                            >
+                              <span className="inline-block" style={{ width: px(118) }}>
+                                Телефон 2
+                              </span>
+                              {object?.EventContact?.secondaryPhoneStartTime &&
+                                object?.EventContact?.secondaryPhoneEndTime && (
+                                  <span className="inline-block">{`${
+                                    object?.EventContact?.secondaryPhoneStartTime === 'Время.'
+                                      ? ''
+                                      : object?.EventContact?.secondaryPhoneStartTime
+                                  } ${
+                                    object?.EventContact?.secondaryPhoneStartTime === 'Время.' ||
+                                    object?.EventContact?.secondaryPhoneEndTime === 'Период'
+                                      ? ''
+                                      : '-'
+                                  } ${
+                                    object?.EventContact?.secondaryPhoneEndTime === 'Период'
+                                      ? ''
+                                      : object?.EventContact?.secondaryPhoneEndTime
+                                  }`}</span>
+                                )}
+                            </p>
+                            <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
+                              {object?.EventContact?.secondaryPhone}
+                            </p>
+                          </div>
+                        )}
+
+                        {object?.EventContact?.email && (
+                          <div>
+                            <p
+                              className="opacity-50"
+                              style={{
+                                fontSize: px(20),
+                                lineHeight: px(26),
+                                fontWeight: 400,
+                              }}
+                            >
+                              Почта электронная
+                            </p>
+                            <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
+                              {object?.EventContact?.email}
+                            </p>
+                          </div>
+                        )}
+
+                        {object?.EventContact?.websiteLink && (
+                          <div>
+                            <p
+                              className="opacity-50"
+                              style={{
+                                fontSize: px(20),
+                                lineHeight: px(26),
+                                fontWeight: 400,
+                              }}
+                            >
+                              Web-страница сайта
+                            </p>
+                            <a
+                              href={object?.EventContact?.websiteLink}
+                              className="line-clamp-1 text-ellipsis break-words"
+                              style={{
+                                width: px(290),
+                                fontSize: px(20),
+                                lineHeight: px(26),
+                                fontWeight: 400,
+                                color: '#0A84FE',
+                              }}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              {object?.EventContact?.websiteLink}
+                            </a>
+                          </div>
+                        )}
+
+                        {object?.EventContact?.socialPageLink && (
+                          <div>
+                            <p
+                              className="opacity-50"
+                              style={{
+                                fontSize: px(20),
+                                lineHeight: px(26),
+                                fontWeight: 400,
+                              }}
+                            >
+                              Страница в соц. сети
+                            </p>
+                            <a
+                              href={object?.EventContact?.socialPageLink}
+                              className="line-clamp-1 text-ellipsis break-words"
+                              style={{
+                                width: px(290),
+                                fontSize: px(20),
+                                lineHeight: px(26),
+                                fontWeight: 400,
+                                color: '#0A84FE',
+                              }}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              {object?.EventContact?.socialPageLink}
+                            </a>
+                          </div>
+                        )}
+
+                        <div
+                          className="flex justify-center"
+                          style={{ gap: px(46), width: px(290), paddingTop: px(10) }}
+                        >
+                          {object?.EventContact?.whatsAppLink && (
+                            <a
+                              href={object?.EventContact?.whatsAppLink}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              <Icon
+                                width={px(50)}
+                                height={px(50)}
+                                viewBox="0 0 50 50"
+                                type={TypesIcon.WHATSUP}
+                              />
+                            </a>
+                          )}
+                          {object?.EventContact?.telegramLink && (
+                            <a
+                              href={object?.EventContact?.telegramLink}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              <Icon
+                                width={px(51)}
+                                height={px(51)}
+                                viewBox="0 0 51 51"
+                                type={TypesIcon.TELEGRAM}
+                              />
+                            </a>
+                          )}
+                          {object?.EventContact?.viberLink && (
+                            <a
+                              href={object?.EventContact?.viberLink}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              <Icon
+                                width={px(50)}
+                                height={px(54)}
+                                viewBox="0 0 28.814 31.106"
+                                type={TypesIcon.VIBERSMALL}
+                              />
+                            </a>
+                          )}
+                        </div>
                       </div>
-                      <div
+                      {/* <div
                         className="absolute flex"
                         style={{ left: px(75), gap: px(10), bottom: px(241) }}
                       >
@@ -793,7 +1043,7 @@ export const ObjectPage = () => {
                               : ''
                           }`}
                         />
-                      </div>
+                      </div> */}
                     </div>
                   ),
                 },
