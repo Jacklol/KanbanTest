@@ -17,6 +17,21 @@ export const ObjectOffersIcons = ({ icons }) => (
     <Swiper spaceBetween={8} slidesPerView={6}>
       {icons
         ?.filter(icon => icon.visible === true)
+        .sort((a, b) => {
+          if (a.active && (a.label === 'ЗИМНЯЯ СО ЛЬДА' || a.label === 'FREE ZONE')) {
+            return -1;
+          }
+          if (a.active && (b.label === 'ЗИМНЯЯ СО ЛЬДА' || b.label === 'FREE ZONE')) {
+            return 1;
+          }
+          if (a.active && !b.active) {
+            return -1;
+          }
+          if (!a.active && b.active) {
+            return 1;
+          }
+          return 0;
+        })
         .map(icon => (
           <SwiperSlide key={icon?.id}>
             <div

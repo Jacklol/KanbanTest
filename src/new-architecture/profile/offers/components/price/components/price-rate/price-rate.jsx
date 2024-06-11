@@ -472,7 +472,7 @@ export const PriceRate = ({
           <TariffCard
             price={priceValue || '0'}
             isSunActive
-            time={priceStart || '00:00'}
+            startTime={priceStart || '00:00'}
             endTime={priceEnd || '00:00'}
             typeTime={type}
             promotion={promotion}

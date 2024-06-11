@@ -32,6 +32,7 @@ export const FieldView = ({
       <Checkbox
         className={`search-menu-filter-block-checkbox ${checkBox === 'green' && 'green'}`}
         checked
+        onChange={() => {}}
       />
     ) : option?.number ? (
       <p>{option?.number}</p>

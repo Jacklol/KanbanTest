@@ -6,7 +6,7 @@ import { Icon } from './Icon';
 
 export const TariffCard = ({
   price,
-  time,
+  startTime,
   endTime,
   typeTime,
   bgClassName,
@@ -62,7 +62,9 @@ export const TariffCard = ({
         lineHeight: px(20),
       }}
       className="font-light text-[#FFFFFF] opacity-50"
-    >{`${time || '00'}-${endTime || '00'}`}</p>
+    >
+      {`${startTime || '00'}-${endTime || '00'}`}
+    </p>
     <p
       style={{
         fontSize: px(20),
@@ -116,8 +118,9 @@ export const TariffCard = ({
         style={{
           fontSize: px(20),
           lineHeight: px(26),
+          color: priceColor ?? '#39CA1C',
         }}
-        className={`${priceColor ? `text-[${priceColor}]` : 'text-[#39CA1C]'} font-normal`}
+        className="font-normal"
       >
         {price || '0000'}
       </p>
@@ -127,8 +130,9 @@ export const TariffCard = ({
         style={{
           fontSize: px(20),
           lineHeight: px(26),
+          color: priceColor ?? '#39CA1C',
         }}
-        className={`${priceColor ? `text-[${priceColor}]` : 'text-[#39CA1C]'} font-normal`}
+        className="font-normal"
       >
         {price || '0000'}
       </p>

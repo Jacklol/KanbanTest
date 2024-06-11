@@ -30,7 +30,11 @@ export const ObjectOffersCharacteristics = ({ characteristicsItems }) => {
                 <div key={key} className="search-menu-filter-block-item selected">
                   <h5 style={{ color: '#ffffff' }}>{option?.label}</h5>
                   {!option?.withoutCheckbox && (
-                    <Checkbox className="search-menu-filter-block-checkbox" checked />
+                    <Checkbox
+                      className="search-menu-filter-block-checkbox"
+                      checked
+                      onChange={() => {}}
+                    />
                   )}
                   {option?.withNumber && (
                     <p
@@ -58,7 +62,7 @@ export const ObjectOffersCharacteristics = ({ characteristicsItems }) => {
                       <p style={{ color: '#ffffff' }}>{option.label}</p>
                     </div>
                   </div>
-                  <Checkbox checked />
+                  <Checkbox checked onChange={() => {}} />
                 </div>
               ),
             )}
