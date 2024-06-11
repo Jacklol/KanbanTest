@@ -12,7 +12,9 @@ import { BackButton } from '../../new-architecture/shared';
 export const BlockedPage = () => {
   const navigate = useNavigate();
   const { pathname, state } = useLocation();
-  const handleNavigate = () => {};
+  const handleNavigate = () => {
+    navigate('/');
+  };
 
   const incomingDate = new Date(state?.time);
 
