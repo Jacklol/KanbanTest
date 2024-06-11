@@ -64,7 +64,7 @@ export const DemandPage = () => {
               </p>
             </div>
 
-            <div
+            {/* <div
               style={{
                 gap: px(5),
                 marginBottom: px(20),
@@ -90,7 +90,7 @@ export const DemandPage = () => {
               >
                 {`Формат: jpg, jpeg, png, gif\nРазмер: не более 25 МБ\nмммиип: таптаптаптапап`}
               </p>
-            </div>
+            </div> */}
             <div className="flex flex-col">
               <p
                 className="font-normal opacity-50"
@@ -127,7 +127,7 @@ export const DemandPage = () => {
                   lineHeight: px(20),
                 }}
               >
-                {`\nЗапрещенные товары и услуги:\nЕсли вы не уверены, разрешено ли на … \nваше предложение, обратитесь в `}
+                {`\nЗапрещенные товары и услуги:\nЕсли вы не уверены, разрешено ли ваше предложение, обратитесь в `}
               </p>
 
               <Link
