@@ -173,8 +173,6 @@ export const ClubCardViewModal = ({
   };
   const [showInfo, setShowInfo] = useState(false);
 
-  console.log(clubCardData);
-
   return (
     <>
       <RegistrationCardModal
@@ -250,7 +248,7 @@ export const ClubCardViewModal = ({
                         >
                           <h3
                             className={`font-[300] uppercase ${
-                              clubCardData?.logoUrl || clubCardData ? 'text-black' : 'text-white'
+                              clubCardData?.logoUrl || clubCardData ? 'text-white' : 'text-black'
                             }`}
                             style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(5) }}
                           >
@@ -259,7 +257,7 @@ export const ClubCardViewModal = ({
                           <div className="flex w-full items-center justify-between">
                             <p
                               className={`font-[300] ${
-                                clubCardData?.logoUrl || clubCardData ? 'text-black' : 'text-white'
+                                clubCardData?.logoUrl || clubCardData ? 'text-white' : 'text-black'
                               }`}
                               style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(5) }}
                             >
@@ -270,7 +268,7 @@ export const ClubCardViewModal = ({
                             </p>
                             <p
                               className={`font-[300] ${
-                                clubCardData?.logoUrl || clubCardData ? 'text-black' : 'text-white'
+                                clubCardData?.logoUrl || clubCardData ? 'text-white' : 'text-black'
                               }`}
                               style={{ fontSize: px(20), lineHeight: px(26) }}
                             >
