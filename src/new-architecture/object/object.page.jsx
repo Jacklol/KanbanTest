@@ -285,7 +285,7 @@ export const ObjectPage = () => {
                 {
                   title: 'Описание',
                   body: (
-                    <div className="container">
+                    <div className="container" key="14">
                       {object?.description && (
                         <p
                           style={{
@@ -319,6 +319,7 @@ export const ObjectPage = () => {
                   body: (
                     <div
                       className="container"
+                      key="15"
                       style={{
                         minHeight: activeTab === 'Предложения' ? `calc(100dvh - ${px(60)})` : '0',
                       }}
@@ -451,6 +452,7 @@ export const ObjectPage = () => {
                     body: (
                       <div
                         className="cursor-pointer"
+                        key="16"
                         style={{
                           marginBottom: px(20),
                           minHeight: activeTab === 'Галерея' ? `calc(100dvh - ${px(60)})` : '0',
@@ -485,6 +487,7 @@ export const ObjectPage = () => {
                   body: (
                     <div
                       className="cursor-pointer"
+                      key="17"
                       style={{
                         marginBottom: px(20),
                         minHeight: activeTab === 'Новости' ? `calc(100dvh - ${px(60)})` : '0',
@@ -524,6 +527,7 @@ export const ObjectPage = () => {
                   body: (
                     <div
                       className="container cursor-pointer"
+                      key="18"
                       style={{
                         marginBottom: px(20),
                         minHeight:
@@ -564,6 +568,7 @@ export const ObjectPage = () => {
                     body: (
                       <div
                         className="container cursor-pointer"
+                        key="19"
                         style={{
                           paddingRight: px(10),
                           marginBottom: px(40),
@@ -599,6 +604,7 @@ export const ObjectPage = () => {
                   body: (
                     <div
                       className="relative cursor-pointer"
+                      key="20"
                       style={{
                         marginBottom: px(20),
                         minHeight: activeTab === 'Клубные карты' ? `calc(100dvh - ${px(60)})` : '0',
@@ -633,6 +639,7 @@ export const ObjectPage = () => {
                   body: (
                     <div
                       className="relative cursor-pointer"
+                      key="21"
                       style={{
                         marginBottom: px(20),
                         minHeight: activeTab === 'Статистика' ? `calc(100dvh - ${px(60)})` : '0',
@@ -680,6 +687,7 @@ export const ObjectPage = () => {
                   body: (
                     <div
                       className="container cursor-pointer"
+                      key="22"
                       style={{
                         marginBottom: px(20),
                         minHeight: activeTab === 'Зал славы' ? `calc(100dvh - ${px(60)})` : '0',
@@ -692,7 +700,7 @@ export const ObjectPage = () => {
                 {
                   title: 'Контакты',
                   body: (
-                    <div style={{ marginBottom: px(20) }} className="relative w-full">
+                    <div style={{ marginBottom: px(20) }} className="relative w-full" key="23">
                       <p
                         style={{
                           fontSize: px(20),
