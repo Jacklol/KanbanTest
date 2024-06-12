@@ -247,7 +247,7 @@ export const CompetitionPage = () => {
                 {
                   title: 'Описание',
                   body: (
-                    <div className="container" key="1">
+                    <div className="container">
                       {cabinet?.description && (
                         <p
                           style={{
@@ -283,7 +283,6 @@ export const CompetitionPage = () => {
                     body: (
                       <div
                         className="cursor-pointer"
-                        key="2"
                         style={{
                           marginBottom: px(20),
                           minHeight: activeTab === 'Галерея' ? `calc(100dvh - ${px(60)})` : '0',
@@ -318,7 +317,6 @@ export const CompetitionPage = () => {
                   body: (
                     <div
                       className="cursor-pointer"
-                      key="3"
                       style={{
                         marginBottom: px(20),
                         minHeight: activeTab === 'Новости' ? `calc(100dvh - ${px(60)})` : '0',
@@ -358,7 +356,6 @@ export const CompetitionPage = () => {
                     body: (
                       <div
                         className="container cursor-pointer"
-                        key="4"
                         style={{
                           paddingRight: px(10),
                           marginBottom: px(40),
@@ -397,10 +394,8 @@ export const CompetitionPage = () => {
                   cabinet?.attachments?.some(image => image.type === 'PROTOCOL') && {
                     title: 'Протоколы',
                     body: (
-                   
                       <div
                         className="container cursor-pointer"
-                        key="5"
                         style={{
                           marginBottom: px(40),
                           paddingRight: px(10),
@@ -437,7 +432,7 @@ export const CompetitionPage = () => {
                 {
                   title: 'Контакты',
                   body: (
-                    <div style={{ marginBottom: px(20) }} className="relative w-full" key="6">
+                    <div style={{ marginBottom: px(20) }} className="relative w-full">
                       <p
                         style={{
                           fontSize: px(20),

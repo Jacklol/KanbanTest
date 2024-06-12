@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { Fragment, useRef, useState } from 'react';
 
 import { px } from '../constants/Px';
 import { numberPx } from '../new-architecture/utils';
@@ -72,9 +72,11 @@ export const Tabs = ({ tabsArray, setActiveTab }) => {
         </div>
       </div>
       <div>
-        {tabsArray?.map(
-          tabsItem => (tab === tabsItem?.title || tab === tabsArray[0]?.title) && tabsItem?.body,
-        )}
+        {tabsArray?.map(tabsItem => (
+          <Fragment key={tabsItem?.title ?? Math.random()}>
+            {(tab === tabsItem?.title || tab === tabsArray[0]?.title) && tabsItem?.body}
+          </Fragment>
+        ))}
       </div>
     </div>
   );

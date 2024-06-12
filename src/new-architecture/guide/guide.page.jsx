@@ -255,7 +255,7 @@ export const GuidePage = () => {
                 {
                   title: 'Описание',
                   body: (
-                    <div className="container" key="7">
+                    <div className="container">
                       {cabinet?.description && (
                         <p
                           style={{
@@ -290,7 +290,6 @@ export const GuidePage = () => {
                     body: (
                       <div
                         className="cursor-pointer"
-                        key="8"
                         style={{
                           marginBottom: px(20),
                           minHeight: activeTab === 'Галерея' ? `calc(100dvh - ${px(60)})` : '0',
@@ -330,7 +329,6 @@ export const GuidePage = () => {
                   body: (
                     <div
                       className="cursor-pointer"
-                      key="10"
                       style={{
                         marginBottom: px(20),
                         minHeight: activeTab === 'Новости' ? `calc(100dvh - ${px(60)})` : '0',
@@ -370,7 +368,6 @@ export const GuidePage = () => {
                     body: (
                       <div
                         className="container cursor-pointer"
-                        key="11"
                         style={{
                           paddingRight: px(10),
                           marginBottom: px(40),
@@ -411,7 +408,6 @@ export const GuidePage = () => {
                     body: (
                       <div
                         className="container cursor-pointer"
-                        key="12"
                         style={{
                           marginBottom: px(40),
                           minHeight: activeTab === 'Протоколы' ? `calc(100dvh - ${px(60)})` : '0',
@@ -438,7 +434,7 @@ export const GuidePage = () => {
                 {
                   title: 'Контакты',
                   body: (
-                    <div style={{ marginBottom: px(20) }} className="relative w-full" key="13">
+                    <div style={{ marginBottom: px(20) }} className="relative w-full">
                       <p
                         style={{
                           fontSize: px(20),
