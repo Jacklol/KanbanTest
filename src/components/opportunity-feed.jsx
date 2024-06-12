@@ -16,7 +16,7 @@ const OPPORTUNITY_ITEMS = [
     secondLine: 'закрытом чате',
     image: chat,
     marginBottom: 70,
-    marginTop: 19,
+    marginTop: 30,
     button: {
       title: 'Войти',
     },
@@ -28,7 +28,7 @@ const OPPORTUNITY_ITEMS = [
     secondLine: 'Наблюдения',
     image: diary,
     marginBottom: 70,
-    marginTop: 19,
+    marginTop: 30,
     button: {
       title: 'Открыть',
     },
@@ -40,7 +40,7 @@ const OPPORTUNITY_ITEMS = [
     secondLine: 'Опыт. Исследования',
     image: stats,
     marginBottom: 41,
-    marginTop: 19,
+    marginTop: 30,
     button: {
       title: 'Изучить',
     },
@@ -79,11 +79,11 @@ export const OpportunityFeed = () => (
           <img src={item.image} alt={item.title} style={{ margin: '0 auto' }} />
           <div className="text-center text-white" style={{ marginTop: px(item.marginTop) }}>
             <p style={{ fontSize: px(32), lineHeight: px(32) }}>{item.title}</p>
-            <p className="opacity-50" style={{ fontSize: px(15), lineHeight: px(20) }}>
+            <p className="font-normal opacity-50" style={{ fontSize: px(15), lineHeight: px(20) }}>
               {item.firstLine}
             </p>
             <p
-              className="opacity-50"
+              className="font-normal opacity-50"
               style={{ fontSize: px(15), lineHeight: px(20), marginBottom: px(10) }}
             >
               {item.secondLine}
