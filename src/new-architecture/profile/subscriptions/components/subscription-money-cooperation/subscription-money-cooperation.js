@@ -66,7 +66,7 @@ export const SubscriptionMoneyCooperation = props => {
     <div>
       <SubscriptionCooperationTitle
         title="Сотрудничество"
-        description="Взаимодействие с сайто Бронируй и Играй. Условия и Правила. Стоимость и варианты"
+        description="Взаимодействие с сайтом Бронируй и Играй. Условия и Правила. Стоимость и варианты"
       />
       <div style={{ gap: px(20), marginTop: px(20) }} className="flex flex-wrap justify-between">
         {items.map(({ title, coast, profit, id }) => (
