@@ -110,7 +110,6 @@ export const BookingPage = () => {
   } = useBooking();
 
   const [userId, setUserId] = useState(null);
-  const [objectId, setObjectId] = useState(null);
   const [isUserOwnerObject, setIsUserOwnerObject] = useState(null);
   const [dropdownSelected, setDropdownSelected] = useState();
   const [typePage, setTypePage] = useState('FISHING');
@@ -227,14 +226,13 @@ export const BookingPage = () => {
 
   useLayoutEffect(() => {
     dispatch(getProfile()).then(res => setUserId(res.payload.data.id));
-    setObjectId(object?.id);
     setIsUserOwnerObject(object?.createdById === userId);
     setDropdownSelected(
       () =>
         locations?.find(item => item.type === 'FISHING')?.id ||
         locations?.find(item => item.type === 'REST')?.id,
     );
-  }, [userId, objectId]);
+  }, [userId, object]);
 
   return (
     <main>
@@ -349,7 +347,24 @@ export const BookingPage = () => {
         Demonstration Search Sport Modal
       </button>
       {show && <SearchSportModal />}
-
+      <div>
+        <Link
+          style={{
+            display: 'inline-block',
+            fontSize: px(15),
+            color: '#0A84FE',
+            fontWeight: 400,
+            lineHeight: px(18),
+            padding: px(10),
+            borderWidth: px(1),
+            borderColor: 'blue',
+            marginBottom: px(2),
+          }}
+          to={`/booking/${object?.id}/bookable-object`}
+        >
+          Demonstration Bookable Object
+        </Link>
+      </div>
       {/* TODO: remove this test code end */}
     </main>
   );

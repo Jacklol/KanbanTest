@@ -5,6 +5,7 @@ import { matchRoutes, Navigate, Route, Routes, useLocation } from 'react-router-
 
 import { authActiveType, authSelector } from '../../selectors/auth';
 import { AccessReservation } from './access-reservation';
+import { BookableObject } from './bookable-object';
 import { BookingPage } from './booking.page';
 import { BookingProvider } from './context/booking.context';
 import { useBooking } from './hooks';
@@ -27,6 +28,11 @@ const ROUTES = [
     element: TermsAndConditions,
     private_: true,
   },
+  {
+    path: '/booking/:id/bookable-object',
+    element: BookableObject,
+    private_: true,
+  },
 ];
 
 const Stack = () => {
@@ -37,7 +43,8 @@ const Stack = () => {
   const match1 = useMatch('/booking/:id');
   const match2 = useMatch('/booking/:id/access-reservation');
   const match3 = useMatch('/booking/:id/terms-and-conditions');
-  const match = match1 || match2 || match3;
+  const match4 = useMatch('/booking/:id/bookable-object');
+  const match = match1 || match2 || match3 || match4;
   const objectId = match?.params?.id;
   const { setData: setBooking, setUpdateFunction: setUpdateBookingFunction } = useBooking();
 
