@@ -10,6 +10,7 @@ import addPlus from './icons/add-plus.svg?react';
 import addProfile from './icons/add-profile.svg?react';
 import adminControl from './icons/admin-control.svg?react';
 import adminList from './icons/admin-list.svg?react';
+import alcove from './icons/alcove.svg?react';
 import alcoveAvatar from './icons/alcove_avatar.svg?react';
 import alphabet from './icons/alphabet.svg?react';
 import analytics from './icons/analytics.svg?react';
@@ -22,8 +23,10 @@ import arrowRight from './icons/arrow-right.svg?react';
 import whiteArrowRight from './icons/arrow-right-white.svg?react';
 import arrowTop from './icons/arrow-top.svg?react';
 import avatarCamera from './icons/avatar-camera.svg?react';
+import awningIcon from './icons/awning-icon.svg?react';
 import Back from './icons/back.svg?react';
 import backet from './icons/backet.svg?react';
+import bathIcon from './icons/bath-icon.svg?react';
 import bathhouseAvatar from './icons/bathhouse_avatar.svg?react';
 import bigBasket from './icons/big-basket.svg?react';
 import bigFish from './icons/big-fish.svg?react';
@@ -35,11 +38,13 @@ import bluePMinus from './icons/blue-minus.svg?react';
 import bluePrice from './icons/blue-price.svg?react';
 import boat from './icons/boat.svg?react';
 import boatAvatar from './icons/boat-avatar.svg?react';
+import boatIcon from './icons/boat-icon.svg?react';
 import booking from './icons/booking.svg?react';
 import building from './icons/building.svg?react';
 import burgerMenu from './icons/burger-menu.svg?react';
 import call from './icons/call.svg?react';
 import camera from './icons/camera.svg?react';
+import canopy from './icons/canopy.svg?react';
 import canopyAvatar from './icons/canopy_avatar.svg?react';
 import cardBack from './icons/card-back.svg?react';
 import card from './icons/card-icon.svg?react';
@@ -59,6 +64,7 @@ import colorBack from './icons/color-back.svg?react';
 import competition from './icons/competition.svg?react';
 import confirm from './icons/confirm.svg?react';
 import control from './icons/control.svg?react';
+import cottageIcon from './icons/cottage-icon.svg?react';
 import cross from './icons/cross.svg?react';
 import deleteCode from './icons/delete-code.svg?react';
 import deleteCodeSmall from './icons/delete-code-small.svg?react';
@@ -84,11 +90,14 @@ import filter from './icons/filter.svg?react';
 import finance from './icons/finance.svg?react';
 import first from './icons/first.svg?react';
 import fish from './icons/fish.svg?react';
+import fishMatIcon from './icons/fish-mat-icon.svg?react';
+import fishingRodIcon from './icons/fishing-rod-icon.svg?react';
 import flagBelarus from './icons/flag-belarus.svg?react';
 import flagRussia from './icons/flag-russia.svg?react';
 import frame from './icons/frame.svg?react';
 import freeZone from './icons/free-zone.svg?react';
 import freeZoneAvatar from './icons/free-zone-avatar.svg?react';
+import freeZoneIcon from './icons/free-zone-icon.svg?react';
 import gallery from './icons/gallery.svg?react';
 import galleryObject from './icons/gallery-object.svg?react';
 import games from './icons/games.svg?react';
@@ -99,9 +108,11 @@ import hallOfGlory from './icons/hall-of-glory.svg?react';
 import hand from './icons/hand.svg?react';
 import headerBell from './icons/header-bell.svg?react';
 import home from './icons/home.svg?react';
+import hotelIcon from './icons/hotel-icon.svg?react';
 import hotelKey from './icons/hotel-key.svg?react';
 import house from './icons/house.svg?react';
 import houseAvatar from './icons/house_avatar.svg?react';
+import houseObject from './icons/house-object.svg?react';
 import Human from './icons/human.svg?react';
 import ice from './icons/ice.svg?react';
 import info from './icons/info.svg?react';
@@ -170,11 +181,14 @@ import sertificate from './icons/sertificate.svg?react';
 import settings from './icons/settings.svg?react';
 import settingsFilter from './icons/settings_filter.svg?react';
 import seven from './icons/seven.svg?react';
+import shipIcon from './icons/ship-icon.svg?react';
+import shore from './icons/shore.svg?react';
 import shoreLandscapeAvatar from './icons/shore_landscape_avatar.svg?react';
 import smallBasket from './icons/small-basket.svg?react';
 import something from './icons/something.svg?react';
 import sort from './icons/sort.svg?react';
 import speed from './icons/speed.svg?react';
+import spinningIcon from './icons/spinning-icon.svg?react';
 import star from './icons/star.svg?react';
 import statistics from './icons/statistics.svg?react';
 import stats from './icons/stats.svg?react';
@@ -202,6 +216,13 @@ import whatsup from './icons/whatsUp.svg?react';
 import whiteLock from './icons/white-lock.svg?react';
 import whiteSearch from './icons/white-seach.svg?react';
 import youtube from './icons/youtube.svg?react';
+import landingNetIcon from './icons/landing-net-icon.svg?react';
+import cageIcon from './icons/cage-icon.svg?react';
+import floatIcon from './icons/float-icon.svg?react';
+import instructorIcon from './icons/instructor-icon.svg?react';
+import grillIcon from './icons/grill-icon.svg?react';
+import lureIcon from './icons/lure-icon.svg?react';
+import iceIcon from './icons/ice-icon.svg?react';
 
 const sprite = {
   [TypesIcon.HAND]: hand,
@@ -577,6 +598,27 @@ const sprite = {
   [TypesIcon.REPAIR]: repair,
   [TypesIcon.COMPETITION]: competition,
   [TypesIcon.ERRORATTENTION]: errorAttention,
+  [TypesIcon.SHORE]: shore,
+  [TypesIcon.CANOPY]: canopy,
+  [TypesIcon.HOUSEOBJECT]: houseObject,
+  [TypesIcon.ALCOVE]: alcove,
+  [TypesIcon.FREEZONEICON]: freeZoneIcon,
+  [TypesIcon.COTTAGEICON]: cottageIcon,
+  [TypesIcon.AWNINGICON]: awningIcon,
+  [TypesIcon.BATHICON]: bathIcon,
+  [TypesIcon.HOTELICON]: hotelIcon,
+  [TypesIcon.BOATICON]: boatIcon,
+  [TypesIcon.SHIPICON]: shipIcon,
+  [TypesIcon.FISHMATICON]: fishMatIcon,
+  [TypesIcon.FISHINGRODICON]: fishingRodIcon,
+  [TypesIcon.SPINNINGICON]: spinningIcon,
+  [TypesIcon.LANDINGNETICON]: landingNetIcon,
+  [TypesIcon.CAGEICON]: cageIcon,
+  [TypesIcon.FLOATICON]: floatIcon,
+  [TypesIcon.INSTRUCTORICON]: instructorIcon,
+  [TypesIcon.GRILLICON]: grillIcon,
+  [TypesIcon.LUREICON]: lureIcon,
+  [TypesIcon.ICEICON]: iceIcon,
 };
 
 export const Icon = props => {
