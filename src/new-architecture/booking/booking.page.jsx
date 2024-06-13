@@ -106,6 +106,7 @@ const arrayOfOffersOwnerRest = [
 export const BookingPage = () => {
   const navigate = useNavigate();
   const {
+    setData: setBooking,
     data: { locations, object },
   } = useBooking();
 
@@ -115,6 +116,7 @@ export const BookingPage = () => {
   const [typePage, setTypePage] = useState('FISHING');
   const { pathname } = useLocation();
   const dispatch = useDispatch();
+
   // TODO: remove demonstrate state show start
   const [show, setShow] = useState(false);
   // TODO: remove demonstrate state show end
@@ -310,6 +312,13 @@ export const BookingPage = () => {
         <div>
           <br />
           <Link
+            onClick={() => {
+              console.log('onClick');
+              setBooking({
+                selectedLocationId: 690,
+                selectedAllowanceSectionGroups: 43,
+              });
+            }}
             style={{
               display: 'inline-block',
               fontSize: px(15),
@@ -321,7 +330,7 @@ export const BookingPage = () => {
               borderColor: 'blue',
               marginBottom: px(2),
             }}
-            to={`/booking/${object?.id}/access-reservation`}
+            to="/booking/access-reservation"
           >
             Demonstration Acets
           </Link>
@@ -349,6 +358,12 @@ export const BookingPage = () => {
       {show && <SearchSportModal />}
       <div>
         <Link
+          onClick={() => {
+            setBooking({
+              selectedLocationId: 690,
+              selectedAllowanceSectionGroups: 43,
+            });
+          }}
           style={{
             display: 'inline-block',
             fontSize: px(15),
@@ -360,7 +375,7 @@ export const BookingPage = () => {
             borderColor: 'blue',
             marginBottom: px(2),
           }}
-          to={`/booking/${object?.id}/bookable-object`}
+          to="/booking/bookable-object/preview"
         >
           Demonstration Bookable Object
         </Link>

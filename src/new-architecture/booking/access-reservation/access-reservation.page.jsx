@@ -2,7 +2,7 @@ import Elips from '@assets/images/elips.png';
 import { isObject } from 'lodash';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import { getProfile } from '../../../actions/profile';
 import { cardHolderFind } from '../../../api/card-holder';
@@ -34,10 +34,14 @@ export const AccessReservation = () => {
   const [inputValue, setInputValue] = useState(false);
   const dispatch = useDispatch();
   const navigate = useNavigate();
-
+  const { pathname } = useLocation();
   const {
-    data: { locations, object },
+    data: { locations, object, selectedLocationId, selectedAllowanceSectionGroups },
   } = useBooking();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   const { departure, recommends, sportAchivments } = userData ?? {};
 
@@ -98,8 +102,11 @@ export const AccessReservation = () => {
 
   useEffect(() => {
     userAchivmentsRef.current = userAchivmentsRef.current.map(achivment => {
-      // TODO: Change locations[2]?.allowanceSectionGroups[0] to selected
-      const { booking } = locations[2]?.allowanceSectionGroups[0] ?? [];
+      const selectedLocationData = locations?.find(item => item.id === selectedLocationId);
+      const allowanceSectionGroups = selectedLocationData?.allowanceSectionGroups?.find(
+        item => item.id === selectedAllowanceSectionGroups,
+      );
+      const { booking } = allowanceSectionGroups;
       const found = booking.find(item => item === achivment.type);
 
       return {
@@ -128,11 +135,7 @@ export const AccessReservation = () => {
 
   return (
     <main>
-      <Header
-        backHandler={() => {
-          navigate(`/object/${object?.id}`);
-        }}
-      />
+      <Header />
       <div
         style={{
           paddingRight: px(15),
@@ -298,7 +301,7 @@ export const AccessReservation = () => {
               fontWeight: 400,
               lineHeight: px(18),
             }}
-            to={`/booking/${object?.id}/terms-and-conditions`}
+            to="/booking/terms-and-conditions"
           >
             Полные Условия и Правила
           </Link>

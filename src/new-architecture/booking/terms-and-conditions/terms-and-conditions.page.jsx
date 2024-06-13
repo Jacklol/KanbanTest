@@ -1,24 +1,23 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 
 import { px } from '../../utils';
 import { useBooking } from '../hooks';
 import { Header } from '../shared/header';
 
 export const TermsAndConditions = () => {
-  const navigate = useNavigate();
-
+  const { pathname } = useLocation();
   const {
     data: { object },
   } = useBooking();
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
     <main>
-      <Header
-        backHandler={() => {
-          navigate(`/booking/${object?.id}/access-reservation`);
-        }}
-      />
+      <Header />
       <div style={{ paddingLeft: px(15), paddingRight: px(15) }}>
         <h1
           style={{

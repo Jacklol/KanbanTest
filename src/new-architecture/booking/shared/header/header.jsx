@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { useNavigate } from 'react-router';
 
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { Icon } from '../../../shared';
@@ -6,6 +7,7 @@ import { px } from '../../../utils';
 import { useBooking } from '../../hooks';
 
 export const Header = ({ backHandler, showLeftBackButton = false, showHeaderTitle = false }) => {
+  const navigate = useNavigate();
   const {
     data: { object },
   } = useBooking();
@@ -34,7 +36,13 @@ export const Header = ({ backHandler, showLeftBackButton = false, showHeaderTitl
       {showLeftBackButton ? (
         <button
           type="button"
-          onClick={backHandler}
+          onClick={() => {
+            if (backHandler) {
+              backHandler();
+              return;
+            }
+            navigate(-1);
+          }}
           style={{
             width: px(12),
             height: px(20),
@@ -97,7 +105,11 @@ export const Header = ({ backHandler, showLeftBackButton = false, showHeaderTitl
       <button
         type="button"
         onClick={() => {
-          backHandler();
+          if (backHandler) {
+            backHandler();
+            return;
+          }
+          navigate(-1);
         }}
         style={{
           display: 'flex',
