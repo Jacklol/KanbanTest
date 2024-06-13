@@ -10,40 +10,99 @@ import { Icon } from '../../shared';
 import { useBooking } from '../hooks';
 import { Header } from '../shared/header';
 
+// const defaultDataBookable = {
+//   name: 'Москоу Кантри Клаб',
+//   address:
+//     'Россия, Московская область, городской округ Красногорск, рабочий поселок Нахабино, ул. Международная',
+//   locationName: 'ПРУД БОБРОВЫЙ',
+//   sectorName: 'Сектор 12, навес',
+//   dateStart: 'Пт, 09 авг',
+//   timeStart: '06:00',
+//   dateEnd: 'Пт, 09 авг',
+//   timeEnd: '20:00',
+//   type: 'РЫБАЛКА',
+//   coast: '2500',
+//   economy: '500',
+//   paymentForReservation: '2000',
+//   rateType: 'ДЕНЬ',
+//   saleType: 'Льготник',
+//   prepayment: '100 %',
+//   paymentAfterCheckIn: '0',
+//   surcharge: '0 %',
+//   reservationNumber: '0000768',
+//   userName: 'ИЛЬЯ МУРОМЕЦ',
+//   userId: '7579086',
+//   people: '1+0',
+//   paymentDate: '10.07.2022 20:54',
+//   paymentType: 'Электронный платеж',
+//   checkNumber: '1324333157',
+// };
+
 const defaultDataBookable = {
-  name: 'Москоу Кантри Клаб',
-  addres:
-    'Россия, Московская область, городской округ Красногорск, рабочий поселок Нахабино, ул. Международная',
-  locationName: 'ПРУД БОБРОВЫЙ',
-  sectorName: 'Сектор 12, навес',
-  dateStart: 'Пт, 09 авг',
-  timeStart: '06:00',
-  dateEnd: 'Пт, 09 авг',
-  timeEnd: '20:00',
-  type: 'РЫБАЛКА',
-  coast: '2500',
-  economy: '500',
-  paymentForReservation: '2000',
-  rateType: 'ДЕНЬ',
-  saleType: 'Льготник',
-  prepayment: '100 %',
-  paymentAfterCheckIn: '0',
-  surcharge: '0 %',
-  reservationNumber: '0000768',
-  userName: 'ИЛЬЯ МУРОМЕЦ',
-  userId: '7579086',
-  people: '1+0',
-  paymentDate: '10.07.2022 20:54',
-  paymentType: 'Электронный платеж',
-  checkNumber: '1324333157',
+  name: '',
+  address: '',
+  locationName: '',
+  sectorName: { title: 'Сектор', value: '', color: '#39CA1C' },
+  dateStart: { title: 'РЕГИСТРАЦИЯ ЗАЕЗДА', value: '', timeValue: '' },
+  dateEnd: { title: 'РЕГИСТРАЦИЯ ОТЪЕЗДА', value: '', timeValue: '' },
+  type: { title: 'КАТЕГОРИЯ', value: '', color: 'white' },
+  coast: { title: 'СТОИМОСТЬ (₽)', value: '', color: 'white' },
+  economy: { title: 'ЭКОНОМИЯ (₽)', value: '', color: 'white' },
+  paymentForReservation: { title: 'К ОПЛАТЕ ДЛЯ БРОНИ (₽)', value: '' },
+  rateType: { title: 'ТАРИФ', value: '', color: 'white' },
+  saleType: { title: 'СКИДКА', value: '', color: 'white' },
+  prepayment: { title: 'ПРЕДОПЛАТА', value: '' },
+  paymentAfterCheckIn: { title: 'К ОПЛАТЕ ПОСЛЕ ЗАЕЗДА (₽)', value: '' },
+  surcharge: { title: 'ДОПЛАТА', value: '' },
+  reservationNumber: { title: 'НОМЕР БРОНИ / E-ticket', value: '' },
+  userName: { title: 'ВЛАДЕЛЕЦ БИЛЕТА', value: '' },
+  userId: { title: 'ID КАБИНЕТА ВЛАДЕЛЕЦ БИЛЕТА', value: '' },
+  people: { title: 'ГОСТЕЙ', value: '' },
+  paymentDate: { title: 'ВРЕМЯ ОПЛАТЫ', value: '' },
+  paymentType: { title: 'СПОСОБ ОПЛАТЫ', value: '' },
+  checkNumber: { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: '' },
+};
+
+const PlaceTypes = {
+  bridge: 'мостик',
+  pontoon: 'пантон',
+  english: 'английский',
+  wild: 'дикий берег',
 };
 
 export const BookableObject = () => {
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const { pathname } = useLocation();
   const {
-    data: { locations, object, selectedLocationId },
+    data: {
+      locations,
+      object,
+      selectedLocationId,
+      selectedSectionId,
+      slectedPriceId,
+      slectedRatesId,
+      selectedDate,
+    },
   } = useBooking();
+
+  useEffect(() => {
+    const selectedLocatioData = locations?.find(item => item.id === selectedLocationId);
+    const selectedSection = selectedLocatioData?.sections?.find(
+      item => item.id === selectedSectionId,
+    );
+    const selectedPrice = selectedLocatioData?.prices?.find(item => item.id === slectedPriceId);
+    const selecterRates = selectedPrice?.rates.find(item => item.id === slectedRatesId);
+
+    console.log('selecterRates', selecterRates);
+    defaultDataBookable.name = object?.name;
+    defaultDataBookable.address = `${object?.region} ${object?.address}`;
+    defaultDataBookable.locationName = selectedLocatioData?.name;
+    defaultDataBookable.sectorName.value = `${selectedSection?.number}, ${PlaceTypes[selectedSection?.place[0]?.name]}`;
+    defaultDataBookable.dateStart.value = selectedDate?.startDate;
+    // periodEnd
+    defaultDataBookable.dateStart.timeValue = selecterRates?.periodStart;
+    console.log('selectedLocatioData:', selectedLocatioData.prices);
+  }, [locations, selectedLocationId, selectedSectionId, object]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -100,7 +159,7 @@ export const BookableObject = () => {
             marginBottom: px(14),
           }}
         >
-          {defaultDataBookable.addres}
+          {defaultDataBookable.address}
         </p>
         <h3
           className="font-light"
@@ -121,7 +180,7 @@ export const BookableObject = () => {
             marginBottom: px(10),
           }}
         >
-          {defaultDataBookable?.sectorName}
+          {`${defaultDataBookable?.sectorName?.title}  ${defaultDataBookable?.sectorName?.value}`}
         </p>
         <div
           className="flex w-full flex-row justify-between"
@@ -138,7 +197,7 @@ export const BookableObject = () => {
                 lineHeight: px(12),
               }}
             >
-              РЕГИСТРАЦИЯ ЗАЕЗДА
+              {defaultDataBookable.dateStart.title}
             </h4>
             <div
               className="flex flex-row"
@@ -154,7 +213,7 @@ export const BookableObject = () => {
                   lineHeight: px(18),
                 }}
               >
-                {defaultDataBookable?.dateStart}
+                {defaultDataBookable?.dateStart?.value}
               </p>
               <p
                 className="font-light opacity-50"
@@ -174,7 +233,7 @@ export const BookableObject = () => {
                   color: 'white',
                 }}
               >
-                {defaultDataBookable?.timeStart}
+                {defaultDataBookable?.dateStart.timeValue}
               </p>
             </div>
           </div>
@@ -187,7 +246,7 @@ export const BookableObject = () => {
                 lineHeight: px(12),
               }}
             >
-              РЕГИСТРАЦИЯ ОТЪЕЗДА
+              {defaultDataBookable?.dateEnd?.title}
             </h4>
             <div
               className="flex flex-row"
@@ -203,7 +262,7 @@ export const BookableObject = () => {
                   lineHeight: px(18),
                 }}
               >
-                {defaultDataBookable?.dateEnd}
+                {defaultDataBookable?.dateEnd?.value}
               </p>
               <p
                 className="font-light opacity-50"
@@ -223,7 +282,7 @@ export const BookableObject = () => {
                   color: 'white',
                 }}
               >
-                {defaultDataBookable?.timeEnd}
+                {defaultDataBookable?.dateEnd?.timeValue}
               </p>
             </div>
           </div>
@@ -235,39 +294,37 @@ export const BookableObject = () => {
           }}
         >
           <div className="flex flex-col">
-            {[
-              { title: 'КАТЕГОРИЯ', value: defaultDataBookable.type, color: 'white' },
-              { title: 'СТОИМОСТЬ (₽)', value: defaultDataBookable?.coast, color: 'white' },
-              { title: 'ЭКОНОМИЯ (₽)', value: defaultDataBookable?.economy, color: 'white' },
-            ].map(el => (
-              <div
-                key={el?.title}
-                style={{
-                  marginBottom: px(13),
-                }}
-              >
-                <h4
-                  className="font-light opacity-50"
+            {[defaultDataBookable.type, defaultDataBookable.coast, defaultDataBookable.economy].map(
+              el => (
+                <div
+                  key={el?.title}
                   style={{
-                    color: 'white',
-                    fontSize: px(10),
-                    lineHeight: px(12),
+                    marginBottom: px(13),
                   }}
                 >
-                  {el.title}
-                </h4>
-                <p
-                  className="font-light"
-                  style={{
-                    fontSize: px(15),
-                    lineHeight: px(18),
-                    color: el?.color,
-                  }}
-                >
-                  {el.value}
-                </p>
-              </div>
-            ))}
+                  <h4
+                    className="font-light opacity-50"
+                    style={{
+                      color: 'white',
+                      fontSize: px(10),
+                      lineHeight: px(12),
+                    }}
+                  >
+                    {el.title}
+                  </h4>
+                  <p
+                    className="font-light"
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                      color: el?.color,
+                    }}
+                  >
+                    {el.value}
+                  </p>
+                </div>
+              ),
+            )}
           </div>
 
           <div
@@ -290,10 +347,7 @@ export const BookableObject = () => {
               marginTop: px(45),
             }}
           >
-            {[
-              { title: 'ТАРИФ', value: defaultDataBookable.rateType, color: 'white' },
-              { title: 'СКИДКА', value: defaultDataBookable.saleType, color: 'white' },
-            ].map(el => (
+            {[defaultDataBookable.rateType, defaultDataBookable.saleType].map(el => (
               <div
                 key={el?.title}
                 style={{
@@ -340,7 +394,7 @@ export const BookableObject = () => {
                 lineHeight: px(12),
               }}
             >
-              К ОПЛАТЕ ДЛЯ БРОНИ (₽)
+              {defaultDataBookable.paymentForReservation.title}
             </h4>
             <p
               className="font-light"
@@ -350,7 +404,7 @@ export const BookableObject = () => {
                 color: '#39CA1C',
               }}
             >
-              {defaultDataBookable.paymentForReservation}
+              {defaultDataBookable.paymentForReservation.value}
             </p>
           </div>
           <div className="flex flex-col">
@@ -362,7 +416,7 @@ export const BookableObject = () => {
                 lineHeight: px(12),
               }}
             >
-              ПРЕДОПЛАТА
+              {defaultDataBookable.prepayment.title}
             </h4>
             <p
               className="text-right font-light"
@@ -372,7 +426,7 @@ export const BookableObject = () => {
                 color: 'white',
               }}
             >
-              {defaultDataBookable.prepayment}
+              {defaultDataBookable.prepayment?.value}
             </p>
           </div>
         </div>
@@ -391,7 +445,7 @@ export const BookableObject = () => {
                 lineHeight: px(12),
               }}
             >
-              К ОПЛАТЕ ПОСЛЕ ЗАЕЗДА (₽)
+              {defaultDataBookable.paymentAfterCheckIn.title}
             </h4>
             <p
               className="font-light"
@@ -401,7 +455,7 @@ export const BookableObject = () => {
                 color: 'white',
               }}
             >
-              {defaultDataBookable.paymentAfterCheckIn}
+              {defaultDataBookable.paymentAfterCheckIn?.value}
             </p>
           </div>
           <div className="flex flex-col">
@@ -413,7 +467,7 @@ export const BookableObject = () => {
                 lineHeight: px(12),
               }}
             >
-              ДОПЛАТА
+              {defaultDataBookable.surcharge.title}
             </h4>
             <p
               className="text-right font-light"
@@ -423,22 +477,22 @@ export const BookableObject = () => {
                 color: 'white',
               }}
             >
-              {defaultDataBookable.surcharge}
+              {defaultDataBookable.surcharge.value}
             </p>
           </div>
         </div>
         <div className="flex w-full flex-col">
           {[
-            { title: 'НОМЕР БРОНИ / E-ticket', value: defaultDataBookable.reservationNumber },
-            { title: 'ВЛАДЕЛЕЦ БИЛЕТА', value: defaultDataBookable.userName },
-            { title: 'ID КАБИНЕТА ВЛАДЕЛЕЦ БИЛЕТА', value: defaultDataBookable.userId },
-            { title: 'ГОСТЕЙ', value: defaultDataBookable.people },
-            { title: 'ВРЕМЯ ОПЛАТЫ', value: defaultDataBookable.paymentDate },
-            { title: 'СПОСОБ ОПЛАТЫ', value: defaultDataBookable.paymentType },
-            { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: defaultDataBookable.checkNumber },
+            defaultDataBookable.reservationNumber,
+            defaultDataBookable.userName,
+            defaultDataBookable.userId,
+            defaultDataBookable.people,
+            defaultDataBookable.paymentDate,
+            defaultDataBookable.paymentType,
+            defaultDataBookable.checkNumber,
           ].map(el => (
             <div
-              key={el.label}
+              key={el?.label ?? Math.random()}
               style={{
                 marginBottom: px(13),
               }}

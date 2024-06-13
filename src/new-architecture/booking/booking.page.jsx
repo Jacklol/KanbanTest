@@ -315,7 +315,7 @@ export const BookingPage = () => {
             onClick={() => {
               console.log('onClick');
               setBooking({
-                selectedLocationId: 690,
+                selectedLocationId: 692,
                 selectedAllowanceSectionGroups: 43,
               });
             }}
@@ -360,8 +360,11 @@ export const BookingPage = () => {
         <Link
           onClick={() => {
             setBooking({
-              selectedLocationId: 690,
-              selectedAllowanceSectionGroups: 43,
+              selectedLocationId: 692,
+              selectedSectionId: 713,
+              slectedPriceId: 61,
+              slectedRatesId: 243,
+              selectedDate: { startDate: 'ПТ, 09 авг', dateEnd: 'ПТ, 09 авг' },
             });
           }}
           style={{
@@ -378,6 +381,31 @@ export const BookingPage = () => {
           to="/booking/bookable-object/preview"
         >
           Demonstration Bookable Object
+        </Link>
+        <Link
+          onClick={() => {
+            setBooking({
+              selectedLocationId: 692,
+              selectedSectionId: 713,
+              slectedPriceId: 61,
+              slectedRatesId: 243,
+              selectedDate: { startDate: 'ПТ, 09 авг', dateEnd: 'ПТ, 09 авг' },
+            });
+          }}
+          style={{
+            display: 'inline-block',
+            fontSize: px(15),
+            color: '#0A84FE',
+            fontWeight: 400,
+            lineHeight: px(18),
+            padding: px(10),
+            borderWidth: px(1),
+            borderColor: 'blue',
+            marginBottom: px(2),
+          }}
+          to="/booking/bookable-object/ticket/692"
+        >
+          Demonstration Bookable Ticket
         </Link>
       </div>
       {/* TODO: remove this test code end */}
