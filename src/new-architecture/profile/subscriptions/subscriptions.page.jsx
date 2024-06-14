@@ -418,10 +418,11 @@ export const SubscriptionsPage = () => {
   console.log('UNCHANGED', unchanged);
 
   useEffect(() => {
-    if (searchParams.has('shp_start_date') && subscription?.owned) {
+    // CHECKING
+    if (searchParams.has('SignatureValue') && subscription?.owned) {
       setShowSuccessModal(true);
-      setSearchParams();
     }
+    setSearchParams();
   }, [!!subscription?.owned]);
 
   return (
