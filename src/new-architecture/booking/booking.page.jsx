@@ -414,6 +414,34 @@ export const BookingPage = () => {
         >
           Demonstration Bookable Ticket
         </Link>
+        <Link
+          onClick={() => {
+            setBooking({
+              selectedLocationId: 692,
+              selectedSectionId: 713,
+              slectedPriceId: 61,
+              slectedRatesId: 243,
+              selectedDate: { startDate: 'ПТ, 09 авг', dateEnd: 'ПТ, 09 авг' },
+              // TODO: tiketId from server in service
+              tiketId: false,
+              people: '0 + 1',
+            });
+          }}
+          style={{
+            display: 'inline-block',
+            fontSize: px(15),
+            color: '#0A84FE',
+            fontWeight: 400,
+            lineHeight: px(18),
+            padding: px(10),
+            borderWidth: px(1),
+            borderColor: 'blue',
+            marginBottom: px(2),
+          }}
+          to="/booking/ticket/692"
+        >
+          Demonstration Ticket
+        </Link>
       </div>
       {/* TODO: remove this test code end */}
     </main>

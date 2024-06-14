@@ -31,6 +31,8 @@ export const Header = ({ backHandler, showLeftBackButton = false, showHeaderTitl
         paddingRight: px(28),
         paddingBottom: px(5),
         paddingLeft: px(15),
+        borderWidth: px(0.2),
+        borderColor: '#707070',
       }}
     >
       {showLeftBackButton ? (

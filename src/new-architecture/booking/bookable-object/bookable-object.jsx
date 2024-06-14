@@ -1,6 +1,6 @@
 import bgBlue from '@assets/images/bg-green-black.jpg';
 import { px } from '@utils';
-import { isObject } from 'lodash';
+import { fill, isObject } from 'lodash';
 import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import QRCode from 'react-qr-code';
 import { useDispatch } from 'react-redux';
@@ -28,6 +28,12 @@ const CategoryTypes = {
   PAUSE: 'ПАУЗА',
   SPORT: 'СПОРТ',
 };
+const TarifsTypes = {
+  HOUR: 'ЧАС',
+  DAY: 'ДЕНЬ',
+  NIGHT: 'НОЧЬ',
+  TWHOUR: 'СУТКИ',
+};
 
 export const BookableObject = () => {
   const { pathname } = useLocation();
@@ -35,6 +41,7 @@ export const BookableObject = () => {
   const [isUserOwnerObject, setIsUserOwnerObject] = useState(null);
   const [userCartHolder, setUserCartHolder] = useState(null);
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const {
     data: {
       locations,
@@ -101,6 +108,8 @@ export const BookableObject = () => {
       const surcharge = `${100 - (selecterRates.deposit / selecterRates.cost) * 100} %`;
       const paymentAfterCheckIn = selecterRates.cost - selecterRates.deposit;
 
+      console.log('selecterRates?.type', selecterRates?.type);
+      console.log('selectedPrice', selectedPrice);
       data = {
         name: object?.name ?? '-',
         address: `${object?.region} ${object?.address}` ?? '-',
@@ -135,7 +144,11 @@ export const BookableObject = () => {
           title: 'К ОПЛАТЕ ДЛЯ БРОНИ (₽)',
           value: selecterRates?.deposit ?? '-',
         },
-        rateType: { title: 'ТАРИФ', value: selecterRates?.type ?? '-', color: 'white' },
+        rateType: {
+          title: 'ТАРИФ',
+          value: TarifsTypes[selecterRates?.type] ?? '-',
+          color: 'white',
+        },
         saleType: { title: 'СКИДКА', value: findeClubCart?.cardDiscount, color: 'white' },
         prepayment: {
           title: 'ПРЕДОПЛАТА',
@@ -817,26 +830,42 @@ export const BookableObject = () => {
         )}
       </div>
       <ScrollButtonsContainer>
+        {tiketId ? (
+          <CircleButton
+            icon={{
+              type: TypesIcon.SEND,
+              viewBox: '0 0 23 28.5',
+              width: px(23),
+              height: px(28.5),
+            }}
+            onClick={() => {
+              // TODO: share libary add
+              console.log('share');
+            }}
+          />
+        ) : (
+          <CircleButton
+            icon={{
+              type: TypesIcon.RUBICON,
+              viewBox: '0 0 16 32',
+              width: px(16),
+              height: px(32),
+            }}
+            onClick={() => {
+              // TODO: add method go ty payment
+              console.log('go ty payment');
+            }}
+          />
+        )}
         <CircleButton
           icon={{
-            type: TypesIcon.ADDPLUS,
-            viewBox: '0 0 26.95 26.95',
-            width: px(26.95),
-            height: px(26.95),
+            type: TypesIcon.EYEICONBLUE,
+            viewBox: '0 0 26.47 16.87',
+            width: px(26.47),
+            height: px(16.87),
           }}
           onClick={() => {
-            console.log(12);
-          }}
-        />
-        <CircleButton
-          icon={{
-            type: TypesIcon.ADDPLUS,
-            viewBox: '0 0 26.95 26.95',
-            width: px(26.95),
-            height: px(26.95),
-          }}
-          onClick={() => {
-            console.log(12);
+            navigate(`/object/${object?.id}`);
           }}
         />
       </ScrollButtonsContainer>
