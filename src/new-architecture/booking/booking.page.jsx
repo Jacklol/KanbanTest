@@ -227,6 +227,7 @@ export const BookingPage = () => {
     });
 
   useLayoutEffect(() => {
+    // TODO: refactoring set cardHolder to bookingContext on booking page ore service
     dispatch(getProfile()).then(res => setUserId(res.payload.data.id));
     setIsUserOwnerObject(object?.createdById === userId);
     setDropdownSelected(
@@ -365,6 +366,9 @@ export const BookingPage = () => {
               slectedPriceId: 61,
               slectedRatesId: 243,
               selectedDate: { startDate: 'ПТ, 09 авг', dateEnd: 'ПТ, 09 авг' },
+              // TODO: tiketId from server in service
+              tiketId: false,
+              people: '0 + 1',
             });
           }}
           style={{
@@ -390,6 +394,9 @@ export const BookingPage = () => {
               slectedPriceId: 61,
               slectedRatesId: 243,
               selectedDate: { startDate: 'ПТ, 09 авг', dateEnd: 'ПТ, 09 авг' },
+              // TODO: tiketId from server in service
+              tiketId: false,
+              people: '0 + 1',
             });
           }}
           style={{

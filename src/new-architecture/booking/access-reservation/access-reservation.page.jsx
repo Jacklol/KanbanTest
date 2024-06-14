@@ -118,7 +118,10 @@ export const AccessReservation = () => {
 
   useLayoutEffect(() => {
     dispatch(getProfile()).then(res => setUserData(res.payload.data));
+  }, []);
 
+  useLayoutEffect(() => {
+    // TODO: refactoring set cardHolder to bookingContext on booking page ore service
     if (userData?.id && userData?.phone) {
       cardHolderFind({
         profileId: userData.id,
@@ -131,7 +134,7 @@ export const AccessReservation = () => {
         })
         .catch(error => console.error('error card:', error));
     }
-  }, []);
+  }, [userData]);
 
   return (
     <main>

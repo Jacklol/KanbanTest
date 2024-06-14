@@ -11,6 +11,7 @@ import { BookingProvider } from './context/booking.context';
 import { useBooking } from './hooks';
 import { getBooking } from './services/booking.service';
 import { TermsAndConditions } from './terms-and-conditions';
+import { Tiket } from './ticket';
 
 const ROUTES = [
   {
@@ -36,6 +37,11 @@ const ROUTES = [
   {
     path: '/booking/bookable-object/ticket/:ticketId',
     element: BookableObject,
+    private_: true,
+  },
+  {
+    path: '/booking/ticket/:ticketId',
+    element: Tiket,
     private_: true,
   },
 ];
