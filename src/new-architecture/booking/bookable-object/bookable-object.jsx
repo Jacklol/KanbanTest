@@ -1,6 +1,5 @@
 import bgBlue from '@assets/images/bg-green-black.jpg';
 import { px } from '@utils';
-import { fill, isObject } from 'lodash';
 import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import QRCode from 'react-qr-code';
 import { useDispatch } from 'react-redux';
@@ -51,7 +50,7 @@ export const BookableObject = () => {
       slectedPriceId,
       slectedRatesId,
       selectedDate,
-      tiketId,
+      ticketId,
       people,
     },
   } = useBooking();
@@ -83,14 +82,28 @@ export const BookableObject = () => {
     [object, userCartHolder],
   );
 
+  const handleOnClickShare = async () => {
+    if (navigator?.share) {
+      try {
+        await navigator.share({
+          title: 'Booking Fishing',
+          text: 'Забронированный обьект',
+          url: `booking/ticket/${ticketId}`,
+        });
+      } catch (error) {
+        console.error(error);
+      }
+    }
+  };
+
   const dataBookable = useMemo(() => {
     let data = {};
     // TODO: add logick for server ress
-    if (tiketId) {
+    if (ticketId) {
       data = {};
     }
 
-    if (!tiketId) {
+    if (!ticketId) {
       const selectedLocatioData = locations?.find(item => item.id === selectedLocationId);
       const selectedSection = selectedLocatioData?.sections?.find(
         item => item.id === selectedSectionId,
@@ -101,15 +114,16 @@ export const BookableObject = () => {
         `${selectedSection?.number}, ${PlaceTypes[selectedSection?.place[0]?.name]}` ?? '-';
       let economy = 0;
       if (findeClubCart?.cardDiscount) {
-        economy = (selecterRates.cost * findeClubCart.cardDiscount) / 100;
+        if (selecterRates?.cost && findeClubCart?.cardDiscount) {
+          economy = (selecterRates.cost * findeClubCart.cardDiscount) / 100;
+        }
+        economy = 0;
       }
-      const coast = selecterRates.cost - economy ?? '-';
+      const coast = selecterRates.cost - economy && '-';
       const prepayment = `${(selecterRates.deposit / selecterRates.cost) * 100} %`;
       const surcharge = `${100 - (selecterRates.deposit / selecterRates.cost) * 100} %`;
       const paymentAfterCheckIn = selecterRates.cost - selecterRates.deposit;
 
-      console.log('selecterRates?.type', selecterRates?.type);
-      console.log('selectedPrice', selectedPrice);
       data = {
         name: object?.name ?? '-',
         address: `${object?.region} ${object?.address}` ?? '-',
@@ -162,24 +176,24 @@ export const BookableObject = () => {
           title: 'ДОПЛАТА',
           value: surcharge,
         },
-        reservationNumber: { title: 'НОМЕР БРОНИ / E-ticket', value: tiketId || '-' },
+        reservationNumber: { title: 'НОМЕР БРОНИ / E-ticket', value: ticketId || '-' },
         userName: {
           title: 'ВЛАДЕЛЕЦ БИЛЕТА',
-          // TODO: some data from server in tiketId
-          value: tiketId || user?.name,
+          // TODO: some data from server in ticketId
+          value: ticketId || user?.name,
         },
         cabinetId: { title: 'ID КАБИНЕТА ВЛАДЕЛЕЦ БИЛЕТА', value: object?.createdById ?? '-' },
         people: { title: 'ГОСТЕЙ', value: people ?? '-' },
-        // TODO: some data from server in tiketId
-        paymentDate: { title: 'ВРЕМЯ ОПЛАТЫ', value: tiketId || '-' },
+        // TODO: some data from server in ticketId
+        paymentDate: { title: 'ВРЕМЯ ОПЛАТЫ', value: ticketId || '-' },
         paymentType: { title: 'СПОСОБ ОПЛАТЫ', value: 'Электронный платеж' },
-        // TODO: some data from server in tiketId
-        checkNumber: { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: tiketId || '-' },
+        // TODO: some data from server in ticketId
+        checkNumber: { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: ticketId || '-' },
       };
-
-      return data;
     }
-  }, [locations, selectedLocationId, selectedSectionId, object, user, tiketId, findeClubCart]);
+
+    return data;
+  }, [locations, selectedLocationId, selectedSectionId, object, user, ticketId, findeClubCart]);
 
   const dataPaymentBack = useMemo(
     // TODO: send Data Form server about payment back
@@ -215,6 +229,7 @@ export const BookableObject = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
   return (
     <main>
       <Header showLeftBackButton={false} showHeaderTitle />
@@ -305,7 +320,7 @@ export const BookableObject = () => {
                 lineHeight: px(12),
               }}
             >
-              {dataBookable.dateStart.title}
+              {dataBookable?.dateStart?.title}
             </h4>
             <div
               className="flex flex-row"
@@ -439,12 +454,12 @@ export const BookableObject = () => {
               width: px(118),
               height: px(118),
               padding: px(5),
-              backgroundColor: tiketId ? 'white' : 'none',
+              backgroundColor: ticketId ? 'white' : 'none',
             }}
           >
-            {tiketId && (
+            {ticketId && (
               <QRCode
-                value={`${import.meta.env.VITE_REACT_APP_STATIC_URL}/booking/ticket/${tiketId}`}
+                value={`${import.meta.env.VITE_REACT_APP_STATIC_URL}/booking/ticket/${ticketId}`}
               />
             )}
           </div>
@@ -830,7 +845,7 @@ export const BookableObject = () => {
         )}
       </div>
       <ScrollButtonsContainer>
-        {tiketId ? (
+        {ticketId ? (
           <CircleButton
             icon={{
               type: TypesIcon.SEND,
@@ -838,10 +853,7 @@ export const BookableObject = () => {
               width: px(23),
               height: px(28.5),
             }}
-            onClick={() => {
-              // TODO: share libary add
-              console.log('share');
-            }}
+            onClick={handleOnClickShare}
           />
         ) : (
           <CircleButton

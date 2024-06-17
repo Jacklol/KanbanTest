@@ -1,12 +1,49 @@
+import banner from '@assets/images/banner.jpg';
 import { px } from '@utils';
-import React from 'react';
+import { use } from 'marked';
+import React, { useLayoutEffect, useState } from 'react';
+import QRCode from 'react-qr-code';
+import { useDispatch } from 'react-redux';
+import { useMatch, useNavigate } from 'react-router';
 
+import { getProfile } from '../../../actions/profile';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { LogoIcon } from '../../icons';
-import { Icon } from '../../shared';
+import { CircleButton, Icon, ScrollButtonsContainer } from '../../shared';
+import { useBooking } from '../hooks';
 
 export const Tiket = () => {
-  console.log(123);
+  const [isUserOwnerObject, setIsUserOwnerObject] = useState(null);
+  const {
+    data: { ticketId },
+  } = useBooking();
+
+  const dispatch = useDispatch();
+  const [user, setUser] = useState(null);
+  const navigate = useNavigate();
+
+  useLayoutEffect(() => {
+    dispatch(getProfile()).then(res => setUser(res.payload.data));
+    // TODO: get object from serer
+    // setIsUserOwnerObject(object?.createdById === user?.id);
+    // TODO: remove test data
+    setIsUserOwnerObject(false);
+  }, [ticketId]);
+
+  const handleOnClickShare = async () => {
+    if (navigator?.share) {
+      try {
+        await navigator.share({
+          title: 'Booking Fishing',
+          text: 'Забронированный обьект',
+          url: `booking/ticket/${ticketId}`,
+        });
+      } catch (error) {
+        console.error(error);
+      }
+    }
+  };
+
   return (
     <main>
       <div
@@ -28,6 +65,7 @@ export const Tiket = () => {
           }}
         >
           <button
+            className="opacity-50"
             type="button"
             onClick={() => {
               // TODO: move to ???
@@ -103,6 +141,8 @@ export const Tiket = () => {
             style={{
               paddingLeft: px(35),
               paddingRight: px(31),
+              marginTop: px(-10),
+              marginBottom: px(15),
             }}
           >
             <div
@@ -137,13 +177,139 @@ export const Tiket = () => {
                   lineHeight: px(34),
                 }}
               >
-                {/* TODO:add dATA */}
-                1231
+                {ticketId}
               </p>
             </div>
           </div>
+          <div
+            style={{
+              width: px(290),
+              height: px(85),
+              backgroundImage: `url(${banner})`,
+              backgroundRepeat: 'no-repeat',
+              backgroundSize: '100%',
+              marginBottom: px(14),
+            }}
+          />
+          <div className="flex justify-center">
+            {isUserOwnerObject && (
+              <div>
+                {/* TODO: get data from server about confirm or accept */}
+                {true && (
+                  <div
+                    className="flex items-center justify-center shadow-md"
+                    style={{
+                      width: px(130),
+                      height: px(130),
+                      borderRadius: px(15),
+                    }}
+                  >
+                    <Icon
+                      viewBox="0 0 32.99 41.77"
+                      width={px(32.99)}
+                      height={px(41.77)}
+                      type={TypesIcon.CONFIRMGREEN}
+                    />
+                  </div>
+                )}
+                {/* TODO: get data from server about confirm or accept */}
+                {false && (
+                  <div
+                    className="flex flex-col items-center justify-center shadow-md"
+                    style={{
+                      width: px(130),
+                      height: px(130),
+                      borderRadius: px(15),
+                    }}
+                  >
+                    <Icon
+                      style={{ marginBottom: px(24) }}
+                      viewBox="0 0 41 41"
+                      width={px(41)}
+                      height={px(41)}
+                      type={TypesIcon.REDCLOSEMIN}
+                    />
+                    <p
+                      className="text-center font-normal"
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(18),
+                      }}
+                    >
+                      ОТМЕНА ИЛИ ОТКАЗ В ЗАЕЗДЕ
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+            {!isUserOwnerObject && (
+              <div
+                className="flex items-center justify-center"
+                style={{
+                  width: px(118),
+                  height: px(118),
+                  padding: px(5),
+                  backgroundColor: ticketId ? 'white' : 'none',
+                }}
+              >
+                <QRCode
+                  value={`${import.meta.env.VITE_REACT_APP_STATIC_URL}/booking/ticket/${ticketId}`}
+                />
+              </div>
+            )}
+          </div>
         </div>
       </div>
+      <ScrollButtonsContainer>
+        {isUserOwnerObject && (
+          <CircleButton
+            icon={{
+              type: TypesIcon.INFO,
+              viewBox: '0 0 16 50',
+              width: px(16),
+              height: px(50),
+            }}
+            onClick={() => {
+              navigate(`/booking/bookable-object/ticket/${ticketId}`);
+            }}
+          />
+        )}
+        {!isUserOwnerObject && (
+          <>
+            <CircleButton
+              icon={{
+                type: TypesIcon.INFO,
+                viewBox: '0 0 16 50',
+                width: px(16),
+                height: px(50),
+              }}
+              onClick={() => {
+                navigate(`/booking/bookable-object/ticket/${ticketId}`);
+              }}
+            />
+            <CircleButton
+              icon={{
+                type: TypesIcon.SEND,
+                viewBox: '0 0 23 28.5',
+                width: px(23),
+                height: px(28.5),
+              }}
+              onClick={handleOnClickShare}
+            />
+            <CircleButton
+              icon={{
+                type: TypesIcon.EYEICONBLUE,
+                viewBox: '0 0 26.47 16.87',
+                width: px(26.47),
+                height: px(16.87),
+              }}
+              onClick={() => {
+                // TODO: move to page object after get data about object on back information
+              }}
+            />
+          </>
+        )}
+      </ScrollButtonsContainer>
     </main>
   );
 };

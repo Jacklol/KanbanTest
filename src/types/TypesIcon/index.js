@@ -4,6 +4,7 @@ export const TypesIcon = {
   CLOSE: 'CLOSE',
   BACK: 'BACK',
   REDCLOSE: 'REDCLOSE',
+  REDCLOSEMIN: 'REDCLOSEMIN',
   LOCK: 'LOCK',
   BASKET: 'BASKET',
   BIGLOCK: 'BIGLOCK',
@@ -234,6 +235,7 @@ export const TypesIcon = {
   RUBICON: 'RUBICON',
   BOOKINGICON: 'BOOKINGICON',
   LISTBOOKINGICON: 'LISTBOOKINGICON',
+  CONFIRMGREEN: 'CONFIRMGREEN',
 };
 
 export default TypesIcon;

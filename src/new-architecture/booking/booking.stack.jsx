@@ -51,16 +51,18 @@ const Stack = () => {
   const activeType = useSelector(authActiveType);
   const location = useLocation();
   const onStack = !!matchRoutes(ROUTES, location);
-  const match = useMatch('/booking/:id');
-  const objectId = match?.params?.id;
-  const matchTicket = useMatch('/booking/:id/bookable-object/ticket/:ticketId');
-  const ticket = match?.params?.ticketId;
 
   const { setData: setBooking, setUpdateFunction: setUpdateBookingFunction } = useBooking();
 
+  const match = useMatch('/booking/:id');
+  const objectId = match?.params?.id;
+
+  const matchTicket = useMatch('/booking/ticket/:ticketId');
+  const ticketId = matchTicket?.params?.ticketId;
+
   const getData = () => {
     setBooking({ loading: true });
-    getBooking({ objectId, activeType })
+    getBooking({ objectId, activeType, ticketId })
       .then(setBooking)
       .finally(() => setBooking({ loading: false }));
   };

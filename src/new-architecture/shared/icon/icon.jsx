@@ -240,6 +240,8 @@ import eyeIconBlue from './icons/eye-icon-blue.svg?react';
 import rubIcon from './icons/rub-icon.svg?react';
 import bookingIcon from './icons/booking-icon.svg?react';
 import listBookingIcon from './icons/list-booking-icon.svg?react';
+import confirmGreen from './icons/confirm-green.svg?react';
+import redCloseMin from './icons/red-close-min.svg?react';
 
 const sprite = {
   [TypesIcon.HAND]: hand,
@@ -247,6 +249,7 @@ const sprite = {
   [TypesIcon.CLOSE]: close,
   [TypesIcon.BACK]: Back,
   [TypesIcon.REDCLOSE]: redClose,
+  [TypesIcon.REDCLOSEMIN]: redCloseMin,
   [TypesIcon.LOCK]: lock,
   [TypesIcon.BASKET]: backet,
   [TypesIcon.BIGLOCK]: bigLock,
@@ -366,6 +369,7 @@ const sprite = {
   [TypesIcon.INFO]: info,
   [TypesIcon.REGISTRATION]: registration,
   [TypesIcon.CONFIRM]: confirm,
+  [TypesIcon.CONFIRMGREEN]: confirmGreen,
   [TypesIcon.FIRST]: first,
   [TypesIcon.PHONE]: phone,
   [TypesIcon.RESIZE]: resize,
