@@ -322,7 +322,7 @@ export const SubscriptionsPage = () => {
                 {
                   title: 'Сотрудничество',
                   description:
-                    'Взаимодействие с сайтом Бронируй и Играй. Условия и Правила. Стоимость и варианты',
+                    'Взаимодействие с платформой Бронируй Рыбалку. Условия и Правила. Стоимость и варианты',
                   onChange: cooperation => setFields({ cooperation }),
                   value: fields?.cooperation,
                   radioItems: [
@@ -452,19 +452,18 @@ export const SubscriptionsPage = () => {
         Подписки
         <br /> и возможности
       </p>
-      <TruncatedText
-        data={{
-          textBefore: 'Виртуальные карты лояльности для постоянных гостей. Является...',
-          textAfter:
-            'Виртуальные карты лояльности для постоянных гостей. Является Виртуальные карты лояльности для постоянных гостей. Является Виртуальные карты лояльности для постоянных гостей. Является',
-          lines: 2,
-        }}
+      <p
         style={{
           paddingLeft: px(27),
           paddingRight: px(27),
           marginBottom: px(16),
+          fontSize: px(15),
+          lineHeight: px(20),
+          textAlign: 'center',
         }}
-      />
+      >
+        Новый уровень и невероятный успех. Заявите о себе на весь мир
+      </p>
 
       {subscription ? (
         <>
