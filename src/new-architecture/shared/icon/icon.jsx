@@ -223,6 +223,7 @@ import instructorIcon from './icons/instructor-icon.svg?react';
 import grillIcon from './icons/grill-icon.svg?react';
 import lureIcon from './icons/lure-icon.svg?react';
 import iceIcon from './icons/ice-icon.svg?react';
+import settingsBooking from './icons/settings-booking.svg?react';
 
 const sprite = {
   [TypesIcon.HAND]: hand,
@@ -619,6 +620,7 @@ const sprite = {
   [TypesIcon.GRILLICON]: grillIcon,
   [TypesIcon.LUREICON]: lureIcon,
   [TypesIcon.ICEICON]: iceIcon,
+  [TypesIcon.SETTINGSBOOKING]: settingsBooking,
 };
 
 export const Icon = props => {

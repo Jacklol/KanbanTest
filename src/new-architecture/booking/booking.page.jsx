@@ -1,6 +1,5 @@
 import bgBlue from '@assets/images/bg-blue.jpg';
-import { isObject } from 'lodash';
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -24,7 +23,7 @@ const fisshingOffer = {
       height={px(22.966)}
     />
   ),
-  href: '/',
+  href: '#',
   offers: ['МОСТИК', 'НАВЕС', 'ДОМИК', 'FREE ZONE', '...'],
 };
 
@@ -36,7 +35,7 @@ const arrayOfOffersClient = [
     icon: (
       <Icon type={TypesIcon.RELAX} viewBox="0 0 17.99 42.92" width={px(17.99)} height={px(42.92)} />
     ),
-    href: '/',
+    href: '#',
     offers: ['ОТЕЛЬ', 'КОТТЕДЖ', 'БЕСЕДКА', 'БАНЯ, САУНА', '...'],
   },
   {
@@ -45,7 +44,7 @@ const arrayOfOffersClient = [
     icon: (
       <Icon type={TypesIcon.BOAT} viewBox="0 0 52.43 42.52" width={px(52.43)} height={px(42.52)} />
     ),
-    href: '/',
+    href: '#',
     offers: ['ЛОДКА', 'СНАСТИ', 'ПРИКОРМКА', 'ОБОРУДОВАНИЕ', '...'],
   },
 ];
@@ -63,7 +62,7 @@ const arrayOfOffersOwnerFishing = [
         height={px(35.78)}
       />
     ),
-    href: '/',
+    href: '#',
     offers: ['РЕМОНТ', 'АВАРИЯ', 'УЧЕТ', 'ПЕРЕРЫВ', '...'],
   },
   {
@@ -72,7 +71,7 @@ const arrayOfOffersOwnerFishing = [
     icon: (
       <Icon type={TypesIcon.COMPETITION} viewBox="0 0 31 35.78" width={px(31)} height={px(35.78)} />
     ),
-    href: '/',
+    href: '#',
     offers: ['ТУРНИР', 'ЧЕМПИОНАТ', 'СОРЕВНОВАНИЕ', 'ВСТРЕЧА', '...'],
   },
 ];
@@ -85,7 +84,7 @@ const arrayOfOffersOwnerRest = [
     icon: (
       <Icon type={TypesIcon.RELAX} viewBox="0 0 17.99 42.92" width={px(17.99)} height={px(42.92)} />
     ),
-    href: '/',
+    href: '#',
     offers: ['ОТЕЛЬ', 'КОТТЕДЖ', 'БЕСЕДКА', 'БАНЯ, САУНА', '...'],
   },
   {
@@ -99,7 +98,7 @@ const arrayOfOffersOwnerRest = [
         height={px(35.78)}
       />
     ),
-    href: '/',
+    href: '#',
     offers: ['РЕМОНТ', 'АВАРИЯ', 'УЧЕТ', 'ПЕРЕРЫВ', '...'],
   },
 ];
@@ -113,18 +112,10 @@ export const BookingPage = () => {
   const [userId, setUserId] = useState(null);
   const [objectId, setObjectId] = useState(null);
   const [isUserOwnerObject, setIsUserOwnerObject] = useState(null);
-  const [arrayOfOffers, setArrayOfOffers] = useState(arrayOfOffersClient);
   const [dropdownSelected, setDropdownSelected] = useState();
+  const [typePage, setTypePage] = useState('FISHING');
   const { pathname } = useLocation();
   const dispatch = useDispatch();
-  const [countClicks, setCountClicks] = useState([
-    { type: 'FISHING', countClick: 0 },
-    { type: 'REST', countClick: 0 },
-    { type: 'SERVICE', countClick: 0 },
-    { type: 'PAUSE', countClick: 0 },
-    { type: 'SPORT', countClick: 0 },
-  ]);
-
   // TODO: remove demonstrate state show start
   const [show, setShow] = useState(false);
   // TODO: remove demonstrate state show end
@@ -133,92 +124,106 @@ export const BookingPage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  const fishingFound = type => {
-    if (locations) {
-      return isObject(locations.find(item => item.type === type));
+  const arrayOfOffers = useMemo(() => {
+    if (typePage === 'OWNERREST') {
+      return arrayOfOffersOwnerRest;
     }
 
-    return true;
-  };
+    if (typePage === 'OWNERFISHING') {
+      return arrayOfOffersOwnerFishing;
+    }
+
+    return arrayOfOffersClient;
+  }, [typePage]);
 
   const getButtonsOffers = () =>
-    arrayOfOffers.map(el => (
-      <button
-        disabled={el.type !== 'PAUSE' || el.type !== 'SPORT' ? false : !fishingFound(el.type)}
-        onClick={event => {
-          const clickIndex = countClicks.findIndex(item => item.type === el.type);
-          const { countClick: countClickFound } = countClicks[clickIndex] ?? {};
-          const locationsFound = locations?.find(item => item.type === el.type);
-          setDropdownSelected(locationsFound?.id);
+    arrayOfOffers.map(el => {
+      const locationsFound = locations?.find(item => item.type === el.type);
 
-          if (!isUserOwnerObject && dropdownSelected === locationsFound?.id) {
-            navigate(el.href);
-          }
+      const isActive = () => {
+        if (el.type === 'PAUSE' || el.type === 'SPORT') {
+          return false;
+        }
 
-          if (isUserOwnerObject) {
-            if (countClickFound === 0) {
-              if (el.type === 'FISHING') {
-                setArrayOfOffers(arrayOfOffersOwnerFishing);
-              }
+        return !locationsFound;
+      };
 
-              if (el.type === 'REST' && isUserOwnerObject) {
-                setArrayOfOffers(arrayOfOffersOwnerRest);
-              }
-            }
+      return (
+        <button
+          disabled={isActive()}
+          onClick={() => {
+            setDropdownSelected(locationsFound?.id);
 
-            if (el.type === 'PAUSE' || el.type === 'SPORT') {
+            if (!isUserOwnerObject && dropdownSelected === locationsFound?.id) {
               navigate(el.href);
             }
-          }
 
-          // eslint-disable-next-line no-return-assign, no-param-reassign
-          countClicks.map(item => (item.countClick = 0));
-          setCountClicks(countClicks);
-          countClicks[clickIndex].countClick = 1;
-          setCountClicks(countClicks);
-        }}
-        key={el.name}
-        className="border-[#444444] hover:border-[#0A84FE]"
-        type="button"
-        style={{
-          width: px(90),
-          height: px(207),
-          borderWidth: 1,
-          borderRadius: px(15),
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          opacity:
-            (el.type === 'PAUSE' || el.type === 'SPORT') && fishingFound(el.type) ? '50%' : '100%',
-        }}
-      >
-        <div
+            if (isUserOwnerObject && dropdownSelected === locationsFound?.id) {
+              if (el.type === 'FISHING') {
+                if (typePage === 'FISHING') {
+                  setTypePage('OWNERFISHING');
+                  return;
+                }
+
+                navigate(el.href);
+              }
+
+              if (el.type === 'REST') {
+                if (typePage === 'FISHING') {
+                  setTypePage('OWNERREST');
+                  return;
+                }
+
+                navigate(el.href);
+              }
+
+              if (el.type === 'PAUSE' || el.type === 'SPORT') {
+                navigate(el.href);
+              }
+            }
+          }}
+          key={el.name}
+          className="border-[#444444] hover:border-[#0A84FE]"
+          type="button"
           style={{
-            marginTop: px(20),
-            marginBottom: px(15),
-            height: px(43),
+            width: px(90),
+            height: px(207),
+            borderWidth: 1,
+            borderRadius: px(15),
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            opacity: isActive() ? '50%' : '100%',
           }}
         >
-          {el.icon}
-        </div>
-        <div style={{ marginBottom: px(15) }}>
-          {el.offers.map(item => (
-            <p
-              key={item}
-              style={{
-                color: 'white',
-                fontSize: px(10),
-                textAlign: 'center',
-                lineHeight: 'normal',
-              }}
-            >
-              {item}
-            </p>
-          ))}
-        </div>
-        <h4 style={{ color: 'white', fontSize: px(15) }}>{el.name}</h4>
-      </button>
-    ));
+          <div
+            style={{
+              marginTop: px(20),
+              marginBottom: px(15),
+              height: px(43),
+            }}
+          >
+            {el.icon}
+          </div>
+          <div style={{ marginBottom: px(15) }}>
+            {el.offers.map(item => (
+              <p
+                key={item}
+                style={{
+                  color: 'white',
+                  fontSize: px(10),
+                  textAlign: 'center',
+                  lineHeight: 'normal',
+                }}
+              >
+                {item}
+              </p>
+            ))}
+          </div>
+          <h4 style={{ color: 'white', fontSize: px(15) }}>{el.name}</h4>
+        </button>
+      );
+    });
 
   useLayoutEffect(() => {
     dispatch(getProfile()).then(res => setUserId(res.payload.data.id));
@@ -235,11 +240,14 @@ export const BookingPage = () => {
     <main>
       <Header
         backHandler={() => {
+          if (typePage === 'OWNERFISHING' || typePage === 'OWNERREST') {
+            setTypePage('FISHING');
+            return;
+          }
+
           navigate(`/object/${object?.id}`);
         }}
-        showLeftBackButton={
-          isUserOwnerObject && countClicks.find(item => item.type === 'FISHING')?.countClick > 0
-        }
+        showLeftBackButton={typePage === 'OWNERFISHING' || typePage === 'OWNERREST'}
         showHeaderTitle
       />
       <div
@@ -263,12 +271,10 @@ export const BookingPage = () => {
               style={{
                 opacity: '50%',
               }}
-              type={TypesIcon.SETTINGSFILTER}
+              type={TypesIcon.SETTINGSBOOKING}
               width={px(20)}
               height={px(19)}
               viewBox="0 0 20 19"
-              color="white"
-              fill="white"
             />
           </div>
           <h4 style={{ fontSize: px(32), color: 'white', opacity: '50%' }}>Предложения</h4>
@@ -291,7 +297,9 @@ export const BookingPage = () => {
                 value,
               }))}
               value={dropdownSelected}
-              onChange={() => {}}
+              onChange={() => {
+                setTypePage('FISHING');
+              }}
             />
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
