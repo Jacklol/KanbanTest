@@ -115,30 +115,30 @@ export const UserCompetitionPage = () => {
       </div>
       <main>
         <div
-          onClick={() => setShowAvatarLoaderModal(true)}
-          onKeyDown={() => setShowAvatarLoaderModal(true)}
           className="  flex cursor-pointer flex-col items-center "
           style={{ paddingTop: `${px(29)}` }}
         >
-          {logo ? (
-            <img
-              alt="avatar"
-              style={{
-                width: px(40),
-                height: px(40),
-                borderRadius: px(40),
-              }}
-              src={logo}
-            />
-          ) : (
-            <Icon
-              className="cursor-pointer"
-              width={px(40)}
-              height={px(40)}
-              viewBox="0 0 40 40"
-              type="USERPHOTO"
-            />
-          )}
+          <div onClick={() => setShowAvatarLoaderModal(true)} aria-hidden>
+            {logo ? (
+              <img
+                alt="avatar"
+                style={{
+                  width: px(40),
+                  height: px(40),
+                  borderRadius: px(40),
+                }}
+                src={logo}
+              />
+            ) : (
+              <Icon
+                className="cursor-pointer"
+                width={px(40)}
+                height={px(40)}
+                viewBox="0 0 40 40"
+                type="USERPHOTO"
+              />
+            )}
+          </div>
 
           <ImageLoaderModal
             show={showAvatarLoaderModal}
