@@ -8,17 +8,19 @@ const makeStore = () =>
   configureStore({
     reducer: createRootReducer(),
     devTools: import.meta.env.NODE_ENV !== 'production',
-    // TODO: dellete coment after 03.06.2024
-    // devTools: process.env.NODE_ENV === 'production' ? import.meta.env.VITE_REACT_APP_SITE_URL : '/',
     middleware: getDefaultMiddleware =>
       getDefaultMiddleware({
-        serializableCheck: {
-          // Ignore these field paths in all actions
-          ignoredActionPaths: ['payload.onSuccessAction'],
-          // Ignore these paths in the state
-          ignoredPaths: ['modals'],
-          ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
-        },
+        serializableCheck: false,
+        //
+        // if you need debaging axios uncoment this code:
+        //
+        // serializableCheck: {
+        //   // Ignore these field paths in all actions
+        //   ignoredActionPaths: ['payload.onSuccessAction'],
+        //   // Ignore these paths in the state
+        //   ignoredPaths: ['modals'],
+        //   ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
+        // },
       }),
   });
 

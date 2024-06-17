@@ -60,7 +60,7 @@ export const DemandPage = () => {
                   lineHeight: px(20),
                 }}
               >
-                {`Формат: jpg, jpeg, png, gif\nРазмер: не более 25 МБ\nКартинка: w 320 x h 290 px`}
+                {`Формат: jpg, jpeg, png\nРазмер: не более 25 МБ`}
               </p>
             </div>
 
