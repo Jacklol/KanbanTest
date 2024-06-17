@@ -927,7 +927,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   </p>
                 </div>
               </div>
-              {currentSector?.images?.length > 0 ?? (
+              {currentSector?.images?.length > 0 && (
                 <div className="z-2 relative" style={{ paddingTop: px(20) }}>
                   <p
                     className="container text-white"

@@ -250,7 +250,7 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
       show: showObjectWeekendExtraCharge,
       setShow: setShowObjectWeekendExtraCharge,
     },
-    {
+    /* {
       id: 3,
       title: 'Штраф за поздний выезд (1 час)',
       checkValue: 'objectCheckoutPenalty',
@@ -258,7 +258,7 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
       type: 'FISHING',
       show: showObjectCheckoutPenalty,
       setShow: setShowObjectCheckoutPenalty,
-    },
+    }, */
     {
       id: 1,
       title: 'Стоимость аренды',
@@ -970,62 +970,66 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
             ))}
         </div>
 
-        <div
-          style={{
-            paddingTop: px(18),
-            paddingBottom: px(13),
-          }}
-        >
-          <p
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-            }}
-            className="font-normal opacity-50"
-          >
-            Предельное время позднего выезда
-          </p>
-          <p
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-            }}
-            className="font-normal opacity-50"
-          >
-            Период
-          </p>
-        </div>
-        <div>
-          <div
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-              paddingBottom: px(5),
-            }}
-            className="inline-block border-b-[1px] border-solid border-black border-opacity-30 font-normal"
-            onClick={() => setShowObjectCheckoutTimeLimit(true)}
-            aria-hidden
-          >
-            {objectCheckoutTimeLimit || '1 час'}
-          </div>
-          <Picker
-            singleItem
-            title="Период. Время"
-            show={showObjectCheckoutTimeLimit}
-            onClose={() => setShowObjectCheckoutTimeLimit(false)}
-            data={{
-              objectCheckoutTimeLimit: period.period,
-            }}
-            onChange={({ objectCheckoutTimeLimit }) =>
-              setCurrentPriceGroup({ objectCheckoutTimeLimit })
-            }
-            value={{
-              objectCheckoutTimeLimit,
-            }}
-            button
-            isLine
-          />
-        </div>
+        {locationType !== 'FISHING' && (
+          <>
+            <div
+              style={{
+                paddingTop: px(18),
+                paddingBottom: px(13),
+              }}
+            >
+              <p
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                }}
+                className="font-normal opacity-50"
+              >
+                Предельное время позднего выезда
+              </p>
+              <p
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                }}
+                className="font-normal opacity-50"
+              >
+                Период
+              </p>
+            </div>
+            <div>
+              <div
+                style={{
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                  paddingBottom: px(5),
+                }}
+                className="inline-block border-b-[1px] border-solid border-black border-opacity-30 font-normal"
+                onClick={() => setShowObjectCheckoutTimeLimit(true)}
+                aria-hidden
+              >
+                {objectCheckoutTimeLimit || '1 час'}
+              </div>
+              <Picker
+                singleItem
+                title="Период. Время"
+                show={showObjectCheckoutTimeLimit}
+                onClose={() => setShowObjectCheckoutTimeLimit(false)}
+                data={{
+                  objectCheckoutTimeLimit: period.period,
+                }}
+                onChange={({ objectCheckoutTimeLimit }) =>
+                  setCurrentPriceGroup({ objectCheckoutTimeLimit })
+                }
+                value={{
+                  objectCheckoutTimeLimit,
+                }}
+                button
+                isLine
+              />
+            </div>
+          </>
+        )}
         {showAddTariff && (
           <AddTariff show={showAddTariff} onClose={() => setShowAddTariff(false)} />
         )}

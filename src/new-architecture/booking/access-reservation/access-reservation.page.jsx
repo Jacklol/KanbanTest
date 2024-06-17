@@ -98,8 +98,10 @@ export const AccessReservation = () => {
 
   useEffect(() => {
     userAchivmentsRef.current = userAchivmentsRef.current.map(achivment => {
-      // TODO: Change locations[2]?.allowanceSectionGroups[0] to selected
-      const { booking } = locations[2]?.allowanceSectionGroups[0] ?? [];
+      // TODO: Change booking locations[2]?.allowanceSectionGroups[0] to selected locations
+      const { booking } =
+        locations?.find(item => item.id > 0)?.allowanceSectionGroups.find(item => item.id > 0) ??
+        [];
       const found = booking.find(item => item === achivment.type);
 
       return {
