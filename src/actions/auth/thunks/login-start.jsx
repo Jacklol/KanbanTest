@@ -1,4 +1,3 @@
-/* eslint-disable sonarjs/no-duplicated-branches */
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import * as authApi from '../../../api/auth';
@@ -9,19 +8,7 @@ export const LOGIN_START = 'auth/loginStart';
 
 const onFail = error => async dispatch => {
   // eslint-disable-next-line eqeqeq
-  if (error.data.message === 'Profile not verified or blocked') {
-    await dispatch(
-      addModal({
-        id: 1,
-        data: {
-          title: 'Пользователь временно заблокирован',
-          buttonLeftText: 'Ok',
-          single: true,
-        },
-      }),
-    );
-    // eslint-disable-next-line eqeqeq
-  } else if (error.data.message === 'Profile with given number doesn`t exist') {
+  if (error == 'Error: Request failed with status code 403') {
     await dispatch(
       addModal({
         id: 1,
@@ -32,7 +19,8 @@ const onFail = error => async dispatch => {
         },
       }),
     );
-  } else if (error === 'Error: Request failed with status code 400') {
+    // eslint-disable-next-line eqeqeq
+  } else if (error == 'Error: Request failed with status code 400') {
     await dispatch(
       addModal({
         id: 14,
