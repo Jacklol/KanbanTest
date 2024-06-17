@@ -42,6 +42,7 @@ import boatIcon from './icons/boat-icon.svg?react';
 import booking from './icons/booking.svg?react';
 import building from './icons/building.svg?react';
 import burgerMenu from './icons/burger-menu.svg?react';
+import cageIcon from './icons/cage-icon.svg?react';
 import call from './icons/call.svg?react';
 import camera from './icons/camera.svg?react';
 import canopy from './icons/canopy.svg?react';
@@ -94,6 +95,7 @@ import fishMatIcon from './icons/fish-mat-icon.svg?react';
 import fishingRodIcon from './icons/fishing-rod-icon.svg?react';
 import flagBelarus from './icons/flag-belarus.svg?react';
 import flagRussia from './icons/flag-russia.svg?react';
+import floatIcon from './icons/float-icon.svg?react';
 import frame from './icons/frame.svg?react';
 import freeZone from './icons/free-zone.svg?react';
 import freeZoneAvatar from './icons/free-zone-avatar.svg?react';
@@ -103,11 +105,13 @@ import galleryObject from './icons/gallery-object.svg?react';
 import games from './icons/games.svg?react';
 import gamesWhite from './icons/games-white.svg?react';
 import golf from './icons/golf.svg?react';
+import grillIcon from './icons/grill-icon.svg?react';
 import group from './icons/group.svg?react';
 import hallOfGlory from './icons/hall-of-glory.svg?react';
 import hand from './icons/hand.svg?react';
 import headerBell from './icons/header-bell.svg?react';
 import home from './icons/home.svg?react';
+import horizontal from './icons/horizontal.svg?react';
 import hotelIcon from './icons/hotel-icon.svg?react';
 import hotelKey from './icons/hotel-key.svg?react';
 import house from './icons/house.svg?react';
@@ -115,13 +119,16 @@ import houseAvatar from './icons/house_avatar.svg?react';
 import houseObject from './icons/house-object.svg?react';
 import Human from './icons/human.svg?react';
 import ice from './icons/ice.svg?react';
+import iceIcon from './icons/ice-icon.svg?react';
 import info from './icons/info.svg?react';
 import infoCursive from './icons/info-cursive.svg?react';
+import instructorIcon from './icons/instructor-icon.svg?react';
 import jcb from './icons/jcb.svg?react';
 import kazakhstan from './icons/kazakhstan-flag.svg?react';
 import key from './icons/key.svg?react';
 import lamp from './icons/lamp.svg?react';
 import lampBlue from './icons/lamp-blue.svg?react';
+import landingNetIcon from './icons/landing-net-icon.svg?react';
 import line from './icons/line.svg?react';
 import list from './icons/list.svg?react';
 import littleFeedbackStarBorder from './icons/little-feedback-star-border.svg?react';
@@ -129,6 +136,7 @@ import littleFeedbackStarFill from './icons/little-feedback-star-fill.svg?react'
 import lock from './icons/lock.svg?react';
 import locker from './icons/locker.svg?react';
 import logHouse from './icons/log-house.svg?react';
+import lureIcon from './icons/lure-icon.svg?react';
 import mail from './icons/mail.svg?react';
 import mailSubscribe from './icons/mail-subscripe.svg?react';
 import marker from './icons/marker.svg?react';
@@ -216,13 +224,7 @@ import whatsup from './icons/whatsUp.svg?react';
 import whiteLock from './icons/white-lock.svg?react';
 import whiteSearch from './icons/white-seach.svg?react';
 import youtube from './icons/youtube.svg?react';
-import landingNetIcon from './icons/landing-net-icon.svg?react';
-import cageIcon from './icons/cage-icon.svg?react';
-import floatIcon from './icons/float-icon.svg?react';
-import instructorIcon from './icons/instructor-icon.svg?react';
-import grillIcon from './icons/grill-icon.svg?react';
-import lureIcon from './icons/lure-icon.svg?react';
-import iceIcon from './icons/ice-icon.svg?react';
+
 
 const sprite = {
   [TypesIcon.HAND]: hand,
@@ -619,6 +621,7 @@ const sprite = {
   [TypesIcon.GRILLICON]: grillIcon,
   [TypesIcon.LUREICON]: lureIcon,
   [TypesIcon.ICEICON]: iceIcon,
+  [TypesIcon.HPRIZONTAL]: horizontal,
 };
 
 export const Icon = props => {
