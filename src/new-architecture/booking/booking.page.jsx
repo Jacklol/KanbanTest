@@ -106,16 +106,17 @@ const arrayOfOffersOwnerRest = [
 export const BookingPage = () => {
   const navigate = useNavigate();
   const {
+    setData: setBooking,
     data: { locations, object },
   } = useBooking();
 
   const [userId, setUserId] = useState(null);
-  const [objectId, setObjectId] = useState(null);
   const [isUserOwnerObject, setIsUserOwnerObject] = useState(null);
   const [dropdownSelected, setDropdownSelected] = useState();
   const [typePage, setTypePage] = useState('FISHING');
   const { pathname } = useLocation();
   const dispatch = useDispatch();
+
   // TODO: remove demonstrate state show start
   const [show, setShow] = useState(false);
   // TODO: remove demonstrate state show end
@@ -226,15 +227,15 @@ export const BookingPage = () => {
     });
 
   useLayoutEffect(() => {
+    // TODO: refactoring set cardHolder to bookingContext on booking page ore service
     dispatch(getProfile()).then(res => setUserId(res.payload.data.id));
-    setObjectId(object?.id);
     setIsUserOwnerObject(object?.createdById === userId);
     setDropdownSelected(
       () =>
         locations?.find(item => item.type === 'FISHING')?.id ||
         locations?.find(item => item.type === 'REST')?.id,
     );
-  }, [userId, objectId]);
+  }, [userId, object]);
 
   return (
     <main>
@@ -312,6 +313,13 @@ export const BookingPage = () => {
         <div>
           <br />
           <Link
+            onClick={() => {
+              console.log('onClick');
+              setBooking({
+                selectedLocationId: 692,
+                selectedAllowanceSectionGroups: 43,
+              });
+            }}
             style={{
               display: 'inline-block',
               fontSize: px(15),
@@ -323,7 +331,7 @@ export const BookingPage = () => {
               borderColor: 'blue',
               marginBottom: px(2),
             }}
-            to={`/booking/${object?.id}/access-reservation`}
+            to="/booking/access-reservation"
           >
             Demonstration Acets
           </Link>
@@ -349,7 +357,92 @@ export const BookingPage = () => {
         Demonstration Search Sport Modal
       </button>
       {show && <SearchSportModal />}
-
+      <div>
+        <Link
+          onClick={() => {
+            setBooking({
+              selectedLocationId: 692,
+              selectedSectionId: 713,
+              slectedPriceId: 61,
+              slectedRatesId: 243,
+              selectedDate: { startDate: 'ПТ, 09 авг', dateEnd: 'ПТ, 09 авг' },
+              // TODO: tiketId from server in service
+              tiketId: false,
+              people: '0 + 1',
+            });
+          }}
+          style={{
+            display: 'inline-block',
+            fontSize: px(15),
+            color: '#0A84FE',
+            fontWeight: 400,
+            lineHeight: px(18),
+            padding: px(10),
+            borderWidth: px(1),
+            borderColor: 'blue',
+            marginBottom: px(2),
+          }}
+          to="/booking/bookable-object/preview"
+        >
+          Demonstration Bookable Object
+        </Link>
+        <Link
+          onClick={() => {
+            setBooking({
+              selectedLocationId: 692,
+              selectedSectionId: 713,
+              slectedPriceId: 61,
+              slectedRatesId: 243,
+              selectedDate: { startDate: 'ПТ, 09 авг', dateEnd: 'ПТ, 09 авг' },
+              // TODO: tiketId from server in service
+              tiketId: false,
+              people: '0 + 1',
+            });
+          }}
+          style={{
+            display: 'inline-block',
+            fontSize: px(15),
+            color: '#0A84FE',
+            fontWeight: 400,
+            lineHeight: px(18),
+            padding: px(10),
+            borderWidth: px(1),
+            borderColor: 'blue',
+            marginBottom: px(2),
+          }}
+          to="/booking/bookable-object/ticket/692"
+        >
+          Demonstration Bookable Ticket
+        </Link>
+        <Link
+          onClick={() => {
+            setBooking({
+              selectedLocationId: 692,
+              selectedSectionId: 713,
+              slectedPriceId: 61,
+              slectedRatesId: 243,
+              selectedDate: { startDate: 'ПТ, 09 авг', dateEnd: 'ПТ, 09 авг' },
+              // TODO: tiketId from server in service
+              tiketId: false,
+              people: '0 + 1',
+            });
+          }}
+          style={{
+            display: 'inline-block',
+            fontSize: px(15),
+            color: '#0A84FE',
+            fontWeight: 400,
+            lineHeight: px(18),
+            padding: px(10),
+            borderWidth: px(1),
+            borderColor: 'blue',
+            marginBottom: px(2),
+          }}
+          to="/booking/ticket/692"
+        >
+          Demonstration Ticket
+        </Link>
+      </div>
       {/* TODO: remove this test code end */}
     </main>
   );

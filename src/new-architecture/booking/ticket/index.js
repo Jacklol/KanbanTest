@@ -1,0 +1,1 @@
+export { Tiket } from './ticket';

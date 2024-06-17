@@ -42,8 +42,14 @@ import boatIcon from './icons/boat-icon.svg?react';
 import booking from './icons/booking.svg?react';
 import building from './icons/building.svg?react';
 import burgerMenu from './icons/burger-menu.svg?react';
+import cageIcon from './icons/cage-icon.svg?react';
+import calendar from './icons/calendar.svg?react';
+import calendarOne from './icons/calendar-one.svg?react';
+import calendarTwo from './icons/calendar-two.svg?react';
+import calendargrid from './icons/calendargrid.svg?react';
 import call from './icons/call.svg?react';
 import camera from './icons/camera.svg?react';
+import canceled from './icons/canceled.svg?react';
 import canopy from './icons/canopy.svg?react';
 import canopyAvatar from './icons/canopy_avatar.svg?react';
 import cardBack from './icons/card-back.svg?react';
@@ -66,6 +72,7 @@ import confirm from './icons/confirm.svg?react';
 import control from './icons/control.svg?react';
 import cottageIcon from './icons/cottage-icon.svg?react';
 import cross from './icons/cross.svg?react';
+import current from './icons/current.svg?react';
 import deleteCode from './icons/delete-code.svg?react';
 import deleteCodeSmall from './icons/delete-code-small.svg?react';
 import deleted from './icons/deleted.svg?react';
@@ -75,6 +82,7 @@ import direction from './icons/direction.svg?react';
 import document from './icons/document.svg?react';
 import documentFinance from './icons/document-finance.svg?react';
 import dotsMore from './icons/dots-more.svg?react';
+import download from './icons/download.svg?react';
 import dropdown from './icons/dropdown.svg?react';
 import dropDownTriangle from './icons/dropDownTriangle.svg?react';
 import education from './icons/education.svg?react';
@@ -94,6 +102,7 @@ import fishMatIcon from './icons/fish-mat-icon.svg?react';
 import fishingRodIcon from './icons/fishing-rod-icon.svg?react';
 import flagBelarus from './icons/flag-belarus.svg?react';
 import flagRussia from './icons/flag-russia.svg?react';
+import floatIcon from './icons/float-icon.svg?react';
 import frame from './icons/frame.svg?react';
 import freeZone from './icons/free-zone.svg?react';
 import freeZoneAvatar from './icons/free-zone-avatar.svg?react';
@@ -103,11 +112,13 @@ import galleryObject from './icons/gallery-object.svg?react';
 import games from './icons/games.svg?react';
 import gamesWhite from './icons/games-white.svg?react';
 import golf from './icons/golf.svg?react';
+import grillIcon from './icons/grill-icon.svg?react';
 import group from './icons/group.svg?react';
 import hallOfGlory from './icons/hall-of-glory.svg?react';
 import hand from './icons/hand.svg?react';
 import headerBell from './icons/header-bell.svg?react';
 import home from './icons/home.svg?react';
+import horizontal from './icons/horizontal.svg?react';
 import hotelIcon from './icons/hotel-icon.svg?react';
 import hotelKey from './icons/hotel-key.svg?react';
 import house from './icons/house.svg?react';
@@ -115,13 +126,16 @@ import houseAvatar from './icons/house_avatar.svg?react';
 import houseObject from './icons/house-object.svg?react';
 import Human from './icons/human.svg?react';
 import ice from './icons/ice.svg?react';
+import iceIcon from './icons/ice-icon.svg?react';
 import info from './icons/info.svg?react';
 import infoCursive from './icons/info-cursive.svg?react';
+import instructorIcon from './icons/instructor-icon.svg?react';
 import jcb from './icons/jcb.svg?react';
 import kazakhstan from './icons/kazakhstan-flag.svg?react';
 import key from './icons/key.svg?react';
 import lamp from './icons/lamp.svg?react';
 import lampBlue from './icons/lamp-blue.svg?react';
+import landingNetIcon from './icons/landing-net-icon.svg?react';
 import line from './icons/line.svg?react';
 import list from './icons/list.svg?react';
 import littleFeedbackStarBorder from './icons/little-feedback-star-border.svg?react';
@@ -129,6 +143,7 @@ import littleFeedbackStarFill from './icons/little-feedback-star-fill.svg?react'
 import lock from './icons/lock.svg?react';
 import locker from './icons/locker.svg?react';
 import logHouse from './icons/log-house.svg?react';
+import lureIcon from './icons/lure-icon.svg?react';
 import mail from './icons/mail.svg?react';
 import mailSubscribe from './icons/mail-subscripe.svg?react';
 import marker from './icons/marker.svg?react';
@@ -138,6 +153,7 @@ import mir from './icons/mir.svg?react';
 import mirFooter from './icons/mir-footer.svg?react';
 import mobile from './icons/mobile.svg?react';
 import moveanothergroup from './icons/move-to-another-group.svg?react';
+import moveToAnotherGroup from './icons/move-to-another-group.svg?react';
 import news from './icons/news.svg?react';
 import night from './icons/night.svg?react';
 import note from './icons/note.svg?react';
@@ -167,6 +183,7 @@ import registration from './icons/registration.svg?react';
 import relax from './icons/relax.svg?react';
 import removeAlphabet from './icons/remove-alphabet.svg?react';
 import repair from './icons/repair.svg?react';
+import resend from './icons/resend.svg?react';
 import resize from './icons/resize.svg?react';
 import reward from './icons/reward.svg?react';
 import roundedReturn from './icons/rounded-return.svg?react';
@@ -177,9 +194,11 @@ import screen from './icons/screen.svg?react';
 import search from './icons/search.svg?react';
 import sector from './icons/sector.svg?react';
 import security from './icons/security.svg?react';
+import send from './icons/send.svg?react';
 import sertificate from './icons/sertificate.svg?react';
 import settings from './icons/settings.svg?react';
 import settingsFilter from './icons/settings_filter.svg?react';
+import settingsBooking from './icons/settings-booking.svg?react';
 import seven from './icons/seven.svg?react';
 import shipIcon from './icons/ship-icon.svg?react';
 import shore from './icons/shore.svg?react';
@@ -215,15 +234,14 @@ import whatsapp from './icons/whatsapp.svg?react';
 import whatsup from './icons/whatsUp.svg?react';
 import whiteLock from './icons/white-lock.svg?react';
 import whiteSearch from './icons/white-seach.svg?react';
+import withperson from './icons/withperson.svg?react';
 import youtube from './icons/youtube.svg?react';
-import landingNetIcon from './icons/landing-net-icon.svg?react';
-import cageIcon from './icons/cage-icon.svg?react';
-import floatIcon from './icons/float-icon.svg?react';
-import instructorIcon from './icons/instructor-icon.svg?react';
-import grillIcon from './icons/grill-icon.svg?react';
-import lureIcon from './icons/lure-icon.svg?react';
-import iceIcon from './icons/ice-icon.svg?react';
-import settingsBooking from './icons/settings-booking.svg?react';
+import eyeIconBlue from './icons/eye-icon-blue.svg?react';
+import rubIcon from './icons/rub-icon.svg?react';
+import bookingIcon from './icons/booking-icon.svg?react';
+import listBookingIcon from './icons/list-booking-icon.svg?react';
+import confirmGreen from './icons/confirm-green.svg?react';
+import redCloseMin from './icons/red-close-min.svg?react';
 
 const sprite = {
   [TypesIcon.HAND]: hand,
@@ -231,6 +249,7 @@ const sprite = {
   [TypesIcon.CLOSE]: close,
   [TypesIcon.BACK]: Back,
   [TypesIcon.REDCLOSE]: redClose,
+  [TypesIcon.REDCLOSEMIN]: redCloseMin,
   [TypesIcon.LOCK]: lock,
   [TypesIcon.BASKET]: backet,
   [TypesIcon.BIGLOCK]: bigLock,
@@ -350,6 +369,7 @@ const sprite = {
   [TypesIcon.INFO]: info,
   [TypesIcon.REGISTRATION]: registration,
   [TypesIcon.CONFIRM]: confirm,
+  [TypesIcon.CONFIRMGREEN]: confirmGreen,
   [TypesIcon.FIRST]: first,
   [TypesIcon.PHONE]: phone,
   [TypesIcon.RESIZE]: resize,
@@ -621,6 +641,22 @@ const sprite = {
   [TypesIcon.LUREICON]: lureIcon,
   [TypesIcon.ICEICON]: iceIcon,
   [TypesIcon.SETTINGSBOOKING]: settingsBooking,
+  [TypesIcon.HORIZONTAL]: horizontal,
+  [TypesIcon.MOVETOANOTHERGROUP]: moveToAnotherGroup,
+  [TypesIcon.RESEND]: resend,
+  [TypesIcon.DOWNLOAD]: download,
+  [TypesIcon.SEND]: send,
+  [TypesIcon.CALENDARGRID]: calendargrid,
+  [TypesIcon.CALENDAR]: calendar,
+  [TypesIcon.CANCELED]: canceled,
+  [TypesIcon.CURRENT]: current,
+  [TypesIcon.WITHPERSON]: withperson,
+  [TypesIcon.CALENDARONE]: calendarOne,
+  [TypesIcon.CALENDARTWO]: calendarTwo,
+  [TypesIcon.EYEICONBLUE]: eyeIconBlue,
+  [TypesIcon.RUBICON]: rubIcon,
+  [TypesIcon.BOOKINGICON]: bookingIcon,
+  [TypesIcon.LISTBOOKINGICON]: listBookingIcon,
 };
 
 export const Icon = props => {

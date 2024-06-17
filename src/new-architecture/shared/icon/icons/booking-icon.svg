@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="29.008" height="33.311" viewBox="0 0 29.008 33.311">
+  <g id="Сгруппировать_2773" data-name="Сгруппировать 2773" transform="translate(-14.999 -61.999)">
+    <g id="Сгруппировать_2772" data-name="Сгруппировать 2772" transform="translate(14.999 60.999)">
+      <g id="Сгруппировать_2735" data-name="Сгруппировать 2735">
+        <rect id="Прямоугольник_618" data-name="Прямоугольник 618" width="0.4" height="18.206" rx="0.2" transform="translate(4.095 16.426) rotate(13)" fill="#fff"/>
+        <rect id="Прямоугольник_619" data-name="Прямоугольник 619" width="0.4" height="20.961" rx="0.2" transform="translate(22.007 16.191) rotate(90)" fill="#fff"/>
+        <rect id="Прямоугольник_620" data-name="Прямоугольник 620" width="0.4" height="25.563" rx="0.2" transform="matrix(-0.978, 0.208, -0.208, -0.978, 29.008, 34.228)" fill="#fff"/>
+        <rect id="Прямоугольник_621" data-name="Прямоугольник 621" width="0.4" height="8.157" rx="0.2" transform="translate(23.652 9.658) rotate(-151)" fill="#fff"/>
+        <text id="БРО" transform="translate(8.151 4)" fill="#fff" font-size="4" font-family="Helvetica" letter-spacing="0.2em"><tspan x="0" y="0">БРО</tspan></text>
+        <text id="НИР" transform="translate(8.151 11.421)" fill="#fff" font-size="4" font-family="Helvetica" letter-spacing="0.2em"><tspan x="0" y="0">НИР</tspan></text>
+      </g>
+    </g>
+    <text id="ОВА" transform="translate(23.15 85.238)" fill="#fff" font-size="4" font-family="Helvetica" letter-spacing="0.2em"><tspan x="0" y="0">ОВА</tspan></text>
+    <text id="НИЯ" transform="translate(23.15 92.658)" fill="#fff" font-size="4" font-family="Helvetica" letter-spacing="0.2em"><tspan x="0" y="0">НИЯ</tspan></text>
+  </g>
+</svg>
