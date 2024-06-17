@@ -88,7 +88,7 @@ export const BookableObject = () => {
         await navigator.share({
           title: 'Booking Fishing',
           text: 'Забронированный обьект',
-          url: `booking/ticket/${ticketId}`,
+          url: `booking/${object?.id}/ticket/${ticketId}`,
         });
       } catch (error) {
         console.error(error);
@@ -459,7 +459,7 @@ export const BookableObject = () => {
           >
             {ticketId && (
               <QRCode
-                value={`${import.meta.env.VITE_REACT_APP_STATIC_URL}/booking/ticket/${ticketId}`}
+                value={`${import.meta.env.VITE_REACT_APP_STATIC_URL}/booking/${object?.id}/ticket/${ticketId}`}
               />
             )}
           </div>
@@ -677,7 +677,7 @@ export const BookableObject = () => {
                 fontSize: px(15),
                 lineHeight: px(18),
               }}
-              to="/booking/terms-and-conditions"
+              to={`/booking/${object?.id}/terms-and-conditions`}
             >
               Правила и Условия
             </Link>{' '}
@@ -691,7 +691,7 @@ export const BookableObject = () => {
                 fontSize: px(15),
                 lineHeight: px(18),
               }}
-              to="/booking/access-reservation"
+              to={`/booking/${object?.id}/access-reservation`}
             >
               Условиям
             </Link>

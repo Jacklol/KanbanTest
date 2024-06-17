@@ -2,20 +2,24 @@ import { getEvent } from '@api/event';
 import { getLocations } from '@api/location';
 
 export const getBooking = async ({ objectId, activeType, ticketId }) => {
-  if (objectId) {
-    const [locations, object] = await Promise.all([
-      getLocations({ id: objectId }).then(({ data }) => data),
-      getEvent({ id: objectId }).then(({ data }) => data),
-    ]);
-    return {
-      locations,
-      object,
-    };
-  }
+  const [locations, object] = await Promise.all([
+    getLocations({ id: objectId })
+      .then(({ data }) => data)
+      .catch(error => {
+        console.error(error);
+      }),
+    getEvent({ id: objectId })
+      .then(({ data }) => data)
+      .catch(error => {
+        console.error(error);
+      }),
+  ]);
 
-  if (!objectId) {
-    return {
-      ticketId,
-    };
-  }
+  // TODO: get tiketData from server use ticketId
+
+  return {
+    ticketId,
+    locations,
+    object,
+  };
 };
