@@ -454,12 +454,13 @@ export const SubscriptionsPage = () => {
       </p>
       <p
         style={{
-          paddingLeft: px(27),
-          paddingRight: px(27),
+          paddingLeft: px(26),
+          paddingRight: px(26),
           marginBottom: px(16),
           fontSize: px(15),
           lineHeight: px(20),
           textAlign: 'center',
+          fontWeight: 400,
         }}
       >
         Новый уровень и невероятный успех. Заявите о себе на весь мир
