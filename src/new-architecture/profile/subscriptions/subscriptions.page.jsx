@@ -298,7 +298,9 @@ export const SubscriptionsPage = () => {
       {
         id: 2,
         title: { label: 'Статус подписки' },
-        value: <span className="text-[#F70303]">{calculatedStatus}</span>,
+        value: (
+          <span className="text-[#F70303]">{calculatedStatus === 0 ? 1 : calculatedStatus}</span>
+        ),
       },
       {
         id: 3,
