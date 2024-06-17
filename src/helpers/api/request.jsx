@@ -16,11 +16,12 @@ export const getApiPath = () => {
 axiosInstance.interceptors.response.use(
   response => response,
   async function (error) {
-    const originalRequest = error.config;
-    if (error.response.status === StatusCode.UNAUTHORIZED && !originalRequest._retry) {
-      originalRequest._retry = true;
+    const { config: errorConfig } = error;
+    // const originalRequest = error.config;
+    if (error.response.status === StatusCode.UNAUTHORIZED && !errorConfig._retry) {
+      errorConfig._retry = true;
       await fetch(`${getApiPath()}/auth/refresh`, { method: 'GET', credentials: 'include' });
-      return axiosInstance(originalRequest);
+      return axiosInstance(errorConfig);
     }
     throw error;
   },
