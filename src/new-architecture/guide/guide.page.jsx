@@ -437,23 +437,39 @@ export const GuidePage = () => {
                     <div style={{ marginBottom: px(20) }} className="relative w-full">
                       <p
                         style={{
-                          fontSize: px(20),
-                          lineHeight: px(26),
+                          marginBottom: px(9),
+                          fontSize: px(32),
+                          lineHeight: px(43),
                           paddingLeft: px(15),
-                          paddingRight: px(15),
-                          fontWeight: 400,
-                          marginBottom: px(19),
                         }}
-                        className="line-clamp-3"
                       >
-                        {`${cabinet?.contact?.country ? `${cabinet?.contact?.country}, ` : ''}${
-                          cabinet?.contact?.region ? `${cabinet?.contact?.region} регион, ` : ''
-                        }
+                        Контакты
+                      </p>
+                      {(cabinet?.contact?.country ||
+                        cabinet?.contact?.region ||
+                        cabinet?.contact?.district ||
+                        cabinet?.contact?.town ||
+                        cabinet?.contact?.street) && (
+                        <p
+                          style={{
+                            fontSize: px(20),
+                            lineHeight: px(26),
+                            paddingLeft: px(15),
+                            paddingRight: px(15),
+                            fontWeight: 400,
+                            marginBottom: px(19),
+                          }}
+                          className="line-clamp-3"
+                        >
+                          {`${cabinet?.contact?.country ? `${cabinet?.contact?.country}, ` : ''}${
+                            cabinet?.contact?.region ? `${cabinet?.contact?.region} регион, ` : ''
+                          }
                         ${cabinet?.contact?.district ? `${cabinet?.contact?.district}, ` : ''}
                         ${cabinet?.contact?.town ? `${cabinet?.contact?.town}, ` : ''}
                         ${cabinet?.contact?.street || ''}
                         `}
-                      </p>
+                        </p>
+                      )}
                       <p
                         style={{
                           fontSize: px(20),
