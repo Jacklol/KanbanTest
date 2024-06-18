@@ -219,7 +219,7 @@ export const HomePage = () => {
   if (auth && (activeType === 'guide' || activeType === 'administeredGuide'))
     navigate(`/guide/${activeID}`);
 
-  /* console.log([...cards, ...competitionCabinets, ...guideCabinets]); */
+  console.log(block);
 
   if (!auth || activeType === undefined || activeType === 'administeredProfile')
     return (
@@ -676,7 +676,7 @@ export const HomePage = () => {
                 allow="autoplay"
                 playing
                 allowfullscreen
-                src={`http://www.youtube.com/embed/${videoLink}?enablejsapi=1&origin=http://example.com&autoplay=1`}
+                src={`https://www.youtube.com/embed/${videoLink}?enablejsapi=1&origin=http://example.com&autoplay=1`}
                 frameborder="0"
               />
             </div>
