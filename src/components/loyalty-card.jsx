@@ -91,7 +91,7 @@ export const LoyaltyCard = ({
             width: px(203),
             height: px(20),
           }}
-          className="... w-full truncate font-light opacity-50"
+          className="... w-full truncate font-light"
         >
           {location}
         </p>
@@ -100,7 +100,7 @@ export const LoyaltyCard = ({
             fontSize: px(15),
             lineHeight: px(20),
           }}
-          className="font-light opacity-50"
+          className="font-light"
         >
           {`ID: ${profileId}`}
         </p>
@@ -152,7 +152,7 @@ export const LoyaltyCard = ({
               fontSize: px(15),
               lineHeight: px(20),
             }}
-            className="font-light opacity-50"
+            className="font-light"
           >
             {createdAt}
           </p>
@@ -161,7 +161,7 @@ export const LoyaltyCard = ({
               fontSize: px(15),
               lineHeight: px(20),
             }}
-            className="font-light opacity-50"
+            className="font-light"
           >
             {openUntill}
           </p>
