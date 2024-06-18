@@ -249,7 +249,7 @@ export const ClubCardViewModal = ({
                         >
                           <h3
                             className={`font-[300] uppercase ${
-                              clubCardData?.logoUrl ? 'text-white' : 'text-black'
+                              clubCardData?.imageUrl ? 'text-white' : 'text-black'
                             }`}
                             style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(5) }}
                           >
@@ -258,7 +258,7 @@ export const ClubCardViewModal = ({
                           <div className="flex w-full items-center justify-between">
                             <p
                               className={`font-[300] ${
-                                clubCardData?.logoUrl ? 'text-white' : 'text-black'
+                                clubCardData?.imageUrl ? 'text-white' : 'text-black'
                               }`}
                               style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(5) }}
                             >
@@ -269,7 +269,7 @@ export const ClubCardViewModal = ({
                             </p>
                             <p
                               className={`font-[300] ${
-                                clubCardData?.logoUrl ? 'text-white' : 'text-black'
+                                clubCardData?.imageUrl ? 'text-white' : 'text-black'
                               }`}
                               style={{ fontSize: px(20), lineHeight: px(26) }}
                             >
