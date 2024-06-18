@@ -1,5 +1,7 @@
+/* eslint-disable sonarjs/no-duplicate-string */
 export const filtersDataArray = [
   {
+    id: 1,
     title: `Рыбалка.\nОтдых.Услуги`,
     value: 'games',
     eventType: 'game',
@@ -44,6 +46,7 @@ export const filtersDataArray = [
     ],
   },
   {
+    id: 2,
     title: 'Гиды.\nОбучение.Туры',
     value: 'guides_education',
     iconUrl: '/guide.svg',
@@ -297,6 +300,7 @@ export const filtersDataArray = [
     ],
   }, */
   {
+    id: 3,
     title: 'Турниры. Соревнования',
     value: 'tournaments',
     eventType: 'tournaments',
