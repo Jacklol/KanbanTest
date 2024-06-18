@@ -219,8 +219,6 @@ export const HomePage = () => {
   if (auth && (activeType === 'guide' || activeType === 'administeredGuide'))
     navigate(`/guide/${activeID}`);
 
-  console.log(block);
-
   if (!auth || activeType === undefined || activeType === 'administeredProfile')
     return (
       <div className="global-container">
