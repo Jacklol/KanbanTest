@@ -123,8 +123,6 @@ export const SearchMenuItemFilter = ({
 
   window.addEventListener('scroll', scrollHandler);
 
-  console.log(filterTotalOptions);
-
   return (
     <div className="global-container">
       <BackButton onClick={handleNavigate} />
