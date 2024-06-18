@@ -9,6 +9,7 @@ import { px } from '../constants/Px';
 import { BackButton, CardInformation, CircleButton } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
 import { Button } from './button';
+import QRCode from 'react-qr-code';
 
 export const ClubCardViewModal = ({
   data,
@@ -142,7 +143,13 @@ export const ClubCardViewModal = ({
                   className="relative flex flex-col items-center justify-center"
                   style={{ paddingTop: px(10), paddingBottom: px(10) }}
                 >
-                  <img src={qrCode} alt="qr-code" style={{ width: px(118), height: px(118) }} />
+                  {/* <img src={qrCode} alt="qr-code" style={{ width: px(118), height: px(118) }} /> */}
+                  <QRCode
+                    size={118}
+                    style={{ height: 'auto', maxWidth: '100%', width: '100%' }}
+                    value="https://booking.fishing/"
+                    viewBox="0 0 256 256"
+                  />
                   <p className="font-[400]" style={{ fontSize: px(15), lineHeight: px(20) }}>
                     {addLeadingZeros(data?.id.toString())}
                   </p>

@@ -116,7 +116,7 @@ export const LoyaltyCard = ({
         <QRCode
           size={256}
           style={{ height: 'auto', maxWidth: '100%', width: '100%' }}
-          value="https://www.mcgc.ru/"
+          value="https://booking.fishing/"
           viewBox="0 0 256 256"
         />
         <p
