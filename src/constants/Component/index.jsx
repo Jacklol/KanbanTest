@@ -667,7 +667,7 @@ export const footerNetworkIcons = [
     width: px(31.15),
     height: px(24),
     viewBox: '0 0 31.154 24',
-    href: 'https:/t.me/bookingfishingrussia',
+    href: 'https://t.me/bookingfishingrussia',
   },
   {
     id: 2,
