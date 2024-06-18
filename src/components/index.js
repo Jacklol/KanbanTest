@@ -10,6 +10,7 @@ export { CardInformation } from './card-information';
 export { Checkbox } from './checkbox';
 export { Checkboxes } from './checkboxes';
 export { ClubCardViewModal } from './club-card-view-modal';
+export { Cookie } from './cookie';
 export { CustomAlert } from './custom-alert';
 export { DateContainer } from './date-container';
 export { DatePicker } from './date-picker';
