@@ -364,10 +364,10 @@ export const BookingPage = () => {
         <Link
           onClick={() => {
             setBooking({
-              selectedLocationId: 692,
-              selectedSectionId: 713,
-              slectedPriceId: 61,
-              slectedRatesId: 243,
+              selectedLocationId: 868,
+              selectedSectionId: 871,
+              slectedPriceId: 90,
+              slectedRatesId: 289,
               selectedDate: { startDate: 'ПТ, 09 авг', dateEnd: 'ПТ, 09 авг' },
               // TODO: tiketId from server in service
               tiketId: false,
