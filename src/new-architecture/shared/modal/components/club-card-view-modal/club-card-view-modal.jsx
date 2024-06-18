@@ -296,7 +296,7 @@ export const ClubCardViewModal = ({
                     {/* <img src={qrCode} alt="qr-code" style={{ width: px(118), height: px(118) }} /> */}
                     <QRCode
                       size={118}
-                      style={{ height: 'auto', maxWidth: '100%', width: '100%' }}
+                      style={{ height: 'auto', maxWidth: px(118), width: px(118) }}
                       value="https://booking.fishing/"
                       viewBox="0 0 256 256"
                     />

@@ -20,7 +20,7 @@ export const SearchMenuItem = ({
       navigate('/preferences');
     } else if (handleMenuItemClick) {
       handleMenuItemClick(index);
-      // navigate('/item-filter', { state: { selectedItem: selectedItem } });
+      navigate('/item-filter', { state: { selectedItem: selectedItem } });
     }
   };
 
