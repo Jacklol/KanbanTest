@@ -4,10 +4,10 @@ export const filtersDataArray = [
     id: 1,
     title: `Рыбалка.\nОтдых.Услуги`,
     value: 'games',
-    eventType: 'game',
+    // eventType: 'game',
     iconUrl: '/games.svg',
     filters: [
-      {
+      /* {
         title: 'Игра',
         type: 'radio',
         value: 'gameType',
@@ -18,7 +18,7 @@ export const filtersDataArray = [
             label: 'Любительская',
           },
         ],
-      },
+      }, */
       {
         title: 'Скидки. Акции',
         type: 'checkbox',

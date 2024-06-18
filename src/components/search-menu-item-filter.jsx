@@ -40,7 +40,7 @@ export const SearchMenuItemFilter = ({
     ball: [],
     price: [],
     service: [],
-    gameType: 'sport',
+    // gameType: 'sport',
     location: {
       preferredDistance: 10_000,
       currentLat: position ? position?.latitude : 0,
@@ -60,7 +60,7 @@ export const SearchMenuItemFilter = ({
         currentLat: position && position?.latitude,
         currentLon: position && position?.longitude,
       },
-      eventType: selectedItem?.eventType,
+      // eventType: selectedItem?.eventType,
     });
   }, [position]);
 
@@ -122,6 +122,8 @@ export const SearchMenuItemFilter = ({
   }
 
   window.addEventListener('scroll', scrollHandler);
+
+  console.log(filterTotalOptions);
 
   return (
     <div className="global-container">
@@ -199,7 +201,7 @@ export const SearchMenuItemFilter = ({
                 setResultsListOpen(true);
                 handleNavigate();
               }}
-              disabled={!isFiltersSelected}
+              // disabled={!isFiltersSelected}
             >
               Применить
             </Button>
