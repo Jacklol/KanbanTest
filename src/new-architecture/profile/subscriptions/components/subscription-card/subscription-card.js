@@ -76,7 +76,7 @@ export const SubscriptionCard = props => {
           }}
           className="text-[#F70303]"
         >
-          {status}
+          {status === 0 ? 1 : status}
         </div>
       </div>
       <Button
