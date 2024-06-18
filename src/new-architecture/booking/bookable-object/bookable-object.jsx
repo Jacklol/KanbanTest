@@ -1,0 +1,886 @@
+import bgBlue from '@assets/images/bg-green-black.jpg';
+import { px } from '@utils';
+import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import QRCode from 'react-qr-code';
+import { useDispatch } from 'react-redux';
+import { useLocation, useNavigate } from 'react-router';
+import { Link } from 'react-router-dom';
+
+import { getProfile } from '../../../actions/profile';
+import { cardHolderFind } from '../../../api/card-holder';
+import { TypesIcon } from '../../../types/TypesIcon';
+import { CircleButton, Icon, ScrollButtonsContainer } from '../../shared';
+import { useBooking } from '../hooks';
+import { Header } from '../shared/header';
+
+const PlaceTypes = {
+  bridge: 'мостик',
+  pontoon: 'пантон',
+  english: 'английский',
+  wild: 'дикий берег',
+};
+
+const CategoryTypes = {
+  FISHING: 'РЫБАЛКА',
+  REST: 'ОТДЫХ',
+  SERVICE: 'УСЛУГИ',
+  PAUSE: 'ПАУЗА',
+  SPORT: 'СПОРТ',
+};
+const TarifsTypes = {
+  HOUR: 'ЧАС',
+  DAY: 'ДЕНЬ',
+  NIGHT: 'НОЧЬ',
+  TWHOUR: 'СУТКИ',
+};
+
+export const BookableObject = () => {
+  const { pathname } = useLocation();
+  const [user, setUser] = useState(null);
+  const [isUserOwnerObject, setIsUserOwnerObject] = useState(null);
+  const [userCartHolder, setUserCartHolder] = useState(null);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const {
+    data: {
+      locations,
+      object,
+      selectedLocationId,
+      selectedSectionId,
+      slectedPriceId,
+      slectedRatesId,
+      selectedDate,
+      ticketId,
+      people,
+    },
+  } = useBooking();
+
+  useLayoutEffect(() => {
+    // TODO: refactoring set cardHolder to bookingContext on booking page ore service
+    dispatch(getProfile()).then(res => setUser(res.payload.data));
+    setIsUserOwnerObject(object?.createdById === user?.id);
+  }, []);
+
+  useLayoutEffect(() => {
+    // TODO: refactoring set cardHolder to bookingContext on booking page ore service
+    if (user?.id && user?.phone) {
+      cardHolderFind({
+        profileId: user.id,
+        phone: user.phone,
+      })
+        .then(cart => {
+          if (cart?.data) {
+            setUserCartHolder(cart?.data);
+          }
+        })
+        .catch(error => console.error('error card:', error));
+    }
+  }, [user]);
+
+  const findeClubCart = useMemo(
+    () => object?.ClubCards?.find(item => userCartHolder?.find(el => el.card.id === item.id)),
+    [object, userCartHolder],
+  );
+
+  const handleOnClickShare = async () => {
+    if (navigator?.share) {
+      try {
+        await navigator.share({
+          title: 'Booking Fishing',
+          text: 'Забронированный обьект',
+          url: `booking/ticket/${ticketId}`,
+        });
+      } catch (error) {
+        console.error(error);
+      }
+    }
+  };
+
+  const dataBookable = useMemo(() => {
+    let data = {};
+    // TODO: add logick for server ress
+    if (ticketId) {
+      data = {};
+    }
+
+    if (!ticketId) {
+      const selectedLocatioData = locations?.find(item => item.id === selectedLocationId);
+      const selectedSection = selectedLocatioData?.sections?.find(
+        item => item.id === selectedSectionId,
+      );
+      const selectedPrice = selectedLocatioData?.prices?.find(item => item.id === slectedPriceId);
+      const selecterRates = selectedPrice?.rates.find(item => item.id === slectedRatesId);
+      const sectorName =
+        `${selectedSection?.number}, ${PlaceTypes[selectedSection?.place[0]?.name]}` ?? '-';
+      let economy = 0;
+      if (findeClubCart?.cardDiscount) {
+        if (selecterRates?.cost && findeClubCart?.cardDiscount) {
+          economy = (selecterRates.cost * findeClubCart.cardDiscount) / 100;
+        }
+        economy = 0;
+      }
+      const coast = selecterRates.cost - economy && '-';
+      const prepayment = `${(selecterRates.deposit / selecterRates.cost) * 100} %`;
+      const surcharge = `${100 - (selecterRates.deposit / selecterRates.cost) * 100} %`;
+      const paymentAfterCheckIn = selecterRates.cost - selecterRates.deposit;
+
+      data = {
+        name: object?.name ?? '-',
+        address: `${object?.region} ${object?.address}` ?? '-',
+        locationName: selectedLocatioData?.name ?? '-',
+        sectorName: {
+          title: 'Сектор',
+          value: sectorName,
+          color: '#39CA1C',
+        },
+        dateStart: {
+          title: 'РЕГИСТРАЦИЯ ЗАЕЗДА',
+          value: selectedDate?.startDate ?? '-',
+          timeValue: selecterRates?.periodStart ?? '-',
+        },
+        dateEnd: {
+          title: 'РЕГИСТРАЦИЯ ОТЪЕЗДА',
+          value: selectedDate.dateEnd ?? '-',
+          timeValue: selecterRates?.periodEnd ?? '-',
+        },
+        type: {
+          title: 'КАТЕГОРИЯ',
+          value: CategoryTypes[selectedSection.type] ?? '-',
+          color: 'white',
+        },
+        coast: { title: 'СТОИМОСТЬ (₽)', value: coast, color: 'white' },
+        economy: {
+          title: 'ЭКОНОМИЯ (₽)',
+          value: economy ?? '-',
+          color: 'white',
+        },
+        paymentForReservation: {
+          title: 'К ОПЛАТЕ ДЛЯ БРОНИ (₽)',
+          value: selecterRates?.deposit ?? '-',
+        },
+        rateType: {
+          title: 'ТАРИФ',
+          value: TarifsTypes[selecterRates?.type] ?? '-',
+          color: 'white',
+        },
+        saleType: { title: 'СКИДКА', value: findeClubCart?.cardDiscount, color: 'white' },
+        prepayment: {
+          title: 'ПРЕДОПЛАТА',
+          value: prepayment,
+        },
+        paymentAfterCheckIn: {
+          title: 'К ОПЛАТЕ ПОСЛЕ ЗАЕЗДА (₽)',
+          value: paymentAfterCheckIn,
+        },
+        surcharge: {
+          title: 'ДОПЛАТА',
+          value: surcharge,
+        },
+        reservationNumber: { title: 'НОМЕР БРОНИ / E-ticket', value: ticketId || '-' },
+        userName: {
+          title: 'ВЛАДЕЛЕЦ БИЛЕТА',
+          // TODO: some data from server in ticketId
+          value: ticketId || user?.name,
+        },
+        cabinetId: { title: 'ID КАБИНЕТА ВЛАДЕЛЕЦ БИЛЕТА', value: object?.createdById ?? '-' },
+        people: { title: 'ГОСТЕЙ', value: people ?? '-' },
+        // TODO: some data from server in ticketId
+        paymentDate: { title: 'ВРЕМЯ ОПЛАТЫ', value: ticketId || '-' },
+        paymentType: { title: 'СПОСОБ ОПЛАТЫ', value: 'Электронный платеж' },
+        // TODO: some data from server in ticketId
+        checkNumber: { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: ticketId || '-' },
+      };
+    }
+
+    return data;
+  }, [locations, selectedLocationId, selectedSectionId, object, user, ticketId, findeClubCart]);
+
+  const dataPaymentBack = useMemo(
+    // TODO: send Data Form server about payment back
+    () => ({
+      isPaymentBack: false,
+      generalTitle: 'Возврат прихода',
+      ticketNumber: { title: 'НОМЕР БРОНИ / E-ticket', value: '0000768' },
+      dateCancel: {
+        title: 'РЕГИСТРАЦИЯ ОТМЕНЫ ЗАЕЗДА',
+        valueDate: 'Чт, 08 авг',
+        valueTime: '19:23',
+      },
+      cancellationReason: { title: 'ПРИЧИНА ОТМЕНЫ', value: 'ОТКАЗ / ОТМЕНА' },
+      retentionRariff: {
+        title: 'ТАРИФ УДЕРЖАНИЕ',
+        value: 'День в День / 48 ч. / 7 сут. / Стандарт -',
+      },
+      retentionRate: { title: '% УДЕРЖАНИЯ', value: '100 / 50 / 20 / 3' },
+      retentionSumm: { title: 'СУММА УДЕРЖАНИЯ (₽)', value: '1000' },
+      forPayment: { title: 'К ОПЛАТЕ (₽)', value: '2500' },
+      objectOwnerName: { title: 'ПЛАТЕЛЬЩИК', value: 'ООО РАБОТАЕМ' },
+      userName: { title: 'ПОЛУЧАТЕЛЬ', value: 'ИЛЬЯ МУРОМЕЦ' },
+      cabinetId: { title: 'ID КАБИНЕТА ПОЛУЧАТЕЛЯ', value: '7579086' },
+      cartNumber: { title: '№ КАРТЫ', value: '-' },
+      accountNumber: { title: '№ СЧЕТА', value: '-' },
+      paymentDate: { title: '№ СЧЕТА', value: '08.08.2022 20:12' },
+      paymentType: { title: 'СПОСОБ ОПЛАТЫ', value: 'Электронный платеж' },
+      checkNumber: { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: '1324333189' },
+    }),
+    [],
+  );
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return (
+    <main>
+      <Header showLeftBackButton={false} showHeaderTitle />
+      <div
+        className="flex flex-col items-center"
+        style={{
+          minHeight: px(568),
+          paddingTop: px(14),
+          paddingRight: px(15),
+          paddingLeft: px(15),
+          backgroundImage: `url(${bgBlue})`,
+          backgroundRepeat: 'no-repeat',
+          backgroundSize: '100% auto',
+          backgroundPosition: 'center top',
+          backgroundAttachment: 'fixed',
+        }}
+      >
+        <button
+          className="flex items-center justify-center"
+          type="button"
+          style={{
+            width: px(50),
+            height: px(50),
+          }}
+        >
+          <Icon
+            type={TypesIcon.INFOCURSIVE}
+            width={px(15.84)}
+            height={px(23.92)}
+            viewBox="0 0 15.84 23.92"
+          />
+        </button>
+        <h3
+          className="font-light"
+          style={{
+            color: 'white',
+            fontSize: px(20),
+            marginBottom: px(7),
+          }}
+        >
+          {dataBookable?.name}
+        </h3>
+        <p
+          className="text-center font-light"
+          style={{
+            color: 'white',
+            maxWidth: px(282),
+            fontSize: px(10),
+            lineHeight: px(12),
+            marginBottom: px(14),
+          }}
+        >
+          {dataBookable.address}
+        </p>
+        <h3
+          className="font-light"
+          style={{
+            color: 'white',
+            fontSize: px(15),
+            lineHeight: px(18),
+            marginBottom: px(10),
+          }}
+        >
+          {dataBookable?.locationName}
+        </h3>
+        <p
+          className="text-center font-normal"
+          style={{
+            color: '#39CA1C',
+            fontSize: px(15),
+            marginBottom: px(10),
+          }}
+        >
+          {`${dataBookable?.sectorName?.title}  ${dataBookable?.sectorName?.value}`}
+        </p>
+        <div
+          className="flex w-full flex-row justify-between"
+          style={{
+            marginBottom: px(11),
+          }}
+        >
+          <div className="flex flex-col">
+            <h4
+              className="font-light opacity-50"
+              style={{
+                color: 'white',
+                fontSize: px(10),
+                lineHeight: px(12),
+              }}
+            >
+              {dataBookable?.dateStart?.title}
+            </h4>
+            <div
+              className="flex flex-row"
+              style={{
+                height: px(15),
+              }}
+            >
+              <p
+                className="font-light"
+                style={{
+                  fontSize: px(15),
+                  color: 'white',
+                  lineHeight: px(18),
+                }}
+              >
+                {dataBookable?.dateStart?.value}
+              </p>
+              <p
+                className="font-light opacity-50"
+                style={{
+                  lineHeight: px(21),
+                  fontSize: px(10),
+                  color: 'white',
+                }}
+              >
+                {'\u00A0c\u00A0'}
+              </p>
+              <p
+                className="font-light"
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(18),
+                  color: 'white',
+                }}
+              >
+                {dataBookable?.dateStart.timeValue}
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-col items-end">
+            <h4
+              className="font-light opacity-50"
+              style={{
+                color: 'white',
+                fontSize: px(10),
+                lineHeight: px(12),
+              }}
+            >
+              {dataBookable?.dateEnd?.title}
+            </h4>
+            <div
+              className="flex flex-row"
+              style={{
+                height: px(15),
+              }}
+            >
+              <p
+                className="font-light"
+                style={{
+                  fontSize: px(15),
+                  color: 'white',
+                  lineHeight: px(18),
+                }}
+              >
+                {dataBookable?.dateEnd?.value}
+              </p>
+              <p
+                className="font-light opacity-50"
+                style={{
+                  lineHeight: px(21),
+                  fontSize: px(10),
+                  color: 'white',
+                }}
+              >
+                {'\u00A0до\u00A0'}
+              </p>
+              <p
+                className="font-light"
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(18),
+                  color: 'white',
+                }}
+              >
+                {dataBookable?.dateEnd?.timeValue}
+              </p>
+            </div>
+          </div>
+        </div>
+        <div
+          className="flex flex-row justify-between"
+          style={{
+            alignSelf: 'normal',
+          }}
+        >
+          <div className="flex flex-col">
+            {[dataBookable.type, dataBookable.coast, dataBookable.economy].map(el => (
+              <div
+                key={el?.title}
+                style={{
+                  marginBottom: px(13),
+                }}
+              >
+                <h4
+                  className="font-light opacity-50"
+                  style={{
+                    color: 'white',
+                    fontSize: px(10),
+                    lineHeight: px(12),
+                  }}
+                >
+                  {el.title}
+                </h4>
+                <p
+                  className="font-light"
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(18),
+                    color: el?.color,
+                  }}
+                >
+                  {el.value}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div
+            className="flex items-center justify-center"
+            style={{
+              width: px(118),
+              height: px(118),
+              padding: px(5),
+              backgroundColor: ticketId ? 'white' : 'none',
+            }}
+          >
+            {ticketId && (
+              <QRCode
+                value={`${import.meta.env.VITE_REACT_APP_STATIC_URL}/booking/ticket/${ticketId}`}
+              />
+            )}
+          </div>
+
+          <div
+            className="flex flex-col"
+            style={{
+              marginTop: px(45),
+            }}
+          >
+            {[dataBookable.rateType, dataBookable.saleType].map(el => (
+              <div
+                key={el?.title}
+                style={{
+                  marginBottom: px(13),
+                }}
+              >
+                <h4
+                  className="text-right font-light opacity-50"
+                  style={{
+                    color: 'white',
+                    fontSize: px(10),
+                    lineHeight: px(12),
+                  }}
+                >
+                  {el.title}
+                </h4>
+                <p
+                  className="text-right font-light"
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(18),
+                    color: el?.color,
+                  }}
+                >
+                  {el.value}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div
+          className="flex w-full flex-row justify-between"
+          style={{
+            marginBottom: px(13),
+          }}
+        >
+          <div className="flex flex-col">
+            <h4
+              className=" opacity-50"
+              style={{
+                color: 'white',
+                fontSize: px(10),
+                lineHeight: px(12),
+              }}
+            >
+              {dataBookable.paymentForReservation.title}
+            </h4>
+            <p
+              className="font-light"
+              style={{
+                fontSize: px(15),
+                lineHeight: px(18),
+                color: '#39CA1C',
+              }}
+            >
+              {dataBookable.paymentForReservation.value}
+            </p>
+          </div>
+          <div className="flex flex-col">
+            <h4
+              className="font-light opacity-50"
+              style={{
+                color: 'white',
+                fontSize: px(10),
+                lineHeight: px(12),
+              }}
+            >
+              {dataBookable.prepayment.title}
+            </h4>
+            <p
+              className="text-right font-light"
+              style={{
+                fontSize: px(15),
+                lineHeight: px(18),
+                color: 'white',
+              }}
+            >
+              {dataBookable.prepayment?.value}
+            </p>
+          </div>
+        </div>
+        <div
+          className="flex w-full flex-row justify-between"
+          style={{
+            marginBottom: px(13),
+          }}
+        >
+          <div className="flex flex-col">
+            <h4
+              className=" opacity-50"
+              style={{
+                color: 'white',
+                fontSize: px(10),
+                lineHeight: px(12),
+              }}
+            >
+              {dataBookable.paymentAfterCheckIn.title}
+            </h4>
+            <p
+              className="font-light"
+              style={{
+                fontSize: px(15),
+                lineHeight: px(18),
+                color: 'white',
+              }}
+            >
+              {dataBookable.paymentAfterCheckIn?.value}
+            </p>
+          </div>
+          <div className="flex flex-col">
+            <h4
+              className="font-light opacity-50"
+              style={{
+                color: 'white',
+                fontSize: px(10),
+                lineHeight: px(12),
+              }}
+            >
+              {dataBookable.surcharge.title}
+            </h4>
+            <p
+              className="text-right font-light"
+              style={{
+                fontSize: px(15),
+                lineHeight: px(18),
+                color: 'white',
+              }}
+            >
+              {dataBookable.surcharge.value}
+            </p>
+          </div>
+        </div>
+        <div className="flex w-full flex-col">
+          {[
+            dataBookable.reservationNumber,
+            dataBookable.userName,
+            dataBookable.cabinetId,
+            dataBookable.people,
+            dataBookable.paymentDate,
+            dataBookable.paymentType,
+            dataBookable.checkNumber,
+          ].map(el => (
+            <div
+              key={el?.label ?? Math.random()}
+              style={{
+                marginBottom: px(13),
+              }}
+            >
+              <h4
+                className="opacity-50"
+                style={{
+                  color: 'white',
+                  fontSize: px(10),
+                  lineHeight: px(12),
+                }}
+              >
+                {el.title}
+              </h4>
+              <p
+                className="font-light"
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(18),
+                  color: 'white',
+                }}
+              >
+                {el.value}
+              </p>
+            </div>
+          ))}
+        </div>
+        <div
+          style={{
+            paddingBottom: px(61),
+          }}
+        >
+          <h4
+            className="font-normal"
+            style={{
+              fontSize: px(10),
+              marginBottom: px(5),
+              color: '#FF0A0A',
+            }}
+          >
+            ВНИМАНИЕ !
+          </h4>
+          <p
+            className="font-light"
+            style={{
+              color: 'white',
+              fontSize: px(15),
+              lineHeight: px(18),
+            }}
+          >
+            Мобильный электронный билет можно отправить на печать и предъявить его сотруднику
+            Объекта при заезде. Приложите экран мобильного устройства с QR-кодом-билета к
+            считывателю (это может быть мобильное устройство сотрудника объекта с программными
+            возможностями). <br />
+            Соблюдайте{' '}
+            <Link
+              className="font-light"
+              style={{
+                color: '#0A84FE',
+                fontSize: px(15),
+                lineHeight: px(18),
+              }}
+              to="/booking/terms-and-conditions"
+            >
+              Правила и Условия
+            </Link>{' '}
+            нахождения на объекте. На некоторых объектах Билет не подлежит передачи со всеми его
+            правами третьим лицам. Билет не подлежит обмену. Билет привязан к Брони, которую вы
+            можете отменить, согласно{' '}
+            <Link
+              className="font-light"
+              style={{
+                color: '#0A84FE',
+                fontSize: px(15),
+                lineHeight: px(18),
+              }}
+              to="/booking/access-reservation"
+            >
+              Условиям
+            </Link>
+            . Деньги после отмены бронирования поступят на тот же счет, с которого были списаны,
+            автоматически в течении 7 дней.
+          </p>
+        </div>
+
+        {dataPaymentBack.isPaymentBack && (
+          <div className="flex w-full flex-col">
+            <h3
+              className="font-light opacity-50"
+              style={{
+                fontSize: px(32),
+                color: 'white',
+              }}
+            >
+              {dataPaymentBack.generalTitle}
+            </h3>
+
+            <div>
+              <div
+                className="flex flex-col"
+                style={{
+                  marginBottom: px(13),
+                }}
+              >
+                <h4
+                  className="text-left font-light opacity-50"
+                  style={{
+                    color: 'white',
+                    fontSize: px(10),
+                    lineHeight: px(12),
+                  }}
+                >
+                  {dataPaymentBack.ticketNumber.title}
+                </h4>
+                <p
+                  className="font-light"
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(18),
+                    color: 'white',
+                  }}
+                >
+                  {dataPaymentBack.ticketNumber.value}
+                </p>
+              </div>
+              <div
+                className="flex flex-col"
+                style={{
+                  marginBottom: px(13),
+                }}
+              >
+                <h4
+                  className="font-light opacity-50"
+                  style={{
+                    color: 'white',
+                    fontSize: px(10),
+                    lineHeight: px(12),
+                  }}
+                >
+                  {dataPaymentBack.dateCancel.title}
+                </h4>
+                <div
+                  className="flex flex-row"
+                  style={{
+                    height: px(15),
+                  }}
+                >
+                  <p
+                    className="font-light"
+                    style={{
+                      fontSize: px(15),
+                      color: 'white',
+                      lineHeight: px(18),
+                    }}
+                  >
+                    {dataPaymentBack?.dateCancel?.valueDate}
+                  </p>
+                  <p
+                    className="font-light opacity-50"
+                    style={{
+                      lineHeight: px(21),
+                      fontSize: px(10),
+                      color: 'white',
+                    }}
+                  >
+                    {'\u00A0в\u00A0'}
+                  </p>
+                  <p
+                    className="font-light"
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                      color: 'white',
+                    }}
+                  >
+                    {dataPaymentBack?.dateCancel.valueTime}
+                  </p>
+                </div>
+              </div>
+              <div className="flex w-full flex-col">
+                {[
+                  dataPaymentBack.cancellationReason,
+                  dataPaymentBack.retentionRariff,
+                  dataPaymentBack.retentionRate,
+                  dataPaymentBack.retentionSumm,
+                  dataPaymentBack.forPayment,
+                  dataPaymentBack.objectOwnerName,
+                  dataPaymentBack.userName,
+                  dataPaymentBack.userName,
+                  dataPaymentBack.cabinetId,
+                  dataPaymentBack.cartNumber,
+                  dataPaymentBack.accountNumber,
+                  dataPaymentBack.paymentDate,
+                  dataPaymentBack.paymentType,
+                  dataPaymentBack.checkNumber,
+                ].map(el => (
+                  <div
+                    key={el?.label ?? Math.random()}
+                    style={{
+                      marginBottom: px(13),
+                    }}
+                  >
+                    <h4
+                      className="opacity-50"
+                      style={{
+                        color: 'white',
+                        fontSize: px(10),
+                        lineHeight: px(12),
+                      }}
+                    >
+                      {el.title}
+                    </h4>
+                    <p
+                      className="font-light"
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(18),
+                        color: 'white',
+                      }}
+                    >
+                      {el.value}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+      <ScrollButtonsContainer>
+        {ticketId ? (
+          <CircleButton
+            icon={{
+              type: TypesIcon.SEND,
+              viewBox: '0 0 23 28.5',
+              width: px(23),
+              height: px(28.5),
+            }}
+            onClick={handleOnClickShare}
+          />
+        ) : (
+          <CircleButton
+            icon={{
+              type: TypesIcon.RUBICON,
+              viewBox: '0 0 16 32',
+              width: px(16),
+              height: px(32),
+            }}
+            onClick={() => {
+              // TODO: add method go ty payment
+              console.log('go ty payment');
+            }}
+          />
+        )}
+        <CircleButton
+          icon={{
+            type: TypesIcon.EYEICONBLUE,
+            viewBox: '0 0 26.47 16.87',
+            width: px(26.47),
+            height: px(16.87),
+          }}
+          onClick={() => {
+            navigate(`/object/${object?.id}`);
+          }}
+        />
+      </ScrollButtonsContainer>
+    </main>
+  );
+};

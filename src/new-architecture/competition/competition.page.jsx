@@ -435,23 +435,39 @@ export const CompetitionPage = () => {
                     <div style={{ marginBottom: px(20) }} className="relative w-full">
                       <p
                         style={{
-                          fontSize: px(20),
-                          lineHeight: px(26),
+                          marginBottom: px(9),
+                          fontSize: px(32),
+                          lineHeight: px(43),
                           paddingLeft: px(15),
-                          paddingRight: px(15),
-                          fontWeight: 400,
-                          marginBottom: px(19),
                         }}
-                        className="line-clamp-3"
                       >
-                        {`${cabinet?.contacts?.country ? `${cabinet?.contacts?.country}, ` : ''}${
-                          cabinet?.contacts?.region ? `${cabinet?.contacts?.region} регион, ` : ''
-                        }
+                        Контакты
+                      </p>
+                      {(cabinet?.contacts?.country ||
+                        cabinet?.contacts?.region ||
+                        cabinet?.contacts?.district ||
+                        cabinet?.contacts?.town ||
+                        cabinet?.contacts?.street) && (
+                        <p
+                          style={{
+                            fontSize: px(20),
+                            lineHeight: px(26),
+                            paddingLeft: px(15),
+                            paddingRight: px(15),
+                            fontWeight: 400,
+                            marginBottom: px(19),
+                          }}
+                          className="line-clamp-3"
+                        >
+                          {`${cabinet?.contacts?.country ? `${cabinet?.contacts?.country}, ` : ''}${
+                            cabinet?.contacts?.region ? `${cabinet?.contacts?.region} регион, ` : ''
+                          }
                         ${cabinet?.contacts?.district ? `${cabinet?.contacts?.district}, ` : ''}
                         ${cabinet?.contacts?.town ? `${cabinet?.contacts?.town}, ` : ''}
                         ${cabinet?.contacts?.street || ''}
                         `}
-                      </p>
+                        </p>
+                      )}
                       <p
                         style={{
                           fontSize: px(20),

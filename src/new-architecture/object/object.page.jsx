@@ -566,11 +566,20 @@ export const ObjectPage = () => {
                         className="container cursor-pointer"
                         style={{
                           paddingRight: px(10),
-                          marginBottom: px(40),
+                          marginBottom: px(20),
                           minHeight:
                             activeTab === 'Карты, Схемы' ? `calc(100dvh - ${px(60)})` : '0',
                         }}
                       >
+                        <p
+                          style={{
+                            marginBottom: px(9),
+                            fontSize: px(32),
+                            lineHeight: px(43),
+                          }}
+                        >
+                          Карты, Схемы
+                        </p>
                         {object?.EventAttachment &&
                           object?.EventAttachment.some(image => image.type === 'SCHEMA') && (
                             <SliderMaps
@@ -604,6 +613,16 @@ export const ObjectPage = () => {
                         minHeight: activeTab === 'Клубные карты' ? `calc(100dvh - ${px(60)})` : '0',
                       }}
                     >
+                      <p
+                        style={{
+                          marginBottom: px(9),
+                          fontSize: px(32),
+                          lineHeight: px(43),
+                          paddingLeft: px(15),
+                        }}
+                      >
+                        Клубные карты
+                      </p>
                       <img
                         src={`${clubCardsObject}`}
                         alt="club-cards-object"
@@ -638,6 +657,16 @@ export const ObjectPage = () => {
                         minHeight: activeTab === 'Статистика' ? `calc(100dvh - ${px(60)})` : '0',
                       }}
                     >
+                      <p
+                        style={{
+                          marginBottom: px(9),
+                          fontSize: px(32),
+                          lineHeight: px(43),
+                          paddingLeft: px(15),
+                        }}
+                      >
+                        Статистика
+                      </p>
                       <p
                         className="text-center font-normal"
                         style={{
@@ -685,6 +714,15 @@ export const ObjectPage = () => {
                         minHeight: activeTab === 'Зал славы' ? `calc(100dvh - ${px(60)})` : '0',
                       }}
                     >
+                      <p
+                        style={{
+                          marginBottom: px(9),
+                          fontSize: px(32),
+                          lineHeight: px(43),
+                        }}
+                      >
+                        Зал славы
+                      </p>
                       <img src={glory} alt="glory" style={{ width: '100%' }} />
                     </div>
                   ),
@@ -695,22 +733,39 @@ export const ObjectPage = () => {
                     <div style={{ marginBottom: px(20) }} className="relative w-full">
                       <p
                         style={{
-                          fontSize: px(20),
-                          lineHeight: px(26),
+                          marginBottom: px(9),
+                          fontSize: px(32),
+                          lineHeight: px(43),
                           paddingLeft: px(15),
-                          paddingRight: px(15),
-                          fontWeight: 400,
-                          marginBottom: px(19),
                         }}
-                        className="line-clamp-3"
                       >
-                        {`${
-                          object?.EventContact?.country ? `${object?.EventContact?.country}, ` : ''
-                        }${
-                          object?.EventContact?.region
-                            ? `${object?.EventContact?.region} регион, `
-                            : ''
-                        }
+                        Контакты
+                      </p>
+                      {(object?.EventContact?.country ||
+                        object?.EventContact?.region ||
+                        object?.EventContact?.district ||
+                        object?.EventContact?.town ||
+                        object?.EventContact?.street) && (
+                        <p
+                          style={{
+                            fontSize: px(20),
+                            lineHeight: px(26),
+                            paddingLeft: px(15),
+                            paddingRight: px(15),
+                            fontWeight: 400,
+                            marginBottom: px(19),
+                          }}
+                          className="line-clamp-3"
+                        >
+                          {`${
+                            object?.EventContact?.country
+                              ? `${object?.EventContact?.country}, `
+                              : ''
+                          }${
+                            object?.EventContact?.region
+                              ? `${object?.EventContact?.region} регион, `
+                              : ''
+                          }
                         ${
                           object?.EventContact?.district
                             ? `${object?.EventContact?.district}, `
@@ -719,7 +774,8 @@ export const ObjectPage = () => {
                         ${object?.EventContact?.town ? `${object?.EventContact?.town}, ` : ''}
                         ${object?.EventContact?.street || ''}
                         `}
-                      </p>
+                        </p>
+                      )}
                       <p
                         style={{
                           fontSize: px(20),

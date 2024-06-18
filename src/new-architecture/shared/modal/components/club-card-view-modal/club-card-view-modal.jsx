@@ -24,6 +24,7 @@ import { BackButton } from '../../../back-button';
 import { Button } from '../../../button';
 import { CardInformation } from '../../../card-information';
 import { CircleButton } from '../../../circle-button';
+import QRCode from 'react-qr-code';
 
 export const ClubCardViewModal = ({
   data,
@@ -173,8 +174,6 @@ export const ClubCardViewModal = ({
   };
   const [showInfo, setShowInfo] = useState(false);
 
-  console.log(clubCardData);
-
   return (
     <>
       <RegistrationCardModal
@@ -250,7 +249,7 @@ export const ClubCardViewModal = ({
                         >
                           <h3
                             className={`font-[300] uppercase ${
-                              clubCardData?.logoUrl || clubCardData ? 'text-black' : 'text-white'
+                              clubCardData?.imageUrl ? 'text-white' : 'text-black'
                             }`}
                             style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(5) }}
                           >
@@ -259,7 +258,7 @@ export const ClubCardViewModal = ({
                           <div className="flex w-full items-center justify-between">
                             <p
                               className={`font-[300] ${
-                                clubCardData?.logoUrl || clubCardData ? 'text-black' : 'text-white'
+                                clubCardData?.imageUrl ? 'text-white' : 'text-black'
                               }`}
                               style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(5) }}
                             >
@@ -270,7 +269,7 @@ export const ClubCardViewModal = ({
                             </p>
                             <p
                               className={`font-[300] ${
-                                clubCardData?.logoUrl || clubCardData ? 'text-black' : 'text-white'
+                                clubCardData?.imageUrl ? 'text-white' : 'text-black'
                               }`}
                               style={{ fontSize: px(20), lineHeight: px(26) }}
                             >
@@ -294,7 +293,13 @@ export const ClubCardViewModal = ({
                     className="relative flex flex-col items-center justify-center"
                     style={{ paddingTop: px(10), paddingBottom: px(10) }}
                   >
-                    <img src={qrCode} alt="qr-code" style={{ width: px(118), height: px(118) }} />
+                    {/* <img src={qrCode} alt="qr-code" style={{ width: px(118), height: px(118) }} /> */}
+                    <QRCode
+                      size={118}
+                      style={{ height: 'auto', maxWidth: px(118), width: px(118) }}
+                      value="https://booking.fishing/"
+                      viewBox="0 0 256 256"
+                    />
                     <p className="font-[400]" style={{ fontSize: px(15), lineHeight: px(20) }}>
                       {clubCardData?.cardIdToShow?.toString()}
                     </p>

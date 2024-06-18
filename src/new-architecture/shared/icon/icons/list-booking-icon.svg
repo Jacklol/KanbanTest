@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30">
+  <g id="Сгруппировать_2738" data-name="Сгруппировать 2738" transform="translate(-220 -103)" opacity="0.5">
+    <g id="Сгруппировать_2740" data-name="Сгруппировать 2740" transform="translate(220 103)">
+      <g id="Сгруппировать_2737" data-name="Сгруппировать 2737" transform="translate(3 3)">
+        <g id="layer1" transform="translate(0 0)">
+          <rect id="rect3025" width="25" height="25" fill="none"/>
+          <g id="g3771" transform="translate(2 2)">
+            <path id="rect3767_-_Рамка" data-name="rect3767 - Рамка" d="M-.724-1.25H2.361a.526.526,0,0,1,.526.526V2.361a.526.526,0,0,1-.526.526H-.724a.526.526,0,0,1-.526-.526V-.724A.526.526,0,0,1-.724-1.25ZM1.834-.2H-.2V1.834H1.834Z" transform="translate(1.25 1.25)" fill="#fff"/>
+            <path id="path3769" d="M28.541,997.175H14.569c-.229,0-.414-.448-.414-1s.185-1,.414-1H28.541c.229,0,.414.447.414,1S28.77,997.175,28.541,997.175Z" transform="translate(-8.371 -994.174)" fill="#fff"/>
+          </g>
+          <g id="g3771-0" transform="translate(2 10.038)">
+            <path id="rect3767-9_-_Рамка" data-name="rect3767-9 - Рамка" d="M-.724-1.25H2.361a.526.526,0,0,1,.526.526V2.361a.526.526,0,0,1-.526.526H-.724a.526.526,0,0,1-.526-.526V-.724A.526.526,0,0,1-.724-1.25ZM1.834-.2H-.2V1.834H1.834Z" transform="translate(1.25 1.25)" fill="#fff"/>
+            <path id="path3769-48" d="M28.541,997.175H14.569c-.229,0-.414-.448-.414-1s.185-1,.414-1H28.541c.229,0,.414.447.414,1S28.77,997.175,28.541,997.175Z" transform="translate(-8.371 -994.175)" fill="#fff"/>
+          </g>
+          <g id="g3771-5" transform="translate(2 18)">
+            <path id="rect3767-1_-_Рамка" data-name="rect3767-1 - Рамка" d="M-.724-1.25H2.361a.526.526,0,0,1,.526.526V2.361a.526.526,0,0,1-.526.526H-.724a.526.526,0,0,1-.526-.526V-.724A.526.526,0,0,1-.724-1.25ZM1.834-.2H-.2V1.834H1.834Z" transform="translate(1.25 1.25)" fill="#fff"/>
+            <path id="path3769-7" d="M28.541,997.175H14.569c-.229,0-.414-.448-.414-1s.185-1,.414-1H28.541c.229,0,.414.447.414,1S28.77,997.175,28.541,997.175Z" transform="translate(-8.371 -994.174)" fill="#fff"/>
+          </g>
+        </g>
+      </g>
+      <g id="Прямоугольник_624" data-name="Прямоугольник 624" fill="none" stroke="#fff" stroke-width="1">
+        <rect width="30" height="30" stroke="none"/>
+        <rect x="0.5" y="0.5" width="29" height="29" fill="none"/>
+      </g>
+    </g>
+  </g>
+</svg>

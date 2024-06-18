@@ -66,7 +66,7 @@ export const SubscriptionMoneyCooperation = props => {
     <div>
       <SubscriptionCooperationTitle
         title="Сотрудничество"
-        description="Взаимодействие с сайто Бронируй и Играй. Условия и Правила. Стоимость и варианты"
+        description="Взаимодействие с платформой Бронируй Рыбылку. Условия и Правила. Стоимость и варианты"
       />
       <div style={{ gap: px(20), marginTop: px(20) }} className="flex flex-wrap justify-between">
         {items.map(({ title, coast, profit, id }) => (
@@ -88,12 +88,11 @@ export const SubscriptionMoneyCooperation = props => {
             className=" flex flex-col items-center justify-center  border-solid"
             key={id}
           >
-            <div className="w-fit">
-              <img
-                src={SunIcon}
-                alt=""
-                style={{ marginBottom: px(12), width: px(31), height: px(30) }}
-              />
+            <div
+              className="w-fit overflow-hidden"
+              style={{ borderRadius: px(15), width: px(30), height: px(30), marginBottom: px(10) }}
+            >
+              <img src="/favicon-32x32.png" alt="" style={{ width: px(30), height: px(30) }} />
             </div>
             <p
               className={`${
@@ -113,7 +112,7 @@ export const SubscriptionMoneyCooperation = props => {
               className="text-center font-normal text-[#0A84FE]"
               style={{ fontSize: px(20), lineHeight: px(26) }}
             >
-              {coast}
+              {coast === 0 ? 1 : coast}
             </p>
             <p
               className={`${id === activeId ? 'text-[#00000080]' : 'text-[#FFFFFF80]'} text-center`}
@@ -169,8 +168,8 @@ export const SubscriptionMoneyCooperation = props => {
                 <div>
                   <p>Автоматически</p>
                   <p style={{ fontSize: px(15), lineHeight: px(20) }}>
-                    <span className="!text-[#0A84FE]">Подключите вашу карту</span> к системе
-                    и наслаждайтесь работой
+                    <span className="!text-[#0A84FE]">Подключите вашу карту</span> к системе и
+                    наслаждайтесь работой
                   </p>
                 </div>
               ),
