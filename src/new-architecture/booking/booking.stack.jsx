@@ -5,11 +5,13 @@ import { matchRoutes, Navigate, Route, Routes, useLocation } from 'react-router-
 
 import { authActiveType, authSelector } from '../../selectors/auth';
 import { AccessReservation } from './access-reservation';
+import { BookableObject } from './bookable-object';
 import { BookingPage } from './booking.page';
 import { BookingProvider } from './context/booking.context';
 import { useBooking } from './hooks';
 import { getBooking } from './services/booking.service';
 import { TermsAndConditions } from './terms-and-conditions';
+import { Tiket } from './ticket';
 
 const ROUTES = [
   {
@@ -18,13 +20,28 @@ const ROUTES = [
     private_: true,
   },
   {
-    path: '/booking/:id/access-reservation',
+    path: '/booking/access-reservation',
     element: AccessReservation,
     private_: true,
   },
   {
-    path: '/booking/:id/terms-and-conditions',
+    path: '/booking/terms-and-conditions',
     element: TermsAndConditions,
+    private_: true,
+  },
+  {
+    path: '/booking/bookable-object/preview',
+    element: BookableObject,
+    private_: true,
+  },
+  {
+    path: '/booking/bookable-object/ticket/:ticketId',
+    element: BookableObject,
+    private_: true,
+  },
+  {
+    path: '/booking/ticket/:ticketId',
+    element: Tiket,
     private_: true,
   },
 ];
@@ -34,16 +51,18 @@ const Stack = () => {
   const activeType = useSelector(authActiveType);
   const location = useLocation();
   const onStack = !!matchRoutes(ROUTES, location);
-  const match1 = useMatch('/booking/:id');
-  const match2 = useMatch('/booking/:id/access-reservation');
-  const match3 = useMatch('/booking/:id/terms-and-conditions');
-  const match = match1 || match2 || match3;
-  const objectId = match?.params?.id;
+
   const { setData: setBooking, setUpdateFunction: setUpdateBookingFunction } = useBooking();
+
+  const match = useMatch('/booking/:id');
+  const objectId = match?.params?.id;
+
+  const matchTicket = useMatch('/booking/ticket/:ticketId');
+  const ticketId = matchTicket?.params?.ticketId;
 
   const getData = () => {
     setBooking({ loading: true });
-    getBooking({ objectId, activeType })
+    getBooking({ objectId, activeType, ticketId })
       .then(setBooking)
       .finally(() => setBooking({ loading: false }));
   };

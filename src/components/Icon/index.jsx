@@ -1,4 +1,3 @@
-import { some } from 'lodash';
 import React from 'react';
 
 import { colors } from '../../constants/Colors';
@@ -93,12 +92,14 @@ import hallOfGlory from './icons/hall-of-glory.svg?react';
 import hand from './icons/hand.svg?react';
 import headerBell from './icons/header-bell.svg?react';
 import home from './icons/home.svg?react';
+import horizontal from './icons/horizontal.svg?react';
 import hotelKey from './icons/hotel-key.svg?react';
 import house from './icons/house.svg?react';
 import houseAvatar from './icons/house_avatar.svg?react';
 import Human from './icons/human.svg?react';
 import info from './icons/info.svg?react';
 import infoCursive from './icons/info-cursive.svg?react';
+import infocursivewhite from './icons/infocursivewhite.svg?react';
 import jcb from './icons/jcb.svg?react';
 import kazakhstan from './icons/kazakhstan-flag.svg?react';
 import key from './icons/key.svg?react';
@@ -119,6 +120,7 @@ import minusForButton from './icons/minus-for-button.svg?react';
 import mir from './icons/mir.svg?react';
 import mirFooter from './icons/mir-footer.svg?react';
 import mobile from './icons/mobile.svg?react';
+import moveToAnotherGroup from './icons/move-to-another-group.svg?react';
 import news from './icons/news.svg?react';
 import night from './icons/night.svg?react';
 import note from './icons/note.svg?react';
@@ -147,6 +149,7 @@ import redClose from './icons/red-close.svg?react';
 import registration from './icons/registration.svg?react';
 import relax from './icons/relax.svg?react';
 import removeAlphabet from './icons/remove-alphabet.svg?react';
+import resend from './icons/resend.svg?react';
 import resize from './icons/resize.svg?react';
 import reward from './icons/reward.svg?react';
 import roundedReturn from './icons/rounded-return.svg?react';
@@ -190,6 +193,15 @@ import whatsup from './icons/whatsUp.svg?react';
 import whiteLock from './icons/white-lock.svg?react';
 import whiteSearch from './icons/white-seach.svg?react';
 import youtube from './icons/youtube.svg?react';
+import download from './icons/download.svg?react';
+import send from './icons/send.svg?react';
+import calendargrid from './icons/calendargrid.svg?react';
+import calendar from './icons/calendar.svg?react';
+import canceled from './icons/canceled.svg?react';
+import current from './icons/current.svg?react';
+import withperson from './icons/withperson.svg?react';
+import calendarOne from './icons/calendar-one.svg?react';
+import calendarTwo from './icons/calendar-two.svg?react';
 
 const sprite = {
   [TypesIcon.HAND]: hand,
@@ -387,6 +399,20 @@ const sprite = {
   [TypesIcon.FRAME]: frame,
   [TypesIcon.RECORDS]: records,
   [TypesIcon.ADDPROFILE]: addProfile,
+  [TypesIcon.HORIZONTAL]: horizontal,
+  [TypesIcon.MOVETOANOTHERGROUP]: moveToAnotherGroup,
+  [TypesIcon.RESEND]: resend,
+  [TypesIcon.INFOCURSIVEWHITE]: infocursivewhite,
+  [TypesIcon.DOWNLOAD]: download,
+  [TypesIcon.SEND]: send,
+  [TypesIcon.CALENDARGRID]: calendargrid,
+  [TypesIcon.CALENDAR]: calendar,
+  [TypesIcon.CANCELED]: canceled,
+  [TypesIcon.CURRENT]: current,
+  [TypesIcon.WITHPERSON]: withperson,
+  [TypesIcon.CALENDARONE]: calendarOne,
+  [TypesIcon.CALENDARTWO]: calendarTwo,
+
 };
 
 export const Icon = props => {
