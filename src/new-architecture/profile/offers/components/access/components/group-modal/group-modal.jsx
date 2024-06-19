@@ -7,7 +7,7 @@ import { createGroup } from '../../../../../../../actions/allow-group/thunks';
 import { createDiscountGroup } from '../../../../../../../actions/section-discount/thunks';
 import { createSectionGroup } from '../../../../../../../actions/section-group/thunks/create-group';
 import { createPromotionGroup } from '../../../../../../../actions/section-promotion';
-import { CustomAlert, SectorModal } from '../../../../../../../components';
+import { CustomAlert, LoaderComponent, SectorModal } from '../../../../../../../components';
 import { TypesIcon } from '../../../../../../../types/TypesIcon';
 import { CircleButton, Modal, ScrollButtonsContainer } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
@@ -15,11 +15,7 @@ import { useProfile } from '../../../../../hooks';
 
 export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
   const dispatch = useDispatch();
-  /* const [selectedOption, setSelectedOption] = useState(options[0]);
-
-  useEffect(() => {
-    if (onChange) onChange(selectedOption);
-  }, [selectedOption]); */
+  const [isLoading, setIsLoading] = useState(false);
   const [selectedItems, setSelectedItems] = useState([]);
   const [selectedAll, setSelectedAll] = useState(false);
   const [hideIfInAGroup, setHideIfInAGroup] = useState(false);
@@ -104,6 +100,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
 
   return (
     <Modal {...props}>
+      {isLoading && <LoaderComponent />}
       <div className="fixed left-0 top-0 z-50 h-[100%] w-full overflow-y-auto bg-white">
         <SectorModal
           subTitle="Выбор"
@@ -166,6 +163,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
           handleComponentClick={handleComponentClick}
           buttonTitle="Применить"
           onClick={async () => {
+            setIsLoading(true);
             setDisabledButtonSubmit(true);
             if (price) {
               if (price === 'price') {

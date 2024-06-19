@@ -1,9 +1,8 @@
-/* eslint-disable no-lonely-if */
-/* eslint-disable no-unused-expressions */
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { createCustomRates } from '../../../../../../../actions/location';
+import { LoaderComponent } from '../../../../../../../components';
 import { StyledInput } from '../../../../../../../components/styled-input';
 import { TypesIcon } from '../../../../../../../types/TypesIcon';
 import { Button, Dropdown, Icon, Modal } from '../../../../../../shared';
@@ -18,16 +17,11 @@ export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
   const [checkedNight, setCheckedNight] = useState(true);
   const [checkedDay, setCheckedDay] = useState(true);
   const [array, setArray] = useState(['DAY', 'NIGHT', 'TWHOUR']);
+  const [isLoading, setIsLoading] = useState(false);
   const {
     data: { locations, selectedLocationId },
-    setData: setProfile,
     updateFunction: updateProfile,
   } = useProfile();
-
-  /* const selectedLocation = useMemo(
-    () => locations?.find(location => location.id === selectedLocationId) || locations[0],
-    [locations, selectedLocationId, useProfile],
-  ); */
 
   const [loc, setLoc] = useState(selectedLocationId);
 
@@ -41,6 +35,7 @@ export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
 
   return (
     <Modal {...props}>
+      {isLoading && <LoaderComponent />}
       <div className="fixed left-0 top-0 z-50 h-[100%] w-full overflow-y-auto bg-white">
         <div>
           <div
@@ -172,6 +167,7 @@ export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
                     borderRadius={0}
                     disabled={(!checked && !checkedDay && !checkedNight) || tariffName === ''}
                     onClick={async () => {
+                      setIsLoading(true);
                       await dispatch(
                         createCustomRates({
                           locationId: loc,
@@ -180,6 +176,7 @@ export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
                         }),
                       );
                       await updateProfile();
+                      setIsLoading(false);
                       onClose();
                     }}
                   >
