@@ -3,10 +3,12 @@ import { useLocation } from 'react-router-dom';
 
 export const useLockBodyScroll = () => {
   useEffect(() => {
-    document.documentElement.classList.add('lock');
-    return () => {
-      document.documentElement.classList.remove('lock');
-    };
+    if (!document.documentElement.classList.contains('lock')) {
+      document.documentElement.classList.add('lock');
+      return () => {
+        document.documentElement.classList.remove('lock');
+      };
+    }
   }, []);
 };
 
