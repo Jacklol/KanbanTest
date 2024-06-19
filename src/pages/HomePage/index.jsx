@@ -612,7 +612,8 @@ export const HomePage = () => {
             autoPlay
             playsInline
             onLoadedData={e => {
-              e?.target?.requestFullscreen();
+              if (e?.target?.webkitEnterFullScreen) e?.target?.webkitEnterFullScreen();
+              if (e?.target?.requestFullscreen) e?.target?.requestFullscreen();
               if (!e.target.playing) e.target.play();
               setIsVideoModalOpen(false);
 
