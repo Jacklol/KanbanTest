@@ -13,6 +13,7 @@ export { deleteGuideAttachment } from './delete-guide-attachment';
 export { deleteGuideCabinet } from './delete-guide-cabinet';
 export { deleteGuideNews } from './delete-guide-news';
 export { deleteGuideOffer } from './delete-guide-offer';
+export { deleteGuideReview } from './delete-guide-review';
 export { guideEmailEnd } from './email-end';
 export { guideEmailStart } from './email-start';
 export { getGuideCabinet } from './get-guide-cabinet';

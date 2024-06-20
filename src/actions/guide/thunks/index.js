@@ -17,6 +17,7 @@ export { DELETE_GUIDE_ATTACHMENT, deleteGuideAttachment } from './delete-guide-a
 export { DELETE_GUIDE_CABINET, deleteGuideCabinet } from './delete-guide-cabinet';
 export { DELETE_GUIDE_NEWS, deleteGuideNews } from './delete-guide-news';
 export { DELETE_GUIDE_OFFER, deleteGuideOffer } from './delete-guide-offer';
+export { DELETE_GUIDE_REVIEW, deleteGuideReview } from './delete-guide-review';
 export { GUIDE_EMAIL_END, guideEmailEnd } from './email-end';
 export { GUIDE_EMAIL_START, guideEmailStart } from './email-start';
 export { GET_GUIDE_CABINET, getGuideCabinet } from './get-guide-cabinet';
