@@ -1,10 +1,11 @@
 import bgBlue from '@assets/images/bg-blue.jpg';
 import _ from 'lodash';
-import { check } from 'prettier';
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
+import { Link } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
+import { Switch, TariffCard } from '../../../components';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Dropdown, Icon } from '../../shared';
 import { px } from '../../utils';
@@ -285,6 +286,12 @@ const IconsType = {
   },
 };
 
+const TarifPriceType = {
+  DAY: 'ДЕНЬ',
+  TWHOUR: 'СУТКИ',
+  NIGHT: 'НОЧЬ',
+};
+
 export const Filter = () => {
   const {
     setData: setBooking,
@@ -292,15 +299,110 @@ export const Filter = () => {
   } = useBooking();
   const navigate = useNavigate();
   const [activeFilters, setActiveFilters] = useState([]);
+  const [seletedTarif, setSeletedTarif] = useState({});
+  const [counterGuests, setCounterGuests] = useState(1);
+  const [counterHelpers, setCounterHelpers] = useState(0);
+  const [caughtReleaseChecked, setCaughtReleaseChecked] = useState(false);
+  const [isCatchRate, setIsCatchRate] = useState(false);
+  const [instCatchRate, setInstCatchRate] = useState(false);
+
+  const resetAllCheckboxeds = () => {
+    setCaughtReleaseChecked(false);
+    setIsCatchRate(false);
+    setInstCatchRate(false);
+  };
+
+  const isTarifSelected = useMemo(
+    () => caughtReleaseChecked || isCatchRate || instCatchRate,
+    [caughtReleaseChecked, isCatchRate, instCatchRate],
+  );
+
+  const buttonIsActive = useMemo(() => {
+    console.log('seletedTarif?.id', seletedTarif?.id);
+    console.log('activeFilters', activeFilters);
+    console.log('activeFilters', isTarifSelected);
+    return seletedTarif?.id && activeFilters.length > 0 && isTarifSelected;
+  }, [seletedTarif, activeFilters, isTarifSelected]);
+
+  useEffect(() => {
+    if (!dropdownSelected) {
+      setBooking({ dropdownSelected: Number(localStorage.getItem('selectedCocationsId')) || 0 });
+    }
+  }, [dropdownSelected]);
+
+  useEffect(() => {
+    if (dropdownSelected) {
+      localStorage.setItem('selectedCocationsId', dropdownSelected);
+    }
+  }, [dropdownSelected]);
+
+  const selectedLocations = useMemo(
+    () => locations?.find(item => item.id === dropdownSelected),
+    [locations],
+  );
+
+  const allRates = useMemo(
+    () => selectedLocations?.prices.flatMap(({ rates }) => rates),
+    [locations, selectedLocations],
+  );
+
+  const selectedRates = useMemo(
+    () => allRates?.filter(rate => rate.type === seletedTarif.type),
+    [seletedTarif, allRates],
+  );
+
+  const tarifCarts = useMemo(() => {
+    let minCostDayObject;
+    let minCostNightObject;
+    let minCostTwhourObject;
+
+    if (allRates) {
+      const getMinCostObject = type => {
+        const filteredFromType = allRates.filter(rate => rate.type === type);
+
+        const priceСalculated = filteredFromType.map(item => {
+          const { cost, withNormValue, withoutNormValue, caughtValue, helpValue, customRates } =
+            item ?? {};
+          const customRatesValue = customRates?.flatMap(({ value }) => value);
+          const priceArray = [
+            withNormValue ? withNormValue * 1 : 0,
+            withoutNormValue ? withoutNormValue * 1 : 0,
+            caughtValue ? caughtValue * 1 : 0,
+            helpValue ? helpValue * 1 : 0,
+            Math.min(...customRatesValue),
+          ];
+
+          // eslint-disable-next-line no-param-reassign
+          item.price = cost * 1 + Math.min(...priceArray);
+          return item;
+        });
+
+        return priceСalculated.reduce(
+          (min, item) => (item.price < min.price && item.price > 0 ? item : min),
+          {
+            price: Number.POSITIVE_INFINITY,
+          },
+        );
+      };
+
+      minCostDayObject = getMinCostObject('DAY');
+      minCostDayObject.priceType = TarifPriceType[minCostDayObject.type];
+      minCostTwhourObject = getMinCostObject('TWHOUR');
+      minCostTwhourObject.priceType = TarifPriceType[minCostTwhourObject.type];
+      minCostNightObject = getMinCostObject('NIGHT');
+      minCostNightObject.priceType = TarifPriceType[minCostNightObject.type];
+    }
+
+    return [minCostDayObject, minCostTwhourObject, minCostNightObject];
+  }, [allRates, selectedRates]);
 
   const icons = useMemo(() => {
-    // TODO: if filtereg need change locations
-    const allSections = locations?.flatMap(({ sections }) => sections);
+    const allSections = selectedLocations?.prices.flatMap(({ sections }) => sections);
     const allPlace = allSections?.flatMap(({ place }) => place);
     const allServices = allSections?.flatMap(({ services }) => services);
     const allObjects = allSections?.flatMap(({ objects }) => objects);
-    const allPlaceNames = allPlace?.flatMap(({ name }) => name);
     const allDirection = allSections?.flatMap(({ direction }) => direction);
+    const allPlaceNames = allPlace?.flatMap(({ name }) => name);
 
     const conditions = [
       ...(allObjects ?? []),
@@ -346,7 +448,7 @@ export const Filter = () => {
       visible: foundElementType(IconsType[item.key].type),
       filterType: '',
     }));
-  }, [locations]);
+  }, [selectedRates]);
 
   return (
     <main>
@@ -393,6 +495,7 @@ export const Filter = () => {
             marginBottom: px(20),
           }}
         >
+          {/* TODO: add promoaction */}
           <Dropdown
             light
             items={locations?.map(({ name: label, id: value }) => ({
@@ -432,8 +535,11 @@ export const Filter = () => {
                 <div key={icon?.key ?? Math.random()}>
                   <SwiperSlide key={icon?.key ?? Math.random()}>
                     <IconButton
+                      active={seletedTarif?.id}
                       icon={icon}
                       clickHandler={checked => {
+                        console.log('checked', checked);
+
                         if (!checked) {
                           activeFilters.push(icon?.key);
                         }
@@ -441,6 +547,7 @@ export const Filter = () => {
                         if (checked) {
                           activeFilters.splice(activeFilters.indexOf(icon?.key), 1);
                         }
+                        console.log('activeFilters set', activeFilters);
 
                         setActiveFilters(activeFilters);
                       }}
@@ -450,14 +557,370 @@ export const Filter = () => {
               ))}
           </Swiper>
         </div>
-        <div
-          style={{
-            borderWidth: 1,
-            borderColor: 'red',
-          }}
-        >
-          Tarifs
+        <div style={{ marginBottom: px(36) }}>
+          <div
+            className="flex items-center justify-center"
+            style={{ gap: px(10), height: px(150) }}
+          >
+            {tarifCarts.map(tariff => {
+              const { price, periodStart, periodEnd, priceType, disabled, id } = tariff ?? {};
+
+              return (
+                <div key={id ?? Math.random()}>
+                  <TariffCard
+                    handler={() => {
+                      setSeletedTarif(tariff);
+                      console.log('tariff in TariffCard', tariff);
+                    }}
+                    checked={seletedTarif?.id === tariff?.id}
+                    key={priceType}
+                    price={counterGuests ? price * counterGuests : price}
+                    startTime={periodStart}
+                    endTime={periodEnd}
+                    typeTime={priceType}
+                    disabled={price ? disabled : false}
+                    bgClassName="transparent rounded-[15%] border-[1px] border-solid border-[#444444]"
+                    priceColor="#0A84FE"
+                  />
+                </div>
+              );
+            })}
+          </div>
         </div>
+
+        {seletedTarif?.id && (
+          <div>
+            <div
+              className="flex flex-row justify-between"
+              style={{
+                marginBottom: px(31),
+              }}
+            >
+              <div className="flex items-center">
+                <p
+                  className="font-normal opacity-50"
+                  style={{
+                    color: 'white',
+                    fontSize: px(15),
+                    lineHeight: px(18),
+                  }}
+                >
+                  Гостей
+                </p>
+              </div>
+
+              <div className="flex flex-row">
+                <button
+                  className="font-light"
+                  type="button"
+                  style={{
+                    color: 'white',
+                    fontSize: px(50),
+                  }}
+                  onClick={() => {
+                    if (counterGuests > 1) {
+                      setCounterGuests(counterGuests - 1);
+                    }
+                  }}
+                >
+                  <Icon
+                    type={TypesIcon.MINUSBUTTON}
+                    viewBox="0 0 31 31"
+                    width={px(31)}
+                    height={px(31)}
+                  />
+                </button>
+                <div
+                  className="flex items-center justify-center"
+                  style={{
+                    width: px(31),
+                    height: px(31),
+                  }}
+                >
+                  <span
+                    style={{
+                      color: '#0A84FE',
+                      fontSize: px(15),
+                      lineHeight: px(38),
+                    }}
+                  >
+                    {counterGuests}
+                  </span>
+                </div>
+                <button
+                  className="font-light"
+                  type="button"
+                  style={{
+                    color: 'white',
+                    fontSize: px(32),
+                  }}
+                  onClick={() => {
+                    setCounterGuests(counterGuests + 1);
+                  }}
+                >
+                  <Icon
+                    type={TypesIcon.PLUSBUTTON}
+                    viewBox="0 0 31 31"
+                    width={px(31)}
+                    height={px(31)}
+                  />
+                </button>
+              </div>
+            </div>
+
+            {caughtReleaseChecked && (
+              <div
+                className="flex flex-row justify-between"
+                style={{
+                  marginBottom: px(31),
+                }}
+              >
+                <div className="flex items-center">
+                  <p
+                    className="font-normal opacity-50"
+                    style={{
+                      color: 'white',
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                  >
+                    Помощников
+                  </p>
+                </div>
+                <div className="flex flex-row">
+                  <button
+                    className="font-light"
+                    type="button"
+                    style={{
+                      color: 'white',
+                      fontSize: px(50),
+                    }}
+                    onClick={() => {
+                      if (counterHelpers > 0) {
+                        setCounterHelpers(counterHelpers - 1);
+                      }
+                    }}
+                  >
+                    <Icon
+                      type={TypesIcon.MINUSBUTTON}
+                      viewBox="0 0 31 31"
+                      width={px(31)}
+                      height={px(31)}
+                    />
+                  </button>
+                  <div
+                    className="flex items-center justify-center"
+                    style={{
+                      width: px(31),
+                      height: px(31),
+                    }}
+                  >
+                    <span
+                      style={{
+                        color: '#0A84FE',
+                        fontSize: px(15),
+                        lineHeight: px(38),
+                      }}
+                    >
+                      {counterHelpers}
+                    </span>
+                  </div>
+                  <button
+                    className="font-light"
+                    type="button"
+                    style={{
+                      color: 'white',
+                      fontSize: px(32),
+                    }}
+                    onClick={() => {
+                      if (counterHelpers < 2) {
+                        setCounterHelpers(counterHelpers + 1);
+                      }
+                    }}
+                  >
+                    <Icon
+                      type={TypesIcon.PLUSBUTTON}
+                      viewBox="0 0 31 31"
+                      width={px(31)}
+                      height={px(31)}
+                    />
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {seletedTarif?.isCaught && (
+              <div
+                className="flex flex-row justify-between"
+                style={{
+                  marginBottom: px(31),
+                }}
+              >
+                <div className="flex items-center">
+                  <p
+                    className="font-normal opacity-50"
+                    style={{
+                      color: 'white',
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                  >
+                    Поймал - отпусти
+                  </p>
+                </div>
+                <div className="flex flex-row">
+                  <Link
+                    to="/"
+                    className="flex items-center justify-center font-light"
+                    type="button"
+                    style={{
+                      color: 'white',
+                      fontSize: px(32),
+                      width: px(50),
+                      height: px(50),
+                    }}
+                  >
+                    <Icon
+                      type={TypesIcon.EYEOPEN}
+                      viewBox="0 0 26.47 16.87"
+                      width={px(26.47)}
+                      height={px(16.87)}
+                    />
+                  </Link>
+                  <div className="flex items-center justify-center">
+                    <Switch
+                      toggle={caughtReleaseChecked}
+                      setToggle={() => {
+                        resetAllCheckboxeds();
+                        setCaughtReleaseChecked(!caughtReleaseChecked);
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+            {seletedTarif.isWithoutNorm && (
+              <div
+                className="flex flex-row justify-between"
+                style={{
+                  marginBottom: px(31),
+                }}
+              >
+                <div className="flex items-center">
+                  <p
+                    className="font-normal opacity-50"
+                    style={{
+                      color: 'white',
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                  >
+                    Без нормы вылова
+                  </p>
+                </div>
+                <div className="flex flex-row">
+                  <Link
+                    to="/"
+                    className="flex items-center justify-center font-light"
+                    type="button"
+                    style={{
+                      color: 'white',
+                      fontSize: px(32),
+                      width: px(50),
+                      height: px(50),
+                    }}
+                  >
+                    <Icon
+                      type={TypesIcon.EYEOPEN}
+                      viewBox="0 0 26.47 16.87"
+                      width={px(26.47)}
+                      height={px(16.87)}
+                    />
+                  </Link>
+                  <div className="flex items-center justify-center">
+                    <Switch
+                      toggle={instCatchRate}
+                      setToggle={() => {
+                        resetAllCheckboxeds();
+                        setInstCatchRate(!instCatchRate);
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {seletedTarif.isWithNorm && (
+              <div
+                className="flex flex-row justify-between"
+                style={{
+                  marginBottom: px(31),
+                }}
+              >
+                <div className="flex items-center">
+                  <p
+                    className="font-normal opacity-50"
+                    style={{
+                      color: 'white',
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                  >
+                    С нормой вылова
+                  </p>
+                </div>
+                <div className="flex flex-row">
+                  <Link
+                    to="/"
+                    className="flex items-center justify-center font-light"
+                    type="button"
+                    style={{
+                      color: 'white',
+                      fontSize: px(32),
+                      width: px(50),
+                      height: px(50),
+                    }}
+                  >
+                    <Icon
+                      type={TypesIcon.EYEOPEN}
+                      viewBox="0 0 26.47 16.87"
+                      width={px(26.47)}
+                      height={px(16.87)}
+                    />
+                  </Link>
+                  <div className="flex items-center justify-center">
+                    <Switch
+                      toggle={isCatchRate}
+                      setToggle={() => {
+                        resetAllCheckboxeds();
+                        setIsCatchRate(!isCatchRate);
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <button
+              disabled={buttonIsActive}
+              style={{
+                width: px(290),
+                height: px(60),
+                backgroundColor: '#0A84FE',
+                color: 'white',
+                marginBottom: px(15),
+                fontSize: px(20),
+                opacity: buttonIsActive ? '100%' : '50%',
+              }}
+              type="button"
+              onClick={() => {
+                console.log('text', 'click');
+              }}
+            >
+              Применить
+            </button>
+          </div>
+        )}
       </div>
     </main>
   );
