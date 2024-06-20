@@ -1,3 +1,5 @@
+/* eslint-disable sonarjs/no-duplicate-string */
+/* eslint-disable jsx-a11y/media-has-caption */
 /* eslint-disable consistent-return */
 /* eslint-disable sonarjs/no-nested-template-literals */
 /* eslint-disable import/no-unresolved */
@@ -7,7 +9,7 @@ import map3 from '@assets/images/yandex-maps.png';
 import map2 from '@assets/images/yandex-nav.png';
 import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
 import { Map, YMaps } from '@pbe/react-yandex-maps';
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
@@ -37,6 +39,9 @@ export const GuidePage = () => {
   const auth = useSelector(authSelector);
   const favouritesCards = useSelector(favouritesSelector);
   const dispatch = useDispatch();
+  const videoRef = useRef(null);
+  const [showVideo, setShowVideo] = useState(false);
+  const [video, setVideo] = useState(false);
 
   const {
     data: { cabinet },
@@ -387,6 +392,8 @@ export const GuidePage = () => {
                         {cabinet?.attachments &&
                           cabinet?.attachments?.some(image => image.type === 'SCHEMA') && (
                             <SliderMaps
+                              setVideo={setVideo}
+                              setShowVideo={setShowVideo}
                               images={cabinet?.attachments
                                 ?.filter(item => item.type === 'SCHEMA')
                                 ?.map(item => ({
@@ -416,6 +423,8 @@ export const GuidePage = () => {
                         {cabinet?.attachments &&
                           cabinet?.attachments?.some(image => image.type === 'PROTOCOL') && (
                             <SliderMaps
+                              setVideo={setVideo}
+                              setShowVideo={setShowVideo}
                               images={cabinet?.attachments
                                 ?.filter(item => item.type === 'PROTOCOL')
                                 ?.map(item => ({
@@ -437,23 +446,39 @@ export const GuidePage = () => {
                     <div style={{ marginBottom: px(20) }} className="relative w-full">
                       <p
                         style={{
-                          fontSize: px(20),
-                          lineHeight: px(26),
+                          marginBottom: px(9),
+                          fontSize: px(32),
+                          lineHeight: px(43),
                           paddingLeft: px(15),
-                          paddingRight: px(15),
-                          fontWeight: 400,
-                          marginBottom: px(19),
                         }}
-                        className="line-clamp-3"
                       >
-                        {`${cabinet?.contact?.country ? `${cabinet?.contact?.country}, ` : ''}${
-                          cabinet?.contact?.region ? `${cabinet?.contact?.region} регион, ` : ''
-                        }
+                        Контакты
+                      </p>
+                      {(cabinet?.contact?.country ||
+                        cabinet?.contact?.region ||
+                        cabinet?.contact?.district ||
+                        cabinet?.contact?.town ||
+                        cabinet?.contact?.street) && (
+                        <p
+                          style={{
+                            fontSize: px(20),
+                            lineHeight: px(26),
+                            paddingLeft: px(15),
+                            paddingRight: px(15),
+                            fontWeight: 400,
+                            marginBottom: px(19),
+                          }}
+                          className="line-clamp-3"
+                        >
+                          {`${cabinet?.contact?.country ? `${cabinet?.contact?.country}, ` : ''}${
+                            cabinet?.contact?.region ? `${cabinet?.contact?.region} регион, ` : ''
+                          }
                         ${cabinet?.contact?.district ? `${cabinet?.contact?.district}, ` : ''}
                         ${cabinet?.contact?.town ? `${cabinet?.contact?.town}, ` : ''}
                         ${cabinet?.contact?.street || ''}
                         `}
-                      </p>
+                        </p>
+                      )}
                       <p
                         style={{
                           fontSize: px(20),
@@ -748,6 +773,44 @@ export const GuidePage = () => {
           directions={directions}
           contacts={cabinet?.contact}
         />
+        {showVideo && video && (
+          <video
+            ref={videoRef}
+            onEnded={() => {
+              videoRef?.current?.webkitExitFullScreen();
+              setShowVideo(false);
+              setVideo();
+            }}
+            autoPlay
+            playsInline
+            onLoadedData={e => {
+              if (e?.target?.webkitEnterFullScreen) e?.target?.webkitEnterFullScreen();
+              if (e?.target?.requestFullscreen) e?.target?.requestFullscreen();
+              if (!e.target.playing) e.target.play();
+
+              const handleFullscreen = () => {
+                if (
+                  !document.fullscreen &&
+                  !document.mozFullScreen &&
+                  !document.webkitIsFullScreen
+                ) {
+                  e.target.pause();
+                  e.target.currentTime = 0;
+                  setShowVideo(false);
+                  setVideo();
+                }
+              };
+
+              e.target?.addEventListener?.('fullscreenchange', handleFullscreen);
+              e.target?.addEventListener?.('mozfullscreenchange', handleFullscreen);
+              e.target?.addEventListener?.('webkitfullscreenchange', handleFullscreen);
+              e.target?.addEventListener?.('webkitendfullscreen', handleFullscreen);
+            }}
+            controls
+          >
+            <source src={video} type="video/mp4" />
+          </video>
+        )}
       </main>
     );
 };

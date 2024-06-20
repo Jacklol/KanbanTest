@@ -2,6 +2,7 @@ import React from 'react';
 
 import qrCode from '../assets/images/qr-code.png';
 import { px } from '../constants/Px';
+import QRCode from 'react-qr-code';
 
 export const AddLoyalCard = ({
   cardData: {
@@ -142,7 +143,12 @@ export const AddLoyalCard = ({
           marginTop: px(11),
         }}
       >
-        <img src={qrCode} alt="qr-code" style={{ width: px(118), height: px(118) }} />
+        <QRCode
+          size={118}
+          style={{ height: 'auto', maxWidth: '100%', width: '100%' }}
+          value="https://booking.fishing/"
+          viewBox="0 0 256 256"
+        />
       </div>
       <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
         {cardId ? cardId?.toString() : ''}
