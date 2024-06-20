@@ -11,6 +11,7 @@ import { Icon } from '../../shared/icon';
 import { numberPx, px } from '../../utils';
 import { CircleButton } from '../circle-button';
 import { Modal } from '../modal/modal';
+import { Popup } from '../popup';
 import { ImageLoaderModalHeader } from './components';
 import { getCroppedImg } from './helpers/image-cropper.helper';
 import emptyImage from './images/empty.png';
@@ -28,6 +29,8 @@ export const ImageLoaderModal = ({
 }) => {
   const [items, setItems] = useState();
   const [currentKey, setCurrentKey] = useState();
+  const [showAlert, setShowAlert] = useState();
+
   const currentItem = useMemo(
     () => items?.find?.(i => i?.key === currentKey),
     [JSON.stringify(items), currentKey],
@@ -84,11 +87,14 @@ export const ImageLoaderModal = ({
     const file = event?.target?.files[0];
 
     if (file) {
-      const reader = new FileReader();
-      reader.addEventListener('load', ({ target: { result: image } }) =>
-        setCurrentItem({ image, savedImage: undefined }),
-      );
-      reader.readAsDataURL(file);
+      if (file.size > 5_242_880) setShowAlert(true);
+      else {
+        const reader = new FileReader();
+        reader.addEventListener('load', ({ target: { result: image } }) =>
+          setCurrentItem({ image, savedImage: undefined }),
+        );
+        reader.readAsDataURL(file);
+      }
     }
 
     // eslint-disable-next-line no-param-reassign
@@ -342,6 +348,22 @@ export const ImageLoaderModal = ({
           />
         </div>
       </div>
+      {showAlert && (
+        <Popup
+          onClose={() => {
+            setShowAlert(false);
+          }}
+          onSubmit={() => {
+            setShowAlert(false);
+          }}
+          style={{ padding: `${px(17)} ${px(17)} ${px(17)} ${px(17)}` }}
+          data={{
+            single: true,
+            title: 'Файл превышает максимально допустимый размер: 5 МБ.',
+            buttonLeftText: 'Ок',
+          }}
+        />
+      )}
     </Modal>
   );
 };
