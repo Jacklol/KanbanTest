@@ -313,13 +313,13 @@ export const SchemaPage = () => {
               onChange={title => setTitle(capitalizeFirstLetter(title))}
             />
             <FileUpload
-              uploadButton="Прикрепить PDF"
+              uploadButton="Прикрепить MP4/PDF"
               single
               uploadButtonStyle={{
                 fontSize: px(15),
                 lineHeight: px(18),
               }}
-              accept="application/pdf"
+              accept="application/pdf, video/mp4"
               selectedFiles={currentFile ? [currentFile] : []}
               setSelectedFiles={cb => setFile(cb([currentFile])[1])}
               styles={{ marginTop: px(20) }}
