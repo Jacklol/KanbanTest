@@ -1,6 +1,6 @@
 /* eslint-disable no-lonely-if */
 /* eslint-disable no-unused-expressions */
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { createGroup } from '../../../../../../../actions/allow-group/thunks';
@@ -84,6 +84,23 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
       ),
     [selectedItems, locations, selectedLocationId],
   );
+
+  useEffect(() => {
+    if (hideIfInAGroup && selectedAll) {
+      const allId = locations
+        ?.filter(item => item.id === selectedLocationId)[0]
+        ?.sections.filter(section => !section?.sectionAllowanceGroupId)
+        .map(item => item.id);
+      setSelectedItems(allId);
+      setSelectedAll(true);
+    } else if (selectedAll) {
+      const allId = locations
+        ?.filter(item => item.id === selectedLocationId)[0]
+        ?.sections.map(item => item.id);
+      setSelectedItems(allId);
+      setSelectedAll(true);
+    }
+  }, [hideIfInAGroup, selectedAll]);
 
   return (
     <Modal {...props}>

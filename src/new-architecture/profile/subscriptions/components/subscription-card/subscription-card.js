@@ -56,6 +56,7 @@ export const SubscriptionCard = props => {
       style={{
         borderRadius: px(15),
         paddingBottom: px(15),
+        overflow: 'hidden',
       }}
       className="justify-center rounded-lg border border-black"
     >
@@ -71,10 +72,11 @@ export const SubscriptionCard = props => {
         <div
           style={{
             fontSize: px(20),
+            fontWeight: 400,
           }}
           className="text-[#F70303]"
         >
-          {status}
+          {status === 0 ? 1 : status}
         </div>
       </div>
       <Button

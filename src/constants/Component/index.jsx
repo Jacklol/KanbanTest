@@ -667,7 +667,7 @@ export const footerNetworkIcons = [
     width: px(31.15),
     height: px(24),
     viewBox: '0 0 31.154 24',
-    href: 'https:/t.me',
+    href: 'https://t.me/bookingfishingrussia',
   },
   {
     id: 2,
@@ -675,7 +675,7 @@ export const footerNetworkIcons = [
     width: px(40.22),
     height: px(22.97),
     viewBox: '0 0 40.222 22.97',
-    href: 'https:/t.me',
+    href: 'https://vk.com/booking.fishing',
   },
   {
     id: 3,
@@ -683,7 +683,7 @@ export const footerNetworkIcons = [
     width: px(22.05),
     height: px(23.99),
     viewBox: '0 0 22.05 23.993',
-    href: 'https:/t.me',
+    href: 'https://www.youtube.com/@booking.fishing',
   },
 ];
 export const footerProjectXOptions = [

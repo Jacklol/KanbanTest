@@ -43,7 +43,7 @@ export const History = () => {
                 lineHeight: px(26),
               }}
             >
-              Мобильная версия
+              {item?.device === 'mobile' ? 'Мобильная версия' : 'ПК версия'}
             </p>
             <div className="flex flex-row">
               <p
