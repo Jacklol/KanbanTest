@@ -47,7 +47,6 @@ export const FeedbackStar = ({
     objectFeedback &&
     (starId <= feedbackRound(objectKey) ? 'FEEDBACKSTARFILL' : 'FEEDBACKSTARBORDER');
 
-   
   return (
     <div onClick={objectFeedback ? null : createObjectFeedback ? objectEstimate : appEstimate}>
       <Icon

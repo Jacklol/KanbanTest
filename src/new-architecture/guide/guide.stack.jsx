@@ -5,6 +5,7 @@ import { matchRoutes, Navigate, Route, Routes, useLocation } from 'react-router-
 
 import { authActiveIdSelector, authSelector } from '../../selectors/auth';
 import { GuideProvider } from './context';
+import { FeedbackPage } from './feedback';
 import { GuidePage } from './guide.page';
 import { getGuide } from './guide.service';
 import { useGuide } from './hooks';
@@ -19,6 +20,10 @@ const ROUTES = [
   {
     path: '/guide-offers/edit',
     element: GuideOffersEditPage,
+  },
+  {
+    path: '/guide-feedback',
+    element: FeedbackPage,
   },
   {
     path: '/guide/offers/:id',

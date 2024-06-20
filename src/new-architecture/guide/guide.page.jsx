@@ -185,7 +185,14 @@ export const GuidePage = () => {
                 gap: px(11),
               }}
             >
-              <div className="flex flex-row" style={{ gap: px(4.7) }}>
+              <div
+                className="flex flex-row"
+                style={{ gap: px(4.7) }}
+                aria-hidden
+                onClick={() => {
+                  navigate(`/guide/feedback`);
+                }}
+              >
                 {[1, 2, 3, 4, 5].map(e => (
                   <Icon
                     key={e}
