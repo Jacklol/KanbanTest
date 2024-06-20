@@ -9,6 +9,7 @@ export {
   CANCEL_DELETE_GUIDE_CABINET,
   cancelDeleteGuideCabinet,
 } from './cancel-delete-guide-cabinet';
+export { CREATE_GUIDE_FEEDBACK, createGuideFeedback } from './create-guide-feedback';
 export { CREATE_GUIDE_NEWS, createGuideNews } from './create-guide-news';
 export { CREATE_GUIDE_OFFER, createGuideOffer } from './create-guide-offer';
 export { DELETE_GUIDE_ADMIN, deleteGuideAdmin } from './delete-guide-admin';

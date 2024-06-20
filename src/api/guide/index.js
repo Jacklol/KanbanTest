@@ -5,6 +5,7 @@ export { blockGuideAdmin } from './block-guide-admin';
 export { blockGuideCabinet } from './block-guide-cabinet';
 export { cancelDeleteGuideCabinet } from './cancel-delete-guide-cabinet';
 export { createGuideCabinet } from './create-guide-cabinet';
+export { createGuideFeedback } from './create-guide-feedback';
 export { createGuideNews } from './create-guide-news';
 export { createGuideOffer } from './create-guide-offer';
 export { deleteGuideAdmin } from './delete-guide-admin';

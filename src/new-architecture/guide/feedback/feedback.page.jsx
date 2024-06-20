@@ -1,27 +1,36 @@
 import React, { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router';
 
-import { addObjectFeedback } from '../../../actions/event-review';
+import { createGuideFeedback } from '../../../actions/guide';
 import { Button, FeedbackStar, Main } from '../../../components';
 import { Icon } from '../../../components/Icon';
 import {
-  createFeedbackPageCriterion,
   createFeedbackPageFeedbackButtonIcons,
-} from '../../../constants/Component';
+  createGuideFeedbackPage,
+} from '../../../constants/Component'; 
+import { profileSelector } from '../../../selectors/profile';
 import { px } from '../../utils';
+import { useGuide } from '../hooks';
 
 export const FeedbackPage = () => {
   const { pathname } = useLocation();
   const dispatch = useDispatch();
+  const profile = useSelector(profileSelector);
+
+  const {
+    data: { cabinet },
+  } = useGuide();
 
   const [estimate, setEstimate] = useState({
-    guaranteesEstimate: 0,
-    cleaningEstimate: 0,
-    silenceEstimate: 0,
-    rulesEstimate: 0,
-    paymentEstimate: 0,
+    talking: 0,
+    service: 0,
+    knowlige: 0,
+    payment: 0,
+    result: 0,
   });
+
+  console.log(profile);
 
   const [feedback, setFeedback] = useState({ goodFeedback: '', badFeedback: '' });
 
@@ -35,15 +44,15 @@ export const FeedbackPage = () => {
     e.preventDefault();
     try {
       dispatch(
-        addObjectFeedback({
-          guarantees: estimate.guaranteesEstimate,
-          cleanliness: estimate.cleaningEstimate,
-          silence: estimate.silenceEstimate,
-          rules: estimate.rulesEstimate,
-          payment: estimate.paymentEstimate,
+        createGuideFeedback({
+          talking: estimate.talking,
+          service: estimate.service,
+          knowlige: estimate.knowlige,
+          payment: estimate.payment,
+          result: estimate.result,
           positiveText: feedback.goodFeedback,
           negativeText: feedback.badFeedback,
-          eventId: 518,
+          guideId: cabinet?.id,
         }),
       );
     } catch (error) {}
@@ -60,7 +69,7 @@ export const FeedbackPage = () => {
       withUserId
     >
       <div className="flex-column flex" style={{ gap: px(10), marginTop: px(36) }}>
-        {createFeedbackPageCriterion.map(item => (
+        {createGuideFeedbackPage.map(item => (
           <div
             key={item.id}
             className="flex flex-row items-center justify-between"
