@@ -1,1 +1,1 @@
-export { useBooking } from './use-profile.hook';
+export { useBooking } from './use-booking.hook';

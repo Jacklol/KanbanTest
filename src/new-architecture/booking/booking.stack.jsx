@@ -58,7 +58,11 @@ const Stack = () => {
   const location = useLocation();
   const onStack = !!matchRoutes(ROUTES, location);
 
-  const { setData: setBooking, setUpdateFunction: setUpdateBookingFunction } = useBooking();
+  const {
+    setData: setBooking,
+    clearData: clearDataBooking,
+    setUpdateFunction: setUpdateBookingFunction,
+  } = useBooking();
 
   const match1 = useMatch('/booking/:id');
   const match2 = useMatch('/booking/:id/access-reservation');
@@ -82,6 +86,7 @@ const Stack = () => {
 
   useEffect(() => {
     if (onStack) {
+      clearDataBooking();
       setUpdateBookingFunction(() => getData);
       getData();
     }

@@ -1,6 +1,6 @@
 import bgBlue from '@assets/images/bg-blue.jpg';
 import _ from 'lodash';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useLayoutEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -11,7 +11,6 @@ import { Dropdown, Icon } from '../../shared';
 import { px } from '../../utils';
 import { useBooking } from '../hooks';
 import { Header } from '../shared/header';
-import { IconButton } from './components';
 
 const LocationTypes = {
   FISHING: 'FISHING',
@@ -25,7 +24,8 @@ const IconsType = {
       <Icon type={TypesIcon.SHORE} width={px(30.31)} height={px(28.63)} viewBox="0 0 30.31 28.63" />
     ),
     type: [LocationTypes.FISHING],
-    conditions: [
+    conditions: [],
+    conditionsInclude: [
       'winterFromIce',
       'free',
       'cottage',
@@ -38,7 +38,6 @@ const IconsType = {
       'tent',
       'winter',
     ],
-    conditionsInclude: [],
   },
 
   CANOPY: {
@@ -295,7 +294,7 @@ const TarifPriceType = {
 export const Filter = () => {
   const {
     setData: setBooking,
-    data: { locations, object, dropdownSelected },
+    data: { locations, object, selectedLocationId },
   } = useBooking();
   const navigate = useNavigate();
   const [activeFilters, setActiveFilters] = useState([]);
@@ -305,40 +304,42 @@ export const Filter = () => {
   const [caughtReleaseChecked, setCaughtReleaseChecked] = useState(false);
   const [isCatchRate, setIsCatchRate] = useState(false);
   const [instCatchRate, setInstCatchRate] = useState(false);
+  const [custumTarifData, setCustumTarifData] = useState(false);
 
   const resetAllCheckboxeds = () => {
     setCaughtReleaseChecked(false);
     setIsCatchRate(false);
     setInstCatchRate(false);
+    setCustumTarifData(false);
   };
 
   const isTarifSelected = useMemo(
-    () => caughtReleaseChecked || isCatchRate || instCatchRate,
-    [caughtReleaseChecked, isCatchRate, instCatchRate],
+    () => caughtReleaseChecked || isCatchRate || instCatchRate || custumTarifData?.checked,
+    [caughtReleaseChecked, isCatchRate, instCatchRate, custumTarifData],
   );
 
-  const buttonIsActive = useMemo(() => {
-    console.log('seletedTarif?.id', seletedTarif?.id);
-    console.log('activeFilters', activeFilters);
-    console.log('activeFilters', isTarifSelected);
-    return seletedTarif?.id && activeFilters.length > 0 && isTarifSelected;
-  }, [seletedTarif, activeFilters, isTarifSelected]);
+  const buttonIsActive = useMemo(
+    () => seletedTarif?.id && activeFilters?.length > 0 && isTarifSelected,
+    [seletedTarif, activeFilters, isTarifSelected],
+  );
 
-  useEffect(() => {
-    if (!dropdownSelected) {
-      setBooking({ dropdownSelected: Number(localStorage.getItem('selectedCocationsId')) || 0 });
+  useLayoutEffect(() => {
+    if (!selectedLocationId) {
+      setBooking({
+        selectedLocationId: Number(localStorage.getItem('selected_locations_id')) || 0,
+      });
     }
-  }, [dropdownSelected]);
+  }, [selectedLocationId, locations]);
 
-  useEffect(() => {
-    if (dropdownSelected) {
-      localStorage.setItem('selectedCocationsId', dropdownSelected);
+  useLayoutEffect(() => {
+    if (selectedLocationId) {
+      localStorage.setItem('selected_locations_id', selectedLocationId);
     }
-  }, [dropdownSelected]);
+  }, [selectedLocationId]);
 
   const selectedLocations = useMemo(
-    () => locations?.find(item => item.id === dropdownSelected),
-    [locations],
+    () => locations?.find(item => item.id === selectedLocationId),
+    [locations, selectedLocationId],
   );
 
   const allRates = useMemo(
@@ -351,40 +352,40 @@ export const Filter = () => {
     [seletedTarif, allRates],
   );
 
-  const tarifCarts = useMemo(() => {
+  const getMinCostObject = type => {
+    const filteredFromType = allRates.filter(rate => rate.type === type);
+    const priceСalculated = filteredFromType.map(item => {
+      const { cost, withNormValue, withoutNormValue, caughtValue, helpValue, customRates } =
+        item ?? {};
+
+      const customRatesValue = customRates?.flatMap(({ value }) => value);
+      const priceArray = [
+        withNormValue ? withNormValue * 1 : 0,
+        withoutNormValue ? withoutNormValue * 1 : 0,
+        caughtValue ? caughtValue * 1 : 0,
+        helpValue ? helpValue * 1 : 0,
+        Math.min(...customRatesValue),
+      ];
+
+      // eslint-disable-next-line no-param-reassign
+      item.price = cost * 1 + Math.min(...priceArray);
+      return item;
+    });
+
+    return priceСalculated.reduce(
+      (min, item) => (item.price < min.price && item.price > 0 ? item : min),
+      {
+        price: Number.POSITIVE_INFINITY,
+      },
+    );
+  };
+
+  const period = useMemo(() => {
     let minCostDayObject;
     let minCostNightObject;
     let minCostTwhourObject;
 
     if (allRates) {
-      const getMinCostObject = type => {
-        const filteredFromType = allRates.filter(rate => rate.type === type);
-
-        const priceСalculated = filteredFromType.map(item => {
-          const { cost, withNormValue, withoutNormValue, caughtValue, helpValue, customRates } =
-            item ?? {};
-          const customRatesValue = customRates?.flatMap(({ value }) => value);
-          const priceArray = [
-            withNormValue ? withNormValue * 1 : 0,
-            withoutNormValue ? withoutNormValue * 1 : 0,
-            caughtValue ? caughtValue * 1 : 0,
-            helpValue ? helpValue * 1 : 0,
-            Math.min(...customRatesValue),
-          ];
-
-          // eslint-disable-next-line no-param-reassign
-          item.price = cost * 1 + Math.min(...priceArray);
-          return item;
-        });
-
-        return priceСalculated.reduce(
-          (min, item) => (item.price < min.price && item.price > 0 ? item : min),
-          {
-            price: Number.POSITIVE_INFINITY,
-          },
-        );
-      };
-
       minCostDayObject = getMinCostObject('DAY');
       minCostDayObject.priceType = TarifPriceType[minCostDayObject.type];
       minCostTwhourObject = getMinCostObject('TWHOUR');
@@ -393,11 +394,51 @@ export const Filter = () => {
       minCostNightObject.priceType = TarifPriceType[minCostNightObject.type];
     }
 
-    return [minCostDayObject, minCostTwhourObject, minCostNightObject];
-  }, [allRates, selectedRates]);
+    if (allRates?.length <= 0) {
+      return [];
+    }
+
+    const tarifs = [minCostDayObject, minCostTwhourObject, minCostNightObject];
+
+    if (isTarifSelected) {
+      if (caughtReleaseChecked) {
+        const trarif = tarifs.find(item => item.type === seletedTarif.type);
+        trarif.price = trarif.cost * 1 + seletedTarif.caughtValue * 1;
+      }
+
+      if (isCatchRate) {
+        const trarif = tarifs.find(item => item.type === seletedTarif.type);
+        trarif.price = trarif.cost * 1 + seletedTarif.withNormValue * 1;
+      }
+
+      if (instCatchRate) {
+        const trarif = tarifs.find(item => item.type === seletedTarif.type);
+        trarif.price = trarif.cost * 1 + seletedTarif.withoutNormValue * 1;
+      }
+
+      if (custumTarifData.checked) {
+        const trarif = tarifs.find(item => item.type === seletedTarif.type);
+        trarif.price = trarif.cost * 1 + custumTarifData.item.value * 1;
+      }
+    }
+
+    return tarifs;
+  }, [
+    allRates,
+    selectedRates,
+    isTarifSelected,
+    seletedTarif,
+    isTarifSelected,
+    isCatchRate,
+    instCatchRate,
+    custumTarifData,
+  ]);
 
   const icons = useMemo(() => {
     const allSections = selectedLocations?.prices.flatMap(({ sections }) => sections);
+
+    // FIXME: asck about icon on client
+
     const allPlace = allSections?.flatMap(({ place }) => place);
     const allServices = allSections?.flatMap(({ services }) => services);
     const allObjects = allSections?.flatMap(({ objects }) => objects);
@@ -445,10 +486,10 @@ export const Filter = () => {
         IconsType[item.key].conditions,
         IconsType[item.key].conditionsInclude,
       ),
+      checked: false,
       visible: foundElementType(IconsType[item.key].type),
-      filterType: '',
     }));
-  }, [selectedRates]);
+  }, [selectedLocations, activeFilters]);
 
   return (
     <main>
@@ -502,15 +543,17 @@ export const Filter = () => {
               label,
               value,
             }))}
-            value={dropdownSelected ?? {}}
+            value={selectedLocationId}
             onChange={value => {
-              setBooking({ dropdownSelected: value });
+              setBooking({ selectedLocationId: value });
+              navigate(`/booking/${object?.id}`);
             }}
           />
         </div>
         <div
           style={{
             marginBottom: px(20),
+            height: px(42),
           }}
         >
           <Swiper spaceBetween={8} slidesPerView={6}>
@@ -531,15 +574,44 @@ export const Filter = () => {
                 }
                 return 0;
               })
-              .map(icon => (
-                <div key={icon?.key ?? Math.random()}>
-                  <SwiperSlide key={icon?.key ?? Math.random()}>
-                    <IconButton
+              .map(icon => {
+                console.log('icon', icon.checked);
+
+                return (
+                  <div key={icon?.key ?? Math.random()}>
+                    <SwiperSlide key={icon?.key ?? Math.random()}>
+                      <button
+                        type="button"
+                        disabled={!icon?.active}
+                        onClick={() => {
+                          // console.log('text', icon);
+                          // icon.checked == true;
+                          // console.log('text', icon);
+
+                          // console.log('icon', icon);
+
+                          setActiveFilters(123);
+                          icons.find(item => item.key === icon?.key).checked = true;
+                          // console.log('setActiveFilters', activeFilters);
+                        }}
+                        className="flex items-center justify-center"
+                        style={{
+                          opacity: icon?.active ? '100%' : '50%',
+                          width: px(42),
+                          height: px(43),
+                          borderRadius: px(10),
+                          borderWidth: px(1),
+                          borderColor: icon?.checked ? '#0A84FE' : '#444444',
+                        }}
+                      >
+                        {icon.iconJsx}
+                      </button>
+
+                      {/* <IconButton
                       active={seletedTarif?.id}
                       icon={icon}
                       clickHandler={checked => {
-                        console.log('checked', checked);
-
+                        // FIXME: resset on change tarif resset checked
                         if (!checked) {
                           activeFilters.push(icon?.key);
                         }
@@ -547,14 +619,16 @@ export const Filter = () => {
                         if (checked) {
                           activeFilters.splice(activeFilters.indexOf(icon?.key), 1);
                         }
-                        console.log('activeFilters set', activeFilters);
 
                         setActiveFilters(activeFilters);
+
+                        console.log('activeFilters', activeFilters);
                       }}
-                    />
-                  </SwiperSlide>
-                </div>
-              ))}
+                    /> */}
+                    </SwiperSlide>
+                  </div>
+                );
+              })}
           </Swiper>
         </div>
         <div style={{ marginBottom: px(36) }}>
@@ -562,7 +636,7 @@ export const Filter = () => {
             className="flex items-center justify-center"
             style={{ gap: px(10), height: px(150) }}
           >
-            {tarifCarts.map(tariff => {
+            {period.map(tariff => {
               const { price, periodStart, periodEnd, priceType, disabled, id } = tariff ?? {};
 
               return (
@@ -570,7 +644,7 @@ export const Filter = () => {
                   <TariffCard
                     handler={() => {
                       setSeletedTarif(tariff);
-                      console.log('tariff in TariffCard', tariff);
+                      resetAllCheckboxeds();
                     }}
                     checked={seletedTarif?.id === tariff?.id}
                     key={priceType}
@@ -849,8 +923,7 @@ export const Filter = () => {
                 </div>
               </div>
             )}
-
-            {seletedTarif.isWithNorm && (
+            {seletedTarif?.isWithNorm && (
               <div
                 className="flex flex-row justify-between"
                 style={{
@@ -900,6 +973,60 @@ export const Filter = () => {
                 </div>
               </div>
             )}
+            {seletedTarif?.customRates.map(item => (
+              <div
+                key={item.name}
+                className="flex flex-row justify-between"
+                style={{
+                  marginBottom: px(31),
+                }}
+              >
+                <div className="flex items-center">
+                  <p
+                    className="font-normal opacity-50"
+                    style={{
+                      color: 'white',
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                  >
+                    {item?.name}
+                  </p>
+                </div>
+                <div className="flex flex-row">
+                  <Link
+                    to="/"
+                    className="flex items-center justify-center font-light"
+                    type="button"
+                    style={{
+                      color: 'white',
+                      fontSize: px(32),
+                      width: px(50),
+                      height: px(50),
+                    }}
+                  >
+                    <Icon
+                      type={TypesIcon.EYEOPEN}
+                      viewBox="0 0 26.47 16.87"
+                      width={px(26.47)}
+                      height={px(16.87)}
+                    />
+                  </Link>
+                  <div className="flex items-center justify-center">
+                    <Switch
+                      toggle={custumTarifData?.checked}
+                      setToggle={() => {
+                        resetAllCheckboxeds();
+                        setCustumTarifData({
+                          item,
+                          checked: !custumTarifData?.checked,
+                        });
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
+            ))}
 
             <button
               disabled={buttonIsActive}
@@ -914,7 +1041,7 @@ export const Filter = () => {
               }}
               type="button"
               onClick={() => {
-                console.log('text', 'click');
+                // TODO: set on setrve or booking data
               }}
             >
               Применить

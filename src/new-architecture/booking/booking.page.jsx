@@ -100,12 +100,10 @@ export const BookingPage = () => {
   const navigate = useNavigate();
   const {
     setData: setBooking,
-    data: { locations, object },
+    data: { locations, object, selectedLocationId },
   } = useBooking();
 
   const [userId, setUserId] = useState(null);
-  const [isUserOwnerObject, setIsUserOwnerObject] = useState(null);
-  const [dropdownSelected, setDropdownSelected] = useState();
   const [typePage, setTypePage] = useState('FISHING');
   const { pathname } = useLocation();
   const dispatch = useDispatch();
@@ -117,7 +115,7 @@ export const BookingPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-
+  const isUserOwnerObject = useMemo(() => object?.createdById === userId, [userId, object]);
   const arrayOfOffers = useMemo(() => {
     if (typePage === 'OWNERREST') {
       return arrayOfOffersOwnerRest;
@@ -134,7 +132,14 @@ export const BookingPage = () => {
     () =>
       locations?.find(item => item.type === 'FISHING')?.id ||
       locations?.find(item => item.type === 'REST')?.id,
+    [locations],
   );
+
+  useEffect(() => {
+    if (!selectedLocationId) {
+      setBooking({ selectedLocationId: defaultDropdownElement });
+    }
+  }, [object]);
 
   const getButtonsOffers = () =>
     arrayOfOffers.map(el => {
@@ -152,22 +157,23 @@ export const BookingPage = () => {
         <button
           disabled={isActive()}
           onClick={() => {
-            setBooking({ dropdownSelected });
+            setBooking({ selectedLocationId });
 
             if (
               el.type === 'FISHING' &&
-              locations.find(item => item.id === dropdownSelected).type === 'FISHING'
+              locations.find(item => item.id === selectedLocationId).type === 'FISHING'
             ) {
               navigate(`/booking/${object?.id}/filter`);
+              return;
             }
 
-            setDropdownSelected(locationsFound?.id);
+            setBooking({ selectedLocationId: locationsFound?.id });
 
-            if (!isUserOwnerObject && dropdownSelected === locationsFound?.id) {
+            if (!isUserOwnerObject && selectedLocationId === locationsFound?.id) {
               navigate(`/booking/${object?.id}/filter`);
             }
 
-            if (isUserOwnerObject && dropdownSelected === locationsFound?.id) {
+            if (isUserOwnerObject && selectedLocationId === locationsFound?.id) {
               if (el.type === 'FISHING') {
                 if (typePage === 'FISHING') {
                   setTypePage('OWNERFISHING');
@@ -237,8 +243,6 @@ export const BookingPage = () => {
   useLayoutEffect(() => {
     // TODO: refactoring set cardHolder to bookingContext on booking page ore service
     dispatch(getProfile()).then(res => setUserId(res.payload.data.id));
-    setIsUserOwnerObject(object?.createdById === userId);
-    setDropdownSelected(defaultDropdownElement);
   }, [userId, object]);
 
   return (
@@ -301,9 +305,9 @@ export const BookingPage = () => {
                 label,
                 value,
               }))}
-              value={dropdownSelected}
+              value={selectedLocationId}
               onChange={val => {
-                setDropdownSelected(val);
+                setBooking({ selectedLocationId: val });
               }}
             />
           </div>

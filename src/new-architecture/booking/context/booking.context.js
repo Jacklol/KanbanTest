@@ -21,6 +21,7 @@ export const BookingProvider = ({ children }) => {
               },
         ),
       updateFunction,
+      clearData: () => setData(),
       setUpdateFunction,
       initialState: INITIAL_STATE,
     }),
