@@ -6,6 +6,7 @@ import {
   getGuideCabinet,
   getGuideCabinetByProfile,
   getGuideOffer,
+  getGuideReview,
   getGuides,
 } from '../../actions/guide';
 /* import { objectImageTypeSlider } from '../../constants/Component'; */
@@ -53,5 +54,9 @@ export const guide = createReducer({}, builder => {
   builder.addCase(getGuideOffer.fulfilled, (state, { payload }) => ({
     ...state,
     guideOffer: payload?.data,
+  }));
+  builder.addCase(getGuideReview.fulfilled, (state, { payload }) => ({
+    ...state,
+    review: payload?.data,
   }));
 });

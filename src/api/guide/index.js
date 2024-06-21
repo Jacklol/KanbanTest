@@ -19,6 +19,7 @@ export { guideEmailStart } from './email-start';
 export { getGuideCabinet } from './get-guide-cabinet';
 export { getGuideCabinetByProfile } from './get-guide-cabinet-by-profile';
 export { getGuideOffer } from './get-guide-offer';
+export { getGuideReview } from './get-guide-review';
 export { getGuides } from './get-guides';
 export { transferGuide } from './transfer-guide';
 export { updateGuideAttachment } from './update-guide-attachment';

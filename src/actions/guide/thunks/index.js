@@ -26,6 +26,7 @@ export {
   getGuideCabinetByProfile,
 } from './get-guide-cabinet-by-profile';
 export { GET_GUIDE_OFFER, getGuideOffer } from './get-guide-offer';
+export { GET_GUIDE_REVIEW, getGuideReview } from './get-guide-review';
 export { GET_GUIDES, getGuides } from './get-guides';
 export { TRANSFER_GUIDE, transferGuide } from './transfer-guide';
 export { UPDATE_GUIDE_ATTACHMENT, updateGuideAttachment } from './update-guide-attachment';

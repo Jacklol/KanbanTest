@@ -48,7 +48,10 @@ export const FeedbackStar = ({
     (starId <= feedbackRound(objectKey) ? 'FEEDBACKSTARFILL' : 'FEEDBACKSTARBORDER');
 
   return (
-    <div onClick={objectFeedback ? null : createObjectFeedback ? objectEstimate : appEstimate}>
+    <div
+      aria-hidden
+      onClick={objectFeedback ? null : createObjectFeedback ? objectEstimate : appEstimate}
+    >
       <Icon
         type={TypesIcon[objectFeedback ? objectFeedbackBgStar : starBg]}
         width={px(31)}

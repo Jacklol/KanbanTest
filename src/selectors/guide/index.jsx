@@ -8,6 +8,7 @@ export const guideGallerySelector = createSelector(selectRoot, guide => guide?.g
 export const listOfGuidesSelector = createSelector(selectRoot, guide => guide?.listOfGuides);
 
 export const guideOfferSelector = createSelector(selectRoot, guide => guide?.guideOffer);
+export const guideReviewSelector = createSelector(selectRoot, guide => guide?.review);
 
 /* export const competitionProtocolsSelector = createSelector(
   selectRoot,

@@ -1120,6 +1120,25 @@ export const createFeedbackPageFeedbackButtonIcons = [
   },
 ];
 
+export const createFeedbackButtonIcons = [
+  {
+    id: 1,
+    iconType: TypesIcon.PLUSFORBUTTON,
+    iconWidth: px(16.971),
+    iconHeight: px(16.971),
+    viewBox: '0 0 16.971 16.971',
+    title: 'Что понравилось?',
+  },
+  {
+    id: 2,
+    iconType: TypesIcon.MINUSFORBUTTON,
+    iconWidth: px(16.5),
+    iconHeight: px(1),
+    viewBox: '0 0 16.5 1',
+    title: 'Что огорчило?',
+  },
+];
+
 export const styledAvatar = [
   {
     id: 0,
