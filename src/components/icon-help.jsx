@@ -184,7 +184,7 @@ const TARIFFS = [
         typeTime="ДЕНЬ"
         priceColor="#0A84FE"
         bgClassName="#000"
-        border="#444444"
+        borderColor="#444444"
       />
     ),
   },
@@ -199,7 +199,7 @@ const TARIFFS = [
         typeTime="СУТКИ"
         priceColor="#0A84FE"
         bgClassName="#000"
-        border="#0A84FE"
+        borderColor="#0A84FE"
       />
     ),
   },
@@ -214,7 +214,7 @@ const TARIFFS = [
         typeTime="НОЧЬ"
         priceColor="#0A84FE"
         bgClassName="#000"
-        border="#444444"
+        borderColor="#444444"
       />
     ),
   },
@@ -229,7 +229,7 @@ const TARIFFS = [
         typeTime="ЧАС"
         priceColor="#0A84FE"
         bgClassName="#000"
-        border="#444444"
+        borderColor="#444444"
       />
     ),
   },

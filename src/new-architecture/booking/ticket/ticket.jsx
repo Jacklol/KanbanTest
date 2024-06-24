@@ -15,7 +15,7 @@ import { useBooking } from '../hooks';
 export const Tiket = () => {
   const [isUserOwnerObject, setIsUserOwnerObject] = useState(null);
   const {
-    data: { ticketId },
+    data: { object, ticketId },
   } = useBooking();
 
   const dispatch = useDispatch();
@@ -36,7 +36,7 @@ export const Tiket = () => {
         await navigator.share({
           title: 'Booking Fishing',
           text: 'Забронированный обьект',
-          url: `booking/ticket/${ticketId}`,
+          url: `booking/${object?.id}/ticket/${ticketId}`,
         });
       } catch (error) {
         console.error(error);
@@ -253,7 +253,7 @@ export const Tiket = () => {
                 }}
               >
                 <QRCode
-                  value={`${import.meta.env.VITE_REACT_APP_STATIC_URL}/booking/ticket/${ticketId}`}
+                  value={`${import.meta.env.VITE_REACT_APP_STATIC_URL}/booking/${object?.id}/ticket/${ticketId}`}
                 />
               </div>
             )}
@@ -270,7 +270,7 @@ export const Tiket = () => {
               height: px(50),
             }}
             onClick={() => {
-              navigate(`/booking/bookable-object/ticket/${ticketId}`);
+              navigate(`/booking/${object?.id}/bookable-object/ticket/${ticketId}`);
             }}
           />
         )}
@@ -284,7 +284,7 @@ export const Tiket = () => {
                 height: px(50),
               }}
               onClick={() => {
-                navigate(`/booking/bookable-object/ticket/${ticketId}`);
+                navigate(`/booking/${object?.id}/bookable-object/ticket/${ticketId}`);
               }}
             />
             <CircleButton

@@ -26,7 +26,7 @@ const tariffCardsDefault = [
   },
 ];
 
-export const ObjectOffersTariffCards = ({ tariffCards }) => {
+export const ObjectOffersTariffCards = ({ tariffCards, handler = () => {} }) => {
   const filledTariffCards = useMemo(
     () => (tariffCards.length > 0 ? tariffCards : tariffCardsDefault),
     [tariffCards],
@@ -36,8 +36,12 @@ export const ObjectOffersTariffCards = ({ tariffCards }) => {
     <div className="flex items-center justify-center" style={{ gap: px(10), height: px(150) }}>
       {filledTariffCards.map(tariff => {
         const { cost, periodStart, periodEnd, priceType, disabled } = tariff ?? {};
+
         return (
           <TariffCard
+            handler={() => {
+              handler(tariff);
+            }}
             key={priceType}
             price={cost}
             startTime={periodStart}
