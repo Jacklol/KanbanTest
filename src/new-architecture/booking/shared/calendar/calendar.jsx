@@ -1,3 +1,5 @@
+/* eslint-disable no-param-reassign */
+/* eslint-disable default-param-last */
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable react/no-array-index-key */
 import {
@@ -13,7 +15,8 @@ import {
   startOfMonth,
   subDays,
 } from 'date-fns';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
+import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { useDidMountEffect } from '../../../hooks';
 import { px } from '../../../utils';
@@ -55,6 +58,7 @@ export const Calendar = ({
   inactives = [],
   ownerView,
   multiple,
+  horizontal,
   startTime,
   endTime,
   onChange,
@@ -182,42 +186,6 @@ export const Calendar = ({
                 end: addDays(noTime(event.endDate), 1),
               },
             );
-
-            // if (
-            //   (isEqual(date, noTime(event.startDate)) && event.canBookFirstDay) ||
-            //   (isEqual(date, noTime(event.endDate)) && event.canBookLastDay) ||
-            //   (isNextDay && isEqual(addDays(date, 1), noTime(event.startDate)))
-            // ) {
-            //   return (
-            //     areIntervalsOverlapping(
-            //       {
-            //         start: new Date(0, 0, 0, startHours, startMinutes),
-            //         end: new Date(0, 0, 0, endHours, endMinutes),
-            //       },
-            //       eventInterval,
-            //     ) ||
-            //     (isNextDay &&
-            //       (areIntervalsOverlapping(
-            //         {
-            //           start: new Date(0, 0, 0, startHours, startMinutes),
-            //           end: addDays(new Date(0, 0, 0, 0, 0), 1),
-            //         },
-            //         eventInterval,
-            //       ) ||
-            //         areIntervalsOverlapping(
-            //           {
-            //             start: new Date(0, 0, 0, 0, 0),
-            //             end: new Date(0, 0, 0, endHours, endMinutes),
-            //           },
-            //           eventInterval,
-            //         )))
-            //   );
-            // }
-
-            // return !!isWithinInterval(date, {
-            //   start: noTime(event.startDate),
-            //   end: noTime(event.endDate),
-            // });
           }),
         events: events.filter(event =>
           isWithinInterval(date, {
@@ -274,60 +242,26 @@ export const Calendar = ({
     }
   };
 
-  return (
-    <div>
-      <div
-        className="flex justify-between"
-        style={{
-          paddingLeft: px(8),
-          paddingRight: px(8),
-        }}
-      >
-        {WEEKDAYS.map((w, index) => (
-          <span
-            style={{
-              fontSize: 10,
-              fontWeight: 300,
-              color: '#fff',
-              opacity: index > 4 ? 0.5 : 1,
-            }}
-            key={w}
-          >
-            {w?.[0]}
-          </span>
-        ))}
-      </div>
-      <div
-        className="overflow-y-auto"
-        style={{
-          height: px(height),
-          paddingBottom: px(24),
-        }}
-        ref={wrapperRef}
-      >
-        {months.map(({ number: monthNumber, name: monthName, year, days, prefix }) => (
-          <div key={`${monthNumber}-${year}`}>
-            <p
-              style={{
-                color: '#fff',
-                opacity: 0.5,
-                fontWeight: 400,
-                marginTop: px(16),
-                marginBottom: px(18),
-              }}
-            >
-              {monthName}
-            </p>
-            <div
-              className="grid grid-cols-7"
-              style={{
-                gap: px(1.6),
-              }}
-            >
-              {Array.from({ length: prefix }).map((_, index) => (
-                <span key={`prefix-${index}-${monthNumber}-${year}`} />
-              ))}
-              {days.map(({ number: dayNumber, ...day }) => (
+  const renderDates = ({ monthNumber, year, days, prefix }) =>
+    [...Array.from({ length: prefix }), ...days]
+      .reduce((all, one, i) => {
+        const ch = Math.floor(i / 7);
+        all[ch] = [...(all[ch] || []), one];
+        return all;
+      }, [])
+      .map((chunk, chunkIndex) => (
+        <SwiperSlide key={`${chunkIndex}-${monthNumber}-${year}`}>
+          <div className="flex" style={{ gap: px(3.6) }}>
+            {chunk.map(({ number: dayNumber, ...day } = {}, index) =>
+              dayNumber === undefined ? (
+                <span
+                  key={`prefix-${index}-${monthNumber}-${year}`}
+                  style={{
+                    width: px(38),
+                    height: px(38),
+                  }}
+                />
+              ) : (
                 <Day
                   key={`${dayNumber}-${monthNumber}-${year}`}
                   noSeleclionArc={ownerView}
@@ -345,10 +279,86 @@ export const Calendar = ({
                   endTime={isEqual(day.date, endDate) ? endTime : null}
                   {...day}
                 />
-              ))}
-            </div>
+              ),
+            )}
           </div>
+        </SwiperSlide>
+      ));
+
+  const renderMonth = ({ number: monthNumber, name: monthName, year, days, prefix }) => (
+    <>
+      <p
+        style={{
+          color: '#fff',
+          opacity: horizontal ? 1 : 0.5,
+          fontWeight: horizontal ? 300 : 400,
+          marginTop: horizontal ? px(-40) : px(16),
+          marginBottom: horizontal ? px(30) : px(18),
+          fontSize: horizontal ? px(10) : px(20),
+        }}
+      >
+        {monthName}&nbsp;{horizontal ? year : ''}
+      </p>
+      <div style={{ marginLeft: px(-5), marginRight: px(-10) }}>
+        {horizontal ? (
+          <Swiper className="swiper-wrapper">
+            {renderDates({ monthNumber, days, prefix, year })}
+          </Swiper>
+        ) : (
+          <div className="flex flex-col" style={{ gap: px(1.6) }}>
+            {renderDates({ monthNumber, days, prefix, year })}
+          </div>
+        )}
+      </div>
+    </>
+  );
+
+  return (
+    <div>
+      <div
+        className="flex justify-between"
+        style={{
+          paddingLeft: px(8),
+          paddingRight: px(8),
+        }}
+      >
+        {WEEKDAYS.map((w, index) => (
+          <span
+            style={{
+              fontSize: 10,
+              fontWeight: 300,
+              color: '#fff',
+              opacity: index > 4 ? 0.5 : 1,
+              marginTop: horizontal ? px(30) : 0,
+            }}
+            key={w}
+          >
+            {w?.[0]}
+          </span>
         ))}
+      </div>
+      <div
+        style={{
+          height: horizontal ? 'unset' : px(height),
+          paddingBottom: px(24),
+          overflowY: horizontal ? 'unset' : 'auto',
+          overflowX: horizontal ? 'clip' : 'hidden',
+        }}
+        ref={wrapperRef}
+      >
+        {horizontal ? (
+          <Swiper
+            style={{
+              overflowY: 'unset',
+            }}
+          >
+            {months.map(month => (
+              <SwiperSlide key={`${month.number}-${month.year}`}>{renderMonth(month)}</SwiperSlide>
+            ))}
+          </Swiper>
+        ) : (
+          <div className="gap-1.6 flex flex-col">{months.map(month => renderMonth(month))}</div>
+        )}
       </div>
     </div>
   );

@@ -65,6 +65,7 @@ export const CalendarModal = props => (
         endTime="10:00"
         // multiple
         // ownerView
+        // horizontal
         onChange={e => console.log('CALENDAR ON CHANGE', e)}
         inactives={[
           { startDate: new Date(2024, 5, 22), endDate: new Date(2024, 5, 23) },
