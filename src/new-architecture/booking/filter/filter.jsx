@@ -532,7 +532,7 @@ export const Filter = () => {
                       resetAllCheckboxeds();
                       setActiveFilters([]);
                     }}
-                    checked={seletedTarif?.id === tariff?.id}
+                    borderColor={seletedTarif?.id === tariff?.id ? '#0A84FE' : '#444444'}
                     key={priceType}
                     price={counterGuests ? price * counterGuests : price}
                     startTime={periodsStart}
