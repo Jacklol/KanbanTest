@@ -8,6 +8,7 @@ import { Icon } from '../../shared';
 import { DraggableModal } from '../../shared/modal';
 import { px } from '../../utils';
 import { useBooking } from '../hooks';
+import { Calendar } from '../shared/calendar';
 import { Header } from '../shared/header';
 
 export const SectorSelection = () => {
@@ -156,9 +157,28 @@ export const SectorSelection = () => {
                 />
               </button>
             </div>
-          </div>
-          <div>
-            123<div>SectorSelection</div>
+            <div>
+              <Calendar horizontal />
+            </div>
+            <div
+              className="opacyty-50"
+              style={{
+                color: 'white',
+              }}
+            >
+              <h3
+                style={{
+                  fontSize: px(32),
+                }}
+              >
+                Поиск по дате
+              </h3>
+              <p>
+                Чтобы загрузить объекты, выберите нажатием нужные даты, прокручивая влево - вправо,
+                календарную сетку. Параметры заезда и выезда отобразятся на календаре если выделить
+                объект нажатием. Синим цветом отображается итоговая сумма
+              </p>
+            </div>
           </div>
         </div>
       </DraggableModal>
