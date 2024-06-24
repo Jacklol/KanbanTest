@@ -1,8 +1,9 @@
+import bgBlue from '@assets/images/bg-blue.jpg';
 import React from 'react';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
-import TypesIcon from '../../../types/TypesIcon';
+import { TypesIcon } from '../../../types/TypesIcon';
 import { Icon } from '../../shared';
 import { DraggableModal } from '../../shared/modal';
 import { px } from '../../utils';
@@ -16,10 +17,13 @@ export const SectorSelection = () => {
   } = useBooking();
   const navigate = useNavigate();
 
-  console.log(123);
   return (
     <main>
-      <DraggableModal onClose={navigate(`/booking/${object?.id}/filter`)}>
+      <DraggableModal
+        onClose={() => {
+          navigate(`/booking/${object?.id}/filter`);
+        }}
+      >
         <div>
           <Header
             showHeaderTitle
@@ -30,66 +34,128 @@ export const SectorSelection = () => {
               navigate(`/booking/${object?.id}/filter`);
             }}
           />
-          <div>
-            <button type="button">
-              <Icon
-                type={TypesIcon.BIGFISH}
-                viewBox="0 0 50.226 22.966"
-                width={px(50.226)}
-                height={px(22.966)}
-              />
-            </button>
-            <button type="button">
-              <Icon
-                type={TypesIcon.BIGFISH}
-                viewBox="0 0 50.226 22.966"
-                width={px(50.226)}
-                height={px(22.966)}
-              />
-            </button>
-            <button type="button">
-              <Icon
-                type={TypesIcon.BIGFISH}
-                viewBox="0 0 50.226 22.966"
-                width={px(50.226)}
-                height={px(22.966)}
-              />
-            </button>
-            <Link
-              onClick={() => {
-                setBooking({
-                  selectedLocationId: 692,
-                  selectedAllowanceSectionGroups: 43,
-                });
-              }}
+          <div
+            style={{
+              // TODO: fixed
+              height: false ? '100%' : '100vh',
+              paddingRight: px(15),
+              paddingBottom: px(15),
+              paddingLeft: px(15),
+              backgroundImage: `url(${bgBlue})`,
+              backgroundRepeat: 'no-repeat',
+              backgroundSize: '100% auto',
+              backgroundPosition: 'center top',
+              backgroundAttachment: 'fixed',
+            }}
+          >
+            <div
+              className="flex justify-between"
               style={{
-                display: 'inline-block',
-                fontSize: px(15),
-                color: '#0A84FE',
-                fontWeight: 400,
-                lineHeight: px(18),
-                padding: px(10),
-                borderWidth: px(1),
-                borderColor: 'blue',
-                marginBottom: px(2),
+                paddingTop: px(10),
+                paddingBottom: px(10),
               }}
-              to={`/booking/${object?.id}/access-reservation`}
             >
-              <Icon
-                type={TypesIcon.BIGFISH}
-                viewBox="0 0 50.226 22.966"
-                width={px(50.226)}
-                height={px(22.966)}
-              />
-            </Link>
-            <button type="button">
-              <Icon
-                type={TypesIcon.BIGFISH}
-                viewBox="0 0 50.226 22.966"
-                width={px(50.226)}
-                height={px(22.966)}
-              />
-            </button>
+              <button
+                className="flex items-center justify-center"
+                type="button"
+                style={{
+                  width: px(45),
+                  height: px(45),
+                }}
+              >
+                <Icon
+                  type={TypesIcon.CALENDARSELECTED}
+                  viewBox="0 0 25 27.5"
+                  width={px(25)}
+                  height={px(27.5)}
+                />
+              </button>
+              <button
+                className="relative flex items-center justify-center"
+                type="button"
+                style={{
+                  width: px(45),
+                  height: px(45),
+                }}
+              >
+                {/* TODO: icon changed when type changed */}
+                <Icon
+                  type={TypesIcon.SHORE}
+                  viewBox="0 0 30.31 28.63"
+                  width={px(30.31)}
+                  height={px(28.63)}
+                />
+                <div
+                  className="absolute"
+                  style={{
+                    right: px(-6),
+                    top: 0,
+                  }}
+                >
+                  <Icon
+                    type={TypesIcon.CIRCLEPLUS}
+                    viewBox="0 0 23 23"
+                    width={px(23)}
+                    height={px(23)}
+                  />
+                </div>
+              </button>
+              <button
+                className="flex items-center justify-center"
+                type="button"
+                style={{
+                  width: px(45),
+                  height: px(45),
+                }}
+              >
+                <Icon
+                  style={{
+                    opacity: '50%',
+                  }}
+                  type={TypesIcon.SETTINGSBOOKING}
+                  width={px(20)}
+                  height={px(19)}
+                  viewBox="0 0 20 19"
+                />
+              </button>
+              <Link
+                className="flex items-center justify-center"
+                onClick={() => {}}
+                to={`/booking/${object?.id}/access-reservation`}
+                style={{
+                  width: px(45),
+                  height: px(45),
+                }}
+              >
+                <Icon
+                  style={{
+                    opacity: '50%',
+                  }}
+                  type={TypesIcon.SEVENLITE}
+                  width={px(43)}
+                  height={px(36)}
+                  viewBox="0 0 43 36"
+                />
+              </Link>
+              <button
+                className="flex items-center justify-center"
+                type="button"
+                style={{
+                  width: px(45),
+                  height: px(45),
+                }}
+              >
+                <Icon
+                  style={{
+                    opacity: '50%',
+                  }}
+                  type={TypesIcon.BIGSORTWHITE}
+                  width={px(24)}
+                  height={px(23.61)}
+                  viewBox="0 0 24 23.61"
+                />
+              </button>
+            </div>
           </div>
           <div>
             123<div>SectorSelection</div>

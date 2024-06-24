@@ -56,6 +56,7 @@ import calendarSix from './icons/calendar-six.svg?react';
 import calendarSixAdd from './icons/calendar-six-add.svg?react';
 import calendarTen from './icons/calendar-ten.svg?react';
 import calendarTwelve from './icons/calendar-twelve.svg?react';
+import calendarSelected from './icons/calendar-selected.svg?react';
 import calendarTwo from './icons/calendar-two.svg?react';
 import calendargrid from './icons/calendargrid.svg?react';
 import calendarChoise from './icons/calendar-choise.svg?react';
@@ -72,6 +73,7 @@ import chair from './icons/chair.svg?react';
 import changeKey from './icons/change-key.svg?react';
 import chat from './icons/chat.svg?react';
 import check from './icons/check.svg?react';
+import circlePlus from './icons/circle-plus.svg?react';
 import circles from './icons/circles.svg?react';
 import classHand from './icons/class-hand.svg?react';
 import clock from './icons/clock.svg?react';
@@ -219,6 +221,7 @@ import settings from './icons/settings.svg?react';
 import settingsFilter from './icons/settings_filter.svg?react';
 import settingsBooking from './icons/settings-booking.svg?react';
 import seven from './icons/seven.svg?react';
+import sevenLite from './icons/seven-lite.svg?react';
 import shipIcon from './icons/ship-icon.svg?react';
 import shore from './icons/shore.svg?react';
 import shoreLandscapeAvatar from './icons/shore_landscape_avatar.svg?react';
@@ -255,6 +258,7 @@ import whiteLock from './icons/white-lock.svg?react';
 import whiteSearch from './icons/white-seach.svg?react';
 import withperson from './icons/withperson.svg?react';
 import youtube from './icons/youtube.svg?react';
+import bigSortWhite from './icons/big-sort-white.svg?react';
 
 const sprite = {
   [TypesIcon.HAND]: hand,
@@ -593,6 +597,7 @@ const sprite = {
   [TypesIcon.ICEAVATAR]: ice,
   [TypesIcon.BOATAVATAR]: boatAvatar,
   [TypesIcon.BIGSORT]: bigSort,
+  [TypesIcon.BIGSORTWHITE]: bigSortWhite,
   [TypesIcon.BLUEMINUS]: bluePMinus,
   [TypesIcon.DELETEDPROFILE]: deletedProfile,
   [TypesIcon.DIAGRAMS]: diagrams,
@@ -654,6 +659,9 @@ const sprite = {
   [TypesIcon.MINUSBUTTON]: minusButton,
   [TypesIcon.PLUSBUTTON]: plusButton,
   [TypesIcon.INFOCURSIVEWHITE]: infoCursiveWhite,
+  [TypesIcon.CALENDARSELECTED]: calendarSelected,
+  [TypesIcon.CIRCLEPLUS]: circlePlus,
+  [TypesIcon.SEVENLITE]: sevenLite,
 };
 
 export const Icon = props => {
