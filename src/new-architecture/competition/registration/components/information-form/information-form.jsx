@@ -14,7 +14,13 @@ import { Button } from '../../../../../components';
 import { px } from '../../../../../constants/Px';
 import { authActiveIdSelector } from '../../../../../selectors/auth';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { CircleButton, PeriodSetter, ScrollButtonsContainer, Textarea } from '../../../../shared';
+import {
+  CircleButton,
+  PeriodSetter,
+  Picker,
+  ScrollButtonsContainer,
+  Textarea,
+} from '../../../../shared';
 import { CheckboxFieldGroup } from '../../../../shared/checkbox-field-group';
 import { capitalizeFirstLetter } from '../../../../utils';
 import { useCompetition } from '../../../hooks';
@@ -46,6 +52,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
     direction,
     fishType,
     rules,
+    timeZone,
   } = defaultInformation || {};
 
   const [calendar, setCalendar] = useState(rules ? rules[0] : '');
@@ -59,6 +66,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
   const [end, setEnd] = useState(periodEnd);
   const [startReg, setStartReg] = useState(registrationStart);
   const [enabled, setEnabled] = useState(false);
+  const [showTimeZone, setShowTimeZone] = useState(false);
 
   const [dataForRequest, setDataForRequest] = useState({
     placeDescription: '',
@@ -73,6 +81,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
     program: '',
     periodStart: '',
     periodEnd: '',
+    timeZone: '',
     registrationStart: '',
     tournamentType: [],
     participantType: [],
@@ -285,8 +294,9 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
                       }}
                       className="font-normal text-black"
                       aria-hidden
+                      onClick={() => setShowTimeZone(true)}
                     >
-                      + 0
+                      {dataForRequest?.timeZone || '+ 0'}
                     </p>
                     <hr
                       className="text-black opacity-30"
@@ -295,6 +305,47 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
                       }}
                     />
                   </div>
+                  <Picker
+                    singleItem
+                    title="Часовой пояс"
+                    show={showTimeZone}
+                    onClose={() => setShowTimeZone(false)}
+                    data={{
+                      timeZone: [
+                        '- 12',
+                        '- 11',
+                        '- 10',
+                        '- 9',
+                        '- 8',
+                        '- 7',
+                        '- 6',
+                        '- 5',
+                        '- 4',
+                        '- 3',
+                        '- 2',
+                        '- 1',
+                        '+ 0',
+                        '+ 1',
+                        '+ 2',
+                        '+ 2',
+                        '+ 4',
+                        '+ 5',
+                        '+ 6',
+                        '+ 7',
+                        '+ 8',
+                        '+ 9',
+                        '+ 10',
+                        '+ 11',
+                        '+ 12',
+                      ],
+                    }}
+                    onChange={timeZone => setFields({ timeZone })}
+                    value={{
+                      timeZone,
+                    }}
+                    button
+                    isLine
+                  />
                 </div>
               </div>
             </div>
