@@ -25,19 +25,15 @@ export const Header = ({
 
   return (
     <div
+      className="flex flex-row content-center items-center justify-between"
       style={{
-        display: 'flex',
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignContent: 'center',
-        alignItems: 'center',
         maxHeight: px(60),
         width: '100%',
         paddingTop: px(10),
         paddingRight: px(28),
         paddingBottom: px(5),
         paddingLeft: px(15),
-        borderWidth: px(0.2),
+        borderBottomWidth: px(0.2),
         borderColor: '#707070',
         backgroundColor: 'white',
       }}
