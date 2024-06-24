@@ -106,10 +106,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
     [JSON.stringify(sector)],
   );
 
-  /**
-   *
-   * @returns JSX.Element
-   */
+
   const getTspanPromotion = () => {
     if (promotion <= 9 && promotion <= 99) {
       return (
@@ -134,10 +131,6 @@ export const Sector = ({ sector, active, onClick, id }) => {
     );
   };
 
-  /**
-   *
-   * @returns JSX.Element
-   */
   const getTspanInterest = () => {
     if (promotion <= 9 && promotion <= 99) {
       return (
