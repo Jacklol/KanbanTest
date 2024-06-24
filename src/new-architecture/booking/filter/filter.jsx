@@ -41,13 +41,10 @@ export const Filter = () => {
     [caughtReleaseChecked, isCatchRate, instCatchRate, custumTarifData],
   );
 
-  const buttonIsActive = useMemo(() => {
-    console.log('seletedTarif?.id', seletedTarif?.id);
-    console.log('activeFilters', seletedTarif?.id);
-    console.log('isTarifSelected', isTarifSelected);
-
-    return seletedTarif?.id && activeFilters?.length > 0 && isTarifSelected;
-  }, [seletedTarif, activeFilters, isTarifSelected]);
+  const buttonIsActive = useMemo(
+    () => seletedTarif?.id && activeFilters?.length > 0 && isTarifSelected,
+    [seletedTarif, activeFilters, isTarifSelected],
+  );
 
   useLayoutEffect(() => {
     if (!selectedLocationId) {
