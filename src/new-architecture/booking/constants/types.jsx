@@ -378,10 +378,8 @@ export const SectorTypes = [
     icon: (
       <Icon
         type={TypesIcon.CALENDARCHOISE}
-        style={{
-          width: px(25.001),
-          height: px(27.55),
-        }}
+        width={px(25.001)}
+        height={px(27.553)}
         viewBox="0 0 25.001 27.553"
       />
     ),
@@ -525,16 +523,7 @@ export const Tarifs = [
 export const IconsTypes = [
   {
     id: 1,
-    icon: (
-      <Icon
-        type={TypesIcon.INFOCURSIVE}
-        style={{
-          width: px(17),
-          height: px(25),
-        }}
-        viewBox="0 0 17 25"
-      />
-    ),
+    icon: <Icon type={TypesIcon.INFOCURSIVE} width={px(17)} height={px(25)} viewBox="0 0 17 25" />,
     title: ['ИНФОРМАЦИЯ', 'Заказ согласно', 'выбранным условиям'],
   },
   {
@@ -542,10 +531,8 @@ export const IconsTypes = [
     icon: (
       <Icon
         type={TypesIcon.EYEOPEN}
-        style={{
-          width: px(26.47),
-          height: px(16.87),
-        }}
+        width={px(26.47)}
+        height={px(16.87)}
         className="text-[#0A84FE]"
         viewBox="0 0 26.47 16.87"
       />
@@ -557,10 +544,8 @@ export const IconsTypes = [
     icon: (
       <Icon
         type={TypesIcon.RUB}
-        style={{
-          width: px(24),
-          height: px(24),
-        }}
+        width={px(24)}
+        height={px(24)}
         className="text-[#0A84FE]"
         viewBox="0 0 24 24"
       />
@@ -572,10 +557,8 @@ export const IconsTypes = [
     icon: (
       <Icon
         type={TypesIcon.GROUP}
-        style={{
-          width: px(30.783),
-          height: px(30.783),
-        }}
+        width={px(30.783)}
+        height={px(30.783)}
         viewBox="0 0 30.783 30.783"
       />
     ),
@@ -586,10 +569,8 @@ export const IconsTypes = [
     icon: (
       <Icon
         type={TypesIcon.ERASER}
-        style={{
-          width: px(29.516),
-          height: px(23.866),
-        }}
+        width={px(29.516)}
+        height={px(23.866)}
         viewBox="0 0 29.516 23.866"
       />
     ),
@@ -602,16 +583,7 @@ export const IconsTypes = [
   },
   {
     id: 7,
-    icon: (
-      <Icon
-        type={TypesIcon.HAND}
-        style={{
-          width: px(19.34),
-          height: px(25.49),
-        }}
-        viewBox="0 0 19 26"
-      />
-    ),
+    icon: <Icon type={TypesIcon.HAND} width={px(19.34)} height={px(26)} viewBox="0 0 19 26" />,
     title: ['ЗАПРОС', 'Заявка на получение', 'карты,…'],
   },
   {
@@ -619,10 +591,8 @@ export const IconsTypes = [
     icon: (
       <Icon
         type={TypesIcon.SURPRISE}
-        style={{
-          width: px(23.07),
-          height: px(22.972),
-        }}
+        width={px(23.07)}
+        height={px(22.972)}
         viewBox="0 0 23.072 22.972"
       />
     ),
@@ -633,10 +603,8 @@ export const IconsTypes = [
     icon: (
       <Icon
         type={TypesIcon.ADDPLUS}
-        style={{
-          width: px(26.95),
-          height: px(26.95),
-        }}
+        width={px(26.95)}
+        height={px(26.95)}
         viewBox="0 0 26.95 26.95"
         fill="#0A84FE"
         className="text-[#0A84FE]"
@@ -649,10 +617,8 @@ export const IconsTypes = [
     icon: (
       <Icon
         type={TypesIcon.LIST}
-        style={{
-          width: px(23.113),
-          height: px(16.403),
-        }}
+        width={px(23.113)}
+        height={px(16.403)}
         viewBox="0 0 23.113 16.403"
       />
     ),
@@ -663,10 +629,8 @@ export const IconsTypes = [
     icon: (
       <Icon
         type={TypesIcon.SEARCH}
-        style={{
-          width: px(22.357),
-          height: px(22.357),
-        }}
+        width={px(22.357)}
+        height={px(22.357)}
         viewBox="0 0 22.357 22.357"
       />
     ),
@@ -677,10 +641,8 @@ export const IconsTypes = [
     icon: (
       <Icon
         type={TypesIcon.STAR}
-        style={{
-          width: px(27.5),
-          height: px(26.233),
-        }}
+        width={px(27.5)}
+        height={px(26.233)}
         viewBox="0 0 27.5 26.233"
         fill="#0A84FE"
       />
@@ -692,10 +654,8 @@ export const IconsTypes = [
     icon: (
       <Icon
         type={TypesIcon.PENSIL}
-        style={{
-          width: px(18.51),
-          height: px(23.873),
-        }}
+        width={px(18.51)}
+        height={px(23.873)}
         viewBox="0 0 18.51 23.873"
         fill="#0A84FE"
       />
@@ -707,10 +667,8 @@ export const IconsTypes = [
     icon: (
       <Icon
         type={TypesIcon.ACCESS}
-        style={{
-          width: px(24.703),
-          height: px(26.238),
-        }}
+        width={px(24.703)}
+        height={px(26.238)}
         viewBox="0 0 24.703 26.238"
         fill="#0A84FE"
       />
@@ -719,16 +677,7 @@ export const IconsTypes = [
   },
   {
     id: 15,
-    icon: (
-      <Icon
-        type={TypesIcon.BLUEPRICE}
-        style={{
-          width: px(24),
-          height: px(27),
-        }}
-        viewBox="0 0 24 27"
-      />
-    ),
+    icon: <Icon type={TypesIcon.BLUEPRICE} width={px(24)} height={px(267)} viewBox="0 0 24 27" />,
     title: ['ОПЛАТА', 'Добавить,', 'создать, править'],
   },
   {
@@ -736,10 +685,8 @@ export const IconsTypes = [
     icon: (
       <Icon
         type={TypesIcon.RESEND}
-        style={{
-          width: px(28.061),
-          height: px(24.604),
-        }}
+        width={px(28.061)}
+        height={px(24.604)}
         viewBox="0 0 28.061 24.604"
       />
     ),
@@ -747,16 +694,7 @@ export const IconsTypes = [
   },
   {
     id: 17,
-    icon: (
-      <Icon
-        type={TypesIcon.SORT}
-        style={{
-          width: px(25),
-          height: px(23.61),
-        }}
-        viewBox="0 0 25 24"
-      />
-    ),
+    icon: <Icon type={TypesIcon.SORT} width={px(25)} height={px(24)} viewBox="0 0 25 24" />,
     title: ['СОРТИРОВАТЬ', 'Отобразить', 'по условиям'],
   },
   {
@@ -764,10 +702,8 @@ export const IconsTypes = [
     icon: (
       <Icon
         type={TypesIcon.SMALLBASKET}
-        style={{
-          width: px(20.5),
-          height: px(25.231),
-        }}
+        width={px(20.5)}
+        height={px(25.231)}
         viewBox="0 0 20.5 25.231"
       />
     ),
@@ -778,10 +714,8 @@ export const IconsTypes = [
     icon: (
       <Icon
         type={TypesIcon.CONFIRM}
-        style={{
-          width: px(19.59),
-          height: px(24.806),
-        }}
+        width={px(19.59)}
+        height={px(24.806)}
         viewBox="0 0 19.59 24.806"
       />
     ),
@@ -792,10 +726,8 @@ export const IconsTypes = [
     icon: (
       <Icon
         type={TypesIcon.GALLERY}
-        style={{
-          width: px(26.827),
-          height: px(23.512),
-        }}
+        width={px(26.827)}
+        height={px(23.512)}
         viewBox="0 0 26.827 23.512"
         fill="#0A84FE"
       />
@@ -804,30 +736,12 @@ export const IconsTypes = [
   },
   {
     id: 21,
-    icon: (
-      <Icon
-        type={TypesIcon.DOWNLOAD}
-        style={{
-          width: px(23),
-          height: px(28.5),
-        }}
-        viewBox="0 0 23 28.5"
-      />
-    ),
+    icon: <Icon type={TypesIcon.DOWNLOAD} width={px(23)} height={px(28.5)} viewBox="0 0 23 28.5" />,
     title: ['СКАЧАТЬ', 'Сохранить или', 'отправить копию'],
   },
   {
     id: 22,
-    icon: (
-      <Icon
-        type={TypesIcon.SEND}
-        style={{
-          width: px(23),
-          height: px(28.5),
-        }}
-        viewBox="0 0 23 28.5"
-      />
-    ),
+    icon: <Icon type={TypesIcon.SEND} width={px(23)} height={px(28.5)} viewBox="0 0 23 28.5" />,
     title: ['ОТПРАВИТЬ', 'Поделиться', 'в соц. сетях'],
   },
   {
@@ -835,10 +749,8 @@ export const IconsTypes = [
     icon: (
       <Icon
         type={TypesIcon.ROUNDEDRETURN}
-        style={{
-          width: px(28.451),
-          height: px(26.164),
-        }}
+        width={px(28.451)}
+        height={px(26.164)}
         viewBox="0 0 28.451 26.164"
       />
     ),
@@ -849,10 +761,8 @@ export const IconsTypes = [
     icon: (
       <Icon
         type={TypesIcon.SETTINGSFILTER}
-        style={{
-          width: px(20),
-          height: px(19),
-        }}
+        width={px(20)}
+        height={px(19)}
         viewBox="0 0 20 19"
         fill="white"
       />
@@ -862,14 +772,7 @@ export const IconsTypes = [
   {
     id: 25,
     icon: (
-      <Icon
-        type={TypesIcon.HORIZONTAL}
-        style={{
-          width: px(29.307),
-          height: px(8),
-        }}
-        viewBox="0 0 29.307 8"
-      />
+      <Icon type={TypesIcon.HORIZONTAL} width={px(29.307)} height={px(8)} viewBox="0 0 29.307 8" />
     ),
     title: ['ГОРИЗОНТАЛЬНО', 'Расположение', 'объектов'],
   },
@@ -878,10 +781,8 @@ export const IconsTypes = [
     icon: (
       <Icon
         type={TypesIcon.HORIZONTAL}
-        style={{
-          width: px(29.307),
-          height: px(8),
-        }}
+        width={px(29.307)}
+        height={px(8)}
         viewBox="0 0 29.307 8"
         className="rotate-90"
       />
@@ -893,10 +794,8 @@ export const IconsTypes = [
     icon: (
       <Icon
         type={TypesIcon.MOVETOANOTHERGROUP}
-        style={{
-          width: px(26.215),
-          height: px(30.616),
-        }}
+        width={px(26.215)}
+        height={px(30.616)}
         viewBox="0 0 26.215 30.616"
       />
     ),
@@ -907,10 +806,8 @@ export const IconsTypes = [
     icon: (
       <Icon
         type={TypesIcon.ALPHABET}
-        style={{
-          width: px(8.939),
-          height: px(40.957),
-        }}
+        width={px(8.939)}
+        height={px(40.957)}
         viewBox="0 0 8.939 40.957"
       />
     ),
@@ -919,14 +816,7 @@ export const IconsTypes = [
   {
     id: 29,
     icon: (
-      <Icon
-        type={TypesIcon.REMOVEALPHABET}
-        style={{
-          width: px(26),
-          height: px(41),
-        }}
-        viewBox="0 0 26 41"
-      />
+      <Icon type={TypesIcon.REMOVEALPHABET} width={px(26)} height={px(41)} viewBox="0 0 26 41" />
     ),
     title: ['СКРЫТЬ', 'Неактивные в', 'группах'],
   },
@@ -935,10 +825,8 @@ export const IconsTypes = [
     icon: (
       <Icon
         type={TypesIcon.CALENDARGRID}
-        style={{
-          width: px(26.09),
-          height: px(27.72),
-        }}
+        width={px(26.09)}
+        height={px(27.72)}
         viewBox="0 0 26.09 27.72"
       />
     ),
@@ -949,10 +837,8 @@ export const IconsTypes = [
     icon: (
       <Icon
         type={TypesIcon.CALENDAR}
-        style={{
-          width: px(25.777),
-          height: px(27.496),
-        }}
+        width={px(25.777)}
+        height={px(27.496)}
         viewBox="0 0 25.777 27.496"
       />
     ),
@@ -963,10 +849,8 @@ export const IconsTypes = [
     icon: (
       <Icon
         type={TypesIcon.FIRST}
-        style={{
-          width: px(8.734),
-          height: px(22.859),
-        }}
+        width={px(8.734)}
+        height={px(22.859)}
         viewBox="0 0 8.734 22.859"
       />
     ),
@@ -981,10 +865,8 @@ export const IconsTypes = [
       >
         <Icon
           type={TypesIcon.INFOCURSIVEWHITE}
-          style={{
-            width: px(12.672),
-            height: px(19.136),
-          }}
+          width={px(12.672)}
+          height={px(19.136)}
           viewBox="0 0 12.672 19.136"
         />
       </div>

@@ -45,10 +45,21 @@ import building from './icons/building.svg?react';
 import burgerMenu from './icons/burger-menu.svg?react';
 import cageIcon from './icons/cage-icon.svg?react';
 import calendar from './icons/calendar.svg?react';
+import calendarEight from './icons/calendar-eight.svg?react';
+import calendarEleven from './icons/calendar-eleven.svg?react';
+import calendarFive from './icons/calendar-five.svg?react';
+import calendarNine from './icons/calendar-nine.svg?react';
+import calendarNineAdd from './icons/calendar-nine-add.svg?react';
 import calendarOne from './icons/calendar-one.svg?react';
+import calendarSeven from './icons/calendar-seven.svg?react';
+import calendarSix from './icons/calendar-six.svg?react';
+import calendarSixAdd from './icons/calendar-six-add.svg?react';
+import calendarTen from './icons/calendar-ten.svg?react';
+import calendarTwelve from './icons/calendar-twelve.svg?react';
 import calendarSelected from './icons/calendar-selected.svg?react';
 import calendarTwo from './icons/calendar-two.svg?react';
 import calendargrid from './icons/calendargrid.svg?react';
+import calendarChoise from './icons/calendar-choise.svg?react';
 import call from './icons/call.svg?react';
 import camera from './icons/camera.svg?react';
 import canceled from './icons/canceled.svg?react';
@@ -134,6 +145,7 @@ import ice from './icons/ice.svg?react';
 import iceIcon from './icons/ice-icon.svg?react';
 import info from './icons/info.svg?react';
 import infoCursive from './icons/info-cursive.svg?react';
+import infoCursiveWhite from './icons/infocursivewhite.svg?react';
 import instructorIcon from './icons/instructor-icon.svg?react';
 import jcb from './icons/jcb.svg?react';
 import kazakhstan from './icons/kazakhstan-flag.svg?react';
@@ -159,7 +171,6 @@ import minusForButton from './icons/minus-for-button.svg?react';
 import mir from './icons/mir.svg?react';
 import mirFooter from './icons/mir-footer.svg?react';
 import mobile from './icons/mobile.svg?react';
-import moveanothergroup from './icons/move-to-another-group.svg?react';
 import moveToAnotherGroup from './icons/move-to-another-group.svg?react';
 import news from './icons/news.svg?react';
 import night from './icons/night.svg?react';
@@ -251,7 +262,6 @@ import bigSortWhite from './icons/big-sort-white.svg?react';
 
 const sprite = {
   [TypesIcon.HAND]: hand,
-  [TypesIcon.HUMAN]: Human,
   [TypesIcon.CLOSE]: close,
   [TypesIcon.BACK]: Back,
   [TypesIcon.REDCLOSE]: redClose,
@@ -327,9 +337,7 @@ const sprite = {
   [TypesIcon.CROSS]: cross,
   [TypesIcon.MAILSUBSCRIBE]: mailSubscribe,
   [TypesIcon.STAR]: star,
-  [TypesIcon.SEVEN]: seven,
   [TypesIcon.SETTINGS]: settings,
-  [TypesIcon.PENSIL]: pensil,
   [TypesIcon.LAMP]: lamp,
   [TypesIcon.LAMPBLUE]: lampBlue,
   [TypesIcon.DOTSMORE]: dotsMore,
@@ -391,16 +399,11 @@ const sprite = {
   [TypesIcon.LOGHOUSE]: logHouse,
   [TypesIcon.FREEZONE]: freeZone,
   [TypesIcon.FILTER]: filter,
-  [TypesIcon.OFFERMENU]: offerMenu,
   [TypesIcon.ACCESS]: access,
   [TypesIcon.PRICE]: price,
-  [TypesIcon.BLUEPRICE]: bluePrice,
-  [TypesIcon.FREEZONEAVATAR]: freeZoneAvatar,
   [TypesIcon.SHORELANDSCAPEAVATAR]: shoreLandscapeAvatar,
-  [TypesIcon.ALCOVEAVATAR]: alcoveAvatar,
   [TypesIcon.BATHHOUSEAVATAR]: bathhouseAvatar,
   [TypesIcon.CANOPYAVATAR]: canopyAvatar,
-  [TypesIcon.HOUSEAVATAR]: houseAvatar,
   [TypesIcon.FISH]: fish,
   [TypesIcon.RELAX]: relax,
   [TypesIcon.BOAT]: boat,
@@ -411,12 +414,7 @@ const sprite = {
   [TypesIcon.ACTIVESUN]: activeSun,
   [TypesIcon.NIGHT]: night,
   [TypesIcon.ACTIVENIGHT]: activeNight,
-  [TypesIcon.FREEZONEAVATAR]: freeZoneAvatar,
-  [TypesIcon.SHORELANDSCAPEAVATAR]: shoreLandscapeAvatar,
   [TypesIcon.ALCOVEAVATAR]: alcoveAvatar,
-  [TypesIcon.BATHHOUSEAVATAR]: bathhouseAvatar,
-  [TypesIcon.CANOPYAVATAR]: canopyAvatar,
-  [TypesIcon.HOUSEAVATAR]: houseAvatar,
   [TypesIcon.EYEOPEN]: eyeOpen,
   [TypesIcon.EYECLOSE]: eyeClose,
   [TypesIcon.GAMESWHITE]: gamesWhite,
@@ -438,7 +436,6 @@ const sprite = {
   [TypesIcon.RUBLE]: ruble,
   [TypesIcon.INFOCURSIVE]: infoCursive,
   [TypesIcon.SETTINGSFILTER]: settingsFilter,
-  [TypesIcon.DIAGRAMS]: diagrams,
   [TypesIcon.OPENMAIL]: openMail,
   [TypesIcon.CIRCLES]: circles,
   [TypesIcon.TOP]: top,
@@ -449,13 +446,10 @@ const sprite = {
   [TypesIcon.RECORDS]: records,
   [TypesIcon.ADDPROFILE]: addProfile,
   [TypesIcon.HUMAN]: Human,
-  [TypesIcon.CLOSE]: close,
-  [TypesIcon.BACK]: Back,
   [TypesIcon.REDCLOSE]: redClose,
   [TypesIcon.LOCK]: lock,
   [TypesIcon.BASKET]: backet,
   [TypesIcon.BIGLOCK]: bigLock,
-  [TypesIcon.COLORBACK]: colorBack,
   [TypesIcon.OPENLOCK]: openLock,
   [TypesIcon.FLAGRUSSIAN]: flagRussia,
   [TypesIcon.FLAGBELARUS]: flagBelarus,
@@ -588,33 +582,20 @@ const sprite = {
   [TypesIcon.FILTER]: filter,
   [TypesIcon.OFFERMENU]: offerMenu,
   [TypesIcon.ACCESS]: access,
-  [TypesIcon.PRICE]: price,
   [TypesIcon.BLUEPRICE]: bluePrice,
-  [TypesIcon.FREEZONEAVATAR]: freeZoneAvatar,
-  [TypesIcon.SHORELANDSCAPEAVATAR]: shoreLandscapeAvatar,
-  [TypesIcon.ALCOVEAVATAR]: alcoveAvatar,
-  [TypesIcon.BATHHOUSEAVATAR]: bathhouseAvatar,
-  [TypesIcon.CANOPYAVATAR]: canopyAvatar,
-  [TypesIcon.HOUSEAVATAR]: houseAvatar,
   [TypesIcon.FISH]: fish,
   [TypesIcon.RELAX]: relax,
   [TypesIcon.BOAT]: boat,
   [TypesIcon.ALPHABET]: alphabet,
   [TypesIcon.REMOVEALPHABET]: removeAlphabet,
-  [TypesIcon.GROUP]: group,
   [TypesIcon.SUN]: sun,
   [TypesIcon.ACTIVESUN]: activeSun,
   [TypesIcon.NIGHT]: night,
   [TypesIcon.ACTIVENIGHT]: activeNight,
   [TypesIcon.FREEZONEAVATAR]: freeZoneAvatar,
-  [TypesIcon.SHORELANDSCAPEAVATAR]: shoreLandscapeAvatar,
-  [TypesIcon.ALCOVEAVATAR]: alcoveAvatar,
-  [TypesIcon.BATHHOUSEAVATAR]: bathhouseAvatar,
-  [TypesIcon.CANOPYAVATAR]: canopyAvatar,
   [TypesIcon.HOUSEAVATAR]: houseAvatar,
   [TypesIcon.ICEAVATAR]: ice,
   [TypesIcon.BOATAVATAR]: boatAvatar,
-  [TypesIcon.MOVETOANOTHERGROUP]: moveanothergroup,
   [TypesIcon.BIGSORT]: bigSort,
   [TypesIcon.BIGSORTWHITE]: bigSortWhite,
   [TypesIcon.BLUEMINUS]: bluePMinus,
@@ -658,7 +639,18 @@ const sprite = {
   [TypesIcon.CANCELED]: canceled,
   [TypesIcon.CURRENT]: current,
   [TypesIcon.WITHPERSON]: withperson,
+  [TypesIcon.CALENDARCHOISE]: calendarChoise,
   [TypesIcon.CALENDARONE]: calendarOne,
+  [TypesIcon.CALENDARFIVE]: calendarFive,
+  [TypesIcon.CALENDARSIX]: calendarSix,
+  [TypesIcon.CALENDARSIXADD]: calendarSixAdd,
+  [TypesIcon.CALENDARSEVEN]: calendarSeven,
+  [TypesIcon.CALENDAREIGHT]: calendarEight,
+  [TypesIcon.CALENDARNINE]: calendarNine,
+  [TypesIcon.CALENDARNINEADD]: calendarNineAdd,
+  [TypesIcon.CALENDARTEN]: calendarTen,
+  [TypesIcon.CALENDARELEVEN]: calendarEleven,
+  [TypesIcon.CALENDARTWELVE]: calendarTwelve,
   [TypesIcon.CALENDARTWO]: calendarTwo,
   [TypesIcon.EYEICONBLUE]: eyeIconBlue,
   [TypesIcon.RUBICON]: rubIcon,
@@ -666,6 +658,7 @@ const sprite = {
   [TypesIcon.LISTBOOKINGICON]: listBookingIcon,
   [TypesIcon.MINUSBUTTON]: minusButton,
   [TypesIcon.PLUSBUTTON]: plusButton,
+  [TypesIcon.INFOCURSIVEWHITE]: infoCursiveWhite,
   [TypesIcon.CALENDARSELECTED]: calendarSelected,
   [TypesIcon.CIRCLEPLUS]: circlePlus,
   [TypesIcon.SEVENLITE]: sevenLite,
