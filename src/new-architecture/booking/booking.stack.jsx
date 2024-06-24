@@ -73,7 +73,7 @@ const Stack = () => {
   const match1 = useMatch('/booking/:id');
   const match2 = useMatch('/booking/:id/access-reservation');
   const match3 = useMatch('/booking/:id/terms-and-conditions');
-  const match4 = useMatch('/booking/:id/terms-and-conditions');
+  const match4 = useMatch('/booking/:id/description');
   const match5 = useMatch('/booking/:id/bookable-object/preview');
   const match6 = useMatch('/booking/:id/bookable-object/ticket/:ticketId');
   const match7 = useMatch('/booking/:id/ticket/:ticketId');
