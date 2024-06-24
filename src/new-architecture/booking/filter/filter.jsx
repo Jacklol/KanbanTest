@@ -1,6 +1,6 @@
 import bgBlue from '@assets/images/bg-blue.jpg';
-import _ from 'lodash';
-import React, { useLayoutEffect, useMemo, useState } from 'react';
+import { px } from '@utils';
+import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -8,288 +8,9 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Switch, TariffCard } from '../../../components';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Dropdown, Icon } from '../../shared';
-import { px } from '../../utils';
+import { IconsType, TarifPriceType } from '../constants/types';
 import { useBooking } from '../hooks';
 import { Header } from '../shared/header';
-
-const LocationTypes = {
-  FISHING: 'FISHING',
-  REST: 'REST',
-  SERVICE: 'SERVICE',
-};
-
-const IconsType = {
-  SHORE: {
-    icon: (
-      <Icon type={TypesIcon.SHORE} width={px(30.31)} height={px(28.63)} viewBox="0 0 30.31 28.63" />
-    ),
-    type: [LocationTypes.FISHING],
-    conditions: [],
-    conditionsInclude: [
-      'winterFromIce',
-      'free',
-      'cottage',
-      'bath',
-      'safari',
-      'house',
-      'ecoHouse',
-      'trailer',
-      'alcove',
-      'tent',
-      'winter',
-    ],
-  },
-
-  CANOPY: {
-    icon: (
-      <Icon
-        type={TypesIcon.CANOPY}
-        width={px(34.01)}
-        height={px(26.71)}
-        viewBox="0 0 34.01 26.71"
-      />
-    ),
-    type: [LocationTypes.FISHING],
-    conditions: ['cottage', 'bath', 'safari', 'house', 'ecoHouse', 'trailer', 'alcove', 'tent'],
-    conditionsInclude: [],
-  },
-  HOUSEOBJECT: {
-    icon: (
-      <Icon
-        type={TypesIcon.HOUSEOBJECT}
-        width={px(26.6)}
-        height={px(29.89)}
-        viewBox="0 0 26.6 29.89"
-      />
-    ),
-    type: [LocationTypes.FISHING],
-    conditions: ['house', 'ecoHouse', 'trailer'],
-    conditionsInclude: ['cottage', 'bath', 'safari'],
-  },
-  ALCOVE: {
-    icon: (
-      <Icon
-        type={TypesIcon.ALCOVE}
-        width={px(34.01)}
-        height={px(26.69)}
-        viewBox="0 0 34.01 26.69"
-      />
-    ),
-    type: [LocationTypes.FISHING, LocationTypes.REST],
-    conditions: ['alcove'],
-    conditionsInclude: ['cottage', 'bath', 'safari', 'house', 'ecoHouse', 'trailer'],
-  },
-  FREEZONEICON: {
-    icon: <Icon type={TypesIcon.FREEZONEICON} width={px(29)} height={px(28)} viewBox="0 0 29 28" />,
-    type: [LocationTypes.FISHING],
-    conditions: ['free'],
-    conditionsInclude: [],
-    label: 'free_zone',
-  },
-  COTTAGEICON: {
-    icon: (
-      <Icon
-        type={TypesIcon.COTTAGEICON}
-        width={px(47.54)}
-        height={px(26.71)}
-        viewBox="0 0 47.54 26.71"
-      />
-    ),
-    type: [LocationTypes.FISHING, LocationTypes.REST],
-    conditions: ['cottage'],
-    conditionsInclude: ['free'],
-  },
-  AWNINGICON: {
-    icon: (
-      <Icon type={TypesIcon.AWNINGICON} width={px(31)} height={px(25.68)} viewBox="0 0 31 25.68" />
-    ),
-    type: [LocationTypes.FISHING, LocationTypes.REST],
-    conditions: ['safari', 'tent'],
-    conditionsInclude: ['cottage', 'bath'],
-  },
-  BATHICON: {
-    icon: (
-      <Icon
-        type={TypesIcon.BATHICON}
-        width={px(35.94)}
-        height={px(32.92)}
-        viewBox="0 0 35.94 32.92"
-      />
-    ),
-    type: [LocationTypes.FISHING, LocationTypes.REST],
-    conditions: ['bath', 'cottage'],
-    conditionsInclude: [],
-  },
-  HOTELICON: {
-    icon: (
-      <Icon
-        type={TypesIcon.HOTELICON}
-        width={px(34.26)}
-        height={px(29.45)}
-        viewBox="0 0 34.26 29.45"
-      />
-    ),
-    type: [LocationTypes.REST],
-    conditions: ['hotel'],
-    conditionsInclude: [],
-  },
-  BOATICON: {
-    icon: (
-      <Icon
-        type={TypesIcon.BOATICON}
-        width={px(37.23)}
-        height={px(30.19)}
-        viewBox="0 0 37.23 30.19"
-      />
-    ),
-    type: [LocationTypes.SERVICE],
-    conditions: ['boat', 'myBoat'],
-    conditionsInclude: [],
-  },
-  SHIPICON: {
-    icon: (
-      <Icon
-        type={TypesIcon.SHIPICON}
-        width={px(37.23)}
-        height={px(30.19)}
-        viewBox="0 0 37.23 30.19"
-      />
-    ),
-    type: [LocationTypes.SERVICE],
-    conditions: ['dinghy', 'myDinghy'],
-    conditionsInclude: [],
-  },
-  FISHMATICON: {
-    icon: (
-      <Icon
-        type={TypesIcon.FISHMATICON}
-        width={px(27.95)}
-        height={px(18.49)}
-        viewBox="0 0 27.95 18.49"
-      />
-    ),
-    type: [LocationTypes.SERVICE],
-    conditions: ['fishMat'],
-    conditionsInclude: [],
-  },
-  FISHINGRODICON: {
-    icon: (
-      <Icon
-        type={TypesIcon.FISHINGRODICON}
-        width={px(33.72)}
-        height={px(23.67)}
-        viewBox="0 0 33.72 23.67"
-      />
-    ),
-    type: [LocationTypes.SERVICE],
-    conditions: ['fishingRod'],
-    conditionsInclude: [],
-  },
-  SPINNINGICON: {
-    icon: (
-      <Icon
-        type={TypesIcon.SPINNINGICON}
-        width={px(29.05)}
-        height={px(30.99)}
-        viewBox="0 0 29.05 30.99"
-      />
-    ),
-    type: [LocationTypes.SERVICE],
-    conditions: ['spinning'],
-    conditionsInclude: [],
-  },
-  LANDINGNETICON: {
-    icon: (
-      <Icon
-        type={TypesIcon.LANDINGNETICON}
-        width={px(31.95)}
-        height={px(24.73)}
-        viewBox="5.7 2.8 31.95 24.73"
-      />
-    ),
-    type: [LocationTypes.SERVICE],
-    conditions: ['landingNet'],
-    conditionsInclude: [],
-  },
-  CAGEICON: {
-    icon: (
-      <Icon
-        type={TypesIcon.CAGEICON}
-        width={px(35.54)}
-        height={px(22.4)}
-        viewBox="0 0 35.54 22.4"
-      />
-    ),
-    type: [LocationTypes.SERVICE],
-    conditions: ['cage'],
-    conditionsInclude: [],
-  },
-  FLOATICON: {
-    icon: (
-      <Icon
-        type={TypesIcon.FLOATICON}
-        width={px(32.3)}
-        height={px(30.98)}
-        viewBox="0 0 32.3 30.98"
-      />
-    ),
-    type: [LocationTypes.SERVICE],
-    conditions: ['float'],
-    conditionsInclude: [],
-  },
-  INSTRUCTORICON: {
-    icon: (
-      <Icon
-        type={TypesIcon.INSTRUCTORICON}
-        width={px(34.07)}
-        height={px(23.53)}
-        viewBox="0 0 34.07 23.53"
-      />
-    ),
-    type: [LocationTypes.SERVICE],
-    conditions: ['instructor'],
-    conditionsInclude: [],
-  },
-  GRILLICON: {
-    icon: (
-      <Icon
-        type={TypesIcon.GRILLICON}
-        width={px(30.31)}
-        height={px(31.8)}
-        viewBox="0 0 30.31 31.8"
-      />
-    ),
-    type: [LocationTypes.SERVICE],
-    conditions: ['grill'],
-    conditionsInclude: [],
-  },
-  LUREICON: {
-    icon: <Icon type={TypesIcon.LUREICON} width={px(27)} height={px(24)} viewBox="0 0 27 24" />,
-    type: [LocationTypes.SERVICE],
-    conditions: ['lure1', 'lure2', 'lure3', 'lure4', 'lure5', 'lure6', 'lure7'],
-    conditionsInclude: [],
-  },
-  ICEICON: {
-    icon: (
-      <Icon
-        type={TypesIcon.ICEICON}
-        width={px(29.25)}
-        height={px(31.02)}
-        viewBox="0 0 29.25 31.02"
-      />
-    ),
-    type: [LocationTypes.SERVICE],
-    conditions: ['winterFromIce', 'winter'],
-    conditionsInclude: [],
-    label: 'winter_from_ice',
-  },
-};
-
-const TarifPriceType = {
-  DAY: 'ДЕНЬ',
-  TWHOUR: 'СУТКИ',
-  NIGHT: 'НОЧЬ',
-};
 
 export const Filter = () => {
   const {
@@ -301,10 +22,12 @@ export const Filter = () => {
   const [seletedTarif, setSeletedTarif] = useState({});
   const [counterGuests, setCounterGuests] = useState(1);
   const [counterHelpers, setCounterHelpers] = useState(0);
+  const [iconsArray, setIconsArray] = useState([]);
   const [caughtReleaseChecked, setCaughtReleaseChecked] = useState(false);
   const [isCatchRate, setIsCatchRate] = useState(false);
   const [instCatchRate, setInstCatchRate] = useState(false);
   const [custumTarifData, setCustumTarifData] = useState(false);
+  const [promotion, setPromotion] = useState(0);
 
   const resetAllCheckboxeds = () => {
     setCaughtReleaseChecked(false);
@@ -318,10 +41,13 @@ export const Filter = () => {
     [caughtReleaseChecked, isCatchRate, instCatchRate, custumTarifData],
   );
 
-  const buttonIsActive = useMemo(
-    () => seletedTarif?.id && activeFilters?.length > 0 && isTarifSelected,
-    [seletedTarif, activeFilters, isTarifSelected],
-  );
+  const buttonIsActive = useMemo(() => {
+    console.log('seletedTarif?.id', seletedTarif?.id);
+    console.log('activeFilters', seletedTarif?.id);
+    console.log('isTarifSelected', isTarifSelected);
+
+    return seletedTarif?.id && activeFilters?.length > 0 && isTarifSelected;
+  }, [seletedTarif, activeFilters, isTarifSelected]);
 
   useLayoutEffect(() => {
     if (!selectedLocationId) {
@@ -352,6 +78,54 @@ export const Filter = () => {
     [seletedTarif, allRates],
   );
 
+  const getTspanPromotion = () => {
+    if (promotion <= 9 && promotion <= 99) {
+      return (
+        <tspan x="3" y="0">
+          {promotion}
+        </tspan>
+      );
+    }
+
+    if (promotion > 99) {
+      return (
+        <tspan x="-1" y="0">
+          {promotion}
+        </tspan>
+      );
+    }
+
+    return (
+      <tspan x="0" y="0">
+        {promotion}
+      </tspan>
+    );
+  };
+
+  const getTspanInterest = () => {
+    if (promotion <= 9 && promotion <= 99) {
+      return (
+        <tspan x="-3" y="0">
+          %
+        </tspan>
+      );
+    }
+
+    if (promotion > 99) {
+      return (
+        <tspan x="1" y="0">
+          %
+        </tspan>
+      );
+    }
+
+    return (
+      <tspan x="0" y="0">
+        %
+      </tspan>
+    );
+  };
+
   const getMinCostObject = type => {
     const filteredFromType = allRates.filter(rate => rate.type === type);
     const priceСalculated = filteredFromType.map(item => {
@@ -380,7 +154,7 @@ export const Filter = () => {
     );
   };
 
-  const period = useMemo(() => {
+  const periods = useMemo(() => {
     let minCostDayObject;
     let minCostNightObject;
     let minCostTwhourObject;
@@ -434,62 +208,143 @@ export const Filter = () => {
     custumTarifData,
   ]);
 
-  const icons = useMemo(() => {
-    const allSections = selectedLocations?.prices.flatMap(({ sections }) => sections);
+  useEffect(() => {
+    const promotionArr = locations
+      ?.find(item => item.id === selectedLocationId)
+      ?.promotions?.flatMap(({ rates }) => rates);
 
-    // FIXME: asck about icon on client
+    let promo = 0;
+    if (promotionArr) {
+      // get MAX promo
+      // eslint-disable-next-line no-restricted-syntax
+      for (const pr of promotionArr) {
+        if (
+          pr.isCaught &&
+          pr.caughtValue &&
+          pr.caughtValue !== '0 %' &&
+          +pr.caughtValue.slice(0, -1) > promo
+        ) {
+          promo = pr.caughtValue.slice(0, -1);
+        }
+        if (
+          pr.isWithNorm &&
+          pr.withNormValue &&
+          pr.withNormValue !== '0 %' &&
+          +pr.withNormValue.slice(0, -1) > promo
+        ) {
+          promo = pr.withNormValue.slice(0, -1);
+        }
+        if (
+          pr.isWithoutNorm &&
+          pr.withoutNormValue &&
+          pr.withoutNormValue !== '0 %' &&
+          +pr.withoutNormValue.slice(0, -1) > promo
+        ) {
+          promo = pr.withoutNormValue.slice(0, -1);
+        }
+        if (
+          pr.isHelp &&
+          pr.helpValue &&
+          pr.helpValue !== '0 %' &&
+          +pr.helpValue.slice(0, -1) > promo
+        ) {
+          promo = pr.helpValue.slice(0, -1);
+        }
+        if (pr.cost && pr.cost !== '0 %' && +pr.cost.slice(0, -1) > promo) {
+          promo = pr.cost.slice(0, -1);
+        }
+        if (pr.customRates) {
+          // eslint-disable-next-line no-restricted-syntax
+          for (const cr of pr.customRates) {
+            if (cr.checked && cr?.value !== '0 %' && +cr.value.slice(0, -1) > promo) {
+              promo = cr?.value.slice(0, -1);
+            }
+            // priceArray.push(+cr.value + (cost !== '0' && cost ? +cost : 0));
+          }
+        }
+      }
+    }
 
+    setPromotion(promo);
+  }, [JSON.stringify(locations), selectedLocationId, periods]);
+
+  const allSections = useMemo(
+    () => selectedLocations?.prices.flatMap(({ sections }) => sections),
+    [selectedLocations],
+  );
+
+  const conditions = useMemo(() => {
     const allPlace = allSections?.flatMap(({ place }) => place);
+    const allPlaceNames = allPlace?.flatMap(({ name }) => name);
     const allServices = allSections?.flatMap(({ services }) => services);
     const allObjects = allSections?.flatMap(({ objects }) => objects);
     const allDirection = allSections?.flatMap(({ direction }) => direction);
-    const allPlaceNames = allPlace?.flatMap(({ name }) => name);
 
-    const conditions = [
+    return [
       ...(allObjects ?? []),
       ...(allPlaceNames ?? []),
       ...(allDirection ?? []),
       ...(allServices ?? []),
     ];
+  }, [allSections]);
 
+  const isFound = arrayConditions => {
+    if (conditions.length > 0) {
+      const foundConditions = arrayConditions.some(condition => conditions.includes(condition));
+
+      return !!foundConditions;
+    }
+
+    return false;
+  };
+
+  const isActive = (type, conditionsArray, includesConditionArray = []) => {
+    if (includesConditionArray.length <= 0) {
+      return isFound(conditionsArray);
+    }
+
+    if (includesConditionArray.length > 0) {
+      return isFound(conditionsArray) && !isFound(includesConditionArray);
+    }
+
+    return false;
+  };
+
+  const icons = useMemo(() => {
     const foundElementType = type => !!allSections?.some(el => el.type.includes(type));
+    return Object.entries(IconsType)
+      .map(([key, value]) => ({ key, ...value }))
+      .map(item => ({
+        key: item.key,
+        iconJsx: IconsType[item.key].icon,
+        active: isActive(
+          IconsType[item.key].type,
+          IconsType[item.key].conditions,
+          IconsType[item.key].conditionsUnInclude,
+        ),
+        visible: foundElementType(IconsType[item.key].type),
+      }))
+      ?.filter(icon => icon.visible === true)
+      .sort((a, b) => {
+        if (a.active && (a.label === 'winter_from_ice' || a.label === 'free_zone')) {
+          return -1;
+        }
+        if (a.active && (b.label === 'winter_from_ice' || b.label === 'free_zone')) {
+          return 1;
+        }
+        if (a.active && !b.active) {
+          return -1;
+        }
+        if (!a.active && b.active) {
+          return 1;
+        }
+        return 0;
+      });
+  }, [selectedLocations, activeFilters, conditions, allSections]);
 
-    const isFound = arrayConditions => {
-      if (conditions.length > 0) {
-        const foundConditions = arrayConditions.some(condition => conditions.includes(condition));
-
-        return !!foundConditions;
-      }
-
-      return false;
-    };
-
-    const isActive = (type, conditionsArray, includesConditionArray = []) => {
-      if (includesConditionArray.length <= 0) {
-        return isFound(conditionsArray);
-      }
-
-      if (includesConditionArray.length > 0) {
-        return isFound(conditionsArray) && !isFound(includesConditionArray);
-      }
-
-      return false;
-    };
-
-    const iconsTypeToArray = Object.entries(IconsType).map(([key, value]) => ({ key, ...value }));
-
-    return iconsTypeToArray.map(item => ({
-      key: item.key,
-      iconJsx: IconsType[item.key].icon,
-      active: isActive(
-        IconsType[item.key].type,
-        IconsType[item.key].conditions,
-        IconsType[item.key].conditionsInclude,
-      ),
-      checked: false,
-      visible: foundElementType(IconsType[item.key].type),
-    }));
-  }, [selectedLocations, activeFilters]);
+  useEffect(() => {
+    setIconsArray(icons);
+  }, [icons]);
 
   return (
     <main>
@@ -502,12 +357,15 @@ export const Filter = () => {
       />
       <div
         style={{
+          minHeight: px(568),
+          paddingRight: px(15),
+          paddingBottom: px(15),
+          paddingLeft: px(15),
           backgroundImage: `url(${bgBlue})`,
           backgroundRepeat: 'no-repeat',
-          minHeight: px(568),
-          backgroundSize: '100%',
-          paddingLeft: px(15),
-          paddingRight: px(15),
+          backgroundSize: '100% auto',
+          backgroundPosition: 'center top',
+          backgroundAttachment: 'fixed',
         }}
       >
         <div
@@ -532,10 +390,72 @@ export const Filter = () => {
           </div>
         </div>
         <div
+          className="relative"
           style={{
             marginBottom: px(20),
           }}
         >
+          {promotion !== 0 && (
+            <div
+              style={{
+                left: px(0),
+                top: px(15),
+              }}
+              className="absolute "
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width={px(21.622)}
+                height={px(23.801)}
+                viewBox="0 0 21.622 23.801"
+              >
+                <g id="Group_3198" data-name="Group 3198" transform="translate(-236.309 -665.069)">
+                  <g
+                    id="Group_2650"
+                    data-name="Group 2650"
+                    transform="translate(925.674 429.009) rotate(90)"
+                  >
+                    <g id="insignia" transform="translate(236.06 689.366) rotate(-90)">
+                      <path
+                        id="Union_24"
+                        data-name="Union 24"
+                        d="M10.255,17.454,0,23.8V0H21.078V23.8Z"
+                        transform="translate(0 0)"
+                        fill="red"
+                      />
+                    </g>
+                  </g>
+                  <g
+                    id="Личная_информация"
+                    data-name="Личная информация"
+                    transform="translate(82.93 425.979)"
+                  >
+                    <text
+                      id="_20"
+                      data-name="20"
+                      transform="translate(155 252)"
+                      fill="#fff"
+                      fontSize={promotion > 99 ? 8 : 10}
+                      fontFamily="Helvetica-Bold, Helvetica"
+                      fontWeight="700"
+                    >
+                      {getTspanPromotion()}
+                    </text>
+                    <text
+                      id="_"
+                      data-name="%"
+                      transform="translate(166 252)"
+                      fill="#fff"
+                      fontSize={promotion > 99 ? 8 : 10}
+                      fontFamily="Helvetica"
+                    >
+                      {getTspanInterest()}
+                    </text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+          )}
           {/* TODO: add promoaction */}
           <Dropdown
             light
@@ -550,6 +470,7 @@ export const Filter = () => {
             }}
           />
         </div>
+
         <div
           style={{
             marginBottom: px(20),
@@ -557,78 +478,42 @@ export const Filter = () => {
           }}
         >
           <Swiper spaceBetween={8} slidesPerView={6}>
-            {icons
-              ?.filter(icon => icon.visible === true)
-              .sort((a, b) => {
-                if (a.active && (a.label === 'winter_from_ice' || a.label === 'free_zone')) {
-                  return -1;
-                }
-                if (a.active && (b.label === 'winter_from_ice' || b.label === 'free_zone')) {
-                  return 1;
-                }
-                if (a.active && !b.active) {
-                  return -1;
-                }
-                if (!a.active && b.active) {
-                  return 1;
-                }
-                return 0;
-              })
-              .map(icon => {
-                console.log('icon', icon.checked);
+            {iconsArray.map(icon => (
+              <div key={icon?.key ?? Math.random()}>
+                <SwiperSlide key={icon?.key ?? Math.random()}>
+                  <button
+                    className="flex items-center justify-center"
+                    style={{
+                      opacity: icon?.active && seletedTarif?.id ? '100%' : '50%',
+                      width: px(42),
+                      height: px(43),
+                      borderRadius: px(10),
+                      borderWidth: px(1),
+                      borderColor: icon.checked && seletedTarif?.id ? '#0A84FE' : '#444444',
+                    }}
+                    type="button"
+                    disabled={!icon?.active && seletedTarif?.id}
+                    onClick={() => {
+                      const index = iconsArray.findIndex(item => item.key === icon?.key);
+                      iconsArray[index].checked = !iconsArray[index].checked;
+                      setIconsArray([...iconsArray]);
 
-                return (
-                  <div key={icon?.key ?? Math.random()}>
-                    <SwiperSlide key={icon?.key ?? Math.random()}>
-                      <button
-                        type="button"
-                        disabled={!icon?.active}
-                        onClick={() => {
-                          // console.log('text', icon);
-                          // icon.checked == true;
-                          // console.log('text', icon);
+                      if (!icon.checked) {
+                        activeFilters.splice(activeFilters.indexOf(icon?.key), 1);
+                      }
 
-                          // console.log('icon', icon);
+                      if (icon.checked) {
+                        activeFilters.push(icon?.key);
+                      }
 
-                          setActiveFilters(123);
-                          icons.find(item => item.key === icon?.key).checked = true;
-                          // console.log('setActiveFilters', activeFilters);
-                        }}
-                        className="flex items-center justify-center"
-                        style={{
-                          opacity: icon?.active ? '100%' : '50%',
-                          width: px(42),
-                          height: px(43),
-                          borderRadius: px(10),
-                          borderWidth: px(1),
-                          borderColor: icon?.checked ? '#0A84FE' : '#444444',
-                        }}
-                      >
-                        {icon.iconJsx}
-                      </button>
-
-                      {/* <IconButton
-                      active={seletedTarif?.id}
-                      icon={icon}
-                      clickHandler={checked => {
-                        // FIXME: resset on change tarif resset checked
-                        if (!checked) {
-                          activeFilters.push(icon?.key);
-                        }
-
-                        if (checked) {
-                          activeFilters.splice(activeFilters.indexOf(icon?.key), 1);
-                        }
-
-                        setActiveFilters(activeFilters);
-
-                        console.log('activeFilters', activeFilters);
-                      }}
-                    /> */}
-                    </SwiperSlide>
-                  </div>
-                );
-              })}
+                      setActiveFilters(activeFilters);
+                    }}
+                  >
+                    {icon.iconJsx}
+                  </button>
+                </SwiperSlide>
+              </div>
+            ))}
           </Swiper>
         </div>
         <div style={{ marginBottom: px(36) }}>
@@ -636,8 +521,8 @@ export const Filter = () => {
             className="flex items-center justify-center"
             style={{ gap: px(10), height: px(150) }}
           >
-            {period.map(tariff => {
-              const { price, periodStart, periodEnd, priceType, disabled, id } = tariff ?? {};
+            {periods.map(tariff => {
+              const { price, periodsStart, periodsEnd, priceType, disabled, id } = tariff ?? {};
 
               return (
                 <div key={id ?? Math.random()}>
@@ -645,12 +530,13 @@ export const Filter = () => {
                     handler={() => {
                       setSeletedTarif(tariff);
                       resetAllCheckboxeds();
+                      setActiveFilters([]);
                     }}
                     checked={seletedTarif?.id === tariff?.id}
                     key={priceType}
                     price={counterGuests ? price * counterGuests : price}
-                    startTime={periodStart}
-                    endTime={periodEnd}
+                    startTime={periodsStart}
+                    endTime={periodsEnd}
                     typeTime={priceType}
                     disabled={price ? disabled : false}
                     bgClassName="transparent rounded-[15%] border-[1px] border-solid border-[#444444]"
@@ -1029,19 +915,26 @@ export const Filter = () => {
             ))}
 
             <button
-              disabled={buttonIsActive}
+              disabled={!buttonIsActive}
               style={{
                 width: px(290),
                 height: px(60),
                 backgroundColor: '#0A84FE',
                 color: 'white',
-                marginBottom: px(15),
                 fontSize: px(20),
                 opacity: buttonIsActive ? '100%' : '50%',
               }}
               type="button"
               onClick={() => {
-                // TODO: set on setrve or booking data
+                setBooking({
+                  filterData: {
+                    counterGuests,
+                    activeFilters,
+                    seletedTarif,
+                    counterHelpers,
+                    custumTarifData,
+                  },
+                });
               }}
             >
               Применить
