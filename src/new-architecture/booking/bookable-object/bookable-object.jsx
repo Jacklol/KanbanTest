@@ -119,10 +119,10 @@ export const BookableObject = () => {
         }
         economy = 0;
       }
-      const coast = selecterRates.cost - economy && '-';
-      const prepayment = `${(selecterRates.deposit / selecterRates.cost) * 100} %`;
-      const surcharge = `${100 - (selecterRates.deposit / selecterRates.cost) * 100} %`;
-      const paymentAfterCheckIn = selecterRates.cost - selecterRates.deposit;
+      const coast = selecterRates?.cost - economy && '-';
+      const prepayment = `${(selecterRates?.deposit / selecterRates?.cost) * 100} %`;
+      const surcharge = `${100 - (selecterRates?.deposit / selecterRates?.cost) * 100} %`;
+      const paymentAfterCheckIn = selecterRates?.cost - selecterRates?.deposit;
 
       data = {
         name: object?.name ?? '-',
@@ -145,7 +145,7 @@ export const BookableObject = () => {
         },
         type: {
           title: 'КАТЕГОРИЯ',
-          value: CategoryTypes[selectedSection.type] ?? '-',
+          value: CategoryTypes[selectedSection?.type] ?? '-',
           color: 'white',
         },
         coast: { title: 'СТОИМОСТЬ (₽)', value: coast, color: 'white' },

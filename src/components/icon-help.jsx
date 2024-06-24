@@ -1,5 +1,6 @@
 import bgBlue from '@assets/images/bg-blue-c.jpg';
 import schema from '@assets/images/schema.png';
+import clnd from '@assets/images/clnd.png';
 import React from 'react';
 
 import { px } from '../constants/Px';
@@ -114,16 +115,7 @@ const SECTOR_TYPES = [
   },
   {
     id: 8,
-    icon: (
-      <Icon
-        type={TypesIcon.CALENDARCHOISE}
-        style={{
-          width: px(25.001),
-          height: px(27.55),
-        }}
-        viewBox="0 0 25.001 27.553"
-      />
-    ),
+    icon: <img src={clnd} alt="" />,
     rows: ['ВЫБОР', 'ПО ДАТЕ'],
   },
   {
