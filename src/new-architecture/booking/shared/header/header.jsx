@@ -6,7 +6,13 @@ import { Icon } from '../../../shared';
 import { px } from '../../../utils';
 import { useBooking } from '../../hooks';
 
-export const Header = ({ backHandler, showLeftBackButton = false, showHeaderTitle = false }) => {
+export const Header = ({
+  backHandler,
+  showLeftBackButton = false,
+  showHeaderTitle = false,
+  showCrossButton = true,
+  rightChildElement = false,
+}) => {
   const navigate = useNavigate();
   const {
     data: { object },
@@ -33,6 +39,7 @@ export const Header = ({ backHandler, showLeftBackButton = false, showHeaderTitl
         paddingLeft: px(15),
         borderWidth: px(0.2),
         borderColor: '#707070',
+        backgroundColor: 'white',
       }}
     >
       {showLeftBackButton ? (
@@ -104,32 +111,43 @@ export const Header = ({ backHandler, showLeftBackButton = false, showHeaderTitl
           <span />
         )}
       </div>
-      <button
-        type="button"
-        onClick={() => {
-          if (backHandler) {
-            backHandler();
-            return;
-          }
-          navigate(-1);
-        }}
-        style={{
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          width: px(17),
-          height: px(17),
-        }}
-      >
-        <Icon
-          type={TypesIcon.CROSS}
-          width={px(17)}
-          height={px(17)}
-          viewBox="0 0 17 17"
-          color="black"
-          fill="black"
-        />
-      </button>
+      {showCrossButton ? (
+        <button
+          type="button"
+          onClick={() => {
+            if (backHandler) {
+              backHandler();
+              return;
+            }
+            navigate(-1);
+          }}
+          style={{
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            width: px(17),
+            height: px(17),
+          }}
+        >
+          <Icon
+            type={TypesIcon.CROSS}
+            width={px(17)}
+            height={px(17)}
+            viewBox="0 0 17 17"
+            color="black"
+            fill="black"
+          />
+        </button>
+      ) : (
+        <div
+          style={{
+            width: px(17),
+            height: px(17),
+          }}
+        >
+          {rightChildElement && { rightChildElement }}
+        </div>
+      )}
     </div>
   );
 };

@@ -9,7 +9,9 @@ import { BookableObject } from './bookable-object';
 import { BookingPage } from './booking.page';
 import { BookingProvider } from './context/booking.context';
 import { Filter } from './filter';
+import { Hints } from './hints';
 import { useBooking } from './hooks';
+import { SectorSelection } from './sector-selection';
 import { getBooking } from './services/booking.service';
 import { TermsAndConditions } from './terms-and-conditions';
 import { Tiket } from './ticket';
@@ -50,6 +52,16 @@ const ROUTES = [
     element: Filter,
     private_: true,
   },
+  {
+    path: '/booking/:id/sector-selection',
+    element: SectorSelection,
+    private_: true,
+  },
+  {
+    path: '/booking/:id/hints',
+    element: Hints,
+    private_: true,
+  },
 ];
 
 const Stack = () => {
@@ -72,7 +84,9 @@ const Stack = () => {
   const match6 = useMatch('/booking/:id/bookable-object/ticket/:ticketId');
   const match7 = useMatch('/booking/:id/ticket/:ticketId');
   const match8 = useMatch('/booking/:id/filter');
-  const match = match1 || match2 || match3 || match4 || match5 || match6 || match7 || match8;
+  const match9 = useMatch('/booking/:id/sector-selection');
+  const match =
+    match1 || match2 || match3 || match4 || match5 || match6 || match7 || match8 || match9;
 
   const objectId = match?.params?.id;
   const ticketId = match?.params?.ticketId;

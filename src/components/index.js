@@ -24,7 +24,6 @@ export { GuideCards } from './guide-cards';
 export { Header } from './header';
 export { HeaderWithSearch } from './header-with-search';
 export { HeroSearch } from './hero-search';
-export { IconHelp } from './icon-help';
 export { ImageBlock } from './image-block';
 export { Input } from './input';
 export { InputWithDataPicker } from './input-with-dataPicker';
