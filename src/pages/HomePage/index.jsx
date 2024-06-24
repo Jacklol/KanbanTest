@@ -1,21 +1,12 @@
 /* eslint-disable jsx-a11y/media-has-caption */
 /* eslint-disable react/no-unknown-property */
-import ad1Image from '@assets/gifs/female_with_glasses.gif';
-import ad2Image from '@assets/images/ads/2.png';
-import ad3Image from '@assets/images/ads/3.png';
-import ad4Image from '@assets/images/ads/4.png';
 import ad5Image from '@assets/images/ads/5.png';
-import ad6Image from '@assets/images/ads/6.png';
 import ad7Image from '@assets/images/ads/7.png';
 import ad8Image from '@assets/images/ads/8.png';
 // import ad2Image from '@assets/images/ad-2.png';
 // import ad3Image from '@assets/images/ad-3.png';
 // import ad5Image from '@assets/images/ad-5.png';
 import mapBtnImg from '@assets/images/map-btn-img.png';
-import sliderImage1 from '@assets/images/slider/new1.jpeg';
-import sliderImage2 from '@assets/images/slider/new2.png';
-import sliderImage3 from '@assets/images/slider/new3.jpeg';
-import sliderImage4 from '@assets/images/slider/new4.jpeg';
 import { Button, Checkbox, Footer, Header, ImageBlock, Input, Slider } from '@components';
 import DraggableModal from '@components/draggable-modal';
 import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
@@ -219,8 +210,6 @@ export const HomePage = () => {
   if (auth && (activeType === 'guide' || activeType === 'administeredGuide'))
     navigate(`/guide/${activeID}`);
 
-  /* console.log([...cards, ...competitionCabinets, ...guideCabinets]); */
-
   if (!auth || activeType === undefined || activeType === 'administeredProfile')
     return (
       <div className="global-container">
@@ -294,61 +283,6 @@ export const HomePage = () => {
                     adLink={item.isVideoLink || item.link}
                   />
                 ))}
-              {/* <ImageBlock
-                className="cursor-pointer"
-                style={{
-                  marginTop: px(20),
-                }}
-                src={ad1Image}
-              />
-              <ImageBlock
-                className="cursor-pointer"
-                style={{
-                  marginTop: px(10),
-                  marginBottom: px(10),
-                }}
-                src={ad2Image}
-              />
-              <div
-                style={{
-                  marginBottom: px(10),
-                  marginRight: px(0),
-                  marginLeft: px(-5),
-                }}
-                className="row "
-              >
-                <div
-                  aria-hidden
-                  onClick={() => setShowVideo(true)}
-                  className="col cursor-pointer  "
-                >
-                  <ImageBlock
-                    src={ad3Image}
-                    video
-                    // adLink="https://www.youtube.com/watch?v=9VBDUmS5I0k"
-                  />
-                </div>
-
-                <div className="col">
-                  <ImageBlock src={ad4Image} />
-                </div>
-              </div>
-              <ImageBlock
-                className="cursor-pointer"
-                style={{
-                  marginTop: px(10),
-                  marginBottom: px(10),
-                }}
-                src={ad5Image}
-              />
-              <ImageBlock
-                className="cursor-pointer"
-                style={{
-                  marginTop: px(10),
-                  marginBottom: px(10),
-                }}
-                src={ad6Image}
-              /> */}
             </div>
           </section>
           <section
@@ -385,7 +319,6 @@ export const HomePage = () => {
                       if (b.updatedAt < a.updatedAt) {
                         return -1;
                       }
-                      // a должно быть равным b
                       return 0;
                     })
                   }
@@ -614,7 +547,8 @@ export const HomePage = () => {
             autoPlay
             playsInline
             onLoadedData={e => {
-              e.target.webkitEnterFullscreen();
+              if (e?.target?.webkitEnterFullScreen) e?.target?.webkitEnterFullScreen();
+              if (e?.target?.requestFullscreen) e?.target?.requestFullscreen();
               if (!e.target.playing) e.target.play();
               setIsVideoModalOpen(false);
 
@@ -676,7 +610,7 @@ export const HomePage = () => {
                 allow="autoplay"
                 playing
                 allowfullscreen
-                src={`http://www.youtube.com/embed/${videoLink}?enablejsapi=1&origin=http://example.com&autoplay=1`}
+                src={`https://www.youtube.com/embed/${videoLink}?enablejsapi=1&origin=http://example.com&autoplay=1`}
                 frameborder="0"
               />
             </div>

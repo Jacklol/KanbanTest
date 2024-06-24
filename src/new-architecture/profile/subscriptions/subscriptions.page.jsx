@@ -298,7 +298,9 @@ export const SubscriptionsPage = () => {
       {
         id: 2,
         title: { label: 'Статус подписки' },
-        value: <span className="text-[#F70303]">{calculatedStatus}</span>,
+        value: (
+          <span className="text-[#F70303]">{calculatedStatus === 0 ? 1 : calculatedStatus}</span>
+        ),
       },
       {
         id: 3,
@@ -454,12 +456,13 @@ export const SubscriptionsPage = () => {
       </p>
       <p
         style={{
-          paddingLeft: px(27),
-          paddingRight: px(27),
+          paddingLeft: px(26),
+          paddingRight: px(26),
           marginBottom: px(16),
           fontSize: px(15),
           lineHeight: px(20),
           textAlign: 'center',
+          fontWeight: 400,
         }}
       >
         Новый уровень и невероятный успех. Заявите о себе на весь мир

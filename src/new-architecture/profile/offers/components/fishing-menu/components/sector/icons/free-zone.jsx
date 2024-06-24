@@ -2,7 +2,7 @@ import React from 'react';
 
 export const FreeZoneIcon = props => (
   <svg
-    viewBox="0 0 29 28"
+    viewBox="0 0 39 47"
     fill="currentColor"
     xmlns="http://www.w3.org/2000/svg"
     {...props}

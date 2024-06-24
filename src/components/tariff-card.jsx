@@ -17,6 +17,7 @@ export const TariffCard = ({
   priceDiscountAction,
   checked = false,
   handler = () => {},
+  border,
 }) => (
   <button
     type="button"
@@ -28,6 +29,7 @@ export const TariffCard = ({
       height: px(149),
       borderRadius: px(15),
       padding: `${px(7)} ${px(4)} ${px(10)} ${px(5)}`,
+      border: border ? `1px solid ${border}` : 'none',
       borderColor: checked ? '#0A84FE' : null,
     }}
     className={`${bgClassName || 'bg-[#212B35]'} flex flex-col items-center ${

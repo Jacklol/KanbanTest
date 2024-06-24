@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/media-has-caption */
 /* eslint-disable sonarjs/no-duplicate-string */
 /* eslint-disable consistent-return */
 /* eslint-disable import/no-unresolved */
@@ -10,7 +11,7 @@ import map3 from '@assets/images/yandex-maps.png';
 import map2 from '@assets/images/yandex-nav.png';
 import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
 import { Map, YMaps } from '@pbe/react-yandex-maps';
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
@@ -49,6 +50,9 @@ export const ObjectPage = () => {
   const dispatch = useDispatch();
   const feedback = useSelector(feedbackSelector);
   const feedbackNoAuth = useSelector(feedbackSelectorNoAuth);
+  const videoRef = useRef(null);
+  const [showVideo, setShowVideo] = useState(false);
+  const [video, setVideo] = useState(false);
 
   const {
     data: { object },
@@ -566,14 +570,25 @@ export const ObjectPage = () => {
                         className="container cursor-pointer"
                         style={{
                           paddingRight: px(10),
-                          marginBottom: px(40),
+                          marginBottom: px(20),
                           minHeight:
                             activeTab === 'Карты, Схемы' ? `calc(100dvh - ${px(60)})` : '0',
                         }}
                       >
+                        <p
+                          style={{
+                            marginBottom: px(9),
+                            fontSize: px(32),
+                            lineHeight: px(43),
+                          }}
+                        >
+                          Карты, Схемы
+                        </p>
                         {object?.EventAttachment &&
                           object?.EventAttachment.some(image => image.type === 'SCHEMA') && (
                             <SliderMaps
+                              setVideo={setVideo}
+                              setShowVideo={setShowVideo}
                               images={object?.EventAttachment?.filter(
                                 item => item.type === 'SCHEMA',
                               )
@@ -604,6 +619,16 @@ export const ObjectPage = () => {
                         minHeight: activeTab === 'Клубные карты' ? `calc(100dvh - ${px(60)})` : '0',
                       }}
                     >
+                      <p
+                        style={{
+                          marginBottom: px(9),
+                          fontSize: px(32),
+                          lineHeight: px(43),
+                          paddingLeft: px(15),
+                        }}
+                      >
+                        Клубные карты
+                      </p>
                       <img
                         src={`${clubCardsObject}`}
                         alt="club-cards-object"
@@ -638,6 +663,16 @@ export const ObjectPage = () => {
                         minHeight: activeTab === 'Статистика' ? `calc(100dvh - ${px(60)})` : '0',
                       }}
                     >
+                      <p
+                        style={{
+                          marginBottom: px(9),
+                          fontSize: px(32),
+                          lineHeight: px(43),
+                          paddingLeft: px(15),
+                        }}
+                      >
+                        Статистика
+                      </p>
                       <p
                         className="text-center font-normal"
                         style={{
@@ -685,6 +720,15 @@ export const ObjectPage = () => {
                         minHeight: activeTab === 'Зал славы' ? `calc(100dvh - ${px(60)})` : '0',
                       }}
                     >
+                      <p
+                        style={{
+                          marginBottom: px(9),
+                          fontSize: px(32),
+                          lineHeight: px(43),
+                        }}
+                      >
+                        Зал славы
+                      </p>
                       <img src={glory} alt="glory" style={{ width: '100%' }} />
                     </div>
                   ),
@@ -695,22 +739,39 @@ export const ObjectPage = () => {
                     <div style={{ marginBottom: px(20) }} className="relative w-full">
                       <p
                         style={{
-                          fontSize: px(20),
-                          lineHeight: px(26),
+                          marginBottom: px(9),
+                          fontSize: px(32),
+                          lineHeight: px(43),
                           paddingLeft: px(15),
-                          paddingRight: px(15),
-                          fontWeight: 400,
-                          marginBottom: px(19),
                         }}
-                        className="line-clamp-3"
                       >
-                        {`${
-                          object?.EventContact?.country ? `${object?.EventContact?.country}, ` : ''
-                        }${
-                          object?.EventContact?.region
-                            ? `${object?.EventContact?.region} регион, `
-                            : ''
-                        }
+                        Контакты
+                      </p>
+                      {(object?.EventContact?.country ||
+                        object?.EventContact?.region ||
+                        object?.EventContact?.district ||
+                        object?.EventContact?.town ||
+                        object?.EventContact?.street) && (
+                        <p
+                          style={{
+                            fontSize: px(20),
+                            lineHeight: px(26),
+                            paddingLeft: px(15),
+                            paddingRight: px(15),
+                            fontWeight: 400,
+                            marginBottom: px(19),
+                          }}
+                          className="line-clamp-3"
+                        >
+                          {`${
+                            object?.EventContact?.country
+                              ? `${object?.EventContact?.country}, `
+                              : ''
+                          }${
+                            object?.EventContact?.region
+                              ? `${object?.EventContact?.region} регион, `
+                              : ''
+                          }
                         ${
                           object?.EventContact?.district
                             ? `${object?.EventContact?.district}, `
@@ -719,7 +780,8 @@ export const ObjectPage = () => {
                         ${object?.EventContact?.town ? `${object?.EventContact?.town}, ` : ''}
                         ${object?.EventContact?.street || ''}
                         `}
-                      </p>
+                        </p>
+                      )}
                       <p
                         style={{
                           fontSize: px(20),
@@ -1080,6 +1142,44 @@ export const ObjectPage = () => {
           setShowSearch={setShowSearch}
           event={object}
         />
+        {showVideo && video && (
+          <video
+            ref={videoRef}
+            onEnded={() => {
+              videoRef?.current?.webkitExitFullScreen();
+              setShowVideo(false);
+              setVideo();
+            }}
+            autoPlay
+            playsInline
+            onLoadedData={e => {
+              if (e?.target?.webkitEnterFullScreen) e?.target?.webkitEnterFullScreen();
+              if (e?.target?.requestFullscreen) e?.target?.requestFullscreen();
+              if (!e.target.playing) e.target.play();
+
+              const handleFullscreen = () => {
+                if (
+                  !document.fullscreen &&
+                  !document.mozFullScreen &&
+                  !document.webkitIsFullScreen
+                ) {
+                  e.target.pause();
+                  e.target.currentTime = 0;
+                  setShowVideo(false);
+                  setVideo();
+                }
+              };
+
+              e.target?.addEventListener?.('fullscreenchange', handleFullscreen);
+              e.target?.addEventListener?.('mozfullscreenchange', handleFullscreen);
+              e.target?.addEventListener?.('webkitfullscreenchange', handleFullscreen);
+              e.target?.addEventListener?.('webkitendfullscreen', handleFullscreen);
+            }}
+            controls
+          >
+            <source src={video} type="video/mp4" />
+          </video>
+        )}
       </main>
     );
 };

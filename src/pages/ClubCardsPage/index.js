@@ -235,17 +235,6 @@ export const ClubCardsPage = () => {
                 </div>
               )}
             </div>
-            {/* {showAlert && (
-            <CustomAlert
-              onClickButtonSubmit={onClickButtonSubmit}
-              onClickButtonClose={() => {
-                setShowAlert(false);
-              }}
-              title="Отправить на почту список Клубных Карт"
-              buttonLeftText="Нет"
-              buttonRightText="Да"
-            />
-          )} */}
             <SearchCardModal
               title="Клубные карты"
               isOpen={showSearchCardModal}
@@ -263,16 +252,6 @@ export const ClubCardsPage = () => {
                 }}
                 className="text-[#0A84FE]"
               />
-              {/* <CircleButton
-                onClick={() => setShowAlert(true)}
-                icon={{
-                  type: TypesIcon.CARDBACK,
-                  viewBox: '0 0 30.477 26.632',
-                  width: px(30.477),
-                  height: px(26.632),
-                }}
-                className="text-[#0A84FE]"
-              /> */}
               <CircleButton
                 onClick={() => setShowSearchCardModal(true)}
                 icon={{

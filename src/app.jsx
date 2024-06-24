@@ -1,26 +1,30 @@
-import React, { useEffect, useState } from 'react';
-
-import { BrowserRouter } from 'react-router-dom';
 import { Router } from '@pages';
+import { store } from '@store';
+import React from 'react';
+import { CookiesProvider } from 'react-cookie';
 import { Provider } from 'react-redux';
-import { store } from "@store"
+import { BrowserRouter } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
-import { PersistGate } from 'redux-persist/integration/react';
 import { persistStore } from 'redux-persist';
-import Modals from './components/modals';
+import { PersistGate } from 'redux-persist/integration/react';
+
+import { Cookie } from './components';
+import { Modals } from './components/modals';
 
 export const App = () => {
   const persistor = persistStore(store);
 
   return (
     <Provider store={store}>
-    <PersistGate loading={null} persistor={persistor}>
-      <BrowserRouter>
-        <Router />    
-        <Modals/>  
-      </BrowserRouter>
-      <ToastContainer />
-
+      <PersistGate loading={null} persistor={persistor}>
+        <BrowserRouter>
+          <CookiesProvider>
+            <Router />
+            <Modals />
+            <Cookie />
+          </CookiesProvider>
+        </BrowserRouter>
+        <ToastContainer />
       </PersistGate>
     </Provider>
   );
