@@ -635,7 +635,7 @@ export const ObjectPage = () => {
                         style={{ width: px(320), height: px(290) }}
                       />
                       {activeTab === 'Клубные карты' && (
-                        <div className="absolute" style={{ top: px(255), left: px(135) }}>
+                        <div className="absolute" style={{ top: px(307), left: px(135) }}>
                           <CircleButton
                             onClick={() => {
                               setShowClubCards(true);
@@ -693,7 +693,7 @@ export const ObjectPage = () => {
                         Доступна по Подписке
                       </p>
                       {activeTab === 'Статистика' && (
-                        <div className="absolute" style={{ top: px(255), left: px(135) }}>
+                        <div className="absolute" style={{ top: px(307), left: px(135) }}>
                           <CircleButton
                             onClick={() => {
                               // setShowClubCards(true);
