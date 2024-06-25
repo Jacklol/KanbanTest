@@ -52,7 +52,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
     direction,
     fishType,
     rules,
-    timeZone,
+    registrationStartTimezone,
   } = defaultInformation || {};
 
   const [calendar, setCalendar] = useState(rules ? rules[0] : '');
@@ -81,7 +81,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
     program: '',
     periodStart: '',
     periodEnd: '',
-    timeZone: '',
+    registrationStartTimezone: '',
     registrationStart: '',
     tournamentType: [],
     participantType: [],
@@ -296,7 +296,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
                       aria-hidden
                       onClick={() => setShowTimeZone(true)}
                     >
-                      {dataForRequest?.timeZone || '+ 0'}
+                      {dataForRequest?.registrationStartTimezone || '+ 0'}
                     </p>
                     <hr
                       className="text-black opacity-30"
@@ -311,38 +311,29 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
                     show={showTimeZone}
                     onClose={() => setShowTimeZone(false)}
                     data={{
-                      timeZone: [
-                        '- 12',
-                        '- 11',
-                        '- 10',
-                        '- 9',
-                        '- 8',
-                        '- 7',
-                        '- 6',
-                        '- 5',
-                        '- 4',
-                        '- 3',
-                        '- 2',
-                        '- 1',
-                        '+ 0',
-                        '+ 1',
-                        '+ 2',
-                        '+ 3',
-                        '+ 4',
-                        '+ 5',
-                        '+ 6',
-                        '+ 7',
-                        '+ 8',
-                        '+ 9',
-                        '+ 10',
-                        '+ 11',
-                        '+ 12',
+                      registrationStartTimezone: [
+                        'МСК\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0-1',
+                        'МСК\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0-\u00A0\u00A0\u00A0',
+                        'МСК\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0+1',
+                        'МСК\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0+2',
+                        'МСК\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0+3',
+                        'МСК\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0+4',
+                        'МСК\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0+5',
+                        'МСК\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0+6',
+                        'МСК\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0+7',
+                        'МСК\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0+8',
+                        'МСК\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0+9',
                       ],
                     }}
-                    onChange={timeZone => setFields({ timeZone })}
-                    value={{
-                      timeZone,
-                    }}
+                    onChange={({ registrationStartTimezone }) =>
+                      setFields({
+                        registrationStartTimezone: registrationStartTimezone
+                          ?.replace('\u00A0', '')
+                          .replace('МСК', '')
+                          .trim(),
+                      })
+                    }
+                    value={registrationStartTimezone || '+ 0'}
                     button
                     isLine
                   />
