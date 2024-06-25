@@ -304,7 +304,7 @@ export const AccessReservation = () => {
               fontWeight: 400,
               lineHeight: px(18),
             }}
-            to="/booking/terms-and-conditions"
+            to={`/booking/${object?.id}/terms-and-conditions`}
           >
             Полные Условия и Правила
           </Link>

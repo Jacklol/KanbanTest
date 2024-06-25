@@ -8,6 +8,7 @@ import { AccessReservation } from './access-reservation';
 import { BookableObject } from './bookable-object';
 import { BookingPage } from './booking.page';
 import { BookingProvider } from './context/booking.context';
+import { Filter } from './filter';
 import { useBooking } from './hooks';
 import { getBooking } from './services/booking.service';
 import { TermsAndConditions } from './terms-and-conditions';
@@ -20,28 +21,33 @@ const ROUTES = [
     private_: true,
   },
   {
-    path: '/booking/access-reservation',
+    path: '/booking/:id/access-reservation',
     element: AccessReservation,
     private_: true,
   },
   {
-    path: '/booking/terms-and-conditions',
+    path: '/booking/:id/terms-and-conditions',
     element: TermsAndConditions,
     private_: true,
   },
   {
-    path: '/booking/bookable-object/preview',
+    path: '/booking/:id/bookable-object/preview',
     element: BookableObject,
     private_: true,
   },
   {
-    path: '/booking/bookable-object/ticket/:ticketId',
+    path: '/booking/:id/bookable-object/ticket/:ticketId',
     element: BookableObject,
     private_: true,
   },
   {
-    path: '/booking/ticket/:ticketId',
+    path: '/booking/:id/ticket/:ticketId',
     element: Tiket,
+    private_: true,
+  },
+  {
+    path: '/booking/:id/filter',
+    element: Filter,
     private_: true,
   },
 ];
@@ -52,13 +58,24 @@ const Stack = () => {
   const location = useLocation();
   const onStack = !!matchRoutes(ROUTES, location);
 
-  const { setData: setBooking, setUpdateFunction: setUpdateBookingFunction } = useBooking();
+  const {
+    setData: setBooking,
+    clearData: clearDataBooking,
+    setUpdateFunction: setUpdateBookingFunction,
+  } = useBooking();
 
-  const match = useMatch('/booking/:id');
+  const match1 = useMatch('/booking/:id');
+  const match2 = useMatch('/booking/:id/access-reservation');
+  const match3 = useMatch('/booking/:id/terms-and-conditions');
+  const match4 = useMatch('/booking/:id/terms-and-conditions');
+  const match5 = useMatch('/booking/:id/bookable-object/preview');
+  const match6 = useMatch('/booking/:id/bookable-object/ticket/:ticketId');
+  const match7 = useMatch('/booking/:id/ticket/:ticketId');
+  const match8 = useMatch('/booking/:id/filter');
+  const match = match1 || match2 || match3 || match4 || match5 || match6 || match7 || match8;
+
   const objectId = match?.params?.id;
-
-  const matchTicket = useMatch('/booking/ticket/:ticketId');
-  const ticketId = matchTicket?.params?.ticketId;
+  const ticketId = match?.params?.ticketId;
 
   const getData = () => {
     setBooking({ loading: true });
@@ -69,6 +86,7 @@ const Stack = () => {
 
   useEffect(() => {
     if (onStack) {
+      clearDataBooking();
       setUpdateBookingFunction(() => getData);
       getData();
     }

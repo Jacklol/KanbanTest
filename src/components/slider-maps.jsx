@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/media-has-caption */
 /* eslint-disable import/no-unresolved */
 import 'swiper/scss';
 
@@ -11,36 +12,60 @@ import { Icon } from '../new-architecture/shared';
 import { numberPx, px } from '../new-architecture/utils';
 import { TypesIcon } from '../types/TypesIcon';
 
-const Slide = ({ slide }) => {
-  const [isHover, setIsHover] = useState(false);
-
-  return (
-    <div className="relative" style={{ width: px(146) }}>
+const Slide = ({ slide, setShowVideo, setVideo }) => (
+  <div
+    aria-hidden
+    className="relative"
+    style={{ width: px(146) }}
+    onClick={() => {
+      if (slide?.file?.slice(-3).toLowerCase() === 'mp4') {
+        setVideo(slide?.file);
+        setShowVideo(true);
+      }
+    }}
+  >
+    {slide?.file?.slice(-3).toLowerCase() === 'mp4' && (
       <div
         className="absolute"
         style={{
           zIndex: 10,
-          top: px(20),
-          right: px(0),
-          width: px(59),
-          height: px(32),
-          backgroundColor: 'red',
-          color: 'white',
-          fontSize: px(15),
-          lineHeight: px(32),
-          textAlign: 'center',
+          top: px(84),
+          right: px(48),
+          width: px(50),
+          height: px(50),
         }}
       >
-        <span>PDF</span>
+        <Icon viewBox="0 0 50 50" width={px(50)} height={px(50)} type={TypesIcon.VIDEO} />
       </div>
-      <div className="group" style={{ position: 'relative', overflow: 'hidden' }}>
-        <img
-          aria-hidden
-          style={{ width: px(141), height: px(215) }}
-          src={slide.src}
-          className="sliderMaps__image_maps"
-          alt={`slider-${slide.title}`}
-        />
+    )}
+
+    <div
+      className="absolute"
+      style={{
+        zIndex: 10,
+        top: px(20),
+        right: px(0),
+        width: px(59),
+        height: px(32),
+        backgroundColor: 'red',
+        color: 'white',
+        fontSize: px(15),
+        lineHeight: px(32),
+        textAlign: 'center',
+        fontWeight: 400,
+      }}
+    >
+      <span>{slide?.file?.slice(-3).toLowerCase() === 'pdf' ? 'PDF' : 'VIDEO'}</span>
+    </div>
+    <div className="group" style={{ position: 'relative', overflow: 'hidden' }}>
+      <img
+        aria-hidden
+        style={{ width: px(141), height: px(215) }}
+        src={slide.src}
+        className="sliderMaps__image_maps"
+        alt={`slider-${slide.title}`}
+      />
+      {slide?.file?.slice(-3).toLowerCase() === 'pdf' && (
         <p
           aria-hidden
           className="bottom-[-100%] flex items-center justify-center group-hover:bottom-0"
@@ -77,12 +102,12 @@ const Slide = ({ slide }) => {
           </span>
           <span>СКАЧАТЬ</span>
         </p>
-      </div>
+      )}
     </div>
-  );
-};
+  </div>
+);
 
-export const SliderMaps = ({ images }) => {
+export const SliderMaps = ({ images, setShowVideo, setVideo }) => {
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [screenWidthHorizontal, setScreenWidthHorizontal] = useState(false);
   const [screenWidthVertical, setScreenWidthVertical] = useState(true);
@@ -156,7 +181,7 @@ export const SliderMaps = ({ images }) => {
     >
       {images?.map(img => (
         <SwiperSlide key={img.src}>
-          <Slide slide={img} />
+          <Slide slide={img} setShowVideo={setShowVideo} setVideo={setVideo} />
           <p
             className="line-clamp-2 break-all"
             style={{

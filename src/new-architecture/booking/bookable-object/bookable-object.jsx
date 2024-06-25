@@ -88,7 +88,7 @@ export const BookableObject = () => {
         await navigator.share({
           title: 'Booking Fishing',
           text: 'Забронированный обьект',
-          url: `booking/ticket/${ticketId}`,
+          url: `booking/${object?.id}/ticket/${ticketId}`,
         });
       } catch (error) {
         console.error(error);
@@ -104,6 +104,13 @@ export const BookableObject = () => {
     }
 
     if (!ticketId) {
+      console.log('locations', locations);
+      let economy = 0;
+      let coast = '-';
+      let prepayment = '-';
+      let surcharge = '-';
+      let paymentAfterCheckIn = '-';
+
       const selectedLocatioData = locations?.find(item => item.id === selectedLocationId);
       const selectedSection = selectedLocatioData?.sections?.find(
         item => item.id === selectedSectionId,
@@ -112,17 +119,23 @@ export const BookableObject = () => {
       const selecterRates = selectedPrice?.rates.find(item => item.id === slectedRatesId);
       const sectorName =
         `${selectedSection?.number}, ${PlaceTypes[selectedSection?.place[0]?.name]}` ?? '-';
-      let economy = 0;
+
       if (findeClubCart?.cardDiscount) {
         if (selecterRates?.cost && findeClubCart?.cardDiscount) {
           economy = (selecterRates.cost * findeClubCart.cardDiscount) / 100;
         }
         economy = 0;
       }
-      const coast = selecterRates.cost - economy && '-';
-      const prepayment = `${(selecterRates.deposit / selecterRates.cost) * 100} %`;
-      const surcharge = `${100 - (selecterRates.deposit / selecterRates.cost) * 100} %`;
-      const paymentAfterCheckIn = selecterRates.cost - selecterRates.deposit;
+
+      if (selecterRates?.cost) {
+        coast = selecterRates.cost - economy && '-';
+      }
+
+      if (selecterRates?.deposit && selecterRates?.cost) {
+        prepayment = `${(selecterRates.deposit / selecterRates.cost) * 100} %`;
+        surcharge = `${100 - (selecterRates.deposit / selecterRates.cost) * 100} %`;
+        paymentAfterCheckIn = selecterRates.cost - selecterRates.deposit;
+      }
 
       data = {
         name: object?.name ?? '-',
@@ -145,7 +158,7 @@ export const BookableObject = () => {
         },
         type: {
           title: 'КАТЕГОРИЯ',
-          value: CategoryTypes[selectedSection.type] ?? '-',
+          value: CategoryTypes[selectedSection?.type] ?? '-',
           color: 'white',
         },
         coast: { title: 'СТОИМОСТЬ (₽)', value: coast, color: 'white' },
@@ -459,7 +472,7 @@ export const BookableObject = () => {
           >
             {ticketId && (
               <QRCode
-                value={`${import.meta.env.VITE_REACT_APP_STATIC_URL}/booking/ticket/${ticketId}`}
+                value={`${import.meta.env.VITE_REACT_APP_STATIC_URL}/booking/${object?.id}/ticket/${ticketId}`}
               />
             )}
           </div>
@@ -677,7 +690,7 @@ export const BookableObject = () => {
                 fontSize: px(15),
                 lineHeight: px(18),
               }}
-              to="/booking/terms-and-conditions"
+              to={`/booking/${object?.id}/terms-and-conditions`}
             >
               Правила и Условия
             </Link>{' '}
@@ -691,7 +704,7 @@ export const BookableObject = () => {
                 fontSize: px(15),
                 lineHeight: px(18),
               }}
-              to="/booking/access-reservation"
+              to={`/booking/${object?.id}/access-reservation`}
             >
               Условиям
             </Link>

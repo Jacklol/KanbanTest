@@ -34,8 +34,24 @@ import boat from './icons/boat.svg?react';
 import booking from './icons/booking.svg?react';
 import building from './icons/building.svg?react';
 import burgerMenu from './icons/burger-menu.svg?react';
+import calendar from './icons/calendar.svg?react';
+import calendarChoise from './icons/calendar-choise.svg?react';
+import calendarEight from './icons/calendar-eight.svg?react';
+import calendarEleven from './icons/calendar-eleven.svg?react';
+import calendarFive from './icons/calendar-five.svg?react';
+import calendarNine from './icons/calendar-nine.svg?react';
+import calendarNineAdd from './icons/calendar-nine-add.svg?react';
+import calendarOne from './icons/calendar-one.svg?react';
+import calendarSeven from './icons/calendar-seven.svg?react';
+import calendarSix from './icons/calendar-six.svg?react';
+import calendarSixAdd from './icons/calendar-six-add.svg?react';
+import calendarTen from './icons/calendar-ten.svg?react';
+import calendarTwelve from './icons/calendar-twelve.svg?react';
+import calendarTwo from './icons/calendar-two.svg?react';
+import calendargrid from './icons/calendargrid.svg?react';
 import call from './icons/call.svg?react';
 import camera from './icons/camera.svg?react';
+import canceled from './icons/canceled.svg?react';
 import canopyAvatar from './icons/canopy_avatar.svg?react';
 import cardBack from './icons/card-back.svg?react';
 import card from './icons/card-icon.svg?react';
@@ -55,6 +71,7 @@ import colorBack from './icons/color-back.svg?react';
 import confirm from './icons/confirm.svg?react';
 import control from './icons/control.svg?react';
 import cross from './icons/cross.svg?react';
+import current from './icons/current.svg?react';
 import deleteCode from './icons/delete-code.svg?react';
 import deleteCodeSmall from './icons/delete-code-small.svg?react';
 import deleted from './icons/deleted.svg?react';
@@ -63,6 +80,7 @@ import direction from './icons/direction.svg?react';
 import document from './icons/document.svg?react';
 import documentFinance from './icons/document-finance.svg?react';
 import dotsMore from './icons/dots-more.svg?react';
+import download from './icons/download.svg?react';
 import dropdown from './icons/dropdown.svg?react';
 import dropDownTriangle from './icons/dropDownTriangle.svg?react';
 import education from './icons/education.svg?react';
@@ -159,6 +177,7 @@ import screen from './icons/screen.svg?react';
 import search from './icons/search.svg?react';
 import sector from './icons/sector.svg?react';
 import security from './icons/security.svg?react';
+import send from './icons/send.svg?react';
 import sertificate from './icons/sertificate.svg?react';
 import settings from './icons/settings.svg?react';
 import settingsFilter from './icons/settings_filter.svg?react';
@@ -192,16 +211,8 @@ import waterside from './icons/waterside.svg?react';
 import whatsup from './icons/whatsUp.svg?react';
 import whiteLock from './icons/white-lock.svg?react';
 import whiteSearch from './icons/white-seach.svg?react';
-import youtube from './icons/youtube.svg?react';
-import download from './icons/download.svg?react';
-import send from './icons/send.svg?react';
-import calendargrid from './icons/calendargrid.svg?react';
-import calendar from './icons/calendar.svg?react';
-import canceled from './icons/canceled.svg?react';
-import current from './icons/current.svg?react';
 import withperson from './icons/withperson.svg?react';
-import calendarOne from './icons/calendar-one.svg?react';
-import calendarTwo from './icons/calendar-two.svg?react';
+import youtube from './icons/youtube.svg?react';
 
 const sprite = {
   [TypesIcon.HAND]: hand,
@@ -412,7 +423,17 @@ const sprite = {
   [TypesIcon.WITHPERSON]: withperson,
   [TypesIcon.CALENDARONE]: calendarOne,
   [TypesIcon.CALENDARTWO]: calendarTwo,
-
+  [TypesIcon.CALENDARFIVE]: calendarFive,
+  [TypesIcon.CALENDARSIX]: calendarSix,
+  [TypesIcon.CALENDARSIXADD]: calendarSixAdd,
+  [TypesIcon.CALENDARSEVEN]: calendarSeven,
+  [TypesIcon.CALENDAREIGHT]: calendarEight,
+  [TypesIcon.CALENDARNINE]: calendarNine,
+  [TypesIcon.CALENDARNINEADD]: calendarNineAdd,
+  [TypesIcon.CALENDARTEN]: calendarTen,
+  [TypesIcon.CALENDARELEVEN]: calendarEleven,
+  [TypesIcon.CALENDARTWELVE]: calendarTwelve,
+  [TypesIcon.CALENDARCHOISE]: calendarChoise,
 };
 
 export const Icon = props => {

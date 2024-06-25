@@ -9,6 +9,7 @@ import { TypesIcon } from '../../types/TypesIcon';
 import { Dropdown, Icon } from '../shared';
 import { px } from '../utils';
 import { useBooking } from './hooks';
+import { CalendarModal } from './shared/calendar-modal';
 import { Header } from './shared/header';
 import { SearchSportModal } from './shared/search-sport-modal';
 
@@ -23,7 +24,6 @@ const fisshingOffer = {
       height={px(22.966)}
     />
   ),
-  href: '#',
   offers: ['МОСТИК', 'НАВЕС', 'ДОМИК', 'FREE ZONE', '...'],
 };
 
@@ -35,7 +35,6 @@ const arrayOfOffersClient = [
     icon: (
       <Icon type={TypesIcon.RELAX} viewBox="0 0 17.99 42.92" width={px(17.99)} height={px(42.92)} />
     ),
-    href: '#',
     offers: ['ОТЕЛЬ', 'КОТТЕДЖ', 'БЕСЕДКА', 'БАНЯ, САУНА', '...'],
   },
   {
@@ -44,7 +43,6 @@ const arrayOfOffersClient = [
     icon: (
       <Icon type={TypesIcon.BOAT} viewBox="0 0 52.43 42.52" width={px(52.43)} height={px(42.52)} />
     ),
-    href: '#',
     offers: ['ЛОДКА', 'СНАСТИ', 'ПРИКОРМКА', 'ОБОРУДОВАНИЕ', '...'],
   },
 ];
@@ -62,7 +60,6 @@ const arrayOfOffersOwnerFishing = [
         height={px(35.78)}
       />
     ),
-    href: '#',
     offers: ['РЕМОНТ', 'АВАРИЯ', 'УЧЕТ', 'ПЕРЕРЫВ', '...'],
   },
   {
@@ -71,7 +68,6 @@ const arrayOfOffersOwnerFishing = [
     icon: (
       <Icon type={TypesIcon.COMPETITION} viewBox="0 0 31 35.78" width={px(31)} height={px(35.78)} />
     ),
-    href: '#',
     offers: ['ТУРНИР', 'ЧЕМПИОНАТ', 'СОРЕВНОВАНИЕ', 'ВСТРЕЧА', '...'],
   },
 ];
@@ -84,7 +80,6 @@ const arrayOfOffersOwnerRest = [
     icon: (
       <Icon type={TypesIcon.RELAX} viewBox="0 0 17.99 42.92" width={px(17.99)} height={px(42.92)} />
     ),
-    href: '#',
     offers: ['ОТЕЛЬ', 'КОТТЕДЖ', 'БЕСЕДКА', 'БАНЯ, САУНА', '...'],
   },
   {
@@ -98,7 +93,6 @@ const arrayOfOffersOwnerRest = [
         height={px(35.78)}
       />
     ),
-    href: '#',
     offers: ['РЕМОНТ', 'АВАРИЯ', 'УЧЕТ', 'ПЕРЕРЫВ', '...'],
   },
 ];
@@ -107,13 +101,12 @@ export const BookingPage = () => {
   const navigate = useNavigate();
   const {
     setData: setBooking,
-    data: { locations, object },
+    data: { locations, object, selectedLocationId },
   } = useBooking();
 
   const [userId, setUserId] = useState(null);
-  const [isUserOwnerObject, setIsUserOwnerObject] = useState(null);
-  const [dropdownSelected, setDropdownSelected] = useState();
   const [typePage, setTypePage] = useState('FISHING');
+  const [showCalendarModal, setShowCalendarModal] = useState(true);
   const { pathname } = useLocation();
   const dispatch = useDispatch();
 
@@ -124,7 +117,7 @@ export const BookingPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-
+  const isUserOwnerObject = useMemo(() => object?.createdById === userId, [userId, object]);
   const arrayOfOffers = useMemo(() => {
     if (typePage === 'OWNERREST') {
       return arrayOfOffersOwnerRest;
@@ -136,6 +129,19 @@ export const BookingPage = () => {
 
     return arrayOfOffersClient;
   }, [typePage]);
+
+  const defaultDropdownElement = useMemo(
+    () =>
+      locations?.find(item => item.type === 'FISHING')?.id ||
+      locations?.find(item => item.type === 'REST')?.id,
+    [locations],
+  );
+
+  useEffect(() => {
+    if (!selectedLocationId) {
+      setBooking({ selectedLocationId: defaultDropdownElement });
+    }
+  }, [object]);
 
   const getButtonsOffers = () =>
     arrayOfOffers.map(el => {
@@ -153,20 +159,30 @@ export const BookingPage = () => {
         <button
           disabled={isActive()}
           onClick={() => {
-            setDropdownSelected(locationsFound?.id);
+            setBooking({ selectedLocationId });
 
-            if (!isUserOwnerObject && dropdownSelected === locationsFound?.id) {
-              navigate(el.href);
+            if (
+              el.type === 'FISHING' &&
+              locations.find(item => item.id === selectedLocationId).type === 'FISHING'
+            ) {
+              navigate(`/booking/${object?.id}/filter`);
+              return;
             }
 
-            if (isUserOwnerObject && dropdownSelected === locationsFound?.id) {
+            setBooking({ selectedLocationId: locationsFound?.id });
+
+            if (!isUserOwnerObject && selectedLocationId === locationsFound?.id) {
+              navigate(`/booking/${object?.id}/filter`);
+            }
+
+            if (isUserOwnerObject && selectedLocationId === locationsFound?.id) {
               if (el.type === 'FISHING') {
                 if (typePage === 'FISHING') {
                   setTypePage('OWNERFISHING');
                   return;
                 }
 
-                navigate(el.href);
+                navigate(`/booking/${object?.id}/filter`);
               }
 
               if (el.type === 'REST') {
@@ -175,11 +191,11 @@ export const BookingPage = () => {
                   return;
                 }
 
-                navigate(el.href);
+                navigate(`/booking/${object?.id}/filter`);
               }
 
               if (el.type === 'PAUSE' || el.type === 'SPORT') {
-                navigate(el.href);
+                navigate('#');
               }
             }
           }}
@@ -229,12 +245,6 @@ export const BookingPage = () => {
   useLayoutEffect(() => {
     // TODO: refactoring set cardHolder to bookingContext on booking page ore service
     dispatch(getProfile()).then(res => setUserId(res.payload.data.id));
-    setIsUserOwnerObject(object?.createdById === userId);
-    setDropdownSelected(
-      () =>
-        locations?.find(item => item.type === 'FISHING')?.id ||
-        locations?.find(item => item.type === 'REST')?.id,
-    );
   }, [userId, object]);
 
   return (
@@ -260,8 +270,8 @@ export const BookingPage = () => {
         }}
       >
         <div
+          className="flex"
           style={{
-            display: 'flex',
             paddingTop: px(29),
             paddingRight: px(46),
             paddingLeft: px(42),
@@ -297,9 +307,9 @@ export const BookingPage = () => {
                 label,
                 value,
               }))}
-              value={dropdownSelected}
-              onChange={() => {
-                setTypePage('FISHING');
+              value={selectedLocationId}
+              onChange={val => {
+                setBooking({ selectedLocationId: val });
               }}
             />
           </div>
@@ -314,7 +324,6 @@ export const BookingPage = () => {
           <br />
           <Link
             onClick={() => {
-              console.log('onClick');
               setBooking({
                 selectedLocationId: 692,
                 selectedAllowanceSectionGroups: 43,
@@ -331,7 +340,7 @@ export const BookingPage = () => {
               borderColor: 'blue',
               marginBottom: px(2),
             }}
-            to="/booking/access-reservation"
+            to={`/booking/${object?.id}/access-reservation`}
           >
             Demonstration Acets
           </Link>
@@ -357,14 +366,15 @@ export const BookingPage = () => {
         Demonstration Search Sport Modal
       </button>
       {show && <SearchSportModal />}
+      <CalendarModal show={showCalendarModal} onClose={() => setShowCalendarModal(false)} />
       <div>
         <Link
           onClick={() => {
             setBooking({
-              selectedLocationId: 692,
-              selectedSectionId: 713,
-              slectedPriceId: 61,
-              slectedRatesId: 243,
+              selectedLocationId: 868,
+              selectedSectionId: 871,
+              slectedPriceId: 90,
+              slectedRatesId: 289,
               selectedDate: { startDate: 'ПТ, 09 авг', dateEnd: 'ПТ, 09 авг' },
               // TODO: tiketId from server in service
               tiketId: false,
@@ -382,7 +392,7 @@ export const BookingPage = () => {
             borderColor: 'blue',
             marginBottom: px(2),
           }}
-          to="/booking/bookable-object/preview"
+          to={`/booking/${object?.id}/bookable-object/preview`}
         >
           Demonstration Bookable Object
         </Link>
@@ -410,7 +420,7 @@ export const BookingPage = () => {
             borderColor: 'blue',
             marginBottom: px(2),
           }}
-          to="/booking/bookable-object/ticket/692"
+          to={`/booking/${object?.id}/bookable-object/ticket/692`}
         >
           Demonstration Bookable Ticket
         </Link>
@@ -438,10 +448,28 @@ export const BookingPage = () => {
             borderColor: 'blue',
             marginBottom: px(2),
           }}
-          to="/booking/ticket/692"
+          to={`/booking/${object?.id}/ticket/692`}
         >
           Demonstration Ticket
         </Link>
+        <button
+          style={{
+            fontSize: px(15),
+            fontWeight: 400,
+            lineHeight: px(18),
+            color: '#0A84FE',
+            padding: px(10),
+            borderWidth: px(1),
+            borderColor: 'blue',
+            marginBottom: px(2),
+          }}
+          type="button"
+          onClick={() => {
+            setShowCalendarModal(true);
+          }}
+        >
+          Demonstration Calendar Modal
+        </button>
       </div>
       {/* TODO: remove this test code end */}
     </main>

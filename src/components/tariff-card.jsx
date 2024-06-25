@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
@@ -15,13 +15,21 @@ export const TariffCard = ({
   promotion,
   discount,
   priceDiscountAction,
+  checked = false,
+  handler = () => {},
+  borderColor = 'none',
 }) => (
-  <div
+  <button
+    type="button"
+    onClick={() => {
+      handler();
+    }}
     style={{
       width: px(90),
       height: px(149),
       borderRadius: px(15),
       padding: `${px(7)} ${px(4)} ${px(10)} ${px(5)}`,
+      border: borderColor ? `1px solid ${borderColor}` : 'none',
     }}
     className={`${bgClassName || 'bg-[#212B35]'} flex flex-col items-center ${
       disabled ? 'opacity-30' : ''
@@ -72,7 +80,7 @@ export const TariffCard = ({
       }}
       className="font-normal text-[#FFFFFF]"
     >
-      {typeTime.toUpperCase()}
+      {typeTime?.toUpperCase()}
     </p>
     <p
       style={{
@@ -137,7 +145,7 @@ export const TariffCard = ({
         {price || '0000'}
       </p>
     )}
-  </div>
+  </button>
 );
 
 export default TariffCard;

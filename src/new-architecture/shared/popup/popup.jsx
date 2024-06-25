@@ -7,7 +7,7 @@ import { useOutSideClick } from '../../../hooks/useOutSideClick';
 import { px } from '../../utils';
 import { Button } from '../button';
 
-export const Popup = ({ onClose, data, onSubmit }) => {
+export const Popup = ({ onClose, data, onSubmit, style }) => {
   const ref = useRef(null);
 
   useLockBodyScroll();
@@ -47,6 +47,7 @@ export const Popup = ({ onClose, data, onSubmit }) => {
               fontSize: px(20),
               lineHeight: px(26),
               padding: `${px(17)} ${px(30)} ${px(17)} ${px(30)}`,
+              ...style,
             }}
           >
             {data?.title}

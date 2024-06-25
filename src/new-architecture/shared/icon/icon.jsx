@@ -242,6 +242,8 @@ import bookingIcon from './icons/booking-icon.svg?react';
 import listBookingIcon from './icons/list-booking-icon.svg?react';
 import confirmGreen from './icons/confirm-green.svg?react';
 import redCloseMin from './icons/red-close-min.svg?react';
+import minusButton from './icons/minus-button.svg?react';
+import plusButton from './icons/plus-button.svg?react';
 
 const sprite = {
   [TypesIcon.HAND]: hand,
@@ -657,6 +659,8 @@ const sprite = {
   [TypesIcon.RUBICON]: rubIcon,
   [TypesIcon.BOOKINGICON]: bookingIcon,
   [TypesIcon.LISTBOOKINGICON]: listBookingIcon,
+  [TypesIcon.MINUSBUTTON]: minusButton,
+  [TypesIcon.PLUSBUTTON]: plusButton,
 };
 
 export const Icon = props => {
