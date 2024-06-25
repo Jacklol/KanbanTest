@@ -76,18 +76,7 @@ const Stack = () => {
     setUpdateFunction: setUpdateBookingFunction,
   } = useBooking();
 
-  const match1 = useMatch('/booking/:id');
-  const match2 = useMatch('/booking/:id/access-reservation');
-  const match3 = useMatch('/booking/:id/terms-and-conditions');
-  const match4 = useMatch('/booking/:id/terms-and-conditions');
-  const match5 = useMatch('/booking/:id/bookable-object/preview');
-  const match6 = useMatch('/booking/:id/bookable-object/ticket/:ticketId');
-  const match7 = useMatch('/booking/:id/ticket/:ticketId');
-  const match8 = useMatch('/booking/:id/filter');
-  const match9 = useMatch('/booking/:id/sector-selection');
-  const match =
-    match1 || match2 || match3 || match4 || match5 || match6 || match7 || match8 || match9;
-
+  const match = useMatch(location.pathname.replaceAll(/\d+/g, ':id'));
   const objectId = match?.params?.id;
   const ticketId = match?.params?.ticketId;
 
