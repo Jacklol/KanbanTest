@@ -4,7 +4,7 @@ import React from 'react';
 
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Icon } from '../../shared';
-import { IconsTypes, SectorTypes, Tarifs } from '../constants/types';
+import { IconsTypes, SectorTypes, Tariffs } from '../constants/types';
 import { Header } from '../shared/header';
 
 export const Hints = () => (
@@ -273,7 +273,7 @@ export const Hints = () => (
           marginBottom: px(19),
         }}
       >
-        {Tarifs.map(tariff => (
+        {Tariffs.map(tariff => (
           <React.Fragment key={tariff.id}>{tariff.tarifCard}</React.Fragment>
         ))}
       </div>

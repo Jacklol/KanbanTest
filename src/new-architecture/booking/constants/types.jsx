@@ -439,7 +439,7 @@ export const SectorTypes = [
   },
 ];
 
-export const Tarifs = [
+export const Tariffs = [
   {
     id: 1,
     tarifCard: (
