@@ -1,3 +1,5 @@
+/* eslint-disable react/no-array-index-key */
+/* eslint-disable react-hooks/exhaustive-deps */
 import { differenceInDays, isEqual } from 'date-fns';
 import React, { useMemo } from 'react';
 
@@ -5,10 +7,24 @@ import { px } from '../../../../../utils';
 import { noTime } from '../../utils';
 
 const getDegrees = time => {
-  const [hours, minutes] = time?.split?.(':')?.map?.(Number) || [];
+  const { hours, minutes } = time || {};
   if (hours === undefined || minutes === undefined) return null;
   return ((hours * 60 + minutes) / 720) * 360;
 };
+
+const Arc = ({ color, length, dashOffset }) => (
+  <circle
+    r="16"
+    cx="19"
+    cy="19"
+    stroke={color}
+    strokeWidth="1"
+    pathLength="360"
+    strokeDasharray={`${length} ${360 - length}`}
+    strokeDashoffset={dashOffset}
+    fill="transparent"
+  />
+);
 
 const Point = ({ angle, color = '#39CA1C' }) => (
   <circle
@@ -19,90 +35,98 @@ const Point = ({ angle, color = '#39CA1C' }) => (
   />
 );
 
-const getArcsLengths = (startAngle, endAngle) => {
-  if ((startAngle === null && endAngle !== null) || (endAngle === null && startAngle !== null))
-    return [90];
-
-  if ((startAngle === null && endAngle === null) || startAngle > endAngle) return [360];
-
-  const difference = endAngle - startAngle;
-
-  if (difference > 360) return [360, difference - 360];
-
-  return [difference];
-};
-
-const TimeArc = ({ start, end, color = '#39CA1C', overtimeColor = '#0A84FE' }) => {
+const TimeArc = ({ start, end, defaultColor = '#39CA1C', overtimeColor = '#0A84FE' }) => {
   const startAngle = getDegrees(start);
   const endAngle = getDegrees(end);
 
-  const [firstArcLength, secondArcLength] = getArcsLengths(startAngle, endAngle);
+  const arcs = useMemo(() => {
+    if (startAngle === null || endAngle === null) {
+      return [
+        {
+          length: startAngle === null && endAngle === null ? 360 : 90,
+          firstPoint: startAngle === null ? null : startAngle > 360 ? overtimeColor : defaultColor,
+          secondPoint: endAngle === null ? null : endAngle > 360 ? overtimeColor : defaultColor,
+          color: (startAngle ?? endAngle) > 360 ? overtimeColor : defaultColor,
+        },
+      ];
+    }
+
+    const difference = endAngle - startAngle;
+
+    if (difference > 360)
+      return [
+        {
+          length: 360,
+          firstPoint: defaultColor,
+          secondPoint: null,
+          color: defaultColor,
+        },
+        {
+          length: difference - 360,
+          firstPoint: null,
+          secondPoint: overtimeColor,
+          color: overtimeColor,
+        },
+      ];
+
+    return [
+      {
+        length: difference,
+        firstPoint: startAngle > 360 ? overtimeColor : defaultColor,
+        secondPoint: endAngle > 360 ? overtimeColor : defaultColor,
+        color: startAngle > 360 ? overtimeColor : defaultColor,
+      },
+    ];
+  }, [startAngle, endAngle]);
+
+  const firstPoint = arcs?.[0]?.firstPoint;
+  const secondPoint = arcs?.[0]?.secondPoint ?? arcs?.[1]?.secondPoint;
+
   const dashOffset = `${360 - (startAngle ?? endAngle - 90)}`;
 
   return (
     <svg viewBox="0 0 38 38" xmlns="http://www.w3.org/2000/svg" className="absolute h-full w-full">
       <g transform="rotate(-90)" style={{ transformOrigin: '50% 50%' }}>
-        <circle
-          r="16"
-          cx="19"
-          cy="19"
-          stroke={color}
-          strokeWidth="1"
-          pathLength="360"
-          strokeDasharray={`${firstArcLength} ${360 - firstArcLength}`}
-          strokeDashoffset={dashOffset}
-          fill="transparent"
-        />
-        {secondArcLength && (
-          <circle
-            r="16"
-            cx="19"
-            cy="19"
-            stroke={overtimeColor}
-            strokeWidth="1"
-            pathLength="360"
-            strokeDasharray={`${secondArcLength} ${360 - secondArcLength}`}
-            strokeDashoffset={dashOffset}
-            fill="transparent"
+        {arcs.map(({ length, color }, index) => (
+          <Arc
+            key={`${index}-arc-${length}`}
+            color={color}
+            length={length}
+            dashOffset={dashOffset}
           />
-        )}
-
-        {startAngle !== null && <Point angle={startAngle} color={color} />}
-        {endAngle !== null && (
-          <Point angle={endAngle} color={secondArcLength ? overtimeColor : color} />
-        )}
+        ))}
+        {secondPoint && <Point angle={endAngle} color={secondPoint} />}
+        {firstPoint && <Point angle={startAngle} color={firstPoint} />}
       </g>
     </svg>
   );
 };
 
 export const Day = ({
-  date,
-  inactive,
-  events,
+  events = [],
+  disabled,
   selected,
   onClick,
-  startTime,
   noSeleclionArc,
   noSelectionColor,
-  endTime,
+  time,
   ...props
 }) => {
-  const [day, month, year] = useMemo(
-    () => [date.getDate(), date.getMonth(), date.getFullYear()],
-    [date],
+  const { startHours, endHours, startMinutes, endMinutes } = time || {};
+
+  const date = useMemo(
+    () => noTime(props.date),
+    [props.date.getFullYear(), props.date.getMonth(), props.date.getDate()],
   );
 
-  const today = new Date();
-
-  const isToday =
-    day === today.getDate() && month === today.getMonth() && year === today.getFullYear();
+  const today = useMemo(() => noTime(new Date()), []);
+  const isToday = useMemo(() => differenceInDays(date, today) === 0, [date, today]);
 
   return (
     <div
       className="relative flex items-center justify-center"
       onClick={() => {
-        if (!inactive && onClick) {
+        if (!disabled && onClick) {
           onClick(date);
         }
       }}
@@ -116,18 +140,9 @@ export const Day = ({
       {events.map(event => {
         const { id, startDate, endDate, color, icon, canBookFirstDay, canBookLastDay } = event;
 
-        const eventStartTime =
-          isEqual(noTime(startDate), date) && canBookFirstDay
-            ? `${startDate.getHours()}:${startDate.getMinutes()}`
-            : null;
-        const eventEndTime =
-          isEqual(noTime(endDate), date) && canBookLastDay
-            ? `${endDate.getHours()}:${endDate.getMinutes()}`
-            : null;
-
         if (
           isEqual(noTime(startDate), noTime(endDate)) ||
-          differenceInDays(noTime(date), noTime(startDate)) === 1
+          differenceInDays(date, noTime(startDate)) === 1
         ) {
           return (
             <div
@@ -149,32 +164,71 @@ export const Day = ({
           );
         }
 
-        if (!eventStartTime && !eventEndTime)
+        if (
+          (canBookFirstDay && isEqual(date, noTime(startDate))) ||
+          (canBookLastDay && isEqual(date, noTime(endDate)))
+        )
           return (
-            <div
+            <TimeArc
               key={id}
-              className="absolute bottom-0 rounded-full"
-              style={{
-                width: px(6),
-                height: px(6),
-                backgroundColor: color,
-              }}
+              start={
+                isEqual(date, noTime(endDate))
+                  ? null
+                  : {
+                      hours: startDate.getHours(),
+                      minutes: startDate.getMinutes(),
+                    }
+              }
+              end={
+                isEqual(date, noTime(startDate))
+                  ? null
+                  : {
+                      hours: endDate.getHours(),
+                      minutes: endDate.getMinutes(),
+                    }
+              }
+              defaultColor={color}
+              overtimeColor={color}
             />
           );
 
-        return <TimeArc key={id} start={eventStartTime} end={eventEndTime} color={color} />;
+        return (
+          <div
+            key={id}
+            className="absolute bottom-0 rounded-full"
+            style={{
+              width: px(6),
+              height: px(6),
+              backgroundColor: color,
+            }}
+          />
+        );
       })}
-      {selected && !noSeleclionArc && <TimeArc start={startTime} end={endTime} />}
+
+      {selected && !noSeleclionArc && (
+        <TimeArc
+          start={
+            selected === 'start' || selected === true
+              ? { hours: startHours, minutes: startMinutes }
+              : null
+          }
+          end={
+            selected === 'end' || selected === true
+              ? { hours: endHours, minutes: endMinutes }
+              : null
+          }
+        />
+      )}
 
       <span
         style={{
           fontSize: px(20),
           fontWeight: 400,
           color: selected && !noSelectionColor ? '#39CA24' : '#fff',
-          opacity: inactive ? 0.5 : 1,
+          opacity: disabled ? 0.5 : 1,
         }}
       >
-        {day}
+        {date.getDate()}
       </span>
       {isToday && (
         <div

@@ -9,13 +9,12 @@ import {
   areIntervalsOverlapping,
   differenceInDays,
   getDaysInMonth,
-  getMonth,
   isEqual,
   isWithinInterval,
   startOfMonth,
   subDays,
 } from 'date-fns';
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { useDidMountEffect } from '../../../hooks';
@@ -48,169 +47,107 @@ const MONTHS = [
   'Декабрь',
 ];
 
-const MONTHS_TO_SHOW = 24;
-
-const currentMonth = getMonth(new Date());
-const today = new Date();
+const MONTHS_TO_SHOW = 2;
 
 export const Calendar = ({
   events = [],
-  inactives = [],
   ownerView,
-  multiple,
+  multiple: defaultMultiple,
   horizontal,
   startTime,
   endTime,
   onChange,
 }) => {
+  const wrapperRef = useRef(null);
+
   const [startDate, setStartDate] = useState();
   const [endDate, setEndDate] = useState();
 
-  const [startHours, startMinutes] = startTime?.split?.(':')?.map?.(Number) || [];
-  const [endHours, endMinutes] = endTime?.split?.(':')?.map?.(Number) || [];
+  const today = useMemo(() => noTime(new Date()), []);
 
-  const isNextDay = startHours * 60 + startMinutes > endHours * 60 + endMinutes;
-
-  useDidMountEffect(() => {
-    if (onChange)
-      onChange({
-        startDate: addMinutes(addHours(startDate, startHours), startMinutes),
-        endDate: addMinutes(addHours(endDate, endHours), endMinutes),
-      });
-  }, [startDate, endDate, startHours, startMinutes, endHours, endMinutes]);
-
-  const wrapperRef = useRef(null);
-
-  const height = useMemo(
-    () => window.innerHeight - (wrapperRef?.current?.offsetTop || 0),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [wrapperRef.current],
+  const [startHours, startMinutes, endHours, endMinutes] = useMemo(
+    () => [
+      ...(startTime?.split?.(':')?.map?.(Number) || []),
+      ...(endTime?.split?.(':')?.map?.(Number) || []),
+    ],
+    [startTime, endTime],
   );
 
-  const months = Array.from({ length: MONTHS_TO_SHOW }).map((_, index) => {
-    const monthNumber = (index + currentMonth) % MONTHS.length;
-    const year = Number.parseInt(today.getFullYear() + (index + currentMonth) / MONTHS.length, 10);
-    const startOfMonthDate = startOfMonth(new Date(year, monthNumber));
-    // const endDate = endOfMonth(new Date());
-    const days = Array.from({ length: getDaysInMonth(startOfMonthDate) }).map((__, i) => {
-      const date = new Date(year, monthNumber, i + 1);
+  const time = {
+    startHours,
+    startMinutes,
+    endHours,
+    endMinutes,
+  };
 
-      return {
-        number: i + 1,
-        date,
-        inactive:
-          differenceInDays(noTime(date), noTime(today)) < 0 ||
-          inactives.some(inactive =>
-            areIntervalsOverlapping(
-              {
-                start: noTime(date),
-                end: addDays(
-                  new Date(
-                    date.getFullYear(),
-                    date.getMonth(),
-                    date.getDate(),
-                    startHours,
-                    startMinutes,
-                  ),
-                  isNextDay ? 1 : 0,
-                ),
-              },
-              {
-                start: noTime(inactive.startDate),
-                end: addDays(noTime(inactive.endDate), 1),
-              },
-            ),
-          ) ||
-          events.some(event => {
-            if (ownerView) {
-              return false;
-            }
+  const isNextDay = useMemo(
+    () => startHours * 60 + startMinutes > endHours * 60 + endMinutes,
+    [startHours, startMinutes, endHours, endMinutes],
+  );
 
-            const eventDaysDuration =
-              differenceInDays(noTime(event.endDate), noTime(event.startDate)) + 1;
+  const multiple = useMemo(
+    () => (defaultMultiple || ownerView) && !isNextDay,
+    [defaultMultiple, ownerView, isNextDay],
+  );
 
-            const selectedIntervalOnStart = {
-              start: new Date(0, 0, 0, startHours, startMinutes),
-              end: addDays(new Date(0, 0, 0, endHours, endMinutes), isNextDay ? 1 : 0),
-            };
+  const wrapperHeight = useMemo(
+    () => window.innerHeight - (wrapperRef?.current?.offsetTop || 0),
+    [],
+  );
 
-            const eventInterval = {
-              start: new Date(
-                0,
-                0,
-                selectedIntervalOnStart.end.getDate(),
-                event.canBookFirstDay ? event.startDate.getHours() : 0,
-                event.canBookFirstDay ? event.startDate.getMinutes() : 0,
-              ),
-              end: new Date(
-                0,
-                0,
-                addDays(selectedIntervalOnStart.end, eventDaysDuration - 1).getDate(),
-                event.canBookLastDay ? event.endDate.getHours() : 0,
-                event.canBookLastDay ? event.endDate.getMinutes() : 0,
-              ),
-            };
+  const calendar = useMemo(
+    () =>
+      Array.from({ length: MONTHS_TO_SHOW }).map((_, index) => {
+        const currentMonth = today.getMonth();
+        const monthNumber = (index + currentMonth) % MONTHS.length;
+        const year = Number.parseInt(
+          today.getFullYear() + (index + currentMonth) / MONTHS.length,
+          10,
+        );
+        const startOfMonthDate = startOfMonth(new Date(year, monthNumber));
 
-            const selectedIntervalOnEnd = {
-              start: addDays(
-                new Date(0, 0, eventInterval.end.getDate(), startHours, startMinutes),
-                event.canBookLastDay ? 0 : 1,
-              ),
-              end: addDays(
-                new Date(0, 0, eventInterval.end.getDate(), endHours, endMinutes),
-                event.canBookLastDay ? 0 : 1,
-              ),
-            };
+        const days = Array.from({ length: getDaysInMonth(startOfMonthDate) }).map((__, i) => {
+          const date = new Date(year, monthNumber, i + 1);
 
-            if (date.getDate() === 22 && event.id === 2) {
-              console.log('SELECTED INTERVAL ON START', selectedIntervalOnStart);
-              console.log('SELECTED INTERVAL ON END', selectedIntervalOnEnd);
-              console.log('EVENT INTERVAL', eventInterval);
-              console.log('EVENT DURATION', eventDaysDuration);
-            }
+          const dayEvents = events.filter(event =>
+            isWithinInterval(date, {
+              start: noTime(event.startDate),
+              end: noTime(event.endDate),
+            }),
+          );
 
-            if (
-              ((isEqual(date, noTime(event.startDate)) && event.canBookFirstDay) ||
-                (isEqual(date, noTime(event.endDate)) && event.canBookLastDay) ||
-                (isNextDay && isEqual(addDays(date, 1), noTime(event.startDate)))) &&
-              (areIntervalsOverlapping(selectedIntervalOnStart, eventInterval) ||
-                areIntervalsOverlapping(eventInterval, selectedIntervalOnEnd))
-            ) {
-              return true;
-            }
+          const nextDayEvents = events.filter(event =>
+            isWithinInterval(addDays(date, 1), {
+              start: noTime(event.startDate),
+              end: noTime(event.endDate),
+            }),
+          );
 
-            return areIntervalsOverlapping(
-              { start: noTime(date), end: noTime(addDays(date, isNextDay ? 1 : 0)) },
-              {
-                start: noTime(event.startDate),
-                end: addDays(noTime(event.endDate), 1),
-              },
-            );
-          }),
-        events: events.filter(event =>
-          isWithinInterval(date, {
-            start: noTime(event.startDate),
-            end: noTime(event.endDate),
-          }),
-        ),
-      };
-    });
+          return {
+            number: i + 1,
+            date,
+            events: dayEvents,
+            nextDayEvents,
+          };
+        });
 
-    return {
-      number: monthNumber,
-      name: MONTHS[monthNumber],
-      prefix: (startOfMonthDate.getDay() + 6) % 7,
-      year,
-      days,
-    };
-  });
+        return {
+          number: monthNumber,
+          name: MONTHS[monthNumber],
+          prefix: (startOfMonthDate.getDay() + 6) % 7,
+          year,
+          days,
+        };
+      }),
+    [today, JSON.stringify(events)],
+  );
 
   const handleSelectDate = date => {
     const noTimeDate = noTime(date);
     const noTimeStartDate = noTime(startDate);
     const noTimeEndDate = noTime(endDate);
 
-    if (multiple || ownerView) {
+    if (multiple) {
       if (!startDate && !endDate) {
         setStartDate(noTimeDate);
         setEndDate(noTimeDate);
@@ -236,13 +173,44 @@ export const Calendar = ({
     } else {
       setStartDate(noTimeDate);
 
-      if (startHours * 60 + startMinutes > endHours * 60 + endMinutes)
-        setEndDate(addDays(noTimeDate, 1));
+      if (isNextDay) setEndDate(addDays(noTimeDate, 1));
       else setEndDate(noTimeDate);
     }
   };
 
-  const renderDates = ({ monthNumber, year, days, prefix }) =>
+  const isDayDisabled = useCallback(
+    ({ events: dayEvents, nextDayEvents, date }) =>
+      differenceInDays(date, today) < 0 ||
+      (isNextDay ? [...dayEvents, ...nextDayEvents] : dayEvents).some(event => {
+        if (ownerView && event.canOwnerBook) {
+          return false;
+        }
+
+        const selectedInterval = {
+          start: new Date(
+            date.getFullYear(),
+            date.getMonth(),
+            date.getDate(),
+            startHours,
+            startMinutes,
+          ),
+          end: addDays(
+            new Date(date.getFullYear(), date.getMonth(), date.getDate(), endHours, endMinutes),
+            isNextDay ? 1 : 0,
+          ),
+        };
+
+        const eventInterval = {
+          start: event.canBookFirstDay ? event.startDate : noTime(event.startDate),
+          end: event.canBookLastDay ? event.endDate : noTime(addDays(event.endDate, 1)),
+        };
+
+        return areIntervalsOverlapping(selectedInterval, eventInterval);
+      }),
+    [startHours, endHours, startMinutes, endMinutes, ownerView],
+  );
+
+  const renderDays = ({ monthNumber, year, days, prefix }) =>
     [...Array.from({ length: prefix }), ...days]
       .reduce((all, one, i) => {
         const ch = Math.floor(i / 7);
@@ -264,20 +232,29 @@ export const Calendar = ({
               ) : (
                 <Day
                   key={`${dayNumber}-${monthNumber}-${year}`}
-                  noSeleclionArc={ownerView}
-                  noSelectionColor={
-                    !ownerView &&
-                    isEqual(noTime(day.date), noTime(endDate)) &&
-                    !isEqual(noTime(day.date), noTime(startDate))
+                  disabled={isDayDisabled(day)}
+                  selected={
+                    isWithinInterval(day.date, {
+                      start: startDate,
+                      end: endDate,
+                    })
+                      ? multiple || isNextDay
+                        ? isEqual(startDate, endDate)
+                          ? true
+                          : isEqual(day.date, startDate)
+                            ? 'start'
+                            : isEqual(day.date, endDate)
+                              ? 'end'
+                              : 'middle'
+                        : true
+                      : false
                   }
                   onClick={() => handleSelectDate(day.date)}
-                  selected={isWithinInterval(day.date, {
-                    start: startDate,
-                    end: endDate,
-                  })}
-                  startTime={isEqual(day.date, startDate) ? startTime : null}
-                  endTime={isEqual(day.date, endDate) ? endTime : null}
-                  {...day}
+                  noSeleclionArc={ownerView}
+                  noSelectionColor={isNextDay && isEqual(day.date, endDate)}
+                  time={time}
+                  events={day.events}
+                  date={day.date}
                 />
               ),
             )}
@@ -295,23 +272,37 @@ export const Calendar = ({
           marginTop: horizontal ? px(-40) : px(16),
           marginBottom: horizontal ? px(30) : px(18),
           fontSize: horizontal ? px(10) : px(20),
+          marginLeft: px(5),
         }}
       >
-        {monthName}&nbsp;{horizontal ? year : ''}
+        {monthName}&nbsp;{year}
       </p>
-      <div style={{ marginLeft: px(-5), marginRight: px(-10) }}>
+      <div>
         {horizontal ? (
           <Swiper className="swiper-wrapper">
-            {renderDates({ monthNumber, days, prefix, year })}
+            {renderDays({ monthNumber, days, prefix, year })}
           </Swiper>
         ) : (
           <div className="flex flex-col" style={{ gap: px(1.6) }}>
-            {renderDates({ monthNumber, days, prefix, year })}
+            {renderDays({ monthNumber, days, prefix, year })}
           </div>
         )}
       </div>
     </>
   );
+
+  useDidMountEffect(() => {
+    if (onChange)
+      onChange({
+        startDate: startDate ? addMinutes(addHours(startDate, startHours), startMinutes) : null,
+        endDate: endDate ? addMinutes(addHours(endDate, endHours), endMinutes) : null,
+      });
+  }, [startDate, endDate, startHours, startMinutes, endHours, endMinutes]);
+
+  useDidMountEffect(() => {
+    setStartDate(null);
+    setEndDate(null);
+  }, [ownerView, isNextDay, multiple, JSON.stringify(events)]);
 
   return (
     <div>
@@ -339,10 +330,12 @@ export const Calendar = ({
       </div>
       <div
         style={{
-          height: horizontal ? 'unset' : px(height),
+          height: horizontal ? 'unset' : px(wrapperHeight),
           paddingBottom: px(24),
           overflowY: horizontal ? 'unset' : 'auto',
-          overflowX: horizontal ? 'clip' : 'hidden',
+          overflowX: 'visible',
+          marginLeft: px(-5),
+          marginRight: px(-10),
         }}
         ref={wrapperRef}
       >
@@ -352,12 +345,16 @@ export const Calendar = ({
               overflowY: 'unset',
             }}
           >
-            {months.map(month => (
+            {calendar.map(month => (
               <SwiperSlide key={`${month.number}-${month.year}`}>{renderMonth(month)}</SwiperSlide>
             ))}
           </Swiper>
         ) : (
-          <div className="gap-1.6 flex flex-col">{months.map(month => renderMonth(month))}</div>
+          <div className="gap-1.6 flex flex-col">
+            {calendar.map(month => (
+              <div key={`${month.number}-${month.year}`}>{renderMonth(month)}</div>
+            ))}
+          </div>
         )}
       </div>
     </div>
