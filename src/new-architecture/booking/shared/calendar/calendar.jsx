@@ -316,7 +316,7 @@ export const Calendar = ({
         {WEEKDAYS.map((w, index) => (
           <span
             style={{
-              fontSize: 10,
+              fontSize: px(10),
               fontWeight: 300,
               color: '#fff',
               opacity: index > 4 ? 0.5 : 1,
