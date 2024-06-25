@@ -12,6 +12,10 @@ const infoIcon = (
     width="12.672"
     height="19.136"
     viewBox="0 0 12.672 19.136"
+    style={{
+      height: px(19.1),
+      width: px(12.67),
+    }}
   >
     <path
       id="Контур_3680"
@@ -29,6 +33,10 @@ const maintanenceIcon = (
     width="20.565"
     height="20.565"
     viewBox="0 0 20.565 20.565"
+    style={{
+      height: px(20.56),
+      width: px(20.56),
+    }}
   >
     <g id="wrench_icon-icons.com_71045" transform="matrix(0.966, -0.259, 0.259, 0.966, 0, 4.345)">
       <path
@@ -47,7 +55,7 @@ export const CalendarModal = props => (
       src={bgBlue}
       alt="bg-blue"
       style={{
-        width: '100%',
+        width: px(320),
         height: '100%',
         position: 'fixed',
         zIndex: -1,
