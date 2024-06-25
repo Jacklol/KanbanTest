@@ -360,7 +360,7 @@ export const Filter = () => {
       />
       <div
         style={{
-          height: seletedTarif?.id ? '100%' : '100vh',
+          height: seletedTarif?.id ? '100%' : '100dvh',
           minHeight: px(586),
           paddingRight: px(15),
           paddingBottom: px(15),
