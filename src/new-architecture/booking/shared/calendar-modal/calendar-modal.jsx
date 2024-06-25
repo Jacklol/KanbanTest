@@ -61,26 +61,23 @@ export const CalendarModal = props => (
       }}
     >
       <Calendar
-        startTime="22:00"
-        endTime="10:00"
-        // multiple
+        startTime="6:00"
+        endTime="8:00"
+        multiple
         // ownerView
         // horizontal
         onChange={e => console.log('CALENDAR ON CHANGE', e)}
-        inactives={[
-          { startDate: new Date(2024, 5, 22), endDate: new Date(2024, 5, 23) },
-          { startDate: new Date(2024, 5, 28), endDate: new Date(2024, 5, 30) },
-        ]}
         events={[
           {
             id: 1,
-            startDate: new Date(2024, 6, 3, 13),
-            endDate: new Date(2024, 6, 6, 21),
+            startDate: new Date(2024, 5, 26, 13),
+            endDate: new Date(2024, 5, 28, 21),
             onClick: () => console.log('EVENT 1'),
             color: '#FE00FF',
             icon: () => infoIcon,
             canBookFirstDay: true,
             canBookLastDay: false,
+            canOwnerBook: true,
           },
           {
             id: 2,
@@ -91,8 +88,8 @@ export const CalendarModal = props => (
             icon: () => maintanenceIcon,
             canBookFirstDay: true,
             canBookLastDay: true,
+            canOwnerBook: true,
           },
-
           {
             id: 3,
             startDate: new Date(2024, 7, 16, 9),
@@ -102,7 +99,10 @@ export const CalendarModal = props => (
             icon: () => infoIcon,
             canBookFirstDay: false,
             canBookLastDay: true,
+            canOwnerBook: true,
           },
+          { id: 4, startDate: new Date(2024, 6, 2), endDate: new Date(2024, 6, 2) },
+          { id: 5, startDate: new Date(2024, 6, 11), endDate: new Date(2024, 6, 13) },
         ]}
       />
     </div>
