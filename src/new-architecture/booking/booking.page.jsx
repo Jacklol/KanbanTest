@@ -367,7 +367,7 @@ export const BookingPage = () => {
         Demonstration Search Sport Modal
       </button>
       {show && <SearchSportModal />}
-      <CalendarModal show={showCalendarModal} onClose={() => setShowCalendarModal(false)} />
+      {/* <CalendarModal show={showCalendarModal} onClose={() => setShowCalendarModal(false)} /> */}
       <div>
         <Link
           onClick={() => {
