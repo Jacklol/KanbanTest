@@ -267,6 +267,7 @@ export const BookingPage = () => {
           backgroundRepeat: 'no-repeat',
           minHeight: px(568),
           backgroundSize: '100%',
+          height: '100dvh',
         }}
       >
         <div
@@ -366,7 +367,7 @@ export const BookingPage = () => {
         Demonstration Search Sport Modal
       </button>
       {show && <SearchSportModal />}
-      <CalendarModal show={showCalendarModal} onClose={() => setShowCalendarModal(false)} />
+      {/* <CalendarModal show={showCalendarModal} onClose={() => setShowCalendarModal(false)} /> */}
       <div>
         <Link
           onClick={() => {
