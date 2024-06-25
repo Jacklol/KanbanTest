@@ -875,4 +875,4 @@ export const IconsTypes = [
   },
 ];
 
-export default { LocationTypes, IconsType, TarifPriceType, SectorTypes, Tarifs, IconsTypes };
+export default { LocationTypes, IconsType, TarifPriceType, SectorTypes, Tariffs, IconsTypes };
