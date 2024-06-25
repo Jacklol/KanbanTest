@@ -163,10 +163,10 @@ export const Calendar = ({
             };
 
             if (date.getDate() === 22 && event.id === 2) {
-              console.log('SELECTED INTERVAL ON START', selectedIntervalOnStart);
-              console.log('SELECTED INTERVAL ON END', selectedIntervalOnEnd);
-              console.log('EVENT INTERVAL', eventInterval);
-              console.log('EVENT DURATION', eventDaysDuration);
+              // console.log('SELECTED INTERVAL ON START', selectedIntervalOnStart);
+              // console.log('SELECTED INTERVAL ON END', selectedIntervalOnEnd);
+              // console.log('EVENT INTERVAL', eventInterval);
+              // console.log('EVENT DURATION', eventDaysDuration);
             }
 
             if (

@@ -58,7 +58,7 @@ const ROUTES = [
     private_: true,
   },
   {
-    path: '/booking/:id/hints',
+    path: '/booking/hints',
     element: Hints,
     private_: true,
   },

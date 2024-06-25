@@ -12,6 +12,7 @@ export const Header = ({
   showHeaderTitle = false,
   showCrossButton = true,
   rightChildElement = false,
+  showLeftIconElement = true,
 }) => {
   const navigate = useNavigate();
   const {
@@ -65,7 +66,7 @@ export const Header = ({
             fill="#0A84FE"
           />
         </button>
-      ) : (
+      ) : showLeftIconElement ? (
         <button
           type="button"
           className="shadow-md"
@@ -86,6 +87,14 @@ export const Header = ({
             <div style={{ objectFit: 'cover', width: px(45), height: px(45) }} />
           )}
         </button>
+      ) : (
+        <div
+          type="button"
+          style={{
+            width: px(45),
+            height: px(45),
+          }}
+        />
       )}
       <div
         style={{

@@ -5,21 +5,11 @@ import React from 'react';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Icon } from '../../shared';
 import { IconsTypes, SectorTypes, Tarifs } from '../constants/types';
+import { Header } from '../shared/header';
 
 export const Hints = () => (
   <main>
-    <div className="home-add-popup-container" style={{ height: px(60) }}>
-      <div className="home-add-popup-container-overflow" style={{ height: px(60) }}>
-        <div className="home-add-popup-content">
-          <p className="absolute w-full text-center" style={{ top: px(21), lineHeight: px(27) }}>
-            Бронирование
-          </p>
-          <div className="search-menu-item-preferences-close" onClick={() => {}} aria-hidden>
-            <Icon type={TypesIcon.CLOSE} width={px(17)} height={px(17)} viewBox="0 0 17 17" />
-          </div>
-        </div>
-      </div>
-    </div>
+    <Header showHeaderTitle showLeftBackButton={false} />
     <div
       style={{
         backgroundImage: `url(${bgBlue})`,
@@ -27,7 +17,6 @@ export const Hints = () => (
         minHeight: px(568),
         backgroundSize: '100%',
         backgroundColor: '#000',
-        marginTop: px(60),
         paddingTop: px(19),
         paddingBottom: px(60),
       }}

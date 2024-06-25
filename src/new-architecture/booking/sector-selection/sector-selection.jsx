@@ -1,12 +1,15 @@
 import bgBlue from '@assets/images/bg-blue.jpg';
-import React from 'react';
+import { values } from 'lodash';
+import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
+import { Checkbox } from '../../../components/checkbox';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Icon } from '../../shared';
 import { DraggableModal } from '../../shared/modal';
 import { px } from '../../utils';
+import { IconsType } from '../constants/types';
 import { useBooking } from '../hooks';
 import { Calendar } from '../shared/calendar';
 import { Header } from '../shared/header';
@@ -14,9 +17,61 @@ import { Header } from '../shared/header';
 export const SectorSelection = () => {
   const {
     setData: setBooking,
-    data: { locations, object, selectedLocationId },
+    data: { locations, object, filterData, selectedSections },
   } = useBooking();
+  const [isObjectSearch, setIsObjectSearch] = useState(false);
+  const [sortShow, setSortShow] = useState(false);
+  const [sortSelected, setSortSelected] = useState('default');
   const navigate = useNavigate();
+
+  useLayoutEffect(() => {
+    if (!filterData) {
+      setBooking({
+        filterData: Number(localStorage.getItem('filter_data')) || 0,
+      });
+    }
+  }, [filterData]);
+
+  useLayoutEffect(() => {
+    if (filterData) {
+      localStorage.setItem('filter_data', filterData);
+    }
+  }, [filterData]);
+
+  const filteredSectors = useMemo(() => {
+    const foundArraySection = [];
+
+    if (selectedSections && filterData?.activeFilters) {
+      return 123;
+    }
+
+    return selectedSections.filter(section => {
+      // eslint-disable-next-line no-restricted-syntax
+      for (const element of filterData.activeFilters) {
+        const { conditions, conditionsUnInclude } = IconsType[element];
+
+        const checkMatch = item => {
+          if (conditions.includes(item)) {
+            return true;
+          }
+          if (conditionsUnInclude.includes(item)) {
+            return false;
+          }
+          return conditions.some(cond => checkMatch(cond));
+        };
+
+        foundArraySection.push(filterData.activeFilters.every(filter => checkMatch(filter)));
+      }
+
+      return foundArraySection;
+    });
+  }, []);
+
+  useEffect(() => {
+    console.log('filteredSectors', filteredSectors);
+    console.log('selectedSections', selectedSections);
+    console.log('selectedSections', filterData.activeFilters);
+  });
 
   return (
     <main>
@@ -25,7 +80,11 @@ export const SectorSelection = () => {
           navigate(`/booking/${object?.id}/filter`);
         }}
       >
-        <div>
+        <div
+          style={{
+            marginTop: px(-20),
+          }}
+        >
           <Header
             showHeaderTitle
             showLeftBackButton={false}
@@ -59,9 +118,13 @@ export const SectorSelection = () => {
               <button
                 className="flex items-center justify-center"
                 type="button"
+                onClick={() => {
+                  setIsObjectSearch(false);
+                }}
                 style={{
                   width: px(45),
                   height: px(45),
+                  opacity: isObjectSearch ? '50%' : '100%',
                 }}
               >
                 <Icon
@@ -74,9 +137,13 @@ export const SectorSelection = () => {
               <button
                 className="relative flex items-center justify-center"
                 type="button"
+                onClick={() => {
+                  setIsObjectSearch(true);
+                }}
                 style={{
                   width: px(45),
                   height: px(45),
+                  opacity: isObjectSearch ? '100%' : '50%',
                 }}
               >
                 {/* TODO: icon changed when type changed */}
@@ -101,9 +168,10 @@ export const SectorSelection = () => {
                   />
                 </div>
               </button>
-              <button
+              <Link
                 className="flex items-center justify-center"
                 type="button"
+                to={`/booking/${object?.id}/filter`}
                 style={{
                   width: px(45),
                   height: px(45),
@@ -118,11 +186,11 @@ export const SectorSelection = () => {
                   height={px(19)}
                   viewBox="0 0 20 19"
                 />
-              </button>
+              </Link>
               <Link
                 className="flex items-center justify-center"
                 onClick={() => {}}
-                to={`/booking/${object?.id}/access-reservation`}
+                to="/booking/hints"
                 style={{
                   width: px(45),
                   height: px(45),
@@ -141,6 +209,9 @@ export const SectorSelection = () => {
               <button
                 className="flex items-center justify-center"
                 type="button"
+                onClick={() => {
+                  setSortShow(true);
+                }}
                 style={{
                   width: px(45),
                   height: px(45),
@@ -157,31 +228,166 @@ export const SectorSelection = () => {
                 />
               </button>
             </div>
-            <div>
-              <Calendar horizontal />
-            </div>
+
             <div
-              className="opacyty-50"
               style={{
-                color: 'white',
+                marginBottom: px(5),
               }}
             >
-              <h3
+              <Calendar horizontal />
+            </div>
+
+            {isObjectSearch ? (
+              <div
+                className="opacity-50"
                 style={{
-                  fontSize: px(32),
+                  color: 'white',
                 }}
               >
-                Поиск по дате
-              </h3>
-              <p>
-                Чтобы загрузить объекты, выберите нажатием нужные даты, прокручивая влево - вправо,
-                календарную сетку. Параметры заезда и выезда отобразятся на календаре если выделить
-                объект нажатием. Синим цветом отображается итоговая сумма
-              </p>
-            </div>
+                <h3
+                  className="font-light"
+                  style={{
+                    fontSize: px(32),
+                    marginBottom: px(6),
+                    lineHeight: px(18),
+                  }}
+                >
+                  Поиск по объекту
+                </h3>
+                <p
+                  className="font-normal"
+                  style={{
+                    fontSize: px(15),
+                  }}
+                >
+                  Чтобы загрузить свободные даты, выберите нажатием нужный объект
+                </p>
+              </div>
+            ) : (
+              <div
+                className="opacity-50"
+                style={{
+                  color: 'white',
+                }}
+              >
+                <h3
+                  className="font-light"
+                  style={{
+                    fontSize: px(32),
+                    marginBottom: px(6),
+                    lineHeight: px(18),
+                  }}
+                >
+                  Поиск по дате
+                </h3>
+                <p
+                  className="font-normal"
+                  style={{
+                    fontSize: px(15),
+                  }}
+                >
+                  Чтобы загрузить объекты, выберите нажатием нужные даты, прокручивая влево -
+                  вправо, календарную сетку. Параметры заезда и выезда отобразятся на календаре если
+                  выделить объект нажатием. Синим цветом отображается итоговая сумма
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </DraggableModal>
+      {sortShow && (
+        <DraggableModal
+          onClose={() => {
+            setSortShow(false);
+          }}
+          isLine={false}
+        >
+          <div
+            style={{
+              marginTop: px(-20),
+            }}
+          >
+            <Header
+              showCrossButton
+              showHeaderTitle
+              showLeftIconElement={false}
+              showLeftBackButton={false}
+              backHandler={() => {
+                setSortShow(false);
+              }}
+            />
+          </div>
+
+          <div
+            style={{
+              height: '100%',
+              backgroundImage: `url(${bgBlue})`,
+              backgroundRepeat: 'no-repeat',
+              backgroundSize: '100% auto',
+              backgroundPosition: 'center top',
+              backgroundAttachment: 'fixed',
+              paddingRight: px(15),
+              paddingLeft: px(15),
+            }}
+          >
+            <div
+              className="flex justify-center"
+              style={{
+                paddingTop: px(29),
+                paddingBottom: px(43),
+              }}
+            >
+              <div style={{ width: px(30) }}>
+                <Icon
+                  style={{
+                    opacity: '50%',
+                  }}
+                  type={TypesIcon.SETTINGSBOOKING}
+                  width={px(20)}
+                  height={px(19)}
+                  viewBox="0 0 20 19"
+                />
+              </div>
+              <h4 style={{ fontSize: px(32), color: 'white', opacity: '50%' }}>Сортировка</h4>
+            </div>
+
+            <div>
+              {[
+                { label: 'По умолчанию', value: 'default' },
+                { label: 'По цене', value: 'price' },
+                // frizone first after fo nomber sectors:
+                { label: 'Последовательно', value: 'consistently' },
+                { label: 'Сначала акции', value: 'discounts' },
+              ].map(item => (
+                <div
+                  key={item?.value}
+                  className="flex flex-row items-center justify-between"
+                  style={{
+                    marginBottom: px(50),
+                  }}
+                >
+                  <span
+                    style={{
+                      color: 'white',
+                      fontSize: px(20),
+                      opacity: sortSelected === item?.value ? '100%' : '50%',
+                    }}
+                  >
+                    {item?.label}
+                  </span>
+                  <Checkbox
+                    checked={sortSelected === item?.value}
+                    value={item?.value}
+                    onChange={() => {
+                      setSortSelected(item?.value);
+                    }}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </DraggableModal>
+      )}
     </main>
   );
 };

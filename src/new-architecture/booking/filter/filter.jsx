@@ -265,6 +265,12 @@ export const Filter = () => {
     [selectedLocations],
   );
 
+  useEffect(() => {
+    setBooking({
+      selectedSections: allSections,
+    });
+  }, [allSections]);
+
   const conditions = useMemo(() => {
     const allPlace = allSections?.flatMap(({ place }) => place);
     const allPlaceNames = allPlace?.flatMap(({ name }) => name);
@@ -602,7 +608,7 @@ export const Filter = () => {
                   <span
                     style={{
                       color: '#0A84FE',
-                      fontSize: px(15),
+                      fontSize: px(32),
                       lineHeight: px(38),
                     }}
                   >
@@ -680,7 +686,7 @@ export const Filter = () => {
                     <span
                       style={{
                         color: '#0A84FE',
-                        fontSize: px(15),
+                        fontSize: px(32),
                         lineHeight: px(38),
                       }}
                     >
