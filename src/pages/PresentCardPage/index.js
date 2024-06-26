@@ -108,6 +108,7 @@ export const PresentCardPage = () => {
   const navigate = useNavigate();
   const { state } = useLocation();
   const card = useSelector(cardSelector);
+  const [load, setLoad] = useState(false);
   const date = new Date();
   const currentMonth = date.getMonth();
   const [showPeriodEndPicker, setShowPeriodEndPicker] = useState(false);
@@ -146,6 +147,7 @@ export const PresentCardPage = () => {
     });
   };
   const onCLickButtonSubmit = async () => {
+    setLoad(true);
     try {
       setDisabledButtonSubmit(true);
       const jsonData = {
@@ -189,6 +191,7 @@ export const PresentCardPage = () => {
       console.error('An error occurred:', error);
     } finally {
       setDisabledButtonSubmit(false);
+      setLoad(false);
     }
   };
 
@@ -291,11 +294,6 @@ export const PresentCardPage = () => {
                 }`
               : '',
           },
-          /* {
-            id: 3,
-            title: { label: 'Статус карты' },
-            value: `${card?.cardDiscount}%`,
-          }, */
         ]}
         clickable
       />
@@ -412,7 +410,7 @@ export const PresentCardPage = () => {
         onClick={onCLickButtonSubmit}
         disabled={disabledButtonSubmit}
       >
-        Вручить карту
+        {load ? <span className="loader-btn" /> : 'Вручить карту'}
       </Button>
       {showAlertInvalidId && (
         <CustomAlert

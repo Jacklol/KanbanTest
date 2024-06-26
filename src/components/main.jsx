@@ -23,7 +23,7 @@ export const Main = ({
   titleWidth,
   marginTop,
   paddingTop,
-  fixed
+  fixed,
   // eslint-disable-next-line sonarjs/cognitive-complexity
 }) => {
   const navigete = useNavigate();
@@ -51,7 +51,7 @@ export const Main = ({
                 className="absolute left-0 right-0 flex flex-row items-center justify-center"
               >
                 <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
-                  ID 484949
+                  ID {withUserId}
                 </p>
               </div>
             )}

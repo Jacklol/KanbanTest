@@ -41,11 +41,6 @@ export const Filter = () => {
     [caughtReleaseChecked, isCatchRate, instCatchRate, custumTarifData],
   );
 
-  const buttonIsActive = useMemo(
-    () => seletedTarif?.id && activeFilters?.length > 0 && isTarifSelected,
-    [seletedTarif, activeFilters, isTarifSelected],
-  );
-
   useLayoutEffect(() => {
     if (!selectedLocationId) {
       setBooking({
@@ -270,6 +265,12 @@ export const Filter = () => {
     [selectedLocations],
   );
 
+  useEffect(() => {
+    setBooking({
+      selectedSections: allSections,
+    });
+  }, [allSections]);
+
   const conditions = useMemo(() => {
     const allPlace = allSections?.flatMap(({ place }) => place);
     const allPlaceNames = allPlace?.flatMap(({ name }) => name);
@@ -337,11 +338,16 @@ export const Filter = () => {
         }
         return 0;
       });
-  }, [selectedLocations, activeFilters, conditions, allSections]);
+  }, [selectedLocations, conditions, allSections]);
 
   useEffect(() => {
     setIconsArray(icons);
   }, [icons]);
+
+  const buttonIsActive = useMemo(
+    () => seletedTarif?.id && activeFilters.length > 0 && isTarifSelected,
+    [seletedTarif, activeFilters, isTarifSelected],
+  );
 
   return (
     <main>
@@ -354,7 +360,8 @@ export const Filter = () => {
       />
       <div
         style={{
-          minHeight: px(568),
+          height: seletedTarif?.id ? '100%' : '100dvh',
+          minHeight: px(586),
           paddingRight: px(15),
           paddingBottom: px(15),
           paddingLeft: px(15),
@@ -481,29 +488,33 @@ export const Filter = () => {
                   <button
                     className="flex items-center justify-center"
                     style={{
-                      opacity: icon?.active && seletedTarif?.id ? '100%' : '50%',
+                      opacity: icon?.active && isTarifSelected ? '100%' : '50%',
                       width: px(42),
                       height: px(43),
                       borderRadius: px(10),
                       borderWidth: px(1),
-                      borderColor: icon.checked && seletedTarif?.id ? '#0A84FE' : '#444444',
+                      borderColor: icon.checked && isTarifSelected ? '#0A84FE' : '#444444',
                     }}
                     type="button"
-                    disabled={!icon?.active && seletedTarif?.id}
+                    disabled={!icon?.active && !isTarifSelected}
                     onClick={() => {
-                      const index = iconsArray.findIndex(item => item.key === icon?.key);
-                      iconsArray[index].checked = !iconsArray[index].checked;
-                      setIconsArray([...iconsArray]);
+                      if (icon?.active && isTarifSelected) {
+                        const indexIcon = iconsArray.findIndex(item => item.key === icon?.key);
+                        iconsArray[indexIcon].checked = !iconsArray[indexIcon].checked;
+                        setIconsArray([...iconsArray]);
 
-                      if (!icon.checked) {
-                        activeFilters.splice(activeFilters.indexOf(icon?.key), 1);
+                        const indexFilter = activeFilters.indexOf(icon?.key);
+
+                        if (indexFilter >= 0) {
+                          activeFilters.splice(activeFilters.indexOf(icon?.key), 1);
+                        }
+
+                        if (indexFilter < 0) {
+                          activeFilters.push(icon?.key);
+                        }
+
+                        setActiveFilters([...activeFilters]);
                       }
-
-                      if (icon.checked) {
-                        activeFilters.push(icon?.key);
-                      }
-
-                      setActiveFilters(activeFilters);
                     }}
                   >
                     {icon.iconJsx}
@@ -597,7 +608,7 @@ export const Filter = () => {
                   <span
                     style={{
                       color: '#0A84FE',
-                      fontSize: px(15),
+                      fontSize: px(32),
                       lineHeight: px(38),
                     }}
                   >
@@ -675,7 +686,7 @@ export const Filter = () => {
                     <span
                       style={{
                         color: '#0A84FE',
-                        fontSize: px(15),
+                        fontSize: px(32),
                         lineHeight: px(38),
                       }}
                     >
@@ -910,32 +921,34 @@ export const Filter = () => {
                 </div>
               </div>
             ))}
-
-            <button
-              disabled={!buttonIsActive}
-              style={{
-                width: px(290),
-                height: px(60),
-                backgroundColor: '#0A84FE',
-                color: 'white',
-                fontSize: px(20),
-                opacity: buttonIsActive ? '100%' : '50%',
-              }}
-              type="button"
-              onClick={() => {
-                setBooking({
-                  filterData: {
-                    counterGuests,
-                    activeFilters,
-                    seletedTarif,
-                    counterHelpers,
-                    custumTarifData,
-                  },
-                });
-              }}
-            >
-              Применить
-            </button>
+            <div style={{ backgroundColor: 'black' }}>
+              <button
+                disabled={!buttonIsActive}
+                style={{
+                  width: px(290),
+                  height: px(60),
+                  backgroundColor: '#0A84FE',
+                  color: 'white',
+                  fontSize: px(20),
+                  opacity: buttonIsActive ? '100%' : '50%',
+                }}
+                type="button"
+                onClick={() => {
+                  setBooking({
+                    filterData: {
+                      counterGuests,
+                      activeFilters,
+                      seletedTarif,
+                      counterHelpers,
+                      custumTarifData,
+                    },
+                  });
+                  navigate(`/booking/${object?.id}/sector-selection`);
+                }}
+              >
+                Применить
+              </button>
+            </div>
           </div>
         )}
       </div>

@@ -1,3 +1,4 @@
+/* eslint-disable no-unsafe-optional-chaining */
 /* eslint-disable sonarjs/no-duplicate-string */
 /* eslint-disable jsx-a11y/media-has-caption */
 /* eslint-disable consistent-return */
@@ -19,7 +20,11 @@ import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { authSelector } from '../../selectors/auth';
 import { favouritesSelector } from '../../selectors/favourites';
-import { guideGallerySelector, guideNewsSelector } from '../../selectors/guide';
+import {
+  guideGallerySelector,
+  guideNewsSelector,
+  guideReviewSelector,
+} from '../../selectors/guide';
 import { TypesIcon } from '../../types/TypesIcon';
 import { GetDirectionsModal } from '../object/components/get-directions-modal';
 import { CircleButton, Icon } from '../shared';
@@ -30,7 +35,7 @@ export const GuidePage = () => {
   const { pathname } = useLocation();
   const { id } = useParams();
   const { showSearch, setShowSearch } = useContext(StateContext);
-
+  const reviews = useSelector(guideReviewSelector);
   const [showAdPopup, setShowAdPopup] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
   const [showAdd, setShowAdd] = useState(false);
@@ -190,18 +195,31 @@ export const GuidePage = () => {
                 gap: px(11),
               }}
             >
-              <div className="flex flex-row" style={{ gap: px(4.7) }}>
+              <div
+                className="flex flex-row"
+                style={{ gap: px(4.7) }}
+                aria-hidden
+                onClick={() => {
+                  navigate(`/guide-feedback`);
+                }}
+              >
                 {[1, 2, 3, 4, 5].map(e => (
                   <Icon
                     key={e}
-                    type={TypesIcon.LITTLEFEEDBACKSTARBORDER}
+                    type={
+                      reviews?.map(item => item.totalRating).reduce((acc, curr) => acc + curr, 0) /
+                        reviews?.length >=
+                      e - 0.5
+                        ? TypesIcon.LITTLEFEEDBACKSTARFILL
+                        : TypesIcon.LITTLEFEEDBACKSTARBORDER
+                    }
                     width={px(15)}
                     height={px(16)}
                     viewBox="0 0 15 16"
                   />
                 ))}
               </div>
-              <p>0</p>
+              <p>{reviews?.length}</p>
               <p>Отзывов</p>
             </div>
             <div

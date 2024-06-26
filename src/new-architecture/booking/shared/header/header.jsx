@@ -6,7 +6,14 @@ import { Icon } from '../../../shared';
 import { px } from '../../../utils';
 import { useBooking } from '../../hooks';
 
-export const Header = ({ backHandler, showLeftBackButton = false, showHeaderTitle = false }) => {
+export const Header = ({
+  backHandler,
+  showLeftBackButton = false,
+  showHeaderTitle = false,
+  showCrossButton = true,
+  rightChildElement = false,
+  showLeftIconElement = true,
+}) => {
   const navigate = useNavigate();
   const {
     data: { object },
@@ -19,20 +26,17 @@ export const Header = ({ backHandler, showLeftBackButton = false, showHeaderTitl
 
   return (
     <div
+      className="flex flex-row content-center items-center justify-between"
       style={{
-        display: 'flex',
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignContent: 'center',
-        alignItems: 'center',
         maxHeight: px(60),
         width: '100%',
         paddingTop: px(10),
         paddingRight: px(28),
         paddingBottom: px(5),
         paddingLeft: px(15),
-        borderWidth: px(0.2),
+        borderBottomWidth: px(0.2),
         borderColor: '#707070',
+        backgroundColor: 'white',
       }}
     >
       {showLeftBackButton ? (
@@ -62,7 +66,7 @@ export const Header = ({ backHandler, showLeftBackButton = false, showHeaderTitl
             fill="#0A84FE"
           />
         </button>
-      ) : (
+      ) : showLeftIconElement ? (
         <button
           type="button"
           className="shadow-md"
@@ -83,6 +87,14 @@ export const Header = ({ backHandler, showLeftBackButton = false, showHeaderTitl
             <div style={{ objectFit: 'cover', width: px(45), height: px(45) }} />
           )}
         </button>
+      ) : (
+        <div
+          type="button"
+          style={{
+            width: px(45),
+            height: px(45),
+          }}
+        />
       )}
       <div
         style={{
@@ -104,32 +116,43 @@ export const Header = ({ backHandler, showLeftBackButton = false, showHeaderTitl
           <span />
         )}
       </div>
-      <button
-        type="button"
-        onClick={() => {
-          if (backHandler) {
-            backHandler();
-            return;
-          }
-          navigate(-1);
-        }}
-        style={{
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          width: px(17),
-          height: px(17),
-        }}
-      >
-        <Icon
-          type={TypesIcon.CROSS}
-          width={px(17)}
-          height={px(17)}
-          viewBox="0 0 17 17"
-          color="black"
-          fill="black"
-        />
-      </button>
+      {showCrossButton ? (
+        <button
+          type="button"
+          onClick={() => {
+            if (backHandler) {
+              backHandler();
+              return;
+            }
+            navigate(-1);
+          }}
+          style={{
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            width: px(17),
+            height: px(17),
+          }}
+        >
+          <Icon
+            type={TypesIcon.CROSS}
+            width={px(17)}
+            height={px(17)}
+            viewBox="0 0 17 17"
+            color="black"
+            fill="black"
+          />
+        </button>
+      ) : (
+        <div
+          style={{
+            width: px(17),
+            height: px(17),
+          }}
+        >
+          {rightChildElement && { rightChildElement }}
+        </div>
+      )}
     </div>
   );
 };

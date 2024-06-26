@@ -267,6 +267,7 @@ export const BookingPage = () => {
           backgroundRepeat: 'no-repeat',
           minHeight: px(568),
           backgroundSize: '100%',
+          height: '100dvh',
         }}
       >
         <div

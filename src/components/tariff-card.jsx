@@ -101,7 +101,7 @@ export const TariffCard = ({
           priceColor ? `text-[${priceColor}]` : discount === 0 ? 'text-[#39CA1C]' : 'text-[#FF0A0A]'
         } font-normal`}
       >
-        {(discount && price ? Math.min(discount, price) : price) || 0}
+        {(discount && price ? Math.ceil(Math.min(discount, price)) : price) || 0}
       </p>
     )}
     {priceDiscountAction === 'action' && (
@@ -118,7 +118,7 @@ export const TariffCard = ({
               : 'text-[#FF0A0A]'
         } font-normal`}
       >
-        {(promotion && price ? Math.min(promotion, price) : price) || 0}
+        {(promotion && price ? Math.ceil(Math.min(promotion, price)) : price) || 0}
       </p>
     )}
     {priceDiscountAction === 'price' && (
