@@ -1,4 +1,6 @@
 import bgBlue from '@assets/images/bg-blue-c.jpg';
+import schema from '@assets/images/schema.png';
+import clnd from '@assets/images/clnd.png';
 import { px } from '@utils';
 import React from 'react';
 

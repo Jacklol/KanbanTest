@@ -8,6 +8,7 @@ import { AccessReservation } from './access-reservation';
 import { BookableObject } from './bookable-object';
 import { BookingPage } from './booking.page';
 import { BookingProvider } from './context/booking.context';
+import { DescriptionPage } from './description';
 import { Filter } from './filter';
 import { Hints } from './hints';
 import { useBooking } from './hooks';
@@ -30,6 +31,11 @@ const ROUTES = [
   {
     path: '/booking/:id/terms-and-conditions',
     element: TermsAndConditions,
+    private_: true,
+  },
+  {
+    path: '/booking/:id/description',
+    element: DescriptionPage,
     private_: true,
   },
   {
