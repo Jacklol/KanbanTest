@@ -5,7 +5,7 @@ import React, { useEffect, useState } from 'react';
 
 import { px } from '../new-architecture/utils';
 
-export const TruncatedComponent = ({ text }) => {
+export const TruncatedComponent = ({ text, style }) => {
   const [clippedText, setClippedText] = useState('');
   const [expanded, setExpanded] = useState(false);
 
@@ -52,6 +52,7 @@ export const TruncatedComponent = ({ text }) => {
             fontWeight: 400,
             whiteSpace: 'pre-wrap',
             overflowWrap: 'break-word',
+            ...style,
           }}
         >
           {clippedText}{' '}
@@ -63,7 +64,7 @@ export const TruncatedComponent = ({ text }) => {
         </div>
       )}
       {expanded && (
-        <div style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
+        <div style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400, ...style }}>
           {text}{' '}
           <span aria-hidden onClick={() => setExpanded(false)}>
             <u>скрыть</u>
