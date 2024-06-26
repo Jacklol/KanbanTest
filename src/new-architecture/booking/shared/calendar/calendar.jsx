@@ -47,7 +47,7 @@ const MONTHS = [
   'Декабрь',
 ];
 
-const MONTHS_TO_SHOW = 2;
+const MONTHS_TO_SHOW = 24;
 
 export const Calendar = ({
   events = [],

@@ -91,6 +91,8 @@ export const FishingMenu = () => {
             >
               {sortedSectors?.map(item => (
                 <Sector
+                  locations={locations}
+                  selectedLocationId={selectedLocationId}
                   id={item?.id}
                   key={item?.id}
                   sector={mapSectorToFields(item, locations, selectedLocationId)}

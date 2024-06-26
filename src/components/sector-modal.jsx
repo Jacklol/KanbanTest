@@ -109,6 +109,8 @@ export const SectorModal = ({
           >
             {data?.map(item => (
               <Sector
+                locations={locations}
+                selectedLocationId={selectedLocationId}
                 key={item?.id}
                 sector={mapSectorToFields(item, locations, selectedLocationId)}
                 // sectorNumber={item?.sectorNumber}

@@ -19,7 +19,7 @@ export const Filter = () => {
   } = useBooking();
   const navigate = useNavigate();
   const [activeFilters, setActiveFilters] = useState([]);
-  const [seletedTarif, setSeletedTarif] = useState({});
+  const [seletedTarifff, setSeletedTarif] = useState({});
   const [counterGuests, setCounterGuests] = useState(1);
   const [counterHelpers, setCounterHelpers] = useState(0);
   const [iconsArray, setIconsArray] = useState([]);
@@ -66,8 +66,8 @@ export const Filter = () => {
   );
 
   const selectedRates = useMemo(
-    () => allRates?.filter(rate => rate.type === seletedTarif.type),
-    [seletedTarif, allRates],
+    () => allRates?.filter(rate => rate.type === seletedTarifff.type),
+    [seletedTarifff, allRates],
   );
 
   const getTspanPromotion = () => {
@@ -168,22 +168,22 @@ export const Filter = () => {
 
     if (isTarifSelected) {
       if (caughtReleaseChecked) {
-        const trarif = tarifs.find(item => item.type === seletedTarif.type);
-        trarif.price = trarif.cost * 1 + seletedTarif.caughtValue * 1;
+        const trarif = tarifs.find(item => item.type === seletedTarifff.type);
+        trarif.price = trarif.cost * 1 + seletedTarifff.caughtValue * 1;
       }
 
       if (isCatchRate) {
-        const trarif = tarifs.find(item => item.type === seletedTarif.type);
-        trarif.price = trarif.cost * 1 + seletedTarif.withNormValue * 1;
+        const trarif = tarifs.find(item => item.type === seletedTarifff.type);
+        trarif.price = trarif.cost * 1 + seletedTarifff.withNormValue * 1;
       }
 
       if (instCatchRate) {
-        const trarif = tarifs.find(item => item.type === seletedTarif.type);
-        trarif.price = trarif.cost * 1 + seletedTarif.withoutNormValue * 1;
+        const trarif = tarifs.find(item => item.type === seletedTarifff.type);
+        trarif.price = trarif.cost * 1 + seletedTarifff.withoutNormValue * 1;
       }
 
       if (custumTarifData.checked) {
-        const trarif = tarifs.find(item => item.type === seletedTarif.type);
+        const trarif = tarifs.find(item => item.type === seletedTarifff.type);
         trarif.price = trarif.cost * 1 + custumTarifData.item.value * 1;
       }
     }
@@ -193,7 +193,7 @@ export const Filter = () => {
     allRates,
     selectedRates,
     isTarifSelected,
-    seletedTarif,
+    seletedTarifff,
     isTarifSelected,
     isCatchRate,
     instCatchRate,
@@ -309,7 +309,7 @@ export const Filter = () => {
   };
 
   const icons = useMemo(() => {
-    const foundElementType = type => !!allSections?.some(el => el.type.includes(type));
+    const foundElementType = type => !!allSections?.some(el => type.includes(el.type));
     return Object.entries(IconsType)
       .map(([key, value]) => ({ key, ...value }))
       .map(item => ({
@@ -345,8 +345,8 @@ export const Filter = () => {
   }, [icons]);
 
   const buttonIsActive = useMemo(
-    () => seletedTarif?.id && activeFilters.length > 0 && isTarifSelected,
-    [seletedTarif, activeFilters, isTarifSelected],
+    () => seletedTarifff?.id && activeFilters.length > 0 && isTarifSelected,
+    [seletedTarifff, activeFilters, isTarifSelected],
   );
 
   return (
@@ -360,7 +360,7 @@ export const Filter = () => {
       />
       <div
         style={{
-          height: seletedTarif?.id ? '100%' : '100dvh',
+          height: seletedTarifff?.id ? '100%' : '100dvh',
           minHeight: px(586),
           paddingRight: px(15),
           paddingBottom: px(15),
@@ -540,7 +540,7 @@ export const Filter = () => {
                       resetAllCheckboxeds();
                       setActiveFilters([]);
                     }}
-                    borderColor={seletedTarif?.id === tariff?.id ? '#0A84FE' : '#444444'}
+                    borderColor={seletedTarifff?.id === tariff?.id ? '#0A84FE' : '#444444'}
                     key={priceType}
                     price={counterGuests ? price * counterGuests : price}
                     startTime={periodsStart}
@@ -556,7 +556,7 @@ export const Filter = () => {
           </div>
         </div>
 
-        {seletedTarif?.id && (
+        {seletedTarifff?.id && (
           <div>
             <div
               className="flex flex-row justify-between"
@@ -717,7 +717,7 @@ export const Filter = () => {
               </div>
             )}
 
-            {seletedTarif?.isCaught && (
+            {seletedTarifff?.isCaught && (
               <div
                 className="flex flex-row justify-between"
                 style={{
@@ -767,7 +767,7 @@ export const Filter = () => {
                 </div>
               </div>
             )}
-            {seletedTarif.isWithoutNorm && (
+            {seletedTarifff.isWithoutNorm && (
               <div
                 className="flex flex-row justify-between"
                 style={{
@@ -817,7 +817,7 @@ export const Filter = () => {
                 </div>
               </div>
             )}
-            {seletedTarif?.isWithNorm && (
+            {seletedTarifff?.isWithNorm && (
               <div
                 className="flex flex-row justify-between"
                 style={{
@@ -867,7 +867,7 @@ export const Filter = () => {
                 </div>
               </div>
             )}
-            {seletedTarif?.customRates.map(item => (
+            {seletedTarifff?.customRates.map(item => (
               <div
                 key={item.name}
                 className="flex flex-row justify-between"
@@ -938,7 +938,7 @@ export const Filter = () => {
                     filterData: {
                       counterGuests,
                       activeFilters,
-                      seletedTarif,
+                      seletedTarifff,
                       counterHelpers,
                       custumTarifData,
                     },
