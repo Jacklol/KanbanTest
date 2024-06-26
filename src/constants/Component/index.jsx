@@ -1093,6 +1093,14 @@ export const createFeedbackPageCriterion = [
   { id: 5, objectKey: 'paymentEstimate', title: 'Оплата' },
 ];
 
+export const createGuideFeedbackPage = [
+  { id: 1, objectKey: 'talking', title: 'Общение' },
+  { id: 2, objectKey: 'service', title: 'Сервис' },
+  { id: 3, objectKey: 'knowlige', title: 'Знания' },
+  { id: 4, objectKey: 'payment', title: 'Оплата' },
+  { id: 5, objectKey: 'result', title: 'Результат' },
+];
+
 export const createFeedbackPageFeedbackButtonIcons = [
   {
     id: 1,
@@ -1109,6 +1117,25 @@ export const createFeedbackPageFeedbackButtonIcons = [
     iconHeight: px(1),
     viewBox: '0 0 16.5 1',
     title: 'Что вас огорчило?',
+  },
+];
+
+export const createFeedbackButtonIcons = [
+  {
+    id: 1,
+    iconType: TypesIcon.PLUSFORBUTTON,
+    iconWidth: px(16.971),
+    iconHeight: px(16.971),
+    viewBox: '0 0 16.971 16.971',
+    title: 'Что понравилось?',
+  },
+  {
+    id: 2,
+    iconType: TypesIcon.MINUSFORBUTTON,
+    iconWidth: px(16.5),
+    iconHeight: px(1),
+    viewBox: '0 0 16.5 1',
+    title: 'Что огорчило?',
   },
 ];
 
