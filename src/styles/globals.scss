@@ -66,3 +66,27 @@ main {
   position: relative !important;
   top: px(-60) !important;
 }
+
+.loader {
+  width: px(50);
+  height: px(50);
+  border-radius: 50%;
+  border: px(4) solid rgba(255, 255, 255, 0.3);
+  border-right-color: rgba(255, 255, 255, 0.9);
+  position: relative;
+  animation: s4 1s infinite linear;
+}
+
+.loader-btn {
+  width: px(30);
+  height: px(30);
+  border-radius: 50%;
+  border: px(3) solid rgba(255, 255, 255, 0.3);
+  border-right-color: rgba(255, 255, 255, 0.9);
+  position: relative;
+  animation: s4 1s infinite linear;
+}
+
+@keyframes s4 {
+  100% {transform: rotate(1turn)}
+}

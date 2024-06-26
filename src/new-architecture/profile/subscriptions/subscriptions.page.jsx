@@ -552,11 +552,15 @@ export const SubscriptionsPage = () => {
                 (type === 'OBJECT_SUB' && !subscription?.owned)
               }
             >
-              {type === 'OBJECT_SUB'
-                ? 'Подтвердить'
-                : subscription?.owned && unchanged
-                  ? 'Оплачена и активна'
-                  : 'Оплатить'}
+              {fetchLoading ? (
+                <span className="loader-btn" />
+              ) : type === 'OBJECT_SUB' ? (
+                'Подтвердить'
+              ) : subscription?.owned && unchanged ? (
+                'Оплачена и активна'
+              ) : (
+                'Оплатить'
+              )}
             </Button>
           </div>
           {showPaymentModal && (

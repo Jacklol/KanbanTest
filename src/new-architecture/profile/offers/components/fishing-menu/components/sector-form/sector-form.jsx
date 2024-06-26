@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 
 import { deleteSection } from '../../../../../../../api/section';
+import { LoaderComponent } from '../../../../../../../components';
 import { Button } from '../../../../../../../components/button';
 import {
   alphabet,
@@ -39,8 +40,9 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
   const [showNumberPicker, setShowNumberPicker] = useState();
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [creation, setCreation] = useState(!defaultSector);
-  const [loading, setLoading] = useState(false);
+  // const [loading, setLoading] = useState(false);
   const [error, setError] = useState();
+  const [isLoading, setIsLoading] = useState(false);
 
   const selectedLocation = useMemo(
     () =>
@@ -101,11 +103,12 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
 
   return (
     <>
+      {isLoading && <LoaderComponent />}
       <div
         className="flex justify-center"
         style={{
           marginTop: locationCategory === 'FISHING' ? px(11) : px(20),
-          marginBottom: locationCategory === 'FISHING' ? px(20) : px(20),
+          marginBottom: px(20),
         }}
       >
         <Sector sector={sectorFields} />
@@ -199,13 +202,16 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
         <>
           <CreateSimilar onSubmit={similar => setSectorFields(mapSectorToFields(similar))} />
           <Propagate
-            onSubmit={(from, to) =>
+            onSubmit={(from, to) => {
+              setIsLoading(true);
               mapFieldsToPayload(sectorFields).then(sector =>
                 propagateSector(sector, selectedLocation, from, to)?.then(() =>
-                  updateProfile()?.then(onClose),
+                  updateProfile()
+                    ?.then(() => setIsLoading(false))
+                    ?.then(onClose),
                 ),
-              )
-            }
+              );
+            }}
           />
         </>
       )}
@@ -217,11 +223,11 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
           lineHeight={26}
           height={60}
           borderRadius={0}
-          disabled={loading}
+          disabled={isLoading}
           // onClick={sectorId ? updateData : sendData}
           onClick={() => {
             if (!validate()) return;
-            setLoading(true);
+            setIsLoading(true);
             sectorRequest(
               sectorFields,
               creation ? selectedLocation : undefined,
@@ -233,7 +239,7 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
                   onClose();
                 }),
               )
-              .finally(() => setLoading(false));
+              .finally(() => setIsLoading(false));
           }}
         >
           Сохранить
@@ -250,11 +256,15 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
       {showDeleteModal && (
         <Popup
           onClose={() => setShowDeleteModal(false)}
-          onSubmit={() =>
-            creation
-              ? onClose()
-              : deleteSection(defaultSector?.id)?.then(() => updateProfile().then(onClose))
-          }
+          onSubmit={() => {
+            setIsLoading(true);
+            setShowDeleteModal(false);
+            if (creation) onClose();
+            else
+              deleteSection(defaultSector?.id)
+                ?.then(() => updateProfile().then(onClose))
+                .finally(() => setIsLoading(false));
+          }}
           data={{
             title: 'Вы действительно хотите удалить',
             buttonLeftText: 'Нет',

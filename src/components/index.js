@@ -28,6 +28,7 @@ export { ImageBlock } from './image-block';
 export { Input } from './input';
 export { InputWithDataPicker } from './input-with-dataPicker';
 export { AddressLineFormat, FixTruncate } from './line-component';
+export { LoaderComponent } from './loader';
 export { LoyalCard } from './loyal-card';
 export { Main } from './main';
 export { Menu } from './menu';
