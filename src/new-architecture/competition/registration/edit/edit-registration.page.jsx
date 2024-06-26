@@ -623,26 +623,6 @@ export const CompetitionRegistrationEditPage = () => {
                   Призовой фонд
                 </p>
                 <TruncatedComponent text={competitions[activeIndex]?.prizePool} />
-                {/* <TruncatedText
-                  data={{
-                    textBefore:
-                      competitions[activeIndex]?.prizePool &&
-                      `${competitions[activeIndex]?.prizePool
-                        ?.replace('\n', '&#10;')
-                        ?.slice(0, 75)}`,
-                    textAfter: competitions[activeIndex]?.prizePool.replace('\n', '&#10;'),
-                    lines: 3,
-                    textLength: 75,
-                  }}
-                  className="break-words"
-                  style={{
-                    fontSize: px(15),
-                    lineHeight: px(20),
-                    fontWeight: 400,
-                    whiteSpace: 'pre-wrap',
-                    overflowWrap: 'break-word',
-                  }}
-                /> */}
               </div>
 
               <div style={{ paddingBottom: px(10) }}>
@@ -650,29 +630,6 @@ export const CompetitionRegistrationEditPage = () => {
                   Сумма взносов
                 </p>
                 <TruncatedComponent text={competitions[activeIndex]?.contributionsAmount} />
-                {/* <TruncatedText
-                  data={{
-                    textBefore:
-                      competitions[activeIndex]?.contributionsAmount &&
-                      `${competitions[activeIndex]?.contributionsAmount
-                        ?.replace('\n', '&#10;')
-                        ?.slice(0, 75)}`,
-                    textAfter: competitions[activeIndex]?.contributionsAmount.replace(
-                      '\n',
-                      '&#10;',
-                    ),
-                    lines: 3,
-                    textLength: 75,
-                  }}
-                  className="break-words"
-                  style={{
-                    fontSize: px(15),
-                    lineHeight: px(20),
-                    fontWeight: 400,
-                    whiteSpace: 'pre-wrap',
-                    overflowWrap: 'break-word',
-                  }}
-                /> */}
               </div>
             </div>
 
