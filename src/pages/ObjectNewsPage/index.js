@@ -1,11 +1,7 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-/* eslint-disable sonarjs/no-duplicate-string */
-/* eslint-disable no-shadow */
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable no-await-in-loop */
 /* eslint-disable no-unsafe-optional-chaining */
 /* eslint-disable unicorn/prefer-spread */
-// eslint-disable-next-line import/no-extraneous-dependencies
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
@@ -14,27 +10,21 @@ import {
   createCompetitionNews,
   deleteCompetitionNews,
   getCompetitionCabinet,
-  updateCompetitionNews,
 } from '../../actions/competition';
 import { getEvent } from '../../actions/event';
-import {
-  createGuideNews,
-  deleteGuideNews,
-  getGuideCabinet,
-  updateGuideNews,
-} from '../../actions/guide';
-import { addNews, deleteNews, updateNews } from '../../actions/news';
-import { Button, PeriodDatepicker } from '../../components';
+import { createGuideNews, deleteGuideNews, getGuideCabinet } from '../../actions/guide';
+import { addNews, deleteNews } from '../../actions/news';
+import { Button, LoaderComponent, PeriodDatepicker } from '../../components';
 import { getDaysInMonth, selectionsDate, timeDate } from '../../constants/Component';
-import { /* getMonth, */ toISO8601 } from '../../constants/Function';
+import { toISO8601 } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { BackButton, DynamicImageSlider, Textarea } from '../../new-architecture/shared';
 import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
-import { competitionNewsSelector, competitionSelector } from '../../selectors/competition';
-import { eventObjectSelector, newsObjectSelector } from '../../selectors/get-event';
-import { guideNewsSelector, guideSelector } from '../../selectors/guide';
+import { competitionNewsSelector } from '../../selectors/competition';
+import { newsObjectSelector } from '../../selectors/get-event';
+import { guideNewsSelector } from '../../selectors/guide';
 
 const getMonth = month =>
   month === '01'
@@ -136,6 +126,7 @@ export const ObjectNewsPage = () => {
         : guideNewsSelector,
   );
   const navigate = useNavigate();
+  const [isLoading, setIsLoading] = useState(false);
 
   const id = useSelector(authActiveIdSelector);
 
@@ -221,6 +212,7 @@ export const ObjectNewsPage = () => {
   };
 
   const del = async defaultId => {
+    setIsLoading(true);
     await dispatch(
       activeType === 'competition' || activeType === 'administeredCompetition'
         ? deleteCompetitionNews({ id: defaultId || news[index]?.id })
@@ -235,6 +227,7 @@ export const ObjectNewsPage = () => {
           ? getEvent({ id })
           : getGuideCabinet({ id }),
     );
+    setIsLoading(false);
   };
 
   const handleClear = () => {
@@ -290,7 +283,7 @@ export const ObjectNewsPage = () => {
         fields: fieldsArray[Number(key)],
       }))
       .filter(({ image, fields }) => image && fields?.title && fields?.subtitle && fields?.body);
-
+    setIsLoading(true);
     // DELETE ALL NEWS
     await Promise.all(news?.map(s => del(s.id)));
 
@@ -375,291 +368,294 @@ export const ObjectNewsPage = () => {
   };
 
   return (
-    <div className="global-container ">
-      <main>
-        <BackButton
-          onClick={() =>
-            navigate(
-              activeType === 'competition' || activeType === 'administeredCompetition'
-                ? '/user-competition'
-                : activeType === 'object' || activeType === 'administeredObject'
-                  ? '/user-object'
-                  : '/user-guide',
-            )
-          }
-        />
-        <div
-          style={{
-            marginTop: px(25),
-          }}
-        >
-          <div
-            style={{
-              paddingLeft: px(15),
-              paddingRight: px(15),
-              paddingBottom: px(20),
-            }}
-          >
-            <p
-              style={{
-                fontSize: px(32),
-                lineHeight: px(32),
-              }}
-              className="whitespace-pre-wrap  font-light"
-            >
-              {`Новости.\nСобытия. Акции`}
-            </p>
-
-            <p
-              className="whitespace-pre-wrap  font-normal"
-              style={{ fontSize: px(15), lineHeight: px(20), paddingTop: px(5) }}
-            >
-              {`Работа с сервисом будет возможна,\nесли Вы заполните все формы`}
-            </p>
-          </div>
-
-          <DynamicImageSlider
-            withText
-            clearText={handleClear}
-            items={news?.map(item => ({
-              src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${
-                item?.images.slice().sort((a, b) => a.id - b.id)[item?.images.length - 1]?.url
-              }`,
-            }))}
-            onSwipe={setIndex}
-            onChange={setImages}
-            crop={{ width: 270, height: 290 }}
+    <>
+      {isLoading && <LoaderComponent />}
+      <div className="global-container ">
+        <main>
+          <BackButton
+            onClick={() =>
+              navigate(
+                activeType === 'competition' || activeType === 'administeredCompetition'
+                  ? '/user-competition'
+                  : activeType === 'object' || activeType === 'administeredObject'
+                    ? '/user-object'
+                    : '/user-guide',
+              )
+            }
           />
-
           <div
             style={{
-              paddingLeft: px(15),
-              paddingRight: px(15),
-              paddingBottom: px(10),
-              paddingTop: px(25),
+              marginTop: px(25),
             }}
           >
             <div
               style={{
+                paddingLeft: px(15),
+                paddingRight: px(15),
                 paddingBottom: px(20),
               }}
             >
               <p
-                className="font-normal"
                 style={{
-                  fontSize: px(20),
-                  lineHeight: px(26),
+                  fontSize: px(32),
+                  lineHeight: px(32),
+                }}
+                className="whitespace-pre-wrap  font-light"
+              >
+                {`Новости.\nСобытия. Акции`}
+              </p>
+
+              <p
+                className="whitespace-pre-wrap  font-normal"
+                style={{ fontSize: px(15), lineHeight: px(20), paddingTop: px(5) }}
+              >
+                {`Работа с сервисом будет возможна,\nесли Вы заполните все формы`}
+              </p>
+            </div>
+
+            <DynamicImageSlider
+              withText
+              clearText={handleClear}
+              items={news?.map(item => ({
+                src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${
+                  item?.images.slice().sort((a, b) => a.id - b.id)[item?.images.length - 1]?.url
+                }`,
+              }))}
+              onSwipe={setIndex}
+              onChange={setImages}
+              crop={{ width: 270, height: 290 }}
+            />
+
+            <div
+              style={{
+                paddingLeft: px(15),
+                paddingRight: px(15),
+                paddingBottom: px(10),
+                paddingTop: px(25),
+              }}
+            >
+              <div
+                style={{
+                  paddingBottom: px(20),
                 }}
               >
-                Логотип. Открытка, ...
-              </p>
-              <p
-                className="font-normal"
+                <p
+                  className="font-normal"
+                  style={{
+                    fontSize: px(20),
+                    lineHeight: px(26),
+                  }}
+                >
+                  Логотип. Открытка, ...
+                </p>
+                <p
+                  className="font-normal"
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                  }}
+                >
+                  Редактируйте по вашему усмотрению
+                </p>
+              </div>
+
+              <Textarea
+                maxLength={36}
+                placeholder={`Введите текст не более\n36 знаков`}
+                title="1. Заголовок на обложке"
+                textareaHight={px(90)}
+                style={{
+                  height: px(130),
+                  marginBottom: px(10),
+                  paddingTop: px(4),
+                  paddingLeft: px(18),
+                  paddingRight: px(18),
+                }}
+                value={currentFields.title || defaultFields().title || ''}
+                onChange={title =>
+                  setCurrentFields({ ...currentFields, title: capitalizeFirstLetter(title) })
+                }
+              />
+              <Textarea
+                maxLength={40}
+                placeholder={`Введите текст не более\n40 знаков`}
+                title="2. Подзаголовок"
+                textareaHight={px(90)}
+                style={{
+                  height: px(130),
+                  marginBottom: px(10),
+                  paddingTop: px(4),
+                  paddingLeft: px(18),
+                  paddingRight: px(18),
+                }}
+                value={currentFields.subtitle || defaultFields().subtitle || ''}
+                onChange={subtitle =>
+                  setCurrentFields({ ...currentFields, subtitle: capitalizeFirstLetter(subtitle) })
+                }
+              />
+              <Textarea
+                maxLength={600}
+                placeholder="Введите текст не более 600 знаков"
+                title="3. Текст новости"
+                textareaHight={px(90)}
+                style={{
+                  height: px(130),
+                  paddingTop: px(4),
+                  paddingLeft: px(18),
+                  paddingRight: px(18),
+                }}
+                value={currentFields.body || defaultFields().body || ''}
+                onChange={body =>
+                  setCurrentFields({ ...currentFields, body: capitalizeFirstLetter(body) })
+                }
+              />
+            </div>
+          </div>
+          <div
+            style={{
+              paddingLeft: px(15),
+              paddingRight: px(15),
+              paddingTop: px(17),
+            }}
+          >
+            <p
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+              className="font-normal"
+            >
+              Срок действия
+            </p>
+            <p
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+                paddingBottom: px(10),
+              }}
+              className="font-normal"
+            >
+              Активность новости не более 30 дней
+            </p>
+            <PeriodDatepicker
+              time={currentFields?.startTime || defaultFields().startTime}
+              endTime={currentFields?.endTime || defaultFields().endTime}
+              startDate={currentFields?.startDate || defaultFields().startDate}
+              endDate={currentFields?.endDate || defaultFields().endDate}
+              datePickerArray={[
+                {
+                  singleItem: true,
+                  title: 'Время',
+                  data: timeDate,
+                  pickerValue: currentFields?.startTime || defaultFields().startTime,
+                  setPickerValue: startTime => setCurrentFields({ ...currentFields, startTime }),
+                  date: undefined,
+                },
+                {
+                  singleItem: false,
+                  title: 'Календарь. Период',
+                  data: {
+                    ...selectionsDate,
+                    day: selectionsDate?.day?.slice(
+                      0,
+                      1 +
+                        getDaysInMonth(
+                          (currentFields?.startDate || defaultFields().startDate)?.year,
+                          getMonth((currentFields?.startDate || defaultFields().startDate)?.month),
+                        ),
+                    ),
+                  },
+                  pickerValue: currentFields?.startDate || defaultFields().startDate,
+                  setPickerValue: startDate => setCurrentFields({ ...currentFields, startDate }),
+                  date: undefined,
+                },
+                {
+                  singleItem: true,
+                  title: 'Время',
+                  data: timeDate,
+                  pickerValue: currentFields?.endTime || defaultFields().endTime,
+                  setPickerValue: endTime => setCurrentFields({ ...currentFields, endTime }),
+                },
+                {
+                  singleItem: false,
+                  title: 'Календарь. Период',
+                  data: {
+                    ...selectionsDate,
+                    day: selectionsDate?.day?.slice(
+                      0,
+                      1 +
+                        getDaysInMonth(
+                          (currentFields?.endDate || defaultFields().endDate)?.year,
+                          getMonth((currentFields?.endDate || defaultFields().endDate)?.month),
+                        ),
+                    ),
+                  },
+                  pickerValue: currentFields?.endDate || defaultFields().endDate,
+                  setPickerValue: endDate => setCurrentFields({ ...currentFields, endDate }),
+                },
+              ]}
+              openPicker={openPicker}
+              gap={14}
+              show={showPicker}
+              setShow={setShowPicker}
+              id={pickerId}
+              paddingBottom={13}
+            />
+            <Button
+              className="w-full cursor-pointer border-[1px] border-solid border-[#dddddd]"
+              marginTop={35}
+              height={60}
+              borderRadius={0}
+              onClick={handleSave}
+              disabled={checkForDisabled()}
+            >
+              Опубликовать
+            </Button>
+            <div
+              style={{
+                marginTop: px(20),
+                paddingBottom: px(80),
+              }}
+              className="flex justify-between"
+            >
+              <div
                 style={{
                   fontSize: px(15),
                   lineHeight: px(20),
                 }}
+                className="cursor-pointer font-normal text-[#0A84FE]"
+                onClick={() => {
+                  setCurrentFields({
+                    ...currentFields,
+                    startTime: defaultFields().startTime,
+                    endTime: defaultFields().endTime,
+                    startDate: defaultFields().startDate,
+                    endDate: defaultFields().endDate,
+                  });
+                }}
+                onKeyDown={() => {}}
               >
-                Редактируйте по вашему усмотрению
-              </p>
-            </div>
-
-            <Textarea
-              maxLength={36}
-              placeholder={`Введите текст не более\n36 знаков`}
-              title="1. Заголовок на обложке"
-              textareaHight={px(90)}
-              style={{
-                height: px(130),
-                marginBottom: px(10),
-                paddingTop: px(4),
-                paddingLeft: px(18),
-                paddingRight: px(18),
-              }}
-              value={currentFields.title || defaultFields().title || ''}
-              onChange={title =>
-                setCurrentFields({ ...currentFields, title: capitalizeFirstLetter(title) })
-              }
-            />
-            <Textarea
-              maxLength={40}
-              placeholder={`Введите текст не более\n40 знаков`}
-              title="2. Подзаголовок"
-              textareaHight={px(90)}
-              style={{
-                height: px(130),
-                marginBottom: px(10),
-                paddingTop: px(4),
-                paddingLeft: px(18),
-                paddingRight: px(18),
-              }}
-              value={currentFields.subtitle || defaultFields().subtitle || ''}
-              onChange={subtitle =>
-                setCurrentFields({ ...currentFields, subtitle: capitalizeFirstLetter(subtitle) })
-              }
-            />
-            <Textarea
-              maxLength={600}
-              placeholder="Введите текст не более 600 знаков"
-              title="3. Текст новости"
-              textareaHight={px(90)}
-              style={{
-                height: px(130),
-                paddingTop: px(4),
-                paddingLeft: px(18),
-                paddingRight: px(18),
-              }}
-              value={currentFields.body || defaultFields().body || ''}
-              onChange={body =>
-                setCurrentFields({ ...currentFields, body: capitalizeFirstLetter(body) })
-              }
-            />
-          </div>
-        </div>
-        <div
-          style={{
-            paddingLeft: px(15),
-            paddingRight: px(15),
-            paddingTop: px(17),
-          }}
-        >
-          <p
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-            }}
-            className="font-normal"
-          >
-            Срок действия
-          </p>
-          <p
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-              paddingBottom: px(10),
-            }}
-            className="font-normal"
-          >
-            Активность новости не более 30 дней
-          </p>
-          <PeriodDatepicker
-            time={currentFields?.startTime || defaultFields().startTime}
-            endTime={currentFields?.endTime || defaultFields().endTime}
-            startDate={currentFields?.startDate || defaultFields().startDate}
-            endDate={currentFields?.endDate || defaultFields().endDate}
-            datePickerArray={[
-              {
-                singleItem: true,
-                title: 'Время',
-                data: timeDate,
-                pickerValue: currentFields?.startTime || defaultFields().startTime,
-                setPickerValue: startTime => setCurrentFields({ ...currentFields, startTime }),
-                date: undefined,
-              },
-              {
-                singleItem: false,
-                title: 'Календарь. Период',
-                data: {
-                  ...selectionsDate,
-                  day: selectionsDate?.day?.slice(
-                    0,
-                    1 +
-                      getDaysInMonth(
-                        (currentFields?.startDate || defaultFields().startDate)?.year,
-                        getMonth((currentFields?.startDate || defaultFields().startDate)?.month),
-                      ),
-                  ),
-                },
-                pickerValue: currentFields?.startDate || defaultFields().startDate,
-                setPickerValue: startDate => setCurrentFields({ ...currentFields, startDate }),
-                date: undefined,
-              },
-              {
-                singleItem: true,
-                title: 'Время',
-                data: timeDate,
-                pickerValue: currentFields?.endTime || defaultFields().endTime,
-                setPickerValue: endTime => setCurrentFields({ ...currentFields, endTime }),
-              },
-              {
-                singleItem: false,
-                title: 'Календарь. Период',
-                data: {
-                  ...selectionsDate,
-                  day: selectionsDate?.day?.slice(
-                    0,
-                    1 +
-                      getDaysInMonth(
-                        (currentFields?.endDate || defaultFields().endDate)?.year,
-                        getMonth((currentFields?.endDate || defaultFields().endDate)?.month),
-                      ),
-                  ),
-                },
-                pickerValue: currentFields?.endDate || defaultFields().endDate,
-                setPickerValue: endDate => setCurrentFields({ ...currentFields, endDate }),
-              },
-            ]}
-            openPicker={openPicker}
-            gap={14}
-            show={showPicker}
-            setShow={setShowPicker}
-            id={pickerId}
-            paddingBottom={13}
-          />
-          <Button
-            className="w-full cursor-pointer border-[1px] border-solid border-[#dddddd]"
-            marginTop={35}
-            height={60}
-            borderRadius={0}
-            onClick={handleSave}
-            disabled={checkForDisabled()}
-          >
-            Опубликовать
-          </Button>
-          <div
-            style={{
-              marginTop: px(20),
-              paddingBottom: px(80),
-            }}
-            className="flex justify-between"
-          >
-            <div
-              style={{
-                fontSize: px(15),
-                lineHeight: px(20),
-              }}
-              className="cursor-pointer font-normal text-[#0A84FE]"
-              onClick={() => {
-                setCurrentFields({
-                  ...currentFields,
-                  startTime: defaultFields().startTime,
-                  endTime: defaultFields().endTime,
-                  startDate: defaultFields().startDate,
-                  endDate: defaultFields().endDate,
-                });
-              }}
-              onKeyDown={() => {}}
-            >
-              Продлить
-            </div>
-            <div
-              style={{
-                fontSize: px(15),
-                lineHeight: px(20),
-              }}
-              className="font-normal text-[#FA0303]"
-              onClick={() => {
-                del();
-              }}
-              onKeyDown={() => {
-                del();
-              }}
-            >
-              Удалить новость
+                Продлить
+              </div>
+              <div
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                }}
+                className="font-normal text-[#FA0303]"
+                onClick={() => {
+                  del();
+                }}
+                onKeyDown={() => {
+                  del();
+                }}
+              >
+                Удалить новость
+              </div>
             </div>
           </div>
-        </div>
-      </main>
-    </div>
+        </main>
+      </div>
+    </>
   );
 };

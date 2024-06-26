@@ -6,7 +6,7 @@ import { createCompetitionCabinet } from '../../actions/competition/thunks/creat
 import { addEvent } from '../../actions/event';
 import { createGuideCabinet } from '../../actions/guide/thunks/create-guide-cabinet';
 import { getProfile } from '../../actions/profile';
-import { Button, Input, Main } from '../../components';
+import { Button, Input, LoaderComponent, Main } from '../../components';
 import { PhoneInput } from '../../components/phoneInput';
 import { regexPhone } from '../../constants/Component';
 import { profileSelector } from '../../selectors/profile';
@@ -19,8 +19,10 @@ export const RegistrationObjectPage = () => {
   const [isValidPhone, setIsValidPhone] = useState(true);
   const [disable, setDisable] = useState(true);
   const { state } = useLocation();
+  const [isLoading, setIsLoading] = useState(false);
 
   const onSubmit = async event_ => {
+    setIsLoading(true);
     event_.preventDefault();
     try {
       setDisable(true);
@@ -33,6 +35,7 @@ export const RegistrationObjectPage = () => {
     } finally {
       setName('');
       setDisable(false);
+      setIsLoading(false);
     }
   };
 
@@ -55,34 +58,37 @@ export const RegistrationObjectPage = () => {
   }, [name]);
 
   return (
-    <Main light registration title="Регистрация" navigatePatch="/profile#registration">
-      <form onSubmit={onSubmit}>
-        <div className="reg">
-          <Input
-            placeholder="Введите название"
-            onChange={event => setName(event.target.value)}
-            value={name}
+    <>
+      {isLoading && <LoaderComponent />}
+      <Main light registration title="Регистрация" navigatePatch="/profile#registration">
+        <form onSubmit={onSubmit}>
+          <div className="reg">
+            <Input
+              placeholder="Введите название"
+              onChange={event => setName(event.target.value)}
+              value={name}
+            />
+          </div>
+
+          <PhoneInput
+            setPhone={setPhone}
+            handleChangePhone={event => handleChangePhone(event)}
+            phone={profile?.phone}
+            disabled
           />
-        </div>
 
-        <PhoneInput
-          setPhone={setPhone}
-          handleChangePhone={event => handleChangePhone(event)}
-          phone={profile?.phone}
-          disabled
-        />
-
-        <Button
-          type="submit"
-          disabled={!name || disable}
-          className="w-full border-[1px] border-solid border-[#dddddd]"
-          height={60}
-          borderRadius={0}
-          marginBottom={75}
-        >
-          Зарегистрироваться
-        </Button>
-      </form>
-    </Main>
+          <Button
+            type="submit"
+            disabled={!name || disable}
+            className="w-full border-[1px] border-solid border-[#dddddd]"
+            height={60}
+            borderRadius={0}
+            marginBottom={75}
+          >
+            Зарегистрироваться
+          </Button>
+        </form>
+      </Main>
+    </>
   );
 };

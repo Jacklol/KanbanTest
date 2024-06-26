@@ -1,10 +1,11 @@
+/* eslint-disable react/jsx-no-useless-fragment */
 /* eslint-disable no-shadow */
 import { throttle } from 'lodash';
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { DatePicker } from '../../../../../components';
+import { DatePicker, LoaderComponent } from '../../../../../components';
 import { Icon } from '../../../../../components/Icon';
 import { StyledInput } from '../../../../../components/styled-input';
 import { AreaAndDistrictOptions, timeDateProfile } from '../../../../../constants/Component';
@@ -127,6 +128,7 @@ export const ObjectForm = ({ object }) => {
 
   return (
     <>
+      {isLoading && <LoaderComponent />}
       <DatePicker
         singleItem
         period

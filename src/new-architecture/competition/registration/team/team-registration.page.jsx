@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom';
 
 import { addCompetitionRegistration } from '../../../../actions/competition';
 import { getProfileById } from '../../../../actions/profile';
-import { Checkbox, Main } from '../../../../components';
+import { Checkbox, LoaderComponent, Main } from '../../../../components';
 import { PhoneInput } from '../../../../components/phoneInput';
 import { RulesAndConditionsModal } from '../../../../components/rules-and-conditions-modal';
 import { StyledInput } from '../../../../components/styled-input';
@@ -27,6 +27,7 @@ export const TeamRegistrationPage = () => {
   const dispatch = useDispatch();
   const [isValid, setIsValid] = useState(true);
   const [isValidPhone, setIsValidPhone] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     if (document.documentElement.classList.contains('lock')) {
@@ -74,6 +75,7 @@ export const TeamRegistrationPage = () => {
 
   return (
     <div className="">
+      {isLoading && <LoaderComponent />}
       <div className="w-full">
         <Main
           light
@@ -176,8 +178,9 @@ export const TeamRegistrationPage = () => {
               captainId === '' ||
               phone === ''
             }
-            onClick={() =>
-              dispatch(
+            onClick={async () => {
+              setIsLoading(true);
+              await dispatch(
                 addCompetitionRegistration({
                   data: {
                     teamName,
@@ -190,8 +193,9 @@ export const TeamRegistrationPage = () => {
                     dataId: state.id,
                   },
                 }),
-              )
-            }
+              );
+              setIsLoading(false);
+            }}
           >
             Отправить
           </Button>

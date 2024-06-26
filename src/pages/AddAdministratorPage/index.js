@@ -6,7 +6,7 @@ import { addEventAdmin } from '../../actions/event-admin/thunks/invite-admin';
 import { addGuideAdmin } from '../../actions/guide/thunks/add-guide-admin';
 import { getProfileById } from '../../actions/profile';
 import { addAdmin } from '../../actions/profile-admin';
-import { Button, Main } from '../../components';
+import { Button, LoaderComponent, Main } from '../../components';
 import { StyledInput } from '../../components/styled-input';
 import { px } from '../../constants/Px';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
@@ -20,6 +20,7 @@ export const AddAdministratorPage = () => {
   const profile = useSelector(profileSelector);
   const activeId = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
+  const [isLoading, setIsLoading] = useState(false);
 
   const changeNameHandler = e => {
     setNameValue(e.target.value);
@@ -32,7 +33,8 @@ export const AddAdministratorPage = () => {
   };
 
   const addAdministrator = async () => {
-    dispatch(
+    setIsLoading(true);
+    await dispatch(
       activeType === 'object'
         ? addEventAdmin({ name: nameValue, adminId: +roomValue, eventId: activeId })
         : activeType === 'competition'
@@ -43,43 +45,47 @@ export const AddAdministratorPage = () => {
     );
     setNameValue('');
     setRoomValue('');
+    setIsLoading(false);
   };
 
   return (
-    <Main title="Добавить Администратора" light lineHeight={32}>
-      <div>
-        <div className="mb-[10px] mt-[56px]">
-          <StyledInput
-            onChange={e => changeNameHandler(e)}
-            value={nameValue}
-            placeholder="Введите имя/должность..."
-            textOpacity={50}
-            placeholderOpacity={50}
-            isSettingsProfilePage
-          />
+    <>
+      {isLoading && <LoaderComponent />}
+      <Main title="Добавить Администратора" light lineHeight={32}>
+        <div>
+          <div className="mb-[10px] mt-[56px]">
+            <StyledInput
+              onChange={e => changeNameHandler(e)}
+              value={nameValue}
+              placeholder="Введите имя/должность..."
+              textOpacity={50}
+              placeholderOpacity={50}
+              isSettingsProfilePage
+            />
+          </div>
+          <div style={{ marginBottom: px(10) }}>
+            <StyledInput
+              numberType
+              title="ID кабинета"
+              onChange={e => changeRoomHandler(e)}
+              value={roomValue}
+              placeholder="Введите ID кабинета Адм…"
+              textOpacity={50}
+              placeholderOpacity={50}
+              error={!isValid}
+            />
+          </div>
+          <Button
+            height={60}
+            borderRadius={0}
+            className="w-full"
+            onClick={addAdministrator}
+            disabled={!isValid || !nameValue || !roomValue}
+          >
+            Добавить
+          </Button>
         </div>
-        <div style={{ marginBottom: px(10) }}>
-          <StyledInput
-            numberType
-            title="ID кабинета"
-            onChange={e => changeRoomHandler(e)}
-            value={roomValue}
-            placeholder="Введите ID кабинета Адм…"
-            textOpacity={50}
-            placeholderOpacity={50}
-            error={!isValid}
-          />
-        </div>
-        <Button
-          height={60}
-          borderRadius={0}
-          className="w-full"
-          onClick={addAdministrator}
-          disabled={!isValid || !nameValue || !roomValue}
-        >
-          Добавить
-        </Button>
-      </div>
-    </Main>
+      </Main>
+    </>
   );
 };

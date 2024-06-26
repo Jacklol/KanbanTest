@@ -130,7 +130,13 @@ export const AddEmailPage = () => {
           lineHeight={32}
           disabled={isCode ? code?.length < 4 : !isValidEmail || !email || isLoading}
         >
-          {isCode ? 'Подтвердить' : 'Зарегистрировать'}
+          {isLoading ? (
+            <span className="loader-btn" />
+          ) : isCode ? (
+            'Подтвердить'
+          ) : (
+            'Зарегистрировать'
+          )}
         </Button>
       </form>
     </Registration>
