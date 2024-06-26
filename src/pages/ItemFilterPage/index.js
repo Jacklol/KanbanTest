@@ -17,6 +17,8 @@ export const ItemFilterPage = () => {
     document.documentElement.classList.remove('lock');
   }, []);
 
+  console.log('STATE', state);
+
   return (
     <div className="global-container">
       <main>

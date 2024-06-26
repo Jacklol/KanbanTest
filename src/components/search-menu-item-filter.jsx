@@ -6,10 +6,11 @@ import { useNavigate } from 'react-router';
 import { locationEvent } from '../actions/event';
 import { px } from '../constants/Px';
 import usePosition from '../hooks/usePosition';
-import { BackButton, CircleButton } from '../new-architecture/shared';
+import { BackButton, CircleButton, Icon } from '../new-architecture/shared';
 import { cardsSelector } from '../selectors/event';
 import { TypesIcon } from '../types/TypesIcon';
 import { Button } from './button';
+import { Checkbox } from './checkbox';
 import { RangeSlider } from './range-slider';
 import { SearchMenuFilterBlock } from './search-menu-filter-block';
 import { StateContext } from './state-provider';
@@ -51,6 +52,7 @@ export const SearchMenuItemFilter = ({
   const [filterTotalOptions, setFilterTotalOptions] = useState(getDefaultStateMapping);
   const [scrollValue, setScrollValue] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
+  const [type, setType] = useState();
 
   useEffect(() => {
     setFilterTotalOptions({
@@ -123,6 +125,8 @@ export const SearchMenuItemFilter = ({
 
   window.addEventListener('scroll', scrollHandler);
 
+  console.log(selectedItem);
+
   return (
     <div className="global-container">
       <BackButton onClick={handleNavigate} />
@@ -173,6 +177,247 @@ export const SearchMenuItemFilter = ({
                 })
               }
             />
+          </div>
+
+          <div className="flex justify-between" style={{ marginBottom: px(20) }}>
+            <div
+              style={{
+                width: px(90),
+                height: px(222),
+                border: '1px solid #444444',
+                borderRadius: px(15),
+                backgroundColor: type === 'FISHING' ? '#082341' : '#FFFFFF',
+                paddingTop: px(20),
+                paddingBottom: px(10),
+                textAlign: 'center',
+                color: type === 'FISHING' ? '#FFFFFF' : '#000000',
+              }}
+            >
+              <div
+                style={{
+                  paddingRight: px(19.9),
+                  paddingLeft: px(19.9),
+                  height: px(43),
+                  marginBottom: px(12),
+                }}
+              >
+                <Icon
+                  type={TypesIcon.BIGFISH}
+                  viewBox="0 0 50.226 22.966"
+                  width={px(50.226)}
+                  height={px(22.966)}
+                />
+              </div>
+              <p style={{ fontSize: px(10), lineHeight: px(14) }}>МОСТИК</p>
+              <p
+                style={{
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  marginTop: px(-1),
+                }}
+              >
+                НАВЕС
+              </p>
+              <p
+                style={{
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  marginTop: px(-1),
+                }}
+              >
+                ДОМИК
+              </p>
+              <p
+                style={{
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  marginTop: px(-1),
+                }}
+              >
+                FREE ZONE
+              </p>
+              <p
+                style={{
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  marginTop: px(-1),
+                }}
+              >
+                ...
+              </p>
+              <p
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  marginTop: px(10),
+                  marginBottom: px(10),
+                }}
+              >
+                РЫБАЛКА
+              </p>
+              <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
+                <Checkbox checked={type === 'FISHING'} onChange={() => setType('FISHING')} />
+              </div>
+            </div>
+
+            <div
+              style={{
+                width: px(90),
+                height: px(222),
+                border: '1px solid #444444',
+                borderRadius: px(15),
+                backgroundColor: type === 'REST' ? '#082341' : '#FFFFFF',
+                paddingTop: px(20),
+                paddingBottom: px(10),
+                textAlign: 'center',
+                color: type === 'REST' ? '#FFFFFF' : '#000000',
+              }}
+            >
+              <div
+                style={{
+                  paddingRight: px(36),
+                  paddingLeft: px(36),
+                  height: px(43),
+                  marginBottom: px(12),
+                }}
+              >
+                <Icon
+                  type={TypesIcon.RELAX}
+                  viewBox="0 0 17.987 42.916"
+                  width={px(17.987)}
+                  height={px(42.916)}
+                />
+              </div>
+              <p style={{ fontSize: px(10), lineHeight: px(14) }}>ОТЕЛЬ</p>
+              <p
+                style={{
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  marginTop: px(-1),
+                }}
+              >
+                КОТТЕДЖ
+              </p>
+              <p
+                style={{
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  marginTop: px(-1),
+                }}
+              >
+                БЕСЕДКА
+              </p>
+              <p
+                style={{
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  marginTop: px(-1),
+                }}
+              >
+                БАНЯ, САУНА
+              </p>
+              <p
+                style={{
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  marginTop: px(-1),
+                }}
+              >
+                ...
+              </p>
+              <p
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  marginTop: px(10),
+                  marginBottom: px(10),
+                }}
+              >
+                ОТДЫХ
+              </p>
+              <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
+                <Checkbox checked={type === 'REST'} onChange={() => setType('REST')} />
+              </div>
+            </div>
+            <div
+              style={{
+                width: px(90),
+                height: px(222),
+                border: '1px solid #444444',
+                borderRadius: px(15),
+                backgroundColor: type === 'SERVICE' ? '#082341' : '#FFFFFF',
+                paddingTop: px(20),
+                paddingBottom: px(10),
+                textAlign: 'center',
+                color: type === 'SERVICE' ? '#FFFFFF' : '#000000',
+              }}
+            >
+              <div
+                style={{
+                  paddingRight: px(16.5),
+                  paddingLeft: px(21.1),
+                  height: px(43),
+                  marginBottom: px(12),
+                }}
+              >
+                <Icon
+                  type={TypesIcon.BOAT}
+                  viewBox="0 0 52.429 42.517"
+                  width={px(52.429)}
+                  height={px(42.517)}
+                />
+              </div>
+              <p style={{ fontSize: px(10), lineHeight: px(14) }}>ЛОДКА</p>
+              <p
+                style={{
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  marginTop: px(-1),
+                }}
+              >
+                СНАСТИ
+              </p>
+              <p
+                style={{
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  marginTop: px(-1),
+                }}
+              >
+                ПРИКОРМКА
+              </p>
+              <p
+                style={{
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  marginTop: px(-1),
+                }}
+              >
+                ОБОРУДОВАНИЕ
+              </p>
+              <p
+                style={{
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  marginTop: px(-1),
+                }}
+              >
+                ...
+              </p>
+              <p
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  marginTop: px(10),
+                  marginBottom: px(10),
+                }}
+              >
+                УСЛУГИ
+              </p>
+              <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
+                <Checkbox checked={type === 'SERVICE'} onChange={() => setType('SERVICE')} />
+              </div>
+            </div>
           </div>
 
           <div className="search-menu-item-filter-items">

@@ -302,8 +302,8 @@ export const filtersDataArray = [
   {
     id: 3,
     title: 'Турниры. Соревнования',
-    value: 'tournaments',
-    eventType: 'tournaments',
+    value: 'competition',
+    eventType: 'competition',
     iconUrl: '/tournament.svg',
     filters: [
       {
@@ -311,17 +311,17 @@ export const filtersDataArray = [
         type: 'checkbox',
         value: 'tournament',
         options: [
-          { value: 'commercial', label: 'Коммерческий' },
+          { value: 'Коммерческий', label: 'Коммерческий' },
           {
-            value: 'rate',
+            value: 'Рейтинговый',
             label: 'Рейтинговый',
           },
           {
-            value: 'amateur',
+            value: 'Любительский',
             label: 'Любительский',
           },
           {
-            value: 'professional',
+            value: 'Профессиональный',
             label: 'Профессиональный',
           },
         ],
@@ -331,21 +331,21 @@ export const filtersDataArray = [
         type: 'checkbox',
         value: 'participant',
         options: [
-          { value: 'all', label: 'Все желающие' },
+          { value: 'Все желающие', label: 'Все желающие' },
           {
-            value: 'youth',
+            value: 'Молодежный',
             label: 'Молодежный',
           },
           {
-            value: 'child',
+            value: 'Детский',
             label: 'Детский',
           },
           {
-            value: 'female',
+            value: 'Женский',
             label: 'Женский',
           },
           {
-            value: 'male',
+            value: 'Мужской',
             label: 'Мужской',
           },
         ],
@@ -357,15 +357,15 @@ export const filtersDataArray = [
         options: [
           { value: 'all', label: 'Все желающие' },
           {
-            value: 'personal',
+            value: 'Личный',
             label: 'Личный',
           },
           {
-            value: 'team',
+            value: 'Командный',
             label: 'Командный',
           },
           {
-            value: 'personal_team',
+            value: 'Лично-командный',
             label: 'Лично-командный',
           },
         ],
@@ -375,12 +375,22 @@ export const filtersDataArray = [
         type: 'checkbox',
         value: 'discipline',
         options: [
-          { label: 'Футбол', value: 'football' },
-          { label: 'Хоккей', value: 'hockey' },
-          { label: 'Поло', value: 'polo' },
-          { label: 'Мотогонки', value: 'motorcycle_racing' },
-          { label: 'Гольф', value: 'golf' },
-          { label: 'Регби', value: 'rugby' },
+          { label: 'Карпфишинг', value: 'Карпфишинг' },
+          { label: 'Ловля форели', value: 'Ловля форели' },
+          { label: 'Фидер. Донка', value: 'Фидер. Донка' },
+          { label: 'Матч', value: 'Матч' },
+          { label: 'Поплавок', value: 'Поплавок' },
+          { label: 'Спиннинг с берега', value: 'Спиннинг с берега' },
+          { label: 'Спиннинг с лодок', value: 'Спиннинг с лодок' },
+          { label: 'Троллинг', value: 'Троллинг' },
+          { label: 'Джиг', value: 'Джиг' },
+          { label: 'Квок', value: 'Квок' },
+          { label: 'На живца', value: 'На живца' },
+          { label: 'Нахлыст', value: 'Нахлыст' },
+          { label: 'Тенкара', value: 'Тенкара' },
+          { label: 'Херабуна', value: 'Херабуна' },
+          { label: 'Танаго', value: 'Танаго' },
+          { label: 'Подводная охота', value: 'Подводная охота' },
         ],
       },
       {
