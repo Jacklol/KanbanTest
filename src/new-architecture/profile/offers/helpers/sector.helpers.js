@@ -12,6 +12,61 @@ export const objectToArray = obj => Object?.keys(obj)?.filter(key => key !== 'id
 export const mapSectorToFields = (sector, locations, selectedLocationId) => {
   const def = INITIAL_STATE?.sectorFields;
 
+  const getPromotion = () => {
+    const promotionArr = locations
+      ?.find(loc => loc?.id === selectedLocationId)
+      ?.promotions?.find(item => item.sections.find(i => i.id === sector.id))?.rates;
+
+    let promo = 0;
+    if (promotionArr) {
+      for (const pr of promotionArr) {
+        if (
+          pr.isCaught &&
+          pr.caughtValue &&
+          pr.caughtValue !== '0 %' &&
+          +pr.caughtValue.slice(0, -1) > promo
+        ) {
+          promo = pr.caughtValue.slice(0, -1);
+        }
+        if (
+          pr.isWithNorm &&
+          pr.withNormValue &&
+          pr.withNormValue !== '0 %' &&
+          +pr.withNormValue.slice(0, -1) > promo
+        ) {
+          promo = pr.withNormValue.slice(0, -1);
+        }
+        if (
+          pr.isWithoutNorm &&
+          pr.withoutNormValue &&
+          pr.withoutNormValue !== '0 %' &&
+          +pr.withoutNormValue.slice(0, -1) > promo
+        ) {
+          promo = pr.withoutNormValue.slice(0, -1);
+        }
+        if (
+          pr.isHelp &&
+          pr.helpValue &&
+          pr.helpValue !== '0 %' &&
+          +pr.helpValue.slice(0, -1) > promo
+        ) {
+          promo = pr.helpValue.slice(0, -1);
+        }
+        if (pr.cost && pr.cost !== '0 %' && +pr.cost.slice(0, -1) > promo) {
+          promo = pr.cost.slice(0, -1);
+        }
+        if (pr.customRates) {
+          for (const cr of pr.customRates) {
+            if (cr.checked && cr?.value !== '0 %' && +cr.value.slice(0, -1) > promo) {
+              promo = cr?.value.slice(0, -1);
+            }
+          }
+        }
+      }
+    }
+    return promo;
+  };
+
   return {
     ...def,
     id: sector?.id,
@@ -166,6 +221,7 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
               ),
           )
         : undefined,
+    promotion: getPromotion(),
   };
 };
 

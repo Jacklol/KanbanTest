@@ -69,6 +69,7 @@ export const CalendarModal = props => (
       }}
     >
       <Calendar
+        horizontal
         startTime="6:00"
         endTime="8:00"
         multiple

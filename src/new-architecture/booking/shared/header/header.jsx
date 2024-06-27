@@ -13,6 +13,7 @@ export const Header = ({
   showCrossButton = true,
   rightChildElement = false,
   showLeftIconElement = true,
+  topMargin = 10,
 }) => {
   const navigate = useNavigate();
   const {
@@ -30,7 +31,7 @@ export const Header = ({
       style={{
         maxHeight: px(60),
         width: '100%',
-        paddingTop: px(10),
+        marginTop: px(topMargin),
         paddingRight: px(28),
         paddingBottom: px(5),
         paddingLeft: px(15),

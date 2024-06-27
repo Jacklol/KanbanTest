@@ -2,18 +2,37 @@ import bgBlue from '@assets/images/bg-blue.jpg';
 import React, { useLayoutEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
+import { Swiper, SwiperSlide } from 'swiper/react';
 
+import { ClosePopupLine } from '../../../assets/svgs/close-popup-line';
 import { Checkbox } from '../../../components/checkbox';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Sector } from '../../profile/offers/components/fishing-menu/components';
 import { mapSectorToFields } from '../../profile/offers/helpers/sector.helpers';
-import { Icon } from '../../shared';
+import { CircleButton, Icon, ScrollButtonsContainer } from '../../shared';
 import { DraggableModal } from '../../shared/modal';
 import { px } from '../../utils';
-import { IconsType } from '../constants/types';
+import { IconsType, LocationTypes } from '../constants/types';
 import { useBooking } from '../hooks';
 import { Calendar } from '../shared/calendar';
 import { Header } from '../shared/header';
+
+const SORT_TYPES = {
+  DEFAULT: { label: 'По умолчанию', value: 'default' },
+  PRICE: { label: 'По цене', value: 'price' },
+  CONSISTENTLY: { label: 'Последовательно', value: 'consistently' },
+  DISCOUNTS: { label: 'Сначала акции', value: 'discounts' },
+};
+
+const isFound = (sectorConditions, arrayConditions) => {
+  if (sectorConditions.length > 0) {
+    const foundConditions = arrayConditions.some(condition => sectorConditions.includes(condition));
+
+    return !!foundConditions;
+  }
+
+  return false;
+};
 
 export const SectorSelection = () => {
   const {
@@ -24,9 +43,13 @@ export const SectorSelection = () => {
   const [isObjectSearch, setIsObjectSearch] = useState(false);
   const [sortShow, setSortShow] = useState(false);
   const [selectedSectorId, setSelectedSectorId] = useState(0);
-  const [sortSelected, setSortSelected] = useState('default');
+  const [sortSelectedValue, setSortSelectedValue] = useState(SORT_TYPES.DEFAULT);
   const [calendarData, setCalendarData] = useState(false);
+  const [isHorisontalSectorView, setIsHorisontalSectorView] = useState(false);
   const navigate = useNavigate();
+
+  console.log('calendarData', calendarData);
+  console.log('filterData', filterData);
 
   useLayoutEffect(() => {
     if (!filterData && !selectedSections && !selectedLocationId) {
@@ -44,36 +67,41 @@ export const SectorSelection = () => {
       localStorage.setItem('selected_sections', JSON.stringify(selectedSections));
       localStorage.setItem('selected_location_id', Number(selectedLocationId));
     }
-  }, [locations]);
+  }, [filterData, selectedSections, selectedLocationId]);
 
   const isShowCalendar = useMemo(() => {
-    if (isObjectSearch) {
-      console.log('selectedSectorId', selectedSectorId);
-    }
-
     if (!isObjectSearch) {
-      console.log('calendarData', calendarData);
+      return true;
     }
 
-    return false;
+    return !!isObjectSearch && selectedSectorId;
+  }, [isObjectSearch, selectedSectorId]);
+
+  const isShowSectors = useMemo(() => {
+    if (isObjectSearch) {
+      return true;
+    }
+
+    return !isObjectSearch && calendarData;
   }, [isObjectSearch, selectedSectorId, calendarData]);
+
+  const resetSelectedData = () => {
+    setSelectedSectorId(0);
+    setCalendarData(false);
+  };
+
+  const locationSelected = useMemo(
+    () => locations?.find(item => item.id === selectedLocationId),
+    [selectedLocationId],
+  );
 
   const filteredSectors = useMemo(() => {
     const sectors = [];
 
-    const isFound = (sectorConditions, arrayConditions) => {
-      if (sectorConditions.length > 0) {
-        const foundConditions = arrayConditions.some(condition =>
-          sectorConditions.includes(condition),
-        );
-
-        return !!foundConditions;
-      }
-
-      return false;
-    };
-
     if (filterData?.activeFilters) {
+      /**
+       * Found for condition's
+       */
       // eslint-disable-next-line no-restricted-syntax
       for (const element of filterData.activeFilters) {
         const { conditions, conditionsUnInclude } = IconsType[element];
@@ -97,28 +125,107 @@ export const SectorSelection = () => {
                 !isFound(sectorConditions, conditionsUnInclude);
 
           if (sectorFound) {
-            sectors.push(section);
+            const selectedPriceData = locationSelected?.prices
+              .find(item => item.id === section.priceId)
+              ?.rates?.find(item => item.type === filterData?.seletedTariff?.type);
+
+            /**
+             * AddPrice
+             */
+
+            let price;
+
+            const counterGuestsValue =
+              locationSelected?.type === LocationTypes.FISHING ? filterData?.counterGuests : 1;
+
+            if (filterData?.configTariff?.custumTarifData?.checked) {
+              price =
+                Number(selectedPriceData?.cost) + Number(selectedPriceData?.customRates?.value);
+            }
+
+            if (filterData?.configTariff?.withoutNorm) {
+              price = Number(selectedPriceData?.cost) + Number(selectedPriceData?.withoutNormValue);
+            }
+
+            if (filterData?.configTariff?.withNormValue) {
+              price = Number(selectedPriceData?.cost) + Number(selectedPriceData?.withNorm);
+            }
+
+            if (filterData?.configTariff?.isCaughtValue) {
+              price = Number(selectedPriceData?.cost) + Number(selectedPriceData?.caughtValue);
+            }
+
+            if (!sectors?.find(item => item.id === section.id)) {
+              const sectionFormated = mapSectorToFields(section, locations, selectedLocationId);
+              sectionFormated.price = price * counterGuestsValue;
+
+              sectors.push(sectionFormated);
+            }
           }
         }
       }
     }
 
+    /**
+     * SORT:
+     * id
+     * price
+     * number where place:['free'] first
+     * discount
+     */
+    if (sortSelectedValue === SORT_TYPES.DEFAULT.value) {
+      return sectors.sort((a, b) => a.id - b.id);
+    }
+
+    if (sortSelectedValue === SORT_TYPES.PRICE.value) {
+      return sectors.sort((a, b) => a.price - b.price);
+    }
+
+    if (sortSelectedValue === SORT_TYPES.CONSISTENTLY.value) {
+      return sectors.sort((a, b) => {
+        if (a.place.includes('free') && !b.place.includes('free')) {
+          return -1;
+        }
+        if (!a.place.includes('free') && b.place.includes('free')) {
+          return 1;
+        }
+        return a.number - b.number;
+      });
+    }
+
+    if (sortSelectedValue === SORT_TYPES.DISCOUNTS.value) {
+      return sectors.sort((a, b) => {
+        if (a.promotion === 0 && b.promotion !== 0) {
+          return 1;
+        }
+        if (a.promotion !== 0 && b.promotion === 0) {
+          return -1;
+        }
+        return a.promotion - b.promotion;
+      });
+    }
+
     return sectors;
-  }, [selectedSections, filterData]);
+  }, [selectedSections, filterData, sortSelectedValue, locationSelected]);
 
   return (
     <main>
       <DraggableModal
+        isShowClosePopupLine={false}
         onClose={() => {
           navigate(`/booking/${object?.id}/filter`);
         }}
       >
-        <div
-          style={{
-            marginTop: px(-20),
-          }}
-        >
+        <div>
+          <ClosePopupLine
+            style={{
+              paddingTop: px(10),
+              paddingBottom: px(0),
+              height: px(0),
+            }}
+          />
           <Header
+            topMargin={0}
             showHeaderTitle
             showLeftBackButton={false}
             showCrossButton={false}
@@ -152,6 +259,7 @@ export const SectorSelection = () => {
                 type="button"
                 onClick={() => {
                   setIsObjectSearch(false);
+                  resetSelectedData();
                 }}
                 style={{
                   width: px(45),
@@ -171,6 +279,7 @@ export const SectorSelection = () => {
                 type="button"
                 onClick={() => {
                   setIsObjectSearch(true);
+                  resetSelectedData();
                 }}
                 style={{
                   width: px(45),
@@ -262,125 +371,223 @@ export const SectorSelection = () => {
             </div>
 
             <div className="flex flex-col">
-              <div
-                style={{
-                  paddingTop: px(24),
-                  paddingBottom: px(5),
-                  order: isObjectSearch ? 1 : 0,
-                }}
-              >
-                <Calendar
-                  onChange={value => {
-                    setCalendarData(value);
-                    console.log('value:', value);
+              {isShowCalendar && (
+                <div
+                  style={{
+                    paddingTop: px(24),
+                    paddingRight: px(23 - 15),
+                    paddingBottom: px(5),
+                    paddingLeft: px(23 - 15),
+                    order: isObjectSearch ? 1 : 0,
                   }}
-                  // horizontal={!isObjectSearch}
-                  multiple={filterData?.seletedTarifff?.type === 'TWHOUR'}
-                />
-              </div>
-
-              <div
-                className="flex flex-wrap justify-between"
-                style={{
-                  order: isObjectSearch ? 0 : 1,
-                }}
-              >
-                {filteredSectors.map(item => (
-                  <Sector
-                    isBookingStyle
-                    key={item?.id}
-                    id={item?.id}
-                    sector={mapSectorToFields(item, locations, selectedLocationId)}
-                    active={selectedSectorId === item?.id}
-                    locations={locations}
-                    selectedLocationId={selectedLocationId}
-                    onClick={() => {
-                      setSelectedSectorId(item?.id);
+                >
+                  <Calendar
+                    startTime={filterData?.seletedTariff?.periodStart}
+                    endTime={filterData?.seletedTariff?.periodEnd}
+                    onChange={value => {
+                      setCalendarData(value);
                     }}
+                    horizontal={!isObjectSearch}
+                    multiple={filterData?.seletedTariff?.type === 'TWHOUR'}
                   />
-                ))}
-              </div>
+                </div>
+              )}
+              {isShowSectors && (
+                <>
+                  {isHorisontalSectorView && (
+                    <div
+                      style={{
+                        order: isObjectSearch ? 0 : 1,
+                      }}
+                    >
+                      <Swiper spaceBetween={3} slidesPerView={3}>
+                        {filteredSectors.map(item => (
+                          <SwiperSlide key={item?.id}>
+                            <div
+                              // key={item?.id}
+                              style={{
+                                paddingBottom: px(10),
+                              }}
+                            >
+                              <Sector
+                                isBookingStyle
+                                id={item?.id}
+                                sector={item}
+                                active={selectedSectorId === item?.id}
+                                locations={locations}
+                                selectedLocationId={selectedLocationId}
+                                onClick={() => {
+                                  setSelectedSectorId(item?.id);
+                                }}
+                              />
+                            </div>
+                          </SwiperSlide>
+                        ))}
+                      </Swiper>
+                    </div>
+                  )}
+                  {!isHorisontalSectorView && (
+                    <div
+                      className="grid grid-cols-3"
+                      style={{
+                        order: isObjectSearch ? 0 : 1,
+                      }}
+                    >
+                      {filteredSectors.map(item => (
+                        <div
+                          key={item?.id}
+                          style={{
+                            paddingBottom: px(10),
+                          }}
+                        >
+                          <Sector
+                            isBookingStyle
+                            id={item?.id}
+                            sector={item}
+                            active={selectedSectorId === item?.id}
+                            locations={locations}
+                            selectedLocationId={selectedLocationId}
+                            onClick={() => {
+                              setSelectedSectorId(item?.id);
+                            }}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </>
+              )}
             </div>
             <div
               style={{
                 paddingTop: px(29),
               }}
             >
-              {isObjectSearch ? (
-                selectedSectorId ? null : (
-                  <div
-                    className="opacity-50"
-                    style={{
-                      color: 'white',
-                    }}
-                  >
-                    <h3
-                      className="font-light"
+              {isObjectSearch
+                ? !selectedSectorId && (
+                    <div
+                      className="opacity-50"
                       style={{
-                        fontSize: px(32),
-                        marginBottom: px(6),
-                        lineHeight: px(18),
+                        color: 'white',
                       }}
                     >
-                      Поиск по объекту
-                    </h3>
-                    <p
-                      className="font-normal"
+                      <h3
+                        className="font-light"
+                        style={{
+                          fontSize: px(32),
+                          marginBottom: px(6),
+                          lineHeight: px(18),
+                        }}
+                      >
+                        Поиск по объекту
+                      </h3>
+                      <p
+                        className="font-normal"
+                        style={{
+                          fontSize: px(15),
+                        }}
+                      >
+                        Чтобы загрузить свободные даты, выберите нажатием нужный объект
+                      </p>
+                    </div>
+                  )
+                : !calendarData && (
+                    <div
+                      className="opacity-50"
                       style={{
-                        fontSize: px(15),
+                        color: 'white',
                       }}
                     >
-                      Чтобы загрузить свободные даты, выберите нажатием нужный объект
-                    </p>
-                  </div>
-                )
-              ) : selectedSectorId ? null : (
-                // TODO: change to selected data
-                <div
-                  className="opacity-50"
-                  style={{
-                    color: 'white',
-                  }}
-                >
-                  <h3
-                    className="font-light"
-                    style={{
-                      fontSize: px(32),
-                      marginBottom: px(6),
-                      lineHeight: px(18),
-                    }}
-                  >
-                    Поиск по дате
-                  </h3>
-                  <p
-                    className="font-normal"
-                    style={{
-                      fontSize: px(15),
-                    }}
-                  >
-                    Чтобы загрузить объекты, выберите нажатием нужные даты, прокручивая влево -
-                    вправо, календарную сетку. Параметры заезда и выезда отобразятся на календаре
-                    если выделить объект нажатием. Синим цветом отображается итоговая сумма
-                  </p>
-                </div>
-              )}
+                      <h3
+                        className="font-light"
+                        style={{
+                          fontSize: px(32),
+                          marginBottom: px(6),
+                          lineHeight: px(18),
+                        }}
+                      >
+                        Поиск по дате
+                      </h3>
+                      <p
+                        className="font-normal"
+                        style={{
+                          fontSize: px(15),
+                        }}
+                      >
+                        Чтобы загрузить объекты, выберите нажатием нужные даты, прокручивая влево -
+                        вправо, календарную сетку. Параметры заезда и выезда отобразятся на
+                        календаре если выделить объект нажатием. Синим цветом отображается итоговая
+                        сумма
+                      </p>
+                    </div>
+                  )}
             </div>
           </div>
         </div>
+        <ScrollButtonsContainer>
+          <CircleButton
+            className={isHorisontalSectorView ? 'rotate-90' : ''}
+            icon={{
+              type: TypesIcon.HORIZONTAL,
+              viewBox: '0 0 28 8',
+              width: px(28),
+              height: px(8),
+            }}
+            onClick={() => {
+              setIsHorisontalSectorView(!isHorisontalSectorView);
+            }}
+          />
+          {selectedSectorId && calendarData && (
+            <CircleButton
+              icon={{
+                type: TypesIcon.INFOCURSIVE,
+                viewBox: '0 0 17 25',
+                width: px(17),
+                height: px(25),
+              }}
+              onClick={() => {
+                console.log('calendarData', calendarData);
+
+                // setBooking({
+                //   calendarData,
+                //   selectedSectorId,
+                //   people: `${filterData?.counterGuests ?? 0} + ${filterData?.counterHelpers ?? 0}`,
+                // });
+                // navigate(`/booking/${object?.id}/bookable-object/preview`);
+              }}
+            />
+          )}
+          <CircleButton
+            icon={{
+              type: TypesIcon.EYEICONBLUE,
+              viewBox: '0 0 26.47 16.87',
+              width: px(26.47),
+              height: px(16.87),
+            }}
+            onClick={() => {
+              navigate(`/object/${object?.id}`);
+            }}
+          />
+        </ScrollButtonsContainer>
       </DraggableModal>
       {sortShow && (
         <DraggableModal
+          isShowClosePopupLine={false}
           onClose={() => {
             setSortShow(false);
           }}
           isLine={false}
         >
-          <div
-            style={{
-              marginTop: px(-20),
-            }}
-          >
+          <div>
+            <ClosePopupLine
+              style={{
+                paddingTop: px(10),
+                paddingBottom: px(0),
+                height: px(0),
+              }}
+            />
             <Header
+              topMargin={0}
               showCrossButton
               showHeaderTitle
               showLeftIconElement={false}
@@ -425,13 +632,7 @@ export const SectorSelection = () => {
             </div>
 
             <div>
-              {[
-                { label: 'По умолчанию', value: 'default' },
-                { label: 'По цене', value: 'price' },
-                // frizone first after fo nomber sectors:
-                { label: 'Последовательно', value: 'consistently' },
-                { label: 'Сначала акции', value: 'discounts' },
-              ].map(item => (
+              {Object.values(SORT_TYPES).map(item => (
                 <div
                   key={item?.value}
                   className="flex flex-row items-center justify-between"
@@ -443,16 +644,16 @@ export const SectorSelection = () => {
                     style={{
                       color: 'white',
                       fontSize: px(20),
-                      opacity: sortSelected === item?.value ? '100%' : '50%',
+                      opacity: sortSelectedValue === item?.value ? '100%' : '50%',
                     }}
                   >
                     {item?.label}
                   </span>
                   <Checkbox
-                    checked={sortSelected === item?.value}
+                    checked={sortSelectedValue === item?.value}
                     value={item?.value}
                     onChange={() => {
-                      setSortSelected(item?.value);
+                      setSortSelectedValue(item?.value);
                     }}
                   />
                 </div>
