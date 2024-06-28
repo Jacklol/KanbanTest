@@ -11,6 +11,7 @@ import { px } from '../utils';
 import { LocationTypes } from './constants/types';
 import { useBooking } from './hooks';
 import { CalendarModal } from './shared/calendar-modal';
+import { ClockModal } from './shared/clock-modal';
 import { Header } from './shared/header';
 import { SearchSportModal } from './shared/search-sport-modal';
 
@@ -107,7 +108,8 @@ export const BookingPage = () => {
 
   const [userId, setUserId] = useState(null);
   const [typePage, setTypePage] = useState('FISHING');
-  const [showCalendarModal, setShowCalendarModal] = useState(true);
+  const [showCalendarModal, setShowCalendarModal] = useState(false);
+  const [showClockModal, setShowClockModal] = useState(false);
   const { pathname } = useLocation();
   const dispatch = useDispatch();
 
@@ -386,7 +388,8 @@ export const BookingPage = () => {
         Demonstration Search Sport Modal
       </button>
       {show && <SearchSportModal />}
-      {/* <CalendarModal show={showCalendarModal} onClose={() => setShowCalendarModal(false)} /> */}
+      <CalendarModal show={showCalendarModal} onClose={() => setShowCalendarModal(false)} />
+      <ClockModal show={showClockModal} onClose={() => setShowClockModal(false)} />
       <div>
         <Link
           onClick={() => {
@@ -489,6 +492,24 @@ export const BookingPage = () => {
           }}
         >
           Demonstration Calendar Modal
+        </button>
+        <button
+          style={{
+            fontSize: px(15),
+            fontWeight: 400,
+            lineHeight: px(18),
+            color: '#0A84FE',
+            padding: px(10),
+            borderWidth: px(1),
+            borderColor: 'blue',
+            marginBottom: px(2),
+          }}
+          type="button"
+          onClick={() => {
+            setShowClockModal(true);
+          }}
+        >
+          Demonstration Clock Modal
         </button>
       </div>
       {/* TODO: remove this test code end */}
