@@ -19,26 +19,27 @@ export const Filter = () => {
   } = useBooking();
   const navigate = useNavigate();
   const [activeFilters, setActiveFilters] = useState([]);
-  const [seletedTarif, setSeletedTarif] = useState({});
+  const [seletedTariff, setSeletedTarif] = useState({});
   const [counterGuests, setCounterGuests] = useState(1);
   const [counterHelpers, setCounterHelpers] = useState(0);
   const [iconsArray, setIconsArray] = useState([]);
-  const [caughtReleaseChecked, setCaughtReleaseChecked] = useState(false);
-  const [isCatchRate, setIsCatchRate] = useState(false);
-  const [instCatchRate, setInstCatchRate] = useState(false);
+  const [isCaughtValue, setIsCaughtValue] = useState(false);
+  const [withNorm, setWithNorm] = useState(false);
+  const [withoutNorm, setWithoutNorm] = useState(false);
   const [custumTarifData, setCustumTarifData] = useState(false);
+
   const [promotion, setPromotion] = useState(0);
 
   const resetAllCheckboxeds = () => {
-    setCaughtReleaseChecked(false);
-    setIsCatchRate(false);
-    setInstCatchRate(false);
+    setIsCaughtValue(false);
+    setWithNorm(false);
+    setWithoutNorm(false);
     setCustumTarifData(false);
   };
 
   const isTarifSelected = useMemo(
-    () => caughtReleaseChecked || isCatchRate || instCatchRate || custumTarifData?.checked,
-    [caughtReleaseChecked, isCatchRate, instCatchRate, custumTarifData],
+    () => isCaughtValue || withNorm || withoutNorm || custumTarifData?.checked,
+    [isCaughtValue, withNorm, withoutNorm, custumTarifData],
   );
 
   useLayoutEffect(() => {
@@ -66,8 +67,8 @@ export const Filter = () => {
   );
 
   const selectedRates = useMemo(
-    () => allRates?.filter(rate => rate.type === seletedTarif.type),
-    [seletedTarif, allRates],
+    () => allRates?.filter(rate => rate.type === seletedTariff.type),
+    [seletedTariff, allRates],
   );
 
   const getTspanPromotion = () => {
@@ -164,39 +165,39 @@ export const Filter = () => {
       return [];
     }
 
-    const tarifs = [minCostDayObject, minCostTwhourObject, minCostNightObject];
+    const periodsArray = [minCostDayObject, minCostTwhourObject, minCostNightObject];
 
     if (isTarifSelected) {
-      if (caughtReleaseChecked) {
-        const trarif = tarifs.find(item => item.type === seletedTarif.type);
-        trarif.price = trarif.cost * 1 + seletedTarif.caughtValue * 1;
+      if (isCaughtValue) {
+        const period = periodsArray.find(item => item.type === seletedTariff.type);
+        period.price = period.cost * 1 + seletedTariff.caughtValue * 1;
       }
 
-      if (isCatchRate) {
-        const trarif = tarifs.find(item => item.type === seletedTarif.type);
-        trarif.price = trarif.cost * 1 + seletedTarif.withNormValue * 1;
+      if (withNorm) {
+        const period = periodsArray.find(item => item.type === seletedTariff.type);
+        period.price = period.cost * 1 + seletedTariff.withNormValue * 1;
       }
 
-      if (instCatchRate) {
-        const trarif = tarifs.find(item => item.type === seletedTarif.type);
-        trarif.price = trarif.cost * 1 + seletedTarif.withoutNormValue * 1;
+      if (withoutNorm) {
+        const period = periodsArray.find(item => item.type === seletedTariff.type);
+        period.price = period.cost * 1 + seletedTariff.withoutNormValue * 1;
       }
 
       if (custumTarifData.checked) {
-        const trarif = tarifs.find(item => item.type === seletedTarif.type);
-        trarif.price = trarif.cost * 1 + custumTarifData.item.value * 1;
+        const period = periodsArray.find(item => item.type === seletedTariff.type);
+        period.price = period.cost * 1 + custumTarifData.item.value * 1;
       }
     }
 
-    return tarifs;
+    return periodsArray;
   }, [
     allRates,
     selectedRates,
     isTarifSelected,
-    seletedTarif,
+    seletedTariff,
     isTarifSelected,
-    isCatchRate,
-    instCatchRate,
+    withNorm,
+    withoutNorm,
     custumTarifData,
   ]);
 
@@ -309,7 +310,7 @@ export const Filter = () => {
   };
 
   const icons = useMemo(() => {
-    const foundElementType = type => !!allSections?.some(el => el.type.includes(type));
+    const foundElementType = type => !!allSections?.some(el => type.includes(el.type));
     return Object.entries(IconsType)
       .map(([key, value]) => ({ key, ...value }))
       .map(item => ({
@@ -345,8 +346,8 @@ export const Filter = () => {
   }, [icons]);
 
   const buttonIsActive = useMemo(
-    () => seletedTarif?.id && activeFilters.length > 0 && isTarifSelected,
-    [seletedTarif, activeFilters, isTarifSelected],
+    () => seletedTariff?.id && activeFilters.length > 0 && isTarifSelected,
+    [seletedTariff, activeFilters, isTarifSelected],
   );
 
   return (
@@ -360,7 +361,7 @@ export const Filter = () => {
       />
       <div
         style={{
-          height: seletedTarif?.id ? '100%' : '100dvh',
+          height: seletedTariff?.id ? '100%' : '100dvh',
           minHeight: px(586),
           paddingRight: px(15),
           paddingBottom: px(15),
@@ -530,7 +531,7 @@ export const Filter = () => {
             style={{ gap: px(10), height: px(150) }}
           >
             {periods.map(tariff => {
-              const { price, periodsStart, periodsEnd, priceType, disabled, id } = tariff ?? {};
+              const { price, periodStart, periodEnd, priceType, disabled, id } = tariff ?? {};
 
               return (
                 <div key={id ?? Math.random()}>
@@ -538,13 +539,12 @@ export const Filter = () => {
                     handler={() => {
                       setSeletedTarif(tariff);
                       resetAllCheckboxeds();
-                      setActiveFilters([]);
                     }}
-                    borderColor={seletedTarif?.id === tariff?.id ? '#0A84FE' : '#444444'}
+                    borderColor={seletedTariff?.id === tariff?.id ? '#0A84FE' : '#444444'}
                     key={priceType}
                     price={counterGuests ? price * counterGuests : price}
-                    startTime={periodsStart}
-                    endTime={periodsEnd}
+                    startTime={periodStart}
+                    endTime={periodEnd}
                     typeTime={priceType}
                     disabled={price ? disabled : false}
                     bgClassName="transparent rounded-[15%] border-[1px] border-solid border-[#444444]"
@@ -556,7 +556,7 @@ export const Filter = () => {
           </div>
         </div>
 
-        {seletedTarif?.id && (
+        {seletedTariff?.id && (
           <div>
             <div
               className="flex flex-row justify-between"
@@ -636,7 +636,7 @@ export const Filter = () => {
               </div>
             </div>
 
-            {caughtReleaseChecked && (
+            {isCaughtValue && (
               <div
                 className="flex flex-row justify-between"
                 style={{
@@ -717,7 +717,7 @@ export const Filter = () => {
               </div>
             )}
 
-            {seletedTarif?.isCaught && (
+            {seletedTariff?.isCaught && (
               <div
                 className="flex flex-row justify-between"
                 style={{
@@ -757,17 +757,17 @@ export const Filter = () => {
                   </Link>
                   <div className="flex items-center justify-center">
                     <Switch
-                      toggle={caughtReleaseChecked}
+                      toggle={isCaughtValue}
                       setToggle={() => {
                         resetAllCheckboxeds();
-                        setCaughtReleaseChecked(!caughtReleaseChecked);
+                        setIsCaughtValue(!isCaughtValue);
                       }}
                     />
                   </div>
                 </div>
               </div>
             )}
-            {seletedTarif.isWithoutNorm && (
+            {seletedTariff.isWithoutNorm && (
               <div
                 className="flex flex-row justify-between"
                 style={{
@@ -807,17 +807,17 @@ export const Filter = () => {
                   </Link>
                   <div className="flex items-center justify-center">
                     <Switch
-                      toggle={instCatchRate}
+                      toggle={withoutNorm}
                       setToggle={() => {
                         resetAllCheckboxeds();
-                        setInstCatchRate(!instCatchRate);
+                        setWithoutNorm(!withoutNorm);
                       }}
                     />
                   </div>
                 </div>
               </div>
             )}
-            {seletedTarif?.isWithNorm && (
+            {seletedTariff?.isWithNorm && (
               <div
                 className="flex flex-row justify-between"
                 style={{
@@ -857,17 +857,17 @@ export const Filter = () => {
                   </Link>
                   <div className="flex items-center justify-center">
                     <Switch
-                      toggle={isCatchRate}
+                      toggle={withNorm}
                       setToggle={() => {
                         resetAllCheckboxeds();
-                        setIsCatchRate(!isCatchRate);
+                        setWithNorm(!withNorm);
                       }}
                     />
                   </div>
                 </div>
               </div>
             )}
-            {seletedTarif?.customRates.map(item => (
+            {seletedTariff?.customRates.map(item => (
               <div
                 key={item.name}
                 className="flex flex-row justify-between"
@@ -936,11 +936,16 @@ export const Filter = () => {
                 onClick={() => {
                   setBooking({
                     filterData: {
-                      counterGuests,
                       activeFilters,
-                      seletedTarif,
+                      seletedTariff,
+                      counterGuests,
                       counterHelpers,
-                      custumTarifData,
+                      configTariff: {
+                        custumTarifData,
+                        withoutNorm,
+                        withNorm,
+                        isCaughtValue,
+                      },
                     },
                   });
                   navigate(`/booking/${object?.id}/sector-selection`);

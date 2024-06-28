@@ -10,9 +10,9 @@ import { Dropdown, Icon } from '../shared';
 import { px } from '../utils';
 import { useBooking } from './hooks';
 import { CalendarModal } from './shared/calendar-modal';
+import { ClockModal } from './shared/clock-modal';
 import { Header } from './shared/header';
 import { SearchSportModal } from './shared/search-sport-modal';
-import { ClockModal } from './shared/clock-modal';
 
 const fisshingOffer = {
   name: 'РЫБАЛКА',

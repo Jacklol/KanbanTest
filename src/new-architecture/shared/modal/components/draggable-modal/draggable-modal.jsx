@@ -36,6 +36,7 @@ export const DraggableModal = ({
   customHeader,
   customHeaderProps,
   additionalModal,
+  isShowClosePopupLine = true,
 }) => {
   const dragControls = useDragControls();
   const controls = useAnimation();
@@ -43,7 +44,7 @@ export const DraggableModal = ({
   const prevMousePos = useRef();
   const id = title
     ? `${title
-        .replaceAll(/[0-9]/g, '')
+        .replaceAll(/\d/g, '')
         .split('.')[0]
         .split('%')[0]
         .replaceAll(/\s/g, '')}-header-modal`
@@ -117,7 +118,8 @@ export const DraggableModal = ({
           }
         }}
       />
-      <ClosePopupLine />
+      {isShowClosePopupLine && <ClosePopupLine />}
+
       {customHeader ? (
         <CustomHeader {...customHeaderProps} isLine={isLine} />
       ) : (

@@ -46,10 +46,10 @@ export const BookableObject = () => {
       locations,
       object,
       selectedLocationId,
-      selectedSectionId,
+      selectedSectorId,
       slectedPriceId,
       slectedRatesId,
-      selectedDate,
+      calendarData,
       ticketId,
       people,
     },
@@ -59,7 +59,7 @@ export const BookableObject = () => {
     // TODO: refactoring set cardHolder to bookingContext on booking page ore service
     dispatch(getProfile()).then(res => setUser(res.payload.data));
     setIsUserOwnerObject(object?.createdById === user?.id);
-  }, []);
+  }, [locations]);
 
   useLayoutEffect(() => {
     // TODO: refactoring set cardHolder to bookingContext on booking page ore service
@@ -104,7 +104,6 @@ export const BookableObject = () => {
     }
 
     if (!ticketId) {
-      console.log('locations', locations);
       let economy = 0;
       let coast = '-';
       let prepayment = '-';
@@ -113,7 +112,7 @@ export const BookableObject = () => {
 
       const selectedLocatioData = locations?.find(item => item.id === selectedLocationId);
       const selectedSection = selectedLocatioData?.sections?.find(
-        item => item.id === selectedSectionId,
+        item => item.id === selectedSectorId,
       );
       const selectedPrice = selectedLocatioData?.prices?.find(item => item.id === slectedPriceId);
       const selecterRates = selectedPrice?.rates.find(item => item.id === slectedRatesId);
@@ -136,6 +135,7 @@ export const BookableObject = () => {
         surcharge = `${100 - (selecterRates.deposit / selecterRates.cost) * 100} %`;
         paymentAfterCheckIn = selecterRates.cost - selecterRates.deposit;
       }
+      console.log('calendarData', calendarData);
 
       data = {
         name: object?.name ?? '-',
@@ -148,12 +148,12 @@ export const BookableObject = () => {
         },
         dateStart: {
           title: 'РЕГИСТРАЦИЯ ЗАЕЗДА',
-          value: selectedDate?.startDate ?? '-',
+          value: calendarData?.startDate ?? '-',
           timeValue: selecterRates?.periodStart ?? '-',
         },
         dateEnd: {
           title: 'РЕГИСТРАЦИЯ ОТЪЕЗДА',
-          value: selectedDate.dateEnd ?? '-',
+          value: calendarData?.endDate ?? '-',
           timeValue: selecterRates?.periodEnd ?? '-',
         },
         type: {
@@ -206,7 +206,7 @@ export const BookableObject = () => {
     }
 
     return data;
-  }, [locations, selectedLocationId, selectedSectionId, object, user, ticketId, findeClubCart]);
+  }, [locations, selectedLocationId, selectedSectorId, object, user, ticketId, findeClubCart]);
 
   const dataPaymentBack = useMemo(
     // TODO: send Data Form server about payment back
