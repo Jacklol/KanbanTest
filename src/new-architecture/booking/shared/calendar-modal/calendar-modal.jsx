@@ -1,6 +1,6 @@
 import bgBlue from '@assets/images/bg-blue.jpg';
 import { addDays, addHours } from 'date-fns';
-import React from 'react';
+import React, { useState } from 'react';
 
 import { Modal } from '../../../shared';
 import { px } from '../../../utils';
@@ -49,73 +49,89 @@ const maintanenceIcon = (
   </svg>
 );
 
-export const CalendarModal = props => (
-  <Modal {...props}>
-    <img
-      src={bgBlue}
-      alt="bg-blue"
-      style={{
-        width: px(320),
-        height: '100%',
-        position: 'fixed',
-        zIndex: -1,
-      }}
-    />
-    <div
-      style={{
-        paddingLeft: px(23),
-        paddingRight: px(23),
-        paddingTop: px(23),
-      }}
-    >
-      <Calendar
-        horizontal
-        startTime="6:00"
-        endTime="8:00"
-        multiple
-        // ownerView
-        // horizontal
-        onChange={e => console.log('CALENDAR ON CHANGE', e)}
-        events={[
-          {
-            id: 1,
-            startDate: new Date(2024, 5, 26, 13),
-            endDate: new Date(2024, 5, 28, 21),
-            onClick: () => console.log('EVENT 1'),
-            color: '#FE00FF',
-            icon: () => infoIcon,
-            canBookFirstDay: true,
-            canBookLastDay: false,
-            canOwnerBook: true,
-          },
-          {
-            id: 2,
-            startDate: new Date(2024, 6, 23, 9),
-            endDate: new Date(2024, 6, 27, 17),
-            onClick: () => console.log('EVENT 2'),
-            color: '#FAFA06',
-            icon: () => maintanenceIcon,
-            canBookFirstDay: true,
-            canBookLastDay: true,
-            canOwnerBook: true,
-          },
-          {
-            id: 3,
-            startDate: new Date(2024, 7, 16, 9),
-            endDate: new Date(2024, 7, 16, 17),
-            onClick: () => console.log('EVENT 3'),
-            color: '#FE00FF',
-            icon: () => infoIcon,
-            canBookFirstDay: false,
-            canBookLastDay: true,
-            canOwnerBook: true,
-          },
-          { id: 4, startDate: new Date(2024, 6, 2), endDate: new Date(2024, 6, 2) },
-          { id: 5, startDate: new Date(2024, 6, 11), endDate: new Date(2024, 6, 13) },
-        ]}
+export const CalendarModal = props => {
+  const [controller, setController] = useState(null);
+
+  return (
+    <Modal {...props}>
+      <img
+        src={bgBlue}
+        alt="bg-blue"
+        style={{
+          width: px(320),
+          height: '100%',
+          position: 'fixed',
+          zIndex: -1,
+        }}
       />
-    </div>
-  </Modal>
-);
+      <div
+        style={{
+          paddingLeft: px(23),
+          paddingRight: px(23),
+          paddingTop: px(23),
+        }}
+      >
+        <div className="flex justify-between">
+          <button type="button" onClick={() => controller?.clear()}>
+            clear
+          </button>
+          <button type="button" onClick={() => controller?.jumpToDate(new Date())}>
+            go to today
+          </button>
+          <button type="button" onClick={() => controller?.jumpToDate(new Date(2025, 7, 23))}>
+            go to 23.08.2025
+          </button>
+        </div>
+        <Calendar
+          startTime="6:00"
+          endTime="8:00"
+          multiple
+          // ownerView
+          horizontal
+          onController={setController}
+          onChange={e => console.log('CALENDAR ON CHANGE', e)}
+          onWeekChange={e => console.log('CALENDAR ON WEEK CHANGE', e)}
+          events={[
+            {
+              id: 1,
+              startDate: new Date(2024, 5, 26, 13),
+              endDate: new Date(2024, 5, 28, 21),
+              onClick: () => console.log('EVENT 1'),
+              color: '#FE00FF',
+              icon: () => infoIcon,
+              canBookFirstDay: true,
+              canBookLastDay: false,
+              canOwnerBook: true,
+            },
+            {
+              id: 2,
+              startDate: new Date(2024, 6, 23, 9),
+              endDate: new Date(2024, 6, 27, 17),
+              onClick: () => console.log('EVENT 2'),
+              color: '#FAFA06',
+              icon: () => maintanenceIcon,
+              canBookFirstDay: true,
+              canBookLastDay: true,
+              canOwnerBook: true,
+            },
+            {
+              id: 3,
+              startDate: new Date(2024, 7, 16, 9),
+              endDate: new Date(2024, 7, 16, 17),
+              onClick: () => console.log('EVENT 3'),
+              color: '#FE00FF',
+              icon: () => infoIcon,
+              canBookFirstDay: false,
+              canBookLastDay: true,
+              canOwnerBook: true,
+            },
+            { id: 4, startDate: new Date(2024, 6, 2), endDate: new Date(2024, 6, 2) },
+            { id: 5, startDate: new Date(2024, 6, 11), endDate: new Date(2024, 6, 13) },
+          ]}
+        />
+      </div>
+    </Modal>
+  );
+};
 
 export default CalendarModal;

@@ -18,11 +18,11 @@ export const ClockModal = props => {
         {
           id: 1,
           startDate: new Date(2024, 5, 26, 1),
-          endDate: new Date(2024, 5, 26, 3),
+          endDate: new Date(2024, 5, 26, 11),
           // avatar: testAvatarImage,
           name: 'Test',
-          delay: 45,
           gothicPeriod: 120,
+          overtimePeriod: 120,
         },
         {
           id: 2,
