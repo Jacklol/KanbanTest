@@ -21,7 +21,25 @@ export const LocationTypes = {
   FISHING: 'FISHING',
   REST: 'REST',
   SERVICE: 'SERVICE',
+  PAUSE: 'PAUSE',
+  SPORT: 'SPORT',
 };
+
+export const IMPORTANT_RULES_ARRAY = [
+  {
+    label:
+      'При отсутствии необходимого оборудования или несоблюдения правил водоема, вам могут запретить въезд или ловлю. Деньги в этом случае не возвращаются',
+  },
+  {
+    label:
+      'Пойманную рыбу, НЕ ВЫНОСЯ ЗА ПРЕДЕЛЫ СЕКТОРА, можно сфотографировать, а затем необходимо обязательно отпустить',
+  },
+  { label: 'Использовать только профессиональные снасти и монтажи, не травмирующие рыбу' },
+  { label: 'Использовать карповый мат' },
+  { label: 'Использовать карповый подсак с мелкими ячейками' },
+  { label: 'Использовать специальную сумку для взвешивания и/или хранения рыб и для фотосессий' },
+  { label: 'Использовать септик для обработки ран у рыбы' },
+];
 
 export const IconsType = {
   SHORE: {
@@ -876,4 +894,12 @@ export const IconsTypes = [
   },
 ];
 
-export default { LocationTypes, IconsType, TarifPriceType, SectorTypes, Tariffs, IconsTypes };
+export default {
+  LocationTypes,
+  IconsType,
+  TarifPriceType,
+  SectorTypes,
+  Tariffs,
+  IconsTypes,
+  IMPORTANT_RULES_ARRAY,
+};
