@@ -72,7 +72,7 @@ export const ReservationPin = ({ time, image, text, number, out, delayed, onClic
                 className="isolate flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-black"
                 style={{
                   transform: `rotateZ(${180 - angle}deg)`,
-                  background: number && number > 1 ? 'black' : 'white',
+                  background: image ? 'black' : text ? 'white' : 'transparent',
                 }}
               >
                 {number && number > 1 ? (
