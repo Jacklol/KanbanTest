@@ -8,6 +8,7 @@ import { getProfile } from '../../actions/profile';
 import { TypesIcon } from '../../types/TypesIcon';
 import { Dropdown, Icon } from '../shared';
 import { px } from '../utils';
+import { LocationTypes } from './constants/types';
 import { useBooking } from './hooks';
 import { CalendarModal } from './shared/calendar-modal';
 import { Header } from './shared/header';
@@ -150,9 +151,27 @@ export const BookingPage = () => {
       const locationsFound = locations?.find(item => item.type === el.type);
 
       const isActive = () => {
-        if (el.type === 'PAUSE' || el.type === 'SPORT') {
+        if (el.type === LocationTypes.PAUSE || el.type === LocationTypes.SPORT) {
+          console.log('text', 1);
+
           return false;
         }
+
+        if (el.type === LocationTypes.SERVICE) {
+          console.log('text', 2);
+
+          return false;
+        }
+
+        // TODO: if el.type === 'REST' && "SERVICES" and this object have not sectors set unactive
+        if (
+          (el.type === 'REST' || el.type === 'SERVICE') &&
+          locationsFound?.sections?.lenght <= 0
+        ) {
+          console.log('text', 3);
+          return false;
+        }
+        console.log('text', 4);
 
         return !locationsFound;
       };

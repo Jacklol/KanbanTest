@@ -144,15 +144,15 @@ export const Header = ({
             fill="black"
           />
         </button>
+      ) : rightChildElement ? (
+        { ...rightChildElement }
       ) : (
         <div
           style={{
             width: px(17),
             height: px(17),
           }}
-        >
-          {rightChildElement && { rightChildElement }}
-        </div>
+        />
       )}
     </div>
   );

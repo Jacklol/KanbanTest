@@ -9,24 +9,9 @@ import { cardHolderFind } from '../../../api/card-holder';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Icon } from '../../shared';
 import { px } from '../../utils';
+import { IMPORTANT_RULES_ARRAY } from '../constants/types';
 import { useBooking } from '../hooks';
 import { Header } from '../shared/header';
-
-const importantRulesArray = [
-  {
-    label:
-      'При отсутствии необходимого оборудования или несоблюдения правил водоема, вам могут запретить въезд или ловлю. Деньги в этом случае не возвращаются',
-  },
-  {
-    label:
-      'Пойманную рыбу, НЕ ВЫНОСЯ ЗА ПРЕДЕЛЫ СЕКТОРА, можно сфотографировать, а затем необходимо обязательно отпустить',
-  },
-  { label: 'Использовать только профессиональные снасти и монтажи, не травмирующие рыбу' },
-  { label: 'Использовать карповый мат' },
-  { label: 'Использовать карповый подсак с мелкими ячейками' },
-  { label: 'Использовать специальную сумку для взвешивания и/или хранения рыб и для фотосессий' },
-  { label: 'Использовать септик для обработки ран у рыбы' },
-];
 
 export const AccessReservation = () => {
   const [userData, setUserData] = useState(null);
@@ -36,7 +21,7 @@ export const AccessReservation = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const {
-    data: { locations, object, selectedLocationId, selectedAllowanceSectionGroups },
+    data: { locations, object, selectedLocationId, selectedSectorId },
   } = useBooking();
 
   useEffect(() => {
@@ -103,9 +88,15 @@ export const AccessReservation = () => {
   useEffect(() => {
     userAchivmentsRef.current = userAchivmentsRef.current.map(achivment => {
       const selectedLocationData = locations?.find(item => item.id === selectedLocationId);
-      const allowanceSectionGroups = selectedLocationData?.allowanceSectionGroups?.find(
-        item => item.id === selectedAllowanceSectionGroups,
+
+      const selectedSection = selectedLocationData?.sections?.find(
+        item => item.id === selectedSectorId,
       );
+
+      const allowanceSectionGroups = selectedLocationData?.allowanceSectionGroups?.find(
+        item => item.id === selectedSection?.sectionAllowanceGroupId,
+      );
+
       const { booking } = allowanceSectionGroups;
       const found = booking.find(item => item === achivment.type);
 
@@ -114,7 +105,7 @@ export const AccessReservation = () => {
         required: !!found,
       };
     });
-  }, [locations]);
+  }, [selectedLocationId, selectedSectorId]);
 
   useLayoutEffect(() => {
     dispatch(getProfile()).then(res => setUserData(res.payload.data));
@@ -252,7 +243,7 @@ export const AccessReservation = () => {
           ) : null}
         </div>
         <div>
-          {importantRulesArray.map(rule => (
+          {IMPORTANT_RULES_ARRAY.map(rule => (
             <div
               key={rule.label}
               style={{ display: 'flex', alignItems: 'center', marginBottom: px(33) }}

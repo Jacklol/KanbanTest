@@ -54,7 +54,6 @@ export const BookableObject = () => {
       people,
     },
   } = useBooking();
-
   useLayoutEffect(() => {
     // TODO: refactoring set cardHolder to bookingContext on booking page ore service
     dispatch(getProfile()).then(res => setUser(res.payload.data));
@@ -135,7 +134,6 @@ export const BookableObject = () => {
         surcharge = `${100 - (selecterRates.deposit / selecterRates.cost) * 100} %`;
         paymentAfterCheckIn = selecterRates.cost - selecterRates.deposit;
       }
-      console.log('calendarData', calendarData);
 
       data = {
         name: object?.name ?? '-',
@@ -878,7 +876,6 @@ export const BookableObject = () => {
             }}
             onClick={() => {
               // TODO: add method go ty payment
-              console.log('go ty payment');
             }}
           />
         )}
