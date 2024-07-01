@@ -10,29 +10,9 @@ import { getProfile } from '../../../actions/profile';
 import { cardHolderFind } from '../../../api/card-holder';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../shared';
+import { CategoryTypes, PlaceTypes, TarifsTypes } from '../constants/types';
 import { useBooking } from '../hooks';
 import { Header } from '../shared/header';
-
-const PlaceTypes = {
-  bridge: 'мостик',
-  pontoon: 'пантон',
-  english: 'английский',
-  wild: 'дикий берег',
-};
-
-const CategoryTypes = {
-  FISHING: 'РЫБАЛКА',
-  REST: 'ОТДЫХ',
-  SERVICE: 'УСЛУГИ',
-  PAUSE: 'ПАУЗА',
-  SPORT: 'СПОРТ',
-};
-const TarifsTypes = {
-  HOUR: 'ЧАС',
-  DAY: 'ДЕНЬ',
-  NIGHT: 'НОЧЬ',
-  TWHOUR: 'СУТКИ',
-};
 
 export const BookableObject = () => {
   const { pathname } = useLocation();
@@ -139,7 +119,7 @@ export const BookableObject = () => {
 
       data = {
         name: object?.name ?? '-',
-        address: `${object?.region} ${object?.address}` ?? '-',
+        address: object?.region && object?.address ? `${object?.region} ${object?.address}` : '-',
         locationName: selectedLocatioData?.name ?? '-',
         sectorName: {
           title: 'Сектор',

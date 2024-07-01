@@ -23,6 +23,28 @@ export const LocationTypes = {
   SERVICE: 'SERVICE',
 };
 
+export const PlaceTypes = {
+  bridge: 'мостик',
+  pontoon: 'пантон',
+  english: 'английский',
+  wild: 'дикий берег',
+};
+
+export const CategoryTypes = {
+  FISHING: 'РЫБАЛКА',
+  REST: 'ОТДЫХ',
+  SERVICE: 'УСЛУГИ',
+  PAUSE: 'ПАУЗА',
+  SPORT: 'СПОРТ',
+};
+
+export const TarifsTypes = {
+  HOUR: 'ЧАС',
+  DAY: 'ДЕНЬ',
+  NIGHT: 'НОЧЬ',
+  TWHOUR: 'СУТКИ',
+};
+
 export const IconsType = {
   SHORE: {
     icon: (
@@ -876,4 +898,14 @@ export const IconsTypes = [
   },
 ];
 
-export default { LocationTypes, IconsType, TarifPriceType, SectorTypes, Tariffs, IconsTypes };
+export default {
+  LocationTypes,
+  IconsType,
+  TarifPriceType,
+  SectorTypes,
+  Tariffs,
+  IconsTypes,
+  PlaceTypes,
+  CategoryTypes,
+  TarifsTypes,
+};

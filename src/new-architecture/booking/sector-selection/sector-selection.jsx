@@ -48,9 +48,6 @@ export const SectorSelection = () => {
   const [isHorisontalSectorView, setIsHorisontalSectorView] = useState(false);
   const navigate = useNavigate();
 
-  console.log('calendarData', calendarData);
-  console.log('filterData', filterData);
-
   useLayoutEffect(() => {
     if (!filterData && !selectedSections && !selectedLocationId) {
       setBooking({
@@ -404,7 +401,6 @@ export const SectorSelection = () => {
                         {filteredSectors.map(item => (
                           <SwiperSlide key={item?.id}>
                             <div
-                              // key={item?.id}
                               style={{
                                 paddingBottom: px(10),
                               }}
@@ -548,12 +544,12 @@ export const SectorSelection = () => {
               onClick={() => {
                 console.log('calendarData', calendarData);
 
-                // setBooking({
-                //   calendarData,
-                //   selectedSectorId,
-                //   people: `${filterData?.counterGuests ?? 0} + ${filterData?.counterHelpers ?? 0}`,
-                // });
-                // navigate(`/booking/${object?.id}/bookable-object/preview`);
+                setBooking({
+                  calendarData,
+                  selectedSectorId,
+                  people: `${filterData?.counterGuests ?? 0} + ${filterData?.counterHelpers ?? 0}`,
+                });
+                navigate(`/booking/${object?.id}/access-reservation`);
               }}
             />
           )}
