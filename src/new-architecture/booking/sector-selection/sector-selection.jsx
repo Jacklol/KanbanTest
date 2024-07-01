@@ -660,6 +660,27 @@ export const SectorSelection = () => {
                               </SwiperSlide>
                             ),
                         )}
+                        {filteredSectors.map(item => (
+                          <SwiperSlide key={item?.id}>
+                            <div
+                              style={{
+                                paddingBottom: px(10),
+                              }}
+                            >
+                              <Sector
+                                isBookingStyle
+                                id={item?.id}
+                                sector={item}
+                                active={selectedSectorId === item?.id}
+                                locations={locations}
+                                selectedLocationId={selectedLocationId}
+                                onClick={() => {
+                                  setSelectedSectorId(item?.id);
+                                }}
+                              />
+                            </div>
+                          </SwiperSlide>
+                        ))}
                       </Swiper>
                     </div>
                   )}
@@ -790,6 +811,13 @@ export const SectorSelection = () => {
                 height: px(25),
               }}
               onClick={() => {
+                console.log('calendarData', calendarData);
+
+                setBooking({
+                  calendarData,
+                  selectedSectorId,
+                  people: `${filterData?.counterGuests ?? 0} + ${filterData?.counterHelpers ?? 0}`,
+                });
                 navigate(`/booking/${object?.id}/access-reservation`);
               }}
             />

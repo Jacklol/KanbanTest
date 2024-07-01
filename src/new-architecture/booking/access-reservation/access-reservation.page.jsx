@@ -21,7 +21,7 @@ export const AccessReservation = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const {
-    data: { locations, object, selectedLocationId, selectedSectorId },
+    data: { locations, object, selectedLocationId, selectedAllowanceSectionGroups },
   } = useBooking();
 
   useEffect(() => {
@@ -85,20 +85,26 @@ export const AccessReservation = () => {
 
   const userAchivmentsRef = useRef(userAchivments);
 
+  const selectedLocationData = useMemo(
+    () => locations?.find(item => item.id === selectedLocationId),
+    [selectedLocationId],
+  );
+
+  const selectedAllowanceSectionGroupsId = useMemo(
+    () =>
+      selectedLocationData?.sections?.find(item => item.id === selectedSectorId)
+        ?.sectionAllowanceGroupId,
+    [selectedLocationId, selectedSectorId],
+  );
+
   useEffect(() => {
     userAchivmentsRef.current = userAchivmentsRef.current.map(achivment => {
-      const selectedLocationData = locations?.find(item => item.id === selectedLocationId);
-
-      const selectedSection = selectedLocationData?.sections?.find(
-        item => item.id === selectedSectorId,
-      );
-
       const allowanceSectionGroups = selectedLocationData?.allowanceSectionGroups?.find(
-        item => item.id === selectedSection?.sectionAllowanceGroupId,
+        item => item.id === selectedAllowanceSectionGroupsId,
       );
 
-      const { booking } = allowanceSectionGroups;
-      const found = booking.find(item => item === achivment.type);
+      const { booking } = allowanceSectionGroups ?? {};
+      const found = booking?.find(item => item === achivment.type) ?? false;
 
       return {
         ...achivment,
@@ -106,6 +112,18 @@ export const AccessReservation = () => {
       };
     });
   }, [selectedLocationId, selectedSectorId]);
+
+  const disabledButtonSubmit = useMemo(() => {
+    if (inputValue) {
+      if (!selectedAllowanceSectionGroupsId) {
+        return false;
+      }
+
+      return !(userHaveClubCart && isAllRulesComplies);
+    }
+
+    return !inputValue;
+  }, [selectedAllowanceSectionGroupsId, userHaveClubCart, inputValue]);
 
   useLayoutEffect(() => {
     dispatch(getProfile()).then(res => setUserData(res.payload.data));
@@ -281,7 +299,7 @@ export const AccessReservation = () => {
             checked={inputValue}
             onChange={() => {
               setInputValue(!inputValue);
-              // TODO: set back logik
+              // TODO: set to back some data
             }}
             onClick={() => {
               setInputValue(!inputValue);
@@ -301,7 +319,7 @@ export const AccessReservation = () => {
           </Link>
         </div>
         <button
-          disabled={userHaveClubCart ?? (isAllRulesComplies && inputValue)}
+          disabled={disabledButtonSubmit}
           style={{
             width: px(290),
             height: px(60),
@@ -310,11 +328,11 @@ export const AccessReservation = () => {
             color: 'white',
             fontSize: px(20),
             cursor: 'pointer',
-            opacity: userHaveClubCart ?? (isAllRulesComplies && inputValue) ? '100%' : '50%',
+            opacity: disabledButtonSubmit ? '50%' : '100%',
           }}
           type="button"
           onClick={() => {
-            // TODO: send data to server
+            navigate(`/booking/${object?.id}/bookable-object/preview`);
           }}
         >
           Согласен

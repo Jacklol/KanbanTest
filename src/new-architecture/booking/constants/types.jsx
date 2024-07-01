@@ -41,6 +41,28 @@ export const IMPORTANT_RULES_ARRAY = [
   { label: 'Использовать септик для обработки ран у рыбы' },
 ];
 
+export const PlaceTypes = {
+  bridge: 'мостик',
+  pontoon: 'пантон',
+  english: 'английский',
+  wild: 'дикий берег',
+};
+
+export const CategoryTypes = {
+  FISHING: 'РЫБАЛКА',
+  REST: 'ОТДЫХ',
+  SERVICE: 'УСЛУГИ',
+  PAUSE: 'ПАУЗА',
+  SPORT: 'СПОРТ',
+};
+
+export const TarifsTypes = {
+  HOUR: 'ЧАС',
+  DAY: 'ДЕНЬ',
+  NIGHT: 'НОЧЬ',
+  TWHOUR: 'СУТКИ',
+};
+
 export const IconsType = {
   SHORE: {
     icon: (
@@ -901,5 +923,8 @@ export default {
   SectorTypes,
   Tariffs,
   IconsTypes,
+  PlaceTypes,
+  CategoryTypes,
+  TarifsTypes,
   IMPORTANT_RULES_ARRAY,
 };
