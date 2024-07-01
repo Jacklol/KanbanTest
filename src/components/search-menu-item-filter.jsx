@@ -267,7 +267,10 @@ export const SearchMenuItemFilter = ({
               getServiceObjects({
                 data: {
                   ...prevState,
-                  services: prevState?.services ? [prevState?.services] : null,
+                  services:
+                    prevState?.services && prevState?.services?.length !== 0
+                      ? [prevState?.services]
+                      : null,
                 },
               }),
             );
@@ -289,7 +292,7 @@ export const SearchMenuItemFilter = ({
         });
       }
     }, 100),
-    [type, isFishing],
+    [type],
   );
 
   useEffect(() => {
@@ -411,19 +414,39 @@ export const SearchMenuItemFilter = ({
   };
 
   const handleClear = () => {
-    setFilterTotalOptionsFishing({
-      ...filterTotalOptionsFishing,
-      type: 'FISHING',
-      place: [],
-      landscape: [],
-      conditions: [],
-      objects: [],
-      conveniences: [],
-      discipline: [],
-      direction: [],
-      additionalConditions: [],
-      fishType: [],
-    });
+    if (type === 'FISHING')
+      setFilterTotalOptionsFishing({
+        ...filterTotalOptionsFishing,
+        type: 'FISHING',
+        place: [],
+        landscape: [],
+        conditions: [],
+        objects: [],
+        conveniences: [],
+        discipline: [],
+        direction: [],
+        discountsFilter: null,
+        additionalConditions: [],
+        fishType: [],
+      });
+    if (type === 'REST')
+      setFilterTotalOptionsRest({
+        ...filterTotalOptionsRest,
+        type: 'REST',
+        landscape: [],
+        objects: null,
+        discountsFilter: null,
+        conveniences: [],
+        aquazone: [],
+        forRest: [],
+      });
+    if (type === 'SERVICE')
+      setFilterTotalOptionsService({
+        ...filterTotalOptionsService,
+        type: 'SERVICE',
+        services: null,
+        discountsFilter: null,
+      });
   };
 
   function scrollHandler() {
@@ -773,6 +796,24 @@ export const SearchMenuItemFilter = ({
 
             {selectedItem?.eventType === 'object' && type === 'FISHING' && (
               <>
+                <div style={{ marginBottom: px() }}>
+                  <CheckboxFieldGroup
+                    title="Скидки. Акции"
+                    id="discountsFilter"
+                    items={[
+                      { label: 'Скидки', value: 'discount' },
+                      { label: 'Акции', value: 'promotion' },
+                    ]}
+                    value={filterTotalOptionsFishing.discountsFilter}
+                    onChange={discountsFilter =>
+                      setFilterTotalOptionsFishing({
+                        ...filterTotalOptionsFishing,
+                        discountsFilter,
+                      })
+                    }
+                  />
+                </div>
+
                 <Division
                   title="Берег.Ландшафт"
                   open={division1}
@@ -846,6 +887,7 @@ export const SearchMenuItemFilter = ({
                     }
                     paddingBottom={px(20)}
                   />
+                  <div />
                 </Division>
                 <Division
                   title="Объект"
@@ -930,6 +972,7 @@ export const SearchMenuItemFilter = ({
                       })
                     }
                   />
+                  <div />
                 </Division>
                 <Division
                   title="Рыбалка"
@@ -1095,193 +1138,233 @@ export const SearchMenuItemFilter = ({
                     }
                     paddingBottom={px(20)}
                   />
+                  <div />
                 </Division>
               </>
             )}
 
             {selectedItem?.eventType === 'object' && type === 'REST' && (
-              <Division type={type} open>
-                <CheckboxFieldGroup
-                  title="Объект"
-                  id="watersideObject"
-                  items={[
-                    { label: 'Отель', value: 'hotel' },
-                    { label: 'Коттедж', value: 'cottage' },
-                    { label: 'Домик', value: 'house' },
-                    { label: 'Эко - Домик', value: 'ecoHouse' },
-                    { label: 'Беседка', value: 'alcove' },
-                    { label: 'Сафари - тент,лодж,...', value: 'tent' },
-                    { label: 'Баня,сауна,...', value: 'bath' },
-                  ]}
-                  value={filterTotalOptionsRest.objects}
-                  onChange={objects =>
-                    setFilterTotalOptionsRest({
-                      ...filterTotalOptionsRest,
-                      objects,
-                    })
-                  }
-                />
-                <CheckboxFieldGroup
-                  multiple
-                  title="Ландшафт"
-                  items={[
-                    { label: 'Поле, равнина', value: 'field' },
-                    { label: 'Редкие деревья', value: 'tree' },
-                    { label: 'Лесопосадка', value: 'trees' },
-                    { label: 'Лес', value: 'forest' },
-                    { label: 'Газон', value: 'lawn' },
-                    { label: 'Возвышенность', value: 'hill' },
-                    { label: 'Низменность', value: 'lowland' },
-                  ]}
-                  value={filterTotalOptionsRest.landscape}
-                  onChange={landscape =>
-                    setFilterTotalOptionsRest({
-                      ...filterTotalOptionsRest,
-                      landscape,
-                    })
-                  }
-                />
-                <CheckboxFieldGroup
-                  multiple
-                  title="Удобства в объекте"
-                  items={[
-                    { id: 1, label: 'С проживанием', value: 'accommodation' },
-                    { id: 2, label: 'Отдых с детьми', value: 'children' },
-                    { id: 3, label: 'С домашними животными', value: 'pets' },
-                    { id: 4, label: 'Электричество', value: 'electricityInObject' },
-                    { id: 5, label: 'Кондиционер', value: 'conditioner' },
-                    { id: 6, label: 'Отопление', value: 'heating' },
-                    {
-                      id: 7,
-                      label: 'Спальное место',
-                      value: 'bed',
-                    },
-                    { id: 8, label: 'Мебель (минимум)', value: 'furniture' },
-                    { id: 9, label: 'Постельное белье', value: 'bedSheets' },
-                    { id: 10, label: 'Телевизор', value: 'tv' },
-                    { id: 11, label: 'Электрическая плита', value: 'plate' },
-                    { id: 12, label: 'Чайник', value: 'kettle' },
-                    { id: 13, label: 'Туалет', value: 'toiletInObject' },
-                    { id: 14, label: 'Водопровод', value: 'water' },
-                    { id: 15, label: 'Душ', value: 'shower' },
-                    { id: 16, label: 'Wi-Fi', value: 'wifiInObject' },
-                    { id: 17, label: 'Видеонаблюдение', value: 'videoInObject' },
-                    { id: 18, label: 'Охрана', value: 'guard' },
-                    { id: 19, label: 'Уборка мусора', value: 'cleaning' },
-                  ]}
-                  value={filterTotalOptionsRest.conveniences}
-                  onChange={conveniences =>
-                    setFilterTotalOptionsRest({
-                      ...filterTotalOptionsRest,
-                      conveniences,
-                    })
-                  }
-                />
-                <CheckboxFieldGroup
-                  title="Тип объекта"
-                  items={[
-                    { label: 'Открытый', value: 'opened' },
-                    { label: 'Закрытый', value: 'closed' },
-                    { label: 'Русская', value: 'russian' },
-                    { label: 'Финская', value: 'fin' },
-                    { label: 'Турецкая ', value: 'turkey' },
-                    { label: 'Японская', value: 'japen' },
-                    { label: 'Фитосауна', value: 'fito' },
-                    { label: 'Римская', value: 'rome' },
-                  ]}
-                  value={filterTotalOptionsRest.objectType}
-                  onChange={objectType =>
-                    setFilterTotalOptionsRest({
-                      ...filterTotalOptionsRest,
-                      objectType,
-                    })
-                  }
-                />
-                <CheckboxFieldGroup
-                  multiple
-                  title="Аквазона"
-                  items={[{ label: 'Бассейн', value: 'pool' }]}
-                  value={filterTotalOptionsRest.aquazone}
-                  onChange={aquazone =>
-                    setFilterTotalOptionsRest({
-                      ...filterTotalOptionsRest,
-                      aquazone,
-                    })
-                  }
-                />
-                <CheckboxFieldGroup
-                  multiple
-                  title="Для отдыха"
-                  items={[
-                    { label: 'Ароматы для парной', value: 'aroma' },
-                    { label: 'Аудио-видео аппаратура', value: 'audioVideo' },
-                    { label: 'Банные принадлежности', value: 'bathAccessories' },
-                    { label: 'Бар', value: 'bar' },
-                    { label: 'Бесплатный Wi-Fi', value: 'freeWiFi' },
-                    { label: 'Веники', value: 'dust' },
-                    { label: 'Камин', value: 'hearth' },
-                    { label: 'Кондиционер', value: 'conditionerForRest' },
-                    { label: 'Летняя веранда', value: 'summerHouse' },
-                    { label: 'Мангал', value: 'grill' },
-                    { label: 'Парковка', value: 'parkingForRest' },
-                    { label: 'Со своей едой', value: 'yourFood' },
-                    { label: 'Солярий', value: 'sunroom' },
-                    { label: 'Бильярд', value: 'billiards' },
-                    { label: 'Теннис', value: 'tennis' },
-                    { label: 'Услуги банщика', value: 'rubber' },
-                    { label: 'Настольные игры', value: 'boardgame' },
-                  ]}
-                  value={filterTotalOptionsRest.forRest}
-                  onChange={forRest =>
-                    setFilterTotalOptionsRest({
-                      ...filterTotalOptionsRest,
-                      forRest,
-                    })
-                  }
-                />
-                <div
-                // style={{
-                //   marginBottom: px(80),
-                // }}
-                />
-              </Division>
+              <>
+                <div style={{ marginBottom: px() }}>
+                  <CheckboxFieldGroup
+                    title="Скидки. Акции"
+                    id="discountsFilter"
+                    items={[
+                      { label: 'Скидки', value: 'discount' },
+                      { label: 'Акции', value: 'promotion' },
+                    ]}
+                    value={filterTotalOptionsRest.discountsFilter}
+                    onChange={discountsFilter =>
+                      setFilterTotalOptionsRest({
+                        ...filterTotalOptionsRest,
+                        discountsFilter,
+                      })
+                    }
+                  />
+                </div>
+                <Division type={type} open>
+                  <CheckboxFieldGroup
+                    title="Объект"
+                    id="watersideObject"
+                    items={[
+                      { label: 'Отель', value: 'hotel' },
+                      { label: 'Коттедж', value: 'cottage' },
+                      { label: 'Домик', value: 'house' },
+                      { label: 'Эко - Домик', value: 'ecoHouse' },
+                      { label: 'Беседка', value: 'alcove' },
+                      { label: 'Сафари - тент,лодж,...', value: 'tent' },
+                      { label: 'Баня,сауна,...', value: 'bath' },
+                    ]}
+                    value={filterTotalOptionsRest.objects}
+                    onChange={objects =>
+                      setFilterTotalOptionsRest({
+                        ...filterTotalOptionsRest,
+                        objects,
+                      })
+                    }
+                  />
+                  <CheckboxFieldGroup
+                    multiple
+                    title="Ландшафт"
+                    items={[
+                      { label: 'Поле, равнина', value: 'field' },
+                      { label: 'Редкие деревья', value: 'tree' },
+                      { label: 'Лесопосадка', value: 'trees' },
+                      { label: 'Лес', value: 'forest' },
+                      { label: 'Газон', value: 'lawn' },
+                      { label: 'Возвышенность', value: 'hill' },
+                      { label: 'Низменность', value: 'lowland' },
+                    ]}
+                    value={filterTotalOptionsRest.landscape}
+                    onChange={landscape =>
+                      setFilterTotalOptionsRest({
+                        ...filterTotalOptionsRest,
+                        landscape,
+                      })
+                    }
+                  />
+                  <CheckboxFieldGroup
+                    multiple
+                    title="Удобства в объекте"
+                    items={[
+                      { id: 1, label: 'С проживанием', value: 'accommodation' },
+                      { id: 2, label: 'Отдых с детьми', value: 'children' },
+                      { id: 3, label: 'С домашними животными', value: 'pets' },
+                      { id: 4, label: 'Электричество', value: 'electricityInObject' },
+                      { id: 5, label: 'Кондиционер', value: 'conditioner' },
+                      { id: 6, label: 'Отопление', value: 'heating' },
+                      {
+                        id: 7,
+                        label: 'Спальное место',
+                        value: 'bed',
+                      },
+                      { id: 8, label: 'Мебель (минимум)', value: 'furniture' },
+                      { id: 9, label: 'Постельное белье', value: 'bedSheets' },
+                      { id: 10, label: 'Телевизор', value: 'tv' },
+                      { id: 11, label: 'Электрическая плита', value: 'plate' },
+                      { id: 12, label: 'Чайник', value: 'kettle' },
+                      { id: 13, label: 'Туалет', value: 'toiletInObject' },
+                      { id: 14, label: 'Водопровод', value: 'water' },
+                      { id: 15, label: 'Душ', value: 'shower' },
+                      { id: 16, label: 'Wi-Fi', value: 'wifiInObject' },
+                      { id: 17, label: 'Видеонаблюдение', value: 'videoInObject' },
+                      { id: 18, label: 'Охрана', value: 'guard' },
+                      { id: 19, label: 'Уборка мусора', value: 'cleaning' },
+                    ]}
+                    value={filterTotalOptionsRest.conveniences}
+                    onChange={conveniences =>
+                      setFilterTotalOptionsRest({
+                        ...filterTotalOptionsRest,
+                        conveniences,
+                      })
+                    }
+                  />
+                  <CheckboxFieldGroup
+                    title="Тип объекта"
+                    items={[
+                      { label: 'Открытый', value: 'opened' },
+                      { label: 'Закрытый', value: 'closed' },
+                      { label: 'Русская', value: 'russian' },
+                      { label: 'Финская', value: 'fin' },
+                      { label: 'Турецкая ', value: 'turkey' },
+                      { label: 'Японская', value: 'japen' },
+                      { label: 'Фитосауна', value: 'fito' },
+                      { label: 'Римская', value: 'rome' },
+                    ]}
+                    value={filterTotalOptionsRest.objectType}
+                    onChange={objectType =>
+                      setFilterTotalOptionsRest({
+                        ...filterTotalOptionsRest,
+                        objectType,
+                      })
+                    }
+                  />
+                  <CheckboxFieldGroup
+                    multiple
+                    title="Аквазона"
+                    items={[{ label: 'Бассейн', value: 'pool' }]}
+                    value={filterTotalOptionsRest.aquazone}
+                    onChange={aquazone =>
+                      setFilterTotalOptionsRest({
+                        ...filterTotalOptionsRest,
+                        aquazone,
+                      })
+                    }
+                  />
+                  <CheckboxFieldGroup
+                    multiple
+                    title="Для отдыха"
+                    items={[
+                      { label: 'Ароматы для парной', value: 'aroma' },
+                      { label: 'Аудио-видео аппаратура', value: 'audioVideo' },
+                      { label: 'Банные принадлежности', value: 'bathAccessories' },
+                      { label: 'Бар', value: 'bar' },
+                      { label: 'Бесплатный Wi-Fi', value: 'freeWiFi' },
+                      { label: 'Веники', value: 'dust' },
+                      { label: 'Камин', value: 'hearth' },
+                      { label: 'Кондиционер', value: 'conditionerForRest' },
+                      { label: 'Летняя веранда', value: 'summerHouse' },
+                      { label: 'Мангал', value: 'grill' },
+                      { label: 'Парковка', value: 'parkingForRest' },
+                      { label: 'Со своей едой', value: 'yourFood' },
+                      { label: 'Солярий', value: 'sunroom' },
+                      { label: 'Бильярд', value: 'billiards' },
+                      { label: 'Теннис', value: 'tennis' },
+                      { label: 'Услуги банщика', value: 'rubber' },
+                      { label: 'Настольные игры', value: 'boardgame' },
+                    ]}
+                    value={filterTotalOptionsRest.forRest}
+                    onChange={forRest =>
+                      setFilterTotalOptionsRest({
+                        ...filterTotalOptionsRest,
+                        forRest,
+                      })
+                    }
+                  />
+                  <div
+                  // style={{
+                  //   marginBottom: px(80),
+                  // }}
+                  />
+                </Division>
+              </>
             )}
 
             {selectedItem?.eventType === 'object' && type === 'SERVICE' && (
-              <Division type={type} open>
-                <CheckboxFieldGroup
-                  title="Услуги"
-                  id="services"
-                  items={[
-                    { label: 'Прокат лодки', value: 'boat' },
-                    { label: 'Со своей лодкой', value: 'myBoat' },
-                    { label: 'Аренда кораблика', value: 'dinghy' },
-                    { label: 'Со своим корабликом', value: 'myDinghy' },
-                    { label: 'Аренда мата для рыбы', value: 'fishMat' },
-                    { label: 'Аренда удилища', value: 'fishingRod' },
-                    { label: 'Аренда спиннинга', value: 'spinning' },
-                    { label: 'Аренда подсака', value: 'landingNet' },
-                    { label: 'Садок', value: 'cage' },
-                    { label: 'Аренда маркер. поплавка', value: 'float' },
-                    { label: 'Инструктор', value: 'instructor' },
-                    { label: 'Аренда мангала', value: 'grill' },
-                    { label: 'Прикормка № 1', value: 'lure1' },
-                    { label: 'Прикормка № 2', value: 'lure2' },
-                    { label: 'Прикормка № 3', value: 'lure3' },
-                    { label: 'Прикормка № 4', value: 'lure4' },
-                    { label: 'Прикормка № 5', value: 'lure5' },
-                    { label: 'Прикормка № 6', value: 'lure6' },
-                    { label: 'Прикормка № 7', value: 'lure7' },
-                  ]}
-                  value={filterTotalOptionsService.services}
-                  onChange={services =>
-                    setFilterTotalOptionsService({
-                      ...filterTotalOptionsService,
-                      services,
-                    })
-                  }
-                />
-              </Division>
+              <>
+                <div style={{ marginBottom: px() }}>
+                  <CheckboxFieldGroup
+                    title="Скидки. Акции"
+                    id="discountsFilter"
+                    items={[
+                      { label: 'Скидки', value: 'discount' },
+                      { label: 'Акции', value: 'promotion' },
+                    ]}
+                    value={filterTotalOptionsService.discountsFilter}
+                    onChange={discountsFilter =>
+                      setFilterTotalOptionsService({
+                        ...filterTotalOptionsService,
+                        discountsFilter,
+                      })
+                    }
+                  />
+                </div>
+                <Division type={type} open>
+                  <CheckboxFieldGroup
+                    title="Услуги"
+                    id="services"
+                    items={[
+                      { label: 'Прокат лодки', value: 'boat' },
+                      { label: 'Со своей лодкой', value: 'myBoat' },
+                      { label: 'Аренда кораблика', value: 'dinghy' },
+                      { label: 'Со своим корабликом', value: 'myDinghy' },
+                      { label: 'Аренда мата для рыбы', value: 'fishMat' },
+                      { label: 'Аренда удилища', value: 'fishingRod' },
+                      { label: 'Аренда спиннинга', value: 'spinning' },
+                      { label: 'Аренда подсака', value: 'landingNet' },
+                      { label: 'Садок', value: 'cage' },
+                      { label: 'Аренда маркер. поплавка', value: 'float' },
+                      { label: 'Инструктор', value: 'instructor' },
+                      { label: 'Аренда мангала', value: 'grill' },
+                      { label: 'Прикормка № 1', value: 'lure1' },
+                      { label: 'Прикормка № 2', value: 'lure2' },
+                      { label: 'Прикормка № 3', value: 'lure3' },
+                      { label: 'Прикормка № 4', value: 'lure4' },
+                      { label: 'Прикормка № 5', value: 'lure5' },
+                      { label: 'Прикормка № 6', value: 'lure6' },
+                      { label: 'Прикормка № 7', value: 'lure7' },
+                    ]}
+                    value={filterTotalOptionsService.services}
+                    onChange={services =>
+                      setFilterTotalOptionsService({
+                        ...filterTotalOptionsService,
+                        services,
+                      })
+                    }
+                  />
+                  <div />
+                </Division>
+              </>
             )}
 
             <div className="search-menu-item-filter-items">
