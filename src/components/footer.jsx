@@ -64,6 +64,7 @@ export const Footer = () => {
               d?.data?.map(item => ({
                 title: item?.attributes?.title,
                 link: item?.attributes?.page_link_prefix,
+                content: item?.attributes?.content,
               })),
             );
           });
@@ -161,7 +162,11 @@ export const Footer = () => {
         </div>
         <div className="footer__bottom-links w-full">
           {links?.map(link => (
-            <Link key={link.title} to={link.link}>
+            <Link
+              key={link.title}
+              to={link.link}
+              style={{ pointerEvents: !link?.content && 'none' }}
+            >
               {link.title}
             </Link>
           ))}
