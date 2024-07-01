@@ -33,8 +33,6 @@ export const SearchMenuFilterBlock = ({
     setSelectedOptions(newOptions);
   };
 
-  console.log(selectedOptions);
-
   const cleanOptions = (e, filterTitle) => {
     const newArr = [];
     const arr = [];

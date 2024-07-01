@@ -40,8 +40,6 @@ import { Button } from './button';
 import { Checkbox } from './checkbox';
 import { EventsCards } from './events-cards';
 import { RangeSlider } from './range-slider';
-import { SearchMenuFilterBlock } from './search-menu-filter-block';
-import { StateContext } from './state-provider';
 
 export const SearchMenuItemFilter = ({
   selectedItem,
@@ -49,8 +47,6 @@ export const SearchMenuItemFilter = ({
   setResultsListOpen,
   setSelectedItem,
 }) => {
-  const { selectedOptions, setSelectedOptions } = useContext(StateContext);
-  const { setSelectedOptionsTitle, selectedOptionsTitle } = useContext(StateContext);
   const { position } = usePosition();
 
   const navigate = useNavigate();
@@ -66,6 +62,9 @@ export const SearchMenuItemFilter = ({
   const [isFishing, setIsFishing] = useState();
   const [isRest, setIsRest] = useState();
   const [isService, setIsService] = useState();
+  const [isCompetition, setIsCompetition] = useState();
+  const [isGuide, setIsGuide] = useState();
+
   const [division1, setDivision1] = useState(false);
   const [division2, setDivision2] = useState(false);
   const [division3, setDivision3] = useState(false);
@@ -225,6 +224,32 @@ export const SearchMenuItemFilter = ({
       setIsRest(true);
     else setIsRest(false);
   }, [JSON.stringify(filterTotalOptionsRest)]);
+
+  useEffect(() => {
+    if (
+      filterTotalOptions?.tournamentType?.length > 0 ||
+      filterTotalOptions?.participantType?.length > 0 ||
+      filterTotalOptions?.standings?.length > 0 ||
+      filterTotalOptions?.discipline?.length > 0 ||
+      filterTotalOptions?.direction?.length > 0 ||
+      filterTotalOptions?.fishType?.length > 0 ||
+      filterTotalOptions?.pricePerHour
+    )
+      setIsCompetition(true);
+    else setIsCompetition(false);
+
+    if (
+      filterTotalOptions?.tournamentType?.length > 0 ||
+      filterTotalOptions?.participantType?.length > 0 ||
+      filterTotalOptions?.standings?.length > 0 ||
+      filterTotalOptions?.discipline?.length > 0 ||
+      filterTotalOptions?.direction?.length > 0 ||
+      filterTotalOptions?.fishType?.length > 0 ||
+      filterTotalOptions?.service?.length > 0
+    )
+      setIsGuide(true);
+    else setIsGuide(false);
+  }, [JSON.stringify(filterTotalOptions)]);
 
   useEffect(() => {
     if (
@@ -453,6 +478,30 @@ export const SearchMenuItemFilter = ({
         services: null,
         discountsFilter: null,
       });
+
+    if (selectedItem?.eventType === 'guide')
+      setFilterTotalOptions({
+        ...filterTotalOptions,
+        tournamentType: [],
+        participantType: [],
+        standings: [],
+        discipline: [],
+        direction: [],
+        fishType: [],
+        service: [],
+        pricePerHour: null,
+      });
+
+    if (selectedItem?.eventType === 'competition')
+      setFilterTotalOptions({
+        ...filterTotalOptions,
+        tournamentType: [],
+        participantType: [],
+        standings: [],
+        discipline: [],
+        direction: [],
+        fishType: [],
+      });
   };
 
   function scrollHandler() {
@@ -494,8 +543,6 @@ export const SearchMenuItemFilter = ({
         place: [filterTotalOptionsFishing?.place[1]],
       });
   }, [filterTotalOptionsFishing?.place]);
-
-  console.log(filtersCount);
 
   return (
     <div className="global-container">
@@ -1393,18 +1440,15 @@ export const SearchMenuItemFilter = ({
                 />
               )}
               {selectedItem?.filters?.map(filter => (
-                <SearchMenuFilterBlock
-                  selectedOptionsTitle={selectedOptionsTitle}
-                  setSelectedOptionsTitle={setSelectedOptionsTitle}
+                <CheckboxFieldGroup
+                  multiple
                   key={filter?.value}
-                  filter={filter}
-                  onChange={selected => {
-                    setFilterTotalOptions({
-                      ...filterTotalOptions,
-                      [filter?.value]: selected,
-                    });
-                  }}
-                  position={position}
+                  title={filter?.title}
+                  items={filter?.options}
+                  value={filterTotalOptions[filter?.value]}
+                  onChange={value =>
+                    setFilterTotalOptions({ ...filterTotalOptions, [filter?.value]: value })
+                  }
                 />
               ))}
               <Button
@@ -1422,7 +1466,9 @@ export const SearchMenuItemFilter = ({
               <ScrollButtonsContainer>
                 {((type === 'FISHING' && isFishing) ||
                   (type === 'REST' && isRest) ||
-                  (type === 'SERVICE' && isService)) && (
+                  (type === 'SERVICE' && isService) ||
+                  isCompetition ||
+                  isGuide) && (
                   <CircleButton
                     onClick={handleClear}
                     icon={{

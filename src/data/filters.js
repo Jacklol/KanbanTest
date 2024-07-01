@@ -64,7 +64,6 @@ export const filtersDataArray = [
         type: 'checkbox',
         value: 'standings',
         options: [
-          { value: 'all', label: 'Все желающие' },
           {
             value: 'Личный',
             label: 'Личный',
@@ -252,7 +251,6 @@ export const filtersDataArray = [
         type: 'checkbox',
         value: 'standings',
         options: [
-          { value: 'all', label: 'Все желающие' },
           {
             value: 'Личный',
             label: 'Личный',
