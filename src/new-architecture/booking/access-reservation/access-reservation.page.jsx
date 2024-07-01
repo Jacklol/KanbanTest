@@ -9,24 +9,9 @@ import { cardHolderFind } from '../../../api/card-holder';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Icon } from '../../shared';
 import { px } from '../../utils';
+import { IMPORTANT_RULES_ARRAY } from '../constants/types';
 import { useBooking } from '../hooks';
 import { Header } from '../shared/header';
-
-const importantRulesArray = [
-  {
-    label:
-      'При отсутствии необходимого оборудования или несоблюдения правил водоема, вам могут запретить въезд или ловлю. Деньги в этом случае не возвращаются',
-  },
-  {
-    label:
-      'Пойманную рыбу, НЕ ВЫНОСЯ ЗА ПРЕДЕЛЫ СЕКТОРА, можно сфотографировать, а затем необходимо обязательно отпустить',
-  },
-  { label: 'Использовать только профессиональные снасти и монтажи, не травмирующие рыбу' },
-  { label: 'Использовать карповый мат' },
-  { label: 'Использовать карповый подсак с мелкими ячейками' },
-  { label: 'Использовать специальную сумку для взвешивания и/или хранения рыб и для фотосессий' },
-  { label: 'Использовать септик для обработки ран у рыбы' },
-];
 
 export const AccessReservation = () => {
   const [userData, setUserData] = useState(null);
@@ -36,7 +21,7 @@ export const AccessReservation = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const {
-    data: { locations, object, selectedLocationId, selectedAllowanceSectionGroups },
+    data: { locations, object, selectedLocationId, selectedSectorId },
   } = useBooking();
 
   useEffect(() => {
@@ -93,28 +78,52 @@ export const AccessReservation = () => {
     [userData, userHaveClubCart],
   );
 
-  const isAllRulesComplies = useCallback(
-    () => userAchivments.some(item => !item.value && item.required),
-    [userAchivments],
+  const isAllRulesComplies = useMemo(
+    () => !userAchivments.some(item => item.required !== item.value),
+    [userAchivments, inputValue],
   );
 
   const userAchivmentsRef = useRef(userAchivments);
 
+  const selectedLocationData = useMemo(
+    () => locations?.find(item => item.id === selectedLocationId),
+    [selectedLocationId],
+  );
+
+  const selectedAllowanceSectionGroupsId = useMemo(
+    () =>
+      selectedLocationData?.sections?.find(item => item.id === selectedSectorId)
+        ?.sectionAllowanceGroupId,
+    [selectedLocationId, selectedSectorId],
+  );
+
   useEffect(() => {
     userAchivmentsRef.current = userAchivmentsRef.current.map(achivment => {
-      const selectedLocationData = locations?.find(item => item.id === selectedLocationId);
       const allowanceSectionGroups = selectedLocationData?.allowanceSectionGroups?.find(
-        item => item.id === selectedAllowanceSectionGroups,
+        item => item.id === selectedAllowanceSectionGroupsId,
       );
-      const { booking } = allowanceSectionGroups;
-      const found = booking.find(item => item === achivment.type);
+
+      const { booking } = allowanceSectionGroups ?? {};
+      const found = booking?.find(item => item === achivment.type) ?? false;
 
       return {
         ...achivment,
         required: !!found,
       };
     });
-  }, [locations]);
+  }, [selectedLocationId, selectedSectorId]);
+
+  const disabledButtonSubmit = useMemo(() => {
+    if (inputValue) {
+      if (!selectedAllowanceSectionGroupsId) {
+        return false;
+      }
+
+      return !(userHaveClubCart && isAllRulesComplies);
+    }
+
+    return !inputValue;
+  }, [selectedAllowanceSectionGroupsId, userHaveClubCart, inputValue]);
 
   useLayoutEffect(() => {
     dispatch(getProfile()).then(res => setUserData(res.payload.data));
@@ -252,7 +261,7 @@ export const AccessReservation = () => {
           ) : null}
         </div>
         <div>
-          {importantRulesArray.map(rule => (
+          {IMPORTANT_RULES_ARRAY.map(rule => (
             <div
               key={rule.label}
               style={{ display: 'flex', alignItems: 'center', marginBottom: px(33) }}
@@ -290,7 +299,7 @@ export const AccessReservation = () => {
             checked={inputValue}
             onChange={() => {
               setInputValue(!inputValue);
-              // TODO: set back logik
+              // TODO: set to back some data
             }}
             onClick={() => {
               setInputValue(!inputValue);
@@ -310,7 +319,7 @@ export const AccessReservation = () => {
           </Link>
         </div>
         <button
-          disabled={userHaveClubCart ?? (isAllRulesComplies && inputValue)}
+          disabled={disabledButtonSubmit}
           style={{
             width: px(290),
             height: px(60),
@@ -319,11 +328,11 @@ export const AccessReservation = () => {
             color: 'white',
             fontSize: px(20),
             cursor: 'pointer',
-            opacity: userHaveClubCart ?? (isAllRulesComplies && inputValue) ? '100%' : '50%',
+            opacity: disabledButtonSubmit ? '50%' : '100%',
           }}
           type="button"
           onClick={() => {
-            // TODO: send data to server
+            navigate(`/booking/${object?.id}/bookable-object/preview`);
           }}
         >
           Согласен

@@ -10,29 +10,9 @@ import { getProfile } from '../../../actions/profile';
 import { cardHolderFind } from '../../../api/card-holder';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../shared';
+import { CategoryTypes, PlaceTypes, TarifsTypes } from '../constants/types';
 import { useBooking } from '../hooks';
 import { Header } from '../shared/header';
-
-const PlaceTypes = {
-  bridge: 'мостик',
-  pontoon: 'пантон',
-  english: 'английский',
-  wild: 'дикий берег',
-};
-
-const CategoryTypes = {
-  FISHING: 'РЫБАЛКА',
-  REST: 'ОТДЫХ',
-  SERVICE: 'УСЛУГИ',
-  PAUSE: 'ПАУЗА',
-  SPORT: 'СПОРТ',
-};
-const TarifsTypes = {
-  HOUR: 'ЧАС',
-  DAY: 'ДЕНЬ',
-  NIGHT: 'НОЧЬ',
-  TWHOUR: 'СУТКИ',
-};
 
 export const BookableObject = () => {
   const { pathname } = useLocation();
@@ -54,6 +34,10 @@ export const BookableObject = () => {
       people,
     },
   } = useBooking();
+
+  useEffect(() => {
+    console.log('calendarData', calendarData);
+  }, [calendarData]);
 
   useLayoutEffect(() => {
     // TODO: refactoring set cardHolder to bookingContext on booking page ore service
@@ -135,11 +119,10 @@ export const BookableObject = () => {
         surcharge = `${100 - (selecterRates.deposit / selecterRates.cost) * 100} %`;
         paymentAfterCheckIn = selecterRates.cost - selecterRates.deposit;
       }
-      console.log('calendarData', calendarData);
 
       data = {
         name: object?.name ?? '-',
-        address: `${object?.region} ${object?.address}` ?? '-',
+        address: object?.region && object?.address ? `${object?.region} ${object?.address}` : '-',
         locationName: selectedLocatioData?.name ?? '-',
         sectorName: {
           title: 'Сектор',
@@ -878,7 +861,6 @@ export const BookableObject = () => {
             }}
             onClick={() => {
               // TODO: add method go ty payment
-              console.log('go ty payment');
             }}
           />
         )}
