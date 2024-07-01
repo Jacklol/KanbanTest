@@ -320,7 +320,16 @@ export const SearchMenuItemFilter = ({
               ? filterObjects?.length
               : getCount()
         : 0,
-    [isLoaded, filterCompetitions, filteGuides, filterObjects, filterFishing, filterRest, filterService, type],
+    [
+      isLoaded,
+      filterCompetitions,
+      filteGuides,
+      filterObjects,
+      filterFishing,
+      filterRest,
+      filterService,
+      type,
+    ],
   );
 
   useEffect(() => {
