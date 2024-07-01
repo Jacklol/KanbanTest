@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable unicorn/prefer-switch */
 /* eslint-disable sonarjs/no-duplicate-string */
 /* eslint-disable import/no-cycle */
 import { debounce } from 'lodash';
@@ -25,7 +27,6 @@ import usePosition from '../hooks/usePosition';
 import { Division } from '../new-architecture/profile/offers/components/fishing-menu/components/sector-form/components';
 import { BackButton, CircleButton, Icon } from '../new-architecture/shared';
 import { CheckboxFieldGroup } from '../new-architecture/shared/checkbox-field-group';
-import { cardsSelector } from '../selectors/event';
 import {
   filterCompetitionsSelector,
   filterFishingSelector,
@@ -37,10 +38,10 @@ import {
 import { TypesIcon } from '../types/TypesIcon';
 import { Button } from './button';
 import { Checkbox } from './checkbox';
+import { EventsCards } from './events-cards';
 import { RangeSlider } from './range-slider';
 import { SearchMenuFilterBlock } from './search-menu-filter-block';
 import { StateContext } from './state-provider';
-import EventsCards from './events-cards';
 
 export const SearchMenuItemFilter = ({
   selectedItem,
@@ -239,6 +240,7 @@ export const SearchMenuItemFilter = ({
                   ...prevState,
                   place: prevState?.place?.map(p => ({ name: p })),
                   conveniences: prevState?.conveniences?.map(p => ({ name: p })),
+                  objectType: prevState?.objectType ? { [prevState?.objectType]: 'true' } : null,
                 },
               }),
             );
@@ -463,27 +465,6 @@ export const SearchMenuItemFilter = ({
         place: [filterTotalOptionsFishing?.place[1]],
       });
   }, [filterTotalOptionsFishing?.place]);
-
-  /* function getCount(arr1, arr2) {
-    const a1 = arr1?.map(a => a.id);
-    const a2 = arr2?.map(a => a.id);
-
-    let count = 0;
-    for (let i = 0; i < a1?.length; i++) {
-      if (a2?.includes(a1[i])) {
-        count++;
-      }
-    }
-    return count;
-  } */
-
-  /* console.log(
-    [1, 2, 3, 4, 5]
-      .filter(i => [2, 3, 4, 5, 6].includes(i))
-      .filter(i => [4, 5, 6, 7, 8].includes(i)),
-  ); */
-
-  console.log('resultsListItems', resultsListItems);
 
   return (
     <div className="global-container">
@@ -900,12 +881,18 @@ export const SearchMenuItemFilter = ({
                     }
                   />
                   <CheckboxFieldGroup
-                    multiple
                     title="Тип объекта"
                     items={[
                       { label: 'Открытый', value: 'opened' },
                       { label: 'Закрытый', value: 'closed' },
                     ]}
+                    value={filterTotalOptionsFishing.objectType}
+                    onChange={objectType =>
+                      setFilterTotalOptionsFishing({
+                        ...filterTotalOptionsFishing,
+                        objectType,
+                      })
+                    }
                   />
                   <CheckboxFieldGroup
                     multiple
