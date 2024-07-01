@@ -34,6 +34,11 @@ export const BookableObject = () => {
       people,
     },
   } = useBooking();
+
+  useEffect(() => {
+    console.log('calendarData', calendarData);
+  }, [calendarData]);
+
   useLayoutEffect(() => {
     // TODO: refactoring set cardHolder to bookingContext on booking page ore service
     dispatch(getProfile()).then(res => setUser(res.payload.data));

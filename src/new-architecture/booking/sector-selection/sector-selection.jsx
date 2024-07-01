@@ -813,12 +813,12 @@ export const SectorSelection = () => {
               onClick={() => {
                 console.log('calendarData', calendarData);
 
-                setBooking({
-                  calendarData,
-                  selectedSectorId,
-                  people: `${filterData?.counterGuests ?? 0} + ${filterData?.counterHelpers ?? 0}`,
-                });
-                navigate(`/booking/${object?.id}/access-reservation`);
+                // setBooking({
+                //   calendarData,
+                //   selectedSectorId,
+                //   people: `${filterData?.counterGuests ?? 0} + ${filterData?.counterHelpers ?? 0}`,
+                // });
+                // navigate(`/booking/${object?.id}/access-reservation`);
               }}
             />
           )}
