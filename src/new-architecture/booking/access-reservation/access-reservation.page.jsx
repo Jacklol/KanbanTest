@@ -21,7 +21,7 @@ export const AccessReservation = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const {
-    data: { locations, object, selectedLocationId, selectedAllowanceSectionGroups },
+    data: { locations, object, selectedLocationId, selectedSectorId },
   } = useBooking();
 
   useEffect(() => {
@@ -78,9 +78,9 @@ export const AccessReservation = () => {
     [userData, userHaveClubCart],
   );
 
-  const isAllRulesComplies = useCallback(
-    () => userAchivments.some(item => !item.value && item.required),
-    [userAchivments],
+  const isAllRulesComplies = useMemo(
+    () => !userAchivments.some(item => item.required !== item.value),
+    [userAchivments, inputValue],
   );
 
   const userAchivmentsRef = useRef(userAchivments);
