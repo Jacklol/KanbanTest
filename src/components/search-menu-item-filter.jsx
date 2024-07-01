@@ -25,7 +25,7 @@ import {
 import { px } from '../constants/Px';
 import usePosition from '../hooks/usePosition';
 import { Division } from '../new-architecture/profile/offers/components/fishing-menu/components/sector-form/components';
-import { BackButton, CircleButton, Icon } from '../new-architecture/shared';
+import { BackButton, CircleButton, Icon, ScrollButtonsContainer } from '../new-architecture/shared';
 import { CheckboxFieldGroup } from '../new-architecture/shared/checkbox-field-group';
 import {
   filterCompetitionsSelector,
@@ -202,6 +202,7 @@ export const SearchMenuItemFilter = ({
       filterTotalOptionsFishing?.objects?.length > 0 ||
       filterTotalOptionsFishing?.conveniences?.length > 0 ||
       filterTotalOptionsFishing?.fishingType ||
+      filterTotalOptionsFishing?.discountsFilter ||
       filterTotalOptionsFishing?.discipline?.length > 0 ||
       filterTotalOptionsFishing?.direction?.length > 0 ||
       filterTotalOptionsFishing?.additionalConditions?.length > 0 ||
@@ -218,6 +219,7 @@ export const SearchMenuItemFilter = ({
       filterTotalOptionsRest?.conditions?.length > 0 ||
       filterTotalOptionsRest?.objects?.length > 0 ||
       filterTotalOptionsRest?.conveniences?.length > 0 ||
+      filterTotalOptionsRest?.discountsFilter ||
       filterTotalOptionsRest?.forRest?.length > 0
     )
       setIsRest(true);
@@ -225,7 +227,11 @@ export const SearchMenuItemFilter = ({
   }, [JSON.stringify(filterTotalOptionsRest)]);
 
   useEffect(() => {
-    if (filterTotalOptionsService?.services?.length > 0) setIsService(true);
+    if (
+      filterTotalOptionsService?.services?.length > 0 ||
+      filterTotalOptionsService?.discountsFilter
+    )
+      setIsService(true);
     else setIsService(false);
   }, [JSON.stringify(filterTotalOptionsService)]);
 
@@ -489,6 +495,8 @@ export const SearchMenuItemFilter = ({
       });
   }, [filterTotalOptionsFishing?.place]);
 
+  console.log(filtersCount);
+
   return (
     <div className="global-container">
       {!showResults && <BackButton onClick={handleNavigate} />}
@@ -579,6 +587,7 @@ export const SearchMenuItemFilter = ({
                       viewBox="0 0 50.226 22.966"
                       width={px(50.226)}
                       height={px(22.966)}
+                      className={isFishing ? '' : 'invert'}
                     />
                   </div>
                   <p style={{ fontSize: px(10), lineHeight: px(14) }}>МОСТИК</p>
@@ -659,6 +668,7 @@ export const SearchMenuItemFilter = ({
                       viewBox="0 0 17.987 42.916"
                       width={px(17.987)}
                       height={px(42.916)}
+                      className={isRest ? '' : 'invert'}
                     />
                   </div>
                   <p style={{ fontSize: px(10), lineHeight: px(14) }}>ОТЕЛЬ</p>
@@ -1405,30 +1415,26 @@ export const SearchMenuItemFilter = ({
                   setShowResults(true);
                   // handleNavigate();
                 }}
-                disabled={resultsListItems?.length === 0}
+                disabled={filtersCount === 0}
               >
                 Применить
               </Button>
-              <div
-                id="scroll"
-                style={{
-                  gap: px(10),
-                  bottom: px(-8),
-                }}
-                className={` row  fixed  left-1/2 z-[1000] flex  -translate-x-1/2 -translate-y-1/2 transform items-center justify-center transition-all duration-200
-             ${isVisible ? 'opacity-100' : 'opacity-0'} `}
-              >
-                <CircleButton
-                  onClick={handleClear}
-                  icon={{
-                    type: TypesIcon.ROUNDEDRETURN,
-                    viewBox: '0 0 28.451 26.164',
-                    width: px(28.451),
-                    height: px(26.164),
-                    className: 'text-[#0a84fe]',
-                    fill: '#0a84fe',
-                  }}
-                />
+              <ScrollButtonsContainer>
+                {((type === 'FISHING' && isFishing) ||
+                  (type === 'REST' && isRest) ||
+                  (type === 'SERVICE' && isService)) && (
+                  <CircleButton
+                    onClick={handleClear}
+                    icon={{
+                      type: TypesIcon.ROUNDEDRETURN,
+                      viewBox: '0 0 28.451 26.164',
+                      width: px(28.451),
+                      height: px(26.164),
+                      className: 'text-[#0a84fe]',
+                      fill: '#0a84fe',
+                    }}
+                  />
+                )}
 
                 {/* <CircleButton
                   onClick={handleNavigate}
@@ -1441,7 +1447,7 @@ export const SearchMenuItemFilter = ({
                     fill: '#0a84fe',
                   }}
                 /> */}
-              </div>
+              </ScrollButtonsContainer>
             </div>
             <div />
           </div>
