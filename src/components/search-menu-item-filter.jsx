@@ -227,6 +227,7 @@ export const SearchMenuItemFilter = ({
               getServiceObjects({
                 data: {
                   ...prevState,
+                  services: prevState?.services ? [prevState?.services] : null,
                 },
               }),
             );
@@ -294,19 +295,18 @@ export const SearchMenuItemFilter = ({
       (isService && filterService.length === 0)
     )
       return 0;
-    else if (isFishing && isRest && isService)
+    if (isFishing && isRest && isService)
       return filterFishing
         .filter(i => filterRest.map(rest => rest.id).includes(i.id))
         .filter(i => filterService.map(service => service.id).includes(i.id)).length;
-    else if (isFishing && isRest && !isService)
+    if (isFishing && isRest && !isService)
       return filterFishing.filter(i => filterRest.map(rest => rest.id).includes(i.id)).length;
-    else if (isFishing && !isRest && isService)
+    if (isFishing && !isRest && isService)
       return filterFishing.filter(i => filterService.map(rest => rest.id).includes(i.id)).length;
-    else if (!isFishing && isRest && isService)
+    if (!isFishing && isRest && isService)
       return filterRest.filter(i => filterService.map(rest => rest.id).includes(i.id)).length;
-    else if (isFishing && !isRest && !isService) return filterFishing.length;
-    else if (!isFishing && isRest && !isService) return filterRest.length;
-    else return filterService.length;
+    if (isFishing && !isRest && !isService) return filterFishing.length;
+    return !isFishing && isRest && !isService ? filterRest.length : filterService.length;
   };
 
   const filtersCount = useMemo(
