@@ -351,218 +351,305 @@ export const Filter = () => {
   );
 
   return (
-    <div className="global-container">
-      <main>
-        <Header
-          showHeaderTitle
-          showLeftBackButton
-          backHandler={() => {
-            navigate(`/booking/${object?.id}`);
-          }}
-        />
+    <main>
+      <Header
+        showHeaderTitle
+        showLeftBackButton
+        backHandler={() => {
+          navigate(`/booking/${object?.id}`);
+        }}
+      />
+      <div
+        style={{
+          height: seletedTariff?.id ? '100%' : '100dvh',
+          minHeight: px(586),
+          paddingRight: px(15),
+          paddingBottom: px(15),
+          paddingLeft: px(15),
+          backgroundImage: `url(${bgBlue})`,
+          backgroundRepeat: 'no-repeat',
+          backgroundSize: '100% auto',
+          backgroundPosition: 'center top',
+          backgroundAttachment: 'fixed',
+        }}
+      >
         <div
+          className="flex justify-center"
           style={{
-            height: seletedTariff?.id ? '100%' : '100dvh',
-            minHeight: px(586),
-            paddingRight: px(15),
-            paddingBottom: px(15),
-            paddingLeft: px(15),
-            backgroundImage: `url(${bgBlue})`,
-            backgroundRepeat: 'no-repeat',
-            backgroundSize: '100% auto',
-            backgroundPosition: 'center top',
-            backgroundAttachment: 'fixed',
+            paddingTop: px(29),
           }}
         >
-          <div
-            className="flex justify-center"
-            style={{
-              paddingTop: px(29),
-            }}
-          >
-            <div className="flex justify-center">
-              <div style={{ width: px(30) }}>
-                <Icon
-                  style={{
-                    opacity: '50%',
-                  }}
-                  type={TypesIcon.SETTINGSBOOKING}
-                  width={px(20)}
-                  height={px(19)}
-                  viewBox="0 0 20 19"
-                />
-              </div>
-              <h4 style={{ fontSize: px(32), color: 'white', opacity: '50%' }}>Фильтр</h4>
-            </div>
-          </div>
-          <div
-            className="relative"
-            style={{
-              marginBottom: px(20),
-            }}
-          >
-            {promotion !== 0 && (
-              <div
+          <div className="flex justify-center">
+            <div style={{ width: px(30) }}>
+              <Icon
                 style={{
-                  left: px(0),
-                  top: px(15),
+                  opacity: '50%',
                 }}
-                className="absolute "
+                type={TypesIcon.SETTINGSBOOKING}
+                width={px(20)}
+                height={px(19)}
+                viewBox="0 0 20 19"
+              />
+            </div>
+            <h4 style={{ fontSize: px(32), color: 'white', opacity: '50%' }}>Фильтр</h4>
+          </div>
+        </div>
+        <div
+          className="relative"
+          style={{
+            marginBottom: px(20),
+          }}
+        >
+          {promotion !== 0 && (
+            <div
+              style={{
+                left: px(0),
+                top: px(15),
+              }}
+              className="absolute "
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width={px(21.622)}
+                height={px(23.801)}
+                viewBox="0 0 21.622 23.801"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width={px(21.622)}
-                  height={px(23.801)}
-                  viewBox="0 0 21.622 23.801"
-                >
+                <g id="Group_3198" data-name="Group 3198" transform="translate(-236.309 -665.069)">
                   <g
-                    id="Group_3198"
-                    data-name="Group 3198"
-                    transform="translate(-236.309 -665.069)"
+                    id="Group_2650"
+                    data-name="Group 2650"
+                    transform="translate(925.674 429.009) rotate(90)"
                   >
-                    <g
-                      id="Group_2650"
-                      data-name="Group 2650"
-                      transform="translate(925.674 429.009) rotate(90)"
-                    >
-                      <g id="insignia" transform="translate(236.06 689.366) rotate(-90)">
-                        <path
-                          id="Union_24"
-                          data-name="Union 24"
-                          d="M10.255,17.454,0,23.8V0H21.078V23.8Z"
-                          transform="translate(0 0)"
-                          fill="red"
-                        />
-                      </g>
-                    </g>
-                    <g
-                      id="Личная_информация"
-                      data-name="Личная информация"
-                      transform="translate(82.93 425.979)"
-                    >
-                      <text
-                        id="_20"
-                        data-name="20"
-                        transform="translate(155 252)"
-                        fill="#fff"
-                        fontSize={promotion > 99 ? 8 : 10}
-                        fontFamily="Helvetica-Bold, Helvetica"
-                        fontWeight="700"
-                      >
-                        {getTspanPromotion()}
-                      </text>
-                      <text
-                        id="_"
-                        data-name="%"
-                        transform="translate(166 252)"
-                        fill="#fff"
-                        fontSize={promotion > 99 ? 8 : 10}
-                        fontFamily="Helvetica"
-                      >
-                        {getTspanInterest()}
-                      </text>
+                    <g id="insignia" transform="translate(236.06 689.366) rotate(-90)">
+                      <path
+                        id="Union_24"
+                        data-name="Union 24"
+                        d="M10.255,17.454,0,23.8V0H21.078V23.8Z"
+                        transform="translate(0 0)"
+                        fill="red"
+                      />
                     </g>
                   </g>
-                </svg>
-              </div>
-            )}
-            {/* TODO: add promoaction */}
-            <Dropdown
-              light
-              items={locations?.map(({ name: label, id: value }) => ({
-                label,
-                value,
-              }))}
-              value={selectedLocationId}
-              onChange={value => {
-                setBooking({ selectedLocationId: value });
-                navigate(`/booking/${object?.id}`);
-              }}
-            />
-          </div>
-
-          <div
-            style={{
-              marginBottom: px(20),
-              height: px(42),
-            }}
-          >
-            <Swiper spaceBetween={8} slidesPerView={6}>
-              {iconsArray.map(icon => (
-                <div key={icon?.key ?? Math.random()}>
-                  <SwiperSlide key={icon?.key ?? Math.random()}>
-                    <button
-                      className="flex items-center justify-center"
-                      style={{
-                        opacity: icon?.active && isTarifSelected ? '100%' : '50%',
-                        width: px(42),
-                        height: px(43),
-                        borderRadius: px(10),
-                        borderWidth: px(1),
-                        borderColor: icon.checked && isTarifSelected ? '#0A84FE' : '#444444',
-                      }}
-                      type="button"
-                      disabled={!icon?.active && !isTarifSelected}
-                      onClick={() => {
-                        if (icon?.active && isTarifSelected) {
-                          const indexIcon = iconsArray.findIndex(item => item.key === icon?.key);
-                          iconsArray[indexIcon].checked = !iconsArray[indexIcon].checked;
-                          setIconsArray([...iconsArray]);
-
-                          const indexFilter = activeFilters.indexOf(icon?.key);
-
-                          if (indexFilter >= 0) {
-                            activeFilters.splice(activeFilters.indexOf(icon?.key), 1);
-                          }
-
-                          if (indexFilter < 0) {
-                            activeFilters.push(icon?.key);
-                          }
-
-                          setActiveFilters([...activeFilters]);
-                        }
-                      }}
+                  <g
+                    id="Личная_информация"
+                    data-name="Личная информация"
+                    transform="translate(82.93 425.979)"
+                  >
+                    <text
+                      id="_20"
+                      data-name="20"
+                      transform="translate(155 252)"
+                      fill="#fff"
+                      fontSize={promotion > 99 ? 8 : 10}
+                      fontFamily="Helvetica-Bold, Helvetica"
+                      fontWeight="700"
                     >
-                      {icon.iconJsx}
-                    </button>
-                  </SwiperSlide>
-                </div>
-              ))}
-            </Swiper>
-          </div>
-          <div style={{ marginBottom: px(36) }}>
-            <div
-              className="flex items-center justify-between"
-              // TODO: Fixed width TariffCard
-              style={{ gap: px(10), height: px(150) }}
-            >
-              {periods.map(tariff => {
-                const { price, periodStart, periodEnd, priceType, disabled, id } = tariff ?? {};
-                return (
-                  <div key={id ?? Math.random()}>
-                    <TariffCard
-                      handler={() => {
-                        setSeletedTarif(tariff);
-                        resetAllCheckboxeds();
-                      }}
-                      borderColor={seletedTariff?.id === tariff?.id ? '#0A84FE' : '#444444'}
-                      key={priceType}
-                      price={counterGuests ? price * counterGuests : price}
-                      startTime={periodStart}
-                      endTime={periodEnd}
-                      typeTime={priceType}
-                      disabled={price ? disabled : false}
-                      bgClassName="transparent rounded-[15%] border-[1px] border-solid border-[#444444]"
-                      priceColor="#0A84FE"
-                    />
-                  </div>
-                );
-              })}
+                      {getTspanPromotion()}
+                    </text>
+                    <text
+                      id="_"
+                      data-name="%"
+                      transform="translate(166 252)"
+                      fill="#fff"
+                      fontSize={promotion > 99 ? 8 : 10}
+                      fontFamily="Helvetica"
+                    >
+                      {getTspanInterest()}
+                    </text>
+                  </g>
+                </g>
+              </svg>
             </div>
-          </div>
+          )}
+          {/* TODO: add promoaction */}
+          <Dropdown
+            light
+            items={locations?.map(({ name: label, id: value }) => ({
+              label,
+              value,
+            }))}
+            value={selectedLocationId}
+            onChange={value => {
+              setBooking({ selectedLocationId: value });
+              navigate(`/booking/${object?.id}`);
+            }}
+          />
+        </div>
 
-          {seletedTariff?.id && (
-            <div>
+        <div
+          style={{
+            marginBottom: px(20),
+            height: px(42),
+          }}
+        >
+          <Swiper spaceBetween={8} slidesPerView={6}>
+            {iconsArray.map(icon => (
+              <div key={icon?.key ?? Math.random()}>
+                <SwiperSlide key={icon?.key ?? Math.random()}>
+                  <button
+                    className="flex items-center justify-center"
+                    style={{
+                      opacity: icon?.active && isTarifSelected ? '100%' : '50%',
+                      width: px(42),
+                      height: px(43),
+                      borderRadius: px(10),
+                      borderWidth: px(1),
+                      borderColor: icon.checked && isTarifSelected ? '#0A84FE' : '#444444',
+                    }}
+                    type="button"
+                    disabled={!icon?.active && !isTarifSelected}
+                    onClick={() => {
+                      if (icon?.active && isTarifSelected) {
+                        const indexIcon = iconsArray.findIndex(item => item.key === icon?.key);
+                        iconsArray[indexIcon].checked = !iconsArray[indexIcon].checked;
+                        setIconsArray([...iconsArray]);
+
+                        const indexFilter = activeFilters.indexOf(icon?.key);
+
+                        if (indexFilter >= 0) {
+                          activeFilters.splice(activeFilters.indexOf(icon?.key), 1);
+                        }
+
+                        if (indexFilter < 0) {
+                          activeFilters.push(icon?.key);
+                        }
+
+                        setActiveFilters([...activeFilters]);
+                      }
+                    }}
+                  >
+                    {icon.iconJsx}
+                  </button>
+                </SwiperSlide>
+              </div>
+            ))}
+          </Swiper>
+        </div>
+        <div style={{ marginBottom: px(36) }}>
+          <div
+            className="flex items-center justify-center"
+            style={{ gap: px(10), height: px(150) }}
+          >
+            {periods.map(period => {
+              const { price, periodStart, periodEnd, priceType, disabled, id } = period ?? {};
+
+              // eslint-disable-next-line consistent-return
+              const getDisabled = () => {
+                if (periodEnd === null || periodStart === null) {
+                  return true;
+                }
+
+                if (!price) {
+                  return disabled;
+                }
+              };
+
+              return (
+                <div key={id ?? Math.random()}>
+                  <TariffCard
+                    handler={() => {
+                      if (!getDisabled()) {
+                        setSeletedTarif(period);
+                        resetAllCheckboxeds();
+                      }
+                    }}
+                    borderColor={seletedTariff?.id === period?.id ? '#0A84FE' : '#444444'}
+                    key={priceType}
+                    price={counterGuests ? price * counterGuests : price}
+                    startTime={periodStart}
+                    endTime={periodEnd}
+                    typeTime={priceType}
+                    disabled={getDisabled()}
+                    bgClassName="transparent rounded-[15%] border-[1px] border-solid border-[#444444]"
+                    priceColor="#0A84FE"
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {seletedTariff?.id && (
+          <div>
+            <div
+              className="flex flex-row justify-between"
+              style={{
+                marginBottom: px(31),
+              }}
+            >
+              <div className="flex items-center">
+                <p
+                  className="font-normal opacity-50"
+                  style={{
+                    color: 'white',
+                    fontSize: px(15),
+                    lineHeight: px(18),
+                  }}
+                >
+                  Гостей
+                </p>
+              </div>
+
+              <div className="flex flex-row">
+                <button
+                  className="font-light"
+                  type="button"
+                  style={{
+                    color: 'white',
+                    fontSize: px(50),
+                  }}
+                  onClick={() => {
+                    if (counterGuests > 1) {
+                      setCounterGuests(counterGuests - 1);
+                    }
+                  }}
+                >
+                  <Icon
+                    type={TypesIcon.MINUSBUTTON}
+                    viewBox="0 0 31 31"
+                    width={px(31)}
+                    height={px(31)}
+                  />
+                </button>
+                <div
+                  className="flex items-center justify-center"
+                  style={{
+                    width: px(31),
+                    height: px(31),
+                  }}
+                >
+                  <span
+                    style={{
+                      color: '#0A84FE',
+                      fontSize: px(32),
+                      lineHeight: px(38),
+                    }}
+                  >
+                    {counterGuests}
+                  </span>
+                </div>
+                <button
+                  className="font-light"
+                  type="button"
+                  style={{
+                    color: 'white',
+                    fontSize: px(32),
+                  }}
+                  onClick={() => {
+                    setCounterGuests(counterGuests + 1);
+                  }}
+                >
+                  <Icon
+                    type={TypesIcon.PLUSBUTTON}
+                    viewBox="0 0 31 31"
+                    width={px(31)}
+                    height={px(31)}
+                  />
+                </button>
+              </div>
+            </div>
+
+            {isCaughtValue && (
               <div
                 className="flex flex-row justify-between"
                 style={{
@@ -578,10 +665,9 @@ export const Filter = () => {
                       lineHeight: px(18),
                     }}
                   >
-                    Гостей
+                    Помощников
                   </p>
                 </div>
-
                 <div className="flex flex-row">
                   <button
                     className="font-light"
@@ -591,8 +677,8 @@ export const Filter = () => {
                       fontSize: px(50),
                     }}
                     onClick={() => {
-                      if (counterGuests > 1) {
-                        setCounterGuests(counterGuests - 1);
+                      if (counterHelpers > 0) {
+                        setCounterHelpers(counterHelpers - 1);
                       }
                     }}
                   >
@@ -617,7 +703,7 @@ export const Filter = () => {
                         lineHeight: px(38),
                       }}
                     >
-                      {counterGuests}
+                      {counterHelpers}
                     </span>
                   </div>
                   <button
@@ -628,7 +714,9 @@ export const Filter = () => {
                       fontSize: px(32),
                     }}
                     onClick={() => {
-                      setCounterGuests(counterGuests + 1);
+                      if (counterHelpers < 2) {
+                        setCounterHelpers(counterHelpers + 1);
+                      }
                     }}
                   >
                     <Icon
@@ -640,330 +728,249 @@ export const Filter = () => {
                   </button>
                 </div>
               </div>
+            )}
 
-              {isCaughtValue && (
-                <div
-                  className="flex flex-row justify-between"
-                  style={{
-                    marginBottom: px(31),
-                  }}
-                >
-                  <div className="flex items-center">
-                    <p
-                      className="font-normal opacity-50"
-                      style={{
-                        color: 'white',
-                        fontSize: px(15),
-                        lineHeight: px(18),
+            {seletedTariff?.isCaught && (
+              <div
+                className="flex flex-row justify-between"
+                style={{
+                  marginBottom: px(31),
+                }}
+              >
+                <div className="flex items-center">
+                  <p
+                    className="font-normal opacity-50"
+                    style={{
+                      color: 'white',
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                  >
+                    Поймал - отпусти
+                  </p>
+                </div>
+                <div className="flex flex-row">
+                  <Link
+                    to="/"
+                    className="flex items-center justify-center font-light"
+                    type="button"
+                    style={{
+                      color: 'white',
+                      fontSize: px(32),
+                      width: px(50),
+                      height: px(50),
+                    }}
+                  >
+                    <Icon
+                      type={TypesIcon.EYEOPEN}
+                      viewBox="0 0 26.47 16.87"
+                      width={px(26.47)}
+                      height={px(16.87)}
+                    />
+                  </Link>
+                  <div className="flex items-center justify-center">
+                    <Switch
+                      toggle={isCaughtValue}
+                      setToggle={() => {
+                        resetAllCheckboxeds();
+                        setIsCaughtValue(!isCaughtValue);
                       }}
-                    >
-                      Помощников
-                    </p>
-                  </div>
-                  <div className="flex flex-row">
-                    <button
-                      className="font-light"
-                      type="button"
-                      style={{
-                        color: 'white',
-                        fontSize: px(50),
-                      }}
-                      onClick={() => {
-                        if (counterHelpers > 0) {
-                          setCounterHelpers(counterHelpers - 1);
-                        }
-                      }}
-                    >
-                      <Icon
-                        type={TypesIcon.MINUSBUTTON}
-                        viewBox="0 0 31 31"
-                        width={px(31)}
-                        height={px(31)}
-                      />
-                    </button>
-                    <div
-                      className="flex items-center justify-center"
-                      style={{
-                        width: px(31),
-                        height: px(31),
-                      }}
-                    >
-                      <span
-                        style={{
-                          color: '#0A84FE',
-                          fontSize: px(32),
-                          lineHeight: px(38),
-                        }}
-                      >
-                        {counterHelpers}
-                      </span>
-                    </div>
-                    <button
-                      className="font-light"
-                      type="button"
-                      style={{
-                        color: 'white',
-                        fontSize: px(32),
-                      }}
-                      onClick={() => {
-                        if (counterHelpers < 2) {
-                          setCounterHelpers(counterHelpers + 1);
-                        }
-                      }}
-                    >
-                      <Icon
-                        type={TypesIcon.PLUSBUTTON}
-                        viewBox="0 0 31 31"
-                        width={px(31)}
-                        height={px(31)}
-                      />
-                    </button>
+                    />
                   </div>
                 </div>
-              )}
-
-              {seletedTariff?.isCaught && (
-                <div
-                  className="flex flex-row justify-between"
-                  style={{
-                    marginBottom: px(31),
-                  }}
-                >
-                  <div className="flex items-center">
-                    <p
-                      className="font-normal opacity-50"
-                      style={{
-                        color: 'white',
-                        fontSize: px(15),
-                        lineHeight: px(18),
-                      }}
-                    >
-                      Поймал - отпусти
-                    </p>
-                  </div>
-                  <div className="flex flex-row">
-                    <Link
-                      to={`/booking/${object.id}/description`}
-                      className="flex items-center justify-center font-light"
-                      type="button"
-                      style={{
-                        color: 'white',
-                        fontSize: px(32),
-                        width: px(50),
-                        height: px(50),
-                      }}
-                    >
-                      <Icon
-                        type={TypesIcon.EYEOPEN}
-                        viewBox="0 0 26.47 16.87"
-                        width={px(26.47)}
-                        height={px(16.87)}
-                      />
-                    </Link>
-                    <div className="flex items-center justify-center">
-                      <Switch
-                        toggle={isCaughtValue}
-                        setToggle={() => {
-                          resetAllCheckboxeds();
-                          setIsCaughtValue(!isCaughtValue);
-                        }}
-                      />
-                    </div>
-                  </div>
-                </div>
-              )}
-              {seletedTariff.isWithoutNorm && (
-                <div
-                  className="flex flex-row justify-between"
-                  style={{
-                    marginBottom: px(31),
-                  }}
-                >
-                  <div className="flex items-center">
-                    <p
-                      className="font-normal opacity-50"
-                      style={{
-                        color: 'white',
-                        fontSize: px(15),
-                        lineHeight: px(18),
-                      }}
-                    >
-                      Без нормы вылова
-                    </p>
-                  </div>
-                  <div className="flex flex-row">
-                    <Link
-                      to={`/booking/${object.id}/description`}
-                      className="flex items-center justify-center font-light"
-                      type="button"
-                      style={{
-                        color: 'white',
-                        fontSize: px(32),
-                        width: px(50),
-                        height: px(50),
-                      }}
-                    >
-                      <Icon
-                        type={TypesIcon.EYEOPEN}
-                        viewBox="0 0 26.47 16.87"
-                        width={px(26.47)}
-                        height={px(16.87)}
-                      />
-                    </Link>
-                    <div className="flex items-center justify-center">
-                      <Switch
-                        toggle={withoutNorm}
-                        setToggle={() => {
-                          resetAllCheckboxeds();
-                          setWithoutNorm(!withoutNorm);
-                        }}
-                      />
-                    </div>
-                  </div>
-                </div>
-              )}
-              {seletedTariff?.isWithNorm && (
-                <div
-                  className="flex flex-row justify-between"
-                  style={{
-                    marginBottom: px(31),
-                  }}
-                >
-                  <div className="flex items-center">
-                    <p
-                      className="font-normal opacity-50"
-                      style={{
-                        color: 'white',
-                        fontSize: px(15),
-                        lineHeight: px(18),
-                      }}
-                    >
-                      С нормой вылова
-                    </p>
-                  </div>
-                  <div className="flex flex-row">
-                    <Link
-                      to={`/booking/${object.id}/description`}
-                      className="flex items-center justify-center font-light"
-                      type="button"
-                      style={{
-                        color: 'white',
-                        fontSize: px(32),
-                        width: px(50),
-                        height: px(50),
-                      }}
-                    >
-                      <Icon
-                        type={TypesIcon.EYEOPEN}
-                        viewBox="0 0 26.47 16.87"
-                        width={px(26.47)}
-                        height={px(16.87)}
-                      />
-                    </Link>
-                    <div className="flex items-center justify-center">
-                      <Switch
-                        toggle={withNorm}
-                        setToggle={() => {
-                          resetAllCheckboxeds();
-                          setWithNorm(!withNorm);
-                        }}
-                      />
-                    </div>
-                  </div>
-                </div>
-              )}
-              {seletedTariff?.customRates.map(item => (
-                <div
-                  key={item.name}
-                  className="flex flex-row justify-between"
-                  style={{
-                    marginBottom: px(31),
-                  }}
-                >
-                  <div className="flex items-center">
-                    <p
-                      className="font-normal opacity-50"
-                      style={{
-                        color: 'white',
-                        fontSize: px(15),
-                        lineHeight: px(18),
-                      }}
-                    >
-                      {item?.name}
-                    </p>
-                  </div>
-                  <div className="flex flex-row">
-                    <Link
-                      to="/"
-                      className="flex items-center justify-center font-light"
-                      type="button"
-                      style={{
-                        color: 'white',
-                        fontSize: px(32),
-                        width: px(50),
-                        height: px(50),
-                      }}
-                    >
-                      <Icon
-                        type={TypesIcon.EYEOPEN}
-                        viewBox="0 0 26.47 16.87"
-                        width={px(26.47)}
-                        height={px(16.87)}
-                      />
-                    </Link>
-                    <div className="flex items-center justify-center">
-                      <Switch
-                        toggle={custumTarifData?.checked}
-                        setToggle={() => {
-                          resetAllCheckboxeds();
-                          setCustumTarifData({
-                            item,
-                            checked: !custumTarifData?.checked,
-                          });
-                        }}
-                      />
-                    </div>
-                  </div>
-                </div>
-              ))}
-              <div style={{ backgroundColor: 'black' }}>
-                <button
-                  disabled={!buttonIsActive}
-                  style={{
-                    width: px(290),
-                    height: px(60),
-                    backgroundColor: '#0A84FE',
-                    color: 'white',
-                    fontSize: px(20),
-                    opacity: buttonIsActive ? '100%' : '50%',
-                  }}
-                  type="button"
-                  onClick={() => {
-                    setBooking({
-                      filterData: {
-                        activeFilters,
-                        seletedTariff,
-                        counterGuests,
-                        counterHelpers,
-                        configTariff: {
-                          custumTarifData,
-                          withoutNorm,
-                          withNorm,
-                          isCaughtValue,
-                        },
-                      },
-                    });
-                    navigate(`/booking/${object?.id}/sector-selection`);
-                  }}
-                >
-                  Применить
-                </button>
               </div>
+            )}
+            {seletedTariff.isWithoutNorm && (
+              <div
+                className="flex flex-row justify-between"
+                style={{
+                  marginBottom: px(31),
+                }}
+              >
+                <div className="flex items-center">
+                  <p
+                    className="font-normal opacity-50"
+                    style={{
+                      color: 'white',
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                  >
+                    Без нормы вылова
+                  </p>
+                </div>
+                <div className="flex flex-row">
+                  <Link
+                    to="/"
+                    className="flex items-center justify-center font-light"
+                    type="button"
+                    style={{
+                      color: 'white',
+                      fontSize: px(32),
+                      width: px(50),
+                      height: px(50),
+                    }}
+                  >
+                    <Icon
+                      type={TypesIcon.EYEOPEN}
+                      viewBox="0 0 26.47 16.87"
+                      width={px(26.47)}
+                      height={px(16.87)}
+                    />
+                  </Link>
+                  <div className="flex items-center justify-center">
+                    <Switch
+                      toggle={withoutNorm}
+                      setToggle={() => {
+                        resetAllCheckboxeds();
+                        setWithoutNorm(!withoutNorm);
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+            {seletedTariff?.isWithNorm && (
+              <div
+                className="flex flex-row justify-between"
+                style={{
+                  marginBottom: px(31),
+                }}
+              >
+                <div className="flex items-center">
+                  <p
+                    className="font-normal opacity-50"
+                    style={{
+                      color: 'white',
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                  >
+                    С нормой вылова
+                  </p>
+                </div>
+                <div className="flex flex-row">
+                  <Link
+                    to="/"
+                    className="flex items-center justify-center font-light"
+                    type="button"
+                    style={{
+                      color: 'white',
+                      fontSize: px(32),
+                      width: px(50),
+                      height: px(50),
+                    }}
+                  >
+                    <Icon
+                      type={TypesIcon.EYEOPEN}
+                      viewBox="0 0 26.47 16.87"
+                      width={px(26.47)}
+                      height={px(16.87)}
+                    />
+                  </Link>
+                  <div className="flex items-center justify-center">
+                    <Switch
+                      toggle={withNorm}
+                      setToggle={() => {
+                        resetAllCheckboxeds();
+                        setWithNorm(!withNorm);
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+            {seletedTariff?.customRates.map(item => (
+              <div
+                key={item.name}
+                className="flex flex-row justify-between"
+                style={{
+                  marginBottom: px(31),
+                }}
+              >
+                <div className="flex items-center">
+                  <p
+                    className="font-normal opacity-50"
+                    style={{
+                      color: 'white',
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                  >
+                    {item?.name}
+                  </p>
+                </div>
+                <div className="flex flex-row">
+                  <Link
+                    to="/"
+                    className="flex items-center justify-center font-light"
+                    type="button"
+                    style={{
+                      color: 'white',
+                      fontSize: px(32),
+                      width: px(50),
+                      height: px(50),
+                    }}
+                  >
+                    <Icon
+                      type={TypesIcon.EYEOPEN}
+                      viewBox="0 0 26.47 16.87"
+                      width={px(26.47)}
+                      height={px(16.87)}
+                    />
+                  </Link>
+                  <div className="flex items-center justify-center">
+                    <Switch
+                      toggle={custumTarifData?.checked}
+                      setToggle={() => {
+                        resetAllCheckboxeds();
+                        setCustumTarifData({
+                          item,
+                          checked: !custumTarifData?.checked,
+                        });
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
+            ))}
+            <div style={{ backgroundColor: 'black' }}>
+              <button
+                disabled={!buttonIsActive}
+                style={{
+                  width: px(290),
+                  height: px(60),
+                  backgroundColor: '#0A84FE',
+                  color: 'white',
+                  fontSize: px(20),
+                  opacity: buttonIsActive ? '100%' : '50%',
+                }}
+                type="button"
+                onClick={() => {
+                  setBooking({
+                    filterData: {
+                      activeFilters,
+                      seletedTariff,
+                      counterGuests,
+                      counterHelpers,
+                      configTariff: {
+                        custumTarifData,
+                        withoutNorm,
+                        withNorm,
+                        isCaughtValue,
+                      },
+                    },
+                  });
+                  navigate(`/booking/${object?.id}/sector-selection`);
+                }}
+              >
+                Применить
+              </button>
             </div>
-          )}
-        </div>
-      </main>
-    </div>
+          </div>
+        )}
+      </div>
+    </main>
   );
 };
 export default Filter;

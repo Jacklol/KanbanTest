@@ -21,6 +21,7 @@ export const BookableObject = () => {
   const [userCartHolder, setUserCartHolder] = useState(null);
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
   const {
     data: {
       locations,
@@ -34,10 +35,8 @@ export const BookableObject = () => {
       people,
     },
   } = useBooking();
-
-  useEffect(() => {
-    console.log('calendarData', calendarData);
-  }, [calendarData]);
+  
+  console.log('slectedPriceId', selectedSectorId);
 
   useLayoutEffect(() => {
     // TODO: refactoring set cardHolder to bookingContext on booking page ore service

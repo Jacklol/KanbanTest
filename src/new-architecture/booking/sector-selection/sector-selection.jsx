@@ -77,6 +77,7 @@ export const SectorSelection = () => {
         filterData: JSON.parse(localStorage.getItem('filter_data')),
         selectedSections: JSON.parse(localStorage.getItem('selected_sections')),
         selectedLocationId: Number(localStorage.getItem('selected_location_id')),
+        selectedSectorId: Number(localStorage.getItem('selected_sector_id')),
       });
     }
   }, [locations]);
@@ -86,6 +87,7 @@ export const SectorSelection = () => {
       localStorage.setItem('filter_data', JSON.stringify(filterData));
       localStorage.setItem('selected_sections', JSON.stringify(selectedSections));
       localStorage.setItem('selected_location_id', Number(selectedLocationId));
+      localStorage.setItem('selected_sector_id', Number(selectedSectorId));
     }
   }, [filterData, selectedSections, selectedLocationId]);
 
@@ -613,10 +615,11 @@ export const SectorSelection = () => {
                   }}
                 >
                   <Calendar
-                    startTime={filterData?.seletedTariff?.periodStart}
-                    endTime={filterData?.seletedTariff?.periodEnd}
+                    startTime={filterData?.seletedTariff?.periodStart ?? 0}
+                    endTime={filterData?.seletedTariff?.periodEnd ?? 0}
                     onChange={value => {
                       setCalendarData(value);
+                      setBooking({ calendarData: value });
                     }}
                     horizontal={!isObjectSearch}
                     multiple={filterData?.seletedTariff?.type === 'TWHOUR'}
@@ -649,11 +652,11 @@ export const SectorSelection = () => {
                                     locations={locations}
                                     selectedLocationId={selectedLocationId}
                                     onClick={() => {
+                                      console.log('onClick item?.id', item?.id);
+
                                       setSelectedSectorId(item?.id);
-                                      setBooking({
-                                        selectedSectorId,
-                                        people: `${filterData?.counterGuests ?? 0} + ${filterData?.counterHelpers ?? 0}`,
-                                      });
+                                      console.log('selectedSectorId', selectedSectorId);
+                                      setBooking({ selectedSectorId: item?.id });
                                     }}
                                   />
                                 </div>
@@ -675,7 +678,12 @@ export const SectorSelection = () => {
                                 locations={locations}
                                 selectedLocationId={selectedLocationId}
                                 onClick={() => {
+                                  console.log('item?.id onClick2', item?.id);
+
                                   setSelectedSectorId(item?.id);
+                                  console.log('selectedSectorId', selectedSectorId);
+
+                                  setBooking({ selectedSectorId: item?.id });
                                 }}
                               />
                             </div>
@@ -708,9 +716,10 @@ export const SectorSelection = () => {
                                 locations={locations}
                                 selectedLocationId={selectedSectorId === item?.id}
                                 onClick={() => {
+                                  console.log('onClick item?.id3', item?.id);
                                   setSelectedSectorId(item?.id);
+                                  console.log('selectedSectorId', selectedSectorId);
                                   setBooking({
-                                    selectedSectorId,
                                     people: `${filterData?.counterGuests ?? 0} + ${filterData?.counterHelpers ?? 0}`,
                                   });
                                 }}
@@ -811,14 +820,10 @@ export const SectorSelection = () => {
                 height: px(25),
               }}
               onClick={() => {
-                console.log('calendarData', calendarData);
-
-                // setBooking({
-                //   calendarData,
-                //   selectedSectorId,
-                //   people: `${filterData?.counterGuests ?? 0} + ${filterData?.counterHelpers ?? 0}`,
-                // });
-                // navigate(`/booking/${object?.id}/access-reservation`);
+                setBooking({
+                  people: `${filterData?.counterGuests ?? 0} + ${filterData?.counterHelpers ?? 0}`,
+                });
+                navigate(`/booking/${object?.id}/access-reservation`);
               }}
             />
           )}

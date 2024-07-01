@@ -11,9 +11,9 @@ import { px } from '../utils';
 import { LocationTypes } from './constants/types';
 import { useBooking } from './hooks';
 import { CalendarModal } from './shared/calendar-modal';
+import { ClockModal } from './shared/clock-modal';
 import { Header } from './shared/header';
 import { SearchSportModal } from './shared/search-sport-modal';
-import { ClockModal } from './shared/clock-modal';
 
 const fisshingOffer = {
   name: 'РЫБАЛКА',
@@ -341,34 +341,6 @@ export const BookingPage = () => {
         </div>
       </div>
       {/* TODO: remove this test code start: */}
-      {object?.id ? (
-        <div>
-          <br />
-          <Link
-            onClick={() => {
-              setBooking({
-                selectedLocationId: 692,
-                selectedAllowanceSectionGroups: 43,
-              });
-            }}
-            style={{
-              display: 'inline-block',
-              fontSize: px(15),
-              color: '#0A84FE',
-              fontWeight: 400,
-              lineHeight: px(18),
-              padding: px(10),
-              borderWidth: px(1),
-              borderColor: 'blue',
-              marginBottom: px(2),
-            }}
-            to={`/booking/${object?.id}/access-reservation`}
-          >
-            Demonstration Acets
-          </Link>
-        </div>
-      ) : null}
-
       <button
         style={{
           fontSize: px(15),
@@ -391,34 +363,6 @@ export const BookingPage = () => {
       <CalendarModal show={showCalendarModal} onClose={() => setShowCalendarModal(false)} />
       <ClockModal show={showClockModal} onClose={() => setShowClockModal(false)} />
       <div>
-        <Link
-          onClick={() => {
-            setBooking({
-              selectedLocationId: 868,
-              selectedSectionId: 871,
-              slectedPriceId: 90,
-              slectedRatesId: 289,
-              selectedDate: { startDate: 'ПТ, 09 авг', dateEnd: 'ПТ, 09 авг' },
-              // TODO: tiketId from server in service
-              tiketId: false,
-              people: '0 + 1',
-            });
-          }}
-          style={{
-            display: 'inline-block',
-            fontSize: px(15),
-            color: '#0A84FE',
-            fontWeight: 400,
-            lineHeight: px(18),
-            padding: px(10),
-            borderWidth: px(1),
-            borderColor: 'blue',
-            marginBottom: px(2),
-          }}
-          to={`/booking/${object?.id}/bookable-object/preview`}
-        >
-          Demonstration Bookable Object
-        </Link>
         <Link
           onClick={() => {
             setBooking({
