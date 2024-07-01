@@ -1,10 +1,25 @@
+/* eslint-disable sonarjs/no-duplicate-string */
+/* eslint-disable import/no-cycle */
 import { debounce } from 'lodash';
-import React, { useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useState,
+} from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { locationEvent } from '../actions/event';
-import { getCompetitions, getFishingObjects, getGuides } from '../actions/filters/thunks';
+import {
+  getCompetitions,
+  getFishingObjects,
+  getGuides,
+  getObjects,
+  getRestObjects,
+  getServiceObjects,
+} from '../actions/filters/thunks';
 import { px } from '../constants/Px';
 import usePosition from '../hooks/usePosition';
 import { Division } from '../new-architecture/profile/offers/components/fishing-menu/components/sector-form/components';
@@ -15,6 +30,9 @@ import {
   filterCompetitionsSelector,
   filterFishingSelector,
   filterGuidesSelector,
+  filterObjectsSelector,
+  filterRestSelector,
+  filterServiceSelector,
 } from '../selectors/filters';
 import { TypesIcon } from '../types/TypesIcon';
 import { Button } from './button';
@@ -39,13 +57,26 @@ export const SearchMenuItemFilter = ({
   const dispatch = useDispatch();
   const filterCompetitions = useSelector(filterCompetitionsSelector);
   const filteGuides = useSelector(filterGuidesSelector);
+  const filterObjects = useSelector(filterObjectsSelector);
   const filterFishing = useSelector(filterFishingSelector);
-
+  const filterRest = useSelector(filterRestSelector);
+  const filterService = useSelector(filterServiceSelector);
+  const [isFishing, setIsFishing] = useState();
+  const [isRest, setIsRest] = useState();
+  const [isService, setIsService] = useState();
   const [division1, setDivision1] = useState(false);
   const [division2, setDivision2] = useState(false);
   const [division3, setDivision3] = useState(false);
+  const [type, setType] = useState();
 
+  // Объект без type
   const getDefaultStateMappingObject = () => ({
+    distance: 10_000,
+    latitude: position ? position?.latitude?.toString() : '0',
+    longitude: position ? position?.longitude?.toString() : '0',
+  });
+  // Объект c type FISHING
+  const getDefaultStateMappingObjectFishing = () => ({
     type: 'FISHING',
     place: [],
     landscape: [],
@@ -60,7 +91,27 @@ export const SearchMenuItemFilter = ({
     latitude: position ? position?.latitude?.toString() : '0',
     longitude: position ? position?.longitude?.toString() : '0',
   });
-
+  // Объект c type REST
+  const getDefaultStateMappingObjectRest = () => ({
+    type: 'REST',
+    landscape: [],
+    objects: null,
+    conveniences: [],
+    aquazone: [],
+    forRest: [],
+    distance: 10_000,
+    latitude: position ? position?.latitude?.toString() : '0',
+    longitude: position ? position?.longitude?.toString() : '0',
+  });
+  // Объект c type SERVICE
+  const getDefaultStateMappingObjectService = () => ({
+    type: 'SERVICE',
+    services: [],
+    distance: 10_000,
+    latitude: position ? position?.latitude?.toString() : '0',
+    longitude: position ? position?.longitude?.toString() : '0',
+  });
+  // COMPETITION
   const getDefaultStateMapping = () => ({
     tournamentType: [],
     participantType: [],
@@ -72,7 +123,7 @@ export const SearchMenuItemFilter = ({
     latitude: position ? position?.latitude?.toString() : '0',
     longitude: position ? position?.longitude?.toString() : '0',
   });
-
+  // GUIDE
   const getDefaultStateMappingGuide = () => ({
     tournamentType: [],
     participantType: [],
@@ -85,7 +136,7 @@ export const SearchMenuItemFilter = ({
     latitude: position ? position?.latitude?.toString() : '0',
     longitude: position ? position?.longitude?.toString() : '0',
   });
-
+  // стейт либо COMPETITION, либо GUIDE, либо объект без type
   const [filterTotalOptions, setFilterTotalOptions] = useState(
     selectedItem?.eventType === 'guide'
       ? getDefaultStateMappingGuide
@@ -93,9 +144,21 @@ export const SearchMenuItemFilter = ({
         ? getDefaultStateMapping
         : getDefaultStateMappingObject,
   );
+  // стейт объект FISHING
+  const [filterTotalOptionsFishing, setFilterTotalOptionsFishing] = useState(
+    getDefaultStateMappingObjectFishing,
+  );
+  // стейт объект REST
+  const [filterTotalOptionsRest, setFilterTotalOptionsRest] = useState(
+    getDefaultStateMappingObjectRest,
+  );
+  // стейт объект SERVICE
+  const [filterTotalOptionsService, setFilterTotalOptionsService] = useState(
+    getDefaultStateMappingObjectService,
+  );
+
   const [scrollValue, setScrollValue] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
-  const [type, setType] = useState();
 
   useEffect(() => {
     setFilterTotalOptions({
@@ -104,30 +167,88 @@ export const SearchMenuItemFilter = ({
       latitude: position && position?.latitude?.toString(),
       longitude: position && position?.longitude?.toString(),
     });
+
+    setFilterTotalOptionsFishing({
+      ...filterTotalOptionsFishing,
+
+      latitude: position && position?.latitude?.toString(),
+      longitude: position && position?.longitude?.toString(),
+    });
+
+    setFilterTotalOptionsRest({
+      ...filterTotalOptionsRest,
+
+      latitude: position && position?.latitude?.toString(),
+      longitude: position && position?.longitude?.toString(),
+    });
+
+    setFilterTotalOptionsService({
+      ...filterTotalOptionsService,
+
+      latitude: position && position?.latitude?.toString(),
+      longitude: position && position?.longitude?.toString(),
+    });
   }, [position]);
 
   const setFilerData = useCallback(
-    debounce(
-      () =>
+    debounce(() => {
+      if (selectedItem?.eventType === 'object') {
+        if (type === 'FISHING') {
+          setFilterTotalOptionsFishing(prevState => {
+            dispatch(
+              getFishingObjects({
+                data: {
+                  ...prevState,
+                  place: prevState?.place?.map(p => ({ name: p })),
+                  conveniences: prevState?.conveniences?.map(p => ({ name: p })),
+                },
+              }),
+            );
+            return prevState;
+          });
+        } else if (type === 'REST')
+          setFilterTotalOptionsRest(prevState => {
+            dispatch(
+              getRestObjects({
+                data: {
+                  ...prevState,
+                  place: prevState?.place?.map(p => ({ name: p })),
+                  conveniences: prevState?.conveniences?.map(p => ({ name: p })),
+                  objects: prevState?.objects ? [prevState?.objects] : null,
+                  objectType: prevState?.objectType ? { [prevState?.objectType]: 'true' } : null,
+                },
+              }),
+            );
+            return prevState;
+          });
+        else if (type === 'SERVICE')
+          setFilterTotalOptionsService(prevState => {
+            dispatch(
+              getServiceObjects({
+                data: {
+                  ...prevState,
+                },
+              }),
+            );
+            return prevState;
+          });
+        else
+          setFilterTotalOptions(prevState => {
+            dispatch(getObjects({ data: prevState }));
+            return prevState;
+          });
+      } else {
         setFilterTotalOptions(prevState => {
           dispatch(
             selectedItem?.eventType === 'guide'
               ? getGuides({ data: prevState })
-              : selectedItem?.eventType === 'competition'
-                ? getCompetitions({ data: prevState })
-                : getFishingObjects({
-                    data: {
-                      ...prevState,
-                      place: prevState.place.map(p => ({ name: p })),
-                      conveniences: prevState.conveniences.map(p => ({ name: p })),
-                    },
-                  }),
+              : getCompetitions({ data: prevState }),
           );
           return prevState;
-        }),
-      100,
-    ),
-    [],
+        });
+      }
+    }, 100),
+    [type],
   );
 
   useEffect(() => {
@@ -137,11 +258,11 @@ export const SearchMenuItemFilter = ({
           ? getGuides({ data: filterTotalOptions })
           : selectedItem?.eventType === 'competition'
             ? getCompetitions({ data: filterTotalOptions })
-            : getFishingObjects({
+            : getObjects({
                 data: {
-                  ...filterTotalOptions,
-                  place: filterTotalOptions.place.map(p => ({ name: p })),
-                  conveniences: filterTotalOptions.conveniences.map(p => ({ name: p })),
+                  filterTotalOptions,
+                  // place: filterTotalOptions.place.map(p => ({ name: p })),
+                  // conveniences: filterTotalOptions.conveniences.map(p => ({ name: p })),
                 },
               }),
       );
@@ -157,9 +278,37 @@ export const SearchMenuItemFilter = ({
         ? filteGuides
         : selectedItem?.eventType === 'competition'
           ? filterCompetitions
-          : filterFishing,
+          : filterObjects,
     );
-  }, [filterTotalOptions]);
+  }, [
+    filterTotalOptions,
+    filterTotalOptionsFishing,
+    filterTotalOptionsRest,
+    filterTotalOptionsService,
+  ]);
+
+  const getCount = () => {
+    if (
+      (isFishing && filterFishing.length === 0) ||
+      (isRest && filterRest.length === 0) ||
+      (isService && filterService.length === 0)
+    )
+      return 0;
+    else if (isFishing && isRest && isService)
+      return filterFishing
+        .filter(i => filterRest.map(rest => rest.id).includes(i.id))
+        .filter(i => filterService.map(service => service.id).includes(i.id)).length;
+    else if (isFishing && isRest && !isService)
+      return filterFishing.filter(i => filterRest.map(rest => rest.id).includes(i.id)).length;
+    else if (isFishing && !isRest && isService)
+      return filterFishing.filter(i => filterService.map(rest => rest.id).includes(i.id)).length;
+    else if (!isFishing && isRest && isService)
+      return filterRest.filter(i => filterService.map(rest => rest.id).includes(i.id)).length;
+    else if (isFishing && !isRest && !isService) return filterFishing.length;
+    else if (!isFishing && isRest && !isService) return filterRest.length;
+    else return filterService.length;
+  };
+
   const filtersCount = useMemo(
     () =>
       isLoaded
@@ -167,9 +316,11 @@ export const SearchMenuItemFilter = ({
           ? filteGuides?.length
           : selectedItem?.eventType === 'competition'
             ? filterCompetitions?.length
-            : filterFishing?.length
+            : !isFishing && !isRest && !isService
+              ? filterObjects?.length
+              : getCount()
         : 0,
-    [isLoaded, filterCompetitions, filteGuides, filterFishing],
+    [isLoaded, filterCompetitions, filteGuides, filterObjects, filterFishing, filterRest, filterService, type],
   );
 
   useEffect(() => {
@@ -203,7 +354,90 @@ export const SearchMenuItemFilter = ({
 
   window.addEventListener('scroll', scrollHandler);
 
-  console.log('filterFishing', filterFishing);
+  useEffect(() => {
+    if (
+      filterTotalOptionsFishing?.place?.length > 0 ||
+      filterTotalOptionsFishing?.landscape?.length > 0 ||
+      filterTotalOptionsFishing?.conditions?.length > 0 ||
+      filterTotalOptionsFishing?.objects?.length > 0 ||
+      filterTotalOptionsFishing?.conveniences?.length > 0 ||
+      filterTotalOptionsFishing?.fishingType ||
+      filterTotalOptionsFishing?.discipline?.length > 0 ||
+      filterTotalOptionsFishing?.direction?.length > 0 ||
+      filterTotalOptionsFishing?.additionalConditions?.length > 0 ||
+      filterTotalOptionsFishing?.fishType?.length > 0
+    )
+      setIsFishing(true);
+    else setIsFishing(false);
+  }, [JSON.stringify(filterTotalOptionsFishing)]);
+
+  useEffect(() => {
+    if (
+      filterTotalOptionsRest?.aquazone?.length > 0 ||
+      filterTotalOptionsRest?.landscape?.length > 0 ||
+      filterTotalOptionsRest?.conditions?.length > 0 ||
+      filterTotalOptionsRest?.objects?.length > 0 ||
+      filterTotalOptionsRest?.conveniences?.length > 0 ||
+      filterTotalOptionsRest?.forRest?.length > 0
+    )
+      setIsRest(true);
+    else setIsRest(false);
+  }, [JSON.stringify(filterTotalOptionsRest)]);
+
+  useEffect(() => {
+    if (filterTotalOptionsService?.services?.length > 0) setIsService(true);
+    else setIsService(false);
+  }, [JSON.stringify(filterTotalOptionsService)]);
+
+  useLayoutEffect(() => {
+    if (
+      filterTotalOptionsFishing?.place?.includes?.('free') &&
+      !filterTotalOptionsFishing?.place?.includes?.('winterFromIce')
+    ) {
+      if (filterTotalOptionsFishing?.place?.length > 2)
+        setFilterTotalOptionsFishing({
+          ...filterTotalOptionsFishing,
+          place: ['free', filterTotalOptionsFishing?.place?.filter(p => p !== 'free')?.[1]],
+        });
+    } else if (
+      filterTotalOptionsFishing?.place?.includes?.('winterFromIce') &&
+      !filterTotalOptionsFishing?.place?.includes?.('free')
+    ) {
+      if (filterTotalOptionsFishing?.place?.length > 2)
+        setFilterTotalOptionsFishing({
+          ...filterTotalOptionsFishing,
+          place: [
+            'winterFromIce',
+            filterTotalOptionsFishing?.place?.filter(p => p !== 'winterFromIce')?.[1],
+          ],
+        });
+    } else if (filterTotalOptionsFishing?.place?.length > 1)
+      setFilterTotalOptionsFishing({
+        ...filterTotalOptionsFishing,
+        place: [filterTotalOptionsFishing?.place[1]],
+      });
+  }, [filterTotalOptionsFishing?.place]);
+
+  /* function getCount(arr1, arr2) {
+    const a1 = arr1?.map(a => a.id);
+    const a2 = arr2?.map(a => a.id);
+
+    let count = 0;
+    for (let i = 0; i < a1?.length; i++) {
+      if (a2?.includes(a1[i])) {
+        count++;
+      }
+    }
+    return count;
+  } */
+
+  /* console.log(
+    [1, 2, 3, 4, 5]
+      .filter(i => [2, 3, 4, 5, 6].includes(i))
+      .filter(i => [4, 5, 6, 7, 8].includes(i)),
+  ); */
+
+  console.log('filterObjects', filtersCount);
 
   return (
     <div className="global-container">
@@ -245,12 +479,24 @@ export const SearchMenuItemFilter = ({
               marks={[8535]}
               max={10_000}
               value={filterTotalOptions?.distance}
-              onChange={distance =>
+              onChange={distance => {
                 setFilterTotalOptions({
                   ...filterTotalOptions,
                   distance,
-                })
-              }
+                });
+                setFilterTotalOptionsFishing({
+                  ...filterTotalOptionsFishing,
+                  distance,
+                });
+                setFilterTotalOptionsRest({
+                  ...filterTotalOptionsRest,
+                  distance,
+                });
+                setFilterTotalOptionsService({
+                  ...filterTotalOptionsRest,
+                  distance,
+                });
+              }}
             />
           </div>
 
@@ -262,11 +508,11 @@ export const SearchMenuItemFilter = ({
                   height: px(222),
                   border: '1px solid #444444',
                   borderRadius: px(15),
-                  backgroundColor: type === 'FISHING' ? '#082341' : '#FFFFFF',
+                  backgroundColor: isFishing ? '#082341' : '#FFFFFF',
                   paddingTop: px(20),
                   paddingBottom: px(10),
                   textAlign: 'center',
-                  color: type === 'FISHING' ? '#FFFFFF' : '#000000',
+                  color: isFishing ? '#FFFFFF' : '#000000',
                 }}
               >
                 <div
@@ -342,11 +588,11 @@ export const SearchMenuItemFilter = ({
                   height: px(222),
                   border: '1px solid #444444',
                   borderRadius: px(15),
-                  backgroundColor: type === 'REST' ? '#082341' : '#FFFFFF',
+                  backgroundColor: isRest ? '#082341' : '#FFFFFF',
                   paddingTop: px(20),
                   paddingBottom: px(10),
                   textAlign: 'center',
-                  color: type === 'REST' ? '#FFFFFF' : '#000000',
+                  color: isRest ? '#FFFFFF' : '#000000',
                 }}
               >
                 <div
@@ -421,11 +667,11 @@ export const SearchMenuItemFilter = ({
                   height: px(222),
                   border: '1px solid #444444',
                   borderRadius: px(15),
-                  backgroundColor: type === 'SERVICE' ? '#082341' : '#FFFFFF',
+                  backgroundColor: isService ? '#082341' : '#FFFFFF',
                   paddingTop: px(20),
                   paddingBottom: px(10),
                   textAlign: 'center',
-                  color: type === 'SERVICE' ? '#FFFFFF' : '#000000',
+                  color: isService ? '#FFFFFF' : '#000000',
                 }}
               >
                 <div
@@ -497,7 +743,7 @@ export const SearchMenuItemFilter = ({
             </div>
           )}
 
-          {selectedItem?.eventType === 'object' && (
+          {selectedItem?.eventType === 'object' && type === 'FISHING' && (
             <>
               <Division
                 title="Берег.Ландшафт"
@@ -513,7 +759,9 @@ export const SearchMenuItemFilter = ({
               >
                 <CheckboxFieldGroup
                   multiple
-                  title="Ландшафт"
+                  redIfZero
+                  title="Берег"
+                  id="place"
                   items={[
                     { label: 'FREE ZONE', value: 'free' },
                     { label: 'ЗИМНЯЯ СО ЛЬДА', value: 'winterFromIce' },
@@ -522,10 +770,10 @@ export const SearchMenuItemFilter = ({
                     { label: 'Английский', value: 'english' },
                     { label: 'Дикий берег', value: 'wild' },
                   ]}
-                  value={filterTotalOptions.place}
+                  value={filterTotalOptionsFishing.place}
                   onChange={place =>
-                    setFilterTotalOptions({
-                      ...filterTotalOptions,
+                    setFilterTotalOptionsFishing({
+                      ...filterTotalOptionsFishing,
                       place,
                     })
                   }
@@ -542,10 +790,10 @@ export const SearchMenuItemFilter = ({
                     { label: 'Возвышенность', value: 'hill' },
                     { label: 'Низменность', value: 'lowland' },
                   ]}
-                  value={filterTotalOptions.landscape}
+                  value={filterTotalOptionsFishing.landscape}
                   onChange={landscape =>
-                    setFilterTotalOptions({
-                      ...filterTotalOptions,
+                    setFilterTotalOptionsFishing({
+                      ...filterTotalOptionsFishing,
                       landscape,
                     })
                   }
@@ -561,10 +809,10 @@ export const SearchMenuItemFilter = ({
                     { id: 5, label: 'Туалет', value: 'toilet' },
                     { id: 6, label: 'Уборка мусора', value: 'cleaning' },
                   ]}
-                  value={filterTotalOptions.conditions}
+                  value={filterTotalOptionsFishing.conditions}
                   onChange={conditions =>
-                    setFilterTotalOptions({
-                      ...filterTotalOptions,
+                    setFilterTotalOptionsFishing({
+                      ...filterTotalOptionsFishing,
                       conditions,
                     })
                   }
@@ -596,10 +844,10 @@ export const SearchMenuItemFilter = ({
                     { label: 'Коттедж', value: 'cottage' },
                     { label: 'Баня, сауна, …', value: 'bath' },
                   ]}
-                  value={filterTotalOptions.objects}
+                  value={filterTotalOptionsFishing.objects}
                   onChange={objects =>
-                    setFilterTotalOptions({
-                      ...filterTotalOptions,
+                    setFilterTotalOptionsFishing({
+                      ...filterTotalOptionsFishing,
                       objects,
                     })
                   }
@@ -611,8 +859,6 @@ export const SearchMenuItemFilter = ({
                     { label: 'Открытый', value: 'opened' },
                     { label: 'Закрытый', value: 'closed' },
                   ]}
-                  /* value={watersideObject}
-                  onChange={watersideObject => setSectorFields({ watersideObject })} */
                 />
                 <CheckboxFieldGroup
                   multiple
@@ -642,10 +888,10 @@ export const SearchMenuItemFilter = ({
                     { id: 18, label: 'Охрана', value: 'guard' },
                     { id: 19, label: 'Уборка мусора', value: 'cleaning' },
                   ]}
-                  value={filterTotalOptions.conveniences}
+                  value={filterTotalOptionsFishing.conveniences}
                   onChange={conveniences =>
-                    setFilterTotalOptions({
-                      ...filterTotalOptions,
+                    setFilterTotalOptionsFishing({
+                      ...filterTotalOptionsFishing,
                       conveniences,
                     })
                   }
@@ -670,15 +916,13 @@ export const SearchMenuItemFilter = ({
                     { id: 2, label: 'Любительская', value: 'love' },
                   ]}
                   radio
-                  value={filterTotalOptions.fishingType}
+                  value={filterTotalOptionsFishing.fishingType}
                   onChange={fishingType =>
-                    setFilterTotalOptions({
-                      ...filterTotalOptions,
+                    setFilterTotalOptionsFishing({
+                      ...filterTotalOptionsFishing,
                       fishingType,
                     })
                   }
-                  /* value={fishing}
-                  onChange={fishing => setSectorFields({ fishing })} */
                 />
                 <CheckboxFieldGroup
                   title="Дисциплина"
@@ -701,10 +945,10 @@ export const SearchMenuItemFilter = ({
                     { id: 15, label: 'Танаго', value: 'tanago' },
                     { id: 16, label: 'Подводная охота', value: 'spearfishing' },
                   ]}
-                  value={filterTotalOptions.discipline}
+                  value={filterTotalOptionsFishing.discipline}
                   onChange={discipline =>
-                    setFilterTotalOptions({
-                      ...filterTotalOptions,
+                    setFilterTotalOptionsFishing({
+                      ...filterTotalOptionsFishing,
                       discipline,
                     })
                   }
@@ -727,10 +971,10 @@ export const SearchMenuItemFilter = ({
                     { id: 6, label: 'На затонувших судах', value: 'suda' },
                     { id: 6, label: 'Морская на рифах', value: 'rifs' },
                   ]}
-                  value={filterTotalOptions.direction}
+                  value={filterTotalOptionsFishing.direction}
                   onChange={direction =>
-                    setFilterTotalOptions({
-                      ...filterTotalOptions,
+                    setFilterTotalOptionsFishing({
+                      ...filterTotalOptionsFishing,
                       direction,
                     })
                   }
@@ -743,10 +987,10 @@ export const SearchMenuItemFilter = ({
                     { id: 2, label: 'Со своей лодкой', value: 'yourBoat' },
                     { id: 3, label: 'Со своей палаткой', value: 'yourTent' },
                   ]}
-                  value={filterTotalOptions.additionalConditions}
+                  value={filterTotalOptionsFishing.additionalConditions}
                   onChange={additionalConditions =>
-                    setFilterTotalOptions({
-                      ...filterTotalOptions,
+                    setFilterTotalOptionsFishing({
+                      ...filterTotalOptionsFishing,
                       additionalConditions,
                     })
                   }
@@ -808,10 +1052,10 @@ export const SearchMenuItemFilter = ({
                     { id: 51, label: 'Спинорог', value: 'spinnerShark' },
                     { id: 52, label: 'Черноперая акула', value: 'blacktipShark' },
                   ]}
-                  value={filterTotalOptions.fishType}
+                  value={filterTotalOptionsFishing.fishType}
                   onChange={fishType =>
-                    setFilterTotalOptions({
-                      ...filterTotalOptions,
+                    setFilterTotalOptionsFishing({
+                      ...filterTotalOptionsFishing,
                       fishType,
                     })
                   }
@@ -819,6 +1063,191 @@ export const SearchMenuItemFilter = ({
                 />
               </Division>
             </>
+          )}
+
+          {selectedItem?.eventType === 'object' && type === 'REST' && (
+            <Division type={type} open>
+              <CheckboxFieldGroup
+                title="Объект"
+                id="watersideObject"
+                items={[
+                  { label: 'Отель', value: 'hotel' },
+                  { label: 'Коттедж', value: 'cottage' },
+                  { label: 'Домик', value: 'house' },
+                  { label: 'Эко - Домик', value: 'ecoHouse' },
+                  { label: 'Беседка', value: 'alcove' },
+                  { label: 'Сафари - тент,лодж,...', value: 'tent' },
+                  { label: 'Баня,сауна,...', value: 'bath' },
+                ]}
+                value={filterTotalOptionsRest.objects}
+                onChange={objects =>
+                  setFilterTotalOptionsRest({
+                    ...filterTotalOptionsRest,
+                    objects,
+                  })
+                }
+              />
+              <CheckboxFieldGroup
+                multiple
+                title="Ландшафт"
+                items={[
+                  { label: 'Поле, равнина', value: 'field' },
+                  { label: 'Редкие деревья', value: 'tree' },
+                  { label: 'Лесопосадка', value: 'trees' },
+                  { label: 'Лес', value: 'forest' },
+                  { label: 'Газон', value: 'lawn' },
+                  { label: 'Возвышенность', value: 'hill' },
+                  { label: 'Низменность', value: 'lowland' },
+                ]}
+                value={filterTotalOptionsRest.landscape}
+                onChange={landscape =>
+                  setFilterTotalOptionsRest({
+                    ...filterTotalOptionsRest,
+                    landscape,
+                  })
+                }
+              />
+              <CheckboxFieldGroup
+                multiple
+                title="Удобства в объекте"
+                items={[
+                  { id: 1, label: 'С проживанием', value: 'accommodation' },
+                  { id: 2, label: 'Отдых с детьми', value: 'children' },
+                  { id: 3, label: 'С домашними животными', value: 'pets' },
+                  { id: 4, label: 'Электричество', value: 'electricityInObject' },
+                  { id: 5, label: 'Кондиционер', value: 'conditioner' },
+                  { id: 6, label: 'Отопление', value: 'heating' },
+                  {
+                    id: 7,
+                    label: 'Спальное место',
+                    value: 'bed',
+                  },
+                  { id: 8, label: 'Мебель (минимум)', value: 'furniture' },
+                  { id: 9, label: 'Постельное белье', value: 'bedSheets' },
+                  { id: 10, label: 'Телевизор', value: 'tv' },
+                  { id: 11, label: 'Электрическая плита', value: 'plate' },
+                  { id: 12, label: 'Чайник', value: 'kettle' },
+                  { id: 13, label: 'Туалет', value: 'toiletInObject' },
+                  { id: 14, label: 'Водопровод', value: 'water' },
+                  { id: 15, label: 'Душ', value: 'shower' },
+                  { id: 16, label: 'Wi-Fi', value: 'wifiInObject' },
+                  { id: 17, label: 'Видеонаблюдение', value: 'videoInObject' },
+                  { id: 18, label: 'Охрана', value: 'guard' },
+                  { id: 19, label: 'Уборка мусора', value: 'cleaning' },
+                ]}
+                value={filterTotalOptionsRest.conveniences}
+                onChange={conveniences =>
+                  setFilterTotalOptionsRest({
+                    ...filterTotalOptionsRest,
+                    conveniences,
+                  })
+                }
+              />
+              <CheckboxFieldGroup
+                title="Тип объекта"
+                items={[
+                  { label: 'Открытый', value: 'opened' },
+                  { label: 'Закрытый', value: 'closed' },
+                  { label: 'Русская', value: 'russian' },
+                  { label: 'Финская', value: 'fin' },
+                  { label: 'Турецкая ', value: 'turkey' },
+                  { label: 'Японская', value: 'japen' },
+                  { label: 'Фитосауна', value: 'fito' },
+                  { label: 'Римская', value: 'rome' },
+                ]}
+                value={filterTotalOptionsRest.objectType}
+                onChange={objectType =>
+                  setFilterTotalOptionsRest({
+                    ...filterTotalOptionsRest,
+                    objectType,
+                  })
+                }
+              />
+              <CheckboxFieldGroup
+                multiple
+                title="Аквазона"
+                items={[{ label: 'Бассейн', value: 'pool' }]}
+                value={filterTotalOptionsRest.aquazone}
+                onChange={aquazone =>
+                  setFilterTotalOptionsRest({
+                    ...filterTotalOptionsRest,
+                    aquazone,
+                  })
+                }
+              />
+              <CheckboxFieldGroup
+                multiple
+                title="Для отдыха"
+                items={[
+                  { label: 'Ароматы для парной', value: 'aroma' },
+                  { label: 'Аудио-видео аппаратура', value: 'audioVideo' },
+                  { label: 'Банные принадлежности', value: 'bathAccessories' },
+                  { label: 'Бар', value: 'bar' },
+                  { label: 'Бесплатный Wi-Fi', value: 'freeWiFi' },
+                  { label: 'Веники', value: 'dust' },
+                  { label: 'Камин', value: 'hearth' },
+                  { label: 'Кондиционер', value: 'conditionerForRest' },
+                  { label: 'Летняя веранда', value: 'summerHouse' },
+                  { label: 'Мангал', value: 'grill' },
+                  { label: 'Парковка', value: 'parkingForRest' },
+                  { label: 'Со своей едой', value: 'yourFood' },
+                  { label: 'Солярий', value: 'sunroom' },
+                  { label: 'Бильярд', value: 'billiards' },
+                  { label: 'Теннис', value: 'tennis' },
+                  { label: 'Услуги банщика', value: 'rubber' },
+                  { label: 'Настольные игры', value: 'boardgame' },
+                ]}
+                value={filterTotalOptionsRest.forRest}
+                onChange={forRest =>
+                  setFilterTotalOptionsRest({
+                    ...filterTotalOptionsRest,
+                    forRest,
+                  })
+                }
+              />
+              <div
+              // style={{
+              //   marginBottom: px(80),
+              // }}
+              />
+            </Division>
+          )}
+
+          {selectedItem?.eventType === 'object' && type === 'SERVICE' && (
+            <Division type={type} open>
+              <CheckboxFieldGroup
+                title="Услуги"
+                id="services"
+                items={[
+                  { label: 'Прокат лодки', value: 'boat' },
+                  { label: 'Со своей лодкой', value: 'myBoat' },
+                  { label: 'Аренда кораблика', value: 'dinghy' },
+                  { label: 'Со своим корабликом', value: 'myDinghy' },
+                  { label: 'Аренда мата для рыбы', value: 'fishMat' },
+                  { label: 'Аренда удилища', value: 'fishingRod' },
+                  { label: 'Аренда спиннинга', value: 'spinning' },
+                  { label: 'Аренда подсака', value: 'landingNet' },
+                  { label: 'Садок', value: 'cage' },
+                  { label: 'Аренда маркер. поплавка', value: 'float' },
+                  { label: 'Инструктор', value: 'instructor' },
+                  { label: 'Аренда мангала', value: 'grill' },
+                  { label: 'Прикормка № 1', value: 'lure1' },
+                  { label: 'Прикормка № 2', value: 'lure2' },
+                  { label: 'Прикормка № 3', value: 'lure3' },
+                  { label: 'Прикормка № 4', value: 'lure4' },
+                  { label: 'Прикормка № 5', value: 'lure5' },
+                  { label: 'Прикормка № 6', value: 'lure6' },
+                  { label: 'Прикормка № 7', value: 'lure7' },
+                ]}
+                value={filterTotalOptionsService.services}
+                onChange={services =>
+                  setFilterTotalOptionsService({
+                    ...filterTotalOptionsService,
+                    services,
+                  })
+                }
+              />
+            </Division>
           )}
 
           <div className="search-menu-item-filter-items">

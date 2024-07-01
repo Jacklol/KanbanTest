@@ -6,4 +6,7 @@ export const filterCompetitionsSelector = createSelector(
   filter => filter?.filterCompetitions,
 );
 export const filterGuidesSelector = createSelector(selectRoot, filter => filter?.filterGuides);
+export const filterObjectsSelector = createSelector(selectRoot, filter => filter?.filterObjects);
 export const filterFishingSelector = createSelector(selectRoot, filter => filter?.filterFishing);
+export const filterRestSelector = createSelector(selectRoot, filter => filter?.filterRest);
+export const filterServiceSelector = createSelector(selectRoot, filter => filter?.filterService);
