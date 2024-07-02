@@ -1,4 +1,5 @@
 /* eslint-disable no-unsafe-optional-chaining */
+import { capitalizeFirstLetter, px } from '@utils';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
@@ -16,7 +17,6 @@ import { authActiveType } from '../../../selectors/auth';
 import { guideReviewSelector } from '../../../selectors/guide';
 import { profileSelector } from '../../../selectors/profile';
 import { TypesIcon } from '../../../types/TypesIcon';
-import { capitalizeFirstLetter, px } from '../../utils';
 import { useGuide } from '../hooks';
 
 export const FeedbackPage = () => {
