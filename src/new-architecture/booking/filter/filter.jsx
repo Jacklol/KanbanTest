@@ -166,7 +166,9 @@ export const Filter = () => {
     }
 
     const periodsArray = [minCostDayObject, minCostTwhourObject, minCostNightObject];
-
+    /*
+     * Calculate and set price
+     */
     if (isTarifSelected) {
       if (isCaughtValue) {
         const period = periodsArray.find(item => item.type === seletedTariff.type);
@@ -208,7 +210,9 @@ export const Filter = () => {
 
     let promo = 0;
     if (promotionArr) {
-      // get MAX promo
+      /**
+       * get MAX promo
+       */
       // eslint-disable-next-line no-restricted-syntax
       for (const pr of promotionArr) {
         if (
@@ -361,7 +365,7 @@ export const Filter = () => {
       />
       <div
         style={{
-          height: seletedTariff?.id ? '100%' : '100dvh',
+          height: '100dvh',
           minHeight: px(586),
           paddingRight: px(15),
           paddingBottom: px(15),
@@ -461,7 +465,9 @@ export const Filter = () => {
               </svg>
             </div>
           )}
-          {/* TODO: add promoaction */}
+          {/*
+           * Location config:
+           */}
           <Dropdown
             light
             items={locations?.map(({ name: label, id: value }) => ({
@@ -475,7 +481,9 @@ export const Filter = () => {
             }}
           />
         </div>
-
+        {/*
+         * Icon filter:s
+         */}
         <div
           style={{
             marginBottom: px(20),
@@ -489,17 +497,17 @@ export const Filter = () => {
                   <button
                     className="flex items-center justify-center"
                     style={{
-                      opacity: icon?.active && isTarifSelected ? '100%' : '50%',
+                      opacity: icon?.active && seletedTariff?.id ? '100%' : '50%',
                       width: px(42),
                       height: px(43),
                       borderRadius: px(10),
                       borderWidth: px(1),
-                      borderColor: icon.checked && isTarifSelected ? '#0A84FE' : '#444444',
+                      borderColor: icon.checked && seletedTariff?.id ? '#0A84FE' : '#444444',
                     }}
                     type="button"
-                    disabled={!icon?.active && !isTarifSelected}
+                    disabled={!icon?.active && !seletedTariff?.id}
                     onClick={() => {
-                      if (icon?.active && isTarifSelected) {
+                      if (icon?.active && seletedTariff?.id) {
                         const indexIcon = iconsArray.findIndex(item => item.key === icon?.key);
                         iconsArray[indexIcon].checked = !iconsArray[indexIcon].checked;
                         setIconsArray([...iconsArray]);
@@ -525,6 +533,9 @@ export const Filter = () => {
             ))}
           </Swiper>
         </div>
+        {/*
+         * Period config:
+         */}
         <div style={{ marginBottom: px(36) }}>
           <div
             className="flex items-center justify-center"
@@ -568,8 +579,10 @@ export const Filter = () => {
             })}
           </div>
         </div>
-
-        {seletedTariff?.id && (
+        {/*
+         * Tarifs data config:
+         */}
+        {activeFilters.length > 0 && (
           <div>
             <div
               className="flex flex-row justify-between"
@@ -741,7 +754,6 @@ export const Filter = () => {
                 </div>
               </div>
             )}
-
             {seletedTariff?.isCaught && (
               <div
                 className="flex flex-row justify-between"

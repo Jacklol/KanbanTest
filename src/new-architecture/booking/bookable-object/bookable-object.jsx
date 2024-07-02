@@ -28,11 +28,13 @@ export const BookableObject = () => {
       object,
       selectedLocationId,
       selectedSectorId,
-      slectedPriceId,
-      slectedRatesId,
+      selectedPriceId,
+      selectedPrice,
+      selectedRatesId,
       calendarData,
       ticketId,
       people,
+      filterData,
     },
   } = useBooking();
 
@@ -86,7 +88,7 @@ export const BookableObject = () => {
 
     if (!ticketId) {
       let economy = 0;
-      let coast = '-';
+      // let coast = '-';
       let prepayment = '-';
       let surcharge = '-';
       let paymentAfterCheckIn = '-';
@@ -95,10 +97,13 @@ export const BookableObject = () => {
       const selectedSection = selectedLocatioData?.sections?.find(
         item => item.id === selectedSectorId,
       );
-      console.log('selectedSectorId', selectedSectorId);
 
-      const selectedPrice = selectedLocatioData?.prices?.find(item => item.id === slectedPriceId);
-      const selecterRates = selectedPrice?.rates.find(item => item.id === slectedRatesId);
+      const selectedPriceArray = selectedLocatioData?.prices?.find(
+        item => item.id === selectedPriceId,
+      );
+
+      const selecterRates = selectedPriceArray?.rates.find(item => item.id === selectedRatesId);
+
       const sectorName =
         `${selectedSection?.number}, ${PlaceTypes[selectedSection?.place[0]?.name]}` ?? '-';
 
@@ -109,19 +114,23 @@ export const BookableObject = () => {
         economy = 0;
       }
 
-      if (selecterRates?.cost) {
-        coast = selecterRates.cost - economy && '-';
-      }
+      // if (selecterRates?.cost) {
+      //   coast = selecterRates.cost - economy && '-';
+      // }
 
-      if (selecterRates?.deposit && selecterRates?.cost) {
-        prepayment = `${(selecterRates.deposit / selecterRates.cost) * 100} %`;
-        surcharge = `${100 - (selecterRates.deposit / selecterRates.cost) * 100} %`;
-        paymentAfterCheckIn = selecterRates.cost - selecterRates.deposit;
+      if (selecterRates?.deposit && selectedPrice) {
+        prepayment = `${((Number(selecterRates?.deposit) / Number(selectedPrice)) * 100).toFixed(2)} %`;
+        surcharge = `${(100 - (Number(selecterRates?.deposit) / Number(selectedPrice)) * 100).toFixed(2)} %`;
+        paymentAfterCheckIn = Number(selectedPrice) - Number(selecterRates?.deposit);
       }
 
       data = {
         name: object?.name ?? '-',
-        address: object?.region && object?.address ? `${object?.region} ${object?.address}` : '-',
+        address: `${object?.EventContact?.country}, 
+        ${object?.EventContact?.district}, 
+        ${object?.EventContact?.region}, 
+        ${object?.EventContact?.street}, 
+        ${object?.EventContact?.town}`,
         locationName: selectedLocatioData?.name ?? '-',
         sectorName: {
           title: 'Сектор',
@@ -131,19 +140,19 @@ export const BookableObject = () => {
         dateStart: {
           title: 'РЕГИСТРАЦИЯ ЗАЕЗДА',
           value: calendarData?.startDate ?? '-',
-          timeValue: selecterRates?.periodStart ?? '-',
+          timeValue: filterData?.seletedTariff?.periodStart ?? '-',
         },
         dateEnd: {
           title: 'РЕГИСТРАЦИЯ ОТЪЕЗДА',
           value: calendarData?.endDate ?? '-',
-          timeValue: selecterRates?.periodEnd ?? '-',
+          timeValue: filterData?.seletedTariff?.periodEnd ?? '-',
         },
         type: {
           title: 'КАТЕГОРИЯ',
           value: CategoryTypes[selectedSection?.type] ?? '-',
           color: 'white',
         },
-        coast: { title: 'СТОИМОСТЬ (₽)', value: coast, color: 'white' },
+        coast: { title: 'СТОИМОСТЬ (₽)', value: selectedPrice ?? '-', color: 'white' },
         economy: {
           title: 'ЭКОНОМИЯ (₽)',
           value: economy ?? '-',
@@ -155,9 +164,10 @@ export const BookableObject = () => {
         },
         rateType: {
           title: 'ТАРИФ',
-          value: TarifsTypes[selecterRates?.type] ?? '-',
+          value: TarifsTypes[filterData?.seletedTariff?.type] ?? '-',
           color: 'white',
         },
+        // TODO: ask about sale
         saleType: { title: 'СКИДКА', value: findeClubCart?.cardDiscount, color: 'white' },
         prepayment: {
           title: 'ПРЕДОПЛАТА',

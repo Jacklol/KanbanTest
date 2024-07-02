@@ -70,20 +70,7 @@ export const IconsType = {
     ),
     type: [LocationTypes.FISHING],
     conditions: ['bridge'],
-    conditionsUnInclude: [
-      // TODO: check!!
-      // 'winterFromIce',
-      // 'free',
-      // 'cottage',
-      // 'bath',
-      // 'safari',
-      // 'house',
-      // 'ecoHouse',
-      // 'trailer',
-      // 'alcove',
-      // 'tent',
-      // 'winter',
-    ],
+    conditionsUnInclude: [],
   },
 
   CANOPY: {

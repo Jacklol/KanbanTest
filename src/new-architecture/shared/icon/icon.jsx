@@ -259,6 +259,7 @@ import whiteSearch from './icons/white-seach.svg?react';
 import withperson from './icons/withperson.svg?react';
 import youtube from './icons/youtube.svg?react';
 import bigSortWhite from './icons/big-sort-white.svg?react';
+import calendar202next from './icons/calendar-202-next.svg?react';
 
 const sprite = {
   [TypesIcon.HAND]: hand,
@@ -662,6 +663,7 @@ const sprite = {
   [TypesIcon.CALENDARSELECTED]: calendarSelected,
   [TypesIcon.CIRCLEPLUS]: circlePlus,
   [TypesIcon.SEVENLITE]: sevenLite,
+  [TypesIcon.CALENDAR_202_NEXT]: calendar202next,
 };
 
 export const Icon = props => {

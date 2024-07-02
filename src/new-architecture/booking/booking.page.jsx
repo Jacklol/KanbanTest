@@ -154,14 +154,10 @@ export const BookingPage = () => {
 
       const isActive = () => {
         if (el.type === LocationTypes.PAUSE || el.type === LocationTypes.SPORT) {
-          console.log('text', 1);
-
           return false;
         }
 
         if (el.type === LocationTypes.SERVICE) {
-          console.log('text', 2);
-
           return false;
         }
 
@@ -170,10 +166,8 @@ export const BookingPage = () => {
           (el.type === 'REST' || el.type === 'SERVICE') &&
           locationsFound?.sections?.lenght <= 0
         ) {
-          console.log('text', 3);
           return false;
         }
-        console.log('text', 4);
 
         return !locationsFound;
       };
