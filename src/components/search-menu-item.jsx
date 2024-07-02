@@ -8,7 +8,6 @@ import { Icon } from './Icon';
 export const SearchMenuItem = ({
   svg,
   title,
-  border,
   strong,
   isCountry,
   handleMenuItemClick,
@@ -27,11 +26,7 @@ export const SearchMenuItem = ({
   };
 
   return (
-    <div
-      aria-hidden
-      className={`search-menu-item${border ? ' border-bottom' : ''}`}
-      onClick={handleSearchMenuItemClick}
-    >
+    <div aria-hidden className="search-menu-item" onClick={handleSearchMenuItemClick}>
       {title ? (
         <img src={`${import.meta.env.VITE_REACT_APP_SITE_URL}${svg}`} alt="icon" />
       ) : (

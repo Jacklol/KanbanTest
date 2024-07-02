@@ -28,12 +28,13 @@ import { Division } from '../new-architecture/profile/offers/components/fishing-
 import { BackButton, CircleButton, Icon, ScrollButtonsContainer } from '../new-architecture/shared';
 import { CheckboxFieldGroup } from '../new-architecture/shared/checkbox-field-group';
 import {
-  filterCompetitionsSelector,
+  filtersSelector,
+  /* filterCompetitionsSelector,
   filterFishingSelector,
   filterGuidesSelector,
   filterObjectsSelector,
   filterRestSelector,
-  filterServiceSelector,
+  filterServiceSelector, */
 } from '../selectors/filters';
 import { TypesIcon } from '../types/TypesIcon';
 import { Button } from './button';
@@ -49,12 +50,12 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
   const [isFiltersSelected, setIsFiltersSelected] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const dispatch = useDispatch();
-  const filterCompetitions = useSelector(filterCompetitionsSelector);
-  const filteGuides = useSelector(filterGuidesSelector);
-  const filterObjects = useSelector(filterObjectsSelector);
-  const filterFishing = useSelector(filterFishingSelector);
-  const filterRest = useSelector(filterRestSelector);
-  const filterService = useSelector(filterServiceSelector);
+  const filterCompetitions = useSelector(filtersSelector.competitions);
+  const filteGuides = useSelector(filtersSelector.guides);
+  const filterObjects = useSelector(filtersSelector.objects);
+  const filterFishing = useSelector(filtersSelector.fishing);
+  const filterRest = useSelector(filtersSelector.rest);
+  const filterService = useSelector(filtersSelector.service);
   const [isFishing, setIsFishing] = useState();
   const [isRest, setIsRest] = useState();
   const [isService, setIsService] = useState();
@@ -1528,7 +1529,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
             >
               <div className="container" style={{ width: '100%' }}>
                 <div className="row events-cards-container show-all">
-                  <EventsCards noAd cards={resultsListItems} />
+                  <EventsCards noAdvertising cards={resultsListItems} />
                 </div>
               </div>
             </section>

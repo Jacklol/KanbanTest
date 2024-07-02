@@ -15,7 +15,7 @@ export const EventsCards = ({
   showAllEventsCards,
   setShowAllEventsCards,
   competitions,
-  noAd,
+  noAdvertising,
 }) => {
   const advertCards = [
     // eslint-disable-next-line sonarjs/no-duplicate-string
@@ -37,7 +37,7 @@ export const EventsCards = ({
 
   const [showPopup, SetShowPopup] = useState(false);
   const formattedEventsCards = useMemo(() => {
-    if (!noAd)
+    if (!noAdvertising)
       return cards
         ?.filter(card => !card.deletedAt)
         ?.map((eventCard, index) => {
