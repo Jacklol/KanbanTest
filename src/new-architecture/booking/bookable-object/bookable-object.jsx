@@ -35,8 +35,6 @@ export const BookableObject = () => {
       people,
     },
   } = useBooking();
-  
-  console.log('slectedPriceId', selectedSectorId);
 
   useLayoutEffect(() => {
     // TODO: refactoring set cardHolder to bookingContext on booking page ore service
@@ -97,6 +95,8 @@ export const BookableObject = () => {
       const selectedSection = selectedLocatioData?.sections?.find(
         item => item.id === selectedSectorId,
       );
+      console.log('selectedSectorId', selectedSectorId);
+
       const selectedPrice = selectedLocatioData?.prices?.find(item => item.id === slectedPriceId);
       const selecterRates = selectedPrice?.rates.find(item => item.id === slectedRatesId);
       const sectorName =

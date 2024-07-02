@@ -1,4 +1,6 @@
 import bgBlue from '@assets/images/bg-blue.jpg';
+import { format, getDay, getHours, getMinutes, getMonth } from 'date-fns';
+import ruLocale from 'date-fns/locale/ru';
 import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -618,8 +620,41 @@ export const SectorSelection = () => {
                     startTime={filterData?.seletedTariff?.periodStart ?? 0}
                     endTime={filterData?.seletedTariff?.periodEnd ?? 0}
                     onChange={value => {
-                      setCalendarData(value);
-                      setBooking({ calendarData: value });
+                      const { endDate, startDate } = value;
+
+                      const localeMap = {
+                        ru: ruLocale,
+                      };
+
+                      const dateStartArray = format(startDate, 'EEE dd MMM', {
+                        locale: localeMap.ru,
+                      }).split(' ');
+
+                      const dateEndArray = format(endDate, 'EEE dd MMM', {
+                        locale: localeMap.ru,
+                      }).split(' ');
+
+                      const startDateString = `${
+                        dateStartArray[0].charAt(0).toUpperCase() + dateStartArray[0].slice(2)
+                      }, ${dateStartArray[1]} ${dateStartArray[2].slice(0, -1)}`;
+
+                      const startEndString = `${
+                        dateEndArray[0].charAt(0).toUpperCase() + dateEndArray[0].slice(2)
+                      }, ${dateEndArray[1]} ${dateEndArray[2].slice(0, -1)}`;
+
+                      setCalendarData({
+                        calendarData: {
+                          startDate: startDateString,
+                          endDate: startEndString,
+                        },
+                      });
+
+                      setBooking({
+                        calendarData: {
+                          startDate: startDateString,
+                          endDate: startEndString,
+                        },
+                      });
                     }}
                     horizontal={!isObjectSearch}
                     multiple={filterData?.seletedTariff?.type === 'TWHOUR'}
@@ -652,11 +687,10 @@ export const SectorSelection = () => {
                                     locations={locations}
                                     selectedLocationId={selectedLocationId}
                                     onClick={() => {
-                                      console.log('onClick item?.id', item?.id);
-
                                       setSelectedSectorId(item?.id);
-                                      console.log('selectedSectorId', selectedSectorId);
                                       setBooking({ selectedSectorId: item?.id });
+                                      console.log('onClick item?.id', item?.id);
+                                      console.log('selectedSectorId', selectedSectorId);
                                     }}
                                   />
                                 </div>
@@ -678,12 +712,10 @@ export const SectorSelection = () => {
                                 locations={locations}
                                 selectedLocationId={selectedLocationId}
                                 onClick={() => {
-                                  console.log('item?.id onClick2', item?.id);
-
                                   setSelectedSectorId(item?.id);
-                                  console.log('selectedSectorId', selectedSectorId);
-
                                   setBooking({ selectedSectorId: item?.id });
+                                  console.log('onClick item?.id', item?.id);
+                                  console.log('selectedSectorId', selectedSectorId);
                                 }}
                               />
                             </div>
@@ -716,12 +748,10 @@ export const SectorSelection = () => {
                                 locations={locations}
                                 selectedLocationId={selectedSectorId === item?.id}
                                 onClick={() => {
-                                  console.log('onClick item?.id3', item?.id);
                                   setSelectedSectorId(item?.id);
+                                  setBooking({ selectedSectorId: item?.id });
                                   console.log('selectedSectorId', selectedSectorId);
-                                  setBooking({
-                                    people: `${filterData?.counterGuests ?? 0} + ${filterData?.counterHelpers ?? 0}`,
-                                  });
+                                  console.log('onClick item?.id3', item?.id);
                                 }}
                               />
                             </div>
@@ -820,9 +850,6 @@ export const SectorSelection = () => {
                 height: px(25),
               }}
               onClick={() => {
-                setBooking({
-                  people: `${filterData?.counterGuests ?? 0} + ${filterData?.counterHelpers ?? 0}`,
-                });
                 navigate(`/booking/${object?.id}/access-reservation`);
               }}
             />
