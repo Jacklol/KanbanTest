@@ -10,6 +10,7 @@ export const Header = ({
   backHandler,
   showLeftBackButton = false,
   showHeaderTitle = false,
+  headerTitleText = false,
   showCrossButton = true,
   rightChildElement = false,
   showLeftIconElement = true,
@@ -48,6 +49,7 @@ export const Header = ({
               backHandler();
               return;
             }
+
             navigate(-1);
           }}
           style={{
@@ -111,7 +113,7 @@ export const Header = ({
               fontSize: px(17),
             }}
           >
-            Бронирование
+            {headerTitleText || 'Бронирование'}
           </h4>
         ) : (
           <span />

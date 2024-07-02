@@ -62,7 +62,14 @@ const isFound = (sectorConditions, arrayConditions) => {
 export const SectorSelection = () => {
   const {
     setData: setBooking,
-    data: { locations, object, filterData, selectedSections, selectedLocationId },
+    data: {
+      locations,
+      object,
+      filterData,
+      selectedSections,
+      selectedLocationId,
+      objectReservations,
+    },
   } = useBooking();
 
   const [isObjectSearch, setIsObjectSearch] = useState(true);
@@ -71,7 +78,115 @@ export const SectorSelection = () => {
   const [calendarData, setCalendarData] = useState(false);
   const [isHorisontalSectorView, setIsHorisontalSectorView] = useState(false);
   const [selectedSectorId, setSelectedSectorId] = useState(false);
+  const [showCalendarModal, setShowCalendarModal] = useState(false);
   const navigate = useNavigate();
+
+  // {
+  //   id: 1,
+  //   startDate: new Date(2024, 5, 26, 13),
+  //   endDate: new Date(2024, 5, 28, 21),
+  //   onClick: () => console.log('EVENT 1'),
+  //   color: '#FE00FF',
+  //   icon: () => infoIcon,
+  //   canBookFirstDay: true,
+  //   canBookLastDay: false,
+  //   canOwnerBook: true,
+  // },
+
+  // {id: 1700, startDate: '2024-06-26T13:15:28.857000Z', endDate: '2024-06-29T13:15:28.857000Z'}
+  // {id: 1701, startDate: '2024-06-29T13:15:28.857000Z', endDate: '2024-07-02T13:15:28.857000Z'}
+  // {id: 1702, startDate: '2024-07-03T13:15:28.857000Z', endDate: '2024-07-04T13:15:28.857000Z'}
+  // {id: 1703, startDate: '2024-07-04T13:15:28.857000Z', endDate: '2024-07-05T13:15:28.857000Z'}
+  // {id: 1704, startDate: '2024-07-05T13:15:28.857000Z', endDate: '2024-07-06T13:15:28.857000Z'}
+
+  // TODO: added data :color:
+  // item?.type ? '#FE00FF' : 'red',
+  //   canBookFirstDay: true,
+  //   canBookLastDay: false,
+  //   canOwnerBook: true,
+
+  const reservations = useMemo(() => {
+    if (objectReservations?.data) {
+      return objectReservations?.data?.map(item => ({
+        id: item?.id,
+        startDate: item.startDate,
+        endDate: item.endDate,
+        onClick: () => console.log(item?.id),
+        color: item?.type ? '#FE00FF' : 'red',
+        canBookFirstDay: true,
+        canBookLastDay: true,
+        canOwnerBook: true,
+      }));
+    }
+
+    return [];
+  }, [objectReservations]);
+  const renderSector = item => (
+    <Sector
+      isBookingStyle
+      id={item?.id}
+      sector={item}
+      active={selectedSectorId === item?.id}
+      locations={locations}
+      selectedLocationId={selectedLocationId}
+      onClick={() => {
+        setSelectedSectorId(item?.id);
+        setBooking({
+          selectedSectorId: item?.id,
+          selectedRatesId: item?.selectedRatesId,
+          selectedPriceId: item?.priceId,
+          selectedPrice: item?.price,
+        });
+      }}
+    />
+  );
+
+  const renderCalendar = horizontal => (
+    <Calendar
+      events={reservations}
+      startTime={filterData?.seletedTariff?.periodStart ?? 0}
+      endTime={filterData?.seletedTariff?.periodEnd ?? 0}
+      onChange={value => {
+        const { endDate, startDate } = value;
+
+        const localeMap = {
+          ru: ruLocale,
+        };
+
+        const dateStartArray = format(startDate, 'EEE dd MMM', {
+          locale: localeMap.ru,
+        }).split(' ');
+
+        const dateEndArray = format(endDate, 'EEE dd MMM', {
+          locale: localeMap.ru,
+        }).split(' ');
+
+        const startDateString = `${
+          dateStartArray[0].charAt(0).toUpperCase() + dateStartArray[0].slice(2)
+        }, ${dateStartArray[1]} ${dateStartArray[2].slice(0, -1)}`;
+
+        const startEndString = `${
+          dateEndArray[0].charAt(0).toUpperCase() + dateEndArray[0].slice(2)
+        }, ${dateEndArray[1]} ${dateEndArray[2].slice(0, -1)}`;
+
+        setCalendarData({
+          calendarData: {
+            startDate: startDateString,
+            endDate: startEndString,
+          },
+        });
+
+        setBooking({
+          calendarData: {
+            startDate: startDateString,
+            endDate: startEndString,
+          },
+        });
+      }}
+      horizontal={horizontal}
+      multiple={filterData?.seletedTariff?.type === 'TWHOUR'}
+    />
+  );
 
   useLayoutEffect(() => {
     if (!filterData && !selectedSections && !selectedLocationId) {
@@ -182,9 +297,12 @@ export const SectorSelection = () => {
             if (filterData?.configTariff?.isCaughtValue) {
               price = Number(selectedPriceData?.cost) + Number(selectedPriceData?.caughtValue);
             }
+
             if (!sectors?.find(item => item.id === section.id)) {
               const sectionFormated = mapSectorToFields(section, locations, selectedLocationId);
               sectionFormated.price = price * counterGuestsValue;
+              sectionFormated.selectedRatesId = selectedPriceData?.id;
+              sectionFormated.priceId = section.priceId;
               sectors.push(sectionFormated);
             }
           }
@@ -616,49 +734,7 @@ export const SectorSelection = () => {
                     order: isObjectSearch ? 1 : 0,
                   }}
                 >
-                  <Calendar
-                    startTime={filterData?.seletedTariff?.periodStart ?? 0}
-                    endTime={filterData?.seletedTariff?.periodEnd ?? 0}
-                    onChange={value => {
-                      const { endDate, startDate } = value;
-
-                      const localeMap = {
-                        ru: ruLocale,
-                      };
-
-                      const dateStartArray = format(startDate, 'EEE dd MMM', {
-                        locale: localeMap.ru,
-                      }).split(' ');
-
-                      const dateEndArray = format(endDate, 'EEE dd MMM', {
-                        locale: localeMap.ru,
-                      }).split(' ');
-
-                      const startDateString = `${
-                        dateStartArray[0].charAt(0).toUpperCase() + dateStartArray[0].slice(2)
-                      }, ${dateStartArray[1]} ${dateStartArray[2].slice(0, -1)}`;
-
-                      const startEndString = `${
-                        dateEndArray[0].charAt(0).toUpperCase() + dateEndArray[0].slice(2)
-                      }, ${dateEndArray[1]} ${dateEndArray[2].slice(0, -1)}`;
-
-                      setCalendarData({
-                        calendarData: {
-                          startDate: startDateString,
-                          endDate: startEndString,
-                        },
-                      });
-
-                      setBooking({
-                        calendarData: {
-                          startDate: startDateString,
-                          endDate: startEndString,
-                        },
-                      });
-                    }}
-                    horizontal={!isObjectSearch}
-                    multiple={filterData?.seletedTariff?.type === 'TWHOUR'}
-                  />
+                  {renderCalendar(!isObjectSearch)}
                 </div>
               ) : null}
               {isShowSectors ? (
@@ -669,55 +745,39 @@ export const SectorSelection = () => {
                         order: isObjectSearch ? 0 : 1,
                       }}
                     >
-                      <Swiper spaceBetween={3} slidesPerView={3}>
+                      <Swiper
+                        spaceBetween={3}
+                        slidesPerView={3}
+                        style={{ marginTop: px(-5), marginLeft: px(-5) }}
+                      >
                         {filteredSectors.map(
                           item =>
                             item?.price !== 0 && (
-                              <SwiperSlide key={item?.id}>
+                              <SwiperSlide
+                                key={item?.id}
+                                style={{ paddingTop: px(5), paddingLeft: px(5) }}
+                              >
                                 <div
                                   style={{
-                                    paddingBottom: px(10),
+                                    height: px(100),
                                   }}
                                 >
-                                  <Sector
-                                    isBookingStyle
-                                    id={item?.id}
-                                    sector={item}
-                                    active={selectedSectorId === item?.id}
-                                    locations={locations}
-                                    selectedLocationId={selectedLocationId}
-                                    onClick={() => {
-                                      setSelectedSectorId(item?.id);
-                                      setBooking({ selectedSectorId: item?.id });
-                                      console.log('onClick item?.id', item?.id);
-                                      console.log('selectedSectorId', selectedSectorId);
-                                    }}
-                                  />
+                                  {renderSector(item)}
                                 </div>
                               </SwiperSlide>
                             ),
                         )}
                         {filteredSectors.map(item => (
-                          <SwiperSlide key={item?.id}>
+                          <SwiperSlide
+                            key={item?.id}
+                            style={{ paddingTop: px(5), paddingLeft: px(5) }}
+                          >
                             <div
                               style={{
-                                paddingBottom: px(10),
+                                height: px(100),
                               }}
                             >
-                              <Sector
-                                isBookingStyle
-                                id={item?.id}
-                                sector={item}
-                                active={selectedSectorId === item?.id}
-                                locations={locations}
-                                selectedLocationId={selectedLocationId}
-                                onClick={() => {
-                                  setSelectedSectorId(item?.id);
-                                  setBooking({ selectedSectorId: item?.id });
-                                  console.log('onClick item?.id', item?.id);
-                                  console.log('selectedSectorId', selectedSectorId);
-                                }}
-                              />
+                              {renderSector(item)}
                             </div>
                           </SwiperSlide>
                         ))}
@@ -737,23 +797,10 @@ export const SectorSelection = () => {
                             <div
                               key={item?.id}
                               style={{
-                                paddingBottom: px(10),
+                                height: px(100),
                               }}
                             >
-                              <Sector
-                                isBookingStyle
-                                id={item?.id}
-                                sector={item}
-                                active={selectedSectorId === item?.id}
-                                locations={locations}
-                                selectedLocationId={selectedSectorId === item?.id}
-                                onClick={() => {
-                                  setSelectedSectorId(item?.id);
-                                  setBooking({ selectedSectorId: item?.id });
-                                  console.log('selectedSectorId', selectedSectorId);
-                                  console.log('onClick item?.id3', item?.id);
-                                }}
-                              />
+                              {renderSector(item)}
                             </div>
                           ),
                       )}
@@ -829,18 +876,35 @@ export const SectorSelection = () => {
           </div>
         </div>
         <ScrollButtonsContainer>
-          <CircleButton
-            className={isHorisontalSectorView ? 'rotate-90' : ''}
-            icon={{
-              type: TypesIcon.HORIZONTAL,
-              viewBox: '0 0 28 8',
-              width: px(28),
-              height: px(8),
-            }}
-            onClick={() => {
-              setIsHorisontalSectorView(!isHorisontalSectorView);
-            }}
-          />
+          {!isObjectSearch && (
+            <CircleButton
+              icon={{
+                type: TypesIcon.CALENDAR,
+                viewBox: '0 0 26.09 27.72',
+                width: px(26.09),
+                height: px(27.72),
+              }}
+              onClick={() => {
+                setShowCalendarModal(true);
+              }}
+            />
+          )}
+
+          {isObjectSearch && (
+            <CircleButton
+              className={isHorisontalSectorView ? 'rotate-90' : ''}
+              icon={{
+                type: TypesIcon.HORIZONTAL,
+                viewBox: '0 0 28 8',
+                width: px(28),
+                height: px(8),
+              }}
+              onClick={() => {
+                setIsHorisontalSectorView(!isHorisontalSectorView);
+              }}
+            />
+          )}
+
           {selectedSectorId && calendarData && (
             <CircleButton
               icon={{
@@ -867,6 +931,70 @@ export const SectorSelection = () => {
           />
         </ScrollButtonsContainer>
       </DraggableModal>
+
+      {showCalendarModal && (
+        <DraggableModal
+          isShowClosePopupLine={false}
+          onClose={() => {
+            showCalendarModal(false);
+          }}
+          isLine={false}
+        >
+          <ClosePopupLine
+            style={{
+              paddingTop: px(10),
+              paddingBottom: px(0),
+              height: px(0),
+            }}
+          />
+          <Header
+            backHandler={() => {
+              showCalendarModal(false);
+            }}
+            headerTitleText="Календарь"
+            topMargin={0}
+            showHeaderTitle
+            showLeftBackButton
+            showCrossButton={false}
+            rightChildElement={
+              <div
+                style={{
+                  marginRight: px(-9),
+                }}
+              >
+                <Icon
+                  style={{
+                    opacity: '50%',
+                  }}
+                  type={TypesIcon.CALENDAR_202_NEXT}
+                  width={px(45)}
+                  height={px(45)}
+                  viewBox="0 0 45 45"
+                />
+              </div>
+            }
+            backHandler={() => {
+              navigate(`/booking/${object?.id}/filter`);
+            }}
+          />
+          <div
+            style={{
+              height: '100dvh',
+              paddingRight: px(15),
+              paddingBottom: px(15),
+              paddingLeft: px(15),
+              backgroundImage: `url(${bgBlue})`,
+              backgroundRepeat: 'no-repeat',
+              backgroundSize: '100% auto',
+              backgroundPosition: 'center top',
+              backgroundAttachment: 'fixed',
+            }}
+          >
+            {renderCalendar(false)}
+          </div>
+        </DraggableModal>
+      )}
+
       {sortShow && (
         <DraggableModal
           isShowClosePopupLine={false}
