@@ -466,6 +466,7 @@ export const SearchMenuItemFilter = ({
         discountsFilter: null,
         additionalConditions: [],
         fishType: [],
+        fishingType: null,
       });
     if (type === 'REST')
       setFilterTotalOptionsRest({
