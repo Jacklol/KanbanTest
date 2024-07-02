@@ -40,6 +40,7 @@ import { Button } from './button';
 import { Checkbox } from './checkbox';
 import { EventsCards } from './events-cards';
 import { RangeSlider } from './range-slider';
+import { StateContext } from './state-provider';
 
 export const SearchMenuItemFilter = ({
   selectedItem,
@@ -549,6 +550,10 @@ export const SearchMenuItemFilter = ({
         place: [filterTotalOptionsFishing?.place[1]],
       });
   }, [filterTotalOptionsFishing?.place]);
+
+  const { setShowSearch } = useContext(StateContext);
+
+  useEffect(() => () => setShowSearch(false), []);
 
   return (
     <div className="global-container">
