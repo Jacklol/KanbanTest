@@ -601,6 +601,9 @@ export const Filter = () => {
                   onClick={() => {
                     if (counterGuests > 1) {
                       setCounterGuests(counterGuests - 1);
+                      setBooking({
+                        people: `${counterGuests ?? 0} + ${counterHelpers ?? 0}`,
+                      });
                     }
                   }}
                 >
@@ -637,6 +640,9 @@ export const Filter = () => {
                   }}
                   onClick={() => {
                     setCounterGuests(counterGuests + 1);
+                    setBooking({
+                      people: `${counterGuests ?? 0} + ${counterHelpers ?? 0}`,
+                    });
                   }}
                 >
                   <Icon
@@ -679,6 +685,9 @@ export const Filter = () => {
                     onClick={() => {
                       if (counterHelpers > 0) {
                         setCounterHelpers(counterHelpers - 1);
+                        setBooking({
+                          people: `${counterGuests ?? 0} + ${counterHelpers ?? 0}`,
+                        });
                       }
                     }}
                   >
@@ -716,6 +725,9 @@ export const Filter = () => {
                     onClick={() => {
                       if (counterHelpers < 2) {
                         setCounterHelpers(counterHelpers + 1);
+                        setBooking({
+                          people: `${counterGuests ?? 0} + ${counterHelpers ?? 0}`,
+                        });
                       }
                     }}
                   >
