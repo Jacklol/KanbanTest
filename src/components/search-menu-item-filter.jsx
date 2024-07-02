@@ -383,6 +383,12 @@ export const SearchMenuItemFilter = ({
     filterTotalOptionsFishing,
     filterTotalOptionsRest,
     filterTotalOptionsService,
+    JSON.stringify(filterCompetitions),
+    JSON.stringify(filteGuides),
+    JSON.stringify(filterObjects),
+    JSON.stringify(filterFishing),
+    JSON.stringify(filterRest),
+    JSON.stringify(filterService),
   ]);
 
   const getCount = () => {
