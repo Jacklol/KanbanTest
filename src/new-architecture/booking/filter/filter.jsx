@@ -365,7 +365,7 @@ export const Filter = () => {
       />
       <div
         style={{
-          height: '100dvh',
+          height: seletedTariff?.id ? '100%' : '100dvh',
           minHeight: px(586),
           paddingRight: px(15),
           paddingBottom: px(15),
