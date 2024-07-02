@@ -19,6 +19,7 @@ export const FileUpload = ({
 
   const [showAlert, setShowAlert] = useState(false);
   const [showMaxLinitAlert, setShowMaxLinitAlert] = useState(false);
+  const [showSizeAlert, setShowSizeAlert] = useState(false);
 
   const handleFileSelect = event => {
     const files = [...event.target.files];
@@ -26,6 +27,8 @@ export const FileUpload = ({
     const fileCount = (files?.length || 0) + (selectedFiles?.length || 0);
     if (fileCount > 3) {
       setShowMaxLinitAlert(true);
+    } else if (files[0] && files[0].size > 104_857_600) {
+      setShowSizeAlert(true);
     } else {
       setSelectedFiles(prevSelectedFiles => [...prevSelectedFiles, ...files]);
     }
@@ -167,6 +170,14 @@ export const FileUpload = ({
           </div>
         ))}
       </div>
+      {showSizeAlert && (
+        <CustomAlert
+          onClickButtonSubmit={() => setShowSizeAlert(false)}
+          title="Файл превышает максимально допустимый размер: 100 МБ."
+          single
+          buttonRightText="Ок"
+        />
+      )}
       {showMaxLinitAlert && (
         <CustomAlert
           onClickButtonSubmit={() => setShowMaxLinitAlert(false)}
