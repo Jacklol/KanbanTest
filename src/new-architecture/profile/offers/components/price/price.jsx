@@ -405,6 +405,7 @@ export const Price = ({ locationCategory }) => {
         selectedLocation?.prices
           ?.slice()
           .sort((a, b) => a.id - b.id)
+          .filter(item => item.sections.length > 0)
           .map(item => (
             <PriceGroup
               priceDiscountAction={priceDiscountAction}
@@ -420,6 +421,7 @@ export const Price = ({ locationCategory }) => {
         selectedLocation?.discounts
           ?.slice()
           .sort((a, b) => a.id - b.id)
+          .filter(item => item.sections.length > 0)
           .map(item => (
             <PriceGroup
               priceDiscountAction={priceDiscountAction}
@@ -435,6 +437,7 @@ export const Price = ({ locationCategory }) => {
         selectedLocation?.promotions
           ?.slice()
           .sort((a, b) => a.id - b.id)
+          .filter(item => item.sections.length > 0)
           .map(item => (
             <PriceGroup
               priceDiscountAction={priceDiscountAction}
