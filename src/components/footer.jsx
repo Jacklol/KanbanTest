@@ -61,11 +61,10 @@ export const Footer = () => {
           .then(response => response.json())
           .then(d => {
             setLinks(
-              d?.data?.map(item => ({
-                title: item?.attributes?.title,
-                link: item?.attributes?.page_link_prefix,
-                content: item?.attributes?.content,
-              })),
+              d?.data?.map(({ attributes }) => {
+                const { title, page_link_prefix: link, content } = attributes || {};
+                return { title, link, content };
+              }),
             );
           });
       } catch (error) {
