@@ -10,29 +10,20 @@ import {
   getServiceObjects,
 } from '../../actions/filters';
 
+const reducerMap = [
+  { action: getCompetitions, value: 'filterCompetitions' },
+  { action: getGuides, value: 'filterGuides' },
+  { action: getFishingObjects, value: 'filterFishing' },
+  { action: getRestObjects, value: 'filterRest' },
+  { action: getServiceObjects, value: 'filterService' },
+  { action: getObjects, value: 'filterObjects' },
+];
+
 export const filter = createReducer({}, builder => {
-  builder.addCase(getCompetitions.fulfilled, (state, { payload }) => ({
-    ...state,
-    filterCompetitions: payload?.data,
-  }));
-  builder.addCase(getGuides.fulfilled, (state, { payload }) => ({
-    ...state,
-    filterGuides: payload?.data,
-  }));
-  builder.addCase(getFishingObjects.fulfilled, (state, { payload }) => ({
-    ...state,
-    filterFishing: payload?.data,
-  }));
-  builder.addCase(getRestObjects.fulfilled, (state, { payload }) => ({
-    ...state,
-    filterRest: payload?.data,
-  }));
-  builder.addCase(getServiceObjects.fulfilled, (state, { payload }) => ({
-    ...state,
-    filterService: payload?.data,
-  }));
-  builder.addCase(getObjects.fulfilled, (state, { payload }) => ({
-    ...state,
-    filterObjects: payload?.data,
-  }));
+  reducerMap.map(({ action, value }) =>
+    builder.addCase(action.fulfilled, (state, { payload }) => ({
+      ...state,
+      [value]: payload?.data,
+    })),
+  );
 });
