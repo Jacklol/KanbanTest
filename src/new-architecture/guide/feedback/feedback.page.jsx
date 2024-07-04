@@ -4,7 +4,14 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
 import { createGuideFeedback, deleteGuideReview, getGuideReview } from '../../../actions/guide';
-import { Button, CustomAlert, FeedbackStar, Main, TruncatedComponent } from '../../../components';
+import {
+  Button,
+  CustomAlert,
+  FeedbackStar,
+  LoaderComponent,
+  Main,
+  TruncatedComponent,
+} from '../../../components';
 import { Icon } from '../../../components/Icon';
 import {
   createFeedbackButtonIcons,
@@ -28,6 +35,7 @@ export const FeedbackPage = () => {
   const [showDelete, setShowDelete] = useState();
   const navigate = useNavigate();
   const activeType = useSelector(authActiveType);
+  const [isLoading, setIsLoading] = useState(false);
 
   const {
     data: { cabinet },
@@ -51,6 +59,8 @@ export const FeedbackPage = () => {
   const arr = [1, 2, 3, 4, 5];
 
   const onSubmit = async e => {
+    setShowSend(false);
+    setIsLoading(true);
     e.preventDefault();
     try {
       await dispatch(
@@ -70,6 +80,8 @@ export const FeedbackPage = () => {
       navigate(-1);
     } catch (error) {
       console.log(error);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -82,6 +94,7 @@ export const FeedbackPage = () => {
 
   return (
     <>
+      {isLoading && <LoaderComponent />}
       <Main
         feedback
         title="Оценка"

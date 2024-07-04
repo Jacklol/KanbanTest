@@ -10,7 +10,7 @@ import { Card } from './card';
 import { CardCompetition } from './card-competition';
 import { CardGuide } from './card-guide';
 
-export const FavouritesCards = () => {
+export const FavouritesCards = ({ setIsLoading }) => {
   const dispatch = useDispatch();
   const cards = useSelector(favouritesSelector);
   const auth = useSelector(authSelector);
@@ -18,7 +18,10 @@ export const FavouritesCards = () => {
   const [selectedCard, setSelectedCard] = useState({});
 
   useEffect(() => {
-    if (auth) dispatch(getFavourites());
+    if (auth) {
+      setIsLoading(true);
+      dispatch(getFavourites()).then(() => setIsLoading(false));
+    }
   }, []);
 
   const [showPopup, SetShowPopup] = useState(false);
