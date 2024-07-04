@@ -161,13 +161,9 @@ export const Footer = () => {
           </p>
         </div>
         <div className="footer__bottom-links w-full">
-          {links?.map(link => (
-            <Link
-              key={link.title}
-              to={link.link}
-              style={{ pointerEvents: !link?.content && 'none' }}
-            >
-              {link.title}
+          {links?.map(({ title, link, content }) => (
+            <Link key={title} to={link} style={{ pointerEvents: !content && 'none' }}>
+              {title}
             </Link>
           ))}
           {/* <Link to="/privacy">Privacy</Link>
