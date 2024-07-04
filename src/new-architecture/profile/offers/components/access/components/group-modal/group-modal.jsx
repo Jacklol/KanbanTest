@@ -40,9 +40,21 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
       setSelectedItems([]);
       setSelectedAll(false);
     } else {
-      const allId = locations
-        ?.filter(item => item.id === selectedLocationId)[0]
-        .sections?.map(item => item.id);
+      let allId;
+      if (price === 'discount')
+        allId = locations
+          ?.filter(item => item.id === selectedLocationId)[0]
+          .sections?.filter(section => !section.promotionId)
+          ?.map(item => item.id);
+      else if (price === 'action')
+        allId = locations
+          ?.filter(item => item.id === selectedLocationId)[0]
+          .sections?.filter(section => !section.discountId)
+          ?.map(item => item.id);
+      else
+        allId = locations
+          ?.filter(item => item.id === selectedLocationId)[0]
+          .sections?.map(item => item.id);
       setSelectedItems(allId);
       setSelectedAll(true);
     }
@@ -83,20 +95,48 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
 
   useEffect(() => {
     if (hideIfInAGroup && selectedAll) {
-      const allId = locations
-        ?.filter(item => item.id === selectedLocationId)[0]
-        ?.sections.filter(section => !section?.sectionAllowanceGroupId)
-        .map(item => item.id);
+      let allId;
+      if (price === 'discount')
+        allId = locations
+          ?.filter(item => item.id === selectedLocationId)[0]
+          .sections?.filter(section => !section.promotionId && !section?.sectionAllowanceGroupId)
+          ?.map(item => item.id);
+      else if (price === 'action')
+        allId = locations
+          ?.filter(item => item.id === selectedLocationId)[0]
+          .sections?.filter(section => !section.discountId && !section?.sectionAllowanceGroupId)
+          ?.map(item => item.id);
+      else
+        allId = locations
+          ?.filter(item => item.id === selectedLocationId)[0]
+          .sections.filter(section => !section?.sectionAllowanceGroupId)
+          ?.map(item => item.id);
       setSelectedItems(allId);
       setSelectedAll(true);
     } else if (selectedAll) {
-      const allId = locations
-        ?.filter(item => item.id === selectedLocationId)[0]
-        ?.sections.map(item => item.id);
+      let allId;
+      if (price === 'discount')
+        allId = locations
+          ?.filter(item => item.id === selectedLocationId)[0]
+          .sections?.filter(section => !section.promotionId)
+          ?.map(item => item.id);
+      else if (price === 'action')
+        allId = locations
+          ?.filter(item => item.id === selectedLocationId)[0]
+          .sections?.filter(section => !section.discountId)
+          ?.map(item => item.id);
+      else
+        allId = locations
+          ?.filter(item => item.id === selectedLocationId)[0]
+          .sections?.map(item => item.id);
       setSelectedItems(allId);
       setSelectedAll(true);
     }
   }, [hideIfInAGroup, selectedAll]);
+
+  useEffect(() => {
+    if (selectedItems.length === 0) setSelectedAll(false);
+  }, [JSON.stringify(selectedItems)]);
 
   return (
     <Modal {...props}>
