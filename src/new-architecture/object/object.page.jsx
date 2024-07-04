@@ -120,8 +120,6 @@ export const ObjectPage = () => {
       state: { blockMessage: object?.blockMessage || '', endDate: object?.blockEndsAt },
     });
 
-  console.log(locations);
-
   if (object && object?.status === 'ACTIVE')
     return (
       <main>
