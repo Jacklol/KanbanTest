@@ -72,7 +72,6 @@ export const IconsType = {
     conditions: ['bridge'],
     conditionsUnInclude: [],
   },
-
   CANOPY: {
     icon: (
       <Icon
