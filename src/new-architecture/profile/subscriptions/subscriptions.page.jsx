@@ -1,3 +1,4 @@
+/* eslint-disable no-unsafe-optional-chaining */
 /* eslint-disable react/jsx-no-useless-fragment */
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable no-shadow */
@@ -504,8 +505,8 @@ export const SubscriptionsPage = () => {
                         activeType === 'object' || activeType === 'administeredObject'
                           ? subscriptions?.[0]?.owned
                             ? subscriptions?.[0]?.owned?.cooperationType === 'PREMIUM'
-                              ? subscriptions?.[0]?.premiumStatus
-                              : subscriptions?.[0]?.defaultStatus
+                              ? `${subscriptions?.[0]?.premiumStatus + (subscriptions?.[0]?.owned?.feeType === 'CHECKING' ? subscriptions?.[0]?.checkingAccountFee : subscriptions?.[0]?.individualAccountFee)} %`
+                              : `${subscriptions?.[0]?.defaultStatus + (subscriptions?.[0]?.owned?.feeType === 'CHECKING' ? subscriptions?.[0]?.checkingAccountFee : subscriptions?.[0]?.individualAccountFee)} %`
                             : fieldsArray[index]?.status
                           : subscriptions?.[0]?.owned
                             ? subscriptions?.[0]?.status
