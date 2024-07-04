@@ -55,7 +55,7 @@ export const ObjectPage = () => {
   const [video, setVideo] = useState(false);
 
   const {
-    data: { object },
+    data: { object, locations },
   } = useObject();
 
   const rating = useSelector(auth ? feedbackRatingSelector : feedbackRatingSelectorNoAuth);
@@ -119,6 +119,8 @@ export const ObjectPage = () => {
     navigate('/holiday', {
       state: { blockMessage: object?.blockMessage || '', endDate: object?.blockEndsAt },
     });
+
+  console.log(locations);
 
   if (object && object?.status === 'ACTIVE')
     return (
@@ -343,10 +345,16 @@ export const ObjectPage = () => {
                         <div
                           aria-hidden
                           onClick={() => {
-                            setEventType('FISHING');
-                            setOffersOpen(true);
+                            if (
+                              locations
+                                ?.filter(loc => loc.type === 'FISHING')
+                                ?.some(loc => loc?.sections?.length > 0)
+                            ) {
+                              setEventType('FISHING');
+                              setOffersOpen(true);
+                            }
                           }}
-                          className="cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
+                          className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.filter(loc => loc.type === 'FISHING')?.some(loc => loc?.sections?.length > 0) ? '' : ' opacity-50'}`}
                           style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                         >
                           <div style={{ width: px(141), height: px(110) }}>
@@ -377,10 +385,12 @@ export const ObjectPage = () => {
                         <div
                           aria-hidden
                           onClick={() => {
-                            setEventType('REST');
-                            setOffersOpen(true);
+                            if (locations?.find(loc => loc.type === 'REST').sections.length > 0) {
+                              setEventType('REST');
+                              setOffersOpen(true);
+                            }
                           }}
-                          className="cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
+                          className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.find(loc => loc.type === 'REST').sections.length === 0 ? ' opacity-50' : ''}`}
                           style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                         >
                           <div style={{ width: px(141), height: px(110) }}>
@@ -415,10 +425,14 @@ export const ObjectPage = () => {
                         <div
                           aria-hidden
                           onClick={() => {
-                            setEventType('SERVICE');
-                            setOffersOpen(true);
+                            if (
+                              locations?.find(loc => loc.type === 'SERVICE').sections.length > 0
+                            ) {
+                              setEventType('SERVICE');
+                              setOffersOpen(true);
+                            }
                           }}
-                          className="cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
+                          className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.find(loc => loc.type === 'SERVICE').sections.length === 0 ? ' opacity-50' : ''}`}
                           style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                         >
                           <div style={{ width: px(141), height: px(110) }}>
