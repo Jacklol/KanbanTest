@@ -10,8 +10,6 @@ export const SubscriptionCard = props => {
   const color = owned ? '#39CA24' : '#0A84FE';
   const statusTitle = owned ? 'Активная' : 'Подключить';
 
-  console.log('FIELDS', fields);
-
   const status = useMemo(() => {
     if (type === 'OBJECT_SUB') {
       return fields?.status;
@@ -19,6 +17,37 @@ export const SubscriptionCard = props => {
 
     if (!fields || !rates) {
       return 0;
+    }
+
+    if (owned) {
+      const multiplied =
+        fields.status *
+        (owned.cooperationType === 'ONE'
+          ? 1
+          : owned.cooperationType === 'THREE'
+            ? 3
+            : owned.cooperationType === 'SIX'
+              ? 6
+              : owned.cooperationType === 'TWELVE'
+                ? 12
+                : 0);
+
+      return (
+        multiplied -
+        (rates[
+          owned.cooperationType === 'ONE'
+            ? 0
+            : owned.cooperationType === 'THREE'
+              ? 1
+              : owned.cooperationType === 'SIX'
+                ? 2
+                : owned.cooperationType === 'TWELVE'
+                  ? 3
+                  : 0
+        ].persantage /
+          100) *
+          multiplied
+      );
     }
 
     const multiplied =

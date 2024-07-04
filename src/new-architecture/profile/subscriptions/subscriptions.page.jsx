@@ -498,7 +498,19 @@ export const SubscriptionsPage = () => {
                       );
                     }}
                     {...item}
-                    fields={fieldsArray[index]}
+                    fields={{
+                      ...fieldsArray[index],
+                      status:
+                        activeType === 'object' || activeType === 'administeredObject'
+                          ? subscriptions?.[0]?.owned
+                            ? subscriptions?.[0]?.owned?.cooperationType === 'PREMIUM'
+                              ? subscriptions?.[0]?.premiumStatus
+                              : subscriptions?.[0]?.defaultStatus
+                            : fieldsArray[index]?.status
+                          : subscriptions?.[0]?.owned
+                            ? subscriptions?.[0]?.status
+                            : fieldsArray[index]?.status,
+                    }}
                   />
                 </SwiperSlide>
               ))}
