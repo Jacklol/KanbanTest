@@ -25,6 +25,14 @@ export const LocationTypes = {
   SPORT: 'SPORT',
 };
 
+export const CategoryTypes = {
+  FISHING: 'РЫБАЛКА',
+  REST: 'ОТДЫХ',
+  SERVICE: 'УСЛУГИ',
+  PAUSE: 'ПАУЗА',
+  SPORT: 'СПОРТ',
+};
+
 export const IMPORTANT_RULES_ARRAY = [
   {
     label:
@@ -46,14 +54,6 @@ export const PlaceTypes = {
   pontoon: 'пантон',
   english: 'английский',
   wild: 'дикий берег',
-};
-
-export const CategoryTypes = {
-  FISHING: 'РЫБАЛКА',
-  REST: 'ОТДЫХ',
-  SERVICE: 'УСЛУГИ',
-  PAUSE: 'ПАУЗА',
-  SPORT: 'СПОРТ',
 };
 
 export const TarifsTypes = {
