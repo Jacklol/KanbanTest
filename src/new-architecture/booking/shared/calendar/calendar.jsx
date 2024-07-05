@@ -1,0 +1,525 @@
+/* eslint-disable react-hooks/rules-of-hooks */
+/* eslint-disable no-param-reassign */
+/* eslint-disable default-param-last */
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable react/no-array-index-key */
+import {
+  addDays,
+  addHours,
+  addMinutes,
+  addMonths,
+  areIntervalsOverlapping,
+  differenceInDays,
+  endOfMonth,
+  endOfWeek,
+  getDaysInMonth,
+  isEqual,
+  isWithinInterval,
+  startOfMonth,
+  startOfWeek,
+  subDays,
+  subMonths,
+} from 'date-fns';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Swiper, SwiperSlide } from 'swiper/react';
+
+import { useDidMountEffect } from '../../../hooks';
+import { px } from '../../../utils';
+import { Day } from './components';
+import { noTime } from './utils';
+
+const WEEKDAYS = [
+  'Понедельник',
+  'Вторник',
+  'Среда',
+  'Четверг',
+  'Пятница',
+  'Суббота',
+  'Воскресенье',
+];
+
+const MONTHS = [
+  'Январь',
+  'Февраль',
+  'Март',
+  'Апрель',
+  'Май',
+  'Июнь',
+  'Июль',
+  'Август',
+  'Сентябрь',
+  'Октябрь',
+  'Ноябрь',
+  'Декабрь',
+];
+
+export const Calendar = ({
+  events = [],
+  ownerView,
+  multiple: defaultMultiple,
+  horizontal,
+  startTime,
+  endTime,
+  onChange,
+  onWeekChange,
+  monthsUpForward = 24,
+  monthsBackward = 24,
+  onController,
+}) => {
+  const wrapperRef = useRef(null);
+  const [monthsSwiper, setMonthsSwiper] = useState(null);
+  const [weeksSwipersArray, setWeeksSwipersArray] = useState([]);
+
+  const [startDate, setStartDate] = useState();
+  const [endDate, setEndDate] = useState();
+
+  const today = useMemo(() => noTime(new Date()), []);
+
+  const [startHours, startMinutes, endHours, endMinutes] = useMemo(
+    () => [
+      ...(startTime?.split?.(':')?.map?.(Number) || []),
+      ...(endTime?.split?.(':')?.map?.(Number) || []),
+    ],
+    [startTime, endTime],
+  );
+
+  const time = {
+    startHours,
+    startMinutes,
+    endHours,
+    endMinutes,
+  };
+
+  const isNextDay = useMemo(
+    () => startHours * 60 + startMinutes > endHours * 60 + endMinutes,
+    [startHours, startMinutes, endHours, endMinutes],
+  );
+
+  const multiple = useMemo(
+    () => (defaultMultiple || ownerView) && !isNextDay,
+    [defaultMultiple, ownerView, isNextDay],
+  );
+
+  const wrapperHeight = useMemo(
+    () => window.innerHeight - (wrapperRef?.current?.offsetTop || 0),
+    [],
+  );
+
+  const months = useMemo(
+    () =>
+      Array.from({ length: monthsUpForward + monthsBackward }).map((_, index) => {
+        const startingDate = subMonths(today, monthsBackward);
+        const currentMonth = startingDate.getMonth();
+        const monthNumber = (index + currentMonth) % MONTHS.length;
+        const year = Number.parseInt(
+          startingDate.getFullYear() + (index + currentMonth) / MONTHS.length,
+          10,
+        );
+        const startOfMonthDate = startOfMonth(new Date(year, monthNumber));
+
+        const days = Array.from({ length: getDaysInMonth(startOfMonthDate) }).map((__, i) => {
+          const date = new Date(year, monthNumber, i + 1);
+
+          const dayEvents = events.filter(event =>
+            isWithinInterval(date, {
+              start: noTime(event.startDate),
+              end: noTime(event.endDate),
+            }),
+          );
+
+          const nextDayEvents = events.filter(event =>
+            isWithinInterval(addDays(date, 1), {
+              start: noTime(event.startDate),
+              end: noTime(event.endDate),
+            }),
+          );
+
+          return {
+            number: i + 1,
+            date,
+            events: dayEvents,
+            nextDayEvents,
+          };
+        });
+
+        return {
+          number: monthNumber,
+          name: MONTHS[monthNumber],
+          prefix: (startOfMonthDate.getDay() + 6) % 7,
+          year,
+          days,
+        };
+      }),
+    [today, JSON.stringify(events)],
+  );
+
+  const monthsByWeeks = useMemo(() => {
+    const startingDate = addDays(startOfWeek(startOfMonth(subMonths(today, monthsBackward))), 1);
+    const endingDate = addDays(endOfWeek(endOfMonth(addMonths(today, monthsUpForward))), 1);
+
+    const days = Array.from(
+      { length: differenceInDays(endingDate, startingDate) + 1 },
+      (_, i) => new Date(addDays(startingDate, i)),
+    ).map(date => {
+      const dayEvents = events.filter(event =>
+        isWithinInterval(date, {
+          start: noTime(event.startDate),
+          end: noTime(event.endDate),
+        }),
+      );
+
+      const nextDayEvents = events.filter(event =>
+        isWithinInterval(addDays(date, 1), {
+          start: noTime(event.startDate),
+          end: noTime(event.endDate),
+        }),
+      );
+
+      return {
+        date,
+        events: dayEvents,
+        nextDayEvents,
+      };
+    });
+
+    const weeks = days.reduce((all, one, i) => {
+      const ch = Math.floor(i / 7);
+      all[ch] = [...(all[ch] || []), one];
+      return all;
+    }, []);
+
+    return weeks.reduce((a, c) => {
+      const monthIndex = c[3].date.getMonth();
+      const monthYear = c[3].date.getFullYear();
+      const month = a.find(m => m.number === monthIndex && m.year === monthYear);
+
+      if (!month) {
+        return [
+          ...a,
+          {
+            number: monthIndex,
+            name: MONTHS[monthIndex],
+            year: monthYear,
+            weeks: [c],
+          },
+        ];
+      }
+
+      month.weeks.push(c);
+      return a;
+    }, []);
+  }, [today, JSON.stringify(events)]);
+
+  const jumpToDate = useCallback(
+    (date, smooth = true) => {
+      if (horizontal) {
+        if (monthsSwiper) {
+          const activeMonthIndex = monthsByWeeks.findIndex(
+            month => month.number === date.getMonth() && month.year === date.getFullYear(),
+          );
+          const activeWeekIndex = monthsByWeeks[activeMonthIndex].weeks.findIndex(week =>
+            week.some(day => isEqual(day.date, noTime(date))),
+          );
+
+          if (monthsSwiper) {
+            monthsSwiper?.slideTo?.(activeMonthIndex);
+          }
+          if (weeksSwipersArray?.length) {
+            weeksSwipersArray?.[activeMonthIndex]?.slideTo?.(activeWeekIndex);
+            if (onWeekChange)
+              onWeekChange?.(monthsByWeeks[activeMonthIndex].weeks[activeWeekIndex]);
+          }
+        }
+      } else {
+        document
+          ?.querySelector?.(`#month-${date?.getMonth?.()}-${date?.getFullYear?.()}`)
+          ?.scrollIntoView?.({ behavior: smooth ? 'smooth' : 'instant' });
+      }
+    },
+    [horizontal, monthsByWeeks, monthsSwiper, weeksSwipersArray],
+  );
+
+  const handleSelectDate = useCallback(
+    date => {
+      const noTimeDate = noTime(date);
+      const noTimeStartDate = noTime(startDate);
+      const noTimeEndDate = noTime(endDate);
+
+      if (multiple) {
+        if (!startDate && !endDate) {
+          setStartDate(noTimeDate);
+          setEndDate(noTimeDate);
+          return;
+        }
+
+        if (isEqual(noTimeDate, noTimeStartDate) && isEqual(noTimeDate, noTimeEndDate)) {
+          setStartDate(null);
+          setEndDate(null);
+          return;
+        }
+
+        if (isEqual(noTimeDate, noTimeStartDate)) setStartDate(addDays(startDate, 1));
+        if (isEqual(noTimeDate, noTimeEndDate)) setEndDate(subDays(endDate, 1));
+
+        if (differenceInDays(noTimeDate, noTimeEndDate) === 1) {
+          setEndDate(noTimeDate);
+        }
+
+        if (differenceInDays(noTimeDate, noTimeStartDate) === -1) {
+          setStartDate(noTimeDate);
+        }
+      } else {
+        setStartDate(noTimeDate);
+
+        if (isNextDay) setEndDate(addDays(noTimeDate, 1));
+        else setEndDate(noTimeDate);
+      }
+    },
+    [multiple, isNextDay, startDate, endDate],
+  );
+
+  const isDayDisabled = useCallback(
+    ({ events: dayEvents, nextDayEvents, date }) =>
+      differenceInDays(date, today) < 0 ||
+      (isNextDay ? [...dayEvents, ...nextDayEvents] : dayEvents).some(event => {
+        if (ownerView && event.canOwnerBook) {
+          return false;
+        }
+
+        const selectedInterval = {
+          start: new Date(
+            date.getFullYear(),
+            date.getMonth(),
+            date.getDate(),
+            startHours,
+            startMinutes,
+          ),
+          end: addDays(
+            new Date(date.getFullYear(), date.getMonth(), date.getDate(), endHours, endMinutes),
+            isNextDay ? 1 : 0,
+          ),
+        };
+
+        const eventInterval = {
+          start: event.canBookFirstDay ? event.startDate : noTime(event.startDate),
+          end: event.canBookLastDay ? event.endDate : noTime(addDays(event.endDate, 1)),
+        };
+
+        return areIntervalsOverlapping(selectedInterval, eventInterval);
+      }),
+    [startHours, endHours, startMinutes, endMinutes, ownerView],
+  );
+
+  useDidMountEffect(() => {
+    if (onChange)
+      onChange({
+        startDate: startDate ? addMinutes(addHours(startDate, startHours), startMinutes) : null,
+        endDate: endDate ? addMinutes(addHours(endDate, endHours), endMinutes) : null,
+      });
+  }, [startDate, endDate, startHours, startMinutes, endHours, endMinutes]);
+
+  useDidMountEffect(() => {
+    setStartDate(null);
+    setEndDate(null);
+  }, [ownerView, isNextDay, multiple, JSON.stringify(events)]);
+
+  useEffect(() => {
+    jumpToDate(today, false);
+  }, [today, jumpToDate]);
+
+  useEffect(
+    () =>
+      onController &&
+      onController({
+        jumpToDate,
+        clear: () => {
+          setStartDate(null);
+          setEndDate(null);
+        },
+      }),
+    [onController, monthsSwiper, weeksSwipersArray],
+  );
+
+  return (
+    <div>
+      <div
+        className="flex justify-between"
+        style={{
+          paddingLeft: px(8),
+          paddingRight: px(8),
+        }}
+      >
+        {WEEKDAYS.map((w, index) => (
+          <span
+            style={{
+              fontSize: px(10),
+              fontWeight: 300,
+              color: '#fff',
+              opacity: index > 4 ? 0.5 : 1,
+              marginTop: horizontal ? px(30) : 0,
+            }}
+            key={w}
+          >
+            {w?.[0]}
+          </span>
+        ))}
+      </div>
+      <div
+        style={{
+          height: horizontal ? 'unset' : px(wrapperHeight),
+          paddingBottom: px(24),
+          overflowY: horizontal ? 'unset' : 'auto',
+          overflowX: 'visible',
+          marginLeft: px(-5),
+          marginRight: px(-10),
+        }}
+        ref={wrapperRef}
+      >
+        {horizontal ? (
+          <Swiper
+            style={{
+              overflowY: 'unset',
+              pointerEvents: 'none',
+            }}
+            onSwiper={setMonthsSwiper}
+            onSlideChange={({ activeIndex, previousIndex }) => {
+              const { weeks } = monthsByWeeks[activeIndex];
+
+              if (onWeekChange && Math.abs(activeIndex - previousIndex) === 1)
+                onWeekChange?.(weeks[activeIndex > previousIndex ? 0 : weeks.length - 1]);
+            }}
+          >
+            {monthsByWeeks.map(({ number: monthNumber, name: monthName, year, weeks }, index) => (
+              <SwiperSlide key={`${monthNumber}-${year}`}>
+                <p
+                  style={{
+                    color: '#fff',
+                    opacity: 1,
+                    fontWeight: 300,
+                    marginTop: px(-40),
+                    marginBottom: px(30),
+                    fontSize: px(10),
+                    marginLeft: px(5),
+                    scrollMarginTop: px(10),
+                  }}
+                  id={`month-${monthNumber}-${year}`}
+                >
+                  {monthName}&nbsp;{year}
+                </p>
+                <Swiper
+                  onSwiper={swiper => setWeeksSwipersArray(prev => [...prev, swiper])}
+                  onSlideChange={swiper =>
+                    onWeekChange && onWeekChange?.(weeks[swiper.activeIndex])
+                  }
+                  style={{
+                    pointerEvents: 'all',
+                  }}
+                >
+                  {weeks.map(week => (
+                    <SwiperSlide key={`week-${week[3].date.getDate()}-${monthNumber}-${year}`}>
+                      <div className="grid grid-cols-7" style={{ gap: px(1.6) }}>
+                        {week.map((day = {}) => (
+                          <Day
+                            key={`date-${day.date.getDate()}-${monthNumber}-${year}`}
+                            disabled={isDayDisabled(day)}
+                            selected={
+                              isWithinInterval(day.date, {
+                                start: startDate,
+                                end: endDate,
+                              })
+                                ? multiple || isNextDay
+                                  ? isEqual(startDate, endDate)
+                                    ? true
+                                    : isEqual(day.date, startDate)
+                                      ? 'start'
+                                      : isEqual(day.date, endDate)
+                                        ? 'end'
+                                        : 'middle'
+                                  : true
+                                : false
+                            }
+                            onClick={() => handleSelectDate(day.date)}
+                            noSeleclionArc={ownerView}
+                            noSelectionColor={isNextDay && isEqual(day.date, endDate)}
+                            time={time}
+                            events={day.events}
+                            date={day.date}
+                          />
+                        ))}
+                      </div>
+                    </SwiperSlide>
+                  ))}
+                </Swiper>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        ) : (
+          months.map(({ number: monthNumber, name: monthName, year, days, prefix }) => (
+            <>
+              <p
+                style={{
+                  color: '#fff',
+                  opacity: 0.5,
+                  fontWeight: 400,
+                  marginTop: px(16),
+                  marginBottom: px(18),
+                  fontSize: px(20),
+                  marginLeft: px(5),
+                  scrollMarginTop: px(10),
+                }}
+                id={`month-${monthNumber}-${year}`}
+              >
+                {monthName}&nbsp;{year}
+              </p>
+              <div>
+                <div className="grid grid-cols-7" style={{ gap: px(1.6) }}>
+                  {[...Array.from({ length: prefix }), ...days].map(
+                    ({ number: dayNumber, ...day } = {}, index) =>
+                      dayNumber === undefined ? (
+                        <span
+                          key={`prefix-${index}-${monthNumber}-${year}`}
+                          style={{
+                            width: px(38),
+                            height: px(38),
+                          }}
+                        />
+                      ) : (
+                        <Day
+                          key={`${dayNumber}-${monthNumber}-${year}`}
+                          disabled={isDayDisabled(day)}
+                          selected={
+                            isWithinInterval(day.date, {
+                              start: startDate,
+                              end: endDate,
+                            })
+                              ? multiple || isNextDay
+                                ? isEqual(startDate, endDate)
+                                  ? true
+                                  : isEqual(day.date, startDate)
+                                    ? 'start'
+                                    : isEqual(day.date, endDate)
+                                      ? 'end'
+                                      : 'middle'
+                                : true
+                              : false
+                          }
+                          onClick={() => handleSelectDate(day.date)}
+                          noSeleclionArc={ownerView}
+                          noSelectionColor={isNextDay && isEqual(day.date, endDate)}
+                          time={time}
+                          events={day.events}
+                          date={day.date}
+                        />
+                      ),
+                  )}
+                </div>
+              </div>
+            </>
+          ))
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default Calendar;
