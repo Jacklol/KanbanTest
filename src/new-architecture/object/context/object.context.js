@@ -10,10 +10,14 @@ export const ObjectProvider = ({ children }) => {
     () => ({
       data,
       setData: payload =>
-        setData(prevState => ({
-          ...prevState,
-          ...payload,
-        })),
+        setData(prevState =>
+          typeof payload === 'function'
+            ? payload(prevState)
+            : {
+                ...prevState,
+                ...payload,
+              },
+        ),
       updateFunction,
       setUpdateFunction,
     }),
