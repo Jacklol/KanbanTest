@@ -42,14 +42,17 @@ const Stack = () => {
     setData: setGuide,
     setUpdateFunction: setUpdateGuideFunction,
   } = useGuide();
-  const getData = () =>
+  const getData = () => {
+    setGuide({ loading: true });
     getGuide({
       // eslint-disable-next-line unicorn/prefer-number-properties
       competitionId: isNaN(window.location.pathname.split('/')[2])
         ? activeId
         : window.location.pathname.split('/')[2],
-    }).then(setGuide);
-
+    })
+      .then(setGuide)
+      .finally(() => setGuide({ loading: false }));
+  };
   useEffect(() => {
     if (onStack) {
       setUpdateGuideFunction(() => getData);

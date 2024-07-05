@@ -22,7 +22,6 @@ import {
   CardInformation,
   LoaderComponent,
   TruncatedComponent,
-  TruncatedText,
 } from '../../../../components';
 import { blockTheAccountPageTimeData } from '../../../../constants/Component';
 import { px } from '../../../../constants/Px';
@@ -255,26 +254,6 @@ export const CompetitionRegistrationEditPage = () => {
                   Место проведения
                 </p>
                 <TruncatedComponent text={competitions[activeIndex]?.placeDescription} />
-                {/* <TruncatedText
-                  data={{
-                    textBefore:
-                      competitions[activeIndex]?.placeDescription &&
-                      `${competitions[activeIndex]?.placeDescription
-                        ?.replace('\n', '&#10;')
-                        ?.slice(0, 75)}`,
-                    textAfter: competitions[activeIndex]?.placeDescription.replace('\n', '&#10;'),
-                    lines: 3,
-                    textLength: 75,
-                  }}
-                  className="break-words"
-                  style={{
-                    fontSize: px(15),
-                    lineHeight: px(20),
-                    fontWeight: 400,
-                    whiteSpace: 'pre-wrap',
-                    overflowWrap: 'break-word',
-                  }}
-                /> */}
               </div>
 
               <div style={{ marginBottom: px(10) }}>
@@ -896,26 +875,6 @@ export const CompetitionRegistrationEditPage = () => {
                             6. Основные правила
                           </p>
                           <TruncatedComponent text={competitions[activeIndex]?.rules[5]} />
-                          {/* <TruncatedText
-                            data={{
-                              textBefore:
-                                competitions[activeIndex]?.rules[5] &&
-                                `${competitions[activeIndex]?.rules[5]
-                                  ?.replace('\n', '&#10;')
-                                  ?.slice(0, 75)}`,
-                              textAfter: competitions[activeIndex]?.rules[5].replace('\n', '&#10;'),
-                              lines: 3,
-                              textLength: 75,
-                            }}
-                            className="break-words"
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                              fontWeight: 400,
-                              whiteSpace: 'pre-wrap',
-                              overflowWrap: 'break-word',
-                            }}
-                          /> */}
                         </div>
 
                         <div>
@@ -930,26 +889,6 @@ export const CompetitionRegistrationEditPage = () => {
                             7. Нарушения правил
                           </p>
                           <TruncatedComponent text={competitions[activeIndex]?.rules[6]} />
-                          {/* <TruncatedText
-                            data={{
-                              textBefore:
-                                competitions[activeIndex]?.rules[6] &&
-                                `${competitions[activeIndex]?.rules[6]
-                                  ?.replace('\n', '&#10;')
-                                  ?.slice(0, 75)}`,
-                              textAfter: competitions[activeIndex]?.rules[6].replace('\n', '&#10;'),
-                              lines: 3,
-                              textLength: 75,
-                            }}
-                            className="break-words"
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                              fontWeight: 400,
-                              whiteSpace: 'pre-wrap',
-                              overflowWrap: 'break-word',
-                            }}
-                          /> */}
                         </div>
                       </div>
                     ),
