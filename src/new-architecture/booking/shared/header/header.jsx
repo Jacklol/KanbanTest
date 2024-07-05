@@ -49,7 +49,6 @@ export const Header = ({
               backHandler();
               return;
             }
-
             navigate(-1);
           }}
           style={{

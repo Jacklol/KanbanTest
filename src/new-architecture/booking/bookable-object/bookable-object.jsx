@@ -38,6 +38,8 @@ export const BookableObject = () => {
     },
   } = useBooking();
 
+  console.log('calendarData', calendarData);
+
   useLayoutEffect(() => {
     // TODO: refactoring set cardHolder to bookingContext on booking page ore service
     dispatch(getProfile()).then(res => setUser(res.payload.data));
@@ -126,10 +128,10 @@ export const BookableObject = () => {
 
       data = {
         name: object?.name ?? '-',
-        address: `${object?.EventContact?.country}, 
-        ${object?.EventContact?.district}, 
-        ${object?.EventContact?.region}, 
-        ${object?.EventContact?.street}, 
+        address: `${object?.EventContact?.country},
+        ${object?.EventContact?.district},
+        ${object?.EventContact?.region},
+        ${object?.EventContact?.street},
         ${object?.EventContact?.town}`,
         locationName: selectedLocatioData?.name ?? '-',
         sectorName: {

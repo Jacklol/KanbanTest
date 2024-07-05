@@ -25,6 +25,14 @@ export const LocationTypes = {
   SPORT: 'SPORT',
 };
 
+export const CategoryTypes = {
+  FISHING: 'РЫБАЛКА',
+  REST: 'ОТДЫХ',
+  SERVICE: 'УСЛУГИ',
+  PAUSE: 'ПАУЗА',
+  SPORT: 'СПОРТ',
+};
+
 export const IMPORTANT_RULES_ARRAY = [
   {
     label:
@@ -48,14 +56,6 @@ export const PlaceTypes = {
   wild: 'дикий берег',
 };
 
-export const CategoryTypes = {
-  FISHING: 'РЫБАЛКА',
-  REST: 'ОТДЫХ',
-  SERVICE: 'УСЛУГИ',
-  PAUSE: 'ПАУЗА',
-  SPORT: 'СПОРТ',
-};
-
 export const TarifsTypes = {
   HOUR: 'ЧАС',
   DAY: 'ДЕНЬ',
@@ -72,7 +72,6 @@ export const IconsType = {
     conditions: ['bridge'],
     conditionsUnInclude: [],
   },
-
   CANOPY: {
     icon: (
       <Icon

@@ -121,21 +121,23 @@ export const Filter = () => {
 
   const getMinCostObject = type => {
     const filteredFromType = allRates.filter(rate => rate.type === type);
+
     const priceСalculated = filteredFromType.map(item => {
       const { cost, withNormValue, withoutNormValue, caughtValue, helpValue, customRates } =
         item ?? {};
 
       const customRatesValue = customRates?.flatMap(({ value }) => value);
+
       const priceArray = [
-        withNormValue ? withNormValue * 1 : 0,
-        withoutNormValue ? withoutNormValue * 1 : 0,
-        caughtValue ? caughtValue * 1 : 0,
-        helpValue ? helpValue * 1 : 0,
+        withNormValue ? Number(withNormValue) : 0,
+        withoutNormValue ? Number(withoutNormValue) : 0,
+        caughtValue ? Number(caughtValue) : 0,
+        helpValue ? Number(helpValue) : 0,
         Math.min(...customRatesValue),
       ];
 
       // eslint-disable-next-line no-param-reassign
-      item.price = cost * 1 + Math.min(...priceArray);
+      item.price = Number(cost) + Math.min(...priceArray.filter(rate => rate !== 0));
       return item;
     });
 
@@ -365,7 +367,7 @@ export const Filter = () => {
       />
       <div
         style={{
-          height: '100dvh',
+          height: seletedTariff?.id ? '100%' : '100dvh',
           minHeight: px(586),
           paddingRight: px(15),
           paddingBottom: px(15),
@@ -615,6 +617,9 @@ export const Filter = () => {
                     if (counterGuests > 1) {
                       setCounterGuests(counterGuests - 1);
                       setBooking({
+                        counterGuests,
+                        counterHelpers,
+                        // TODO: remove people
                         people: `${counterGuests ?? 0} + ${counterHelpers ?? 0}`,
                       });
                     }
@@ -654,6 +659,9 @@ export const Filter = () => {
                   onClick={() => {
                     setCounterGuests(counterGuests + 1);
                     setBooking({
+                      counterGuests,
+                      counterHelpers,
+                      // TODO: remove people
                       people: `${counterGuests ?? 0} + ${counterHelpers ?? 0}`,
                     });
                   }}
