@@ -418,7 +418,7 @@ export const BookingPage = () => {
             borderColor: 'blue',
             marginBottom: px(2),
           }}
-          to={`/booking/${object?.id}/ticket/692`}
+          to={`/booking/${object?.id}/ticket/1700`}
         >
           Demonstration Ticket
         </Link>
