@@ -670,9 +670,9 @@ export const SectorSelection = () => {
           ? [filterData?.customRates?.filter(item => item.checked === true)?.id]
           : [],
       }),
-    )
-      .then(responce => console.log('text', responce))
-      .catch(error => console.error(error));
+    );
+    // .then(responce => console.log('text', responce))
+    // .catch(error => console.error(error));
   };
 
   return (
