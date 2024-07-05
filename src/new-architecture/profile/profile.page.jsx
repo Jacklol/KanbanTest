@@ -8,7 +8,13 @@ import {
   getProfileById,
   profileAvatar,
 } from '../../actions/profile';
-import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
+import {
+  Footer,
+  Header,
+  LoaderComponent,
+  ScrollUpToTopArrow,
+  StyledAvatar,
+} from '../../components';
 import { Banner } from '../../components/banner';
 import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
@@ -222,7 +228,7 @@ export const ProfilePage = () => {
   const prevScrollTop = useRef(0);
   const activeType = useSelector(authActiveType);
   const activeId = useSelector(authActiveIdSelector);
-
+  const [isLoading, setIsLoading] = useState(false);
   const profile = useSelector(
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
   );
@@ -254,10 +260,11 @@ export const ProfilePage = () => {
   }, [pathname]);
 
   useEffect(() => {
+    setIsLoading(true);
     if (activeType === 'administeredProfile') {
-      dispatch(getProfileById({ id: activeId }));
+      dispatch(getProfileById({ id: activeId })).then(() => setIsLoading(false));
     } else {
-      dispatch(getProfile());
+      dispatch(getProfile()).then(() => setIsLoading(false));
     }
   }, [profile?.id, activeId, activeType]);
 
@@ -273,135 +280,178 @@ export const ProfilePage = () => {
   const zeroId = addLeadingZeros(profile?.id);
   const number = (profile?.name?.length ?? 0) + (profile?.surname?.length ?? 0);
   return (
-    <div>
-      {!show && <Header profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />}
-      <Modal isOpen={show} onClose={handleClose}>
-        <StyledAvatar index={0} />
-      </Modal>
-      <main>
-        <div
-          className="  flex cursor-pointer flex-col items-center"
-          style={{ paddingTop: `${px(29)}` }}
-        >
-          <div aria-hidden onClick={() => setShowAvatarLoaderModal(true)}>
-            {profile?.avatar?.url ? (
-              <img
-                alt="avatar"
-                style={{
-                  width: px(40),
-                  height: px(40),
-                  borderRadius: px(40),
-                }}
-                src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${profile?.avatar?.url}`}
-              />
-            ) : (
-              <Icon
-                className="cursor-pointer"
-                width={px(40)}
-                height={px(40)}
-                viewBox="0 0 40 40"
-                type="USERPHOTO"
-              />
-            )}
-          </div>
-          <ImageLoaderModal
-            show={showAvatarLoaderModal}
-            onClose={() => setShowAvatarLoaderModal(false)}
-            onChange={async ({ avatar }) => {
-              try {
-                if (avatar?.src) {
-                  const formData = new FormData();
-                  formData.append('files', await urlToBlob(avatar?.src));
-                  formData.append('files', await urlToBlob(avatar?.src));
-                  await dispatch(profileAvatar({ data: formData, id: profile?.id }));
-                  await dispatch(
-                    activeType === 'administeredProfile'
-                      ? getProfileById({ id: activeId })
-                      : getProfile(),
-                  );
-                } else {
-                  await dispatch(
-                    deleteProfileAvatar({
-                      id: activeType === 'administeredProfile' ? activeId : profile?.id,
-                    }),
-                  );
-                  await dispatch(
-                    activeType === 'administeredProfile'
-                      ? getProfileById({ id: activeId })
-                      : getProfile(),
-                  );
+    <>
+      {isLoading && <LoaderComponent />}
+      <div>
+        {!show && (
+          <Header profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />
+        )}
+        <Modal isOpen={show} onClose={handleClose}>
+          <StyledAvatar index={0} />
+        </Modal>
+        <main>
+          <div
+            className="  flex cursor-pointer flex-col items-center"
+            style={{ paddingTop: `${px(29)}` }}
+          >
+            <div aria-hidden onClick={() => setShowAvatarLoaderModal(true)}>
+              {profile?.avatar?.url ? (
+                <img
+                  alt="avatar"
+                  style={{
+                    width: px(40),
+                    height: px(40),
+                    borderRadius: px(40),
+                  }}
+                  src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${profile?.avatar?.url}`}
+                />
+              ) : (
+                <Icon
+                  className="cursor-pointer"
+                  width={px(40)}
+                  height={px(40)}
+                  viewBox="0 0 40 40"
+                  type="USERPHOTO"
+                />
+              )}
+            </div>
+            <ImageLoaderModal
+              show={showAvatarLoaderModal}
+              onClose={() => setShowAvatarLoaderModal(false)}
+              onChange={async ({ avatar }) => {
+                try {
+                  if (avatar?.src) {
+                    const formData = new FormData();
+                    formData.append('files', await urlToBlob(avatar?.src));
+                    formData.append('files', await urlToBlob(avatar?.src));
+                    await dispatch(profileAvatar({ data: formData, id: profile?.id }));
+                    await dispatch(
+                      activeType === 'administeredProfile'
+                        ? getProfileById({ id: activeId })
+                        : getProfile(),
+                    );
+                  } else {
+                    await dispatch(
+                      deleteProfileAvatar({
+                        id: activeType === 'administeredProfile' ? activeId : profile?.id,
+                      }),
+                    );
+                    await dispatch(
+                      activeType === 'administeredProfile'
+                        ? getProfileById({ id: activeId })
+                        : getProfile(),
+                    );
+                  }
+                } catch (error) {
+                  console.log(error);
                 }
-              } catch (error) {
-                console.log(error);
-              }
-            }}
-            items={[
-              {
-                label: 'Аватар',
-                key: 'avatar',
-                image: profile?.avatar?.url
-                  ? {
-                      src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${profile?.avatar?.url}`,
-                    }
-                  : undefined,
-                crop: {
-                  width: 204,
-                  height: 204,
-                  style: {
-                    borderRadius: px(204),
+              }}
+              items={[
+                {
+                  label: 'Аватар',
+                  key: 'avatar',
+                  image: profile?.avatar?.url
+                    ? {
+                        src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${profile?.avatar?.url}`,
+                      }
+                    : undefined,
+                  crop: {
+                    width: 204,
+                    height: 204,
+                    style: {
+                      borderRadius: px(204),
+                    },
                   },
                 },
-              },
-            ]}
-          />
+              ]}
+            />
 
-          <div
-            className="w-full "
-            style={{
-              padding: `${0} ${px(15)}`,
-            }}
-          >
-            <h1
-              className="overflow-x-hidden"
+            <div
+              className="w-full "
               style={{
-                fontSize: `${px(32)}`,
-                lineHeight: `${px(43)}`,
+                padding: `${0} ${px(15)}`,
               }}
             >
-              {number <= 15
-                ? `${profile?.name} ${profile?.surname || ''}`
-                : profile?.name?.slice(0, 15)?.length === 15
-                  ? `${profile?.name?.slice(0, 14)}...`
-                  : profile?.name?.slice(0, 15)}
-            </h1>
+              <h1
+                className="overflow-x-hidden"
+                style={{
+                  fontSize: `${px(32)}`,
+                  lineHeight: `${px(43)}`,
+                }}
+              >
+                {number <= 15
+                  ? `${profile?.name} ${profile?.surname || ''}`
+                  : profile?.name?.slice(0, 15)?.length === 15
+                    ? `${profile?.name?.slice(0, 14)}...`
+                    : profile?.name?.slice(0, 15)}
+              </h1>
+            </div>
+
+            <h1 style={{ fontSize: `${px(20)}`, lineHeight: `${px(26)}` }}>{`ID: ${zeroId}`}</h1>
           </div>
 
-          <h1 style={{ fontSize: `${px(20)}`, lineHeight: `${px(26)}` }}>{`ID: ${zeroId}`}</h1>
-        </div>
-
-        <div
-          style={{
-            paddingTop: `${px(10)}`,
-            paddingLeft: `${px(15)}`,
-            paddingRight: `${px(15)}`,
-            paddingBottom: px(10),
-          }}
-        >
-          {OPTIONS?.filter(item =>
-            activeType === 'administeredProfile' ? !item.personal : item,
-          )?.map(item =>
-            item?.phoneNumber ? (
-              <a key={item.id} className=" text-[black]" href={item?.link}>
-                <div
-                  aria-hidden
-                  className={`border-b-solid flex cursor-pointer flex-row  
+          <div
+            style={{
+              paddingTop: `${px(10)}`,
+              paddingLeft: `${px(15)}`,
+              paddingRight: `${px(15)}`,
+              paddingBottom: px(10),
+            }}
+          >
+            {OPTIONS?.filter(item =>
+              activeType === 'administeredProfile' ? !item.personal : item,
+            )?.map(item =>
+              item?.phoneNumber ? (
+                <a key={item.id} className=" text-[black]" href={item?.link}>
+                  <div
+                    aria-hidden
+                    className={`border-b-solid flex cursor-pointer flex-row  
                     items-center border-b-[1px] border-b-black
                   `}
+                    style={{
+                      paddingTop: `${px(19)}`,
+                      paddingBottom: item.bottom,
+                      height: px(70),
+                    }}
+                  >
+                    {item?.iconName && (
+                      <div
+                        style={{
+                          width: `${px(48)}`,
+                        }}
+                      >
+                        <Icon
+                          width={px(item.width)}
+                          height={px(item.height)}
+                          viewBox={item.viewBox}
+                          type={item.iconName}
+                        />
+                      </div>
+                    )}
+                    <h1
+                      className="font-normal "
+                      style={{
+                        fontSize: `${px(20)}`,
+                        lineHeight: `${px(26)}`,
+                      }}
+                    >
+                      {item.name}
+                    </h1>
+                  </div>
+                </a>
+              ) : (
+                <div
+                  aria-hidden
+                  className={`flex cursor-pointer flex-row items-center  ${
+                    item.id === OPTIONS.length ? '' : 'border-b-solid border-b-[1px] border-b-black'
+                  }`}
                   style={{
                     paddingTop: `${px(19)}`,
                     paddingBottom: item.bottom,
                     height: px(70),
                   }}
+                  key={item.id}
+                  onClick={() => navigeRoute(item?.link)}
                 >
                   {item?.iconName && (
                     <div
@@ -427,137 +477,99 @@ export const ProfilePage = () => {
                     {item.name}
                   </h1>
                 </div>
-              </a>
-            ) : (
-              <div
-                aria-hidden
-                className={`flex cursor-pointer flex-row items-center  ${
-                  item.id === OPTIONS.length ? '' : 'border-b-solid border-b-[1px] border-b-black'
-                }`}
-                style={{
-                  paddingTop: `${px(19)}`,
-                  paddingBottom: item.bottom,
-                  height: px(70),
-                }}
-                key={item.id}
-                onClick={() => navigeRoute(item?.link)}
-              >
-                {item?.iconName && (
-                  <div
-                    style={{
-                      width: `${px(48)}`,
-                    }}
-                  >
-                    <Icon
-                      width={px(item.width)}
-                      height={px(item.height)}
-                      viewBox={item.viewBox}
-                      type={item.iconName}
-                    />
-                  </div>
-                )}
-                <h1
-                  className="font-normal "
-                  style={{
-                    fontSize: `${px(20)}`,
-                    lineHeight: `${px(26)}`,
-                  }}
-                >
-                  {item.name}
-                </h1>
-              </div>
-            ),
-          )}
-        </div>
-        <Banner />
-        {activeType !== 'administeredProfile' && (
-          <div
-            className="relative flex flex-col items-start"
-            style={{ paddingLeft: `${px(15)}`, paddingRight: `${px(15)}` }}
-          >
-            <div id="registration" className="absolute" style={{ top: px(-60) }} />
-            <div
-              className="w-full"
-              style={{
-                fontSize: `${px(32)}`,
-                lineHeight: `${px(43)}`,
-                paddingTop: `${px(20)}`,
-              }}
-            >
-              Добавить кабинет
-            </div>
-            <p className="font-normal" style={{ fontSize: `${px(15)}`, lineHeight: `${px(20)}` }}>
-              Создавайте и управляйте. Делитесь своим опытом и зарабатывайте.
-            </p>
+              ),
+            )}
           </div>
-        )}
-        {activeType !== 'administeredProfile' && (
-          <div
-            style={{
-              paddingBottom: px(16),
-            }}
-          >
+          <Banner />
+          {activeType !== 'administeredProfile' && (
+            <div
+              className="relative flex flex-col items-start"
+              style={{ paddingLeft: `${px(15)}`, paddingRight: `${px(15)}` }}
+            >
+              <div id="registration" className="absolute" style={{ top: px(-60) }} />
+              <div
+                className="w-full"
+                style={{
+                  fontSize: `${px(32)}`,
+                  lineHeight: `${px(43)}`,
+                  paddingTop: `${px(20)}`,
+                }}
+              >
+                Добавить кабинет
+              </div>
+              <p className="font-normal" style={{ fontSize: `${px(15)}`, lineHeight: `${px(20)}` }}>
+                Создавайте и управляйте. Делитесь своим опытом и зарабатывайте.
+              </p>
+            </div>
+          )}
+          {activeType !== 'administeredProfile' && (
             <div
               style={{
-                paddingTop: ` ${px(10)}`,
-                marginBottom: `${px(20)}`,
-                paddingRight: `${px(15)}`,
-                paddingLeft: `${px(15)}`,
+                paddingBottom: px(16),
               }}
             >
-              <div className="border-[2px] border-solid border-black border-opacity-30">
-                {PAGE_OPTIONS?.map(item => (
-                  <div
-                    key={item.id}
-                    className={`flex  
+              <div
+                style={{
+                  paddingTop: ` ${px(10)}`,
+                  marginBottom: `${px(20)}`,
+                  paddingRight: `${px(15)}`,
+                  paddingLeft: `${px(15)}`,
+                }}
+              >
+                <div className="border-[2px] border-solid border-black border-opacity-30">
+                  {PAGE_OPTIONS?.map(item => (
+                    <div
+                      key={item.id}
+                      className={`flex  
                   flex-row items-center border-opacity-30 ${
                     item.id === 3 ? 'border-b-0' : 'border-b-solid border-b-[2px] border-black'
                   }`}
-                    onClick={
-                      item.id === 1
-                        ? () => navigate(`/registration-object`, { state: { type: 'object' } })
-                        : item.id === 2
-                          ? () => navigate(`/registration-object`, { state: { type: 'guide' } })
-                          : () =>
-                              navigate(`/registration-object`, { state: { type: 'competition' } })
-                    }
-                    onKeyDown={
-                      item.id === 1
-                        ? () => navigate(`/registration-object`, { state: { type: 'object' } })
-                        : item.id === 2
-                          ? () => navigate(`/registration-object`, { state: { type: 'guide' } })
-                          : () =>
-                              navigate(`/registration-object`, { state: { type: 'competition' } })
-                    }
-                  >
-                    <h1
-                      className="
-                      font-normal "
-                      style={{
-                        fontSize: `${px(20)}`,
-                        lineHeight: `${px(26)}`,
-                        paddingTop: px(22),
-                        paddingBottom: px(22),
-                        paddingLeft: `${px(18)}`,
-                      }}
+                      onClick={
+                        item.id === 1
+                          ? () => navigate(`/registration-object`, { state: { type: 'object' } })
+                          : item.id === 2
+                            ? () => navigate(`/registration-object`, { state: { type: 'guide' } })
+                            : () =>
+                                navigate(`/registration-object`, { state: { type: 'competition' } })
+                      }
+                      onKeyDown={
+                        item.id === 1
+                          ? () => navigate(`/registration-object`, { state: { type: 'object' } })
+                          : item.id === 2
+                            ? () => navigate(`/registration-object`, { state: { type: 'guide' } })
+                            : () =>
+                                navigate(`/registration-object`, { state: { type: 'competition' } })
+                      }
                     >
-                      {item.name}
-                    </h1>
-                  </div>
-                ))}
+                      <h1
+                        className="
+                      font-normal "
+                        style={{
+                          fontSize: `${px(20)}`,
+                          lineHeight: `${px(26)}`,
+                          paddingTop: px(22),
+                          paddingBottom: px(22),
+                          paddingLeft: `${px(18)}`,
+                        }}
+                      >
+                        {item.name}
+                      </h1>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
 
-            <Banner />
-          </div>
-        )}
-        <Footer />
-        <ScrollUpToTopArrow
-          scrollActive={scrollActiveBottom}
-          handleScrollToTop={handleScrollToTop}
-        />
-      </main>
-    </div>
+              <Banner />
+            </div>
+          )}
+          <Footer />
+          <ScrollUpToTopArrow
+            scrollActive={scrollActiveBottom}
+            handleScrollToTop={handleScrollToTop}
+          />
+        </main>
+      </div>
+    </>
   );
 };
 
