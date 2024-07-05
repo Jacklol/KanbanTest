@@ -256,6 +256,7 @@ export const TypesIcon = {
   CALENDARSELECTED: 'CALENDARSELECTED',
   SEVENLITE: 'SEVENLITE',
   CALENDAR_202_NEXT: 'CALENDAR_202_NEXT',
+  RUSTATS: 'RUSTATS',
 };
 
 export default TypesIcon;
