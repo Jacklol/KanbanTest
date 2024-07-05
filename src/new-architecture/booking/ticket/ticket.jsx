@@ -21,12 +21,6 @@ export const Tiket = () => {
   const [ticketId, setTicketId] = useState(null);
   const navigate = useNavigate();
   const match = useMatch(`/booking/:id/ticket/:ticketId`);
-  console.log('text', match);
-
-  // useEffect(() => {
-  //   setObjectId(match.id);
-  //   setTicketId(match.ticketId);
-  // }, [match]);
 
   useLayoutEffect(() => {
     dispatch(getProfile()).then(res => setUser(res.payload.data));
