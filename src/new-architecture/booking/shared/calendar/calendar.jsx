@@ -382,7 +382,7 @@ export const Calendar = ({
               opacity: index > 4 ? 0.5 : 1,
               marginTop: horizontal ? px(30) : 0,
             }}
-            key={w}
+            key={w ?? Math.random()}
           >
             {w?.[0]}
           </span>

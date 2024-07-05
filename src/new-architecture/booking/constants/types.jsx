@@ -33,6 +33,13 @@ export const CategoryTypes = {
   SPORT: 'СПОРТ',
 };
 
+export const PeriodType = {
+  DAY: 'DAY',
+  TWHOUR: 'TWHOUR',
+  NIGHT: 'NIGHT',
+  HOUR: 'HOUR',
+};
+
 export const IMPORTANT_RULES_ARRAY = [
   {
     label:
@@ -321,6 +328,7 @@ export const TarifPriceType = {
   DAY: 'ДЕНЬ',
   TWHOUR: 'СУТКИ',
   NIGHT: 'НОЧЬ',
+  HOUR: 'ЧАС',
 };
 
 export const SectorTypes = [
@@ -913,4 +921,5 @@ export default {
   CategoryTypes,
   TarifsTypes,
   IMPORTANT_RULES_ARRAY,
+  PeriodType,
 };

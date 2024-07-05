@@ -243,15 +243,13 @@ export const BookableObject = () => {
       <div
         className="flex flex-col items-center"
         style={{
-          minHeight: px(568),
+          height: '100dvh',
           paddingTop: px(14),
           paddingRight: px(15),
           paddingLeft: px(15),
           backgroundImage: `url(${bgBlue})`,
+          backgroundSize: '100%',
           backgroundRepeat: 'no-repeat',
-          backgroundSize: '100% auto',
-          backgroundPosition: 'center top',
-          backgroundAttachment: 'fixed',
         }}
       >
         <button

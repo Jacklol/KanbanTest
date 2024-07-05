@@ -1,4 +1,3 @@
-import { setObjectReservationsPreview } from '@api/booking';
 import bgBlue from '@assets/images/bg-blue.jpg';
 import { format, getDay, getHours, getMinutes, getMonth } from 'date-fns';
 import ruLocale from 'date-fns/locale/ru';
@@ -8,6 +7,7 @@ import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
+import { setObjectReservationsPreview } from '../../../actions/booking';
 import { ClosePopupLine } from '../../../assets/svgs/close-popup-line';
 import { Checkbox } from '../../../components/checkbox';
 import { TypesIcon } from '../../../types/TypesIcon';
@@ -88,32 +88,6 @@ export const SectorSelection = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  // DATA on calendar:
-  // {
-  //   id: 1,
-  //   startDate: new Date(2024, 5, 26, 13),
-  //   endDate: new Date(2024, 5, 28, 21),
-  //   onClick: () => console.log('EVENT 1'),
-  //   color: '#FE00FF',
-  //   icon: () => infoIcon,
-  //   canBookFirstDay: true,
-  //   canBookLastDay: false,
-  //   canOwnerBook: true,
-  // },
-
-  // DATA from back for calendar:
-  // {id: 1700, startDate: '2024-06-26T13:15:28.857000Z', endDate: '2024-06-29T13:15:28.857000Z'}
-  // {id: 1701, startDate: '2024-06-29T13:15:28.857000Z', endDate: '2024-07-02T13:15:28.857000Z'}
-  // {id: 1702, startDate: '2024-07-03T13:15:28.857000Z', endDate: '2024-07-04T13:15:28.857000Z'}
-  // {id: 1703, startDate: '2024-07-04T13:15:28.857000Z', endDate: '2024-07-05T13:15:28.857000Z'}
-  // {id: 1704, startDate: '2024-07-05T13:15:28.857000Z', endDate: '2024-07-06T13:15:28.857000Z'}
-
-  // TODO: added data :color:
-  // item?.type ? '#FE00FF' : 'red',
-  //   canBookFirstDay: true,
-  //   canBookLastDay: false,
-  //   canOwnerBook: true,
-
   const reservations = useMemo(() => {
     if (objectReservations?.data) {
       return objectReservations?.data?.map(item => ({
@@ -154,13 +128,17 @@ export const SectorSelection = () => {
 
   const renderCalendar = horizontal => (
     <Calendar
+      value={calendarData}
       ownerView={false}
       onController={setController}
       events={reservations}
       startTime={filterData?.seletedTariff?.periodStart ?? 0}
       endTime={filterData?.seletedTariff?.periodEnd ?? 0}
       onChange={value => {
+        console.log('value', value);
+
         setCalendarData(value);
+
         setBooking({
           calendarData: value,
         });
@@ -336,7 +314,9 @@ export const SectorSelection = () => {
                 priceWithActions = price - sale;
               }
 
-              sectionFormated.price = priceWithActions * counterGuestsValue;
+              const priceWithCounter = priceWithActions * counterGuestsValue;
+
+              sectionFormated.price = Math.round(priceWithCounter);
               sectionFormated.selectedRatesId = selectedPriceData?.id;
               sectionFormated.priceId = section.priceId;
               sectors.push(sectionFormated);
@@ -578,7 +558,7 @@ export const SectorSelection = () => {
             borderWidth: px(1),
             borderColor: '#0A84FE',
             borderRadius: px(5),
-            padding: px(5),
+            padding: px(4),
           }}
         >
           <div
@@ -589,7 +569,7 @@ export const SectorSelection = () => {
               style={{
                 width: px(3),
                 height: px(3),
-                transform: 'scale(0.5) translate(-50%, -40%)',
+                transform: 'scale(0.5) translate(-100%, 40%)',
               }}
             >
               {iconMode('black')}
@@ -655,24 +635,27 @@ export const SectorSelection = () => {
   }, [locationSelected, iconMode]);
 
   const setDataPreview = () => {
-    dispatch(
-      setObjectReservationsPreview({
-        sectionId: selectedSectorId,
-        rateId: selectedRatesId,
-        startDate: calendarData?.startDate,
-        endDate: calendarData?.dateEnd,
-        guestsCount: counterGuests,
-        helpersCount: counterHelpers,
-        isCaught: filterData?.seletedTariff?.isCaught,
-        isWithoutNorm: filterData?.seletedTariff?.isWithoutNorm,
-        isWithNorm: filterData?.seletedTariff?.isWithNorm,
-        optionIds: filterData?.customRates
-          ? [filterData?.customRates?.filter(item => item.checked === true)?.id]
-          : [],
-      }),
-    );
-    // .then(responce => console.log('text', responce))
-    // .catch(error => console.error(error));
+    const data = {
+      sectionId: selectedSectorId,
+      rateId: selectedRatesId,
+      startDate: format(calendarData?.startDate, 'yyyy-MM-d'),
+      endDate: format(calendarData?.endDate, 'yyyy-MM-d'),
+      // TODO: add countServices from before page
+      guestsCount: counterGuests ?? 0,
+      helpersCount: counterHelpers ?? 0,
+      isCaught: filterData?.seletedTariff?.isCaught,
+      isWithoutNorm: filterData?.seletedTariff?.isWithoutNorm,
+      isWithNorm: filterData?.seletedTariff?.isWithNorm,
+      optionIds: filterData?.customRates
+        ? [filterData?.customRates?.filter(item => item.checked === true)?.id]
+        : [],
+    };
+
+    console.log('data', data);
+
+    dispatch(setObjectReservationsPreview(data))
+      .then(responce => console.log('responce', responce))
+      .catch(error => console.error(error));
   };
 
   return (
@@ -696,7 +679,6 @@ export const SectorSelection = () => {
             showHeaderTitle
             showLeftBackButton={false}
             showCrossButton={false}
-            // TODO: add header icon selected sector
             rightChildElement={renderHeaderRightIcon}
             backHandler={() => {
               navigate(`/booking/${object?.id}/filter`);
@@ -710,9 +692,7 @@ export const SectorSelection = () => {
               paddingLeft: px(15),
               backgroundImage: `url(${bgBlue})`,
               backgroundRepeat: 'no-repeat',
-              backgroundSize: '100% auto',
-              backgroundPosition: 'center top',
-              backgroundAttachment: 'fixed',
+              backgroundSize: '100%',
             }}
           >
             <div
@@ -1117,7 +1097,7 @@ export const SectorSelection = () => {
               paddingLeft: px(15),
               backgroundImage: `url(${bgBlue})`,
               backgroundRepeat: 'no-repeat',
-              backgroundSize: '100% auto',
+              backgroundSize: '100%',
               backgroundPosition: 'center top',
               backgroundAttachment: 'fixed',
             }}
