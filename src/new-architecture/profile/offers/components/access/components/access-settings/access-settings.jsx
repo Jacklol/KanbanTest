@@ -125,9 +125,6 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
       });
   }, []);
 
-  console.log(object);
-  console.log(subscriptions);
-
   const minPrepayment = useMemo(
     () =>
       (object?.subscriptions?.[0]?.cooperationType === 'PREMIUM'
@@ -143,7 +140,12 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
     [JSON.stringify(subscriptions), JSON.stringify(object)],
   );
 
-  console.log(minPrepayment);
+  useEffect(() => {
+    if (!prepayment)
+      setAllownaceGroup({
+        prepayment: minPrepayment,
+      });
+  }, []);
 
   return (
     <div>
