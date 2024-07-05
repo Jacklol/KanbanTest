@@ -179,8 +179,9 @@ export const BookingPage = () => {
             setBooking({ selectedLocationId });
 
             if (
-              el.type === 'FISHING' &&
-              locations.find(item => item.id === selectedLocationId).type === 'FISHING'
+              !isUserOwnerObject &&
+              el.type === LocationTypes.FISHING &&
+              locations.find(item => item.id === selectedLocationId).type === LocationTypes.FISHING
             ) {
               navigate(`/booking/${object?.id}/filter`);
               return;
@@ -193,8 +194,8 @@ export const BookingPage = () => {
             }
 
             if (isUserOwnerObject && selectedLocationId === locationsFound?.id) {
-              if (el.type === 'FISHING') {
-                if (typePage === 'FISHING') {
+              if (el.type === LocationTypes.FISHING) {
+                if (typePage === LocationTypes.FISHING) {
                   setTypePage('OWNERFISHING');
                   return;
                 }
@@ -211,13 +212,15 @@ export const BookingPage = () => {
                 navigate(`/booking/${object?.id}/filter`);
               }
 
-              if (el.type === 'PAUSE' || el.type === 'SPORT') {
+              if (el.type === LocationTypes.PAUSE || el.type === LocationTypes.SPORT) {
                 navigate('#');
               }
             }
           }}
           key={el.name}
-          className="border-[#444444] hover:border-[#0A84FE]"
+          className={`border-[#444444] 
+          ${el.type === LocationTypes.PAUSE ? 'hover:border-[#FAFA06]' : 'hover:border-[#0A84FE]'} 
+          ${el.type === LocationTypes.SPORT ? 'hover:border-[#FE00FF]' : 'hover:border-[#0A84FE]'}`}
           type="button"
           style={{
             width: px(90),

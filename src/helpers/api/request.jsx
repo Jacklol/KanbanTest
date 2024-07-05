@@ -35,7 +35,6 @@ export const request = async ({
   params,
   responseType,
   onUploadProgress,
-  withCredentials = true,
 }) => {
   const options = {
     headers,
@@ -45,7 +44,6 @@ export const request = async ({
     data,
     onUploadProgress,
     url: `${getApiPath()}/${url}`,
-    withCredentials,
   };
 
   try {
