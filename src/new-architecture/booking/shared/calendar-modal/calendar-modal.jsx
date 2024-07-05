@@ -1,5 +1,5 @@
 import bgBlue from '@assets/images/bg-blue.jpg';
-import { addDays, addHours } from 'date-fns';
+import { addDays } from 'date-fns';
 import React, { useState } from 'react';
 
 import { Modal } from '../../../shared';
@@ -51,6 +51,10 @@ const maintanenceIcon = (
 
 export const CalendarModal = props => {
   const [controller, setController] = useState(null);
+  const [calendarValue, setCalendarValue] = useState({
+    startDate: new Date(),
+    endDate: addDays(new Date(), 2),
+  });
 
   return (
     <Modal {...props}>
@@ -86,10 +90,15 @@ export const CalendarModal = props => {
           startTime="6:00"
           endTime="8:00"
           multiple
+          // example of controlled calendar component
+          value={calendarValue}
           // ownerView
-          horizontal
+          // horizontal
           onController={setController}
-          onChange={e => console.log('CALENDAR ON CHANGE', e)}
+          onChange={e => {
+            console.log('CALENDAR ON CHANGE', e);
+            setCalendarValue(e);
+          }}
           onWeekChange={e => console.log('CALENDAR ON WEEK CHANGE', e)}
           events={[
             {

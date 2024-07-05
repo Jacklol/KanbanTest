@@ -65,6 +65,7 @@ export const Calendar = ({
   monthsUpForward = 24,
   monthsBackward = 24,
   onController,
+  value,
 }) => {
   const wrapperRef = useRef(null);
   const [monthsSwiper, setMonthsSwiper] = useState(null);
@@ -72,6 +73,18 @@ export const Calendar = ({
 
   const [startDate, setStartDate] = useState();
   const [endDate, setEndDate] = useState();
+
+  useEffect(() => {
+    if (value?.startDate) setStartDate(noTime(value?.startDate));
+    if (value?.endDate) setEndDate(noTime(value?.endDate));
+  }, [
+    value?.startDate?.getDate?.(),
+    value?.startDate?.getMonth?.(),
+    value?.startDate?.getFullYear?.(),
+    value?.endDate?.getDate?.(),
+    value?.endDate?.getMonth?.(),
+    value?.endDate?.getFullYear?.(),
+  ]);
 
   const today = useMemo(() => noTime(new Date()), []);
 
@@ -316,7 +329,18 @@ export const Calendar = ({
         startDate: startDate ? addMinutes(addHours(startDate, startHours), startMinutes) : null,
         endDate: endDate ? addMinutes(addHours(endDate, endHours), endMinutes) : null,
       });
-  }, [startDate, endDate, startHours, startMinutes, endHours, endMinutes]);
+  }, [
+    startDate?.getDate?.(),
+    startDate?.getMonth?.(),
+    startDate?.getFullYear?.(),
+    endDate?.getDate?.(),
+    endDate?.getMonth?.(),
+    endDate?.getFullYear?.(),
+    startHours,
+    startMinutes,
+    endHours,
+    endMinutes,
+  ]);
 
   useDidMountEffect(() => {
     setStartDate(null);
