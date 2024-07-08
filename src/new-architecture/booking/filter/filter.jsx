@@ -162,26 +162,31 @@ export const Filter = () => {
       },
     );
 
+    /**
+     * Finde min max time:
+     */
     if (type === PeriodType.HOUR) {
       const periodsStartArray = filteredFromType.flatMap(({ periodStart }) => periodStart);
       const periodsEndtArray = filteredFromType.flatMap(({ periodEnd }) => periodEnd);
 
-      const minTime = Math.min(
-        ...periodsStartArray.map(time => {
-          const [hours, minutes] = time.split(':');
-          return new Date(0, 0, 0, hours, minutes);
-        }),
-      );
+      if (periodsStartArray[0] && periodsEndtArray[0]) {
+        const minTime = Math.min(
+          ...periodsStartArray.map(time => {
+            const [hours, minutes] = time.split(':');
+            return new Date(0, 0, 0, hours, minutes);
+          }),
+        );
 
-      const maxTime = Math.max(
-        ...periodsEndtArray.map(time => {
-          const [hours, minutes] = time.split(':');
-          return new Date(0, 0, 0, hours, minutes);
-        }),
-      );
+        const maxTime = Math.max(
+          ...periodsEndtArray.map(time => {
+            const [hours, minutes] = time.split(':');
+            return new Date(0, 0, 0, hours, minutes);
+          }),
+        );
 
-      formatedPeriod.periodStart = format(minTime, 'HH:mm');
-      formatedPeriod.periodEnd = format(maxTime, 'HH:mm');
+        formatedPeriod.periodStart = format(minTime, 'HH:mm');
+        formatedPeriod.periodEnd = format(maxTime, 'HH:mm');
+      }
     }
 
     return formatedPeriod;
