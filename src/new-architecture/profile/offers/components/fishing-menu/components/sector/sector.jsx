@@ -50,7 +50,7 @@ export const Sector = ({
   isBookingStyle = false,
 }) => {
   const [promotion, setPromotion] = useState(0);
-
+  
   useEffect(() => {
     const promotionArr = locations
       ?.find(item => item.id === selectedLocationId)
