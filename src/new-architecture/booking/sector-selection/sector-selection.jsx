@@ -72,6 +72,7 @@ export const SectorSelection = () => {
       selectedLocationId,
       objectReservations,
       counterGuests,
+      counterService,
       counterHelpers,
       selectedRatesId,
     },
@@ -232,6 +233,7 @@ export const SectorSelection = () => {
 
   const filteredSectors = useMemo(() => {
     const sectors = [];
+    console.log('locationSelected', locationSelected);
 
     if (filterData?.activeFilters) {
       /**
@@ -240,7 +242,6 @@ export const SectorSelection = () => {
       // eslint-disable-next-line no-restricted-syntax
       for (const element of filterData.activeFilters) {
         const { conditions, conditionsUnInclude } = IconsType[element];
-
         // eslint-disable-next-line no-restricted-syntax
         for (const section of selectedSections) {
           const allPlace = section.place;
@@ -266,21 +267,28 @@ export const SectorSelection = () => {
               ?.rates?.find(item => item.type === filterData?.seletedTariff?.type);
 
             /**
-             * AddPrice
+             * Calculate price wht counter data
              */
+            let price = Number(selectedPriceData?.cost);
 
-            let price;
+            let counterGuestsValue = 1;
 
-            const counterGuestsValue =
-              locationSelected?.type === LocationTypes.FISHING
-                ? Number(filterData?.counterGuests)
-                : 1;
+            if (locationSelected?.type === LocationTypes.FISHING) {
+              counterGuestsValue = Number(filterData?.counterGuests);
+            }
+
+            if (locationSelected?.type === LocationTypes.SERVICE) {
+              counterGuestsValue = Number(filterData?.counterService);
+            }
 
             if (filterData?.configTariff?.custumTarifData?.checked) {
               price =
                 Number(selectedPriceData?.cost) + Number(selectedPriceData?.customRates?.value);
             }
 
+            /**
+             * Calculate price wth tarif data:
+             */
             if (filterData?.configTariff?.withoutNorm) {
               price = Number(selectedPriceData?.cost) + Number(selectedPriceData?.withoutNormValue);
             }
@@ -293,11 +301,16 @@ export const SectorSelection = () => {
               price = Number(selectedPriceData?.cost) + Number(selectedPriceData?.caughtValue);
             }
 
+            /**
+             * UnInclude dublicate:
+             */
             if (!sectors?.find(item => item.id === section.id)) {
               const sectionFormated = mapSectorToFields(section, locations, selectedLocationId);
-
               let priceWithActions = price * counterGuestsValue;
 
+              /**
+               * Calculate data wth procotion:
+               */
               if (
                 sectionFormated?.promotion &&
                 sectionFormated?.discount !== Number.POSITIVE_INFINITY
@@ -644,8 +657,8 @@ export const SectorSelection = () => {
       guestsCount: counterGuests ?? 0,
       helpersCount: counterHelpers ?? 0,
       isCaught: filterData?.seletedTariff?.isCaught,
-      isWithoutNorm: filterData?.seletedTariff?.isWithoutNorm,
-      isWithNorm: filterData?.seletedTariff?.isWithNorm,
+      isWithoutNorm: filterData?.seletedTariff?.isWithoutNorm ?? 0,
+      isWithNorm: filterData?.seletedTariff?.isWithNorm ?? 0,
       optionIds: filterData?.customRates
         ? [filterData?.customRates?.filter(item => item.checked === true)?.id]
         : [],

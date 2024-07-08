@@ -1,6 +1,7 @@
 import bgBlue from '@assets/images/bg-blue.jpg';
 import { TypeSelector } from '@pbe/react-yandex-maps';
 import { px } from '@utils';
+import { format, parse } from 'date-fns';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -123,7 +124,6 @@ export const Filter = () => {
 
   const getMinCostObjectForFishing = type => {
     const filteredFromType = allRates.filter(rate => rate.type === type);
-
     const priceСalculated = filteredFromType.map(item => {
       const { cost, withNormValue, withoutNormValue, caughtValue, helpValue, customRates } =
         item ?? {};
@@ -154,9 +154,37 @@ export const Filter = () => {
   const getMinCostObjectForPauseService = type => {
     // TODO: first promotion sencond discount
     const filteredFromType = allRates.filter(rate => rate.type === type);
-    return filteredFromType.reduce((min, item) => (item.cost < min.cost ? item : min), {
-      cost: Number.POSITIVE_INFINITY,
-    });
+
+    const formatedPeriod = filteredFromType.reduce(
+      (min, item) => (item.cost < min.cost ? item : min),
+      {
+        cost: Number.POSITIVE_INFINITY,
+      },
+    );
+
+    if (type === PeriodType.HOUR) {
+      const periodsStartArray = filteredFromType.flatMap(({ periodStart }) => periodStart);
+      const periodsEndtArray = filteredFromType.flatMap(({ periodEnd }) => periodEnd);
+
+      const minTime = Math.min(
+        ...periodsStartArray.map(time => {
+          const [hours, minutes] = time.split(':');
+          return new Date(0, 0, 0, hours, minutes);
+        }),
+      );
+
+      const maxTime = Math.max(
+        ...periodsEndtArray.map(time => {
+          const [hours, minutes] = time.split(':');
+          return new Date(0, 0, 0, hours, minutes);
+        }),
+      );
+
+      formatedPeriod.periodStart = format(minTime, 'HH:mm');
+      formatedPeriod.periodEnd = format(maxTime, 'HH:mm');
+    }
+
+    return formatedPeriod;
   };
 
   const periods = useMemo(() => {
@@ -1050,6 +1078,7 @@ export const Filter = () => {
                       seletedTariff,
                       counterGuests,
                       counterHelpers,
+                      counterService,
                       configTariff: {
                         custumTarifData,
                         withoutNorm,
