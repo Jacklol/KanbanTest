@@ -24,7 +24,7 @@ export const FileUpload = ({
     const files = [...event.target.files];
 
     const fileCount = (files?.length || 0) + (selectedFiles?.length || 0);
-    if (fileCount > single ? 1 : 3) {
+    if (fileCount > (single ? 1 : 3)) {
       setShowMaxLinitAlert(true);
     } else {
       setSelectedFiles(prevSelectedFiles => [...prevSelectedFiles, ...files]);
