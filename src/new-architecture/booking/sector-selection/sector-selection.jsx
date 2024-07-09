@@ -300,6 +300,7 @@ export const SectorSelection = () => {
               sectionFormated.priceId = section.priceId;
               sectors.push(sectionFormated);
 
+              // TODO: Add sectors fro HOUR after click we need ublicate sectors from Hour
               if (filterData?.seletedTariff.type === PeriodType.HOUR) {
                 console.log('allRatesHour', allRatesHour);
 
@@ -646,11 +647,21 @@ export const SectorSelection = () => {
         : [],
     };
 
-    console.log('data', data);
-
-    // dispatch(setObjectReservationsPreview(data))
-    //   .then(responce => console.log('responce', responce))
-    //   .catch(error => console.error(error));
+    if (locationSelected.type === LocationTypes.FISHING) {
+      dispatch(setObjectReservationsPreview(data))
+        .then(responce => {
+          const {
+            payload: {
+              data: { data: responceData },
+            },
+          } = responce;
+          setBooking({
+            previewObjectData: responceData,
+          });
+          navigate(`/booking/:${object?.id}/bookable-object/preview`);
+        })
+        .catch(error => console.error(error));
+    }
   };
 
   return (
