@@ -1,6 +1,5 @@
 import bgBlue from '@assets/images/bg-blue.jpg';
-import { format, getDay, getHours, getMinutes, getMonth } from 'date-fns';
-import ruLocale from 'date-fns/locale/ru';
+import { format } from 'date-fns';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -39,7 +38,7 @@ import { mapSectorToFields } from '../../profile/offers/helpers/sector.helpers';
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../shared';
 import { DraggableModal } from '../../shared/modal';
 import { px } from '../../utils';
-import { IconsType, LocationTypes } from '../constants/types';
+import { IconsType, LocationTypes, PeriodType } from '../constants/types';
 import { useBooking } from '../hooks';
 import { Calendar } from '../shared/calendar';
 import { Header } from '../shared/header';
@@ -71,9 +70,6 @@ export const SectorSelection = () => {
       selectedSections,
       selectedLocationId,
       objectReservations,
-      counterGuests,
-      counterService,
-      counterHelpers,
       selectedRatesId,
     },
   } = useBooking();
@@ -136,49 +132,10 @@ export const SectorSelection = () => {
       startTime={filterData?.seletedTariff?.periodStart ?? 0}
       endTime={filterData?.seletedTariff?.periodEnd ?? 0}
       onChange={value => {
-        console.log('value', value);
-
         setCalendarData(value);
-
         setBooking({
           calendarData: value,
         });
-
-        // const { endDate, startDate } = value;
-
-        // const localeMap = {
-        //   ru: ruLocale,
-        // };
-
-        // const dateStartArray = format(startDate, 'EEE dd MMM', {
-        //   locale: localeMap.ru,
-        // }).split(' ');
-
-        // const dateEndArray = format(endDate, 'EEE dd MMM', {
-        //   locale: localeMap.ru,
-        // }).split(' ');
-
-        // const startDateString = `${
-        //   dateStartArray[0].charAt(0).toUpperCase() + dateStartArray[0].slice(2)
-        // }, ${dateStartArray[1]} ${dateStartArray[2].slice(0, -1)}`;
-
-        // const startEndString = `${
-        //   dateEndArray[0].charAt(0).toUpperCase() + dateEndArray[0].slice(2)
-        // }, ${dateEndArray[1]} ${dateEndArray[2].slice(0, -1)}`;
-
-        // setCalendarData({
-        //   calendarData: {
-        //     startDate: startDateString,
-        //     endDate: startEndString,
-        //   },
-        // });
-
-        // setBooking({
-        //   calendarData: {
-        //     startDate: startDateString,
-        //     endDate: startEndString,
-        //   },
-        // });
       }}
       horizontal={horizontal}
       multiple={filterData?.seletedTariff?.type === 'TWHOUR'}
@@ -231,9 +188,18 @@ export const SectorSelection = () => {
     [selectedLocationId],
   );
 
+  const allRates = useMemo(
+    () => locationSelected?.prices.flatMap(({ rates }) => rates),
+    [locationSelected],
+  );
+
+  const allRatesHour = useMemo(
+    () => allRates?.filter(item => item.type === PeriodType.HOUR),
+    [allRates],
+  );
+
   const filteredSectors = useMemo(() => {
     const sectors = [];
-    console.log('locationSelected', locationSelected);
 
     if (filterData?.activeFilters) {
       /**
@@ -333,6 +299,12 @@ export const SectorSelection = () => {
               sectionFormated.selectedRatesId = selectedPriceData?.id;
               sectionFormated.priceId = section.priceId;
               sectors.push(sectionFormated);
+
+              if (filterData?.seletedTariff.type === PeriodType.HOUR) {
+                console.log('allRatesHour', allRatesHour);
+
+                console.log('sectors', sectors);
+              }
             }
           }
         }
@@ -582,14 +554,19 @@ export const SectorSelection = () => {
               style={{
                 width: px(3),
                 height: px(3),
-                transform: 'scale(0.5) translate(-100%, 40%)',
+                transform: 'scale(0.5) translate(-210%, 40%)',
               }}
             >
               {iconMode('black')}
             </div>
             <p
               className="font-normal opacity-50"
-              style={{ color: 'black', fontSize: px(16), lineHeight: px(19) }}
+              style={{
+                color: 'black',
+                fontSize: sector?.number.length > 2 ? px(11) : px(16),
+                marginRight: px(-2.5),
+                lineHeight: px(19),
+              }}
             >
               {sector?.number}
             </p>
@@ -653,12 +630,17 @@ export const SectorSelection = () => {
       rateId: selectedRatesId,
       startDate: format(calendarData?.startDate, 'yyyy-MM-d'),
       endDate: format(calendarData?.endDate, 'yyyy-MM-d'),
-      // TODO: add countServices from before page
-      guestsCount: counterGuests ?? 0,
-      helpersCount: counterHelpers ?? 0,
-      isCaught: filterData?.seletedTariff?.isCaught,
-      isWithoutNorm: filterData?.seletedTariff?.isWithoutNorm ?? 0,
-      isWithNorm: filterData?.seletedTariff?.isWithNorm ?? 0,
+      /**
+       * guestsCount = counterService
+       */
+      guestsCount:
+        filterData?.counterService >= 1
+          ? filterData?.counterService
+          : filterData?.counterGuests ?? 1,
+      helpersCount: filterData?.counterHelpers ?? 0,
+      isCaught: filterData?.configTariff?.isCaught ?? false,
+      isWithoutNorm: filterData?.configTariff?.isWithoutNorm ?? false,
+      isWithNorm: filterData?.configTariff?.isWithNorm ?? false,
       optionIds: filterData?.customRates
         ? [filterData?.customRates?.filter(item => item.checked === true)?.id]
         : [],
@@ -666,9 +648,9 @@ export const SectorSelection = () => {
 
     console.log('data', data);
 
-    dispatch(setObjectReservationsPreview(data))
-      .then(responce => console.log('responce', responce))
-      .catch(error => console.error(error));
+    // dispatch(setObjectReservationsPreview(data))
+    //   .then(responce => console.log('responce', responce))
+    //   .catch(error => console.error(error));
   };
 
   return (
@@ -1021,27 +1003,6 @@ export const SectorSelection = () => {
               }}
               onClick={() => {
                 setDataPreview();
-                // console.log('calendarData', calendarData);
-                // console.log('endDate', calendarData.endDate);
-                // console.log('startDate', calendarData.startDate);
-                // console.log('locations', locations);
-                // console.log('selectedLocationId', selectedLocationId);
-                // console.log('locationSelected', locationSelected);
-                // console.log('selectedSectorId', selectedSectorId);
-                // console.log('filterData', filterData);
-                // console.log('selectedRatesId', selectedRatesId);
-                // console.log('selectedPriceId', selectedPriceId);
-                //   // "sectionId": 351,
-                //   // "rateId": 40,
-                //   // "startDate": "2024-06-22",
-                //   // "endDate": "2024-07-05",
-                //   // "guestsCount": 2,
-                //   // "helpersCount": 1,
-                //   // "isCaught": true,
-                //   // "isWithoutNorm": true,
-                //   // "isWithNorm": true,
-                //   // "optionIds": [3, 4]
-                // ),
                 // navigate(`/booking/${object?.id}/access-reservation`);
               }}
             />

@@ -317,7 +317,7 @@ export const IconsType = {
         viewBox="0 0 29.25 31.02"
       />
     ),
-    type: [LocationTypes.SERVICE],
+    type: [LocationTypes.FISHING],
     conditions: ['winterFromIce'],
     conditionsUnInclude: [],
     label: 'winter_from_ice',
