@@ -16,6 +16,7 @@ import { SectorSelection } from './sector-selection';
 import { getBooking } from './services/booking.service';
 import { TermsAndConditions } from './terms-and-conditions';
 import { Tiket } from './ticket';
+import { PausePage } from './pause';
 
 const ROUTES = [
   {
@@ -66,6 +67,11 @@ const ROUTES = [
   {
     path: '/booking/hints',
     element: Hints,
+    private_: true,
+  },
+  {
+    path: '/booking/:id/pause',
+    element: PausePage,
     private_: true,
   },
 ];
