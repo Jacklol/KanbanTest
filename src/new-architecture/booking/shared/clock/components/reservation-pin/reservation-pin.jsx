@@ -5,7 +5,16 @@ import { px } from '../../../../../utils';
 const RADIUS = 145;
 const DISTANCE = 0.8;
 
-export const ReservationPin = ({ time, image, text, number, out, delayed, onClick }) => {
+export const ReservationPin = ({
+  time,
+  image,
+  text,
+  number,
+  out,
+  delayed,
+  onClick,
+  notAbsolute,
+}) => {
   const angle = useMemo(() => {
     const [hours, minutes] = time?.split?.(':')?.map?.(Number) || [];
     if (hours === undefined || minutes === undefined) return null;
@@ -30,6 +39,7 @@ export const ReservationPin = ({ time, image, text, number, out, delayed, onClic
         top: px(y),
         width: 0,
         height: 0,
+        position: notAbsolute ? 'static' : 'absolute',
       }}
     >
       <div>

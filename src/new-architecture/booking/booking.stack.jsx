@@ -84,11 +84,10 @@ const Stack = () => {
 
   const match = useMatch(location.pathname.replaceAll(/\d+/g, ':id'));
   const objectId = match?.params?.id;
-  const ticketId = match?.params?.ticketId;
 
   const getData = () => {
     setBooking({ loading: true });
-    getBooking({ objectId, activeType, ticketId })
+    getBooking({ objectId, activeType })
       .then(setBooking)
       .finally(() => setBooking({ loading: false }));
   };

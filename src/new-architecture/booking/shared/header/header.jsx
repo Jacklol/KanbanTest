@@ -10,6 +10,7 @@ export const Header = ({
   backHandler,
   showLeftBackButton = false,
   showHeaderTitle = false,
+  headerTitleText = false,
   showCrossButton = true,
   rightChildElement = false,
   showLeftIconElement = true,
@@ -111,7 +112,7 @@ export const Header = ({
               fontSize: px(17),
             }}
           >
-            Бронирование
+            {headerTitleText || 'Бронирование'}
           </h4>
         ) : (
           <span />
@@ -144,15 +145,15 @@ export const Header = ({
             fill="black"
           />
         </button>
+      ) : rightChildElement ? (
+        { ...rightChildElement }
       ) : (
         <div
           style={{
             width: px(17),
             height: px(17),
           }}
-        >
-          {rightChildElement && { rightChildElement }}
-        </div>
+        />
       )}
     </div>
   );

@@ -32,6 +32,7 @@ import bigBasket from './icons/big-basket.svg?react';
 import bigFish from './icons/big-fish.svg?react';
 import bigLock from './icons/big-lock.svg?react';
 import bigSort from './icons/big-sort.svg?react';
+import bigSortWhite from './icons/big-sort-white.svg?react';
 import blackSearch from './icons/black-seach.svg?react';
 import block from './icons/block.svg?react';
 import bluePMinus from './icons/blue-minus.svg?react';
@@ -45,21 +46,22 @@ import building from './icons/building.svg?react';
 import burgerMenu from './icons/burger-menu.svg?react';
 import cageIcon from './icons/cage-icon.svg?react';
 import calendar from './icons/calendar.svg?react';
+import calendar202next from './icons/calendar-202-next.svg?react';
+import calendarChoise from './icons/calendar-choise.svg?react';
 import calendarEight from './icons/calendar-eight.svg?react';
 import calendarEleven from './icons/calendar-eleven.svg?react';
 import calendarFive from './icons/calendar-five.svg?react';
 import calendarNine from './icons/calendar-nine.svg?react';
 import calendarNineAdd from './icons/calendar-nine-add.svg?react';
 import calendarOne from './icons/calendar-one.svg?react';
+import calendarSelected from './icons/calendar-selected.svg?react';
 import calendarSeven from './icons/calendar-seven.svg?react';
 import calendarSix from './icons/calendar-six.svg?react';
 import calendarSixAdd from './icons/calendar-six-add.svg?react';
 import calendarTen from './icons/calendar-ten.svg?react';
 import calendarTwelve from './icons/calendar-twelve.svg?react';
-import calendarSelected from './icons/calendar-selected.svg?react';
 import calendarTwo from './icons/calendar-two.svg?react';
 import calendargrid from './icons/calendargrid.svg?react';
-import calendarChoise from './icons/calendar-choise.svg?react';
 import call from './icons/call.svg?react';
 import camera from './icons/camera.svg?react';
 import canceled from './icons/canceled.svg?react';
@@ -211,6 +213,7 @@ import rub from './icons/rub.svg?react';
 import rubIcon from './icons/rub-icon.svg?react';
 import ruble from './icons/ruble.svg?react';
 import rules from './icons/rules.svg?react';
+import ruStats from './icons/rus-stats.svg?react';
 import screen from './icons/screen.svg?react';
 import search from './icons/search.svg?react';
 import sector from './icons/sector.svg?react';
@@ -258,7 +261,6 @@ import whiteLock from './icons/white-lock.svg?react';
 import whiteSearch from './icons/white-seach.svg?react';
 import withperson from './icons/withperson.svg?react';
 import youtube from './icons/youtube.svg?react';
-import bigSortWhite from './icons/big-sort-white.svg?react';
 
 const sprite = {
   [TypesIcon.HAND]: hand,
@@ -662,6 +664,8 @@ const sprite = {
   [TypesIcon.CALENDARSELECTED]: calendarSelected,
   [TypesIcon.CIRCLEPLUS]: circlePlus,
   [TypesIcon.SEVENLITE]: sevenLite,
+  [TypesIcon.CALENDAR_202_NEXT]: calendar202next,
+  [TypesIcon.RUSTATS]: ruStats,
 };
 
 export const Icon = props => {

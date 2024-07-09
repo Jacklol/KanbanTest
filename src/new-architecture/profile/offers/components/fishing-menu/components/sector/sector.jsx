@@ -50,7 +50,7 @@ export const Sector = ({
   isBookingStyle = false,
 }) => {
   const [promotion, setPromotion] = useState(0);
-
+  
   useEffect(() => {
     const promotionArr = locations
       ?.find(item => item.id === selectedLocationId)
@@ -187,13 +187,21 @@ export const Sector = ({
           },
     [isBookingStyle, active],
   );
+
+  // eslint-disable-next-line consistent-return
   const getIconColor = useMemo(() => {
     if (isBookingStyle) {
       return '#FFFFFF';
     }
-
     if (!isBookingStyle) {
-      return getIconColor;
+      return active ||
+        isDefault ||
+        (sector?.number === '' &&
+          (!sector?.place || sector?.place.length === 0) &&
+          !sector?.watersideObject &&
+          !sector?.services)
+        ? '#212B35'
+        : '#FFFFFF';
     }
   }, [isBookingStyle, active]);
 
