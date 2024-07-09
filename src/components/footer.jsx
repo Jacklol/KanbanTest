@@ -61,10 +61,10 @@ export const Footer = () => {
           .then(response => response.json())
           .then(d => {
             setLinks(
-              d?.data?.map(item => ({
-                title: item?.attributes?.title,
-                link: item?.attributes?.page_link_prefix,
-              })),
+              d?.data?.map(({ attributes }) => {
+                const { title, page_link_prefix: link, content } = attributes || {};
+                return { title, link, content };
+              }),
             );
           });
       } catch (error) {
@@ -160,9 +160,9 @@ export const Footer = () => {
           </p>
         </div>
         <div className="footer__bottom-links w-full">
-          {links?.map(link => (
-            <Link key={link.title} to={link.link}>
-              {link.title}
+          {links?.map(({ title, link, content }) => (
+            <Link key={title} to={link} style={{ pointerEvents: !content && 'none' }}>
+              {title}
             </Link>
           ))}
           {/* <Link to="/privacy">Privacy</Link>
