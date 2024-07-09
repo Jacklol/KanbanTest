@@ -2,6 +2,7 @@ import bgBlue from '@assets/images/bg-blue.jpg';
 import { TypeSelector } from '@pbe/react-yandex-maps';
 import { px } from '@utils';
 import { format, parse } from 'date-fns';
+import { update } from 'lodash';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -254,7 +255,6 @@ export const Filter = () => {
         period.price = period.cost * 1 + custumTarifData.item.value * 1;
       }
     }
-    console.log('periodsArray', periodsArray);
 
     return periodsArray;
   }, [
@@ -441,6 +441,8 @@ export const Filter = () => {
     [counterGuests, counterService],
   );
 
+  const iconActive = useCallback(icon => activeFilters.includes(icon.key), [activeFilters]);
+
   return (
     <main>
       <Header
@@ -586,27 +588,47 @@ export const Filter = () => {
                       height: px(43),
                       borderRadius: px(10),
                       borderWidth: px(1),
-                      borderColor: icon.checked && seletedTariff?.id ? '#0A84FE' : '#444444',
+                      borderColor: iconActive(icon) ? '#0A84FE' : '#444444',
                     }}
                     type="button"
                     disabled={!icon?.active && !seletedTariff?.id}
                     onClick={() => {
+                      const changedActiveFilters = [...activeFilters];
+
                       if (icon?.active && seletedTariff?.id) {
-                        const indexIcon = iconsArray.findIndex(item => item.key === icon?.key);
-                        iconsArray[indexIcon].checked = !iconsArray[indexIcon].checked;
-                        setIconsArray([...iconsArray]);
-
-                        const indexFilter = activeFilters.indexOf(icon?.key);
-
-                        if (indexFilter >= 0) {
-                          activeFilters.splice(activeFilters.indexOf(icon?.key), 1);
+                        /**
+                         * Disable multy select
+                         */
+                        if (selectedLocations.type === LocationTypes.REST) {
+                          if (changedActiveFilters.length > 0) {
+                            changedActiveFilters.splice(activeFilters.indexOf(icon?.key), 1);
+                          }
+                          
+                          if (changedActiveFilters.length <= 0) {
+                            changedActiveFilters.push(icon?.key);
+                          }
                         }
 
-                        if (indexFilter < 0) {
-                          activeFilters.push(icon?.key);
+                        /**
+                         * Enable multy select
+                         */
+                        if (selectedLocations.type === LocationTypes.FISHING) {
+                          const indexIcon = iconsArray.findIndex(item => item.key === icon?.key);
+                          iconsArray[indexIcon].checked = !iconsArray[indexIcon].checked;
+                          setIconsArray([...iconsArray]);
+
+                          const indexFilter = activeFilters.indexOf(icon?.key);
+
+                          if (indexFilter >= 0) {
+                            changedActiveFilters.splice(activeFilters.indexOf(icon?.key), 1);
+                          }
+
+                          if (indexFilter < 0) {
+                            changedActiveFilters.push(icon?.key);
+                          }
                         }
-                        // TODO: set fite onley one if REST type location
-                        setActiveFilters([...activeFilters]);
+
+                        setActiveFilters(changedActiveFilters);
                       }
                     }}
                   >
@@ -698,16 +720,9 @@ export const Filter = () => {
                   onClick={() => {
                     if (selectedLocations?.type === LocationTypes.SERVICE && counterService > 1) {
                       setCounterService(counterService - 1);
-                      setBooking({
-                        counterService,
-                      });
                     }
                     if (selectedLocations?.type !== LocationTypes.SERVICE && counterGuests > 1) {
                       setCounterGuests(counterGuests - 1);
-                      setBooking({
-                        counterGuests,
-                        counterHelpers,
-                      });
                     }
                   }}
                 >
@@ -754,10 +769,6 @@ export const Filter = () => {
 
                     if (selectedLocations?.type !== LocationTypes.SERVICE && counterGuests) {
                       setCounterGuests(counterGuests + 1);
-                      setBooking({
-                        counterGuests,
-                        counterHelpers,
-                      });
                     }
                   }}
                 >
@@ -801,9 +812,6 @@ export const Filter = () => {
                     onClick={() => {
                       if (counterHelpers > 0) {
                         setCounterHelpers(counterHelpers - 1);
-                        setBooking({
-                          people: `${counterGuests ?? 0} + ${counterHelpers ?? 0}`,
-                        });
                       }
                     }}
                   >
@@ -841,9 +849,6 @@ export const Filter = () => {
                     onClick={() => {
                       if (counterHelpers < 2) {
                         setCounterHelpers(counterHelpers + 1);
-                        setBooking({
-                          people: `${counterGuests ?? 0} + ${counterHelpers ?? 0}`,
-                        });
                       }
                     }}
                   >

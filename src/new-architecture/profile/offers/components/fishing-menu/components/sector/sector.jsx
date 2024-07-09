@@ -50,7 +50,7 @@ export const Sector = ({
   isBookingStyle = false,
 }) => {
   const [promotion, setPromotion] = useState(0);
-  
+
   useEffect(() => {
     const promotionArr = locations
       ?.find(item => item.id === selectedLocationId)
@@ -612,7 +612,27 @@ export const Sector = ({
           </div>
         </>
       )}
-
+      {sector?.time?.start && sector?.time?.end && (
+        <div
+          className="flex justify-between"
+          style={{
+            paddingTop: px(5.3),
+            paddingRight: px(5),
+            paddingBottom: px(7),
+            paddingLeft: px(5),
+          }}
+        >
+          <span className="font-normal opacity-50" style={{ fontSize: px(15), color: 'white' }}>
+            {sector?.time?.start}
+          </span>
+          <span className="font-normal opacity-50" style={{ fontSize: px(15), color: 'white' }}>
+            -
+          </span>
+          <span className="font-normal opacity-50" style={{ fontSize: px(15), color: 'white' }}>
+            {sector?.time?.end}
+          </span>
+        </div>
+      )}
       {sector?.price && (
         <p
           style={{
