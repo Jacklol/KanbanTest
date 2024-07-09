@@ -488,7 +488,7 @@ export const SubscriptionsPage = () => {
               style={{ height: px(218) }}
             >
               {subscriptions.map((item, index) => (
-                <SwiperSlide key={item.id} style={{ width: '80%' }}>
+                <SwiperSlide key={item.id || item.title} style={{ width: '80%' }}>
                   <SubscriptionCard
                     onClick={() => {
                       setIsOpened(true);

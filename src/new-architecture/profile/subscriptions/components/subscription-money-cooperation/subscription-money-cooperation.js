@@ -151,6 +151,7 @@ export const SubscriptionMoneyCooperation = props => {
           value={fields?.paymentMethod}
           items={[
             {
+              id: 1,
               styles: { border: 'none' },
               label: (
                 <div>
@@ -163,7 +164,8 @@ export const SubscriptionMoneyCooperation = props => {
               value: 'Самостоятельно',
             },
             {
-              styles: { border: 'none' },
+              id: 2,
+              styles: { border: 'none', opacity: 0.3 },
               label: (
                 <div>
                   <p>Автоматически</p>
