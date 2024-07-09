@@ -755,6 +755,27 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     return null;
   };
 
+  const tariffExtraPrices = useMemo(() => {
+    const returnedObject = [];
+    const enteredArray = locationsSelector?.[0]?.prices?.find(
+      item => item.id === currentSector?.priceId,
+    )?.rates;
+
+    if (enteredArray) {
+      const addPriceObject = (name, prop) => {
+        const filteredItems = enteredArray.filter(item => item[prop] && item[prop] !== '0');
+        if (filteredItems.length > 0) {
+          returnedObject.push({ name, price: Math.min(...filteredItems.map(item => +item[prop])) });
+        }
+      };
+
+      addPriceObject('Стоимость залога', 'deposit');
+      addPriceObject('Штраф за порчу', 'damagePenalty');
+    }
+
+    return returnedObject;
+  }, [currentSector, eventType, selectedLocation]);
+
   return (
     <>
       <Modal show={show} onClose={onClose} title={title}>
@@ -1246,6 +1267,17 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       items={services.filter(item =>
                         currentSector?.services?.includes(item?.value),
                       )}
+                    />
+                  )}
+                  {eventType === 'SERVICE' && (
+                    <FieldGroupView
+                      options={{ fontLabel: 15 }}
+                      title="Наценки на услуги"
+                      items={tariffExtraPrices.map(item => ({
+                        label: item.name,
+                        checkBox: false,
+                        value: item.price,
+                      }))}
                     />
                   )}
                   {eventType === 'FISHING' && (
