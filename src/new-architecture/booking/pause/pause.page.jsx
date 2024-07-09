@@ -1,4 +1,5 @@
 import { px } from '@utils';
+import { format } from 'date-fns';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -10,33 +11,8 @@ import { toISO8601 } from '../../../constants/Function';
 import { listOfCompetitionsSelector } from '../../../selectors/competition';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Button, Dropdown, Icon } from '../../shared';
-import { LocationTypes } from '../constants/types';
+import { LocationTypes, MonthTypes } from '../constants/types';
 import { Header } from '../shared/header';
-
-const getMonth = month =>
-  month === '01'
-    ? 'Январь'
-    : month === '02'
-      ? 'Февраль'
-      : month === '03'
-        ? 'Март'
-        : month === '04'
-          ? 'Апрель'
-          : month === '05'
-            ? 'Май'
-            : month === '06'
-              ? 'Июнь'
-              : month === '07'
-                ? 'Июль'
-                : month === '08'
-                  ? 'Август'
-                  : month === '09'
-                    ? 'Сентябрь'
-                    : month === '10'
-                      ? 'Октябрь'
-                      : month === '11'
-                        ? 'Ноябрь'
-                        : 'Декабрь';
 
 // MOCK DATA
 const currentFields = {
@@ -61,7 +37,7 @@ const currentFields = {
   },
 };
 
-const type = LocationTypes.SPORT;
+const type = LocationTypes.PAUSE;
 
 export const PausePage = () => {
   const [showPicker, setShowPicker] = useState(false);
@@ -96,14 +72,14 @@ export const PausePage = () => {
 
   return (
     <main>
-      <Header showLeftBackButton={false} showLeftIconElement={false} hideBorderBottom />
+      <Header showLeftBackButton={false} showLeftIconElement={false} borderBottomWidth={0} />
       <div
         style={{
           paddingTop: px(19),
           paddingBottom: px(60),
         }}
       >
-        <div className="flex items-center" style={{ paddingLeft: px(34), marginBottom: px(23) }}>
+        <div className="flex items-center" style={{ marginBottom: px(23), paddingLeft: px(34) }}>
           <div style={{ marginRight: px(10) }}>
             {type === LocationTypes.PAUSE ? (
               <Icon
@@ -111,7 +87,7 @@ export const PausePage = () => {
                 viewBox="0 0 36.961 35.778"
                 width={px(25.69)}
                 height={px(24.87)}
-                className="text-[#000000] invert"
+                className="invert"
               />
             ) : (
               <Icon
@@ -119,7 +95,7 @@ export const PausePage = () => {
                 viewBox="0 0 31 35.778"
                 width={px(21.42)}
                 height={px(24.72)}
-                className="text-[#000000] invert"
+                className="invert"
               />
             )}
           </div>
@@ -131,11 +107,11 @@ export const PausePage = () => {
           <p style={{ fontSize: px(32), lineHeight: px(32), fontWeight: 300 }}>
             {type === LocationTypes.PAUSE ? 'Закрыть' : 'Открыть'}
           </p>
-          <p style={{ fontSize: px(32), lineHeight: px(32), fontWeight: 300, marginBottom: px(5) }}>
+          <p style={{ marginBottom: px(5), fontSize: px(32), lineHeight: px(32), fontWeight: 300 }}>
             для провеления
           </p>
           <p
-            style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400, marginBottom: px(19) }}
+            style={{ marginBottom: px(19), fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}
           >
             {type === LocationTypes.PAUSE
               ? 'Меняйте период, в зависимости от необходимости, задач и условий:'
@@ -180,7 +156,10 @@ export const PausePage = () => {
                     day: selectionsDate?.day?.slice(
                       0,
                       1 +
-                        getDaysInMonth(fields?.startDate?.year, getMonth(fields?.startDate?.month)),
+                        getDaysInMonth(
+                          fields?.startDate?.year,
+                          MonthTypes[fields?.startDate?.month],
+                        ),
                     ),
                   },
                   pickerValue: fields?.startDate,
@@ -201,7 +180,7 @@ export const PausePage = () => {
                     ...selectionsDate,
                     day: selectionsDate?.day?.slice(
                       0,
-                      1 + getDaysInMonth(fields?.endDate?.year, getMonth(fields?.endDate?.month)),
+                      1 + getDaysInMonth(fields?.endDate?.year, MonthTypes[fields?.endDate?.month]),
                     ),
                   },
                   pickerValue: fields?.endDate,
@@ -273,9 +252,9 @@ export const PausePage = () => {
               width: '100%',
               marginBottom: px(20),
             }}
+            height={60}
             fontSize={20}
             lineHeight={26}
-            height={60}
             borderRadius={0}
             disabled={!fields?.isClose}
             onClick={() => {
@@ -304,8 +283,8 @@ export const PausePage = () => {
           <p
             aria-hidden
             onClick={() => {}}
-            style={{ fontSize: px(15), lineHeight: px(20) }}
-            className="text-center font-normal text-[#FF0A0A]"
+            style={{ fontSize: px(15), lineHeight: px(20), color: '#FF0A0A' }}
+            className="text-center font-normal"
           >
             {type === LocationTypes.PAUSE ? 'Удалить Профилактику' : 'Удалить Соревнование'}
           </p>
