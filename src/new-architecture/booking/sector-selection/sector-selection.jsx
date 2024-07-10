@@ -673,7 +673,7 @@ export const SectorSelection = () => {
   };
 
   return (
-    <main>
+    <main style={{ background: 'none' }}>
       <DraggableModal
         isShowClosePopupLine={false}
         onClose={() => {
@@ -700,13 +700,20 @@ export const SectorSelection = () => {
           />
           <div
             style={{
+              position: 'fixed',
+              width: '100%',
               height: '100dvh',
-              paddingRight: px(15),
-              paddingBottom: px(15),
-              paddingLeft: px(15),
               backgroundImage: `url(${bgBlue})`,
               backgroundRepeat: 'no-repeat',
               backgroundSize: '100%',
+              zIndex: -1,
+            }}
+          />
+          <div
+            style={{
+              paddingRight: px(15),
+              paddingBottom: px(15),
+              paddingLeft: px(15),
             }}
           >
             <div
@@ -1084,15 +1091,20 @@ export const SectorSelection = () => {
           />
           <div
             style={{
+              position: 'fixed',
+              width: '100%',
               height: '100dvh',
-              paddingRight: px(15),
-              paddingBottom: px(15),
-              paddingLeft: px(15),
               backgroundImage: `url(${bgBlue})`,
               backgroundRepeat: 'no-repeat',
               backgroundSize: '100%',
-              backgroundPosition: 'center top',
-              backgroundAttachment: 'fixed',
+              zIndex: -1,
+            }}
+          />
+          <div
+            style={{
+              paddingRight: px(15),
+              paddingBottom: px(15),
+              paddingLeft: px(15),
             }}
           >
             {renderCalendar(false)}

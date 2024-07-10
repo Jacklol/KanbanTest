@@ -1,4 +1,4 @@
-import bgBlue from '@assets/images/bg-green-black.jpg';
+import bgGreen from '@assets/images/bg-green-black.jpg';
 import { px } from '@utils';
 import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import QRCode from 'react-qr-code';
@@ -261,18 +261,25 @@ export const BookableObject = () => {
   }, [pathname]);
 
   return (
-    <main>
+    <main style={{ background: 'none' }}>
+      <div
+        style={{
+          position: 'fixed',
+          width: '100%',
+          height: '100%',
+          backgroundImage: `url(${bgGreen})`,
+          backgroundRepeat: 'no-repeat',
+          backgroundSize: '100%',
+          zIndex: -1,
+        }}
+      />
       <Header showLeftBackButton={false} showHeaderTitle />
       <div
         className="flex flex-col items-center"
         style={{
-          height: '100dvh',
           paddingTop: px(14),
           paddingRight: px(15),
           paddingLeft: px(15),
-          backgroundImage: `url(${bgBlue})`,
-          backgroundSize: '100%',
-          backgroundRepeat: 'no-repeat',
         }}
       >
         <button
