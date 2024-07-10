@@ -1,4 +1,5 @@
 /* eslint-disable no-unsafe-optional-chaining */
+import { capitalizeFirstLetter, px } from '@utils';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
@@ -23,7 +24,6 @@ import { authActiveType } from '../../../selectors/auth';
 import { guideReviewSelector } from '../../../selectors/guide';
 import { profileSelector } from '../../../selectors/profile';
 import { TypesIcon } from '../../../types/TypesIcon';
-import { px } from '../../utils';
 import { useGuide } from '../hooks';
 
 export const FeedbackPage = () => {
@@ -89,8 +89,6 @@ export const FeedbackPage = () => {
     if (cabinet?.id && (activeType === 'guide' || activeType === 'administeredGuide'))
       dispatch(getGuideReview({ id: cabinet?.id }));
   }, [cabinet?.id]);
-
-  console.log(reviews);
 
   return (
     <>
@@ -206,8 +204,14 @@ export const FeedbackPage = () => {
                   value={item.id === 1 ? feedback.goodFeedback : feedback.badFeedback}
                   onChange={e =>
                     item.id === 1
-                      ? setFeedback({ ...feedback, goodFeedback: e.target.value })
-                      : setFeedback({ ...feedback, badFeedback: e.target.value })
+                      ? setFeedback({
+                          ...feedback,
+                          goodFeedback: capitalizeFirstLetter(e.target.value),
+                        })
+                      : setFeedback({
+                          ...feedback,
+                          badFeedback: capitalizeFirstLetter(e.target.value),
+                        })
                   }
                 />
               </>

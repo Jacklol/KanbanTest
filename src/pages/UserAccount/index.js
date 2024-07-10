@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from 'react';
+import React, { useContext, useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { getProfile } from '../../actions/profile';
@@ -19,17 +19,19 @@ export const UserAccount = () => {
   const dispatch = useDispatch();
 
   const profile = useSelector(profileSelector);
-  const activeId = useSelector(authActiveIdSelector);
+  const activeObjectId = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
-
-  const data =
-    activeId === 100_000_000 || activeId === undefined
-      ? menuProfileItems
-      : activeType === 'object' || activeType === 'administeredObject'
-        ? menuObjectItems
-        : activeType === 'competition' || activeType === 'administeredCompetition'
-          ? menuCompetitionItems
-          : menuGuideItems;
+  const isActiveId = useMemo(
+    () => activeObjectId === 100_000_000 || activeObjectId === undefined,
+    [activeObjectId],
+  );
+  const data = isActiveId
+    ? menuProfileItems
+    : activeType === 'object' || activeType === 'administeredObject'
+      ? menuObjectItems
+      : activeType === 'competition' || activeType === 'administeredCompetition'
+        ? menuCompetitionItems
+        : menuGuideItems;
 
   useEffect(() => {
     if (!profile?.id) {
@@ -51,7 +53,7 @@ export const UserAccount = () => {
               marginTop: px(60),
             }}
           >
-            <Menu activeId={activeId === 100_000_000 || activeId === undefined} data={data} />
+            <Menu activeObjectId={activeObjectId} data={data} />
           </div>
         </div>
       </main>

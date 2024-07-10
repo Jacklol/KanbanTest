@@ -1,10 +1,11 @@
+/* eslint-disable no-unsafe-optional-chaining */
 /* eslint-disable no-shadow */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { updateGroup } from '../../../../../../../actions/allow-group/thunks';
 import { AccessSettingsTime, Checkbox, RangeSlider } from '../../../../../../../components';
-import { hoursNumber } from '../../../../../../../constants/Component/date-picker';
+import { hoursNumber, interestData } from '../../../../../../../constants/Component/date-picker';
 import { Picker } from '../../../../../../shared';
 import { CheckboxFieldGroup } from '../../../../../../shared/checkbox-field-group';
 import { px } from '../../../../../../utils';
@@ -47,10 +48,11 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
 
   const [showFiftyPicker, setShowFiftyPicker] = useState(false);
   const [showZeroPicker, setShowZeroPicker] = useState(false);
+  const [showPrepayment, setShowPrepayment] = useState(false);
   const [placeNum, setPlaceNum] = useState(chosenNumber || +number);
 
   const {
-    data: { allowanceGroup },
+    data: { object, subscriptions, allowanceGroup },
     setData: setProfile,
   } = useProfile();
 
@@ -79,6 +81,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
     pause,
     blockStart,
     blockEnd,
+    prepayment,
     isPrefDeparture,
     prefDeparture,
     placeNumber,
@@ -102,6 +105,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
             isBlocked,
             isPause,
             pause,
+            prepayment,
             blockStart,
             blockEnd,
             isPrefDeparture,
@@ -118,6 +122,28 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
       setAllownaceGroup({
         weekends: [false, false, false, false, false, false, false],
         workdays: [false, false, false, false, false, false, false],
+      });
+  }, []);
+
+  const minPrepayment = useMemo(
+    () =>
+      (object?.subscriptions?.[0]?.cooperationType === 'PREMIUM'
+        ? subscriptions?.find(subs => subs?.type === 'OBJECT_SUB')?.premiumStatus +
+          (object?.subscriptions?.[0]?.feeType === 'CHECKING'
+            ? subscriptions?.find(subs => subs?.type === 'OBJECT_SUB')?.checkingAccountFee
+            : subscriptions?.find(subs => subs?.type === 'OBJECT_SUB')?.individualAccountFee)
+        : subscriptions?.find(subs => subs?.type === 'OBJECT_SUB')?.defaultStatus +
+          (object?.subscriptions?.[0]?.feeType === 'CHECKING'
+            ? subscriptions?.find(subs => subs?.type === 'OBJECT_SUB')?.checkingAccountFee
+            : subscriptions?.find(subs => subs?.type === 'OBJECT_SUB')?.individualAccountFee)) +
+      '%',
+    [JSON.stringify(subscriptions), JSON.stringify(object)],
+  );
+
+  useEffect(() => {
+    if (!prepayment)
+      setAllownaceGroup({
+        prepayment: minPrepayment,
       });
   }, []);
 
@@ -241,9 +267,26 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
           <p
             style={{ fontSize: px(20), lineHeight: px(20) }}
             className="font-normal text-[#FF0A0A]"
+            onClick={() => setShowPrepayment(true)}
+            aria-hidden
           >
-            20 %
+            {prepayment || minPrepayment}
           </p>
+          <Picker
+            singleItem
+            title="Предоплата"
+            show={showPrepayment}
+            onClose={() => setShowPrepayment(false)}
+            data={{
+              prepayment: interestData.interest.slice(interestData.interest.indexOf(minPrepayment)),
+            }}
+            onChange={({ prepayment }) => setAllownaceGroup({ prepayment })}
+            value={{
+              prepayment,
+            }}
+            button
+            isLine
+          />
         </div>
       </div>
 

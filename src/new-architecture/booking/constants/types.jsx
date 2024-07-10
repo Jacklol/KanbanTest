@@ -33,6 +33,13 @@ export const CategoryTypes = {
   SPORT: 'СПОРТ',
 };
 
+export const PeriodType = {
+  DAY: 'DAY',
+  TWHOUR: 'TWHOUR',
+  NIGHT: 'NIGHT',
+  HOUR: 'HOUR',
+};
+
 export const IMPORTANT_RULES_ARRAY = [
   {
     label:
@@ -69,7 +76,7 @@ export const IconsType = {
       <Icon type={TypesIcon.SHORE} width={px(30.31)} height={px(28.63)} viewBox="0 0 30.31 28.63" />
     ),
     type: [LocationTypes.FISHING],
-    conditions: ['bridge'],
+    conditions: ['bridge', 'pontoon', 'english', 'wild'],
     conditionsUnInclude: [],
   },
   CANOPY: {
@@ -82,7 +89,7 @@ export const IconsType = {
       />
     ),
     type: [LocationTypes.FISHING],
-    conditions: ['cottage', 'bath', 'safari', 'house', 'ecoHouse', 'trailer', 'alcove', 'tent'],
+    conditions: ['tent'],
     conditionsUnInclude: [],
   },
   HOUSEOBJECT: {
@@ -96,7 +103,7 @@ export const IconsType = {
     ),
     type: [LocationTypes.FISHING],
     conditions: ['house', 'ecoHouse', 'trailer'],
-    conditionsUnInclude: ['cottage', 'bath', 'safari'],
+    conditionsUnInclude: [],
   },
   ALCOVE: {
     icon: (
@@ -109,7 +116,7 @@ export const IconsType = {
     ),
     type: [LocationTypes.FISHING, LocationTypes.REST],
     conditions: ['alcove'],
-    conditionsUnInclude: ['cottage', 'bath', 'safari', 'house', 'ecoHouse', 'trailer'],
+    conditionsUnInclude: [],
   },
   FREEZONEICON: {
     icon: <Icon type={TypesIcon.FREEZONEICON} width={px(29)} height={px(28)} viewBox="0 0 29 28" />,
@@ -129,15 +136,15 @@ export const IconsType = {
     ),
     type: [LocationTypes.FISHING, LocationTypes.REST],
     conditions: ['cottage'],
-    conditionsUnInclude: ['free'],
+    conditionsUnInclude: [],
   },
   AWNINGICON: {
     icon: (
       <Icon type={TypesIcon.AWNINGICON} width={px(31)} height={px(25.68)} viewBox="0 0 31 25.68" />
     ),
     type: [LocationTypes.FISHING, LocationTypes.REST],
-    conditions: ['safari', 'tent'],
-    conditionsUnInclude: ['cottage', 'bath'],
+    conditions: ['safary'],
+    conditionsUnInclude: [],
   },
   BATHICON: {
     icon: (
@@ -149,7 +156,7 @@ export const IconsType = {
       />
     ),
     type: [LocationTypes.FISHING, LocationTypes.REST],
-    conditions: ['bath', 'cottage'],
+    conditions: ['bath'],
     conditionsUnInclude: [],
   },
   HOTELICON: {
@@ -310,8 +317,8 @@ export const IconsType = {
         viewBox="0 0 29.25 31.02"
       />
     ),
-    type: [LocationTypes.SERVICE],
-    conditions: ['winterFromIce', 'winter'],
+    type: [LocationTypes.FISHING],
+    conditions: ['winterFromIce'],
     conditionsUnInclude: [],
     label: 'winter_from_ice',
   },
@@ -321,6 +328,7 @@ export const TarifPriceType = {
   DAY: 'ДЕНЬ',
   TWHOUR: 'СУТКИ',
   NIGHT: 'НОЧЬ',
+  HOUR: 'ЧАС',
 };
 
 export const SectorTypes = [
@@ -913,4 +921,5 @@ export default {
   CategoryTypes,
   TarifsTypes,
   IMPORTANT_RULES_ARRAY,
+  PeriodType,
 };

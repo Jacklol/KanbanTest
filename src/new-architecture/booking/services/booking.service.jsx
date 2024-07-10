@@ -2,7 +2,7 @@ import { getObjectReservations } from '@api/booking';
 import { getEvent } from '@api/event';
 import { getLocations } from '@api/location';
 
-export const getBooking = async ({ objectId, activeType, ticketId }) => {
+export const getBooking = async ({ objectId, activeType }) => {
   const [locations, object, objectReservations] = await Promise.all([
     getLocations({ id: objectId })
       .then(({ data }) => data)
@@ -21,10 +21,7 @@ export const getBooking = async ({ objectId, activeType, ticketId }) => {
       }),
   ]);
 
-  // TODO: get tiketData from server use ticketId
-
   return {
-    ticketId,
     locations,
     object,
     objectReservations,

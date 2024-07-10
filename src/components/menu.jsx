@@ -1,5 +1,4 @@
-/* eslint-disable sonarjs/no-duplicate-string */
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
@@ -8,9 +7,13 @@ import { px } from '../new-architecture/utils';
 import { authActiveType } from '../selectors/auth';
 import { TypesIcon } from '../types/TypesIcon';
 
-export const Menu = ({ activeId }) => {
+export const Menu = ({ activeObjectId }) => {
   const navigate = useNavigate();
   const activeType = useSelector(authActiveType);
+  const isActiveId = useMemo(
+    () => activeObjectId === 100_000_000 || activeObjectId === undefined,
+    [activeObjectId],
+  );
 
   return (
     <>
@@ -196,9 +199,9 @@ export const Menu = ({ activeId }) => {
         />
         <CircleButton
           onClick={() => {
-            if (activeId) navigate('/favourites');
+            if (isActiveId) navigate('/favourites');
           }}
-          disabled={!activeId}
+          disabled={!isActiveId}
           style={{
             position: 'absolute',
             top: px(56),
@@ -209,7 +212,7 @@ export const Menu = ({ activeId }) => {
             color: 'white',
           }}
           icon={
-            activeId
+            isActiveId
               ? {
                   type: TypesIcon.STAR,
                   viewBox: '0 0 27.5 26.233',
@@ -247,7 +250,7 @@ export const Menu = ({ activeId }) => {
         <CircleButton
           onClick={() =>
             navigate(
-              activeId
+              isActiveId
                 ? '/profile'
                 : activeType === 'object' || activeType === 'administeredObject'
                   ? '/user-object'
@@ -292,7 +295,7 @@ export const Menu = ({ activeId }) => {
           }}
         />
         <CircleButton
-          disabled={activeId}
+          disabled={isActiveId}
           style={{
             position: 'absolute',
             top: px(256),
@@ -303,7 +306,7 @@ export const Menu = ({ activeId }) => {
             background: '#0A84FE',
           }}
           icon={
-            activeId
+            isActiveId
               ? {
                   type: TypesIcon.CIRCLES,
                   viewBox: '0 0 37.361 41.58',
@@ -322,7 +325,8 @@ export const Menu = ({ activeId }) => {
                 }
           }
         />
-        {activeId ? (
+
+        {isActiveId ? (
           <CircleButton
             disabled
             style={{
@@ -344,22 +348,40 @@ export const Menu = ({ activeId }) => {
             }}
           />
         ) : (
-          // TODO: add button booking for ownrer
-          // activeId this object or not add selected user.id === object created id
           <div
+            className="absolute flex items-center justify-center"
             style={{
-              position: 'absolute',
               top: px(276),
               left: px(237),
               height: px(65),
               width: px(65),
               borderRadius: '50%',
-              background: '#0A84FE',
-              opacity: 0.3,
+              background: '#00064B',
             }}
-          />
+          >
+            <CircleButton
+              onClick={() => {
+                navigate(`/booking/${activeObjectId}`);
+              }}
+              disabled={false}
+              style={{
+                height: px(50),
+                width: px(50),
+                borderRadius: '50%',
+                background: '#0A84FE',
+              }}
+              icon={{
+                type: TypesIcon.GAMESWHITE,
+                viewBox: '0 0 24.13 26.85',
+                width: px(24.13),
+                height: px(26.85),
+                color: 'white',
+              }}
+            />
+          </div>
         )}
-        {activeId ? (
+
+        {isActiveId ? (
           <CircleButton
             disabled
             style={{
@@ -393,7 +415,7 @@ export const Menu = ({ activeId }) => {
             }}
           />
         )}
-        {activeId ? (
+        {isActiveId ? (
           <CircleButton
             disabled
             style={{
@@ -427,7 +449,7 @@ export const Menu = ({ activeId }) => {
             }}
           />
         )}
-        {activeId ? (
+        {isActiveId ? (
           <CircleButton
             disabled
             style={{

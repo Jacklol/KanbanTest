@@ -283,11 +283,10 @@ export const BookingPage = () => {
       />
       <div
         style={{
+          height: '100dvh',
           backgroundImage: `url(${bgBlue})`,
           backgroundRepeat: 'no-repeat',
-          minHeight: px(568),
           backgroundSize: '100%',
-          height: '100dvh',
         }}
       >
         <div
@@ -418,7 +417,7 @@ export const BookingPage = () => {
             borderColor: 'blue',
             marginBottom: px(2),
           }}
-          to={`/booking/${object?.id}/ticket/692`}
+          to={`/booking/${object?.id}/ticket/1700`}
         >
           Demonstration Ticket
         </Link>

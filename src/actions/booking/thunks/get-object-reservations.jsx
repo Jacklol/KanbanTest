@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-import * as authApi from '../../../api/location';
+import * as authApi from '../../../api/booking';
 import { createRequest } from '../../../helpers/api/createRequest';
 
 export const GET_OBJECT_RESERVATIONS = 'booking/getObjectReservations';
