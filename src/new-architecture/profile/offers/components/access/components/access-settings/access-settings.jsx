@@ -125,8 +125,9 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
       });
   }, []);
 
-  const minPrepayment = useMemo(
-    () =>
+  const minPrepayment = useMemo(() => {
+    if (object?.subscriptions?.length === 0) return null;
+    return (
       (object?.subscriptions?.[0]?.cooperationType === 'PREMIUM'
         ? subscriptions?.find(subs => subs?.type === 'OBJECT_SUB')?.premiumStatus +
           (object?.subscriptions?.[0]?.feeType === 'CHECKING'
@@ -135,10 +136,9 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
         : subscriptions?.find(subs => subs?.type === 'OBJECT_SUB')?.defaultStatus +
           (object?.subscriptions?.[0]?.feeType === 'CHECKING'
             ? subscriptions?.find(subs => subs?.type === 'OBJECT_SUB')?.checkingAccountFee
-            : subscriptions?.find(subs => subs?.type === 'OBJECT_SUB')?.individualAccountFee)) +
-      '%',
-    [JSON.stringify(subscriptions), JSON.stringify(object)],
-  );
+            : subscriptions?.find(subs => subs?.type === 'OBJECT_SUB')?.individualAccountFee)) + '%'
+    );
+  }, [JSON.stringify(subscriptions), JSON.stringify(object)]);
 
   useEffect(() => {
     if (!prepayment)
