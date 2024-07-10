@@ -26,7 +26,12 @@ const Stack = () => {
     setData: setObject,
     setUpdateFunction: setUpdateObjectFunction,
   } = useObject();
-  const getData = () => getObject({ objectId: activeId }).then(setObject);
+  const getData = async () => {
+    setObject({ loading: true });
+    await getObject({ objectId: activeId })
+      .then(setObject)
+      .finally(() => setObject({ loading: false }));
+  };
 
   useEffect(() => {
     if (onStack) {

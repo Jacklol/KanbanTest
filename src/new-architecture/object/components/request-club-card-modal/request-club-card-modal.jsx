@@ -16,6 +16,7 @@ export const RequestClubCardModal = ({
 }) => {
   const dispatch = useDispatch();
   const [selectedFiles, setSelectedFiles] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
   const [disabledButtonSubmit, setDisabledButtonSubmit] = useState(false);
   const [values, setValues] = useState({
     message: '',
@@ -38,6 +39,7 @@ export const RequestClubCardModal = ({
   }, [selectedFiles, initialCardId, initialProfileId]);
   const onClickButtonSubmit = async () => {
     try {
+      setIsLoading(true);
       setDisabledButtonSubmit(true);
       const formData = new FormData();
       formData.append('profileId', values?.profileId || '');
@@ -59,6 +61,8 @@ export const RequestClubCardModal = ({
     } catch (error) {
       setDisabledButtonSubmit(false);
       console.error('Error during submission:', error);
+    } finally {
+      setIsLoading(false);
     }
   };
   return (
@@ -158,7 +162,7 @@ export const RequestClubCardModal = ({
           disabled={disabledButtonSubmit}
           onClick={onClickButtonSubmit}
         >
-          Отправить
+          {isLoading ? <span className="loader-btn" /> : 'Отправить'}
         </Button>
         <FileUpload
           uploadButton="Прикрепить JPG подтверждения"
