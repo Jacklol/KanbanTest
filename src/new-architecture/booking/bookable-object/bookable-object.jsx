@@ -141,9 +141,10 @@ export const BookableObject = () => {
         console.log('previewObjectData', previewObjectData);
 
         const { sections } = previewObjectData ?? {};
-        const sectorName =
-          `${sections[0]?.number}, ${PlaceTypes[selectedSection?.place[0]?.name]}` ?? '-';
-        console.log('section name parse', JSON.stringify(sections[0]?.place));
+
+        // const sectorName =
+        //   `${sections[0]?.number}, ${PlaceTypes[selectedSection?.place[0]?.name]}` ?? '-';
+        // console.log('section name parse', JSON.stringify(sections[0]?.place));
 
         data = {
           name: object?.name ?? '-',
@@ -152,11 +153,10 @@ export const BookableObject = () => {
         ${object?.EventContact?.region},
         ${object?.EventContact?.street},
         ${object?.EventContact?.town}`,
-          // locationName: sections[0]?.name ?? '-',
-          locationName: '-',
+          locationName: sections[0]?.location?.name ?? '-',
           sectorName: {
             title: 'Сектор',
-            value: sectorName,
+            // value: sections[0].number ?? '-',
             color: '#39CA1C',
           },
           dateStart: {

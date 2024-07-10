@@ -122,7 +122,12 @@ export const BookingPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-  const isUserOwnerObject = useMemo(() => object?.createdById === userId, [userId, object]);
+  const isUserOwnerObject = useMemo(() => {
+    setBooking({
+      isUserOwnerObject: object?.createdById === userId,
+    });
+    return object?.createdById === userId;
+  }, [userId, object]);
   const arrayOfOffers = useMemo(() => {
     if (typePage === 'OWNERREST') {
       return arrayOfOffersOwnerRest;

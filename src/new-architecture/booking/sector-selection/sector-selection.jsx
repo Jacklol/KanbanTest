@@ -658,7 +658,7 @@ export const SectorSelection = () => {
           setBooking({
             previewObjectData: responceData,
           });
-          navigate(`/booking/:${object?.id}/bookable-object/preview`);
+          navigate(`/booking/${object?.id}/bookable-object/preview`);
         })
         .catch(error => console.error(error));
     }

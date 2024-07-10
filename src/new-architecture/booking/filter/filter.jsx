@@ -677,8 +677,8 @@ export const Filter = () => {
                     borderColor={seletedTariff?.id === period?.id ? '#0A84FE' : '#444444'}
                     key={priceType}
                     price={getPrice(price)}
-                    startTime={periodStart}
-                    endTime={periodEnd}
+                    startTime={periodStart ?? '-'}
+                    endTime={periodEnd ?? '-'}
                     typeTime={priceType}
                     disabled={getDisabled()}
                     bgClassName="transparent rounded-[15%] border-[1px] border-solid border-[#444444]"
