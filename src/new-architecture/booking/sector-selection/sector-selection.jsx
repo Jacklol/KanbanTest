@@ -664,7 +664,7 @@ export const SectorSelection = () => {
             navigate(`/booking/${object?.id}/bookable-object/preview`);
           }
 
-          if (!isUserOwnerObject) {
+          if (isUserOwnerObject) {
             navigate(`/booking/${object?.id}/pause-sport`);
           }
         })
