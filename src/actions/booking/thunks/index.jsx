@@ -3,3 +3,5 @@ export {
   SET_OBJECT_RESERVATIONS_PREVIEW,
   setObjectReservationsPreview,
 } from './set-object-reservations-preview';
+export { SET_PAUSE, setPause } from './set-pause';
+export { SET_SPORT, setSport } from './set-sport';
