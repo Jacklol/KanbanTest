@@ -18,13 +18,13 @@ const Slide = ({ slide, setShowVideo, setVideo }) => (
     className="relative"
     style={{ width: px(146) }}
     onClick={() => {
-      if (slide?.file?.slice(-3).toLowerCase() === 'mp4') {
+      if (slide?.file?.slice(-3).toLowerCase() !== 'pdf') {
         setVideo(slide?.file);
         setShowVideo(true);
       }
     }}
   >
-    {slide?.file?.slice(-3).toLowerCase() === 'mp4' && (
+    {slide?.file?.slice(-3).toLowerCase() !== 'pdf' && (
       <div
         className="absolute"
         style={{

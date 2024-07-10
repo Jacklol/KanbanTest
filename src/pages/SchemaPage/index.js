@@ -319,7 +319,7 @@ export const SchemaPage = () => {
                   fontSize: px(15),
                   lineHeight: px(18),
                 }}
-                accept="application/pdf, video/mp4"
+                accept="application/pdf, video/*"
                 selectedFiles={currentFile ? [currentFile] : []}
                 setSelectedFiles={cb => setFile(cb([currentFile])[1])}
                 styles={{ marginTop: px(20) }}

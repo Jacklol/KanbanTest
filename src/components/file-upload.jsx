@@ -24,7 +24,7 @@ export const FileUpload = ({
     const files = [...event.target.files];
 
     const fileCount = (files?.length || 0) + (selectedFiles?.length || 0);
-    if (fileCount > 3) {
+    if (fileCount > (single ? 1 : 3)) {
       setShowMaxLinitAlert(true);
     } else {
       setSelectedFiles(prevSelectedFiles => [...prevSelectedFiles, ...files]);
@@ -170,7 +170,7 @@ export const FileUpload = ({
       {showMaxLinitAlert && (
         <CustomAlert
           onClickButtonSubmit={() => setShowMaxLinitAlert(false)}
-          title="Максимальное количество фaйлов 3"
+          title={`Максимальное количество фaйлов ${single ? 1 : 3}`}
           single
           buttonRightText="Ок"
         />
