@@ -12,11 +12,11 @@ import { DescriptionPage } from './description';
 import { Filter } from './filter';
 import { Hints } from './hints';
 import { useBooking } from './hooks';
+import { PauseSportPage } from './pause';
 import { SectorSelection } from './sector-selection';
 import { getBooking } from './services/booking.service';
 import { TermsAndConditions } from './terms-and-conditions';
 import { Tiket } from './ticket';
-import { PausePage } from './pause';
 
 const ROUTES = [
   {
@@ -70,8 +70,8 @@ const ROUTES = [
     private_: true,
   },
   {
-    path: '/booking/:id/pause',
-    element: PausePage,
+    path: '/booking/:id/pause-sport',
+    element: PauseSportPage,
     private_: true,
   },
 ];
