@@ -444,7 +444,7 @@ export const Filter = () => {
   const iconActive = useCallback(icon => activeFilters.includes(icon.key), [activeFilters]);
 
   return (
-    <main>
+    <main style={{ background: 'none' }}>
       <Header
         showHeaderTitle
         showLeftBackButton
@@ -454,10 +454,17 @@ export const Filter = () => {
       />
       <div
         style={{
+          position: 'fixed',
+          width: '100%',
           height: '100dvh',
           backgroundImage: `url(${bgBlue})`,
           backgroundRepeat: 'no-repeat',
           backgroundSize: '100%',
+          zIndex: -1,
+        }}
+      />
+      <div
+        style={{
           paddingRight: px(15),
           paddingBottom: px(15),
           paddingLeft: px(15),

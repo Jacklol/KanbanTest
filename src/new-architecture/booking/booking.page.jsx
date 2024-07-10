@@ -273,7 +273,11 @@ export const BookingPage = () => {
   }, [userId, object]);
 
   return (
-    <main>
+    <main
+      style={{
+        background: 'none',
+      }}
+    >
       <Header
         backHandler={() => {
           if (typePage === 'OWNERFISHING' || typePage === 'OWNERREST') {
@@ -288,12 +292,16 @@ export const BookingPage = () => {
       />
       <div
         style={{
+          position: 'fixed',
+          width: '100%',
           height: '100dvh',
           backgroundImage: `url(${bgBlue})`,
           backgroundRepeat: 'no-repeat',
           backgroundSize: '100%',
+          zIndex: -1,
         }}
-      >
+      />
+      <div>
         <div
           className="flex"
           style={{
