@@ -8,6 +8,7 @@ import { AccessReservation } from './access-reservation';
 import { BookableObject } from './bookable-object';
 import { BookingPage } from './booking.page';
 import { BookingProvider } from './context/booking.context';
+import { DescriptionPage } from './description';
 import { Filter } from './filter';
 import { Hints } from './hints';
 import { useBooking } from './hooks';
@@ -30,6 +31,11 @@ const ROUTES = [
   {
     path: '/booking/:id/terms-and-conditions',
     element: TermsAndConditions,
+    private_: true,
+  },
+  {
+    path: '/booking/:id/description',
+    element: DescriptionPage,
     private_: true,
   },
   {
@@ -78,11 +84,10 @@ const Stack = () => {
 
   const match = useMatch(location.pathname.replaceAll(/\d+/g, ':id'));
   const objectId = match?.params?.id;
-  const ticketId = match?.params?.ticketId;
 
   const getData = () => {
     setBooking({ loading: true });
-    getBooking({ objectId, activeType, ticketId })
+    getBooking({ objectId, activeType })
       .then(setBooking)
       .finally(() => setBooking({ loading: false }));
   };

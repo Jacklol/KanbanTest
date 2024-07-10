@@ -14,7 +14,13 @@ import { Button, LoaderComponent } from '../../../../../components';
 import { px } from '../../../../../constants/Px';
 import { authActiveIdSelector } from '../../../../../selectors/auth';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { CircleButton, PeriodSetter, ScrollButtonsContainer, Textarea } from '../../../../shared';
+import {
+  CircleButton,
+  PeriodSetter,
+  Picker,
+  ScrollButtonsContainer,
+  Textarea,
+} from '../../../../shared';
 import { CheckboxFieldGroup } from '../../../../shared/checkbox-field-group';
 import { capitalizeFirstLetter } from '../../../../utils';
 import { useCompetition } from '../../../hooks';
@@ -47,6 +53,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
     direction,
     fishType,
     rules,
+    registrationStartTimezone,
   } = defaultInformation || {};
 
   const [calendar, setCalendar] = useState(rules ? rules[0] : '');
@@ -60,6 +67,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
   const [end, setEnd] = useState(periodEnd);
   const [startReg, setStartReg] = useState(registrationStart);
   const [enabled, setEnabled] = useState(false);
+  const [showTimeZone, setShowTimeZone] = useState(false);
 
   const [dataForRequest, setDataForRequest] = useState({
     placeDescription: '',
@@ -74,6 +82,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
     program: '',
     periodStart: '',
     periodEnd: '',
+    registrationStartTimezone: '',
     registrationStart: '',
     tournamentType: [],
     participantType: [],
@@ -205,100 +214,131 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
             setFields({ perticipantsNumber: capitalizeFirstLetter(perticipantsNumber) })
           }
         />
-        <div>
-          <p
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-              opacity: 0.5,
-              fontWeight: 400,
-              paddingLeft: px(18),
-            }}
-          >
-            Старт регистрации
-          </p>
-          <div className="flex justify-between">
-            <PeriodSetter start={startReg} onChangeStart={setStartReg} />
-            <div style={{ marginBottom: px(19) }}>
-              <div
-                style={{
-                  gap: px(14),
-                }}
-                className="flex"
-              >
-                <div className="flex flex-col">
-                  <p
-                    style={{
-                      fontSize: px(15),
-                      lineHeight: px(20),
-                    }}
-                    className="font-normal opacity-50"
-                  >
-                    Часовой пояс
-                  </p>
-                  <div
-                    style={{
-                      gap: px(10),
-                    }}
-                    className="flex flex-row"
-                  >
-                    <div>
-                      <p
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                          paddingBottom: px(13),
-                        }}
-                        className="font-normal  opacity-50"
-                      >
-                        Время
-                      </p>
-                      <p
-                        style={{
-                          fontSize: px(20),
-                          lineHeight: px(26),
-                        }}
-                        className="font-normal text-black"
-                        aria-hidden
-                      >
-                        МСК
-                      </p>
-                      <hr
-                        className="text-black opacity-30"
-                        style={{
-                          marginTop: px(5),
-                        }}
-                      />
-                    </div>
-                    <div>
-                      <p
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                          height: px(33),
-                          paddingBottom: px(13),
-                        }}
-                        className="font-normal  opacity-50"
-                      />
-                      <p
-                        style={{
-                          fontSize: px(20),
-                          lineHeight: px(26),
-                          width: px(77),
-                        }}
-                        className="font-normal text-black"
-                        aria-hidden
-                      >
-                        + 0
-                      </p>
-                      <hr
-                        className="text-black opacity-30"
-                        style={{
-                          marginTop: px(5),
-                        }}
-                      />
-                    </div>
+        <p
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+            opacity: 0.5,
+            fontWeight: 400,
+            paddingLeft: px(18),
+          }}
+        >
+          Старт регистрации
+        </p>
+        <div className="flex justify-between">
+          <PeriodSetter start={startReg} onChangeStart={setStartReg} />
+          <div style={{ marginBottom: px(19) }}>
+            <div
+              style={{
+                gap: px(14),
+              }}
+              className="flex"
+            >
+              <div className="flex flex-col">
+                <p
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                  }}
+                  className="font-normal opacity-50"
+                >
+                  Часовой пояс
+                </p>
+                <div
+                  style={{
+                    gap: px(10),
+                  }}
+                  className="flex flex-row"
+                >
+                  <div>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        paddingBottom: px(13),
+                      }}
+                      className="font-normal  opacity-50"
+                    >
+                      Время
+                    </p>
+                    <p
+                      style={{
+                        fontSize: px(20),
+                        lineHeight: px(26),
+                      }}
+                      className="font-normal text-black"
+                      aria-hidden
+                    >
+                      МСК
+                    </p>
+                    <hr
+                      className="text-black opacity-30"
+                      style={{
+                        marginTop: px(5),
+                      }}
+                    />
                   </div>
+                  <div>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        height: px(33),
+                        paddingBottom: px(13),
+                      }}
+                      className="font-normal  opacity-50"
+                    />
+                    <p
+                      style={{
+                        fontSize: px(20),
+                        lineHeight: px(26),
+                        width: px(77),
+                      }}
+                      className="font-normal text-black"
+                      aria-hidden
+                      onClick={() => setShowTimeZone(true)}
+                    >
+                      {dataForRequest?.registrationStartTimezone || '+ 0'}
+                    </p>
+                    <hr
+                      className="text-black opacity-30"
+                      style={{
+                        marginTop: px(5),
+                      }}
+                    />
+                  </div>
+                  <Picker
+                    singleItem
+                    title="Часовой пояс"
+                    show={showTimeZone}
+                    onClose={() => setShowTimeZone(false)}
+                    data={{
+                      registrationStartTimezone: [
+                        'МСК\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0-1',
+                        'МСК\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0-\u00A0\u00A0\u00A0',
+                        'МСК\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0+1',
+                        'МСК\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0+2',
+                        'МСК\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0+3',
+                        'МСК\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0+4',
+                        'МСК\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0+5',
+                        'МСК\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0+6',
+                        'МСК\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0+7',
+                        'МСК\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0+8',
+                        'МСК\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0+9',
+                      ],
+                    }}
+                    onChange={({ registrationStartTimezone }) =>
+                      setFields({
+                        registrationStartTimezone: registrationStartTimezone
+                          ?.replace('\u00A0', '')
+                          .replace('МСК', '')
+                          .trim(),
+                      })
+                    }
+                    value={registrationStartTimezone || '+ 0'}
+                    button
+                    isLine
+                  />
                 </div>
               </div>
             </div>

@@ -8,9 +8,12 @@ import { getProfile } from '../../actions/profile';
 import { TypesIcon } from '../../types/TypesIcon';
 import { Dropdown, Icon } from '../shared';
 import { px } from '../utils';
+import { LocationTypes } from './constants/types';
 import { useBooking } from './hooks';
 import { CalendarModal } from './shared/calendar-modal';
+import { ClockModal } from './shared/clock-modal';
 import { Header } from './shared/header';
+import { ReservationListModal } from './shared/reservation-list-modal';
 import { SearchSportModal } from './shared/search-sport-modal';
 
 const fisshingOffer = {
@@ -106,7 +109,9 @@ export const BookingPage = () => {
 
   const [userId, setUserId] = useState(null);
   const [typePage, setTypePage] = useState('FISHING');
-  const [showCalendarModal, setShowCalendarModal] = useState(true);
+  const [showCalendarModal, setShowCalendarModal] = useState(false);
+  const [showClockModal, setShowClockModal] = useState(false);
+  const [showReservationsListModal, setShowReservationsListModal] = useState(false);
   const { pathname } = useLocation();
   const dispatch = useDispatch();
 
@@ -148,7 +153,19 @@ export const BookingPage = () => {
       const locationsFound = locations?.find(item => item.type === el.type);
 
       const isActive = () => {
-        if (el.type === 'PAUSE' || el.type === 'SPORT') {
+        if (el.type === LocationTypes.PAUSE || el.type === LocationTypes.SPORT) {
+          return false;
+        }
+
+        if (el.type === LocationTypes.SERVICE) {
+          return false;
+        }
+
+        // TODO: if el.type === 'REST' && "SERVICES" and this object have not sectors set unactive
+        if (
+          (el.type === 'REST' || el.type === 'SERVICE') &&
+          locationsFound?.sections?.lenght <= 0
+        ) {
           return false;
         }
 
@@ -162,8 +179,9 @@ export const BookingPage = () => {
             setBooking({ selectedLocationId });
 
             if (
-              el.type === 'FISHING' &&
-              locations.find(item => item.id === selectedLocationId).type === 'FISHING'
+              !isUserOwnerObject &&
+              el.type === LocationTypes.FISHING &&
+              locations.find(item => item.id === selectedLocationId).type === LocationTypes.FISHING
             ) {
               navigate(`/booking/${object?.id}/filter`);
               return;
@@ -176,8 +194,8 @@ export const BookingPage = () => {
             }
 
             if (isUserOwnerObject && selectedLocationId === locationsFound?.id) {
-              if (el.type === 'FISHING') {
-                if (typePage === 'FISHING') {
+              if (el.type === LocationTypes.FISHING) {
+                if (typePage === LocationTypes.FISHING) {
                   setTypePage('OWNERFISHING');
                   return;
                 }
@@ -194,13 +212,15 @@ export const BookingPage = () => {
                 navigate(`/booking/${object?.id}/filter`);
               }
 
-              if (el.type === 'PAUSE' || el.type === 'SPORT') {
+              if (el.type === LocationTypes.PAUSE || el.type === LocationTypes.SPORT) {
                 navigate('#');
               }
             }
           }}
           key={el.name}
-          className="border-[#444444] hover:border-[#0A84FE]"
+          className={`border-[#444444] 
+          ${el.type === LocationTypes.PAUSE ? 'hover:border-[#FAFA06]' : 'hover:border-[#0A84FE]'} 
+          ${el.type === LocationTypes.SPORT ? 'hover:border-[#FE00FF]' : 'hover:border-[#0A84FE]'}`}
           type="button"
           style={{
             width: px(90),
@@ -263,11 +283,10 @@ export const BookingPage = () => {
       />
       <div
         style={{
+          height: '100dvh',
           backgroundImage: `url(${bgBlue})`,
           backgroundRepeat: 'no-repeat',
-          minHeight: px(568),
           backgroundSize: '100%',
-          height: '100dvh',
         }}
       >
         <div
@@ -320,34 +339,6 @@ export const BookingPage = () => {
         </div>
       </div>
       {/* TODO: remove this test code start: */}
-      {object?.id ? (
-        <div>
-          <br />
-          <Link
-            onClick={() => {
-              setBooking({
-                selectedLocationId: 692,
-                selectedAllowanceSectionGroups: 43,
-              });
-            }}
-            style={{
-              display: 'inline-block',
-              fontSize: px(15),
-              color: '#0A84FE',
-              fontWeight: 400,
-              lineHeight: px(18),
-              padding: px(10),
-              borderWidth: px(1),
-              borderColor: 'blue',
-              marginBottom: px(2),
-            }}
-            to={`/booking/${object?.id}/access-reservation`}
-          >
-            Demonstration Acets
-          </Link>
-        </div>
-      ) : null}
-
       <button
         style={{
           fontSize: px(15),
@@ -368,35 +359,12 @@ export const BookingPage = () => {
       </button>
       {show && <SearchSportModal />}
       <CalendarModal show={showCalendarModal} onClose={() => setShowCalendarModal(false)} />
+      <ClockModal show={showClockModal} onClose={() => setShowClockModal(false)} />
+      <ReservationListModal
+        show={showReservationsListModal}
+        onClose={() => setShowReservationsListModal(false)}
+      />
       <div>
-        <Link
-          onClick={() => {
-            setBooking({
-              selectedLocationId: 868,
-              selectedSectionId: 871,
-              slectedPriceId: 90,
-              slectedRatesId: 289,
-              selectedDate: { startDate: 'ПТ, 09 авг', dateEnd: 'ПТ, 09 авг' },
-              // TODO: tiketId from server in service
-              tiketId: false,
-              people: '0 + 1',
-            });
-          }}
-          style={{
-            display: 'inline-block',
-            fontSize: px(15),
-            color: '#0A84FE',
-            fontWeight: 400,
-            lineHeight: px(18),
-            padding: px(10),
-            borderWidth: px(1),
-            borderColor: 'blue',
-            marginBottom: px(2),
-          }}
-          to={`/booking/${object?.id}/bookable-object/preview`}
-        >
-          Demonstration Bookable Object
-        </Link>
         <Link
           onClick={() => {
             setBooking({
@@ -449,7 +417,7 @@ export const BookingPage = () => {
             borderColor: 'blue',
             marginBottom: px(2),
           }}
-          to={`/booking/${object?.id}/ticket/692`}
+          to={`/booking/${object?.id}/ticket/1700`}
         >
           Demonstration Ticket
         </Link>
@@ -470,6 +438,42 @@ export const BookingPage = () => {
           }}
         >
           Demonstration Calendar Modal
+        </button>
+        <button
+          style={{
+            fontSize: px(15),
+            fontWeight: 400,
+            lineHeight: px(18),
+            color: '#0A84FE',
+            padding: px(10),
+            borderWidth: px(1),
+            borderColor: 'blue',
+            marginBottom: px(2),
+          }}
+          type="button"
+          onClick={() => {
+            setShowClockModal(true);
+          }}
+        >
+          Demonstration Clock Modal
+        </button>
+        <button
+          style={{
+            fontSize: px(15),
+            fontWeight: 400,
+            lineHeight: px(18),
+            color: '#0A84FE',
+            padding: px(10),
+            borderWidth: px(1),
+            borderColor: 'blue',
+            marginBottom: px(2),
+          }}
+          type="button"
+          onClick={() => {
+            setShowReservationsListModal(true);
+          }}
+        >
+          Demonstration Reservations List Modal
         </button>
       </div>
       {/* TODO: remove this test code end */}

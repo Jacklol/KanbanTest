@@ -5,7 +5,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 
 import { px } from '../../../../../../utils';
 import { INITIAL_STATE } from '../../../../../constants';
-import { useProfile } from '../../../../../hooks';
 import {
   AlcoveIcon,
   AwningIcon,
@@ -41,12 +40,17 @@ const orderObject = unordered =>
     }, {});
 
 // eslint-disable-next-line sonarjs/cognitive-complexity
-export const Sector = ({ sector, active, onClick, id }) => {
+export const Sector = ({
+  sector,
+  active,
+  onClick,
+  id,
+  locations,
+  selectedLocationId,
+  isBookingStyle = false,
+}) => {
   const [promotion, setPromotion] = useState(0);
-  const {
-    data: { locations, selectedLocationId },
-  } = useProfile();
-
+  
   useEffect(() => {
     const promotionArr = locations
       ?.find(item => item.id === selectedLocationId)
@@ -106,7 +110,6 @@ export const Sector = ({ sector, active, onClick, id }) => {
     [JSON.stringify(sector)],
   );
 
-
   const getTspanPromotion = () => {
     if (promotion <= 9 && promotion <= 99) {
       return (
@@ -155,27 +158,55 @@ export const Sector = ({ sector, active, onClick, id }) => {
     );
   };
 
-  return (
-    <div
-      style={{
-        width: px(90),
-        height: px(90),
-        borderRadius: px(15),
-        border: active ? `${px(1)} solid #0A84FE` : `${px(1)} solid black`,
-      }}
-      className={`relative ${
-        active ||
+  const getStyleContainer = useMemo(
+    () =>
+      isBookingStyle
+        ? {
+            width: px(90),
+            height: px(90),
+            borderRadius: px(15),
+            borderWidth: px(1),
+            borderColor: active ? '#0A84FE' : '#444444',
+            backgroundColor: 'none',
+          }
+        : {
+            width: px(90),
+            height: px(90),
+            borderRadius: px(15),
+            borderWidth: px(1),
+            borderColor: active ? '#0A84FE' : 'black',
+            backgroundColor:
+              active ||
+              isDefault ||
+              (sector?.number === '' &&
+                (!sector?.place || sector?.place.length === 0) &&
+                !sector?.watersideObject &&
+                !sector?.services)
+                ? '#FFFFFF'
+                : '#212B35',
+          },
+    [isBookingStyle, active],
+  );
+
+  // eslint-disable-next-line consistent-return
+  const getIconColor = useMemo(() => {
+    if (isBookingStyle) {
+      return '#FFFFFF';
+    }
+    if (!isBookingStyle) {
+      return active ||
         isDefault ||
         (sector?.number === '' &&
           (!sector?.place || sector?.place.length === 0) &&
           !sector?.watersideObject &&
           !sector?.services)
-          ? 'bg-[#FFFFFF]'
-          : 'bg-[#212B35]'
-      }`}
-      onClick={onClick}
-      onKeyDown={onClick}
-    >
+        ? '#212B35'
+        : '#FFFFFF';
+    }
+  }, [isBookingStyle, active]);
+
+  return (
+    <div style={getStyleContainer} className="relative" onClick={onClick} onKeyDown={onClick}>
       {promotion !== 0 && (
         <div
           style={{
@@ -249,7 +280,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
             style={{
               height: px(47),
               width: px(39),
-              color: active ? '#000000' : '#FFFFFF',
+              color: getIconColor,
             }}
           />
         </div>
@@ -265,7 +296,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
             style={{
               width: px(35),
               height: px(32),
-              color: active ? '#000000' : '#FFFFFF',
+              color: getIconColor,
             }}
           />
         </div>
@@ -281,7 +312,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
             style={{
               width: px(53),
               height: px(43),
-              color: active ? '#000000' : '#FFFFFF',
+              color: getIconColor,
             }}
           />
         </div>
@@ -297,7 +328,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
             style={{
               width: px(57),
               height: px(25),
-              color: active ? '#000000' : '#FFFFFF',
+              color: getIconColor,
             }}
           />
         </div>
@@ -313,7 +344,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
             style={{
               width: px(41),
               height: px(27),
-              color: active ? '#000000' : '#FFFFFF',
+              color: getIconColor,
             }}
           />
         </div>
@@ -329,7 +360,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
             style={{
               width: px(33),
               height: px(41),
-              color: active ? '#000000' : '#FFFFFF',
+              color: getIconColor,
             }}
           />
         </div>
@@ -345,7 +376,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
             style={{
               width: px(30),
               height: px(31),
-              color: active ? '#000000' : '#FFFFFF',
+              color: getIconColor,
             }}
           />
         </div>
@@ -361,7 +392,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
             style={{
               width: px(47),
               height: px(47),
-              color: active ? '#000000' : '#FFFFFF',
+              color: getIconColor,
             }}
           />
         </div>
@@ -377,7 +408,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
             style={{
               width: px(57),
               height: px(36),
-              color: active ? '#000000' : '#FFFFFF',
+              color: getIconColor,
             }}
           />
         </div>
@@ -393,7 +424,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
             style={{
               width: px(39),
               height: px(37),
-              color: active ? '#000000' : '#FFFFFF',
+              color: getIconColor,
             }}
           />
         </div>
@@ -409,7 +440,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
             style={{
               width: px(54),
               height: px(37),
-              color: active ? '#000000' : '#FFFFFF',
+              color: getIconColor,
             }}
           />
         </div>
@@ -425,7 +456,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
             style={{
               width: px(31),
               height: px(32),
-              color: active ? '#000000' : '#FFFFFF',
+              color: getIconColor,
             }}
           />
         </div>
@@ -445,7 +476,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
                   style={{
                     width: px(40),
                     height: px(27),
-                    color: active ? '#000000' : '#FFFFFF',
+                    color: getIconColor,
                   }}
                 />
               ) : sector?.watersideObject?.includes?.('bath') ? (
@@ -453,7 +484,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
                   style={{
                     height: px(33),
                     width: px(36),
-                    color: active ? '#000000' : '#FFFFFF',
+                    color: getIconColor,
                   }}
                 />
               ) : sector?.watersideObject?.includes?.('safari') ? (
@@ -461,7 +492,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
                   style={{
                     width: px(33),
                     height: px(28),
-                    color: active ? '#000000' : '#FFFFFF',
+                    color: getIconColor,
                   }}
                 />
               ) : sector?.watersideObject?.includes?.('house') ||
@@ -471,7 +502,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
                   style={{
                     height: px(31),
                     width: px(27),
-                    color: active ? '#000000' : '#FFFFFF',
+                    color: getIconColor,
                   }}
                 />
               ) : sector?.watersideObject?.includes?.('alcove') ? (
@@ -479,7 +510,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
                   style={{
                     height: px(27),
                     width: px(35),
-                    color: active ? '#000000' : '#FFFFFF',
+                    color: getIconColor,
                   }}
                 />
               ) : sector?.watersideObject?.includes?.('tent') ? (
@@ -487,7 +518,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
                   style={{
                     height: px(27),
                     width: px(35),
-                    color: active ? '#000000' : '#FFFFFF',
+                    color: getIconColor,
                   }}
                 />
               ) : sector?.watersideObject?.includes?.('hotel') ? (
@@ -495,7 +526,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
                   style={{
                     height: px(34.262),
                     width: px(29.446),
-                    color: active ? '#000000' : '#FFFFFF',
+                    color: getIconColor,
                   }}
                 />
               ) : sector?.services?.find?.(i => i?.startsWith?.('lure')) ? (
@@ -503,7 +534,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
                   style={{
                     width: px(27),
                     height: px(24),
-                    color: active ? '#000000' : '#FFFFFF',
+                    color: getIconColor,
                   }}
                 />
               ) : isDefault ||
@@ -517,7 +548,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
                   style={{
                     width: px(31),
                     height: px(29),
-                    color: active ? '#000000' : '#FFFFFF',
+                    color: getIconColor,
                   }}
                 />
               )}
@@ -532,8 +563,10 @@ export const Sector = ({ sector, active, onClick, id }) => {
                   sector?.number?.length === 3 ? 26 : sector?.number?.length > 3 ? 20 : 43,
                 ),
                 paddingTop: px(sector?.number?.length >= 3 ? 10 : 0),
+
+                color: getIconColor,
               }}
-              className={`${active ? 'text-[#000000]' : 'text-[#FFFFFF]'} font-normal opacity-50`}
+              className="font-normal opacity-50"
             >
               {sector?.number}
             </p>
@@ -569,10 +602,9 @@ export const Sector = ({ sector, active, onClick, id }) => {
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
+                    color: getIconColor,
                   }}
-                  className={`${
-                    active ? 'text-[#000000]' : 'text-[#FFFFFF]'
-                  } text-center font-normal opacity-50`}
+                  className="text-center font-normal opacity-50"
                 >
                   сектор
                 </p>

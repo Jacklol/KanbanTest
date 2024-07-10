@@ -1,4 +1,6 @@
-import bgBlue from '@assets/images/bg-blue-c.jpg';
+import bgBlue from '@assets/images/bg-blue.jpg';
+import clnd from '@assets/images/clnd.png';
+import schema from '@assets/images/schema.png';
 import { px } from '@utils';
 import React from 'react';
 
@@ -12,11 +14,10 @@ export const Hints = () => (
     <Header showHeaderTitle showLeftBackButton={false} />
     <div
       style={{
+        height: '100dvh',
         backgroundImage: `url(${bgBlue})`,
         backgroundRepeat: 'no-repeat',
-        minHeight: px(568),
         backgroundSize: '100%',
-        backgroundColor: '#000',
         paddingTop: px(19),
         paddingBottom: px(60),
       }}

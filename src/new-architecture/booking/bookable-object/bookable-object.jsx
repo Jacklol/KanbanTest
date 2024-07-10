@@ -10,29 +10,9 @@ import { getProfile } from '../../../actions/profile';
 import { cardHolderFind } from '../../../api/card-holder';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../shared';
+import { CategoryTypes, PlaceTypes, TarifsTypes } from '../constants/types';
 import { useBooking } from '../hooks';
 import { Header } from '../shared/header';
-
-const PlaceTypes = {
-  bridge: 'мостик',
-  pontoon: 'пантон',
-  english: 'английский',
-  wild: 'дикий берег',
-};
-
-const CategoryTypes = {
-  FISHING: 'РЫБАЛКА',
-  REST: 'ОТДЫХ',
-  SERVICE: 'УСЛУГИ',
-  PAUSE: 'ПАУЗА',
-  SPORT: 'СПОРТ',
-};
-const TarifsTypes = {
-  HOUR: 'ЧАС',
-  DAY: 'ДЕНЬ',
-  NIGHT: 'НОЧЬ',
-  TWHOUR: 'СУТКИ',
-};
 
 export const BookableObject = () => {
   const { pathname } = useLocation();
@@ -41,25 +21,30 @@ export const BookableObject = () => {
   const [userCartHolder, setUserCartHolder] = useState(null);
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
   const {
     data: {
       locations,
       object,
       selectedLocationId,
-      selectedSectionId,
-      slectedPriceId,
-      slectedRatesId,
-      selectedDate,
+      selectedSectorId,
+      selectedPriceId,
+      selectedPrice,
+      selectedRatesId,
+      calendarData,
       ticketId,
       people,
+      filterData,
     },
   } = useBooking();
+
+  console.log('calendarData', calendarData);
 
   useLayoutEffect(() => {
     // TODO: refactoring set cardHolder to bookingContext on booking page ore service
     dispatch(getProfile()).then(res => setUser(res.payload.data));
     setIsUserOwnerObject(object?.createdById === user?.id);
-  }, []);
+  }, [locations]);
 
   useLayoutEffect(() => {
     // TODO: refactoring set cardHolder to bookingContext on booking page ore service
@@ -104,19 +89,23 @@ export const BookableObject = () => {
     }
 
     if (!ticketId) {
-      console.log('locations', locations);
       let economy = 0;
-      let coast = '-';
+      // let coast = '-';
       let prepayment = '-';
       let surcharge = '-';
       let paymentAfterCheckIn = '-';
 
       const selectedLocatioData = locations?.find(item => item.id === selectedLocationId);
       const selectedSection = selectedLocatioData?.sections?.find(
-        item => item.id === selectedSectionId,
+        item => item.id === selectedSectorId,
       );
-      const selectedPrice = selectedLocatioData?.prices?.find(item => item.id === slectedPriceId);
-      const selecterRates = selectedPrice?.rates.find(item => item.id === slectedRatesId);
+
+      const selectedPriceArray = selectedLocatioData?.prices?.find(
+        item => item.id === selectedPriceId,
+      );
+
+      const selecterRates = selectedPriceArray?.rates.find(item => item.id === selectedRatesId);
+
       const sectorName =
         `${selectedSection?.number}, ${PlaceTypes[selectedSection?.place[0]?.name]}` ?? '-';
 
@@ -127,19 +116,23 @@ export const BookableObject = () => {
         economy = 0;
       }
 
-      if (selecterRates?.cost) {
-        coast = selecterRates.cost - economy && '-';
-      }
+      // if (selecterRates?.cost) {
+      //   coast = selecterRates.cost - economy && '-';
+      // }
 
-      if (selecterRates?.deposit && selecterRates?.cost) {
-        prepayment = `${(selecterRates.deposit / selecterRates.cost) * 100} %`;
-        surcharge = `${100 - (selecterRates.deposit / selecterRates.cost) * 100} %`;
-        paymentAfterCheckIn = selecterRates.cost - selecterRates.deposit;
+      if (selecterRates?.deposit && selectedPrice) {
+        prepayment = `${((Number(selecterRates?.deposit) / Number(selectedPrice)) * 100).toFixed(2)} %`;
+        surcharge = `${(100 - (Number(selecterRates?.deposit) / Number(selectedPrice)) * 100).toFixed(2)} %`;
+        paymentAfterCheckIn = Number(selectedPrice) - Number(selecterRates?.deposit);
       }
 
       data = {
         name: object?.name ?? '-',
-        address: `${object?.region} ${object?.address}` ?? '-',
+        address: `${object?.EventContact?.country},
+        ${object?.EventContact?.district},
+        ${object?.EventContact?.region},
+        ${object?.EventContact?.street},
+        ${object?.EventContact?.town}`,
         locationName: selectedLocatioData?.name ?? '-',
         sectorName: {
           title: 'Сектор',
@@ -148,20 +141,20 @@ export const BookableObject = () => {
         },
         dateStart: {
           title: 'РЕГИСТРАЦИЯ ЗАЕЗДА',
-          value: selectedDate?.startDate ?? '-',
-          timeValue: selecterRates?.periodStart ?? '-',
+          value: calendarData?.startDate ?? '-',
+          timeValue: filterData?.seletedTariff?.periodStart ?? '-',
         },
         dateEnd: {
           title: 'РЕГИСТРАЦИЯ ОТЪЕЗДА',
-          value: selectedDate.dateEnd ?? '-',
-          timeValue: selecterRates?.periodEnd ?? '-',
+          value: calendarData?.endDate ?? '-',
+          timeValue: filterData?.seletedTariff?.periodEnd ?? '-',
         },
         type: {
           title: 'КАТЕГОРИЯ',
           value: CategoryTypes[selectedSection?.type] ?? '-',
           color: 'white',
         },
-        coast: { title: 'СТОИМОСТЬ (₽)', value: coast, color: 'white' },
+        coast: { title: 'СТОИМОСТЬ (₽)', value: selectedPrice ?? '-', color: 'white' },
         economy: {
           title: 'ЭКОНОМИЯ (₽)',
           value: economy ?? '-',
@@ -173,9 +166,10 @@ export const BookableObject = () => {
         },
         rateType: {
           title: 'ТАРИФ',
-          value: TarifsTypes[selecterRates?.type] ?? '-',
+          value: TarifsTypes[filterData?.seletedTariff?.type] ?? '-',
           color: 'white',
         },
+        // TODO: ask about sale
         saleType: { title: 'СКИДКА', value: findeClubCart?.cardDiscount, color: 'white' },
         prepayment: {
           title: 'ПРЕДОПЛАТА',
@@ -206,7 +200,7 @@ export const BookableObject = () => {
     }
 
     return data;
-  }, [locations, selectedLocationId, selectedSectionId, object, user, ticketId, findeClubCart]);
+  }, [locations, selectedLocationId, selectedSectorId, object, user, ticketId, findeClubCart]);
 
   const dataPaymentBack = useMemo(
     // TODO: send Data Form server about payment back
@@ -249,15 +243,13 @@ export const BookableObject = () => {
       <div
         className="flex flex-col items-center"
         style={{
-          minHeight: px(568),
+          height: '100dvh',
           paddingTop: px(14),
           paddingRight: px(15),
           paddingLeft: px(15),
           backgroundImage: `url(${bgBlue})`,
+          backgroundSize: '100%',
           backgroundRepeat: 'no-repeat',
-          backgroundSize: '100% auto',
-          backgroundPosition: 'center top',
-          backgroundAttachment: 'fixed',
         }}
       >
         <button
@@ -878,7 +870,6 @@ export const BookableObject = () => {
             }}
             onClick={() => {
               // TODO: add method go ty payment
-              console.log('go ty payment');
             }}
           />
         )}

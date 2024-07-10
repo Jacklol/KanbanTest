@@ -10,9 +10,11 @@ export const Header = ({
   backHandler,
   showLeftBackButton = false,
   showHeaderTitle = false,
+  headerTitleText = false,
   showCrossButton = true,
   rightChildElement = false,
   showLeftIconElement = true,
+  topMargin = 10,
 }) => {
   const navigate = useNavigate();
   const {
@@ -30,7 +32,7 @@ export const Header = ({
       style={{
         maxHeight: px(60),
         width: '100%',
-        paddingTop: px(10),
+        marginTop: px(topMargin),
         paddingRight: px(28),
         paddingBottom: px(5),
         paddingLeft: px(15),
@@ -110,7 +112,7 @@ export const Header = ({
               fontSize: px(17),
             }}
           >
-            Бронирование
+            {headerTitleText || 'Бронирование'}
           </h4>
         ) : (
           <span />
@@ -143,15 +145,15 @@ export const Header = ({
             fill="black"
           />
         </button>
+      ) : rightChildElement ? (
+        { ...rightChildElement }
       ) : (
         <div
           style={{
             width: px(17),
             height: px(17),
           }}
-        >
-          {rightChildElement && { rightChildElement }}
-        </div>
+        />
       )}
     </div>
   );
