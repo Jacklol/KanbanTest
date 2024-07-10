@@ -71,6 +71,7 @@ export const SectorSelection = () => {
       selectedLocationId,
       objectReservations,
       selectedRatesId,
+      isUserOwnerObject,
     },
   } = useBooking();
 
@@ -658,7 +659,14 @@ export const SectorSelection = () => {
           setBooking({
             previewObjectData: responceData,
           });
-          navigate(`/booking/${object?.id}/bookable-object/preview`);
+
+          if (!isUserOwnerObject) {
+            navigate(`/booking/${object?.id}/bookable-object/preview`);
+          }
+
+          if (!isUserOwnerObject) {
+            navigate(`/booking/${object?.id}/pause-sport`);
+          }
         })
         .catch(error => console.error(error));
     }
