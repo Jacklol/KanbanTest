@@ -1,1 +1,1 @@
-export { PausePage } from './pause.page';
+export { PauseSportPage } from './pause.page';

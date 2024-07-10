@@ -39,7 +39,7 @@ const currentFields = {
 
 const type = LocationTypes.PAUSE;
 
-export const PausePage = () => {
+export const PauseSportPage = () => {
   const [showPicker, setShowPicker] = useState(false);
   const [pickerId, setPickerId] = useState(1);
   const [fields, setFields] = useState(currentFields);
@@ -293,4 +293,4 @@ export const PausePage = () => {
     </main>
   );
 };
-export default PausePage;
+export default PauseSportPage;
