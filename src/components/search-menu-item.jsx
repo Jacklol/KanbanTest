@@ -1,12 +1,13 @@
+/* eslint-disable react/jsx-no-useless-fragment */
 import React from 'react';
-import { Icon } from './Icon';
-import { px } from '../constants/Px';
 import { useNavigate } from 'react-router';
+
+import { px } from '../constants/Px';
+import { Icon } from './Icon';
 
 export const SearchMenuItem = ({
   svg,
   title,
-  border,
   strong,
   isCountry,
   handleMenuItemClick,
@@ -20,28 +21,25 @@ export const SearchMenuItem = ({
       navigate('/preferences');
     } else if (handleMenuItemClick) {
       handleMenuItemClick(index);
-      // navigate('/item-filter', { state: { selectedItem: selectedItem } });
+      navigate('/item-filter', { state: { selectedItem } });
     }
   };
 
   return (
-    <div
-      className={`search-menu-item${border ? ' border-bottom' : ''}`}
-      onClick={handleSearchMenuItemClick}
-    >
+    <div aria-hidden className="search-menu-item" onClick={handleSearchMenuItemClick}>
       {title ? (
-        <img src={`${import.meta.env.VITE_REACT_APP_SITE_URL}${svg}`} />
+        <img src={`${import.meta.env.VITE_REACT_APP_SITE_URL}${svg}`} alt="icon" />
       ) : (
         <>
           {selectedPreferences.svgUrl ? (
             <Icon
-              viewBox='0 0 22 14.66'
+              viewBox="0 0 22 14.66"
               width={px(22)}
               height={px(14.66)}
               type={selectedPreferences.svgUrl}
             />
           ) : (
-            <img src={`${selectedPreferences.iconUrl}`} />
+            <img src={`${selectedPreferences.iconUrl}`} alt="icon" />
           )}
         </>
       )}

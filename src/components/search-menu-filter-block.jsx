@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from 'react';
 
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
-import Checkbox from './checkbox';
+import { Checkbox } from './checkbox';
 import { Icon } from './Icon';
 import { SearchMenuFilterBlockItem } from './search-menu-filter-block-item';
 import { StateContext } from './state-provider';
@@ -16,7 +16,7 @@ export const SearchMenuFilterBlock = ({
   date,
   setDataPickerId,
 }) => {
-  const { selectedOptions, setSelectedOptions } = useContext(StateContext);
+  const [selectedOptions, setSelectedOptions] = useState([]);
 
   const [selectedOption, setSelectedOption] = useState(null);
 

@@ -1,11 +1,9 @@
+/* eslint-disable import/no-unresolved */
 import { request } from '@/helpers/api/request';
 
-export const locationEvent = async data => {
-  const response = await request({
+export const locationEvent = async data =>
+  request({
     url: `event`,
-    method: 'GET',
+    method: 'POST',
     data,
   });
-
-  return response;
-};

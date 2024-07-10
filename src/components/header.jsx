@@ -117,7 +117,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
             className="navbar__item navbar-item "
             style={{ marginRight: px(6), marginLeft: px(-6) }}
           >
-            <div className="navbar-item__link  " onClick={handleOpen} onKeyDown={handleOpen}>
+            <div className="navbar-item__link" onClick={handleOpen} onKeyDown={handleOpen}>
               <div>
                 <Icon
                   type={TypesIcon.BLACKSEARCH}

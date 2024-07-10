@@ -1,12 +1,11 @@
-import { useContext, useEffect } from 'react';
+import React, { useContext, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import { SearchMenuItemFilter } from '../../components/search-menu-item-filter';
 import { StateContext } from '../../components/state-provider';
 
 export const ItemFilterPage = () => {
-  const { setSelectedItem, setResultsListItems, resultsListItems, setResultsListOpen } =
-    useContext(StateContext);
+  const { setSelectedItem } = useContext(StateContext);
   const { pathname, state } = useLocation();
 
   useEffect(() => {
@@ -23,9 +22,6 @@ export const ItemFilterPage = () => {
         <SearchMenuItemFilter
           selectedItem={state?.selectedItem}
           setSelectedItem={setSelectedItem}
-          setResultsListItems={setResultsListItems}
-          resultsListItems={resultsListItems}
-          setResultsListOpen={setResultsListOpen}
         />
       </main>
     </div>

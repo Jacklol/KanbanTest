@@ -1,11 +1,9 @@
+/* eslint-disable import/no-cycle */
 import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { search } from '../actions/search';
-import { px } from '../constants/Px';
-import { CircleButton } from '../new-architecture/shared';
 import { searchSelector } from '../selectors/search';
-import { TypesIcon } from '../types/TypesIcon';
 import { ResultsList } from './results-list';
 import { SearchInput } from './search-input';
 import { SearchMenu } from './search-menu';
