@@ -603,7 +603,7 @@ export const Filter = () => {
                           if (changedActiveFilters.length > 0) {
                             changedActiveFilters.splice(activeFilters.indexOf(icon?.key), 1);
                           }
-                          
+
                           if (changedActiveFilters.length <= 0) {
                             changedActiveFilters.push(icon?.key);
                           }
@@ -612,7 +612,10 @@ export const Filter = () => {
                         /**
                          * Enable multy select
                          */
-                        if (selectedLocations.type === LocationTypes.FISHING) {
+                        if (
+                          selectedLocations.type === LocationTypes.FISHING ||
+                          selectedLocations.type === LocationTypes.SERVICE
+                        ) {
                           const indexIcon = iconsArray.findIndex(item => item.key === icon?.key);
                           iconsArray[indexIcon].checked = !iconsArray[indexIcon].checked;
                           setIconsArray([...iconsArray]);
@@ -668,13 +671,14 @@ export const Filter = () => {
                       if (!getDisabled()) {
                         setSeletedTarif(period);
                         resetAllCheckboxeds();
+                        setActiveFilters([]);
                       }
                     }}
                     borderColor={seletedTariff?.id === period?.id ? '#0A84FE' : '#444444'}
                     key={priceType}
                     price={getPrice(price)}
-                    startTime={periodStart}
-                    endTime={periodEnd}
+                    startTime={periodStart ?? '-'}
+                    endTime={periodEnd ?? '-'}
                     typeTime={priceType}
                     disabled={getDisabled()}
                     bgClassName="transparent rounded-[15%] border-[1px] border-solid border-[#444444]"
