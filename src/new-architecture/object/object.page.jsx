@@ -723,11 +723,12 @@ export const ObjectPage = () => {
                                   // setShowClubCards(true);
                                 }}
                                 icon={{
-                                  type: TypesIcon.RUBLE,
-                                  width: px(24),
-                                  height: px(24),
+                                  type: TypesIcon.RUSTATS,
+                                  width: px(18),
+                                  viewBox: '0 0 18 43',
+                                  height: px(43),
                                 }}
-                                className="text-[#0A84FE]"
+                                className="font-normal text-[#0A84FE]"
                               />
                             </div>
                           )}
