@@ -40,6 +40,12 @@ export const PeriodType = {
   HOUR: 'HOUR',
 };
 
+export const CartTypeRu = {
+  DISCOUNT: 'Скидочная',
+  CLUB: 'Клубная',
+  PREFERENTIAL: 'Льготная',
+};
+
 export const MonthTypes = {
   '01': 'Январь',
   '02': 'Февраль',

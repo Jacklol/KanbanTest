@@ -1,4 +1,5 @@
 export { GET_OBJECT_RESERVATIONS, getObjectReservations } from './get-object-reservations';
+export { SET_OBJECT_RESERVATION, setObjectReservation } from './set-object-reservation';
 export {
   SET_OBJECT_RESERVATIONS_PREVIEW,
   setObjectReservationsPreview,

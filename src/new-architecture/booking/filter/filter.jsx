@@ -445,16 +445,10 @@ export const Filter = () => {
 
   return (
     <main style={{ background: 'none' }}>
-      <Header
-        showHeaderTitle
-        showLeftBackButton
-        backHandler={() => {
-          navigate(`/booking/${object?.id}`);
-        }}
-      />
       <div
         style={{
           position: 'fixed',
+          top: 0,
           width: '100%',
           height: '100dvh',
           backgroundImage: `url(${bgBlue})`,
@@ -463,6 +457,16 @@ export const Filter = () => {
           zIndex: -1,
         }}
       />
+      <Header
+        topMargin={0}
+        topPadding={10}
+        showHeaderTitle
+        showLeftBackButton
+        backHandler={() => {
+          navigate(`/booking/${object?.id}`);
+        }}
+      />
+
       <div
         style={{
           paddingRight: px(15),

@@ -2,7 +2,7 @@ import bgBlue from '@assets/images/bg-blue.jpg';
 import { format } from 'date-fns';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
@@ -85,8 +85,15 @@ export const SectorSelection = () => {
   const [controller, setController] = useState(null);
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   const reservations = useMemo(() => {
+    console.log('objectReservations', objectReservations);
+
     if (objectReservations?.data) {
       return objectReservations?.data?.map(item => ({
         id: item?.id,
@@ -144,6 +151,15 @@ export const SectorSelection = () => {
   );
 
   useLayoutEffect(() => {
+    if (filterData && selectedSections && selectedLocationId) {
+      localStorage.setItem('filter_data', JSON.stringify(filterData));
+      localStorage.setItem('selected_sections', JSON.stringify(selectedSections));
+      localStorage.setItem('selected_location_id', Number(selectedLocationId));
+      localStorage.setItem('selected_sector_id', Number(selectedSectorId));
+    }
+  }, [filterData, selectedSections, selectedLocationId]);
+
+  useLayoutEffect(() => {
     if (!filterData && !selectedSections && !selectedLocationId) {
       setBooking({
         filterData: JSON.parse(localStorage.getItem('filter_data')),
@@ -153,16 +169,6 @@ export const SectorSelection = () => {
       });
     }
   }, [locations]);
-
-  useLayoutEffect(() => {
-    if (filterData && selectedSections && selectedLocationId) {
-      localStorage.setItem('filter_data', JSON.stringify(filterData));
-      localStorage.setItem('selected_sections', JSON.stringify(selectedSections));
-      localStorage.setItem('selected_location_id', Number(selectedLocationId));
-      localStorage.setItem('selected_sector_id', Number(selectedSectorId));
-    }
-  }, [filterData, selectedSections, selectedLocationId]);
-
   const isShowCalendar = useMemo(() => {
     if (!isObjectSearch) {
       return true;
@@ -299,14 +305,53 @@ export const SectorSelection = () => {
               sectionFormated.price = Math.round(priceWithCounter);
               sectionFormated.selectedRatesId = selectedPriceData?.id;
               sectionFormated.priceId = section.priceId;
-              sectors.push(sectionFormated);
+
+              /**
+               * Allowance dependency:
+               */
+              const sectionAllowance = locationSelected?.allowanceSectionGroups?.find(
+                item => item.id === section?.sectionAllowanceGroupId,
+              );
+
+              if (
+                sectionAllowance?.isOpen &&
+                isObjectSearch &&
+                format(new Date(), 'T') < format(sectionAllowance?.openEnd, 'T')
+              ) {
+                // eslint-disable-next-line sonarjs/no-all-duplicated-branches
+                if (
+                  sectionAllowance?.isBlocked &&
+                  (format(new Date(), 'T') < format(sectionAllowance?.blockStart, 'T') ||
+                    format(new Date(), 'T') > format(sectionAllowance?.blockEnd, 'T'))
+                ) {
+                  // TODO: filtered from calendar
+                  // console.log('calendarData.startDate', calendarData.startDate);
+                  // console.log('calendarData.endDate', calendarData.endDate);
+
+                  sectors.push(sectionFormated);
+                } else {
+                  // TODO: filtered from calendar
+                  // console.log('calendarData.startDate', calendarData.startDate);
+                  // console.log('calendarData.endDate', calendarData.endDate);
+                  sectors.push(sectionFormated);
+                }
+              }
+
+              if (!isObjectSearch) {
+                // TODO: filtered from calendar
+                // console.log('calendarData.endDate', calendarData.endDate);
+                // console.log('calendarData.startDate', calendarData.startDate);
+                sectors.push(sectionFormated);
+              }
 
               // TODO: Add sectors fro HOUR after click we need ublicate sectors from Hour
-              if (filterData?.seletedTariff.type === PeriodType.HOUR) {
-                console.log('allRatesHour', allRatesHour);
+              // if (filterData?.seletedTariff.type === PeriodType.HOUR) {
+              //   console.log('allRatesHour', allRatesHour);
 
-                console.log('sectors', sectors);
-              }
+              //   console.log('sectors', sectors);
+              // }
+
+              // sectors.push(sectionFormated);
             }
           }
         }
@@ -353,7 +398,14 @@ export const SectorSelection = () => {
     }
 
     return sectors;
-  }, [selectedSections, filterData, sortSelectedValue, locationSelected]);
+  }, [
+    selectedSections,
+    filterData,
+    sortSelectedValue,
+    locationSelected,
+    isObjectSearch,
+    calendarData,
+  ]);
 
   const iconMode = useCallback(
     colorIcon => {
@@ -627,28 +679,37 @@ export const SectorSelection = () => {
   }, [locationSelected, iconMode]);
 
   const setDataPreview = () => {
+    const {
+      counterService,
+      counterGuests,
+      counterHelpers,
+      customRates,
+      configTariff: { custumTarifData, isCaughtValue, withNorm, withoutNorm },
+    } = filterData ?? {};
+
     const data = {
       sectionId: selectedSectorId,
       rateId: selectedRatesId,
-      startDate: format(calendarData?.startDate, 'yyyy-MM-d'),
-      endDate: format(calendarData?.endDate, 'yyyy-MM-d'),
+      startDate: format(calendarData?.startDate, 'yyyy-MM-dd'),
+      endDate: format(calendarData?.endDate, 'yyyy-MM-dd'),
       /**
        * guestsCount = counterService
        */
-      guestsCount:
-        filterData?.counterService >= 1
-          ? filterData?.counterService
-          : filterData?.counterGuests ?? 1,
-      helpersCount: filterData?.counterHelpers ?? 0,
-      isCaught: filterData?.configTariff?.isCaught ?? false,
-      isWithoutNorm: filterData?.configTariff?.isWithoutNorm ?? false,
-      isWithNorm: filterData?.configTariff?.isWithNorm ?? false,
-      optionIds: filterData?.customRates
-        ? [filterData?.customRates?.filter(item => item.checked === true)?.id]
-        : [],
+      guestsCount: counterService >= 1 ? counterService : counterGuests ?? 1,
+      helpersCount: counterHelpers ?? 0,
+      isCaught: isCaughtValue ?? false,
+      isWithoutNorm: withoutNorm ?? false,
+      isWithNorm: withNorm ?? false,
+      optionIds: customRates ? [customRates?.filter(item => item.checked === true)?.id] : [],
     };
 
     if (locationSelected.type === LocationTypes.FISHING) {
+      console.log('data', data.rateId);
+      console.log('allRates', allRates);
+
+      setBooking({
+        dataForReservation: data,
+      });
       dispatch(setObjectReservationsPreview(data))
         .then(responce => {
           const {
@@ -688,19 +749,10 @@ export const SectorSelection = () => {
               height: px(0),
             }}
           />
-          <Header
-            topMargin={0}
-            showHeaderTitle
-            showLeftBackButton={false}
-            showCrossButton={false}
-            rightChildElement={renderHeaderRightIcon}
-            backHandler={() => {
-              navigate(`/booking/${object?.id}/filter`);
-            }}
-          />
           <div
             style={{
               position: 'fixed',
+              top: 0,
               width: '100%',
               height: '100dvh',
               backgroundImage: `url(${bgBlue})`,
@@ -709,283 +761,296 @@ export const SectorSelection = () => {
               zIndex: -1,
             }}
           />
-          <div
-            style={{
-              paddingRight: px(15),
-              paddingBottom: px(15),
-              paddingLeft: px(15),
-            }}
-          >
+          <div style={{ height: '100dvh', overflowY: 'scroll' }}>
+            <Header
+              topMargin={0}
+              showHeaderTitle
+              showLeftBackButton={false}
+              showCrossButton={false}
+              rightChildElement={renderHeaderRightIcon}
+              backHandler={() => {
+                navigate(`/booking/${object?.id}/filter`);
+              }}
+            />
+
             <div
-              className="flex justify-between"
               style={{
-                paddingTop: px(10),
-                paddingBottom: px(10),
+                paddingRight: px(15),
+                paddingBottom: px(15),
+                paddingLeft: px(15),
               }}
             >
-              <button
-                className="flex items-center justify-center"
-                type="button"
-                onClick={() => {
-                  resetSelectedData();
-                  setIsObjectSearch(false);
-                }}
+              <div
+                className="flex justify-between"
                 style={{
-                  width: px(45),
-                  height: px(45),
-                  opacity: isObjectSearch ? '50%' : '100%',
+                  paddingTop: px(10),
+                  paddingBottom: px(10),
                 }}
               >
-                <Icon
-                  type={TypesIcon.CALENDARSELECTED}
-                  viewBox="0 0 25 27.5"
-                  width={px(25)}
-                  height={px(27.5)}
-                />
-              </button>
-              <button
-                className="relative flex items-center justify-center"
-                type="button"
-                onClick={() => {
-                  resetSelectedData();
-                  setIsObjectSearch(true);
-                }}
-                style={{
-                  width: px(45),
-                  height: px(45),
-                  opacity: isObjectSearch ? '100%' : '50%',
-                }}
-              >
-                {/* TODO: fix */}
-                {renderIconInMenu}
-
-                {/* TODO: if filterData aray filtre more then 1 element show icon + */}
-                {/* {filterData} */}
-                <div
-                  className="absolute"
+                <button
+                  className="flex items-center justify-center"
+                  type="button"
+                  onClick={() => {
+                    resetSelectedData();
+                    setIsObjectSearch(false);
+                  }}
                   style={{
-                    right: px(-6),
-                    top: 0,
+                    width: px(45),
+                    height: px(45),
+                    opacity: isObjectSearch ? '50%' : '100%',
                   }}
                 >
                   <Icon
-                    type={TypesIcon.CIRCLEPLUS}
-                    viewBox="0 0 23 23"
-                    width={px(23)}
-                    height={px(23)}
+                    type={TypesIcon.CALENDARSELECTED}
+                    viewBox="0 0 25 27.5"
+                    width={px(25)}
+                    height={px(27.5)}
                   />
-                </div>
-              </button>
-              <Link
-                className="flex items-center justify-center"
-                type="button"
-                to={`/booking/${object?.id}/filter`}
-                style={{
-                  width: px(45),
-                  height: px(45),
-                }}
-              >
-                <Icon
-                  style={{
-                    opacity: '50%',
+                </button>
+                <button
+                  className="relative flex items-center justify-center"
+                  type="button"
+                  onClick={() => {
+                    resetSelectedData();
+                    setIsObjectSearch(true);
                   }}
-                  type={TypesIcon.SETTINGSBOOKING}
-                  width={px(20)}
-                  height={px(19)}
-                  viewBox="0 0 20 19"
-                />
-              </Link>
-              <Link
-                className="flex items-center justify-center"
-                onClick={() => {}}
-                to="/booking/hints"
-                style={{
-                  width: px(45),
-                  height: px(45),
-                }}
-              >
-                <Icon
                   style={{
-                    opacity: '50%',
-                  }}
-                  type={TypesIcon.SEVENLITE}
-                  width={px(43)}
-                  height={px(36)}
-                  viewBox="0 0 43 36"
-                />
-              </Link>
-              <button
-                className="flex items-center justify-center"
-                type="button"
-                onClick={() => {
-                  setSortShow(true);
-                }}
-                style={{
-                  width: px(45),
-                  height: px(45),
-                }}
-              >
-                <Icon
-                  style={{
-                    opacity: '50%',
-                  }}
-                  type={TypesIcon.BIGSORTWHITE}
-                  width={px(24)}
-                  height={px(23.61)}
-                  viewBox="0 0 24 23.61"
-                />
-              </button>
-            </div>
-
-            <div className="flex flex-col">
-              {isShowCalendar ? (
-                <div
-                  style={{
-                    paddingTop: px(24),
-                    paddingRight: px(23 - 15),
-                    paddingBottom: px(5),
-                    paddingLeft: px(23 - 15),
-                    order: isObjectSearch ? 1 : 0,
+                    width: px(45),
+                    height: px(45),
+                    opacity: isObjectSearch ? '100%' : '50%',
                   }}
                 >
-                  {renderCalendar(!isObjectSearch)}
-                </div>
-              ) : null}
-              {isShowSectors ? (
-                <div>
-                  {isHorisontalSectorView && (
-                    <div
-                      style={{
-                        order: isObjectSearch ? 0 : 1,
-                      }}
-                    >
-                      <Swiper
-                        spaceBetween={3}
-                        slidesPerView={3}
-                        style={{ marginTop: px(-5), marginLeft: px(-5) }}
+                  {/* TODO: fix */}
+                  {renderIconInMenu}
+
+                  {/* TODO: if filterData aray filtre more then 1 element show icon + */}
+                  {/* {filterData} */}
+                  <div
+                    className="absolute"
+                    style={{
+                      right: px(-6),
+                      top: 0,
+                    }}
+                  >
+                    <Icon
+                      type={TypesIcon.CIRCLEPLUS}
+                      viewBox="0 0 23 23"
+                      width={px(23)}
+                      height={px(23)}
+                    />
+                  </div>
+                </button>
+                <Link
+                  className="flex items-center justify-center"
+                  type="button"
+                  to={`/booking/${object?.id}/filter`}
+                  style={{
+                    width: px(45),
+                    height: px(45),
+                  }}
+                >
+                  <Icon
+                    style={{
+                      opacity: '50%',
+                    }}
+                    type={TypesIcon.SETTINGSBOOKING}
+                    width={px(20)}
+                    height={px(19)}
+                    viewBox="0 0 20 19"
+                  />
+                </Link>
+                <Link
+                  className="flex items-center justify-center"
+                  onClick={() => {}}
+                  to="/booking/hints"
+                  style={{
+                    width: px(45),
+                    height: px(45),
+                  }}
+                >
+                  <Icon
+                    style={{
+                      opacity: '50%',
+                    }}
+                    type={TypesIcon.SEVENLITE}
+                    width={px(43)}
+                    height={px(36)}
+                    viewBox="0 0 43 36"
+                  />
+                </Link>
+                <button
+                  className="flex items-center justify-center"
+                  type="button"
+                  onClick={() => {
+                    setSortShow(true);
+                  }}
+                  style={{
+                    width: px(45),
+                    height: px(45),
+                  }}
+                >
+                  <Icon
+                    style={{
+                      opacity: '50%',
+                    }}
+                    type={TypesIcon.BIGSORTWHITE}
+                    width={px(24)}
+                    height={px(23.61)}
+                    viewBox="0 0 24 23.61"
+                  />
+                </button>
+              </div>
+
+              <div className="flex flex-col">
+                {isShowCalendar ? (
+                  <div
+                    style={{
+                      paddingTop: px(24),
+                      paddingRight: px(23 - 15),
+                      paddingBottom: px(5),
+                      paddingLeft: px(23 - 15),
+                      order: isObjectSearch ? 1 : 0,
+                    }}
+                  >
+                    {renderCalendar(!isObjectSearch)}
+                  </div>
+                ) : null}
+                {isShowSectors ? (
+                  <div>
+                    {isHorisontalSectorView && (
+                      <div
+                        style={{
+                          order: isObjectSearch ? 0 : 1,
+                        }}
+                      >
+                        <Swiper
+                          spaceBetween={3}
+                          slidesPerView={3}
+                          style={{ marginTop: px(-5), marginLeft: px(-5) }}
+                        >
+                          {filteredSectors.map(
+                            item =>
+                              item?.price !== 0 && (
+                                <SwiperSlide
+                                  key={item?.id}
+                                  style={{ paddingTop: px(5), paddingLeft: px(5) }}
+                                >
+                                  <div
+                                    style={{
+                                      height: px(100),
+                                    }}
+                                  >
+                                    {renderSector(item)}
+                                  </div>
+                                </SwiperSlide>
+                              ),
+                          )}
+                          {filteredSectors.map(item => (
+                            <SwiperSlide
+                              key={item?.id}
+                              style={{ paddingTop: px(5), paddingLeft: px(5) }}
+                            >
+                              <div
+                                style={{
+                                  height: px(100),
+                                }}
+                              >
+                                {renderSector(item)}
+                              </div>
+                            </SwiperSlide>
+                          ))}
+                        </Swiper>
+                      </div>
+                    )}
+                    {!isHorisontalSectorView && (
+                      <div
+                        className="grid grid-cols-3"
+                        style={{
+                          order: isObjectSearch ? 0 : 1,
+                        }}
                       >
                         {filteredSectors.map(
                           item =>
                             item?.price !== 0 && (
-                              <SwiperSlide
+                              <div
                                 key={item?.id}
-                                style={{ paddingTop: px(5), paddingLeft: px(5) }}
+                                style={{
+                                  height: px(100),
+                                }}
                               >
-                                <div
-                                  style={{
-                                    height: px(100),
-                                  }}
-                                >
-                                  {renderSector(item)}
-                                </div>
-                              </SwiperSlide>
+                                {renderSector(item)}
+                              </div>
                             ),
                         )}
-                        {filteredSectors.map(item => (
-                          <SwiperSlide
-                            key={item?.id}
-                            style={{ paddingTop: px(5), paddingLeft: px(5) }}
-                          >
-                            <div
-                              style={{
-                                height: px(100),
-                              }}
-                            >
-                              {renderSector(item)}
-                            </div>
-                          </SwiperSlide>
-                        ))}
-                      </Swiper>
-                    </div>
-                  )}
-                  {!isHorisontalSectorView && (
-                    <div
-                      className="grid grid-cols-3"
-                      style={{
-                        order: isObjectSearch ? 0 : 1,
-                      }}
-                    >
-                      {filteredSectors.map(
-                        item =>
-                          item?.price !== 0 && (
-                            <div
-                              key={item?.id}
-                              style={{
-                                height: px(100),
-                              }}
-                            >
-                              {renderSector(item)}
-                            </div>
-                          ),
-                      )}
-                    </div>
-                  )}
-                </div>
-              ) : null}
-            </div>
-            <div
-              style={{
-                paddingTop: px(29),
-              }}
-            >
-              {isObjectSearch
-                ? !selectedSectorId && (
-                    <div
-                      className="opacity-50"
-                      style={{
-                        color: 'white',
-                      }}
-                    >
-                      <h3
-                        className="font-light"
+                      </div>
+                    )}
+                  </div>
+                ) : null}
+              </div>
+              <div
+                style={{
+                  paddingTop: px(29),
+                }}
+              >
+                {isObjectSearch
+                  ? !selectedSectorId && (
+                      <div
+                        className="opacity-50"
                         style={{
-                          fontSize: px(32),
-                          marginBottom: px(6),
-                          lineHeight: px(18),
+                          color: 'white',
                         }}
                       >
-                        Поиск по объекту
-                      </h3>
-                      <p
-                        className="font-normal"
+                        <h3
+                          className="font-light"
+                          style={{
+                            fontSize: px(32),
+                            marginBottom: px(6),
+                            lineHeight: px(18),
+                          }}
+                        >
+                          Поиск по объекту
+                        </h3>
+                        <p
+                          className="font-normal"
+                          style={{
+                            fontSize: px(15),
+                          }}
+                        >
+                          Чтобы загрузить свободные даты, выберите нажатием нужный объект
+                        </p>
+                      </div>
+                    )
+                  : !calendarData && (
+                      <div
+                        className="opacity-50"
                         style={{
-                          fontSize: px(15),
+                          color: 'white',
                         }}
                       >
-                        Чтобы загрузить свободные даты, выберите нажатием нужный объект
-                      </p>
-                    </div>
-                  )
-                : !calendarData && (
-                    <div
-                      className="opacity-50"
-                      style={{
-                        color: 'white',
-                      }}
-                    >
-                      <h3
-                        className="font-light"
-                        style={{
-                          fontSize: px(32),
-                          marginBottom: px(6),
-                          lineHeight: px(18),
-                        }}
-                      >
-                        Поиск по дате
-                      </h3>
-                      <p
-                        className="font-normal"
-                        style={{
-                          fontSize: px(15),
-                        }}
-                      >
-                        Чтобы загрузить объекты, выберите нажатием нужные даты, прокручивая влево -
-                        вправо, календарную сетку. Параметры заезда и выезда отобразятся на
-                        календаре если выделить объект нажатием. Синим цветом отображается итоговая
-                        сумма
-                      </p>
-                    </div>
-                  )}
+                        <h3
+                          className="font-light"
+                          style={{
+                            fontSize: px(32),
+                            marginBottom: px(6),
+                            lineHeight: px(18),
+                          }}
+                        >
+                          Поиск по дате
+                        </h3>
+                        <p
+                          className="font-normal"
+                          style={{
+                            fontSize: px(15),
+                          }}
+                        >
+                          Чтобы загрузить объекты, выберите нажатием нужные даты, прокручивая влево
+                          - вправо, календарную сетку. Параметры заезда и выезда отобразятся на
+                          календаре если выделить объект нажатием. Синим цветом отображается
+                          итоговая сумма
+                        </p>
+                      </div>
+                    )}
+              </div>
             </div>
           </div>
         </div>
@@ -1046,7 +1111,6 @@ export const SectorSelection = () => {
           />
         </ScrollButtonsContainer>
       </DraggableModal>
-
       {showCalendarModal && (
         <DraggableModal
           isShowClosePopupLine={false}
@@ -1092,6 +1156,7 @@ export const SectorSelection = () => {
           <div
             style={{
               position: 'fixed',
+              top: 0,
               width: '100%',
               height: '100dvh',
               backgroundImage: `url(${bgBlue})`,
@@ -1111,7 +1176,6 @@ export const SectorSelection = () => {
           </div>
         </DraggableModal>
       )}
-
       {sortShow && (
         <DraggableModal
           isShowClosePopupLine={false}
