@@ -55,7 +55,9 @@ export const CheckboxFieldGroup = ({
               option.className
             }`}
             style={{ paddingTop: px(9), paddingBottom: px(9), ...option.styles }}
-            onClick={() => handleChange([option.value])}
+            onClick={() => {
+              if (!option.styles?.opacity) handleChange([option.value]);
+            }}
           >
             <div className="search-menu-filter-block-game-content">
               {withIcon ? (
