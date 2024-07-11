@@ -11,6 +11,7 @@ import { Link } from 'react-router-dom';
 import { setObjectReservation } from '../../../actions/booking';
 import { getProfile } from '../../../actions/profile';
 import { cardHolderFind } from '../../../api/card-holder';
+import { CustomAlert } from '../../../components';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../shared';
 import { CartTypeRu, CategoryTypes, TarifsTypes } from '../constants/types';
@@ -25,6 +26,9 @@ export const BookableObject = () => {
   const [user, setUser] = useState(null);
   const [isUserOwnerObject, setIsUserOwnerObject] = useState(null);
   const [userCartHolder, setUserCartHolder] = useState(null);
+  const [showTimerAlert, setShowTimerAlert] = useState(false);
+  const [showTimerFullAlert, setShowTimerFullAlert] = useState(false);
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -239,6 +243,21 @@ export const BookableObject = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  useEffect(() => {
+    const currentTime = new Date();
+
+    const createdAt = new Date(previewObjectData?.createdAt);
+
+    if (currentTime - createdAt < 20_000 && previewObjectData?.status === 'PENDING') {
+      // CHANGE 480_000 AFTER TEST
+      setTimeout(() => setShowTimerAlert(true), createdAt - currentTime + 20_000);
+    }
+    if (currentTime - createdAt < 30_000 && previewObjectData?.status === 'PENDING') {
+      // CHANGE 900_000 AFTER TEST
+      setTimeout(() => setShowTimerFullAlert(true), createdAt - currentTime + 30_000);
+    }
+  }, []);
 
   return (
     <main style={{ background: 'none' }}>
@@ -922,6 +941,23 @@ export const BookableObject = () => {
           }}
         />
       </ScrollButtonsContainer>
+      {showTimerAlert && (
+        <CustomAlert
+          onClickButtonSubmit={() => setShowTimerAlert(false)}
+          timerAlert
+          title=""
+          single
+          buttonRightText="Ок"
+        />
+      )}
+      {showTimerFullAlert && (
+        <CustomAlert
+          onClickButtonSubmit={() => setShowTimerFullAlert(false)}
+          title="Время отведённое на бронирование истекло. Попробуйте еще раз"
+          single
+          buttonRightText="Ок"
+        />
+      )}
     </main>
   );
 };
