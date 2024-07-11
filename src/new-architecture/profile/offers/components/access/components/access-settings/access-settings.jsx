@@ -267,10 +267,12 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
           <p
             style={{ fontSize: px(20), lineHeight: px(20) }}
             className="font-normal text-[#FF0A0A]"
-            onClick={() => setShowPrepayment(true)}
+            onClick={() => {
+              if (prepayment || minPrepayment) setShowPrepayment(true);
+            }}
             aria-hidden
           >
-            {prepayment || minPrepayment}
+            {prepayment || minPrepayment || '0%'}
           </p>
           <Picker
             singleItem
