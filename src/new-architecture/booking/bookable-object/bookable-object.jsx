@@ -269,15 +269,15 @@ export const BookableObject = () => {
 
     const createdAt = new Date(previewObjectData?.createdAt);
 
-    if (currentTime - createdAt < 20_000) {
+    if (currentTime - createdAt < 20_000 && previewObjectData?.status === 'PENDING') {
       // CHANGE 480_000 AFTER TEST
       setTimeout(() => setShowTimerAlert(true), createdAt - currentTime + 20_000);
     }
-    if (currentTime - createdAt < 30_000) {
+    if (currentTime - createdAt < 30_000 && previewObjectData?.status === 'PENDING') {
       // CHANGE 900_000 AFTER TEST
       setTimeout(() => setShowTimerFullAlert(true), createdAt - currentTime + 30_000);
     }
-  }, [previewObjectData?.createdAt]);
+  }, []);
 
   return (
     <main style={{ background: 'none' }}>
