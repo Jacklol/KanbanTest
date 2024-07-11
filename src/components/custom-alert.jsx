@@ -15,6 +15,7 @@ export const CustomAlert = ({
   height,
   paddingLeftRight,
   specialTitle,
+  timerAlert,
 }) => {
   /* const scrollTop = window.scrollY;
 
@@ -38,7 +39,7 @@ export const CustomAlert = ({
         onClick={e => e.stopPropagation()}
         onKeyDown={e => e.stopPropagation()}
       >
-        {title && (
+        {(title || timerAlert) && (
           <p
             className="white-space self-center text-center font-[400]"
             style={{
@@ -49,6 +50,12 @@ export const CustomAlert = ({
               }`,
             }}
           >
+            {timerAlert && (
+              <>
+                На бронирование отведено 15 минут. Осталось{' '}
+                <span style={{ color: '#FA0303' }}>07</span> минут. Успейте забронировать
+              </>
+            )}
             {title}
           </p>
         )}
