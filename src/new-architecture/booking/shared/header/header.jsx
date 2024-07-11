@@ -15,6 +15,7 @@ export const Header = ({
   rightChildElement = false,
   showLeftIconElement = true,
   topMargin = 10,
+  topPadding = 0,
   borderBottomWidth = '0.2px',
 }) => {
   const navigate = useNavigate();
@@ -33,12 +34,14 @@ export const Header = ({
       style={{
         maxHeight: px(60),
         width: '100%',
+        paddingTop: px(topPadding),
         marginTop: px(topMargin),
         paddingRight: px(28),
         paddingBottom: px(5),
         paddingLeft: px(15),
         borderBottomWidth,
         borderColor: '#707070',
+        // backgroundColor: 'red',
         backgroundColor: 'white',
       }}
     >
