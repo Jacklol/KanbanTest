@@ -141,7 +141,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
   }, [JSON.stringify(subscriptions), JSON.stringify(object)]);
 
   useEffect(() => {
-    if (!prepayment)
+    if (!prepayment || prepayment < minPrepayment)
       setAllownaceGroup({
         prepayment: minPrepayment,
       });
