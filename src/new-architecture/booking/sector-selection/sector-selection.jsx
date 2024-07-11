@@ -915,7 +915,7 @@ export const SectorSelection = () => {
                     {renderCalendar(!isObjectSearch)}
                   </div>
                 ) : null}
-                {isShowSectors ? (
+                {isShowSectors && isObjectSearch ? (
                   <div>
                     {isHorisontalSectorView && (
                       <div
@@ -945,20 +945,6 @@ export const SectorSelection = () => {
                                 </SwiperSlide>
                               ),
                           )}
-                          {filteredSectors.map(item => (
-                            <SwiperSlide
-                              key={item?.id}
-                              style={{ paddingTop: px(5), paddingLeft: px(5) }}
-                            >
-                              <div
-                                style={{
-                                  height: px(100),
-                                }}
-                              >
-                                {renderSector(item)}
-                              </div>
-                            </SwiperSlide>
-                          ))}
                         </Swiper>
                       </div>
                     )}
@@ -986,6 +972,28 @@ export const SectorSelection = () => {
                     )}
                   </div>
                 ) : null}
+                {isShowSectors && !isObjectSearch && (
+                  <div
+                    className="grid grid-cols-3"
+                    style={{
+                      order: isObjectSearch ? 0 : 1,
+                    }}
+                  >
+                    {filteredSectors.map(
+                      item =>
+                        item?.price !== 0 && (
+                          <div
+                            key={item?.id}
+                            style={{
+                              height: px(100),
+                            }}
+                          >
+                            {renderSector(item)}
+                          </div>
+                        ),
+                    )}
+                  </div>
+                )}
               </div>
               <div
                 style={{
