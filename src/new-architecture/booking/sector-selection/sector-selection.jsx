@@ -127,6 +127,7 @@ export const SectorSelection = () => {
           selectedPriceId: item?.priceId,
           selectedPrice: item?.price,
         });
+        window.scrollTo(0, 0);
       }}
     />
   );
@@ -254,14 +255,59 @@ export const SectorSelection = () => {
               counterGuestsValue = Number(filterData?.counterService);
             }
 
-            if (filterData?.configTariff?.custumTarifData?.checked) {
-              price =
-                Number(selectedPriceData?.cost) + Number(selectedPriceData?.customRates?.value);
-            }
+            const promotionArr = locations
+              ?.find(loc => loc?.id === selectedLocationId)
+              ?.promotions?.find(item => item?.sections?.find(i => i.id === section?.id))?.rates;
+
+            const selecterPromotionRate = promotionArr?.find(
+              item => item.type === filterData?.seletedTariff?.type,
+            );
 
             /**
              * Calculate price wth tarif data:
              */
+            const {
+              helpValue,
+              caughtValue,
+              withNormValue,
+              withoutNormValue,
+              cost: promotionCost,
+              customRates,
+            } = selecterPromotionRate ?? {};
+
+            if (filterData?.configTariff?.custumTarifData?.checked) {
+              const foundCustomTarif = customRates?.find(
+                item =>
+                  item.customRateId ===
+                  filterData?.configTariff?.custumTarifData?.item?.customRateId,
+              );
+
+              let customRatesWitchPromotion = Number(
+                selectedPriceData?.customRates?.find(
+                  item =>
+                    item.customRateId ===
+                    filterData?.configTariff?.custumTarifData?.item?.customRateId,
+                ).value,
+              );
+              let costWitchPromotion = Number(selectedPriceData?.cost);
+
+              if (foundCustomTarif) {
+                const promotionCustom = Number(foundCustomTarif?.value?.replaceAll('%', '')) / 100;
+                const promotion = Number(promotionCost?.replaceAll('%', '')) / 100;
+
+                if (promotionCustom) {
+                  customRatesWitchPromotion =
+                    Number(selectedPriceData?.customRates?.value) * promotionCustom;
+                }
+
+                if (promotion) {
+                  costWitchPromotion = Number(selectedPriceData?.cost) * promotion;
+                }
+              }
+
+              price = costWitchPromotion + customRatesWitchPromotion;
+            }
+
             if (filterData?.configTariff?.withoutNorm) {
               price = Number(selectedPriceData?.cost) + Number(selectedPriceData?.withoutNormValue);
             }
@@ -279,26 +325,27 @@ export const SectorSelection = () => {
              */
             if (!sectors?.find(item => item.id === section.id)) {
               const sectionFormated = mapSectorToFields(section, locations, selectedLocationId);
-              let priceWithActions = price * counterGuestsValue;
 
-              /**
-               * Calculate data wth procotion:
-               */
-              if (
-                sectionFormated?.promotion &&
-                sectionFormated?.discount !== Number.POSITIVE_INFINITY
-              ) {
-                const sale = price * (sectionFormated.promotion / 100);
-                priceWithActions = price - sale;
-              }
+              const priceWithActions = price * counterGuestsValue;
 
-              if (
-                sectionFormated?.discount &&
-                sectionFormated?.discount !== Number.POSITIVE_INFINITY
-              ) {
-                const sale = price * (sectionFormated.discount / 100);
-                priceWithActions = price - sale;
-              }
+              // /**
+              //  * Calculate data wth promotion:
+              //  */
+              // if (
+              //   sectionFormated?.promotion &&
+              //   sectionFormated?.discount !== Number.POSITIVE_INFINITY
+              // ) {
+              //   const sale = price * (sectionFormated.promotion / 100);
+              //   priceWithActions = price - sale;
+              // }
+
+              // if (
+              //   sectionFormated?.discount &&
+              //   sectionFormated?.discount !== Number.POSITIVE_INFINITY
+              // ) {
+              //   const sale = price * (sectionFormated.discount / 100);
+              //   priceWithActions = price - sale;
+              // }
 
               const priceWithCounter = priceWithActions * counterGuestsValue;
 
@@ -910,12 +957,14 @@ export const SectorSelection = () => {
                       paddingBottom: px(5),
                       paddingLeft: px(23 - 15),
                       order: isObjectSearch ? 1 : 0,
+                      maxHeight: px(280),
+                      overflow: 'hidden',
                     }}
                   >
                     {renderCalendar(!isObjectSearch)}
                   </div>
                 ) : null}
-                {isShowSectors ? (
+                {isShowSectors && isObjectSearch ? (
                   <div>
                     {isHorisontalSectorView && (
                       <div
@@ -945,20 +994,6 @@ export const SectorSelection = () => {
                                 </SwiperSlide>
                               ),
                           )}
-                          {filteredSectors.map(item => (
-                            <SwiperSlide
-                              key={item?.id}
-                              style={{ paddingTop: px(5), paddingLeft: px(5) }}
-                            >
-                              <div
-                                style={{
-                                  height: px(100),
-                                }}
-                              >
-                                {renderSector(item)}
-                              </div>
-                            </SwiperSlide>
-                          ))}
                         </Swiper>
                       </div>
                     )}
@@ -986,6 +1021,28 @@ export const SectorSelection = () => {
                     )}
                   </div>
                 ) : null}
+                {isShowSectors && !isObjectSearch && (
+                  <div
+                    className="grid grid-cols-3"
+                    style={{
+                      order: isObjectSearch ? 0 : 1,
+                    }}
+                  >
+                    {filteredSectors.map(
+                      item =>
+                        item?.price !== 0 && (
+                          <div
+                            key={item?.id}
+                            style={{
+                              height: px(100),
+                            }}
+                          >
+                            {renderSector(item)}
+                          </div>
+                        ),
+                    )}
+                  </div>
+                )}
               </div>
               <div
                 style={{

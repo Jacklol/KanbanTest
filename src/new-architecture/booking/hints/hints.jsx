@@ -10,14 +10,22 @@ import { IconsTypes, SectorTypes, Tariffs } from '../constants/types';
 import { Header } from '../shared/header';
 
 export const Hints = () => (
-  <main>
-    <Header showHeaderTitle showLeftBackButton={false} />
+  <main style={{ background: 'none' }}>
+    <Header topMargin={0} topPadding={10} showHeaderTitle showLeftBackButton={false} />
     <div
       style={{
+        position: 'fixed',
+        top: 0,
+        width: '100%',
         height: '100dvh',
         backgroundImage: `url(${bgBlue})`,
         backgroundRepeat: 'no-repeat',
         backgroundSize: '100%',
+        zIndex: -1,
+      }}
+    />
+    <div
+      style={{
         paddingTop: px(19),
         paddingBottom: px(60),
       }}
