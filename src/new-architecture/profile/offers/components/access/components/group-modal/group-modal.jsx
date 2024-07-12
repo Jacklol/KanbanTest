@@ -99,12 +99,17 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
       if (price === 'discount')
         allId = locations
           ?.filter(item => item.id === selectedLocationId)[0]
-          .sections?.filter(section => !section.promotionId && !section?.sectionAllowanceGroupId)
+          .sections?.filter(section => !section.promotionId && !section?.discountId)
           ?.map(item => item.id);
       else if (price === 'action')
         allId = locations
           ?.filter(item => item.id === selectedLocationId)[0]
-          .sections?.filter(section => !section.discountId && !section?.sectionAllowanceGroupId)
+          .sections?.filter(section => !section.discountId && !section?.promotionId)
+          ?.map(item => item.id);
+      else if (price === 'price')
+        allId = locations
+          ?.filter(item => item.id === selectedLocationId)[0]
+          .sections?.filter(section => !section.priceId)
           ?.map(item => item.id);
       else
         allId = locations
@@ -210,6 +215,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
                 if (selectedItems.length > 1 && isIncludedFree) {
                   setAlert(true);
                   setDisabledButtonSubmit(false);
+                  setIsLoading(false);
                 } else {
                   await dispatch(
                     createSectionGroup({
@@ -227,6 +233,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
                 if (selectedItems.length > 1 && isIncludedFree) {
                   setAlert(true);
                   setDisabledButtonSubmit(false);
+                  setIsLoading(false);
                 } else {
                   await dispatch(
                     createDiscountGroup({
@@ -244,6 +251,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
                 if (selectedItems.length > 1 && isIncludedFree) {
                   setAlert(true);
                   setDisabledButtonSubmit(false);
+                  setIsLoading(false);
                 } else {
                   await dispatch(
                     createPromotionGroup({
@@ -261,6 +269,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
                 setAlert(true);
                 setDisabledButtonSubmit(false);
                 /* onClose(); */
+                setIsLoading(false);
               } else {
                 await dispatch(
                   createGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),
