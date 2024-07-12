@@ -92,8 +92,6 @@ export const SectorSelection = () => {
   }, [pathname]);
 
   const reservations = useMemo(() => {
-    console.log('objectReservations', objectReservations);
-
     if (objectReservations?.data) {
       return objectReservations?.data?.map(item => ({
         id: item?.id,
@@ -255,17 +253,25 @@ export const SectorSelection = () => {
               counterGuestsValue = Number(filterData?.counterService);
             }
 
-            const promotionArr = locations
-              ?.find(loc => loc?.id === selectedLocationId)
-              ?.promotions?.find(item => item?.sections?.find(i => i.id === section?.id))?.rates;
+            /**
+             * Calculate price witch tarif promotion:
+             */
+            const promotionArr = locationSelected?.promotions?.find(item =>
+              item?.sections?.find(i => i.id === section?.id),
+            )?.rates;
+
+            const discountArray = locationSelected.discounts.find(
+              item => item.id === section?.discountId,
+            )?.rates;
 
             const selecterPromotionRate = promotionArr?.find(
               item => item.type === filterData?.seletedTariff?.type,
             );
 
-            /**
-             * Calculate price wth tarif data:
-             */
+            const sectionDiscount = discountArray?.find(
+              item => item.type === filterData?.seletedTariff?.type,
+            );
+
             const {
               helpValue,
               caughtValue,
@@ -275,6 +281,24 @@ export const SectorSelection = () => {
               customRates,
             } = selecterPromotionRate ?? {};
 
+            const promotion = Number(promotionCost?.replaceAll('%', '')) / 100;
+            const discount = Number(sectionDiscount?.cost?.replaceAll('%', '')) / 100;
+
+            let costWithSale = Number(selectedPriceData?.cost);
+
+            /**
+             * Discount pryority
+             */
+            if (discount) {
+              costWithSale =
+                Number(selectedPriceData?.cost) - Number(selectedPriceData?.cost) * discount;
+            }
+
+            if (promotion) {
+              costWithSale =
+                Number(selectedPriceData?.cost) - Number(selectedPriceData?.cost) * promotion;
+            }
+
             if (filterData?.configTariff?.custumTarifData?.checked) {
               const foundCustomTarif = customRates?.find(
                 item =>
@@ -282,42 +306,113 @@ export const SectorSelection = () => {
                   filterData?.configTariff?.custumTarifData?.item?.customRateId,
               );
 
-              let customRatesWitchPromotion = Number(
+              let customRatesWithSale = Number(
                 selectedPriceData?.customRates?.find(
                   item =>
                     item.customRateId ===
                     filterData?.configTariff?.custumTarifData?.item?.customRateId,
                 ).value,
               );
-              let costWitchPromotion = Number(selectedPriceData?.cost);
 
               if (foundCustomTarif) {
                 const promotionCustom = Number(foundCustomTarif?.value?.replaceAll('%', '')) / 100;
-                const promotion = Number(promotionCost?.replaceAll('%', '')) / 100;
 
                 if (promotionCustom) {
-                  customRatesWitchPromotion =
-                    Number(selectedPriceData?.customRates?.value) * promotionCustom;
-                }
+                  const customRatesValue = selectedPriceData?.customRates.find(
+                    item =>
+                      item.customRateId ===
+                      filterData?.configTariff?.custumTarifData?.item?.customRateId,
+                  ).value;
 
-                if (promotion) {
-                  costWitchPromotion = Number(selectedPriceData?.cost) * promotion;
+                  customRatesWithSale = customRatesValue - customRatesValue * promotionCustom;
                 }
               }
 
-              price = costWitchPromotion + customRatesWitchPromotion;
-            }
-
-            if (filterData?.configTariff?.withoutNorm) {
-              price = Number(selectedPriceData?.cost) + Number(selectedPriceData?.withoutNormValue);
-            }
-
-            if (filterData?.configTariff?.withNormValue) {
-              price = Number(selectedPriceData?.cost) + Number(selectedPriceData?.withNorm);
+              price = costWithSale + customRatesWithSale;
             }
 
             if (filterData?.configTariff?.isCaughtValue) {
-              price = Number(selectedPriceData?.cost) + Number(selectedPriceData?.caughtValue);
+              let caughtValueWithSale = Number(selectedPriceData?.caughtValue);
+              let sale = 1;
+
+              if (discount) {
+                sale = Number(sectionDiscount?.caughtValue.replaceAll('%', '')) / 100;
+              }
+
+              if (promotion) {
+                sale = Number(caughtValue?.replaceAll('%', '')) / 100;
+              }
+
+              if (sale !== 1) {
+                caughtValueWithSale =
+                  Number(selectedPriceData?.caughtValue) -
+                  Number(selectedPriceData?.caughtValue) * sale;
+              }
+
+              price = costWithSale + caughtValueWithSale;
+            }
+
+            if (filterData?.configTariff?.withoutNorm) {
+              let withoutNormValueWithSale = Number(selectedPriceData?.withoutNormValue);
+              let sale = 1;
+
+              if (discount) {
+                sale = Number(sectionDiscount?.withoutNormValue.replaceAll('%', '')) / 100;
+              }
+
+              if (promotion) {
+                sale = Number(withoutNormValue?.replaceAll('%', '')) / 100;
+              }
+
+              if (sale !== 1) {
+                withoutNormValueWithSale =
+                  Number(selectedPriceData.withoutNormValue) -
+                  Number(selectedPriceData.withoutNormValue) * sale;
+              }
+
+              price = costWithSale + withoutNormValueWithSale;
+            }
+
+            if (filterData?.configTariff?.withNorm) {
+              let withNormValueWithPromotion = Number(selectedPriceData?.withNormValue);
+              let sale = 1;
+
+              if (discount) {
+                sale = Number(sectionDiscount?.withNormValue.replaceAll('%', '')) / 100;
+              }
+
+              if (promotion) {
+                sale = Number(withNormValue?.replaceAll('%', '')) / 100;
+              }
+
+              if (sale !== 1) {
+                withNormValueWithPromotion =
+                  Number(selectedPriceData?.withNormValue) -
+                  Number(selectedPriceData?.withNormValue) * sale;
+              }
+
+              price = costWithSale + withNormValueWithPromotion;
+            }
+
+            /**
+             * Calculate Helprs with sale(discount and promotions)
+             */
+            const countHelper = filterData?.counterHelpers ?? 0;
+            let helperCostWithSale = Number(selectedPriceData?.helpValue) ?? 0;
+
+            let heplersSale = 1;
+            if (discount) {
+              heplersSale = Number(sectionDiscount?.helpValue?.replaceAll('%', '')) / 100;
+            }
+
+            if (promotion) {
+              heplersSale = Number(helpValue?.replaceAll('%', '')) / 100;
+            }
+
+            if (heplersSale) {
+              helperCostWithSale =
+                Number(selectedPriceData.helpValue) -
+                Number(selectedPriceData.helpValue) * heplersSale;
             }
 
             /**
@@ -325,31 +420,10 @@ export const SectorSelection = () => {
              */
             if (!sectors?.find(item => item.id === section.id)) {
               const sectionFormated = mapSectorToFields(section, locations, selectedLocationId);
+              const priceWithGuest =
+                price * counterGuestsValue + Math.round(helperCostWithSale) * countHelper;
 
-              const priceWithActions = price * counterGuestsValue;
-
-              // /**
-              //  * Calculate data wth promotion:
-              //  */
-              // if (
-              //   sectionFormated?.promotion &&
-              //   sectionFormated?.discount !== Number.POSITIVE_INFINITY
-              // ) {
-              //   const sale = price * (sectionFormated.promotion / 100);
-              //   priceWithActions = price - sale;
-              // }
-
-              // if (
-              //   sectionFormated?.discount &&
-              //   sectionFormated?.discount !== Number.POSITIVE_INFINITY
-              // ) {
-              //   const sale = price * (sectionFormated.discount / 100);
-              //   priceWithActions = price - sale;
-              // }
-
-              const priceWithCounter = priceWithActions * counterGuestsValue;
-
-              sectionFormated.price = Math.round(priceWithCounter);
+              sectionFormated.price = Math.round(priceWithGuest);
               sectionFormated.selectedRatesId = selectedPriceData?.id;
               sectionFormated.priceId = section.priceId;
 
@@ -751,9 +825,6 @@ export const SectorSelection = () => {
     };
 
     if (locationSelected.type === LocationTypes.FISHING) {
-      console.log('data', data.rateId);
-      console.log('allRates', allRates);
-
       setBooking({
         dataForReservation: data,
       });
