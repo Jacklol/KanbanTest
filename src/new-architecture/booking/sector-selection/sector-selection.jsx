@@ -260,7 +260,7 @@ export const SectorSelection = () => {
               item?.sections?.find(i => i.id === section?.id),
             )?.rates;
 
-            const discountArray = locationSelected.discounts.find(
+            const discountArray = locationSelected?.discounts?.find(
               item => item.id === section?.discountId,
             )?.rates;
 
@@ -411,8 +411,8 @@ export const SectorSelection = () => {
 
             if (heplersSale) {
               helperCostWithSale =
-                Number(selectedPriceData.helpValue) -
-                Number(selectedPriceData.helpValue) * heplersSale;
+                Number(selectedPriceData?.helpValue) -
+                Number(selectedPriceData?.helpValue) * heplersSale;
             }
 
             /**
@@ -433,35 +433,41 @@ export const SectorSelection = () => {
               const sectionAllowance = locationSelected?.allowanceSectionGroups?.find(
                 item => item.id === section?.sectionAllowanceGroupId,
               );
-
-              if (
-                sectionAllowance?.isOpen &&
-                isObjectSearch &&
-                format(new Date(), 'T') < format(sectionAllowance?.openEnd, 'T')
-              ) {
-                // eslint-disable-next-line sonarjs/no-all-duplicated-branches
+              if (sectionAllowance?.isOpen) {
                 if (
-                  sectionAllowance?.isBlocked &&
-                  (format(new Date(), 'T') < format(sectionAllowance?.blockStart, 'T') ||
-                    format(new Date(), 'T') > format(sectionAllowance?.blockEnd, 'T'))
+                  isObjectSearch &&
+                  format(new Date(), 'T') < format(sectionAllowance?.openEnd, 'T')
                 ) {
-                  // TODO: filtered from calendar
-                  // console.log('calendarData.startDate', calendarData.startDate);
-                  // console.log('calendarData.endDate', calendarData.endDate);
+                  // eslint-disable-next-line sonarjs/no-all-duplicated-branches
+                  if (
+                    sectionAllowance?.isBlocked &&
+                    (format(new Date(), 'T') < format(sectionAllowance?.blockStart, 'T') ||
+                      format(new Date(), 'T') > format(sectionAllowance?.blockEnd, 'T'))
+                  ) {
+                    // TODO: filtered from calendar
+                    // console.log('calendarData.startDate', calendarData.startDate);
+                    // console.log('calendarData.endDate', calendarData.endDate);
 
-                  sectors.push(sectionFormated);
-                } else {
-                  // TODO: filtered from calendar
-                  // console.log('calendarData.startDate', calendarData.startDate);
-                  // console.log('calendarData.endDate', calendarData.endDate);
+                    sectors.push(sectionFormated);
+                  } else {
+                    // TODO: filtered from calendar
+                    // console.log('calendarData.startDate', calendarData.startDate);
+                    // console.log('calendarData.endDate', calendarData.endDate);
+                    sectors.push(sectionFormated);
+                  }
+                }
+
+                if (
+                  !isObjectSearch &&
+                  calendarData &&
+                  format(calendarData?.startDate, 'T') < format(sectionAllowance?.openEnd, 'T') &&
+                  (format(calendarData?.startDate, 'T') <
+                    format(sectionAllowance?.blockStart, 'T') ||
+                    format(calendarData?.startDate, 'T') > format(sectionAllowance?.blockEnd, 'T'))
+                ) {
                   sectors.push(sectionFormated);
                 }
-              }
-
-              if (!isObjectSearch) {
-                // TODO: filtered from calendar
-                // console.log('calendarData.endDate', calendarData.endDate);
-                // console.log('calendarData.startDate', calendarData.startDate);
+              } else {
                 sectors.push(sectionFormated);
               }
 
