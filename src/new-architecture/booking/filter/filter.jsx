@@ -124,7 +124,10 @@ export const Filter = () => {
   };
 
   const getMinCostObjectForFishing = type => {
-    const filteredFromType = allRates.filter(rate => rate.type === type);
+    const filteredFromType = allRates.filter(
+      rate => rate.type === type && rate.periodEnd && rate.periodStart,
+    );
+
     const priceСalculated = filteredFromType.map(item => {
       const { cost, withNormValue, withoutNormValue, caughtValue, helpValue, customRates } =
         item ?? {};
@@ -154,7 +157,9 @@ export const Filter = () => {
 
   const getMinCostObjectForPauseService = type => {
     // TODO: first promotion sencond discount
-    const filteredFromType = allRates.filter(rate => rate.type === type);
+    const filteredFromType = allRates.filter(
+      rate => rate.type === type && rate.periodEnd && rate.periodStart,
+    );
 
     const formatedPeriod = filteredFromType.reduce(
       (min, item) => (item.cost < min.cost ? item : min),
@@ -234,25 +239,29 @@ export const Filter = () => {
     /*
      * Calculate and set price
      */
+
+    // FIXME: check all tarifc from type caughtValue withNormValue withoutNormValue custumTarifData
+    // and select minimal
+
     if (selectedLocations?.type === LocationTypes.FISHING && isTarifSelected) {
       if (isCaughtValue) {
         const period = periodsArray.find(item => item.type === seletedTariff.type);
-        period.price = period.cost * 1 + seletedTariff.caughtValue * 1;
+        period.price = Number(period.cost) + Number(seletedTariff.caughtValue);
       }
 
       if (withNorm) {
         const period = periodsArray.find(item => item.type === seletedTariff.type);
-        period.price = period.cost * 1 + seletedTariff.withNormValue * 1;
+        period.price = Number(period.cost) + Number(seletedTariff.withNormValue);
       }
 
       if (withoutNorm) {
         const period = periodsArray.find(item => item.type === seletedTariff.type);
-        period.price = period.cost * 1 + seletedTariff.withoutNormValue * 1;
+        period.price = Number(period.cost) + Number(seletedTariff.withoutNormValue);
       }
 
       if (custumTarifData.checked) {
         const period = periodsArray.find(item => item.type === seletedTariff.type);
-        period.price = period.cost * 1 + custumTarifData.item.value * 1;
+        period.price = Number(period.cost) + Number(custumTarifData.item.value);
       }
     }
 
