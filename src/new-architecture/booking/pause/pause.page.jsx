@@ -7,44 +7,27 @@ import { setPause, setSport } from '../../../actions/booking';
 import { getCompetitions } from '../../../actions/competition';
 import { PeriodDatepicker, Switch } from '../../../components';
 import { getDaysInMonth, selectionsDate, timeDate } from '../../../constants/Component';
-import { toISO8601 } from '../../../constants/Function';
 import { listOfCompetitionsSelector } from '../../../selectors/competition';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Button, Dropdown, Icon } from '../../shared';
 import { LocationTypes, MonthTypes } from '../constants/types';
+import { useBooking } from '../hooks';
 import { Header } from '../shared/header';
 
 // MOCK DATA
-const currentFields = {
-  isClose: false,
-  firstDay: false,
-  lastDay: false,
-  startTime: {
-    hour: '16:00',
-  },
-  endTime: {
-    hour: '16:00',
-  },
-  startDate: {
-    day: '4',
-    month: 'Июль',
-    year: '2024',
-  },
-  endDate: {
-    day: '4',
-    month: 'Август',
-    year: '2024',
-  },
-};
 
 const type = LocationTypes.PAUSE;
 
 export const PauseSportPage = () => {
   const [showPicker, setShowPicker] = useState(false);
   const [pickerId, setPickerId] = useState(1);
-  const [fields, setFields] = useState(currentFields);
+  const [fields, setFields] = useState();
   const dispatch = useDispatch();
   const competitions = useSelector(listOfCompetitionsSelector);
+
+  const {
+    data: { previewObjectData },
+  } = useBooking();
 
   const openPicker = value => {
     if (value === 1 || value === 3) {
@@ -56,6 +39,49 @@ export const PauseSportPage = () => {
   useEffect(() => {
     if (type === LocationTypes.SPORT) dispatch(getCompetitions());
   }, [type]);
+
+  useEffect(() => {
+    setFields({
+      sectionIds: previewObjectData?.sections?.map(item => item?.id),
+      isClose: previewObjectData?.isClose || false,
+      firstDay: previewObjectData?.firstDay || false,
+      lastDay: previewObjectData?.lastDay || false,
+      startDate: `${previewObjectData?.startDate.slice(0, 10)} ${previewObjectData?.startDate.slice(11, 19)}`,
+      endDate: `${previewObjectData?.endDate.slice(0, 10)} ${previewObjectData?.endDate.slice(11, 19)}`,
+    });
+  }, []);
+
+  const startTime = useMemo(
+    () => ({
+      hour: fields?.startDate?.slice(11, 16),
+    }),
+    [JSON.stringify(fields)],
+  );
+
+  const endTime = useMemo(
+    () => ({
+      hour: fields?.endDate?.slice(11, 16),
+    }),
+    [JSON.stringify(fields)],
+  );
+
+  const startDate = useMemo(
+    () => ({
+      year: fields?.startDate?.slice(0, 4),
+      month: MonthTypes[fields?.startDate?.slice(5, 7)],
+      day: fields?.startDate?.slice(8, 10),
+    }),
+    [JSON.stringify(fields)],
+  );
+
+  const endDate = useMemo(
+    () => ({
+      year: fields?.endDate?.slice(0, 4),
+      month: MonthTypes[fields?.endDate?.slice(5, 7)],
+      day: fields?.endDate?.slice(8, 10),
+    }),
+    [JSON.stringify(fields)],
+  );
 
   const items = useMemo(() => {
     if (competitions) {
@@ -135,17 +161,22 @@ export const PauseSportPage = () => {
               </div>
             </div>
             <PeriodDatepicker
-              time={fields?.startTime}
-              endTime={fields?.endTime}
-              startDate={fields?.startDate}
-              endDate={fields?.endDate}
+              time={startTime}
+              endTime={endTime}
+              startDate={startDate}
+              endDate={endDate}
               datePickerArray={[
                 {
                   singleItem: true,
                   title: 'Время',
                   data: timeDate,
-                  pickerValue: fields?.startTime,
-                  setPickerValue: startTime => setFields({ ...fields, startTime }),
+                  pickerValue: startTime,
+                  setPickerValue: startTime => {
+                    setFields({
+                      ...fields,
+                      startDate: `${fields?.startDate.slice(0, 10)} ${startTime?.hour}:00`,
+                    });
+                  },
                   date: undefined,
                 },
                 {
@@ -162,7 +193,7 @@ export const PauseSportPage = () => {
                         ),
                     ),
                   },
-                  pickerValue: fields?.startDate,
+                  pickerValue: startDate,
                   setPickerValue: startDate => setFields({ ...fields, startDate }),
                   date: undefined,
                 },
@@ -170,8 +201,12 @@ export const PauseSportPage = () => {
                   singleItem: true,
                   title: 'Время',
                   data: timeDate,
-                  pickerValue: fields?.endTime,
-                  setPickerValue: endTime => setFields({ ...fields, endTime }),
+                  pickerValue: endTime,
+                  setPickerValue: endTime =>
+                    setFields({
+                      ...fields,
+                      endDate: `${fields?.endDate.slice(0, 10)} ${endTime?.hour}:00`,
+                    }),
                 },
                 {
                   singleItem: false,
@@ -183,7 +218,7 @@ export const PauseSportPage = () => {
                       1 + getDaysInMonth(fields?.endDate?.year, MonthTypes[fields?.endDate?.month]),
                     ),
                   },
-                  pickerValue: fields?.endDate,
+                  pickerValue: endDate,
                   setPickerValue: endDate => setFields({ ...fields, endDate }),
                 },
               ]}
@@ -260,14 +295,8 @@ export const PauseSportPage = () => {
             onClick={() => {
               const requestData = {
                 sectionIds: [1795],
-                startDate: `${toISO8601(fields?.startDate, fields?.startTime).slice(
-                  0,
-                  10,
-                )} ${fields?.startTime.hour}:00`,
-                endDate: `${toISO8601(fields?.endDate, fields?.endTime).slice(
-                  0,
-                  10,
-                )} ${fields?.endTime.hour}:00`,
+                startDate: fields?.startDate,
+                endDate: fields?.endDate,
                 firstDay: fields?.firstDay,
                 lastDay: fields?.lastDay,
               };

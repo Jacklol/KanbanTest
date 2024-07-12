@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
+import { Link } from 'react-router-dom';
 
 export const FooterDropdown = ({
   options,
