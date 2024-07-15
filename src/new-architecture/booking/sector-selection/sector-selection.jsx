@@ -846,7 +846,7 @@ export const SectorSelection = () => {
           });
 
           if (!isUserOwnerObject) {
-            navigate(`/booking/${object?.id}/bookable-object/preview`);
+            navigate(`/booking/${object.id}/access-reservation`);
           }
 
           if (isUserOwnerObject) {

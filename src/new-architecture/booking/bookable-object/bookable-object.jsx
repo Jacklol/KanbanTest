@@ -922,8 +922,6 @@ export const BookableObject = () => {
                   // if (isUserOwnerObject) {
                   //   navigate(`/booking/${object?.id}/pause-sport`);
                   // }
-
-                  // navigate();
                 })
                 .catch(error => console.error(error));
             }}

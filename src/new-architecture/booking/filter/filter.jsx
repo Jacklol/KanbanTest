@@ -1092,7 +1092,6 @@ export const Filter = () => {
                   </div>
                 </div>
               ))}
-
             <div style={{ backgroundColor: 'black' }}>
               <button
                 disabled={!buttonIsActive}
