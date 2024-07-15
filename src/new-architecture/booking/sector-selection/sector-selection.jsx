@@ -527,6 +527,7 @@ export const SectorSelection = () => {
     horizontal => {
       const startTime = filterData?.seletedTariff?.periodStart ?? 0;
       const endTime = filterData?.seletedTariff?.periodEnd ?? 0;
+      // TODO: fixed calendar when selected item
       console.log('locations', locations);
 
       if (selectedSectorId) {

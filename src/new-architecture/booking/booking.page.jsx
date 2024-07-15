@@ -182,10 +182,7 @@ export const BookingPage = () => {
           key={el.name}
           disabled={isActive()}
           onClick={() => {
-            if (!el.type === LocationTypes.PAUSE || !el.type === LocationTypes.SPORT) {
-              setBooking({ selectedLocationId });
-            }
-
+            setBooking({ selectedLocationId });
             if (
               !isUserOwnerObject &&
               el.type === LocationTypes.FISHING &&
@@ -194,11 +191,8 @@ export const BookingPage = () => {
               navigate(`/booking/${object?.id}/filter`);
               return;
             }
-
-            if (!el.type === LocationTypes.PAUSE || !el.type === LocationTypes.SPORT) {
-              setBooking({ selectedLocationId: locationsFound?.id });
-            }
-
+            setBooking({ selectedLocationId: locationsFound?.id });
+     
             if (!isUserOwnerObject && selectedLocationId === locationsFound?.id) {
               navigate(`/booking/${object?.id}/filter`);
             }
