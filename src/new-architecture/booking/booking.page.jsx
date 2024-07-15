@@ -8,7 +8,7 @@ import { getProfile } from '../../actions/profile';
 import { TypesIcon } from '../../types/TypesIcon';
 import { Dropdown, Icon } from '../shared';
 import { px } from '../utils';
-import { LocationTypes } from './constants/types';
+import { CategoryTypes, LocationTypes } from './constants/types';
 import { useBooking } from './hooks';
 import { CalendarModal } from './shared/calendar-modal';
 import { ClockModal } from './shared/clock-modal';
@@ -179,9 +179,12 @@ export const BookingPage = () => {
 
       return (
         <button
+          key={el.name}
           disabled={isActive()}
           onClick={() => {
-            setBooking({ selectedLocationId });
+            if (!el.type === LocationTypes.PAUSE || !el.type === LocationTypes.SPORT) {
+              setBooking({ selectedLocationId });
+            }
 
             if (
               !isUserOwnerObject &&
@@ -192,7 +195,9 @@ export const BookingPage = () => {
               return;
             }
 
-            setBooking({ selectedLocationId: locationsFound?.id });
+            if (!el.type === LocationTypes.PAUSE || !el.type === LocationTypes.SPORT) {
+              setBooking({ selectedLocationId: locationsFound?.id });
+            }
 
             if (!isUserOwnerObject && selectedLocationId === locationsFound?.id) {
               navigate(`/booking/${object?.id}/filter`);
@@ -216,13 +221,24 @@ export const BookingPage = () => {
 
                 navigate(`/booking/${object?.id}/filter`);
               }
+            }
 
-              if (el.type === LocationTypes.PAUSE || el.type === LocationTypes.SPORT) {
-                navigate('#');
+            if (el.name === CategoryTypes.PAUSE || el.name === CategoryTypes.SPORT) {
+              if (el.name === CategoryTypes.PAUSE) {
+                setBooking({
+                  pauseSportPageType: LocationTypes.PAUSE,
+                });
               }
+              if (el.name === CategoryTypes.SPORT) {
+                setBooking({
+                  pauseSportPageType: LocationTypes.SPORT,
+                });
+              }
+              setTimeout(() => {
+                navigate(`/booking/${object?.id}/filter`);
+              }, 0);
             }
           }}
-          key={el.name}
           className={`border-[#444444] 
           ${el.type === LocationTypes.PAUSE ? 'hover:border-[#FAFA06]' : 'hover:border-[#0A84FE]'} 
           ${el.type === LocationTypes.SPORT ? 'hover:border-[#FE00FF]' : 'hover:border-[#0A84FE]'}`}

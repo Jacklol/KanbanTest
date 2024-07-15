@@ -21,6 +21,7 @@ export const AccessReservation = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const {
+    setData: setBooking,
     data: { locations, object, selectedLocationId, selectedSectorId },
   } = useBooking();
 
@@ -30,53 +31,85 @@ export const AccessReservation = () => {
 
   const { departure, recommends, sportAchivments } = userData ?? {};
 
+  useLayoutEffect(() => {
+    if (selectedSectorId && selectedLocationId) {
+      localStorage.setItem('selected_location_id', Number(selectedLocationId));
+      localStorage.setItem('selected_sector_id', Number(selectedSectorId));
+    }
+  }, [selectedSectorId, selectedLocationId]);
+
+  useLayoutEffect(() => {
+    if (!selectedSectorId && !selectedLocationId) {
+      setBooking({
+        selectedLocationId: Number(localStorage.getItem('selected_location_id')),
+        selectedSectorId: Number(localStorage.getItem('selected_sector_id')),
+      });
+    }
+  }, [locations]);
+
   const userHaveClubCart = useMemo(
     () =>
       isObject(object?.ClubCards?.find(item => userCartHolder?.find(el => el.card.id === item.id))),
     [object, userCartHolder],
   );
 
-  const userAchivments = useMemo(
-    () => [
+  const selectedLocations = useMemo(
+    () => locations?.find(item => item.id === selectedLocationId),
+    [selectedLocationId],
+  );
+
+  const selectedSector = useMemo(
+    () => selectedLocations?.sections?.find(item => item.id === selectedSectorId),
+    [selectedLocationId],
+  );
+
+  const userAchivments = useMemo(() => {
+    const allOwanceSectionGroups = selectedLocations?.allowanceSectionGroups;
+    const selectedAllowanceGroup = allOwanceSectionGroups?.find(
+      item => item.id === selectedSector?.sectionAllowanceGroupId,
+    );
+
+    const foundRequired = type => !!selectedAllowanceGroup?.booking.find(item => item === type);
+
+    return [
       {
-        required: false,
+        required: foundRequired('tripsPhoto'),
         type: 'tripsPhoto',
         label: 'Фото ваших выездов',
         value: departure?.images?.length > 0,
       },
       {
-        required: false,
+        required: foundRequired('card'),
         type: 'card',
         label: 'Клубная Карта',
         value: userHaveClubCart,
       },
       {
-        required: false,
+        required: foundRequired('recomendation'),
         type: 'recomendation',
         label: 'Рекомендации',
         value: recommends?.length > 0,
       },
       {
-        required: false,
+        required: foundRequired('team'),
         type: 'team',
         label: 'Спортивная команда',
         value: sportAchivments?.team?.length > 0,
       },
       {
         required: false,
-        type: 'club',
+        type: foundRequired('club'),
         label: 'Спортивный клуб',
         value: sportAchivments?.club?.length > 0,
       },
       {
-        required: false,
+        required: foundRequired('book'),
         type: 'book',
         label: 'Книжка спортсмена',
         value: !!sportAchivments?.image?.id,
       },
-    ],
-    [userData, userHaveClubCart],
-  );
+    ];
+  }, [userData, userHaveClubCart]);
 
   const isAllRulesComplies = useMemo(
     () => !userAchivments.some(item => item.required !== item.value),

@@ -91,24 +91,6 @@ export const SectorSelection = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  const reservations = useMemo(() => {
-    if (objectReservations?.data) {
-      return objectReservations?.data?.map(item => ({
-        id: item?.id,
-        startDate: item.startDate,
-        endDate: item.endDate,
-        onClick: () => console.log(item?.id),
-        // TODO: have not data from back
-        color: item?.type ? '#FE00FF' : 'red',
-        canBookFirstDay: true,
-        canBookLastDay: true,
-        canOwnerBook: true,
-      }));
-    }
-
-    return [];
-  }, [objectReservations]);
-
   const renderSector = item => (
     <Sector
       isBookingStyle
@@ -127,25 +109,6 @@ export const SectorSelection = () => {
         });
         window.scrollTo(0, 0);
       }}
-    />
-  );
-
-  const renderCalendar = horizontal => (
-    <Calendar
-      value={calendarData}
-      ownerView={false}
-      onController={setController}
-      events={reservations}
-      startTime={filterData?.seletedTariff?.periodStart ?? 0}
-      endTime={filterData?.seletedTariff?.periodEnd ?? 0}
-      onChange={value => {
-        setCalendarData(value);
-        setBooking({
-          calendarData: value,
-        });
-      }}
-      horizontal={horizontal}
-      multiple={filterData?.seletedTariff?.type === 'TWHOUR'}
     />
   );
 
@@ -168,6 +131,7 @@ export const SectorSelection = () => {
       });
     }
   }, [locations]);
+
   const isShowCalendar = useMemo(() => {
     if (!isObjectSearch) {
       return true;
@@ -192,6 +156,11 @@ export const SectorSelection = () => {
   const locationSelected = useMemo(
     () => locations?.find(item => item.id === selectedLocationId),
     [selectedLocationId],
+  );
+
+  const sectorSelected = useMemo(
+    () => locationSelected.sections.find(item => item.id === selectedSectorId),
+    [selectedSectorId, locationSelected],
   );
 
   const allRates = useMemo(
@@ -533,6 +502,58 @@ export const SectorSelection = () => {
     isObjectSearch,
     calendarData,
   ]);
+
+  const reservations = useMemo(() => {
+    console.log('objectReservations', objectReservations);
+
+    if (objectReservations?.data) {
+      return objectReservations?.data?.map(item => ({
+        id: item?.id,
+        startDate: item.startDate,
+        endDate: item.endDate,
+        onClick: () => console.log('Calendar Item id:', item?.id),
+        // TODO: have not data from back
+        color: item?.type ? '#FE00FF' : 'red',
+        canBookFirstDay: true,
+        canBookLastDay: true,
+        canOwnerBook: true,
+      }));
+    }
+
+    return [];
+  }, [objectReservations]);
+
+  const renderCalendar = useCallback(
+    horizontal => {
+      const startTime = filterData?.seletedTariff?.periodStart ?? 0;
+      const endTime = filterData?.seletedTariff?.periodEnd ?? 0;
+      console.log('locations', locations);
+
+      if (selectedSectorId) {
+        console.log('sectorSelected', sectorSelected);
+      }
+
+      return (
+        <Calendar
+          value={calendarData}
+          ownerView={false}
+          onController={setController}
+          events={reservations}
+          startTime={startTime}
+          endTime={endTime}
+          onChange={value => {
+            setCalendarData(value);
+            setBooking({
+              calendarData: value,
+            });
+          }}
+          horizontal={horizontal}
+          multiple={filterData?.seletedTariff?.type === 'TWHOUR'}
+        />
+      );
+    },
+    [selectedSectorId],
+  );
 
   const iconMode = useCallback(
     colorIcon => {

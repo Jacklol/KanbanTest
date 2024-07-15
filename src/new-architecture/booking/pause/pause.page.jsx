@@ -14,10 +14,6 @@ import { LocationTypes, MonthTypes } from '../constants/types';
 import { useBooking } from '../hooks';
 import { Header } from '../shared/header';
 
-// MOCK DATA
-
-const type = LocationTypes.PAUSE;
-
 export const PauseSportPage = () => {
   const [showPicker, setShowPicker] = useState(false);
   const [pickerId, setPickerId] = useState(1);
@@ -26,7 +22,7 @@ export const PauseSportPage = () => {
   const competitions = useSelector(listOfCompetitionsSelector);
 
   const {
-    data: { previewObjectData },
+    data: { previewObjectData, pauseSportPageType },
   } = useBooking();
 
   const openPicker = value => {
@@ -37,8 +33,8 @@ export const PauseSportPage = () => {
   };
 
   useEffect(() => {
-    if (type === LocationTypes.SPORT) dispatch(getCompetitions());
-  }, [type]);
+    if (pauseSportPageType === LocationTypes.SPORT) dispatch(getCompetitions());
+  }, [pauseSportPageType]);
 
   useEffect(() => {
     setFields({
@@ -107,7 +103,7 @@ export const PauseSportPage = () => {
       >
         <div className="flex items-center" style={{ marginBottom: px(23), paddingLeft: px(34) }}>
           <div style={{ marginRight: px(10) }}>
-            {type === LocationTypes.PAUSE ? (
+            {pauseSportPageType === LocationTypes.PAUSE ? (
               <Icon
                 type={TypesIcon.REPAIR}
                 viewBox="0 0 36.961 35.778"
@@ -126,12 +122,12 @@ export const PauseSportPage = () => {
             )}
           </div>
           <p style={{ fontSize: px(32), lineHeight: px(43), fontWeight: 300 }}>
-            {type === LocationTypes.PAUSE ? 'Профилактика' : 'Соревнования'}
+            {pauseSportPageType === LocationTypes.PAUSE ? 'Профилактика' : 'Соревнования'}
           </p>
         </div>
         <div className="container">
           <p style={{ fontSize: px(32), lineHeight: px(32), fontWeight: 300 }}>
-            {type === LocationTypes.PAUSE ? 'Закрыть' : 'Открыть'}
+            {pauseSportPageType === LocationTypes.PAUSE ? 'Закрыть' : 'Открыть'}
           </p>
           <p style={{ marginBottom: px(5), fontSize: px(32), lineHeight: px(32), fontWeight: 300 }}>
             для провеления
@@ -139,7 +135,7 @@ export const PauseSportPage = () => {
           <p
             style={{ marginBottom: px(19), fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}
           >
-            {type === LocationTypes.PAUSE
+            {pauseSportPageType === LocationTypes.PAUSE
               ? 'Меняйте период, в зависимости от необходимости, задач и условий:'
               : 'Меняйте период, в зависимости от задач, условий, погоды и сезона:'}
           </p>
@@ -147,7 +143,7 @@ export const PauseSportPage = () => {
             <div className="flex items-center justify-between" style={{ marginBottom: px(10) }}>
               <div>
                 <p style={{ fontSize: px(20), lineHeight: px(27) }} className="font-normal">
-                  {type === LocationTypes.PAUSE ? 'Закрыть' : 'Открыть'}
+                  {pauseSportPageType === LocationTypes.PAUSE ? 'Закрыть' : 'Открыть'}
                 </p>
                 <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
                   Указать период
@@ -266,7 +262,7 @@ export const PauseSportPage = () => {
               </div>
             </div>
 
-            {type === LocationTypes.SPORT && (
+            {pauseSportPageType === LocationTypes.SPORT && (
               <div style={{ marginBottom: px(10) }}>
                 <Dropdown
                   items={items}
@@ -301,7 +297,7 @@ export const PauseSportPage = () => {
                 lastDay: fields?.lastDay,
               };
               dispatch(
-                type === LocationTypes.PAUSE
+                pauseSportPageType === LocationTypes.PAUSE
                   ? setPause(requestData)
                   : setSport({ ...requestData, competitionId: fields?.competitionId }),
               );
@@ -315,7 +311,9 @@ export const PauseSportPage = () => {
             style={{ fontSize: px(15), lineHeight: px(20), color: '#FF0A0A' }}
             className="text-center font-normal"
           >
-            {type === LocationTypes.PAUSE ? 'Удалить Профилактику' : 'Удалить Соревнование'}
+            {pauseSportPageType === LocationTypes.PAUSE
+              ? 'Удалить Профилактику'
+              : 'Удалить Соревнование'}
           </p>
         </div>
       </div>
