@@ -91,26 +91,6 @@ export const SectorSelection = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  const reservations = useMemo(() => {
-    console.log('objectReservations', objectReservations);
-
-    if (objectReservations?.data) {
-      return objectReservations?.data?.map(item => ({
-        id: item?.id,
-        startDate: item.startDate,
-        endDate: item.endDate,
-        onClick: () => console.log(item?.id),
-        // TODO: have not data from back
-        color: item?.type ? '#FE00FF' : 'red',
-        canBookFirstDay: true,
-        canBookLastDay: true,
-        canOwnerBook: true,
-      }));
-    }
-
-    return [];
-  }, [objectReservations]);
-
   const renderSector = item => (
     <Sector
       isBookingStyle
@@ -127,26 +107,8 @@ export const SectorSelection = () => {
           selectedPriceId: item?.priceId,
           selectedPrice: item?.price,
         });
+        window.scrollTo(0, 0);
       }}
-    />
-  );
-
-  const renderCalendar = horizontal => (
-    <Calendar
-      value={calendarData}
-      ownerView={false}
-      onController={setController}
-      events={reservations}
-      startTime={filterData?.seletedTariff?.periodStart ?? 0}
-      endTime={filterData?.seletedTariff?.periodEnd ?? 0}
-      onChange={value => {
-        setCalendarData(value);
-        setBooking({
-          calendarData: value,
-        });
-      }}
-      horizontal={horizontal}
-      multiple={filterData?.seletedTariff?.type === 'TWHOUR'}
     />
   );
 
@@ -169,6 +131,7 @@ export const SectorSelection = () => {
       });
     }
   }, [locations]);
+
   const isShowCalendar = useMemo(() => {
     if (!isObjectSearch) {
       return true;
@@ -193,6 +156,11 @@ export const SectorSelection = () => {
   const locationSelected = useMemo(
     () => locations?.find(item => item.id === selectedLocationId),
     [selectedLocationId],
+  );
+
+  const sectorSelected = useMemo(
+    () => locationSelected.sections.find(item => item.id === selectedSectorId),
+    [selectedSectorId, locationSelected],
   );
 
   const allRates = useMemo(
@@ -254,24 +222,166 @@ export const SectorSelection = () => {
               counterGuestsValue = Number(filterData?.counterService);
             }
 
-            if (filterData?.configTariff?.custumTarifData?.checked) {
-              price =
-                Number(selectedPriceData?.cost) + Number(selectedPriceData?.customRates?.value);
-            }
+            /**
+             * Calculate price witch tarif promotion:
+             */
+            const promotionArr = locationSelected?.promotions?.find(item =>
+              item?.sections?.find(i => i.id === section?.id),
+            )?.rates;
+
+            const discountArray = locationSelected?.discounts?.find(
+              item => item.id === section?.discountId,
+            )?.rates;
+
+            const selecterPromotionRate = promotionArr?.find(
+              item => item.type === filterData?.seletedTariff?.type,
+            );
+
+            const sectionDiscount = discountArray?.find(
+              item => item.type === filterData?.seletedTariff?.type,
+            );
+
+            const {
+              helpValue,
+              caughtValue,
+              withNormValue,
+              withoutNormValue,
+              cost: promotionCost,
+              customRates,
+            } = selecterPromotionRate ?? {};
+
+            const promotion = Number(promotionCost?.replaceAll('%', '')) / 100;
+            const discount = Number(sectionDiscount?.cost?.replaceAll('%', '')) / 100;
+
+            let costWithSale = Number(selectedPriceData?.cost);
 
             /**
-             * Calculate price wth tarif data:
+             * Discount pryority
              */
-            if (filterData?.configTariff?.withoutNorm) {
-              price = Number(selectedPriceData?.cost) + Number(selectedPriceData?.withoutNormValue);
+            if (discount) {
+              costWithSale =
+                Number(selectedPriceData?.cost) - Number(selectedPriceData?.cost) * discount;
             }
 
-            if (filterData?.configTariff?.withNormValue) {
-              price = Number(selectedPriceData?.cost) + Number(selectedPriceData?.withNorm);
+            if (promotion) {
+              costWithSale =
+                Number(selectedPriceData?.cost) - Number(selectedPriceData?.cost) * promotion;
+            }
+
+            if (filterData?.configTariff?.custumTarifData?.checked) {
+              const foundCustomTarif = customRates?.find(
+                item =>
+                  item.customRateId ===
+                  filterData?.configTariff?.custumTarifData?.item?.customRateId,
+              );
+
+              let customRatesWithSale = Number(
+                selectedPriceData?.customRates?.find(
+                  item =>
+                    item.customRateId ===
+                    filterData?.configTariff?.custumTarifData?.item?.customRateId,
+                ).value,
+              );
+
+              if (foundCustomTarif) {
+                const promotionCustom = Number(foundCustomTarif?.value?.replaceAll('%', '')) / 100;
+
+                if (promotionCustom) {
+                  const customRatesValue = selectedPriceData?.customRates.find(
+                    item =>
+                      item.customRateId ===
+                      filterData?.configTariff?.custumTarifData?.item?.customRateId,
+                  ).value;
+
+                  customRatesWithSale = customRatesValue - customRatesValue * promotionCustom;
+                }
+              }
+
+              price = costWithSale + customRatesWithSale;
             }
 
             if (filterData?.configTariff?.isCaughtValue) {
-              price = Number(selectedPriceData?.cost) + Number(selectedPriceData?.caughtValue);
+              let caughtValueWithSale = Number(selectedPriceData?.caughtValue);
+              let sale = 1;
+
+              if (discount) {
+                sale = Number(sectionDiscount?.caughtValue.replaceAll('%', '')) / 100;
+              }
+
+              if (promotion) {
+                sale = Number(caughtValue?.replaceAll('%', '')) / 100;
+              }
+
+              if (sale !== 1) {
+                caughtValueWithSale =
+                  Number(selectedPriceData?.caughtValue) -
+                  Number(selectedPriceData?.caughtValue) * sale;
+              }
+
+              price = costWithSale + caughtValueWithSale;
+            }
+
+            if (filterData?.configTariff?.withoutNorm) {
+              let withoutNormValueWithSale = Number(selectedPriceData?.withoutNormValue);
+              let sale = 1;
+
+              if (discount) {
+                sale = Number(sectionDiscount?.withoutNormValue.replaceAll('%', '')) / 100;
+              }
+
+              if (promotion) {
+                sale = Number(withoutNormValue?.replaceAll('%', '')) / 100;
+              }
+
+              if (sale !== 1) {
+                withoutNormValueWithSale =
+                  Number(selectedPriceData.withoutNormValue) -
+                  Number(selectedPriceData.withoutNormValue) * sale;
+              }
+
+              price = costWithSale + withoutNormValueWithSale;
+            }
+
+            if (filterData?.configTariff?.withNorm) {
+              let withNormValueWithPromotion = Number(selectedPriceData?.withNormValue);
+              let sale = 1;
+
+              if (discount) {
+                sale = Number(sectionDiscount?.withNormValue.replaceAll('%', '')) / 100;
+              }
+
+              if (promotion) {
+                sale = Number(withNormValue?.replaceAll('%', '')) / 100;
+              }
+
+              if (sale !== 1) {
+                withNormValueWithPromotion =
+                  Number(selectedPriceData?.withNormValue) -
+                  Number(selectedPriceData?.withNormValue) * sale;
+              }
+
+              price = costWithSale + withNormValueWithPromotion;
+            }
+
+            /**
+             * Calculate Helprs with sale(discount and promotions)
+             */
+            const countHelper = filterData?.counterHelpers ?? 0;
+            let helperCostWithSale = Number(selectedPriceData?.helpValue) ?? 0;
+
+            let heplersSale = 1;
+            if (discount) {
+              heplersSale = Number(sectionDiscount?.helpValue?.replaceAll('%', '')) / 100;
+            }
+
+            if (promotion) {
+              heplersSale = Number(helpValue?.replaceAll('%', '')) / 100;
+            }
+
+            if (heplersSale) {
+              helperCostWithSale =
+                Number(selectedPriceData?.helpValue) -
+                Number(selectedPriceData?.helpValue) * heplersSale;
             }
 
             /**
@@ -279,30 +389,10 @@ export const SectorSelection = () => {
              */
             if (!sectors?.find(item => item.id === section.id)) {
               const sectionFormated = mapSectorToFields(section, locations, selectedLocationId);
-              let priceWithActions = price * counterGuestsValue;
+              const priceWithGuest =
+                price * counterGuestsValue + Math.round(helperCostWithSale) * countHelper;
 
-              /**
-               * Calculate data wth procotion:
-               */
-              if (
-                sectionFormated?.promotion &&
-                sectionFormated?.discount !== Number.POSITIVE_INFINITY
-              ) {
-                const sale = price * (sectionFormated.promotion / 100);
-                priceWithActions = price - sale;
-              }
-
-              if (
-                sectionFormated?.discount &&
-                sectionFormated?.discount !== Number.POSITIVE_INFINITY
-              ) {
-                const sale = price * (sectionFormated.discount / 100);
-                priceWithActions = price - sale;
-              }
-
-              const priceWithCounter = priceWithActions * counterGuestsValue;
-
-              sectionFormated.price = Math.round(priceWithCounter);
+              sectionFormated.price = Math.round(priceWithGuest);
               sectionFormated.selectedRatesId = selectedPriceData?.id;
               sectionFormated.priceId = section.priceId;
 
@@ -312,35 +402,41 @@ export const SectorSelection = () => {
               const sectionAllowance = locationSelected?.allowanceSectionGroups?.find(
                 item => item.id === section?.sectionAllowanceGroupId,
               );
-
-              if (
-                sectionAllowance?.isOpen &&
-                isObjectSearch &&
-                format(new Date(), 'T') < format(sectionAllowance?.openEnd, 'T')
-              ) {
-                // eslint-disable-next-line sonarjs/no-all-duplicated-branches
+              if (sectionAllowance?.isOpen) {
                 if (
-                  sectionAllowance?.isBlocked &&
-                  (format(new Date(), 'T') < format(sectionAllowance?.blockStart, 'T') ||
-                    format(new Date(), 'T') > format(sectionAllowance?.blockEnd, 'T'))
+                  isObjectSearch &&
+                  format(new Date(), 'T') < format(sectionAllowance?.openEnd, 'T')
                 ) {
-                  // TODO: filtered from calendar
-                  // console.log('calendarData.startDate', calendarData.startDate);
-                  // console.log('calendarData.endDate', calendarData.endDate);
+                  // eslint-disable-next-line sonarjs/no-all-duplicated-branches
+                  if (
+                    sectionAllowance?.isBlocked &&
+                    (format(new Date(), 'T') < format(sectionAllowance?.blockStart, 'T') ||
+                      format(new Date(), 'T') > format(sectionAllowance?.blockEnd, 'T'))
+                  ) {
+                    // TODO: filtered from calendar
+                    // console.log('calendarData.startDate', calendarData.startDate);
+                    // console.log('calendarData.endDate', calendarData.endDate);
 
-                  sectors.push(sectionFormated);
-                } else {
-                  // TODO: filtered from calendar
-                  // console.log('calendarData.startDate', calendarData.startDate);
-                  // console.log('calendarData.endDate', calendarData.endDate);
+                    sectors.push(sectionFormated);
+                  } else {
+                    // TODO: filtered from calendar
+                    // console.log('calendarData.startDate', calendarData.startDate);
+                    // console.log('calendarData.endDate', calendarData.endDate);
+                    sectors.push(sectionFormated);
+                  }
+                }
+
+                if (
+                  !isObjectSearch &&
+                  calendarData &&
+                  format(calendarData?.startDate, 'T') < format(sectionAllowance?.openEnd, 'T') &&
+                  (format(calendarData?.startDate, 'T') <
+                    format(sectionAllowance?.blockStart, 'T') ||
+                    format(calendarData?.startDate, 'T') > format(sectionAllowance?.blockEnd, 'T'))
+                ) {
                   sectors.push(sectionFormated);
                 }
-              }
-
-              if (!isObjectSearch) {
-                // TODO: filtered from calendar
-                // console.log('calendarData.endDate', calendarData.endDate);
-                // console.log('calendarData.startDate', calendarData.startDate);
+              } else {
                 sectors.push(sectionFormated);
               }
 
@@ -406,6 +502,59 @@ export const SectorSelection = () => {
     isObjectSearch,
     calendarData,
   ]);
+
+  const reservations = useMemo(() => {
+    console.log('objectReservations', objectReservations);
+
+    if (objectReservations?.data) {
+      return objectReservations?.data?.map(item => ({
+        id: item?.id,
+        startDate: item.startDate,
+        endDate: item.endDate,
+        onClick: () => console.log('Calendar Item id:', item?.id),
+        // TODO: have not data from back
+        color: item?.type ? '#FE00FF' : 'red',
+        canBookFirstDay: true,
+        canBookLastDay: true,
+        canOwnerBook: true,
+      }));
+    }
+
+    return [];
+  }, [objectReservations]);
+
+  const renderCalendar = useCallback(
+    horizontal => {
+      const startTime = filterData?.seletedTariff?.periodStart ?? 0;
+      const endTime = filterData?.seletedTariff?.periodEnd ?? 0;
+      // TODO: fixed calendar when selected item
+      console.log('locations', locations);
+
+      if (selectedSectorId) {
+        console.log('sectorSelected', sectorSelected);
+      }
+
+      return (
+        <Calendar
+          value={calendarData}
+          ownerView={false}
+          onController={setController}
+          events={reservations}
+          startTime={startTime}
+          endTime={endTime}
+          onChange={value => {
+            setCalendarData(value);
+            setBooking({
+              calendarData: value,
+            });
+          }}
+          horizontal={horizontal}
+          multiple={filterData?.seletedTariff?.type === 'TWHOUR'}
+        />
+      );
+    },
+    [selectedSectorId],
+  );
 
   const iconMode = useCallback(
     colorIcon => {
@@ -704,9 +853,6 @@ export const SectorSelection = () => {
     };
 
     if (locationSelected.type === LocationTypes.FISHING) {
-      console.log('data', data.rateId);
-      console.log('allRates', allRates);
-
       setBooking({
         dataForReservation: data,
       });
@@ -722,7 +868,7 @@ export const SectorSelection = () => {
           });
 
           if (!isUserOwnerObject) {
-            navigate(`/booking/${object?.id}/bookable-object/preview`);
+            navigate(`/booking/${object.id}/access-reservation`);
           }
 
           if (isUserOwnerObject) {
@@ -910,12 +1056,14 @@ export const SectorSelection = () => {
                       paddingBottom: px(5),
                       paddingLeft: px(23 - 15),
                       order: isObjectSearch ? 1 : 0,
+                      maxHeight: px(280),
+                      overflow: 'hidden',
                     }}
                   >
                     {renderCalendar(!isObjectSearch)}
                   </div>
                 ) : null}
-                {isShowSectors ? (
+                {isShowSectors && isObjectSearch ? (
                   <div>
                     {isHorisontalSectorView && (
                       <div
@@ -945,20 +1093,6 @@ export const SectorSelection = () => {
                                 </SwiperSlide>
                               ),
                           )}
-                          {filteredSectors.map(item => (
-                            <SwiperSlide
-                              key={item?.id}
-                              style={{ paddingTop: px(5), paddingLeft: px(5) }}
-                            >
-                              <div
-                                style={{
-                                  height: px(100),
-                                }}
-                              >
-                                {renderSector(item)}
-                              </div>
-                            </SwiperSlide>
-                          ))}
                         </Swiper>
                       </div>
                     )}
@@ -986,6 +1120,28 @@ export const SectorSelection = () => {
                     )}
                   </div>
                 ) : null}
+                {isShowSectors && !isObjectSearch && (
+                  <div
+                    className="grid grid-cols-3"
+                    style={{
+                      order: isObjectSearch ? 0 : 1,
+                    }}
+                  >
+                    {filteredSectors.map(
+                      item =>
+                        item?.price !== 0 && (
+                          <div
+                            key={item?.id}
+                            style={{
+                              height: px(100),
+                            }}
+                          >
+                            {renderSector(item)}
+                          </div>
+                        ),
+                    )}
+                  </div>
+                )}
               </div>
               <div
                 style={{
