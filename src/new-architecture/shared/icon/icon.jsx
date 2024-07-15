@@ -261,8 +261,10 @@ import whiteLock from './icons/white-lock.svg?react';
 import whiteSearch from './icons/white-seach.svg?react';
 import withperson from './icons/withperson.svg?react';
 import youtube from './icons/youtube.svg?react';
+import finger from './icons/finger.svg?react';
 
 const sprite = {
+  [TypesIcon.FINGER]: finger,
   [TypesIcon.HAND]: hand,
   [TypesIcon.CLOSE]: close,
   [TypesIcon.BACK]: Back,

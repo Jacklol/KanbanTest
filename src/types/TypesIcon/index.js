@@ -258,6 +258,7 @@ export const TypesIcon = {
   CALENDAR_202_NEXT: 'CALENDAR_202_NEXT',
   GAMESWHITE: 'GAMESWHITE',
   RUSTATS: 'RUSTATS',
+  FINGER: 'FINGER',
 };
 
 export default TypesIcon;
