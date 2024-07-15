@@ -901,27 +901,7 @@ export const BookableObject = () => {
             onClick={() => {
               dispatch(setObjectReservation(dataForReservation))
                 .then(responce => {
-                  console.log('responce', responce);
-
-                  // const {
-                  //   payload: {
-                  //     data: { data: responceData },
-                  //   },
-                  // } = responce;
-                  console.log('responceData', responce);
-                  // TODO: start timer
-
-                  // setBooking({
-                  //   previewObjectData: responceData,
-                  // });
-
-                  // if (!isUserOwnerObject) {
-                  //   navigate(`/booking/${object?.id}/bookable-object/preview`);
-                  // }
-
-                  // if (isUserOwnerObject) {
-                  //   navigate(`/booking/${object?.id}/pause-sport`);
-                  // }
+                  navigate(responce?.data);
                 })
                 .catch(error => console.error(error));
             }}
