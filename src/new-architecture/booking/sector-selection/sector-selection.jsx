@@ -72,6 +72,7 @@ export const SectorSelection = () => {
       objectReservations,
       selectedRatesId,
       isUserOwnerObject,
+      pauseSportPageType,
     },
   } = useBooking();
 
@@ -195,12 +196,29 @@ export const SectorSelection = () => {
             ...(section.services ?? []),
           ];
 
+          let sectorFound = false;
           section.icon = IconsType[element]?.icon;
-          const sectorFound =
-            conditionsUnInclude.length > 0
-              ? isFound(sectorConditions, conditions)
-              : isFound(sectorConditions, conditions) &&
-                !isFound(sectorConditions, conditionsUnInclude);
+
+          if (
+            filterData?.activeFilters?.length === 1 &&
+            filterData.activeFilters[0] === IconsType.SHORE.icon.props.type
+          ) {
+            if (
+              sectorConditions.length === 1 &&
+              (sectorConditions[0] === 'bridge' ||
+                sectorConditions[0] === 'pontoon' ||
+                sectorConditions[0] === 'english' ||
+                sectorConditions[0] === 'wild')
+            ) {
+              sectorFound = true;
+            }
+          } else {
+            sectorFound =
+              conditionsUnInclude.length > 0
+                ? isFound(sectorConditions, conditions)
+                : isFound(sectorConditions, conditions) &&
+                  !isFound(sectorConditions, conditionsUnInclude);
+          }
 
           if (sectorFound) {
             const selectedPriceData = locationSelected?.prices
@@ -842,7 +860,7 @@ export const SectorSelection = () => {
       /**
        * guestsCount = counterService
        */
-      guestsCount: counterService >= 1 ? counterService : counterGuests ?? 1,
+      guestsCount: counterService > 1 ? counterService : counterGuests ?? 1,
       helpersCount: counterHelpers ?? 0,
       isCaught: isCaughtValue ?? false,
       isWithoutNorm: withoutNorm ?? false,
@@ -869,7 +887,7 @@ export const SectorSelection = () => {
             navigate(`/booking/${object.id}/access-reservation`);
           }
 
-          if (isUserOwnerObject) {
+          if (isUserOwnerObject && pauseSportPageType) {
             navigate(`/booking/${object?.id}/pause-sport`);
           }
         })

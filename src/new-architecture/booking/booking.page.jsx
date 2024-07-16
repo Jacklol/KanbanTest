@@ -107,10 +107,6 @@ export const BookingPage = () => {
   const { pathname } = useLocation();
   const dispatch = useDispatch();
 
-  // TODO: remove demonstrate state show start
-  const [show, setShow] = useState(false);
-  // TODO: remove demonstrate state show end
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -244,20 +240,20 @@ export const BookingPage = () => {
       };
 
       const pauseFishingHandler = () => {
-        // TODO: ask obout client
-        // navigate(`/booking/${object?.id}/sector-selection`);
+        setBooking({
+          pauseSportPageType: LocationTypes.PAUSE,
+        });
         navigate(`/booking/${object?.id}/filter`);
       };
 
       const sportHandler = () => {
-        // TODO: ask obout client
-        // navigate(`/booking/${object?.id}/sector-selection`);
+        setBooking({
+          pauseSportPageType: LocationTypes.SPORT,
+        });
         navigate(`/booking/${object?.id}/filter`);
       };
 
       const pauseRestHandler = () => {
-        // TODO: ask obout client
-        // navigate(`/booking/${object?.id}/sector-selection`);
         navigate(`/booking/${object?.id}/filter`);
       };
 

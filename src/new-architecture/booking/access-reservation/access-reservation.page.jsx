@@ -112,7 +112,8 @@ export const AccessReservation = () => {
   }, [userData, userHaveClubCart]);
 
   const isAllRulesComplies = useMemo(() => {
-    return !userAchivments.some(item => item.required !== item.value);
+    const userAchivmentsFound = userAchivments?.filter(item => item.required === true);
+    return !userAchivmentsFound?.some(item => item.required !== item.value);
   }, [userAchivments, inputValue]);
 
   const userAchivmentsRef = useRef(userAchivments);

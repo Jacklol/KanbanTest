@@ -40,6 +40,7 @@ export const BookableObject = () => {
   useLayoutEffect(() => {
     if (previewObjectData) {
       localStorage.setItem('preview_object_data', JSON.stringify(previewObjectData));
+      localStorage.setItem('data_for_reservation', JSON.stringify(dataForReservation));
     }
   }, [previewObjectData]);
 
@@ -47,6 +48,7 @@ export const BookableObject = () => {
     if (!previewObjectData) {
       setBooking({
         previewObjectData: JSON.parse(localStorage.getItem('preview_object_data')),
+        dataForReservation: JSON.parse(localStorage.getItem('data_for_reservation')),
       });
     }
   }, [locations]);
@@ -120,6 +122,7 @@ export const BookableObject = () => {
         helpersCount,
         postPayCost,
         economy,
+        prePayPercent,
       } = previewObjectData ?? {};
 
       const getFormatedTime = date => format(date, TIME_FORMAT);
@@ -181,7 +184,7 @@ export const BookableObject = () => {
         saleType: { title: 'СКИДКА', value: CartTypeRu[clubCard?.cardType] ?? '-', color: 'white' },
         prepayment: {
           title: 'ПРЕДОПЛАТА',
-          value: prePayCost ?? '-',
+          value: `${prePayPercent}%` ?? '-',
         },
         paymentAfterCheckIn: {
           title: 'К ОПЛАТЕ ПОСЛЕ ЗАЕЗДА (₽)',
@@ -901,7 +904,9 @@ export const BookableObject = () => {
             onClick={() => {
               dispatch(setObjectReservation(dataForReservation))
                 .then(responce => {
-                  navigate(responce?.data);
+                  if (responce?.payload?.data) {
+                    window.location.href = responce.payload.data;
+                  }
                 })
                 .catch(error => console.error(error));
             }}
