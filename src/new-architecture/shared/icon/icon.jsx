@@ -262,8 +262,10 @@ import whiteSearch from './icons/white-seach.svg?react';
 import withperson from './icons/withperson.svg?react';
 import youtube from './icons/youtube.svg?react';
 import finger from './icons/finger.svg?react';
+import phoneRed from './icons/phone-red.svg?react';
 
 const sprite = {
+  [TypesIcon.PHONERED]: phoneRed,
   [TypesIcon.FINGER]: finger,
   [TypesIcon.HAND]: hand,
   [TypesIcon.CLOSE]: close,

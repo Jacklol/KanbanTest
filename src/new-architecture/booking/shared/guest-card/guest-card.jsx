@@ -148,7 +148,7 @@ export const GuestCard = ({ guest }) => {
         >
           ГАРАНТИИ
         </p>
-        <div className="flex" style={{ gap: px(5) }}>
+        <div className="flex" style={{ gap: px(5), marginBottom: px(42) }}>
           {[1, 2, 3, 4, 5, 6].map(item => {
             if (item <= countOfGaranties)
               return (
@@ -169,6 +169,33 @@ export const GuestCard = ({ guest }) => {
               />
             );
           })}
+        </div>
+        <div
+          className="flex flex-wrap justify-between content-between"
+          style={{ width: px(118), height: px(89), paddingRight: px(9) }}
+        >
+          <div>
+            <Icon viewBox="0 0 47 47" width={px(47)} height={px(47)} type={TypesIcon.PHONERED} />
+          </div>
+          <div style={{ paddingTop: px(9) }}>
+            <Icon viewBox="0 0 50 50" width={px(29)} height={px(29)} type={TypesIcon.TELEGRAM} />
+          </div>
+          <div style={{ paddingLeft: px(9) }}>
+            <Icon
+              viewBox="29.865 29.999"
+              width={px(30)}
+              height={px(30)}
+              type={TypesIcon.WHATSAPP}
+            />
+          </div>
+          <div>
+            <Icon
+              viewBox="0 0 28.814 31.106"
+              width={px(28.81)}
+              height={px(31.11)}
+              type={TypesIcon.VIBERSMALL}
+            />
+          </div>
         </div>
         {/* <p style={{ marginBottom: px(23), fontSize: px(10), lineHeight: px(14) }}>
           ВОЗВРАТ ПОДТВЕРЖДЕН

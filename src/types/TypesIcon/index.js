@@ -259,6 +259,7 @@ export const TypesIcon = {
   GAMESWHITE: 'GAMESWHITE',
   RUSTATS: 'RUSTATS',
   FINGER: 'FINGER',
+  PHONERED: 'PHONERED',
 };
 
 export default TypesIcon;

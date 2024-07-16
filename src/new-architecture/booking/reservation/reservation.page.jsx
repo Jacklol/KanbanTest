@@ -15,12 +15,18 @@ export const ReservationPage = () => {
   const dispatch = useDispatch();
 
   const [guest, setGuest] = useState();
+  const [reserve, setReserve] = useState();
 
   useEffect(() => {
     // dispatch(getReservation({ id: 1873 }));
     const response = getReservation({ id: 1873 });
-    response.then(data => setGuest(data.data.data.user));
+    response.then(data => {
+      setGuest(data.data.data.user);
+      setReserve(data.data.data);
+    });
   }, []);
+
+  console.log(reserve);
 
   return (
     <>
@@ -67,7 +73,7 @@ export const ReservationPage = () => {
             <Clock />
           </div>
           <div className="flex justify-between" style={{ marginBottom: px(40) }}>
-            <ReservationStatusCard />
+            <ReservationStatusCard reserve={reserve} />
             <GuestCard guest={guest} />
           </div>
           <div style={{ paddingBottom: px(20) }}>
