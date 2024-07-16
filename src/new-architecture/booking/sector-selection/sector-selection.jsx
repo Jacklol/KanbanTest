@@ -72,6 +72,7 @@ export const SectorSelection = () => {
       objectReservations,
       selectedRatesId,
       isUserOwnerObject,
+      pauseSportPageType,
     },
   } = useBooking();
 
@@ -859,7 +860,7 @@ export const SectorSelection = () => {
       /**
        * guestsCount = counterService
        */
-      guestsCount: counterService >= 1 ? counterService : counterGuests ?? 1,
+      guestsCount: counterService > 1 ? counterService : counterGuests ?? 1,
       helpersCount: counterHelpers ?? 0,
       isCaught: isCaughtValue ?? false,
       isWithoutNorm: withoutNorm ?? false,
@@ -886,7 +887,7 @@ export const SectorSelection = () => {
             navigate(`/booking/${object.id}/access-reservation`);
           }
 
-          if (isUserOwnerObject) {
+          if (isUserOwnerObject && pauseSportPageType) {
             navigate(`/booking/${object?.id}/pause-sport`);
           }
         })
