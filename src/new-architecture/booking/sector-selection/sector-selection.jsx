@@ -159,12 +159,12 @@ export const SectorSelection = () => {
   );
 
   const sectorSelected = useMemo(
-    () => locationSelected.sections.find(item => item.id === selectedSectorId),
+    () => locationSelected?.sections?.find(item => item.id === selectedSectorId),
     [selectedSectorId, locationSelected],
   );
 
   const allRates = useMemo(
-    () => locationSelected?.prices.flatMap(({ rates }) => rates),
+    () => locationSelected?.prices?.flatMap(({ rates }) => rates),
     [locationSelected],
   );
 
@@ -326,7 +326,7 @@ export const SectorSelection = () => {
               let sale = 1;
 
               if (discount) {
-                sale = Number(sectionDiscount?.withoutNormValue.replaceAll('%', '')) / 100;
+                sale = Number(sectionDiscount?.withoutNormValue?.replaceAll('%', '')) / 100;
               }
 
               if (promotion) {
@@ -504,8 +504,6 @@ export const SectorSelection = () => {
   ]);
 
   const reservations = useMemo(() => {
-    console.log('objectReservations', objectReservations);
-
     if (objectReservations?.data) {
       return objectReservations?.data?.map(item => ({
         id: item?.id,
@@ -852,7 +850,7 @@ export const SectorSelection = () => {
       optionIds: customRates ? [customRates?.filter(item => item.checked === true)?.id] : [],
     };
 
-    if (locationSelected.type === LocationTypes.FISHING) {
+    if (locationSelected?.type === LocationTypes.FISHING) {
       setBooking({
         dataForReservation: data,
       });

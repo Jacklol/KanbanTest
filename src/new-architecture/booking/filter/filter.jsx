@@ -11,7 +11,13 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Switch, TariffCard } from '../../../components';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Dropdown, Icon } from '../../shared';
-import { IconsType, LocationTypes, PeriodType, TarifPriceType } from '../constants/types';
+import {
+  IconsType,
+  LocationTypes,
+  PeriodType,
+  TarifPriceType,
+  TarifsTypes,
+} from '../constants/types';
 import { useBooking } from '../hooks';
 import { Header } from '../shared/header';
 
@@ -207,26 +213,80 @@ export const Filter = () => {
       if (selectedLocations?.type === LocationTypes.FISHING) {
         minCostDayObject = getMinCostObjectForFishing(PeriodType.DAY);
         minCostDayObject.priceType = TarifPriceType[minCostDayObject.type];
+        if (!minCostDayObject?.id) {
+          minCostDayObject = {
+            id: 1,
+            periodEnd: null,
+            periodStart: null,
+            price: 0,
+            priceType: TarifPriceType.DAY,
+          };
+        }
 
         minCostTwhourObject = getMinCostObjectForFishing(PeriodType.TWHOUR);
         minCostTwhourObject.priceType = TarifPriceType[minCostTwhourObject.type];
+        if (!minCostTwhourObject?.id) {
+          minCostTwhourObject = {
+            id: 2,
+            periodEnd: null,
+            periodStart: null,
+            price: 0,
+            priceType: TarifPriceType.TWHOUR,
+          };
+        }
 
         minCostNightObject = getMinCostObjectForFishing(PeriodType.NIGHT);
         minCostNightObject.priceType = TarifPriceType[minCostNightObject.type];
+        if (!minCostNightObject?.id) {
+          minCostNightObject = {
+            id: 2,
+            periodEnd: null,
+            periodStart: null,
+            price: 0,
+            priceType: TarifPriceType.TWHOUR,
+          };
+        }
       }
 
       if (selectedLocations?.type !== LocationTypes.FISHING) {
         minCostDayObject = getMinCostObjectForPauseService(PeriodType.DAY);
         minCostDayObject.priceType = TarifPriceType[minCostDayObject.type];
         minCostDayObject.price = minCostDayObject.cost;
+        if (!minCostDayObject?.id) {
+          minCostDayObject = {
+            id: 2,
+            periodEnd: null,
+            periodStart: null,
+            price: 0,
+            priceType: TarifPriceType.DAY,
+          };
+        }
 
         minCostTwhourObject = getMinCostObjectForPauseService(PeriodType.TWHOUR);
         minCostTwhourObject.priceType = TarifPriceType[minCostTwhourObject.type];
         minCostTwhourObject.price = minCostTwhourObject.cost;
+        if (!minCostTwhourObject?.id) {
+          minCostTwhourObject = {
+            id: 2,
+            periodEnd: null,
+            periodStart: null,
+            price: 0,
+            priceType: TarifPriceType.TWHOUR,
+          };
+        }
 
         minCostNightObject = getMinCostObjectForPauseService(PeriodType.HOUR);
         minCostNightObject.priceType = TarifPriceType[minCostNightObject.type];
         minCostNightObject.price = minCostNightObject.cost;
+        if (!minCostNightObject?.id) {
+          minCostNightObject = {
+            id: 2,
+            periodEnd: null,
+            periodStart: null,
+            price: 0,
+            priceType: TarifPriceType.HOUR,
+          };
+        }
       }
     }
 
@@ -235,7 +295,6 @@ export const Filter = () => {
     }
 
     const periodsArray = [minCostDayObject, minCostTwhourObject, minCostNightObject];
-
     /*
      * Calculate and set price
      */
@@ -675,7 +734,18 @@ export const Filter = () => {
 
               // eslint-disable-next-line consistent-return
               const getDisabled = () => {
-                if (periodEnd === null || periodStart === null) {
+                if (disabled) {
+                  return disabled;
+                }
+
+                if (
+                  periodEnd === null ||
+                  periodEnd === '00:00' ||
+                  periodEnd === '00' ||
+                  periodStart === null ||
+                  periodStart === '00:00' ||
+                  periodStart === '00'
+                ) {
                   return true;
                 }
 
@@ -697,8 +767,8 @@ export const Filter = () => {
                     borderColor={seletedTariff?.id === period?.id ? '#0A84FE' : '#444444'}
                     key={priceType}
                     price={getPrice(price)}
-                    startTime={periodStart ?? '-'}
-                    endTime={periodEnd ?? '-'}
+                    startTime={periodStart}
+                    endTime={periodEnd}
                     typeTime={priceType}
                     disabled={getDisabled()}
                     bgClassName="transparent rounded-[15%] border-[1px] border-solid border-[#444444]"
