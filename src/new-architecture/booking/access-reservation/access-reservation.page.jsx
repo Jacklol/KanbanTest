@@ -97,8 +97,8 @@ export const AccessReservation = () => {
         value: sportAchivments?.team?.length > 0,
       },
       {
-        required: false,
-        type: foundRequired('club'),
+        required: foundRequired('club'),
+        type: 'club',
         label: 'Спортивный клуб',
         value: sportAchivments?.club?.length > 0,
       },
@@ -111,10 +111,9 @@ export const AccessReservation = () => {
     ];
   }, [userData, userHaveClubCart]);
 
-  const isAllRulesComplies = useMemo(
-    () => !userAchivments.some(item => item.required !== item.value),
-    [userAchivments, inputValue],
-  );
+  const isAllRulesComplies = useMemo(() => {
+    return !userAchivments.some(item => item.required !== item.value);
+  }, [userAchivments, inputValue]);
 
   const userAchivmentsRef = useRef(userAchivments);
 
