@@ -901,7 +901,7 @@ export const BookableObject = () => {
             onClick={() => {
               dispatch(setObjectReservation(dataForReservation))
                 .then(responce => {
-                  navigate(responce?.data);
+                  window.location.href = responce.payload.data;
                 })
                 .catch(error => console.error(error));
             }}
