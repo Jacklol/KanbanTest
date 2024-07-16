@@ -4,7 +4,6 @@ import React, { useMemo } from 'react';
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { Icon } from '../../../shared';
 import { px } from '../../../utils';
-import image from '@assets/images/jonnyDeph.jpg';
 
 const ReservationStatusType = {
   PENDING: 'PENDING',
@@ -13,155 +12,178 @@ const ReservationStatusType = {
   CONFIRMED: 'CONFIRMED',
 };
 
-export const GuestCard = props => (
-  <div
-    className="flex flex-col items-center"
-    style={{
-      width: px(140),
-      height: px(388),
-      paddingTop: px(20),
-      borderColor: '#444444',
-      borderWidth: px(1),
-      borderRadius: px(15),
-    }}
-  >
-    <>
-      <div style={{ marginBottom: px(40) }}>
-        <div>
-          <div
-            style={{
-              transform: `rotateZ(${0}deg)`,
-              transformOrigin: '50% 50%',
-              width: px(32),
-              height: px(38.5),
-            }}
-          >
-            <div className="relative">
-              <div
-                style={{
-                  transform: `scaleX(0.95)`,
-                  transformOrigin: '50% 50%',
-                }}
-                className="absolute"
-              >
+export const GuestCard = ({ guest }) => {
+  const countOfGaranties = useMemo(() => {
+    let count = 0;
+    if (guest?.departure?.images[0]) count += 1;
+    if (guest?.sport_achivment?.club) count += 1;
+    if (guest?.sport_achivment?.team) count += 1;
+    if (guest?.sport_achivment?.image) count += 1;
+    if (guest?.recomendations[0]) count += 1;
+
+    return count;
+  }, [JSON.stringify(guest)]);
+
+  return (
+    <div
+      className="flex flex-col items-center"
+      style={{
+        width: px(140),
+        height: px(388),
+        paddingTop: px(20),
+        borderColor: '#444444',
+        borderWidth: px(1),
+        borderRadius: px(15),
+      }}
+    >
+      <>
+        <div style={{ marginBottom: px(40) }}>
+          <div>
+            <div
+              style={{
+                transform: `rotateZ(${0}deg)`,
+                transformOrigin: '50% 50%',
+                width: px(32),
+                height: px(38.5),
+              }}
+            >
+              <div className="relative">
                 <div
                   style={{
-                    borderRadius: '50% 50% 50% 0',
+                    transform: `scaleX(0.95)`,
                     transformOrigin: '50% 50%',
-                    transform: `rotateZ(-45deg)`,
-                    width: px(32),
+                  }}
+                  className="absolute"
+                >
+                  <div
+                    style={{
+                      borderRadius: '50% 50% 50% 0',
+                      transformOrigin: '50% 50%',
+                      transform: `rotateZ(-45deg)`,
+                      width: px(32),
+                      height: px(32),
+                      background: '#0A84FE',
+                    }}
+                  />
+                </div>
+                <div
+                  className="absolute w-full rounded-full"
+                  style={{
                     height: px(32),
+                    padding: px(1.5),
                     background: '#0A84FE',
                   }}
-                />
-              </div>
-              <div
-                className="absolute w-full rounded-full"
-                style={{
-                  height: px(32),
-                  padding: px(1.5),
-                  background: '#0A84FE',
-                }}
-              >
-                <div
-                  className="isolate flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-black"
-                  style={{
-                    transform: `rotateZ(${0}deg)`,
-                    background: 'white',
-                  }}
                 >
-                  {image ? (
-                    <img className="h-full w-full" src={image} alt="pin" />
-                  ) : text ? (
-                    <span
-                      style={{
-                        fontSize: px(15),
-                        fontWeight: 400,
-                      }}
-                    >
-                      {text}
-                    </span>
-                  ) : null}
+                  <div
+                    className="isolate flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-black"
+                    style={{
+                      transform: `rotateZ(${0}deg)`,
+                      background: 'white',
+                    }}
+                  >
+                    {guest?.avatar?.url ? (
+                      <img
+                        className="h-full w-full"
+                        src={`${import.meta.env?.VITE_REACT_APP_STATIC_URL}${guest?.avatar?.url}`}
+                        alt="pin"
+                      />
+                    ) : guest?.name ? (
+                      <span
+                        style={{
+                          fontSize: px(15),
+                          fontWeight: 400,
+                        }}
+                      >
+                        {guest?.name[0].toUpperCase()}
+                      </span>
+                    ) : null}
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-      <p
-        style={{
-          marginBottom: px(19),
-          fontSize: px(15),
-          lineHeight: px(20),
-          fontWeight: 400,
-          color: '#0A84FE',
-        }}
-      >
-        КАРТА ГОСТЯ
-      </p>
-      <p
-        style={{
-          marginBottom: px(10),
-          fontSize: px(10),
-          lineHeight: px(14),
-          color: '#FFFFFF',
-          opacity: 0.5,
-        }}
-      >
-        ОЦЕНКА
-      </p>
-      <div style={{ marginBottom: px(30) }}>
-        <Icon
-          viewBox="0 0 37.423 40.211"
-          width={px(36.35)}
-          height={px(39.11)}
-          type={TypesIcon.FINGER}
-        />
-      </div>
-      <p
-        style={{
-          marginBottom: px(10),
-          fontSize: px(10),
-          lineHeight: px(14),
-          color: '#FFFFFF',
-          opacity: 0.5,
-        }}
-      >
-        ГАРАНТИИ
-      </p>
-      <div className="flex" style={{ gap: px(5) }}>
-        <div
-          style={{ width: px(15), height: px(4), backgroundColor: '#0A84FE', border: '#0A84FE' }}
-        />
-        <div
-          style={{ width: px(15), height: px(4), backgroundColor: '#0A84FE', border: '#0A84FE' }}
-        />
-        <div
-          style={{ width: px(15), height: px(4), backgroundColor: '#0A84FE', border: '#0A84FE' }}
-        />
-        <div
-          style={{ width: px(15), height: px(4), backgroundColor: '#0A84FE', border: '#0A84FE' }}
-        />
-        <div
-          style={{ width: px(15), height: px(4), backgroundColor: '#0A84FE', border: '#0A84FE' }}
-        />
-        <div
-          style={{ width: px(15), height: px(4), backgroundColor: '#0A84FE', border: '#0A84FE' }}
-        />
-      </div>
-      <p style={{ marginBottom: px(23), fontSize: px(10), lineHeight: px(14) }}>
-        ВОЗВРАТ ПОДТВЕРЖДЕН
-      </p>
-      <div>
-        <Icon
-          viewBox="0 0 32.988 41.772"
-          width={px(19.59)}
-          height={px(24.81)}
-          type={TypesIcon.CONFIRMGREEN}
-        />
-      </div>
-    </>
-  </div>
-);
+        <p
+          style={{
+            marginBottom: px(19),
+            fontSize: px(15),
+            lineHeight: px(20),
+            fontWeight: 400,
+            color: '#0A84FE',
+          }}
+        >
+          КАРТА ГОСТЯ
+        </p>
+        <p
+          style={{
+            marginBottom: px(10),
+            fontSize: px(10),
+            lineHeight: px(14),
+            color: '#FFFFFF',
+            opacity: 0.5,
+          }}
+        >
+          ОЦЕНКА
+        </p>
+        <div style={{ gap: px(4.5), marginBottom: px(19) }} className="flex">
+          {[1, 2, 3, 4, 5].map(item => (
+            <Icon
+              key={item}
+              viewBox="0 0 15 16"
+              width={px(15)}
+              height={px(16)}
+              type={TypesIcon.LITTLEFEEDBACKSTARFILL}
+              fill="#FFF"
+            />
+          ))}
+        </div>
+        <p
+          style={{
+            marginBottom: px(10),
+            fontSize: px(10),
+            lineHeight: px(14),
+            color: '#FFFFFF',
+            opacity: 0.5,
+          }}
+        >
+          ГАРАНТИИ
+        </p>
+        <div className="flex" style={{ gap: px(5) }}>
+          {[1, 2, 3, 4, 5, 6].map(item => {
+            if (item <= countOfGaranties)
+              return (
+                <div
+                  key={item}
+                  style={{
+                    width: px(15),
+                    height: px(4),
+                    backgroundColor: '#0A84FE',
+                    border: '#0A84FE',
+                  }}
+                />
+              );
+            return (
+              <div
+                key={item}
+                style={{ width: px(15), height: px(4), border: '1px solid #0A84FE' }}
+              />
+            );
+          })}
+        </div>
+        {/* <p style={{ marginBottom: px(23), fontSize: px(10), lineHeight: px(14) }}>
+          ВОЗВРАТ ПОДТВЕРЖДЕН
+        </p>
+        <div>
+          <Icon
+            viewBox="0 0 32.988 41.772"
+            width={px(19.59)}
+            height={px(24.81)}
+            type={TypesIcon.CONFIRMGREEN}
+          />
+        </div> */}
+      </>
+    </div>
+  );
+};
 
 export default GuestCard;
