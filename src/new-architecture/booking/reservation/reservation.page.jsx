@@ -19,7 +19,7 @@ export const ReservationPage = () => {
 
   useEffect(() => {
     // dispatch(getReservation({ id: 1873 }));
-    const response = getReservation({ id: 1873 });
+    const response = getReservation({ id: 1885 });
     response.then(data => {
       setGuest(data.data.data.user);
       setReserve(data.data.data);
@@ -70,7 +70,25 @@ export const ReservationPage = () => {
           </div>
 
           <div style={{ marginBottom: px(28) }}>
-            <Clock />
+            <Clock
+              date={[
+                {
+                  endDate: new Date('2024-07-17T06:00:00.000000Z'),
+                  id: 1885,
+                  startDate: new Date('2024-07-17T05:00:00.000000Z'),
+                },
+              ]}
+              single
+              hourOvertimePayment={700}
+              reservations={[
+                {
+                  endDate: new Date('2024-07-17T06:00:00.000000Z'),
+                  id: 1885,
+                  startDate: new Date('2024-07-17T05:00:00.000000Z'),
+                },
+              ]}
+              // onPinClick={handlePinClick}
+            />
           </div>
           <div className="flex justify-between" style={{ marginBottom: px(40) }}>
             <ReservationStatusCard reserve={reserve} />
