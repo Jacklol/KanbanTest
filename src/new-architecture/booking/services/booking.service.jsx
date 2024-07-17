@@ -1,9 +1,9 @@
-import { getObjectReservations } from '@api/booking';
+import { getObjectReservations, getReservationId } from '@api/booking';
 import { getEvent } from '@api/event';
 import { getLocations } from '@api/location';
 
-export const getBooking = async ({ objectId, activeType }) => {
-  const [locations, object, objectReservations] = await Promise.all([
+export const getBooking = async ({ objectId, activeType, ticketId }) => {
+  const [locations, object, objectReservations, reservationFromId] = await Promise.all([
     getLocations({ id: objectId })
       .then(({ data }) => data)
       .catch(error => {
@@ -19,9 +19,13 @@ export const getBooking = async ({ objectId, activeType }) => {
       .catch(error => {
         console.error(error);
       }),
+    getReservationId({ id: ticketId })
+      .then(({ data: { data } }) => data)
+      .catch(error => console.error(error)),
   ]);
 
   return {
+    reservationFromId,
     locations,
     object,
     objectReservations,
