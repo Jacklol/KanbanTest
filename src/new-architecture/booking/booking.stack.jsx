@@ -98,7 +98,7 @@ const Stack = () => {
   const ticketId = match?.params?.ticketId;
 
   const getData = () => {
-    setBooking({ loading: true, ticketId });
+    setBooking({ loading: true });
     getBooking({ objectId, activeType, ticketId })
       .then(setBooking)
       .finally(() => setBooking({ loading: false }));
