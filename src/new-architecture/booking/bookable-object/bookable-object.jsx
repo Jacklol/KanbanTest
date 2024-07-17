@@ -10,7 +10,6 @@ import { Link } from 'react-router-dom';
 
 import { setObjectReservation } from '../../../actions/booking';
 import { getProfile } from '../../../actions/profile';
-import { cardHolderFind } from '../../../api/card-holder';
 import { CustomAlert } from '../../../components';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../shared';
@@ -25,7 +24,6 @@ export const BookableObject = () => {
   const { pathname } = useLocation();
   const [user, setUser] = useState(null);
   const [isUserOwnerObject, setIsUserOwnerObject] = useState(null);
-  const [userCartHolder, setUserCartHolder] = useState(null);
   const [showTimerAlert, setShowTimerAlert] = useState(false);
   const [showTimerFullAlert, setShowTimerFullAlert] = useState(false);
 
@@ -34,7 +32,7 @@ export const BookableObject = () => {
 
   const {
     setData: setBooking,
-    data: { locations, object, ticketId, previewObjectData, dataForReservation },
+    data: { locations, object, ticketId, previewObjectData, dataForReservation, reservationFromId },
   } = useBooking();
 
   useLayoutEffect(() => {
@@ -54,31 +52,9 @@ export const BookableObject = () => {
   }, [locations]);
 
   useLayoutEffect(() => {
-    // TODO: refactoring set cardHolder to bookingContext on booking page ore service
     dispatch(getProfile()).then(res => setUser(res.payload.data));
     setIsUserOwnerObject(object?.createdById === user?.id);
   }, []);
-
-  useLayoutEffect(() => {
-    // TODO: refactoring set cardHolder to bookingContext on booking page ore service
-    if (user?.id && user?.phone) {
-      cardHolderFind({
-        profileId: user.id,
-        phone: user.phone,
-      })
-        .then(cart => {
-          if (cart?.data) {
-            setUserCartHolder(cart?.data);
-          }
-        })
-        .catch(error => console.error('error card:', error));
-    }
-  }, [user]);
-
-  const findeClubCart = useMemo(
-    () => object?.ClubCards?.find(item => userCartHolder?.find(el => el.card.id === item.id)),
-    [object, userCartHolder],
-  );
 
   const handleOnClickShare = async () => {
     if (navigator?.share) {
@@ -96,15 +72,116 @@ export const BookableObject = () => {
 
   const dataBookable = useMemo(() => {
     let data = {};
-    // TODO: add logick for server ress
-    if (ticketId) {
+
+    if (!previewObjectData && !ticketId && !reservationFromId) {
       data = {};
       return;
     }
 
-    if (!previewObjectData) {
-      data = {};
-      return;
+    const getFormatedTime = date => format(date, TIME_FORMAT);
+
+    const getFormatedDate = date => {
+      const formattedDate = format(new Date(date), DATE_FORMAT, {
+        locale: ru,
+      });
+      const parts = formattedDate.split(' ');
+      const firstWord = parts[0].slice(0, 2).charAt(0).toUpperCase() + parts[0].slice(1, 2);
+      const secondWord = parts[1];
+      const thirdWord = parts[2].replace('.', '');
+      return `${firstWord}, ${secondWord} ${thirdWord}`;
+    };
+
+    if (ticketId && !previewObjectData && reservationFromId) {
+      const {
+        sections,
+        endDate,
+        startDate,
+        cost,
+        id,
+        user: userObjectData,
+        priceRate,
+        prePayCost,
+        clubCard,
+        guestsCount,
+        helpersCount,
+        postPayCost,
+        economy,
+        prePayPercent,
+      } = reservationFromId ?? {};
+
+      data = {
+        name: object?.name ?? '-',
+        address: `${object?.EventContact?.country},
+        ${object?.EventContact?.district},
+        ${object?.EventContact?.region},
+        ${object?.EventContact?.street},
+        ${object?.EventContact?.town}`,
+        locationName: sections[0]?.location?.name ?? '-',
+        sectorName: {
+          title: 'Сектор',
+          value: sections[0].number ?? '-',
+          color: '#39CA1C',
+        },
+        dateStart: {
+          title: 'РЕГИСТРАЦИЯ ЗАЕЗДА',
+          value: getFormatedDate(startDate) ?? '-',
+          timeValue: getFormatedTime(startDate) ?? '-',
+        },
+        dateEnd: {
+          title: 'РЕГИСТРАЦИЯ ОТЪЕЗДА',
+          value: getFormatedDate(endDate) ?? '-',
+          timeValue: getFormatedTime(endDate) ?? '-',
+        },
+        type: {
+          title: 'КАТЕГОРИЯ',
+          value: CategoryTypes[sections[0]?.location?.type] ?? '-',
+          color: 'white',
+        },
+        coast: { title: 'СТОИМОСТЬ (₽)', value: cost ?? '-', color: 'white' },
+        economy: {
+          title: 'ЭКОНОМИЯ (₽)',
+          value: economy ?? '-',
+          color: 'white',
+        },
+        paymentForReservation: {
+          title: 'К ОПЛАТЕ ДЛЯ БРОНИ (₽)',
+          value: prePayCost ?? '-',
+        },
+        rateType: {
+          title: 'ТАРИФ',
+          value: TarifsTypes[priceRate?.type] ?? '-',
+          color: 'white',
+        },
+        saleType: {
+          title: 'СКИДКА',
+          value: CartTypeRu[clubCard?.cardType] ?? '-',
+          color: 'white',
+        },
+        prepayment: {
+          title: 'ПРЕДОПЛАТА',
+          value: `${prePayPercent}%` ?? '-',
+        },
+        paymentAfterCheckIn: {
+          title: 'К ОПЛАТЕ ПОСЛЕ ЗАЕЗДА (₽)',
+          value: postPayCost ?? '-',
+        },
+        surcharge: {
+          title: 'ДОПЛАТА',
+          value: `${100 - Number(sections[0]?.section_allowance?.prepayment.replaceAll('%', '') ?? 0)} %`,
+        },
+        reservationNumber: { title: 'НОМЕР БРОНИ / E-ticket', value: id || '-' },
+        userName: {
+          title: 'ВЛАДЕЛЕЦ БИЛЕТА',
+          value: userObjectData?.name,
+        },
+        cabinetId: { title: 'ID КАБИНЕТА ВЛАДЕЛЕЦ БИЛЕТА', value: object?.createdById ?? '-' },
+        people: { title: 'ГОСТЕЙ', value: `${guestsCount} + ${helpersCount}` ?? '-' },
+        // TODO: some data from server in ticketId
+        paymentDate: { title: 'ВРЕМЯ ОПЛАТЫ', value: ticketId || '-' },
+        paymentType: { title: 'СПОСОБ ОПЛАТЫ', value: 'Электронный платеж' },
+        // TODO: some data from server in ticketId
+        checkNumber: { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: ticketId || '-' },
+      };
     }
 
     if (!ticketId && previewObjectData) {
@@ -124,19 +201,6 @@ export const BookableObject = () => {
         economy,
         prePayPercent,
       } = previewObjectData ?? {};
-
-      const getFormatedTime = date => format(date, TIME_FORMAT);
-
-      const getFormatedDate = date => {
-        const formattedDate = format(new Date(date), DATE_FORMAT, {
-          locale: ru,
-        });
-        const parts = formattedDate.split(' ');
-        const firstWord = parts[0].slice(0, 2).charAt(0).toUpperCase() + parts[0].slice(1, 2);
-        const secondWord = parts[1];
-        const thirdWord = parts[2].replace('.', '');
-        return `${firstWord}, ${secondWord} ${thirdWord}`;
-      };
 
       data = {
         name: object?.name ?? '-',
@@ -210,7 +274,7 @@ export const BookableObject = () => {
     }
 
     return data;
-  }, [previewObjectData]);
+  }, [previewObjectData, reservationFromId]);
 
   const dataPaymentBack = useMemo(
     // TODO: send Data Form server about payment back
@@ -394,7 +458,7 @@ export const BookableObject = () => {
                   color: 'white',
                 }}
               >
-                {dataBookable?.dateStart.timeValue}
+                {dataBookable?.dateStart?.timeValue}
               </p>
             </div>
           </div>
@@ -457,7 +521,7 @@ export const BookableObject = () => {
           <div className="flex flex-col">
             {[dataBookable?.type, dataBookable?.coast, dataBookable?.economy].map(el => (
               <div
-                key={el?.title}
+                key={el?.title ?? Math.random()}
                 style={{
                   marginBottom: px(13),
                 }}
@@ -485,7 +549,6 @@ export const BookableObject = () => {
               </div>
             ))}
           </div>
-
           <div
             className="flex items-center justify-center"
             style={{
@@ -497,7 +560,7 @@ export const BookableObject = () => {
           >
             {ticketId && (
               <QRCode
-                value={`${import.meta.env.VITE_REACT_APP_STATIC_URL}/booking/${object?.id}/ticket/${ticketId}`}
+                value={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${object?.id}/ticket/${ticketId}`}
               />
             )}
           </div>
@@ -510,7 +573,7 @@ export const BookableObject = () => {
           >
             {[dataBookable?.rateType, dataBookable?.saleType].map(el => (
               <div
-                key={el?.title}
+                key={el?.title ?? Math.random()}
                 style={{
                   marginBottom: px(13),
                 }}
