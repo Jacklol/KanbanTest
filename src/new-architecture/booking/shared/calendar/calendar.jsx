@@ -414,7 +414,7 @@ export const Calendar = ({
             }}
           >
             {monthsByWeeks.map(({ number: monthNumber, name: monthName, year, weeks }, index) => (
-              <SwiperSlide key={`${monthNumber}-${year}`}>
+              <SwiperSlide key={`${monthNumber}-${year}` ?? Math.random()}>
                 <p
                   style={{
                     color: '#fff',

@@ -19,12 +19,14 @@ export const getBooking = async ({ objectId, activeType, ticketId }) => {
       .catch(error => {
         console.error(error);
       }),
-    getReservationId({ id: ticketId })
-      .then(({ data: { data } }) => data)
-      .catch(error => console.error(error)),
+    ticketId &&
+      getReservationId({ id: ticketId })
+        .then(({ data: { data } }) => data)
+        .catch(error => console.error(error)),
   ]);
 
   return {
+    ticketId,
     reservationFromId,
     locations,
     object,
