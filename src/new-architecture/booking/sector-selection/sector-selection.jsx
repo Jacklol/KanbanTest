@@ -448,15 +448,17 @@ export const SectorSelection = () => {
                   }
                 }
 
-                if (
-                  !isObjectSearch &&
-                  calendarData &&
-                  format(calendarData?.startDate, 'T') < format(sectionAllowance?.openEnd, 'T') &&
-                  (format(calendarData?.startDate, 'T') <
-                    format(sectionAllowance?.blockStart, 'T') ||
-                    format(calendarData?.startDate, 'T') > format(sectionAllowance?.blockEnd, 'T'))
-                ) {
-                  sectors.push(sectionFormated);
+                if (!isObjectSearch && calendarData.startDate) {
+                  // eslint-disable-next-line unicorn/no-lonely-if
+                  if (
+                    format(calendarData?.startDate, 'T') < format(sectionAllowance?.openEnd, 'T') &&
+                    (format(calendarData?.startDate, 'T') <
+                      format(sectionAllowance?.blockStart, 'T') ||
+                      format(calendarData?.startDate, 'T') >
+                        format(sectionAllowance?.blockEnd, 'T'))
+                  ) {
+                    sectors.push(sectionFormated);
+                  }
                 }
               }
 
@@ -562,16 +564,21 @@ export const SectorSelection = () => {
 
   const renderCalendar = useCallback(
     horizontal => {
-      let periodStart = '00:00';
-      let periodEnd = '24:00';
+      let periodStart = '00:01';
+      let periodEnd = '23:59';
 
       if (sectorSelected) {
         const tarif = locationSelected?.prices
           ?.find(price => price?.id === sectorSelected?.priceId)
           ?.rates.find(rate => rate?.type === filterData?.seletedTariff?.type);
-        periodStart = tarif.periodStart;
-        periodEnd = tarif.periodEnd;
+        periodStart = tarif?.periodStart;
+        periodEnd = tarif?.periodEnd;
       }
+
+      console.group('before calendar');
+      console.log('periodStart', periodStart);
+      console.log('periodEnd', periodEnd);
+      console.groupEnd();
 
       // FIXME: dublicate date
       return (
@@ -583,7 +590,12 @@ export const SectorSelection = () => {
           startTime={periodStart}
           endTime={periodEnd}
           onChange={value => {
+            console.group('onChange calendar');
+            console.log('periodStart', periodStart);
+            console.log('periodEnd', periodEnd);
             console.log('value', value);
+
+            console.groupEnd();
 
             setCalendarData(value);
             setBooking({
@@ -893,32 +905,29 @@ export const SectorSelection = () => {
       isWithNorm: withNorm ?? false,
       optionIds: customRates ? [customRates?.filter(item => item.checked === true)?.id] : [],
     };
+    setBooking({
+      dataForReservation: data,
+    });
+    dispatch(setObjectReservationsPreview(data))
+      .then(responce => {
+        const {
+          payload: {
+            data: { data: responceData },
+          },
+        } = responce;
+        setBooking({
+          previewObjectData: responceData,
+        });
 
-    if (locationSelected?.type === LocationTypes.FISHING) {
-      setBooking({
-        dataForReservation: data,
-      });
-      dispatch(setObjectReservationsPreview(data))
-        .then(responce => {
-          const {
-            payload: {
-              data: { data: responceData },
-            },
-          } = responce;
-          setBooking({
-            previewObjectData: responceData,
-          });
+        if (!isUserOwnerObject) {
+          navigate(`/booking/${object.id}/access-reservation`);
+        }
 
-          if (!isUserOwnerObject) {
-            navigate(`/booking/${object.id}/access-reservation`);
-          }
-
-          if (isUserOwnerObject && pauseSportPageType) {
-            navigate(`/booking/${object?.id}/pause-sport`);
-          }
-        })
-        .catch(error => console.error(error));
-    }
+        if (isUserOwnerObject && pauseSportPageType) {
+          navigate(`/booking/${object?.id}/pause-sport`);
+        }
+      })
+      .catch(error => console.error(error));
   };
 
   return (
@@ -1291,7 +1300,6 @@ export const SectorSelection = () => {
               }}
               onClick={() => {
                 setDataPreview();
-                // navigate(`/booking/${object?.id}/access-reservation`);
               }}
             />
           )}
