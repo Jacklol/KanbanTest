@@ -263,10 +263,12 @@ import withperson from './icons/withperson.svg?react';
 import youtube from './icons/youtube.svg?react';
 import finger from './icons/finger.svg?react';
 import phoneRed from './icons/phone-red.svg?react';
+import favicon from './icons/favicon.svg?react';
 
 const sprite = {
   [TypesIcon.PHONERED]: phoneRed,
   [TypesIcon.FINGER]: finger,
+  [TypesIcon.FAVICON]: favicon,
   [TypesIcon.HAND]: hand,
   [TypesIcon.CLOSE]: close,
   [TypesIcon.BACK]: Back,

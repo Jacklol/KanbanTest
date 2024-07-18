@@ -260,6 +260,7 @@ export const TypesIcon = {
   RUSTATS: 'RUSTATS',
   FINGER: 'FINGER',
   PHONERED: 'PHONERED',
+  FAVICON: 'FAVICON',
 };
 
 export default TypesIcon;

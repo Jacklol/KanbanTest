@@ -92,7 +92,7 @@ export const SubscriptionMoneyCooperation = props => {
               className="w-fit overflow-hidden"
               style={{ borderRadius: px(15), width: px(30), height: px(30), marginBottom: px(10) }}
             >
-              <img src="/favicon-32x32.png" alt="" style={{ width: px(30), height: px(30) }} />
+              <img src="favicon.ico" alt="" style={{ width: px(30), height: px(30) }} />
             </div>
             <p
               className={`${
