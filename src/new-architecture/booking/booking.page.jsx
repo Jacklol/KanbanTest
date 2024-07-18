@@ -429,11 +429,11 @@ export const BookingPage = () => {
       <div
         style={{
           position: 'fixed',
-          width: '100%',
+          width: px(320),
           height: '100dvh',
           backgroundImage: `url(${bgBlue})`,
           backgroundRepeat: 'no-repeat',
-          backgroundSize: '100%',
+          backgroundSize: '100dvh',
           zIndex: -1,
         }}
       />
