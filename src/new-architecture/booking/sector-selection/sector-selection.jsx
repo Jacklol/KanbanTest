@@ -420,26 +420,30 @@ export const SectorSelection = () => {
               const sectionAllowance = locationSelected?.allowanceSectionGroups?.find(
                 item => item.id === section?.sectionAllowanceGroupId,
               );
+
               if (sectionAllowance?.isOpen) {
+                const date = Date.now() + 10_800_000;
+                const dateNowFormated = new Date(date).toISOString();
+
                 if (
                   isObjectSearch &&
-                  format(new Date(), 'T') < format(sectionAllowance?.openEnd, 'T')
+                  dateNowFormated > sectionAllowance?.openStart &&
+                  dateNowFormated < sectionAllowance?.openEnd
                 ) {
-                  // eslint-disable-next-line sonarjs/no-all-duplicated-branches
+                  // eslint-disable-next-line unicorn/no-lonely-if
                   if (
                     sectionAllowance?.isBlocked &&
-                    (format(new Date(), 'T') < format(sectionAllowance?.blockStart, 'T') ||
-                      format(new Date(), 'T') > format(sectionAllowance?.blockEnd, 'T'))
+                    (dateNowFormated < sectionAllowance?.blockStart ||
+                      dateNowFormated > sectionAllowance?.blockEnd)
                   ) {
                     // TODO: filtered from calendar
                     // console.log('calendarData.startDate', calendarData.startDate);
                     // console.log('calendarData.endDate', calendarData.endDate);
-
                     sectors.push(sectionFormated);
-                  } else {
-                    // TODO: filtered from calendar
-                    // console.log('calendarData.startDate', calendarData.startDate);
-                    // console.log('calendarData.endDate', calendarData.endDate);
+                  }
+
+                  // eslint-disable-next-line unicorn/no-lonely-if
+                  if (!sectionAllowance?.isBlocked) {
                     sectors.push(sectionFormated);
                   }
                 }
@@ -454,8 +458,6 @@ export const SectorSelection = () => {
                 ) {
                   sectors.push(sectionFormated);
                 }
-              } else {
-                sectors.push(sectionFormated);
               }
 
               // TODO: Add sectors fro HOUR after click we need ublicate sectors from Hour
@@ -522,11 +524,19 @@ export const SectorSelection = () => {
   ]);
 
   const reservations = useMemo(() => {
-    if (objectReservations?.data) {
-      return objectReservations?.data?.map(item => ({
+    const { data } = objectReservations ?? {};
+    console.log('text', object?.id);
+
+    const filteredData = data?.filter(item => item.id === selectedSectorId);
+    console.log('selectedSectorId', selectedSectorId);
+    console.log('data', data);
+    console.log('filteredData', filteredData);
+
+    if (data && selectedSectorId && filteredData.length > 0) {
+      return filteredData.map(item => ({
         id: item?.id,
-        startDate: item.startDate,
-        endDate: item.endDate,
+        startDate: new Date(item.startDate),
+        endDate: new Date(item.endDate),
         onClick: () => console.log('Calendar Item id:', item?.id),
         // TODO: have not data from back
         color: item?.type ? '#FE00FF' : 'red',
@@ -537,18 +547,12 @@ export const SectorSelection = () => {
     }
 
     return [];
-  }, [objectReservations]);
+  }, [objectReservations, sectorSelected]);
 
   const renderCalendar = useCallback(
     horizontal => {
       const startTime = filterData?.seletedTariff?.periodStart ?? 0;
       const endTime = filterData?.seletedTariff?.periodEnd ?? 0;
-      // TODO: fixed calendar when selected item
-      console.log('locations', locations);
-
-      if (selectedSectorId) {
-        console.log('sectorSelected', sectorSelected);
-      }
 
       return (
         <Calendar
@@ -569,7 +573,7 @@ export const SectorSelection = () => {
         />
       );
     },
-    [selectedSectorId],
+    [selectedSectorId, reservations, objectReservations],
   );
 
   const iconMode = useCallback(
