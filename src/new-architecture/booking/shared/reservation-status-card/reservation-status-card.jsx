@@ -195,7 +195,7 @@ export const ReservationStatusCard = ({ reserve }) => {
             >
               ч.
             </span>
-            <span>{minutesUntil}</span>
+            <span>{60 - minutesUntil}</span>
             <span
               style={{
                 fontSize: px(6),

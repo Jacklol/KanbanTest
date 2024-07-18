@@ -19,7 +19,7 @@ export const ReservationPage = () => {
 
   useEffect(() => {
     // dispatch(getReservation({ id: 1873 }));
-    const response = getReservation({ id: 1885 });
+    const response = getReservation({ id: 1901 });
     response.then(data => {
       setGuest(data.data.data.user);
       setReserve(data.data.data);
