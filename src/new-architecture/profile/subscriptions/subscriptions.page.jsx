@@ -537,7 +537,12 @@ export const SubscriptionsPage = () => {
                   {
                     id: 'Соглашение',
                     title: { label: 'Соглашение' },
-                    text: <div dangerouslySetInnerHTML={parseMarkdown(agreement)} />,
+                    text: (
+                      <div
+                        className="agreement"
+                        dangerouslySetInnerHTML={parseMarkdown(agreement)}
+                      />
+                    ),
                   },
                 ]}
               />
