@@ -16,11 +16,11 @@ export const Hints = () => (
       style={{
         position: 'fixed',
         top: 0,
-        width: '100%',
+        width: px(320),
         height: '100dvh',
         backgroundImage: `url(${bgBlue})`,
         backgroundRepeat: 'no-repeat',
-        backgroundSize: '100%',
+        backgroundSize: '100dvh',
         zIndex: -1,
       }}
     />
