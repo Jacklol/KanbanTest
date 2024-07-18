@@ -17,6 +17,12 @@ import {
 import { Icon } from '../../shared';
 import { px } from '../../utils';
 
+export const ReservetionsTypes = {
+  SPORT: 'SPORT',
+  PAUSE: 'PAUSE',
+  DEFAULT: 'DEFAULT',
+};
+
 export const LocationTypes = {
   FISHING: 'FISHING',
   REST: 'REST',
@@ -943,4 +949,5 @@ export default {
   TarifsTypes,
   IMPORTANT_RULES_ARRAY,
   PeriodType,
+  ReservetionsTypes,
 };

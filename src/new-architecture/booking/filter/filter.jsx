@@ -1,8 +1,6 @@
 import bgBlue from '@assets/images/bg-blue.jpg';
-import { TypeSelector } from '@pbe/react-yandex-maps';
 import { px } from '@utils';
 import { format, parse } from 'date-fns';
-import { update } from 'lodash';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -11,13 +9,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Switch, TariffCard } from '../../../components';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Dropdown, Icon } from '../../shared';
-import {
-  IconsType,
-  LocationTypes,
-  PeriodType,
-  TarifPriceType,
-  TarifsTypes,
-} from '../constants/types';
+import { IconsType, LocationTypes, PeriodType, TarifPriceType } from '../constants/types';
 import { useBooking } from '../hooks';
 import { Header } from '../shared/header';
 
@@ -48,7 +40,7 @@ export const Filter = () => {
   };
 
   const isTarifSelected = useMemo(
-    () => isCaughtValue || withNorm || withoutNorm || custumTarifData?.checked,
+    () => isCaughtValue || withNorm || withoutNorm || custumTarifData?.checkeCustomRateId,
     [isCaughtValue, withNorm, withoutNorm, custumTarifData],
   );
 
@@ -74,11 +66,6 @@ export const Filter = () => {
   const allRates = useMemo(
     () => selectedLocations?.prices.flatMap(({ rates }) => rates),
     [locations, selectedLocations],
-  );
-
-  const selectedRates = useMemo(
-    () => allRates?.filter(rate => rate.type === seletedTariff.type),
-    [seletedTariff, allRates],
   );
 
   const getTspanPromotion = () => {
@@ -129,212 +116,61 @@ export const Filter = () => {
     );
   };
 
-  const getMinCostObjectForFishing = type => {
-    const filteredFromType = allRates.filter(
-      rate => rate.type === type && rate.periodEnd && rate.periodStart,
-    );
-
-    const priceСalculated = filteredFromType.map(item => {
-      const { cost, withNormValue, withoutNormValue, caughtValue, helpValue, customRates } =
-        item ?? {};
-
-      const customRatesValue = customRates?.flatMap(({ value }) => value);
-      // TODO: first promotion sencond discount
-      const priceArray = [
-        withNormValue ? Number(withNormValue) : 0,
-        withoutNormValue ? Number(withoutNormValue) : 0,
-        caughtValue ? Number(caughtValue) : 0,
-        helpValue ? Number(helpValue) : 0,
-        Math.min(...customRatesValue),
-      ];
-
-      // eslint-disable-next-line no-param-reassign
-      item.price = Number(cost) + Math.min(...priceArray.filter(rate => rate !== 0));
-      return item;
-    });
-
-    return priceСalculated.reduce(
-      (min, item) => (item.price < min.price && item.price > 0 ? item : min),
-      {
-        price: Number.POSITIVE_INFINITY,
-      },
-    );
-  };
-
-  const getMinCostObjectForPauseService = type => {
-    // TODO: first promotion sencond discount
-    const filteredFromType = allRates.filter(
-      rate => rate.type === type && rate.periodEnd && rate.periodStart,
-    );
-
-    const formatedPeriod = filteredFromType.reduce(
-      (min, item) => (item.cost < min.cost ? item : min),
-      {
-        cost: Number.POSITIVE_INFINITY,
-      },
-    );
-
-    /**
-     * Finde min max time:
-     */
-    if (type === PeriodType.HOUR) {
-      const periodsStartArray = filteredFromType.flatMap(({ periodStart }) => periodStart);
-      const periodsEndtArray = filteredFromType.flatMap(({ periodEnd }) => periodEnd);
-
-      if (periodsStartArray[0] && periodsEndtArray[0]) {
-        const minTime = Math.min(
-          ...periodsStartArray.map(time => {
-            const [hours, minutes] = time.split(':');
-            return new Date(0, 0, 0, hours, minutes);
-          }),
-        );
-
-        const maxTime = Math.max(
-          ...periodsEndtArray.map(time => {
-            const [hours, minutes] = time.split(':');
-            return new Date(0, 0, 0, hours, minutes);
-          }),
-        );
-
-        formatedPeriod.periodStart = format(minTime, 'HH:mm');
-        formatedPeriod.periodEnd = format(maxTime, 'HH:mm');
-      }
-    }
-
-    return formatedPeriod;
-  };
-
   const periods = useMemo(() => {
     let minCostDayObject;
     let minCostNightObject;
     let minCostTwhourObject;
 
-    if (allRates) {
-      if (selectedLocations?.type === LocationTypes.FISHING) {
-        minCostDayObject = getMinCostObjectForFishing(PeriodType.DAY);
-        minCostDayObject.priceType = TarifPriceType[minCostDayObject.type];
-        if (!minCostDayObject?.id) {
-          minCostDayObject = {
-            id: 1,
-            periodEnd: null,
-            periodStart: null,
-            price: 0,
-            priceType: TarifPriceType.DAY,
-          };
+    const getPeriod = (periodType, id) => {
+      const filteredRates = allRates.filter(item => item.type === periodType);
+      let customRatesFound = filteredRates
+        .flatMap(({ customRates }) => customRates)
+        .filter(el => el.value !== 0 && el.checked === true);
+
+      // eslint-disable-next-line no-inner-declarations
+      function unique(arr) {
+        const result = [];
+        // eslint-disable-next-line no-restricted-syntax
+        for (const str of arr) {
+          if (!result.some(item => item.customRateId === str.customRateId)) {
+            result.push(str);
+          }
         }
 
-        minCostTwhourObject = getMinCostObjectForFishing(PeriodType.TWHOUR);
-        minCostTwhourObject.priceType = TarifPriceType[minCostTwhourObject.type];
-        if (!minCostTwhourObject?.id) {
-          minCostTwhourObject = {
-            id: 2,
-            periodEnd: null,
-            periodStart: null,
-            price: 0,
-            priceType: TarifPriceType.TWHOUR,
-          };
-        }
-
-        minCostNightObject = getMinCostObjectForFishing(PeriodType.NIGHT);
-        minCostNightObject.priceType = TarifPriceType[minCostNightObject.type];
-        if (!minCostNightObject?.id) {
-          minCostNightObject = {
-            id: 2,
-            periodEnd: null,
-            periodStart: null,
-            price: 0,
-            priceType: TarifPriceType.TWHOUR,
-          };
-        }
+        return result;
       }
 
-      if (selectedLocations?.type !== LocationTypes.FISHING) {
-        minCostDayObject = getMinCostObjectForPauseService(PeriodType.DAY);
-        minCostDayObject.priceType = TarifPriceType[minCostDayObject.type];
-        minCostDayObject.price = minCostDayObject.cost;
-        if (!minCostDayObject?.id) {
-          minCostDayObject = {
-            id: 2,
-            periodEnd: null,
-            periodStart: null,
-            price: 0,
-            priceType: TarifPriceType.DAY,
-          };
-        }
+      customRatesFound = unique(customRatesFound);
 
-        minCostTwhourObject = getMinCostObjectForPauseService(PeriodType.TWHOUR);
-        minCostTwhourObject.priceType = TarifPriceType[minCostTwhourObject.type];
-        minCostTwhourObject.price = minCostTwhourObject.cost;
-        if (!minCostTwhourObject?.id) {
-          minCostTwhourObject = {
-            id: 2,
-            periodEnd: null,
-            periodStart: null,
-            price: 0,
-            priceType: TarifPriceType.TWHOUR,
-          };
-        }
+      return {
+        isCaught: filteredRates.flatMap(({ isCaught }) => isCaught).find(el => el === true),
+        isHelp: filteredRates.flatMap(({ isHelp }) => isHelp).find(el => el === true),
+        isWithNorm: filteredRates.flatMap(({ isWithNorm }) => isWithNorm).find(el => el === true),
+        isWithoutNorm: filteredRates
+          .flatMap(({ isWithoutNorm }) => isWithoutNorm)
+          .find(el => el === true),
+        customRates: customRatesFound,
+        type: periodType,
+        priceType: TarifPriceType[periodType],
+        checked: false,
+        id,
+      };
+    };
 
-        minCostNightObject = getMinCostObjectForPauseService(PeriodType.HOUR);
-        minCostNightObject.priceType = TarifPriceType[minCostNightObject.type];
-        minCostNightObject.price = minCostNightObject.cost;
-        if (!minCostNightObject?.id) {
-          minCostNightObject = {
-            id: 2,
-            periodEnd: null,
-            periodStart: null,
-            price: 0,
-            priceType: TarifPriceType.HOUR,
-          };
-        }
-      }
+    if (selectedLocations?.type === LocationTypes.FISHING) {
+      minCostDayObject = getPeriod(PeriodType.DAY, 1);
+      minCostTwhourObject = getPeriod(PeriodType.TWHOUR, 2);
+      minCostNightObject = getPeriod(PeriodType.NIGHT, 3);
     }
 
-    if (allRates?.length <= 0) {
-      return [];
+    if (selectedLocations?.type !== LocationTypes.FISHING) {
+      minCostDayObject = getPeriod(PeriodType.DAY, 1);
+      minCostTwhourObject = getPeriod(PeriodType.TWHOUR, 2);
+      minCostNightObject = getPeriod(PeriodType.HOUR, 3);
     }
 
-    const periodsArray = [minCostDayObject, minCostTwhourObject, minCostNightObject];
-    /*
-     * Calculate and set price
-     */
-
-    // FIXME: check all tarifc from type caughtValue withNormValue withoutNormValue custumTarifData
-    // and select minimal
-
-    if (selectedLocations?.type === LocationTypes.FISHING && isTarifSelected) {
-      if (isCaughtValue) {
-        const period = periodsArray.find(item => item.type === seletedTariff.type);
-        period.price = Number(period.cost) + Number(seletedTariff.caughtValue);
-      }
-
-      if (withNorm) {
-        const period = periodsArray.find(item => item.type === seletedTariff.type);
-        period.price = Number(period.cost) + Number(seletedTariff.withNormValue);
-      }
-
-      if (withoutNorm) {
-        const period = periodsArray.find(item => item.type === seletedTariff.type);
-        period.price = Number(period.cost) + Number(seletedTariff.withoutNormValue);
-      }
-
-      if (custumTarifData.checked) {
-        const period = periodsArray.find(item => item.type === seletedTariff.type);
-        period.price = Number(period.cost) + Number(custumTarifData.item.value);
-      }
-    }
-
-    return periodsArray;
-  }, [
-    allRates,
-    selectedRates,
-    isTarifSelected,
-    seletedTariff,
-    isTarifSelected,
-    withNorm,
-    withoutNorm,
-    custumTarifData,
-  ]);
+    return [minCostDayObject, minCostTwhourObject, minCostNightObject];
+  }, [allRates]);
 
   useEffect(() => {
     const promotionArr = locations
@@ -490,25 +326,6 @@ export const Filter = () => {
     return activeFilters.length > 0;
   }, [seletedTariff, activeFilters, isTarifSelected]);
 
-  const getPrice = useCallback(
-    price => {
-      if (selectedLocations?.type === LocationTypes.FISHING) {
-        return counterGuests ? price * counterGuests : price;
-      }
-
-      if (selectedLocations?.type === LocationTypes.REST) {
-        return price;
-      }
-
-      if (selectedLocations?.type === LocationTypes.SERVICE) {
-        return counterService ? price * counterService : price;
-      }
-
-      return price;
-    },
-    [counterGuests, counterService],
-  );
-
   const iconActive = useCallback(icon => activeFilters.includes(icon.key), [activeFilters]);
 
   return (
@@ -517,11 +334,11 @@ export const Filter = () => {
         style={{
           position: 'fixed',
           top: 0,
-          width: '100%',
+          width: px(320),
           height: '100dvh',
           backgroundImage: `url(${bgBlue})`,
           backgroundRepeat: 'no-repeat',
-          backgroundSize: '100%',
+          backgroundSize: '100dvh',
           zIndex: -1,
         }}
       />
@@ -757,6 +574,7 @@ export const Filter = () => {
               return (
                 <div key={id ?? Math.random()}>
                   <TariffCard
+                    showTime={false}
                     handler={() => {
                       if (!getDisabled()) {
                         setSeletedTarif(period);
@@ -766,9 +584,10 @@ export const Filter = () => {
                     }}
                     borderColor={seletedTariff?.id === period?.id ? '#0A84FE' : '#444444'}
                     key={priceType}
-                    price={getPrice(price)}
-                    startTime={periodStart}
-                    endTime={periodEnd}
+                    price={0}
+                    showPrice={false}
+                    startTime=" "
+                    endTime=" "
                     typeTime={priceType}
                     disabled={getDisabled()}
                     bgClassName="transparent rounded-[15%] border-[1px] border-solid border-[#444444]"
@@ -1149,12 +968,13 @@ export const Filter = () => {
                     </Link>
                     <div className="flex items-center justify-center">
                       <Switch
-                        toggle={custumTarifData?.checked}
+                        toggle={item.customRateId === custumTarifData.checkeCustomRateId}
                         setToggle={() => {
                           resetAllCheckboxeds();
                           setCustumTarifData({
                             item,
-                            checked: !custumTarifData?.checked,
+                            checked: !custumTarifData.checked,
+                            checkeCustomRateId: item.customRateId,
                           });
                         }}
                       />

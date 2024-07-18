@@ -197,7 +197,7 @@ export const Tiket = () => {
                 height: px(85),
                 backgroundImage: `url(${banner})`,
                 backgroundRepeat: 'no-repeat',
-                backgroundSize: '100%',
+                backgroundSize: '100dvh',
                 marginBottom: px(14),
               }}
             />

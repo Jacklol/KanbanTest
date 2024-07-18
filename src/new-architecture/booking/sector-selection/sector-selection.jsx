@@ -38,7 +38,7 @@ import { mapSectorToFields } from '../../profile/offers/helpers/sector.helpers';
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../shared';
 import { DraggableModal } from '../../shared/modal';
 import { px } from '../../utils';
-import { IconsType, LocationTypes, PeriodType } from '../constants/types';
+import { IconsType, LocationTypes, PeriodType, ReservetionsTypes } from '../constants/types';
 import { useBooking } from '../hooks';
 import { Calendar } from '../shared/calendar';
 import { Header } from '../shared/header';
@@ -521,25 +521,36 @@ export const SectorSelection = () => {
     locationSelected,
     isObjectSearch,
     calendarData,
+    sectorSelected,
   ]);
 
   const reservations = useMemo(() => {
     const { data } = objectReservations ?? {};
-    console.log('text', object?.id);
 
-    const filteredData = data?.filter(item => item.id === selectedSectorId);
-    console.log('selectedSectorId', selectedSectorId);
-    console.log('data', data);
-    console.log('filteredData', filteredData);
+    const filteredData = data?.filter(item =>
+      item?.section?.filter(section => section?.id === selectedSectorId),
+    );
+    // console.group('calendar');
+    // console.log('data', data);
+    // console.log('selectedSectorId', selectedSectorId);
+    // console.log('filteredData', filteredData);
+    // console.groupEnd();
 
     if (data && selectedSectorId && filteredData.length > 0) {
       return filteredData.map(item => ({
         id: item?.id,
         startDate: new Date(item.startDate),
         endDate: new Date(item.endDate),
-        onClick: () => console.log('Calendar Item id:', item?.id),
-        // TODO: have not data from back
-        color: item?.type ? '#FE00FF' : 'red',
+        onClick: () => {
+          // TODO: add linck to SPORT
+          console.log('Calendar Item id:', item?.id);
+        },
+        // TODO: change color
+        // color:
+        //   (item?.type === ReservetionsTypes.PAUSE && '#FE00FF') ||
+        //   (item?.type === ReservetionsTypes.SPORT && '#FE00FF') ||
+        //   (item?.type === ReservetionsTypes.DEFAULT && '#FE00FF'),
+        color: 'red',
         canBookFirstDay: true,
         canBookLastDay: true,
         canOwnerBook: true,
@@ -551,29 +562,40 @@ export const SectorSelection = () => {
 
   const renderCalendar = useCallback(
     horizontal => {
-      const startTime = filterData?.seletedTariff?.periodStart ?? 0;
-      const endTime = filterData?.seletedTariff?.periodEnd ?? 0;
+      let periodStart = '00:00';
+      let periodEnd = '24:00';
 
+      if (sectorSelected) {
+        const tarif = locationSelected?.prices
+          ?.find(price => price?.id === sectorSelected?.priceId)
+          ?.rates.find(rate => rate?.type === filterData?.seletedTariff?.type);
+        periodStart = tarif.periodStart;
+        periodEnd = tarif.periodEnd;
+      }
+
+      // FIXME: dublicate date
       return (
         <Calendar
           value={calendarData}
           ownerView={false}
           onController={setController}
           events={reservations}
-          startTime={startTime}
-          endTime={endTime}
+          startTime={periodStart}
+          endTime={periodEnd}
           onChange={value => {
+            console.log('value', value);
+
             setCalendarData(value);
             setBooking({
               calendarData: value,
             });
           }}
           horizontal={horizontal}
-          multiple={filterData?.seletedTariff?.type === 'TWHOUR'}
+          multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
         />
       );
     },
-    [selectedSectorId, reservations, objectReservations],
+    [reservations, sectorSelected],
   );
 
   const iconMode = useCallback(
@@ -919,11 +941,11 @@ export const SectorSelection = () => {
             style={{
               position: 'fixed',
               top: 0,
-              width: '100%',
+              width: px(320),
               height: '100dvh',
               backgroundImage: `url(${bgBlue})`,
               backgroundRepeat: 'no-repeat',
-              backgroundSize: '100%',
+              backgroundSize: '100dvh',
               zIndex: -1,
             }}
           />
@@ -986,25 +1008,24 @@ export const SectorSelection = () => {
                     opacity: isObjectSearch ? '100%' : '50%',
                   }}
                 >
-                  {/* TODO: fix */}
                   {renderIconInMenu}
-
                   {/* TODO: if filterData aray filtre more then 1 element show icon + */}
-                  {/* {filterData} */}
-                  <div
-                    className="absolute"
-                    style={{
-                      right: px(-6),
-                      top: 0,
-                    }}
-                  >
-                    <Icon
-                      type={TypesIcon.CIRCLEPLUS}
-                      viewBox="0 0 23 23"
-                      width={px(23)}
-                      height={px(23)}
-                    />
-                  </div>
+                  {false && (
+                    <div
+                      className="absolute"
+                      style={{
+                        right: px(-6),
+                        top: 0,
+                      }}
+                    >
+                      <Icon
+                        type={TypesIcon.CIRCLEPLUS}
+                        viewBox="0 0 23 23"
+                        width={px(23)}
+                        height={px(23)}
+                      />
+                    </div>
+                  )}
                 </button>
                 <Link
                   className="flex items-center justify-center"
@@ -1333,11 +1354,11 @@ export const SectorSelection = () => {
             style={{
               position: 'fixed',
               top: 0,
-              width: '100%',
+              width: px(320),
               height: '100dvh',
               backgroundImage: `url(${bgBlue})`,
               backgroundRepeat: 'no-repeat',
-              backgroundSize: '100%',
+              backgroundSize: '100dvh',
               zIndex: -1,
             }}
           />
@@ -1346,6 +1367,7 @@ export const SectorSelection = () => {
               paddingRight: px(15),
               paddingBottom: px(15),
               paddingLeft: px(15),
+              paddingTop: px(22),
             }}
           >
             {renderCalendar(false)}
