@@ -35,7 +35,7 @@ export const TermsAndConditionsPage = () => {
       </div>
       <main>
         <div
-          className="privacy-page bg-white"
+          className="agreement privacy-page bg-white"
           style={{
             padding: `${px(20)} ${px(12)} ${px(60)} ${px(15)}`,
           }}
