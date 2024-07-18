@@ -3,12 +3,12 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } fro
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
-import { getProfile } from '../../actions/profile';
 import { TypesIcon } from '../../types/TypesIcon';
 import { Dropdown, Icon } from '../shared';
 import { px } from '../utils';
 import { CategoryTypes, LocationTypes } from './constants/types';
 import { useBooking } from './hooks';
+import CalendarModal from './shared/calendar-modal/calendar-modal';
 import { Header } from './shared/header';
 
 const fisshingOffer = {
@@ -99,10 +99,9 @@ export const BookingPage = () => {
   const navigate = useNavigate();
   const {
     setData: setBooking,
-    data: { locations, object, selectedLocationId },
+    data: { locations, object, selectedLocationId, user },
   } = useBooking();
 
-  const [userId, setUserId] = useState(null);
   const [typePage, setTypePage] = useState('FISHING');
   const { pathname } = useLocation();
   const dispatch = useDispatch();
@@ -110,12 +109,8 @@ export const BookingPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-  const isUserOwnerObject = useMemo(() => {
-    setBooking({
-      isUserOwnerObject: object?.createdById === userId,
-    });
-    return object?.createdById === userId;
-  }, [userId, object]);
+
+  const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
 
   const arrayOfOffers = useMemo(() => {
     if (typePage === 'OWNERREST') {
@@ -403,11 +398,6 @@ export const BookingPage = () => {
       );
     });
 
-  useLayoutEffect(() => {
-    // TODO: refactoring set cardHolder to bookingContext on booking page ore service
-    dispatch(getProfile()).then(res => setUserId(res.payload.data.id));
-  }, [userId, object]);
-
   return (
     <main
       style={{
@@ -433,7 +423,7 @@ export const BookingPage = () => {
           height: '100dvh',
           backgroundImage: `url(${bgBlue})`,
           backgroundRepeat: 'no-repeat',
-          backgroundSize: '100dvh',
+          backgroundSize: '100dvw 100dvh',
           zIndex: -1,
         }}
       />
@@ -487,6 +477,7 @@ export const BookingPage = () => {
           </div>
         </div>
       </div>
+      {/* <CalendarModal show /> */}
     </main>
   );
 };

@@ -17,8 +17,15 @@ import {
 import { Icon } from '../../shared';
 import { px } from '../../utils';
 
+export const ReservationStatus = {
+  PENDING: 'PENDING',
+  CANCELLED: 'CANCELLED',
+  REJECTED: 'REJECTED',
+  CONFIRMED: 'CONFIRMED',
+};
+
 export const ReservetionsTypes = {
-  SPORT: 'SPORT',
+  SPORT: 'COMPETITION',
   PAUSE: 'PAUSE',
   DEFAULT: 'DEFAULT',
 };

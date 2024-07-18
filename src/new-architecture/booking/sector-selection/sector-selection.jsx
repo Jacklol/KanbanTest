@@ -1,5 +1,6 @@
 import bgBlue from '@assets/images/bg-blue.jpg';
 import { format } from 'date-fns';
+import { fill } from 'lodash';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
@@ -38,7 +39,13 @@ import { mapSectorToFields } from '../../profile/offers/helpers/sector.helpers';
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../shared';
 import { DraggableModal } from '../../shared/modal';
 import { px } from '../../utils';
-import { IconsType, LocationTypes, PeriodType, ReservetionsTypes } from '../constants/types';
+import {
+  IconsType,
+  LocationTypes,
+  PeriodType,
+  ReservationStatus,
+  ReservetionsTypes,
+} from '../constants/types';
 import { useBooking } from '../hooks';
 import { Calendar } from '../shared/calendar';
 import { Header } from '../shared/header';
@@ -71,7 +78,7 @@ export const SectorSelection = () => {
       selectedLocationId,
       objectReservations,
       selectedRatesId,
-      isUserOwnerObject,
+      user,
       pauseSportPageType,
     },
   } = useBooking();
@@ -83,6 +90,7 @@ export const SectorSelection = () => {
   const [isHorisontalSectorView, setIsHorisontalSectorView] = useState(false);
   const [selectedSectorId, setSelectedSectorId] = useState(false);
   const [showCalendarModal, setShowCalendarModal] = useState(false);
+  const [showButtonSportForOwner, setShowButtonSportForOwner] = useState(false);
   const [controller, setController] = useState(null);
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -91,6 +99,14 @@ export const SectorSelection = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  const isUserOwnerObject = useMemo(() => {
+    console.log('object?.createdById', object?.createdById);
+    console.log('user?.id', user);
+
+    return object?.createdById === user?.id;
+  }, [user, object]);
+  console.log('isUserOwnerObject', isUserOwnerObject);
 
   const renderSector = item => (
     <Sector
@@ -119,6 +135,7 @@ export const SectorSelection = () => {
       localStorage.setItem('selected_sections', JSON.stringify(selectedSections));
       localStorage.setItem('selected_location_id', Number(selectedLocationId));
       localStorage.setItem('selected_sector_id', Number(selectedSectorId));
+      localStorage.setItem('is_user_owner_object', Number(isUserOwnerObject));
     }
   }, [filterData, selectedSections, selectedLocationId]);
 
@@ -129,6 +146,7 @@ export const SectorSelection = () => {
         selectedSections: JSON.parse(localStorage.getItem('selected_sections')),
         selectedLocationId: Number(localStorage.getItem('selected_location_id')),
         selectedSectorId: Number(localStorage.getItem('selected_sector_id')),
+        isUserOwnerObject: Number(localStorage.getItem('is_user_owner_object')),
       });
     }
   }, [locations]);
@@ -529,34 +547,92 @@ export const SectorSelection = () => {
   const reservations = useMemo(() => {
     const { data } = objectReservations ?? {};
 
-    const filteredData = data?.filter(item =>
-      item?.section?.filter(section => section?.id === selectedSectorId),
-    );
-    // console.group('calendar');
-    // console.log('data', data);
-    // console.log('selectedSectorId', selectedSectorId);
-    // console.log('filteredData', filteredData);
-    // console.groupEnd();
+    const filteredData = data?.filter(item => {
+      if (
+        (item.type === ReservetionsTypes.DEFAULT && item.status === ReservationStatus.CONFIRMED) ||
+        (item.status === ReservationStatus.PENDING &&
+          Date.now() - format(new Date(item?.createdAt), 'T') - 900_000) > 0
+      ) {
+        return item?.section?.filter(section => section?.id === selectedSectorId);
+      }
+    });
 
-    if (data && selectedSectorId && filteredData.length > 0) {
-      return filteredData.map(item => ({
+    const filteredDataForSportAndPause = data?.filter(
+      item => item.type !== ReservetionsTypes.DEFAULT,
+    );
+
+    console.log('data', data);
+
+    const getItemBook = array =>
+      array.map(item => ({
         id: item?.id,
         startDate: new Date(item.startDate),
         endDate: new Date(item.endDate),
         onClick: () => {
           // TODO: add linck to SPORT
-          console.log('Calendar Item id:', item?.id);
+          // console.log('Calendar Item id:', item);
+          console.log('isUserOwnerObject', isUserOwnerObject);
+
+          if (!isUserOwnerObject) {
+            if (item.type === ReservetionsTypes.PAUSE) {
+              return;
+            }
+
+            if (item.type === ReservetionsTypes.SPORT && item?.competition?.id) {
+              navigate(`/competition/${item?.competition?.id}`);
+            }
+          }
+
+          if (isUserOwnerObject) {
+            if (item.type === ReservetionsTypes.PAUSE) {
+            }
+
+            if (item.type === ReservetionsTypes.SPORT) {
+              setShowButtonSportForOwner(true);
+            }
+          }
         },
-        // TODO: change color
-        // color:
-        //   (item?.type === ReservetionsTypes.PAUSE && '#FE00FF') ||
-        //   (item?.type === ReservetionsTypes.SPORT && '#FE00FF') ||
-        //   (item?.type === ReservetionsTypes.DEFAULT && '#FE00FF'),
-        color: 'red',
-        canBookFirstDay: true,
+        // eslint-disable-next-line react/no-unstable-nested-components
+        icon: () => {
+          if (item?.type === ReservetionsTypes.PAUSE) {
+            return (
+              <Icon
+                type={TypesIcon.SERVICE_BOOKING}
+                viewBox="0 0 16.79 16.79"
+                width={px(16.79)}
+                height={px(16.79)}
+              />
+            );
+          }
+          if (item?.type === ReservetionsTypes.SPORT && item?.competition) {
+            return (
+              <Icon
+                type={TypesIcon.ICON_CURSIVE_BOOKING_SMALL}
+                viewBox="0 0 12.67 19.14"
+                width={px(12.67)}
+                height={px(19.14)}
+              />
+            );
+          }
+        },
+        // TODO: point color '#FE00FF' if item?.competition false
+        color:
+          (item?.type === ReservetionsTypes.PAUSE && '#FAFA06') ||
+          (item?.type === ReservetionsTypes.SPORT && '#FE00FF') ||
+          // TODO: uncoment
+          // (item?.type === ReservetionsTypes.SPORT && item?.competition && '#FE00FF') ||
+          (item?.type === ReservetionsTypes.DEFAULT && ''),
+        canBookFirstDay: item?.firstDay,
         canBookLastDay: true,
         canOwnerBook: true,
       }));
+
+    if (!selectedSectorId && filteredDataForSportAndPause?.length > 0) {
+      return getItemBook(filteredDataForSportAndPause);
+    }
+
+    if (data && selectedSectorId && filteredData.length > 0) {
+      return getItemBook(filteredData);
     }
 
     return [];
@@ -574,29 +650,15 @@ export const SectorSelection = () => {
         periodStart = tarif?.periodStart;
         periodEnd = tarif?.periodEnd;
       }
-
-      console.group('before calendar');
-      console.log('periodStart', periodStart);
-      console.log('periodEnd', periodEnd);
-      console.groupEnd();
-
-      // FIXME: dublicate date
       return (
         <Calendar
           value={calendarData}
-          ownerView={false}
+          ownerView={isUserOwnerObject}
           onController={setController}
           events={reservations}
           startTime={periodStart}
           endTime={periodEnd}
           onChange={value => {
-            console.group('onChange calendar');
-            console.log('periodStart', periodStart);
-            console.log('periodEnd', periodEnd);
-            console.log('value', value);
-
-            console.groupEnd();
-
             setCalendarData(value);
             setBooking({
               calendarData: value,
@@ -954,7 +1016,7 @@ export const SectorSelection = () => {
               height: '100dvh',
               backgroundImage: `url(${bgBlue})`,
               backgroundRepeat: 'no-repeat',
-              backgroundSize: '100dvh',
+              backgroundSize: '100dvw 100dvh',
               zIndex: -1,
             }}
           />
@@ -1314,6 +1376,35 @@ export const SectorSelection = () => {
               navigate(`/object/${object?.id}`);
             }}
           />
+          {/* FIXME: rename showButtonSportForOwner to sport and pasue */}
+          {showButtonSportForOwner && (
+            <CircleButton
+              icon={{
+                type: TypesIcon.PENSIL,
+                viewBox: '0 0 18.51 23.87',
+                width: px(18.51),
+                height: px(23.87),
+                fill: '#0D84FB',
+              }}
+              onClick={() => {
+                // TODO: Move to redact pause And sport
+                // add function for pause and sport
+                // navigate(`/object/${object?.id}`);
+              }}
+            />
+          )}
+          {/* TODO: uncoment some logick */}
+          {/* <CircleButton
+              icon={{
+                type: TypesIcon.CIRCLE_ICON_CURSIVE_BUTTON,
+                viewBox: '9 6 30 30',
+                width: px(30),
+                height: px(30),
+              }}
+              onClick={() => {
+                navigate(`/object/${object?.id}`);
+              }}
+            /> */}
         </ScrollButtonsContainer>
       </DraggableModal>
       {showCalendarModal && (
@@ -1366,7 +1457,7 @@ export const SectorSelection = () => {
               height: '100dvh',
               backgroundImage: `url(${bgBlue})`,
               backgroundRepeat: 'no-repeat',
-              backgroundSize: '100dvh',
+              backgroundSize: '100dvw 100dvh',
               zIndex: -1,
             }}
           />
@@ -1415,7 +1506,7 @@ export const SectorSelection = () => {
               height: '100%',
               backgroundImage: `url(${bgBlue})`,
               backgroundRepeat: 'no-repeat',
-              backgroundSize: '100% auto',
+              backgroundSize: '100dvw 100dvh',
               backgroundPosition: 'center top',
               backgroundAttachment: 'fixed',
               paddingRight: px(15),

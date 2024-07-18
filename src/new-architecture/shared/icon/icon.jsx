@@ -261,6 +261,9 @@ import whiteLock from './icons/white-lock.svg?react';
 import whiteSearch from './icons/white-seach.svg?react';
 import withperson from './icons/withperson.svg?react';
 import youtube from './icons/youtube.svg?react';
+import serviceBooking from './icons/service-booking.svg?react';
+import iconCursiveBookingSmall from './icons/icon-cursive-booking-small.svg?react';
+import circleIconCursiveButton from './icons/circle-icon-cursive-button.svg?react';
 
 const sprite = {
   [TypesIcon.HAND]: hand,
@@ -666,6 +669,9 @@ const sprite = {
   [TypesIcon.SEVENLITE]: sevenLite,
   [TypesIcon.CALENDAR_202_NEXT]: calendar202next,
   [TypesIcon.RUSTATS]: ruStats,
+  [TypesIcon.SERVICE_BOOKING]: serviceBooking,
+  [TypesIcon.ICON_CURSIVE_BOOKING_SMALL]: iconCursiveBookingSmall,
+  [TypesIcon.CIRCLE_ICON_CURSIVE_BUTTON]: circleIconCursiveButton,
 };
 
 export const Icon = props => {

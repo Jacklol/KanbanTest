@@ -20,7 +20,7 @@ export const Hints = () => (
         height: '100dvh',
         backgroundImage: `url(${bgBlue})`,
         backgroundRepeat: 'no-repeat',
-        backgroundSize: '100dvh',
+        backgroundSize: '100dvw 100dvh',
         zIndex: -1,
       }}
     />
