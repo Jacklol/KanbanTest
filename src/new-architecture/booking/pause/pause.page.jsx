@@ -2,6 +2,7 @@ import { px } from '@utils';
 import { format } from 'date-fns';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router';
 
 import { setPause, setSport } from '../../../actions/booking';
 import { getCompetitions } from '../../../actions/competition';
@@ -20,9 +21,10 @@ export const PauseSportPage = () => {
   const [fields, setFields] = useState();
   const dispatch = useDispatch();
   const competitions = useSelector(listOfCompetitionsSelector);
+  const navigate = useNavigate();
 
   const {
-    data: { previewObjectData, pauseSportPageType },
+    data: { previewObjectData, pauseSportPageType, object },
   } = useBooking();
 
   const openPicker = value => {
@@ -290,17 +292,22 @@ export const PauseSportPage = () => {
             disabled={!fields?.isClose}
             onClick={() => {
               const requestData = {
-                sectionIds: [1795],
+                sectionIds: previewObjectData.sections.flatMap(({ id }) => id),
                 startDate: fields?.startDate,
                 endDate: fields?.endDate,
                 firstDay: fields?.firstDay,
                 lastDay: fields?.lastDay,
               };
+
               dispatch(
                 pauseSportPageType === LocationTypes.PAUSE
                   ? setPause(requestData)
                   : setSport({ ...requestData, competitionId: fields?.competitionId }),
-              );
+              )
+                .then(res => {
+                  navigate(`/booking/${object?.id}/sector-selection`);
+                })
+                .catch(error => console.error(error));
             }}
           >
             Применить
