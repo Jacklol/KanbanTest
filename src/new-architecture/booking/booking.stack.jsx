@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
-import { useMatch, useMatches } from 'react-router';
+import { useMatch } from 'react-router';
 import { matchRoutes, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
 import { authActiveType, authSelector } from '../../selectors/auth';
