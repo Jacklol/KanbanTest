@@ -105,7 +105,7 @@ export const AccessReservation = () => {
         value: !!sportAchivments?.image?.id,
       },
     ];
-  }, [userData, userHaveClubCart]);
+  }, [user, userHaveClubCart]);
 
   const isAllRulesComplies = useMemo(() => {
     const userAchivmentsFound = userAchivments?.filter(item => item.required === true);
@@ -155,10 +155,10 @@ export const AccessReservation = () => {
 
   useLayoutEffect(() => {
     // TODO: refactoring set cardHolder to bookingContext on booking page ore service
-    if (userData?.id && userData?.phone) {
+    if (user?.id && user?.phone) {
       cardHolderFind({
         profileId: user.id,
-        phone: userData.phone,
+        phone: user.phone,
       })
         .then(cart => {
           if (cart?.data) {
@@ -167,7 +167,7 @@ export const AccessReservation = () => {
         })
         .catch(error => console.error('error card:', error));
     }
-  }, [userData]);
+  }, [user]);
 
   return (
     <main>

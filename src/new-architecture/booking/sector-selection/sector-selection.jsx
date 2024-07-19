@@ -89,7 +89,7 @@ export const SectorSelection = () => {
   const [isHorisontalSectorView, setIsHorisontalSectorView] = useState(false);
   const [selectedSectorId, setSelectedSectorId] = useState(false);
   const [showCalendarModal, setShowCalendarModal] = useState(false);
-  const [showButtonSportForOwner, setShowButtonSportForOwner] = useState(false);
+  const [showButtonSportPauseForOwner, setShowButtonSportPauseForOwner] = useState(false);
   const [controller, setController] = useState(null);
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -99,13 +99,7 @@ export const SectorSelection = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  const isUserOwnerObject = useMemo(() => {
-    console.log('object?.createdById', object?.createdById);
-    console.log('user?.id', user);
-
-    return object?.createdById === user?.id;
-  }, [user, object]);
-  console.log('isUserOwnerObject', isUserOwnerObject);
+  const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
 
   const renderSector = item => (
     <Sector
@@ -467,13 +461,21 @@ export const SectorSelection = () => {
 
                 if (!isObjectSearch && calendarData.startDate) {
                   // eslint-disable-next-line unicorn/no-lonely-if
-                  if (
-                    format(calendarData?.startDate, 'T') < format(sectionAllowance?.openEnd, 'T') &&
-                    (format(calendarData?.startDate, 'T') <
-                      format(sectionAllowance?.blockStart, 'T') ||
-                      format(calendarData?.startDate, 'T') >
-                        format(sectionAllowance?.blockEnd, 'T'))
-                  ) {
+                  if (sectionAllowance?.isBlocked) {
+                    // eslint-disable-next-line unicorn/no-lonely-if
+                    if (
+                      format(calendarData?.startDate, 'T') <
+                        format(sectionAllowance?.openEnd, 'T') &&
+                      (format(calendarData?.startDate, 'T') <
+                        format(sectionAllowance?.blockStart, 'T') ||
+                        format(calendarData?.startDate, 'T') >
+                          format(sectionAllowance?.blockEnd, 'T'))
+                    ) {
+                      sectors.push(sectionFormated);
+                    }
+                  }
+
+                  if (!sectionAllowance?.isBlocked) {
                     sectors.push(sectionFormated);
                   }
                 }
@@ -521,6 +523,7 @@ export const SectorSelection = () => {
     }
 
     if (sortSelectedValue === SORT_TYPES.DISCOUNTS.value) {
+      //  FIXME: finde promotion or discoutn and sort
       return sectors.sort((a, b) => {
         if (a.promotion === 0 && b.promotion !== 0) {
           return 1;
@@ -560,8 +563,6 @@ export const SectorSelection = () => {
       item => item.type !== ReservetionsTypes.DEFAULT,
     );
 
-    console.log('data', data);
-
     const getItemBook = array =>
       array.map(item => ({
         id: item?.id,
@@ -570,8 +571,6 @@ export const SectorSelection = () => {
         onClick: () => {
           // TODO: add linck to SPORT
           // console.log('Calendar Item id:', item);
-          console.log('isUserOwnerObject', isUserOwnerObject);
-
           if (!isUserOwnerObject) {
             if (item.type === ReservetionsTypes.PAUSE) {
               return;
@@ -584,10 +583,11 @@ export const SectorSelection = () => {
 
           if (isUserOwnerObject) {
             if (item.type === ReservetionsTypes.PAUSE) {
+              setShowButtonSportPauseForOwner({item?.id});
             }
 
             if (item.type === ReservetionsTypes.SPORT) {
-              setShowButtonSportForOwner(true);
+              setShowButtonSportPauseForOwner(item?.id);
             }
           }
         },
@@ -649,6 +649,7 @@ export const SectorSelection = () => {
         periodStart = tarif?.periodStart;
         periodEnd = tarif?.periodEnd;
       }
+
       return (
         <Calendar
           value={calendarData}
@@ -986,6 +987,11 @@ export const SectorSelection = () => {
 
         if (isUserOwnerObject && pauseSportPageType) {
           navigate(`/booking/${object?.id}/pause-sport`);
+          return;
+        }
+
+        if (isUserOwnerObject) {
+          navigate(`/booking/${object.id}/access-reservation`);
         }
       })
       .catch(error => console.error(error));
@@ -1376,7 +1382,7 @@ export const SectorSelection = () => {
             }}
           />
           {/* FIXME: rename showButtonSportForOwner to sport and pasue */}
-          {showButtonSportForOwner && (
+          {showButtonSportPauseForOwner && (
             <CircleButton
               icon={{
                 type: TypesIcon.PENSIL,
