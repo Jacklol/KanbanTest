@@ -1,6 +1,5 @@
 import bgBlue from '@assets/images/bg-blue.jpg';
 import { format } from 'date-fns';
-import { fill } from 'lodash';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';

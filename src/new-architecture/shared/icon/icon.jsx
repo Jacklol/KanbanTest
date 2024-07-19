@@ -264,8 +264,10 @@ import youtube from './icons/youtube.svg?react';
 import serviceBooking from './icons/service-booking.svg?react';
 import iconCursiveBookingSmall from './icons/icon-cursive-booking-small.svg?react';
 import circleIconCursiveButton from './icons/circle-icon-cursive-button.svg?react';
+import favicon from './icons/favicon.svg?react';
 
 const sprite = {
+  [TypesIcon.FAVICON]: favicon,
   [TypesIcon.HAND]: hand,
   [TypesIcon.CLOSE]: close,
   [TypesIcon.BACK]: Back,

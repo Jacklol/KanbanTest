@@ -88,6 +88,39 @@ main {
   animation: s4 1s infinite linear;
 }
 
+.agreement > h1 {
+  font-size: px(32);
+  line-height: px(32);
+  font-weight: 300;
+  text-align: left;
+}
+
+.agreement > h3 {
+  margin-bottom: px(40);
+  font-size: px(15);
+  line-height: px(20);
+  font-weight: 400;
+  text-align: left;
+}
+
+.agreement > p, .agreement a {
+  margin-bottom: px(20);
+  font-size: px(15);
+  line-height: px(20);
+  font-weight: 400;
+  text-align: left;
+  color: #000000;
+}
+
+.agreement strong {
+  margin-bottom: px(20);
+  font-size: px(15);
+  line-height: px(20);
+  font-weight: 700;
+  text-align: left;
+  color: #000000;
+}
+
 @keyframes s4 {
   100% {transform: rotate(1turn)}
 }
