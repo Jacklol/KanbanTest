@@ -1,5 +1,6 @@
 import bgBlue from '@assets/images/bg-blue.jpg';
 import { format } from 'date-fns';
+import moment from 'moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
@@ -550,12 +551,15 @@ export const SectorSelection = () => {
     const { data } = objectReservations ?? {};
 
     const filteredData = data?.filter(item => {
+      if (item.status === ReservationStatus.CONFIRMED) {
+        return item?.sections?.filter(section => section?.id === selectedSectorId);
+      }
+
       if (
-        (item.type === ReservetionsTypes.DEFAULT && item.status === ReservationStatus.CONFIRMED) ||
-        (item.status === ReservationStatus.PENDING &&
-          Date.now() - format(new Date(item?.createdAt), 'T') - 900_000) > 0
+        item.status === ReservationStatus.PENDING &&
+        moment(Date.now()).diff(item?.createdAt) / 1000 / 60 <= 15
       ) {
-        return item?.section?.filter(section => section?.id === selectedSectorId);
+        return item?.sections?.filter(section => section?.id === selectedSectorId);
       }
     });
 
@@ -569,8 +573,6 @@ export const SectorSelection = () => {
         startDate: new Date(item.startDate),
         endDate: new Date(item.endDate),
         onClick: () => {
-          // TODO: add linck to SPORT
-          // console.log('Calendar Item id:', item);
           if (!isUserOwnerObject) {
             if (item.type === ReservetionsTypes.PAUSE) {
               return;
@@ -583,11 +585,11 @@ export const SectorSelection = () => {
 
           if (isUserOwnerObject) {
             if (item.type === ReservetionsTypes.PAUSE) {
-              setShowButtonSportPauseForOwner({item?.id});
+              setShowButtonSportPauseForOwner({ type: ReservetionsTypes.PAUSE, id: item?.id });
             }
 
             if (item.type === ReservetionsTypes.SPORT) {
-              setShowButtonSportPauseForOwner(item?.id);
+              setShowButtonSportPauseForOwner({ type: ReservetionsTypes.SPORT, id: item?.id });
             }
           }
         },
@@ -1381,7 +1383,6 @@ export const SectorSelection = () => {
               navigate(`/object/${object?.id}`);
             }}
           />
-          {/* FIXME: rename showButtonSportForOwner to sport and pasue */}
           {showButtonSportPauseForOwner && (
             <CircleButton
               icon={{
@@ -1392,9 +1393,25 @@ export const SectorSelection = () => {
                 fill: '#0D84FB',
               }}
               onClick={() => {
-                // TODO: Move to redact pause And sport
-                // add function for pause and sport
-                // navigate(`/object/${object?.id}`);
+                if (isUserOwnerObject) {
+                  setBooking({
+                    pauseSportPageType:
+                      showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
+                        ? LocationTypes.SPORT
+                        : LocationTypes.PAUSE,
+                    competitionId: showButtonSportPauseForOwner?.id,
+                    startDate: showButtonSportPauseForOwner.startDate,
+                    endDate: showButtonSportPauseForOwner.endDate,
+                  });
+                  navigate(`/booking/${object?.id}/pause-sport`);
+                }
+
+                if (!isUserOwnerObject) {
+                  // eslint-disable-next-line unicorn/no-lonely-if
+                  if (showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT) {
+                    navigate(`competition/${showButtonSportPauseForOwner?.id}`);
+                  }
+                }
               }}
             />
           )}

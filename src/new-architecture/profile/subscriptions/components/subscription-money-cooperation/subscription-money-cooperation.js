@@ -7,7 +7,7 @@ import { SubscriptionCooperationTitle } from '../subscription-cooperation-title'
 import { SubscriptionPeriod } from '../subscription-period';
 
 export const SubscriptionMoneyCooperation = props => {
-  const { fields, setFields, subscription } = props;
+  const { fields, setFields, subscription, onClick } = props;
   const [activeId, setActiveId] = useState(0);
 
   useEffect(() => {
@@ -133,6 +133,7 @@ export const SubscriptionMoneyCooperation = props => {
             className="text-black underline"
             style={{ fontSize: px(15), lineHeight: px(20) }}
             href="test"
+            onClick={onClick}
           >
             Условия и Правила
           </a>
