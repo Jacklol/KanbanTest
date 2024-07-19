@@ -1,11 +1,8 @@
 import banner from '@assets/images/banner.jpg';
 import { px } from '@utils';
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import React, { useLayoutEffect, useMemo, useState } from 'react';
 import QRCode from 'react-qr-code';
-import { useDispatch } from 'react-redux';
-import { useLocation, useMatch, useNavigate } from 'react-router';
-
-import { getProfile } from '../../../actions/profile';
+import { useMatch, useNavigate } from 'react-router';
 import { ClosePopupLine } from '../../../assets/svgs/close-popup-line';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { LogoIcon } from '../../icons';
@@ -14,22 +11,19 @@ import { DraggableModal } from '../../shared/modal';
 import { useBooking } from '../hooks';
 
 export const Tiket = () => {
-  const [isUserOwnerObject, setIsUserOwnerObject] = useState(null);
-  const dispatch = useDispatch();
-  const [user, setUser] = useState(null);
+  const {
+    data: { object, user },
+  } = useBooking();
   const [objectId, setObjectId] = useState(null);
   const [ticketId, setTicketId] = useState(null);
   const navigate = useNavigate();
   const match = useMatch(`/booking/:id/ticket/:ticketId`);
 
+  const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
+
   useLayoutEffect(() => {
-    dispatch(getProfile()).then(res => setUser(res.payload.data));
     setObjectId(match.params.id);
     setTicketId(match.params.ticketId);
-    setIsUserOwnerObject(false);
-    // TODO: get object from serer
-    // setIsUserOwnerObject(object?.createdById === user?.id);
-    // TODO: remove test data
   }, [match]);
 
   const handleOnClickShare = async () => {

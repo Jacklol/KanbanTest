@@ -1,10 +1,8 @@
 import Elips from '@assets/images/elips.png';
 import { isObject } from 'lodash';
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
-import { getProfile } from '../../../actions/profile';
 import { cardHolderFind } from '../../../api/card-holder';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Icon } from '../../shared';
@@ -14,22 +12,20 @@ import { useBooking } from '../hooks';
 import { Header } from '../shared/header';
 
 export const AccessReservation = () => {
-  const [userData, setUserData] = useState(null);
   const [userCartHolder, setUserCartHolder] = useState(null);
   const [inputValue, setInputValue] = useState(false);
-  const dispatch = useDispatch();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const {
     setData: setBooking,
-    data: { locations, object, selectedLocationId, selectedSectorId },
+    data: { locations, object, selectedLocationId, selectedSectorId, user },
   } = useBooking();
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  const { departure, recommends, sportAchivments } = userData ?? {};
+  const { departure, recommends, sportAchivments } = user ?? {};
 
   useLayoutEffect(() => {
     if (selectedSectorId && selectedLocationId) {
@@ -158,14 +154,10 @@ export const AccessReservation = () => {
   }, [selectedAllowanceSectionGroupsId, userHaveClubCart, inputValue, isAllRulesComplies]);
 
   useLayoutEffect(() => {
-    dispatch(getProfile()).then(res => setUserData(res.payload.data));
-  }, []);
-
-  useLayoutEffect(() => {
     // TODO: refactoring set cardHolder to bookingContext on booking page ore service
     if (userData?.id && userData?.phone) {
       cardHolderFind({
-        profileId: userData.id,
+        profileId: user.id,
         phone: userData.phone,
       })
         .then(cart => {
