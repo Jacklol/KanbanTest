@@ -9,7 +9,6 @@ import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
 import { setObjectReservation } from '../../../actions/booking';
-import { getProfile } from '../../../actions/profile';
 import { CustomAlert } from '../../../components';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../shared';
@@ -22,8 +21,6 @@ const DATE_FORMAT = 'EEE, dd MMM';
 
 export const BookableObject = () => {
   const { pathname } = useLocation();
-  const [user, setUser] = useState(null);
-  const [isUserOwnerObject, setIsUserOwnerObject] = useState(null);
   const [showTimerAlert, setShowTimerAlert] = useState(false);
   const [showTimerFullAlert, setShowTimerFullAlert] = useState(false);
 
@@ -51,10 +48,6 @@ export const BookableObject = () => {
     }
   }, [locations]);
 
-  useLayoutEffect(() => {
-    dispatch(getProfile()).then(res => setUser(res.payload.data));
-    setIsUserOwnerObject(object?.createdById === user?.id);
-  }, []);
 
   const handleOnClickShare = async () => {
     if (navigator?.share) {

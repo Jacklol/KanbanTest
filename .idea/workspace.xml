@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="e6afa0a1-dbf4-426e-8e94-fa21a7fa58ee" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/assets/images/subs.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/new-architecture/shared/icon/icons/favicon.svg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/new-architecture/booking/sector-selection/sector-selection.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/new-architecture/booking/sector-selection/sector-selection.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/new-architecture/profile/subscriptions/components/subscription-money-cooperation/subscription-money-cooperation.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/new-architecture/profile/subscriptions/components/subscription-money-cooperation/subscription-money-cooperation.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/new-architecture/profile/subscriptions/subscriptions.page.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/new-architecture/profile/subscriptions/subscriptions.page.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/new-architecture/shared/icon/icon.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/new-architecture/shared/icon/icon.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/pages/NotificationsPage/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/pages/NotificationsPage/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/styles/globals.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/styles/globals.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/types/TypesIcon/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/TypesIcon/index.js" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ComposerSettings">
+    <execution />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="1ae9ab590b4ea0518016d375cfaad2fdfe278d8b" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitSEFilterConfiguration">
+    <file-type-list>
+      <filtered-out-file-type name="LOCAL_BRANCH" />
+      <filtered-out-file-type name="REMOTE_BRANCH" />
+      <filtered-out-file-type name="TAG" />
+      <filtered-out-file-type name="COMMIT_BY_MESSAGE" />
+    </file-type-list>
+  </component>
+  <component name="ProjectId" id="2h5J43gIhY4seOpR6oOjiH4vIV8" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">
+    <property name="DatabaseDriversLRU" value="postgresql" />
+    <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
+    <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
+    <property name="WebServerToolWindowFactoryState" value="false" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/src/new-architecture/booking/shared/clock-modal" />
+    <property name="nodejs_package_manager_path" value="npm" />
+    <property name="vue.rearranger.settings.migration" value="true" />
+  </component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/new-architecture/booking/shared/clock-modal" />
+      <recent name="$PROJECT_DIR$/src/new-architecture/booking/shared/clock" />
+      <recent name="$PROJECT_DIR$/src/new-architecture/booking/shared/clock/components" />
+      <recent name="$PROJECT_DIR$/src/new-architecture/booking/shared/clock/components/reservation-pin" />
+      <recent name="$PROJECT_DIR$/src/new-architecture/booking/shared/calendar-modal" />
+    </key>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="e6afa0a1-dbf4-426e-8e94-fa21a7fa58ee" name="Changes" comment="" />
+      <created>1716877810424</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1716877810424</updated>
+      <workItem from="1716877812976" duration="1377000" />
+      <workItem from="1716888365727" duration="102000" />
+      <workItem from="1716888472306" duration="124000" />
+      <workItem from="1717151714728" duration="642000" />
+      <workItem from="1717170206770" duration="231000" />
+      <workItem from="1717181299843" duration="334000" />
+      <workItem from="1717395333166" duration="81000" />
+      <workItem from="1717497877049" duration="1810000" />
+      <workItem from="1717671304483" duration="219000" />
+      <workItem from="1718087358505" duration="1355000" />
+      <workItem from="1718617007973" duration="61000" />
+      <workItem from="1719215917973" duration="76000" />
+      <workItem from="1719219718495" duration="764000" />
+      <workItem from="1719315505344" duration="108000" />
+      <workItem from="1719825487242" duration="640000" />
+      <workItem from="1719833778744" duration="1184000" />
+      <workItem from="1719906723932" duration="432000" />
+      <workItem from="1720167089535" duration="134000" />
+      <workItem from="1721295095926" duration="2964000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.History.Properties">
+    <option name="COLUMN_ID_ORDER">
+      <list>
+        <option value="Default.Root" />
+        <option value="Default.Author" />
+        <option value="Default.Date" />
+        <option value="Default.Subject" />
+      </list>
+    </option>
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+    <option name="oldMeFiltersMigrated" value="true" />
+  </component>
+</project>
