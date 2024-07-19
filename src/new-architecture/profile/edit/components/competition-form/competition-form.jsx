@@ -4,7 +4,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { DatePicker } from '../../../../../components';
+import { DatePicker, LoaderComponent } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
 import { AreaAndDistrictOptions, timeDateProfile } from '../../../../../constants/Component';
 import { authActiveType } from '../../../../../selectors/auth';
@@ -97,8 +97,9 @@ export const CompetitionForm = ({ competition }) => {
 
   return (
     <>
+      {isLoading && <LoaderComponent />}
       <DatePicker
-      period
+        period
         singleItem
         title="Время. Период"
         setShow={setShow}

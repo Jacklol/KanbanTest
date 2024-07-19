@@ -32,6 +32,7 @@ import bigBasket from './icons/big-basket.svg?react';
 import bigFish from './icons/big-fish.svg?react';
 import bigLock from './icons/big-lock.svg?react';
 import bigSort from './icons/big-sort.svg?react';
+import bigSortWhite from './icons/big-sort-white.svg?react';
 import blackSearch from './icons/black-seach.svg?react';
 import block from './icons/block.svg?react';
 import bluePMinus from './icons/blue-minus.svg?react';
@@ -40,11 +41,25 @@ import boat from './icons/boat.svg?react';
 import boatAvatar from './icons/boat-avatar.svg?react';
 import boatIcon from './icons/boat-icon.svg?react';
 import booking from './icons/booking.svg?react';
+import bookingIcon from './icons/booking-icon.svg?react';
 import building from './icons/building.svg?react';
 import burgerMenu from './icons/burger-menu.svg?react';
 import cageIcon from './icons/cage-icon.svg?react';
 import calendar from './icons/calendar.svg?react';
+import calendar202next from './icons/calendar-202-next.svg?react';
+import calendarChoise from './icons/calendar-choise.svg?react';
+import calendarEight from './icons/calendar-eight.svg?react';
+import calendarEleven from './icons/calendar-eleven.svg?react';
+import calendarFive from './icons/calendar-five.svg?react';
+import calendarNine from './icons/calendar-nine.svg?react';
+import calendarNineAdd from './icons/calendar-nine-add.svg?react';
 import calendarOne from './icons/calendar-one.svg?react';
+import calendarSelected from './icons/calendar-selected.svg?react';
+import calendarSeven from './icons/calendar-seven.svg?react';
+import calendarSix from './icons/calendar-six.svg?react';
+import calendarSixAdd from './icons/calendar-six-add.svg?react';
+import calendarTen from './icons/calendar-ten.svg?react';
+import calendarTwelve from './icons/calendar-twelve.svg?react';
 import calendarTwo from './icons/calendar-two.svg?react';
 import calendargrid from './icons/calendargrid.svg?react';
 import call from './icons/call.svg?react';
@@ -60,6 +75,7 @@ import chair from './icons/chair.svg?react';
 import changeKey from './icons/change-key.svg?react';
 import chat from './icons/chat.svg?react';
 import check from './icons/check.svg?react';
+import circlePlus from './icons/circle-plus.svg?react';
 import circles from './icons/circles.svg?react';
 import classHand from './icons/class-hand.svg?react';
 import clock from './icons/clock.svg?react';
@@ -69,6 +85,7 @@ import clubCarts from './icons/clubCarts.svg?react';
 import colorBack from './icons/color-back.svg?react';
 import competition from './icons/competition.svg?react';
 import confirm from './icons/confirm.svg?react';
+import confirmGreen from './icons/confirm-green.svg?react';
 import control from './icons/control.svg?react';
 import cottageIcon from './icons/cottage-icon.svg?react';
 import cross from './icons/cross.svg?react';
@@ -90,6 +107,7 @@ import envelop from './icons/envelop.svg?react';
 import eraser from './icons/eraser.svg?react';
 import errorAttention from './icons/error-attention.svg?react';
 import eyeClose from './icons/eye-close.svg?react';
+import eyeIconBlue from './icons/eye-icon-blue.svg?react';
 import eyeOpen from './icons/eye-open.svg?react';
 import faceId from './icons/face-id.svg?react';
 import feedbackStarBorder from './icons/feedback-star-border.svg?react';
@@ -129,6 +147,7 @@ import ice from './icons/ice.svg?react';
 import iceIcon from './icons/ice-icon.svg?react';
 import info from './icons/info.svg?react';
 import infoCursive from './icons/info-cursive.svg?react';
+import infoCursiveWhite from './icons/infocursivewhite.svg?react';
 import instructorIcon from './icons/instructor-icon.svg?react';
 import jcb from './icons/jcb.svg?react';
 import kazakhstan from './icons/kazakhstan-flag.svg?react';
@@ -138,6 +157,7 @@ import lampBlue from './icons/lamp-blue.svg?react';
 import landingNetIcon from './icons/landing-net-icon.svg?react';
 import line from './icons/line.svg?react';
 import list from './icons/list.svg?react';
+import listBookingIcon from './icons/list-booking-icon.svg?react';
 import littleFeedbackStarBorder from './icons/little-feedback-star-border.svg?react';
 import littleFeedbackStarFill from './icons/little-feedback-star-fill.svg?react';
 import lock from './icons/lock.svg?react';
@@ -148,11 +168,11 @@ import mail from './icons/mail.svg?react';
 import mailSubscribe from './icons/mail-subscripe.svg?react';
 import marker from './icons/marker.svg?react';
 import mastercard from './icons/mastercard.svg?react';
+import minusButton from './icons/minus-button.svg?react';
 import minusForButton from './icons/minus-for-button.svg?react';
 import mir from './icons/mir.svg?react';
 import mirFooter from './icons/mir-footer.svg?react';
 import mobile from './icons/mobile.svg?react';
-import moveanothergroup from './icons/move-to-another-group.svg?react';
 import moveToAnotherGroup from './icons/move-to-another-group.svg?react';
 import news from './icons/news.svg?react';
 import night from './icons/night.svg?react';
@@ -174,11 +194,13 @@ import personalInfo from './icons/personalInfo.svg?react';
 import phone from './icons/phone.svg?react';
 import plus from './icons/plus.svg?react';
 import plusBig from './icons/plus-big.svg?react';
+import plusButton from './icons/plus-button.svg?react';
 import plusForButton from './icons/plus-for-button.svg?react';
 import price from './icons/price.svg?react';
 import profile from './icons/profile.svg?react';
 import records from './icons/records.svg?react';
 import redClose from './icons/red-close.svg?react';
+import redCloseMin from './icons/red-close-min.svg?react';
 import registration from './icons/registration.svg?react';
 import relax from './icons/relax.svg?react';
 import removeAlphabet from './icons/remove-alphabet.svg?react';
@@ -188,8 +210,10 @@ import resize from './icons/resize.svg?react';
 import reward from './icons/reward.svg?react';
 import roundedReturn from './icons/rounded-return.svg?react';
 import rub from './icons/rub.svg?react';
+import rubIcon from './icons/rub-icon.svg?react';
 import ruble from './icons/ruble.svg?react';
 import rules from './icons/rules.svg?react';
+import ruStats from './icons/rus-stats.svg?react';
 import screen from './icons/screen.svg?react';
 import search from './icons/search.svg?react';
 import sector from './icons/sector.svg?react';
@@ -200,6 +224,7 @@ import settings from './icons/settings.svg?react';
 import settingsFilter from './icons/settings_filter.svg?react';
 import settingsBooking from './icons/settings-booking.svg?react';
 import seven from './icons/seven.svg?react';
+import sevenLite from './icons/seven-lite.svg?react';
 import shipIcon from './icons/ship-icon.svg?react';
 import shore from './icons/shore.svg?react';
 import shoreLandscapeAvatar from './icons/shore_landscape_avatar.svg?react';
@@ -236,16 +261,14 @@ import whiteLock from './icons/white-lock.svg?react';
 import whiteSearch from './icons/white-seach.svg?react';
 import withperson from './icons/withperson.svg?react';
 import youtube from './icons/youtube.svg?react';
-import eyeIconBlue from './icons/eye-icon-blue.svg?react';
-import rubIcon from './icons/rub-icon.svg?react';
-import bookingIcon from './icons/booking-icon.svg?react';
-import listBookingIcon from './icons/list-booking-icon.svg?react';
-import confirmGreen from './icons/confirm-green.svg?react';
-import redCloseMin from './icons/red-close-min.svg?react';
+import serviceBooking from './icons/service-booking.svg?react';
+import iconCursiveBookingSmall from './icons/icon-cursive-booking-small.svg?react';
+import circleIconCursiveButton from './icons/circle-icon-cursive-button.svg?react';
+import favicon from './icons/favicon.svg?react';
 
 const sprite = {
+  [TypesIcon.FAVICON]: favicon,
   [TypesIcon.HAND]: hand,
-  [TypesIcon.HUMAN]: Human,
   [TypesIcon.CLOSE]: close,
   [TypesIcon.BACK]: Back,
   [TypesIcon.REDCLOSE]: redClose,
@@ -321,9 +344,7 @@ const sprite = {
   [TypesIcon.CROSS]: cross,
   [TypesIcon.MAILSUBSCRIBE]: mailSubscribe,
   [TypesIcon.STAR]: star,
-  [TypesIcon.SEVEN]: seven,
   [TypesIcon.SETTINGS]: settings,
-  [TypesIcon.PENSIL]: pensil,
   [TypesIcon.LAMP]: lamp,
   [TypesIcon.LAMPBLUE]: lampBlue,
   [TypesIcon.DOTSMORE]: dotsMore,
@@ -385,16 +406,11 @@ const sprite = {
   [TypesIcon.LOGHOUSE]: logHouse,
   [TypesIcon.FREEZONE]: freeZone,
   [TypesIcon.FILTER]: filter,
-  [TypesIcon.OFFERMENU]: offerMenu,
   [TypesIcon.ACCESS]: access,
   [TypesIcon.PRICE]: price,
-  [TypesIcon.BLUEPRICE]: bluePrice,
-  [TypesIcon.FREEZONEAVATAR]: freeZoneAvatar,
   [TypesIcon.SHORELANDSCAPEAVATAR]: shoreLandscapeAvatar,
-  [TypesIcon.ALCOVEAVATAR]: alcoveAvatar,
   [TypesIcon.BATHHOUSEAVATAR]: bathhouseAvatar,
   [TypesIcon.CANOPYAVATAR]: canopyAvatar,
-  [TypesIcon.HOUSEAVATAR]: houseAvatar,
   [TypesIcon.FISH]: fish,
   [TypesIcon.RELAX]: relax,
   [TypesIcon.BOAT]: boat,
@@ -405,12 +421,7 @@ const sprite = {
   [TypesIcon.ACTIVESUN]: activeSun,
   [TypesIcon.NIGHT]: night,
   [TypesIcon.ACTIVENIGHT]: activeNight,
-  [TypesIcon.FREEZONEAVATAR]: freeZoneAvatar,
-  [TypesIcon.SHORELANDSCAPEAVATAR]: shoreLandscapeAvatar,
   [TypesIcon.ALCOVEAVATAR]: alcoveAvatar,
-  [TypesIcon.BATHHOUSEAVATAR]: bathhouseAvatar,
-  [TypesIcon.CANOPYAVATAR]: canopyAvatar,
-  [TypesIcon.HOUSEAVATAR]: houseAvatar,
   [TypesIcon.EYEOPEN]: eyeOpen,
   [TypesIcon.EYECLOSE]: eyeClose,
   [TypesIcon.GAMESWHITE]: gamesWhite,
@@ -432,7 +443,6 @@ const sprite = {
   [TypesIcon.RUBLE]: ruble,
   [TypesIcon.INFOCURSIVE]: infoCursive,
   [TypesIcon.SETTINGSFILTER]: settingsFilter,
-  [TypesIcon.DIAGRAMS]: diagrams,
   [TypesIcon.OPENMAIL]: openMail,
   [TypesIcon.CIRCLES]: circles,
   [TypesIcon.TOP]: top,
@@ -443,13 +453,10 @@ const sprite = {
   [TypesIcon.RECORDS]: records,
   [TypesIcon.ADDPROFILE]: addProfile,
   [TypesIcon.HUMAN]: Human,
-  [TypesIcon.CLOSE]: close,
-  [TypesIcon.BACK]: Back,
   [TypesIcon.REDCLOSE]: redClose,
   [TypesIcon.LOCK]: lock,
   [TypesIcon.BASKET]: backet,
   [TypesIcon.BIGLOCK]: bigLock,
-  [TypesIcon.COLORBACK]: colorBack,
   [TypesIcon.OPENLOCK]: openLock,
   [TypesIcon.FLAGRUSSIAN]: flagRussia,
   [TypesIcon.FLAGBELARUS]: flagBelarus,
@@ -582,34 +589,22 @@ const sprite = {
   [TypesIcon.FILTER]: filter,
   [TypesIcon.OFFERMENU]: offerMenu,
   [TypesIcon.ACCESS]: access,
-  [TypesIcon.PRICE]: price,
   [TypesIcon.BLUEPRICE]: bluePrice,
-  [TypesIcon.FREEZONEAVATAR]: freeZoneAvatar,
-  [TypesIcon.SHORELANDSCAPEAVATAR]: shoreLandscapeAvatar,
-  [TypesIcon.ALCOVEAVATAR]: alcoveAvatar,
-  [TypesIcon.BATHHOUSEAVATAR]: bathhouseAvatar,
-  [TypesIcon.CANOPYAVATAR]: canopyAvatar,
-  [TypesIcon.HOUSEAVATAR]: houseAvatar,
   [TypesIcon.FISH]: fish,
   [TypesIcon.RELAX]: relax,
   [TypesIcon.BOAT]: boat,
   [TypesIcon.ALPHABET]: alphabet,
   [TypesIcon.REMOVEALPHABET]: removeAlphabet,
-  [TypesIcon.GROUP]: group,
   [TypesIcon.SUN]: sun,
   [TypesIcon.ACTIVESUN]: activeSun,
   [TypesIcon.NIGHT]: night,
   [TypesIcon.ACTIVENIGHT]: activeNight,
   [TypesIcon.FREEZONEAVATAR]: freeZoneAvatar,
-  [TypesIcon.SHORELANDSCAPEAVATAR]: shoreLandscapeAvatar,
-  [TypesIcon.ALCOVEAVATAR]: alcoveAvatar,
-  [TypesIcon.BATHHOUSEAVATAR]: bathhouseAvatar,
-  [TypesIcon.CANOPYAVATAR]: canopyAvatar,
   [TypesIcon.HOUSEAVATAR]: houseAvatar,
   [TypesIcon.ICEAVATAR]: ice,
   [TypesIcon.BOATAVATAR]: boatAvatar,
-  [TypesIcon.MOVETOANOTHERGROUP]: moveanothergroup,
   [TypesIcon.BIGSORT]: bigSort,
+  [TypesIcon.BIGSORTWHITE]: bigSortWhite,
   [TypesIcon.BLUEMINUS]: bluePMinus,
   [TypesIcon.DELETEDPROFILE]: deletedProfile,
   [TypesIcon.DIAGRAMS]: diagrams,
@@ -651,12 +646,34 @@ const sprite = {
   [TypesIcon.CANCELED]: canceled,
   [TypesIcon.CURRENT]: current,
   [TypesIcon.WITHPERSON]: withperson,
+  [TypesIcon.CALENDARCHOISE]: calendarChoise,
   [TypesIcon.CALENDARONE]: calendarOne,
+  [TypesIcon.CALENDARFIVE]: calendarFive,
+  [TypesIcon.CALENDARSIX]: calendarSix,
+  [TypesIcon.CALENDARSIXADD]: calendarSixAdd,
+  [TypesIcon.CALENDARSEVEN]: calendarSeven,
+  [TypesIcon.CALENDAREIGHT]: calendarEight,
+  [TypesIcon.CALENDARNINE]: calendarNine,
+  [TypesIcon.CALENDARNINEADD]: calendarNineAdd,
+  [TypesIcon.CALENDARTEN]: calendarTen,
+  [TypesIcon.CALENDARELEVEN]: calendarEleven,
+  [TypesIcon.CALENDARTWELVE]: calendarTwelve,
   [TypesIcon.CALENDARTWO]: calendarTwo,
   [TypesIcon.EYEICONBLUE]: eyeIconBlue,
   [TypesIcon.RUBICON]: rubIcon,
   [TypesIcon.BOOKINGICON]: bookingIcon,
   [TypesIcon.LISTBOOKINGICON]: listBookingIcon,
+  [TypesIcon.MINUSBUTTON]: minusButton,
+  [TypesIcon.PLUSBUTTON]: plusButton,
+  [TypesIcon.INFOCURSIVEWHITE]: infoCursiveWhite,
+  [TypesIcon.CALENDARSELECTED]: calendarSelected,
+  [TypesIcon.CIRCLEPLUS]: circlePlus,
+  [TypesIcon.SEVENLITE]: sevenLite,
+  [TypesIcon.CALENDAR_202_NEXT]: calendar202next,
+  [TypesIcon.RUSTATS]: ruStats,
+  [TypesIcon.SERVICE_BOOKING]: serviceBooking,
+  [TypesIcon.ICON_CURSIVE_BOOKING_SMALL]: iconCursiveBookingSmall,
+  [TypesIcon.CIRCLE_ICON_CURSIVE_BUTTON]: circleIconCursiveButton,
 };
 
 export const Icon = props => {

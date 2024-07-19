@@ -74,6 +74,8 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
       <div className="flex flex-wrap" style={{ gap: px(10), marginBottom: px(19) }}>
         {sectors?.map(item => (
           <Sector
+            locations={locations}
+            selectedLocationId={selectedLocationId}
             sector={mapSectorToFields(item, locations, selectedLocationId)}
             onClick={() => setSelectedSector(item.id)}
             key={item?.id}

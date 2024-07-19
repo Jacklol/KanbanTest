@@ -7,7 +7,12 @@ import { Link } from 'react-router-dom';
 import { getProfileById } from '../../../../../actions/profile';
 import { getProfileById as getProfileByIdRequest } from '../../../../../api/profile';
 import ad7Image from '../../../../../assets/images/ads/7.png';
-import { Checkboxes, Footer, SettingProfileTitles } from '../../../../../components';
+import {
+  Checkboxes,
+  Footer,
+  LoaderComponent,
+  SettingProfileTitles,
+} from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
 import { addLeadingZeros, getFormatDate } from '../../../../../constants/Function';
 import { authActiveType } from '../../../../../selectors/auth';
@@ -51,6 +56,7 @@ export const ProfileForm = ({ profile }) => {
 
   return (
     <>
+      {isLoading && <LoaderComponent />}
       <div className="fixed top-0 z-10 w-full bg-[white]">
         <BackButton
           onClick={async () => {

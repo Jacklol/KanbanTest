@@ -1,10 +1,10 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { Fragment, useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 // eslint-disable-next-line import/no-unresolved
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { getNotification } from '../../actions/notification';
-import { Banner, DateContainer, HeaderWithSearch } from '../../components';
+import { Banner, DateContainer, HeaderWithSearch, LoaderComponent } from '../../components';
 import {
   NotificationTypeInvite,
   NotificationTypeInviteRequest,
@@ -44,7 +44,7 @@ export const NotificationsPage = () => {
   const [showAdd, setShowAdd] = useState(false);
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [showFilter, setShowFilter] = useState(false);
-
+  const [isLoading, setIsLoading] = useState(false);
   useEffect(() => {
     if (id === 1) {
       if (eventId === 0) {
@@ -68,140 +68,143 @@ export const NotificationsPage = () => {
   };
 
   useEffect(() => {
-    dispatch(getNotification());
+    setIsLoading(true);
+    dispatch(getNotification()).then(() => setIsLoading(false));
   }, []);
 
   return (
-    <div className="global-container">
-      {!menuToggleOpen && <Banner />}
-      <HeaderWithSearch
-        menuToggleOpen={menuToggleOpen}
-        setMenuToggleOpen={setMenuToggleOpen}
-        showFilter={showFilter}
-        setShowFilter={setShowFilter}
-        showSearch={showSearch}
-        setShowSearch={setShowSearch}
-        showAdd={showAdd}
-        setShowAdd={setShowAdd}
-        setSearchReq={setSearchReq}
-      />
-      <main
-        style={{
-          padding: `${px(11)} ${px(0)} ${px(60)} ${px(0)}`,
-        }}
-      >
-        <div
+    <>
+      {isLoading && <LoaderComponent />}
+      <div className="global-container">
+        {!menuToggleOpen && <Banner />}
+        <HeaderWithSearch
+          menuToggleOpen={menuToggleOpen}
+          setMenuToggleOpen={setMenuToggleOpen}
+          showFilter={showFilter}
+          setShowFilter={setShowFilter}
+          showSearch={showSearch}
+          setShowSearch={setShowSearch}
+          showAdd={showAdd}
+          setShowAdd={setShowAdd}
+          setSearchReq={setSearchReq}
+        />
+        <main
           style={{
-            gap: px(10),
-            paddingLeft: px(15),
-          }}
-          className="flex "
-        >
-          <button
-            aria-hidden
-            type="button"
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-            }}
-            className={`${id === 2 && 'opacity-50'} font-normal`}
-            onClick={() => {
-              handleChangeId(1);
-            }}
-          >
-            Уведомления
-          </button>
-          <button
-            aria-hidden
-            type="button"
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-            }}
-            className={`${id === 1 && 'opacity-50'} font-normal`}
-            onClick={() => {
-              handleChangeId(2);
-            }}
-          >
-            Предложения
-          </button>
-        </div>
-        <div
-          style={{
-            paddingTop: px(20),
-            paddingBottom: px(22),
-            paddingLeft: px(15),
+            padding: `${px(11)} ${px(0)} ${px(60)} ${px(0)}`,
           }}
         >
-          <Swiper slidesPerView="auto" spaceBetween={10}>
-            <SwiperSlide
-              key={0}
+          <div
+            style={{
+              gap: px(10),
+              paddingLeft: px(15),
+            }}
+            className="flex "
+          >
+            <button
+              aria-hidden
+              type="button"
               style={{
-                width: px(64),
-                height: px(38),
+                fontSize: px(20),
+                lineHeight: px(26),
               }}
-              onClick={() => handleChangeEventId(0)}
+              className={`${id === 2 && 'opacity-50'} font-normal`}
+              onClick={() => {
+                handleChangeId(1);
+              }}
             >
-              <div
-                style={{
-                  fontSize: px(20),
-                  lineHeight: px(26),
-                  color: eventId === 0 && '#FFFFFF',
-                  background: eventId === 0 && '#000000',
-                  borderRadius: px(50),
-                  height: px(38),
-                  paddingLeft: px(15),
-                }}
-                className="flex cursor-pointer  items-center border-[1px] border-solid border-[#000000] border-opacity-30 font-normal"
-              >
-                Все
-              </div>
-            </SwiperSlide>
-            {eventName?.map(item => (
+              Уведомления
+            </button>
+            <button
+              aria-hidden
+              type="button"
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+              className={`${id === 1 && 'opacity-50'} font-normal`}
+              onClick={() => {
+                handleChangeId(2);
+              }}
+            >
+              Предложения
+            </button>
+          </div>
+          <div
+            style={{
+              paddingTop: px(20),
+              paddingBottom: px(22),
+              paddingLeft: px(15),
+            }}
+          >
+            <Swiper slidesPerView="auto" spaceBetween={10}>
               <SwiperSlide
-                key={item?.id}
+                key={0}
                 style={{
-                  maxWidth: px(153),
-                  width: 'auto',
+                  width: px(64),
                   height: px(38),
-                  color: eventId === item ? '#FFFFFF' : '#000000',
-                  background: eventId === item ? '#000000' : '#FFFFFF',
-                  borderRadius: px(50),
-                  cursor: 'pointer',
                 }}
-                onClick={() => {
-                  handleChangeEventId(item);
-                }}
+                onClick={() => handleChangeEventId(0)}
               >
                 <div
                   style={{
+                    fontSize: px(20),
+                    lineHeight: px(26),
+                    color: eventId === 0 && '#FFFFFF',
+                    background: eventId === 0 && '#000000',
                     borderRadius: px(50),
                     height: px(38),
                     paddingLeft: px(15),
-                    paddingRight: px(15),
                   }}
-                  className="cursor-pointers flex items-center border-[1px] border-solid border-[#000000] border-opacity-30 "
+                  className="flex cursor-pointer  items-center border-[1px] border-solid border-[#000000] border-opacity-30 font-normal"
                 >
-                  <p
-                    className="... w-full truncate font-normal"
-                    style={{ fontSize: px(20), lineHeight: px(26) }}
-                  >
-                    {item}
-                  </p>
+                  Все
                 </div>
               </SwiperSlide>
-            ))}
-          </Swiper>
-        </div>
-        <div
-          style={{
-            position: 'relative',
-          }}
-        >
-          <div className="relative flex flex-col" style={{ gap: px(10) }}>
-            {data?.length
-              ? eventDate.map(itemDate => (
-                  <div key={data?.id} style={{ position: 'relative' }}>
+              {eventName?.map(item => (
+                <SwiperSlide
+                  key={item?.id}
+                  style={{
+                    maxWidth: px(153),
+                    width: 'auto',
+                    height: px(38),
+                    color: eventId === item ? '#FFFFFF' : '#000000',
+                    background: eventId === item ? '#000000' : '#FFFFFF',
+                    borderRadius: px(50),
+                    cursor: 'pointer',
+                  }}
+                  onClick={() => {
+                    handleChangeEventId(item);
+                  }}
+                >
+                  <div
+                    style={{
+                      borderRadius: px(50),
+                      height: px(38),
+                      paddingLeft: px(15),
+                      paddingRight: px(15),
+                    }}
+                    className="cursor-pointers flex items-center border-[1px] border-solid border-[#000000] border-opacity-30 "
+                  >
+                    <p
+                      className="... w-full truncate font-normal"
+                      style={{ fontSize: px(20), lineHeight: px(26) }}
+                    >
+                      {item}
+                    </p>
+                  </div>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </div>
+          <div
+            style={{
+              position: 'relative',
+            }}
+          >
+            <div className="relative flex flex-col" style={{ gap: px(10) }}>
+              {data?.length ? (
+                eventDate.map(itemDate => (
+                  <Fragment key={data?.id}>
                     {data
                       ?.filter(
                         item =>
@@ -245,7 +248,7 @@ export const NotificationsPage = () => {
                       )
                       ?.filter(item => getFormatDate(item?.createdAt, true).trim() === itemDate)
                       .length > 0 ? (
-                      <>
+                      <div style={{ position: 'relative' }}>
                         <DateContainer itemDate={itemDate} />
                         <div className="relative flex flex-col " style={{ gap: px(10) }}>
                           {data
@@ -330,7 +333,11 @@ export const NotificationsPage = () => {
                                     </p>
                                   </div>
                                   <div
-                                    style={{ width: px(40), height: px(40), borderRadius: px(100) }}
+                                    style={{
+                                      width: px(40),
+                                      height: px(40),
+                                      borderRadius: px(100),
+                                    }}
                                   >
                                     {item?.notificationAvatar ? (
                                       <img
@@ -392,31 +399,32 @@ export const NotificationsPage = () => {
                               </div>
                             ))}
                         </div>
-                      </>
-                    ) : (
-                      <div>
-                        <p
-                          style={{
-                            fontSize: px(20),
-                            lineHeight: px(26),
-                          }}
-                          className="whitespace-pre-wrap text-center font-normal opacity-50"
-                        >
-                          {`По вашему запросу ничего\nне найдено`}
-                        </p>
                       </div>
-                    )}
-                  </div>
+                    ) : null}
+                  </Fragment>
                 ))
-              : null}
+              ) : (
+                <div>
+                  <p
+                    style={{
+                      fontSize: px(20),
+                      lineHeight: px(26),
+                    }}
+                    className="whitespace-pre-wrap text-center font-normal opacity-50"
+                  >
+                    {`По вашему запросу ничего\nне найдено`}
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
-        </div>
-        <RegistrationCardModal
-          isOpen={registrationCardModalOpen}
-          onClose={() => setRegistrationCardModalOpen(false)}
-          data={{ profileId: registrationCardProfileId, eventId: registrationEventId }}
-        />
-      </main>
-    </div>
+          <RegistrationCardModal
+            isOpen={registrationCardModalOpen}
+            onClose={() => setRegistrationCardModalOpen(false)}
+            data={{ profileId: registrationCardProfileId, eventId: registrationEventId }}
+          />
+        </main>
+      </div>
+    </>
   );
 };

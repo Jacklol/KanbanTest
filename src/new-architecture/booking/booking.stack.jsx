@@ -8,7 +8,12 @@ import { AccessReservation } from './access-reservation';
 import { BookableObject } from './bookable-object';
 import { BookingPage } from './booking.page';
 import { BookingProvider } from './context/booking.context';
+import { DescriptionPage } from './description';
+import { Filter } from './filter';
+import { Hints } from './hints';
 import { useBooking } from './hooks';
+import { PauseSportPage } from './pause';
+import { SectorSelection } from './sector-selection';
 import { getBooking } from './services/booking.service';
 import { TermsAndConditions } from './terms-and-conditions';
 import { Tiket } from './ticket';
@@ -20,28 +25,53 @@ const ROUTES = [
     private_: true,
   },
   {
-    path: '/booking/access-reservation',
+    path: '/booking/:id/access-reservation',
     element: AccessReservation,
     private_: true,
   },
   {
-    path: '/booking/terms-and-conditions',
+    path: '/booking/:id/terms-and-conditions',
     element: TermsAndConditions,
     private_: true,
   },
   {
-    path: '/booking/bookable-object/preview',
+    path: '/booking/:id/description',
+    element: DescriptionPage,
+    private_: true,
+  },
+  {
+    path: '/booking/:id/bookable-object/preview',
     element: BookableObject,
     private_: true,
   },
   {
-    path: '/booking/bookable-object/ticket/:ticketId',
+    path: '/booking/:id/bookable-object/ticket/:ticketId',
     element: BookableObject,
     private_: true,
   },
   {
-    path: '/booking/ticket/:ticketId',
+    path: '/booking/:id/ticket/:ticketId',
     element: Tiket,
+    private_: true,
+  },
+  {
+    path: '/booking/:id/filter',
+    element: Filter,
+    private_: true,
+  },
+  {
+    path: '/booking/:id/sector-selection',
+    element: SectorSelection,
+    private_: true,
+  },
+  {
+    path: '/booking/hints',
+    element: Hints,
+    private_: true,
+  },
+  {
+    path: '/booking/:id/pause-sport',
+    element: PauseSportPage,
     private_: true,
   },
 ];
@@ -52,13 +82,20 @@ const Stack = () => {
   const location = useLocation();
   const onStack = !!matchRoutes(ROUTES, location);
 
-  const { setData: setBooking, setUpdateFunction: setUpdateBookingFunction } = useBooking();
+  const {
+    setData: setBooking,
+    clearData: clearDataBooking,
+    setUpdateFunction: setUpdateBookingFunction,
+  } = useBooking();
 
-  const match = useMatch('/booking/:id');
+  const match = useMatch(
+    location.pathname
+      .replace(/\/booking\/\d+/, '/booking/:id')
+      .replace(/\/ticket\/\d+/, '/ticket/:ticketId'),
+  );
+
   const objectId = match?.params?.id;
-
-  const matchTicket = useMatch('/booking/ticket/:ticketId');
-  const ticketId = matchTicket?.params?.ticketId;
+  const ticketId = match?.params?.ticketId;
 
   const getData = () => {
     setBooking({ loading: true });
@@ -69,6 +106,7 @@ const Stack = () => {
 
   useEffect(() => {
     if (onStack) {
+      clearDataBooking();
       setUpdateBookingFunction(() => getData);
       getData();
     }

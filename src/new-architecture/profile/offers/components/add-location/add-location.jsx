@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router';
 
 // TODO: move to new arch
 import { createLocation } from '../../../../../actions/location/thunks';
+import { LoaderComponent } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
 import { px } from '../../../../../constants/Px';
 import { authSelector } from '../../../../../selectors/auth';
@@ -33,6 +34,7 @@ const LocationButton = ({ item, onClick }) => (
 export const AddLocation = ({ onClose }) => {
   const navigate = useNavigate();
   const auth = useSelector(authSelector);
+  const [isLoading, setIsLoading] = useState(false);
 
   const [locationTitle, setLocationTitle] = useState('');
   const dispatch = useDispatch();
@@ -49,11 +51,12 @@ export const AddLocation = ({ onClose }) => {
   const handleKeyPress = e => {
     if (e.key === 'Enter') {
       const create = async () => {
+        setIsLoading(true);
         const creation = await dispatch(
           createLocation({ name: locationTitle, eventId: object?.id }),
         );
-        console.log('creation', creation);
         await updateProfile();
+        setIsLoading(false);
       };
       create();
       setLocationTitle('');
@@ -76,48 +79,51 @@ export const AddLocation = ({ onClose }) => {
   }, []);
 
   return (
-    <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
-      <p
-        className="mb-[20px] text-center"
-        style={{
-          paddingTop: px(5),
-          marginBottom: px(30),
-        }}
-      >
-        Предложения
-      </p>
-      <div className="container">
+    <>
+      {isLoading && <LoaderComponent />}
+      <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
         <p
+          className="mb-[20px] text-center"
           style={{
-            fontSize: px(32),
-            lineHeight: px(43),
+            paddingTop: px(5),
+            marginBottom: px(30),
           }}
         >
-          Создать локацию
+          Предложения
         </p>
-        <p
-          style={{
-            fontSize: px(15),
-            lineHeight: px(20),
-            marginBottom: px(48),
-          }}
-        >
-          Добавляйте водоемы, объекты, места отдыха и структуру для бронирования
-        </p>
-        <div style={{ marginBottom: px(10) }}>
-          <StyledInput
-            value={locationTitle}
-            title="Название места"
-            placeholder="ХХХХХХХХ"
-            onChange={e => changeLocationTitle(e)}
-            onKeyDown={e => handleKeyPress(e)}
-          />
+        <div className="container">
+          <p
+            style={{
+              fontSize: px(32),
+              lineHeight: px(43),
+            }}
+          >
+            Создать локацию
+          </p>
+          <p
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+              marginBottom: px(48),
+            }}
+          >
+            Добавляйте водоемы, объекты, места отдыха и структуру для бронирования
+          </p>
+          <div style={{ marginBottom: px(10) }}>
+            <StyledInput
+              value={locationTitle}
+              title="Название места"
+              placeholder="ХХХХХХХХ"
+              onChange={e => changeLocationTitle(e)}
+              onKeyDown={e => handleKeyPress(e)}
+            />
+          </div>
+          {locations?.map(item => (
+            <LocationButton key={item.id} item={item} onClick={() => handleButtonClick(item)} />
+          ))}
         </div>
-        {locations?.map(item => (
-          <LocationButton key={item.id} item={item} onClick={() => handleButtonClick(item)} />
-        ))}
       </div>
-    </div>
+    </>
   );
 };
 

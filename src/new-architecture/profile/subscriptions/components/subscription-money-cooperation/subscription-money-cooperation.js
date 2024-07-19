@@ -7,7 +7,7 @@ import { SubscriptionCooperationTitle } from '../subscription-cooperation-title'
 import { SubscriptionPeriod } from '../subscription-period';
 
 export const SubscriptionMoneyCooperation = props => {
-  const { fields, setFields, subscription } = props;
+  const { fields, setFields, subscription, onClick } = props;
   const [activeId, setActiveId] = useState(0);
 
   useEffect(() => {
@@ -92,7 +92,7 @@ export const SubscriptionMoneyCooperation = props => {
               className="w-fit overflow-hidden"
               style={{ borderRadius: px(15), width: px(30), height: px(30), marginBottom: px(10) }}
             >
-              <img src="/favicon-32x32.png" alt="" style={{ width: px(30), height: px(30) }} />
+              <img src="favicon.ico" alt="" style={{ width: px(30), height: px(30) }} />
             </div>
             <p
               className={`${
@@ -133,6 +133,7 @@ export const SubscriptionMoneyCooperation = props => {
             className="text-black underline"
             style={{ fontSize: px(15), lineHeight: px(20) }}
             href="test"
+            onClick={onClick}
           >
             Условия и Правила
           </a>
@@ -151,6 +152,7 @@ export const SubscriptionMoneyCooperation = props => {
           value={fields?.paymentMethod}
           items={[
             {
+              id: 1,
               styles: { border: 'none' },
               label: (
                 <div>
@@ -163,7 +165,8 @@ export const SubscriptionMoneyCooperation = props => {
               value: 'Самостоятельно',
             },
             {
-              styles: { border: 'none' },
+              id: 2,
+              styles: { border: 'none', opacity: 0.3 },
               label: (
                 <div>
                   <p>Автоматически</p>

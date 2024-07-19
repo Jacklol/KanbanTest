@@ -12,6 +12,7 @@ import {
   AddLoyalCard,
   CustomAlert,
   DatePicker,
+  LoaderComponent,
   Main,
   ObjectDescriptionTextarea,
   Switch,
@@ -108,10 +109,12 @@ export const PresentCardPage = () => {
   const navigate = useNavigate();
   const { state } = useLocation();
   const card = useSelector(cardSelector);
+  const [load, setLoad] = useState(false);
   const date = new Date();
   const currentMonth = date.getMonth();
   const [showPeriodEndPicker, setShowPeriodEndPicker] = useState(false);
   const [toggle, setToggle] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const currentYear = useMemo(
     () =>
       card?.activeDate === '1 год'
@@ -146,6 +149,7 @@ export const PresentCardPage = () => {
     });
   };
   const onCLickButtonSubmit = async () => {
+    setLoad(true);
     try {
       setDisabledButtonSubmit(true);
       const jsonData = {
@@ -189,12 +193,14 @@ export const PresentCardPage = () => {
       console.error('An error occurred:', error);
     } finally {
       setDisabledButtonSubmit(false);
+      setLoad(false);
     }
   };
 
   useEffect(() => {
     if (state?.cardId) {
-      dispatch(findCard({ cardId: state?.cardId }));
+      setIsLoading(true);
+      dispatch(findCard({ cardId: state?.cardId })).then(() => setIsLoading(false));
     }
   }, [state?.cardId]);
   const activeId = useSelector(authActiveIdSelector);
@@ -214,216 +220,214 @@ export const PresentCardPage = () => {
   }, [activeId]);
 
   return (
-    <Main title="Вручить карту" light center>
-      <p
-        style={{
-          fontSize: px(15),
-          lineHeight: px(20),
-        }}
-        className="whitespace-pre-wrap text-center font-normal"
-      >
-        {`Номер карты и QR код\nсгенерируются автоматически`}
-      </p>
-      <DatePicker
-        isLine
-        singleItem
-        title="Конец периода"
-        show={showPeriodEndPicker}
-        setShow={setShowPeriodEndPicker}
-        data={createObjectDram(
-          ['month', 'day', 'year'],
-          periodData?.month,
-          periodData?.day,
-          periodData?.year,
-        )}
-        setPickerValue={onChangeValue}
-        pickerValue={values}
-        buttonTitle="Применить"
-      />
-      <AddLoyalCard
-        cardData={{
-          cardId: card?.id,
-          cardName: card?.name,
-          cardDiscount: `${card?.cardDiscount}%`,
-          cardLogo: {
-            imageSrc: event?.EventAttachment?.filter(attachment => attachment.type === 'LOGO')[0]
-              ?.imageUrl,
-            showLogo: card?.displayLogo,
-          },
-          cardBackground: card?.image?.url,
-          cardActiveDate: addYearsToDate(card?.activeDate),
-          cardProfileName: state?.profileName || 'Имя владельца',
-        }}
-      />
-      <CardInformation
-        data={[
-          {
-            id: 1,
-            title: { label: 'Имя Владельца' },
-            value: (
-              <CardNameInput
-                dispatch={dispatch}
-                values={values}
-                invalidId={invalidId}
-                setValues={setValues}
-                setInvalidId={setInvalidId}
-                setDisabledButtonSubmit={setDisabledButtonSubmit}
-              />
-            ),
-            disabled: state?.profileId,
-            noOpacity: true,
-          },
-          {
-            id: 2,
-            title: { label: 'Имя Карты' },
-            value: card?.name,
-          },
-          {
-            id: 2,
-            title: { label: 'Вид карты' },
-            value: card?.cardType
-              ? `${
-                  card?.cardType === 'CLUB'
-                    ? 'Клубная'
-                    : card?.cardType === 'DISCOUNT'
-                      ? 'Скидочная'
-                      : 'Льготная'
-                }`
-              : '',
-          },
-          /* {
-            id: 3,
-            title: { label: 'Статус карты' },
-            value: `${card?.cardDiscount}%`,
-          }, */
-        ]}
-        clickable
-      />
-      <CardInformation
-        data={[
-          {
-            id: 4,
-            title: { label: 'Допуск' },
-            text: (
-              <div>
-                <p
-                  style={{
-                    fontSize: px(32),
-                    lineHeight: px(32),
-                    paddingBottom: px(10),
-                  }}
-                  className="whitespace-pre-wrap font-light"
-                >
-                  {`Открыть\nдля бронирования`}
-                </p>
-                <p
-                  style={{
-                    fontSize: px(15),
-                    lineHeight: px(20),
-                  }}
-                  className="font-normal"
-                >
-                  Меняйте период, в зависимости от задач, условий, погоды и сезона:
-                </p>
-                <div
-                  style={{
-                    paddingTop: px(20),
-                    paddingBottom: px(15),
-                  }}
-                  className="flex w-full items-center justify-between"
-                >
-                  <div>
-                    <p
-                      className="font-normal"
-                      style={{
-                        fontSize: px(20),
-                        lineHeight: px(26),
-                      }}
-                    >
-                      Открыть
-                    </p>
-                    <p
-                      className="font-normal"
-                      style={{
-                        fontSize: px(15),
-                        lineHeight: px(20),
-                      }}
-                    >
-                      Указать период
-                    </p>
-                  </div>
-                  <Switch toggle={toggle} setToggle={setToggle} />
-                </div>
-                {toggle && (
-                  <PeriodBlock
-                    date={{
-                      day: date.getDate() < 10 ? `0${date.getDate()}` : date.getDate(),
-                      time: `${date?.getHours()}:00`,
-                      month: formatMonth(selectionsDate?.month[currentMonth]),
-                      year: formatYear(date.getFullYear().toString()),
-                    }}
-                    activeDate={card?.activeDate}
-                    noTerm={card?.activeDate === 'Бессрочно'}
-                    show={() => {
-                      if (card?.activeDate === 'Точная дата') {
-                        setShowPeriodEndPicker(true);
-                      }
-                    }}
-                    pickerDate={values}
-                  />
-                )}
-              </div>
-            ),
-          },
-          {
-            id: 5,
-            title: { label: 'Комментарий' },
-            text: (
-              <ObjectDescriptionTextarea
-                objectStyles={{
-                  height: 140,
-                  placeholder: 'Вставьте текст или напишите…',
-                  paddingTop: 4,
-                  paddingLeft: 18,
-                  paddingRight: 18,
-                  textareaHeight: 132,
-                  textareaFontSize: 18,
-                  textareaLineHeight: 24,
-                }}
-                objectKey="comment"
-                value={values?.comment}
-                setValue={(_, comment) => {
-                  setValues(prevValues => ({
-                    ...prevValues,
-                    comment: capitalizeFirstLetter(comment),
-                  }));
-                }}
-              />
-            ),
-          },
-        ]}
-        dropDown
-      />
-      <Button
-        className="w-full border-[1px] border-solid border-[#dddddd]"
-        marginTop={20}
-        height={60}
-        borderRadius={0}
-        onClick={onCLickButtonSubmit}
-        disabled={disabledButtonSubmit}
-      >
-        Вручить карту
-      </Button>
-      {showAlertInvalidId && (
-        <CustomAlert
-          onClickButtonSubmit={() => {
-            setShowAlertInvalidId(false);
+    <>
+      {isLoading && <LoaderComponent />}
+      <Main title="Вручить карту" light center>
+        <p
+          style={{
+            fontSize: px(15),
+            lineHeight: px(20),
           }}
-          title="Введен некорректный ID Кабинета"
-          single
-          buttonRightText="Ок"
+          className="whitespace-pre-wrap text-center font-normal"
+        >
+          {`Номер карты и QR код\nсгенерируются автоматически`}
+        </p>
+        <DatePicker
+          isLine
+          singleItem
+          title="Конец периода"
+          show={showPeriodEndPicker}
+          setShow={setShowPeriodEndPicker}
+          data={createObjectDram(
+            ['month', 'day', 'year'],
+            periodData?.month,
+            periodData?.day,
+            periodData?.year,
+          )}
+          setPickerValue={onChangeValue}
+          pickerValue={values}
+          buttonTitle="Применить"
         />
-      )}
-    </Main>
+        <AddLoyalCard
+          cardData={{
+            cardId: card?.id,
+            cardName: card?.name,
+            cardDiscount: `${card?.cardDiscount}%`,
+            cardLogo: {
+              imageSrc: event?.EventAttachment?.filter(attachment => attachment.type === 'LOGO')[0]
+                ?.imageUrl,
+              showLogo: card?.displayLogo,
+            },
+            cardBackground: card?.image?.url,
+            cardActiveDate: addYearsToDate(card?.activeDate),
+            cardProfileName: state?.profileName || 'Имя владельца',
+          }}
+        />
+        <CardInformation
+          data={[
+            {
+              id: 1,
+              title: { label: 'Имя Владельца' },
+              value: (
+                <CardNameInput
+                  dispatch={dispatch}
+                  values={values}
+                  invalidId={invalidId}
+                  setValues={setValues}
+                  setInvalidId={setInvalidId}
+                  setDisabledButtonSubmit={setDisabledButtonSubmit}
+                />
+              ),
+              disabled: state?.profileId,
+              noOpacity: true,
+            },
+            {
+              id: 2,
+              title: { label: 'Имя Карты' },
+              value: card?.name,
+            },
+            {
+              id: 2,
+              title: { label: 'Вид карты' },
+              value: card?.cardType
+                ? `${
+                    card?.cardType === 'CLUB'
+                      ? 'Клубная'
+                      : card?.cardType === 'DISCOUNT'
+                        ? 'Скидочная'
+                        : 'Льготная'
+                  }`
+                : '',
+            },
+          ]}
+          clickable
+        />
+        <CardInformation
+          data={[
+            {
+              id: 4,
+              title: { label: 'Допуск' },
+              text: (
+                <div>
+                  <p
+                    style={{
+                      fontSize: px(32),
+                      lineHeight: px(32),
+                      paddingBottom: px(10),
+                    }}
+                    className="whitespace-pre-wrap font-light"
+                  >
+                    {`Открыть\nдля бронирования`}
+                  </p>
+                  <p
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(20),
+                    }}
+                    className="font-normal"
+                  >
+                    Меняйте период, в зависимости от задач, условий, погоды и сезона:
+                  </p>
+                  <div
+                    style={{
+                      paddingTop: px(20),
+                      paddingBottom: px(15),
+                    }}
+                    className="flex w-full items-center justify-between"
+                  >
+                    <div>
+                      <p
+                        className="font-normal"
+                        style={{
+                          fontSize: px(20),
+                          lineHeight: px(26),
+                        }}
+                      >
+                        Открыть
+                      </p>
+                      <p
+                        className="font-normal"
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                        }}
+                      >
+                        Указать период
+                      </p>
+                    </div>
+                    <Switch toggle={toggle} setToggle={setToggle} />
+                  </div>
+                  {toggle && (
+                    <PeriodBlock
+                      date={{
+                        day: date.getDate() < 10 ? `0${date.getDate()}` : date.getDate(),
+                        time: `${date?.getHours()}:00`,
+                        month: formatMonth(selectionsDate?.month[currentMonth]),
+                        year: formatYear(date.getFullYear().toString()),
+                      }}
+                      activeDate={card?.activeDate}
+                      noTerm={card?.activeDate === 'Бессрочно'}
+                      show={() => {
+                        if (card?.activeDate === 'Точная дата') {
+                          setShowPeriodEndPicker(true);
+                        }
+                      }}
+                      pickerDate={values}
+                    />
+                  )}
+                </div>
+              ),
+            },
+            {
+              id: 5,
+              title: { label: 'Комментарий' },
+              text: (
+                <ObjectDescriptionTextarea
+                  objectStyles={{
+                    height: 140,
+                    placeholder: 'Вставьте текст или напишите…',
+                    paddingTop: 4,
+                    paddingLeft: 18,
+                    paddingRight: 18,
+                    textareaHeight: 132,
+                    textareaFontSize: 18,
+                    textareaLineHeight: 24,
+                  }}
+                  objectKey="comment"
+                  value={values?.comment}
+                  setValue={(_, comment) => {
+                    setValues(prevValues => ({
+                      ...prevValues,
+                      comment: capitalizeFirstLetter(comment),
+                    }));
+                  }}
+                />
+              ),
+            },
+          ]}
+          dropDown
+        />
+        <Button
+          className="w-full border-[1px] border-solid border-[#dddddd]"
+          marginTop={20}
+          height={60}
+          borderRadius={0}
+          onClick={onCLickButtonSubmit}
+          disabled={disabledButtonSubmit}
+        >
+          {load ? <span className="loader-btn" /> : 'Вручить карту'}
+        </Button>
+        {showAlertInvalidId && (
+          <CustomAlert
+            onClickButtonSubmit={() => {
+              setShowAlertInvalidId(false);
+            }}
+            title="Введен некорректный ID Кабинета"
+            single
+            buttonRightText="Ок"
+          />
+        )}
+      </Main>
+    </>
   );
 };

@@ -1,86 +1,46 @@
-import bgBlue from '@assets/images/bg-green-black.jpg';
+import bgGreen from '@assets/images/bg-green-black.jpg';
 import { px } from '@utils';
+import { format } from 'date-fns';
+import ru from 'date-fns/locale/ru';
 import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import QRCode from 'react-qr-code';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
-import { getProfile } from '../../../actions/profile';
-import { cardHolderFind } from '../../../api/card-holder';
+import { setObjectReservation } from '../../../actions/booking';
+import { CustomAlert } from '../../../components';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../shared';
+import { CartTypeRu, CategoryTypes, TarifsTypes } from '../constants/types';
 import { useBooking } from '../hooks';
 import { Header } from '../shared/header';
 
-const PlaceTypes = {
-  bridge: 'мостик',
-  pontoon: 'пантон',
-  english: 'английский',
-  wild: 'дикий берег',
-};
-
-const CategoryTypes = {
-  FISHING: 'РЫБАЛКА',
-  REST: 'ОТДЫХ',
-  SERVICE: 'УСЛУГИ',
-  PAUSE: 'ПАУЗА',
-  SPORT: 'СПОРТ',
-};
-const TarifsTypes = {
-  HOUR: 'ЧАС',
-  DAY: 'ДЕНЬ',
-  NIGHT: 'НОЧЬ',
-  TWHOUR: 'СУТКИ',
-};
+const TIME_FORMAT = 'HH:mm';
+const DATE_FORMAT = 'EEE, dd MMM';
 
 export const BookableObject = () => {
   const { pathname } = useLocation();
-  const [user, setUser] = useState(null);
-  const [isUserOwnerObject, setIsUserOwnerObject] = useState(null);
-  const [userCartHolder, setUserCartHolder] = useState(null);
+  const [showTimerAlert, setShowTimerAlert] = useState(false);
+  const [showTimerFullAlert, setShowTimerFullAlert] = useState(false);
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
   const {
+    setData: setBooking,
     data: {
       locations,
       object,
-      selectedLocationId,
-      selectedSectionId,
-      slectedPriceId,
-      slectedRatesId,
-      selectedDate,
       ticketId,
-      people,
+      previewObjectData,
+      dataForReservation,
+      reservationFromId,
+      user,
     },
   } = useBooking();
 
-  useLayoutEffect(() => {
-    // TODO: refactoring set cardHolder to bookingContext on booking page ore service
-    dispatch(getProfile()).then(res => setUser(res.payload.data));
-    setIsUserOwnerObject(object?.createdById === user?.id);
-  }, []);
-
-  useLayoutEffect(() => {
-    // TODO: refactoring set cardHolder to bookingContext on booking page ore service
-    if (user?.id && user?.phone) {
-      cardHolderFind({
-        profileId: user.id,
-        phone: user.phone,
-      })
-        .then(cart => {
-          if (cart?.data) {
-            setUserCartHolder(cart?.data);
-          }
-        })
-        .catch(error => console.error('error card:', error));
-    }
-  }, [user]);
-
-  const findeClubCart = useMemo(
-    () => object?.ClubCards?.find(item => userCartHolder?.find(el => el.card.id === item.id)),
-    [object, userCartHolder],
-  );
+  const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
 
   const handleOnClickShare = async () => {
     if (navigator?.share) {
@@ -88,7 +48,7 @@ export const BookableObject = () => {
         await navigator.share({
           title: 'Booking Fishing',
           text: 'Забронированный обьект',
-          url: `booking/ticket/${ticketId}`,
+          url: `booking/${object?.id}/ticket/${ticketId}`,
         });
       } catch (error) {
         console.error(error);
@@ -98,57 +58,73 @@ export const BookableObject = () => {
 
   const dataBookable = useMemo(() => {
     let data = {};
-    // TODO: add logick for server ress
-    if (ticketId) {
+
+    if (!previewObjectData && !ticketId && !reservationFromId) {
       data = {};
+      return;
     }
 
-    if (!ticketId) {
-      const selectedLocatioData = locations?.find(item => item.id === selectedLocationId);
-      const selectedSection = selectedLocatioData?.sections?.find(
-        item => item.id === selectedSectionId,
-      );
-      const selectedPrice = selectedLocatioData?.prices?.find(item => item.id === slectedPriceId);
-      const selecterRates = selectedPrice?.rates.find(item => item.id === slectedRatesId);
-      const sectorName =
-        `${selectedSection?.number}, ${PlaceTypes[selectedSection?.place[0]?.name]}` ?? '-';
-      let economy = 0;
-      if (findeClubCart?.cardDiscount) {
-        if (selecterRates?.cost && findeClubCart?.cardDiscount) {
-          economy = (selecterRates.cost * findeClubCart.cardDiscount) / 100;
-        }
-        economy = 0;
-      }
-      const coast = selecterRates.cost - economy && '-';
-      const prepayment = `${(selecterRates.deposit / selecterRates.cost) * 100} %`;
-      const surcharge = `${100 - (selecterRates.deposit / selecterRates.cost) * 100} %`;
-      const paymentAfterCheckIn = selecterRates.cost - selecterRates.deposit;
+    const getFormatedTime = date => format(date, TIME_FORMAT);
+
+    const getFormatedDate = date => {
+      const formattedDate = format(new Date(date), DATE_FORMAT, {
+        locale: ru,
+      });
+      const parts = formattedDate.split(' ');
+      const firstWord = parts[0].slice(0, 2).charAt(0).toUpperCase() + parts[0].slice(1, 2);
+      const secondWord = parts[1];
+      const thirdWord = parts[2].replace('.', '');
+      return `${firstWord}, ${secondWord} ${thirdWord}`;
+    };
+
+    if (ticketId && !previewObjectData && reservationFromId) {
+      const {
+        sections,
+        endDate,
+        startDate,
+        cost,
+        id,
+        user: userObjectData,
+        priceRate,
+        prePayCost,
+        clubCard,
+        guestsCount,
+        helpersCount,
+        postPayCost,
+        totalCost,
+        economy,
+        prePayPercent,
+      } = reservationFromId ?? {};
 
       data = {
         name: object?.name ?? '-',
-        address: `${object?.region} ${object?.address}` ?? '-',
-        locationName: selectedLocatioData?.name ?? '-',
+        address: `${object?.EventContact?.country},
+        ${object?.EventContact?.district},
+        ${object?.EventContact?.region},
+        ${object?.EventContact?.street},
+        ${object?.EventContact?.town}`,
+        locationName: sections[0]?.location?.name ?? '-',
         sectorName: {
           title: 'Сектор',
-          value: sectorName,
+          value: sections[0].number ?? '-',
           color: '#39CA1C',
         },
         dateStart: {
           title: 'РЕГИСТРАЦИЯ ЗАЕЗДА',
-          value: selectedDate?.startDate ?? '-',
-          timeValue: selecterRates?.periodStart ?? '-',
+          value: getFormatedDate(startDate) ?? '-',
+          timeValue: getFormatedTime(startDate) ?? '-',
         },
         dateEnd: {
           title: 'РЕГИСТРАЦИЯ ОТЪЕЗДА',
-          value: selectedDate.dateEnd ?? '-',
-          timeValue: selecterRates?.periodEnd ?? '-',
+          value: getFormatedDate(endDate) ?? '-',
+          timeValue: getFormatedTime(endDate) ?? '-',
         },
         type: {
           title: 'КАТЕГОРИЯ',
-          value: CategoryTypes[selectedSection.type] ?? '-',
+          value: CategoryTypes[sections[0]?.location?.type] ?? '-',
           color: 'white',
         },
-        coast: { title: 'СТОИМОСТЬ (₽)', value: coast, color: 'white' },
+        coast: { title: 'СТОИМОСТЬ (₽)', value: totalCost ?? '-', color: 'white' },
         economy: {
           title: 'ЭКОНОМИЯ (₽)',
           value: economy ?? '-',
@@ -156,34 +132,127 @@ export const BookableObject = () => {
         },
         paymentForReservation: {
           title: 'К ОПЛАТЕ ДЛЯ БРОНИ (₽)',
-          value: selecterRates?.deposit ?? '-',
+          value: prePayCost ?? '-',
         },
         rateType: {
           title: 'ТАРИФ',
-          value: TarifsTypes[selecterRates?.type] ?? '-',
+          value: TarifsTypes[priceRate?.type] ?? '-',
           color: 'white',
         },
-        saleType: { title: 'СКИДКА', value: findeClubCart?.cardDiscount, color: 'white' },
+        saleType: {
+          title: 'СКИДКА',
+          value: CartTypeRu[clubCard?.cardType] ?? '-',
+          color: 'white',
+        },
         prepayment: {
           title: 'ПРЕДОПЛАТА',
-          value: prepayment,
+          value: `${prePayPercent}%` ?? '-',
         },
         paymentAfterCheckIn: {
           title: 'К ОПЛАТЕ ПОСЛЕ ЗАЕЗДА (₽)',
-          value: paymentAfterCheckIn,
+          value: postPayCost ?? '-',
         },
         surcharge: {
           title: 'ДОПЛАТА',
-          value: surcharge,
+          value: `${100 - Number(sections[0]?.section_allowance?.prepayment.replaceAll('%', '') ?? 0)} %`,
         },
-        reservationNumber: { title: 'НОМЕР БРОНИ / E-ticket', value: ticketId || '-' },
+        reservationNumber: { title: 'НОМЕР БРОНИ / E-ticket', value: id || '-' },
         userName: {
           title: 'ВЛАДЕЛЕЦ БИЛЕТА',
-          // TODO: some data from server in ticketId
-          value: ticketId || user?.name,
+          value: userObjectData?.name,
         },
         cabinetId: { title: 'ID КАБИНЕТА ВЛАДЕЛЕЦ БИЛЕТА', value: object?.createdById ?? '-' },
-        people: { title: 'ГОСТЕЙ', value: people ?? '-' },
+        people: { title: 'ГОСТЕЙ', value: `${guestsCount} + ${helpersCount}` ?? '-' },
+        // TODO: some data from server in ticketId
+        paymentDate: { title: 'ВРЕМЯ ОПЛАТЫ', value: ticketId || '-' },
+        paymentType: { title: 'СПОСОБ ОПЛАТЫ', value: 'Электронный платеж' },
+        // TODO: some data from server in ticketId
+        checkNumber: { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: ticketId || '-' },
+      };
+    }
+
+    if (!ticketId && previewObjectData) {
+      const {
+        sections,
+        endDate,
+        startDate,
+        cost,
+        id,
+        user: userObjectData,
+        priceRate,
+        prePayCost,
+        clubCard,
+        guestsCount,
+        helpersCount,
+        postPayCost,
+        totalCost,
+        economy,
+        prePayPercent,
+      } = previewObjectData ?? {};
+
+      data = {
+        name: object?.name ?? '-',
+        address: `${object?.EventContact?.country},
+        ${object?.EventContact?.district},
+        ${object?.EventContact?.region},
+        ${object?.EventContact?.street},
+        ${object?.EventContact?.town}`,
+        locationName: sections[0]?.location?.name ?? '-',
+        sectorName: {
+          title: 'Сектор',
+          value: sections[0].number ?? '-',
+          color: '#39CA1C',
+        },
+        dateStart: {
+          title: 'РЕГИСТРАЦИЯ ЗАЕЗДА',
+          value: getFormatedDate(startDate) ?? '-',
+          timeValue: getFormatedTime(startDate) ?? '-',
+        },
+        dateEnd: {
+          title: 'РЕГИСТРАЦИЯ ОТЪЕЗДА',
+          value: getFormatedDate(endDate) ?? '-',
+          timeValue: getFormatedTime(endDate) ?? '-',
+        },
+        type: {
+          title: 'КАТЕГОРИЯ',
+          value: CategoryTypes[sections[0]?.location?.type] ?? '-',
+          color: 'white',
+        },
+        coast: { title: 'СТОИМОСТЬ (₽)', value: totalCost ?? '-', color: 'white' },
+        economy: {
+          title: 'ЭКОНОМИЯ (₽)',
+          value: economy ?? '-',
+          color: 'white',
+        },
+        paymentForReservation: {
+          title: 'К ОПЛАТЕ ДЛЯ БРОНИ (₽)',
+          value: prePayCost ?? '-',
+        },
+        rateType: {
+          title: 'ТАРИФ',
+          value: TarifsTypes[priceRate?.type] ?? '-',
+          color: 'white',
+        },
+        saleType: { title: 'СКИДКА', value: CartTypeRu[clubCard?.cardType] ?? '-', color: 'white' },
+        prepayment: {
+          title: 'ПРЕДОПЛАТА',
+          value: `${prePayPercent}%` ?? '-',
+        },
+        paymentAfterCheckIn: {
+          title: 'К ОПЛАТЕ ПОСЛЕ ЗАЕЗДА (₽)',
+          value: postPayCost ?? '-',
+        },
+        surcharge: {
+          title: 'ДОПЛАТА',
+          value: `${100 - Number(sections[0]?.section_allowance?.prepayment.replaceAll('%', '') ?? 0)} %`,
+        },
+        reservationNumber: { title: 'НОМЕР БРОНИ / E-ticket', value: id || '-' },
+        userName: {
+          title: 'ВЛАДЕЛЕЦ БИЛЕТА',
+          value: userObjectData?.name,
+        },
+        cabinetId: { title: 'ID КАБИНЕТА ВЛАДЕЛЕЦ БИЛЕТА', value: object?.createdById ?? '-' },
+        people: { title: 'ГОСТЕЙ', value: `${guestsCount} + ${helpersCount}` ?? '-' },
         // TODO: some data from server in ticketId
         paymentDate: { title: 'ВРЕМЯ ОПЛАТЫ', value: ticketId || '-' },
         paymentType: { title: 'СПОСОБ ОПЛАТЫ', value: 'Электронный платеж' },
@@ -193,7 +262,7 @@ export const BookableObject = () => {
     }
 
     return data;
-  }, [locations, selectedLocationId, selectedSectionId, object, user, ticketId, findeClubCart]);
+  }, [previewObjectData, reservationFromId]);
 
   const dataPaymentBack = useMemo(
     // TODO: send Data Form server about payment back
@@ -230,21 +299,42 @@ export const BookableObject = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
+  useEffect(() => {
+    const currentTime = new Date();
+
+    const createdAt = new Date(previewObjectData?.createdAt);
+
+    if (currentTime - createdAt < 20_000 && previewObjectData?.status === 'PENDING') {
+      // CHANGE 480_000 AFTER TEST
+      setTimeout(() => setShowTimerAlert(true), createdAt - currentTime + 20_000);
+    }
+    if (currentTime - createdAt < 30_000 && previewObjectData?.status === 'PENDING') {
+      // CHANGE 900_000 AFTER TEST
+      setTimeout(() => setShowTimerFullAlert(true), createdAt - currentTime + 30_000);
+    }
+  }, []);
+
   return (
-    <main>
-      <Header showLeftBackButton={false} showHeaderTitle />
+    <main style={{ background: 'none' }}>
+      <div
+        style={{
+          position: 'fixed',
+          top: 0,
+          width: px(320),
+          height: '100%',
+          backgroundImage: `url(${bgGreen})`,
+          backgroundRepeat: 'no-repeat',
+          backgroundSize: '100dvh',
+          zIndex: -1,
+        }}
+      />
+      <Header topMargin={0} topPadding={10} showLeftBackButton={false} showHeaderTitle />
       <div
         className="flex flex-col items-center"
         style={{
-          minHeight: px(568),
           paddingTop: px(14),
           paddingRight: px(15),
           paddingLeft: px(15),
-          backgroundImage: `url(${bgBlue})`,
-          backgroundRepeat: 'no-repeat',
-          backgroundSize: '100% auto',
-          backgroundPosition: 'center top',
-          backgroundAttachment: 'fixed',
         }}
       >
         <button
@@ -282,7 +372,7 @@ export const BookableObject = () => {
             marginBottom: px(14),
           }}
         >
-          {dataBookable.address}
+          {dataBookable?.address}
         </p>
         <h3
           className="font-light"
@@ -356,7 +446,7 @@ export const BookableObject = () => {
                   color: 'white',
                 }}
               >
-                {dataBookable?.dateStart.timeValue}
+                {dataBookable?.dateStart?.timeValue}
               </p>
             </div>
           </div>
@@ -417,9 +507,9 @@ export const BookableObject = () => {
           }}
         >
           <div className="flex flex-col">
-            {[dataBookable.type, dataBookable.coast, dataBookable.economy].map(el => (
+            {[dataBookable?.type, dataBookable?.coast, dataBookable?.economy].map(el => (
               <div
-                key={el?.title}
+                key={el?.title ?? Math.random()}
                 style={{
                   marginBottom: px(13),
                 }}
@@ -432,7 +522,7 @@ export const BookableObject = () => {
                     lineHeight: px(12),
                   }}
                 >
-                  {el.title}
+                  {el?.title}
                 </h4>
                 <p
                   className="font-light"
@@ -442,12 +532,11 @@ export const BookableObject = () => {
                     color: el?.color,
                   }}
                 >
-                  {el.value}
+                  {el?.value}
                 </p>
               </div>
             ))}
           </div>
-
           <div
             className="flex items-center justify-center"
             style={{
@@ -459,7 +548,7 @@ export const BookableObject = () => {
           >
             {ticketId && (
               <QRCode
-                value={`${import.meta.env.VITE_REACT_APP_STATIC_URL}/booking/ticket/${ticketId}`}
+                value={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${object?.id}/ticket/${ticketId}`}
               />
             )}
           </div>
@@ -470,9 +559,9 @@ export const BookableObject = () => {
               marginTop: px(45),
             }}
           >
-            {[dataBookable.rateType, dataBookable.saleType].map(el => (
+            {[dataBookable?.rateType, dataBookable?.saleType].map(el => (
               <div
-                key={el?.title}
+                key={el?.title ?? Math.random()}
                 style={{
                   marginBottom: px(13),
                 }}
@@ -485,7 +574,7 @@ export const BookableObject = () => {
                     lineHeight: px(12),
                   }}
                 >
-                  {el.title}
+                  {el?.title}
                 </h4>
                 <p
                   className="text-right font-light"
@@ -495,7 +584,7 @@ export const BookableObject = () => {
                     color: el?.color,
                   }}
                 >
-                  {el.value}
+                  {el?.value}
                 </p>
               </div>
             ))}
@@ -516,7 +605,7 @@ export const BookableObject = () => {
                 lineHeight: px(12),
               }}
             >
-              {dataBookable.paymentForReservation.title}
+              {dataBookable?.paymentForReservation?.title}
             </h4>
             <p
               className="font-light"
@@ -526,7 +615,7 @@ export const BookableObject = () => {
                 color: '#39CA1C',
               }}
             >
-              {dataBookable.paymentForReservation.value}
+              {dataBookable?.paymentForReservation?.value}
             </p>
           </div>
           <div className="flex flex-col">
@@ -538,7 +627,7 @@ export const BookableObject = () => {
                 lineHeight: px(12),
               }}
             >
-              {dataBookable.prepayment.title}
+              {dataBookable?.prepayment?.title}
             </h4>
             <p
               className="text-right font-light"
@@ -548,7 +637,7 @@ export const BookableObject = () => {
                 color: 'white',
               }}
             >
-              {dataBookable.prepayment?.value}
+              {dataBookable?.prepayment?.value}
             </p>
           </div>
         </div>
@@ -567,7 +656,7 @@ export const BookableObject = () => {
                 lineHeight: px(12),
               }}
             >
-              {dataBookable.paymentAfterCheckIn.title}
+              {dataBookable?.paymentAfterCheckIn?.title}
             </h4>
             <p
               className="font-light"
@@ -577,7 +666,7 @@ export const BookableObject = () => {
                 color: 'white',
               }}
             >
-              {dataBookable.paymentAfterCheckIn?.value}
+              {dataBookable?.paymentAfterCheckIn?.value}
             </p>
           </div>
           <div className="flex flex-col">
@@ -589,7 +678,7 @@ export const BookableObject = () => {
                 lineHeight: px(12),
               }}
             >
-              {dataBookable.surcharge.title}
+              {dataBookable?.surcharge?.title}
             </h4>
             <p
               className="text-right font-light"
@@ -599,19 +688,19 @@ export const BookableObject = () => {
                 color: 'white',
               }}
             >
-              {dataBookable.surcharge.value}
+              {dataBookable?.surcharge?.value}
             </p>
           </div>
         </div>
         <div className="flex w-full flex-col">
           {[
-            dataBookable.reservationNumber,
-            dataBookable.userName,
-            dataBookable.cabinetId,
-            dataBookable.people,
-            dataBookable.paymentDate,
-            dataBookable.paymentType,
-            dataBookable.checkNumber,
+            dataBookable?.reservationNumber,
+            dataBookable?.userName,
+            dataBookable?.cabinetId,
+            dataBookable?.people,
+            dataBookable?.paymentDate,
+            dataBookable?.paymentType,
+            dataBookable?.checkNumber,
           ].map(el => (
             <div
               key={el?.label ?? Math.random()}
@@ -627,7 +716,7 @@ export const BookableObject = () => {
                   lineHeight: px(12),
                 }}
               >
-                {el.title}
+                {el?.title}
               </h4>
               <p
                 className="font-light"
@@ -637,7 +726,7 @@ export const BookableObject = () => {
                   color: 'white',
                 }}
               >
-                {el.value}
+                {el?.value}
               </p>
             </div>
           ))}
@@ -677,7 +766,7 @@ export const BookableObject = () => {
                 fontSize: px(15),
                 lineHeight: px(18),
               }}
-              to="/booking/terms-and-conditions"
+              to={`/booking/${object?.id}/terms-and-conditions`}
             >
               Правила и Условия
             </Link>{' '}
@@ -691,7 +780,7 @@ export const BookableObject = () => {
                 fontSize: px(15),
                 lineHeight: px(18),
               }}
-              to="/booking/access-reservation"
+              to={`/booking/${object?.id}/access-reservation`}
             >
               Условиям
             </Link>
@@ -754,7 +843,7 @@ export const BookableObject = () => {
                     lineHeight: px(12),
                   }}
                 >
-                  {dataPaymentBack.dateCancel.title}
+                  {dataPaymentBack?.dateCancel?.title}
                 </h4>
                 <div
                   className="flex flex-row"
@@ -825,7 +914,7 @@ export const BookableObject = () => {
                         lineHeight: px(12),
                       }}
                     >
-                      {el.title}
+                      {el?.title}
                     </h4>
                     <p
                       className="font-light"
@@ -835,7 +924,7 @@ export const BookableObject = () => {
                         color: 'white',
                       }}
                     >
-                      {el.value}
+                      {el?.value}
                     </p>
                   </div>
                 ))}
@@ -864,8 +953,27 @@ export const BookableObject = () => {
               height: px(32),
             }}
             onClick={() => {
-              // TODO: add method go ty payment
-              console.log('go ty payment');
+              dispatch(setObjectReservation(dataForReservation))
+                .then(responce => {
+                  console.log('responce', responce);
+
+                  const {
+                    payload: {
+                      data: { data },
+                    },
+                  } = responce ?? {};
+
+                  if (data) {
+                    if (!isUserOwnerObject) {
+                      window.location.href = data?.paymentLink;
+                    }
+
+                    if (isUserOwnerObject) {
+                      navigate(`/booking/${object?.id}/ticket/${data?.id}`);
+                    }
+                  }
+                })
+                .catch(error => console.error(error));
             }}
           />
         )}
@@ -881,6 +989,23 @@ export const BookableObject = () => {
           }}
         />
       </ScrollButtonsContainer>
+      {showTimerAlert && (
+        <CustomAlert
+          onClickButtonSubmit={() => setShowTimerAlert(false)}
+          timerAlert
+          title=""
+          single
+          buttonRightText="Ок"
+        />
+      )}
+      {showTimerFullAlert && (
+        <CustomAlert
+          onClickButtonSubmit={() => setShowTimerFullAlert(false)}
+          title="Время отведённое на бронирование истекло. Попробуйте еще раз"
+          single
+          buttonRightText="Ок"
+        />
+      )}
     </main>
   );
 };

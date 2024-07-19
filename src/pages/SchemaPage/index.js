@@ -14,12 +14,9 @@ import {
 } from '../../actions/competition';
 import { getEvent } from '../../actions/event';
 import { addGuideAttachment, deleteGuideAttachment, getGuideCabinet } from '../../actions/guide';
-import { Button } from '../../components';
+import { Button, LoaderComponent } from '../../components';
 import { FileUpload } from '../../components/file-upload';
 import { px } from '../../constants/Px';
-import { updateCompetition } from '../../new-architecture/profile/edit/components/competition-form/services/competition.service';
-import { updateGuide } from '../../new-architecture/profile/edit/components/guide-form/services/guide.service';
-import { updateProfile } from '../../new-architecture/profile/edit/components/object-form/services/object.service';
 import { BackButton, DynamicImageSlider, Textarea } from '../../new-architecture/shared';
 import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { urlToBlob } from '../../new-architecture/utils/blob';
@@ -45,6 +42,7 @@ export const SchemaPage = () => {
   const activeType = useSelector(authActiveType);
   const [sliderController, setSliderController] = useState();
   const didStateEvent = useRef(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const schema = useSelector(
     activeType === 'competition' || activeType === 'administeredCompetition'
@@ -179,7 +177,7 @@ export const SchemaPage = () => {
         file: files[Number(key)],
       }))
       .filter(({ image, title }) => image && title);
-
+    setIsLoading(true);
     // DELETE ALL ATTACHEMENTS
     await Promise.all(schema?.map(s => clearAttachement(s.id)));
 
@@ -221,150 +219,153 @@ export const SchemaPage = () => {
   }, []);
 
   return (
-    <div className="global-container ">
-      <main>
-        <BackButton onClick={handleNavigateObject} />
-        <div
-          style={{
-            marginTop: px(25),
-          }}
-        >
+    <>
+      {isLoading && <LoaderComponent />}
+      <div className="global-container ">
+        <main>
+          <BackButton onClick={handleNavigateObject} />
           <div
             style={{
-              paddingLeft: px(15),
-              paddingRight: px(15),
-              paddingBottom: px(22),
-            }}
-          >
-            <p
-              style={{
-                fontSize: px(32),
-                lineHeight: px(32),
-              }}
-              className="whitespace-pre-wrap  font-light"
-            >
-              {`Карты. Схемы\n`}
-            </p>
-
-            <p
-              className="whitespace-pre-wrap  font-normal"
-              style={{ fontSize: px(15), lineHeight: px(20), paddingTop: px(5) }}
-            >
-              {`Работа с сервисом будет возможна,\nесли Вы заполните все формы`}
-            </p>
-          </div>
-
-          <DynamicImageSlider
-            withText
-            crop={{ width: 141, height: 215 }}
-            clearText={() => setTitle('')}
-            items={schema?.map(item => ({
-              src: `${item.src}`,
-            }))}
-            onSwipe={setIndex}
-            onChange={setImages}
-            onController={setSliderController}
-          />
-
-          <div
-            style={{
-              paddingLeft: px(15),
-              paddingRight: px(15),
-              paddingBottom: px(10),
-              paddingTop: px(25),
+              marginTop: px(25),
             }}
           >
             <div
               style={{
+                paddingLeft: px(15),
+                paddingRight: px(15),
                 paddingBottom: px(22),
               }}
             >
               <p
-                className="font-normal"
                 style={{
-                  fontSize: px(20),
-                  lineHeight: px(26),
+                  fontSize: px(32),
+                  lineHeight: px(32),
+                }}
+                className="whitespace-pre-wrap  font-light"
+              >
+                {`Карты. Схемы\n`}
+              </p>
+
+              <p
+                className="whitespace-pre-wrap  font-normal"
+                style={{ fontSize: px(15), lineHeight: px(20), paddingTop: px(5) }}
+              >
+                {`Работа с сервисом будет возможна,\nесли Вы заполните все формы`}
+              </p>
+            </div>
+
+            <DynamicImageSlider
+              withText
+              crop={{ width: 141, height: 215 }}
+              clearText={() => setTitle('')}
+              items={schema?.map(item => ({
+                src: `${item.src}`,
+              }))}
+              onSwipe={setIndex}
+              onChange={setImages}
+              onController={setSliderController}
+            />
+
+            <div
+              style={{
+                paddingLeft: px(15),
+                paddingRight: px(15),
+                paddingBottom: px(10),
+                paddingTop: px(25),
+              }}
+            >
+              <div
+                style={{
+                  paddingBottom: px(22),
                 }}
               >
-                Название файла
-              </p>
-              <p
-                className="font-normal"
+                <p
+                  className="font-normal"
+                  style={{
+                    fontSize: px(20),
+                    lineHeight: px(26),
+                  }}
+                >
+                  Название файла
+                </p>
+                <p
+                  className="font-normal"
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                  }}
+                >
+                  Редактируйте по вашему усмотрению
+                </p>
+              </div>
+              <Textarea
+                maxLength={36}
+                placeholder={`Введите текст не более\n34 знаков`}
+                title="1. Заголовок на обложке"
+                textareaHight={px(90)}
+                style={{
+                  height: px(130),
+                  paddingTop: px(4),
+                  paddingLeft: px(18),
+                  paddingRight: px(18),
+                }}
+                value={currentTitle}
+                onChange={title => setTitle(capitalizeFirstLetter(title))}
+              />
+              <FileUpload
+                uploadButton="Прикрепить MP4/PDF"
+                single
+                uploadButtonStyle={{
+                  fontSize: px(15),
+                  lineHeight: px(18),
+                }}
+                accept="application/pdf, video/*"
+                selectedFiles={currentFile ? [currentFile] : []}
+                setSelectedFiles={cb => setFile(cb([currentFile])[1])}
+                styles={{ marginTop: px(20) }}
+              />
+            </div>
+          </div>
+          <div
+            style={{
+              paddingLeft: px(15),
+              paddingRight: px(15),
+            }}
+          >
+            <Button
+              className="w-full border-[1px] border-solid border-[#dddddd]"
+              marginTop={0}
+              height={60}
+              borderRadius={0}
+              disabled={images && (!images[index]?.src || !currentTitle || !currentFile)}
+              onClick={() => {
+                handleSave();
+              }}
+            >
+              Применить
+            </Button>
+            <div
+              style={{
+                marginTop: px(20),
+                paddingBottom: px(80),
+              }}
+              className="flex justify-center"
+            >
+              <div
                 style={{
                   fontSize: px(15),
                   lineHeight: px(20),
                 }}
+                className="font-normal text-[#FA0303]"
+                onClick={handleClear}
+                onKeyDown={handleClear}
               >
-                Редактируйте по вашему усмотрению
-              </p>
-            </div>
-            <Textarea
-              maxLength={36}
-              placeholder={`Введите текст не более\n34 знаков`}
-              title="1. Заголовок на обложке"
-              textareaHight={px(90)}
-              style={{
-                height: px(130),
-                paddingTop: px(4),
-                paddingLeft: px(18),
-                paddingRight: px(18),
-              }}
-              value={currentTitle}
-              onChange={title => setTitle(capitalizeFirstLetter(title))}
-            />
-            <FileUpload
-              uploadButton="Прикрепить MP4/PDF"
-              single
-              uploadButtonStyle={{
-                fontSize: px(15),
-                lineHeight: px(18),
-              }}
-              accept="application/pdf, video/mp4"
-              selectedFiles={currentFile ? [currentFile] : []}
-              setSelectedFiles={cb => setFile(cb([currentFile])[1])}
-              styles={{ marginTop: px(20) }}
-            />
-          </div>
-        </div>
-        <div
-          style={{
-            paddingLeft: px(15),
-            paddingRight: px(15),
-          }}
-        >
-          <Button
-            className="w-full border-[1px] border-solid border-[#dddddd]"
-            marginTop={0}
-            height={60}
-            borderRadius={0}
-            disabled={images && (!images[index]?.src || !currentTitle || !currentFile)}
-            onClick={() => {
-              handleSave();
-            }}
-          >
-            Применить
-          </Button>
-          <div
-            style={{
-              marginTop: px(20),
-              paddingBottom: px(80),
-            }}
-            className="flex justify-center"
-          >
-            <div
-              style={{
-                fontSize: px(15),
-                lineHeight: px(20),
-              }}
-              className="font-normal text-[#FA0303]"
-              onClick={handleClear}
-              onKeyDown={handleClear}
-            >
-              Удалить
+                Удалить
+              </div>
             </div>
           </div>
-        </div>
-      </main>
-    </div>
+        </main>
+      </div>
+    </>
   );
 };

@@ -415,6 +415,7 @@ export const Access = ({ locationCategory }) => {
         selectedLocation.allowanceSectionGroups
           ?.slice()
           .sort((a, b) => a.id - b.id)
+          .filter(item => item.sections.length > 0)
           .map(item => (
             <AccessGroup
               type={type}

@@ -14,7 +14,7 @@ import { authActiveType } from '../selectors/auth';
 import { TypesIcon } from '../types/TypesIcon';
 import { Switch } from './switch';
 
-export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) => {
+export const AdminManager = ({ className, style, admin, deleteAdmin, getId, setIsLoading }) => {
   const dispatch = useDispatch();
   const [toggle, setToggle] = useState(false);
   const [control, setControl] = useState(false);
@@ -26,6 +26,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
   };
 
   const handleLock = async status => {
+    setIsLoading(true);
     await dispatch(
       activeType === 'object' || activeType === 'administeredObject'
         ? blockEventAdmin({
@@ -45,9 +46,11 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
       setControl(false);
       setToggle(false);
     }
-    if (activeType === 'object') dispatch(getEvent({ id: admin?.eventId }));
-    if (activeType === 'competition') dispatch(getCompetitionCabinet({ id: admin?.cabinetId }));
-    if (activeType === 'guide') dispatch(getGuideCabinet({ id: admin?.cabinetId }));
+    if (activeType === 'object') await dispatch(getEvent({ id: admin?.eventId }));
+    if (activeType === 'competition')
+      await dispatch(getCompetitionCabinet({ id: admin?.cabinetId }));
+    if (activeType === 'guide') await dispatch(getGuideCabinet({ id: admin?.cabinetId }));
+    setIsLoading(false);
   };
 
   useEffect(() => {

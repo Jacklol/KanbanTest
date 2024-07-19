@@ -11,7 +11,7 @@ export const ResultsListItem = ({ resultsListItem }) => {
                     />
                 )}
 
-                {resultsListItem.eventType === "tournaments" && (
+                {resultsListItem.eventType === "competition" && (
                     <img
                         src={`${import.meta.env.VITE_REACT_APP_SITE_URL}/tournament.svg`}
                         alt='Tournaments'

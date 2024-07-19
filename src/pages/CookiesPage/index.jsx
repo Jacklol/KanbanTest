@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+import { LoaderComponent } from '../../components';
 import { BackButton } from '../../new-architecture/shared';
 import { parseMarkdown, px } from '../../new-architecture/utils';
 
 export const CookiesPage = () => {
   const [data, setData] = useState();
+  const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const handleClose = () => {
@@ -17,6 +19,7 @@ export const CookiesPage = () => {
   }, [pathname]);
 
   useEffect(() => {
+    setIsLoading(true);
     fetch(
       `${
         import.meta.env.VITE_REACT_APP_API_ADMIN
@@ -25,23 +28,26 @@ export const CookiesPage = () => {
       .then(response => response.json())
       .then(d => {
         setData(d?.data?.[0]?.attributes?.content);
+        setIsLoading(false);
       });
   }, []);
 
   return (
-    <div className="global-container">
-      <div className="scrollable-container max-h-full">
-        <BackButton onClick={handleClose} marker />
-      </div>
-      <main>
-        <div
-          className="privacy-page bg-white"
-          style={{
-            padding: `${px(20)} ${px(12)} ${px(60)} ${px(15)}`,
-          }}
-          dangerouslySetInnerHTML={parseMarkdown(data)}
-        >
-          {/* <h1
+    <>
+      {isLoading && <LoaderComponent />}
+      <div className="global-container">
+        <div className="scrollable-container max-h-full">
+          <BackButton onClick={handleClose} marker />
+        </div>
+        <main>
+          <div
+            className="privacy-page bg-white"
+            style={{
+              padding: `${px(20)} ${px(12)} ${px(60)} ${px(15)}`,
+            }}
+            dangerouslySetInnerHTML={parseMarkdown(data)}
+          >
+            {/* <h1
             className="text-start font-light"
             style={{
               fontSize: px(32),
@@ -285,9 +291,10 @@ export const CookiesPage = () => {
             компьютер, смартфон, планшет и т.д.), он должны убедиться, что каждый браузер на каждом
             устройстве настроен в соответствии с предпочтениями на работу с файлами cookie.
           </p> */}
-        </div>
-      </main>
-    </div>
+          </div>
+        </main>
+      </div>
+    </>
   );
 };
 export default CookiesPage;

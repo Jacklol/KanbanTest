@@ -1,0 +1,960 @@
+import schema from '@assets/images/schema.png';
+import React from 'react';
+
+import { TariffCard } from '../../../components';
+import { TypesIcon } from '../../../types/TypesIcon';
+import {
+  AlcoveIcon,
+  AwningIcon,
+  BathIcon,
+  CanopyIcon,
+  CottageIcon,
+  FreeZoneIcon,
+  HotelIcon,
+  HouseIcon,
+  IceIcon,
+} from '../../profile/offers/components/fishing-menu/components/sector/icons';
+import { Icon } from '../../shared';
+import { px } from '../../utils';
+
+export const ReservationStatus = {
+  PENDING: 'PENDING',
+  CANCELLED: 'CANCELLED',
+  REJECTED: 'REJECTED',
+  CONFIRMED: 'CONFIRMED',
+};
+
+export const ReservetionsTypes = {
+  SPORT: 'COMPETITION',
+  PAUSE: 'PAUSE',
+  DEFAULT: 'DEFAULT',
+};
+
+export const LocationTypes = {
+  FISHING: 'FISHING',
+  REST: 'REST',
+  SERVICE: 'SERVICE',
+  PAUSE: 'PAUSE',
+  SPORT: 'SPORT',
+};
+
+export const CategoryTypes = {
+  FISHING: 'РЫБАЛКА',
+  REST: 'ОТДЫХ',
+  SERVICE: 'УСЛУГИ',
+  PAUSE: 'ПАУЗА',
+  SPORT: 'СПОРТ',
+};
+
+export const PeriodType = {
+  DAY: 'DAY',
+  TWHOUR: 'TWHOUR',
+  NIGHT: 'NIGHT',
+  HOUR: 'HOUR',
+};
+
+export const CartTypeRu = {
+  DISCOUNT: 'Скидочная',
+  CLUB: 'Клубная',
+  PREFERENTIAL: 'Льготная',
+};
+
+export const MonthTypes = {
+  '01': 'Январь',
+  '02': 'Февраль',
+  '03': 'Март',
+  '04': 'Апрель',
+  '05': 'Май',
+  '06': 'Июнь',
+  '07': 'Июль',
+  '08': 'Август',
+  '09': 'Сентябрь',
+  10: 'Октябрь',
+  11: 'Ноябрь',
+  12: 'Декабрь',
+};
+
+export const IMPORTANT_RULES_ARRAY = [
+  {
+    label:
+      'При отсутствии необходимого оборудования или несоблюдения правил водоема, вам могут запретить въезд или ловлю. Деньги в этом случае не возвращаются',
+  },
+  {
+    label:
+      'Пойманную рыбу, НЕ ВЫНОСЯ ЗА ПРЕДЕЛЫ СЕКТОРА, можно сфотографировать, а затем необходимо обязательно отпустить',
+  },
+  { label: 'Использовать только профессиональные снасти и монтажи, не травмирующие рыбу' },
+  { label: 'Использовать карповый мат' },
+  { label: 'Использовать карповый подсак с мелкими ячейками' },
+  { label: 'Использовать специальную сумку для взвешивания и/или хранения рыб и для фотосессий' },
+  { label: 'Использовать септик для обработки ран у рыбы' },
+];
+
+export const PlaceTypes = {
+  bridge: 'мостик',
+  pontoon: 'пантон',
+  english: 'английский',
+  wild: 'дикий берег',
+};
+
+export const TarifsTypes = {
+  HOUR: 'ЧАС',
+  DAY: 'ДЕНЬ',
+  NIGHT: 'НОЧЬ',
+  TWHOUR: 'СУТКИ',
+};
+
+export const IconsType = {
+  SHORE: {
+    icon: (
+      <Icon type={TypesIcon.SHORE} width={px(30.31)} height={px(28.63)} viewBox="0 0 30.31 28.63" />
+    ),
+    type: [LocationTypes.FISHING],
+    conditions: ['bridge', 'pontoon', 'english', 'wild'],
+    conditionsUnInclude: [],
+  },
+  CANOPY: {
+    icon: (
+      <Icon
+        type={TypesIcon.CANOPY}
+        width={px(34.01)}
+        height={px(26.71)}
+        viewBox="0 0 34.01 26.71"
+      />
+    ),
+    type: [LocationTypes.FISHING],
+    conditions: ['tent'],
+    conditionsUnInclude: [],
+  },
+  HOUSEOBJECT: {
+    icon: (
+      <Icon
+        type={TypesIcon.HOUSEOBJECT}
+        width={px(26.6)}
+        height={px(29.89)}
+        viewBox="0 0 26.6 29.89"
+      />
+    ),
+    type: [LocationTypes.FISHING],
+    conditions: ['house', 'ecoHouse', 'trailer'],
+    conditionsUnInclude: [],
+  },
+  ALCOVE: {
+    icon: (
+      <Icon
+        type={TypesIcon.ALCOVE}
+        width={px(34.01)}
+        height={px(26.69)}
+        viewBox="0 0 34.01 26.69"
+      />
+    ),
+    type: [LocationTypes.FISHING, LocationTypes.REST],
+    conditions: ['alcove'],
+    conditionsUnInclude: [],
+  },
+  FREEZONEICON: {
+    icon: <Icon type={TypesIcon.FREEZONEICON} width={px(29)} height={px(28)} viewBox="0 0 29 28" />,
+    type: [LocationTypes.FISHING],
+    conditions: ['free'],
+    conditionsUnInclude: [],
+    label: 'free_zone',
+  },
+  COTTAGEICON: {
+    icon: (
+      <Icon
+        type={TypesIcon.COTTAGEICON}
+        width={px(47.54)}
+        height={px(26.71)}
+        viewBox="0 0 47.54 26.71"
+      />
+    ),
+    type: [LocationTypes.FISHING, LocationTypes.REST],
+    conditions: ['cottage'],
+    conditionsUnInclude: [],
+  },
+  AWNINGICON: {
+    icon: (
+      <Icon type={TypesIcon.AWNINGICON} width={px(31)} height={px(25.68)} viewBox="0 0 31 25.68" />
+    ),
+    type: [LocationTypes.FISHING, LocationTypes.REST],
+    conditions: ['safary'],
+    conditionsUnInclude: [],
+  },
+  BATHICON: {
+    icon: (
+      <Icon
+        type={TypesIcon.BATHICON}
+        width={px(35.94)}
+        height={px(32.92)}
+        viewBox="0 0 35.94 32.92"
+      />
+    ),
+    type: [LocationTypes.FISHING, LocationTypes.REST],
+    conditions: ['bath'],
+    conditionsUnInclude: [],
+  },
+  HOTELICON: {
+    icon: (
+      <Icon
+        type={TypesIcon.HOTELICON}
+        width={px(34.26)}
+        height={px(29.45)}
+        viewBox="0 0 34.26 29.45"
+      />
+    ),
+    type: [LocationTypes.REST],
+    conditions: ['hotel'],
+    conditionsUnInclude: [],
+  },
+  BOATICON: {
+    icon: (
+      <Icon
+        type={TypesIcon.BOATICON}
+        width={px(37.23)}
+        height={px(30.19)}
+        viewBox="0 0 37.23 30.19"
+      />
+    ),
+    type: [LocationTypes.SERVICE],
+    conditions: ['boat', 'myBoat'],
+    conditionsUnInclude: [],
+  },
+  SHIPICON: {
+    icon: (
+      <Icon
+        type={TypesIcon.SHIPICON}
+        width={px(37.23)}
+        height={px(30.19)}
+        viewBox="0 0 37.23 30.19"
+      />
+    ),
+    type: [LocationTypes.SERVICE],
+    conditions: ['dinghy', 'myDinghy'],
+    conditionsUnInclude: [],
+  },
+  FISHMATICON: {
+    icon: (
+      <Icon
+        type={TypesIcon.FISHMATICON}
+        width={px(27.95)}
+        height={px(18.49)}
+        viewBox="0 0 27.95 18.49"
+      />
+    ),
+    type: [LocationTypes.SERVICE],
+    conditions: ['fishMat'],
+    conditionsUnInclude: [],
+  },
+  FISHINGRODICON: {
+    icon: (
+      <Icon
+        type={TypesIcon.FISHINGRODICON}
+        width={px(33.72)}
+        height={px(23.67)}
+        viewBox="0 0 33.72 23.67"
+      />
+    ),
+    type: [LocationTypes.SERVICE],
+    conditions: ['fishingRod'],
+    conditionsUnInclude: [],
+  },
+  SPINNINGICON: {
+    icon: (
+      <Icon
+        type={TypesIcon.SPINNINGICON}
+        width={px(29.05)}
+        height={px(30.99)}
+        viewBox="0 0 29.05 30.99"
+      />
+    ),
+    type: [LocationTypes.SERVICE],
+    conditions: ['spinning'],
+    conditionsUnInclude: [],
+  },
+  LANDINGNETICON: {
+    icon: (
+      <Icon
+        type={TypesIcon.LANDINGNETICON}
+        width={px(31.95)}
+        height={px(24.73)}
+        viewBox="5.7 2.8 31.95 24.73"
+      />
+    ),
+    type: [LocationTypes.SERVICE],
+    conditions: ['landingNet'],
+    conditionsUnInclude: [],
+  },
+  CAGEICON: {
+    icon: (
+      <Icon
+        type={TypesIcon.CAGEICON}
+        width={px(35.54)}
+        height={px(22.4)}
+        viewBox="0 0 35.54 22.4"
+      />
+    ),
+    type: [LocationTypes.SERVICE],
+    conditions: ['cage'],
+    conditionsUnInclude: [],
+  },
+  FLOATICON: {
+    icon: (
+      <Icon
+        type={TypesIcon.FLOATICON}
+        width={px(32.3)}
+        height={px(30.98)}
+        viewBox="0 0 32.3 30.98"
+      />
+    ),
+    type: [LocationTypes.SERVICE],
+    conditions: ['float'],
+    conditionsUnInclude: [],
+  },
+  INSTRUCTORICON: {
+    icon: (
+      <Icon
+        type={TypesIcon.INSTRUCTORICON}
+        width={px(34.07)}
+        height={px(23.53)}
+        viewBox="0 0 34.07 23.53"
+      />
+    ),
+    type: [LocationTypes.SERVICE],
+    conditions: ['instructor'],
+    conditionsUnInclude: [],
+  },
+  GRILLICON: {
+    icon: (
+      <Icon
+        type={TypesIcon.GRILLICON}
+        width={px(30.31)}
+        height={px(31.8)}
+        viewBox="0 0 30.31 31.8"
+      />
+    ),
+    type: [LocationTypes.SERVICE],
+    conditions: ['grill'],
+    conditionsUnInclude: [],
+  },
+  LUREICON: {
+    icon: <Icon type={TypesIcon.LUREICON} width={px(27)} height={px(24)} viewBox="0 0 27 24" />,
+    type: [LocationTypes.SERVICE],
+    conditions: ['lure1', 'lure2', 'lure3', 'lure4', 'lure5', 'lure6', 'lure7'],
+    conditionsUnInclude: [],
+  },
+  ICEICON: {
+    icon: (
+      <Icon
+        type={TypesIcon.ICEICON}
+        width={px(29.25)}
+        height={px(31.02)}
+        viewBox="0 0 29.25 31.02"
+      />
+    ),
+    type: [LocationTypes.FISHING],
+    conditions: ['winterFromIce'],
+    conditionsUnInclude: [],
+    label: 'winter_from_ice',
+  },
+};
+
+export const TarifPriceType = {
+  DAY: 'ДЕНЬ',
+  TWHOUR: 'СУТКИ',
+  NIGHT: 'НОЧЬ',
+  HOUR: 'ЧАС',
+};
+
+export const SectorTypes = [
+  {
+    id: 1,
+    icon: <Icon type={TypesIcon.SHORE} width={px(31)} height={px(29)} viewBox="0 0 31 29" />,
+    title: ['МОСТИК', 'ПАНТОН', 'БЕРЕГ', '...'],
+  },
+  {
+    id: 2,
+    icon: (
+      <CanopyIcon
+        style={{
+          height: px(27),
+          width: px(35),
+          color: '#FFFFFF',
+        }}
+      />
+    ),
+    title: ['НАВЕС', 'ШАТЕР', 'ЗОНТ', '...'],
+  },
+  {
+    id: 3,
+    icon: (
+      <HouseIcon
+        style={{
+          height: px(31),
+          width: px(27),
+          color: '#FFFFFF',
+        }}
+      />
+    ),
+    title: ['ДОМИК', 'ЭКО-ДОМИК', 'ВАГОНЧИК', '...'],
+  },
+  {
+    id: 4,
+    icon: (
+      <AlcoveIcon
+        style={{
+          height: px(27),
+          width: px(35),
+          color: '#FFFFFF',
+        }}
+      />
+    ),
+    title: ['БЕСЕДКА'],
+  },
+  {
+    id: 5,
+    icon: (
+      <AwningIcon
+        style={{
+          width: px(33),
+          height: px(28),
+          color: '#FFFFFF',
+        }}
+      />
+    ),
+    title: ['САФАРИ -', 'ТЕНТ, ЛОДЖ', 'ПАЛАТКА'],
+  },
+  {
+    id: 6,
+    icon: (
+      <FreeZoneIcon
+        style={{
+          height: px(31),
+          width: px(26),
+          color: '#FFFFFF',
+        }}
+        viewBox="0 0 39 47"
+      />
+    ),
+    title: ['Лови где', 'свободно'],
+  },
+  {
+    id: 7,
+    icon: <Icon type={TypesIcon.SHORE} width={px(31)} height={px(29)} viewBox="0 0 31 29" />,
+    title: ['ВЫБОР ПО', 'ОБЪЕКТУ', 'Несколько', 'объектов'],
+  },
+  {
+    id: 8,
+    icon: (
+      <Icon
+        type={TypesIcon.CALENDARCHOISE}
+        width={px(25.001)}
+        height={px(27.553)}
+        viewBox="0 0 25.001 27.553"
+      />
+    ),
+    title: ['ВЫБОР', 'ПО ДАТЕ'],
+  },
+  {
+    id: 9,
+    icon: (
+      <CottageIcon
+        style={{
+          width: px(40),
+          height: px(27),
+          color: '#FFFFFF',
+        }}
+      />
+    ),
+    title: ['КОТТЕДЖ', 'в синей рамке', '(выбор)'],
+  },
+  {
+    id: 10,
+    icon: (
+      <HotelIcon
+        style={{
+          height: px(34.262),
+          width: px(29.446),
+          color: '#FFFFFF',
+        }}
+      />
+    ),
+    title: ['ОТЕЛЬ'],
+  },
+  {
+    id: 11,
+    icon: (
+      <BathIcon
+        style={{
+          height: px(33),
+          width: px(36),
+          color: '#FFFFFF',
+        }}
+      />
+    ),
+    title: ['БАНЯ', 'САУНА', '...'],
+  },
+  {
+    id: 12,
+    icon: (
+      <IceIcon
+        style={{
+          width: px(35),
+          height: px(32),
+          color: '#FFFFFF',
+        }}
+      />
+    ),
+    title: ['Зимняя', 'рыбалка', 'со льда'],
+  },
+];
+
+export const Tariffs = [
+  {
+    id: 1,
+    tarifCard: (
+      <TariffCard
+        price="2500"
+        isSunActive
+        startTime="06:00"
+        endTime="19:00"
+        typeTime="ДЕНЬ"
+        priceColor="#0A84FE"
+        bgClassName="#000"
+        borderColor="#444444"
+      />
+    ),
+  },
+  {
+    id: 2,
+    tarifCard: (
+      <TariffCard
+        price="7500"
+        isSunActive
+        startTime="12:00"
+        endTime="11:00"
+        typeTime="СУТКИ"
+        priceColor="#0A84FE"
+        bgClassName="#000"
+        borderColor="#0A84FE"
+      />
+    ),
+  },
+  {
+    id: 3,
+    tarifCard: (
+      <TariffCard
+        price="2000"
+        isSunActive
+        startTime="18:00"
+        endTime="09:00"
+        typeTime="НОЧЬ"
+        priceColor="#0A84FE"
+        bgClassName="#000"
+        borderColor="#444444"
+      />
+    ),
+  },
+  {
+    id: 4,
+    tarifCard: (
+      <TariffCard
+        price="500"
+        isSunActive
+        startTime="06:00"
+        endTime="19:00"
+        typeTime="ЧАС"
+        priceColor="#0A84FE"
+        bgClassName="#000"
+        borderColor="#444444"
+      />
+    ),
+  },
+  {
+    id: 5,
+    tarifCard: (
+      <p
+        style={{
+          fontSize: px(15),
+          lineHeight: px(20),
+          color: '#707070',
+          fontWeight: 400,
+          width: px(160),
+          paddingLeft: px(10),
+        }}
+      >
+        Периоды - тарифы. Время: заезд - выезд Стоимость от: минимальная на водоеме , согласно
+        тарифам
+      </p>
+    ),
+  },
+];
+
+export const IconsTypes = [
+  {
+    id: 1,
+    icon: <Icon type={TypesIcon.INFOCURSIVE} width={px(17)} height={px(25)} viewBox="0 0 17 25" />,
+    title: ['ИНФОРМАЦИЯ', 'Заказ согласно', 'выбранным условиям'],
+  },
+  {
+    id: 2,
+    icon: (
+      <Icon
+        type={TypesIcon.EYEOPEN}
+        width={px(26.47)}
+        height={px(16.87)}
+        className="text-[#0A84FE]"
+        viewBox="0 0 26.47 16.87"
+      />
+    ),
+    title: ['ПРОСМОТР', 'Описание и', 'условия'],
+  },
+  {
+    id: 3,
+    icon: (
+      <Icon
+        type={TypesIcon.RUB}
+        width={px(24)}
+        height={px(24)}
+        className="text-[#0A84FE]"
+        viewBox="0 0 24 24"
+      />
+    ),
+    title: ['ОФОРМЛЕНИЮ', 'Переход к оплате', 'и бронированию'],
+  },
+  {
+    id: 4,
+    icon: (
+      <Icon
+        type={TypesIcon.GROUP}
+        width={px(30.783)}
+        height={px(30.783)}
+        viewBox="0 0 30.783 30.783"
+      />
+    ),
+    title: ['ВЫДЕЛИТЬ', 'Выбрать все объекты', 'сразу'],
+  },
+  {
+    id: 5,
+    icon: (
+      <Icon
+        type={TypesIcon.ERASER}
+        width={px(29.516)}
+        height={px(23.866)}
+        viewBox="0 0 29.516 23.866"
+      />
+    ),
+    title: ['ОЧИСТИТЬ', 'Удалить', 'навсегда'],
+  },
+  {
+    id: 6,
+    icon: <img src={schema} alt="schema" />,
+    title: ['СХЕМА', 'Размещение', 'объекта на карте'],
+  },
+  {
+    id: 7,
+    icon: <Icon type={TypesIcon.HAND} width={px(19.34)} height={px(26)} viewBox="0 0 19 26" />,
+    title: ['ЗАПРОС', 'Заявка на получение', 'карты,…'],
+  },
+  {
+    id: 8,
+    icon: (
+      <Icon
+        type={TypesIcon.SURPRISE}
+        width={px(23.07)}
+        height={px(22.972)}
+        viewBox="0 0 23.072 22.972"
+      />
+    ),
+    title: ['ВРУЧИТЬ', 'Подарить,', 'присвоить,…'],
+  },
+  {
+    id: 9,
+    icon: (
+      <Icon
+        type={TypesIcon.ADDPLUS}
+        width={px(26.95)}
+        height={px(26.95)}
+        viewBox="0 0 26.95 26.95"
+        fill="#0A84FE"
+        className="text-[#0A84FE]"
+      />
+    ),
+    title: ['СОЗДАТЬ', 'Добавить,', 'создать новое'],
+  },
+  {
+    id: 10,
+    icon: (
+      <Icon
+        type={TypesIcon.LIST}
+        width={px(23.113)}
+        height={px(16.403)}
+        viewBox="0 0 23.113 16.403"
+      />
+    ),
+    title: ['СПИСОК', 'Отобразить', 'списком'],
+  },
+  {
+    id: 11,
+    icon: (
+      <Icon
+        type={TypesIcon.SEARCH}
+        width={px(22.357)}
+        height={px(22.357)}
+        viewBox="0 0 22.357 22.357"
+      />
+    ),
+    title: ['ПОИСК', 'Найти в', 'разделе, сайте'],
+  },
+  {
+    id: 12,
+    icon: (
+      <Icon
+        type={TypesIcon.STAR}
+        width={px(27.5)}
+        height={px(26.233)}
+        viewBox="0 0 27.5 26.233"
+        fill="#0A84FE"
+      />
+    ),
+    title: ['ИЗБРАННОЕ', 'Отложить', 'на будущее'],
+  },
+  {
+    id: 13,
+    icon: (
+      <Icon
+        type={TypesIcon.PENSIL}
+        width={px(18.51)}
+        height={px(23.873)}
+        viewBox="0 0 18.51 23.873"
+        fill="#0A84FE"
+      />
+    ),
+    title: ['РЕДАКТИРОВАТЬ', 'Изменить или создать', 'текст, условия,…'],
+  },
+  {
+    id: 14,
+    icon: (
+      <Icon
+        type={TypesIcon.ACCESS}
+        width={px(24.703)}
+        height={px(26.238)}
+        viewBox="0 0 24.703 26.238"
+        fill="#0A84FE"
+      />
+    ),
+    title: ['ДОПУСК', 'Создать', 'права, условия'],
+  },
+  {
+    id: 15,
+    icon: <Icon type={TypesIcon.BLUEPRICE} width={px(24)} height={px(267)} viewBox="0 0 24 27" />,
+    title: ['ОПЛАТА', 'Добавить,', 'создать, править'],
+  },
+  {
+    id: 16,
+    icon: (
+      <Icon
+        type={TypesIcon.RESEND}
+        width={px(28.061)}
+        height={px(24.604)}
+        viewBox="0 0 28.061 24.604"
+      />
+    ),
+    title: ['ПЕРЕСЛАТЬ', 'Отправить', 'по адресу'],
+  },
+  {
+    id: 17,
+    icon: <Icon type={TypesIcon.SORT} width={px(25)} height={px(24)} viewBox="0 0 25 24" />,
+    title: ['СОРТИРОВАТЬ', 'Отобразить', 'по условиям'],
+  },
+  {
+    id: 18,
+    icon: (
+      <Icon
+        type={TypesIcon.SMALLBASKET}
+        width={px(20.5)}
+        height={px(25.231)}
+        viewBox="0 0 20.5 25.231"
+      />
+    ),
+    title: ['УДАЛИТЬ', 'Навсегда с', 'подтверждением'],
+  },
+  {
+    id: 19,
+    icon: (
+      <Icon
+        type={TypesIcon.CONFIRM}
+        width={px(19.59)}
+        height={px(24.806)}
+        viewBox="0 0 19.59 24.806"
+      />
+    ),
+    title: ['ПОДТВЕРДИТЬ', 'Закрепить', 'изменения'],
+  },
+  {
+    id: 20,
+    icon: (
+      <Icon
+        type={TypesIcon.GALLERY}
+        width={px(26.827)}
+        height={px(23.512)}
+        viewBox="0 0 26.827 23.512"
+        fill="#0A84FE"
+      />
+    ),
+    title: ['ПРИКРЕПИТЬ', 'Добавить', 'фото, видео, …'],
+  },
+  {
+    id: 21,
+    icon: <Icon type={TypesIcon.DOWNLOAD} width={px(23)} height={px(28.5)} viewBox="0 0 23 28.5" />,
+    title: ['СКАЧАТЬ', 'Сохранить или', 'отправить копию'],
+  },
+  {
+    id: 22,
+    icon: <Icon type={TypesIcon.SEND} width={px(23)} height={px(28.5)} viewBox="0 0 23 28.5" />,
+    title: ['ОТПРАВИТЬ', 'Поделиться', 'в соц. сетях'],
+  },
+  {
+    id: 23,
+    icon: (
+      <Icon
+        type={TypesIcon.ROUNDEDRETURN}
+        width={px(28.451)}
+        height={px(26.164)}
+        viewBox="0 0 28.451 26.164"
+      />
+    ),
+    title: ['СБРОСИТЬ', 'Очистить', 'условия'],
+  },
+  {
+    id: 24,
+    icon: (
+      <Icon
+        type={TypesIcon.SETTINGSFILTER}
+        width={px(20)}
+        height={px(19)}
+        viewBox="0 0 20 19"
+        fill="white"
+      />
+    ),
+    title: ['ФИЛЬТР', 'Выбрать', 'условия'],
+  },
+  {
+    id: 25,
+    icon: (
+      <Icon type={TypesIcon.HORIZONTAL} width={px(29.307)} height={px(8)} viewBox="0 0 29.307 8" />
+    ),
+    title: ['ГОРИЗОНТАЛЬНО', 'Расположение', 'объектов'],
+  },
+  {
+    id: 26,
+    icon: (
+      <Icon
+        type={TypesIcon.HORIZONTAL}
+        width={px(29.307)}
+        height={px(8)}
+        viewBox="0 0 29.307 8"
+        className="rotate-90"
+      />
+    ),
+    title: ['ВЕРТИКАЛЬНО', 'Расположение', 'объектов'],
+  },
+  {
+    id: 27,
+    icon: (
+      <Icon
+        type={TypesIcon.MOVETOANOTHERGROUP}
+        width={px(26.215)}
+        height={px(30.616)}
+        viewBox="0 0 26.215 30.616"
+      />
+    ),
+    title: ['ПЕРЕХОД', 'Перемещение из', 'группы в группу'],
+  },
+  {
+    id: 28,
+    icon: (
+      <Icon
+        type={TypesIcon.ALPHABET}
+        width={px(8.939)}
+        height={px(40.957)}
+        viewBox="0 0 8.939 40.957"
+      />
+    ),
+    title: ['ПОКАЗАТЬ', 'Активные в группах'],
+  },
+  {
+    id: 29,
+    icon: (
+      <Icon type={TypesIcon.REMOVEALPHABET} width={px(26)} height={px(41)} viewBox="0 0 26 41" />
+    ),
+    title: ['СКРЫТЬ', 'Неактивные в', 'группах'],
+  },
+  {
+    id: 30,
+    icon: (
+      <Icon
+        type={TypesIcon.CALENDARGRID}
+        width={px(26.09)}
+        height={px(27.72)}
+        viewBox="0 0 26.09 27.72"
+      />
+    ),
+    title: ['КАЛЕНДАРЬ', 'Календарная', 'сетка'],
+  },
+  {
+    id: 31,
+    icon: (
+      <Icon
+        type={TypesIcon.CALENDAR}
+        width={px(25.777)}
+        height={px(27.496)}
+        viewBox="0 0 25.777 27.496"
+      />
+    ),
+    title: ['КАЛЕНДАРЬ', 'Выбор периода', 'по датам'],
+  },
+  {
+    id: 32,
+    icon: (
+      <Icon
+        type={TypesIcon.FIRST}
+        width={px(8.734)}
+        height={px(22.859)}
+        viewBox="0 0 8.734 22.859"
+      />
+    ),
+    title: ['ГЛАВНАЯ', 'Поставить', 'на 1-е место'],
+  },
+  {
+    id: 33,
+    icon: (
+      <div
+        className="flex items-center justify-center"
+        style={{ width: px(30), height: px(30), borderRadius: px(15), backgroundColor: '#FE00FF' }}
+      >
+        <Icon
+          type={TypesIcon.INFOCURSIVEWHITE}
+          width={px(12.672)}
+          height={px(19.136)}
+          viewBox="0 0 12.672 19.136"
+        />
+      </div>
+    ),
+    title: ['МЕТКА', 'Обозначить', 'Соревнование'],
+  },
+];
+
+export default {
+  LocationTypes,
+  IconsType,
+  TarifPriceType,
+  SectorTypes,
+  Tariffs,
+  IconsTypes,
+  PlaceTypes,
+  CategoryTypes,
+  TarifsTypes,
+  IMPORTANT_RULES_ARRAY,
+  PeriodType,
+  ReservetionsTypes,
+};

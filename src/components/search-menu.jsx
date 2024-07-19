@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react';
 
 import { filtersDataArray } from '../data/filters';
-import SearchMenuItem from './search-menu-item';
+import { SearchMenuItem } from './search-menu-item';
 import { StateContext } from './state-provider';
 
 export const SearchMenu = ({ selectedPreferences, searchMenuOpen, setSearchMenuOpen }) => {
@@ -32,7 +32,7 @@ export const SearchMenu = ({ selectedPreferences, searchMenuOpen, setSearchMenuO
         />
         {searchMenuItems?.map((searchMenuItem, index) => (
           <SearchMenuItem
-            key={index}
+            key={searchMenuItem.id}
             selectedItem={searchMenuItems[index]}
             svg={searchMenuItem.iconUrl}
             title={searchMenuItem.title}

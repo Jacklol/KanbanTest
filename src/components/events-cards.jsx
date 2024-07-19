@@ -1,19 +1,22 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router';
+import { useDispatch } from 'react-redux';
 
 import { getCompetitions } from '../actions/competition';
-import { getEvent, locationEvent } from '../actions/event';
+import { locationEvent } from '../actions/event';
+import { getGuides } from '../actions/guide';
 import cardImage6 from '../assets/images/ad.png';
 import { px } from '../constants/Px';
-import { listOfCompetitionsSelector } from '../selectors/competition';
-import { cardsSelector } from '../selectors/event';
 import { Card } from './card';
 import { CardCompetition } from './card-competition';
 import { CardGuide } from './card-guide';
-import { getGuides } from '../actions/guide';
 
-export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, competitions }) => {
+export const EventsCards = ({
+  cards,
+  showAllEventsCards,
+  setShowAllEventsCards,
+  competitions,
+  noAdvertising,
+}) => {
   const advertCards = [
     // eslint-disable-next-line sonarjs/no-duplicate-string
     { link: '/', image: cardImage6, type: 'ad' },
@@ -23,8 +26,6 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
   ];
   /* const navigate = useNavigate(); */
   const dispatch = useDispatch();
-  // const cards = useSelector(cardsSelector);
-  const competitionCabinets = useSelector(listOfCompetitionsSelector);
 
   const [selectedCard, setSelectedCard] = useState({});
 
@@ -35,18 +36,18 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
   }, []);
 
   const [showPopup, SetShowPopup] = useState(false);
-  const formattedEventsCards = useMemo(
-    () =>
-      cards
+  const formattedEventsCards = useMemo(() => {
+    if (!noAdvertising)
+      return cards
         ?.filter(card => !card.deletedAt)
         ?.map((eventCard, index) => {
           if (index === 2) return [eventCard, advertCards[0]];
           if ((index - 2) % 4 === 0) return [eventCard, advertCards[0]];
           return eventCard;
         })
-        .flat(),
-    [JSON.stringify(cards)],
-  );
+        .flat();
+    return cards;
+  }, [JSON.stringify(cards)]);
 
   useEffect(() => {
     if (formattedEventsCards?.length > 8) {

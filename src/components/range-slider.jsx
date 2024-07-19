@@ -8,9 +8,9 @@ const mapRange = (value, inMin, inMax, outMin, outMax) =>
 
 export const RangeSlider = ({
   min = 0,
-  max = 10000,
+  max = 10_000,
   snapRange = 30,
-  value: defaultValue = 10000,
+  value: defaultValue = 10_000,
   onChange,
   marks: defaultMarks = [],
   free,
@@ -19,8 +19,6 @@ export const RangeSlider = ({
   const [value, setValue] = useState(defaultValue);
   const [trackWidth, setTrackWidth] = useState(null);
   const controls = useAnimation();
-
-  console.log('val', value);
 
   useEffect(() => {
     if (constraintsRef?.current) {
@@ -60,7 +58,7 @@ export const RangeSlider = ({
             className="range-slider__knob"
             drag="x"
             initial={{
-              x: mapRange(defaultValue, min, max, 0, trackWidth),
+              x: mapRange(defaultValue * 8.535, min, max, 0, trackWidth),
             }}
             animate={controls}
             dragMomentum={false}

@@ -50,6 +50,7 @@ import { NotificationsPage } from './NotificationsPage';
 import { ObjectCreateFeedbackPage } from './ObjectCreateFeedbackPage';
 import { ObjectFeedbackPage } from './ObjectFeedbackPage';
 import { ObjectNewsPage } from './ObjectNewsPage';
+import { OfUsePage } from './OfUsePage';
 import { OpenSoonPage } from './OpenSoonPage';
 import { PreferencesPage } from './PreferencesPage';
 import { PresentCardPage } from './PresentCardPage';
@@ -57,12 +58,15 @@ import { PrivacyPage } from './PrivacyPage';
 import { RegistrationObjectPage } from './RegistrationObjectPage';
 import { RegistrationPage } from './RegistrationPage';
 import { RootRouter } from './RootRouter';
+import { RssNewsPage } from './RssNewsPage';
+import { RssProductsPage } from './RssProductsPage';
 import { SchemaPage } from './SchemaPage';
 import { SelectProfile } from './SelectProfilePage';
 import { SliderPage } from './SliderPage';
 import { SMSPage } from './SMSPage';
 import { SortPage } from './SortPage';
 import { StatisticPage } from './StatisticPage';
+import { TermsAndConditionsPage } from './TermsAndConditionsPage';
 import { Test } from './Test';
 import { TransferPage } from './TransferPage';
 import { UserAccount } from './UserAccount';
@@ -97,30 +101,38 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      {/* <Route
-        path={routes.userObject}
+      <Route
+        path={routes.termsAndConditions}
         element={
           <RootRouter>
-            <UserObjectPage />
+            <TermsAndConditionsPage />
           </RootRouter>
         }
-      /> */}
-      {/* <Route
-        path={routes.userCompetition}
+      />
+      <Route
+        path={routes.rssNews}
         element={
           <RootRouter>
-            <UserCompetitionPage />
+            <RssNewsPage />
           </RootRouter>
         }
-      /> */}
-      {/* <Route
-        path={routes.userGuide}
+      />
+      <Route
+        path={routes.ofUse}
         element={
           <RootRouter>
-            <UserGuidePage />
+            <OfUsePage />
           </RootRouter>
         }
-      /> */}
+      />
+      <Route
+        path={routes.rssProducts}
+        element={
+          <RootRouter>
+            <RssProductsPage />
+          </RootRouter>
+        }
+      />
       <Route
         path={routes.userAccount}
         element={

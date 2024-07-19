@@ -40,7 +40,6 @@ export const SearchSportModal = () => {
           type="competitions"
           handler={competitionsId => {
             // TODO: send to back id competitions
-            console.log(competitionsId);
           }}
         />
       </div>

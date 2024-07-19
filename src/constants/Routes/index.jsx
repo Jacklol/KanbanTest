@@ -67,4 +67,8 @@ export const routes = {
   deleteCard: '/delete-card',
   privacy: '/privacy',
   cookies: '/cookies',
+  termsAndConditions: '/terms-and-conditions',
+  rssNews: '/rss-news',
+  ofUse: '/of-use',
+  rssProducts: '/rss-products',
 };

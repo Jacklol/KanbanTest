@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { Icon } from '../../components/Icon';
+import { LoaderComponent } from '../../components';
 import { px } from '../../constants/Px';
 import { BackButton } from '../../new-architecture/shared';
 import { parseMarkdown } from '../../new-architecture/utils';
-import { TypesIcon } from '../../types/TypesIcon';
 
 export const PrivacyPage = () => {
   const [data, setData] = useState();
+  const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const handleClose = () => {
@@ -20,31 +20,35 @@ export const PrivacyPage = () => {
   }, [pathname]);
 
   useEffect(() => {
+    setIsLoading(true);
     fetch(
       `${import.meta.env.VITE_REACT_APP_API_ADMIN}/api/content-pages?populate=deep&filters[title][$eq]=Privacy`,
     )
       .then(response => response.json())
       .then(d => {
         setData(d?.data?.[0]?.attributes?.content);
+        setIsLoading(false);
       });
   }, []);
 
   return (
-    <div className="h-full w-full max-w-[768px] bg-white">
-      <div className="scrollable-container h-full">
-        <div className="global-container">
-          <div className="scrollable-container max-h-full">
-            <BackButton onClick={handleClose} marker />
-          </div>
-          <main>
-            <div
-              className="privacy-page bg-white"
-              style={{
-                padding: `${px(20)} ${px(12)} ${px(60)} ${px(15)}`,
-              }}
-              dangerouslySetInnerHTML={parseMarkdown(data)}
-            >
-              {/* <h1
+    <>
+      {isLoading && <LoaderComponent />}
+      <div className="h-full w-full max-w-[768px] bg-white">
+        <div className="scrollable-container h-full">
+          <div className="global-container">
+            <div className="scrollable-container max-h-full">
+              <BackButton onClick={handleClose} marker />
+            </div>
+            <main>
+              <div
+                className="privacy-page bg-white"
+                style={{
+                  padding: `${px(20)} ${px(12)} ${px(60)} ${px(15)}`,
+                }}
+                dangerouslySetInnerHTML={parseMarkdown(data)}
+              >
+                {/* <h1
                 className="text-start font-light"
                 style={{
                   fontSize: px(32),
@@ -446,10 +450,11 @@ export const PrivacyPage = () => {
                 </a>
                 .
               </p> */}
-            </div>
-          </main>
+              </div>
+            </main>
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };

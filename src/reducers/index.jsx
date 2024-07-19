@@ -9,6 +9,7 @@ import { contacts } from './contacts';
 import { event, eventObject } from './event';
 import { eventReview, eventReviewNoAuth } from './event-review';
 import { favourites } from './favourites';
+import { filter } from './filters';
 import { guide } from './guide';
 import { loaders } from './loaders/index';
 import { location } from './location';
@@ -54,6 +55,7 @@ export const createRootReducer = () => {
     card,
     competition,
     guide,
+    filter,
   });
 
   return (state, action) =>

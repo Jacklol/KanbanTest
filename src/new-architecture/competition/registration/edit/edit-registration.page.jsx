@@ -17,7 +17,12 @@ import { deleteCompetitionEvent, updateCompetitionEvent } from '../../../../acti
 import ad7Image from '../../../../assets/images/ads/7.png';
 import ad9Image from '../../../../assets/images/ads/9.png';
 import competition from '../../../../assets/images/competition.png';
-import { Banner, CardInformation, TruncatedComponent, TruncatedText } from '../../../../components';
+import {
+  Banner,
+  CardInformation,
+  LoaderComponent,
+  TruncatedComponent,
+} from '../../../../components';
 import { blockTheAccountPageTimeData } from '../../../../constants/Component';
 import { px } from '../../../../constants/Px';
 import { TypesIcon } from '../../../../types/TypesIcon';
@@ -32,6 +37,8 @@ export const CompetitionRegistrationEditPage = () => {
   const [information, setInformation] = useState();
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const [isLoading, setIsLoading] = useState(false);
+  const [load, isLoad] = useState(false);
 
   const {
     data: { competitions },
@@ -67,6 +74,7 @@ export const CompetitionRegistrationEditPage = () => {
 
   return (
     <>
+      {isLoading && <LoaderComponent />}
       <div className="global-container">
         <div className="fixed top-0 z-10 w-full bg-[white]">
           <BackButton
@@ -92,7 +100,7 @@ export const CompetitionRegistrationEditPage = () => {
               <p style={{ fontSize: px(15), lineHeight: px(20), textAlign: 'center' }}>
                 {competitions?.length === 0
                   ? 'Добавьте соревнование'
-                  : 'Виртуальные карты лояльности'}
+                  : 'Мастерство. Достижения. Слава'}
               </p>
             </div>
             <Swiper
@@ -246,26 +254,6 @@ export const CompetitionRegistrationEditPage = () => {
                   Место проведения
                 </p>
                 <TruncatedComponent text={competitions[activeIndex]?.placeDescription} />
-                {/* <TruncatedText
-                  data={{
-                    textBefore:
-                      competitions[activeIndex]?.placeDescription &&
-                      `${competitions[activeIndex]?.placeDescription
-                        ?.replace('\n', '&#10;')
-                        ?.slice(0, 75)}`,
-                    textAfter: competitions[activeIndex]?.placeDescription.replace('\n', '&#10;'),
-                    lines: 3,
-                    textLength: 75,
-                  }}
-                  className="break-words"
-                  style={{
-                    fontSize: px(15),
-                    lineHeight: px(20),
-                    fontWeight: 400,
-                    whiteSpace: 'pre-wrap',
-                    overflowWrap: 'break-word',
-                  }}
-                /> */}
               </div>
 
               <div style={{ marginBottom: px(10) }}>
@@ -357,26 +345,6 @@ export const CompetitionRegistrationEditPage = () => {
                   Организаторы
                 </p>
                 <TruncatedComponent text={competitions[activeIndex]?.sponsors} />
-                {/* <TruncatedText
-                  data={{
-                    textBefore:
-                      competitions[activeIndex]?.sponsors &&
-                      `${competitions[activeIndex]?.sponsors
-                        ?.replace('\n', '&#10;')
-                        ?.slice(0, 75)}`,
-                    textAfter: competitions[activeIndex]?.sponsors.replace('\n', '&#10;'),
-                    lines: 3,
-                    textLength: 75,
-                  }}
-                  className="break-words"
-                  style={{
-                    fontSize: px(15),
-                    lineHeight: px(20),
-                    fontWeight: 400,
-                    whiteSpace: 'pre-wrap',
-                    overflowWrap: 'break-word',
-                  }}
-                /> */}
               </div>
 
               <div className="flex items-center justify-between" style={{ marginBottom: px(10) }}>
@@ -606,26 +574,6 @@ export const CompetitionRegistrationEditPage = () => {
                   Количество участников
                 </p>
                 <TruncatedComponent text={competitions[activeIndex]?.perticipantsNumber} />
-                {/* <TruncatedText
-                  data={{
-                    textBefore:
-                      competitions[activeIndex]?.perticipantsNumber &&
-                      `${competitions[activeIndex]?.perticipantsNumber
-                        ?.replace('\n', '&#10;')
-                        ?.slice(0, 75)}`,
-                    textAfter: competitions[activeIndex]?.perticipantsNumber.replace('\n', '&#10;'),
-                    lines: 3,
-                    textLength: 75,
-                  }}
-                  className="break-words"
-                  style={{
-                    fontSize: px(15),
-                    lineHeight: px(20),
-                    fontWeight: 400,
-                    whiteSpace: 'pre-wrap',
-                    overflowWrap: 'break-word',
-                  }}
-                /> */}
               </div>
 
               <div style={{ marginBottom: px(10) }}>
@@ -654,26 +602,6 @@ export const CompetitionRegistrationEditPage = () => {
                   Призовой фонд
                 </p>
                 <TruncatedComponent text={competitions[activeIndex]?.prizePool} />
-                {/* <TruncatedText
-                  data={{
-                    textBefore:
-                      competitions[activeIndex]?.prizePool &&
-                      `${competitions[activeIndex]?.prizePool
-                        ?.replace('\n', '&#10;')
-                        ?.slice(0, 75)}`,
-                    textAfter: competitions[activeIndex]?.prizePool.replace('\n', '&#10;'),
-                    lines: 3,
-                    textLength: 75,
-                  }}
-                  className="break-words"
-                  style={{
-                    fontSize: px(15),
-                    lineHeight: px(20),
-                    fontWeight: 400,
-                    whiteSpace: 'pre-wrap',
-                    overflowWrap: 'break-word',
-                  }}
-                /> */}
               </div>
 
               <div style={{ paddingBottom: px(10) }}>
@@ -681,29 +609,6 @@ export const CompetitionRegistrationEditPage = () => {
                   Сумма взносов
                 </p>
                 <TruncatedComponent text={competitions[activeIndex]?.contributionsAmount} />
-                {/* <TruncatedText
-                  data={{
-                    textBefore:
-                      competitions[activeIndex]?.contributionsAmount &&
-                      `${competitions[activeIndex]?.contributionsAmount
-                        ?.replace('\n', '&#10;')
-                        ?.slice(0, 75)}`,
-                    textAfter: competitions[activeIndex]?.contributionsAmount.replace(
-                      '\n',
-                      '&#10;',
-                    ),
-                    lines: 3,
-                    textLength: 75,
-                  }}
-                  className="break-words"
-                  style={{
-                    fontSize: px(15),
-                    lineHeight: px(20),
-                    fontWeight: 400,
-                    whiteSpace: 'pre-wrap',
-                    overflowWrap: 'break-word',
-                  }}
-                /> */}
               </div>
             </div>
 
@@ -900,26 +805,6 @@ export const CompetitionRegistrationEditPage = () => {
                             1. Календарь
                           </p>
                           <TruncatedComponent text={competitions[activeIndex]?.rules[0]} />
-                          {/* <TruncatedText
-                            data={{
-                              textBefore:
-                                competitions[activeIndex]?.rules[0] &&
-                                `${competitions[activeIndex]?.rules[0]
-                                  ?.replace('\n', '&#10;')
-                                  ?.slice(0, 75)}`,
-                              textAfter: competitions[activeIndex]?.rules[0].replace('\n', '&#10;'),
-                              lines: 3,
-                              textLength: 75,
-                            }}
-                            className="break-words"
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                              fontWeight: 400,
-                              whiteSpace: 'pre-wrap',
-                              overflowWrap: 'break-word',
-                            }}
-                          /> */}
                         </div>
 
                         <div>
@@ -934,26 +819,6 @@ export const CompetitionRegistrationEditPage = () => {
                             2. Основные положения
                           </p>
                           <TruncatedComponent text={competitions[activeIndex]?.rules[1]} />
-                          {/* <TruncatedText
-                            data={{
-                              textBefore:
-                                competitions[activeIndex]?.rules[1] &&
-                                `${competitions[activeIndex]?.rules[1]
-                                  ?.replace('\n', '&#10;')
-                                  ?.slice(0, 75)}`,
-                              textAfter: competitions[activeIndex]?.rules[1].replace('\n', '&#10;'),
-                              lines: 3,
-                              textLength: 75,
-                            }}
-                            className="break-words"
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                              fontWeight: 400,
-                              whiteSpace: 'pre-wrap',
-                              overflowWrap: 'break-word',
-                            }}
-                          /> */}
                         </div>
 
                         <div>
@@ -968,26 +833,6 @@ export const CompetitionRegistrationEditPage = () => {
                             3. Регистрация. Взносы
                           </p>
                           <TruncatedComponent text={competitions[activeIndex]?.rules[2]} />
-                          {/* <TruncatedText
-                            data={{
-                              textBefore:
-                                competitions[activeIndex]?.rules[2] &&
-                                `${competitions[activeIndex]?.rules[2]
-                                  ?.replace('\n', '&#10;')
-                                  ?.slice(0, 75)}`,
-                              textAfter: competitions[activeIndex]?.rules[2].replace('\n', '&#10;'),
-                              lines: 3,
-                              textLength: 75,
-                            }}
-                            className="break-words"
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                              fontWeight: 400,
-                              whiteSpace: 'pre-wrap',
-                              overflowWrap: 'break-word',
-                            }}
-                          /> */}
                         </div>
 
                         <div>
@@ -1002,26 +847,6 @@ export const CompetitionRegistrationEditPage = () => {
                             4. Результаты
                           </p>
                           <TruncatedComponent text={competitions[activeIndex]?.rules[3]} />
-                          {/* <TruncatedText
-                            data={{
-                              textBefore:
-                                competitions[activeIndex]?.rules[3] &&
-                                `${competitions[activeIndex]?.rules[3]
-                                  ?.replace('\n', '&#10;')
-                                  ?.slice(0, 75)}`,
-                              textAfter: competitions[activeIndex]?.rules[3].replace('\n', '&#10;'),
-                              lines: 3,
-                              textLength: 75,
-                            }}
-                            className="break-words"
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                              fontWeight: 400,
-                              whiteSpace: 'pre-wrap',
-                              overflowWrap: 'break-word',
-                            }}
-                          /> */}
                         </div>
 
                         <div>
@@ -1036,26 +861,6 @@ export const CompetitionRegistrationEditPage = () => {
                             5. Рейтинг команд
                           </p>
                           <TruncatedComponent text={competitions[activeIndex]?.rules[4]} />
-                          {/* <TruncatedText
-                            data={{
-                              textBefore:
-                                competitions[activeIndex]?.rules[4] &&
-                                `${competitions[activeIndex]?.rules[4]
-                                  ?.replace('\n', '&#10;')
-                                  ?.slice(0, 75)}`,
-                              textAfter: competitions[activeIndex]?.rules[4].replace('\n', '&#10;'),
-                              lines: 3,
-                              textLength: 75,
-                            }}
-                            className="break-words"
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                              fontWeight: 400,
-                              whiteSpace: 'pre-wrap',
-                              overflowWrap: 'break-word',
-                            }}
-                          /> */}
                         </div>
 
                         <div>
@@ -1070,26 +875,6 @@ export const CompetitionRegistrationEditPage = () => {
                             6. Основные правила
                           </p>
                           <TruncatedComponent text={competitions[activeIndex]?.rules[5]} />
-                          {/* <TruncatedText
-                            data={{
-                              textBefore:
-                                competitions[activeIndex]?.rules[5] &&
-                                `${competitions[activeIndex]?.rules[5]
-                                  ?.replace('\n', '&#10;')
-                                  ?.slice(0, 75)}`,
-                              textAfter: competitions[activeIndex]?.rules[5].replace('\n', '&#10;'),
-                              lines: 3,
-                              textLength: 75,
-                            }}
-                            className="break-words"
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                              fontWeight: 400,
-                              whiteSpace: 'pre-wrap',
-                              overflowWrap: 'break-word',
-                            }}
-                          /> */}
                         </div>
 
                         <div>
@@ -1104,26 +889,6 @@ export const CompetitionRegistrationEditPage = () => {
                             7. Нарушения правил
                           </p>
                           <TruncatedComponent text={competitions[activeIndex]?.rules[6]} />
-                          {/* <TruncatedText
-                            data={{
-                              textBefore:
-                                competitions[activeIndex]?.rules[6] &&
-                                `${competitions[activeIndex]?.rules[6]
-                                  ?.replace('\n', '&#10;')
-                                  ?.slice(0, 75)}`,
-                              textAfter: competitions[activeIndex]?.rules[6].replace('\n', '&#10;'),
-                              lines: 3,
-                              textLength: 75,
-                            }}
-                            className="break-words"
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                              fontWeight: 400,
-                              whiteSpace: 'pre-wrap',
-                              overflowWrap: 'break-word',
-                            }}
-                          /> */}
                         </div>
                       </div>
                     ),
@@ -1153,6 +918,7 @@ export const CompetitionRegistrationEditPage = () => {
                   borderRadius={0}
                   /* disabled={loading} */
                   onClick={async () => {
+                    isLoad(true);
                     // eslint-disable-next-line unicorn/prefer-ternary
                     await dispatch(
                       updateCompetitionEvent({
@@ -1162,12 +928,17 @@ export const CompetitionRegistrationEditPage = () => {
                         id: competitions[activeIndex]?.id,
                       }),
                     );
-                    updateCompetition();
+                    await updateCompetition();
+                    isLoad(false);
                   }}
                 >
-                  {competitions[activeIndex]?.isRegistrationOpen
-                    ? 'Остановить регистрацию'
-                    : 'Запустить регистрацию'}
+                  {load ? (
+                    <span className="loader-btn" />
+                  ) : competitions[activeIndex]?.isRegistrationOpen ? (
+                    'Остановить регистрацию'
+                  ) : (
+                    'Запустить регистрацию'
+                  )}
                 </Button>
               </div>
               <p
@@ -1181,8 +952,10 @@ export const CompetitionRegistrationEditPage = () => {
                   color: '#FA0303',
                 }}
                 onClick={async () => {
+                  setIsLoading(true);
                   await dispatch(deleteCompetitionEvent(competitions[activeIndex]?.id));
-                  updateCompetition();
+                  await updateCompetition();
+                  setIsLoading(false);
                 }}
               >
                 Удалить форму регистрации

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
@@ -6,6 +6,7 @@ import { Icon } from './Icon';
 
 export const TariffCard = ({
   price,
+  showPrice = true,
   startTime,
   endTime,
   typeTime,
@@ -15,15 +16,21 @@ export const TariffCard = ({
   promotion,
   discount,
   priceDiscountAction,
-  border,
+  checked = false,
+  handler = () => {},
+  borderColor = 'none',
 }) => (
-  <div
+  <button
+    type="button"
+    onClick={() => {
+      handler();
+    }}
     style={{
       width: px(90),
-      height: px(149),
+      height: showPrice ? px(149) : px(115),
       borderRadius: px(15),
       padding: `${px(7)} ${px(4)} ${px(10)} ${px(5)}`,
-      border: border ? `1px solid ${border}` : 'none',
+      border: borderColor ? `1px solid ${borderColor}` : 'none',
     }}
     className={`${bgClassName || 'bg-[#212B35]'} flex flex-col items-center ${
       disabled ? 'opacity-30' : ''
@@ -74,72 +81,80 @@ export const TariffCard = ({
       }}
       className="font-normal text-[#FFFFFF]"
     >
-      {typeTime.toUpperCase()}
+      {typeTime?.toUpperCase()}
     </p>
-    <p
-      style={{
-        fontSize: px(10),
-        lineHeight: px(13),
-      }}
-      className="font-light text-[#FFFFFF] opacity-50"
-    >
-      стоимость от
-    </p>
-    {priceDiscountAction === 'discount' && (
-      <p
-        style={{
-          fontSize: px(20),
-          lineHeight: px(26),
-        }}
-        className={`${
-          priceColor ? `text-[${priceColor}]` : discount === 0 ? 'text-[#39CA1C]' : 'text-[#FF0A0A]'
-        } font-normal`}
-      >
-        {(discount && price ? Math.min(discount, price) : price) || 0}
-      </p>
+    {showPrice && (
+      <div>
+        <p
+          style={{
+            fontSize: px(10),
+            lineHeight: px(13),
+          }}
+          className="font-light text-[#FFFFFF] opacity-50"
+        >
+          стоимость от
+        </p>
+        {priceDiscountAction === 'discount' && (
+          <p
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+            }}
+            className={`${
+              priceColor
+                ? `text-[${priceColor}]`
+                : discount === 0
+                  ? 'text-[#39CA1C]'
+                  : 'text-[#FF0A0A]'
+            } font-normal`}
+          >
+            {(discount && price ? Math.ceil(Math.min(discount, price)) : price) || 0}
+          </p>
+        )}
+        {priceDiscountAction === 'action' && (
+          <p
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+            }}
+            className={`${
+              priceColor
+                ? `text-[${priceColor}]`
+                : promotion === 0
+                  ? 'text-[#39CA1C]'
+                  : 'text-[#FF0A0A]'
+            } font-normal`}
+          >
+            {(promotion && price ? Math.ceil(Math.min(promotion, price)) : price) || 0}
+          </p>
+        )}
+        {priceDiscountAction === 'price' && (
+          <p
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+              color: priceColor ?? '#39CA1C',
+            }}
+            className="font-normal"
+          >
+            {price || '0000'}
+          </p>
+        )}
+        {!priceDiscountAction && (
+          <p
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+              color: priceColor ?? '#39CA1C',
+            }}
+            className="font-normal"
+          >
+            {price || '0000'}
+          </p>
+        )}
+      </div>
     )}
-    {priceDiscountAction === 'action' && (
-      <p
-        style={{
-          fontSize: px(20),
-          lineHeight: px(26),
-        }}
-        className={`${
-          priceColor
-            ? `text-[${priceColor}]`
-            : promotion === 0
-              ? 'text-[#39CA1C]'
-              : 'text-[#FF0A0A]'
-        } font-normal`}
-      >
-        {(promotion && price ? Math.min(promotion, price) : price) || 0}
-      </p>
-    )}
-    {priceDiscountAction === 'price' && (
-      <p
-        style={{
-          fontSize: px(20),
-          lineHeight: px(26),
-          color: priceColor ?? '#39CA1C',
-        }}
-        className="font-normal"
-      >
-        {price || '0000'}
-      </p>
-    )}
-    {!priceDiscountAction && (
-      <p
-        style={{
-          fontSize: px(20),
-          lineHeight: px(26),
-          color: priceColor ?? '#39CA1C',
-        }}
-        className="font-normal"
-      >
-        {price || '0000'}
-      </p>
-    )}
-  </div>
+  </button>
 );
 
 export default TariffCard;
