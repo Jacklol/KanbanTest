@@ -35,9 +35,9 @@ export const TermsAndConditionsPage = () => {
       </div>
       <main>
         <div
-          className="agreement privacy-page bg-white"
+          className="agreement terms-page bg-white"
           style={{
-            padding: `${px(20)} ${px(12)} ${px(60)} ${px(15)}`,
+            padding: `${px(20)} ${px(15)} ${px(60)} ${px(15)}`,
           }}
           dangerouslySetInnerHTML={parseMarkdown(data)}
         />

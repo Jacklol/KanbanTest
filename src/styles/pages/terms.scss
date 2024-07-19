@@ -1,0 +1,61 @@
+.terms-page {
+  & h1 {
+    font-size: px(31);
+    line-height: px(32);
+    text-align: left;
+    font-weight: 300;
+  }
+  & h2 {
+    font-size: px(20);
+    line-height: px(26);
+    padding-top: px(30);
+    padding-bottom: px(10);
+    text-align: left;
+    font-weight: 400;
+  }
+  & p {
+    font-size: px(15);
+    line-height: px(20);
+    text-align: left;
+    font-weight: 400;
+  }
+
+  & ol li {
+    list-style: decimal;
+    list-style-position: inside;
+    font-size: px(15);
+    line-height: px(20);
+    text-align: left;
+    font-weight: 400;
+    }
+
+  & ul:first-of-type {
+    margin-top: px(-20);
+    } 
+
+  & ul li {
+    // list-style: decimal;
+    list-style-position: inside;
+    list-style-type: "- ";
+    font-size: px(15);
+    line-height: px(20);
+    text-align: left;
+    font-weight: 400;
+    }
+
+    ul li p, ol li p {
+      display: inline;
+      font-size: px(15);
+      line-height: px(20);
+      text-align: left;
+      font-weight: 400;
+      }
+
+  & a {
+    font-size: px(15);
+    line-height: px(20);
+    text-align: left;
+    font-weight: 400;
+    color: #0A84FE;
+  }
+}
