@@ -29,8 +29,18 @@ export const BookableObject = () => {
 
   const {
     setData: setBooking,
-    data: { locations, object, ticketId, previewObjectData, dataForReservation, reservationFromId },
+    data: {
+      locations,
+      object,
+      ticketId,
+      previewObjectData,
+      dataForReservation,
+      reservationFromId,
+      user,
+    },
   } = useBooking();
+
+  const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
 
   useLayoutEffect(() => {
     if (previewObjectData) {
@@ -47,7 +57,6 @@ export const BookableObject = () => {
       });
     }
   }, [locations]);
-
 
   const handleOnClickShare = async () => {
     if (navigator?.share) {
@@ -960,8 +969,18 @@ export const BookableObject = () => {
             onClick={() => {
               dispatch(setObjectReservation(dataForReservation))
                 .then(responce => {
-                  if (responce?.payload?.data) {
-                    window.location.href = responce.payload.data;
+                  const {
+                    payload: { data },
+                  } = responce ?? {};
+
+                  if (data) {
+                    if (!isUserOwnerObject) {
+                      window.location.href = data?.paymentLink;
+                    }
+
+                    if (isUserOwnerObject) {
+                      navigate(`/booking/${object?.id}/bookable-object/ticket/${data?.id}`);
+                    }
                   }
                 })
                 .catch(error => console.error(error));
