@@ -582,11 +582,21 @@ export const SectorSelection = () => {
 
           if (isUserOwnerObject) {
             if (item.type === ReservetionsTypes.PAUSE) {
-              setShowButtonSportPauseForOwner({ type: ReservetionsTypes.PAUSE, id: item?.id });
+              setShowButtonSportPauseForOwner({
+                type: ReservetionsTypes.PAUSE,
+                id: item?.id,
+                startDate: new Date(item.startDate),
+                endDate: new Date(item.endDate),
+              });
             }
 
             if (item.type === ReservetionsTypes.SPORT) {
-              setShowButtonSportPauseForOwner({ type: ReservetionsTypes.SPORT, id: item?.id });
+              setShowButtonSportPauseForOwner({
+                type: ReservetionsTypes.SPORT,
+                id: item?.id,
+                startDate: new Date(item.startDate),
+                endDate: new Date(item.endDate),
+              });
             }
           }
         },

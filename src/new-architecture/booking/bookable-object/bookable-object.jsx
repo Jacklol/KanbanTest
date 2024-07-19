@@ -91,6 +91,7 @@ export const BookableObject = () => {
         guestsCount,
         helpersCount,
         postPayCost,
+        totalCost,
         economy,
         prePayPercent,
       } = reservationFromId ?? {};
@@ -123,7 +124,7 @@ export const BookableObject = () => {
           value: CategoryTypes[sections[0]?.location?.type] ?? '-',
           color: 'white',
         },
-        coast: { title: 'СТОИМОСТЬ (₽)', value: cost ?? '-', color: 'white' },
+        coast: { title: 'СТОИМОСТЬ (₽)', value: totalCost ?? '-', color: 'white' },
         economy: {
           title: 'ЭКОНОМИЯ (₽)',
           value: economy ?? '-',
@@ -184,6 +185,7 @@ export const BookableObject = () => {
         guestsCount,
         helpersCount,
         postPayCost,
+        totalCost,
         economy,
         prePayPercent,
       } = previewObjectData ?? {};
@@ -216,7 +218,7 @@ export const BookableObject = () => {
           value: CategoryTypes[sections[0]?.location?.type] ?? '-',
           color: 'white',
         },
-        coast: { title: 'СТОИМОСТЬ (₽)', value: cost ?? '-', color: 'white' },
+        coast: { title: 'СТОИМОСТЬ (₽)', value: totalCost ?? '-', color: 'white' },
         economy: {
           title: 'ЭКОНОМИЯ (₽)',
           value: economy ?? '-',
