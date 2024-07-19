@@ -6,7 +6,7 @@ import { SubscriptionCooperationTitle } from '../subscription-cooperation-title'
 import { SubscriptionPeriod } from '../subscription-period';
 
 const RadioLabel = props => {
-  const { title, description, warningText, isNewLineWarning = true, link } = props;
+  const { title, description, warningText, isNewLineWarning = true, link, onClick } = props;
   return (
     <div>
       <p>{title}</p>
@@ -21,6 +21,7 @@ const RadioLabel = props => {
           className="text-black underline"
           style={{ fontSize: px(15), lineHeight: px(20) }}
           href="test"
+          onClick={onClick}
         >
           Условия и Правила
         </a>
@@ -30,7 +31,7 @@ const RadioLabel = props => {
 };
 
 const CooperationItem = props => {
-  const { onChange, radioItems, title, description, containerStyles, value } = props;
+  const { onChange, onClick, radioItems, title, description, containerStyles, value } = props;
 
   const items = useMemo(
     () =>
@@ -39,6 +40,7 @@ const CooperationItem = props => {
         id: index,
         label: <RadioLabel {...radioProps} />,
         value,
+        onClick,
         styles: { border: 'none' },
       })),
     [radioItems],
