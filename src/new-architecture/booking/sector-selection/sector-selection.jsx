@@ -1395,13 +1395,15 @@ export const SectorSelection = () => {
               onClick={() => {
                 if (isUserOwnerObject) {
                   setBooking({
-                    pauseSportPageType:
-                      showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
-                        ? LocationTypes.SPORT
-                        : LocationTypes.PAUSE,
-                    competitionId: showButtonSportPauseForOwner?.id,
-                    startDate: showButtonSportPauseForOwner.startDate,
-                    endDate: showButtonSportPauseForOwner.endDate,
+                    competitionData: {
+                      pauseSportPageType:
+                        showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
+                          ? LocationTypes.SPORT
+                          : LocationTypes.PAUSE,
+                      competitionId: showButtonSportPauseForOwner?.id,
+                      startDate: showButtonSportPauseForOwner.startDate,
+                      endDate: showButtonSportPauseForOwner.endDate,
+                    },
                   });
                   navigate(`/booking/${object?.id}/pause-sport`);
                 }
