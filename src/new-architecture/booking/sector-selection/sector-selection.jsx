@@ -582,11 +582,21 @@ export const SectorSelection = () => {
 
           if (isUserOwnerObject) {
             if (item.type === ReservetionsTypes.PAUSE) {
-              setShowButtonSportPauseForOwner({ type: ReservetionsTypes.PAUSE, id: item?.id });
+              setShowButtonSportPauseForOwner({
+                type: ReservetionsTypes.PAUSE,
+                id: item?.id,
+                startDate: new Date(item.startDate),
+                endDate: new Date(item.endDate),
+              });
             }
 
             if (item.type === ReservetionsTypes.SPORT) {
-              setShowButtonSportPauseForOwner({ type: ReservetionsTypes.SPORT, id: item?.id });
+              setShowButtonSportPauseForOwner({
+                type: ReservetionsTypes.SPORT,
+                id: item?.id,
+                startDate: new Date(item.startDate),
+                endDate: new Date(item.endDate),
+              });
             }
           }
         },
@@ -616,7 +626,7 @@ export const SectorSelection = () => {
         // TODO: point color '#FE00FF' if item?.competition false
         color:
           (item?.type === ReservetionsTypes.PAUSE && '#FAFA06') ||
-          (item?.type === ReservetionsTypes.SPORT && item?.competition && '#FE00FF') ||
+          (item?.type === ReservetionsTypes.SPORT && '#FE00FF') ||
           (item?.type === ReservetionsTypes.DEFAULT && ''),
         canBookFirstDay: item?.firstDay,
         canBookLastDay: true,
@@ -964,6 +974,7 @@ export const SectorSelection = () => {
       isWithNorm: withNorm ?? false,
       optionIds: customRates ? [customRates?.filter(item => item.checked === true)?.id] : [],
     };
+
     setBooking({
       dataForReservation: data,
     });
