@@ -3,16 +3,17 @@ import { px } from '@utils';
 import React, { useLayoutEffect, useMemo, useState } from 'react';
 import QRCode from 'react-qr-code';
 import { useMatch, useNavigate } from 'react-router';
-import { ClosePopupLine } from '../../../assets/svgs/close-popup-line';
+
 import { TypesIcon } from '../../../types/TypesIcon';
 import { LogoIcon } from '../../icons';
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../shared';
 import { DraggableModal } from '../../shared/modal';
+import { ReservationStatus } from '../constants/types';
 import { useBooking } from '../hooks';
 
 export const Tiket = () => {
   const {
-    data: { object, user },
+    data: { object, user, reservationFromId },
   } = useBooking();
   const [objectId, setObjectId] = useState(null);
   const [ticketId, setTicketId] = useState(null);
@@ -199,7 +200,7 @@ export const Tiket = () => {
               {isUserOwnerObject && (
                 <div>
                   {/* TODO: get data from server about confirm or accept */}
-                  {true && (
+                  {reservationFromId?.status === ReservationStatus.CONFIRMED && (
                     <div
                       className="flex items-center justify-center shadow-md"
                       style={{
@@ -216,51 +217,52 @@ export const Tiket = () => {
                       />
                     </div>
                   )}
-                  {/* TODO: get data from server about confirm or accept */}
-                  {false && (
-                    <div
-                      className="flex flex-col items-center justify-center shadow-md"
-                      style={{
-                        width: px(130),
-                        height: px(130),
-                        borderRadius: px(15),
-                      }}
-                    >
-                      <Icon
-                        style={{ marginBottom: px(24) }}
-                        viewBox="0 0 41 41"
-                        width={px(41)}
-                        height={px(41)}
-                        type={TypesIcon.REDCLOSEMIN}
-                      />
-                      <p
-                        className="text-center font-normal"
+                  {reservationFromId?.status === ReservationStatus.REJECTED ||
+                    (reservationFromId?.status === ReservationStatus.CANCELLED && (
+                      <div
+                        className="flex flex-col items-center justify-center shadow-md"
                         style={{
-                          fontSize: px(15),
-                          lineHeight: px(18),
+                          width: px(130),
+                          height: px(130),
+                          borderRadius: px(15),
                         }}
                       >
-                        ОТМЕНА ИЛИ ОТКАЗ В ЗАЕЗДЕ
-                      </p>
-                    </div>
-                  )}
+                        <Icon
+                          style={{ marginBottom: px(24) }}
+                          viewBox="0 0 41 41"
+                          width={px(41)}
+                          height={px(41)}
+                          type={TypesIcon.REDCLOSEMIN}
+                        />
+                        <p
+                          className="text-center font-normal"
+                          style={{
+                            fontSize: px(15),
+                            lineHeight: px(18),
+                          }}
+                        >
+                          ОТМЕНА ИЛИ ОТКАЗ В ЗАЕЗДЕ
+                        </p>
+                      </div>
+                    ))}
                 </div>
               )}
-              {!isUserOwnerObject && (
-                <div
-                  className="flex items-center justify-center"
-                  style={{
-                    width: px(118),
-                    height: px(118),
-                    padding: px(5),
-                    backgroundColor: ticketId ? 'white' : 'none',
-                  }}
-                >
-                  <QRCode
-                    value={`${import.meta.env.VITE_REACT_APP_STATIC_URL}/booking/${objectId}/ticket/${ticketId}`}
-                  />
-                </div>
-              )}
+              {!isUserOwnerObject ||
+                (reservationFromId?.user?.id === user?.id && (
+                  <div
+                    className="flex items-center justify-center"
+                    style={{
+                      width: px(118),
+                      height: px(118),
+                      padding: px(5),
+                      backgroundColor: ticketId ? 'white' : 'none',
+                    }}
+                  >
+                    <QRCode
+                      value={`${import.meta.env.VITE_REACT_APP_STATIC_URL}/booking/${objectId}/ticket/${ticketId}`}
+                    />
+                  </div>
+                ))}
             </div>
           </div>
           <ScrollButtonsContainer>

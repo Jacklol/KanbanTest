@@ -42,22 +42,6 @@ export const BookableObject = () => {
 
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
 
-  useLayoutEffect(() => {
-    if (previewObjectData) {
-      localStorage.setItem('preview_object_data', JSON.stringify(previewObjectData));
-      localStorage.setItem('data_for_reservation', JSON.stringify(dataForReservation));
-    }
-  }, [previewObjectData]);
-
-  useLayoutEffect(() => {
-    if (!previewObjectData) {
-      setBooking({
-        previewObjectData: JSON.parse(localStorage.getItem('preview_object_data')),
-        dataForReservation: JSON.parse(localStorage.getItem('data_for_reservation')),
-      });
-    }
-  }, [locations]);
-
   const handleOnClickShare = async () => {
     if (navigator?.share) {
       try {
@@ -969,8 +953,12 @@ export const BookableObject = () => {
             onClick={() => {
               dispatch(setObjectReservation(dataForReservation))
                 .then(responce => {
+                  console.log('responce', responce);
+
                   const {
-                    payload: { data },
+                    payload: {
+                      data: { data },
+                    },
                   } = responce ?? {};
 
                   if (data) {
@@ -979,7 +967,7 @@ export const BookableObject = () => {
                     }
 
                     if (isUserOwnerObject) {
-                      navigate(`/booking/${object?.id}/bookable-object/ticket/${data?.id}`);
+                      navigate(`/booking/${object?.id}/ticket/${data?.id}`);
                     }
                   }
                 })
