@@ -10,6 +10,7 @@ import {
   Button,
   CustomAlert,
   FooterSlider,
+  LoaderComponent,
   SearchCardModal,
   TruncatedText,
 } from '../../components';
@@ -34,6 +35,7 @@ export const CardsTypesPage = () => {
   const [sortedCards, setSortedCards] = useState([]);
   const [disabledButtonDelete, setDisabledButtonDelete] = useState(false);
   const [showAlertDeleteCard, setShowAlertDeleteCard] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const handleComponentClick = id => {
     if (openDropdownIds.includes(id)) {
       setOpenDropdownIds(openDropdownIds.filter(item => item !== id));
@@ -54,7 +56,8 @@ export const CardsTypesPage = () => {
 
   useEffect(() => {
     if (activeId) {
-      dispatch(getCards({ eventId: activeId }));
+      setIsLoading(true);
+      dispatch(getCards({ eventId: activeId })).then(() => setIsLoading(false));
     }
   }, [activeId]);
 
@@ -83,242 +86,245 @@ export const CardsTypesPage = () => {
     }
   }, [cards]);
   return (
-    <div className="global-container">
-      <BackButton onClick={() => navigate('/user-object')} />
-      <main>
-        <div style={{ paddingBottom: px(80) }}>
-          <p
-            style={{
-              fontSize: px(32),
-              lineHeight: px(32),
-              paddingTop: px(26),
-              paddingBottom: px(5),
-            }}
-            className="text-center font-light"
-          >
-            Виды карт
-            <br /> и привилегии
-          </p>
-          <TruncatedText
-            data={{
-              textBefore: 'Виртуальные карты лояльности для постоянных гостей. Электро',
-              textAfter:
-                'Виртуальные карты лояльности для постоянных гостей. Электронные карты, повторяющие все условия и правила ваших пластиковых  карт. Предназначены для покупок и бронирований на платформе. Универсальные. Уникальные. Быстрые и безопасные. Создавайте и пользуйтесь.',
-              lines: 2,
-            }}
-            style={{
-              paddingLeft: px(27),
-              paddingRight: px(27),
-            }}
-          />
-          {cards?.length ? (
-            <>
-              <div
-                className="w-full"
-                style={{
-                  padding: `${px(16)} ${px(15)} ${px(0)} ${px(15)}`,
-                }}
-              >
-                <FooterSlider
-                  slidesPerView={2}
-                  gap={20}
-                  cards
-                  pagination
-                  onRealIndexChange={elem => setActiveIndex(elem)}
-                  centeredSlides
-                >
-                  {[...slider]
-                    .sort((a, b) => a.id - b.id)
-                    .map(item => (
-                      <SwiperSlide key={item?.id} className="swiper-slide">
-                        <div className="flex w-full justify-center" style={{ width: px(142) }}>
-                          <LoyalCard
-                            color="#fff"
-                            data={{
-                              openUntill: item?.cardDate,
-                              ownerName: 'Имя владельца',
-                              cardType: item?.name,
-                              percent: item?.percent,
-                              bgImg: item?.imageUrl,
-                              logo: {
-                                logoSrc: event?.EventAttachment?.filter(
-                                  attachment => attachment.type === 'LOGO',
-                                )[0]?.imageUrl,
-                                showLogo: item?.showLogo,
-                              },
-                            }}
-                          />
-                        </div>
-                      </SwiperSlide>
-                    ))}
-                </FooterSlider>
-              </div>
-              <div
-                className=" footer__dropdowns "
-                style={{
-                  background: 'white',
-                }}
-              >
-                <CardInformation
-                  pdd
-                  key={`cardInfoBlocks-${activeIndex}`}
-                  data={[
-                    {
-                      id: 1,
-                      title: { label: 'Имя карты' },
-                      value: sortedCards?.[activeIndex]?.name,
-                    },
-                    {
-                      id: 2,
-                      title: { label: 'Статус карты' },
-                      value: `${sortedCards?.[activeIndex]?.cardDiscount} %`,
-                    },
-                    {
-                      id: 3,
-                      title: { label: 'Срок действия' },
-                      value: sortedCards?.[activeIndex]?.activeDate,
-                    },
-                    {
-                      id: 4,
-                      title: { label: 'Условия получения' },
-                      value: sortedCards?.[activeIndex]?.receiptConditions,
-                    },
-                  ]}
-                />
-                <CardInformation
-                  key={`cardInfoDropDowns-${activeIndex}`}
-                  handleComponentClick={handleComponentClick}
-                  data={[
-                    {
-                      id: 1,
-                      title: { label: 'Общая информация' },
-                      text: sortedCards?.[activeIndex]?.generalInformation,
-                    },
-                    {
-                      id: 2,
-                      title: { label: 'Где применяется' },
-                      text: sortedCards?.[activeIndex]?.applicationScope,
-                    },
-                    {
-                      id: 3,
-                      title: { label: 'Соглашение' },
-                      text: sortedCards?.[activeIndex]?.agreement,
-                    },
-                    {
-                      id: 4,
-                      title: { label: 'Регламент использования' },
-                      text: sortedCards?.[activeIndex]?.useTerms,
-                    },
-                  ]}
-                  dropDown
-                />
-              </div>
-              <div style={{ paddingLeft: px(15), paddingRight: px(15) }}>
-                <Button
-                  onClick={onClickButtonDelete}
-                  className="w-full"
-                  height={60}
-                  borderRadius={0}
-                  marginTop={20}
-                  marginBottom={20}
-                  bgColor="#FA0303"
-                  color="#ffffff"
-                  disabled={disabledButtonDelete}
-                >
-                  Удалить карту
-                </Button>
-              </div>
-            </>
-          ) : (
-            <div
+    <>
+      {isLoading && <LoaderComponent />}
+      <div className="global-container">
+        <BackButton onClick={() => navigate('/user-object')} />
+        <main>
+          <div style={{ paddingBottom: px(80) }}>
+            <p
               style={{
-                paddingTop: px(20),
+                fontSize: px(32),
+                lineHeight: px(32),
+                paddingTop: px(26),
+                paddingBottom: px(5),
               }}
+              className="text-center font-light"
             >
-              <p
+              Виды карт
+              <br /> и привилегии
+            </p>
+            <TruncatedText
+              data={{
+                textBefore: 'Виртуальные карты лояльности для постоянных гостей. Электро',
+                textAfter:
+                  'Виртуальные карты лояльности для постоянных гостей. Электронные карты, повторяющие все условия и правила ваших пластиковых  карт. Предназначены для покупок и бронирований на платформе. Универсальные. Уникальные. Быстрые и безопасные. Создавайте и пользуйтесь.',
+                lines: 2,
+              }}
+              style={{
+                paddingLeft: px(27),
+                paddingRight: px(27),
+              }}
+            />
+            {cards?.length ? (
+              <>
+                <div
+                  className="w-full"
+                  style={{
+                    padding: `${px(16)} ${px(15)} ${px(0)} ${px(15)}`,
+                  }}
+                >
+                  <FooterSlider
+                    slidesPerView={2}
+                    gap={20}
+                    cards
+                    pagination
+                    onRealIndexChange={elem => setActiveIndex(elem)}
+                    centeredSlides
+                  >
+                    {[...slider]
+                      .sort((a, b) => a.id - b.id)
+                      .map(item => (
+                        <SwiperSlide key={item?.id} className="swiper-slide">
+                          <div className="flex w-full justify-center" style={{ width: px(142) }}>
+                            <LoyalCard
+                              color="#fff"
+                              data={{
+                                openUntill: item?.cardDate,
+                                ownerName: 'Имя владельца',
+                                cardType: item?.name,
+                                percent: item?.percent,
+                                bgImg: item?.imageUrl,
+                                logo: {
+                                  logoSrc: event?.EventAttachment?.filter(
+                                    attachment => attachment.type === 'LOGO',
+                                  )[0]?.imageUrl,
+                                  showLogo: item?.showLogo,
+                                },
+                              }}
+                            />
+                          </div>
+                        </SwiperSlide>
+                      ))}
+                  </FooterSlider>
+                </div>
+                <div
+                  className=" footer__dropdowns "
+                  style={{
+                    background: 'white',
+                  }}
+                >
+                  <CardInformation
+                    pdd
+                    key={`cardInfoBlocks-${activeIndex}`}
+                    data={[
+                      {
+                        id: 1,
+                        title: { label: 'Имя карты' },
+                        value: sortedCards?.[activeIndex]?.name,
+                      },
+                      {
+                        id: 2,
+                        title: { label: 'Статус карты' },
+                        value: `${sortedCards?.[activeIndex]?.cardDiscount} %`,
+                      },
+                      {
+                        id: 3,
+                        title: { label: 'Срок действия' },
+                        value: sortedCards?.[activeIndex]?.activeDate,
+                      },
+                      {
+                        id: 4,
+                        title: { label: 'Условия получения' },
+                        value: sortedCards?.[activeIndex]?.receiptConditions,
+                      },
+                    ]}
+                  />
+                  <CardInformation
+                    key={`cardInfoDropDowns-${activeIndex}`}
+                    handleComponentClick={handleComponentClick}
+                    data={[
+                      {
+                        id: 1,
+                        title: { label: 'Общая информация' },
+                        text: sortedCards?.[activeIndex]?.generalInformation,
+                      },
+                      {
+                        id: 2,
+                        title: { label: 'Где применяется' },
+                        text: sortedCards?.[activeIndex]?.applicationScope,
+                      },
+                      {
+                        id: 3,
+                        title: { label: 'Соглашение' },
+                        text: sortedCards?.[activeIndex]?.agreement,
+                      },
+                      {
+                        id: 4,
+                        title: { label: 'Регламент использования' },
+                        text: sortedCards?.[activeIndex]?.useTerms,
+                      },
+                    ]}
+                    dropDown
+                  />
+                </div>
+                <div style={{ paddingLeft: px(15), paddingRight: px(15) }}>
+                  <Button
+                    onClick={onClickButtonDelete}
+                    className="w-full"
+                    height={60}
+                    borderRadius={0}
+                    marginTop={20}
+                    marginBottom={20}
+                    bgColor="#FA0303"
+                    color="#ffffff"
+                    disabled={disabledButtonDelete}
+                  >
+                    Удалить карту
+                  </Button>
+                </div>
+              </>
+            ) : (
+              <div
                 style={{
-                  fontSize: px(20),
-                  lineHeight: px(26),
+                  paddingTop: px(20),
                 }}
-                className="text-center font-normal opacity-50"
               >
-                Карты не найдены
-              </p>
-            </div>
-          )}
-          <SearchCardModal
-            title="Клубные карты"
-            isOpen={showSearchCardModal}
-            onClose={() => setShowSearchCardModal(false)}
-            buttonTitle="Найти"
-          />
-          <ScrollButtonsContainer>
-            <CircleButton
-              onClick={() => navigate(`/add-loyal-card`)}
-              icon={{
-                type: TypesIcon.PLUSBIG,
-                viewBox: '0 0 24.846 24.847',
-                width: px(24.846),
-                height: px(24.847),
-              }}
-              className="text-[#0A84FE]"
+                <p
+                  style={{
+                    fontSize: px(20),
+                    lineHeight: px(26),
+                  }}
+                  className="text-center font-normal opacity-50"
+                >
+                  Карты не найдены
+                </p>
+              </div>
+            )}
+            <SearchCardModal
+              title="Клубные карты"
+              isOpen={showSearchCardModal}
+              onClose={() => setShowSearchCardModal(false)}
+              buttonTitle="Найти"
             />
-            {cards?.length > 0 && (
+            <ScrollButtonsContainer>
               <CircleButton
-                onClick={() => setShowSearchCardModal(true)}
+                onClick={() => navigate(`/add-loyal-card`)}
                 icon={{
-                  type: TypesIcon.SEARCH,
-                  viewBox: '0 0 22.357 22.357',
-                  width: px(22.357),
-                  height: px(22.357),
+                  type: TypesIcon.PLUSBIG,
+                  viewBox: '0 0 24.846 24.847',
+                  width: px(24.846),
+                  height: px(24.847),
                 }}
                 className="text-[#0A84FE]"
               />
-            )}
-            {cards?.length > 0 && (
-              <CircleButton
-                onClick={() =>
-                  navigate(`/present-card`, { state: { cardId: sortedCards?.[activeIndex]?.id } })
-                }
-                icon={{
-                  type: TypesIcon.SURPRISE,
-                  viewBox: '0 0 23.072 22.972',
-                  width: px(23.072),
-                  height: px(22.972),
+              {cards?.length > 0 && (
+                <CircleButton
+                  onClick={() => setShowSearchCardModal(true)}
+                  icon={{
+                    type: TypesIcon.SEARCH,
+                    viewBox: '0 0 22.357 22.357',
+                    width: px(22.357),
+                    height: px(22.357),
+                  }}
+                  className="text-[#0A84FE]"
+                />
+              )}
+              {cards?.length > 0 && (
+                <CircleButton
+                  onClick={() =>
+                    navigate(`/present-card`, { state: { cardId: sortedCards?.[activeIndex]?.id } })
+                  }
+                  icon={{
+                    type: TypesIcon.SURPRISE,
+                    viewBox: '0 0 23.072 22.972',
+                    width: px(23.072),
+                    height: px(22.972),
+                  }}
+                  className="text-[#0A84FE]"
+                />
+              )}
+              {sortedCards?.[activeIndex]?.ClubCardHolders?.filter(
+                item => item.status === 'ACTIVE' || item.status === 'BLOCKED',
+              )?.length > 0 && (
+                <CircleButton
+                  onClick={() => navigate(`/club-cards`)}
+                  icon={{
+                    type: TypesIcon.LIST,
+                    viewBox: '0 0 23.113 16.403',
+                    width: px(23.113),
+                    height: px(16.403),
+                  }}
+                  className="text-[#0A84FE]"
+                />
+              )}
+            </ScrollButtonsContainer>
+            {showAlertDeleteCard && (
+              <CustomAlert
+                onClickButtonSubmit={async () => {
+                  await dispatch(deleteCard({ cardId: sortedCards?.[activeIndex]?.id }));
+                  await dispatch(getCards({ eventId: activeId }));
+                  setShowAlertDeleteCard(false);
                 }}
-                className="text-[#0A84FE]"
+                onClickButtonClose={() => setShowAlertDeleteCard(false)}
+                title="Подтвердить удаление клубной карты?"
+                buttonLeftText="Отмена"
+                buttonRightText="Да"
               />
             )}
-            {sortedCards?.[activeIndex]?.ClubCardHolders?.filter(
-              item => item.status === 'ACTIVE' || item.status === 'BLOCKED',
-            )?.length > 0 && (
-              <CircleButton
-                onClick={() => navigate(`/club-cards`)}
-                icon={{
-                  type: TypesIcon.LIST,
-                  viewBox: '0 0 23.113 16.403',
-                  width: px(23.113),
-                  height: px(16.403),
-                }}
-                className="text-[#0A84FE]"
-              />
-            )}
-          </ScrollButtonsContainer>
-          {showAlertDeleteCard && (
-            <CustomAlert
-              onClickButtonSubmit={async () => {
-                await dispatch(deleteCard({ cardId: sortedCards?.[activeIndex]?.id }));
-                await dispatch(getCards({ eventId: activeId }));
-                setShowAlertDeleteCard(false);
-              }}
-              onClickButtonClose={() => setShowAlertDeleteCard(false)}
-              title="Подтвердить удаление клубной карты?"
-              buttonLeftText="Отмена"
-              buttonRightText="Да"
-            />
-          )}
-        </div>
-      </main>
-    </div>
+          </div>
+        </main>
+      </div>
+    </>
   );
 };
