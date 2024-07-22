@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux';
 
 import { deleteCustomRates } from '../../../../../../../actions/location';
 import { updatePrice } from '../../../../../../../actions/section-price';
-import { CustomAlert } from '../../../../../../../components';
+import { CustomAlert, LoaderComponent } from '../../../../../../../components';
 import { PickerInput } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
@@ -12,7 +12,7 @@ export const CustomRate = ({ customRate, index }) => {
   const dispatch = useDispatch();
   const [show, setShow] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
-
+  const [isLoading, setIsLoading] = useState(false);
   const {
     data: { locations, selectedLocationId, currentPriceGroup },
     setData: setProfile,
@@ -121,14 +121,9 @@ export const CustomRate = ({ customRate, index }) => {
     });
   }, []);
 
-  /* console.log('customRate', customRate);
-  console.log('index', index);
-  console.log('customRates', customRates);
-  console.log('currentPriceGroup', currentPriceGroup); */
-  console.log('customRates', customRates);
-
   return (
     <>
+      {isLoading && <LoaderComponent />}
       <div className="flex">
         <div className="flex w-full  items-center justify-between ">
           <div
@@ -220,8 +215,10 @@ export const CustomRate = ({ customRate, index }) => {
         <CustomAlert
           onClickButtonSubmit={() => {
             LocationCustomRates.filter(item => item.name === customRate.name).map(async item => {
+              setIsLoading(true);
               await dispatch(deleteCustomRates({ id: item.id }));
-              updateProfile();
+              await updateProfile();
+              setIsLoading(false);
             });
           }}
           onClickButtonClose={() => setShowAlert(false)}

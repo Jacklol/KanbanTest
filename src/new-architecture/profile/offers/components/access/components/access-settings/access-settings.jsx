@@ -148,7 +148,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
   }, []);
 
   return (
-    <div>
+    <div style={{ overflowX: 'hidden' }}>
       <p style={{ fontSize: px(20), lineHeight: px(27) }} className="font-normal">
         Период
       </p>

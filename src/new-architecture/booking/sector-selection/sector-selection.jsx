@@ -551,15 +551,12 @@ export const SectorSelection = () => {
     const { data } = objectReservations ?? {};
 
     const filteredData = data?.filter(item => {
-      if (item.status === ReservationStatus.CONFIRMED) {
-        return item?.sections?.filter(section => section?.id === selectedSectorId);
-      }
-
       if (
-        item.status === ReservationStatus.PENDING &&
-        moment(Date.now()).diff(item?.createdAt) / 1000 / 60 <= 15
+        item.status === ReservationStatus.CONFIRMED ||
+        (item.status === ReservationStatus.PENDING &&
+          moment(Date.now()).diff(item?.createdAt) / 1000 / 60 <= 15)
       ) {
-        return item?.sections?.filter(section => section?.id === selectedSectorId);
+        return item?.sections?.find(section => section?.id === selectedSectorId);
       }
     });
 
@@ -585,11 +582,21 @@ export const SectorSelection = () => {
 
           if (isUserOwnerObject) {
             if (item.type === ReservetionsTypes.PAUSE) {
-              setShowButtonSportPauseForOwner({ type: ReservetionsTypes.PAUSE, id: item?.id });
+              setShowButtonSportPauseForOwner({
+                type: ReservetionsTypes.PAUSE,
+                id: item?.id,
+                startDate: new Date(item.startDate),
+                endDate: new Date(item.endDate),
+              });
             }
 
             if (item.type === ReservetionsTypes.SPORT) {
-              setShowButtonSportPauseForOwner({ type: ReservetionsTypes.SPORT, id: item?.id });
+              setShowButtonSportPauseForOwner({
+                type: ReservetionsTypes.SPORT,
+                id: item?.id,
+                startDate: new Date(item.startDate),
+                endDate: new Date(item.endDate),
+              });
             }
           }
         },
@@ -620,15 +627,13 @@ export const SectorSelection = () => {
         color:
           (item?.type === ReservetionsTypes.PAUSE && '#FAFA06') ||
           (item?.type === ReservetionsTypes.SPORT && '#FE00FF') ||
-          // TODO: uncoment
-          // (item?.type === ReservetionsTypes.SPORT && item?.competition && '#FE00FF') ||
           (item?.type === ReservetionsTypes.DEFAULT && ''),
         canBookFirstDay: item?.firstDay,
         canBookLastDay: true,
         canOwnerBook: true,
       }));
 
-    if (!selectedSectorId && filteredDataForSportAndPause?.length > 0) {
+    if (data && !selectedSectorId && filteredDataForSportAndPause?.length > 0) {
       return getItemBook(filteredDataForSportAndPause);
     }
 
@@ -969,6 +974,7 @@ export const SectorSelection = () => {
       isWithNorm: withNorm ?? false,
       optionIds: customRates ? [customRates?.filter(item => item.checked === true)?.id] : [],
     };
+
     setBooking({
       dataForReservation: data,
     });
@@ -1395,13 +1401,15 @@ export const SectorSelection = () => {
               onClick={() => {
                 if (isUserOwnerObject) {
                   setBooking({
-                    pauseSportPageType:
-                      showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
-                        ? LocationTypes.SPORT
-                        : LocationTypes.PAUSE,
-                    competitionId: showButtonSportPauseForOwner?.id,
-                    startDate: showButtonSportPauseForOwner.startDate,
-                    endDate: showButtonSportPauseForOwner.endDate,
+                    competitionData: {
+                      pauseSportPageType:
+                        showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
+                          ? LocationTypes.SPORT
+                          : LocationTypes.PAUSE,
+                      competitionId: showButtonSportPauseForOwner?.id,
+                      startDate: showButtonSportPauseForOwner.startDate,
+                      endDate: showButtonSportPauseForOwner.endDate,
+                    },
                   });
                   navigate(`/booking/${object?.id}/pause-sport`);
                 }
