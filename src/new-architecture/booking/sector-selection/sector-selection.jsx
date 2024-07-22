@@ -587,6 +587,7 @@ export const SectorSelection = () => {
                 id: item?.id,
                 startDate: new Date(item.startDate),
                 endDate: new Date(item.endDate),
+                firstDay: item.firstDay,
               });
             }
 
@@ -596,6 +597,7 @@ export const SectorSelection = () => {
                 id: item?.id,
                 startDate: new Date(item.startDate),
                 endDate: new Date(item.endDate),
+                firstDay: item.firstDay,
               });
             }
           }
@@ -1374,6 +1376,7 @@ export const SectorSelection = () => {
                 height: px(25),
               }}
               onClick={() => {
+                setBooking({ competitionData: false });
                 setDataPreview();
               }}
             />
