@@ -392,8 +392,6 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
     setPriceEnd(periodEnd);
   }, [periodStart, periodEnd]);
 
-  console.log(showAddTariff);
-
   return (
     <>
       <div
