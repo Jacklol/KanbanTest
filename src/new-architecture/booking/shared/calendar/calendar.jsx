@@ -326,8 +326,10 @@ export const Calendar = ({
   useDidMountEffect(() => {
     if (onChange)
       onChange({
-        startDate: startDate ? addMinutes(addHours(startDate, startHours), startMinutes) : null,
-        endDate: endDate ? addMinutes(addHours(endDate, endHours), endMinutes) : null,
+        startDate: startDate
+          ? addMinutes(addHours(startDate, startHours ?? 0), startMinutes ?? 0)
+          : null,
+        endDate: endDate ? addMinutes(addHours(endDate, endHours ?? 23), endMinutes ?? 59) : null,
       });
   }, [
     startDate?.getDate?.(),
@@ -342,10 +344,16 @@ export const Calendar = ({
     endMinutes,
   ]);
 
+  // TODO: this logick is correct but client need wrong behevior
+  // useDidMountEffect(() => {
+  //   setStartDate(null);
+  //   setEndDate(null);
+  // }, [ownerView, isNextDay, multiple, JSON.stringify(events)]);
+
   useDidMountEffect(() => {
     setStartDate(null);
     setEndDate(null);
-  }, [ownerView, isNextDay, multiple, JSON.stringify(events)]);
+  }, [ownerView, isNextDay, multiple]);
 
   useEffect(() => {
     jumpToDate(today, false);
@@ -414,7 +422,7 @@ export const Calendar = ({
             }}
           >
             {monthsByWeeks.map(({ number: monthNumber, name: monthName, year, weeks }, index) => (
-              <SwiperSlide key={`${monthNumber}-${year}` ?? Math.random()}>
+              <SwiperSlide key={`${monthNumber}-${year}`}>
                 <p
                   style={{
                     color: '#fff',
