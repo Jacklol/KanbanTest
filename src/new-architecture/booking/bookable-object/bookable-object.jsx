@@ -57,13 +57,6 @@ export const BookableObject = () => {
   };
 
   const dataBookable = useMemo(() => {
-    let data = {};
-
-    if (!previewObjectData && !ticketId && !reservationFromId) {
-      data = {};
-      return;
-    }
-
     const getFormatedTime = date => format(date, TIME_FORMAT);
 
     const getFormatedDate = date => {
@@ -77,189 +70,110 @@ export const BookableObject = () => {
       return `${firstWord}, ${secondWord} ${thirdWord}`;
     };
 
-    if (ticketId && !previewObjectData && reservationFromId) {
-      const {
-        sections,
-        endDate,
-        startDate,
-        cost,
-        id,
-        user: userObjectData,
-        priceRate,
-        prePayCost,
-        clubCard,
-        guestsCount,
-        helpersCount,
-        postPayCost,
-        totalCost,
-        economy,
-        prePayPercent,
-      } = reservationFromId ?? {};
+    let reservation;
 
-      data = {
-        name: object?.name ?? '-',
-        address: `${object?.EventContact?.country},
-        ${object?.EventContact?.district},
-        ${object?.EventContact?.region},
-        ${object?.EventContact?.street},
-        ${object?.EventContact?.town}`,
-        locationName: sections[0]?.location?.name ?? '-',
-        sectorName: {
-          title: 'Сектор',
-          value: sections[0].number ?? '-',
-          color: '#39CA1C',
-        },
-        dateStart: {
-          title: 'РЕГИСТРАЦИЯ ЗАЕЗДА',
-          value: getFormatedDate(startDate) ?? '-',
-          timeValue: getFormatedTime(startDate) ?? '-',
-        },
-        dateEnd: {
-          title: 'РЕГИСТРАЦИЯ ОТЪЕЗДА',
-          value: getFormatedDate(endDate) ?? '-',
-          timeValue: getFormatedTime(endDate) ?? '-',
-        },
-        type: {
-          title: 'КАТЕГОРИЯ',
-          value: CategoryTypes[sections[0]?.location?.type] ?? '-',
-          color: 'white',
-        },
-        coast: { title: 'СТОИМОСТЬ (₽)', value: totalCost ?? '-', color: 'white' },
-        economy: {
-          title: 'ЭКОНОМИЯ (₽)',
-          value: economy ?? '-',
-          color: 'white',
-        },
-        paymentForReservation: {
-          title: 'К ОПЛАТЕ ДЛЯ БРОНИ (₽)',
-          value: prePayCost ?? '-',
-        },
-        rateType: {
-          title: 'ТАРИФ',
-          value: TarifsTypes[priceRate?.type] ?? '-',
-          color: 'white',
-        },
-        saleType: {
-          title: 'СКИДКА',
-          value: CartTypeRu[clubCard?.cardType] ?? '-',
-          color: 'white',
-        },
-        prepayment: {
-          title: 'ПРЕДОПЛАТА',
-          value: `${prePayPercent}%` ?? '-',
-        },
-        paymentAfterCheckIn: {
-          title: 'К ОПЛАТЕ ПОСЛЕ ЗАЕЗДА (₽)',
-          value: postPayCost ?? '-',
-        },
-        surcharge: {
-          title: 'ДОПЛАТА',
-          value: `${100 - Number(sections[0]?.section_allowance?.prepayment.replaceAll('%', '') ?? 0)} %`,
-        },
-        reservationNumber: { title: 'НОМЕР БРОНИ / E-ticket', value: id || '-' },
-        userName: {
-          title: 'ВЛАДЕЛЕЦ БИЛЕТА',
-          value: userObjectData?.name,
-        },
-        cabinetId: { title: 'ID КАБИНЕТА ВЛАДЕЛЕЦ БИЛЕТА', value: object?.createdById ?? '-' },
-        people: { title: 'ГОСТЕЙ', value: `${guestsCount} + ${helpersCount}` ?? '-' },
-        // TODO: some data from server in ticketId
-        paymentDate: { title: 'ВРЕМЯ ОПЛАТЫ', value: ticketId || '-' },
-        paymentType: { title: 'СПОСОБ ОПЛАТЫ', value: 'Электронный платеж' },
-        // TODO: some data from server in ticketId
-        checkNumber: { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: ticketId || '-' },
-      };
+    if (ticketId && !previewObjectData && reservationFromId) {
+      reservation = reservationFromId;
     }
 
     if (!ticketId && previewObjectData) {
-      const {
-        sections,
-        endDate,
-        startDate,
-        cost,
-        id,
-        user: userObjectData,
-        priceRate,
-        prePayCost,
-        clubCard,
-        guestsCount,
-        helpersCount,
-        postPayCost,
-        totalCost,
-        economy,
-        prePayPercent,
-      } = previewObjectData ?? {};
+      reservation = previewObjectData;
+    }
 
-      data = {
-        name: object?.name ?? '-',
-        address: `${object?.EventContact?.country},
+    let data = {};
+
+    if (!previewObjectData && !ticketId && !reservationFromId) {
+      data = {};
+      return;
+    }
+
+    const {
+      sections,
+      endDate,
+      startDate,
+      cost,
+      id,
+      user: userObjectData,
+      priceRate,
+      prePayCost,
+      clubCard,
+      guestsCount,
+      helpersCount,
+      postPayCost,
+      totalCost,
+      economy,
+      prePayPercent,
+    } = reservation ?? {};
+
+    data = {
+      name: object?.name ?? '-',
+      address: `${object?.EventContact?.country},
         ${object?.EventContact?.district},
         ${object?.EventContact?.region},
         ${object?.EventContact?.street},
         ${object?.EventContact?.town}`,
-        locationName: sections[0]?.location?.name ?? '-',
-        sectorName: {
-          title: 'Сектор',
-          value: sections[0].number ?? '-',
-          color: '#39CA1C',
-        },
-        dateStart: {
-          title: 'РЕГИСТРАЦИЯ ЗАЕЗДА',
-          value: getFormatedDate(startDate) ?? '-',
-          timeValue: getFormatedTime(startDate) ?? '-',
-        },
-        dateEnd: {
-          title: 'РЕГИСТРАЦИЯ ОТЪЕЗДА',
-          value: getFormatedDate(endDate) ?? '-',
-          timeValue: getFormatedTime(endDate) ?? '-',
-        },
-        type: {
-          title: 'КАТЕГОРИЯ',
-          value: CategoryTypes[sections[0]?.location?.type] ?? '-',
-          color: 'white',
-        },
-        coast: { title: 'СТОИМОСТЬ (₽)', value: totalCost ?? '-', color: 'white' },
-        economy: {
-          title: 'ЭКОНОМИЯ (₽)',
-          value: economy ?? '-',
-          color: 'white',
-        },
-        paymentForReservation: {
-          title: 'К ОПЛАТЕ ДЛЯ БРОНИ (₽)',
-          value: prePayCost ?? '-',
-        },
-        rateType: {
-          title: 'ТАРИФ',
-          value: TarifsTypes[priceRate?.type] ?? '-',
-          color: 'white',
-        },
-        saleType: { title: 'СКИДКА', value: CartTypeRu[clubCard?.cardType] ?? '-', color: 'white' },
-        prepayment: {
-          title: 'ПРЕДОПЛАТА',
-          value: `${prePayPercent}%` ?? '-',
-        },
-        paymentAfterCheckIn: {
-          title: 'К ОПЛАТЕ ПОСЛЕ ЗАЕЗДА (₽)',
-          value: postPayCost ?? '-',
-        },
-        surcharge: {
-          title: 'ДОПЛАТА',
-          value: `${100 - Number(sections[0]?.section_allowance?.prepayment.replaceAll('%', '') ?? 0)} %`,
-        },
-        reservationNumber: { title: 'НОМЕР БРОНИ / E-ticket', value: id || '-' },
-        userName: {
-          title: 'ВЛАДЕЛЕЦ БИЛЕТА',
-          value: userObjectData?.name,
-        },
-        cabinetId: { title: 'ID КАБИНЕТА ВЛАДЕЛЕЦ БИЛЕТА', value: object?.createdById ?? '-' },
-        people: { title: 'ГОСТЕЙ', value: `${guestsCount} + ${helpersCount}` ?? '-' },
-        // TODO: some data from server in ticketId
-        paymentDate: { title: 'ВРЕМЯ ОПЛАТЫ', value: ticketId || '-' },
-        paymentType: { title: 'СПОСОБ ОПЛАТЫ', value: 'Электронный платеж' },
-        // TODO: some data from server in ticketId
-        checkNumber: { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: ticketId || '-' },
-      };
-    }
+      locationName: sections[0]?.location?.name ?? '-',
+      sectorName: {
+        title: 'Сектор',
+        value: sections[0].number ?? '-',
+        color: '#39CA1C',
+      },
+      dateStart: {
+        title: 'РЕГИСТРАЦИЯ ЗАЕЗДА',
+        value: getFormatedDate(startDate) ?? '-',
+        timeValue: getFormatedTime(startDate) ?? '-',
+      },
+      dateEnd: {
+        title: 'РЕГИСТРАЦИЯ ОТЪЕЗДА',
+        value: getFormatedDate(endDate) ?? '-',
+        timeValue: getFormatedTime(endDate) ?? '-',
+      },
+      type: {
+        title: 'КАТЕГОРИЯ',
+        value: CategoryTypes[sections[0]?.location?.type] ?? '-',
+        color: 'white',
+      },
+      coast: { title: 'СТОИМОСТЬ (₽)', value: totalCost ?? '-', color: 'white' },
+      economy: {
+        title: 'ЭКОНОМИЯ (₽)',
+        value: economy ?? '-',
+        color: 'white',
+      },
+      paymentForReservation: {
+        title: 'К ОПЛАТЕ ДЛЯ БРОНИ (₽)',
+        value: prePayCost ?? '-',
+      },
+      rateType: {
+        title: 'ТАРИФ',
+        value: TarifsTypes[priceRate?.type] ?? '-',
+        color: 'white',
+      },
+      saleType: { title: 'СКИДКА', value: CartTypeRu[clubCard?.cardType] ?? '-', color: 'white' },
+      prepayment: {
+        title: 'ПРЕДОПЛАТА',
+        value: `${prePayPercent}%` ?? '-',
+      },
+      paymentAfterCheckIn: {
+        title: 'К ОПЛАТЕ ПОСЛЕ ЗАЕЗДА (₽)',
+        value: postPayCost ?? '-',
+      },
+      surcharge: {
+        title: 'ДОПЛАТА',
+        value: `${100 - Number(sections[0]?.section_allowance?.prepayment.replaceAll('%', '') ?? 0)} %`,
+      },
+      reservationNumber: { title: 'НОМЕР БРОНИ / E-ticket', value: id || '-' },
+      userName: {
+        title: 'ВЛАДЕЛЕЦ БИЛЕТА',
+        value: userObjectData?.name,
+      },
+      cabinetId: { title: 'ID КАБИНЕТА ВЛАДЕЛЕЦ БИЛЕТА', value: object?.createdById ?? '-' },
+      people: { title: 'ГОСТЕЙ', value: `${guestsCount} + ${helpersCount}` ?? '-' },
+      // TODO: some data from server in ticketId
+      paymentDate: { title: 'ВРЕМЯ ОПЛАТЫ', value: ticketId || '-' },
+      paymentType: { title: 'СПОСОБ ОПЛАТЫ', value: 'Электронный платеж' },
+      // TODO: some data from server in ticketId
+      checkNumber: { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: ticketId || '-' },
+    };
 
     return data;
   }, [previewObjectData, reservationFromId]);
