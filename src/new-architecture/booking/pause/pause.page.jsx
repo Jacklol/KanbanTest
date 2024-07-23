@@ -24,7 +24,7 @@ export const PauseSportPage = () => {
   const navigate = useNavigate();
 
   const {
-    data: { previewObjectData, pauseSportPageType, object },
+    data: { previewObjectData, pauseSportPageType, object, multySelectSectors },
   } = useBooking();
 
   const openPicker = value => {
@@ -292,7 +292,7 @@ export const PauseSportPage = () => {
             disabled={!fields?.isClose}
             onClick={() => {
               const requestData = {
-                sectionIds: previewObjectData.sections.flatMap(({ id }) => id),
+                sectionIds: multySelectSectors.flatMap(({ id }) => id),
                 startDate: fields?.startDate,
                 endDate: fields?.endDate,
                 firstDay: fields?.firstDay,
