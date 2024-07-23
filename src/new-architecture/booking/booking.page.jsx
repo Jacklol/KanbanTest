@@ -249,66 +249,10 @@ export const BookingPage = () => {
       };
 
       const pauseRestHandler = () => {
+        setBooking({
+          pauseSportPageType: LocationTypes.PAUSE,
+        });
         navigate(`/booking/${object?.id}/filter`);
-      };
-
-      // TODO: remove before relises
-      const allHandle = () => {
-        setBooking({ selectedLocationId });
-        if (
-          !isUserOwnerObject &&
-          el.type === LocationTypes.FISHING &&
-          locations.find(item => item.id === selectedLocationId).type === LocationTypes.FISHING
-        ) {
-          navigate(`/booking/${object?.id}/filter`);
-          return;
-        }
-
-        setBooking({ selectedLocationId: locationsFound?.id });
-
-        if (!isUserOwnerObject && selectedLocationId === locationsFound?.id) {
-          navigate(`/booking/${object?.id}/filter`);
-        }
-
-        if (isUserOwnerObject && selectedLocationId === locationsFound?.id) {
-          if (el.type === LocationTypes.FISHING) {
-            if (typePage === LocationTypes.FISHING) {
-              setTypePage('OWNERFISHING');
-              return;
-            }
-
-            navigate(`/booking/${object?.id}/filter`);
-          }
-
-          if (el.type === 'REST') {
-            if (typePage === 'FISHING') {
-              setTypePage('OWNERREST');
-              return;
-            }
-
-            navigate(`/booking/${object?.id}/filter`);
-          }
-        }
-
-        if (
-          isUserOwnerObject &&
-          (el.name === CategoryTypes.PAUSE || el.name === CategoryTypes.SPORT)
-        ) {
-          if (el.name === CategoryTypes.PAUSE) {
-            setBooking({
-              pauseSportPageType: LocationTypes.PAUSE,
-            });
-          }
-
-          if (el.name === CategoryTypes.SPORT) {
-            setBooking({
-              pauseSportPageType: LocationTypes.SPORT,
-            });
-          }
-          setTimeout(() => {
-            navigate(`/booking/${object?.id}/filter`);
-          }, 0);
-        }
       };
 
       return (
