@@ -1,3 +1,4 @@
+// eslint-disable-next-line import/no-unresolved
 import bgBlue from '@assets/images/bg-blue.jpg';
 import { format } from 'date-fns';
 import moment from 'moment';
@@ -5,6 +6,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } fro
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
+// eslint-disable-next-line import/no-unresolved
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { setObjectReservationsPreview } from '../../../actions/booking';
@@ -56,6 +58,8 @@ const SORT_TYPES = {
   CONSISTENTLY: { label: 'Последовательно', value: 'consistently' },
   DISCOUNTS: { label: 'Сначала акции', value: 'discounts' },
 };
+
+const wh100d = '100dvw 100dvh';
 
 const isFound = (sectorConditions, arrayConditions) => {
   if (sectorConditions.length > 0) {
@@ -599,6 +603,7 @@ export const SectorSelection = () => {
       ) {
         return item?.sections?.find(section => section?.id === selectedSector?.id);
       }
+      return false;
     });
 
     const filteredDataForSportAndPause = data?.filter(
@@ -643,6 +648,7 @@ export const SectorSelection = () => {
             }
           }
         },
+        // eslint-disable-next-line react/no-unstable-nested-components
         icon: () => {
           if (item?.type === ReservetionsTypes.PAUSE) {
             return (
@@ -714,23 +720,21 @@ export const SectorSelection = () => {
       ?.rates.find(rate => rate?.type === filterData?.seletedTariff?.type);
   }, [selectedSector, locationSelected]);
 
-  const renderCalendar = isHorisontal => {
-    return (
-      <Calendar
-        value={calendarData}
-        ownerView={isUserOwnerObject}
-        onController={setController}
-        events={reservations}
-        startTime={currentTariff?.periodStart ?? null}
-        endTime={currentTariff?.periodEnd ?? null}
-        onChange={value => {
-          calendarOnchangeHandler(value);
-        }}
-        horizontal={isHorisontal}
-        multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
-      />
-    );
-  };
+  const renderCalendar = isHorisontal => (
+    <Calendar
+      value={calendarData}
+      ownerView={isUserOwnerObject}
+      onController={setController}
+      events={reservations}
+      startTime={currentTariff?.periodStart ?? null}
+      endTime={currentTariff?.periodEnd ?? null}
+      onChange={value => {
+        calendarOnchangeHandler(value);
+      }}
+      horizontal={isHorisontal}
+      multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
+    />
+  );
 
   useEffect(() => {
     if (!isUserOwnerObject) {
@@ -1102,7 +1106,7 @@ export const SectorSelection = () => {
               height: '100dvh',
               backgroundImage: `url(${bgBlue})`,
               backgroundRepeat: 'no-repeat',
-              backgroundSize: '100dvw 100dvh',
+              backgroundSize: wh100d,
               zIndex: -1,
             }}
           />
@@ -1166,8 +1170,7 @@ export const SectorSelection = () => {
                   }}
                 >
                   {renderIconInMenu}
-                  {/* TODO: if filterData aray filtre more then 1 element show icon + */}
-                  {false && (
+                  {multySelectSectors.length > 0 && (
                     <div
                       className="absolute"
                       style={{
@@ -1563,7 +1566,7 @@ export const SectorSelection = () => {
               height: '100dvh',
               backgroundImage: `url(${bgBlue})`,
               backgroundRepeat: 'no-repeat',
-              backgroundSize: '100dvw 100dvh',
+              backgroundSize: wh100d,
               zIndex: -1,
             }}
           />
@@ -1612,7 +1615,7 @@ export const SectorSelection = () => {
               height: '100%',
               backgroundImage: `url(${bgBlue})`,
               backgroundRepeat: 'no-repeat',
-              backgroundSize: '100dvw 100dvh',
+              backgroundSize: wh100d,
               backgroundPosition: 'center top',
               backgroundAttachment: 'fixed',
               paddingRight: px(15),
