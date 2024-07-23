@@ -58,7 +58,9 @@ export const RangeSlider = ({
             className="range-slider__knob"
             drag="x"
             initial={{
-              x: mapRange(defaultValue * 8.535, min, max, 0, trackWidth),
+              x: free
+                ? mapRange(defaultValue, min, max, 0, trackWidth)
+                : mapRange(defaultValue * 8.535, min, max, 0, trackWidth),
             }}
             animate={controls}
             dragMomentum={false}

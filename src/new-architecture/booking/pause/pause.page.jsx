@@ -1,5 +1,5 @@
+/* eslint-disable no-shadow */
 import { px } from '@utils';
-import { format } from 'date-fns';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -11,7 +11,7 @@ import { getDaysInMonth, selectionsDate, timeDate } from '../../../constants/Com
 import { listOfCompetitionsSelector } from '../../../selectors/competition';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Button, Dropdown, Icon } from '../../shared';
-import { LocationTypes, MonthTypes } from '../constants/types';
+import { LocationTypes, MonthAbbrTypes, MonthTypes } from '../constants/types';
 import { useBooking } from '../hooks';
 import { Header } from '../shared/header';
 
@@ -24,7 +24,7 @@ export const PauseSportPage = () => {
   const navigate = useNavigate();
 
   const {
-    data: { previewObjectData, pauseSportPageType, object, multySelectSectors },
+    data: { previewObjectData, pauseSportPageType, object, competitionData, multySelectSectors },
   } = useBooking();
 
   const openPicker = value => {
@@ -41,11 +41,15 @@ export const PauseSportPage = () => {
   useEffect(() => {
     setFields({
       sectionIds: previewObjectData?.sections?.map(item => item?.id),
-      isClose: previewObjectData?.isClose || false,
-      firstDay: previewObjectData?.firstDay || false,
-      lastDay: previewObjectData?.lastDay || false,
-      startDate: `${previewObjectData?.startDate.slice(0, 10)} ${previewObjectData?.startDate.slice(11, 19)}`,
-      endDate: `${previewObjectData?.endDate.slice(0, 10)} ${previewObjectData?.endDate.slice(11, 19)}`,
+      isClose: previewObjectData?.isClose || !!competitionData,
+      firstDay: previewObjectData?.firstDay || competitionData?.firstDay,
+      lastDay: previewObjectData?.lastDay || competitionData?.lastDay,
+      startDate: previewObjectData?.startDate
+        ? `${previewObjectData?.startDate.slice(0, 10)} ${previewObjectData?.startDate.slice(11, 19)}`
+        : `${competitionData?.startDate?.toString().slice(11, 15)}-${MonthAbbrTypes[competitionData?.startDate?.toString().slice(4, 7)]}-${competitionData?.startDate?.toString().slice(8, 10)} ${competitionData?.startDate?.toString().slice(16, 24)}`,
+      endDate: previewObjectData?.endDate
+        ? `${previewObjectData?.endDate.slice(0, 10)} ${previewObjectData?.endDate.slice(11, 19)}`
+        : `${competitionData?.endDate?.toString().slice(11, 15)}-${MonthAbbrTypes[competitionData?.endDate?.toString().slice(4, 7)]}-${competitionData?.endDate?.toString().slice(8, 10)} ${competitionData?.endDate?.toString().slice(16, 24)}`,
     });
   }, []);
 
@@ -63,7 +67,7 @@ export const PauseSportPage = () => {
     [JSON.stringify(fields)],
   );
 
-  const startDate = useMemo(
+  const startDateValue = useMemo(
     () => ({
       year: fields?.startDate?.slice(0, 4),
       month: MonthTypes[fields?.startDate?.slice(5, 7)],
@@ -72,7 +76,7 @@ export const PauseSportPage = () => {
     [JSON.stringify(fields)],
   );
 
-  const endDate = useMemo(
+  const endDateValue = useMemo(
     () => ({
       year: fields?.endDate?.slice(0, 4),
       month: MonthTypes[fields?.endDate?.slice(5, 7)],
@@ -161,8 +165,8 @@ export const PauseSportPage = () => {
             <PeriodDatepicker
               time={startTime}
               endTime={endTime}
-              startDate={startDate}
-              endDate={endDate}
+              startDate={startDateValue}
+              endDate={endDateValue}
               datePickerArray={[
                 {
                   singleItem: true,
@@ -191,7 +195,7 @@ export const PauseSportPage = () => {
                         ),
                     ),
                   },
-                  pickerValue: startDate,
+                  pickerValue: startDateValue,
                   setPickerValue: startDate => setFields({ ...fields, startDate }),
                   date: undefined,
                 },
@@ -216,7 +220,7 @@ export const PauseSportPage = () => {
                       1 + getDaysInMonth(fields?.endDate?.year, MonthTypes[fields?.endDate?.month]),
                     ),
                   },
-                  pickerValue: endDate,
+                  pickerValue: endDateValue,
                   setPickerValue: endDate => setFields({ ...fields, endDate }),
                 },
               ]}
