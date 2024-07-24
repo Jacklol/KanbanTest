@@ -16,7 +16,8 @@ export const SearchInputResults = ({
   handler = null,
 }) => {
   const { events, competitions, guides } = searchInputResults ?? {};
-  const noResultsFound = () => events.length <= 0 && competitions.length <= 0 && guides.length <= 0;
+  const noResultsFound = () =>
+    events?.length <= 0 && competitions.length <= 0 && guides.length <= 0;
 
   const renderResultItem = objectResult => {
     if (objectResult) {
