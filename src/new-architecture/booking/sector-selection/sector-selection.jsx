@@ -1,6 +1,6 @@
 // eslint-disable-next-line import/no-unresolved
 import bgBlue from '@assets/images/bg-blue.jpg';
-import { format } from 'date-fns';
+import { format, interval } from 'date-fns';
 import moment from 'moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
@@ -476,6 +476,7 @@ export const SectorSelection = () => {
                   dateNowFormated > sectionFormated?.sectionAllowance?.openStart &&
                   dateNowFormated < sectionFormated?.sectionAllowance?.openEnd
                 ) {
+                  sectors = [];
                   // eslint-disable-next-line unicorn/no-lonely-if
                   if (
                     sectionFormated?.sectionAllowance?.isBlocked &&
@@ -493,6 +494,7 @@ export const SectorSelection = () => {
 
                 // if (!isObjectSearch && calendarData.startDate) {
                 if (!isObjectSearch) {
+                  sectors = [];
                   if (!sectionFormated?.sectionAllowance?.isBlocked) {
                     sectors.push(sectionFormated);
                   }
@@ -519,20 +521,52 @@ export const SectorSelection = () => {
                 }
               }
 
-              // TODO: Add sectors fro HOUR after click we need ublicate sectors from Hour
               if (filterData?.seletedTariff.type === PeriodType.HOUR) {
-                console.log('allRatesHour', allRatesHour);
-                console.log(
-                  'found',
-                  allRatesHour.find(item => item.groupId === selectedSector.priceId),
+                const selectedHour = allRatesHour?.find(
+                  item => item.groupId === selectedSector.priceId,
                 );
 
-                console.log('selectedSector', selectedSector);
-
-                console.log('sectors', sectors);
                 if (selectedSector) {
                   sectors = [];
-                  sectors.push(selectedSector);
+                  const splitInterval = (start, end, step) => {
+                    const result = [];
+                    const startMoment = moment(start, 'HH:mm');
+                    const endMoment = moment(end, 'HH:mm');
+
+                    if (!startMoment.isValid() || !endMoment.isValid()) {
+                      console.error('Некорректные даты:', start, end);
+                      return result;
+                    }
+
+                    for (let m = startMoment; m.isBefore(endMoment); m.add(step, 'hours')) {
+                      const nextMoment = m.clone().add(step, 'hours');
+                      result.push({
+                        start: m.format('HH:mm'),
+                        end: nextMoment.format('HH:mm'),
+                      });
+                    }
+
+                    return result;
+                  };
+
+                  const hoursArray = splitInterval(
+                    selectedHour?.periodStart,
+                    selectedHour?.periodEnd,
+                    1,
+                  );
+
+                  hoursArray.forEach((item, id) => {
+                    const { start, end } = item;
+                    const sectorWitchTime = { ...selectedSector };
+                    sectorWitchTime.time = {
+                      start,
+                      end,
+                      id,
+                    };
+                    sectorWitchTime.id = sectorWitchTime.id + sectorWitchTime.time.id;
+
+                    sectors.push(sectorWitchTime);
+                  });
                 }
               }
             }
