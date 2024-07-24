@@ -94,6 +94,7 @@ export const SectorSelection = () => {
   const [isHorisontalSectorView, setIsHorisontalSectorView] = useState(false);
   const [selectedSector, setSelectedSector] = useState(false);
   const [multySelectSectors, setMultySelectSectors] = useState([]);
+  const [multySelectSectorsTime, setMultySelectSectorsTime] = useState([]);
   const [showCalendarModal, setShowCalendarModal] = useState(false);
   const [showButtonSportPauseForOwner, setShowButtonSportPauseForOwner] = useState(false);
   const [showButtonSportPauseForClient, setShowButtonSportPauseForClient] = useState(false);
@@ -115,17 +116,21 @@ export const SectorSelection = () => {
 
   const isActiveSector = useCallback(
     item => {
-      if (!isPagePauseOrSport) {
+      if (!isPagePauseOrSport && filterData?.seletedTariff.type !== PeriodType.HOUR) {
         return selectedSector?.id === item?.id;
       }
 
-      if (isPagePauseOrSport) {
+      if (isPagePauseOrSport && filterData?.seletedTariff.type !== PeriodType.HOUR) {
         return !!multySelectSectors.some(el => el?.id === item?.id);
+      }
+
+      if (filterData?.seletedTariff.type === PeriodType.HOUR) {
+        return !!multySelectSectorsTime.some(el => el?.time?.id === item?.time?.id);
       }
 
       return false;
     },
-    [selectedSector, isPagePauseOrSport],
+    [selectedSector, isPagePauseOrSport, multySelectSectors, multySelectSectorsTime],
   );
   const renderSector = item => (
     <Sector
@@ -136,6 +141,7 @@ export const SectorSelection = () => {
       locations={locations}
       selectedLocationId={selectedLocationId}
       onClick={() => {
+        window.scrollTo(0, 0);
         setSelectedSector(item);
 
         setBooking({
@@ -145,6 +151,9 @@ export const SectorSelection = () => {
           selectedPrice: item?.price,
         });
 
+        /**
+         * Pause Sprot Multy Select
+         */
         if (isPagePauseOrSport) {
           const newMultySelectSectors = [...multySelectSectors];
           const index = newMultySelectSectors.findIndex(el => el.id === item?.id);
@@ -157,7 +166,51 @@ export const SectorSelection = () => {
           setMultySelectSectors(newMultySelectSectors);
         }
 
-        window.scrollTo(0, 0);
+        /**
+         * Hour Multy Select
+         */
+        if (filterData?.seletedTariff.type === PeriodType.HOUR) {
+          const newMultySelectSectorsTime = [...multySelectSectorsTime];
+          const index = newMultySelectSectorsTime.findIndex(el => el?.time?.id === item?.time?.id);
+
+          if (index >= 0) {
+            if (
+              newMultySelectSectorsTime[0].time.id === item.time.id ||
+              newMultySelectSectorsTime.at(-1).time.id === item.time.id
+            ) {
+              newMultySelectSectorsTime.splice(index, 1);
+            }
+          } else {
+            if (item?.time?.id >= 0) {
+              const sorted = newMultySelectSectorsTime.sort((a, b) => {
+                console.log('text', a, b);
+                if (a.time.id > b.time.id) {
+                  return 1;
+                }
+                if (a.time.id < b.time.id) {
+                  return -1;
+                }
+                return 0;
+              });
+
+              if (newMultySelectSectorsTime.length <= 0) {
+                newMultySelectSectorsTime.push(item);
+              }
+
+              if (newMultySelectSectorsTime.length > 0) {
+                if (
+                  sorted[0].time.end === item.time.start ||
+                  item.time.end === sorted[0].time.start ||
+                  sorted.at(-1).time.end === item.time.start ||
+                  item.time.end === sorted.at(-1).time.start
+                ) {
+                  newMultySelectSectorsTime.push(item);
+                }
+              }
+            }
+          }
+          setMultySelectSectorsTime(newMultySelectSectorsTime);
+        }
       }}
     />
   );
@@ -204,6 +257,7 @@ export const SectorSelection = () => {
     setSelectedSector(false);
     setCalendarData({ startDate: null, endDate: null });
     setMultySelectSectors([]);
+    setMultySelectSectorsTime([]);
   };
 
   const locationSelected = useMemo(
@@ -476,7 +530,6 @@ export const SectorSelection = () => {
                   dateNowFormated > sectionFormated?.sectionAllowance?.openStart &&
                   dateNowFormated < sectionFormated?.sectionAllowance?.openEnd
                 ) {
-                  sectors = [];
                   // eslint-disable-next-line unicorn/no-lonely-if
                   if (
                     sectionFormated?.sectionAllowance?.isBlocked &&
@@ -492,35 +545,45 @@ export const SectorSelection = () => {
                   }
                 }
 
-                // if (!isObjectSearch && calendarData.startDate) {
                 if (!isObjectSearch) {
-                  sectors = [];
                   if (!sectionFormated?.sectionAllowance?.isBlocked) {
-                    sectors.push(sectionFormated);
+                    // eslint-disable-next-line unicorn/no-lonely-if
+                    if (calendarData?.startDate > 0) {
+                      // eslint-disable-next-line unicorn/no-lonely-if
+                      if (
+                        format(sectionFormated?.sectionAllowance?.openEnd, 'T') >
+                        format(calendarData?.startDate, 'T') <
+                        format(sectionFormated?.sectionAllowance?.openEnd, 'T')
+                      ) {
+                        sectors.push(sectionFormated);
+                      }
+                    }
                   }
 
-                  if (sectionFormated?.sectionAllowance?.isBlocked) {
-                    sectors.push(sectionFormated);
-                  }
-
-                  // FIXME: un coment and fix
                   // eslint-disable-next-line unicorn/no-lonely-if
                   if (sectionFormated?.sectionAllowance?.isBlocked) {
                     // eslint-disable-next-line unicorn/no-lonely-if
-                    if (
-                      format(calendarData?.startDate, 'T') <
-                        format(sectionFormated?.sectionAllowance?.openEnd, 'T') &&
-                      (format(calendarData?.startDate, 'T') <
-                        format(sectionFormated?.sectionAllowance?.blockStart, 'T') ||
-                        format(calendarData?.startDate, 'T') >
-                          format(sectionFormated?.sectionAllowance?.blockEnd, 'T'))
-                    ) {
-                      sectors.push(sectionFormated);
+                    if (calendarData?.startDate) {
+                      // eslint-disable-next-line unicorn/no-lonely-if
+                      if (
+                        format(calendarData?.startDate, 'T') <
+                          format(sectionFormated?.sectionAllowance?.openEnd, 'T') &&
+                        (format(calendarData?.startDate, 'T') <
+                          format(sectionFormated?.sectionAllowance?.blockStart, 'T') ||
+                          format(calendarData?.startDate, 'T') >
+                            format(sectionFormated?.sectionAllowance?.blockEnd, 'T'))
+                      ) {
+                        sectors.push(sectionFormated);
+                      }
                     }
                   }
                 }
               }
 
+              /**
+               * Set to array of sectors
+               * separated by time depending on the tariff with changing id
+               */
               if (filterData?.seletedTariff.type === PeriodType.HOUR) {
                 const selectedHour = allRatesHour?.find(
                   item => item.groupId === selectedSector.priceId,
@@ -534,7 +597,6 @@ export const SectorSelection = () => {
                     const endMoment = moment(end, 'HH:mm');
 
                     if (!startMoment.isValid() || !endMoment.isValid()) {
-                      console.error('Некорректные даты:', start, end);
                       return result;
                     }
 
@@ -555,7 +617,8 @@ export const SectorSelection = () => {
                     1,
                   );
 
-                  hoursArray.forEach((item, id) => {
+                  // eslint-disable-next-line no-restricted-syntax
+                  for (const [id, item] of hoursArray.entries()) {
                     const { start, end } = item;
                     const sectorWitchTime = { ...selectedSector };
                     sectorWitchTime.time = {
@@ -563,10 +626,9 @@ export const SectorSelection = () => {
                       end,
                       id,
                     };
-                    sectorWitchTime.id = sectorWitchTime.id + sectorWitchTime.time.id;
 
                     sectors.push(sectorWitchTime);
-                  });
+                  }
                 }
               }
             }
@@ -742,33 +804,51 @@ export const SectorSelection = () => {
     });
   };
 
-  const currentTariff = useMemo(() => {
-    console.log(
-      'currentTariff',
+  const currentTariff = useMemo(
+    () =>
       locationSelected?.prices
         ?.find(price => price?.id === selectedSector?.priceId)
         ?.rates.find(rate => rate?.type === filterData?.seletedTariff?.type),
-    );
-    return locationSelected?.prices
-      ?.find(price => price?.id === selectedSector?.priceId)
-      ?.rates.find(rate => rate?.type === filterData?.seletedTariff?.type);
-  }, [selectedSector, locationSelected]);
-
-  const renderCalendar = isHorisontal => (
-    <Calendar
-      value={calendarData}
-      ownerView={isUserOwnerObject}
-      onController={setController}
-      events={reservations}
-      startTime={currentTariff?.periodStart ?? null}
-      endTime={currentTariff?.periodEnd ?? null}
-      onChange={value => {
-        calendarOnchangeHandler(value);
-      }}
-      horizontal={isHorisontal}
-      multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
-    />
+    [selectedSector, locationSelected],
   );
+
+  const renderCalendar = isHorisontal => {
+    let startTime = null;
+    let endTime = null;
+
+    if (currentTariff?.periodStart && currentTariff?.periodEnd) {
+      startTime = currentTariff?.periodStart;
+      endTime = currentTariff?.periodEnd;
+    }
+
+    if (multySelectSectorsTime.length > 0) {
+      if (multySelectSectorsTime.length === 1) {
+        startTime = multySelectSectorsTime[0].time.start;
+        endTime = multySelectSectorsTime[0].time.end;
+      }
+
+      if (multySelectSectorsTime.length > 1) {
+        startTime = multySelectSectorsTime[0]?.time?.start;
+        endTime = multySelectSectorsTime.at(-1)?.time?.end;
+      }
+    }
+
+    return (
+      <Calendar
+        value={calendarData}
+        ownerView={isUserOwnerObject}
+        onController={setController}
+        events={reservations}
+        startTime={startTime}
+        endTime={endTime}
+        onChange={value => {
+          calendarOnchangeHandler(value);
+        }}
+        horizontal={isHorisontal}
+        multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
+      />
+    );
+  };
 
   useEffect(() => {
     if (!isUserOwnerObject) {
@@ -1204,7 +1284,7 @@ export const SectorSelection = () => {
                   }}
                 >
                   {renderIconInMenu}
-                  {multySelectSectors.length > 0 && (
+                  {(multySelectSectors?.length > 1 || multySelectSectorsTime?.length > 1) && (
                     <div
                       className="absolute"
                       style={{
@@ -1315,7 +1395,12 @@ export const SectorSelection = () => {
                             item =>
                               item?.price !== 0 && (
                                 <SwiperSlide
-                                  key={item?.id}
+                                  key={
+                                    selectedSector &&
+                                    filterData?.seletedTariff.type === PeriodType.HOUR
+                                      ? item?.time?.id
+                                      : item?.id
+                                  }
                                   style={{ paddingTop: px(5), paddingLeft: px(5) }}
                                 >
                                   <div
@@ -1342,7 +1427,12 @@ export const SectorSelection = () => {
                           item =>
                             item?.price !== 0 && (
                               <div
-                                key={item?.id}
+                                key={
+                                  selectedSector &&
+                                  filterData?.seletedTariff.type === PeriodType.HOUR
+                                    ? item?.time?.id
+                                    : item?.id
+                                }
                                 style={{
                                   height: px(100),
                                 }}
@@ -1366,7 +1456,11 @@ export const SectorSelection = () => {
                       item =>
                         item?.price !== 0 && (
                           <div
-                            key={item?.id}
+                            key={
+                              selectedSector && filterData?.seletedTariff.type === PeriodType.HOUR
+                                ? item?.time?.id
+                                : item?.id
+                            }
                             style={{
                               height: px(100),
                             }}
