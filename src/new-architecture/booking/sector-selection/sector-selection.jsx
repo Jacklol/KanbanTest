@@ -1,3 +1,4 @@
+// eslint-disable-next-line import/no-unresolved
 import bgBlue from '@assets/images/bg-blue.jpg';
 import { format } from 'date-fns';
 import moment from 'moment';
@@ -5,6 +6,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } fro
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
+// eslint-disable-next-line import/no-unresolved
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { setObjectReservationsPreview } from '../../../actions/booking';
@@ -57,6 +59,8 @@ const SORT_TYPES = {
   DISCOUNTS: { label: 'Сначала акции', value: 'discounts' },
 };
 
+const wh100d = '100dvw 100dvh';
+
 const isFound = (sectorConditions, arrayConditions) => {
   if (sectorConditions.length > 0) {
     const foundConditions = arrayConditions.some(condition => sectorConditions.includes(condition));
@@ -89,6 +93,7 @@ export const SectorSelection = () => {
   const [calendarData, setCalendarData] = useState({ startDate: null, endDate: null });
   const [isHorisontalSectorView, setIsHorisontalSectorView] = useState(false);
   const [selectedSector, setSelectedSector] = useState(false);
+  const [multySelectSectors, setMultySelectSectors] = useState([]);
   const [showCalendarModal, setShowCalendarModal] = useState(false);
   const [showButtonSportPauseForOwner, setShowButtonSportPauseForOwner] = useState(false);
   const [showButtonSportPauseForClient, setShowButtonSportPauseForClient] = useState(false);
@@ -103,12 +108,31 @@ export const SectorSelection = () => {
 
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
 
+  const isPagePauseOrSport = useMemo(
+    () => pauseSportPageType === LocationTypes.PAUSE || pauseSportPageType === LocationTypes.SPORT,
+    [pauseSportPageType],
+  );
+
+  const isActiveSector = useCallback(
+    item => {
+      if (!isPagePauseOrSport) {
+        return selectedSector?.id === item?.id;
+      }
+
+      if (isPagePauseOrSport) {
+        return !!multySelectSectors.some(el => el?.id === item?.id);
+      }
+
+      return false;
+    },
+    [selectedSector, isPagePauseOrSport],
+  );
   const renderSector = item => (
     <Sector
       isBookingStyle
       id={item?.id}
       sector={item}
-      active={selectedSector?.id === item?.id}
+      active={isActiveSector(item)}
       locations={locations}
       selectedLocationId={selectedLocationId}
       onClick={() => {
@@ -120,6 +144,18 @@ export const SectorSelection = () => {
           selectedPriceId: item?.priceId,
           selectedPrice: item?.price,
         });
+
+        if (isPagePauseOrSport) {
+          const newMultySelectSectors = [...multySelectSectors];
+          const index = newMultySelectSectors.findIndex(el => el.id === item?.id);
+
+          if (index >= 0) {
+            newMultySelectSectors.splice(index, 1);
+          } else {
+            newMultySelectSectors.push(item);
+          }
+          setMultySelectSectors(newMultySelectSectors);
+        }
 
         window.scrollTo(0, 0);
       }}
@@ -167,6 +203,7 @@ export const SectorSelection = () => {
   const resetSelectedData = () => {
     setSelectedSector(false);
     setCalendarData({ startDate: null, endDate: null });
+    setMultySelectSectors([]);
   };
 
   const locationSelected = useMemo(
@@ -185,7 +222,7 @@ export const SectorSelection = () => {
   );
 
   const filteredSectors = useMemo(() => {
-    const sectors = [];
+    let sectors = [];
 
     if (filterData?.activeFilters) {
       /**
@@ -424,6 +461,8 @@ export const SectorSelection = () => {
               sectionFormated.selectedRatesId = selectedPriceData?.id;
               sectionFormated.priceId = section.priceId;
 
+              sectionFormated.checked = false;
+
               /**
                * Allowance dependency:
                */
@@ -443,7 +482,6 @@ export const SectorSelection = () => {
                     (dateNowFormated < sectionFormated?.sectionAllowance?.blockStart ||
                       dateNowFormated > sectionFormated?.sectionAllowance?.blockEnd)
                   ) {
-                    // TODO: filtered from calendar
                     sectors.push(sectionFormated);
                   }
 
@@ -467,28 +505,36 @@ export const SectorSelection = () => {
                   // eslint-disable-next-line unicorn/no-lonely-if
                   if (sectionFormated?.sectionAllowance?.isBlocked) {
                     // eslint-disable-next-line unicorn/no-lonely-if
-                    // if (
-                    //   format(calendarData?.startDate, 'T') <
-                    //     format(sectionFormated?.sectionAllowance?.openEnd, 'T') &&
-                    //   (format(calendarData?.startDate, 'T') <
-                    //     format(sectionFormated?.sectionAllowance?.blockStart, 'T') ||
-                    //     format(calendarData?.startDate, 'T') >
-                    //       format(sectionFormated?.sectionAllowance?.blockEnd, 'T'))
-                    // ) {
-                    //   sectors.push(sectionFormated);
-                    // }
+                    if (
+                      format(calendarData?.startDate, 'T') <
+                        format(sectionFormated?.sectionAllowance?.openEnd, 'T') &&
+                      (format(calendarData?.startDate, 'T') <
+                        format(sectionFormated?.sectionAllowance?.blockStart, 'T') ||
+                        format(calendarData?.startDate, 'T') >
+                          format(sectionFormated?.sectionAllowance?.blockEnd, 'T'))
+                    ) {
+                      sectors.push(sectionFormated);
+                    }
                   }
                 }
               }
 
               // TODO: Add sectors fro HOUR after click we need ublicate sectors from Hour
-              // if (filterData?.seletedTariff.type === PeriodType.HOUR) {
-              //   console.log('allRatesHour', allRatesHour);
+              if (filterData?.seletedTariff.type === PeriodType.HOUR) {
+                console.log('allRatesHour', allRatesHour);
+                console.log(
+                  'found',
+                  allRatesHour.find(item => item.groupId === selectedSector.priceId),
+                );
 
-              //   console.log('sectors', sectors);
-              // }
+                console.log('selectedSector', selectedSector);
 
-              // sectors.push(sectionFormated);
+                console.log('sectors', sectors);
+                if (selectedSector) {
+                  sectors = [];
+                  sectors.push(selectedSector);
+                }
+              }
             }
           }
         }
@@ -557,6 +603,7 @@ export const SectorSelection = () => {
       ) {
         return item?.sections?.find(section => section?.id === selectedSector?.id);
       }
+      return false;
     });
 
     const filteredDataForSportAndPause = data?.filter(
@@ -586,6 +633,7 @@ export const SectorSelection = () => {
                 id: item?.id,
                 startDate: new Date(item.startDate),
                 endDate: new Date(item.endDate),
+                firstDay: item.firstDay,
               });
             }
 
@@ -595,6 +643,7 @@ export const SectorSelection = () => {
                 id: item?.id,
                 startDate: new Date(item.startDate),
                 endDate: new Date(item.endDate),
+                firstDay: item.firstDay,
               });
             }
           }
@@ -621,6 +670,8 @@ export const SectorSelection = () => {
               />
             );
           }
+
+          return null;
         },
         // TODO: point color '#FE00FF' if item?.competition false
         color:
@@ -628,7 +679,7 @@ export const SectorSelection = () => {
           (item?.type === ReservetionsTypes.SPORT && '#FE00FF') ||
           (item?.type === ReservetionsTypes.DEFAULT && ''),
         canBookFirstDay: item?.firstDay,
-        canBookLastDay: false,
+        canBookLastDay: true,
         canOwnerBook: false,
       }));
 
@@ -657,13 +708,17 @@ export const SectorSelection = () => {
     });
   };
 
-  const currentTariff = useMemo(
-    () =>
+  const currentTariff = useMemo(() => {
+    console.log(
+      'currentTariff',
       locationSelected?.prices
         ?.find(price => price?.id === selectedSector?.priceId)
         ?.rates.find(rate => rate?.type === filterData?.seletedTariff?.type),
-    [selectedSector, locationSelected],
-  );
+    );
+    return locationSelected?.prices
+      ?.find(price => price?.id === selectedSector?.priceId)
+      ?.rates.find(rate => rate?.type === filterData?.seletedTariff?.type);
+  }, [selectedSector, locationSelected]);
 
   const renderCalendar = isHorisontal => (
     <Calendar
@@ -682,23 +737,25 @@ export const SectorSelection = () => {
   );
 
   useEffect(() => {
-    const periodStart = new Date(
-      moment(calendarData.startDate).set({
-        h: currentTariff?.periodStart?.split(':')[0],
-        m: currentTariff?.periodStart?.split(':')[1],
-      }),
-    );
-    const periodEnd = new Date(
-      moment(calendarData.endDate).set({
-        h: currentTariff?.endDate?.split(':')[0],
-        m: currentTariff?.endDate?.split(':')[1],
-      }),
-    );
+    if (!isUserOwnerObject) {
+      const periodStart = new Date(
+        moment(calendarData.startDate).set({
+          h: currentTariff?.periodStart?.split(':')[0],
+          m: currentTariff?.periodStart?.split(':')[1],
+        }),
+      );
+      const periodEnd = new Date(
+        moment(calendarData.endDate).set({
+          h: currentTariff?.endDate?.split(':')[0],
+          m: currentTariff?.endDate?.split(':')[1],
+        }),
+      );
 
-    setCalendarData({
-      startDate: periodStart,
-      endDate: periodEnd,
-    });
+      setCalendarData({
+        startDate: periodStart,
+        endDate: periodEnd,
+      });
+    }
   }, [selectedSector]);
 
   const iconMode = useCallback(
@@ -996,6 +1053,7 @@ export const SectorSelection = () => {
     setBooking({
       dataForReservation: data,
     });
+
     dispatch(setObjectReservationsPreview(data))
       .then(responce => {
         const {
@@ -1012,6 +1070,7 @@ export const SectorSelection = () => {
         }
 
         if (isUserOwnerObject && pauseSportPageType) {
+          setBooking({ multySelectSectors });
           navigate(`/booking/${object?.id}/pause-sport`);
           return;
         }
@@ -1047,7 +1106,7 @@ export const SectorSelection = () => {
               height: '100dvh',
               backgroundImage: `url(${bgBlue})`,
               backgroundRepeat: 'no-repeat',
-              backgroundSize: '100dvw 100dvh',
+              backgroundSize: wh100d,
               zIndex: -1,
             }}
           />
@@ -1111,8 +1170,7 @@ export const SectorSelection = () => {
                   }}
                 >
                   {renderIconInMenu}
-                  {/* TODO: if filterData aray filtre more then 1 element show icon + */}
-                  {false && (
+                  {multySelectSectors.length > 0 && (
                     <div
                       className="absolute"
                       style={{
@@ -1392,6 +1450,7 @@ export const SectorSelection = () => {
                 height: px(25),
               }}
               onClick={() => {
+                setBooking({ competitionData: false });
                 setDataPreview();
               }}
             />
@@ -1507,7 +1566,7 @@ export const SectorSelection = () => {
               height: '100dvh',
               backgroundImage: `url(${bgBlue})`,
               backgroundRepeat: 'no-repeat',
-              backgroundSize: '100dvw 100dvh',
+              backgroundSize: wh100d,
               zIndex: -1,
             }}
           />
@@ -1556,7 +1615,7 @@ export const SectorSelection = () => {
               height: '100%',
               backgroundImage: `url(${bgBlue})`,
               backgroundRepeat: 'no-repeat',
-              backgroundSize: '100dvw 100dvh',
+              backgroundSize: wh100d,
               backgroundPosition: 'center top',
               backgroundAttachment: 'fixed',
               paddingRight: px(15),

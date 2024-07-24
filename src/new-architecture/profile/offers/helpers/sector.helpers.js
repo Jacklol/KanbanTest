@@ -168,7 +168,7 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
         : undefined,
     sectionAllowance: locations
       ?.find(loc => loc?.id === selectedLocationId)
-      .allowanceSectionGroups?.find(item => item.id === sector?.sectionAllowanceGroupId),
+      ?.allowanceSectionGroups?.find(item => item.id === sector?.sectionAllowanceGroupId),
   };
 };
 
