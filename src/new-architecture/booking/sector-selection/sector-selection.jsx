@@ -12,6 +12,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { setObjectReservationsPreview } from '../../../actions/booking';
 import { ClosePopupLine } from '../../../assets/svgs/close-popup-line';
 import { Checkbox } from '../../../components/checkbox';
+import { Search } from '../../../components/search';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Sector } from '../../profile/offers/components/fishing-menu/components';
 import {
@@ -39,7 +40,7 @@ import {
 import { BoatIcon } from '../../profile/offers/components/fishing-menu/components/sector/icons/boat';
 import { mapSectorToFields } from '../../profile/offers/helpers/sector.helpers';
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../shared';
-import { DraggableModal } from '../../shared/modal';
+import { DraggableModal, Modal } from '../../shared/modal';
 import { px } from '../../utils';
 import {
   IconsType,
@@ -102,7 +103,8 @@ export const SectorSelection = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { pathname } = useLocation();
-
+  const [searchMenuOpen, setSearchMenuOpen] = useState(false);
+  const [showSearch, setShowSearch] = useState(false);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -740,6 +742,8 @@ export const SectorSelection = () => {
                 startDate: new Date(item.startDate),
                 endDate: new Date(item.endDate),
                 firstDay: item.firstDay,
+                lastDay: item.lastDay || false,
+                competitionId: item?.competition?.id,
               });
             }
           }
@@ -789,6 +793,8 @@ export const SectorSelection = () => {
 
     return [];
   }, [objectReservations, selectedSector]);
+
+  console.log(reservations);
 
   const calendarOnchangeHandler = value => {
     /**
@@ -1196,6 +1202,8 @@ export const SectorSelection = () => {
       .catch(error => console.error(error));
   };
 
+  console.log(showButtonSportPauseForOwner);
+
   return (
     <main style={{ background: 'none' }}>
       <DraggableModal
@@ -1594,6 +1602,34 @@ export const SectorSelection = () => {
               navigate(`/object/${object?.id}`);
             }}
           />
+          {(showButtonSportPauseForOwner && !showButtonSportPauseForOwner.competitionId) && (
+            <div
+              className="flex items-center justify-center bg-white"
+              style={{ height: px(50), width: px(50), borderRadius: px(25) }}
+            >
+              <div
+                aria-hidden
+                className="flex items-center justify-center"
+                style={{
+                  width: px(30),
+                  height: px(30),
+                  borderRadius: px(15),
+                  backgroundColor: '#FE00FF',
+                }}
+                onClick={() => {
+                  setSearchMenuOpen(true);
+                  setShowSearch(true);
+                }}
+              >
+                <Icon
+                  type={TypesIcon.INFOCURSIVEWHITE}
+                  width={px(12.672)}
+                  height={px(19.136)}
+                  viewBox="0 0 12.672 19.136"
+                />
+              </div>
+            </div>
+          )}
           {showButtonSportPauseForOwner && (
             <CircleButton
               icon={{
@@ -1802,6 +1838,20 @@ export const SectorSelection = () => {
           </div>
         </DraggableModal>
       )}
+      <Modal
+        show={showSearch}
+        onClose={() => {
+          setShowSearch(false);
+        }}
+      >
+        <Search
+          sport
+          reservation={showButtonSportPauseForOwner}
+          searchMenuOpen={searchMenuOpen}
+          setSearchMenuOpen={setSearchMenuOpen}
+          setShowSearch={setShowSearch}
+        />
+      </Modal>
     </main>
   );
 };
