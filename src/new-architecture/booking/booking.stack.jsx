@@ -4,22 +4,21 @@ import { useMatch } from 'react-router';
 import { matchRoutes, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
 import { authActiveType, authSelector } from '../../selectors/auth';
+import { BookingPage } from './booking.page';
 import { AccessReservation } from './components/access-reservation';
 import { BookableObject } from './components/bookable-object';
-import { BookingPage } from './booking.page';
-import { BookingProvider } from './context/booking.context';
 import { DescriptionPage } from './components/description';
 import { Filter } from './components/filter';
 import { Hints } from './components/hints';
-import { useBooking } from './hooks';
+import { BookingMenu } from './components/menu';
 import { PauseSportPage } from './components/pause';
-import { ReservationPage } from './reservation';
+import { ReservationPage } from './components/reservation';
 import { SectorSelection } from './components/sector-selection';
-import { getBooking } from './services/booking.service';
 import { TermsAndConditions } from './components/terms-and-conditions';
 import { Tiket } from './components/ticket';
-import { BookingMenu } from './components/menu';
-import ReservationPages from './components/reservations/reservations.page';
+import { BookingProvider } from './context/booking.context';
+import { useBooking } from './hooks';
+import { getBooking } from './services/booking.service';
 
 const ROUTES = [
   {

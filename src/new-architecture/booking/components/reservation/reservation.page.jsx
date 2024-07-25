@@ -2,24 +2,24 @@ import bgBlueGrad from '@assets/images/bg-blue-grad.png';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
-import { getReservation } from '../../../api/booking';
-import { Header } from '../../../components';
-import { TypesIcon } from '../../../types/TypesIcon';
-import { Icon } from '../../shared';
-import { px } from '../../utils';
-import { useBooking } from '../hooks';
-import { Clock } from '../shared/clock/clock';
-import { GuestCard } from '../shared/guest-card';
-import { ReservationStatusCard } from '../shared/reservation-status-card/reservation-status-card';
+import { getReservation } from '../../../../api/booking';
+import { Header } from '../../../../components';
+import { TypesIcon } from '../../../../types/TypesIcon';
+import { Icon } from '../../../shared';
+import { px } from '../../../utils';
+import { useBooking } from '../../hooks';
+import { Clock } from '../../shared/clock/clock';
+import { GuestCard } from '../../shared/guest-card';
+import { ReservationStatusCard } from '../../shared/reservation-status-card/reservation-status-card';
 
 export const ReservationPage = () => {
   const { id, ticketId } = useParams();
   const navigate = useNavigate();
   const {
-    data: { reservationFromId },
+    data: { reservationFromId, user },
   } = useBooking();
 
-  console.log('reservationFromId', reservationFromId);
+  console.log('USER__', user);
 
   const [guest, setGuest] = useState();
   const [reserve, setReserve] = useState();

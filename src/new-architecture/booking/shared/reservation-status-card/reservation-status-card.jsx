@@ -1,7 +1,7 @@
 /* eslint-disable react/jsx-no-useless-fragment */
 import React, { useEffect, useMemo, useState } from 'react';
 
-import { rejectReservation } from '../../../../api/booking';
+import { cancelReservation, rejectReservation } from '../../../../api/booking';
 import { CustomAlert } from '../../../../components';
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { Icon } from '../../../shared';
@@ -15,13 +15,14 @@ const ReservationStatusType = {
   CONFIRMED: 'CONFIRMED',
 };
 
+const owner = true;
+
 export const ReservationStatusCard = ({ reserve }) => {
   const currentTime = new Date();
   const startTime = new Date(reserve?.startDate);
 
   const [showRejectAlert, setShowRejectAlert] = useState(false);
 
-  // const { setUpdateFunction: setUpdateBookingFunction } = useBooking();
   const { updateFunction: updateBookingFunc } = useBooking();
 
   const hoursUntil = useMemo(
@@ -67,7 +68,7 @@ export const ReservationStatusCard = ({ reserve }) => {
               if (reserve?.status === ReservationStatusType.CONFIRMED) setShowRejectAlert(true);
             }}
           >
-            ОТКАЗ В ЗАЕЗДЕ
+            {owner ? 'ОТКАЗ В ЗАЕЗДЕ' : 'ОТМЕНА ЗАЕЗДА'}
           </p>
           <p
             style={{
@@ -224,8 +225,9 @@ export const ReservationStatusCard = ({ reserve }) => {
           </p>
         </>
       )}
-      {/* REJECTED */}
-      {reserve?.status === ReservationStatusType.REJECTED && (
+      {/* REJECTED / CANCELLED */}
+      {(reserve?.status === ReservationStatusType.REJECTED ||
+        reserve?.status === ReservationStatusType.CANCELLED) && (
         <>
           <div style={{ marginBottom: px(40) }}>
             <Icon viewBox="0 0 41 41" width={px(41)} height={px(41)} type={TypesIcon.REDCLOSEMIN} />
@@ -239,7 +241,9 @@ export const ReservationStatusCard = ({ reserve }) => {
               color: '#0A84FE',
             }}
           >
-            ОТКАЗ В ЗАЕЗДЕ
+            {reserve?.status === ReservationStatusType.REJECTED
+              ? 'ОТКАЗ В ЗАЕЗДЕ'
+              : 'ОТМЕНА ЗАЕЗДА'}
           </p>
           <p
             style={{
@@ -250,16 +254,65 @@ export const ReservationStatusCard = ({ reserve }) => {
               opacity: 0.5,
             }}
           >
-            ОТКАЗ ПОДТВЕРЖДЕН
+            {reserve?.status === ReservationStatusType.REJECTED
+              ? 'ОТКАЗ ПОДТВЕРЖДЕН'
+              : 'ОТМЕНА ПОДТВЕРЖДЕНА'}
           </p>
-          <div style={{ marginBottom: px(30) }}>
-            <Icon
-              viewBox="0 0 37.423 40.211"
-              width={px(36.35)}
-              height={px(39.11)}
-              type={TypesIcon.FINGER}
-            />
-          </div>
+          {((reserve?.status === ReservationStatusType.REJECTED && owner) ||
+            (reserve?.status === ReservationStatusType.CANCELLED && !owner)) && (
+            <div style={{ marginBottom: px(30) }}>
+              <Icon
+                viewBox="0 0 37.423 40.211"
+                width={px(36.35)}
+                height={px(39.11)}
+                type={TypesIcon.FINGER}
+              />
+            </div>
+          )}
+          {((reserve?.status === ReservationStatusType.REJECTED && !owner) ||
+            (reserve?.status === ReservationStatusType.CANCELLED && owner)) && (
+            <div style={{ marginTop: px(10.11), marginBottom: px(34.2) }}>
+              <Icon
+                viewBox="0 0 32.988 41.772"
+                width={px(19.59)}
+                height={px(24.81)}
+                type={TypesIcon.CONFIRMGREEN}
+              />
+            </div>
+          )}
+          {(!(owner && reserve?.status === ReservationStatusType.REJECTED) || !owner) && (
+            <div>
+              <p
+                style={{
+                  marginBottom: px(4),
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  color: '#FFFFFF',
+                  opacity: 0.5,
+                }}
+              >
+                {owner ? 'СУММА К ВОЗВРАТУ' : 'РАЗМЕР ВОЗВРАТА'}
+              </p>
+              <p
+                className="flex items-end justify-center"
+                style={{
+                  gap: px(6),
+                  marginBottom: px(15),
+                  fontSize: px(20),
+                  lineHeight: px(27),
+                  color: '#ffffff',
+                  opacity: 0.5,
+                }}
+              >
+                <span>75</span>
+                <span
+                  style={{ fontSize: px(6), lineHeight: px(19), fontWeight: 400, color: '#05FCDD' }}
+                >
+                  %
+                </span>
+              </p>
+            </div>
+          )}
           <p
             style={{
               marginBottom: px(4),
@@ -289,7 +342,7 @@ export const ReservationStatusCard = ({ reserve }) => {
               РУБ.
             </span>
           </p>
-          <p style={{ marginBottom: px(23), fontSize: px(10), lineHeight: px(14) }}>
+          {/* <p style={{ marginBottom: px(23), fontSize: px(10), lineHeight: px(14) }}>
             ВОЗВРАТ ПОДТВЕРЖДЕН
           </p>
           <div>
@@ -299,15 +352,23 @@ export const ReservationStatusCard = ({ reserve }) => {
               height={px(24.81)}
               type={TypesIcon.CONFIRMGREEN}
             />
-          </div>
+          </div> */}
         </>
       )}
       {showRejectAlert && (
         <CustomAlert
           onClickButtonSubmit={() => {
-            rejectReservation(reserve?.id)
-              .then(() => updateBookingFunc())
-              .finally(() => setShowRejectAlert(false));
+            if (owner) {
+              rejectReservation(reserve?.id)
+                .then(() => updateBookingFunc())
+                .catch(error => console.log(error))
+                .finally(() => setShowRejectAlert(false));
+            } else {
+              cancelReservation(reserve?.id)
+                .then(() => updateBookingFunc())
+                .catch(error => console.log(error))
+                .finally(() => setShowRejectAlert(false));
+            }
           }}
           onClickButtonClose={() => setShowRejectAlert(false)}
           title="Подтверждаете действие?"
