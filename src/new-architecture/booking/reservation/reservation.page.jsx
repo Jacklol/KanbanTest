@@ -16,10 +16,10 @@ export const ReservationPage = () => {
   const { id, ticketId } = useParams();
   const navigate = useNavigate();
   const {
-    data: { reservationFromId },
+    data: { reservationFromId, user },
   } = useBooking();
 
-  console.log('reservationFromId', reservationFromId);
+  console.log('USER__', user);
 
   const [guest, setGuest] = useState();
   const [reserve, setReserve] = useState();
