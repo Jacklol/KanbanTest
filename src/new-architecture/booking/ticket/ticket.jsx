@@ -4,12 +4,12 @@ import React, { useLayoutEffect, useMemo, useState } from 'react';
 import QRCode from 'react-qr-code';
 import { useMatch, useNavigate } from 'react-router';
 
-import { TypesIcon } from '../../../types/TypesIcon';
-import { LogoIcon } from '../../icons';
-import { CircleButton, Icon, ScrollButtonsContainer } from '../../shared';
-import { DraggableModal } from '../../shared/modal';
-import { ReservationStatus } from '../constants/types';
-import { useBooking } from '../hooks';
+import { TypesIcon } from '@types/TypesIcon';
+import { LogoIcon } from '../../../icons';
+import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
+import { DraggableModal } from '../../../shared/modal';
+import { ReservationStatus } from '../../constants/types';
+import { useBooking } from '../../hooks';
 
 export const Tiket = () => {
   const {

@@ -1,15 +1,15 @@
-import Elips from '@assets/images/elips.png';
+import Elips from 'src/assets/images/elips.png';
 import { isObject } from 'lodash';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
-import { cardHolderFind } from '../../../api/card-holder';
-import { TypesIcon } from '../../../types/TypesIcon';
-import { Icon } from '../../shared';
-import { px } from '../../utils';
-import { IMPORTANT_RULES_ARRAY } from '../constants/types';
-import { useBooking } from '../hooks';
-import { Header } from '../shared/header';
+import { cardHolderFind } from '@api/card-holder';
+import { TypesIcon } from '@types/TypesIcon';
+import { Icon } from '../../../shared';
+import { px } from '@utils';
+import { IMPORTANT_RULES_ARRAY } from '../../constants/types';
+import { useBooking } from '../../hooks';
+import { Header } from '../../shared/header';
 
 export const AccessReservation = () => {
   const [userCartHolder, setUserCartHolder] = useState(null);

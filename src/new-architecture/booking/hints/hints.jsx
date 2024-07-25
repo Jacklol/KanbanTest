@@ -4,10 +4,10 @@ import schema from '@assets/images/schema.png';
 import { px } from '@utils';
 import React from 'react';
 
-import { TypesIcon } from '../../../types/TypesIcon';
-import { Icon } from '../../shared';
-import { IconsTypes, SectorTypes, Tariffs } from '../constants/types';
-import { Header } from '../shared/header';
+import { TypesIcon } from '@types/TypesIcon';
+import { Icon } from '../../../shared';
+import { IconsTypes, SectorTypes, Tariffs } from '../../constants/types';
+import { Header } from '../../shared/header';
 
 export const Hints = () => (
   <main style={{ background: 'none' }}>
