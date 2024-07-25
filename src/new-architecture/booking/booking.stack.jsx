@@ -17,6 +17,7 @@ import { SectorSelection } from './sector-selection';
 import { getBooking } from './services/booking.service';
 import { TermsAndConditions } from './terms-and-conditions';
 import { Tiket } from './ticket';
+import { BookingMenu } from './menu';
 
 const ROUTES = [
   {
@@ -72,6 +73,11 @@ const ROUTES = [
   {
     path: '/booking/:id/pause-sport',
     element: PauseSportPage,
+    private_: true,
+  },
+  {
+    path: '/booking/menu',
+    element: BookingMenu,
     private_: true,
   },
 ];

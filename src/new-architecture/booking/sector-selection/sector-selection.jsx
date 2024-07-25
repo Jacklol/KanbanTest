@@ -183,7 +183,6 @@ export const SectorSelection = () => {
           } else {
             if (item?.time?.id >= 0) {
               const sorted = newMultySelectSectorsTime.sort((a, b) => {
-                console.log('text', a, b);
                 if (a.time.id > b.time.id) {
                   return 1;
                 }
