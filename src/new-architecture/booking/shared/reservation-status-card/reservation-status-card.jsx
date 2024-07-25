@@ -15,7 +15,7 @@ const ReservationStatusType = {
   CONFIRMED: 'CONFIRMED',
 };
 
-const owner = false;
+const owner = true;
 
 export const ReservationStatusCard = ({ reserve }) => {
   const currentTime = new Date();
@@ -280,37 +280,39 @@ export const ReservationStatusCard = ({ reserve }) => {
               />
             </div>
           )}
-          <div>
-            <p
-              style={{
-                marginBottom: px(4),
-                fontSize: px(10),
-                lineHeight: px(14),
-                color: '#FFFFFF',
-                opacity: 0.5,
-              }}
-            >
-              {owner ? 'СУММА К ВОЗВРАТУ' : 'РАЗМЕР ВОЗВРАТА'}
-            </p>
-            <p
-              className="flex items-end justify-center"
-              style={{
-                gap: px(6),
-                marginBottom: px(15),
-                fontSize: px(20),
-                lineHeight: px(27),
-                color: '#ffffff',
-                opacity: 0.5,
-              }}
-            >
-              <span>75</span>
-              <span
-                style={{ fontSize: px(6), lineHeight: px(19), fontWeight: 400, color: '#05FCDD' }}
+          {(!(owner && reserve?.status === ReservationStatusType.REJECTED) || !owner) && (
+            <div>
+              <p
+                style={{
+                  marginBottom: px(4),
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  color: '#FFFFFF',
+                  opacity: 0.5,
+                }}
               >
-                %
-              </span>
-            </p>
-          </div>
+                {owner ? 'СУММА К ВОЗВРАТУ' : 'РАЗМЕР ВОЗВРАТА'}
+              </p>
+              <p
+                className="flex items-end justify-center"
+                style={{
+                  gap: px(6),
+                  marginBottom: px(15),
+                  fontSize: px(20),
+                  lineHeight: px(27),
+                  color: '#ffffff',
+                  opacity: 0.5,
+                }}
+              >
+                <span>75</span>
+                <span
+                  style={{ fontSize: px(6), lineHeight: px(19), fontWeight: 400, color: '#05FCDD' }}
+                >
+                  %
+                </span>
+              </p>
+            </div>
+          )}
           <p
             style={{
               marginBottom: px(4),
