@@ -1,6 +1,6 @@
 import bgBlueGrad from '@assets/images/bg-blue-grad.png';
 import React, { useEffect, useMemo, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useNavigate, useParams } from 'react-router';
 
 import { getReservation } from '../../../api/booking';
 import { Header } from '../../../components';
@@ -11,16 +11,15 @@ import { useBooking } from '../hooks';
 import { Clock } from '../shared/clock/clock';
 import { GuestCard } from '../shared/guest-card';
 import { ReservationStatusCard } from '../shared/reservation-status-card/reservation-status-card';
-import { useParams } from 'react-router';
 
 export const ReservationPage = () => {
   const { id, ticketId } = useParams();
-
+  const navigate = useNavigate();
   const {
     data: { reservationFromId },
   } = useBooking();
 
-  console.log('pathname', id, ticketId);
+  console.log('reservationFromId', reservationFromId);
 
   const [guest, setGuest] = useState();
   const [reserve, setReserve] = useState();
@@ -52,6 +51,7 @@ export const ReservationPage = () => {
               />
             </div>
             <p
+              aria-hidden
               style={{
                 fontSize: px(20),
                 lineHeight: px(27),
@@ -59,7 +59,7 @@ export const ReservationPage = () => {
                 color: '#0A84FE',
               }}
               onClick={() => {
-
+                navigate(`/booking/${id}/bookable-object/ticket/${ticketId}`);
               }}
             >
               {reservationFromId?.id}

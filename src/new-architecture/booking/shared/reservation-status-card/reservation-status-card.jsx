@@ -1,5 +1,5 @@
 /* eslint-disable react/jsx-no-useless-fragment */
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
 import { rejectReservation } from '../../../../api/booking';
 import { CustomAlert } from '../../../../components';
@@ -18,9 +18,11 @@ const ReservationStatusType = {
 export const ReservationStatusCard = ({ reserve }) => {
   const currentTime = new Date();
   const startTime = new Date(reserve?.startDate);
+
   const [showRejectAlert, setShowRejectAlert] = useState(false);
 
-  const { setUpdateFunction: setUpdateBookingFunction } = useBooking();
+  // const { setUpdateFunction: setUpdateBookingFunction } = useBooking();
+  const { updateFunction: updateBookingFunc } = useBooking();
 
   const hoursUntil = useMemo(
     () => Math.floor((startTime - currentTime) / (1000 * 60 * 60)),
@@ -280,7 +282,7 @@ export const ReservationStatusCard = ({ reserve }) => {
               opacity: 0.5,
             }}
           >
-            <span>2500</span>
+            <span>{reserve?.prePayCost}</span>
             <span
               style={{ fontSize: px(6), lineHeight: px(19), fontWeight: 400, color: '#05FCDD' }}
             >
@@ -304,8 +306,8 @@ export const ReservationStatusCard = ({ reserve }) => {
         <CustomAlert
           onClickButtonSubmit={() => {
             rejectReservation(reserve?.id)
-              .then(() => setUpdateBookingFunction())
-              .then(() => setShowRejectAlert(false));
+              .then(() => updateBookingFunc())
+              .finally(() => setShowRejectAlert(false));
           }}
           onClickButtonClose={() => setShowRejectAlert(false)}
           title="Подтверждаете действие?"
