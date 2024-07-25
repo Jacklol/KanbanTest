@@ -1,9 +1,12 @@
 /* eslint-disable react/jsx-no-useless-fragment */
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 
+import { rejectReservation } from '../../../../api/booking';
+import { CustomAlert } from '../../../../components';
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { Icon } from '../../../shared';
 import { px } from '../../../utils';
+import { useBooking } from '../../hooks';
 
 const ReservationStatusType = {
   PENDING: 'PENDING',
@@ -15,6 +18,9 @@ const ReservationStatusType = {
 export const ReservationStatusCard = ({ reserve }) => {
   const currentTime = new Date();
   const startTime = new Date(reserve?.startDate);
+  const [showRejectAlert, setShowRejectAlert] = useState(false);
+
+  const { setUpdateFunction: setUpdateBookingFunction } = useBooking();
 
   const hoursUntil = useMemo(
     () => Math.floor((startTime - currentTime) / (1000 * 60 * 60)),
@@ -31,7 +37,9 @@ export const ReservationStatusCard = ({ reserve }) => {
       className="flex flex-col items-center"
       style={{
         width: px(140),
-        height: px(reserve?.status === 'CONFIRMED' && hoursUntil > 0 ? 388 : 250),
+        height: px(
+          reserve?.status === ReservationStatusType.CONFIRMED && hoursUntil < 0 ? 250 : 388,
+        ),
         paddingTop: px(20),
         borderColor: '#444444',
         borderWidth: px(1),
@@ -39,18 +47,22 @@ export const ReservationStatusCard = ({ reserve }) => {
       }}
     >
       {/* Предстоящее */}
-      {reserve?.status === 'CONFIRMED' && hoursUntil > 0 && (
+      {reserve?.status === ReservationStatusType.CONFIRMED && hoursUntil > 0 && (
         <>
           <div style={{ marginBottom: px(40) }}>
             <Icon viewBox="0 0 41 41" width={px(41)} height={px(41)} type={TypesIcon.REDCLOSEMIN} />
           </div>
           <p
+            aria-hidden
             style={{
               marginBottom: px(39),
               fontSize: px(15),
               lineHeight: px(20),
               fontWeight: 400,
               color: '#0A84FE',
+            }}
+            onClick={() => {
+              if (reserve?.status === ReservationStatusType.CONFIRMED) setShowRejectAlert(true);
             }}
           >
             ОТКАЗ В ЗАЕЗДЕ
@@ -111,7 +123,7 @@ export const ReservationStatusCard = ({ reserve }) => {
               color: '#FF0A0A',
             }}
           >
-            <span>{hoursUntil - 120 > 0 ? hoursUntil - 120 : 0}</span>
+            <span>{hoursUntil - 120 > 0 ? hoursUntil - 120 : '00'}</span>
             <span
               style={{
                 fontSize: px(6),
@@ -123,7 +135,7 @@ export const ReservationStatusCard = ({ reserve }) => {
             >
               ч.
             </span>
-            <span>{hoursUntil - 120 > 0 ? minutesUntil : 0}</span>
+            <span>{hoursUntil - 120 > 0 ? minutesUntil : '00'}</span>
             <span
               style={{
                 fontSize: px(6),
@@ -211,79 +223,97 @@ export const ReservationStatusCard = ({ reserve }) => {
         </>
       )}
       {/* REJECTED */}
-      {/* <>
-        <div style={{ marginBottom: px(40) }}>
-          <Icon viewBox="0 0 41 41" width={px(41)} height={px(41)} type={TypesIcon.REDCLOSEMIN} />
-        </div>
-        <p
-          style={{
-            marginBottom: px(19),
-            fontSize: px(15),
-            lineHeight: px(20),
-            fontWeight: 400,
-            color: '#0A84FE',
+      {reserve?.status === ReservationStatusType.REJECTED && (
+        <>
+          <div style={{ marginBottom: px(40) }}>
+            <Icon viewBox="0 0 41 41" width={px(41)} height={px(41)} type={TypesIcon.REDCLOSEMIN} />
+          </div>
+          <p
+            style={{
+              marginBottom: px(19),
+              fontSize: px(15),
+              lineHeight: px(20),
+              fontWeight: 400,
+              color: '#0A84FE',
+            }}
+          >
+            ОТКАЗ В ЗАЕЗДЕ
+          </p>
+          <p
+            style={{
+              marginBottom: px(10),
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: '#FFFFFF',
+              opacity: 0.5,
+            }}
+          >
+            ОТКАЗ ПОДТВЕРЖДЕН
+          </p>
+          <div style={{ marginBottom: px(30) }}>
+            <Icon
+              viewBox="0 0 37.423 40.211"
+              width={px(36.35)}
+              height={px(39.11)}
+              type={TypesIcon.FINGER}
+            />
+          </div>
+          <p
+            style={{
+              marginBottom: px(4),
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: '#FFFFFF',
+              opacity: 0.5,
+            }}
+          >
+            СУММА К ВОЗВРАТУ
+          </p>
+          <p
+            className="flex items-end"
+            style={{
+              gap: px(6),
+              marginBottom: px(15),
+              fontSize: px(20),
+              lineHeight: px(27),
+              color: '#ffffff',
+              opacity: 0.5,
+            }}
+          >
+            <span>2500</span>
+            <span
+              style={{ fontSize: px(6), lineHeight: px(19), fontWeight: 400, color: '#05FCDD' }}
+            >
+              РУБ.
+            </span>
+          </p>
+          <p style={{ marginBottom: px(23), fontSize: px(10), lineHeight: px(14) }}>
+            ВОЗВРАТ ПОДТВЕРЖДЕН
+          </p>
+          <div>
+            <Icon
+              viewBox="0 0 32.988 41.772"
+              width={px(19.59)}
+              height={px(24.81)}
+              type={TypesIcon.CONFIRMGREEN}
+            />
+          </div>
+        </>
+      )}
+      {showRejectAlert && (
+        <CustomAlert
+          onClickButtonSubmit={() => {
+            rejectReservation(reserve?.id)
+              .then(() => setUpdateBookingFunction())
+              .then(() => setShowRejectAlert(false));
           }}
-        >
-          ОТКАЗ В ЗАЕЗДЕ
-        </p>
-        <p
-          style={{
-            marginBottom: px(10),
-            fontSize: px(10),
-            lineHeight: px(14),
-            color: '#FFFFFF',
-            opacity: 0.5,
-          }}
-        >
-          ОТКАЗ ПОДТВЕРЖДЕН
-        </p>
-        <div style={{ marginBottom: px(30) }}>
-          <Icon
-            viewBox="0 0 37.423 40.211"
-            width={px(36.35)}
-            height={px(39.11)}
-            type={TypesIcon.FINGER}
-          />
-        </div>
-        <p
-          style={{
-            marginBottom: px(4),
-            fontSize: px(10),
-            lineHeight: px(14),
-            color: '#FFFFFF',
-            opacity: 0.5,
-          }}
-        >
-          СУММА К ВОЗВРАТУ
-        </p>
-        <p
-          className="flex items-end"
-          style={{
-            gap: px(6),
-            marginBottom: px(15),
-            fontSize: px(20),
-            lineHeight: px(27),
-            color: '#ffffff',
-            opacity: 0.5,
-          }}
-        >
-          <span>2500</span>
-          <span style={{ fontSize: px(6), lineHeight: px(19), fontWeight: 400, color: '#05FCDD' }}>
-            РУБ.
-          </span>
-        </p>
-        <p style={{ marginBottom: px(23), fontSize: px(10), lineHeight: px(14) }}>
-          ВОЗВРАТ ПОДТВЕРЖДЕН
-        </p>
-        <div>
-          <Icon
-            viewBox="0 0 32.988 41.772"
-            width={px(19.59)}
-            height={px(24.81)}
-            type={TypesIcon.CONFIRMGREEN}
-          />
-        </div>
-      </> */}
+          onClickButtonClose={() => setShowRejectAlert(false)}
+          title="Подтверждаете действие?"
+          single
+          buttonLeftText="Нет"
+          buttonRightText="Да"
+        />
+      )}
     </div>
   );
 };

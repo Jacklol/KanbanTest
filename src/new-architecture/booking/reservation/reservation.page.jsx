@@ -7,26 +7,28 @@ import { Header } from '../../../components';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Icon } from '../../shared';
 import { px } from '../../utils';
+import { useBooking } from '../hooks';
 import { Clock } from '../shared/clock/clock';
 import { GuestCard } from '../shared/guest-card';
 import { ReservationStatusCard } from '../shared/reservation-status-card/reservation-status-card';
+import { useParams } from 'react-router';
 
 export const ReservationPage = () => {
-  const dispatch = useDispatch();
+  const { id, ticketId } = useParams();
+
+  const {
+    data: { reservationFromId },
+  } = useBooking();
+
+  console.log('pathname', id, ticketId);
 
   const [guest, setGuest] = useState();
   const [reserve, setReserve] = useState();
 
   useEffect(() => {
-    // dispatch(getReservation({ id: 1873 }));
-    const response = getReservation({ id: 1901 });
-    response.then(data => {
-      setGuest(data.data.data.user);
-      setReserve(data.data.data);
-    });
-  }, []);
-
-  console.log(reserve);
+    setGuest(reservationFromId?.user);
+    setReserve(reservationFromId);
+  }, [JSON.stringify(reservationFromId)]);
 
   return (
     <>
@@ -56,8 +58,11 @@ export const ReservationPage = () => {
                 fontWeight: 400,
                 color: '#0A84FE',
               }}
+              onClick={() => {
+
+              }}
             >
-              0000768
+              {reservationFromId?.id}
             </p>
             <div>
               <Icon
