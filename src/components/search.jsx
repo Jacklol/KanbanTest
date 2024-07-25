@@ -2,25 +2,32 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { search } from '../actions/search';
-import { searchSelector } from '../selectors/search';
+import { search, searchCompetition } from '../actions/search';
+import { searchCompetitionSelector, searchSelector } from '../selectors/search';
 import { ResultsList } from './results-list';
 import { SearchInput } from './search-input';
 import { SearchMenu } from './search-menu';
 import { StateContext } from './state-provider';
 
-export const Search = ({ searchMenuOpen, setSearchMenuOpen, setShowSearch }) => {
+export const Search = ({
+  searchMenuOpen,
+  setSearchMenuOpen,
+  setShowSearch,
+  sport,
+  reservation,
+}) => {
   const { selectedPreferences, resultsListOpen, setResultsListOpen } = useContext(StateContext);
   const [searchInputOpen, setSearchInputOpen] = useState(false);
   const [searchValue, setSearchValue] = useState('');
   const [resultsListItems, setResultsListItems] = useState([]);
   const dispatch = useDispatch();
-  const searchedData = useSelector(searchSelector);
+  const searchedData = useSelector(sport ? searchCompetitionSelector : searchSelector);
   const clearSearchInput = () => {
     setSearchValue('');
   };
   useEffect(() => {
-    dispatch(search(searchValue));
+    if (sport) dispatch(searchCompetition(searchValue));
+    else dispatch(search(searchValue));
   }, [searchValue]);
 
   return (
@@ -34,16 +41,20 @@ export const Search = ({ searchMenuOpen, setSearchMenuOpen, setShowSearch }) => 
           setSearchValue={setSearchValue}
           clearSearchInput={clearSearchInput}
           setShowSearch={setShowSearch}
+          sport={sport}
+          reservation={reservation}
         />
 
-        <SearchMenu
-          selectedPreferences={selectedPreferences}
-          setResultsListItems={setResultsListItems}
-          resultsListItems={resultsListItems}
-          setResultsListOpen={setResultsListOpen}
-          searchMenuOpen={searchMenuOpen}
-          setSearchMenuOpen={setSearchMenuOpen}
-        />
+        {!sport && (
+          <SearchMenu
+            selectedPreferences={selectedPreferences}
+            setResultsListItems={setResultsListItems}
+            resultsListItems={resultsListItems}
+            setResultsListOpen={setResultsListOpen}
+            searchMenuOpen={searchMenuOpen}
+            setSearchMenuOpen={setSearchMenuOpen}
+          />
+        )}
       </div>
 
       {resultsListOpen && (
