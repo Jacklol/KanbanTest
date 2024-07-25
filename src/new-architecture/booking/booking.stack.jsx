@@ -77,7 +77,7 @@ const ROUTES = [
     private_: true,
   },
   {
-    path: 'booking/:id/reserve',
+    path: 'booking/:id/reserve/:ticketId',
     element: ReservationPage,
     private_: true,
   },
@@ -108,7 +108,8 @@ const Stack = () => {
   const match = useMatch(
     location.pathname
       .replace(/\/booking\/\d+/, '/booking/:id')
-      .replace(/\/ticket\/\d+/, '/ticket/:ticketId'),
+      .replace(/\/ticket\/\d+/, '/ticket/:ticketId')
+      .replace(/\/reserve\/\d+/, '/reserve/:ticketId'),
   );
 
   const objectId = match?.params?.id;
