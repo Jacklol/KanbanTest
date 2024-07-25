@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-import { px } from '../../utils';
-import { useBooking } from '../hooks';
-import { Header } from '../shared/header';
+import { px } from '@utils';
+import { useBooking } from '../../hooks';
+import { Header } from '../../shared/header';
 
 export const DescriptionPage = () => {
   const { pathname } = useLocation();

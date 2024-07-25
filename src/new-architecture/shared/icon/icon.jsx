@@ -267,6 +267,12 @@ import serviceBooking from './icons/service-booking.svg?react';
 import iconCursiveBookingSmall from './icons/icon-cursive-booking-small.svg?react';
 import circleIconCursiveButton from './icons/circle-icon-cursive-button.svg?react';
 import favicon from './icons/favicon.svg?react';
+import listForBooking from './icons/list-for-booking.svg?react';
+import bookingCheareWtText from './icons/booking-cheare-wt-text.svg?react';
+import bookingCheare from './icons/booking-cheare.svg?react';
+import bookingCheareWtMan from './icons/booking-cheare-wt-man.svg?react';
+import bookingPulse from './icons/booking-pulse.svg?react';
+import bookingCheareRotate from './icons/booking-cheare-rotate.svg?react';
 
 const sprite = {
   [TypesIcon.PHONERED]: phoneRed,
@@ -678,6 +684,12 @@ const sprite = {
   [TypesIcon.SERVICE_BOOKING]: serviceBooking,
   [TypesIcon.ICON_CURSIVE_BOOKING_SMALL]: iconCursiveBookingSmall,
   [TypesIcon.CIRCLE_ICON_CURSIVE_BUTTON]: circleIconCursiveButton,
+  [TypesIcon.LIST_FOR_BOOKING]: listForBooking,
+  [TypesIcon.BOOKING_CHEARE_WT_TEXT]: bookingCheareWtText,
+  [TypesIcon.BOOKING_CHEARE]: bookingCheare,
+  [TypesIcon.BOOKING_CHEARE_WT_MAN]: bookingCheareWtMan,
+  [TypesIcon.BOOKING_PULSE]: bookingPulse,
+  [TypesIcon.BOOKING_CHEARE_ROTATE]: bookingCheareRotate,
 };
 
 export const Icon = props => {

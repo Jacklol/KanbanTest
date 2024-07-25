@@ -36,7 +36,17 @@ export const Menu = ({ activeObjectId }) => {
           minWidth: px(320),
         }}
       >
-        <div
+        <button
+          onClick={() => {
+            if (activeType) {
+              navigate(`/booking/${activeObjectId}menu`);
+            }
+
+            if (!activeType) {
+              navigate('/booking/menu');
+            }
+          }}
+          type="button"
           className="flex cursor-pointer items-center justify-center overflow-hidden"
           style={{
             position: 'absolute',
@@ -159,7 +169,7 @@ export const Menu = ({ activeObjectId }) => {
               </g>
             </g>
           </svg>
-        </div>
+        </button>
         <CircleButton
           disabled
           className="!group-active:[&_*]:fill-[#0A84FE] ![&_*]:!fill-[#0A84FE]"

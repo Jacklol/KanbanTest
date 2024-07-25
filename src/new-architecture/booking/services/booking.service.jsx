@@ -38,6 +38,7 @@ export const getBooking = async ({ objectId, activeType, ticketId }) => {
     ]);
   console.log('user', user);
   return {
+    activeType,
     ticketId,
     reservationFromId,
     reservations,

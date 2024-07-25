@@ -24,6 +24,14 @@ export const ReservationStatus = {
   CONFIRMED: 'CONFIRMED',
 };
 
+export const ReservationStatusForMenu = {
+  UPCOMING: 'UPCOMING',
+  PAST: 'PAST',
+  CURRENT: 'CURRENT',
+  CANCELLED: ReservationStatus.CANCELLED,
+  REJECTED: ReservationStatus.REJECTED,
+};
+
 export const ReservetionsTypes = {
   SPORT: 'COMPETITION',
   PAUSE: 'PAUSE',
@@ -972,4 +980,5 @@ export default {
   IMPORTANT_RULES_ARRAY,
   PeriodType,
   ReservetionsTypes,
+  ReservationStatusForMenu,
 };

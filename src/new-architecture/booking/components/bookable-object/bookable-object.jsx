@@ -8,13 +8,13 @@ import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
-import { setObjectReservation } from '../../../actions/booking';
-import { CustomAlert } from '../../../components';
-import { TypesIcon } from '../../../types/TypesIcon';
-import { CircleButton, Icon, ScrollButtonsContainer } from '../../shared';
-import { CartTypeRu, CategoryTypes, TarifsTypes } from '../constants/types';
-import { useBooking } from '../hooks';
-import { Header } from '../shared/header';
+import { setObjectReservation } from '@actions/booking';
+import { CustomAlert } from '@components';
+import { TypesIcon } from '@types/TypesIcon';
+import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
+import { CartTypeRu, CategoryTypes, TarifsTypes } from '../../constants/types';
+import { useBooking } from '../../hooks';
+import { Header } from '../../shared/header';
 
 const TIME_FORMAT = 'HH:mm';
 const DATE_FORMAT = 'EEE, dd MMM';

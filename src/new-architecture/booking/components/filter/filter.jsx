@@ -6,12 +6,12 @@ import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { Switch, TariffCard } from '../../../components';
-import { TypesIcon } from '../../../types/TypesIcon';
-import { Dropdown, Icon } from '../../shared';
-import { IconsType, LocationTypes, PeriodType, TarifPriceType } from '../constants/types';
-import { useBooking } from '../hooks';
-import { Header } from '../shared/header';
+import { Switch, TariffCard } from '@components';
+import { TypesIcon } from '@types/TypesIcon';
+import { Dropdown, Icon } from '../../../shared';
+import { IconsType, LocationTypes, PeriodType, TarifPriceType } from '../../constants/types';
+import { useBooking } from '../../hooks';
+import { Header } from '../../shared/header';
 
 export const Filter = () => {
   const {

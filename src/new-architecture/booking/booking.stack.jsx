@@ -4,21 +4,21 @@ import { useMatch } from 'react-router';
 import { matchRoutes, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
 import { authActiveType, authSelector } from '../../selectors/auth';
-import { AccessReservation } from './access-reservation';
-import { BookableObject } from './bookable-object';
+import { AccessReservation } from './components/access-reservation';
+import { BookableObject } from './components/bookable-object';
 import { BookingPage } from './booking.page';
 import { BookingProvider } from './context/booking.context';
-import { DescriptionPage } from './description';
-import { Filter } from './filter';
-import { Hints } from './hints';
+import { DescriptionPage } from './components/description';
+import { Filter } from './components/filter';
+import { Hints } from './components/hints';
 import { useBooking } from './hooks';
-import { PauseSportPage } from './pause';
+import { PauseSportPage } from './components/pause';
 import { ReservationPage } from './reservation';
-import { SectorSelection } from './sector-selection';
+import { SectorSelection } from './components/sector-selection';
 import { getBooking } from './services/booking.service';
-import { TermsAndConditions } from './terms-and-conditions';
-import { Tiket } from './ticket';
-import { BookingMenu } from './menu';
+import { TermsAndConditions } from './components/terms-and-conditions';
+import { Tiket } from './components/ticket';
+import { BookingMenu } from './components/menu';
 
 const ROUTES = [
   {
@@ -79,6 +79,11 @@ const ROUTES = [
   {
     path: 'booking/:id/reserve',
     element: ReservationPage,
+    private_: true,
+  },
+  {
+    path: '/booking/:id/menu',
+    element: BookingMenu,
     private_: true,
   },
   {

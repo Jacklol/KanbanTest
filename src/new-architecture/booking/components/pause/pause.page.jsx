@@ -4,16 +4,16 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { setPause, setSport } from '../../../actions/booking';
-import { getCompetitions } from '../../../actions/competition';
-import { PeriodDatepicker, Switch } from '../../../components';
-import { getDaysInMonth, selectionsDate, timeDate } from '../../../constants/Component';
-import { listOfCompetitionsSelector } from '../../../selectors/competition';
-import { TypesIcon } from '../../../types/TypesIcon';
-import { Button, Dropdown, Icon } from '../../shared';
-import { LocationTypes, MonthAbbrTypes, MonthTypes } from '../constants/types';
-import { useBooking } from '../hooks';
-import { Header } from '../shared/header';
+import { setPause, setSport } from '@actions/booking';
+import { getCompetitions } from '@actions/competition';
+import { PeriodDatepicker, Switch } from '@components';
+import { getDaysInMonth, selectionsDate, timeDate } from '@constants/Component';
+import { listOfCompetitionsSelector } from '@selectors/competition';
+import { TypesIcon } from '@types/TypesIcon';
+import { Button, Dropdown, Icon } from '../../../shared';
+import { LocationTypes, MonthAbbrTypes, MonthTypes } from '../../constants/types';
+import { useBooking } from '../../hooks';
+import { Header } from '../../shared/header';
 
 export const PauseSportPage = () => {
   const [showPicker, setShowPicker] = useState(false);

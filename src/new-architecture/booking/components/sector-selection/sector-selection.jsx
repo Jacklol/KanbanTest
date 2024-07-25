@@ -9,12 +9,12 @@ import { Link } from 'react-router-dom';
 // eslint-disable-next-line import/no-unresolved
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { setObjectReservationsPreview } from '../../../actions/booking';
-import { ClosePopupLine } from '../../../assets/svgs/close-popup-line';
-import { Checkbox } from '../../../components/checkbox';
-import { Search } from '../../../components/search';
-import { TypesIcon } from '../../../types/TypesIcon';
-import { Sector } from '../../profile/offers/components/fishing-menu/components';
+import { setObjectReservationsPreview } from '@actions/booking';
+import { ClosePopupLine } from '@assets/svgs/close-popup-line';
+import { Checkbox } from '@components/checkbox';
+import { Search } from '@components/search';
+import { TypesIcon } from '@types/TypesIcon';
+import { Sector } from '../../../profile/offers/components/fishing-menu/components';
 import {
   AlcoveIcon,
   AwningIcon,
@@ -36,22 +36,22 @@ import {
   LureIcon,
   ShoreIcon,
   SpinningIcon,
-} from '../../profile/offers/components/fishing-menu/components/sector/icons';
-import { BoatIcon } from '../../profile/offers/components/fishing-menu/components/sector/icons/boat';
-import { mapSectorToFields } from '../../profile/offers/helpers/sector.helpers';
-import { CircleButton, Icon, ScrollButtonsContainer } from '../../shared';
-import { DraggableModal, Modal } from '../../shared/modal';
-import { px } from '../../utils';
+} from '../../../profile/offers/components/fishing-menu/components/sector/icons';
+import { BoatIcon } from '../../../profile/offers/components/fishing-menu/components/sector/icons/boat';
+import { mapSectorToFields } from '../../../profile/offers/helpers/sector.helpers';
+import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
+import { DraggableModal, Modal } from '../../../shared/modal';
+import { px } from '@utils';
 import {
   IconsType,
   LocationTypes,
   PeriodType,
   ReservationStatus,
   ReservetionsTypes,
-} from '../constants/types';
-import { useBooking } from '../hooks';
-import { Calendar } from '../shared/calendar';
-import { Header } from '../shared/header';
+} from '../../constants/types';
+import { useBooking } from '../../hooks';
+import { Calendar } from '../../shared/calendar';
+import { Header } from '../../shared/header';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
@@ -1601,7 +1601,7 @@ export const SectorSelection = () => {
               navigate(`/object/${object?.id}`);
             }}
           />
-          {(showButtonSportPauseForOwner && !showButtonSportPauseForOwner.competitionId) && (
+          {showButtonSportPauseForOwner && !showButtonSportPauseForOwner.competitionId && (
             <div
               className="flex items-center justify-center bg-white"
               style={{ height: px(50), width: px(50), borderRadius: px(25) }}
