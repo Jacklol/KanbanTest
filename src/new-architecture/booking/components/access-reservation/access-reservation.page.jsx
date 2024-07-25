@@ -1,4 +1,4 @@
-import Elips from 'src/assets/images/elips.png';
+import Elips from '@assets/images/elips.png';
 import { isObject } from 'lodash';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
