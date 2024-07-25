@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router';
 
 import { setPause, setSport } from '../../../actions/booking';
 import { getCompetitions } from '../../../actions/competition';
+import { deleteReservation } from '../../../api/booking';
 import { PeriodDatepicker, Switch } from '../../../components';
 import { getDaysInMonth, selectionsDate, timeDate } from '../../../constants/Component';
 import { listOfCompetitionsSelector } from '../../../selectors/competition';
@@ -25,6 +26,7 @@ export const PauseSportPage = () => {
 
   const {
     data: { previewObjectData, pauseSportPageType, object, competitionData, multySelectSectors },
+    updateFunction: updateBookingFunc,
   } = useBooking();
 
   const openPicker = value => {
@@ -308,6 +310,7 @@ export const PauseSportPage = () => {
                   ? setPause(requestData)
                   : setSport({ ...requestData, competitionId: fields?.competitionId }),
               )
+                .then(() => updateBookingFunc())
                 .then(res => {
                   navigate(`/booking/${object?.id}/sector-selection`);
                 })
@@ -318,7 +321,14 @@ export const PauseSportPage = () => {
           </Button>
           <p
             aria-hidden
-            onClick={() => {}}
+            onClick={() => {
+              deleteReservation(competitionData?.competitionId)
+                .then(() => updateBookingFunc())
+                .then(() => {
+                  navigate(`/booking/${object?.id}/sector-selection`);
+                })
+                .catch(error => console.error(error));
+            }}
             style={{ fontSize: px(15), lineHeight: px(20), color: '#FF0A0A' }}
             className="text-center font-normal"
           >

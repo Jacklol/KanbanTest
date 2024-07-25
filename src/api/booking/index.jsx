@@ -1,3 +1,4 @@
+export { deleteReservation } from './delete-reservation';
 export { getObjectReservations } from './get-object-reservations';
 export { getReservation } from './get-reservation';
 export { getReservationId } from './get-reservation-id';
