@@ -10,6 +10,7 @@ export const SearchInputResultsItem = ({
   object,
   setShowSearch,
   handler = null,
+  sport,
 }) => {
   const navigate = useNavigate();
 
@@ -17,16 +18,17 @@ export const SearchInputResultsItem = ({
     <div
       className="search-input-results-item-container"
       onClick={() => {
-        setShowSearch(false);
+        if (!sport) setShowSearch(false);
 
         if (isFunction(handler)) {
           handler(object.id);
           return;
         }
-
-        if (object.EventContact) navigate(`/object/${object?.id}`);
-        if (object.contacts) navigate(`/competition/${object?.id}`);
-        if (object.contact) navigate(`/guide/${object?.id}`);
+        if (!sport) {
+          if (object.EventContact) navigate(`/object/${object?.id}`);
+          if (object.contacts) navigate(`/competition/${object?.id}`);
+          if (object.contact) navigate(`/guide/${object?.id}`);
+        }
       }}
       aria-hidden
     >

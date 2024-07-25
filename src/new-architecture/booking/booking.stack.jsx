@@ -13,6 +13,7 @@ import { Filter } from './filter';
 import { Hints } from './hints';
 import { useBooking } from './hooks';
 import { PauseSportPage } from './pause';
+import { ReservationPage } from './reservation';
 import { SectorSelection } from './sector-selection';
 import { getBooking } from './services/booking.service';
 import { TermsAndConditions } from './terms-and-conditions';
@@ -73,6 +74,11 @@ const ROUTES = [
   {
     path: '/booking/:id/pause-sport',
     element: PauseSportPage,
+    private_: true,
+  },
+  {
+    path: 'booking/:id/reserve',
+    element: ReservationPage,
     private_: true,
   },
   {

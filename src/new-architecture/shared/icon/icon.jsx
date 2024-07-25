@@ -261,12 +261,16 @@ import whiteLock from './icons/white-lock.svg?react';
 import whiteSearch from './icons/white-seach.svg?react';
 import withperson from './icons/withperson.svg?react';
 import youtube from './icons/youtube.svg?react';
+import finger from './icons/finger.svg?react';
+import phoneRed from './icons/phone-red.svg?react';
 import serviceBooking from './icons/service-booking.svg?react';
 import iconCursiveBookingSmall from './icons/icon-cursive-booking-small.svg?react';
 import circleIconCursiveButton from './icons/circle-icon-cursive-button.svg?react';
 import favicon from './icons/favicon.svg?react';
 
 const sprite = {
+  [TypesIcon.PHONERED]: phoneRed,
+  [TypesIcon.FINGER]: finger,
   [TypesIcon.FAVICON]: favicon,
   [TypesIcon.HAND]: hand,
   [TypesIcon.CLOSE]: close,

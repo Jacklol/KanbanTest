@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import { px } from '../constants/Px';
 import { CircleButton } from '../new-architecture/shared';
@@ -6,6 +6,22 @@ import { ScrollButtonsContainer } from '../new-architecture/shared/scroll-button
 import { TypesIcon } from '../types/TypesIcon';
 import { SearchInputResultsItem } from './search-input-results-item';
 import { SearchInputResultsNoItem } from './search-input-results-no-item';
+import { updateReservation } from '../api/booking';
+
+export const MonthAbbrTypes = {
+  Jan: '01',
+  Feb: '02',
+  Mar: '03',
+  Apr: '04',
+  May: '05',
+  Jun: '06',
+  Jul: '07',
+  Aug: '08',
+  Sep: '09',
+  Oct: '10',
+  Nov: '11',
+  Dec: '12',
+};
 
 export const SearchInputResults = ({
   searchInputResults,
@@ -14,10 +30,14 @@ export const SearchInputResults = ({
   setShowSearch,
   type = '',
   handler = null,
+  sport,
+  reservation,
 }) => {
   const { events, competitions, guides } = searchInputResults ?? {};
   const noResultsFound = () =>
-    events?.length <= 0 && competitions.length <= 0 && guides.length <= 0;
+    events?.length <= 0 && competitions?.length <= 0 && guides?.length <= 0;
+
+  const [competition, setCompetition] = useState();
 
   const renderResultItem = objectResult => {
     if (objectResult) {
@@ -25,6 +45,7 @@ export const SearchInputResults = ({
         .filter(result => !result.deletedAt)
         .map(searchInputResult => (
           <SearchInputResultsItem
+            sport
             key={searchInputResult.id}
             svg={searchInputResult.svg}
             title={searchInputResult.name}
@@ -36,13 +57,14 @@ export const SearchInputResults = ({
             object={searchInputResult}
             eventTypeId={searchInputResult.eventTypeId}
             setShowSearch={setShowSearch}
-            handler={handler}
+            handler={sport ? setCompetition : handler}
           />
         ));
     }
     return null;
   };
 
+  console.log(reservation);
   return (
     <div className="search-input-results-container-overflow">
       <div className={`search-input-results-container ${noResultsFound() ?? 'no-items'}`}>
@@ -53,6 +75,7 @@ export const SearchInputResults = ({
             {renderResultItem(searchInputResults?.events)}
             {renderResultItem(searchInputResults?.guides)}
             {renderResultItem(searchInputResults?.competitions)}
+            {sport && renderResultItem(searchInputResults)}
           </>
         )}
         {noResultsFound() ?? <SearchInputResultsNoItem />}
@@ -72,6 +95,29 @@ export const SearchInputResults = ({
             fill: '#0a84fe',
           }}
         />
+        {competition && (
+          <CircleButton
+            onClick={() => {
+              updateReservation({
+                id: reservation?.id,
+                data: {
+                  ...reservation,
+                  startDate: `${reservation?.startDate?.toString().slice(11, 15)}-${MonthAbbrTypes[reservation?.startDate?.toString().slice(4, 7)]}-${reservation?.startDate?.toString().slice(8, 10)} ${reservation?.startDate?.toString().slice(16, 24)}`,
+                  endDate: `${reservation?.endDate?.toString().slice(11, 15)}-${MonthAbbrTypes[reservation?.endDate?.toString().slice(4, 7)]}-${reservation?.endDate?.toString().slice(8, 10)} ${reservation?.endDate?.toString().slice(16, 24)}`,
+                  competitionId: competition,
+                },
+              });
+            }}
+            icon={{
+              type: TypesIcon.CONFIRM,
+              viewBox: '0 0 19.59 24.806',
+              width: px(19.59),
+              height: px(24.806),
+              className: 'text-[#0a84fe]',
+              fill: '#0a84fe',
+            }}
+          />
+        )}
       </ScrollButtonsContainer>
     </div>
   );
