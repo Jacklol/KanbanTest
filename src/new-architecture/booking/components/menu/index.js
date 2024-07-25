@@ -1,1 +1,1 @@
-export { BookingMenu } from './booking-menu';
+export { BookingMenu } from './booking-menu.page';

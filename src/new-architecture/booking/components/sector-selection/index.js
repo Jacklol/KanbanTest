@@ -1,1 +1,1 @@
-export { SectorSelection } from './sector-selection';
+export { SectorSelection } from './sector-selection.page';
