@@ -539,7 +539,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
   useEffect(() => () => setShowSearch(false), []);
 
   return (
-    <div className="global-container">
+    <div className="global-container" style={{ overflowX: 'hidden'}}>
       {!showResults && <BackButton onClick={handleNavigate} />}
       {!showResults && (
         <div
