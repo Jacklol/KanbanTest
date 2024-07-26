@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { cancelReservation, rejectReservation } from '../../../../api/booking';
 import { CustomAlert } from '../../../../components';
 import { TypesIcon } from '../../../../types/TypesIcon';
-import { Icon } from '../../../shared';
+import { CircleButton, Icon } from '../../../shared';
 import { px } from '../../../utils';
 import { useBooking } from '../../hooks';
 
@@ -49,6 +49,107 @@ export const ReservationStatusCard = ({ reserve }) => {
         borderRadius: px(15),
       }}
     >
+      {/* PAST */}
+      <>
+        <p
+          style={{
+            marginTop: px(21),
+            marginBottom: px(30),
+            fontSize: px(10),
+            lineHeight: px(14),
+            color: '#ffffff',
+            opacity: 0.5,
+          }}
+        >
+          ОЦЕНКА
+        </p>
+        <div style={{ gap: px(4.5), marginBottom: px(60) }} className="flex">
+          {[1, 2, 3, 4, 5].map(item => (
+            <Icon
+              key={item}
+              viewBox="0 0 15 16"
+              width={px(15)}
+              height={px(16)}
+              type={TypesIcon.LITTLEFEEDBACKSTARFILL}
+              fill="#39CA1C"
+            />
+          ))}
+        </div>
+        {/* <div>
+          <p
+            style={{
+              marginBottom: px(10),
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: '#ffffff',
+              opacity: 0.5,
+            }}
+          >
+            БЛОКИРОВКА
+          </p>
+          <div>
+            <CircleButton
+              onClick={() => {}}
+              icon={{
+                type: TypesIcon.UNLOCK,
+                viewBox: '0 0 21 28',
+                width: px(21),
+                height: px(28),
+              }}
+              className="text-[#0A84FE]"
+            />
+          </div>
+        </div> */}
+        <div>
+          <p
+            style={{
+              marginBottom: px(27),
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: '#ffffff',
+              opacity: 0.5,
+            }}
+          >
+            АКЦИИ И НОВОСТИ
+          </p>
+          <div style={{ marginBottom: px(26) }} className="flex justify-center">
+            <Icon
+              viewBox="0 0 19.901 22.643"
+              width={px(34, 17)}
+              height={px(41)}
+              type={TypesIcon.HEADERBELL}
+              fill="#39CA1C"
+            />
+          </div>
+          <div
+            className="flex flex-wrap content-between justify-between"
+            style={{ width: px(118), height: px(89), paddingRight: px(9) }}
+          >
+            <div>
+              <Icon viewBox="0 0 47 47" width={px(47)} height={px(47)} type={TypesIcon.PHONERED} />
+            </div>
+            <div style={{ paddingTop: px(9) }}>
+              <Icon viewBox="0 0 50 50" width={px(29)} height={px(29)} type={TypesIcon.TELEGRAM} />
+            </div>
+            <div style={{ paddingLeft: px(9) }}>
+              <Icon
+                viewBox="29.865 29.999"
+                width={px(30)}
+                height={px(30)}
+                type={TypesIcon.WHATSAPP}
+              />
+            </div>
+            <div>
+              <Icon
+                viewBox="0 0 28.814 31.106"
+                width={px(28.81)}
+                height={px(31.11)}
+                type={TypesIcon.VIBERSMALL}
+              />
+            </div>
+          </div>
+        </div>
+      </>
       {/* Предстоящее */}
       {reserve?.status === ReservationStatusType.CONFIRMED && hoursUntil > 0 && (
         <>

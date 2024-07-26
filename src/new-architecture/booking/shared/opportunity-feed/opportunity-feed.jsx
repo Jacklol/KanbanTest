@@ -1,12 +1,12 @@
 import React from 'react';
 
-import chat from '../assets/images/bs/chat.png';
-import cover from '../assets/images/bs/cover.png';
-import diary from '../assets/images/bs/diary.png';
-import glory from '../assets/images/bs/glory.png';
-import stats from '../assets/images/bs/stats.png';
-import { px } from '../constants/Px';
-import { Button } from '../new-architecture/shared';
+import chat from '../../../../assets/images/bs/chat.png';
+import cover from '../../../../assets/images/bs/cover.png';
+import diary from '../../../../assets/images/bs/diary.png';
+import glory from '../../../../assets/images/bs/glory.png';
+import stats from '../../../../assets/images/bs/stats.png';
+import { px } from '../../../../constants/Px';
+import { Button } from '../../../shared';
 
 const OPPORTUNITY_ITEMS = [
   {

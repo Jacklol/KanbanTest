@@ -5,7 +5,7 @@ import { useNavigate, useParams } from 'react-router';
 import { getReservation } from '../../../../api/booking';
 import { Header } from '../../../../components';
 import { TypesIcon } from '../../../../types/TypesIcon';
-import { Icon } from '../../../shared';
+import { Button, Icon } from '../../../shared';
 import { px } from '../../../utils';
 import { useBooking } from '../../hooks';
 import { Clock } from '../../shared/clock/clock';
@@ -99,6 +99,18 @@ export const ReservationPage = () => {
             <ReservationStatusCard reserve={reserve} />
             <GuestCard guest={guest} />
           </div>
+          <Button
+            style={{
+              width: '100%',
+              marginBottom: px(20),
+            }}
+            height={60}
+            fontSize={20}
+            lineHeight={26}
+            borderRadius={0}
+          >
+            Закрыть Бронь
+          </Button>
           <div style={{ paddingBottom: px(20) }}>
             <p
               style={{
