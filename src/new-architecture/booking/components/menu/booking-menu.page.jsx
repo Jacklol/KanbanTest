@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { px } from '@utils';
 import { DraggableModal } from '../../../shared/modal';
@@ -8,13 +8,8 @@ import TypesIcon from '@types/TypesIcon';
 import { ClockFace } from '@/new-architecture/booking/shared/clock/components';
 import clockCircleImage from '@/new-architecture/booking/shared/clock/assets/clock-circle.png';
 import ad7Image from '@assets/images/ads/7.png';
-import ReservationListModal from '../../shared/reservation-list-modal/reservation-list-modal';
-import ReservationList from '../../shared/reservation-list/reservation-list';
 import { useBooking } from '@/new-architecture/booking/hooks';
-import {
-  ReservationStatus,
-  ReservationStatusForMenu,
-} from '@/new-architecture/booking/constants/types';
+import { ReservationStatusForMenu } from '@/new-architecture/booking/constants/types';
 export const BookingMenu = () => {
   const navigate = useNavigate();
   const {
@@ -29,6 +24,16 @@ export const BookingMenu = () => {
 
     if (!activeType) {
       navigate('/booking/reservations');
+    }
+  };
+
+  const moveToCurrentReservationsPage = () => {
+    if (activeType) {
+      navigate(`/booking/${object?.id}/current-reservations`);
+    }
+
+    if (!activeType) {
+      navigate('/booking/current-reservations');
     }
   };
 
@@ -156,7 +161,7 @@ export const BookingMenu = () => {
                       setBooking({
                         reservationStatus: ReservationStatusForMenu.CURRENT,
                       });
-                      moveToReservationsPage();
+                      moveToCurrentReservationsPage();
                     }}
                   >
                     <div style={{ marginTop: -18 }}>
@@ -221,7 +226,6 @@ export const BookingMenu = () => {
           </div>
         </section>
       </DraggableModal>
-      {/*<ReservationListModal show />*/}
     </main>
   );
 };

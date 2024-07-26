@@ -39,7 +39,7 @@ export const Menu = ({ activeObjectId }) => {
         <button
           onClick={() => {
             if (activeType) {
-              navigate(`/booking/${activeObjectId}menu`);
+              navigate(`/booking/${activeObjectId}/menu`);
             }
 
             if (!activeType) {
