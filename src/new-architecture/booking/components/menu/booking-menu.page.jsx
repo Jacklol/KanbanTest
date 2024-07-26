@@ -19,14 +19,8 @@ export const BookingMenu = () => {
   const navigate = useNavigate();
   const {
     setData: setBooking,
-    data: { reservations, user, activeType, object },
+    data: { activeType, object },
   } = useBooking();
-
-  useEffect(() => {
-    console.log('reservations', reservations);
-    console.log('user', user);
-    console.log('activeType', activeType);
-  });
 
   const moveToReservationsPage = () => {
     if (activeType) {

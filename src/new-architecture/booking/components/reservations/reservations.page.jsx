@@ -1,33 +1,214 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useBooking } from '@/new-architecture/booking/hooks';
 import { px } from '@utils';
 import { Header } from '@/new-architecture/booking/shared/header';
-import { Icon } from '@/new-architecture/shared';
+import {
+  CircleButton,
+  Dropdown,
+  Icon,
+  Modal,
+  ScrollButtonsContainer,
+} from '@/new-architecture/shared';
 import TypesIcon from '@types/TypesIcon';
-import { ReservationStatusForMenuTranslate } from '@/new-architecture/booking/constants/types';
+import {
+  LocationTypes,
+  PeriodType,
+  ReservationStatusForMenu,
+  ReservationStatusForMenuTranslate,
+  ReservetionsTypes,
+} from '@/new-architecture/booking/constants/types';
+
+import { Calendar } from '@/new-architecture/booking/shared/calendar';
+import { ReservationList } from '@/new-architecture/booking/shared/reservation-list';
+import testAvatarImage from '@/new-architecture/booking/shared/clock/assets/test-avatar.jpg';
+import {
+  AlcoveIcon,
+  ShoreIcon,
+} from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons';
+import { DraggableModal } from '@/new-architecture/shared/modal';
+import { ClosePopupLine } from '@assets/svgs/close-popup-line';
+import bgBlue from '@assets/images/bg-blue.jpg';
+import { Checkbox } from '@components';
+import Search from '@components/search';
+
+const wh100d = '100dvw 100dvh';
+
+const SORT_TYPES = {
+  TIME: { label: 'По вуремени', value: 'time' },
+  CONSISTENTLY: { label: 'Последовательно', value: 'consistently' },
+  DISCOUNTS: { label: 'Сначала акции', value: 'discounts' },
+};
 
 export const ReservationPages = () => {
   const {
-    data: { reservationStatus },
+    setData: setBooking,
+    data: { reservationStatus, activeType, object, user, locations },
   } = useBooking();
+
+  const [calendarData, setCalendarData] = useState({ startDate: null, endDate: null });
+  const [controller, setController] = useState(null);
+  const [sortShow, setSortShow] = useState(false);
+  const [showSearch, setShowSearch] = useState(false);
+  const [showCalendarModal, setShowCalendarModal] = useState(false);
+  const [dropdownValue, setDropdownValue] = useState('All');
+  const [sortSelectedValue, setSortSelectedValue] = useState(SORT_TYPES.TIME);
+  const [isListReservationHorisontal, setIsListReservationHorisontal] = useState(false);
+  const isUserOwnerObject = object ? object?.createdById === user?.id : activeType;
 
   console.log('reservationStatus', reservationStatus);
 
-  return (
-    <main style={{ background: 'none' }}>
-      <Header
-        showHeaderTitle
-        headerTitleText={ReservationStatusForMenuTranslate[reservationStatus]}
-        showLeftIconElement={<div>123</div>}
-        leftChildElement={
-          <Icon
-            type={TypesIcon.GAMESWHITE}
-            viewBox="0 0 29.01 31.98"
-            width={px(29.01)}
-            height={px(31.98)}
-          />
-        }
+  // TODO: Mock Data
+  const reservations = useMemo(
+    () => [
+      {
+        id: 1,
+        startDate: new Date(2024, 5, 26, 1),
+        endDate: new Date(2024, 5, 26, 11),
+        avatar: testAvatarImage,
+        name: 'Джонни Кольт',
+        location: 'Франция, Марсель',
+        sector: {
+          id: 768,
+          number: '12A',
+          type: 'беседка',
+          icon: <AlcoveIcon style={{ width: px(34), color: '#fff', opacity: 0.8 }} />,
+        },
+      },
+      {
+        id: 2,
+        startDate: new Date(2024, 5, 26, 8),
+        endDate: new Date(2024, 5, 26, 13),
+        name: 'Александр Белый',
+        location: 'Россия, Москва',
+        sector: {
+          id: 769,
+          number: '8',
+          icon: <ShoreIcon style={{ width: px(30), color: '#fff', opacity: 0.8 }} />,
+        },
+      },
+      {
+        id: 3,
+        startDate: new Date(2024, 5, 26, 8),
+        endDate: new Date(2024, 5, 26, 13),
+        name: 'Александр Белый',
+        location: 'Россия, Москва',
+        sector: {
+          id: 769,
+          number: '8',
+          icon: <ShoreIcon style={{ width: px(30), color: '#fff', opacity: 0.8 }} />,
+        },
+      },
+      {
+        id: 4,
+        startDate: new Date(2024, 5, 26, 8),
+        endDate: new Date(2024, 5, 26, 13),
+        name: 'Александр Белый',
+        location: 'Россия, Москва',
+        sector: {
+          id: 769,
+          number: '8',
+          icon: <ShoreIcon style={{ width: px(30), color: '#fff', opacity: 0.8 }} />,
+        },
+      },
+      {
+        id: 5,
+        startDate: new Date(2024, 5, 26, 8),
+        endDate: new Date(2024, 5, 26, 13),
+        name: 'Александр Белый',
+        location: 'Россия, Москва',
+        sector: {
+          id: 769,
+          number: '8',
+          icon: <ShoreIcon style={{ width: px(30), color: '#fff', opacity: 0.8 }} />,
+        },
+      },
+    ],
+    [],
+  );
+  const renderCalendar = horizontal => {
+    return (
+      <Calendar
+        value={calendarData}
+        ownerView={isUserOwnerObject}
+        onController={setController}
+        startTime={null}
+        endTime={null}
+        onChange={value => {
+          setCalendarData(value);
+        }}
+        horizontal={horizontal}
+        multiple={false}
       />
+    );
+  };
+  const getHeaderIcon = () => {
+    if (reservationStatus === ReservationStatusForMenu.UPCOMING) {
+      return (
+        <Icon
+          type={TypesIcon.BOOKING_CHEARE_BLACK}
+          viewBox="0 0 29.01 31.98"
+          width={px(29.01)}
+          height={px(31.98)}
+          fill="black"
+          color="black"
+        />
+      );
+    }
+
+    if (reservationStatus === ReservationStatusForMenu.CURRENT) {
+      return (
+        <div
+          style={{
+            marginTop: px(-12),
+          }}
+        >
+          <Icon
+            type={TypesIcon.BOOKING_CHEARE_WT_MAN_BLACK}
+            viewBox="0 0 34.17 43.98"
+            width={px(34.17)}
+            height={px(43.98)}
+          />
+        </div>
+      );
+    }
+
+    if (reservationStatus === ReservationStatusForMenu.PAST) {
+      return (
+        <Icon
+          type={TypesIcon.BOOKING_CHEARE_ROTATE_BLACK}
+          viewBox="0 0 58 43"
+          width={px(58)}
+          height={px(43)}
+        />
+      );
+    }
+
+    if (reservationStatus === ReservationStatusForMenu.CANCELLED) {
+      return (
+        <Icon
+          type={TypesIcon.BOOKING_PULSE_BLACK}
+          viewBox="0 0 31.56 34.8"
+          width={px(31.56)}
+          height={px(34.8)}
+        />
+      );
+    }
+
+    return null;
+  };
+
+  const locationsForDropdown = useMemo(() => {
+    if (locations) {
+      const locationWtPsevdoAll = [...locations];
+      locationWtPsevdoAll.push({ name: 'Все', id: 'All' });
+      return locationWtPsevdoAll;
+    }
+
+    return [];
+  }, [locations]);
+
+  return (
+    <main style={{ background: 'none', borderTopWidth: px(1) }}>
       <div
         style={{
           position: 'fixed',
@@ -35,10 +216,19 @@ export const ReservationPages = () => {
           height: '100dvh',
           backgroundImage: `linear-gradient(to right, black, #13125E)`,
           backgroundRepeat: 'no-repeat',
-          backgroundSize: '100dvw 100dvh',
+          backgroundSize: wh100d,
           zIndex: -1,
         }}
       />
+      <Header
+        topPadding={10}
+        topMargin={0}
+        showHeaderTitle
+        headerTitleText={ReservationStatusForMenuTranslate[reservationStatus]}
+        showLeftIconElement={<div>123</div>}
+        leftChildElement={getHeaderIcon()}
+      />
+
       <div
         style={{
           paddingRight: px(14),
@@ -66,7 +256,13 @@ export const ReservationPages = () => {
               width: px(159),
             }}
           >
-            <button type="button" className="opacity-50">
+            <button
+              type="button"
+              className="opacity-50"
+              onClick={() => {
+                setSortShow(!sortShow);
+              }}
+            >
               <Icon
                 type={TypesIcon.SORT}
                 viewBox="0 0 24 23.61"
@@ -75,29 +271,268 @@ export const ReservationPages = () => {
                 color="#ffffff"
               />
             </button>
-            <button type="button">
-              <Icon
-                type={TypesIcon.HORISONTAL_WHITE}
-                viewBox="0 0 28 8"
-                width={px(28)}
-                height={px(10)}
-                color="#ffffff"
-                fill="#FFFFFF"
-              />
+            <button
+              type="button"
+              onClick={() => {
+                setIsListReservationHorisontal(!isListReservationHorisontal);
+              }}
+            >
+              {isListReservationHorisontal === true ? (
+                <Icon
+                  type={TypesIcon.HORISONTAL_WHITE_VERTICAL}
+                  viewBox="0 0 8 30"
+                  width={px(10)}
+                  height={px(28)}
+                  color="#ffffff"
+                  fill="#FFFFFF"
+                />
+              ) : (
+                <Icon
+                  type={TypesIcon.HORISONTAL_WHITE}
+                  viewBox="0 0 30 8"
+                  width={px(28)}
+                  height={px(10)}
+                  color="#ffffff"
+                  fill="#FFFFFF"
+                />
+              )}
             </button>
-            {/*TODO: heare!!!!!*/}
-            <button type="button">
+            <button
+              type="button"
+              onClick={() => {
+                setBooking({
+                  reservationStatus: ReservationStatusForMenu.CURRENT,
+                });
+              }}
+            >
               <Icon
-                type={TypesIcon.BOOKING_CHEARE_WT_TEXT}
-                viewBox="0 0 29.1 33.31"
-                width={px(29.1)}
-                height={px(33.31)}
+                type={TypesIcon.BOOKING_CLOCK}
+                viewBox="0 0 31 31"
+                width={px(30)}
+                height={px(30)}
               />
             </button>
           </div>
         </div>
-        <div>1233234234</div>
+        {renderCalendar(true)}
+        <ReservationList
+          reservations={reservations}
+          horizontal={isListReservationHorisontal}
+          onReservationClick={reservation => {
+            console.log('CLICKED ON RESERVATION', reservation);
+          }}
+        />
       </div>
+      {sortShow && (
+        <DraggableModal
+          isShowClosePopupLine={false}
+          onClose={() => {
+            setSortShow(false);
+          }}
+          isLine={false}
+        >
+          <div>
+            <div
+              style={{
+                position: 'fixed',
+                width: px(320),
+                height: '100dvh',
+                backgroundImage: `linear-gradient(to right, black, #13125E)`,
+                backgroundRepeat: 'no-repeat',
+                backgroundSize: wh100d,
+                zIndex: -1,
+              }}
+            />
+            <Header
+              headerTitleText="Бронирования"
+              topMargin={0}
+              topPadding={10}
+              showCrossButton
+              showHeaderTitle
+              showLeftIconElement={false}
+              showLeftBackButton={false}
+              backHandler={() => {
+                setSortShow(false);
+              }}
+            />
+          </div>
+          <div
+            style={{
+              paddingRight: px(15),
+              paddingLeft: px(15),
+            }}
+          >
+            {/*
+             * Location config:
+             */}
+            {/*TODO: change !isUserOwnerObject to isUserOwnerObject*/}
+            {!isUserOwnerObject && locations instanceof Object && (
+              <Dropdown
+                light
+                items={locationsForDropdown?.map(({ name: label, id: value }) => ({
+                  label,
+                  value,
+                }))}
+                value={dropdownValue}
+                onChange={value => {
+                  setDropdownValue(value);
+                }}
+              />
+            )}
+            <div
+              className="flex justify-center"
+              style={{
+                paddingTop: px(29),
+                paddingBottom: px(43),
+              }}
+            >
+              <div style={{ width: px(30) }}>
+                <Icon
+                  style={{
+                    opacity: '50%',
+                  }}
+                  type={TypesIcon.SETTINGSBOOKING}
+                  width={px(20)}
+                  height={px(19)}
+                  viewBox="0 0 20 19"
+                />
+              </div>
+              <h4 style={{ fontSize: px(32), color: 'white', opacity: '50%' }}>Сортировка</h4>
+            </div>
+
+            <div>
+              {Object.values(SORT_TYPES).map(item => (
+                <div
+                  key={item?.value}
+                  className="flex flex-row items-center justify-between"
+                  style={{
+                    marginBottom: px(50),
+                  }}
+                >
+                  <span
+                    style={{
+                      color: 'white',
+                      fontSize: px(20),
+                      opacity: sortSelectedValue === item?.value ? '100%' : '50%',
+                    }}
+                  >
+                    {item?.label}
+                  </span>
+                  <Checkbox
+                    checked={sortSelectedValue === item?.value}
+                    value={item?.value}
+                    onChange={() => {
+                      setSortSelectedValue(item?.value);
+                    }}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </DraggableModal>
+      )}
+      <ScrollButtonsContainer>
+        <CircleButton
+          icon={{
+            type: TypesIcon.CALENDAR,
+            viewBox: '0 0 26.09 27.72',
+            width: px(26.09),
+            height: px(27.72),
+          }}
+          onClick={() => {
+            setShowCalendarModal(!showCalendarModal);
+          }}
+        />
+        <CircleButton
+          icon={{
+            type: TypesIcon.SEARCH,
+            viewBox: '0 0 23.36 23.36',
+            width: px(23.36),
+            height: px(23.36),
+          }}
+          onClick={() => {
+            setShowSearch(true);
+          }}
+        />
+      </ScrollButtonsContainer>
+      {showCalendarModal && (
+        <DraggableModal
+          isShowClosePopupLine={false}
+          onClose={() => {
+            showCalendarModal(false);
+          }}
+          isLine={false}
+        >
+          <ClosePopupLine
+            style={{
+              paddingTop: px(10),
+              paddingBottom: px(0),
+              height: px(0),
+            }}
+          />
+          <Header
+            backHandler={() => {
+              setShowCalendarModal(false);
+            }}
+            headerTitleText="Календарь"
+            topMargin={0}
+            showHeaderTitle
+            showLeftBackButton
+            showCrossButton={false}
+            rightChildElement={
+              <div
+                style={{
+                  marginRight: px(-9),
+                }}
+              >
+                <Icon
+                  style={{
+                    opacity: '50%',
+                  }}
+                  type={TypesIcon.CALENDAR_202_NEXT}
+                  width={px(45)}
+                  height={px(45)}
+                  viewBox="0 0 45 45"
+                />
+              </div>
+            }
+          />
+          <div
+            style={{
+              position: 'fixed',
+              top: 0,
+              width: px(320),
+              height: '100dvh',
+              backgroundImage: `url(${bgBlue})`,
+              backgroundRepeat: 'no-repeat',
+              backgroundSize: wh100d,
+              zIndex: -1,
+            }}
+          />
+          <div
+            style={{
+              paddingRight: px(15),
+              paddingBottom: px(15),
+              paddingLeft: px(15),
+              paddingTop: px(22),
+            }}
+          >
+            {renderCalendar(false)}
+          </div>
+        </DraggableModal>
+      )}
+      <Modal
+        show={showSearch}
+        onClose={() => {
+          setShowSearch(false);
+        }}
+      >
+        <Search
+        // searchMenuOpen={searchMenuOpen}
+        // setSearchMenuOpen={setSearchMenuOpen}
+        // setShowSearch={setShowSearch}
+        />
+      </Modal>
     </main>
   );
 };

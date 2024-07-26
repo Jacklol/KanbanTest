@@ -105,6 +105,7 @@ export const SectorSelection = () => {
   const { pathname } = useLocation();
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -1152,7 +1153,6 @@ export const SectorSelection = () => {
       customRates,
       configTariff: { custumTarifData, isCaughtValue, withNorm, withoutNorm },
     } = filterData ?? {};
-
     const data = {
       sectionId: selectedSector?.id,
       rateId: selectedRatesId,

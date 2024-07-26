@@ -28,8 +28,8 @@ export const ReservationStatusForMenuTranslate = {
   UPCOMING: 'Предстоящие',
   PAST: 'Прошлые',
   CURRENT: 'Текущие',
-  CANCELLED: 'Отмененные и Отказанные',
-  REJECTED: 'Отмененные и Отказанные',
+  CANCELLED: 'Отмененные',
+  REJECTED: 'Отмененные',
 };
 export const ReservationStatusForMenu = {
   UPCOMING: 'UPCOMING',

@@ -1,6 +1,5 @@
 import bgBlue from '@assets/images/bg-blue.jpg';
 import { px } from '@utils';
-import { format, parse } from 'date-fns';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -18,6 +17,7 @@ export const Filter = () => {
     setData: setBooking,
     data: { locations, object, selectedLocationId },
   } = useBooking();
+
   const navigate = useNavigate();
   const [activeFilters, setActiveFilters] = useState([]);
   const [seletedTariff, setSeletedTarif] = useState({});
