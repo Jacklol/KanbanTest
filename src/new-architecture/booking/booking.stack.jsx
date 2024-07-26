@@ -79,11 +79,6 @@ const ROUTES = [
     private_: true,
   },
   {
-    path: 'booking/:id/reserve/:ticketId',
-    element: ReservationPage,
-    private_: true,
-  },
-  {
     path: '/booking/:id/menu',
     element: BookingMenu,
     private_: true,
@@ -91,6 +86,11 @@ const ROUTES = [
   {
     path: '/booking/menu',
     element: BookingMenu,
+    private_: true,
+  },
+  {
+    path: 'booking/:id/reservation/:ticketId',
+    element: ReservationPage,
     private_: true,
   },
   {
