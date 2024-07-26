@@ -273,6 +273,7 @@ import bookingCheare from './icons/booking-cheare.svg?react';
 import bookingCheareWtMan from './icons/booking-cheare-wt-man.svg?react';
 import bookingPulse from './icons/booking-pulse.svg?react';
 import bookingCheareRotate from './icons/booking-cheare-rotate.svg?react';
+import horisontalWhite from './icons/horisontal-white.svg?react';
 
 const sprite = {
   [TypesIcon.PHONERED]: phoneRed,
@@ -690,6 +691,7 @@ const sprite = {
   [TypesIcon.BOOKING_CHEARE_WT_MAN]: bookingCheareWtMan,
   [TypesIcon.BOOKING_PULSE]: bookingPulse,
   [TypesIcon.BOOKING_CHEARE_ROTATE]: bookingCheareRotate,
+  [TypesIcon.HORISONTAL_WHITE]: horisontalWhite,
 };
 
 export const Icon = props => {

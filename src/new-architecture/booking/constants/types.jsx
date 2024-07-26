@@ -24,6 +24,13 @@ export const ReservationStatus = {
   CONFIRMED: 'CONFIRMED',
 };
 
+export const ReservationStatusForMenuTranslate = {
+  UPCOMING: 'Предстоящие',
+  PAST: 'Прошлые',
+  CURRENT: 'Текущие',
+  CANCELLED: 'Отмененные и Отказанные',
+  REJECTED: 'Отмененные и Отказанные',
+};
 export const ReservationStatusForMenu = {
   UPCOMING: 'UPCOMING',
   PAST: 'PAST',

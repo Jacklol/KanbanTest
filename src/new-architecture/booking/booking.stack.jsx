@@ -19,6 +19,7 @@ import { Tiket } from './components/ticket';
 import { BookingProvider } from './context/booking.context';
 import { useBooking } from './hooks';
 import { getBooking } from './services/booking.service';
+import { ReservationPages } from '@/new-architecture/booking/components/reservations';
 
 const ROUTES = [
   {
