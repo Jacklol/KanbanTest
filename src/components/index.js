@@ -35,7 +35,6 @@ export { Menu } from './menu';
 export { ModalHeader } from './modal-header';
 export { ObjectDescriptionTextarea } from './object-description-textarea';
 export { ObjectPriceDiscountAction } from './object-price-discount-action';
-export { OpportunityFeed } from './opportunity-feed';
 export { Option } from './option';
 export { PeriodBlock } from './period-block';
 export { PeriodDatepicker } from './period-datepicker';
