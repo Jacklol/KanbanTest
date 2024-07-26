@@ -30,6 +30,7 @@ import { ClosePopupLine } from '@assets/svgs/close-popup-line';
 import bgBlue from '@assets/images/bg-blue.jpg';
 import { Checkbox } from '@components';
 import Search from '@components/search';
+import { useNavigate } from 'react-router-dom';
 
 const wh100d = '100dvw 100dvh';
 
@@ -54,9 +55,7 @@ export const ReservationPages = () => {
   const [sortSelectedValue, setSortSelectedValue] = useState(SORT_TYPES.TIME);
   const [isListReservationHorisontal, setIsListReservationHorisontal] = useState(false);
   const isUserOwnerObject = object ? object?.createdById === user?.id : activeType;
-
-  console.log('reservationStatus', reservationStatus);
-
+  const navigate = useNavigate();
   // TODO: Mock Data
   const reservations = useMemo(
     () => [
@@ -300,9 +299,7 @@ export const ReservationPages = () => {
             <button
               type="button"
               onClick={() => {
-                setBooking({
-                  reservationStatus: ReservationStatusForMenu.CURRENT,
-                });
+                navigate(-1);
               }}
             >
               <Icon
