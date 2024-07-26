@@ -105,6 +105,7 @@ export const SectorSelection = () => {
   const { pathname } = useLocation();
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -837,7 +838,6 @@ export const SectorSelection = () => {
         endTime = multySelectSectorsTime.at(-1)?.time?.end;
       }
     }
-
     return (
       <Calendar
         value={calendarData}
@@ -855,27 +855,28 @@ export const SectorSelection = () => {
     );
   };
 
-  useEffect(() => {
-    if (!isUserOwnerObject) {
-      const periodStart = new Date(
-        moment(calendarData.startDate).set({
-          h: currentTariff?.periodStart?.split(':')[0],
-          m: currentTariff?.periodStart?.split(':')[1],
-        }),
-      );
-      const periodEnd = new Date(
-        moment(calendarData.endDate).set({
-          h: currentTariff?.endDate?.split(':')[0],
-          m: currentTariff?.endDate?.split(':')[1],
-        }),
-      );
-
-      setCalendarData({
-        startDate: periodStart,
-        endDate: periodEnd,
-      });
-    }
-  }, [selectedSector]);
+  // TODO: remove after test
+  // useEffect(() => {
+  //   if (!isUserOwnerObject) {
+  //     const periodStart = new Date(
+  //       moment(calendarData.startDate).set({
+  //         h: currentTariff?.periodStart?.split(':')[0],
+  //         m: currentTariff?.periodStart?.split(':')[1],
+  //       }),
+  //     );
+  //     const periodEnd = new Date(
+  //       moment(calendarData.endDate).set({
+  //         h: currentTariff?.endDate?.split(':')[0],
+  //         m: currentTariff?.endDate?.split(':')[1],
+  //       }),
+  //     );
+  //
+  //     setCalendarData({
+  //       startDate: periodStart,
+  //       endDate: periodEnd,
+  //     });
+  //   }
+  // }, [selectedSector]);
 
   const iconMode = useCallback(
     colorIcon => {
@@ -1152,7 +1153,6 @@ export const SectorSelection = () => {
       customRates,
       configTariff: { custumTarifData, isCaughtValue, withNorm, withoutNorm },
     } = filterData ?? {};
-
     const data = {
       sectionId: selectedSector?.id,
       rateId: selectedRatesId,

@@ -273,6 +273,13 @@ import bookingCheare from './icons/booking-cheare.svg?react';
 import bookingCheareWtMan from './icons/booking-cheare-wt-man.svg?react';
 import bookingPulse from './icons/booking-pulse.svg?react';
 import bookingCheareRotate from './icons/booking-cheare-rotate.svg?react';
+import horisontalWhite from './icons/horisontal-white.svg?react';
+import bookingClock from './icons/booking-clock.svg?react';
+import horisontalWhiteVertical from './icons/horisontal-white-vertical.svg?react';
+import bookingCheareBlack from './icons/booking-cheare-black.svg?react';
+import bookingCheareWtManBlack from './icons/booking-cheare-wt-man-black.svg?react';
+import bookingCheareRotateBlack from './icons/booking-cheare-rotate-black.svg?react';
+import bookingPulseBlack from './icons/booking-pulse-black.svg?react';
 
 const sprite = {
   [TypesIcon.PHONERED]: phoneRed,
@@ -690,6 +697,13 @@ const sprite = {
   [TypesIcon.BOOKING_CHEARE_WT_MAN]: bookingCheareWtMan,
   [TypesIcon.BOOKING_PULSE]: bookingPulse,
   [TypesIcon.BOOKING_CHEARE_ROTATE]: bookingCheareRotate,
+  [TypesIcon.HORISONTAL_WHITE]: horisontalWhite,
+  [TypesIcon.BOOKING_CLOCK]: bookingClock,
+  [TypesIcon.HORISONTAL_WHITE_VERTICAL]: horisontalWhiteVertical,
+  [TypesIcon.BOOKING_CHEARE_BLACK]: bookingCheareBlack,
+  [TypesIcon.BOOKING_CHEARE_WT_MAN_BLACK]: bookingCheareWtManBlack,
+  [TypesIcon.BOOKING_CHEARE_ROTATE_BLACK]: bookingCheareRotateBlack,
+  [TypesIcon.BOOKING_PULSE_BLACK]: bookingPulseBlack,
 };
 
 export const Icon = props => {

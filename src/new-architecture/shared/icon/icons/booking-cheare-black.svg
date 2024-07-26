@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="29.008" height="31.983" viewBox="0 0 29.008 31.983">
+  <defs>
+    <clipPath id="clip">
+      <use xlink:href="#fill"/>
+    </clipPath>
+    <clipPath id="clip-2">
+      <use xlink:href="#fill-2"/>
+    </clipPath>
+    <clipPath id="clip-3">
+      <use xlink:href="#fill-3"/>
+    </clipPath>
+    <clipPath id="clip-4">
+      <use xlink:href="#fill-4"/>
+    </clipPath>
+  </defs>
+  <g id="Сгруппировать_2761" data-name="Сгруппировать 2761" transform="translate(16541.469 -13772.832)">
+    <g id="Прямоугольник_618" data-name="Прямоугольник 618" transform="translate(-16537.373 13786.931) rotate(13)" fill="#162e1e" stroke="#000" stroke-width="1">
+      <rect id="fill" width="0.4" height="18.207" rx="0.2" stroke="none"/>
+      <path d="M0,0.5h0.40014633536338806M0.5,0v18.20699691772461M0.40014633536338806,17.70699691772461h-0.40014633536338806M-0.09985366463661194,18.20699691772461v-18.20699691772461" fill="none" clip-path="url(#clip)"/>
+    </g>
+    <g id="Прямоугольник_619" data-name="Прямоугольник 619" transform="translate(-16519.463 13786.931) rotate(90)" fill="#162e1e" stroke="#000" stroke-width="1">
+      <rect id="fill-2" width="0.4" height="20.962" rx="0.2" stroke="none"/>
+      <path d="M0,0.5h0.40015336871147156M0.5,0v20.962316513061523M0.40015336871147156,20.462316513061523h-0.40015336871147156M-0.09984663128852844,20.962316513061523v-20.962316513061523" fill="none" clip-path="url(#clip-2)"/>
+    </g>
+    <g id="Прямоугольник_620" data-name="Прямоугольник 620" transform="matrix(-0.978, 0.208, -0.208, -0.978, -16512.461, 13804.732)" fill="#162e1e" stroke="#000" stroke-width="1">
+      <rect id="fill-3" width="0.4" height="25.564" rx="0.2" stroke="none"/>
+      <path d="M0,0.5h0.4001620411872864M0.5,0v25.564119338989258M0.4001620411872864,25.064119338989258h-0.4001620411872864M-0.09983795881271362,25.564119338989258v-25.564119338989258" fill="none" clip-path="url(#clip-3)"/>
+    </g>
+    <g id="Прямоугольник_621" data-name="Прямоугольник 621" transform="matrix(-0.875, -0.485, 0.485, -0.875, -16517.816, 13780.161)" fill="#162e1e" stroke="#000" stroke-width="1">
+      <rect id="fill-4" width="0.4" height="8.157" rx="0.2" stroke="none"/>
+      <path d="M0,0.5h0.40014714002609253M0.5,0v8.157428741455078M0.40014714002609253,7.657428741455078h-0.40014714002609253M-0.09985285997390747,8.157428741455078v-8.157428741455078" fill="none" clip-path="url(#clip-4)"/>
+    </g>
+  </g>
+</svg>

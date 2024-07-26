@@ -19,14 +19,18 @@ export const BookingMenu = () => {
   const navigate = useNavigate();
   const {
     setData: setBooking,
-    data: { reservations, user, activeType },
+    data: { activeType, object },
   } = useBooking();
 
-  useEffect(() => {
-    console.log('reservations', reservations);
-    console.log('user', user);
-    console.log('activeType', activeType);
-  });
+  const moveToReservationsPage = () => {
+    if (activeType) {
+      navigate(`/booking/${object?.id}/reservations`);
+    }
+
+    if (!activeType) {
+      navigate('/booking/reservations');
+    }
+  };
 
   return (
     <main style={{ background: 'none' }}>
@@ -136,6 +140,7 @@ export const BookingMenu = () => {
                       setBooking({
                         reservationStatus: ReservationStatusForMenu.UPCOMING,
                       });
+                      moveToReservationsPage();
                     }}
                   >
                     <Icon
@@ -151,6 +156,7 @@ export const BookingMenu = () => {
                       setBooking({
                         reservationStatus: ReservationStatusForMenu.CURRENT,
                       });
+                      moveToReservationsPage();
                     }}
                   >
                     <div style={{ marginTop: -18 }}>
@@ -170,6 +176,7 @@ export const BookingMenu = () => {
                       setBooking({
                         reservationStatus: ReservationStatusForMenu.PAST,
                       });
+                      moveToReservationsPage();
                     }}
                   >
                     <Icon
@@ -188,6 +195,7 @@ export const BookingMenu = () => {
                       setBooking({
                         reservationStatus: ReservationStatusForMenu.CANCELLED,
                       });
+                      moveToReservationsPage();
                     }}
                     style={{
                       paddingRight: px(20),

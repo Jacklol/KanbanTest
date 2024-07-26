@@ -19,6 +19,7 @@ import { Tiket } from './components/ticket';
 import { BookingProvider } from './context/booking.context';
 import { useBooking } from './hooks';
 import { getBooking } from './services/booking.service';
+import { ReservationPages } from '@/new-architecture/booking/components/reservations';
 
 const ROUTES = [
   {
@@ -89,6 +90,16 @@ const ROUTES = [
   {
     path: '/booking/menu',
     element: BookingMenu,
+    private_: true,
+  },
+  {
+    path: '/booking/:id/reservations',
+    element: ReservationPages,
+    private_: true,
+  },
+  {
+    path: '/booking/reservations',
+    element: ReservationPages,
     private_: true,
   },
 ];
