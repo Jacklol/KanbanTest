@@ -20,6 +20,7 @@ import { BookingProvider } from './context/booking.context';
 import { useBooking } from './hooks';
 import { getBooking } from './services/booking.service';
 import { ReservationPages } from '@/new-architecture/booking/components/reservations';
+import { CurrentReservations } from '@/new-architecture/booking/components/current-reservations';
 
 const ROUTES = [
   {
@@ -100,6 +101,16 @@ const ROUTES = [
   {
     path: '/booking/reservations',
     element: ReservationPages,
+    private_: true,
+  },
+  {
+    path: '/booking/:id/current-reservations',
+    element: CurrentReservations,
+    private_: true,
+  },
+  {
+    path: '/booking/current-reservations',
+    element: CurrentReservations,
     private_: true,
   },
 ];
