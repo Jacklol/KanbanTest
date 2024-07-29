@@ -156,7 +156,6 @@ export const ClubCardViewModal = ({
   };
 
   const onClickButtonDeleteClubCard = async cardId => {
-    console.log('');
     try {
       setDisabledButtonDelete(true);
       await restoreDeleteCardHolder({ cardId });

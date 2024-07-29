@@ -51,8 +51,6 @@ export const GuestCard = ({ reserve, guest }) => {
     dispatch(getFavourites());
   }, []);
 
-  console.log(favorites);
-
   return (
     <div
       className="flex flex-col items-center"
@@ -397,7 +395,7 @@ export const GuestCard = ({ reserve, guest }) => {
           onClickButtonSubmit={() => {
             startReservation(reserve?.id)
               .then(() => updateBookingFunc())
-              .catch(error => console.log(error))
+              .catch(error => console.error(error))
               .finally(() => setShowAlert(false));
           }}
           onClickButtonClose={() => setShowAlert(false)}

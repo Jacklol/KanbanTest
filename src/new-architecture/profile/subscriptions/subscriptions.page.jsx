@@ -45,14 +45,10 @@ export const SubscriptionsPage = () => {
   const activeType = useSelector(authActiveType);
   const activeId = useSelector(authActiveIdSelector);
 
-  console.log('ACTIVE TYPE', activeType, activeId);
-
   const {
     data: { subscriptions: defaultSubscriptions, loading, object },
     updateFunction: updateProfile,
   } = useProfile();
-
-  console.log('OBJECT', object);
 
   const subscriptions = useMemo(
     () =>
@@ -184,8 +180,6 @@ export const SubscriptionsPage = () => {
   const handleSubscribe = async () => {
     try {
       setFetchLoading(true);
-      console.log('$$$ subscribe', fields);
-
       const payload = {
         cooperationType:
           fields?.cooperation === 'Классика'
@@ -226,8 +220,6 @@ export const SubscriptionsPage = () => {
         entityId: activeId,
       };
 
-      console.log('PAYLOAD', payload);
-
       const { data: response } = await request({
         url: `subscriptions/subscribe`,
         method: 'POST',
@@ -239,15 +231,12 @@ export const SubscriptionsPage = () => {
         } else throw error;
       });
 
-      console.log('RESPONSE', response);
-
       if (response?.payment_link) window.location.href = response?.payment_link;
 
       await updateProfile();
       setFetchLoading(false);
     } catch (error) {
       setFetchLoading(false);
-      console.log('ERROR', error);
     }
   };
 
@@ -420,15 +409,10 @@ export const SubscriptionsPage = () => {
     [fields, setFields],
   );
 
-  console.log('FIELDS', fields);
-  console.log('SUBSCRIPTIONS', subscriptions);
-
   const unchanged = useMemo(
     () => JSON.stringify(fields) === JSON.stringify(initialFields),
     [fields, initialFields],
   );
-
-  console.log('UNCHANGED', unchanged);
 
   useEffect(() => {
     // CHECKING

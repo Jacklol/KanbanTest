@@ -79,7 +79,7 @@ export const FeedbackPage = () => {
       // await updateGuide();
       navigate(-1);
     } catch (error) {
-      console.log(error);
+      console.error(error);
     } finally {
       setIsLoading(false);
     }

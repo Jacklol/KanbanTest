@@ -138,6 +138,6 @@ export const updateProfile = async (dispatch, fields, id) => {
     // GETTING THE NEW PROFILE OBJECT AND PUTTING IT IN REDUX
     await dispatch(getProfile());
   } catch {
-    console.log('error');
+    console.error('error');
   }
 };

@@ -51,8 +51,6 @@ export const ReservationPage = () => {
     setReserve(reservationFromId);
   }, [JSON.stringify(reservationFromId)]);
 
-  console.log(currentTime - endTime);
-
   return (
     <>
       <Header />
@@ -184,12 +182,12 @@ export const ReservationPage = () => {
               if (activeType) {
                 completeReservation(reserve?.id, { isWithoutPenalty })
                   .then(() => updateBookingFunc())
-                  .catch(error => console.log(error))
+                  .catch(error => console.error(error))
                   .finally(() => setShowAlert(false));
               } else {
                 completeReservation(reserve?.id)
                   .then(() => updateBookingFunc())
-                  .catch(error => console.log(error))
+                  .catch(error => console.error(error))
                   .finally(() => setShowAlert(false));
               }
             }}

@@ -36,7 +36,6 @@ export const getBooking = async ({ objectId, activeType, ticketId }) => {
         .then(({ data }) => data)
         .catch(error => console.error(error)),
     ]);
-  console.log('user', user);
   return {
     activeType,
     ticketId,

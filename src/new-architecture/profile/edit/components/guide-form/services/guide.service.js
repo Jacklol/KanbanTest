@@ -91,6 +91,6 @@ export const updateGuide = async (dispatch, guide, fields) => {
 
     await dispatch(getGuideCabinet({ id: guide?.id }));
   } catch {
-    console.log('error');
+    console.error('error');
   }
 };

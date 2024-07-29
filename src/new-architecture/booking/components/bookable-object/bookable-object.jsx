@@ -869,8 +869,6 @@ export const BookableObject = () => {
             onClick={() => {
               dispatch(setObjectReservation(dataForReservation))
                 .then(responce => {
-                  console.log('responce', responce);
-
                   const {
                     payload: {
                       data: { data },

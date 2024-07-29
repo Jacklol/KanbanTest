@@ -98,11 +98,6 @@ export const CustomDiscountRate = ({ customRate, index }) => {
     });
   }, []);
 
-  /* console.log('customRate', customRate);
-  console.log('index', index);
-  console.log('customRates', customRates);
-  console.log('currentPriceGroup', currentPriceGroup); */
-
   return (
     <div className="flex">
       <div className="flex w-full  items-center justify-between ">
