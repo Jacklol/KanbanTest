@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { useBooking } from '@/new-architecture/booking/hooks';
 import { px } from '@utils';
 import { Header } from '@/new-architecture/booking/shared/header';
@@ -11,8 +11,8 @@ import {
 } from '@/new-architecture/shared';
 import TypesIcon from '@types/TypesIcon';
 import {
-  LocationTypes,
-  PeriodType,
+  PlaceTypes,
+  ReservationStatus,
   ReservationStatusForMenu,
   ReservationStatusForMenuTranslate,
   ReservetionsTypes,
@@ -23,7 +23,25 @@ import { ReservationList } from '@/new-architecture/booking/shared/reservation-l
 import testAvatarImage from '@/new-architecture/booking/shared/clock/assets/test-avatar.jpg';
 import {
   AlcoveIcon,
+  AwningIcon,
+  BathIcon,
+  CageIcon,
+  CanopyIcon,
+  CottageIcon,
+  DinghyIcon,
+  FishingRodIcon,
+  FishMatIcon,
+  FloatIcon,
+  FreeZoneIcon,
+  GrillIcon,
+  HotelIcon,
+  HouseIcon,
+  IceIcon,
+  InstructorIcon,
+  LandingNetIcon,
+  LureIcon,
   ShoreIcon,
+  SpinningIcon,
 } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons';
 import { DraggableModal } from '@/new-architecture/shared/modal';
 import { ClosePopupLine } from '@assets/svgs/close-popup-line';
@@ -31,11 +49,13 @@ import bgBlue from '@assets/images/bg-blue.jpg';
 import { Checkbox } from '@components';
 import Search from '@components/search';
 import { useNavigate } from 'react-router-dom';
+import { isArray } from 'lodash';
+import { BoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/boat';
 
 const wh100d = '100dvw 100dvh';
 
 const SORT_TYPES = {
-  TIME: { label: 'По вуремени', value: 'time' },
+  TIME: { label: 'По времени', value: 'time' },
   CONSISTENTLY: { label: 'Последовательно', value: 'consistently' },
   DISCOUNTS: { label: 'Сначала акции', value: 'discounts' },
 };
@@ -43,7 +63,15 @@ const SORT_TYPES = {
 export const ReservationPages = () => {
   const {
     setData: setBooking,
-    data: { reservationStatus, activeType, object, user, locations },
+    data: {
+      reservationStatus,
+      activeType,
+      object,
+      user,
+      locations,
+      reservations,
+      objectReservations,
+    },
   } = useBooking();
 
   const [calendarData, setCalendarData] = useState({ startDate: null, endDate: null });
@@ -56,90 +84,322 @@ export const ReservationPages = () => {
   const [isListReservationHorisontal, setIsListReservationHorisontal] = useState(false);
   const isUserOwnerObject = object ? object?.createdById === user?.id : activeType;
   const navigate = useNavigate();
-  // TODO: Mock Data
-  const reservations = useMemo(
-    () => [
-      {
-        id: 1,
-        startDate: new Date(2024, 5, 26, 1),
-        endDate: new Date(2024, 5, 26, 11),
-        avatar: testAvatarImage,
-        name: 'Джонни Кольт',
-        location: 'Франция, Марсель',
-        sector: {
-          id: 768,
-          number: '12A',
-          type: 'беседка',
-          icon: <AlcoveIcon style={{ width: px(34), color: '#fff', opacity: 0.8 }} />,
-        },
-      },
-      {
-        id: 2,
-        startDate: new Date(2024, 5, 26, 8),
-        endDate: new Date(2024, 5, 26, 13),
-        name: 'Александр Белый',
-        location: 'Россия, Москва',
-        sector: {
-          id: 769,
-          number: '8',
-          icon: <ShoreIcon style={{ width: px(30), color: '#fff', opacity: 0.8 }} />,
-        },
-      },
-      {
-        id: 3,
-        startDate: new Date(2024, 5, 26, 8),
-        endDate: new Date(2024, 5, 26, 13),
-        name: 'Александр Белый',
-        location: 'Россия, Москва',
-        sector: {
-          id: 769,
-          number: '8',
-          icon: <ShoreIcon style={{ width: px(30), color: '#fff', opacity: 0.8 }} />,
-        },
-      },
-      {
-        id: 4,
-        startDate: new Date(2024, 5, 26, 8),
-        endDate: new Date(2024, 5, 26, 13),
-        name: 'Александр Белый',
-        location: 'Россия, Москва',
-        sector: {
-          id: 769,
-          number: '8',
-          icon: <ShoreIcon style={{ width: px(30), color: '#fff', opacity: 0.8 }} />,
-        },
-      },
-      {
-        id: 5,
-        startDate: new Date(2024, 5, 26, 8),
-        endDate: new Date(2024, 5, 26, 13),
-        name: 'Александр Белый',
-        location: 'Россия, Москва',
-        sector: {
-          id: 769,
-          number: '8',
-          icon: <ShoreIcon style={{ width: px(30), color: '#fff', opacity: 0.8 }} />,
-        },
-      },
-    ],
-    [],
-  );
-  const renderCalendar = horizontal => {
-    return (
-      <Calendar
-        value={calendarData}
-        ownerView={isUserOwnerObject}
-        onController={setController}
-        startTime={null}
-        endTime={null}
-        onChange={value => {
-          setCalendarData(value);
+
+  const iconMode = useCallback((colorIcon, sector) => {
+    return sector?.place?.includes?.('free') ? (
+      <FreeZoneIcon
+        style={{
+          height: px(47),
+          width: px(39),
+          color: colorIcon,
         }}
-        horizontal={horizontal}
-        multiple={false}
+      />
+    ) : sector?.place?.includes?.('winterFromIce') ? (
+      <IceIcon
+        style={{
+          width: px(35),
+          height: px(32),
+          color: colorIcon,
+        }}
+      />
+    ) : sector?.services?.includes?.('boat') || sector?.services?.includes?.('myBoat') ? (
+      <DinghyIcon
+        style={{
+          width: px(53),
+          height: px(43),
+          color: colorIcon,
+        }}
+      />
+    ) : sector?.services?.includes?.('dinghy') || sector?.services?.includes?.('myDinghy') ? (
+      <BoatIcon
+        style={{
+          width: px(57),
+          height: px(25),
+          color: colorIcon,
+        }}
+      />
+    ) : sector?.services?.includes?.('fishMat') ? (
+      <FishMatIcon
+        style={{
+          width: px(41),
+          height: px(27),
+          color: colorIcon,
+        }}
+      />
+    ) : sector?.services?.includes?.('fishingRod') ? (
+      <FishingRodIcon
+        style={{
+          width: px(33),
+          height: px(41),
+          color: colorIcon,
+        }}
+      />
+    ) : sector?.services?.includes?.('spinning') ? (
+      <SpinningIcon
+        style={{
+          width: px(30),
+          height: px(31),
+          color: colorIcon,
+        }}
+      />
+    ) : sector?.services?.includes?.('landingNet') ? (
+      <LandingNetIcon
+        style={{
+          width: px(47),
+          height: px(47),
+          color: colorIcon,
+        }}
+      />
+    ) : sector?.services?.includes?.('cage') ? (
+      <CageIcon
+        style={{
+          width: px(57),
+          height: px(36),
+          color: colorIcon,
+        }}
+      />
+    ) : sector?.services?.includes?.('float') ? (
+      <FloatIcon
+        style={{
+          width: px(39),
+          height: px(37),
+          color: colorIcon,
+        }}
+      />
+    ) : sector?.services?.includes?.('instructor') ? (
+      <InstructorIcon
+        style={{
+          width: px(54),
+          height: px(37),
+          color: colorIcon,
+        }}
+      />
+    ) : sector?.services?.includes?.('grill') ? (
+      <GrillIcon
+        style={{
+          width: px(31),
+          height: px(32),
+          color: colorIcon,
+        }}
+      />
+    ) : sector?.watersideObject?.includes?.('cottage') ? (
+      <CottageIcon
+        style={{
+          width: px(40),
+          height: px(27),
+          color: colorIcon,
+        }}
+      />
+    ) : sector?.watersideObject?.includes?.('bath') ? (
+      <BathIcon
+        style={{
+          height: px(33),
+          width: px(36),
+          color: colorIcon,
+        }}
+      />
+    ) : sector?.watersideObject?.includes?.('safari') ? (
+      <AwningIcon
+        style={{
+          width: px(33),
+          height: px(28),
+          color: colorIcon,
+        }}
+      />
+    ) : sector?.watersideObject?.includes?.('house') ||
+      sector?.watersideObject?.includes?.('ecoHouse') ||
+      sector?.watersideObject?.includes?.('trailer') ? (
+      <HouseIcon
+        style={{
+          height: px(31),
+          width: px(27),
+          color: colorIcon,
+        }}
+      />
+    ) : sector?.watersideObject?.includes?.('alcove') ? (
+      <AlcoveIcon
+        style={{
+          height: px(27),
+          width: px(35),
+          color: colorIcon,
+        }}
+      />
+    ) : sector?.watersideObject?.includes?.('tent') ? (
+      <CanopyIcon
+        style={{
+          height: px(27),
+          width: px(35),
+          color: colorIcon,
+        }}
+      />
+    ) : sector?.watersideObject?.includes?.('hotel') ? (
+      <HotelIcon
+        style={{
+          height: px(34.262),
+          width: px(29.446),
+          color: colorIcon,
+        }}
+      />
+    ) : sector?.services?.find?.(i => i?.startsWith?.('lure')) ? (
+      <LureIcon
+        style={{
+          width: px(27),
+          height: px(24),
+          color: colorIcon,
+        }}
+      />
+    ) : (
+      <ShoreIcon
+        style={{
+          width: px(31),
+          height: px(29),
+          color: colorIcon,
+        }}
       />
     );
-  };
+  }, []);
+
+  const getReservations = useMemo(() => {
+    // eslint-disable-next-line sonarjs/no-unused-collection
+    const reservationArray = [];
+
+    let reservatonsFound = isUserOwnerObject ? objectReservations?.data : reservations;
+
+    if (isArray(reservatonsFound) && reservatonsFound.length > 0) {
+      /**
+       * unInclide PENDING && PAUSE && SPORT
+       */
+      reservatonsFound = reservatonsFound.filter(
+        item =>
+          item?.status !== ReservationStatus.PENDING &&
+          item?.type !== ReservetionsTypes.PAUSE &&
+          item?.type !== ReservetionsTypes.SPORT,
+      );
+      /**
+       * Filter CANCELLED & REJECTED
+       */
+      if (
+        reservationStatus === ReservationStatusForMenu.CANCELLED ||
+        reservationStatus === ReservationStatusForMenu.REJECTED
+      ) {
+        reservatonsFound = reservatonsFound.filter(
+          item =>
+            item?.status === ReservationStatus.CANCELLED ||
+            item?.status === ReservationStatus.REJECTED,
+        );
+      }
+      /**
+       * Filter PAST (COMPLETE)
+       */
+      if (reservationStatus === ReservationStatusForMenu.PAST) {
+        reservatonsFound = reservatonsFound.filter(
+          item => item?.status === ReservationStatus.COMPLETE,
+        );
+      }
+
+      /**
+       * Filter UPCOMING startDate > now date
+       */
+      if (reservationStatus === ReservationStatusForMenu.UPCOMING) {
+        reservatonsFound = reservatonsFound.filter(
+          item =>
+            item?.status === ReservationStatus.CONFIRMED && new Date(item.startDate) > new Date(),
+        );
+      }
+      /**
+       * Filter CURRENT startDate < now date
+       */
+      if (reservationStatus === ReservationStatusForMenu.CURRENT) {
+        reservatonsFound = reservatonsFound.filter(
+          item =>
+            item?.status === ReservationStatus.START &&
+            new Date(item.startDate) < new Date() &&
+            new Date(item.endDate) > new Date(),
+        );
+      }
+      /**
+       * Filter from Dropdown
+       */
+      if (dropdownValue && dropdownValue !== 'All') {
+        reservatonsFound = reservatonsFound?.filter(
+          item => item?.sections[0]?.locationId === dropdownValue,
+        );
+      }
+      /**
+       * Sort
+       */
+      if (sortSelectedValue) {
+        if (sortSelectedValue?.value === SORT_TYPES.TIME.value) {
+          reservatonsFound.sort((a, b) => new Date(a.startDate) - new Date(b.startDate));
+        }
+
+        if (sortSelectedValue?.value === SORT_TYPES.CONSISTENTLY) {
+          reservatonsFound.sort((a, b) => a.id - b.id);
+        }
+
+        // TODO: check after back fixed
+        if (sortSelectedValue?.value === SORT_TYPES.DISCOUNTS) {
+          // eslint-disable-next-line no-unsafe-optional-chaining
+          reservatonsFound.sort((a, b) => a.sections[0]?.discount - b.sections[0]?.discount);
+        }
+      }
+
+      if (calendarData?.startDate && calendarData.endDate) {
+        reservatonsFound = reservatonsFound.filter(
+          item =>
+            new Date(item.startDate) >= new Date(calendarData?.startDate) &&
+            new Date(item.startDate) <= new Date(calendarData.endDate),
+        );
+      }
+
+      // eslint-disable-next-line no-restricted-syntax
+      for (const item of reservatonsFound) {
+        console.log('text', item);
+        const {
+          id,
+          startDate,
+          endDate,
+          user: { name, avatar, country, town },
+          sections,
+        } = item ?? {};
+        const transformedPlaceOfNames = sections[0].place.map(el => {
+          return PlaceTypes[el?.name];
+        });
+
+        reservationArray.push({
+          id,
+          startDate: new Date(startDate),
+          endDate: new Date(endDate),
+          avatar: avatar?.url ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${avatar?.url}` : null,
+          name,
+          location: `${country} ${town}`,
+          sector: {
+            id: sections[0]?.id,
+            number: sections[0].number,
+            type: transformedPlaceOfNames.join(' '),
+            icon: iconMode('white', sections[0]),
+          },
+        });
+      }
+    }
+
+    return reservationArray;
+  }, [reservations, objectReservations, calendarData, dropdownValue, sortSelectedValue]);
+
+  const renderCalendar = horizontal => (
+    <Calendar
+      value={calendarData}
+      ownerView
+      onController={setController}
+      startTime={null}
+      endTime={null}
+      onChange={value => {
+        setCalendarData(value);
+      }}
+      horizontal={horizontal}
+      multiple
+    />
+  );
   const getHeaderIcon = () => {
     if (reservationStatus === ReservationStatusForMenu.UPCOMING) {
       return (
@@ -313,7 +573,7 @@ export const ReservationPages = () => {
         </div>
         {renderCalendar(true)}
         <ReservationList
-          reservations={reservations}
+          reservations={getReservations}
           horizontal={isListReservationHorisontal}
           onReservationClick={reservation => {
             console.log('CLICKED ON RESERVATION', reservation);
@@ -359,28 +619,11 @@ export const ReservationPages = () => {
               paddingLeft: px(15),
             }}
           >
-            {/*
-             * Location config:
-             */}
-            {/*TODO: change !isUserOwnerObject to isUserOwnerObject*/}
-            {!isUserOwnerObject && locations instanceof Object && (
-              <Dropdown
-                light
-                items={locationsForDropdown?.map(({ name: label, id: value }) => ({
-                  label,
-                  value,
-                }))}
-                value={dropdownValue}
-                onChange={value => {
-                  setDropdownValue(value);
-                }}
-              />
-            )}
             <div
               className="flex justify-center"
               style={{
                 paddingTop: px(29),
-                paddingBottom: px(43),
+                paddingBottom: px(20),
               }}
             >
               <div style={{ width: px(30) }}>
@@ -396,7 +639,28 @@ export const ReservationPages = () => {
               </div>
               <h4 style={{ fontSize: px(32), color: 'white', opacity: '50%' }}>Сортировка</h4>
             </div>
-
+            <div
+              style={{
+                marginBottom: px(33),
+              }}
+            >
+              {/*
+               * Location config:
+               */}
+              {isUserOwnerObject && locations instanceof Object && (
+                <Dropdown
+                  light
+                  items={locationsForDropdown?.map(({ name: label, id: value }) => ({
+                    label,
+                    value,
+                  }))}
+                  value={dropdownValue}
+                  onChange={value => {
+                    setDropdownValue(value);
+                  }}
+                />
+              )}
+            </div>
             <div>
               {Object.values(SORT_TYPES).map(item => (
                 <div
@@ -410,16 +674,16 @@ export const ReservationPages = () => {
                     style={{
                       color: 'white',
                       fontSize: px(20),
-                      opacity: sortSelectedValue === item?.value ? '100%' : '50%',
+                      opacity: sortSelectedValue.value === item?.value ? '100%' : '50%',
                     }}
                   >
                     {item?.label}
                   </span>
                   <Checkbox
-                    checked={sortSelectedValue === item?.value}
+                    checked={sortSelectedValue.value === item?.value}
                     value={item?.value}
                     onChange={() => {
-                      setSortSelectedValue(item?.value);
+                      setSortSelectedValue(item);
                     }}
                   />
                 </div>

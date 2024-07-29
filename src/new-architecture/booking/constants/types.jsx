@@ -18,10 +18,12 @@ import { Icon } from '../../shared';
 import { px } from '../../utils';
 
 export const ReservationStatus = {
-  PENDING: 'PENDING',
+  PENDING: 'PENDING', // Unpaid reservations are not displayed
+  CONFIRMED: 'CONFIRMED', // Paid, current and upcoming should be displayed
+  START: 'START', // The current ones have begun
   CANCELLED: 'CANCELLED',
   REJECTED: 'REJECTED',
-  CONFIRMED: 'CONFIRMED',
+  COMPLETE: 'COMPLETE', // Closed past
 };
 
 export const ReservationStatusForMenuTranslate = {
@@ -31,6 +33,7 @@ export const ReservationStatusForMenuTranslate = {
   CANCELLED: 'Отмененные',
   REJECTED: 'Отмененные',
 };
+
 export const ReservationStatusForMenu = {
   UPCOMING: 'UPCOMING',
   PAST: 'PAST',
