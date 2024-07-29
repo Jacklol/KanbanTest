@@ -92,6 +92,6 @@ export const updateCompetition = async (dispatch, competition, fields) => {
 
     await dispatch(getCompetitionCabinet({ id: competition?.id }));
   } catch {
-    console.log('error');
+    console.error('error');
   }
 };

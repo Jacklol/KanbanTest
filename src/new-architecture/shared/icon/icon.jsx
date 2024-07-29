@@ -110,6 +110,7 @@ import eyeClose from './icons/eye-close.svg?react';
 import eyeIconBlue from './icons/eye-icon-blue.svg?react';
 import eyeOpen from './icons/eye-open.svg?react';
 import faceId from './icons/face-id.svg?react';
+import feedbackBooking from './icons/feedback-booking.svg?react';
 import feedbackStarBorder from './icons/feedback-star-border.svg?react';
 import feedbackStarFill from './icons/feedback-star-fill.svg?react';
 import filter from './icons/filter.svg?react';
@@ -261,12 +262,30 @@ import whiteLock from './icons/white-lock.svg?react';
 import whiteSearch from './icons/white-seach.svg?react';
 import withperson from './icons/withperson.svg?react';
 import youtube from './icons/youtube.svg?react';
+import finger from './icons/finger.svg?react';
+import phoneRed from './icons/phone-red.svg?react';
 import serviceBooking from './icons/service-booking.svg?react';
 import iconCursiveBookingSmall from './icons/icon-cursive-booking-small.svg?react';
 import circleIconCursiveButton from './icons/circle-icon-cursive-button.svg?react';
 import favicon from './icons/favicon.svg?react';
+import listForBooking from './icons/list-for-booking.svg?react';
+import bookingCheareWtText from './icons/booking-cheare-wt-text.svg?react';
+import bookingCheare from './icons/booking-cheare.svg?react';
+import bookingCheareWtMan from './icons/booking-cheare-wt-man.svg?react';
+import bookingPulse from './icons/booking-pulse.svg?react';
+import bookingCheareRotate from './icons/booking-cheare-rotate.svg?react';
+import horisontalWhite from './icons/horisontal-white.svg?react';
+import bookingClock from './icons/booking-clock.svg?react';
+import horisontalWhiteVertical from './icons/horisontal-white-vertical.svg?react';
+import bookingCheareBlack from './icons/booking-cheare-black.svg?react';
+import bookingCheareWtManBlack from './icons/booking-cheare-wt-man-black.svg?react';
+import bookingCheareRotateBlack from './icons/booking-cheare-rotate-black.svg?react';
+import bookingPulseBlack from './icons/booking-pulse-black.svg?react';
 
 const sprite = {
+  [TypesIcon.FEEDBACKBOOKING]: feedbackBooking,
+  [TypesIcon.PHONERED]: phoneRed,
+  [TypesIcon.FINGER]: finger,
   [TypesIcon.FAVICON]: favicon,
   [TypesIcon.HAND]: hand,
   [TypesIcon.CLOSE]: close,
@@ -674,6 +693,19 @@ const sprite = {
   [TypesIcon.SERVICE_BOOKING]: serviceBooking,
   [TypesIcon.ICON_CURSIVE_BOOKING_SMALL]: iconCursiveBookingSmall,
   [TypesIcon.CIRCLE_ICON_CURSIVE_BUTTON]: circleIconCursiveButton,
+  [TypesIcon.LIST_FOR_BOOKING]: listForBooking,
+  [TypesIcon.BOOKING_CHEARE_WT_TEXT]: bookingCheareWtText,
+  [TypesIcon.BOOKING_CHEARE]: bookingCheare,
+  [TypesIcon.BOOKING_CHEARE_WT_MAN]: bookingCheareWtMan,
+  [TypesIcon.BOOKING_PULSE]: bookingPulse,
+  [TypesIcon.BOOKING_CHEARE_ROTATE]: bookingCheareRotate,
+  [TypesIcon.HORISONTAL_WHITE]: horisontalWhite,
+  [TypesIcon.BOOKING_CLOCK]: bookingClock,
+  [TypesIcon.HORISONTAL_WHITE_VERTICAL]: horisontalWhiteVertical,
+  [TypesIcon.BOOKING_CHEARE_BLACK]: bookingCheareBlack,
+  [TypesIcon.BOOKING_CHEARE_WT_MAN_BLACK]: bookingCheareWtManBlack,
+  [TypesIcon.BOOKING_CHEARE_ROTATE_BLACK]: bookingCheareRotateBlack,
+  [TypesIcon.BOOKING_PULSE_BLACK]: bookingPulseBlack,
 };
 
 export const Icon = props => {

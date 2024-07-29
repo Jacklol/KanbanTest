@@ -64,7 +64,7 @@ export const ReservationListModal = props => {
       >
         <ReservationList
           reservations={reservations}
-          horizontal
+          horizontal={false}
           onReservationClick={reservation => {
             console.log('CLICKED ON RESERVATION', reservation);
           }}

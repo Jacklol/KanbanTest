@@ -1,6 +1,14 @@
+export { cancelReservation } from './cancel-reservation';
+export { completeReservation } from './complete-reservation';
+export { deleteReservation } from './delete-reservation';
 export { getObjectReservations } from './get-object-reservations';
+export { getReservation } from './get-reservation';
 export { getReservationId } from './get-reservation-id';
+export { getReservations } from './get-reservations';
+export { rejectReservation } from './reject-reservation';
 export { setObjectReservation } from './set-object-reservation';
 export { setObjectReservationsPreview } from './set-object-reservations-preview';
 export { setPause } from './set-pause';
 export { setSport } from './set-sport';
+export { startReservation } from './start-reservation';
+export { updateReservation } from './update-reservation';

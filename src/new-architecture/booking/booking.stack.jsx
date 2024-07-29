@@ -4,19 +4,23 @@ import { useMatch } from 'react-router';
 import { matchRoutes, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
 import { authActiveType, authSelector } from '../../selectors/auth';
-import { AccessReservation } from './access-reservation';
-import { BookableObject } from './bookable-object';
 import { BookingPage } from './booking.page';
+import { AccessReservation } from './components/access-reservation';
+import { BookableObject } from './components/bookable-object';
+import { DescriptionPage } from './components/description';
+import { Filter } from './components/filter';
+import { Hints } from './components/hints';
+import { BookingMenu } from './components/menu';
+import { PauseSportPage } from './components/pause';
+import { ReservationPage } from './components/reservation';
+import { SectorSelection } from './components/sector-selection';
+import { TermsAndConditions } from './components/terms-and-conditions';
+import { Tiket } from './components/ticket';
 import { BookingProvider } from './context/booking.context';
-import { DescriptionPage } from './description';
-import { Filter } from './filter';
-import { Hints } from './hints';
 import { useBooking } from './hooks';
-import { PauseSportPage } from './pause';
-import { SectorSelection } from './sector-selection';
 import { getBooking } from './services/booking.service';
-import { TermsAndConditions } from './terms-and-conditions';
-import { Tiket } from './ticket';
+import { ReservationPages } from '@/new-architecture/booking/components/reservations';
+import { CurrentReservations } from '@/new-architecture/booking/components/current-reservations';
 
 const ROUTES = [
   {
@@ -74,6 +78,41 @@ const ROUTES = [
     element: PauseSportPage,
     private_: true,
   },
+  {
+    path: '/booking/:id/menu',
+    element: BookingMenu,
+    private_: true,
+  },
+  {
+    path: '/booking/menu',
+    element: BookingMenu,
+    private_: true,
+  },
+  {
+    path: 'booking/:id/reservation/:ticketId',
+    element: ReservationPage,
+    private_: true,
+  },
+  {
+    path: '/booking/:id/reservations',
+    element: ReservationPages,
+    private_: true,
+  },
+  {
+    path: '/booking/reservations',
+    element: ReservationPages,
+    private_: true,
+  },
+  {
+    path: '/booking/:id/current-reservations',
+    element: CurrentReservations,
+    private_: true,
+  },
+  {
+    path: '/booking/current-reservations',
+    element: CurrentReservations,
+    private_: true,
+  },
 ];
 
 const Stack = () => {
@@ -91,7 +130,8 @@ const Stack = () => {
   const match = useMatch(
     location.pathname
       .replace(/\/booking\/\d+/, '/booking/:id')
-      .replace(/\/ticket\/\d+/, '/ticket/:ticketId'),
+      .replace(/\/ticket\/\d+/, '/ticket/:ticketId')
+      .replace(/\/reserve\/\d+/, '/reserve/:ticketId'),
   );
 
   const objectId = match?.params?.id;

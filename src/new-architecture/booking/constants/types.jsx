@@ -18,10 +18,28 @@ import { Icon } from '../../shared';
 import { px } from '../../utils';
 
 export const ReservationStatus = {
-  PENDING: 'PENDING',
+  PENDING: 'PENDING', // Unpaid reservations are not displayed
+  CONFIRMED: 'CONFIRMED', // Paid, current and upcoming should be displayed
+  START: 'START', // The current ones have begun
   CANCELLED: 'CANCELLED',
   REJECTED: 'REJECTED',
-  CONFIRMED: 'CONFIRMED',
+  COMPLETE: 'COMPLETE', // Closed past
+};
+
+export const ReservationStatusForMenuTranslate = {
+  UPCOMING: 'Предстоящие',
+  PAST: 'Прошлые',
+  CURRENT: 'Текущие',
+  CANCELLED: 'Отмененные',
+  REJECTED: 'Отмененные',
+};
+
+export const ReservationStatusForMenu = {
+  UPCOMING: 'UPCOMING',
+  PAST: 'PAST',
+  CURRENT: 'CURRENT',
+  CANCELLED: ReservationStatus.CANCELLED,
+  REJECTED: ReservationStatus.REJECTED,
 };
 
 export const ReservetionsTypes = {
@@ -72,6 +90,21 @@ export const MonthTypes = {
   10: 'Октябрь',
   11: 'Ноябрь',
   12: 'Декабрь',
+};
+
+export const MonthAbbrTypes = {
+  Jan: '01',
+  Feb: '02',
+  Mar: '03',
+  Apr: '04',
+  May: '05',
+  Jun: '06',
+  Jul: '07',
+  Aug: '08',
+  Sep: '09',
+  Oct: '10',
+  Nov: '11',
+  Dec: '12',
 };
 
 export const IMPORTANT_RULES_ARRAY = [
@@ -944,6 +977,34 @@ export const IconsTypes = [
   },
 ];
 
+export const CheckoutTime = {
+  '30 минут': 30,
+  '1 час': 60,
+  '2 часа': 120,
+  '3 часа': 180,
+  '4 часа': 240,
+  '5 часов': 300,
+  '6 часов': 360,
+  '7 часов': 420,
+  '8 часов': 480,
+  '9 часов': 540,
+  '10 часов': 600,
+  '11 часов': 660,
+  '12 часов': 720,
+  '13 часов': 780,
+  '14 часов': 840,
+  '15 часов': 900,
+  '16 часов': 960,
+  '17 часов': 1020,
+  '18 часов': 1080,
+  '19 часов': 1140,
+  '20 часов': 1200,
+  '21 час': 1260,
+  '22 часа': 1320,
+  '23 часа': 1380,
+  '24 часа': 1440,
+};
+
 export default {
   LocationTypes,
   IconsType,
@@ -957,4 +1018,5 @@ export default {
   IMPORTANT_RULES_ARRAY,
   PeriodType,
   ReservetionsTypes,
+  ReservationStatusForMenu,
 };

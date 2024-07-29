@@ -235,7 +235,7 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
             )
               ?.then(() =>
                 updateProfile().then(() => {
-                  console.log('TEST THERE');
+                  console.error('TEST THERE');
                   onClose();
                 }),
               )

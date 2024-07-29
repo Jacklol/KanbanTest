@@ -1,0 +1,509 @@
+/* eslint-disable react/jsx-no-useless-fragment */
+import React, { useEffect, useMemo, useState } from 'react';
+
+import { cancelReservation, rejectReservation } from '../../../../api/booking';
+import { CustomAlert } from '../../../../components';
+import { TypesIcon } from '../../../../types/TypesIcon';
+import { CircleButton, Icon } from '../../../shared';
+import { px } from '../../../utils';
+import { useBooking } from '../../hooks';
+
+const ReservationStatusType = {
+  PENDING: 'PENDING',
+  CANCELLED: 'CANCELLED',
+  REJECTED: 'REJECTED',
+  CONFIRMED: 'CONFIRMED',
+  COMPLETE: 'COMPLETE',
+  START: 'START',
+};
+
+export const ReservationStatusCard = ({ reserve }) => {
+  const currentTime = new Date();
+  const startTime = new Date(reserve?.startDate);
+
+  const [showRejectAlert, setShowRejectAlert] = useState(false);
+
+  const {
+    data: { activeType },
+    updateFunction: updateBookingFunc,
+  } = useBooking();
+
+  const hoursUntil = useMemo(
+    () => Math.floor((startTime - currentTime) / (1000 * 60 * 60)),
+    [startTime, currentTime],
+  );
+
+  const minutesUntil = useMemo(
+    () => Math.floor((startTime - currentTime - hoursUntil * (1000 * 60 * 60)) / (1000 * 60)),
+    [startTime, currentTime, hoursUntil],
+  );
+
+  return (
+    <div
+      className="flex flex-col items-center"
+      style={{
+        width: px(140),
+        height: px(
+          (reserve?.status === ReservationStatusType.CONFIRMED && hoursUntil < 0) ||
+            reserve?.status === ReservationStatusType.START
+            ? 250
+            : 388,
+        ),
+        paddingTop: px(20),
+        borderColor: '#444444',
+        borderWidth: px(1),
+        borderRadius: px(15),
+      }}
+    >
+      {/* PAST */}
+      {reserve?.status === ReservationStatusType.COMPLETE && (
+        <>
+          <p
+            style={{
+              marginTop: px(21),
+              marginBottom: px(30),
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: '#ffffff',
+              opacity: 0.5,
+            }}
+          >
+            ОЦЕНКА
+          </p>
+          <div style={{ gap: px(4.5), marginBottom: px(60) }} className="flex">
+            {[1, 2, 3, 4, 5].map(item => (
+              <Icon
+                key={item}
+                viewBox="0 0 15 16"
+                width={px(15)}
+                height={px(16)}
+                type={TypesIcon.LITTLEFEEDBACKSTARFILL}
+                fill="#39CA1C"
+              />
+            ))}
+          </div>
+          {activeType && (
+            <div>
+              <p
+                style={{
+                  marginBottom: px(10),
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  color: '#ffffff',
+                  opacity: 0.5,
+                }}
+              >
+                БЛОКИРОВКА
+              </p>
+              <div>
+                <CircleButton
+                  onClick={() => {}}
+                  icon={{
+                    type: TypesIcon.UNLOCK,
+                    viewBox: '0 0 21 28',
+                    width: px(21),
+                    height: px(28),
+                  }}
+                  style={{ margin: '0 auto' }}
+                  className="text-[#0A84FE]"
+                />
+              </div>
+            </div>
+          )}
+          {!activeType && (
+            <div>
+              <p
+                style={{
+                  marginBottom: px(27),
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  color: '#ffffff',
+                  opacity: 0.5,
+                }}
+              >
+                АКЦИИ И НОВОСТИ
+              </p>
+              <div style={{ marginBottom: px(26) }} className="flex justify-center">
+                <Icon
+                  viewBox="0 0 19.901 22.643"
+                  width={px(34, 17)}
+                  height={px(41)}
+                  type={TypesIcon.HEADERBELL}
+                  fill="#39CA1C"
+                />
+              </div>
+              <div
+                className="flex flex-wrap content-between justify-between"
+                style={{ width: px(118), height: px(89), paddingRight: px(9) }}
+              >
+                <div>
+                  <Icon
+                    viewBox="0 0 47 47"
+                    width={px(47)}
+                    height={px(47)}
+                    type={TypesIcon.PHONERED}
+                  />
+                </div>
+                <div style={{ paddingTop: px(9) }}>
+                  <Icon
+                    viewBox="0 0 50 50"
+                    width={px(29)}
+                    height={px(29)}
+                    type={TypesIcon.TELEGRAM}
+                  />
+                </div>
+                <div style={{ paddingLeft: px(9) }}>
+                  <Icon
+                    viewBox="29.865 29.999"
+                    width={px(30)}
+                    height={px(30)}
+                    type={TypesIcon.WHATSAPP}
+                  />
+                </div>
+                <div>
+                  <Icon
+                    viewBox="0 0 28.814 31.106"
+                    width={px(28.81)}
+                    height={px(31.11)}
+                    type={TypesIcon.VIBERSMALL}
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+        </>
+      )}
+      {/* Предстоящее */}
+      {reserve?.status === ReservationStatusType.CONFIRMED && hoursUntil > 0 && (
+        <>
+          <div style={{ marginBottom: px(40) }}>
+            <Icon viewBox="0 0 41 41" width={px(41)} height={px(41)} type={TypesIcon.REDCLOSEMIN} />
+          </div>
+          <p
+            aria-hidden
+            style={{
+              marginBottom: px(39),
+              fontSize: px(15),
+              lineHeight: px(20),
+              fontWeight: 400,
+              color: '#0A84FE',
+            }}
+            onClick={() => {
+              if (reserve?.status === ReservationStatusType.CONFIRMED) setShowRejectAlert(true);
+            }}
+          >
+            {activeType ? 'ОТКАЗ В ЗАЕЗДЕ' : 'ОТМЕНА ЗАЕЗДА'}
+          </p>
+          <p
+            style={{
+              marginBottom: px(4),
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: '#ffffff',
+              opacity: 0.5,
+            }}
+          >
+            ДО НАЧАЛА БРОНИ
+          </p>
+          <p
+            className="flex items-end"
+            style={{
+              gap: px(6),
+              marginBottom: px(13),
+              fontSize: px(20),
+              lineHeight: px(27),
+              color: '#ffffff',
+              opacity: 0.5,
+            }}
+          >
+            <span>{hoursUntil}</span>
+            <span
+              style={{ fontSize: px(6), lineHeight: px(13), fontWeight: 400, color: '#05FCDD' }}
+            >
+              ч.
+            </span>
+            <span>{minutesUntil}</span>
+            <span
+              style={{ fontSize: px(6), lineHeight: px(13), fontWeight: 400, color: '#05FCDD' }}
+            >
+              мин.
+            </span>
+          </p>
+          <p
+            style={{
+              marginBottom: px(4),
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: '#ffffff',
+              opacity: 0.5,
+            }}
+          >
+            ДО ОТМЕНЫ БЕЗ ШТРАФА
+          </p>
+          <p
+            className="flex items-end"
+            style={{
+              gap: px(6),
+              marginBottom: px(13),
+              fontSize: px(20),
+              lineHeight: px(27),
+              color: '#FF0A0A',
+            }}
+          >
+            <span>{hoursUntil - 120 > 0 ? hoursUntil - 120 : '00'}</span>
+            <span
+              style={{
+                fontSize: px(6),
+                lineHeight: px(13),
+                fontWeight: 400,
+                color: '#05FCDD',
+                opacity: 0.5,
+              }}
+            >
+              ч.
+            </span>
+            <span>{hoursUntil - 120 > 0 ? minutesUntil : '00'}</span>
+            <span
+              style={{
+                fontSize: px(6),
+                lineHeight: px(13),
+                fontWeight: 400,
+                color: '#05FCDD',
+                opacity: 0.5,
+              }}
+            >
+              мин.
+            </span>
+          </p>
+        </>
+      )}
+
+      {/* CURRENT */}
+      {((reserve?.status === ReservationStatusType.CONFIRMED && hoursUntil < 0) ||
+        reserve?.status === ReservationStatusType.START) && (
+        <>
+          <div style={{ marginBottom: px(19) }}>
+            <Icon
+              viewBox="0 0 19.901 22.643"
+              width={px(34, 17)}
+              height={px(41)}
+              type={TypesIcon.HEADERBELL}
+              fill="#39CA1C"
+            />
+          </div>
+          <p
+            style={{
+              marginBottom: px(39),
+              fontSize: px(10),
+              lineHeight: px(14),
+              fontWeight: 300,
+              color: '#FFFFFF',
+              opacity: 0.5,
+            }}
+          >
+            ДАЙТЕ ЗНАТЬ
+          </p>
+          <p
+            style={{
+              marginBottom: px(40),
+              fontSize: px(15),
+              lineHeight: px(20),
+              color: '#ffffff',
+            }}
+          >
+            ЗАДЕРЖКА
+          </p>
+          <p
+            className="flex items-end"
+            style={{
+              gap: px(6),
+              marginBottom: px(13),
+              fontSize: px(20),
+              lineHeight: px(27),
+              color: '#FF0A0A',
+            }}
+          >
+            <span>{-hoursUntil}</span>
+            <span
+              style={{
+                fontSize: px(6),
+                lineHeight: px(13),
+                fontWeight: 400,
+                color: '#05FCDD',
+                opacity: 0.5,
+              }}
+            >
+              ч.
+            </span>
+            <span>{60 - minutesUntil}</span>
+            <span
+              style={{
+                fontSize: px(6),
+                lineHeight: px(13),
+                fontWeight: 400,
+                color: '#05FCDD',
+                opacity: 0.5,
+              }}
+            >
+              мин.
+            </span>
+          </p>
+        </>
+      )}
+      {/* REJECTED / CANCELLED */}
+      {(reserve?.status === ReservationStatusType.REJECTED ||
+        reserve?.status === ReservationStatusType.CANCELLED) && (
+        <>
+          <div style={{ marginBottom: px(40) }}>
+            <Icon viewBox="0 0 41 41" width={px(41)} height={px(41)} type={TypesIcon.REDCLOSEMIN} />
+          </div>
+          <p
+            style={{
+              marginBottom: px(19),
+              fontSize: px(15),
+              lineHeight: px(20),
+              fontWeight: 400,
+              color: '#0A84FE',
+            }}
+          >
+            {reserve?.status === ReservationStatusType.REJECTED
+              ? 'ОТКАЗ В ЗАЕЗДЕ'
+              : 'ОТМЕНА ЗАЕЗДА'}
+          </p>
+          <p
+            style={{
+              marginBottom: px(10),
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: '#FFFFFF',
+              opacity: 0.5,
+            }}
+          >
+            {reserve?.status === ReservationStatusType.REJECTED
+              ? 'ОТКАЗ ПОДТВЕРЖДЕН'
+              : 'ОТМЕНА ПОДТВЕРЖДЕНА'}
+          </p>
+          {((reserve?.status === ReservationStatusType.REJECTED && activeType) ||
+            (reserve?.status === ReservationStatusType.CANCELLED && !activeType)) && (
+            <div style={{ marginBottom: px(30) }}>
+              <Icon
+                viewBox="0 0 37.423 40.211"
+                width={px(36.35)}
+                height={px(39.11)}
+                type={TypesIcon.FINGER}
+              />
+            </div>
+          )}
+          {((reserve?.status === ReservationStatusType.REJECTED && !activeType) ||
+            (reserve?.status === ReservationStatusType.CANCELLED && activeType)) && (
+            <div style={{ marginTop: px(10.11), marginBottom: px(34.2) }}>
+              <Icon
+                viewBox="0 0 32.988 41.772"
+                width={px(19.59)}
+                height={px(24.81)}
+                type={TypesIcon.CONFIRMGREEN}
+              />
+            </div>
+          )}
+          {(!(activeType && reserve?.status === ReservationStatusType.REJECTED) || !activeType) && (
+            <div>
+              <p
+                style={{
+                  marginBottom: px(4),
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  color: '#FFFFFF',
+                  opacity: 0.5,
+                }}
+              >
+                {activeType ? 'СУММА К ВОЗВРАТУ' : 'РАЗМЕР ВОЗВРАТА'}
+              </p>
+              <p
+                className="flex items-end justify-center"
+                style={{
+                  gap: px(6),
+                  marginBottom: px(15),
+                  fontSize: px(20),
+                  lineHeight: px(27),
+                  color: '#ffffff',
+                  opacity: 0.5,
+                }}
+              >
+                <span>75</span>
+                <span
+                  style={{ fontSize: px(6), lineHeight: px(19), fontWeight: 400, color: '#05FCDD' }}
+                >
+                  %
+                </span>
+              </p>
+            </div>
+          )}
+          <p
+            style={{
+              marginBottom: px(4),
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: '#FFFFFF',
+              opacity: 0.5,
+            }}
+          >
+            СУММА К ВОЗВРАТУ
+          </p>
+          <p
+            className="flex items-end"
+            style={{
+              gap: px(6),
+              marginBottom: px(15),
+              fontSize: px(20),
+              lineHeight: px(27),
+              color: '#ffffff',
+              opacity: 0.5,
+            }}
+          >
+            <span>{reserve?.prePayCost}</span>
+            <span
+              style={{ fontSize: px(6), lineHeight: px(19), fontWeight: 400, color: '#05FCDD' }}
+            >
+              РУБ.
+            </span>
+          </p>
+          {/* <p style={{ marginBottom: px(23), fontSize: px(10), lineHeight: px(14) }}>
+            ВОЗВРАТ ПОДТВЕРЖДЕН
+          </p>
+          <div>
+            <Icon
+              viewBox="0 0 32.988 41.772"
+              width={px(19.59)}
+              height={px(24.81)}
+              type={TypesIcon.CONFIRMGREEN}
+            />
+          </div> */}
+        </>
+      )}
+      {showRejectAlert && (
+        <CustomAlert
+          onClickButtonSubmit={() => {
+            if (activeType) {
+              rejectReservation(reserve?.id)
+                .then(() => updateBookingFunc())
+                .catch(error => console.error(error))
+                .finally(() => setShowRejectAlert(false));
+            } else {
+              cancelReservation(reserve?.id)
+                .then(() => updateBookingFunc())
+                .catch(error => console.error(error))
+                .finally(() => setShowRejectAlert(false));
+            }
+          }}
+          onClickButtonClose={() => setShowRejectAlert(false)}
+          title="Подтверждаете действие?"
+          single
+          buttonLeftText="Нет"
+          buttonRightText="Да"
+        />
+      )}
+    </div>
+  );
+};
+
+export default ReservationStatusCard;

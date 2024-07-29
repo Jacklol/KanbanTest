@@ -32,3 +32,11 @@ input:disabled {
   opacity: 1;
   color: #000000;
 }
+/* * {
+  scrollbar-color: #FF0A0A white;
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 2px;
+} */

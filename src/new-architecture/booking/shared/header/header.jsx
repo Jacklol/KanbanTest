@@ -13,6 +13,7 @@ export const Header = ({
   headerTitleText = false,
   showCrossButton = true,
   rightChildElement = false,
+  leftChildElement = false,
   showLeftIconElement = true,
   topMargin = 10,
   topPadding = 0,
@@ -73,26 +74,38 @@ export const Header = ({
           />
         </button>
       ) : showLeftIconElement ? (
-        <button
-          type="button"
-          className="shadow-md"
-          style={{
-            width: px(45),
-            height: px(45),
-            borderRadius: px(15),
-            overflow: 'hidden',
-          }}
-        >
-          {logoUrl ? (
-            <img
-              src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${logoUrl}`}
-              alt="object-alt"
-              style={{ objectFit: 'cover', width: px(45), height: px(45) }}
-            />
-          ) : (
-            <div style={{ objectFit: 'cover', width: px(45), height: px(45) }} />
-          )}
-        </button>
+        leftChildElement ? (
+          <button
+            type="button"
+            style={{
+              width: px(45),
+              height: px(45),
+            }}
+          >
+            {leftChildElement}
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="shadow-md"
+            style={{
+              width: px(45),
+              height: px(45),
+              borderRadius: px(15),
+              overflow: 'hidden',
+            }}
+          >
+            {logoUrl ? (
+              <img
+                src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${logoUrl}`}
+                alt="object-alt"
+                style={{ objectFit: 'cover', width: px(45), height: px(45) }}
+              />
+            ) : (
+              <div style={{ objectFit: 'cover', width: px(45), height: px(45) }} />
+            )}
+          </button>
+        )
       ) : (
         <div
           type="button"

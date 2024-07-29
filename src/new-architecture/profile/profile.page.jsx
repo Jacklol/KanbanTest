@@ -343,7 +343,7 @@ export const ProfilePage = () => {
                     );
                   }
                 } catch (error) {
-                  console.log(error);
+                  console.error(error);
                 }
               }}
               items={[
