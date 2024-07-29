@@ -294,7 +294,7 @@ export const Clock = React.memo(
             : overtime
           : 0;
 
-      return [value, value ? Math.ceil(hourOvertimePayment * (value / 60)) : 0];
+      return [Math.ceil(value), value ? Math.ceil(hourOvertimePayment * (value / 60)) : 0];
     }, [reservation, reservationTime]);
 
     return (

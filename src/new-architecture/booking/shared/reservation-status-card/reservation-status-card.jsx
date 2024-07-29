@@ -13,9 +13,9 @@ const ReservationStatusType = {
   CANCELLED: 'CANCELLED',
   REJECTED: 'REJECTED',
   CONFIRMED: 'CONFIRMED',
+  COMPLETE: 'COMPLETE',
+  START: 'START',
 };
-
-const owner = true;
 
 export const ReservationStatusCard = ({ reserve }) => {
   const currentTime = new Date();
@@ -23,7 +23,10 @@ export const ReservationStatusCard = ({ reserve }) => {
 
   const [showRejectAlert, setShowRejectAlert] = useState(false);
 
-  const { updateFunction: updateBookingFunc } = useBooking();
+  const {
+    data: { activeType },
+    updateFunction: updateBookingFunc,
+  } = useBooking();
 
   const hoursUntil = useMemo(
     () => Math.floor((startTime - currentTime) / (1000 * 60 * 60)),
@@ -41,7 +44,10 @@ export const ReservationStatusCard = ({ reserve }) => {
       style={{
         width: px(140),
         height: px(
-          reserve?.status === ReservationStatusType.CONFIRMED && hoursUntil < 0 ? 250 : 388,
+          (reserve?.status === ReservationStatusType.CONFIRMED && hoursUntil < 0) ||
+            reserve?.status === ReservationStatusType.START
+            ? 250
+            : 388,
         ),
         paddingTop: px(20),
         borderColor: '#444444',
@@ -50,106 +56,123 @@ export const ReservationStatusCard = ({ reserve }) => {
       }}
     >
       {/* PAST */}
-      <>
-        <p
-          style={{
-            marginTop: px(21),
-            marginBottom: px(30),
-            fontSize: px(10),
-            lineHeight: px(14),
-            color: '#ffffff',
-            opacity: 0.5,
-          }}
-        >
-          ОЦЕНКА
-        </p>
-        <div style={{ gap: px(4.5), marginBottom: px(60) }} className="flex">
-          {[1, 2, 3, 4, 5].map(item => (
-            <Icon
-              key={item}
-              viewBox="0 0 15 16"
-              width={px(15)}
-              height={px(16)}
-              type={TypesIcon.LITTLEFEEDBACKSTARFILL}
-              fill="#39CA1C"
-            />
-          ))}
-        </div>
-        {/* <div>
+      {reserve?.status === ReservationStatusType.COMPLETE && (
+        <>
           <p
             style={{
-              marginBottom: px(10),
+              marginTop: px(21),
+              marginBottom: px(30),
               fontSize: px(10),
               lineHeight: px(14),
               color: '#ffffff',
               opacity: 0.5,
             }}
           >
-            БЛОКИРОВКА
+            ОЦЕНКА
           </p>
-          <div>
-            <CircleButton
-              onClick={() => {}}
-              icon={{
-                type: TypesIcon.UNLOCK,
-                viewBox: '0 0 21 28',
-                width: px(21),
-                height: px(28),
-              }}
-              className="text-[#0A84FE]"
-            />
-          </div>
-        </div> */}
-        <div>
-          <p
-            style={{
-              marginBottom: px(27),
-              fontSize: px(10),
-              lineHeight: px(14),
-              color: '#ffffff',
-              opacity: 0.5,
-            }}
-          >
-            АКЦИИ И НОВОСТИ
-          </p>
-          <div style={{ marginBottom: px(26) }} className="flex justify-center">
-            <Icon
-              viewBox="0 0 19.901 22.643"
-              width={px(34, 17)}
-              height={px(41)}
-              type={TypesIcon.HEADERBELL}
-              fill="#39CA1C"
-            />
-          </div>
-          <div
-            className="flex flex-wrap content-between justify-between"
-            style={{ width: px(118), height: px(89), paddingRight: px(9) }}
-          >
-            <div>
-              <Icon viewBox="0 0 47 47" width={px(47)} height={px(47)} type={TypesIcon.PHONERED} />
-            </div>
-            <div style={{ paddingTop: px(9) }}>
-              <Icon viewBox="0 0 50 50" width={px(29)} height={px(29)} type={TypesIcon.TELEGRAM} />
-            </div>
-            <div style={{ paddingLeft: px(9) }}>
+          <div style={{ gap: px(4.5), marginBottom: px(60) }} className="flex">
+            {[1, 2, 3, 4, 5].map(item => (
               <Icon
-                viewBox="29.865 29.999"
-                width={px(30)}
-                height={px(30)}
-                type={TypesIcon.WHATSAPP}
+                key={item}
+                viewBox="0 0 15 16"
+                width={px(15)}
+                height={px(16)}
+                type={TypesIcon.LITTLEFEEDBACKSTARFILL}
+                fill="#39CA1C"
               />
-            </div>
-            <div>
-              <Icon
-                viewBox="0 0 28.814 31.106"
-                width={px(28.81)}
-                height={px(31.11)}
-                type={TypesIcon.VIBERSMALL}
-              />
-            </div>
+            ))}
           </div>
-        </div>
-      </>
+          {activeType && (
+            <div>
+              <p
+                style={{
+                  marginBottom: px(10),
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  color: '#ffffff',
+                  opacity: 0.5,
+                }}
+              >
+                БЛОКИРОВКА
+              </p>
+              <div>
+                <CircleButton
+                  onClick={() => {}}
+                  icon={{
+                    type: TypesIcon.UNLOCK,
+                    viewBox: '0 0 21 28',
+                    width: px(21),
+                    height: px(28),
+                  }}
+                  style={{ margin: '0 auto' }}
+                  className="text-[#0A84FE]"
+                />
+              </div>
+            </div>
+          )}
+          {!activeType && (
+            <div>
+              <p
+                style={{
+                  marginBottom: px(27),
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  color: '#ffffff',
+                  opacity: 0.5,
+                }}
+              >
+                АКЦИИ И НОВОСТИ
+              </p>
+              <div style={{ marginBottom: px(26) }} className="flex justify-center">
+                <Icon
+                  viewBox="0 0 19.901 22.643"
+                  width={px(34, 17)}
+                  height={px(41)}
+                  type={TypesIcon.HEADERBELL}
+                  fill="#39CA1C"
+                />
+              </div>
+              <div
+                className="flex flex-wrap content-between justify-between"
+                style={{ width: px(118), height: px(89), paddingRight: px(9) }}
+              >
+                <div>
+                  <Icon
+                    viewBox="0 0 47 47"
+                    width={px(47)}
+                    height={px(47)}
+                    type={TypesIcon.PHONERED}
+                  />
+                </div>
+                <div style={{ paddingTop: px(9) }}>
+                  <Icon
+                    viewBox="0 0 50 50"
+                    width={px(29)}
+                    height={px(29)}
+                    type={TypesIcon.TELEGRAM}
+                  />
+                </div>
+                <div style={{ paddingLeft: px(9) }}>
+                  <Icon
+                    viewBox="29.865 29.999"
+                    width={px(30)}
+                    height={px(30)}
+                    type={TypesIcon.WHATSAPP}
+                  />
+                </div>
+                <div>
+                  <Icon
+                    viewBox="0 0 28.814 31.106"
+                    width={px(28.81)}
+                    height={px(31.11)}
+                    type={TypesIcon.VIBERSMALL}
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+        </>
+      )}
       {/* Предстоящее */}
       {reserve?.status === ReservationStatusType.CONFIRMED && hoursUntil > 0 && (
         <>
@@ -169,7 +192,7 @@ export const ReservationStatusCard = ({ reserve }) => {
               if (reserve?.status === ReservationStatusType.CONFIRMED) setShowRejectAlert(true);
             }}
           >
-            {owner ? 'ОТКАЗ В ЗАЕЗДЕ' : 'ОТМЕНА ЗАЕЗДА'}
+            {activeType ? 'ОТКАЗ В ЗАЕЗДЕ' : 'ОТМЕНА ЗАЕЗДА'}
           </p>
           <p
             style={{
@@ -256,7 +279,8 @@ export const ReservationStatusCard = ({ reserve }) => {
       )}
 
       {/* CURRENT */}
-      {reserve?.status === 'CONFIRMED' && hoursUntil < 0 && (
+      {((reserve?.status === ReservationStatusType.CONFIRMED && hoursUntil < 0) ||
+        reserve?.status === ReservationStatusType.START) && (
         <>
           <div style={{ marginBottom: px(19) }}>
             <Icon
@@ -359,8 +383,8 @@ export const ReservationStatusCard = ({ reserve }) => {
               ? 'ОТКАЗ ПОДТВЕРЖДЕН'
               : 'ОТМЕНА ПОДТВЕРЖДЕНА'}
           </p>
-          {((reserve?.status === ReservationStatusType.REJECTED && owner) ||
-            (reserve?.status === ReservationStatusType.CANCELLED && !owner)) && (
+          {((reserve?.status === ReservationStatusType.REJECTED && activeType) ||
+            (reserve?.status === ReservationStatusType.CANCELLED && !activeType)) && (
             <div style={{ marginBottom: px(30) }}>
               <Icon
                 viewBox="0 0 37.423 40.211"
@@ -370,8 +394,8 @@ export const ReservationStatusCard = ({ reserve }) => {
               />
             </div>
           )}
-          {((reserve?.status === ReservationStatusType.REJECTED && !owner) ||
-            (reserve?.status === ReservationStatusType.CANCELLED && owner)) && (
+          {((reserve?.status === ReservationStatusType.REJECTED && !activeType) ||
+            (reserve?.status === ReservationStatusType.CANCELLED && activeType)) && (
             <div style={{ marginTop: px(10.11), marginBottom: px(34.2) }}>
               <Icon
                 viewBox="0 0 32.988 41.772"
@@ -381,7 +405,7 @@ export const ReservationStatusCard = ({ reserve }) => {
               />
             </div>
           )}
-          {(!(owner && reserve?.status === ReservationStatusType.REJECTED) || !owner) && (
+          {(!(activeType && reserve?.status === ReservationStatusType.REJECTED) || !activeType) && (
             <div>
               <p
                 style={{
@@ -392,7 +416,7 @@ export const ReservationStatusCard = ({ reserve }) => {
                   opacity: 0.5,
                 }}
               >
-                {owner ? 'СУММА К ВОЗВРАТУ' : 'РАЗМЕР ВОЗВРАТА'}
+                {activeType ? 'СУММА К ВОЗВРАТУ' : 'РАЗМЕР ВОЗВРАТА'}
               </p>
               <p
                 className="flex items-end justify-center"
@@ -459,7 +483,7 @@ export const ReservationStatusCard = ({ reserve }) => {
       {showRejectAlert && (
         <CustomAlert
           onClickButtonSubmit={() => {
-            if (owner) {
+            if (activeType) {
               rejectReservation(reserve?.id)
                 .then(() => updateBookingFunc())
                 .catch(error => console.log(error))

@@ -2,32 +2,56 @@ import bgBlueGrad from '@assets/images/bg-blue-grad.png';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
-import { getReservation } from '../../../../api/booking';
-import { Header } from '../../../../components';
+import { completeReservation } from '../../../../api/booking';
+import { Checkbox, CustomAlert, Header } from '../../../../components';
 import { TypesIcon } from '../../../../types/TypesIcon';
-import { Button, Icon } from '../../../shared';
+import { Button, Icon, Modal } from '../../../shared';
 import { px } from '../../../utils';
 import { useBooking } from '../../hooks';
 import { Clock } from '../../shared/clock/clock';
 import { GuestCard } from '../../shared/guest-card';
 import { ReservationStatusCard } from '../../shared/reservation-status-card/reservation-status-card';
+import { CheckoutTime } from '../../constants/types';
+
+const ReservationStatusType = {
+  PENDING: 'PENDING',
+  CANCELLED: 'CANCELLED',
+  REJECTED: 'REJECTED',
+  CONFIRMED: 'CONFIRMED',
+  COMPLETE: 'COMPLETE',
+  START: 'START',
+};
 
 export const ReservationPage = () => {
+  const [showAlert, setShowAlert] = useState(false);
+  const [showCloseBooking, setShowCloseBooking] = useState(false);
+  const [isWithoutPenalty, setIsWithoutPenalty] = useState(true);
+
   const { id, ticketId } = useParams();
   const navigate = useNavigate();
   const {
-    data: { reservationFromId, user },
+    data: { reservationFromId, user, activeType },
+    updateFunction: updateBookingFunc,
   } = useBooking();
-
-  console.log('USER__', user);
 
   const [guest, setGuest] = useState();
   const [reserve, setReserve] = useState();
+
+  const currentTime = new Date();
+  const startTime = new Date(reserve?.startDate);
+  const endTime = new Date(reserve?.endDate);
+
+  const hoursUntil = useMemo(
+    () => Math.floor((startTime - currentTime) / (1000 * 60 * 60)),
+    [startTime, currentTime],
+  );
 
   useEffect(() => {
     setGuest(reservationFromId?.user);
     setReserve(reservationFromId);
   }, [JSON.stringify(reservationFromId)]);
+
+  console.log(currentTime - endTime);
 
   return (
     <>
@@ -75,42 +99,58 @@ export const ReservationPage = () => {
           </div>
 
           <div style={{ marginBottom: px(28) }}>
-            <Clock
-              date={[
-                {
-                  endDate: new Date('2024-07-17T06:00:00.000000Z'),
-                  id: 1885,
-                  startDate: new Date('2024-07-17T05:00:00.000000Z'),
-                },
-              ]}
-              single
-              hourOvertimePayment={700}
-              reservations={[
-                {
-                  endDate: new Date('2024-07-17T06:00:00.000000Z'),
-                  id: 1885,
-                  startDate: new Date('2024-07-17T05:00:00.000000Z'),
-                },
-              ]}
-              // onPinClick={handlePinClick}
-            />
+            {reservationFromId?.endDate && (
+              <Clock
+                date={currentTime}
+                single
+                hourOvertimePayment={reservationFromId?.priceRate?.checkoutPenalty}
+                reservations={[
+                  {
+                    overtimePeriod:
+                      reservationFromId?.status === ReservationStatusType.COMPLETE
+                        ? (reservationFromId.penalty /
+                            reservationFromId.priceRate.checkoutPenalty) *
+                          CheckoutTime[reservationFromId?.priceRate.checkoutTimeLimit]
+                        : CheckoutTime[reservationFromId?.priceRate.checkoutTimeLimit],
+                    gothicPeriod:
+                      CheckoutTime[reservationFromId?.sections[0].section_allowance.prefDeparture],
+                    endDate: new Date(reservationFromId?.endDate?.toString()),
+                    id: 1885,
+                    startDate: new Date(reservationFromId?.startDate?.toString()),
+                  },
+                ]}
+                // onPinClick={handlePinClick}
+              />
+            )}
           </div>
           <div className="flex justify-between" style={{ marginBottom: px(40) }}>
             <ReservationStatusCard reserve={reserve} />
-            <GuestCard guest={guest} />
+            <GuestCard guest={guest} reserve={reserve} />
           </div>
-          <Button
-            style={{
-              width: '100%',
-              marginBottom: px(20),
-            }}
-            height={60}
-            fontSize={20}
-            lineHeight={26}
-            borderRadius={0}
-          >
-            Закрыть Бронь
-          </Button>
+          {((reserve?.status === ReservationStatusType.CONFIRMED && hoursUntil < 0) ||
+            reserve?.status === ReservationStatusType.START) && (
+            <Button
+              style={{
+                width: '100%',
+                marginBottom: px(20),
+              }}
+              height={60}
+              fontSize={20}
+              lineHeight={26}
+              borderRadius={0}
+              onClick={() => {
+                if (
+                  currentTime - endTime <
+                  CheckoutTime[reservationFromId?.sections[0].section_allowance.prefDeparture] *
+                    60_000
+                )
+                  setShowAlert(true);
+                else setShowCloseBooking(true);
+              }}
+            >
+              Закрыть Бронь
+            </Button>
+          )}
           <div style={{ paddingBottom: px(20) }}>
             <p
               style={{
@@ -138,6 +178,134 @@ export const ReservationPage = () => {
             </p>
           </div>
         </div>
+        {showAlert && (
+          <CustomAlert
+            onClickButtonSubmit={() => {
+              if (activeType) {
+                completeReservation(reserve?.id, { isWithoutPenalty })
+                  .then(() => updateBookingFunc())
+                  .catch(error => console.log(error))
+                  .finally(() => setShowAlert(false));
+              } else {
+                completeReservation(reserve?.id)
+                  .then(() => updateBookingFunc())
+                  .catch(error => console.log(error))
+                  .finally(() => setShowAlert(false));
+              }
+            }}
+            onClickButtonClose={() => setShowAlert(false)}
+            title="Подтверждаете действие?"
+            single
+            buttonLeftText="Нет"
+            buttonRightText="Да"
+          />
+        )}
+        <Modal show={showCloseBooking} onClose={() => setShowCloseBooking(false)}>
+          <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
+            <p
+              className="text-center"
+              style={{
+                paddingTop: px(5),
+                paddingBottom: px(22),
+                marginBottom: px(18),
+                borderBottom: '1px solid black',
+              }}
+            >
+              Бронирование
+            </p>
+            <div className="container">
+              <p
+                style={{
+                  marginBottom: px(25),
+                  fontSize: px(32),
+                  lineHeight: px(43),
+                  fontWeight: 300,
+                }}
+              >
+                Закрыть бронь
+              </p>
+              <div className="flex items-center justify-between" style={{ marginBottom: px(23) }}>
+                <div>
+                  <p
+                    style={{
+                      fontSize: px(20),
+                      lineHeight: px(27),
+                    }}
+                    className="font-normal"
+                  >
+                    С доплатой
+                  </p>
+                  <p
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(20),
+                    }}
+                    className="font-normal"
+                  >
+                    за поздний выезд
+                  </p>
+                </div>
+                <Checkbox
+                  margin
+                  checked={!isWithoutPenalty}
+                  // value={item?.value}
+                  onChange={() => setIsWithoutPenalty(false)}
+                  style={{
+                    margin: '0px',
+                  }}
+                />
+              </div>
+              <div className="flex items-center justify-between" style={{ marginBottom: px(110) }}>
+                <div>
+                  <p
+                    style={{
+                      fontSize: px(20),
+                      lineHeight: px(27),
+                    }}
+                    className="font-normal"
+                  >
+                    Без доплаты
+                  </p>
+                  <p
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(20),
+                    }}
+                    className="font-normal"
+                  >
+                    за поздний выезд
+                  </p>
+                </div>
+
+                <Checkbox
+                  margin
+                  checked={isWithoutPenalty}
+                  // value={item?.value}
+                  onChange={() => setIsWithoutPenalty(true)}
+                  style={{
+                    margin: '0px',
+                  }}
+                />
+              </div>
+              <Button
+                style={{
+                  width: '100%',
+                  marginBottom: px(20),
+                }}
+                height={60}
+                fontSize={20}
+                lineHeight={26}
+                borderRadius={0}
+                onClick={() => {
+                  setShowAlert(true);
+                  setShowCloseBooking(false);
+                }}
+              >
+                Применить
+              </Button>
+            </div>
+          </div>
+        </Modal>
       </main>
     </>
   );
