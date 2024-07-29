@@ -22,6 +22,8 @@ const ReservationStatusType = {
   START: 'START',
 };
 
+const wh100d = '100dvw 100dvh';
+
 export const ReservationPage = () => {
   const [showAlert, setShowAlert] = useState(false);
   const [showCloseBooking, setShowCloseBooking] = useState(false);
@@ -54,12 +56,19 @@ export const ReservationPage = () => {
   return (
     <>
       <Header />
-      <main
-        style={{
-          backgroundImage: `url(${bgBlueGrad})`,
-        }}
-      >
-        <div className="container">
+      <main style={{ background: 'none' }}>
+        <div
+          style={{
+            position: 'fixed',
+            width: px(320),
+            height: '100dvh',
+            backgroundImage: `linear-gradient(to right, black, #13125E)`,
+            backgroundRepeat: 'no-repeat',
+            backgroundSize: wh100d,
+            zIndex: -1,
+          }}
+        />
+        <div className="" style={{ paddingRight: px(15), paddingLeft: px(15) }}>
           <div
             className="flex items-center justify-between"
             style={{ paddingTop: px(15), paddingBottom: px(6.6) }}
@@ -97,7 +106,7 @@ export const ReservationPage = () => {
           </div>
 
           <div style={{ marginBottom: px(28) }}>
-            {reservationFromId?.endDate && (
+            {reservationFromId?.endDate ? (
               <Clock
                 date={currentTime}
                 single
@@ -119,6 +128,10 @@ export const ReservationPage = () => {
                 ]}
                 // onPinClick={handlePinClick}
               />
+            ) : (
+              <div>
+                <Clock single />
+              </div>
             )}
           </div>
           <div className="flex justify-between" style={{ marginBottom: px(40) }}>
