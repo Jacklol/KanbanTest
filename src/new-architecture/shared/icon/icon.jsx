@@ -110,6 +110,7 @@ import eyeClose from './icons/eye-close.svg?react';
 import eyeIconBlue from './icons/eye-icon-blue.svg?react';
 import eyeOpen from './icons/eye-open.svg?react';
 import faceId from './icons/face-id.svg?react';
+import feedbackBooking from './icons/feedback-booking.svg?react';
 import feedbackStarBorder from './icons/feedback-star-border.svg?react';
 import feedbackStarFill from './icons/feedback-star-fill.svg?react';
 import filter from './icons/filter.svg?react';
@@ -282,6 +283,7 @@ import bookingCheareRotateBlack from './icons/booking-cheare-rotate-black.svg?re
 import bookingPulseBlack from './icons/booking-pulse-black.svg?react';
 
 const sprite = {
+  [TypesIcon.FEEDBACKBOOKING]: feedbackBooking,
   [TypesIcon.PHONERED]: phoneRed,
   [TypesIcon.FINGER]: finger,
   [TypesIcon.FAVICON]: favicon,

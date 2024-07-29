@@ -1,4 +1,5 @@
 export { cancelReservation } from './cancel-reservation';
+export { completeReservation } from './complete-reservation';
 export { deleteReservation } from './delete-reservation';
 export { getObjectReservations } from './get-object-reservations';
 export { getReservation } from './get-reservation';
