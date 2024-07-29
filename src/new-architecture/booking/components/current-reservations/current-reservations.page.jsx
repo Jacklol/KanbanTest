@@ -59,7 +59,7 @@ export const CurrentReservations = () => {
   const handlePinClick = useCallback(pin => {
     console.log('RESERVATIONS CLICKED', pin.reservations);
     // TODO: remove mock data, change pathc to booking/reservation/${1970}
-    navigate(`/booking/${1725}/reservation/${1970}`);
+    navigate(`/booking/${422}/reservation/${464}`);
   }, []);
 
   return (
