@@ -486,12 +486,12 @@ export const ReservationStatusCard = ({ reserve }) => {
             if (activeType) {
               rejectReservation(reserve?.id)
                 .then(() => updateBookingFunc())
-                .catch(error => console.log(error))
+                .catch(error => console.error(error))
                 .finally(() => setShowRejectAlert(false));
             } else {
               cancelReservation(reserve?.id)
                 .then(() => updateBookingFunc())
-                .catch(error => console.log(error))
+                .catch(error => console.error(error))
                 .finally(() => setShowRejectAlert(false));
             }
           }}

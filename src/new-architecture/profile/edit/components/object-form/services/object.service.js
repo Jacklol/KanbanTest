@@ -108,6 +108,6 @@ export const updateProfile = async (dispatch, object, fields) => {
 
     await dispatch(getEventAction({ id: object?.id }));
   } catch {
-    console.log('error');
+    console.error('error');
   }
 };

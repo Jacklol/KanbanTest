@@ -793,8 +793,6 @@ export const SectorSelection = () => {
     return [];
   }, [objectReservations, selectedSector]);
 
-  console.log(reservations);
-
   const calendarOnchangeHandler = value => {
     /**
      * Resset buttons pause and sport
@@ -1200,8 +1198,6 @@ export const SectorSelection = () => {
       })
       .catch(error => console.error(error));
   };
-
-  console.log(showButtonSportPauseForOwner);
 
   return (
     <main style={{ background: 'none' }}>

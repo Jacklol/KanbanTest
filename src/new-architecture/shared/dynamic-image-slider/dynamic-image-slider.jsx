@@ -57,8 +57,6 @@ export const DynamicImageSlider = ({
 
     const newItems = [...items, undefined];
 
-    console.log('NEW ITEMS', newItems, imageLoaderController);
-
     setItems(newItems);
     imageLoaderController?.setCurrentKey(newItems.length - 1 || 0);
 

@@ -82,7 +82,7 @@ export const getProfile = async ({ objectId, activeType }) => {
       };
     }
   } catch (error) {
-    console.log(error);
+    console.error(error);
 
     return {
       locations: [],

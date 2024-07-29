@@ -96,7 +96,6 @@ export const CalendarModal = props => {
           // horizontal
           onController={setController}
           onChange={e => {
-            console.log('CALENDAR ON CHANGE', e);
             setCalendarValue(e);
           }}
           onWeekChange={e => console.log('CALENDAR ON WEEK CHANGE', e)}

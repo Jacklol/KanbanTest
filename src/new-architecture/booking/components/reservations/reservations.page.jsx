@@ -354,7 +354,6 @@ export const ReservationPages = () => {
 
       // eslint-disable-next-line no-restricted-syntax
       for (const item of reservatonsFound) {
-        console.log('text', item);
         const {
           id,
           startDate,
