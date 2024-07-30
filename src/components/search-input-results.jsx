@@ -45,14 +45,14 @@ export const SearchInputResults = ({
         .filter(result => !result.deletedAt)
         .map(searchInputResult => (
           <SearchInputResultsItem
-            sport
+            sport={sport}
             key={searchInputResult.id}
             svg={searchInputResult.svg}
             title={searchInputResult.name}
             location={
-              searchInputResult.EventContact ||
-              searchInputResult.contacts ||
-              searchInputResult.contact
+              searchInputResult.event_contacts?.[0] ||
+              searchInputResult.competition_cabinet_contacts?.[0] ||
+              searchInputResult.guide_cabinet_contacts?.[0]
             }
             object={searchInputResult}
             eventTypeId={searchInputResult.eventTypeId}
@@ -64,7 +64,6 @@ export const SearchInputResults = ({
     return null;
   };
 
-  console.log(reservation);
   return (
     <div className="search-input-results-container-overflow">
       <div className={`search-input-results-container ${noResultsFound() ?? 'no-items'}`}>
