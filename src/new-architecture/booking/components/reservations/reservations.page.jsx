@@ -717,7 +717,7 @@ export const ReservationPages = () => {
         <DraggableModal
           isShowClosePopupLine={false}
           onClose={() => {
-            showCalendarModal(false);
+            setShowCalendarModal(false);
           }}
           isLine={false}
         >
@@ -738,7 +738,11 @@ export const ReservationPages = () => {
             showLeftBackButton
             showCrossButton={false}
             rightChildElement={
-              <div
+              <button
+                type="button"
+                onClick={() => {
+                  controller?.jumpToDate(new Date());
+                }}
                 style={{
                   marginRight: px(-9),
                 }}
@@ -752,7 +756,7 @@ export const ReservationPages = () => {
                   height={px(45)}
                   viewBox="0 0 45 45"
                 />
-              </div>
+              </button>
             }
           />
           <div
@@ -777,6 +781,30 @@ export const ReservationPages = () => {
           >
             {renderCalendar(false)}
           </div>
+          <ScrollButtonsContainer>
+            <CircleButton
+              icon={{
+                type: TypesIcon.CONFITM_SREEN_SMALL_FOR_BUTTON,
+                viewBox: '0 0 19.59 24.18',
+                width: px(19.59),
+                height: px(24.18),
+              }}
+              onClick={() => {
+                setShowCalendarModal(!showCalendarModal);
+              }}
+            />
+            <CircleButton
+              icon={{
+                type: TypesIcon.ROUNDEDRETURN,
+                viewBox: '1 0 27.45 25.16',
+                width: px(27.45),
+                height: px(25.16),
+              }}
+              onClick={() => {
+                setCalendarData({ startDate: null, endDate: null });
+              }}
+            />
+          </ScrollButtonsContainer>
         </DraggableModal>
       )}
       <Modal

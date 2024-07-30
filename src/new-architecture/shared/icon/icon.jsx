@@ -281,6 +281,7 @@ import bookingCheareBlack from './icons/booking-cheare-black.svg?react';
 import bookingCheareWtManBlack from './icons/booking-cheare-wt-man-black.svg?react';
 import bookingCheareRotateBlack from './icons/booking-cheare-rotate-black.svg?react';
 import bookingPulseBlack from './icons/booking-pulse-black.svg?react';
+import confitmSreenSmallForButton from './icons/confitm-green-small-for-button.svg?react';
 
 const sprite = {
   [TypesIcon.FEEDBACKBOOKING]: feedbackBooking,
@@ -705,6 +706,7 @@ const sprite = {
   [TypesIcon.BOOKING_CHEARE_WT_MAN_BLACK]: bookingCheareWtManBlack,
   [TypesIcon.BOOKING_CHEARE_ROTATE_BLACK]: bookingCheareRotateBlack,
   [TypesIcon.BOOKING_PULSE_BLACK]: bookingPulseBlack,
+  [TypesIcon.CONFITM_SREEN_SMALL_FOR_BUTTON]: confitmSreenSmallForButton,
 };
 
 export const Icon = props => {
