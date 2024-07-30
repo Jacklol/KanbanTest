@@ -1,16 +1,15 @@
 import bgGreen from '@assets/images/bg-green-black.jpg';
 import { px } from '@utils';
+import { setObjectReservation } from '@actions/booking';
+import { CustomAlert } from '@components';
+import { TypesIcon } from '@types/TypesIcon';
 import { format } from 'date-fns';
 import ru from 'date-fns/locale/ru';
-import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import QRCode from 'react-qr-code';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
-
-import { setObjectReservation } from '@actions/booking';
-import { CustomAlert } from '@components';
-import { TypesIcon } from '@types/TypesIcon';
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
 import { CartTypeRu, CategoryTypes, TarifsTypes } from '../../constants/types';
 import { useBooking } from '../../hooks';

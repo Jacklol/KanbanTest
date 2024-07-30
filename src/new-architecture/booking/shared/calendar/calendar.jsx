@@ -66,6 +66,7 @@ export const Calendar = ({
   monthsBackward = 24,
   onController,
   value,
+  isPreviousDates = false,
 }) => {
   const wrapperRef = useRef(null);
   const [monthsSwiper, setMonthsSwiper] = useState(null);
@@ -293,7 +294,7 @@ export const Calendar = ({
 
   const isDayDisabled = useCallback(
     ({ events: dayEvents, nextDayEvents, date }) =>
-      differenceInDays(date, today) < 0 ||
+      (differenceInDays(date, today) < 0 && !isPreviousDates) ||
       (isNextDay ? [...dayEvents, ...nextDayEvents] : dayEvents).some(event => {
         if (ownerView && event.canOwnerBook) {
           return false;
@@ -343,12 +344,6 @@ export const Calendar = ({
     endHours,
     endMinutes,
   ]);
-
-  // TODO: this logick is correct but client need wrong behevior
-  // useDidMountEffect(() => {
-  //   setStartDate(null);
-  //   setEndDate(null);
-  // }, [ownerView, isNextDay, multiple, JSON.stringify(events)]);
 
   useDidMountEffect(() => {
     setStartDate(null);

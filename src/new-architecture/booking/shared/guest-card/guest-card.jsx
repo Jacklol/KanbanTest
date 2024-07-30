@@ -27,7 +27,7 @@ export const GuestCard = ({ reserve, guest }) => {
   const dispatch = useDispatch();
   const favorites = useSelector(favouritesSelector);
   const {
-    data: { object },
+    data: { activeType, object },
     updateFunction: updateBookingFunc,
   } = useBooking();
 
@@ -48,7 +48,7 @@ export const GuestCard = ({ reserve, guest }) => {
   );
 
   useEffect(() => {
-    dispatch(getFavourites());
+    if (!activeType) dispatch(getFavourites());
   }, []);
 
   return (
@@ -68,7 +68,7 @@ export const GuestCard = ({ reserve, guest }) => {
         borderRadius: px(15),
       }}
     >
-      {reserve?.status !== ReservationStatusType.COMPLETE && (
+      {activeType && (
         <>
           <div style={{ marginBottom: px(20) }}>
             <div>
@@ -213,36 +213,64 @@ export const GuestCard = ({ reserve, guest }) => {
                 style={{ width: px(118), height: px(89), paddingRight: px(9) }}
               >
                 <div>
-                  <Icon
-                    viewBox="0 0 47 47"
-                    width={px(47)}
-                    height={px(47)}
-                    type={TypesIcon.PHONERED}
-                  />
+                  <a
+                    href={`tel:${guest?.phone}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ pointerEvents: guest?.phone ? 'auto' : 'none' }}
+                  >
+                    <Icon
+                      viewBox="0 0 47 47"
+                      width={px(47)}
+                      height={px(47)}
+                      type={TypesIcon.PHONERED}
+                    />
+                  </a>
                 </div>
                 <div style={{ paddingTop: px(9) }}>
-                  <Icon
-                    viewBox="0 0 50 50"
-                    width={px(29)}
-                    height={px(29)}
-                    type={TypesIcon.TELEGRAM}
-                  />
+                  <a
+                    href={guest?.profile_social?.telegramLink}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ pointerEvents: guest?.profile_social?.telegramLink ? 'auto' : 'none' }}
+                  >
+                    <Icon
+                      viewBox="0 0 50 50"
+                      width={px(29)}
+                      height={px(29)}
+                      type={TypesIcon.TELEGRAM}
+                    />
+                  </a>
                 </div>
                 <div style={{ paddingLeft: px(9) }}>
-                  <Icon
-                    viewBox="29.865 29.999"
-                    width={px(30)}
-                    height={px(30)}
-                    type={TypesIcon.WHATSAPP}
-                  />
+                  <a
+                    href={guest?.profile_social?.whatsupLink}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ pointerEvents: guest?.profile_social?.whatsupLink ? 'auto' : 'none' }}
+                  >
+                    <Icon
+                      viewBox="0 0 29.865 29.999"
+                      width={px(30)}
+                      height={px(30)}
+                      type={TypesIcon.WHATSAPP}
+                    />
+                  </a>
                 </div>
                 <div>
-                  <Icon
-                    viewBox="0 0 28.814 31.106"
-                    width={px(28.81)}
-                    height={px(31.11)}
-                    type={TypesIcon.VIBERSMALL}
-                  />
+                  <a
+                    href={guest?.profile_social?.viberLink}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ pointerEvents: guest?.profile_social?.viberLink ? 'auto' : 'none' }}
+                  >
+                    <Icon
+                      viewBox="0 0 28.814 31.106"
+                      width={px(28.81)}
+                      height={px(31.11)}
+                      type={TypesIcon.VIBERSMALL}
+                    />
+                  </a>
                 </div>
               </div>
             </div>
@@ -300,7 +328,7 @@ export const GuestCard = ({ reserve, guest }) => {
         </div> */}
         </>
       )}
-      {reserve?.status === ReservationStatusType.COMPLETE && (
+      {reserve?.status === ReservationStatusType.COMPLETE && !activeType && (
         <>
           <p
             style={{

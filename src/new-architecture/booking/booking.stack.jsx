@@ -131,7 +131,7 @@ const Stack = () => {
     location.pathname
       .replace(/\/booking\/\d+/, '/booking/:id')
       .replace(/\/ticket\/\d+/, '/ticket/:ticketId')
-      .replace(/\/reserve\/\d+/, '/reserve/:ticketId'),
+      .replace(/\/reservation\/\d+/, '/reservation/:ticketId'),
   );
 
   const objectId = match?.params?.id;

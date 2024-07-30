@@ -1,6 +1,6 @@
 // eslint-disable-next-line import/no-unresolved
 import bgBlue from '@assets/images/bg-blue.jpg';
-import { format, interval } from 'date-fns';
+import { format } from 'date-fns';
 import moment from 'moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
@@ -52,6 +52,7 @@ import {
 import { useBooking } from '../../hooks';
 import { Calendar } from '../../shared/calendar';
 import { Header } from '../../shared/header';
+import { CustomAlert } from '@components';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
@@ -105,6 +106,8 @@ export const SectorSelection = () => {
   const { pathname } = useLocation();
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
+  const [penaltyModalOptions, setPenaltyModalOptions] = useState({ show: false, title: '' });
+  const [isCantReservModal, setIsCantReservModal] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -853,29 +856,6 @@ export const SectorSelection = () => {
     );
   };
 
-  // TODO: remove after test
-  // useEffect(() => {
-  //   if (!isUserOwnerObject) {
-  //     const periodStart = new Date(
-  //       moment(calendarData.startDate).set({
-  //         h: currentTariff?.periodStart?.split(':')[0],
-  //         m: currentTariff?.periodStart?.split(':')[1],
-  //       }),
-  //     );
-  //     const periodEnd = new Date(
-  //       moment(calendarData.endDate).set({
-  //         h: currentTariff?.endDate?.split(':')[0],
-  //         m: currentTariff?.endDate?.split(':')[1],
-  //       }),
-  //     );
-  //
-  //     setCalendarData({
-  //       startDate: periodStart,
-  //       endDate: periodEnd,
-  //     });
-  //   }
-  // }, [selectedSector]);
-
   const iconMode = useCallback(
     colorIcon => {
       const sector = filteredSectors.find(item => item?.id === selectedSector?.id);
@@ -1173,11 +1153,51 @@ export const SectorSelection = () => {
 
     dispatch(setObjectReservationsPreview(data))
       .then(responce => {
+        if (responce?.payload?.statusCode === 402) {
+          const { penalty, reservationId } = JSON.parse(responce?.payload?.data?.message);
+
+          const options = { ...penaltyModalOptions };
+          options.show = true;
+          options.children = (
+            <div className="flex items-center justify-center" style={{}}>
+              <p
+                className="text-center font-normal"
+                style={{
+                  width: px(256),
+                  height: px(92),
+                  fontSize: px(20),
+                }}
+              >
+                Бронирование недоступно. Имеется задолженность {penalty} рублей Бронь{' '}
+                <Link
+                  className="font-normal"
+                  style={{
+                    color: '#0A84FE',
+                  }}
+                  to={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${object?.id}/reservation/${reservationId}`}
+                  target="_blank"
+                >
+                  {reservationId}
+                </Link>
+              </p>
+            </div>
+          );
+
+          setPenaltyModalOptions(options);
+          return;
+        }
+
+        if (responce?.payload?.statusCode === 403) {
+          setIsCantReservModal(!isCantReservModal);
+          return;
+        }
+
         const {
           payload: {
             data: { data: responceData },
           },
         } = responce;
+
         setBooking({
           previewObjectData: responceData,
         });
@@ -1659,7 +1679,6 @@ export const SectorSelection = () => {
               }}
             />
           )}
-          {/* TODO: uncoment some logick */}
           {showButtonSportPauseForClient && (
             <CircleButton
               icon={{
@@ -1700,7 +1719,11 @@ export const SectorSelection = () => {
             showLeftBackButton
             showCrossButton={false}
             rightChildElement={
-              <div
+              <button
+                type="button"
+                onClick={() => {
+                  controller?.jumpToDate(new Date());
+                }}
                 style={{
                   marginRight: px(-9),
                 }}
@@ -1714,7 +1737,7 @@ export const SectorSelection = () => {
                   height={px(45)}
                   viewBox="0 0 45 45"
                 />
-              </div>
+              </button>
             }
           />
           <div
@@ -1739,6 +1762,30 @@ export const SectorSelection = () => {
           >
             {renderCalendar(false)}
           </div>
+          <ScrollButtonsContainer>
+            <CircleButton
+              icon={{
+                type: TypesIcon.CONFITM_SREEN_SMALL_FOR_BUTTON,
+                viewBox: '0 0 19.59 24.18',
+                width: px(19.59),
+                height: px(24.18),
+              }}
+              onClick={() => {
+                setShowCalendarModal(!showCalendarModal);
+              }}
+            />
+            <CircleButton
+              icon={{
+                type: TypesIcon.ROUNDEDRETURN,
+                viewBox: '1 0 27.45 25.16',
+                width: px(27.45),
+                height: px(25.16),
+              }}
+              onClick={() => {
+                setCalendarData({ startDate: null, endDate: null });
+              }}
+            />
+          </ScrollButtonsContainer>
         </DraggableModal>
       )}
       {sortShow && (
@@ -1847,6 +1894,37 @@ export const SectorSelection = () => {
           setShowSearch={setShowSearch}
         />
       </Modal>
+      {penaltyModalOptions?.show && (
+        <CustomAlert
+          onClickButtonSubmit={() => {
+            // TODO: move to robocassa
+            const options = { ...penaltyModalOptions };
+            options.show = !options.show;
+            setPenaltyModalOptions(options);
+          }}
+          onClickButtonClose={() => {
+            const options = { ...penaltyModalOptions };
+            options.show = !options.show;
+            setPenaltyModalOptions(options);
+          }}
+          children={penaltyModalOptions.children}
+          buttonLeftText="Нет"
+          buttonRightText="Оплатить"
+        />
+      )}
+      {isCantReservModal && (
+        <CustomAlert
+          single
+          onClickButtonSubmit={() => {
+            setIsCantReservModal(!isCantReservModal);
+          }}
+          onClickButtonClose={() => {
+            setIsCantReservModal(!isCantReservModal);
+          }}
+          title="Вы не можете бронировать объекты и услуги на этом водоеме"
+          buttonLeftText="Ок"
+        />
+      )}
     </main>
   );
 };
