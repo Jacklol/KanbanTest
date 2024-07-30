@@ -1,4 +1,3 @@
-import bgBlueGrad from '@assets/images/bg-blue-grad.png';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
@@ -7,11 +6,11 @@ import { Checkbox, CustomAlert, Header } from '../../../../components';
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { Button, Icon, Modal } from '../../../shared';
 import { px } from '../../../utils';
+import { CheckoutTime } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Clock } from '../../shared/clock/clock';
 import { GuestCard } from '../../shared/guest-card';
 import { ReservationStatusCard } from '../../shared/reservation-status-card/reservation-status-card';
-import { CheckoutTime } from '../../constants/types';
 
 const ReservationStatusType = {
   PENDING: 'PENDING',
@@ -32,7 +31,7 @@ export const ReservationPage = () => {
   const { id, ticketId } = useParams();
   const navigate = useNavigate();
   const {
-    data: { reservationFromId, user, activeType },
+    data: { reservationFromId, activeType },
     updateFunction: updateBookingFunc,
   } = useBooking();
 
