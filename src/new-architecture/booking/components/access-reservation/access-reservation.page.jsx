@@ -323,7 +323,6 @@ export const AccessReservation = () => {
             checked={inputValue}
             onChange={() => {
               setInputValue(!inputValue);
-              // TODO: set to back some data
             }}
             onClick={() => {
               setInputValue(!inputValue);

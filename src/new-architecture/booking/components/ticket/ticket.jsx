@@ -199,7 +199,6 @@ export const Tiket = () => {
             <div className="flex justify-center">
               {isUserOwnerObject && (
                 <div>
-                  {/* TODO: get data from server about confirm or accept */}
                   {reservationFromId?.status === ReservationStatus.CONFIRMED && (
                     <div
                       className="flex items-center justify-center shadow-md"

@@ -336,7 +336,6 @@ export const ReservationPages = () => {
           reservatonsFound.sort((a, b) => a.id - b.id);
         }
 
-        // TODO: check after back fixed
         if (sortSelectedValue?.value === SORT_TYPES.DISCOUNTS) {
           // eslint-disable-next-line no-unsafe-optional-chaining
           reservatonsFound.sort((a, b) => a.sections[0]?.discount - b.sections[0]?.discount);

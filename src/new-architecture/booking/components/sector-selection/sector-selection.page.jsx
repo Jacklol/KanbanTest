@@ -853,29 +853,6 @@ export const SectorSelection = () => {
     );
   };
 
-  // TODO: remove after test
-  // useEffect(() => {
-  //   if (!isUserOwnerObject) {
-  //     const periodStart = new Date(
-  //       moment(calendarData.startDate).set({
-  //         h: currentTariff?.periodStart?.split(':')[0],
-  //         m: currentTariff?.periodStart?.split(':')[1],
-  //       }),
-  //     );
-  //     const periodEnd = new Date(
-  //       moment(calendarData.endDate).set({
-  //         h: currentTariff?.endDate?.split(':')[0],
-  //         m: currentTariff?.endDate?.split(':')[1],
-  //       }),
-  //     );
-  //
-  //     setCalendarData({
-  //       startDate: periodStart,
-  //       endDate: periodEnd,
-  //     });
-  //   }
-  // }, [selectedSector]);
-
   const iconMode = useCallback(
     colorIcon => {
       const sector = filteredSectors.find(item => item?.id === selectedSector?.id);
@@ -1659,7 +1636,6 @@ export const SectorSelection = () => {
               }}
             />
           )}
-          {/* TODO: uncoment some logick */}
           {showButtonSportPauseForClient && (
             <CircleButton
               icon={{

@@ -1597,7 +1597,7 @@ export const SectorSelection = () => {
               navigate(`/object/${object?.id}`);
             }}
           />
-          {(showButtonSportPauseForOwner && !showButtonSportPauseForOwner.competitionId) && (
+          {showButtonSportPauseForOwner && !showButtonSportPauseForOwner.competitionId && (
             <div
               className="flex items-center justify-center bg-white"
               style={{ height: px(50), width: px(50), borderRadius: px(25) }}
@@ -1659,7 +1659,6 @@ export const SectorSelection = () => {
               }}
             />
           )}
-          {/* TODO: uncoment some logick */}
           {showButtonSportPauseForClient && (
             <CircleButton
               icon={{
