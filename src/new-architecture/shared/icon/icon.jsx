@@ -358,7 +358,6 @@ const sprite = {
   [TypesIcon.TELEGRAM]: telegram,
   [TypesIcon.VIBER]: viber,
   [TypesIcon.PERSONINCIRCLE]: personInCircle,
-  [TypesIcon.WHATSUP]: whatsup,
   [TypesIcon.ARROWDOWN]: arrowDown,
   [TypesIcon.CROSS]: cross,
   [TypesIcon.MAILSUBSCRIBE]: mailSubscribe,

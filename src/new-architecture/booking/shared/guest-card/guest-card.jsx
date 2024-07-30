@@ -230,7 +230,7 @@ export const GuestCard = ({ reserve, guest }) => {
                 </div>
                 <div style={{ paddingLeft: px(9) }}>
                   <Icon
-                    viewBox="29.865 29.999"
+                    viewBox="0 0 29.865 29.999"
                     width={px(30)}
                     height={px(30)}
                     type={TypesIcon.WHATSAPP}
