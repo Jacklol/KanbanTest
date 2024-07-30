@@ -11,4 +11,5 @@ export { getEvents } from './get-events';
 export { getProfileEvent } from './get-profile-event';
 export { locationEvent } from './location-event';
 export { transferEvent } from './transfer-event';
+export { unblockUser } from './unblock-user';
 export { updateEvent } from './update-event';

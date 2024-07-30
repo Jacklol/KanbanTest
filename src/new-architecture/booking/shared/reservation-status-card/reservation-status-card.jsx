@@ -2,7 +2,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 
 import { cancelReservation, rejectReservation } from '../../../../api/booking';
-import { blockUser } from '../../../../api/event';
+import { blockUser, unblockUser } from '../../../../api/event';
 import { CustomAlert } from '../../../../components';
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { CircleButton, Icon } from '../../../shared';
@@ -39,7 +39,13 @@ export const ReservationStatusCard = ({ reserve }) => {
     [startTime, currentTime, hoursUntil],
   );
 
-  console.log(object);
+  const isGuestBlocked = useMemo(
+    () =>
+      reserve?.sections?.[0]?.location?.object?.blocked_profile_on_objects?.some(
+        profile => profile.profileId === reserve?.user?.id,
+      ),
+    [JSON.stringify(reserve)],
+  );
 
   return (
     <div
@@ -100,17 +106,21 @@ export const ReservationStatusCard = ({ reserve }) => {
               </p>
               <div>
                 <CircleButton
-                  onClick={() => {
-                    blockUser(object?.id, reserve?.user?.id);
+                  onClick={async () => {
+                    // eslint-disable-next-line no-unused-expressions
+                    isGuestBlocked
+                      ? await unblockUser(object?.id, reserve?.user?.id)
+                      : await blockUser(object?.id, reserve?.user?.id);
+                    updateBookingFunc();
                   }}
                   icon={{
-                    type: TypesIcon.UNLOCK,
+                    type: isGuestBlocked ? TypesIcon.UNLOCK : TypesIcon.LOCKER,
                     viewBox: '0 0 21 28',
                     width: px(21),
                     height: px(28),
                   }}
                   style={{ margin: '0 auto' }}
-                  className="text-[#0A84FE]"
+                  className={isGuestBlocked ? 'text-[#0A84FE]' : '!bg-[#F81902]'}
                 />
               </div>
             </div>

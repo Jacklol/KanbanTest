@@ -114,9 +114,11 @@ export const ReservationPage = () => {
                   {
                     overtimePeriod:
                       reservationFromId?.status === ReservationStatusType.COMPLETE
-                        ? (reservationFromId.penalty /
-                            reservationFromId.priceRate.checkoutPenalty) *
-                          CheckoutTime[reservationFromId?.priceRate.checkoutTimeLimit]
+                        ? reservationFromId.isPenalty
+                          ? (reservationFromId.penalty /
+                              reservationFromId.priceRate.checkoutPenalty) *
+                            CheckoutTime[reservationFromId?.priceRate.checkoutTimeLimit]
+                          : 0
                         : CheckoutTime[reservationFromId?.priceRate.checkoutTimeLimit],
                     gothicPeriod:
                       CheckoutTime[reservationFromId?.sections[0].section_allowance.prefDeparture],
