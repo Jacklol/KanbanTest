@@ -2,6 +2,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 
 import { cancelReservation, rejectReservation } from '../../../../api/booking';
+import { blockUser, unblockUser } from '../../../../api/event';
 import { CustomAlert } from '../../../../components';
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { CircleButton, Icon } from '../../../shared';
@@ -24,7 +25,7 @@ export const ReservationStatusCard = ({ reserve }) => {
   const [showRejectAlert, setShowRejectAlert] = useState(false);
 
   const {
-    data: { activeType },
+    data: { activeType, object },
     updateFunction: updateBookingFunc,
   } = useBooking();
 
@@ -36,6 +37,14 @@ export const ReservationStatusCard = ({ reserve }) => {
   const minutesUntil = useMemo(
     () => Math.floor((startTime - currentTime - hoursUntil * (1000 * 60 * 60)) / (1000 * 60)),
     [startTime, currentTime, hoursUntil],
+  );
+
+  const isGuestBlocked = useMemo(
+    () =>
+      reserve?.sections?.[0]?.location?.object?.blocked_profile_on_objects?.some(
+        profile => profile.profileId === reserve?.user?.id,
+      ),
+    [JSON.stringify(reserve)],
   );
 
   return (
@@ -97,15 +106,21 @@ export const ReservationStatusCard = ({ reserve }) => {
               </p>
               <div>
                 <CircleButton
-                  onClick={() => {}}
+                  onClick={async () => {
+                    // eslint-disable-next-line no-unused-expressions
+                    isGuestBlocked
+                      ? await unblockUser(object?.id, reserve?.user?.id)
+                      : await blockUser(object?.id, reserve?.user?.id);
+                    updateBookingFunc();
+                  }}
                   icon={{
-                    type: TypesIcon.UNLOCK,
+                    type: isGuestBlocked ? TypesIcon.UNLOCK : TypesIcon.LOCKER,
                     viewBox: '0 0 21 28',
                     width: px(21),
                     height: px(28),
                   }}
                   style={{ margin: '0 auto' }}
-                  className="text-[#0A84FE]"
+                  className={isGuestBlocked ? 'text-[#0A84FE]' : '!bg-[#F81902]'}
                 />
               </div>
             </div>
@@ -117,6 +132,7 @@ export const ReservationStatusCard = ({ reserve }) => {
                   marginBottom: px(27),
                   fontSize: px(10),
                   lineHeight: px(14),
+                  textAlign: 'center',
                   color: '#ffffff',
                   opacity: 0.5,
                 }}
@@ -137,20 +153,34 @@ export const ReservationStatusCard = ({ reserve }) => {
                 style={{ width: px(118), height: px(89), paddingRight: px(9) }}
               >
                 <div>
-                  <Icon
-                    viewBox="0 0 47 47"
-                    width={px(47)}
-                    height={px(47)}
-                    type={TypesIcon.PHONERED}
-                  />
+                  <a
+                    href={`tel:${object?.EventContact?.mainPhone}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ pointerEvents: object?.EventContact?.mainPhone ? 'auto' : 'none' }}
+                  >
+                    <Icon
+                      viewBox="0 0 47 47"
+                      width={px(47)}
+                      height={px(47)}
+                      type={TypesIcon.PHONERED}
+                    />
+                  </a>
                 </div>
                 <div style={{ paddingTop: px(9) }}>
-                  <Icon
-                    viewBox="0 0 50 50"
-                    width={px(29)}
-                    height={px(29)}
-                    type={TypesIcon.TELEGRAM}
-                  />
+                  <a
+                    href={object?.EventContact?.telegramLink}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ pointerEvents: object?.EventContact?.telegramLink ? 'auto' : 'none' }}
+                  >
+                    <Icon
+                      viewBox="0 0 50 50"
+                      width={px(29)}
+                      height={px(29)}
+                      type={TypesIcon.TELEGRAM}
+                    />
+                  </a>
                 </div>
                 <div style={{ paddingLeft: px(9) }}>
                   <Icon
@@ -161,12 +191,19 @@ export const ReservationStatusCard = ({ reserve }) => {
                   />
                 </div>
                 <div>
-                  <Icon
-                    viewBox="0 0 28.814 31.106"
-                    width={px(28.81)}
-                    height={px(31.11)}
-                    type={TypesIcon.VIBERSMALL}
-                  />
+                  <a
+                    href={object?.EventContact?.viberLink}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ pointerEvents: object?.EventContact?.viberLink ? 'auto' : 'none' }}
+                  >
+                    <Icon
+                      viewBox="0 0 28.814 31.106"
+                      width={px(28.81)}
+                      height={px(31.11)}
+                      type={TypesIcon.VIBERSMALL}
+                    />
+                  </a>
                 </div>
               </div>
             </div>

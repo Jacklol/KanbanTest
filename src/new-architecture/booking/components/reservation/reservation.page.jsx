@@ -1,17 +1,18 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
+import { BookingStack } from '@/new-architecture/booking';
+
 import { completeReservation } from '../../../../api/booking';
 import { Checkbox, CustomAlert, Header } from '../../../../components';
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { Button, Icon, Modal } from '../../../shared';
 import { px } from '../../../utils';
+import { CheckoutTime, ReservationStatus } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Clock } from '../../shared/clock/clock';
 import { GuestCard } from '../../shared/guest-card';
 import { ReservationStatusCard } from '../../shared/reservation-status-card/reservation-status-card';
-import { CheckoutTime, ReservationStatus } from '../../constants/types';
-import { BookingStack } from '@/new-architecture/booking';
 
 const wh100d = '100dvw 100dvh';
 
@@ -23,7 +24,7 @@ export const ReservationPage = () => {
   const { id, ticketId } = useParams();
   const navigate = useNavigate();
   const {
-    data: { reservationFromId, user, activeType },
+    data: { reservationFromId, activeType },
     updateFunction: updateBookingFunc,
   } = useBooking();
 
@@ -114,12 +115,12 @@ export const ReservationPage = () => {
                   {
                     overtimePeriod:
                       reservationFromId?.status === ReservationStatus.COMPLETE
-                        ? // eslint-disable-next-line no-unsafe-optional-chaining
-                          (reservationFromId?.penalty /
-                            // eslint-disable-next-line no-unsafe-optional-chaining
-                            reservationFromId?.priceRate?.checkoutPenalty) *
-                          CheckoutTime[reservationFromId?.priceRate?.checkoutTimeLimit]
-                        : CheckoutTime[reservationFromId?.priceRate?.checkoutTimeLimit],
+                        ? reservationFromId.isPenalty
+                          ? (reservationFromId.penalty /
+                              reservationFromId.priceRate.checkoutPenalty) *
+                            CheckoutTime[reservationFromId?.priceRate.checkoutTimeLimit]
+                          : 0
+                        : CheckoutTime[reservationFromId?.priceRate.checkoutTimeLimit],
                     gothicPeriod:
                       CheckoutTime[reservationFromId?.sections[0]?.section_allowance.prefDeparture],
                     endDate: new Date(reservationFromId?.endDate?.toString()),
