@@ -45,7 +45,7 @@ export const SearchInputResults = ({
         .filter(result => !result.deletedAt)
         .map(searchInputResult => (
           <SearchInputResultsItem
-            sport
+            sport={sport}
             key={searchInputResult.id}
             svg={searchInputResult.svg}
             title={searchInputResult.name}
