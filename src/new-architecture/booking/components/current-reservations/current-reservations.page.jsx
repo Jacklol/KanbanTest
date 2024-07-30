@@ -42,6 +42,7 @@ import {
 } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons';
 import { BoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/boat';
 import { isArray } from 'lodash';
+import { CalendarModal } from '@/new-architecture/booking/shared/calendar-modal';
 export const CurrentReservations = () => {
   const {
     data: { activeType, object, user, reservationStatus, reservations, objectReservations },
@@ -60,6 +61,7 @@ export const CurrentReservations = () => {
       navigate('/booking/reservations');
     }
   };
+
   const iconMode = useCallback((colorIcon, sector) => {
     return sector?.place?.includes?.('free') ? (
       <FreeZoneIcon
@@ -237,9 +239,8 @@ export const CurrentReservations = () => {
   const getReservations = useMemo(() => {
     // eslint-disable-next-line sonarjs/no-unused-collection
     const reservationArray = [];
-
     let reservatonsFound = isUserOwnerObject ? objectReservations?.data : reservations;
-
+    console.log('reservatonsFound', reservatonsFound);
     if (isArray(reservatonsFound) && reservatonsFound.length > 0) {
       /**
        * unInclide PENDING && PAUSE && SPORT
@@ -337,36 +338,7 @@ export const CurrentReservations = () => {
     }
 
     return reservationArray;
-  }, [reservations, objectReservations, calendarData]);
-
-  const [reservations1, date] = useMemo(
-    () => [
-      [
-        {
-          id: 1,
-          startDate: new Date(2024, 5, 26, 1),
-          endDate: new Date(2024, 5, 26, 11),
-          avatar: testAvatarImage,
-          name: 'Test',
-          sector: 123,
-          // время без штрафного периода
-          gothicPeriod: 120,
-          // время с штрафны периодом периода
-          overtimePeriod: 120,
-        },
-        {
-          id: 2,
-          startDate: new Date(2024, 5, 26, 8),
-          endDate: new Date(2024, 5, 26, 13),
-          name: 'Test',
-          sector: 123,
-          avatar: testAvatarImage,
-        },
-      ],
-      new Date(2024, 5, 26),
-    ],
-    [],
-  );
+  }, [reservations, objectReservations, calendarData, isUserOwnerObject]);
 
   const handlePinClick = useCallback(pin => {
     const {
@@ -453,6 +425,7 @@ export const CurrentReservations = () => {
                 />
               </button>
             </div>
+            {/*TODO: Fixed clock getReservations un reactive*/}
             <Clock
               date={
                 calendarData?.startDate ? new Date(calendarData?.startDate.toString()) : currentTime
