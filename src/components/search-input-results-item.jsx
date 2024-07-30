@@ -25,9 +25,9 @@ export const SearchInputResultsItem = ({
           return;
         }
         if (!sport) {
-          if (object.EventContact) navigate(`/object/${object?.id}`);
-          if (object.contacts) navigate(`/competition/${object?.id}`);
-          if (object.contact) navigate(`/guide/${object?.id}`);
+          if (object?.event_contacts) navigate(`/object/${object?.id}`);
+          if (object?.competition_cabinet_contacts) navigate(`/competition/${object?.id}`);
+          if (object?.guide_cabinet_contacts) navigate(`/guide/${object?.id}`);
         }
       }}
       aria-hidden
@@ -37,8 +37,9 @@ export const SearchInputResultsItem = ({
           activeType="object"
           eventSelectorData={object}
           logo={
-            object?.EventAttachment?.find(item => item?.type === 'LOGO')?.imageUrl ||
-            object?.attachments?.find(item => item?.type === 'LOGO')?.url
+            object?.event_attachments?.find(item => item?.type === 'LOGO')?.imageUrl ||
+            object?.competition_attachments?.find(item => item?.type === 'LOGO')?.url ||
+            object?.guide_attachments?.find(item => item?.type === 'LOGO')?.url
           }
         />
       </div>
