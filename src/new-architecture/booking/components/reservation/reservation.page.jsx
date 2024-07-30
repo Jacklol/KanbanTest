@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
+import { BookingStack } from '@/new-architecture/booking';
+
 import { completeReservation } from '../../../../api/booking';
 import { Checkbox, CustomAlert, Header } from '../../../../components';
 import { TypesIcon } from '../../../../types/TypesIcon';
@@ -11,7 +13,6 @@ import { useBooking } from '../../hooks';
 import { Clock } from '../../shared/clock/clock';
 import { GuestCard } from '../../shared/guest-card';
 import { ReservationStatusCard } from '../../shared/reservation-status-card/reservation-status-card';
-import { BookingStack } from '@/new-architecture/booking';
 
 const wh100d = '100dvw 100dvh';
 
