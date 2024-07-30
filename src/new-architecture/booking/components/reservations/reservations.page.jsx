@@ -365,6 +365,10 @@ export const ReservationPages = () => {
           return PlaceTypes[el?.name];
         });
 
+        sections[0].icon = iconMode('white', sections[0]);
+        sections[0].type = transformedPlaceOfNames.join(' ');
+        console.log(' sections[0]', sections[0]);
+
         reservationArray.push({
           id,
           startDate: new Date(startDate),
@@ -372,12 +376,7 @@ export const ReservationPages = () => {
           avatar: avatar?.url ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${avatar?.url}` : null,
           name,
           location: `${country} ${town}`,
-          sector: {
-            id: sections[0]?.id,
-            number: sections[0].number,
-            type: transformedPlaceOfNames.join(' '),
-            icon: iconMode('white', sections[0]),
-          },
+          sector: sections[0],
         });
       }
     }
@@ -576,7 +575,9 @@ export const ReservationPages = () => {
           reservations={getReservations}
           horizontal={isListReservationHorisontal}
           onReservationClick={reservation => {
-            console.log('CLICKED ON RESERVATION', reservation);
+            navigate(
+              `/booking/${reservation?.sector?.location?.eventId}/reservation/${reservation?.id}`,
+            );
           }}
         />
       </div>
