@@ -1,4 +1,3 @@
-import bgBlueGrad from '@assets/images/bg-blue-grad.png';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
@@ -11,16 +10,8 @@ import { useBooking } from '../../hooks';
 import { Clock } from '../../shared/clock/clock';
 import { GuestCard } from '../../shared/guest-card';
 import { ReservationStatusCard } from '../../shared/reservation-status-card/reservation-status-card';
-import { CheckoutTime } from '../../constants/types';
-
-const ReservationStatusType = {
-  PENDING: 'PENDING',
-  CANCELLED: 'CANCELLED',
-  REJECTED: 'REJECTED',
-  CONFIRMED: 'CONFIRMED',
-  COMPLETE: 'COMPLETE',
-  START: 'START',
-};
+import { CheckoutTime, ReservationStatus } from '../../constants/types';
+import { BookingStack } from '@/new-architecture/booking';
 
 const wh100d = '100dvw 100dvh';
 
@@ -53,6 +44,14 @@ export const ReservationPage = () => {
     setReserve(reservationFromId);
   }, [JSON.stringify(reservationFromId)]);
 
+  useEffect(() => {
+    if (reservationFromId instanceof Object) {
+      return;
+    }
+
+    BookingStack();
+  }, []);
+
   return (
     <>
       <Header />
@@ -75,10 +74,10 @@ export const ReservationPage = () => {
           >
             <div style={{ opacity: 0.5 }}>
               <Icon
+                type={TypesIcon.CHAIR}
                 viewBox="0 0 25 27"
                 width={px(29.4)}
                 height={px(32.42)}
-                type={TypesIcon.CHAIR}
               />
             </div>
             <p
@@ -97,10 +96,10 @@ export const ReservationPage = () => {
             </p>
             <div>
               <Icon
+                type={TypesIcon.LISTBOOKINGICON}
                 viewBox="0 0 30 30"
                 width={px(30)}
                 height={px(30)}
-                type={TypesIcon.LISTBOOKINGICON}
               />
             </div>
           </div>
@@ -114,13 +113,15 @@ export const ReservationPage = () => {
                 reservations={[
                   {
                     overtimePeriod:
-                      reservationFromId?.status === ReservationStatusType.COMPLETE
-                        ? (reservationFromId.penalty /
-                            reservationFromId.priceRate.checkoutPenalty) *
-                          CheckoutTime[reservationFromId?.priceRate.checkoutTimeLimit]
-                        : CheckoutTime[reservationFromId?.priceRate.checkoutTimeLimit],
+                      reservationFromId?.status === ReservationStatus.COMPLETE
+                        ? // eslint-disable-next-line no-unsafe-optional-chaining
+                          (reservationFromId?.penalty /
+                            // eslint-disable-next-line no-unsafe-optional-chaining
+                            reservationFromId?.priceRate?.checkoutPenalty) *
+                          CheckoutTime[reservationFromId?.priceRate?.checkoutTimeLimit]
+                        : CheckoutTime[reservationFromId?.priceRate?.checkoutTimeLimit],
                     gothicPeriod:
-                      CheckoutTime[reservationFromId?.sections[0].section_allowance.prefDeparture],
+                      CheckoutTime[reservationFromId?.sections[0]?.section_allowance.prefDeparture],
                     endDate: new Date(reservationFromId?.endDate?.toString()),
                     id: 1885,
                     startDate: new Date(reservationFromId?.startDate?.toString()),
@@ -138,8 +139,8 @@ export const ReservationPage = () => {
             <ReservationStatusCard reserve={reserve} />
             <GuestCard guest={guest} reserve={reserve} />
           </div>
-          {((reserve?.status === ReservationStatusType.CONFIRMED && hoursUntil < 0) ||
-            reserve?.status === ReservationStatusType.START) && (
+          {((reserve?.status === ReservationStatus.CONFIRMED && hoursUntil < 0) ||
+            reserve?.status === ReservationStatus.START) && (
             <Button
               style={{
                 width: '100%',

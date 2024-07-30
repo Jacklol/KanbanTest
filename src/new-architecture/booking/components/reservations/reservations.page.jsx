@@ -20,7 +20,6 @@ import {
 
 import { Calendar } from '@/new-architecture/booking/shared/calendar';
 import { ReservationList } from '@/new-architecture/booking/shared/reservation-list';
-import testAvatarImage from '@/new-architecture/booking/shared/clock/assets/test-avatar.jpg';
 import {
   AlcoveIcon,
   AwningIcon,
@@ -62,7 +61,6 @@ const SORT_TYPES = {
 
 export const ReservationPages = () => {
   const {
-    setData: setBooking,
     data: {
       reservationStatus,
       activeType,
@@ -337,7 +335,6 @@ export const ReservationPages = () => {
           reservatonsFound.sort((a, b) => a.id - b.id);
         }
 
-        // TODO: check after back fixed
         if (sortSelectedValue?.value === SORT_TYPES.DISCOUNTS) {
           // eslint-disable-next-line no-unsafe-optional-chaining
           reservatonsFound.sort((a, b) => a.sections[0]?.discount - b.sections[0]?.discount);
@@ -365,6 +362,9 @@ export const ReservationPages = () => {
           return PlaceTypes[el?.name];
         });
 
+        sections[0].icon = iconMode('white', sections[0]);
+        sections[0].type = transformedPlaceOfNames.join(' ');
+
         reservationArray.push({
           id,
           startDate: new Date(startDate),
@@ -372,12 +372,7 @@ export const ReservationPages = () => {
           avatar: avatar?.url ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${avatar?.url}` : null,
           name,
           location: `${country} ${town}`,
-          sector: {
-            id: sections[0]?.id,
-            number: sections[0].number,
-            type: transformedPlaceOfNames.join(' '),
-            icon: iconMode('white', sections[0]),
-          },
+          sector: sections[0],
         });
       }
     }
@@ -397,7 +392,7 @@ export const ReservationPages = () => {
         setCalendarData(value);
       }}
       horizontal={horizontal}
-      multiple
+      multiple={reservationStatus !== ReservationStatusForMenu.CURRENT}
     />
   );
   const getHeaderIcon = () => {
@@ -576,7 +571,9 @@ export const ReservationPages = () => {
           reservations={getReservations}
           horizontal={isListReservationHorisontal}
           onReservationClick={reservation => {
-            console.log('CLICKED ON RESERVATION', reservation);
+            navigate(
+              `/booking/${reservation?.sector?.location?.eventId}/reservation/${reservation?.id}`,
+            );
           }}
         />
       </div>

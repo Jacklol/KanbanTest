@@ -345,12 +345,6 @@ export const Calendar = ({
     endMinutes,
   ]);
 
-  // TODO: this logick is correct but client need wrong behevior
-  // useDidMountEffect(() => {
-  //   setStartDate(null);
-  //   setEndDate(null);
-  // }, [ownerView, isNextDay, multiple, JSON.stringify(events)]);
-
   useDidMountEffect(() => {
     setStartDate(null);
     setEndDate(null);
