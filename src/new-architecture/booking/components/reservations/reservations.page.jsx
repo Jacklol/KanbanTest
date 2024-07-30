@@ -387,6 +387,7 @@ export const ReservationPages = () => {
 
   const renderCalendar = horizontal => (
     <Calendar
+      isPreviousDates
       value={calendarData}
       ownerView
       onController={setController}

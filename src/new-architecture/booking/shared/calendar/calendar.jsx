@@ -66,6 +66,7 @@ export const Calendar = ({
   monthsBackward = 24,
   onController,
   value,
+  isPreviousDates = false,
 }) => {
   const wrapperRef = useRef(null);
   const [monthsSwiper, setMonthsSwiper] = useState(null);
@@ -293,7 +294,7 @@ export const Calendar = ({
 
   const isDayDisabled = useCallback(
     ({ events: dayEvents, nextDayEvents, date }) =>
-      differenceInDays(date, today) < 0 ||
+      (differenceInDays(date, today) < 0 && !isPreviousDates) ||
       (isNextDay ? [...dayEvents, ...nextDayEvents] : dayEvents).some(event => {
         if (ownerView && event.canOwnerBook) {
           return false;
