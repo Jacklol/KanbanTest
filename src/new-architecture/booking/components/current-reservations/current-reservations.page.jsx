@@ -1,5 +1,4 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import { format, parseISO, addHours } from 'date-fns';
 import { Link, useNavigate } from 'react-router-dom';
 import { px } from '@utils';
 import { DraggableModal } from '../../../shared/modal';
@@ -43,10 +42,8 @@ import {
 } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons';
 import { BoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/boat';
 import { isArray } from 'lodash';
-import moment from 'moment';
 export const CurrentReservations = () => {
   const {
-    setData: setBooking,
     data: { activeType, object, user, reservationStatus, reservations, objectReservations },
   } = useBooking();
   const [calendarData, setCalendarData] = useState({ startDate: null, endDate: null });

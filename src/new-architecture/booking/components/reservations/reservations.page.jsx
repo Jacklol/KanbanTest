@@ -61,7 +61,6 @@ const SORT_TYPES = {
 
 export const ReservationPages = () => {
   const {
-    setData: setBooking,
     data: {
       reservationStatus,
       activeType,

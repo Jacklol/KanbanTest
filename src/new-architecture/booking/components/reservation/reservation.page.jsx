@@ -13,15 +13,6 @@ import { ReservationStatusCard } from '../../shared/reservation-status-card/rese
 import { CheckoutTime, ReservationStatus } from '../../constants/types';
 import { BookingStack } from '@/new-architecture/booking';
 
-// const ReservationStatus = {
-//   PENDING: 'PENDING',
-//   CANCELLED: 'CANCELLED',
-//   REJECTED: 'REJECTED',
-//   CONFIRMED: 'CONFIRMED',
-//   COMPLETE: 'COMPLETE',
-//   START: 'START',
-// };
-
 const wh100d = '100dvw 100dvh';
 
 export const ReservationPage = () => {

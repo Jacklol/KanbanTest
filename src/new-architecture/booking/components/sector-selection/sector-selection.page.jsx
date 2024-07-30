@@ -1,6 +1,6 @@
 // eslint-disable-next-line import/no-unresolved
 import bgBlue from '@assets/images/bg-blue.jpg';
-import { format, interval } from 'date-fns';
+import { format } from 'date-fns';
 import moment from 'moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
@@ -53,7 +53,6 @@ import { useBooking } from '../../hooks';
 import { Calendar } from '../../shared/calendar';
 import { Header } from '../../shared/header';
 import { CustomAlert } from '@components';
-import ad9Image from '@assets/images/ads/9.png';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
