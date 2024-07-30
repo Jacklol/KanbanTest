@@ -1,4 +1,3 @@
-import bgBlueGrad from '@assets/images/bg-blue-grad.png';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
@@ -12,6 +11,8 @@ import { Clock } from '../../shared/clock/clock';
 import { GuestCard } from '../../shared/guest-card';
 import { ReservationStatusCard } from '../../shared/reservation-status-card/reservation-status-card';
 import { CheckoutTime } from '../../constants/types';
+import { BookingStack } from '@/new-architecture/booking';
+import { instance } from 'eslint-plugin-react/lib/util/lifecycleMethods';
 
 const ReservationStatusType = {
   PENDING: 'PENDING',
@@ -52,6 +53,14 @@ export const ReservationPage = () => {
     setGuest(reservationFromId?.user);
     setReserve(reservationFromId);
   }, [JSON.stringify(reservationFromId)]);
+
+  useEffect(() => {
+    if (reservationFromId instanceof Object) {
+      return;
+    }
+
+    BookingStack();
+  }, []);
 
   return (
     <>

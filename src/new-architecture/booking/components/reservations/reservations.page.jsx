@@ -20,7 +20,6 @@ import {
 
 import { Calendar } from '@/new-architecture/booking/shared/calendar';
 import { ReservationList } from '@/new-architecture/booking/shared/reservation-list';
-import testAvatarImage from '@/new-architecture/booking/shared/clock/assets/test-avatar.jpg';
 import {
   AlcoveIcon,
   AwningIcon,
@@ -367,7 +366,6 @@ export const ReservationPages = () => {
 
         sections[0].icon = iconMode('white', sections[0]);
         sections[0].type = transformedPlaceOfNames.join(' ');
-        console.log(' sections[0]', sections[0]);
 
         reservationArray.push({
           id,
@@ -396,7 +394,7 @@ export const ReservationPages = () => {
         setCalendarData(value);
       }}
       horizontal={horizontal}
-      multiple
+      multiple={reservationStatus !== ReservationStatusForMenu.CURRENT}
     />
   );
   const getHeaderIcon = () => {
