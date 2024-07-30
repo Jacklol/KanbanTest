@@ -13,7 +13,7 @@ export const SearchInputResultsItem = ({
   sport,
 }) => {
   const navigate = useNavigate();
-
+  console.log(sport);
   return (
     <div
       className="search-input-results-item-container"
