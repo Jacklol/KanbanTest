@@ -37,7 +37,7 @@ export const Division = ({
           className="flex flex-row justify-between"
           style={{
             paddingBottom: type === 'FISHING' ? px(0) : type === 'REST' ? px(22.11) : px(25.37),
-        height: px(70)
+            height: px(70),
           }}
         >
           <div className="flex flex-row items-center justify-center">
@@ -58,8 +58,8 @@ export const Division = ({
             </p>
           </div>
           <p
-            className="cursor-pointer font-normal text-[#0A84FE] self-center"
-            style={{ fontSize: px(15), lineHeight: px(20), cursor: 'pointer'}}
+            className="cursor-pointer self-center font-normal text-[#0A84FE]"
+            style={{ fontSize: px(15), lineHeight: px(20), cursor: 'pointer' }}
             aria-hidden
             onClick={() => setOpen(!open)}
           >
