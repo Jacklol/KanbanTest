@@ -50,6 +50,8 @@ import Search from '@components/search';
 import { useNavigate } from 'react-router-dom';
 import { isArray } from 'lodash';
 import { BoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/boat';
+import DatePicker from '../../../../components/date-picker';
+import PeriodDatepicker from '../../../../components/period-datepicker';
 
 const wh100d = '100dvw 100dvh';
 
@@ -807,18 +809,20 @@ export const ReservationPages = () => {
           </ScrollButtonsContainer>
         </DraggableModal>
       )}
-      <Modal
-        show={showSearch}
-        onClose={() => {
-          setShowSearch(false);
-        }}
-      >
-        <Search
-        // searchMenuOpen={searchMenuOpen}
-        // setSearchMenuOpen={setSearchMenuOpen}
-        // setShowSearch={setShowSearch}
-        />
-      </Modal>
+      {/*<PeriodDatepicker*/}
+      {/*  time="10:00"*/}
+      {/*  datePickerArray*/}
+      {/*  startDate="00:00"*/}
+      {/*  endTime="00:00"*/}
+      {/*  endDate={new Date()}*/}
+      {/*  openPicker*/}
+      {/*  show={showSearch}*/}
+      {/*  setShow={() => {*/}
+      {/*    setShowSearch;*/}
+      {/*  }}*/}
+      {/*  id="1"*/}
+      {/*  // onlyTime*/}
+      {/*/>*/}
     </main>
   );
 };
