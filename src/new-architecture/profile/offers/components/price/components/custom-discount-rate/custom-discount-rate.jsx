@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { updateDiscount } from '../../../../../../../actions/section-discount/thunks/update-group';
@@ -44,7 +44,7 @@ export const CustomDiscountRate = ({ customRate, index }) => {
     customRates,
   } = currentDiscountGroup || {};
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (customRates?.[index]?.value === '0%' || customRates?.[index]?.value === '') {
       setCurrentPriceGroup({
         ...currentDiscountGroup,
@@ -60,7 +60,7 @@ export const CustomDiscountRate = ({ customRate, index }) => {
         ],
       });
     }
-  }, [customRates?.[index]?.value]);
+  }, [customRates?.[index]?.value, customRates?.[index]?.checked]);
 
   useEffect(() => {
     if (currentDiscountGroup)
