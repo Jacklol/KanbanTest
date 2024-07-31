@@ -1,15 +1,13 @@
-import React, { useCallback, useMemo, useState } from 'react';
-import { useBooking } from '@/new-architecture/booking/hooks';
-import { px } from '@utils';
-import { Header } from '@/new-architecture/booking/shared/header';
-import {
-  CircleButton,
-  Dropdown,
-  Icon,
-  Modal,
-  ScrollButtonsContainer,
-} from '@/new-architecture/shared';
+import bgBlue from '@assets/images/bg-blue.jpg';
+import { ClosePopupLine } from '@assets/svgs/close-popup-line';
+import { Checkbox } from '@components';
+import { Search } from '@components/search';
 import TypesIcon from '@types/TypesIcon';
+import { px } from '@utils';
+import { isArray } from 'lodash';
+import React, { useCallback, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+
 import {
   PlaceTypes,
   ReservationStatus,
@@ -17,8 +15,9 @@ import {
   ReservationStatusForMenuTranslate,
   ReservetionsTypes,
 } from '@/new-architecture/booking/constants/types';
-
+import { useBooking } from '@/new-architecture/booking/hooks';
 import { Calendar } from '@/new-architecture/booking/shared/calendar';
+import { Header } from '@/new-architecture/booking/shared/header';
 import { ReservationList } from '@/new-architecture/booking/shared/reservation-list';
 import {
   AlcoveIcon,
@@ -42,14 +41,15 @@ import {
   ShoreIcon,
   SpinningIcon,
 } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons';
-import { DraggableModal } from '@/new-architecture/shared/modal';
-import { ClosePopupLine } from '@assets/svgs/close-popup-line';
-import bgBlue from '@assets/images/bg-blue.jpg';
-import { Checkbox } from '@components';
-import Search from '@components/search';
-import { useNavigate } from 'react-router-dom';
-import { isArray } from 'lodash';
 import { BoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/boat';
+import {
+  CircleButton,
+  Dropdown,
+  Icon,
+  Modal,
+  ScrollButtonsContainer,
+} from '@/new-architecture/shared';
+import { DraggableModal } from '@/new-architecture/shared/modal';
 
 const wh100d = '100dvw 100dvh';
 

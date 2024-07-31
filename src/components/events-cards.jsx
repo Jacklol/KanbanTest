@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { getCompetitions } from '../actions/competition';
-import { locationEvent } from '../actions/event';
+import { getAllEvents } from '../actions/event';
 import { getGuides } from '../actions/guide';
 import cardImage6 from '../assets/images/ad.png';
 import { px } from '../constants/Px';
@@ -32,7 +32,8 @@ export const EventsCards = ({
   useEffect(() => {
     dispatch(getGuides());
     dispatch(getCompetitions());
-    dispatch(locationEvent({ skip: 0 }));
+    dispatch(getAllEvents());
+    // dispatch(locationEvent({ skip: 0 }));
   }, []);
 
   const [showPopup, SetShowPopup] = useState(false);
