@@ -240,7 +240,6 @@ export const CurrentReservations = () => {
     // eslint-disable-next-line sonarjs/no-unused-collection
     const reservationArray = [];
     let reservatonsFound = isUserOwnerObject ? objectReservations?.data : reservations;
-    console.log('reservatonsFound', reservatonsFound);
     if (isArray(reservatonsFound) && reservatonsFound.length > 0) {
       /**
        * unInclide PENDING && PAUSE && SPORT
@@ -251,6 +250,7 @@ export const CurrentReservations = () => {
           item?.type !== ReservetionsTypes.PAUSE &&
           item?.type !== ReservetionsTypes.SPORT,
       );
+
       /**
        * Filter CANCELLED & REJECTED
        */
@@ -264,6 +264,7 @@ export const CurrentReservations = () => {
             item?.status === ReservationStatus.REJECTED,
         );
       }
+
       /**
        * Filter PAST (COMPLETE)
        */
@@ -286,20 +287,23 @@ export const CurrentReservations = () => {
        * Filter CURRENT startDate < now date
        */
       if (reservationStatus === ReservationStatusForMenu.CURRENT) {
-        reservatonsFound = reservatonsFound.filter(
-          item =>
-            item?.status === ReservationStatus.START &&
-            new Date(item.startDate) < new Date() &&
-            new Date(item.endDate) > new Date(),
-        );
+        reservatonsFound = reservatonsFound.filter(item => {
+          return (
+            item?.status === ReservationStatus.START ||
+            (item?.status === ReservationStatus.CONFIRMED &&
+              new Date(item.startDate) < new Date() &&
+              new Date(item.endDate) > new Date())
+          );
+        });
       }
 
-      if (calendarData?.startDate && calendarData.endDate) {
-        reservatonsFound = reservatonsFound.filter(
-          item =>
+      if (calendarData?.startDate && calendarData?.endDate) {
+        reservatonsFound = reservatonsFound.filter(item => {
+          return (
             new Date(item.startDate) >= new Date(calendarData?.startDate) &&
-            new Date(item.startDate) <= new Date(calendarData.endDate),
-        );
+            new Date(item.startDate) <= new Date(calendarData.endDate)
+          );
+        });
       }
 
       // eslint-disable-next-line no-restricted-syntax
@@ -313,6 +317,7 @@ export const CurrentReservations = () => {
           penalty,
           priceRate,
         } = item ?? {};
+
         const transformedPlaceOfNames = sections[0].place.map(el => {
           return PlaceTypes[el?.name];
         });
@@ -425,7 +430,6 @@ export const CurrentReservations = () => {
                 />
               </button>
             </div>
-            {/*TODO: Fixed clock getReservations un reactive*/}
             <Clock
               date={
                 calendarData?.startDate ? new Date(calendarData?.startDate.toString()) : currentTime
