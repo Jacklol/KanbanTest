@@ -1,7 +1,7 @@
 import { createReducer } from '@reduxjs/toolkit';
 
 import { getAttachment } from '../../actions/attachment';
-import { getAllEvents, locationEvent } from '../../actions/event';
+import { getAllEvents } from '../../actions/event';
 
 export const attachments = createReducer({}, builder => {
   builder.addCase(getAttachment.fulfilled, (state, { payload }) => ({
