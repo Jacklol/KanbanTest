@@ -566,7 +566,7 @@ export const ReservationPages = () => {
             </button>
           </div>
         </div>
-        {renderCalendar(true)}
+        {!showCalendarModal && renderCalendar(true)}
         <ReservationList
           reservations={getReservations}
           horizontal={isListReservationHorisontal}

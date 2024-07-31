@@ -45,14 +45,6 @@ export const ReservationPage = () => {
     setReserve(reservationFromId);
   }, [JSON.stringify(reservationFromId)]);
 
-  useEffect(() => {
-    if (reservationFromId instanceof Object) {
-      return;
-    }
-
-    BookingStack();
-  }, []);
-
   return (
     <>
       <Header />

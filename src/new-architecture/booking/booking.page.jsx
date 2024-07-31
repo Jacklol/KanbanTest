@@ -421,7 +421,6 @@ export const BookingPage = () => {
           </div>
         </div>
       </div>
-      {/* <CalendarModal show /> */}
     </main>
   );
 };
