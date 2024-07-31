@@ -150,7 +150,7 @@ const Stack = () => {
       setUpdateBookingFunction(() => getData);
       getData();
     }
-  }, [onStack]);
+  }, [onStack, ticketId]);
 
   return (
     <Routes>
