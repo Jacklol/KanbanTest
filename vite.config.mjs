@@ -4,11 +4,20 @@ import react from '@vitejs/plugin-react';
 import { defineConfig, transformWithEsbuild } from 'vite';
 import svgr from 'vite-plugin-svgr';
 
+const date = Date.now().toString()
+
 // https://vitejs.dev/config/
 export default defineConfig({
   root: './',
   base: './',
   publicDir: 'public',
+  build: {
+    rollupOptions: {
+      output: {
+        assetFileNames: `assets/[name]-` + date + `.[ext]`
+      }
+    }
+  },
   eslint: {
     enable: false,
   },
