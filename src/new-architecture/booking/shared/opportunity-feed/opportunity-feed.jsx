@@ -19,6 +19,7 @@ const OPPORTUNITY_ITEMS = [
     marginTop: 30,
     button: {
       title: 'Войти',
+      disabled: true,
     },
   },
   {
@@ -31,6 +32,7 @@ const OPPORTUNITY_ITEMS = [
     marginTop: 30,
     button: {
       title: 'Открыть',
+      disabled: true,
     },
   },
   {
@@ -43,6 +45,7 @@ const OPPORTUNITY_ITEMS = [
     marginTop: 30,
     button: {
       title: 'Изучить',
+      disabled: true,
     },
   },
   {
@@ -55,6 +58,7 @@ const OPPORTUNITY_ITEMS = [
     marginTop: -5,
     button: {
       title: 'Войти',
+      disabled: true,
     },
   },
 ];
@@ -89,7 +93,9 @@ export const OpportunityFeed = () => (
               {item.secondLine}
             </p>
             <div className="flex w-full justify-center">
-              <Button height={40}>{item.button.title}</Button>
+              <Button height={40} disabled={item.button.disabled}>
+                {item.button.title}
+              </Button>
             </div>
           </div>
         </div>
