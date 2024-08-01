@@ -114,13 +114,13 @@ export const ReservationStatusCard = ({ reserve }) => {
                     updateBookingFunc();
                   }}
                   icon={{
-                    type: isGuestBlocked ? TypesIcon.UNLOCK : TypesIcon.LOCKER,
+                    type: isGuestBlocked ? TypesIcon.LOCKER : TypesIcon.UNLOCK,
                     viewBox: '0 0 21 28',
                     width: px(21),
                     height: px(28),
                   }}
                   style={{ margin: '0 auto' }}
-                  className={isGuestBlocked ? 'text-[#0A84FE]' : '!bg-[#F81902]'}
+                  className={isGuestBlocked ? '!bg-[#F81902]' : 'text-[#0A84FE]'}
                 />
               </div>
             </div>
