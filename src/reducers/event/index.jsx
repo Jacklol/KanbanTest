@@ -1,11 +1,11 @@
 /* eslint-disable unicorn/no-useless-undefined */
 import { createReducer } from '@reduxjs/toolkit';
 
-import { getEvent, getEvents, getProfileEvent, locationEvent } from '../../actions/event';
+import { getAllEvents, getEvent, getEvents, getProfileEvent } from '../../actions/event';
 import { objectImageTypeSlider } from '../../constants/Component';
 
 export const event = createReducer({}, builder => {
-  builder.addCase(locationEvent.fulfilled, (state, { payload }) => ({
+  builder.addCase(getAllEvents.fulfilled, (state, { payload }) => ({
     ...state,
     cards: payload?.data?.data,
   }));

@@ -92,6 +92,7 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
     if (isCaught === null) setCurrentPriceGroup({ isCaught: false });
     if (isWithNorm === null) setCurrentPriceGroup({ isWithNorm: false });
     if (isWithoutNorm === null) setCurrentPriceGroup({ isWithoutNorm: false });
+    if (checkoutTimeLimit === null) setCurrentPriceGroup({ checkoutTimeLimit: '1 час' });
   }, []);
 
   useEffect(() => {
@@ -115,7 +116,7 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
             periodEnd,
             weekendExtraCharge,
             checkoutPenalty,
-            checkoutTimeLimit,
+            checkoutTimeLimit: checkoutTimeLimit || '1 час',
             cost,
             objectCheckoutPenalty,
             objectWeekendExtraCharge,

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { updatePromotion } from '../../../../../../../actions/section-promotion';
@@ -44,7 +44,7 @@ export const CustomPromotionRate = ({ customRate, index }) => {
     customRates,
   } = currentPromotionGroup || {};
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (customRates?.[index]?.value === '0%' || customRates?.[index]?.value === '') {
       setCurrentPriceGroup({
         ...currentPromotionGroup,
@@ -60,7 +60,7 @@ export const CustomPromotionRate = ({ customRate, index }) => {
         ],
       });
     }
-  }, [customRates?.[index]?.value]);
+  }, [customRates?.[index]?.value, customRates?.[index]?.checked]);
 
   useEffect(() => {
     if (currentPromotionGroup)

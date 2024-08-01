@@ -1889,6 +1889,7 @@ export const SectorSelection = () => {
         onClose={() => {
           setShowSearch(false);
         }}
+        additionalModal
       >
         <Search
           sport

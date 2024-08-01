@@ -2,14 +2,13 @@ import React, { useCallback, useLayoutEffect, useMemo, useState } from 'react';
 import { useBooking } from '@/new-architecture/booking/hooks';
 import { px } from '@utils';
 import { Header } from '@/new-architecture/booking/shared/header';
-import {
-  CircleButton,
-  Dropdown,
-  Icon,
-  Modal,
-  ScrollButtonsContainer,
-} from '@/new-architecture/shared';
+import { CircleButton, Dropdown, Icon, ScrollButtonsContainer } from '@/new-architecture/shared';
+import { ClosePopupLine } from '@assets/svgs/close-popup-line';
+import { Checkbox, DatePicker } from '@components';
 import TypesIcon from '@types/TypesIcon';
+import { isArray } from 'lodash';
+import { useNavigate } from 'react-router-dom';
+
 import {
   MonthTypes,
   PlaceTypes,
@@ -18,7 +17,6 @@ import {
   ReservationStatusForMenuTranslate,
   ReservetionsTypes,
 } from '@/new-architecture/booking/constants/types';
-
 import { Calendar } from '@/new-architecture/booking/shared/calendar';
 import { ReservationList } from '@/new-architecture/booking/shared/reservation-list';
 import {
@@ -43,22 +41,13 @@ import {
   ShoreIcon,
   SpinningIcon,
 } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons';
-import { DraggableModal } from '@/new-architecture/shared/modal';
-import { ClosePopupLine } from '@assets/svgs/close-popup-line';
-import bgBlue from '@assets/images/bg-blue.jpg';
-import { Checkbox, DatePicker } from '@components';
-import { useNavigate } from 'react-router-dom';
-import { isArray } from 'lodash';
 import { BoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/boat';
-import PeriodDatepicker from '../../../../components/period-datepicker';
-import {
-  getDaysInMonth,
-  selectionsDate,
-  statisticDistributionPage,
-  timeDate,
-} from '@constants/Component';
+import { DraggableModal } from '@/new-architecture/shared/modal';
+import bgBlue from '@assets/images/bg-blue.jpg';
+import { selectionsDate } from '@constants/Component';
 import moment from 'moment';
 import 'moment/locale/ru';
+
 const wh100d = '100dvw 100dvh';
 
 const SORT_TYPES = {
