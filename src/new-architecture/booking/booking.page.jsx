@@ -102,6 +102,8 @@ export const BookingPage = () => {
     data: { locations, object, selectedLocationId, user },
   } = useBooking();
 
+  console.log(object);
+
   const [typePage, setTypePage] = useState('FISHING');
   const { pathname } = useLocation();
   const dispatch = useDispatch();
