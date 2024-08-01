@@ -188,7 +188,11 @@ export const ReservationPage = () => {
                 fontSize={20}
                 lineHeight={26}
                 borderRadius={0}
-                onClick={() => cancelPenalty(reserve?.id)}
+                onClick={() =>
+                  cancelPenalty(reserve?.id)
+                    .then(() => updateBookingFunc())
+                    .catch(error => console.error(error))
+                }
               >
                 Снять задолженность
               </Button>

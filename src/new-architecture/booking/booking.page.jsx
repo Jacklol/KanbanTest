@@ -348,18 +348,21 @@ export const BookingPage = () => {
         background: 'none',
       }}
     >
-      <Header
-        backHandler={() => {
-          if (typePage === 'OWNERFISHING' || typePage === 'OWNERREST') {
-            setTypePage('FISHING');
-            return;
-          }
+      <div style={{ position: 'fixed', top: 0, right: 0, left: 0, zIndex: 20, backgroundColor: '#FFFFFF' }}>
+        <Header
+          backHandler={() => {
+            if (typePage === 'OWNERFISHING' || typePage === 'OWNERREST') {
+              setTypePage('FISHING');
+              return;
+            }
 
-          navigate(`/object/${object?.id}`);
-        }}
-        showLeftBackButton={typePage === 'OWNERFISHING' || typePage === 'OWNERREST'}
-        showHeaderTitle
-      />
+            navigate(`/object/${object?.id}`);
+          }}
+          showLeftBackButton={typePage === 'OWNERFISHING' || typePage === 'OWNERREST'}
+          showHeaderTitle
+        />
+      </div>
+
       <div
         style={{
           position: 'fixed',
@@ -375,7 +378,7 @@ export const BookingPage = () => {
         <div
           className="flex"
           style={{
-            paddingTop: px(29),
+            paddingTop: px(90),
             paddingRight: px(46),
             paddingLeft: px(42),
           }}
