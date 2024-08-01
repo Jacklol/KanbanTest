@@ -53,6 +53,7 @@ import { useBooking } from '../../hooks';
 import { Calendar } from '../../shared/calendar';
 import { Header } from '../../shared/header';
 import { CustomAlert } from '@components';
+import { CalendarModal } from '@/new-architecture/booking/shared/calendar-modal';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
@@ -753,6 +754,8 @@ export const SectorSelection = () => {
         },
         // eslint-disable-next-line react/no-unstable-nested-components
         icon: () => {
+          console.log('competition sector selecte', item?.competition);
+
           if (item?.type === ReservetionsTypes.PAUSE) {
             return (
               <Icon
@@ -763,7 +766,7 @@ export const SectorSelection = () => {
               />
             );
           }
-          if (item?.type === ReservetionsTypes.SPORT && item?.competition) {
+          if (item?.type === ReservetionsTypes.SPORT && item?.competition !== null) {
             return (
               <Icon
                 type={TypesIcon.ICON_CURSIVE_BOOKING_SMALL}
@@ -776,6 +779,7 @@ export const SectorSelection = () => {
 
           return null;
         },
+        competition: item?.type === ReservetionsTypes.SPORT ? item?.competition : true,
         // TODO: point color '#FE00FF' if item?.competition false
         color:
           (item?.type === ReservetionsTypes.PAUSE && '#FAFA06') ||
@@ -841,17 +845,17 @@ export const SectorSelection = () => {
     }
     return (
       <Calendar
-        value={calendarData}
-        ownerView={isUserOwnerObject}
-        onController={setController}
-        events={reservations}
         startTime={startTime}
         endTime={endTime}
+        multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
+        value={calendarData}
+        horizontal={isHorisontal}
+        ownerView={isUserOwnerObject}
+        onController={setController}
         onChange={value => {
           calendarOnchangeHandler(value);
         }}
-        horizontal={isHorisontal}
-        multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
+        events={reservations}
       />
     );
   };
@@ -1386,7 +1390,7 @@ export const SectorSelection = () => {
               </div>
 
               <div className="flex flex-col">
-                {isShowCalendar ? (
+                {isShowCalendar && !showCalendarModal ? (
                   <div
                     style={{
                       paddingTop: px(24),
@@ -1885,6 +1889,7 @@ export const SectorSelection = () => {
         onClose={() => {
           setShowSearch(false);
         }}
+        additionalModal
       >
         <Search
           sport

@@ -883,9 +883,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
               >
                 <CheckboxFieldGroup
                   multiple
-                  redIfZero
                   title="Берег"
-                  id="place"
                   items={[
                     { label: 'FREE ZONE', value: 'free' },
                     { label: 'ЗИМНЯЯ СО ЛЬДА', value: 'winterFromIce' },

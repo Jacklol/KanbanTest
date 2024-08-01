@@ -6,6 +6,7 @@ export { cancelDelete } from './cancel-delete';
 export { deleteEvent } from './delete-event';
 export { eventEmailEnd } from './email-end';
 export { eventEmailStart } from './email-start';
+export { getAllEvents } from './get-all-events';
 export { getEvent } from './get-event';
 export { getEvents } from './get-events';
 export { getProfileEvent } from './get-profile-event';

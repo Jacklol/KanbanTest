@@ -9,7 +9,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { getCompetitions } from '../actions/competition';
-import { locationEvent } from '../actions/event';
+import { getAllEvents } from '../actions/event';
 import { addFavourites, deleteFavourites, getFavourites } from '../actions/favourites';
 import { getGuides } from '../actions/guide';
 import defaultMarkComp from '../assets/images/placemarks/default.svg';
@@ -146,7 +146,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
   const competitions = useSelector(listOfCompetitionsSelector);
   const guides = useSelector(listOfGuidesSelector);
   useEffect(() => {
-    dispatch(locationEvent({ skip: 0 }));
+    dispatch(getAllEvents());
     dispatch(getCompetitions());
     dispatch(getGuides());
   }, []);

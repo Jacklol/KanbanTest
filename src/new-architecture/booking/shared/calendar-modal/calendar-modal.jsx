@@ -86,6 +86,7 @@ export const CalendarModal = props => {
             go to 23.08.2025
           </button>
         </div>
+
         <Calendar
           startTime="6:00"
           endTime="8:00"

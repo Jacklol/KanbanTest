@@ -138,30 +138,58 @@ export const Day = ({
       {...props}
     >
       {events.map(event => {
-        const { id, startDate, endDate, color, icon, canBookFirstDay, canBookLastDay } = event;
+        const {
+          id,
+          startDate,
+          endDate,
+          color,
+          icon,
+          canBookFirstDay,
+          canBookLastDay,
+          competition,
+        } = event;
 
         if (
           isEqual(noTime(startDate), noTime(endDate)) ||
           differenceInDays(date, noTime(startDate)) === 1
         ) {
-          return (
-            <div
-              key={id}
-              className="absolute flex items-center justify-center rounded-full"
-              aria-hidden
-              onClick={() => {
-                if (event.onClick) event.onClick();
-              }}
-              style={{
-                backgroundColor: color,
-                zIndex: 1,
-                width: px(30),
-                height: px(30),
-              }}
-            >
-              {icon?.()}
-            </div>
-          );
+          if (!competition) {
+            return (
+              <div
+                onClick={() => {
+                  if (event.onClick) event.onClick();
+                }}
+                key={id}
+                className="absolute bottom-0 rounded-full"
+                style={{
+                  width: px(6),
+                  height: px(6),
+                  backgroundColor: color,
+                }}
+              />
+            );
+          }
+
+          if (competition) {
+            return (
+              <div
+                key={id}
+                className="absolute flex items-center justify-center rounded-full"
+                aria-hidden
+                onClick={() => {
+                  if (event.onClick) event.onClick();
+                }}
+                style={{
+                  backgroundColor: color,
+                  zIndex: 1,
+                  width: px(30),
+                  height: px(30),
+                }}
+              >
+                {icon?.()}
+              </div>
+            );
+          }
         }
 
         if (

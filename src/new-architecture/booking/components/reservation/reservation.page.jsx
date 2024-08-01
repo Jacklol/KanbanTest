@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router';
 
 import { BookingStack } from '@/new-architecture/booking';
 
-import { completeReservation } from '../../../../api/booking';
+import { cancelPenalty, completeReservation } from '../../../../api/booking';
 import { Checkbox, CustomAlert, Header } from '../../../../components';
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { Button, Icon, Modal } from '../../../shared';
@@ -44,14 +44,6 @@ export const ReservationPage = () => {
     setGuest(reservationFromId?.user);
     setReserve(reservationFromId);
   }, [JSON.stringify(reservationFromId)]);
-
-  useEffect(() => {
-    if (reservationFromId instanceof Object) {
-      return;
-    }
-
-    BookingStack();
-  }, []);
 
   return (
     <>
@@ -164,6 +156,43 @@ export const ReservationPage = () => {
               Закрыть Бронь
             </Button>
           )}
+          {reserve?.status === ReservationStatus.COMPLETE &&
+            reserve?.penalty &&
+            !activeType &&
+            !reserve?.penaltyPaymentDate && (
+              <Button
+                style={{
+                  width: '100%',
+                  marginBottom: px(20),
+                }}
+                height={60}
+                fontSize={20}
+                lineHeight={26}
+                borderRadius={0}
+                // TODO: request for payment
+                onClick={() => console.log('ROBOKASSA')}
+              >
+                Доплатить
+              </Button>
+            )}
+          {reserve?.status === ReservationStatus.COMPLETE &&
+            reserve?.penalty &&
+            activeType &&
+            !reserve?.penaltyPaymentDate && (
+              <Button
+                style={{
+                  width: '100%',
+                  marginBottom: px(20),
+                }}
+                height={60}
+                fontSize={20}
+                lineHeight={26}
+                borderRadius={0}
+                onClick={() => cancelPenalty(reserve?.id)}
+              >
+                Снять задолженность
+              </Button>
+            )}
           <div style={{ paddingBottom: px(20) }}>
             <p
               style={{
