@@ -30,8 +30,8 @@ export const OffersPage = () => {
         alt="cover"
         style={{
           position: 'absolute',
-          top: px(60),
-          minHeight: `calc(100% - ${px(60)})`,
+          top: px(0),
+          minHeight: `calc(100%)`,
           width: px(320),
           bottom: 0,
           objectFit: 'cover',
