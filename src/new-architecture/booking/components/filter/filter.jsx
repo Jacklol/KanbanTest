@@ -122,6 +122,7 @@ export const Filter = () => {
     let minCostTwhourObject;
 
     const getPeriod = (periodType, id) => {
+      if (allRates === undefined) return;
       const filteredRates = allRates.filter(item => item.type === periodType);
       let customRatesFound = filteredRates
         .flatMap(({ customRates }) => customRates)
@@ -797,7 +798,7 @@ export const Filter = () => {
                 </div>
                 <div className="flex flex-row">
                   <Link
-                    to="/"
+                    to={`/booking/${object?.id}/description`}
                     className="flex items-center justify-center font-light"
                     type="button"
                     style={{
@@ -847,7 +848,7 @@ export const Filter = () => {
                 </div>
                 <div className="flex flex-row">
                   <Link
-                    to="/"
+                    to={`/booking/${object?.id}/description`}
                     className="flex items-center justify-center font-light"
                     type="button"
                     style={{
@@ -897,7 +898,7 @@ export const Filter = () => {
                 </div>
                 <div className="flex flex-row">
                   <Link
-                    to="/"
+                    to={`/booking/${object?.id}/description`}
                     className="flex items-center justify-center font-light"
                     type="button"
                     style={{
@@ -949,7 +950,7 @@ export const Filter = () => {
                   </div>
                   <div className="flex flex-row">
                     <Link
-                      to="/"
+                      to={`/booking/${object?.id}/description`}
                       className="flex items-center justify-center font-light"
                       type="button"
                       style={{
