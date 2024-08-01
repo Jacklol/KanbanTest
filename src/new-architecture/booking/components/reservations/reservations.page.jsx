@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useLayoutEffect, useMemo, useState } from 'react';
 import { useBooking } from '@/new-architecture/booking/hooks';
 import { px } from '@utils';
 import { Header } from '@/new-architecture/booking/shared/header';
@@ -11,6 +11,7 @@ import {
 } from '@/new-architecture/shared';
 import TypesIcon from '@types/TypesIcon';
 import {
+  MonthTypes,
   PlaceTypes,
   ReservationStatus,
   ReservationStatusForMenu,
@@ -45,14 +46,19 @@ import {
 import { DraggableModal } from '@/new-architecture/shared/modal';
 import { ClosePopupLine } from '@assets/svgs/close-popup-line';
 import bgBlue from '@assets/images/bg-blue.jpg';
-import { Checkbox } from '@components';
-import Search from '@components/search';
+import { Checkbox, DatePicker } from '@components';
 import { useNavigate } from 'react-router-dom';
 import { isArray } from 'lodash';
 import { BoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/boat';
-import DatePicker from '../../../../components/date-picker';
 import PeriodDatepicker from '../../../../components/period-datepicker';
-
+import {
+  getDaysInMonth,
+  selectionsDate,
+  statisticDistributionPage,
+  timeDate,
+} from '@constants/Component';
+import moment from 'moment';
+import 'moment/locale/ru';
 const wh100d = '100dvw 100dvh';
 
 const SORT_TYPES = {
@@ -61,8 +67,15 @@ const SORT_TYPES = {
   DISCOUNTS: { label: 'Сначала акции', value: 'discounts' },
 };
 
+const DefaultDate = {
+  year: moment().year().toString(),
+  day: moment().day().toString(),
+  month: MonthTypes[`0${(moment().month() + 1).toString()}`],
+};
+
 export const ReservationPages = () => {
   const {
+    setData: setBooking,
     data: {
       reservationStatus,
       activeType,
@@ -78,12 +91,29 @@ export const ReservationPages = () => {
   const [controller, setController] = useState(null);
   const [sortShow, setSortShow] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
+  const [pickerValueStart, setPickerValueStart] = useState(DefaultDate);
+  const [pickerValueEnd, setPickerValueEnd] = useState(DefaultDate);
+  const [dataPickerId, setDataPickerId] = useState(1);
   const [showCalendarModal, setShowCalendarModal] = useState(false);
   const [dropdownValue, setDropdownValue] = useState('All');
   const [sortSelectedValue, setSortSelectedValue] = useState(SORT_TYPES.TIME);
   const [isListReservationHorisontal, setIsListReservationHorisontal] = useState(false);
   const isUserOwnerObject = object ? object?.createdById === user?.id : activeType;
   const navigate = useNavigate();
+
+  useLayoutEffect(() => {
+    if (!reservationStatus) {
+      setBooking({
+        reservationStatus: localStorage.getItem('reservation_status'),
+      });
+    }
+  }, [reservationStatus]);
+
+  useLayoutEffect(() => {
+    if (reservationStatus) {
+      localStorage.setItem('reservation_status', reservationStatus);
+    }
+  }, [reservationStatus]);
 
   const iconMode = useCallback((colorIcon, sector) => {
     return sector?.place?.includes?.('free') ? (
@@ -809,20 +839,54 @@ export const ReservationPages = () => {
           </ScrollButtonsContainer>
         </DraggableModal>
       )}
-      {/*<PeriodDatepicker*/}
-      {/*  time="10:00"*/}
-      {/*  datePickerArray*/}
-      {/*  startDate="00:00"*/}
-      {/*  endTime="00:00"*/}
-      {/*  endDate={new Date()}*/}
-      {/*  openPicker*/}
-      {/*  show={showSearch}*/}
-      {/*  setShow={() => {*/}
-      {/*    setShowSearch;*/}
-      {/*  }}*/}
-      {/*  id="1"*/}
-      {/*  // onlyTime*/}
-      {/*/>*/}
+      <DatePicker
+        singleItem={false}
+        title="Календарь. Период"
+        show={showSearch}
+        setShow={setShowSearch}
+        data={selectionsDate}
+        date={{
+          start: pickerValueStart,
+          end: pickerValueEnd,
+        }}
+        pickerValue={dataPickerId === 0 ? pickerValueStart : pickerValueEnd}
+        setPickerValue={dataPickerId === 0 ? setPickerValueStart : setPickerValueEnd}
+        buttonTitle="Применить"
+        isDatePeriod
+        id={dataPickerId}
+        setDataPickerId={e => {
+          console.log('setDataPickerId e', e);
+        }}
+        onClick={e => {
+          if (event.target.type !== 'button' && dataPickerId === 1) {
+            setDataPickerId(0);
+          }
+
+          if (event.target.type !== 'button' && dataPickerId === 0) {
+            setDataPickerId(1);
+          }
+
+          if (event.target.type === 'button') {
+            // console.log('calendarData', calendarData);
+            console.log('pickerValueStart', pickerValueStart);
+            moment.locale('ru');
+            // console.log('pickerValueStart', moment(pickerValueStart, 'DD MMMM YYYY HH:mm:ss'));
+            // console.log(
+            //   'pickerValueStart',
+            //   `${pickerValueStart.year}-${new Date(pickerValueStart.month)}-${pickerValueStart.day}`,
+            // );
+            console.log(
+              'pickerValueStart date',
+              moment(
+                `${pickerValueStart.year}-${pickerValueStart.month}-${pickerValueStart.day}`,
+                'DD MMMM YYYY HH:mm:ss',
+              ),
+            );
+            // console.log('pickerValueEnd', pickerValueEnd);
+          }
+        }}
+        isLine
+      />
     </main>
   );
 };
