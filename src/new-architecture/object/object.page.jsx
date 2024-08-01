@@ -9,11 +9,11 @@ import clubCardsObject from '@assets/images/object-club-cards.png';
 import statisticsImage from '@assets/images/object-statistics.png';
 import map3 from '@assets/images/yandex-maps.png';
 import map2 from '@assets/images/yandex-nav.png';
-import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
+import { CustomAlert, Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
 import { Map, YMaps } from '@pbe/react-yandex-maps';
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import { getObjectFeedbackNoAuth } from '../../actions/event-review';
 import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-feedback';
@@ -35,6 +35,8 @@ import { ClubCardsModal } from './components/club-cards-modal/club-cards-modal';
 import { GetDirectionsModal } from './components/get-directions-modal';
 import { ObjectOffersModal } from './components/object-offers-modal';
 import { useObject } from './hooks';
+import { setObjectReservationsPreview } from '@actions/booking';
+import { getObjectBlock, getObjectPenalty } from '@api/booking';
 
 export const ObjectPage = () => {
   const navigate = useNavigate();
@@ -54,6 +56,8 @@ export const ObjectPage = () => {
   const videoRef = useRef(null);
   const [showVideo, setShowVideo] = useState(false);
   const [video, setVideo] = useState(false);
+  const [penaltyModalOptions, setPenaltyModalOptions] = useState(false);
+  const [isCantReservModal, setIsCantReservModal] = useState(false);
 
   const {
     data: { object, locations, loading },
@@ -83,7 +87,51 @@ export const ObjectPage = () => {
   };
 
   const openBooking = () => {
-    navigate(`/booking/${object?.id}`);
+    getObjectPenalty({ id: object?.id }).then(responce => {
+      const { penalty, reservationId } = responce?.data ?? {};
+      if (penalty && reservationId) {
+        const options = { ...penaltyModalOptions };
+        options.show = true;
+        options.children = (
+          <div className="flex items-center justify-center" style={{}}>
+            <p
+              className="text-center font-normal"
+              style={{
+                width: px(256),
+                height: px(92),
+                fontSize: px(20),
+              }}
+            >
+              Бронирование недоступно. Имеется задолженность {penalty} рублей Бронь{' '}
+              <Link
+                className="font-normal"
+                style={{
+                  color: '#0A84FE',
+                }}
+                to={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${object?.id}/reservation/${reservationId}`}
+                target="_blank"
+              >
+                {reservationId}
+              </Link>
+            </p>
+          </div>
+        );
+        setPenaltyModalOptions(options);
+        return;
+      }
+
+      getObjectBlock({ id: object?.id }).then(responceBlock => {
+        console.log('responceBlock', responceBlock.data);
+        if (responceBlock.data) {
+          navigate(`/booking/${object?.id}`);
+        }
+
+        if (!responceBlock.data) {
+          setIsCantReservModal(!isCantReservModal);
+          return;
+        }
+      });
+    });
   };
 
   useEffect(() => {
@@ -1211,6 +1259,36 @@ export const ObjectPage = () => {
               >
                 <source src={video} type="video/mp4" />
               </video>
+            )}
+            {penaltyModalOptions?.show && (
+              <CustomAlert
+                onClickButtonSubmit={() => {
+                  const options = { ...penaltyModalOptions };
+                  options.show = !options.show;
+                  setPenaltyModalOptions(options);
+                }}
+                onClickButtonClose={() => {
+                  const options = { ...penaltyModalOptions };
+                  options.show = !options.show;
+                  setPenaltyModalOptions(options);
+                }}
+                children={penaltyModalOptions.children}
+                buttonLeftText="Нет"
+                buttonRightText="Оплатить"
+              />
+            )}
+            {isCantReservModal && (
+              <CustomAlert
+                single
+                onClickButtonSubmit={() => {
+                  setIsCantReservModal(!isCantReservModal);
+                }}
+                onClickButtonClose={() => {
+                  setIsCantReservModal(!isCantReservModal);
+                }}
+                title="Вы не можете бронировать объекты и услуги на этом водоеме"
+                buttonLeftText="Ок"
+              />
             )}
           </main>
         )}

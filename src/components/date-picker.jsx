@@ -65,7 +65,6 @@ export const DatePicker = ({
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-  console.log(period);
   return (
     <Modal
       isOpen={show}
@@ -107,7 +106,8 @@ export const DatePicker = ({
                   key={option}
                   value={option}
                   style={{
-                    justifyContent: isDate && index === 0 ? 'flex-start' : period ? 'center' : 'flex-end',
+                    justifyContent:
+                      isDate && index === 0 ? 'flex-start' : period ? 'center' : 'flex-end',
                     fontSize: px(32),
                     lineHeight: px(20),
                     height: px(43),
@@ -198,7 +198,7 @@ export const DatePicker = ({
                     ? `${
                         +date?.start?.day < 10 ? `0${date?.start?.day}` : date?.start?.day
                       } ${date?.start?.month?.slice(0, 3)?.toLowerCase()} ${date?.start?.year}`
-                    : `${
+                    : ` ${
                         +date?.end?.day < 10
                           ? date?.end?.day && `0${date?.end?.day}`
                           : date?.end?.day
@@ -214,7 +214,9 @@ export const DatePicker = ({
             marginTop={isDatePeriod || isDocumentType ? 10 : 63}
             height={60}
             borderRadius={0}
-            onClick={handleClick}
+            onClick={() => {
+              handleClick();
+            }}
           >
             Применить
           </Button>
