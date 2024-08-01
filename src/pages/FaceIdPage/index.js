@@ -52,17 +52,11 @@ export const FaceIdPage = () => {
         biometricToken: isBiometric,
       });
 
-      console.log('credentialRequestOptions', credentialRequestOptions);
-
       const parsedOptions = await decodeFirst(new Uint8Array(credentialRequestOptions?.data));
-
-      console.log('parsedOptions', parsedOptions);
 
       const credential = await navigator.credentials.get({
         publicKey: parsedOptions?.[0],
       });
-
-      console.log('credential', credential);
 
       const { payload } = await dispatch(
         loginBiometric(
@@ -79,7 +73,7 @@ export const FaceIdPage = () => {
           }),
         ),
       );
-      console.log('payload', payload);
+
       payload?.status === 201 && navigate('/profile');
     } catch (error_) {
       console.log('error', error_);

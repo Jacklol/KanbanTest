@@ -1,3 +1,4 @@
+export { cancelPenalty } from './cancel-penalty';
 export { cancelReservation } from './cancel-reservation';
 export { completeReservation } from './complete-reservation';
 export { deleteReservation } from './delete-reservation';
