@@ -168,7 +168,7 @@ export const IconsType = {
         viewBox="0 0 26.6 29.89"
       />
     ),
-    type: [LocationTypes.FISHING],
+    type: [LocationTypes.FISHING, LocationTypes.REST],
     conditions: ['house', 'ecoHouse', 'trailer'],
     conditionsUnInclude: [],
   },
@@ -797,7 +797,15 @@ export const IconsTypes = [
   },
   {
     id: 17,
-    icon: <Icon type={TypesIcon.SORT} width={px(25)} height={px(24)} viewBox="0 0 25 24" className="text-[#0A84FE]" />,
+    icon: (
+      <Icon
+        type={TypesIcon.SORT}
+        width={px(25)}
+        height={px(24)}
+        viewBox="0 0 25 24"
+        className="text-[#0A84FE]"
+      />
+    ),
     title: ['СОРТИРОВАТЬ', 'Отобразить', 'по условиям'],
   },
   {
