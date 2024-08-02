@@ -14,7 +14,8 @@ export const Menu = ({ activeObjectId }) => {
   const activeType = useSelector(authActiveType);
   const object = useSelector(eventObjectSelector);
 
-  const isBookingAvailable = checkBookingAvailability(object);
+  const isBookingAvailable =
+    checkBookingAvailability(object) && !['competition', 'guide'].includes(activeType);
 
   const isActiveId = useMemo(
     () => activeObjectId === 100_000_000 || activeObjectId === undefined,
