@@ -100,8 +100,6 @@ export const PauseSportPage = () => {
     return [];
   }, [competitions]);
 
-  console.log(fields);
-
   return (
     <main>
       <Header showLeftBackButton={false} showLeftIconElement={false} borderBottomWidth={0} />
