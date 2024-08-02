@@ -34,6 +34,7 @@ import {
   typesOfFish,
   typesOfFishingDestinations,
 } from './types';
+import moment from 'moment';
 
 const { FISHING, REST, SERVICE } = LocationTypes;
 
@@ -78,7 +79,7 @@ const countPrice = (price, eventType) => {
   };
 };
 
-export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventType }) => {
+export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventType, onBook }) => {
   const topRef = useRef();
 
   const [eyeOpen, setEyeOpen] = useState(true);
@@ -95,6 +96,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     () => locations?.filter(location => location?.type === eventType),
     [locations, eventType],
   );
+
+  const canBookObject = object?.subscriptions?.length;
 
   useEffect(() => {
     if (show) {
@@ -1376,17 +1379,20 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                 </div>
               )}
             </div>
-            <ScrollButtonsContainer>
-              <CircleButton
-                icon={{
-                  type: TypesIcon.CHAIR,
-                  viewBox: '0 0 24.1 26.8',
-                  width: px(24.1),
-                  height: px(26.8),
-                }}
-                className="!bg-[#0A84FE]"
-              />
-            </ScrollButtonsContainer>
+            {canBookObject ? (
+              <ScrollButtonsContainer>
+                <CircleButton
+                  icon={{
+                    type: TypesIcon.CHAIR,
+                    viewBox: '0 0 24.1 26.8',
+                    width: px(24.1),
+                    height: px(26.8),
+                  }}
+                  className="!bg-[#0A84FE]"
+                  onClick={onBook}
+                />
+              </ScrollButtonsContainer>
+            ) : null}
           </div>
         </div>
       </Modal>

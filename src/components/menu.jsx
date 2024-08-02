@@ -6,10 +6,15 @@ import { CircleButton } from '../new-architecture/shared';
 import { px } from '../new-architecture/utils';
 import { authActiveType } from '../selectors/auth';
 import { TypesIcon } from '../types/TypesIcon';
+import { eventObjectSelector } from '../selectors/get-event';
 
 export const Menu = ({ activeObjectId }) => {
   const navigate = useNavigate();
   const activeType = useSelector(authActiveType);
+  const object = useSelector(eventObjectSelector);
+
+  const canBookObject = object?.subscriptions?.length;
+
   const isActiveId = useMemo(
     () => activeObjectId === 100_000_000 || activeObjectId === undefined,
     [activeObjectId],
@@ -373,7 +378,7 @@ export const Menu = ({ activeObjectId }) => {
               onClick={() => {
                 navigate(`/booking/${activeObjectId}`);
               }}
-              disabled={false}
+              disabled={!canBookObject}
               style={{
                 height: px(50),
                 width: px(50),
