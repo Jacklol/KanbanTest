@@ -1,9 +1,5 @@
-/* eslint-disable jsx-a11y/media-has-caption */
-/* eslint-disable sonarjs/no-duplicate-string */
 /* eslint-disable consistent-return */
-/* eslint-disable sonarjs/no-nested-template-literals */
-/* eslint-disable import/no-unresolved */
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
@@ -22,9 +18,6 @@ export const PreviewPage = () => {
   const { pathname } = useLocation();
   const { id } = useParams();
 
-  const [showAdPopup, setShowAdPopup] = useState(false);
-  const [isLocked, setIsLocked] = useState(false);
-
   const auth = useSelector(authSelector);
   const favouritesCards = useSelector(favouritesSelector);
   const dispatch = useDispatch();
@@ -32,10 +25,6 @@ export const PreviewPage = () => {
   const {
     data: { cabinet },
   } = useCompetition();
-
-  const toggleLockClass = () => {
-    setIsLocked(!isLocked);
-  };
 
   const handleFavourites = () => {
     if (auth) {
@@ -50,13 +39,6 @@ export const PreviewPage = () => {
       navigate('/login');
     }
   };
-
-  useEffect(() => {
-    if (window.location.hash === '#ad') {
-      toggleLockClass();
-      setShowAdPopup(true);
-    }
-  }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -75,7 +57,7 @@ export const PreviewPage = () => {
       state: { blockMessage: cabinet?.blockMessage || '', endDate: cabinet?.blockEndsAt },
     });
 
-  const isAvaliable = useMemo(
+  const isAvailable = useMemo(
     () =>
       cabinet?.subscriptions &&
       cabinet?.subscriptions?.some(sub => new Date(sub.endDate) > new Date()),
@@ -83,7 +65,7 @@ export const PreviewPage = () => {
   );
 
   const openPage = () => {
-    if (isAvaliable) navigate(`/competition/${id}`);
+    if (isAvailable) navigate(`/competition/${id}`);
   };
 
   if (cabinet && cabinet?.status === 'ACTIVE')
@@ -165,7 +147,7 @@ export const PreviewPage = () => {
                 height: px(50),
                 fontSize: px(20),
                 borderRadius: px(100),
-                opacity: isAvaliable ? 1 : 0.5,
+                opacity: isAvailable ? 1 : 0.5,
               }}
               onClick={openPage}
             >
