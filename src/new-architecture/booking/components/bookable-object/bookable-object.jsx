@@ -132,7 +132,7 @@ export const BookableObject = () => {
         value: CategoryTypes[sections[0]?.location?.type] ?? '-',
         color: 'white',
       },
-      coast: { title: 'СТОИМОСТЬ (₽)', value: cost + (economy || 0) ?? '-', color: 'white' },
+      coast: { title: 'СТОИМОСТЬ (₽)', value: cost + (economy || 0) || '-', color: 'white' },
       economy: {
         title: 'ЭКОНОМИЯ (₽)',
         value: economy ?? '-',
@@ -147,7 +147,7 @@ export const BookableObject = () => {
         value: TarifsTypes[priceRate?.type] ?? '-',
         color: 'white',
       },
-      saleType: { title: 'СКИДКА', value: CartTypeRu[clubCard?.cardType] || '-', color: 'white' },
+      saleType: { title: 'СКИДКА', value: CartTypeRu[clubCard?.cardType] ?? '-', color: 'white' },
       prepayment: {
         title: 'ПРЕДОПЛАТА',
         value: `${prePayPercent}%` ?? '-',
