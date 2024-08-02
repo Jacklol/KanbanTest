@@ -1,12 +1,12 @@
 import bgBlue from '@assets/images/bg-blue.jpg';
+import { Switch, TariffCard } from '@components';
+import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { Switch, TariffCard } from '@components';
-import { TypesIcon } from '@types/TypesIcon';
 import { Dropdown, Icon } from '../../../shared';
 import { IconsType, LocationTypes, PeriodType, TarifPriceType } from '../../constants/types';
 import { useBooking } from '../../hooks';
@@ -343,18 +343,21 @@ export const Filter = () => {
           zIndex: -1,
         }}
       />
-      <Header
-        topMargin={0}
-        topPadding={10}
-        showHeaderTitle
-        showLeftBackButton
-        backHandler={() => {
-          navigate(`/booking/${object?.id}`);
-        }}
-      />
+      <div style={{ position: 'fixed', top: 0, right: 0, left: 0, zIndex: 20 }}>
+        <Header
+          topMargin={0}
+          topPadding={10}
+          showHeaderTitle
+          showLeftBackButton
+          backHandler={() => {
+            navigate(`/booking/${object?.id}`);
+          }}
+        />
+      </div>
 
       <div
         style={{
+          paddingTop: px(61),
           paddingRight: px(15),
           paddingBottom: px(15),
           paddingLeft: px(15),

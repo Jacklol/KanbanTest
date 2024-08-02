@@ -27,8 +27,8 @@ export const Menu = ({ activeObjectId }) => {
         alt="cover"
         style={{
           position: 'absolute',
-          top: px(60),
-          minHeight: `calc(100dvh - ${px(60)})`,
+          top: px(0),
+          minHeight: `calc(100dvh)`,
           width: px(320),
           bottom: 0,
           objectFit: 'cover',
