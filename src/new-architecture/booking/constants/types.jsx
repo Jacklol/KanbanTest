@@ -1006,6 +1006,11 @@ export const CheckoutTime = {
   '24 часа': 1440,
 };
 
+export const PageTypes = {
+  OWNERREST: 'OWNERREST',
+  OWNERFISHING: 'OWNERFISHING',
+};
+
 export default {
   LocationTypes,
   IconsType,
