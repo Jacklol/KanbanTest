@@ -1,5 +1,12 @@
 // eslint-disable-next-line import/no-unresolved
+import { setObjectReservationsPreview } from '@actions/booking';
 import bgBlue from '@assets/images/bg-blue.jpg';
+import { ClosePopupLine } from '@assets/svgs/close-popup-line';
+import { CustomAlert } from '@components';
+import { Checkbox } from '@components/checkbox';
+import { Search } from '@components/search';
+import { TypesIcon } from '@types/TypesIcon';
+import { px } from '@utils';
 import { format } from 'date-fns';
 import moment from 'moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
@@ -9,11 +16,6 @@ import { Link } from 'react-router-dom';
 // eslint-disable-next-line import/no-unresolved
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { setObjectReservationsPreview } from '@actions/booking';
-import { ClosePopupLine } from '@assets/svgs/close-popup-line';
-import { Checkbox } from '@components/checkbox';
-import { Search } from '@components/search';
-import { TypesIcon } from '@types/TypesIcon';
 import { Sector } from '../../../profile/offers/components/fishing-menu/components';
 import {
   AlcoveIcon,
@@ -41,7 +43,6 @@ import { BoatIcon } from '../../../profile/offers/components/fishing-menu/compon
 import { mapSectorToFields } from '../../../profile/offers/helpers/sector.helpers';
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
 import { DraggableModal, Modal } from '../../../shared/modal';
-import { px } from '@utils';
 import {
   IconsType,
   LocationTypes,
@@ -52,8 +53,6 @@ import {
 import { useBooking } from '../../hooks';
 import { Calendar } from '../../shared/calendar';
 import { Header } from '../../shared/header';
-import { CustomAlert } from '@components';
-import { CalendarModal } from '@/new-architecture/booking/shared/calendar-modal';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
@@ -725,6 +724,7 @@ export const SectorSelection = () => {
 
             if (item.type === ReservetionsTypes.SPORT && item?.competition?.id) {
               setShowButtonSportPauseForClient(item?.competition?.id);
+              if (!isUserOwnerObject) navigate(`/competition/${item?.competition?.id}`)
             }
           }
 
@@ -1222,6 +1222,8 @@ export const SectorSelection = () => {
       })
       .catch(error => console.error(error));
   };
+
+  console.log(showButtonSportPauseForOwner);
 
   return (
     <main style={{ background: 'none' }}>
