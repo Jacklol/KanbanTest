@@ -500,6 +500,11 @@ export const ReservationPages = () => {
       setPickerValueStart(start);
       setPickerValueEnd(end);
     }
+
+    if (calendarData.startDate === null && calendarData.endDate === null) {
+      setPickerValueStart(DefaultDate);
+      setPickerValueEnd(DefaultDate);
+    }
   }, [calendarData]);
 
   return (
@@ -842,7 +847,7 @@ export const ReservationPages = () => {
                 height: px(25.16),
               }}
               onClick={() => {
-                setCalendarData({ startDate: null, endDate: null });
+                controller.clear();
               }}
             />
           </ScrollButtonsContainer>
@@ -863,9 +868,6 @@ export const ReservationPages = () => {
         buttonTitle="Применить"
         isDatePeriod
         id={dataPickerId}
-        setDataPickerId={e => {
-          console.log('setDataPickerId e', e);
-        }}
         onClick={e => {
           if (event.target.type !== 'button' && dataPickerId === 1) {
             setDataPickerId(0);
@@ -905,6 +907,7 @@ export const ReservationPages = () => {
               startDate: new Date(startDate),
               endDate: new Date(endDate),
             };
+
             setCalendarData(newCalendarData);
           }
         }}
