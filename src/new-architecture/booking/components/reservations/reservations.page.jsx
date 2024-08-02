@@ -891,35 +891,21 @@ export const ReservationPages = () => {
               Декабрь: '12',
             };
 
-            console.log('monthMap', monthMap[pickerValueStart.month]);
-            console.log(
-              'monthMap',
-              `${pickerValueStart.year}-${monthMap[pickerValueStart.month]}-${pickerValueStart.day}`,
-            );
-
             const startDate = moment(
               `${pickerValueStart.year}-${monthMap[pickerValueStart.month]}-${pickerValueStart.day}`,
-              'YYYY-MMMM-D',
+              'YYYY-MM-DD',
             ).format('ddd MMM DD YYYY');
 
-            console.log('startDate', startDate);
-            //
-            // const endDate = moment(
-            //   `${pickerValueEnd.year}-${monthMap[pickerValueEnd.month]}-${pickerValueEnd.day}`,
-            //   'YYYY-MMMM-D',
-            // ).format('ddd MMM DD YYYY');
+            const endDate = moment(
+              `${pickerValueStart.year}-${monthMap[pickerValueEnd.month]}-${pickerValueEnd.day}`,
+              'YYYY-M-DD',
+            ).format('ddd MMM DD YYYY');
 
-            // const newCalendarData = {
-            //   startDate: new Date(startDate),
-            //   endDate: new Date(endDate),
-            // };
-
-            // console.log('newCalendarData', newCalendarData);
-            // console.log('calendarData', calendarData);
-            //
-            // setCalendarData(newCalendarData);
-            //
-            // console.log('calendarData', calendarData);
+            const newCalendarData = {
+              startDate: new Date(startDate),
+              endDate: new Date(endDate),
+            };
+            setCalendarData(newCalendarData);
           }
         }}
         isLine
