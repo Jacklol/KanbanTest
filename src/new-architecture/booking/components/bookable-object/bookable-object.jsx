@@ -241,11 +241,14 @@ export const BookableObject = () => {
           zIndex: -1,
         }}
       />
-      <Header topMargin={0} topPadding={10} showLeftBackButton={false} showHeaderTitle />
+      <div style={{ position: 'fixed', top: 0, right: 0, left: 0, zIndex: 20 }}>
+        <Header topMargin={0} topPadding={10} showLeftBackButton={false} showHeaderTitle />
+      </div>
+
       <div
         className="flex flex-col items-center"
         style={{
-          paddingTop: px(14),
+          paddingTop: px(74),
           paddingRight: px(15),
           paddingLeft: px(15),
         }}

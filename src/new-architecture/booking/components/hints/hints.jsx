@@ -88,7 +88,7 @@ export const Hints = () => (
               borderRadius: px(15),
               border: `${px(1)} solid #444444`,
             }}
-            className="relative bg-[#000]"
+            className="relative"
           >
             <div
               style={{
@@ -151,7 +151,7 @@ export const Hints = () => (
               borderRadius: px(15),
               border: `${px(1)} solid #444444`,
             }}
-            className="relative bg-[#000]"
+            className="relative"
           >
             <div
               style={{
@@ -699,7 +699,7 @@ export const Hints = () => (
           </p>
         </div>
         <div>
-          <div style={{ marginBottom: px(9) }}>
+          <div style={{ marginBottom: px(9), paddingLeft: px(6) }}>
             <Icon
               type={TypesIcon.CURRENT}
               viewBox="0 0 42.742 47.126"

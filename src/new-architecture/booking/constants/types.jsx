@@ -479,10 +479,11 @@ export const SectorTypes = [
     id: 8,
     icon: (
       <Icon
-        type={TypesIcon.CALENDARCHOISE}
-        width={px(25.001)}
-        height={px(27.553)}
-        viewBox="0 0 25.001 27.553"
+        type={TypesIcon.CALENDARSELECTED}
+        width={px(25)}
+        height={px(27.5)}
+        viewBox="0 0 0 0 25 27.5"
+        className="opacity-50"
       />
     ),
     title: ['ВЫБОР', 'ПО ДАТЕ'],
@@ -796,7 +797,7 @@ export const IconsTypes = [
   },
   {
     id: 17,
-    icon: <Icon type={TypesIcon.SORT} width={px(25)} height={px(24)} viewBox="0 0 25 24" />,
+    icon: <Icon type={TypesIcon.SORT} width={px(25)} height={px(24)} viewBox="0 0 25 24" className="text-[#0A84FE]" />,
     title: ['СОРТИРОВАТЬ', 'Отобразить', 'по условиям'],
   },
   {
@@ -1003,6 +1004,11 @@ export const CheckoutTime = {
   '22 часа': 1320,
   '23 часа': 1380,
   '24 часа': 1440,
+};
+
+export const PageTypes = {
+  OWNERREST: 'OWNERREST',
+  OWNERFISHING: 'OWNERFISHING',
 };
 
 export default {
