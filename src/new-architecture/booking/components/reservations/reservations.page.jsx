@@ -1,4 +1,4 @@
-import React, { useCallback, useLayoutEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useBooking } from '@/new-architecture/booking/hooks';
 import { px } from '@utils';
 import { Header } from '@/new-architecture/booking/shared/header';
@@ -8,7 +8,7 @@ import { Checkbox, DatePicker } from '@components';
 import TypesIcon from '@types/TypesIcon';
 import { isArray } from 'lodash';
 import { useNavigate } from 'react-router-dom';
-
+import 'moment/locale/ru';
 import {
   MonthTypes,
   PlaceTypes,
@@ -47,6 +47,7 @@ import bgBlue from '@assets/images/bg-blue.jpg';
 import { selectionsDate } from '@constants/Component';
 import moment from 'moment';
 import 'moment/locale/ru';
+import { format } from 'date-fns';
 
 const wh100d = '100dvw 100dvh';
 
@@ -482,6 +483,25 @@ export const ReservationPages = () => {
     return [];
   }, [locations]);
 
+  useEffect(() => {
+    if (calendarData.startDate && calendarData.endDate) {
+      const start = {
+        year: moment(calendarData?.startDate).year().toString(),
+        day: moment(calendarData?.startDate).date().toString(),
+        month: MonthTypes[`0${(moment(calendarData?.startDate).month() + 1).toString()}`],
+      };
+
+      const end = {
+        year: moment(calendarData?.endDate).year().toString(),
+        day: moment(calendarData?.endDate).date().toString(),
+        month: MonthTypes[`0${(moment(calendarData?.endDate).month() + 1).toString()}`],
+      };
+
+      setPickerValueStart(start);
+      setPickerValueEnd(end);
+    }
+  }, [calendarData]);
+
   return (
     <main style={{ background: 'none', borderTopWidth: px(1) }}>
       <div
@@ -856,22 +876,50 @@ export const ReservationPages = () => {
           }
 
           if (event.target.type === 'button') {
-            // console.log('calendarData', calendarData);
-            console.log('pickerValueStart', pickerValueStart);
-            moment.locale('ru');
-            // console.log('pickerValueStart', moment(pickerValueStart, 'DD MMMM YYYY HH:mm:ss'));
-            // console.log(
-            //   'pickerValueStart',
-            //   `${pickerValueStart.year}-${new Date(pickerValueStart.month)}-${pickerValueStart.day}`,
-            // );
+            const monthMap = {
+              Январь: '1',
+              Февраль: '2',
+              Март: '3',
+              Апрель: '4',
+              Май: '5',
+              Июнь: '6',
+              Июль: '7',
+              Август: '8',
+              Сентябрь: '9',
+              Октябрь: '10',
+              Ноябрь: '11',
+              Декабрь: '12',
+            };
+
+            console.log('monthMap', monthMap[pickerValueStart.month]);
             console.log(
-              'pickerValueStart date',
-              moment(
-                `${pickerValueStart.year}-${pickerValueStart.month}-${pickerValueStart.day}`,
-                'DD MMMM YYYY HH:mm:ss',
-              ),
+              'monthMap',
+              `${pickerValueStart.year}-${monthMap[pickerValueStart.month]}-${pickerValueStart.day}`,
             );
-            // console.log('pickerValueEnd', pickerValueEnd);
+
+            const startDate = moment(
+              `${pickerValueStart.year}-${monthMap[pickerValueStart.month]}-${pickerValueStart.day}`,
+              'YYYY-MMMM-D',
+            ).format('ddd MMM DD YYYY');
+
+            console.log('startDate', startDate);
+            //
+            // const endDate = moment(
+            //   `${pickerValueEnd.year}-${monthMap[pickerValueEnd.month]}-${pickerValueEnd.day}`,
+            //   'YYYY-MMMM-D',
+            // ).format('ddd MMM DD YYYY');
+
+            // const newCalendarData = {
+            //   startDate: new Date(startDate),
+            //   endDate: new Date(endDate),
+            // };
+
+            // console.log('newCalendarData', newCalendarData);
+            // console.log('calendarData', calendarData);
+            //
+            // setCalendarData(newCalendarData);
+            //
+            // console.log('calendarData', calendarData);
           }
         }}
         isLine
