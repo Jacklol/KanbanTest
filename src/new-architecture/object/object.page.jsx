@@ -121,7 +121,6 @@ export const ObjectPage = () => {
       }
 
       getObjectBlock({ id: object?.id }).then(responceBlock => {
-        console.log('responceBlock', responceBlock.data);
         if (responceBlock.data) {
           navigate(`/booking/${object?.id}`);
         }
