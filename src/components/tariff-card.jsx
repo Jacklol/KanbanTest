@@ -27,7 +27,7 @@ export const TariffCard = ({
     }}
     style={{
       width: px(90),
-      height: showPrice ? px(149) : px(115),
+      height: px(149),
       borderRadius: px(15),
       padding: `${px(7)} ${px(4)} ${px(10)} ${px(5)}`,
       border: borderColor ? `1px solid ${borderColor}` : 'none',
@@ -83,77 +83,76 @@ export const TariffCard = ({
     >
       {typeTime?.toUpperCase()}
     </p>
-    {showPrice && (
-      <div>
+
+    <div>
+      <p
+        style={{
+          fontSize: px(10),
+          lineHeight: px(13),
+        }}
+        className="font-light text-[#FFFFFF] opacity-50"
+      >
+        стоимость от
+      </p>
+      {priceDiscountAction === 'discount' && (
         <p
           style={{
-            fontSize: px(10),
-            lineHeight: px(13),
+            fontSize: px(20),
+            lineHeight: px(26),
           }}
-          className="font-light text-[#FFFFFF] opacity-50"
+          className={`${
+            priceColor
+              ? `text-[${priceColor}]`
+              : discount === 0
+                ? 'text-[#39CA1C]'
+                : 'text-[#FF0A0A]'
+          } font-normal`}
         >
-          стоимость от
+          {(discount && price ? Math.ceil(Math.min(discount, price)) : price) || 0}
         </p>
-        {priceDiscountAction === 'discount' && (
-          <p
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-            }}
-            className={`${
-              priceColor
-                ? `text-[${priceColor}]`
-                : discount === 0
-                  ? 'text-[#39CA1C]'
-                  : 'text-[#FF0A0A]'
-            } font-normal`}
-          >
-            {(discount && price ? Math.ceil(Math.min(discount, price)) : price) || 0}
-          </p>
-        )}
-        {priceDiscountAction === 'action' && (
-          <p
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-            }}
-            className={`${
-              priceColor
-                ? `text-[${priceColor}]`
-                : promotion === 0
-                  ? 'text-[#39CA1C]'
-                  : 'text-[#FF0A0A]'
-            } font-normal`}
-          >
-            {(promotion && price ? Math.ceil(Math.min(promotion, price)) : price) || 0}
-          </p>
-        )}
-        {priceDiscountAction === 'price' && (
-          <p
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-              color: priceColor ?? '#39CA1C',
-            }}
-            className="font-normal"
-          >
-            {price || '0000'}
-          </p>
-        )}
-        {!priceDiscountAction && (
-          <p
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-              color: priceColor ?? '#39CA1C',
-            }}
-            className="font-normal"
-          >
-            {price || '0000'}
-          </p>
-        )}
-      </div>
-    )}
+      )}
+      {priceDiscountAction === 'action' && (
+        <p
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+          }}
+          className={`${
+            priceColor
+              ? `text-[${priceColor}]`
+              : promotion === 0
+                ? 'text-[#39CA1C]'
+                : 'text-[#FF0A0A]'
+          } font-normal`}
+        >
+          {(promotion && price ? Math.ceil(Math.min(promotion, price)) : price) || 0}
+        </p>
+      )}
+      {priceDiscountAction === 'price' && (
+        <p
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+            color: priceColor ?? '#39CA1C',
+          }}
+          className="font-normal"
+        >
+          {price || '0000'}
+        </p>
+      )}
+      {!priceDiscountAction && (
+        <p
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+            color: priceColor ?? '#39CA1C',
+          }}
+          className="font-normal"
+        >
+          {showPrice ? price || '0000' : ''}
+        </p>
+      )}
+    </div>
   </button>
 );
 

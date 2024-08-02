@@ -551,29 +551,17 @@ export const Filter = () => {
             style={{ gap: px(10), height: px(150) }}
           >
             {periods.map(period => {
-              const { price, periodStart, periodEnd, priceType, disabled, id } = period ?? {};
+              const { isCaught, isHelp, isWithNorm, isWithoutNorm, customRates, id, priceType } =
+                period ?? {};
 
-              // eslint-disable-next-line consistent-return
-              const getDisabled = () => {
-                if (disabled) {
-                  return disabled;
-                }
-
-                if (
-                  periodEnd === null ||
-                  periodEnd === '00:00' ||
-                  periodEnd === '00' ||
-                  periodStart === null ||
-                  periodStart === '00:00' ||
-                  periodStart === '00'
-                ) {
-                  return true;
-                }
-
-                if (!price) {
-                  return disabled;
-                }
-              };
+              const getDisabled = () =>
+                !(
+                  isCaught ||
+                  isHelp ||
+                  isWithNorm ||
+                  isWithoutNorm ||
+                  customRates?.some(cr => cr?.checked)
+                );
 
               return (
                 <div key={id ?? Math.random()}>
