@@ -106,7 +106,88 @@ export const MonthAbbrTypes = {
   Nov: '11',
   Dec: '12',
 };
+export const FisshingOffer = {
+  name: 'РЫБАЛКА',
+  type: 'FISHING',
+  icon: (
+    <Icon
+      type={TypesIcon.BIGFISH}
+      viewBox="0 0 50.226 22.966"
+      width={px(50.226)}
+      height={px(22.966)}
+    />
+  ),
+  offers: ['МОСТИК', 'НАВЕС', 'ДОМИК', 'FREE ZONE', '...'],
+};
+export const ArrayOfOffersClient = [
+  FisshingOffer,
+  {
+    name: 'ОТДЫХ',
+    type: 'REST',
+    icon: (
+      <Icon type={TypesIcon.RELAX} viewBox="0 0 17.99 42.92" width={px(17.99)} height={px(42.92)} />
+    ),
+    offers: ['ОТЕЛЬ', 'КОТТЕДЖ', 'БЕСЕДКА', 'БАНЯ, САУНА', '...'],
+  },
+  {
+    name: 'УСЛУГИ',
+    type: 'SERVICE',
+    icon: (
+      <Icon type={TypesIcon.BOAT} viewBox="0 0 52.43 42.52" width={px(52.43)} height={px(42.52)} />
+    ),
+    offers: ['ЛОДКА', 'СНАСТИ', 'ПРИКОРМКА', 'ОБОРУДОВАНИЕ', '...'],
+  },
+];
 
+export const ArrayOfOffersOwnerFishing = [
+  FisshingOffer,
+  {
+    name: 'ПАУЗА',
+    type: 'PAUSE',
+    icon: (
+      <Icon
+        type={TypesIcon.REPAIR}
+        viewBox="0 0 36.96 35.78"
+        width={px(36.96)}
+        height={px(35.78)}
+      />
+    ),
+    offers: ['РЕМОНТ', 'АВАРИЯ', 'УЧЕТ', 'ПЕРЕРЫВ', '...'],
+  },
+  {
+    name: 'СПОРТ',
+    type: 'SPORT',
+    icon: (
+      <Icon type={TypesIcon.COMPETITION} viewBox="0 0 31 35.78" width={px(31)} height={px(35.78)} />
+    ),
+    offers: ['ТУРНИР', 'ЧЕМПИОНАТ', 'СОРЕВНОВАНИЕ', 'ВСТРЕЧА', '...'],
+  },
+];
+
+export const ArrayOfOffersOwnerRest = [
+  FisshingOffer,
+  {
+    name: 'ОТДЫХ',
+    type: 'REST',
+    icon: (
+      <Icon type={TypesIcon.RELAX} viewBox="0 0 17.99 42.92" width={px(17.99)} height={px(42.92)} />
+    ),
+    offers: ['ОТЕЛЬ', 'КОТТЕДЖ', 'БЕСЕДКА', 'БАНЯ, САУНА', '...'],
+  },
+  {
+    name: 'ПАУЗА',
+    type: 'PAUSE',
+    icon: (
+      <Icon
+        type={TypesIcon.REPAIR}
+        viewBox="0 0 36.96 35.78"
+        width={px(36.96)}
+        height={px(35.78)}
+      />
+    ),
+    offers: ['РЕМОНТ', 'АВАРИЯ', 'УЧЕТ', 'ПЕРЕРЫВ', '...'],
+  },
+];
 export const IMPORTANT_RULES_ARRAY = [
   {
     label:
@@ -168,7 +249,7 @@ export const IconsType = {
         viewBox="0 0 26.6 29.89"
       />
     ),
-    type: [LocationTypes.FISHING],
+    type: [LocationTypes.FISHING, LocationTypes.REST],
     conditions: ['house', 'ecoHouse', 'trailer'],
     conditionsUnInclude: [],
   },
@@ -797,7 +878,15 @@ export const IconsTypes = [
   },
   {
     id: 17,
-    icon: <Icon type={TypesIcon.SORT} width={px(25)} height={px(24)} viewBox="0 0 25 24" className="text-[#0A84FE]" />,
+    icon: (
+      <Icon
+        type={TypesIcon.SORT}
+        width={px(25)}
+        height={px(24)}
+        viewBox="0 0 25 24"
+        className="text-[#0A84FE]"
+      />
+    ),
     title: ['СОРТИРОВАТЬ', 'Отобразить', 'по условиям'],
   },
   {
@@ -1025,4 +1114,8 @@ export default {
   PeriodType,
   ReservetionsTypes,
   ReservationStatusForMenu,
+  FisshingOffer,
+  ArrayOfOffersClient,
+  ArrayOfOffersOwnerFishing,
+  ArrayOfOffersOwnerRest,
 };

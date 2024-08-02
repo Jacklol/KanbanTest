@@ -260,7 +260,7 @@ export const SectorSelection = () => {
 
   const resetSelectedData = () => {
     setSelectedSector(false);
-    setCalendarData({ startDate: null, endDate: null });
+    controller.clear();
     setMultySelectSectors([]);
     setMultySelectSectorsTime([]);
   };
@@ -756,7 +756,6 @@ export const SectorSelection = () => {
         },
         // eslint-disable-next-line react/no-unstable-nested-components
         icon: () => {
-
           if (item?.type === ReservetionsTypes.PAUSE) {
             return (
               <Icon

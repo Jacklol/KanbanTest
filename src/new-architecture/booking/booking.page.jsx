@@ -6,93 +6,15 @@ import { useLocation, useNavigate } from 'react-router';
 import { TypesIcon } from '../../types/TypesIcon';
 import { Dropdown, Icon } from '../shared';
 import { px } from '../utils';
-import { LocationTypes, PageTypes } from './constants/types';
+import {
+  ArrayOfOffersClient,
+  ArrayOfOffersOwnerFishing,
+  ArrayOfOffersOwnerRest,
+  LocationTypes,
+  PageTypes,
+} from './constants/types';
 import { useBooking } from './hooks';
 import { Header } from './shared/header';
-
-const fisshingOffer = {
-  name: 'РЫБАЛКА',
-  type: 'FISHING',
-  icon: (
-    <Icon
-      type={TypesIcon.BIGFISH}
-      viewBox="0 0 50.226 22.966"
-      width={px(50.226)}
-      height={px(22.966)}
-    />
-  ),
-  offers: ['МОСТИК', 'НАВЕС', 'ДОМИК', 'FREE ZONE', '...'],
-};
-
-const arrayOfOffersClient = [
-  fisshingOffer,
-  {
-    name: 'ОТДЫХ',
-    type: 'REST',
-    icon: (
-      <Icon type={TypesIcon.RELAX} viewBox="0 0 17.99 42.92" width={px(17.99)} height={px(42.92)} />
-    ),
-    offers: ['ОТЕЛЬ', 'КОТТЕДЖ', 'БЕСЕДКА', 'БАНЯ, САУНА', '...'],
-  },
-  {
-    name: 'УСЛУГИ',
-    type: 'SERVICE',
-    icon: (
-      <Icon type={TypesIcon.BOAT} viewBox="0 0 52.43 42.52" width={px(52.43)} height={px(42.52)} />
-    ),
-    offers: ['ЛОДКА', 'СНАСТИ', 'ПРИКОРМКА', 'ОБОРУДОВАНИЕ', '...'],
-  },
-];
-
-const arrayOfOffersOwnerFishing = [
-  fisshingOffer,
-  {
-    name: 'ПАУЗА',
-    type: 'PAUSE',
-    icon: (
-      <Icon
-        type={TypesIcon.REPAIR}
-        viewBox="0 0 36.96 35.78"
-        width={px(36.96)}
-        height={px(35.78)}
-      />
-    ),
-    offers: ['РЕМОНТ', 'АВАРИЯ', 'УЧЕТ', 'ПЕРЕРЫВ', '...'],
-  },
-  {
-    name: 'СПОРТ',
-    type: 'SPORT',
-    icon: (
-      <Icon type={TypesIcon.COMPETITION} viewBox="0 0 31 35.78" width={px(31)} height={px(35.78)} />
-    ),
-    offers: ['ТУРНИР', 'ЧЕМПИОНАТ', 'СОРЕВНОВАНИЕ', 'ВСТРЕЧА', '...'],
-  },
-];
-
-const arrayOfOffersOwnerRest = [
-  fisshingOffer,
-  {
-    name: 'ОТДЫХ',
-    type: 'REST',
-    icon: (
-      <Icon type={TypesIcon.RELAX} viewBox="0 0 17.99 42.92" width={px(17.99)} height={px(42.92)} />
-    ),
-    offers: ['ОТЕЛЬ', 'КОТТЕДЖ', 'БЕСЕДКА', 'БАНЯ, САУНА', '...'],
-  },
-  {
-    name: 'ПАУЗА',
-    type: 'PAUSE',
-    icon: (
-      <Icon
-        type={TypesIcon.REPAIR}
-        viewBox="0 0 36.96 35.78"
-        width={px(36.96)}
-        height={px(35.78)}
-      />
-    ),
-    offers: ['РЕМОНТ', 'АВАРИЯ', 'УЧЕТ', 'ПЕРЕРЫВ', '...'],
-  },
-];
 
 export const BookingPage = () => {
   const navigate = useNavigate();
@@ -113,14 +35,14 @@ export const BookingPage = () => {
 
   const arrayOfOffers = useMemo(() => {
     if (typePage === PageTypes.OWNERREST) {
-      return arrayOfOffersOwnerRest;
+      return ArrayOfOffersOwnerRest;
     }
 
     if (typePage === PageTypes.OWNERFISHING) {
-      return arrayOfOffersOwnerFishing;
+      return ArrayOfOffersOwnerFishing;
     }
 
-    return arrayOfOffersClient;
+    return ArrayOfOffersClient;
   }, [typePage]);
 
   const defaultDropdownElement = useMemo(
@@ -168,6 +90,7 @@ export const BookingPage = () => {
 
       const changeLocation = () => {
         if (!el.selected) {
+          // eslint-disable-next-line no-param-reassign
           el.selected = true;
           setBooking({ selectedLocationId: locationsFound?.id });
         }
@@ -181,8 +104,12 @@ export const BookingPage = () => {
 
       const fishingHandlerOwner = () => {
         if (typePage === LocationTypes.FISHING) {
-          changeLocation();
-          setTypePage(PageTypes.OWNERFISHING);
+          if (el.type === LocationTypes.FISHING) {
+            setTypePage(PageTypes.OWNERFISHING);
+          } else {
+            changeLocation();
+          }
+
           return;
         }
 
@@ -192,7 +119,17 @@ export const BookingPage = () => {
           return;
         }
 
-        moveToFilter();
+        if (
+          el.type === LocationTypes.FISHING &&
+          locations.find(item => item.id === selectedLocationId).type === LocationTypes.FISHING
+        ) {
+          // eslint-disable-next-line no-param-reassign
+          el.selected = true;
+          moveToFilter();
+
+          return;
+        }
+
         changeLocation();
       };
 
@@ -201,6 +138,7 @@ export const BookingPage = () => {
           el.type === LocationTypes.FISHING &&
           locations.find(item => item.id === selectedLocationId).type === LocationTypes.FISHING
         ) {
+          // eslint-disable-next-line no-param-reassign
           el.selected = true;
           moveToFilter();
 
@@ -247,6 +185,7 @@ export const BookingPage = () => {
         navigate(`/booking/${object?.id}/filter`);
       };
 
+      // eslint-disable-next-line sonarjs/no-identical-functions
       const pauseRestHandler = () => {
         setBooking({
           pauseSportPageType: LocationTypes.PAUSE,
@@ -258,6 +197,7 @@ export const BookingPage = () => {
         <button
           // eslint-disable-next-line jsx-a11y/mouse-events-have-key-events
           onMouseOver={() => {
+            // eslint-disable-next-line no-param-reassign
             el.selected = false;
           }}
           key={el.name}
