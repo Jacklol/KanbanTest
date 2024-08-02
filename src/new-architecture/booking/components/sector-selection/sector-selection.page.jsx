@@ -259,13 +259,6 @@ export const SectorSelection = () => {
     return !isObjectSearch && calendarData.endDate && calendarData.startDate;
   }, [isObjectSearch, selectedSector, calendarData]);
 
-  const resetSelectedData = () => {
-    setSelectedSector(false);
-    controller.clear();
-    setMultySelectSectors([]);
-    setMultySelectSectorsTime([]);
-  };
-
   const locationSelected = useMemo(
     () => locations?.find(item => item.id === selectedLocationId),
     [selectedLocationId],
@@ -856,6 +849,13 @@ export const SectorSelection = () => {
         events={reservations}
       />
     );
+  };
+
+  const resetSelectedData = () => {
+    setSelectedSector(false);
+    setMultySelectSectors([]);
+    setMultySelectSectorsTime([]);
+    controller?.clear();
   };
 
   const iconMode = useCallback(
@@ -1703,7 +1703,7 @@ export const SectorSelection = () => {
         <DraggableModal
           isShowClosePopupLine={false}
           onClose={() => {
-            showCalendarModal(false);
+            setShowCalendarModal(false);
           }}
           isLine={false}
         >
@@ -1787,7 +1787,7 @@ export const SectorSelection = () => {
                 height: px(25.16),
               }}
               onClick={() => {
-                setCalendarData({ startDate: null, endDate: null });
+                controller?.clear();
               }}
             />
           </ScrollButtonsContainer>
