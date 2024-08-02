@@ -1253,20 +1253,23 @@ export const SectorSelection = () => {
               zIndex: -1,
             }}
           />
-          <div style={{ height: '100dvh', overflowY: 'scroll' }}>
-            <Header
-              topMargin={0}
-              showHeaderTitle
-              showLeftBackButton={false}
-              showCrossButton={false}
-              rightChildElement={renderHeaderRightIcon}
-              backHandler={() => {
-                navigate(`/booking/${object?.id}/filter`);
-              }}
-            />
+          <div className="relative" style={{ height: '100dvh', overflowY: 'scroll' }}>
+            <div style={{ position: 'fixed', top: px(10), right: 0, left: 0, zIndex: 20 }}>
+              <Header
+                topMargin={0}
+                showHeaderTitle
+                showLeftBackButton={false}
+                showCrossButton={false}
+                rightChildElement={renderHeaderRightIcon}
+                backHandler={() => {
+                  navigate(`/booking/${object?.id}/filter`);
+                }}
+              />
+            </div>
 
             <div
               style={{
+                paddingTop: px(51),
                 paddingRight: px(15),
                 paddingBottom: px(15),
                 paddingLeft: px(15),

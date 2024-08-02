@@ -6,9 +6,8 @@ import { useLocation, useNavigate } from 'react-router';
 import { TypesIcon } from '../../types/TypesIcon';
 import { Dropdown, Icon } from '../shared';
 import { px } from '../utils';
-import { CategoryTypes, LocationTypes } from './constants/types';
+import { LocationTypes, PageTypes } from './constants/types';
 import { useBooking } from './hooks';
-import CalendarModal from './shared/calendar-modal/calendar-modal';
 import { Header } from './shared/header';
 
 const fisshingOffer = {
@@ -113,11 +112,11 @@ export const BookingPage = () => {
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
 
   const arrayOfOffers = useMemo(() => {
-    if (typePage === 'OWNERREST') {
+    if (typePage === PageTypes.OWNERREST) {
       return arrayOfOffersOwnerRest;
     }
 
-    if (typePage === 'OWNERFISHING') {
+    if (typePage === PageTypes.OWNERFISHING) {
       return arrayOfOffersOwnerFishing;
     }
 
@@ -183,13 +182,13 @@ export const BookingPage = () => {
       const fishingHandlerOwner = () => {
         if (typePage === LocationTypes.FISHING) {
           changeLocation();
-          setTypePage('OWNERFISHING');
+          setTypePage(PageTypes.OWNERFISHING);
           return;
         }
 
-        if (typePage === 'OWNERREST') {
+        if (typePage === PageTypes.OWNERREST) {
           changeLocation();
-          setTypePage('OWNERFISHING');
+          setTypePage(PageTypes.OWNERFISHING);
           return;
         }
 
@@ -213,12 +212,12 @@ export const BookingPage = () => {
 
       const restHandlerOwner = () => {
         if (typePage === LocationTypes.FISHING) {
-          setTypePage('OWNERREST');
+          setTypePage(PageTypes.OWNERREST);
           changeLocation();
           return;
         }
 
-        if (typePage === 'OWNERREST') {
+        if (typePage === PageTypes.OWNERREST) {
           changeLocation();
           moveToFilter();
         }
@@ -278,11 +277,11 @@ export const BookingPage = () => {
               restHandlerClient();
             }
 
-            if (el.type === LocationTypes.PAUSE && typePage === 'OWNERFISHING') {
+            if (el.type === LocationTypes.PAUSE && typePage === PageTypes.OWNERFISHING) {
               pauseFishingHandler();
             }
 
-            if (el.type === LocationTypes.PAUSE && typePage === 'OWNERREST') {
+            if (el.type === LocationTypes.PAUSE && typePage === PageTypes.OWNERREST) {
               pauseRestHandler();
             }
 
@@ -348,18 +347,32 @@ export const BookingPage = () => {
         background: 'none',
       }}
     >
-      <Header
-        backHandler={() => {
-          if (typePage === 'OWNERFISHING' || typePage === 'OWNERREST') {
-            setTypePage('FISHING');
-            return;
-          }
-
-          navigate(`/object/${object?.id}`);
+      <div
+        style={{
+          position: 'fixed',
+          top: 0,
+          right: 0,
+          left: 0,
+          zIndex: 20,
+          backgroundColor: '#FFFFFF',
         }}
-        showLeftBackButton={typePage === 'OWNERFISHING' || typePage === 'OWNERREST'}
-        showHeaderTitle
-      />
+      >
+        <Header
+          backHandler={() => {
+            if (typePage === PageTypes.OWNERFISHING || typePage === PageTypes.OWNERREST) {
+              setTypePage('FISHING');
+              return;
+            }
+
+            navigate(`/object/${object?.id}`);
+          }}
+          showLeftBackButton={
+            typePage === PageTypes.OWNERFISHING || typePage === PageTypes.OWNERREST
+          }
+          showHeaderTitle
+        />
+      </div>
+
       <div
         style={{
           position: 'fixed',
@@ -375,7 +388,7 @@ export const BookingPage = () => {
         <div
           className="flex"
           style={{
-            paddingTop: px(29),
+            paddingTop: px(90),
             paddingRight: px(46),
             paddingLeft: px(42),
           }}
