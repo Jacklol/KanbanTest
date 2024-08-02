@@ -34,6 +34,8 @@ import {
   typesOfFish,
   typesOfFishingDestinations,
 } from './types';
+import moment from 'moment';
+import checkBookingAvailability from '@/helpers/booking/checkBookingAvailability';
 
 const { FISHING, REST, SERVICE } = LocationTypes;
 
@@ -78,7 +80,7 @@ const countPrice = (price, eventType) => {
   };
 };
 
-export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventType }) => {
+export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventType, onBook }) => {
   const topRef = useRef();
 
   const [eyeOpen, setEyeOpen] = useState(true);
@@ -146,6 +148,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     }
     setPromotion(promo);
   }, [locationsSelector, selectedLocation, currentSector, promotion]);
+
+  const isBookingAvailable = checkBookingAvailability(object);
 
   const icons = useMemo(() => {
     const { place, objects, direction, services: servicesArray } = currentSector ?? {};
@@ -1376,17 +1380,20 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                 </div>
               )}
             </div>
-            <ScrollButtonsContainer>
-              <CircleButton
-                icon={{
-                  type: TypesIcon.CHAIR,
-                  viewBox: '0 0 24.1 26.8',
-                  width: px(24.1),
-                  height: px(26.8),
-                }}
-                className="!bg-[#0A84FE]"
-              />
-            </ScrollButtonsContainer>
+            {isBookingAvailable ? (
+              <ScrollButtonsContainer>
+                <CircleButton
+                  icon={{
+                    type: TypesIcon.CHAIR,
+                    viewBox: '0 0 24.1 26.8',
+                    width: px(24.1),
+                    height: px(26.8),
+                  }}
+                  className="!bg-[#0A84FE]"
+                  onClick={onBook}
+                />
+              </ScrollButtonsContainer>
+            ) : null}
           </div>
         </div>
       </Modal>
