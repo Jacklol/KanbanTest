@@ -267,7 +267,7 @@ export const SectorSelection = () => {
 
   const locationSelected = useMemo(
     () => locations?.find(item => item.id === selectedLocationId),
-    [selectedLocationId],
+    [selectedLocationId, locations],
   );
 
   const allRates = useMemo(
@@ -691,6 +691,8 @@ export const SectorSelection = () => {
     isObjectSearch,
     calendarData,
     selectedSector,
+    object,
+    locations,
   ]);
 
   const reservations = useMemo(() => {
@@ -724,7 +726,7 @@ export const SectorSelection = () => {
 
             if (item.type === ReservetionsTypes.SPORT && item?.competition?.id) {
               setShowButtonSportPauseForClient(item?.competition?.id);
-              if (!isUserOwnerObject) navigate(`/competition/${item?.competition?.id}`)
+              if (!isUserOwnerObject) navigate(`/competition-preview/${item?.competition?.id}`);
             }
           }
 
@@ -754,7 +756,6 @@ export const SectorSelection = () => {
         },
         // eslint-disable-next-line react/no-unstable-nested-components
         icon: () => {
-          console.log('competition sector selecte', item?.competition);
 
           if (item?.type === ReservetionsTypes.PAUSE) {
             return (
@@ -820,7 +821,7 @@ export const SectorSelection = () => {
       locationSelected?.prices
         ?.find(price => price?.id === selectedSector?.priceId)
         ?.rates.find(rate => rate?.type === filterData?.seletedTariff?.type),
-    [selectedSector, locationSelected],
+    [selectedSector, locationSelected, filterData],
   );
 
   const renderCalendar = isHorisontal => {
@@ -1222,8 +1223,6 @@ export const SectorSelection = () => {
       })
       .catch(error => console.error(error));
   };
-
-  console.log(showButtonSportPauseForOwner);
 
   return (
     <main style={{ background: 'none' }}>

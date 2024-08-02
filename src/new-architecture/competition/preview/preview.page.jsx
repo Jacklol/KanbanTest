@@ -61,7 +61,7 @@ export const PreviewPage = () => {
     () =>
       cabinet?.subscriptions &&
       cabinet?.subscriptions?.some(sub => new Date(sub.endDate) > new Date()),
-    [],
+    [JSON.stringify(cabinet)],
   );
 
   const openPage = () => {
