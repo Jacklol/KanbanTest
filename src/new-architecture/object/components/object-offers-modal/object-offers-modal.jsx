@@ -35,6 +35,7 @@ import {
   typesOfFishingDestinations,
 } from './types';
 import moment from 'moment';
+import checkBookingAvailability from '../../../../helpers/booking/checkBookingAvailability';
 
 const { FISHING, REST, SERVICE } = LocationTypes;
 
@@ -97,8 +98,6 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     [locations, eventType],
   );
 
-  const canBookObject = object?.subscriptions?.length;
-
   useEffect(() => {
     if (show) {
       document.documentElement.classList.add('lock');
@@ -149,6 +148,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     }
     setPromotion(promo);
   }, [locationsSelector, selectedLocation, currentSector, promotion]);
+
+  const isBookingAvailable = checkBookingAvailability(object);
 
   const icons = useMemo(() => {
     const { place, objects, direction, services: servicesArray } = currentSector ?? {};
@@ -1379,7 +1380,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                 </div>
               )}
             </div>
-            {canBookObject ? (
+            {isBookingAvailable ? (
               <ScrollButtonsContainer>
                 <CircleButton
                   icon={{

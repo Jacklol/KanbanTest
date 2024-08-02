@@ -38,6 +38,7 @@ import { useObject } from './hooks';
 import { setObjectReservationsPreview } from '@actions/booking';
 import { getObjectBlock, getObjectPenalty } from '@api/booking';
 import moment from 'moment/moment';
+import checkBookingAvailability from '../../helpers/booking/checkBookingAvailability';
 
 export const ObjectPage = () => {
   const navigate = useNavigate();
@@ -70,7 +71,7 @@ export const ObjectPage = () => {
   const [showClubCards, setShowClubCards] = useState(false);
   const [activeTab, setActiveTab] = useState('');
 
-  const canBookObject = object?.subscriptions?.length;
+  const isBookingAvailable = checkBookingAvailability(object);
 
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
@@ -301,10 +302,10 @@ export const ObjectPage = () => {
                 >
                   <button
                     type="button"
-                    className={`flex cursor-pointer items-center overflow-hidden border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE] ${!canBookObject ? 'opacity-30' : ''}`}
+                    className={`flex cursor-pointer items-center overflow-hidden border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE] ${!isBookingAvailable ? 'opacity-30' : ''}`}
                     style={{ height: px(50), fontSize: px(20), borderRadius: px(100) }}
                     onClick={openBooking}
-                    disabled={!canBookObject}
+                    disabled={!isBookingAvailable}
                   >
                     <span
                       className="flex h-full items-center bg-[#0A84FE]"
@@ -876,7 +877,7 @@ export const ObjectPage = () => {
                               className="absolute flex w-full items-center justify-center"
                               style={{ gap: px(10), top: px(116), zIndex: 5 }}
                             >
-                              {canBookObject ? (
+                              {isBookingAvailable ? (
                                 <CircleButton
                                   onClick={openBooking}
                                   icon={{

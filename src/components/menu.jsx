@@ -7,13 +7,14 @@ import { px } from '../new-architecture/utils';
 import { authActiveType } from '../selectors/auth';
 import { TypesIcon } from '../types/TypesIcon';
 import { eventObjectSelector } from '../selectors/get-event';
+import checkBookingAvailability from '../helpers/booking/checkBookingAvailability';
 
 export const Menu = ({ activeObjectId }) => {
   const navigate = useNavigate();
   const activeType = useSelector(authActiveType);
   const object = useSelector(eventObjectSelector);
 
-  const canBookObject = object?.subscriptions?.length;
+  const isBookingAvailable = checkBookingAvailability(object);
 
   const isActiveId = useMemo(
     () => activeObjectId === 100_000_000 || activeObjectId === undefined,
@@ -378,7 +379,7 @@ export const Menu = ({ activeObjectId }) => {
               onClick={() => {
                 navigate(`/booking/${activeObjectId}`);
               }}
-              disabled={!canBookObject}
+              disabled={!isBookingAvailable}
               style={{
                 height: px(50),
                 width: px(50),
