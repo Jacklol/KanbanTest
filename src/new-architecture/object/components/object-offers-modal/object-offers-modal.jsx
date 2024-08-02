@@ -35,7 +35,7 @@ import {
   typesOfFishingDestinations,
 } from './types';
 import moment from 'moment';
-import checkBookingAvailability from '../../../../helpers/booking/checkBookingAvailability';
+import checkBookingAvailability from '@/helpers/booking/checkBookingAvailability';
 
 const { FISHING, REST, SERVICE } = LocationTypes;
 

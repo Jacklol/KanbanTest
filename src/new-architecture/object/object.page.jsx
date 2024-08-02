@@ -38,7 +38,7 @@ import { useObject } from './hooks';
 import { setObjectReservationsPreview } from '@actions/booking';
 import { getObjectBlock, getObjectPenalty } from '@api/booking';
 import moment from 'moment/moment';
-import checkBookingAvailability from '../../helpers/booking/checkBookingAvailability';
+import checkBookingAvailability from '@/helpers/booking/checkBookingAvailability';
 
 export const ObjectPage = () => {
   const navigate = useNavigate();
