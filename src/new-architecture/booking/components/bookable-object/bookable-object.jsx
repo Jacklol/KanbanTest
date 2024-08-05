@@ -11,7 +11,7 @@ import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
-import { CartTypeRu, CategoryTypes, TarifsTypes } from '../../constants/types';
+import { CartTypeRu, CategoryTypes, ReservationStatus, TarifsTypes } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
 
@@ -217,10 +217,16 @@ export const BookableObject = () => {
 
     const createdAt = new Date(previewObjectData?.createdAt);
 
-    if (currentTime - createdAt < 480_000 && previewObjectData?.status === 'PENDING') {
+    if (
+      currentTime - createdAt < 480_000 &&
+      previewObjectData?.status === ReservationStatus.PENDING
+    ) {
       setTimeout(() => setShowTimerAlert(true), createdAt - currentTime + 20_000);
     }
-    if (currentTime - createdAt < 900_000 && previewObjectData?.status === 'PENDING') {
+    if (
+      currentTime - createdAt < 900_000 &&
+      previewObjectData?.status === ReservationStatus.PENDING
+    ) {
       setTimeout(() => setShowTimerFullAlert(true), createdAt - currentTime + 30_000);
     }
   }, []);
