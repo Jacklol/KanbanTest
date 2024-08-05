@@ -1,6 +1,6 @@
+/* eslint-disable unicorn/prefer-ternary */
 import bgBlue from '@assets/images/bg-blue.jpg';
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
 import { TypesIcon } from '../../types/TypesIcon';
@@ -25,7 +25,6 @@ export const BookingPage = () => {
 
   const [typePage, setTypePage] = useState('FISHING');
   const { pathname } = useLocation();
-  const dispatch = useDispatch();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -58,35 +57,80 @@ export const BookingPage = () => {
     }
   }, [object]);
 
-  const buttonIsActive = useCallback(
+  const buttonIsDisabled = useCallback(
     (el, locationsFound) => {
       if (isUserOwnerObject && el.type === LocationTypes.SERVICE) {
         return true;
       }
 
-      if (el.type === LocationTypes.PAUSE || el.type === LocationTypes.SPORT) {
-        return false;
+      if (locationsFound?.sections?.length <= 0) {
+        return true;
       }
 
-      if (el.type === LocationTypes.SERVICE) {
-        return false;
+      if (locationsFound?.allowanceSectionGroups.length > 0) {
+        const isAllowance = locationsFound.sections.some(section => {
+          const allowance = locationsFound.allowanceSectionGroups.find(
+            allowanceGroup => section.sectionAllowanceGroupId === allowanceGroup.id,
+          );
+
+          return allowance === undefined ? false : allowance.isOpen;
+        });
+        if (!isAllowance) {
+          return true;
+        }
+        // eslint-disable-next-line no-else-return
+      } else {
+        return true;
+      }
+
+      if (locationsFound?.prices?.length > 0) {
+        const isPrice = locationsFound.prices.some(price =>
+          price.rates.some(rate =>
+            locationsFound.type === LocationTypes.FISHING
+              ? [rate.isCaught, rate.isHelp, rate.isWithNorm, rate.isWithoutNorm].includes(true) ||
+                rate.customRates.some(customRate => customRate.checked === true)
+              : !!rate.cost,
+          ),
+        );
+        if (!isPrice) {
+          return true;
+        }
+      } else {
+        // eslint-disable-next-line no-else-return
+        return true;
       }
 
       if (
-        (el.type === LocationTypes.REST || el.type === LocationTypes.SERVICE) &&
-        locationsFound?.sections?.lenght <= 0
+        el.type === LocationTypes.PAUSE ||
+        el.type === LocationTypes.SPORT ||
+        el.type === LocationTypes.SERVICE
       ) {
         return false;
       }
 
       return !locationsFound;
     },
-    [locations],
+    [isUserOwnerObject],
   );
 
   const getButtonsOffers = () =>
     arrayOfOffers.map(el => {
-      const locationsFound = locations?.find(item => item.type === el.type);
+      let locationsFound = null;
+
+      // eslint-disable-next-line no-restricted-syntax
+      for (const location of locations || []) {
+        if (!locationsFound && location.type === el.type) {
+          locationsFound = location;
+        }
+        if (
+          location.id === selectedLocationId &&
+          location.type === el.type &&
+          location.type === LocationTypes.FISHING
+        ) {
+          locationsFound = location;
+          break;
+        }
+      }
 
       const changeLocation = () => {
         if (!el.selected) {
@@ -201,7 +245,7 @@ export const BookingPage = () => {
             el.selected = false;
           }}
           key={el.name}
-          disabled={buttonIsActive(el, locationsFound)}
+          disabled={buttonIsDisabled(el, locationsFound)}
           onClick={() => {
             // allHandle();
             if (el.type === LocationTypes.FISHING && isUserOwnerObject) {
@@ -234,7 +278,7 @@ export const BookingPage = () => {
             }
           }}
           className={
-            buttonIsActive(el, locationsFound)
+            buttonIsDisabled(el, locationsFound)
               ? 'border-[#444444]'
               : `border-[#444444] 
               ${el.type === LocationTypes.PAUSE ? 'hover:border-[#FAFA06]' : 'hover:border-[#0A84FE]'} 
@@ -249,7 +293,7 @@ export const BookingPage = () => {
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            opacity: buttonIsActive(el, locationsFound) ? '50%' : '100%',
+            opacity: buttonIsDisabled(el, locationsFound) ? '50%' : '100%',
           }}
         >
           <div

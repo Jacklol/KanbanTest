@@ -273,7 +273,7 @@ export const ObjectForm = ({ object }) => {
                   },
                 },
                 {
-                  label: 'Предложения. Игра',
+                  label: 'Предложения. Рыбалка',
                   key: 'game',
                   src: fields?.attachments?.find?.(att => att?.key === 'game')?.src,
                   crop: {
