@@ -414,6 +414,7 @@ export const BookingPage = () => {
               value={selectedLocationId}
               onChange={val => {
                 setBooking({ selectedLocationId: val });
+                setTypePage('FISHING');
               }}
             />
           </div>
