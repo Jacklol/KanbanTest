@@ -23,7 +23,7 @@ export const BookingPage = () => {
     data: { locations, object, selectedLocationId, user },
   } = useBooking();
 
-  const [typePage, setTypePage] = useState('FISHING');
+  const [typePage, setTypePage] = useState(PageTypes.FISHING);
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -348,7 +348,7 @@ export const BookingPage = () => {
         <Header
           backHandler={() => {
             if (typePage === PageTypes.OWNERFISHING || typePage === PageTypes.OWNERREST) {
-              setTypePage('FISHING');
+              setTypePage(PageTypes.FISHING);
               return;
             }
 
