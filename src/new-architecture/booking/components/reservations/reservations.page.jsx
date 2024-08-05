@@ -500,6 +500,11 @@ export const ReservationPages = () => {
       setPickerValueStart(start);
       setPickerValueEnd(end);
     }
+
+    if (calendarData.startDate === null && calendarData.endDate === null) {
+      setPickerValueStart(DefaultDate);
+      setPickerValueEnd(DefaultDate);
+    }
   }, [calendarData]);
 
   return (
@@ -842,7 +847,7 @@ export const ReservationPages = () => {
                 height: px(25.16),
               }}
               onClick={() => {
-                setCalendarData({ startDate: null, endDate: null });
+                controller.clear();
               }}
             />
           </ScrollButtonsContainer>
@@ -863,9 +868,6 @@ export const ReservationPages = () => {
         buttonTitle="Применить"
         isDatePeriod
         id={dataPickerId}
-        setDataPickerId={e => {
-          console.log('setDataPickerId e', e);
-        }}
         onClick={e => {
           if (event.target.type !== 'button' && dataPickerId === 1) {
             setDataPickerId(0);
@@ -891,35 +893,22 @@ export const ReservationPages = () => {
               Декабрь: '12',
             };
 
-            console.log('monthMap', monthMap[pickerValueStart.month]);
-            console.log(
-              'monthMap',
-              `${pickerValueStart.year}-${monthMap[pickerValueStart.month]}-${pickerValueStart.day}`,
-            );
-
             const startDate = moment(
               `${pickerValueStart.year}-${monthMap[pickerValueStart.month]}-${pickerValueStart.day}`,
-              'YYYY-MMMM-D',
+              'YYYY-MM-DD',
             ).format('ddd MMM DD YYYY');
 
-            console.log('startDate', startDate);
-            //
-            // const endDate = moment(
-            //   `${pickerValueEnd.year}-${monthMap[pickerValueEnd.month]}-${pickerValueEnd.day}`,
-            //   'YYYY-MMMM-D',
-            // ).format('ddd MMM DD YYYY');
+            const endDate = moment(
+              `${pickerValueStart.year}-${monthMap[pickerValueEnd.month]}-${pickerValueEnd.day}`,
+              'YYYY-M-DD',
+            ).format('ddd MMM DD YYYY');
 
-            // const newCalendarData = {
-            //   startDate: new Date(startDate),
-            //   endDate: new Date(endDate),
-            // };
+            const newCalendarData = {
+              startDate: new Date(startDate),
+              endDate: new Date(endDate),
+            };
 
-            // console.log('newCalendarData', newCalendarData);
-            // console.log('calendarData', calendarData);
-            //
-            // setCalendarData(newCalendarData);
-            //
-            // console.log('calendarData', calendarData);
+            setCalendarData(newCalendarData);
           }
         }}
         isLine
