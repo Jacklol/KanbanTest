@@ -330,7 +330,7 @@ export const Filter = () => {
   const iconActive = useCallback(icon => activeFilters.includes(icon.key), [activeFilters]);
 
   return (
-    <main style={{ background: 'none' }}>
+    <main style={{ position: 'relative', background: 'none' }}>
       <div
         style={{
           position: 'fixed',
@@ -343,7 +343,7 @@ export const Filter = () => {
           zIndex: -1,
         }}
       />
-      <div style={{ position: 'fixed', top: 0, right: 0, left: 0, zIndex: 20 }}>
+      <div style={{ position: 'fixed', top: 0, width: px(320), zIndex: 20 }}>
         <Header
           topMargin={0}
           topPadding={10}

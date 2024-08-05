@@ -11,7 +11,7 @@ import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
-import { CartTypeRu, CategoryTypes, TarifsTypes } from '../../constants/types';
+import { CartTypeRu, CategoryTypes, ReservationStatus, TarifsTypes } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
 
@@ -217,13 +217,17 @@ export const BookableObject = () => {
 
     const createdAt = new Date(previewObjectData?.createdAt);
 
-    if (currentTime - createdAt < 20_000 && previewObjectData?.status === 'PENDING') {
-      // CHANGE 480_000 AFTER TEST
-      setTimeout(() => setShowTimerAlert(true), createdAt - currentTime + 20_000);
+    if (
+      currentTime - createdAt < 480_000 &&
+      previewObjectData?.status === ReservationStatus.PENDING
+    ) {
+      setTimeout(() => setShowTimerAlert(true), createdAt - currentTime + 480_000);
     }
-    if (currentTime - createdAt < 30_000 && previewObjectData?.status === 'PENDING') {
-      // CHANGE 900_000 AFTER TEST
-      setTimeout(() => setShowTimerFullAlert(true), createdAt - currentTime + 30_000);
+    if (
+      currentTime - createdAt < 900_000 &&
+      previewObjectData?.status === ReservationStatus.PENDING
+    ) {
+      setTimeout(() => setShowTimerFullAlert(true), createdAt - currentTime + 900_000);
     }
   }, []);
 
@@ -241,7 +245,7 @@ export const BookableObject = () => {
           zIndex: -1,
         }}
       />
-      <div style={{ position: 'fixed', top: 0, right: 0, left: 0, zIndex: 20 }}>
+      <div style={{ position: 'fixed', top: 0, width: px(320), zIndex: 20 }}>
         <Header topMargin={0} topPadding={10} showLeftBackButton={false} showHeaderTitle />
       </div>
 
@@ -914,7 +918,10 @@ export const BookableObject = () => {
       )}
       {showTimerFullAlert && (
         <CustomAlert
-          onClickButtonSubmit={() => setShowTimerFullAlert(false)}
+          onClickButtonSubmit={() => {
+            setShowTimerFullAlert(false);
+            navigate(`/booking/${object?.id}/sector-selection`);
+          }}
           title="Время отведённое на бронирование истекло. Попробуйте еще раз"
           single
           buttonRightText="Ок"

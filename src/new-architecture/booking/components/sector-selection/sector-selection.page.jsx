@@ -1301,7 +1301,7 @@ export const SectorSelection = () => {
             }}
           />
           <div className="relative" style={{ height: '100dvh', overflowY: 'scroll' }}>
-            <div style={{ position: 'fixed', top: px(10), right: 0, left: 0, zIndex: 20 }}>
+            <div style={{ position: 'fixed', top: px(10), width: px(320), zIndex: 20 }}>
               <Header
                 topMargin={0}
                 showHeaderTitle
