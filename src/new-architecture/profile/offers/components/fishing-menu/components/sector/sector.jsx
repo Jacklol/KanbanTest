@@ -206,7 +206,13 @@ export const Sector = ({
   }, [isBookingStyle, active]);
 
   return (
-    <div style={getStyleContainer} className="relative" onClick={onClick} onKeyDown={onClick}>
+    <div
+      style={getStyleContainer}
+      className="relative"
+      onClick={onClick}
+      onKeyDown={onClick}
+      id={id}
+    >
       {promotion !== 0 && (
         <div
           style={{
