@@ -217,12 +217,10 @@ export const BookableObject = () => {
 
     const createdAt = new Date(previewObjectData?.createdAt);
 
-    if (currentTime - createdAt < 20_000 && previewObjectData?.status === 'PENDING') {
-      // CHANGE 480_000 AFTER TEST
+    if (currentTime - createdAt < 480_000 && previewObjectData?.status === 'PENDING') {
       setTimeout(() => setShowTimerAlert(true), createdAt - currentTime + 20_000);
     }
-    if (currentTime - createdAt < 30_000 && previewObjectData?.status === 'PENDING') {
-      // CHANGE 900_000 AFTER TEST
+    if (currentTime - createdAt < 900_000 && previewObjectData?.status === 'PENDING') {
       setTimeout(() => setShowTimerFullAlert(true), createdAt - currentTime + 30_000);
     }
   }, []);
@@ -914,7 +912,10 @@ export const BookableObject = () => {
       )}
       {showTimerFullAlert && (
         <CustomAlert
-          onClickButtonSubmit={() => setShowTimerFullAlert(false)}
+          onClickButtonSubmit={() => {
+            setShowTimerFullAlert(false);
+            navigate(`/booking/${object?.id}/sector-selection`);
+          }}
           title="Время отведённое на бронирование истекло. Попробуйте еще раз"
           single
           buttonRightText="Ок"
