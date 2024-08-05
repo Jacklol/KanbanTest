@@ -221,13 +221,13 @@ export const BookableObject = () => {
       currentTime - createdAt < 480_000 &&
       previewObjectData?.status === ReservationStatus.PENDING
     ) {
-      setTimeout(() => setShowTimerAlert(true), createdAt - currentTime + 20_000);
+      setTimeout(() => setShowTimerAlert(true), createdAt - currentTime + 480_000);
     }
     if (
       currentTime - createdAt < 900_000 &&
       previewObjectData?.status === ReservationStatus.PENDING
     ) {
-      setTimeout(() => setShowTimerFullAlert(true), createdAt - currentTime + 30_000);
+      setTimeout(() => setShowTimerFullAlert(true), createdAt - currentTime + 900_000);
     }
   }, []);
 
