@@ -1,15 +1,17 @@
+/* eslint-disable import/no-unresolved */
 /* eslint-disable consistent-return */
+import { getCompetitionCabinet } from '@actions/competition/thunks';
+import { addFavourites, deleteFavourites, getFavourites } from '@actions/favourites';
+import { Banner } from '@components';
+import { px } from '@constants/Px';
+import { authSelector } from '@selectors/auth';
+import { favouritesSelector } from '@selectors/favourites';
+import { TypesIcon } from '@types/TypesIcon';
 import React, { useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
-import { getCompetitionCabinet } from '../../../actions/competition/thunks';
-import { addFavourites, deleteFavourites, getFavourites } from '../../../actions/favourites';
-import { Banner } from '../../../components';
-import { px } from '../../../constants/Px';
-import { authSelector } from '../../../selectors/auth';
-import { favouritesSelector } from '../../../selectors/favourites';
-import { TypesIcon } from '../../../types/TypesIcon';
+import { attachmentTypes, cabinetStatusTypes } from '../../constants/types';
 import { CircleButton, Icon } from '../../shared';
 import { useCompetition } from '../hooks';
 
@@ -33,8 +35,11 @@ export const PreviewPage = () => {
           deleteFavourites({
             id: favouritesCards.find(item => item.competitionId === cabinet?.id)?.id,
           }),
+        ).catch(error => console.error(error));
+      else
+        dispatch(addFavourites({ ...cabinet, competitionCabinetId: cabinet?.id })).catch(error =>
+          console.error(error),
         );
-      else dispatch(addFavourites({ ...cabinet, competitionCabinetId: cabinet?.id }));
     } else {
       navigate('/login');
     }
@@ -45,14 +50,14 @@ export const PreviewPage = () => {
   }, [pathname]);
 
   useEffect(() => {
-    dispatch(getFavourites());
+    dispatch(getFavourites()).catch(error => console.error(error));
   }, []);
 
   useEffect(() => {
-    dispatch(getCompetitionCabinet({ id }));
+    dispatch(getCompetitionCabinet({ id })).catch(error => console.error(error));
   }, [id]);
 
-  if (cabinet && cabinet?.status === 'BLOCKED')
+  if (cabinet && cabinet?.status === cabinetStatusTypes.BLOCKED)
     navigate('/holiday', {
       state: { blockMessage: cabinet?.blockMessage || '', endDate: cabinet?.blockEndsAt },
     });
@@ -68,7 +73,7 @@ export const PreviewPage = () => {
     if (isAvailable) navigate(`/competition/${id}`);
   };
 
-  if (cabinet && cabinet?.status === 'ACTIVE')
+  if (cabinet && cabinet?.status === cabinetStatusTypes.ACTIVE)
     return (
       <div className="global-container">
         <div
@@ -95,15 +100,16 @@ export const PreviewPage = () => {
                 border: `1px solid rgba(0, 0, 0, 0.16)`,
               }}
             >
-              {cabinet && cabinet?.attachments?.find(image => image.type === 'LOGO') && (
-                <img
-                  src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
-                    cabinet?.attachments?.find(image => image.type === 'LOGO')?.url
-                  }`}
-                  alt="logo"
-                  className="w-full"
-                />
-              )}
+              {cabinet &&
+                cabinet?.attachments?.find(image => image.type === attachmentTypes.LOGO) && (
+                  <img
+                    src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
+                      cabinet?.attachments?.find(image => image.type === attachmentTypes.LOGO)?.url
+                    }`}
+                    alt="logo"
+                    className="w-full"
+                  />
+                )}
             </div>
           </div>
           <div style={{ marginBottom: px(10) }}>
