@@ -81,6 +81,7 @@ export const ReservationPage = () => {
                 viewBox="0 0 25 27"
                 width={px(29.4)}
                 height={px(32.42)}
+                onClick={() => navigate('/booking/menu')}
               />
             </div>
             <p
@@ -103,6 +104,7 @@ export const ReservationPage = () => {
                 viewBox="0 0 30 30"
                 width={px(30)}
                 height={px(30)}
+                onClick={() => navigate('/booking/reservations')}
               />
             </div>
           </div>
