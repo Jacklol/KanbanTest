@@ -63,6 +63,10 @@ export const BookingPage = () => {
         return true;
       }
 
+      if (el.type === LocationTypes.PAUSE || el.type === LocationTypes.SPORT) {
+        return false;
+      }
+
       if (locationsFound?.sections?.length <= 0) {
         return true;
       }
