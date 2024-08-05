@@ -1198,7 +1198,7 @@ export const styledAvatar = [
   },
   {
     id: 4,
-    title: 'Предложения. Игра',
+    title: 'Предложения. Рыбалка',
     width: 320,
     height: 304,
     cropWidth: 141,
