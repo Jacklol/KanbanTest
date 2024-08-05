@@ -285,14 +285,14 @@ export const BookingPage = () => {
     <main
       style={{
         background: 'none',
+        position: 'relative',
       }}
     >
       <div
         style={{
           position: 'fixed',
           top: 0,
-          right: 0,
-          left: 0,
+          width: px(320),
           zIndex: 20,
           backgroundColor: '#FFFFFF',
         }}
