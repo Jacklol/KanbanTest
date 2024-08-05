@@ -1,12 +1,12 @@
 import bgBlue from '@assets/images/bg-blue.jpg';
+import { Switch, TariffCard } from '@components';
+import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { Switch, TariffCard } from '@components';
-import { TypesIcon } from '@types/TypesIcon';
 import { Dropdown, Icon } from '../../../shared';
 import { IconsType, LocationTypes, PeriodType, TarifPriceType } from '../../constants/types';
 import { useBooking } from '../../hooks';
@@ -122,6 +122,7 @@ export const Filter = () => {
     let minCostTwhourObject;
 
     const getPeriod = (periodType, id) => {
+      if (allRates === undefined) return;
       const filteredRates = allRates.filter(item => item.type === periodType);
       let customRatesFound = filteredRates
         .flatMap(({ customRates }) => customRates)
@@ -329,7 +330,7 @@ export const Filter = () => {
   const iconActive = useCallback(icon => activeFilters.includes(icon.key), [activeFilters]);
 
   return (
-    <main style={{ background: 'none' }}>
+    <main style={{ position: 'relative', background: 'none' }}>
       <div
         style={{
           position: 'fixed',
@@ -342,18 +343,21 @@ export const Filter = () => {
           zIndex: -1,
         }}
       />
-      <Header
-        topMargin={0}
-        topPadding={10}
-        showHeaderTitle
-        showLeftBackButton
-        backHandler={() => {
-          navigate(`/booking/${object?.id}`);
-        }}
-      />
+      <div style={{ position: 'fixed', top: 0, width: px(320), zIndex: 20 }}>
+        <Header
+          topMargin={0}
+          topPadding={10}
+          showHeaderTitle
+          showLeftBackButton
+          backHandler={() => {
+            navigate(`/booking/${object?.id}`);
+          }}
+        />
+      </div>
 
       <div
         style={{
+          paddingTop: px(61),
           paddingRight: px(15),
           paddingBottom: px(15),
           paddingLeft: px(15),
@@ -547,29 +551,17 @@ export const Filter = () => {
             style={{ gap: px(10), height: px(150) }}
           >
             {periods.map(period => {
-              const { price, periodStart, periodEnd, priceType, disabled, id } = period ?? {};
+              const { isCaught, isHelp, isWithNorm, isWithoutNorm, customRates, id, priceType } =
+                period ?? {};
 
-              // eslint-disable-next-line consistent-return
-              const getDisabled = () => {
-                if (disabled) {
-                  return disabled;
-                }
-
-                if (
-                  periodEnd === null ||
-                  periodEnd === '00:00' ||
-                  periodEnd === '00' ||
-                  periodStart === null ||
-                  periodStart === '00:00' ||
-                  periodStart === '00'
-                ) {
-                  return true;
-                }
-
-                if (!price) {
-                  return disabled;
-                }
-              };
+              const getDisabled = () =>
+                !(
+                  isCaught ||
+                  isHelp ||
+                  isWithNorm ||
+                  isWithoutNorm ||
+                  customRates?.some(cr => cr?.checked)
+                );
 
               return (
                 <div key={id ?? Math.random()}>
@@ -797,7 +789,7 @@ export const Filter = () => {
                 </div>
                 <div className="flex flex-row">
                   <Link
-                    to="/"
+                    to={`/booking/${object?.id}/description`}
                     className="flex items-center justify-center font-light"
                     type="button"
                     style={{
@@ -847,7 +839,7 @@ export const Filter = () => {
                 </div>
                 <div className="flex flex-row">
                   <Link
-                    to="/"
+                    to={`/booking/${object?.id}/description`}
                     className="flex items-center justify-center font-light"
                     type="button"
                     style={{
@@ -897,7 +889,7 @@ export const Filter = () => {
                 </div>
                 <div className="flex flex-row">
                   <Link
-                    to="/"
+                    to={`/booking/${object?.id}/description`}
                     className="flex items-center justify-center font-light"
                     type="button"
                     style={{
@@ -949,7 +941,7 @@ export const Filter = () => {
                   </div>
                   <div className="flex flex-row">
                     <Link
-                      to="/"
+                      to={`/booking/${object?.id}/description`}
                       className="flex items-center justify-center font-light"
                       type="button"
                       style={{

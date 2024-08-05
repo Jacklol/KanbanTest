@@ -40,6 +40,16 @@ export const ReservationPage = () => {
     [startTime, currentTime],
   );
 
+  const computedGothicPeriod = useMemo(() => {
+    if (reservationFromId?.completeDate && !reservationFromId?.isPenalty) {
+      const date = new Date(
+        `${reservationFromId?.completeDate?.slice(0, 10)}T${reservationFromId?.completeDate?.slice(11)}.000000Z`,
+      );
+      return Math.floor((date - new Date(reservationFromId?.endDate)) / (1000 * 60));
+    }
+    return 0;
+  }, [JSON.stringify(reservationFromId)]);
+
   useEffect(() => {
     setGuest(reservationFromId?.user);
     setReserve(reservationFromId);
@@ -71,6 +81,7 @@ export const ReservationPage = () => {
                 viewBox="0 0 25 27"
                 width={px(29.4)}
                 height={px(32.42)}
+                onClick={() => navigate('/booking/menu')}
               />
             </div>
             <p
@@ -93,6 +104,7 @@ export const ReservationPage = () => {
                 viewBox="0 0 30 30"
                 width={px(30)}
                 height={px(30)}
+                onClick={() => navigate('/booking/reservations')}
               />
             </div>
           </div>
@@ -114,7 +126,15 @@ export const ReservationPage = () => {
                           : 0
                         : CheckoutTime[reservationFromId?.priceRate.checkoutTimeLimit],
                     gothicPeriod:
-                      CheckoutTime[reservationFromId?.sections[0]?.section_allowance.prefDeparture],
+                      computedGothicPeriod > 0 &&
+                      computedGothicPeriod <
+                        CheckoutTime[
+                          reservationFromId?.sections[0]?.section_allowance.prefDeparture
+                        ]
+                        ? computedGothicPeriod
+                        : CheckoutTime[
+                            reservationFromId?.sections[0]?.section_allowance.prefDeparture
+                          ],
                     endDate: new Date(reservationFromId?.endDate?.toString()),
                     id: 1885,
                     startDate: new Date(reservationFromId?.startDate?.toString()),
@@ -188,7 +208,11 @@ export const ReservationPage = () => {
                 fontSize={20}
                 lineHeight={26}
                 borderRadius={0}
-                onClick={() => cancelPenalty(reserve?.id)}
+                onClick={() =>
+                  cancelPenalty(reserve?.id)
+                    .then(() => updateBookingFunc())
+                    .catch(error => console.error(error))
+                }
               >
                 Снять задолженность
               </Button>

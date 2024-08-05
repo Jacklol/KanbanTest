@@ -1,5 +1,12 @@
 // eslint-disable-next-line import/no-unresolved
+import { setObjectReservationsPreview } from '@actions/booking';
 import bgBlue from '@assets/images/bg-blue.jpg';
+import { ClosePopupLine } from '@assets/svgs/close-popup-line';
+import { CustomAlert } from '@components';
+import { Checkbox } from '@components/checkbox';
+import { Search } from '@components/search';
+import { TypesIcon } from '@types/TypesIcon';
+import { px } from '@utils';
 import { format } from 'date-fns';
 import moment from 'moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
@@ -9,11 +16,6 @@ import { Link } from 'react-router-dom';
 // eslint-disable-next-line import/no-unresolved
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { setObjectReservationsPreview } from '@actions/booking';
-import { ClosePopupLine } from '@assets/svgs/close-popup-line';
-import { Checkbox } from '@components/checkbox';
-import { Search } from '@components/search';
-import { TypesIcon } from '@types/TypesIcon';
 import { Sector } from '../../../profile/offers/components/fishing-menu/components';
 import {
   AlcoveIcon,
@@ -41,7 +43,6 @@ import { BoatIcon } from '../../../profile/offers/components/fishing-menu/compon
 import { mapSectorToFields } from '../../../profile/offers/helpers/sector.helpers';
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
 import { DraggableModal, Modal } from '../../../shared/modal';
-import { px } from '@utils';
 import {
   IconsType,
   LocationTypes,
@@ -52,8 +53,6 @@ import {
 import { useBooking } from '../../hooks';
 import { Calendar } from '../../shared/calendar';
 import { Header } from '../../shared/header';
-import { CustomAlert } from '@components';
-import { CalendarModal } from '@/new-architecture/booking/shared/calendar-modal';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
@@ -259,16 +258,9 @@ export const SectorSelection = () => {
     return !isObjectSearch && calendarData.endDate && calendarData.startDate;
   }, [isObjectSearch, selectedSector, calendarData]);
 
-  const resetSelectedData = () => {
-    setSelectedSector(false);
-    setCalendarData({ startDate: null, endDate: null });
-    setMultySelectSectors([]);
-    setMultySelectSectorsTime([]);
-  };
-
   const locationSelected = useMemo(
     () => locations?.find(item => item.id === selectedLocationId),
-    [selectedLocationId],
+    [selectedLocationId, locations],
   );
 
   const allRates = useMemo(
@@ -692,6 +684,8 @@ export const SectorSelection = () => {
     isObjectSearch,
     calendarData,
     selectedSector,
+    object,
+    locations,
   ]);
 
   const reservations = useMemo(() => {
@@ -725,6 +719,7 @@ export const SectorSelection = () => {
 
             if (item.type === ReservetionsTypes.SPORT && item?.competition?.id) {
               setShowButtonSportPauseForClient(item?.competition?.id);
+              if (!isUserOwnerObject) navigate(`/competition-preview/${item?.competition?.id}`);
             }
           }
 
@@ -754,8 +749,6 @@ export const SectorSelection = () => {
         },
         // eslint-disable-next-line react/no-unstable-nested-components
         icon: () => {
-          console.log('competition sector selecte', item?.competition);
-
           if (item?.type === ReservetionsTypes.PAUSE) {
             return (
               <Icon
@@ -820,7 +813,7 @@ export const SectorSelection = () => {
       locationSelected?.prices
         ?.find(price => price?.id === selectedSector?.priceId)
         ?.rates.find(rate => rate?.type === filterData?.seletedTariff?.type),
-    [selectedSector, locationSelected],
+    [selectedSector, locationSelected, filterData],
   );
 
   const renderCalendar = isHorisontal => {
@@ -860,9 +853,18 @@ export const SectorSelection = () => {
     );
   };
 
+  const resetSelectedData = () => {
+    setSelectedSector(false);
+    setMultySelectSectors([]);
+    setMultySelectSectorsTime([]);
+    controller?.clear();
+  };
+
   const iconMode = useCallback(
     colorIcon => {
-      const sector = filteredSectors.find(item => item?.id === selectedSector?.id);
+      const sector = filteredSectors.find(
+        item => item?.id === (multySelectSectors?.[0]?.id || selectedSector?.id),
+      );
       return sector?.place?.includes?.('free') ? (
         <FreeZoneIcon
           style={{
@@ -1042,6 +1044,11 @@ export const SectorSelection = () => {
     () =>
       selectedSector?.id && (
         <div
+          aria-hidden
+          onClick={() => {
+            window.location.href = `#${multySelectSectors[0]?.id || multySelectSectorsTime[0]?.id}`;
+          }}
+          className="relative"
           style={{
             width: px(45),
             height: px(45),
@@ -1051,6 +1058,39 @@ export const SectorSelection = () => {
             padding: px(4),
           }}
         >
+          {(multySelectSectors?.length > 1 || multySelectSectorsTime?.length > 1) && (
+            <div
+              className="absolute flex items-center justify-center"
+              style={{
+                left:
+                  (multySelectSectors?.length !== 0 && multySelectSectors?.length < 9) ||
+                  (multySelectSectorsTime?.length !== 0 && multySelectSectorsTime?.length < 9)
+                    ? px(-19)
+                    : px(-27),
+                top: px(2),
+                width:
+                  (multySelectSectors?.length !== 0 && multySelectSectors?.length < 9) ||
+                  (multySelectSectorsTime?.length !== 0 && multySelectSectorsTime?.length < 9)
+                    ? px(23)
+                    : px(31),
+                height: px(23),
+                borderWidth: px(2),
+                borderColor: '#FFFFFF',
+                borderRadius: px(11.5),
+                opacity: 0.5,
+                backgroundColor: '#0A84FE',
+              }}
+            >
+              <p
+                style={{
+                  fontSize: px(17),
+                  color: '#FFFFFF',
+                }}
+              >
+                {multySelectSectors?.length || multySelectSectorsTime?.length}
+              </p>
+            </div>
+          )}
           <div
             className="relative flex justify-between"
             style={{ height: px(13), marginBottom: px(3) }}
@@ -1068,12 +1108,19 @@ export const SectorSelection = () => {
               className="font-normal opacity-50"
               style={{
                 color: 'black',
-                fontSize: selectedSector?.number.length > 2 ? px(11) : px(16),
+                fontSize:
+                  (multySelectSectors?.[0]?.number.length ||
+                    multySelectSectorsTime?.[0]?.number.length ||
+                    selectedSector?.number.length) > 2
+                    ? px(11)
+                    : px(16),
                 marginRight: px(-2.5),
                 lineHeight: px(19),
               }}
             >
-              {selectedSector?.number}
+              {multySelectSectors?.[0]?.number ||
+                multySelectSectorsTime?.[0]?.number ||
+                selectedSector?.number}
             </p>
           </div>
           <div className="flex justify-center">
@@ -1086,12 +1133,14 @@ export const SectorSelection = () => {
           </div>
           <div className="flex justify-center">
             <span className="text-center font-normal" style={{ fontSize: px(10), height: px(10) }}>
-              {selectedSector?.price}
+              {multySelectSectors?.[0]?.price ||
+                multySelectSectorsTime?.[0]?.price ||
+                selectedSector?.price}
             </span>
           </div>
         </div>
       ),
-    [selectedSector],
+    [selectedSector, JSON.stringify(multySelectSectors), JSON.stringify(multySelectSectorsTime)],
   );
 
   const renderIconInMenu = useMemo(() => {
@@ -1251,20 +1300,23 @@ export const SectorSelection = () => {
               zIndex: -1,
             }}
           />
-          <div style={{ height: '100dvh', overflowY: 'scroll' }}>
-            <Header
-              topMargin={0}
-              showHeaderTitle
-              showLeftBackButton={false}
-              showCrossButton={false}
-              rightChildElement={renderHeaderRightIcon}
-              backHandler={() => {
-                navigate(`/booking/${object?.id}/filter`);
-              }}
-            />
+          <div className="relative" style={{ height: '100dvh', overflowY: 'scroll' }}>
+            <div style={{ position: 'fixed', top: px(10), width: px(320), zIndex: 20 }}>
+              <Header
+                topMargin={0}
+                showHeaderTitle
+                showLeftBackButton={false}
+                showCrossButton={false}
+                rightChildElement={renderHeaderRightIcon}
+                backHandler={() => {
+                  navigate(`/booking/${object?.id}/filter`);
+                }}
+              />
+            </div>
 
             <div
               style={{
+                paddingTop: px(51),
                 paddingRight: px(15),
                 paddingBottom: px(15),
                 paddingLeft: px(15),
@@ -1702,7 +1754,7 @@ export const SectorSelection = () => {
         <DraggableModal
           isShowClosePopupLine={false}
           onClose={() => {
-            showCalendarModal(false);
+            setShowCalendarModal(false);
           }}
           isLine={false}
         >
@@ -1786,7 +1838,7 @@ export const SectorSelection = () => {
                 height: px(25.16),
               }}
               onClick={() => {
-                setCalendarData({ startDate: null, endDate: null });
+                controller?.clear();
               }}
             />
           </ScrollButtonsContainer>

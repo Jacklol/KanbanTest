@@ -21,6 +21,7 @@ const ReservationStatusType = {
 export const ReservationStatusCard = ({ reserve }) => {
   const currentTime = new Date();
   const startTime = new Date(reserve?.startDate);
+  const cancellationTime = new Date(reserve?.cancellationDate);
 
   const [showRejectAlert, setShowRejectAlert] = useState(false);
 
@@ -46,6 +47,16 @@ export const ReservationStatusCard = ({ reserve }) => {
       ),
     [JSON.stringify(reserve)],
   );
+
+  const refundedSum = useMemo(() => {
+    const timeBetweenStartAndCancel = (startTime - cancellationTime) / (1000 * 60 * 60);
+    // TODO: add logic sum refund
+    /* if (timeBetweenStartAndCancel < +reserve?.sections?.[0]?.section_allowance?.refund0) return {};
+    if (timeBetweenStartAndCancel < +reserve?.sections?.[0]?.section_allowance?.refund50) return 0;
+    if (timeBetweenStartAndCancel < +reserve?.sections?.[0]?.section_allowance?.refund75) return 0;
+    if (timeBetweenStartAndCancel < +reserve?.sections?.[0]?.section_allowance?.refund100) return 0; */
+    return 0;
+  }, [JSON.stringify(reserve)]);
 
   return (
     <div
@@ -218,12 +229,12 @@ export const ReservationStatusCard = ({ reserve }) => {
           </div>
           <p
             aria-hidden
+            className="text-[#FFFFFF] hover:text-[#0A84FE]"
             style={{
               marginBottom: px(39),
               fontSize: px(15),
               lineHeight: px(20),
               fontWeight: 400,
-              color: '#0A84FE',
             }}
             onClick={() => {
               if (reserve?.status === ReservationStatusType.CONFIRMED) setShowRejectAlert(true);
@@ -400,7 +411,7 @@ export const ReservationStatusCard = ({ reserve }) => {
               fontSize: px(15),
               lineHeight: px(20),
               fontWeight: 400,
-              color: '#0A84FE',
+              color: '#FFFFFF',
             }}
           >
             {reserve?.status === ReservationStatusType.REJECTED

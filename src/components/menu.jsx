@@ -6,10 +6,17 @@ import { CircleButton } from '../new-architecture/shared';
 import { px } from '../new-architecture/utils';
 import { authActiveType } from '../selectors/auth';
 import { TypesIcon } from '../types/TypesIcon';
+import { eventObjectSelector } from '../selectors/get-event';
+import checkBookingAvailability from '@/helpers/booking/checkBookingAvailability';
 
 export const Menu = ({ activeObjectId }) => {
   const navigate = useNavigate();
   const activeType = useSelector(authActiveType);
+  const object = useSelector(eventObjectSelector);
+
+  const isBookingAvailable =
+    checkBookingAvailability(object) && !['competition', 'guide'].includes(activeType);
+
   const isActiveId = useMemo(
     () => activeObjectId === 100_000_000 || activeObjectId === undefined,
     [activeObjectId],
@@ -22,8 +29,8 @@ export const Menu = ({ activeObjectId }) => {
         alt="cover"
         style={{
           position: 'absolute',
-          top: px(60),
-          minHeight: `calc(100dvh - ${px(60)})`,
+          top: px(0),
+          minHeight: `calc(100dvh)`,
           width: px(320),
           bottom: 0,
           objectFit: 'cover',
@@ -373,7 +380,7 @@ export const Menu = ({ activeObjectId }) => {
               onClick={() => {
                 navigate(`/booking/${activeObjectId}`);
               }}
-              disabled={false}
+              disabled={!isBookingAvailable}
               style={{
                 height: px(50),
                 width: px(50),

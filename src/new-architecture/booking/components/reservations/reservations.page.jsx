@@ -1,4 +1,4 @@
-import React, { useCallback, useLayoutEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useBooking } from '@/new-architecture/booking/hooks';
 import { px } from '@utils';
 import { Header } from '@/new-architecture/booking/shared/header';
@@ -8,7 +8,7 @@ import { Checkbox, DatePicker } from '@components';
 import TypesIcon from '@types/TypesIcon';
 import { isArray } from 'lodash';
 import { useNavigate } from 'react-router-dom';
-
+import 'moment/locale/ru';
 import {
   MonthTypes,
   PlaceTypes,
@@ -47,6 +47,7 @@ import bgBlue from '@assets/images/bg-blue.jpg';
 import { selectionsDate } from '@constants/Component';
 import moment from 'moment';
 import 'moment/locale/ru';
+import { format } from 'date-fns';
 
 const wh100d = '100dvw 100dvh';
 
@@ -482,6 +483,30 @@ export const ReservationPages = () => {
     return [];
   }, [locations]);
 
+  useEffect(() => {
+    if (calendarData.startDate && calendarData.endDate) {
+      const start = {
+        year: moment(calendarData?.startDate).year().toString(),
+        day: moment(calendarData?.startDate).date().toString(),
+        month: MonthTypes[`0${(moment(calendarData?.startDate).month() + 1).toString()}`],
+      };
+
+      const end = {
+        year: moment(calendarData?.endDate).year().toString(),
+        day: moment(calendarData?.endDate).date().toString(),
+        month: MonthTypes[`0${(moment(calendarData?.endDate).month() + 1).toString()}`],
+      };
+
+      setPickerValueStart(start);
+      setPickerValueEnd(end);
+    }
+
+    if (calendarData.startDate === null && calendarData.endDate === null) {
+      setPickerValueStart(DefaultDate);
+      setPickerValueEnd(DefaultDate);
+    }
+  }, [calendarData]);
+
   return (
     <main style={{ background: 'none', borderTopWidth: px(1) }}>
       <div
@@ -822,7 +847,7 @@ export const ReservationPages = () => {
                 height: px(25.16),
               }}
               onClick={() => {
-                setCalendarData({ startDate: null, endDate: null });
+                controller.clear();
               }}
             />
           </ScrollButtonsContainer>
@@ -843,9 +868,6 @@ export const ReservationPages = () => {
         buttonTitle="Применить"
         isDatePeriod
         id={dataPickerId}
-        setDataPickerId={e => {
-          console.log('setDataPickerId e', e);
-        }}
         onClick={e => {
           if (event.target.type !== 'button' && dataPickerId === 1) {
             setDataPickerId(0);
@@ -856,22 +878,37 @@ export const ReservationPages = () => {
           }
 
           if (event.target.type === 'button') {
-            // console.log('calendarData', calendarData);
-            console.log('pickerValueStart', pickerValueStart);
-            moment.locale('ru');
-            // console.log('pickerValueStart', moment(pickerValueStart, 'DD MMMM YYYY HH:mm:ss'));
-            // console.log(
-            //   'pickerValueStart',
-            //   `${pickerValueStart.year}-${new Date(pickerValueStart.month)}-${pickerValueStart.day}`,
-            // );
-            console.log(
-              'pickerValueStart date',
-              moment(
-                `${pickerValueStart.year}-${pickerValueStart.month}-${pickerValueStart.day}`,
-                'DD MMMM YYYY HH:mm:ss',
-              ),
-            );
-            // console.log('pickerValueEnd', pickerValueEnd);
+            const monthMap = {
+              Январь: '1',
+              Февраль: '2',
+              Март: '3',
+              Апрель: '4',
+              Май: '5',
+              Июнь: '6',
+              Июль: '7',
+              Август: '8',
+              Сентябрь: '9',
+              Октябрь: '10',
+              Ноябрь: '11',
+              Декабрь: '12',
+            };
+
+            const startDate = moment(
+              `${pickerValueStart.year}-${monthMap[pickerValueStart.month]}-${pickerValueStart.day}`,
+              'YYYY-MM-DD',
+            ).format('ddd MMM DD YYYY');
+
+            const endDate = moment(
+              `${pickerValueStart.year}-${monthMap[pickerValueEnd.month]}-${pickerValueEnd.day}`,
+              'YYYY-M-DD',
+            ).format('ddd MMM DD YYYY');
+
+            const newCalendarData = {
+              startDate: new Date(startDate),
+              endDate: new Date(endDate),
+            };
+
+            setCalendarData(newCalendarData);
           }
         }}
         isLine

@@ -10,6 +10,7 @@ import { TypesIcon } from '../../../../types/TypesIcon';
 import { CircleButton, Icon } from '../../../shared';
 import { px } from '../../../utils';
 import { useBooking } from '../../hooks';
+import { useNavigate } from 'react-router';
 
 const ReservationStatusType = {
   PENDING: 'PENDING',
@@ -22,6 +23,7 @@ const ReservationStatusType = {
 
 export const GuestCard = ({ reserve, guest }) => {
   const [showAlert, setShowAlert] = useState(false);
+  const navigate = useNavigate();
   const currentTime = new Date();
   const startTime = new Date(reserve?.startDate);
   const dispatch = useDispatch();
@@ -68,7 +70,11 @@ export const GuestCard = ({ reserve, guest }) => {
         borderRadius: px(15),
       }}
     >
-      {activeType && (
+      {(activeType ||
+        (!activeType &&
+          (reserve?.status === ReservationStatusType.CONFIRMED ||
+            reserve?.status === ReservationStatusType.CANCELLED ||
+            reserve?.status === ReservationStatusType.REJECTED))) && (
         <>
           <div style={{ marginBottom: px(20) }}>
             <div>
@@ -142,12 +148,12 @@ export const GuestCard = ({ reserve, guest }) => {
           ) && (
             <div style={{ paddingTop: px(20) }} className="flex flex-col items-center">
               <p
+                className="text-[#FFFFFF] hover:text-[#0A84FE]"
                 style={{
                   marginBottom: px(19),
                   fontSize: px(15),
                   lineHeight: px(20),
                   fontWeight: 400,
-                  color: '#0A84FE',
                 }}
               >
                 КАРТА ГОСТЯ
@@ -208,71 +214,82 @@ export const GuestCard = ({ reserve, guest }) => {
                   );
                 })}
               </div>
-              <div
-                className="flex flex-wrap content-between justify-between"
-                style={{ width: px(118), height: px(89), paddingRight: px(9) }}
-              >
-                <div>
-                  <a
-                    href={`tel:${guest?.phone}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{ pointerEvents: guest?.phone ? 'auto' : 'none' }}
-                  >
-                    <Icon
-                      viewBox="0 0 47 47"
-                      width={px(47)}
-                      height={px(47)}
-                      type={TypesIcon.PHONERED}
-                    />
-                  </a>
+              {!(
+                (reserve?.status === ReservationStatusType.CONFIRMED ||
+                  reserve?.status === ReservationStatusType.CANCELLED ||
+                  reserve?.status === ReservationStatusType.REJECTED) &&
+                !activeType
+              ) && (
+                <div
+                  className="flex flex-wrap content-between justify-between"
+                  style={{ width: px(118), height: px(89), paddingRight: px(9) }}
+                >
+                  <div>
+                    <a
+                      href={`tel:${guest?.phone}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ pointerEvents: guest?.phone ? 'auto' : 'none' }}
+                    >
+                      <Icon
+                        viewBox="0 0 47 47"
+                        width={px(47)}
+                        height={px(47)}
+                        type={TypesIcon.PHONERED}
+                      />
+                    </a>
+                  </div>
+                  <div style={{ paddingTop: px(9) }}>
+                    <a
+                      href={guest?.profile_social?.telegramLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{
+                        pointerEvents: guest?.profile_social?.telegramLink ? 'auto' : 'none',
+                      }}
+                    >
+                      <Icon
+                        viewBox="0 0 50 50"
+                        width={px(29)}
+                        height={px(29)}
+                        type={TypesIcon.TELEGRAM}
+                      />
+                    </a>
+                  </div>
+                  <div style={{ paddingLeft: px(9) }}>
+                    <a
+                      href={guest?.profile_social?.whatsupLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{
+                        pointerEvents: guest?.profile_social?.whatsupLink ? 'auto' : 'none',
+                      }}
+                    >
+                      <Icon
+                        viewBox="0 0 29.865 29.999"
+                        width={px(30)}
+                        height={px(30)}
+                        type={TypesIcon.WHATSAPP}
+                      />
+                    </a>
+                  </div>
+                  <div>
+                    <a
+                      href={guest?.profile_social?.viberLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ pointerEvents: guest?.profile_social?.viberLink ? 'auto' : 'none' }}
+                    >
+                      <Icon
+                        viewBox="0 0 28.814 31.106"
+                        width={px(28.81)}
+                        height={px(31.11)}
+                        type={TypesIcon.VIBERSMALL}
+                      />
+                    </a>
+                  </div>
                 </div>
-                <div style={{ paddingTop: px(9) }}>
-                  <a
-                    href={guest?.profile_social?.telegramLink}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{ pointerEvents: guest?.profile_social?.telegramLink ? 'auto' : 'none' }}
-                  >
-                    <Icon
-                      viewBox="0 0 50 50"
-                      width={px(29)}
-                      height={px(29)}
-                      type={TypesIcon.TELEGRAM}
-                    />
-                  </a>
-                </div>
-                <div style={{ paddingLeft: px(9) }}>
-                  <a
-                    href={guest?.profile_social?.whatsupLink}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{ pointerEvents: guest?.profile_social?.whatsupLink ? 'auto' : 'none' }}
-                  >
-                    <Icon
-                      viewBox="0 0 29.865 29.999"
-                      width={px(30)}
-                      height={px(30)}
-                      type={TypesIcon.WHATSAPP}
-                    />
-                  </a>
-                </div>
-                <div>
-                  <a
-                    href={guest?.profile_social?.viberLink}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{ pointerEvents: guest?.profile_social?.viberLink ? 'auto' : 'none' }}
-                  >
-                    <Icon
-                      viewBox="0 0 28.814 31.106"
-                      width={px(28.81)}
-                      height={px(31.11)}
-                      type={TypesIcon.VIBERSMALL}
-                    />
-                  </a>
-                </div>
-              </div>
+              )}
             </div>
           )}
           {(reserve?.status === ReservationStatusType.START ||
@@ -315,6 +332,30 @@ export const GuestCard = ({ reserve, guest }) => {
               />
             </div>
           )}
+          {(reserve?.status === ReservationStatusType.CONFIRMED ||
+            reserve?.status === ReservationStatusType.CANCELLED ||
+            reserve?.status === ReservationStatusType.REJECTED) &&
+            !activeType && (
+              <div
+                className="flex items-center justify-center"
+                style={{
+                  marginTop: px(30),
+                  width: px(50),
+                  height: px(50),
+                  borderRadius: px(50),
+                  backgroundColor: '#0A84FE',
+                }}
+              >
+                <Icon
+                  onClick={() => navigate('/profile/edit')}
+                  width={px(18.51)}
+                  height={px(23.873)}
+                  viewBox="0 0 18.51 23.873"
+                  fill="#FFFFFF"
+                  type={TypesIcon.PENSIL}
+                />
+              </div>
+            )}
           {/* <p style={{ marginBottom: px(23), fontSize: px(10), lineHeight: px(14) }}>
           ВОЗВРАТ ПОДТВЕРЖДЕН
         </p>

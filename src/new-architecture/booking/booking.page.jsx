@@ -1,99 +1,20 @@
+/* eslint-disable unicorn/prefer-ternary */
 import bgBlue from '@assets/images/bg-blue.jpg';
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
 import { TypesIcon } from '../../types/TypesIcon';
 import { Dropdown, Icon } from '../shared';
 import { px } from '../utils';
-import { CategoryTypes, LocationTypes } from './constants/types';
+import {
+  ArrayOfOffersClient,
+  ArrayOfOffersOwnerFishing,
+  ArrayOfOffersOwnerRest,
+  LocationTypes,
+  PageTypes,
+} from './constants/types';
 import { useBooking } from './hooks';
-import CalendarModal from './shared/calendar-modal/calendar-modal';
 import { Header } from './shared/header';
-
-const fisshingOffer = {
-  name: 'РЫБАЛКА',
-  type: 'FISHING',
-  icon: (
-    <Icon
-      type={TypesIcon.BIGFISH}
-      viewBox="0 0 50.226 22.966"
-      width={px(50.226)}
-      height={px(22.966)}
-    />
-  ),
-  offers: ['МОСТИК', 'НАВЕС', 'ДОМИК', 'FREE ZONE', '...'],
-};
-
-const arrayOfOffersClient = [
-  fisshingOffer,
-  {
-    name: 'ОТДЫХ',
-    type: 'REST',
-    icon: (
-      <Icon type={TypesIcon.RELAX} viewBox="0 0 17.99 42.92" width={px(17.99)} height={px(42.92)} />
-    ),
-    offers: ['ОТЕЛЬ', 'КОТТЕДЖ', 'БЕСЕДКА', 'БАНЯ, САУНА', '...'],
-  },
-  {
-    name: 'УСЛУГИ',
-    type: 'SERVICE',
-    icon: (
-      <Icon type={TypesIcon.BOAT} viewBox="0 0 52.43 42.52" width={px(52.43)} height={px(42.52)} />
-    ),
-    offers: ['ЛОДКА', 'СНАСТИ', 'ПРИКОРМКА', 'ОБОРУДОВАНИЕ', '...'],
-  },
-];
-
-const arrayOfOffersOwnerFishing = [
-  fisshingOffer,
-  {
-    name: 'ПАУЗА',
-    type: 'PAUSE',
-    icon: (
-      <Icon
-        type={TypesIcon.REPAIR}
-        viewBox="0 0 36.96 35.78"
-        width={px(36.96)}
-        height={px(35.78)}
-      />
-    ),
-    offers: ['РЕМОНТ', 'АВАРИЯ', 'УЧЕТ', 'ПЕРЕРЫВ', '...'],
-  },
-  {
-    name: 'СПОРТ',
-    type: 'SPORT',
-    icon: (
-      <Icon type={TypesIcon.COMPETITION} viewBox="0 0 31 35.78" width={px(31)} height={px(35.78)} />
-    ),
-    offers: ['ТУРНИР', 'ЧЕМПИОНАТ', 'СОРЕВНОВАНИЕ', 'ВСТРЕЧА', '...'],
-  },
-];
-
-const arrayOfOffersOwnerRest = [
-  fisshingOffer,
-  {
-    name: 'ОТДЫХ',
-    type: 'REST',
-    icon: (
-      <Icon type={TypesIcon.RELAX} viewBox="0 0 17.99 42.92" width={px(17.99)} height={px(42.92)} />
-    ),
-    offers: ['ОТЕЛЬ', 'КОТТЕДЖ', 'БЕСЕДКА', 'БАНЯ, САУНА', '...'],
-  },
-  {
-    name: 'ПАУЗА',
-    type: 'PAUSE',
-    icon: (
-      <Icon
-        type={TypesIcon.REPAIR}
-        viewBox="0 0 36.96 35.78"
-        width={px(36.96)}
-        height={px(35.78)}
-      />
-    ),
-    offers: ['РЕМОНТ', 'АВАРИЯ', 'УЧЕТ', 'ПЕРЕРЫВ', '...'],
-  },
-];
 
 export const BookingPage = () => {
   const navigate = useNavigate();
@@ -102,9 +23,8 @@ export const BookingPage = () => {
     data: { locations, object, selectedLocationId, user },
   } = useBooking();
 
-  const [typePage, setTypePage] = useState('FISHING');
+  const [typePage, setTypePage] = useState(PageTypes.FISHING);
   const { pathname } = useLocation();
-  const dispatch = useDispatch();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -113,15 +33,15 @@ export const BookingPage = () => {
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
 
   const arrayOfOffers = useMemo(() => {
-    if (typePage === 'OWNERREST') {
-      return arrayOfOffersOwnerRest;
+    if (typePage === PageTypes.OWNERREST) {
+      return ArrayOfOffersOwnerRest;
     }
 
-    if (typePage === 'OWNERFISHING') {
-      return arrayOfOffersOwnerFishing;
+    if (typePage === PageTypes.OWNERFISHING) {
+      return ArrayOfOffersOwnerFishing;
     }
 
-    return arrayOfOffersClient;
+    return ArrayOfOffersClient;
   }, [typePage]);
 
   const defaultDropdownElement = useMemo(
@@ -137,7 +57,7 @@ export const BookingPage = () => {
     }
   }, [object]);
 
-  const buttonIsActive = useCallback(
+  const buttonIsDisabled = useCallback(
     (el, locationsFound) => {
       if (isUserOwnerObject && el.type === LocationTypes.SERVICE) {
         return true;
@@ -147,28 +67,78 @@ export const BookingPage = () => {
         return false;
       }
 
-      if (el.type === LocationTypes.SERVICE) {
-        return false;
+      if (locationsFound?.sections?.length <= 0) {
+        return true;
+      }
+
+      if (locationsFound?.allowanceSectionGroups.length > 0) {
+        const isAllowance = locationsFound.sections.some(section => {
+          const allowance = locationsFound.allowanceSectionGroups.find(
+            allowanceGroup => section.sectionAllowanceGroupId === allowanceGroup.id,
+          );
+
+          return allowance === undefined ? false : allowance.isOpen;
+        });
+        if (!isAllowance) {
+          return true;
+        }
+        // eslint-disable-next-line no-else-return
+      } else {
+        return true;
+      }
+
+      if (locationsFound?.prices?.length > 0) {
+        const isPrice = locationsFound.prices.some(price =>
+          price.rates.some(rate =>
+            locationsFound.type === LocationTypes.FISHING
+              ? [rate.isCaught, rate.isHelp, rate.isWithNorm, rate.isWithoutNorm].includes(true) ||
+                rate.customRates.some(customRate => customRate.checked === true)
+              : !!rate.cost,
+          ),
+        );
+        if (!isPrice) {
+          return true;
+        }
+      } else {
+        // eslint-disable-next-line no-else-return
+        return true;
       }
 
       if (
-        (el.type === LocationTypes.REST || el.type === LocationTypes.SERVICE) &&
-        locationsFound?.sections?.lenght <= 0
+        el.type === LocationTypes.PAUSE ||
+        el.type === LocationTypes.SPORT ||
+        el.type === LocationTypes.SERVICE
       ) {
         return false;
       }
 
       return !locationsFound;
     },
-    [locations],
+    [isUserOwnerObject],
   );
 
   const getButtonsOffers = () =>
     arrayOfOffers.map(el => {
-      const locationsFound = locations?.find(item => item.type === el.type);
+      let locationsFound = null;
+
+      // eslint-disable-next-line no-restricted-syntax
+      for (const location of locations || []) {
+        if (!locationsFound && location.type === el.type) {
+          locationsFound = location;
+        }
+        if (
+          location.id === selectedLocationId &&
+          location.type === el.type &&
+          location.type === LocationTypes.FISHING
+        ) {
+          locationsFound = location;
+          break;
+        }
+      }
 
       const changeLocation = () => {
         if (!el.selected) {
+          // eslint-disable-next-line no-param-reassign
           el.selected = true;
           setBooking({ selectedLocationId: locationsFound?.id });
         }
@@ -182,18 +152,32 @@ export const BookingPage = () => {
 
       const fishingHandlerOwner = () => {
         if (typePage === LocationTypes.FISHING) {
-          changeLocation();
-          setTypePage('OWNERFISHING');
+          if (el.type === LocationTypes.FISHING) {
+            setTypePage(PageTypes.OWNERFISHING);
+          } else {
+            changeLocation();
+          }
+
           return;
         }
 
-        if (typePage === 'OWNERREST') {
+        if (typePage === PageTypes.OWNERREST) {
           changeLocation();
-          setTypePage('OWNERFISHING');
+          setTypePage(PageTypes.OWNERFISHING);
           return;
         }
 
-        moveToFilter();
+        if (
+          el.type === LocationTypes.FISHING &&
+          locations.find(item => item.id === selectedLocationId).type === LocationTypes.FISHING
+        ) {
+          // eslint-disable-next-line no-param-reassign
+          el.selected = true;
+          moveToFilter();
+
+          return;
+        }
+
         changeLocation();
       };
 
@@ -202,6 +186,7 @@ export const BookingPage = () => {
           el.type === LocationTypes.FISHING &&
           locations.find(item => item.id === selectedLocationId).type === LocationTypes.FISHING
         ) {
+          // eslint-disable-next-line no-param-reassign
           el.selected = true;
           moveToFilter();
 
@@ -213,12 +198,12 @@ export const BookingPage = () => {
 
       const restHandlerOwner = () => {
         if (typePage === LocationTypes.FISHING) {
-          setTypePage('OWNERREST');
+          setTypePage(PageTypes.OWNERREST);
           changeLocation();
           return;
         }
 
-        if (typePage === 'OWNERREST') {
+        if (typePage === PageTypes.OWNERREST) {
           changeLocation();
           moveToFilter();
         }
@@ -248,6 +233,7 @@ export const BookingPage = () => {
         navigate(`/booking/${object?.id}/filter`);
       };
 
+      // eslint-disable-next-line sonarjs/no-identical-functions
       const pauseRestHandler = () => {
         setBooking({
           pauseSportPageType: LocationTypes.PAUSE,
@@ -259,10 +245,11 @@ export const BookingPage = () => {
         <button
           // eslint-disable-next-line jsx-a11y/mouse-events-have-key-events
           onMouseOver={() => {
+            // eslint-disable-next-line no-param-reassign
             el.selected = false;
           }}
           key={el.name}
-          disabled={buttonIsActive(el, locationsFound)}
+          disabled={buttonIsDisabled(el, locationsFound)}
           onClick={() => {
             // allHandle();
             if (el.type === LocationTypes.FISHING && isUserOwnerObject) {
@@ -278,11 +265,11 @@ export const BookingPage = () => {
               restHandlerClient();
             }
 
-            if (el.type === LocationTypes.PAUSE && typePage === 'OWNERFISHING') {
+            if (el.type === LocationTypes.PAUSE && typePage === PageTypes.OWNERFISHING) {
               pauseFishingHandler();
             }
 
-            if (el.type === LocationTypes.PAUSE && typePage === 'OWNERREST') {
+            if (el.type === LocationTypes.PAUSE && typePage === PageTypes.OWNERREST) {
               pauseRestHandler();
             }
 
@@ -295,7 +282,7 @@ export const BookingPage = () => {
             }
           }}
           className={
-            buttonIsActive(el, locationsFound)
+            buttonIsDisabled(el, locationsFound)
               ? 'border-[#444444]'
               : `border-[#444444] 
               ${el.type === LocationTypes.PAUSE ? 'hover:border-[#FAFA06]' : 'hover:border-[#0A84FE]'} 
@@ -310,7 +297,7 @@ export const BookingPage = () => {
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            opacity: buttonIsActive(el, locationsFound) ? '50%' : '100%',
+            opacity: buttonIsDisabled(el, locationsFound) ? '50%' : '100%',
           }}
         >
           <div
@@ -346,20 +333,34 @@ export const BookingPage = () => {
     <main
       style={{
         background: 'none',
+        position: 'relative',
       }}
     >
-      <Header
-        backHandler={() => {
-          if (typePage === 'OWNERFISHING' || typePage === 'OWNERREST') {
-            setTypePage('FISHING');
-            return;
-          }
-
-          navigate(`/object/${object?.id}`);
+      <div
+        style={{
+          position: 'fixed',
+          top: 0,
+          width: px(320),
+          zIndex: 20,
+          backgroundColor: '#FFFFFF',
         }}
-        showLeftBackButton={typePage === 'OWNERFISHING' || typePage === 'OWNERREST'}
-        showHeaderTitle
-      />
+      >
+        <Header
+          backHandler={() => {
+            if (typePage === PageTypes.OWNERFISHING || typePage === PageTypes.OWNERREST) {
+              setTypePage(PageTypes.FISHING);
+              return;
+            }
+
+            navigate(`/object/${object?.id}`);
+          }}
+          showLeftBackButton={
+            typePage === PageTypes.OWNERFISHING || typePage === PageTypes.OWNERREST
+          }
+          showHeaderTitle
+        />
+      </div>
+
       <div
         style={{
           position: 'fixed',
@@ -375,7 +376,7 @@ export const BookingPage = () => {
         <div
           className="flex"
           style={{
-            paddingTop: px(29),
+            paddingTop: px(90),
             paddingRight: px(46),
             paddingLeft: px(42),
           }}
@@ -413,6 +414,7 @@ export const BookingPage = () => {
               value={selectedLocationId}
               onChange={val => {
                 setBooking({ selectedLocationId: val });
+                setTypePage('FISHING');
               }}
             />
           </div>

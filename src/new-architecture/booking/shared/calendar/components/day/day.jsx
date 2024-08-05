@@ -86,18 +86,20 @@ const TimeArc = ({ start, end, defaultColor = '#39CA1C', overtimeColor = '#0A84F
 
   return (
     <svg viewBox="0 0 38 38" xmlns="http://www.w3.org/2000/svg" className="absolute h-full w-full">
-      <g transform="rotate(-90)" style={{ transformOrigin: '50% 50%' }}>
-        {arcs.map(({ length, color }, index) => (
-          <Arc
-            key={`${index}-arc-${length}`}
-            color={color}
-            length={length}
-            dashOffset={dashOffset}
-          />
-        ))}
-        {secondPoint && <Point angle={endAngle} color={secondPoint} />}
-        {firstPoint && <Point angle={startAngle} color={firstPoint} />}
-      </g>
+      {startAngle !== null && endAngle !== null && (
+        <g transform="rotate(-90)" style={{ transformOrigin: '50% 50%' }}>
+          {arcs.map(({ length, color }, index) => (
+            <Arc
+              key={`${index}-arc-${length}`}
+              color={color}
+              length={length}
+              dashOffset={dashOffset}
+            />
+          ))}
+          {secondPoint && <Point angle={endAngle} color={secondPoint} />}
+          {firstPoint && <Point angle={startAngle} color={firstPoint} />}
+        </g>
+      )}
     </svg>
   );
 };

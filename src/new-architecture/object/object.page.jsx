@@ -37,6 +37,8 @@ import { ObjectOffersModal } from './components/object-offers-modal';
 import { useObject } from './hooks';
 import { setObjectReservationsPreview } from '@actions/booking';
 import { getObjectBlock, getObjectPenalty } from '@api/booking';
+import moment from 'moment/moment';
+import checkBookingAvailability from '@/helpers/booking/checkBookingAvailability';
 
 export const ObjectPage = () => {
   const navigate = useNavigate();
@@ -68,6 +70,9 @@ export const ObjectPage = () => {
   const [eventType, setEventType] = useState();
   const [showClubCards, setShowClubCards] = useState(false);
   const [activeTab, setActiveTab] = useState('');
+
+  const isBookingAvailable = checkBookingAvailability(object);
+
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
@@ -121,7 +126,6 @@ export const ObjectPage = () => {
       }
 
       getObjectBlock({ id: object?.id }).then(responceBlock => {
-        console.log('responceBlock', responceBlock.data);
         if (responceBlock.data) {
           navigate(`/booking/${object?.id}`);
         }
@@ -297,9 +301,10 @@ export const ObjectPage = () => {
                 >
                   <button
                     type="button"
-                    className="flex cursor-pointer items-center overflow-hidden border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE]"
+                    className={`flex cursor-pointer items-center overflow-hidden border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE] ${!isBookingAvailable ? 'opacity-30' : ''}`}
                     style={{ height: px(50), fontSize: px(20), borderRadius: px(100) }}
                     onClick={openBooking}
+                    disabled={!isBookingAvailable}
                   >
                     <span
                       className="flex h-full items-center bg-[#0A84FE]"
@@ -868,19 +873,22 @@ export const ObjectPage = () => {
                           </p>
                           <div className="relative">
                             <div
-                              className="absolute flex"
-                              style={{ left: px(75), gap: px(10), top: px(116), zIndex: 5 }}
+                              className="absolute flex w-full items-center justify-center"
+                              style={{ gap: px(10), top: px(116), zIndex: 5 }}
                             >
-                              <CircleButton
-                                onClick={openBooking}
-                                icon={{
-                                  type: TypesIcon.CHAIR,
-                                  viewBox: '0 0 24.1 26.8',
-                                  width: px(24.1),
-                                  height: px(26.8),
-                                }}
-                                className="!bg-[#0A84FE]"
-                              />
+                              {isBookingAvailable ? (
+                                <CircleButton
+                                  onClick={openBooking}
+                                  icon={{
+                                    type: TypesIcon.CHAIR,
+                                    viewBox: '0 0 24.1 26.8',
+                                    width: px(24.1),
+                                    height: px(26.8),
+                                  }}
+                                  className="!bg-[#0A84FE]"
+                                />
+                              ) : null}
+
                               <CircleButton
                                 onClick={() => setShowAdPopup(true)}
                                 icon={{
@@ -1221,6 +1229,7 @@ export const ObjectPage = () => {
               setActiveLocation={setActiveLocation}
               setShowSearch={setShowSearch}
               event={object}
+              onBook={openBooking}
             />
             {showVideo && video && (
               <video
