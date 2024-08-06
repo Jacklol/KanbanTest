@@ -1476,11 +1476,7 @@ export const SectorSelection = () => {
                           order: isObjectSearch ? 0 : 1,
                         }}
                       >
-                        <Swiper
-                          spaceBetween={3}
-                          slidesPerView={3}
-                          style={{ marginTop: px(-5), marginLeft: px(-5) }}
-                        >
+                        <Swiper spaceBetween={0} slidesPerView={3}>
                           {filteredSectors.map(item => (
                             <SwiperSlide
                               key={
@@ -1488,7 +1484,6 @@ export const SectorSelection = () => {
                                   ? item?.time?.id
                                   : item?.id
                               }
-                              style={{ paddingTop: px(5), paddingLeft: px(5) }}
                             >
                               <div
                                 style={{
