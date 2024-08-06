@@ -1668,7 +1668,6 @@ export const SectorSelection = () => {
               }}
             />
           )}
-          )}
           {showButtonSportPauseForOwner && !showButtonSportPauseForOwner.competitionId && (
             <div
               className="flex items-center justify-center bg-white"
@@ -1697,40 +1696,41 @@ export const SectorSelection = () => {
               </div>
             </div>
           )}
-          {showButtonSportPauseForOwner && (
-            <CircleButton
-              icon={{
-                type: TypesIcon.PENSIL,
-                viewBox: '0 0 18.51 23.87',
-                width: px(18.51),
-                height: px(23.87),
-                fill: '#0D84FB',
-              }}
-              onClick={() => {
-                if (isUserOwnerObject) {
-                  setBooking({
-                    competitionData: {
-                      pauseSportPageType:
-                        showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
-                          ? LocationTypes.SPORT
-                          : LocationTypes.PAUSE,
-                      competitionId: showButtonSportPauseForOwner?.id,
-                      startDate: showButtonSportPauseForOwner.startDate,
-                      endDate: showButtonSportPauseForOwner.endDate,
-                    },
-                  });
-                  navigate(`/booking/${object?.id}/pause-sport`);
-                }
-
-                if (!isUserOwnerObject) {
-                  // eslint-disable-next-line unicorn/no-lonely-if
-                  if (showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT) {
-                    navigate(`competition/${showButtonSportPauseForOwner?.id}`);
+          {showButtonSportPauseForOwner ||
+            (multySelectSectors?.length > 0 && isUserOwnerObject && (
+              <CircleButton
+                icon={{
+                  type: TypesIcon.PENSIL,
+                  viewBox: '0 0 18.51 23.87',
+                  width: px(18.51),
+                  height: px(23.87),
+                  fill: '#0D84FB',
+                }}
+                onClick={() => {
+                  if (isUserOwnerObject) {
+                    setBooking({
+                      competitionData: {
+                        pauseSportPageType:
+                          showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
+                            ? LocationTypes.SPORT
+                            : LocationTypes.PAUSE,
+                        competitionId: showButtonSportPauseForOwner?.id,
+                        startDate: showButtonSportPauseForOwner.startDate,
+                        endDate: showButtonSportPauseForOwner.endDate,
+                      },
+                    });
+                    navigate(`/booking/${object?.id}/pause-sport`);
                   }
-                }
-              }}
-            />
-          )}
+
+                  if (!isUserOwnerObject) {
+                    // eslint-disable-next-line unicorn/no-lonely-if
+                    if (showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT) {
+                      navigate(`competition/${showButtonSportPauseForOwner?.id}`);
+                    }
+                  }
+                }}
+              />
+            ))}
           {showButtonSportPauseForClient && (
             <CircleButton
               icon={{
