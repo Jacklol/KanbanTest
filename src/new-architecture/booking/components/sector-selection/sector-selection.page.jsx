@@ -779,7 +779,7 @@ export const SectorSelection = () => {
           (item?.type === ReservetionsTypes.DEFAULT && ''),
         canBookFirstDay: true,
         canBookLastDay: true,
-        canOwnerBook: false,
+        canOwnerBook: true,
       }));
 
     if (data && !selectedSector?.id && filteredDataForSportAndPause?.length > 0) {
@@ -1642,7 +1642,7 @@ export const SectorSelection = () => {
             />
           )}
 
-          {selectedSector?.id && calendarData && (
+          {selectedSector?.id && calendarData?.startDate && (
             <CircleButton
               icon={{
                 type: TypesIcon.INFOCURSIVE,
@@ -1667,7 +1667,7 @@ export const SectorSelection = () => {
               navigate(`/object/${object?.id}`);
             }}
           />
-          {showButtonSportPauseForOwner && !showButtonSportPauseForOwner.competitionId && (
+          {showButtonSportPauseForOwner && !showButtonSportPauseForOwner?.competitionId && (
             <div
               className="flex items-center justify-center bg-white"
               style={{ height: px(50), width: px(50), borderRadius: px(25) }}
