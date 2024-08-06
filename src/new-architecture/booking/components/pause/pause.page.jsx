@@ -297,13 +297,17 @@ export const PauseSportPage = () => {
             borderRadius={0}
             disabled={!fields?.isClose}
             onClick={() => {
-              const requestData = {
-                sectionIds: multySelectSectors.flatMap(({ id }) => id),
-                startDate: fields?.startDate,
-                endDate: fields?.endDate,
-                firstDay: fields?.firstDay,
-                lastDay: fields?.lastDay,
-              };
+              let requestData = null;
+
+              if (multySelectSectors instanceof Object) {
+                requestData = {
+                  sectionIds: multySelectSectors.flatMap(({ id }) => id),
+                  startDate: fields?.startDate,
+                  endDate: fields?.endDate,
+                  firstDay: fields?.firstDay,
+                  lastDay: fields?.lastDay,
+                };
+              }
 
               dispatch(
                 pauseSportPageType === LocationTypes.PAUSE
