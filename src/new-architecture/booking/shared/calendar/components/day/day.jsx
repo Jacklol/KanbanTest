@@ -149,7 +149,8 @@ export const Day = ({
               key={id}
               className="absolute flex items-center justify-center rounded-full"
               aria-hidden
-              onClick={() => {
+              onClick={e => {
+                e.stopPropagation();
                 if (event.onClick) event.onClick();
               }}
               style={{
