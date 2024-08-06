@@ -37,7 +37,10 @@ export const GuestCard = ({ reserve, guest }) => {
     return count;
   }, [JSON.stringify(guest), JSON.stringify(reserve)]);
 
-  const difference = useMemo(() => startTime - currentTime, [startTime, currentTime]);
+  const timeDifferenceStartCurrent = useMemo(
+    () => startTime - currentTime,
+    [startTime, currentTime],
+  );
 
   useEffect(() => {
     if (!activeType) dispatch(getFavourites());
@@ -49,7 +52,7 @@ export const GuestCard = ({ reserve, guest }) => {
       style={{
         width: px(140),
         height: px(
-          (reserve?.status === ReservationStatus.CONFIRMED && difference < 0) ||
+          (reserve?.status === ReservationStatus.CONFIRMED && timeDifferenceStartCurrent < 0) ||
             reserve?.status === ReservationStatus.START
             ? 250
             : 388,
@@ -135,7 +138,7 @@ export const GuestCard = ({ reserve, guest }) => {
           </div>
           {!(
             reserve?.status === ReservationStatus.START ||
-            (reserve?.status === ReservationStatus.CONFIRMED && difference < 0)
+            (reserve?.status === ReservationStatus.CONFIRMED && timeDifferenceStartCurrent < 0)
           ) && (
             <div style={{ paddingTop: px(20) }} className="flex flex-col items-center">
               <p
@@ -205,7 +208,8 @@ export const GuestCard = ({ reserve, guest }) => {
                   );
                 })}
               </div>
-              {((reserve?.status === ReservationStatus.CONFIRMED && difference > 0) ||
+              {((reserve?.status === ReservationStatus.CONFIRMED &&
+                timeDifferenceStartCurrent > 0) ||
                 reserve?.status === ReservationStatus.COMPLETE) &&
                 activeType && (
                   <div
@@ -283,7 +287,8 @@ export const GuestCard = ({ reserve, guest }) => {
             </div>
           )}
           {(reserve?.status === ReservationStatus.START ||
-            (reserve?.status === ReservationStatus.CONFIRMED && difference < 0)) && (
+            (reserve?.status === ReservationStatus.CONFIRMED &&
+              timeDifferenceStartCurrent < 0)) && (
             <div>
               <p
                 style={{
@@ -326,7 +331,7 @@ export const GuestCard = ({ reserve, guest }) => {
               />
             </div>
           )}
-          {((reserve?.status === ReservationStatus.CONFIRMED && difference > 0) ||
+          {((reserve?.status === ReservationStatus.CONFIRMED && timeDifferenceStartCurrent > 0) ||
             reserve?.status === ReservationStatus.CANCELLED ||
             reserve?.status === ReservationStatus.REJECTED) &&
             !activeType && (

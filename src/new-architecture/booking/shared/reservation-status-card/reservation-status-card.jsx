@@ -30,7 +30,10 @@ export const ReservationStatusCard = ({ reserve }) => {
     updateFunction: updateBookingFunc,
   } = useBooking();
 
-  const difference = useMemo(() => startTime - currentTime, [startTime, currentTime]);
+  const timeDifferenceStartCurrent = useMemo(
+    () => startTime - currentTime,
+    [startTime, currentTime],
+  );
 
   const hoursUntil = useMemo(
     () => Math.trunc((startTime - currentTime) / (1000 * 60 * 60)),
@@ -66,7 +69,7 @@ export const ReservationStatusCard = ({ reserve }) => {
       style={{
         width: px(140),
         height: px(
-          (reserve?.status === ReservationStatusType.CONFIRMED && difference < 0) ||
+          (reserve?.status === ReservationStatusType.CONFIRMED && timeDifferenceStartCurrent < 0) ||
             reserve?.status === ReservationStatusType.START
             ? 250
             : 388,
@@ -224,7 +227,7 @@ export const ReservationStatusCard = ({ reserve }) => {
         </>
       )}
       {/* Предстоящее */}
-      {reserve?.status === ReservationStatusType.CONFIRMED && difference > 0 && (
+      {reserve?.status === ReservationStatusType.CONFIRMED && timeDifferenceStartCurrent > 0 && (
         <>
           <div style={{ marginBottom: px(40) }}>
             <Icon viewBox="0 0 41 41" width={px(41)} height={px(41)} type={TypesIcon.REDCLOSEMIN} />
@@ -329,7 +332,7 @@ export const ReservationStatusCard = ({ reserve }) => {
       )}
 
       {/* CURRENT */}
-      {((reserve?.status === ReservationStatusType.CONFIRMED && difference < 0) ||
+      {((reserve?.status === ReservationStatusType.CONFIRMED && timeDifferenceStartCurrent < 0) ||
         reserve?.status === ReservationStatusType.START) && (
         <>
           <div style={{ marginBottom: px(19) }}>
