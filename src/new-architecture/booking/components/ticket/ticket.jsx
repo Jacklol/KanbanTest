@@ -10,6 +10,7 @@ import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
 import { DraggableModal } from '../../../shared/modal';
 import { ReservationStatus } from '../../constants/types';
 import { useBooking } from '../../hooks';
+import { Banner } from '@components';
 
 export const Tiket = () => {
   const {
@@ -188,14 +189,11 @@ export const Tiket = () => {
             </div>
             <div
               style={{
-                width: px(290),
-                height: px(85),
-                backgroundImage: `url(${banner})`,
-                backgroundRepeat: 'no-repeat',
-                backgroundSize: '100dvh',
                 marginBottom: px(14),
               }}
-            />
+            >
+              <Banner />
+            </div>
             <div className="flex justify-center">
               {isUserOwnerObject && (
                 <div>
