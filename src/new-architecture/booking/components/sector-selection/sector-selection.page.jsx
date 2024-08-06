@@ -676,7 +676,7 @@ export const SectorSelection = () => {
       });
     }
 
-    return sectors.filter(el => el.price);
+    return sectors.filter(el => el.price > 0);
   }, [
     selectedSections,
     filterData,
