@@ -731,6 +731,7 @@ export const SectorSelection = () => {
                 startDate: new Date(item.startDate),
                 endDate: new Date(item.endDate),
                 firstDay: item.firstDay,
+                lastDay: item.lastDay,
               });
             }
 
@@ -741,7 +742,7 @@ export const SectorSelection = () => {
                 startDate: new Date(item.startDate),
                 endDate: new Date(item.endDate),
                 firstDay: item.firstDay,
-                lastDay: item.lastDay || false,
+                lastDay: item.lastDay,
                 competitionId: item?.competition?.id,
               });
             }
@@ -772,15 +773,13 @@ export const SectorSelection = () => {
 
           return null;
         },
-        competition: item?.type === ReservetionsTypes.SPORT ? item?.competition : true,
-        // TODO: point color '#FE00FF' if item?.competition false
         color:
           (item?.type === ReservetionsTypes.PAUSE && '#FAFA06') ||
           (item?.type === ReservetionsTypes.SPORT && '#FE00FF') ||
           (item?.type === ReservetionsTypes.DEFAULT && ''),
-        canBookFirstDay: item?.firstDay,
+        canBookFirstDay: true,
         canBookLastDay: true,
-        canOwnerBook: false,
+        canOwnerBook: true,
       }));
 
     if (data && !selectedSector?.id && filteredDataForSportAndPause?.length > 0) {
@@ -836,6 +835,7 @@ export const SectorSelection = () => {
         endTime = multySelectSectorsTime.at(-1)?.time?.end;
       }
     }
+
     return (
       <Calendar
         startTime={startTime}
@@ -843,7 +843,9 @@ export const SectorSelection = () => {
         multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
         value={calendarData}
         horizontal={isHorisontal}
-        ownerView={isUserOwnerObject}
+        ownerView={
+          filterData?.seletedTariff?.type === PeriodType.TWHOUR ? false : isUserOwnerObject
+        }
         onController={setController}
         onChange={value => {
           calendarOnchangeHandler(value);
@@ -1465,11 +1467,7 @@ export const SectorSelection = () => {
                           order: isObjectSearch ? 0 : 1,
                         }}
                       >
-                        <Swiper
-                          spaceBetween={3}
-                          slidesPerView={3}
-                          style={{ marginTop: px(-5), marginLeft: px(-5) }}
-                        >
+                        <Swiper spaceBetween={0} slidesPerView={3}>
                           {filteredSectors.map(
                             item =>
                               item?.price !== 0 && (
@@ -1480,7 +1478,6 @@ export const SectorSelection = () => {
                                       ? item?.time?.id
                                       : item?.id
                                   }
-                                  style={{ paddingTop: px(5), paddingLeft: px(5) }}
                                 >
                                   <div
                                     style={{
@@ -1648,7 +1645,7 @@ export const SectorSelection = () => {
             />
           )}
 
-          {selectedSector?.id && calendarData && (
+          {selectedSector?.id && calendarData?.startDate && (
             <CircleButton
               icon={{
                 type: TypesIcon.INFOCURSIVE,
@@ -1662,18 +1659,21 @@ export const SectorSelection = () => {
               }}
             />
           )}
-          <CircleButton
-            icon={{
-              type: TypesIcon.EYEICONBLUE,
-              viewBox: '0 0 26.47 16.87',
-              width: px(26.47),
-              height: px(16.87),
-            }}
-            onClick={() => {
-              navigate(`/object/${object?.id}`);
-            }}
-          />
-          {showButtonSportPauseForOwner && !showButtonSportPauseForOwner.competitionId && (
+          {selectedSector.id && (
+            <CircleButton
+              icon={{
+                type: TypesIcon.EYEICONBLUE,
+                viewBox: '0 0 26.47 16.87',
+                width: px(26.47),
+                height: px(16.87),
+              }}
+              onClick={() => {
+                navigate(`/object/${object?.id}`);
+              }}
+            />
+          )}
+
+          {showButtonSportPauseForOwner && !showButtonSportPauseForOwner?.competitionId && (
             <div
               className="flex items-center justify-center bg-white"
               style={{ height: px(50), width: px(50), borderRadius: px(25) }}
