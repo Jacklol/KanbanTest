@@ -85,15 +85,6 @@ export const TariffCard = ({
     </p>
 
     <div>
-      <p
-        style={{
-          fontSize: px(10),
-          lineHeight: px(13),
-        }}
-        className="font-light text-[#FFFFFF] opacity-50"
-      >
-        стоимость от
-      </p>
       {priceDiscountAction === 'discount' && (
         <p
           style={{
