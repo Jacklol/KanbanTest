@@ -309,7 +309,6 @@ export const GuestCard = ({ reserve, guest }) => {
                   fontSize: px(15),
                   lineHeight: px(20),
                   fontWeight: 400,
-                  // color: '#0A84FE',
                   textAlign: 'center',
                 }}
                 onClick={() => {
