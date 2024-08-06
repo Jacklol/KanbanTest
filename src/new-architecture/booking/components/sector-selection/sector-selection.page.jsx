@@ -1043,9 +1043,39 @@ export const SectorSelection = () => {
     [selectedSector],
   );
 
-  const renderHeaderRightIcon = useMemo(
-    () =>
-      selectedSector?.id && (
+  const renderHeaderRightIcon = useMemo(() => {
+    if (selectedSector?.place?.find(item => item === 'free')) {
+      return (
+        <div
+          aria-hidden
+          onClick={() => {
+            window.location.href = `#${multySelectSectors[0]?.id || multySelectSectorsTime[0]?.id}`;
+          }}
+          className="relative"
+          style={{
+            width: px(45),
+            height: px(45),
+            borderWidth: px(1),
+            borderColor: '#0A84FE',
+            borderRadius: px(5),
+            padding: px(4),
+          }}
+        >
+          <div
+            style={{
+              width: px(3),
+              height: px(3),
+              transform: 'scale(0.8) translate(110%, -80%)',
+            }}
+          >
+            {iconMode('black')}
+          </div>
+        </div>
+      );
+    }
+
+    if (selectedSector?.id) {
+      return (
         <div
           aria-hidden
           onClick={() => {
@@ -1142,9 +1172,9 @@ export const SectorSelection = () => {
             </span>
           </div>
         </div>
-      ),
-    [selectedSector, JSON.stringify(multySelectSectors), JSON.stringify(multySelectSectorsTime)],
-  );
+      );
+    }
+  }, [selectedSector, JSON.stringify(multySelectSectors), JSON.stringify(multySelectSectorsTime)]);
 
   const renderIconInMenu = useMemo(() => {
     if (selectedSector?.id && iconMode('white')) {
