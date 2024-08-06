@@ -835,6 +835,7 @@ export const SectorSelection = () => {
         endTime = multySelectSectorsTime.at(-1)?.time?.end;
       }
     }
+
     return (
       <Calendar
         startTime={startTime}
@@ -842,7 +843,9 @@ export const SectorSelection = () => {
         multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
         value={calendarData}
         horizontal={isHorisontal}
-        ownerView={isUserOwnerObject}
+        ownerView={
+          filterData?.seletedTariff?.type === PeriodType.TWHOUR ? false : isUserOwnerObject
+        }
         onController={setController}
         onChange={value => {
           calendarOnchangeHandler(value);
