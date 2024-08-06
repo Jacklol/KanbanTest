@@ -1376,10 +1376,9 @@ export const SectorSelection = () => {
                   {renderIconInMenu}
                   {(multySelectSectors?.length > 1 || multySelectSectorsTime?.length > 1) &&
                     multySelectSectors?.[0]?.watersideObject.length === 0 &&
-                    (multySelectSectors?.[0]?.place?.includes('pontoon') ||
-                      multySelectSectors?.[0]?.place?.includes('bridge') ||
-                      multySelectSectors?.[0]?.place?.includes('english') ||
-                      multySelectSectors?.[0]?.place?.includes('wild')) && (
+                    multySelectSectors?.[0]?.place?.some(el =>
+                      ['pontoon', 'bridge', 'english', 'wild'].includes(el),
+                    ) && (
                       <div
                         className="absolute"
                         style={{
