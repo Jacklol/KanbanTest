@@ -93,7 +93,7 @@ export const SectorSelection = () => {
   const [sortShow, setSortShow] = useState(false);
   const [sortSelectedValue, setSortSelectedValue] = useState(SORT_TYPES.DEFAULT);
   const [calendarData, setCalendarData] = useState({ startDate: null, endDate: null });
-  const [isHorisontalSectorView, setIsHorisontalSectorView] = useState(false);
+  const [isHorisontalSectorView, setIsHorisontalSectorView] = useState(true);
   const [selectedSector, setSelectedSector] = useState(false);
   const [multySelectSectors, setMultySelectSectors] = useState([]);
   const [multySelectSectorsTime, setMultySelectSectorsTime] = useState([]);
@@ -1633,7 +1633,7 @@ export const SectorSelection = () => {
             />
           )}
 
-          {isObjectSearch && (
+          {isObjectSearch && filteredSectors.length >= 2 && (
             <CircleButton
               className={isHorisontalSectorView ? 'rotate-90' : ''}
               icon={{
