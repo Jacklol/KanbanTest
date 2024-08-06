@@ -836,6 +836,7 @@ export const SectorSelection = () => {
         endTime = multySelectSectorsTime.at(-1)?.time?.end;
       }
     }
+
     return (
       <Calendar
         startTime={startTime}
@@ -843,7 +844,9 @@ export const SectorSelection = () => {
         multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
         value={calendarData}
         horizontal={isHorisontal}
-        ownerView={isUserOwnerObject}
+        ownerView={
+          filterData?.seletedTariff?.type === PeriodType.TWHOUR ? false : isUserOwnerObject
+        }
         onController={setController}
         onChange={value => {
           calendarOnchangeHandler(value);
@@ -1629,7 +1632,6 @@ export const SectorSelection = () => {
               }}
             />
           )}
-
           {isObjectSearch && filteredSectors.length >= 2 && (
             <CircleButton
               className={isHorisontalSectorView ? 'rotate-90' : ''}
@@ -1644,7 +1646,6 @@ export const SectorSelection = () => {
               }}
             />
           )}
-
           {selectedSector?.id && calendarData?.startDate && !isPagePauseOrSport && (
             <CircleButton
               icon={{
@@ -1659,7 +1660,7 @@ export const SectorSelection = () => {
               }}
             />
           )}
-          {!isPagePauseOrSport && (
+          {!isPagePauseOrSport && selectedSector.id && (
             <CircleButton
               icon={{
                 type: TypesIcon.EYEICONBLUE,
@@ -1672,7 +1673,7 @@ export const SectorSelection = () => {
               }}
             />
           )}
-
+          )}
           {showButtonSportPauseForOwner && !showButtonSportPauseForOwner.competitionId && (
             <div
               className="flex items-center justify-center bg-white"
