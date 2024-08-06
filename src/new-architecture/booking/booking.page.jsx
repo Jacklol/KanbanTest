@@ -23,7 +23,7 @@ export const BookingPage = () => {
     data: { locations, object, selectedLocationId, user },
   } = useBooking();
 
-  const [typePage, setTypePage] = useState(PageTypes.FISHING);
+  const [typePage, setTypePage] = useState(LocationTypes.FISHING);
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -348,7 +348,7 @@ export const BookingPage = () => {
         <Header
           backHandler={() => {
             if (typePage === PageTypes.OWNERFISHING || typePage === PageTypes.OWNERREST) {
-              setTypePage(PageTypes.FISHING);
+              setTypePage(LocationTypes.FISHING);
               return;
             }
 
@@ -414,7 +414,7 @@ export const BookingPage = () => {
               value={selectedLocationId}
               onChange={val => {
                 setBooking({ selectedLocationId: val });
-                setTypePage('FISHING');
+                setTypePage(LocationTypes.FISHING);
               }}
             />
           </div>
