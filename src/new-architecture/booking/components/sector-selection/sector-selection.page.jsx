@@ -99,6 +99,7 @@ export const SectorSelection = () => {
   const [multySelectSectorsTime, setMultySelectSectorsTime] = useState([]);
   const [showCalendarModal, setShowCalendarModal] = useState(false);
   const [showButtonSportPauseForOwner, setShowButtonSportPauseForOwner] = useState(false);
+
   const [showButtonSportPauseForClient, setShowButtonSportPauseForClient] = useState(false);
   const [controller, setController] = useState(null);
   const navigate = useNavigate();
@@ -675,7 +676,7 @@ export const SectorSelection = () => {
       });
     }
 
-    return sectors;
+    return sectors.filter(el => el.price);
   }, [
     selectedSections,
     filterData,
@@ -1272,6 +1273,14 @@ export const SectorSelection = () => {
       .catch(error => console.error(error));
   };
 
+  const handleSelectAll = () => {
+    if (multySelectSectors.length === filteredSectors.length) {
+      setMultySelectSectors([]);
+    } else {
+      setMultySelectSectors(filteredSectors);
+    }
+  };
+
   return (
     <main style={{ background: 'none' }}>
       <DraggableModal
@@ -1470,28 +1479,24 @@ export const SectorSelection = () => {
                           slidesPerView={3}
                           style={{ marginTop: px(-5), marginLeft: px(-5) }}
                         >
-                          {filteredSectors.map(
-                            item =>
-                              item?.price !== 0 && (
-                                <SwiperSlide
-                                  key={
-                                    selectedSector &&
-                                    filterData?.seletedTariff.type === PeriodType.HOUR
-                                      ? item?.time?.id
-                                      : item?.id
-                                  }
-                                  style={{ paddingTop: px(5), paddingLeft: px(5) }}
-                                >
-                                  <div
-                                    style={{
-                                      height: px(100),
-                                    }}
-                                  >
-                                    {renderSector(item)}
-                                  </div>
-                                </SwiperSlide>
-                              ),
-                          )}
+                          {filteredSectors.map(item => (
+                            <SwiperSlide
+                              key={
+                                selectedSector && filterData?.seletedTariff.type === PeriodType.HOUR
+                                  ? item?.time?.id
+                                  : item?.id
+                              }
+                              style={{ paddingTop: px(5), paddingLeft: px(5) }}
+                            >
+                              <div
+                                style={{
+                                  height: px(100),
+                                }}
+                              >
+                                {renderSector(item)}
+                              </div>
+                            </SwiperSlide>
+                          ))}
                         </Swiper>
                       </div>
                     )}
@@ -1502,38 +1507,7 @@ export const SectorSelection = () => {
                           order: isObjectSearch ? 0 : 1,
                         }}
                       >
-                        {filteredSectors.map(
-                          item =>
-                            item?.price !== 0 && (
-                              <div
-                                key={
-                                  selectedSector &&
-                                  filterData?.seletedTariff.type === PeriodType.HOUR
-                                    ? item?.time?.id
-                                    : item?.id
-                                }
-                                style={{
-                                  height: px(100),
-                                }}
-                              >
-                                {renderSector(item)}
-                              </div>
-                            ),
-                        )}
-                      </div>
-                    )}
-                  </div>
-                ) : null}
-                {isShowSectors && !isObjectSearch && (
-                  <div
-                    className="grid grid-cols-3"
-                    style={{
-                      order: isObjectSearch ? 0 : 1,
-                    }}
-                  >
-                    {filteredSectors.map(
-                      item =>
-                        item?.price !== 0 && (
+                        {filteredSectors.map(item => (
                           <div
                             key={
                               selectedSector && filterData?.seletedTariff.type === PeriodType.HOUR
@@ -1546,8 +1520,32 @@ export const SectorSelection = () => {
                           >
                             {renderSector(item)}
                           </div>
-                        ),
+                        ))}
+                      </div>
                     )}
+                  </div>
+                ) : null}
+                {isShowSectors && !isObjectSearch && (
+                  <div
+                    className="grid grid-cols-3"
+                    style={{
+                      order: isObjectSearch ? 0 : 1,
+                    }}
+                  >
+                    {filteredSectors.map(item => (
+                      <div
+                        key={
+                          selectedSector && filterData?.seletedTariff.type === PeriodType.HOUR
+                            ? item?.time?.id
+                            : item?.id
+                        }
+                        style={{
+                          height: px(100),
+                        }}
+                      >
+                        {renderSector(item)}
+                      </div>
+                    ))}
                   </div>
                 )}
               </div>
@@ -1648,7 +1646,7 @@ export const SectorSelection = () => {
             />
           )}
 
-          {selectedSector?.id && calendarData && (
+          {selectedSector?.id && calendarData && !isPagePauseOrSport && (
             <CircleButton
               icon={{
                 type: TypesIcon.INFOCURSIVE,
@@ -1662,17 +1660,20 @@ export const SectorSelection = () => {
               }}
             />
           )}
-          <CircleButton
-            icon={{
-              type: TypesIcon.EYEICONBLUE,
-              viewBox: '0 0 26.47 16.87',
-              width: px(26.47),
-              height: px(16.87),
-            }}
-            onClick={() => {
-              navigate(`/object/${object?.id}`);
-            }}
-          />
+          {!isPagePauseOrSport && (
+            <CircleButton
+              icon={{
+                type: TypesIcon.EYEICONBLUE,
+                viewBox: '0 0 26.47 16.87',
+                width: px(26.47),
+                height: px(16.87),
+              }}
+              onClick={() => {
+                navigate(`/object/${object?.id}`);
+              }}
+            />
+          )}
+
           {showButtonSportPauseForOwner && !showButtonSportPauseForOwner.competitionId && (
             <div
               className="flex items-center justify-center bg-white"
@@ -1746,6 +1747,18 @@ export const SectorSelection = () => {
               onClick={() => {
                 navigate(`/competition/${showButtonSportPauseForClient}`);
               }}
+            />
+          )}
+          {isPagePauseOrSport && filteredSectors.length > 3 && (
+            <CircleButton
+              onClick={handleSelectAll}
+              icon={{
+                type: TypesIcon.GROUP,
+                viewBox: '0 0 30.783 30.783',
+                width: px(30.783),
+                height: px(30.783),
+              }}
+              noFill
             />
           )}
         </ScrollButtonsContainer>
