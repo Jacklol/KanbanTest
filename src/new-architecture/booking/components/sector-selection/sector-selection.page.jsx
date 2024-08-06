@@ -99,6 +99,7 @@ export const SectorSelection = () => {
   const [multySelectSectorsTime, setMultySelectSectorsTime] = useState([]);
   const [showCalendarModal, setShowCalendarModal] = useState(false);
   const [showButtonSportPauseForOwner, setShowButtonSportPauseForOwner] = useState(false);
+
   const [showButtonSportPauseForClient, setShowButtonSportPauseForClient] = useState(false);
   const [controller, setController] = useState(null);
   const navigate = useNavigate();
@@ -675,7 +676,7 @@ export const SectorSelection = () => {
       });
     }
 
-    return sectors;
+    return sectors.filter(el => el.price > 0);
   }, [
     selectedSections,
     filterData,
@@ -1274,6 +1275,14 @@ export const SectorSelection = () => {
       .catch(error => console.error(error));
   };
 
+  const handleSelectAll = () => {
+    if (multySelectSectors.length === filteredSectors.length) {
+      setMultySelectSectors([]);
+    } else {
+      setMultySelectSectors(filteredSectors);
+    }
+  };
+
   return (
     <main style={{ background: 'none' }}>
       <DraggableModal
@@ -1468,27 +1477,23 @@ export const SectorSelection = () => {
                         }}
                       >
                         <Swiper spaceBetween={0} slidesPerView={3}>
-                          {filteredSectors.map(
-                            item =>
-                              item?.price !== 0 && (
-                                <SwiperSlide
-                                  key={
-                                    selectedSector &&
-                                    filterData?.seletedTariff.type === PeriodType.HOUR
-                                      ? item?.time?.id
-                                      : item?.id
-                                  }
-                                >
-                                  <div
-                                    style={{
-                                      height: px(100),
-                                    }}
-                                  >
-                                    {renderSector(item)}
-                                  </div>
-                                </SwiperSlide>
-                              ),
-                          )}
+                          {filteredSectors.map(item => (
+                            <SwiperSlide
+                              key={
+                                selectedSector && filterData?.seletedTariff.type === PeriodType.HOUR
+                                  ? item?.time?.id
+                                  : item?.id
+                              }
+                            >
+                              <div
+                                style={{
+                                  height: px(100),
+                                }}
+                              >
+                                {renderSector(item)}
+                              </div>
+                            </SwiperSlide>
+                          ))}
                         </Swiper>
                       </div>
                     )}
@@ -1499,38 +1504,7 @@ export const SectorSelection = () => {
                           order: isObjectSearch ? 0 : 1,
                         }}
                       >
-                        {filteredSectors.map(
-                          item =>
-                            item?.price !== 0 && (
-                              <div
-                                key={
-                                  selectedSector &&
-                                  filterData?.seletedTariff.type === PeriodType.HOUR
-                                    ? item?.time?.id
-                                    : item?.id
-                                }
-                                style={{
-                                  height: px(100),
-                                }}
-                              >
-                                {renderSector(item)}
-                              </div>
-                            ),
-                        )}
-                      </div>
-                    )}
-                  </div>
-                ) : null}
-                {isShowSectors && !isObjectSearch && (
-                  <div
-                    className="grid grid-cols-3"
-                    style={{
-                      order: isObjectSearch ? 0 : 1,
-                    }}
-                  >
-                    {filteredSectors.map(
-                      item =>
-                        item?.price !== 0 && (
+                        {filteredSectors.map(item => (
                           <div
                             key={
                               selectedSector && filterData?.seletedTariff.type === PeriodType.HOUR
@@ -1543,8 +1517,32 @@ export const SectorSelection = () => {
                           >
                             {renderSector(item)}
                           </div>
-                        ),
+                        ))}
+                      </div>
                     )}
+                  </div>
+                ) : null}
+                {isShowSectors && !isObjectSearch && (
+                  <div
+                    className="grid grid-cols-3"
+                    style={{
+                      order: isObjectSearch ? 0 : 1,
+                    }}
+                  >
+                    {filteredSectors.map(item => (
+                      <div
+                        key={
+                          selectedSector && filterData?.seletedTariff.type === PeriodType.HOUR
+                            ? item?.time?.id
+                            : item?.id
+                        }
+                        style={{
+                          height: px(100),
+                        }}
+                      >
+                        {renderSector(item)}
+                      </div>
+                    ))}
                   </div>
                 )}
               </div>
@@ -1629,7 +1627,6 @@ export const SectorSelection = () => {
               }}
             />
           )}
-
           {isObjectSearch && filteredSectors.length >= 2 && (
             <CircleButton
               className={isHorisontalSectorView ? 'rotate-90' : ''}
@@ -1644,8 +1641,7 @@ export const SectorSelection = () => {
               }}
             />
           )}
-
-          {selectedSector?.id && calendarData?.startDate && (
+          {selectedSector?.id && calendarData?.startDate && !isPagePauseOrSport && (
             <CircleButton
               icon={{
                 type: TypesIcon.INFOCURSIVE,
@@ -1659,7 +1655,7 @@ export const SectorSelection = () => {
               }}
             />
           )}
-          {selectedSector.id && (
+          {!isPagePauseOrSport && selectedSector.id && (
             <CircleButton
               icon={{
                 type: TypesIcon.EYEICONBLUE,
@@ -1672,8 +1668,7 @@ export const SectorSelection = () => {
               }}
             />
           )}
-
-          {showButtonSportPauseForOwner && !showButtonSportPauseForOwner?.competitionId && (
+          {showButtonSportPauseForOwner && !showButtonSportPauseForOwner.competitionId && (
             <div
               className="flex items-center justify-center bg-white"
               style={{ height: px(50), width: px(50), borderRadius: px(25) }}
@@ -1701,40 +1696,41 @@ export const SectorSelection = () => {
               </div>
             </div>
           )}
-          {showButtonSportPauseForOwner && (
-            <CircleButton
-              icon={{
-                type: TypesIcon.PENSIL,
-                viewBox: '0 0 18.51 23.87',
-                width: px(18.51),
-                height: px(23.87),
-                fill: '#0D84FB',
-              }}
-              onClick={() => {
-                if (isUserOwnerObject) {
-                  setBooking({
-                    competitionData: {
-                      pauseSportPageType:
-                        showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
-                          ? LocationTypes.SPORT
-                          : LocationTypes.PAUSE,
-                      competitionId: showButtonSportPauseForOwner?.id,
-                      startDate: showButtonSportPauseForOwner.startDate,
-                      endDate: showButtonSportPauseForOwner.endDate,
-                    },
-                  });
-                  navigate(`/booking/${object?.id}/pause-sport`);
-                }
-
-                if (!isUserOwnerObject) {
-                  // eslint-disable-next-line unicorn/no-lonely-if
-                  if (showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT) {
-                    navigate(`competition/${showButtonSportPauseForOwner?.id}`);
+          {showButtonSportPauseForOwner ||
+            (multySelectSectors?.length > 0 && isUserOwnerObject && (
+              <CircleButton
+                icon={{
+                  type: TypesIcon.PENSIL,
+                  viewBox: '0 0 18.51 23.87',
+                  width: px(18.51),
+                  height: px(23.87),
+                  fill: '#0D84FB',
+                }}
+                onClick={() => {
+                  if (isUserOwnerObject) {
+                    setBooking({
+                      competitionData: {
+                        pauseSportPageType:
+                          showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
+                            ? LocationTypes.SPORT
+                            : LocationTypes.PAUSE,
+                        competitionId: showButtonSportPauseForOwner?.id,
+                        startDate: showButtonSportPauseForOwner.startDate,
+                        endDate: showButtonSportPauseForOwner.endDate,
+                      },
+                    });
+                    navigate(`/booking/${object?.id}/pause-sport`);
                   }
-                }
-              }}
-            />
-          )}
+
+                  if (!isUserOwnerObject) {
+                    // eslint-disable-next-line unicorn/no-lonely-if
+                    if (showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT) {
+                      navigate(`competition/${showButtonSportPauseForOwner?.id}`);
+                    }
+                  }
+                }}
+              />
+            ))}
           {showButtonSportPauseForClient && (
             <CircleButton
               icon={{
@@ -1746,6 +1742,18 @@ export const SectorSelection = () => {
               onClick={() => {
                 navigate(`/competition/${showButtonSportPauseForClient}`);
               }}
+            />
+          )}
+          {isPagePauseOrSport && filteredSectors.length > 3 && (
+            <CircleButton
+              onClick={handleSelectAll}
+              icon={{
+                type: TypesIcon.GROUP,
+                viewBox: '0 0 30.783 30.783',
+                width: px(30.783),
+                height: px(30.783),
+              }}
+              noFill
             />
           )}
         </ScrollButtonsContainer>
