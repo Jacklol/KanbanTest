@@ -8,3 +8,10 @@ export const attachmentTypes = {
   BANNER: 'BANNER',
   POSTCARD: 'POSTCARD',
 };
+
+export const placeTypes = {
+  PONTOON: 'pontoon',
+  WILD: 'wild',
+  ENGLISH: 'english',
+  BRIDGE: 'bridge',
+};

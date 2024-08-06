@@ -53,6 +53,7 @@ import {
 import { useBooking } from '../../hooks';
 import { Calendar } from '../../shared/calendar';
 import { Header } from '../../shared/header';
+import { placeTypes } from '../../../constants/types';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
@@ -1377,7 +1378,12 @@ export const SectorSelection = () => {
                   {(multySelectSectors?.length > 1 || multySelectSectorsTime?.length > 1) &&
                     multySelectSectors?.[0]?.watersideObject.length === 0 &&
                     multySelectSectors?.[0]?.place?.some(el =>
-                      ['pontoon', 'bridge', 'english', 'wild'].includes(el),
+                      [
+                        placeTypes.PONTOON,
+                        placeTypes.BRIDGE,
+                        placeTypes.WILD,
+                        placeTypes.ENGLISH,
+                      ].includes(el),
                     ) && (
                       <div
                         className="absolute"
