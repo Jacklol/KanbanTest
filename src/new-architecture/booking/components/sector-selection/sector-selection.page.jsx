@@ -732,6 +732,7 @@ export const SectorSelection = () => {
                 startDate: new Date(item.startDate),
                 endDate: new Date(item.endDate),
                 firstDay: item.firstDay,
+                lastDay: item.lastDay,
               });
             }
 
@@ -742,7 +743,7 @@ export const SectorSelection = () => {
                 startDate: new Date(item.startDate),
                 endDate: new Date(item.endDate),
                 firstDay: item.firstDay,
-                lastDay: item.lastDay || false,
+                lastDay: item.lastDay,
                 competitionId: item?.competition?.id,
               });
             }
@@ -773,15 +774,13 @@ export const SectorSelection = () => {
 
           return null;
         },
-        competition: item?.type === ReservetionsTypes.SPORT ? item?.competition : true,
-        // TODO: point color '#FE00FF' if item?.competition false
         color:
           (item?.type === ReservetionsTypes.PAUSE && '#FAFA06') ||
           (item?.type === ReservetionsTypes.SPORT && '#FE00FF') ||
           (item?.type === ReservetionsTypes.DEFAULT && ''),
-        canBookFirstDay: item?.firstDay,
+        canBookFirstDay: true,
         canBookLastDay: true,
-        canOwnerBook: false,
+        canOwnerBook: true,
       }));
 
     if (data && !selectedSector?.id && filteredDataForSportAndPause?.length > 0) {
@@ -1646,7 +1645,7 @@ export const SectorSelection = () => {
             />
           )}
 
-          {selectedSector?.id && calendarData && !isPagePauseOrSport && (
+          {selectedSector?.id && calendarData?.startDate && !isPagePauseOrSport && (
             <CircleButton
               icon={{
                 type: TypesIcon.INFOCURSIVE,
