@@ -1748,7 +1748,7 @@ export const SectorSelection = () => {
                   fill: '#0D84FB',
                 }}
                 onClick={() => {
-                  if (isUserOwnerObject) {
+                  if (isUserOwnerObject && pauseSportPageType && !showButtonSportPauseForOwner) {
                     if (showButtonSportPauseForOwner === false) {
                       setDataPreview();
                       return;
