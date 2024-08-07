@@ -53,6 +53,7 @@ import {
 import { useBooking } from '../../hooks';
 import { Calendar } from '../../shared/calendar';
 import { Header } from '../../shared/header';
+import { placeTypes } from '../../../constants/types';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
@@ -1404,22 +1405,31 @@ export const SectorSelection = () => {
                   }}
                 >
                   {renderIconInMenu}
-                  {(multySelectSectors?.length > 1 || multySelectSectorsTime?.length > 1) && (
-                    <div
-                      className="absolute"
-                      style={{
-                        right: px(-6),
-                        top: 0,
-                      }}
-                    >
-                      <Icon
-                        type={TypesIcon.CIRCLEPLUS}
-                        viewBox="0 0 23 23"
-                        width={px(23)}
-                        height={px(23)}
-                      />
-                    </div>
-                  )}
+                  {(multySelectSectors?.length > 1 || multySelectSectorsTime?.length > 1) &&
+                    multySelectSectors?.[0]?.watersideObject.length === 0 &&
+                    multySelectSectors?.[0]?.place?.some(el =>
+                      [
+                        placeTypes.PONTOON,
+                        placeTypes.BRIDGE,
+                        placeTypes.WILD,
+                        placeTypes.ENGLISH,
+                      ].includes(el),
+                    ) && (
+                      <div
+                        className="absolute"
+                        style={{
+                          right: px(-6),
+                          top: 0,
+                        }}
+                      >
+                        <Icon
+                          type={TypesIcon.CIRCLEPLUS}
+                          viewBox="0 0 23 23"
+                          width={px(23)}
+                          height={px(23)}
+                        />
+                      </div>
+                    )}
                 </button>
                 <Link
                   className="flex items-center justify-center"
