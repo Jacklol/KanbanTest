@@ -3,6 +3,15 @@ import landRover from '../../assets/images/land-rover-card.png';
 import { TypesIcon } from '../../types/TypesIcon';
 import { px } from '../Px';
 
+export const profileTypes = {
+  OBJECT: 'object',
+  ADMINISTERED_OBJECT: 'administeredObject',
+  COMPETITION: 'competition',
+  ADMINISTERED_COMPETITION: 'administeredCompetition',
+  GUIDE: 'guide',
+  ADMINISTERED_GUIDE: 'administeredGuide',
+};
+
 export const faceIdPageConstant = [
   { id: '1', value: '1', isIcon: false, position: 'left' },
   { id: '2', value: '2', isIcon: false, position: 'center' },

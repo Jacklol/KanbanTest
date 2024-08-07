@@ -10,6 +10,7 @@ import {
   NotificationTypeInviteRequest,
   NotificationTypeInviteResponse,
 } from '../../components/notification-type';
+import { NotificationSubscription } from '../../components/notification-type/notification-subscription';
 import { NotificationTypeInviteResponseDirect } from '../../components/notification-type/notification-type-invite-response-direct';
 import { RegistrationCardModal } from '../../components/registration-card-modal';
 import { StateContext } from '../../components/state-provider';
@@ -22,6 +23,7 @@ import {
   notificationSelector,
   offersSelector,
 } from '../../selectors/notification';
+import { profileTypes } from '../../constants/Component';
 
 export const NotificationsPage = () => {
   const { showSearch, setShowSearch } = useContext(StateContext);
@@ -392,6 +394,10 @@ export const NotificationsPage = () => {
                                     <NotificationTypeInviteResponse item={item} />
                                   ) : item?.notificationType === 'INVITE_RESPONSE_DIRECT' ? (
                                     <NotificationTypeInviteResponseDirect item={item} />
+                                  ) : item?.body.entityType ===
+                                      profileTypes.COMPETITION.toUpperCase() ||
+                                    item?.body.entityType === profileTypes.GUIDE.toUpperCase() ? (
+                                    <NotificationSubscription item={item} />
                                   ) : (
                                     ''
                                   )}
