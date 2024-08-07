@@ -1,8 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
-import { BookingStack } from '@/new-architecture/booking';
-
 import { cancelPenalty, completeReservation } from '../../../../api/booking';
 import { Checkbox, CustomAlert, Header } from '../../../../components';
 import { TypesIcon } from '../../../../types/TypesIcon';
@@ -114,6 +112,7 @@ export const ReservationPage = () => {
               <Clock
                 date={currentTime}
                 single
+                status={reservationFromId?.status}
                 hourOvertimePayment={reservationFromId?.priceRate?.checkoutPenalty}
                 reservations={[
                   {

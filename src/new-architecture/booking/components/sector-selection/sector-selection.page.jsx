@@ -1,3 +1,4 @@
+/* eslint-disable import/no-unresolved */
 // eslint-disable-next-line import/no-unresolved
 import { setObjectReservationsPreview } from '@actions/booking';
 import bgBlue from '@assets/images/bg-blue.jpg';
@@ -16,7 +17,7 @@ import { Link } from 'react-router-dom';
 // eslint-disable-next-line import/no-unresolved
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { Sector } from '../../../profile/offers/components/fishing-menu/components';
+import { Sector } from '../sector';
 import {
   AlcoveIcon,
   AwningIcon,
@@ -53,6 +54,7 @@ import {
 import { useBooking } from '../../hooks';
 import { Calendar } from '../../shared/calendar';
 import { Header } from '../../shared/header';
+import { placeTypes } from '../../../constants/types';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
@@ -1043,9 +1045,39 @@ export const SectorSelection = () => {
     [selectedSector],
   );
 
-  const renderHeaderRightIcon = useMemo(
-    () =>
-      selectedSector?.id && (
+  const renderHeaderRightIcon = useMemo(() => {
+    if (selectedSector?.place?.find(item => item === 'free')) {
+      return (
+        <div
+          aria-hidden
+          onClick={() => {
+            window.location.href = `#${multySelectSectors[0]?.id || multySelectSectorsTime[0]?.id}`;
+          }}
+          className="relative"
+          style={{
+            width: px(45),
+            height: px(45),
+            borderWidth: px(1),
+            borderColor: '#0A84FE',
+            borderRadius: px(5),
+            padding: px(4),
+          }}
+        >
+          <div
+            style={{
+              width: px(3),
+              height: px(3),
+              transform: 'scale(0.8) translate(110%, -80%)',
+            }}
+          >
+            {iconMode('black')}
+          </div>
+        </div>
+      );
+    }
+
+    if (selectedSector?.id) {
+      return (
         <div
           aria-hidden
           onClick={() => {
@@ -1142,9 +1174,9 @@ export const SectorSelection = () => {
             </span>
           </div>
         </div>
-      ),
-    [selectedSector, JSON.stringify(multySelectSectors), JSON.stringify(multySelectSectorsTime)],
-  );
+      );
+    }
+  }, [selectedSector, JSON.stringify(multySelectSectors), JSON.stringify(multySelectSectorsTime)]);
 
   const renderIconInMenu = useMemo(() => {
     if (selectedSector?.id && iconMode('white')) {
@@ -1374,22 +1406,31 @@ export const SectorSelection = () => {
                   }}
                 >
                   {renderIconInMenu}
-                  {(multySelectSectors?.length > 1 || multySelectSectorsTime?.length > 1) && (
-                    <div
-                      className="absolute"
-                      style={{
-                        right: px(-6),
-                        top: 0,
-                      }}
-                    >
-                      <Icon
-                        type={TypesIcon.CIRCLEPLUS}
-                        viewBox="0 0 23 23"
-                        width={px(23)}
-                        height={px(23)}
-                      />
-                    </div>
-                  )}
+                  {(multySelectSectors?.length > 1 || multySelectSectorsTime?.length > 1) &&
+                    multySelectSectors?.[0]?.watersideObject.length === 0 &&
+                    multySelectSectors?.[0]?.place?.some(el =>
+                      [
+                        placeTypes.PONTOON,
+                        placeTypes.BRIDGE,
+                        placeTypes.WILD,
+                        placeTypes.ENGLISH,
+                      ].includes(el),
+                    ) && (
+                      <div
+                        className="absolute"
+                        style={{
+                          right: px(-6),
+                          top: 0,
+                        }}
+                      >
+                        <Icon
+                          type={TypesIcon.CIRCLEPLUS}
+                          viewBox="0 0 23 23"
+                          width={px(23)}
+                          height={px(23)}
+                        />
+                      </div>
+                    )}
                 </button>
                 <Link
                   className="flex items-center justify-center"
@@ -1668,7 +1709,6 @@ export const SectorSelection = () => {
               }}
             />
           )}
-          )}
           {showButtonSportPauseForOwner && !showButtonSportPauseForOwner.competitionId && (
             <div
               className="flex items-center justify-center bg-white"
@@ -1697,40 +1737,41 @@ export const SectorSelection = () => {
               </div>
             </div>
           )}
-          {showButtonSportPauseForOwner && (
-            <CircleButton
-              icon={{
-                type: TypesIcon.PENSIL,
-                viewBox: '0 0 18.51 23.87',
-                width: px(18.51),
-                height: px(23.87),
-                fill: '#0D84FB',
-              }}
-              onClick={() => {
-                if (isUserOwnerObject) {
-                  setBooking({
-                    competitionData: {
-                      pauseSportPageType:
-                        showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
-                          ? LocationTypes.SPORT
-                          : LocationTypes.PAUSE,
-                      competitionId: showButtonSportPauseForOwner?.id,
-                      startDate: showButtonSportPauseForOwner.startDate,
-                      endDate: showButtonSportPauseForOwner.endDate,
-                    },
-                  });
-                  navigate(`/booking/${object?.id}/pause-sport`);
-                }
-
-                if (!isUserOwnerObject) {
-                  // eslint-disable-next-line unicorn/no-lonely-if
-                  if (showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT) {
-                    navigate(`competition/${showButtonSportPauseForOwner?.id}`);
+          {showButtonSportPauseForOwner ||
+            (multySelectSectors?.length > 0 && isUserOwnerObject && (
+              <CircleButton
+                icon={{
+                  type: TypesIcon.PENSIL,
+                  viewBox: '0 0 18.51 23.87',
+                  width: px(18.51),
+                  height: px(23.87),
+                  fill: '#0D84FB',
+                }}
+                onClick={() => {
+                  if (isUserOwnerObject) {
+                    setBooking({
+                      competitionData: {
+                        pauseSportPageType:
+                          showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
+                            ? LocationTypes.SPORT
+                            : LocationTypes.PAUSE,
+                        competitionId: showButtonSportPauseForOwner?.id,
+                        startDate: showButtonSportPauseForOwner.startDate,
+                        endDate: showButtonSportPauseForOwner.endDate,
+                      },
+                    });
+                    navigate(`/booking/${object?.id}/pause-sport`);
                   }
-                }
-              }}
-            />
-          )}
+
+                  if (!isUserOwnerObject) {
+                    // eslint-disable-next-line unicorn/no-lonely-if
+                    if (showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT) {
+                      navigate(`competition/${showButtonSportPauseForOwner?.id}`);
+                    }
+                  }
+                }}
+              />
+            ))}
           {showButtonSportPauseForClient && (
             <CircleButton
               icon={{
