@@ -104,6 +104,14 @@ export const BookableObject = () => {
       prePayPercent,
     } = reservation ?? {};
 
+    // const surcharge =
+    //   100 - Number(sections[0]?.section_allowance?.prepayment.replaceAll('%', '') ?? 0);
+
+    const surcharge = undefined;
+    const surchargeValue = surcharge ? `${surcharge} %` : '-';
+    const prepayment = prePayPercent ? `${prePayPercent}%` : '-';
+    const people = guestsCount ? `${guestsCount} + ${helpersCount}` : '-';
+
     data = {
       name: object?.name ?? '-',
       address: `${object?.EventContact?.country},
@@ -150,7 +158,7 @@ export const BookableObject = () => {
       saleType: { title: 'СКИДКА', value: CartTypeRu[clubCard?.cardType] ?? '-', color: 'white' },
       prepayment: {
         title: 'ПРЕДОПЛАТА',
-        value: `${prePayPercent}%` ?? '-',
+        value: prepayment ?? '-',
       },
       paymentAfterCheckIn: {
         title: 'К ОПЛАТЕ ПОСЛЕ ЗАЕЗДА (₽)',
@@ -158,7 +166,7 @@ export const BookableObject = () => {
       },
       surcharge: {
         title: 'ДОПЛАТА',
-        value: `${100 - Number(sections[0]?.section_allowance?.prepayment.replaceAll('%', '') ?? 0)} %`,
+        value: surchargeValue ?? '-',
       },
       reservationNumber: { title: 'НОМЕР БРОНИ / E-ticket', value: id || '-' },
       userName: {
@@ -166,12 +174,12 @@ export const BookableObject = () => {
         value: userObjectData?.name,
       },
       cabinetId: { title: 'ID КАБИНЕТА ВЛАДЕЛЕЦ БИЛЕТА', value: object?.createdById ?? '-' },
-      people: { title: 'ГОСТЕЙ', value: `${guestsCount} + ${helpersCount}` ?? '-' },
+      people: { title: 'ГОСТЕЙ', value: people ?? '-' },
       // TODO: some data from server in ticketId
-      paymentDate: { title: 'ВРЕМЯ ОПЛАТЫ', value: ticketId || '-' },
+      paymentDate: { title: 'ВРЕМЯ ОПЛАТЫ', value: '-' },
       paymentType: { title: 'СПОСОБ ОПЛАТЫ', value: 'Электронный платеж' },
       // TODO: some data from server in ticketId
-      checkNumber: { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: ticketId || '-' },
+      checkNumber: { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: '-' },
     };
 
     return data;
