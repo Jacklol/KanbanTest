@@ -15,12 +15,13 @@ import {
 } from './constants/types';
 import { useBooking } from './hooks';
 import { Header } from './shared/header';
+import { LoaderComponent } from '@/components';
 
 export const BookingPage = () => {
   const navigate = useNavigate();
   const {
     setData: setBooking,
-    data: { locations, object, selectedLocationId, user },
+    data: { locations, object, selectedLocationId, user, loading },
   } = useBooking();
 
   const [typePage, setTypePage] = useState(LocationTypes.FISHING);
@@ -329,7 +330,9 @@ export const BookingPage = () => {
       );
     });
 
-  return (
+  return loading === true ? (
+    <LoaderComponent />
+  ) : (
     <main
       style={{
         background: 'none',
