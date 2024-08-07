@@ -554,14 +554,17 @@ export const Filter = () => {
               const { isCaught, isHelp, isWithNorm, isWithoutNorm, customRates, id, priceType } =
                 period ?? {};
 
-              const getDisabled = () =>
-                !(
-                  isCaught ||
-                  isHelp ||
-                  isWithNorm ||
-                  isWithoutNorm ||
-                  customRates?.some(cr => cr?.checked)
-                );
+              const getDisabled = () => {
+                if (selectedLocations.type === LocationTypes.FISHING)
+                  return !(
+                    isCaught ||
+                    isHelp ||
+                    isWithNorm ||
+                    isWithoutNorm ||
+                    customRates?.some(cr => cr?.checked)
+                  );
+                return false;
+              };
 
               return (
                 <div key={id ?? Math.random()}>

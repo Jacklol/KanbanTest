@@ -1,6 +1,7 @@
 /* eslint-disable react/jsx-no-useless-fragment */
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router';
 
 import { addFavourites, deleteFavourites, getFavourites } from '../../../../actions/favourites';
 import { startReservation } from '../../../../api/booking';
@@ -9,17 +10,8 @@ import { favouritesSelector } from '../../../../selectors/favourites';
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { CircleButton, Icon } from '../../../shared';
 import { px } from '../../../utils';
+import { ReservationStatus } from '../../constants/types';
 import { useBooking } from '../../hooks';
-import { useNavigate } from 'react-router';
-
-const ReservationStatusType = {
-  PENDING: 'PENDING',
-  CANCELLED: 'CANCELLED',
-  REJECTED: 'REJECTED',
-  CONFIRMED: 'CONFIRMED',
-  COMPLETE: 'COMPLETE',
-  START: 'START',
-};
 
 export const GuestCard = ({ reserve, guest }) => {
   const [showAlert, setShowAlert] = useState(false);
@@ -40,12 +32,13 @@ export const GuestCard = ({ reserve, guest }) => {
     if (guest?.sport_achivment?.team) count += 1;
     if (guest?.sport_achivment?.image) count += 1;
     if (guest?.recomendations[0]) count += 1;
+    if (reserve?.clubCard) count += 1;
 
     return count;
-  }, [JSON.stringify(guest)]);
+  }, [JSON.stringify(guest), JSON.stringify(reserve)]);
 
-  const hoursUntil = useMemo(
-    () => Math.floor((startTime - currentTime) / (1000 * 60 * 60)),
+  const timeDifferenceStartCurrent = useMemo(
+    () => startTime - currentTime,
     [startTime, currentTime],
   );
 
@@ -59,8 +52,8 @@ export const GuestCard = ({ reserve, guest }) => {
       style={{
         width: px(140),
         height: px(
-          (reserve?.status === ReservationStatusType.CONFIRMED && hoursUntil < 0) ||
-            reserve?.status === ReservationStatusType.START
+          (reserve?.status === ReservationStatus.CONFIRMED && timeDifferenceStartCurrent < 0) ||
+            reserve?.status === ReservationStatus.START
             ? 250
             : 388,
         ),
@@ -72,9 +65,10 @@ export const GuestCard = ({ reserve, guest }) => {
     >
       {(activeType ||
         (!activeType &&
-          (reserve?.status === ReservationStatusType.CONFIRMED ||
-            reserve?.status === ReservationStatusType.CANCELLED ||
-            reserve?.status === ReservationStatusType.REJECTED))) && (
+          (reserve?.status === ReservationStatus.CONFIRMED ||
+            reserve?.status === ReservationStatus.START ||
+            reserve?.status === ReservationStatus.CANCELLED ||
+            reserve?.status === ReservationStatus.REJECTED))) && (
         <>
           <div style={{ marginBottom: px(20) }}>
             <div>
@@ -143,8 +137,8 @@ export const GuestCard = ({ reserve, guest }) => {
             </div>
           </div>
           {!(
-            reserve?.status === ReservationStatusType.START ||
-            (reserve?.status === ReservationStatusType.CONFIRMED && hoursUntil < 0)
+            reserve?.status === ReservationStatus.START ||
+            (reserve?.status === ReservationStatus.CONFIRMED && timeDifferenceStartCurrent < 0)
           ) && (
             <div style={{ paddingTop: px(20) }} className="flex flex-col items-center">
               <p
@@ -214,86 +208,87 @@ export const GuestCard = ({ reserve, guest }) => {
                   );
                 })}
               </div>
-              {!(
-                (reserve?.status === ReservationStatusType.CONFIRMED ||
-                  reserve?.status === ReservationStatusType.CANCELLED ||
-                  reserve?.status === ReservationStatusType.REJECTED) &&
-                !activeType
-              ) && (
-                <div
-                  className="flex flex-wrap content-between justify-between"
-                  style={{ width: px(118), height: px(89), paddingRight: px(9) }}
-                >
-                  <div>
-                    <a
-                      href={`tel:${guest?.phone}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      style={{ pointerEvents: guest?.phone ? 'auto' : 'none' }}
-                    >
-                      <Icon
-                        viewBox="0 0 47 47"
-                        width={px(47)}
-                        height={px(47)}
-                        type={TypesIcon.PHONERED}
-                      />
-                    </a>
+              {((reserve?.status === ReservationStatus.CONFIRMED &&
+                timeDifferenceStartCurrent > 0) ||
+                reserve?.status === ReservationStatus.COMPLETE) &&
+                activeType && (
+                  <div
+                    className="flex flex-wrap content-between justify-between"
+                    style={{ width: px(118), height: px(89), paddingRight: px(9) }}
+                  >
+                    <div>
+                      <a
+                        href={`tel:${guest?.phone}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        style={{ pointerEvents: guest?.phone ? 'auto' : 'none' }}
+                      >
+                        <Icon
+                          viewBox="0 0 47 47"
+                          width={px(47)}
+                          height={px(47)}
+                          type={TypesIcon.PHONERED}
+                        />
+                      </a>
+                    </div>
+                    <div style={{ paddingTop: px(9) }}>
+                      <a
+                        href={guest?.profile_social?.telegramLink}
+                        target="_blank"
+                        rel="noreferrer"
+                        style={{
+                          pointerEvents: guest?.profile_social?.telegramLink ? 'auto' : 'none',
+                        }}
+                      >
+                        <Icon
+                          viewBox="0 0 50 50"
+                          width={px(29)}
+                          height={px(29)}
+                          type={TypesIcon.TELEGRAM}
+                        />
+                      </a>
+                    </div>
+                    <div style={{ paddingLeft: px(9) }}>
+                      <a
+                        href={guest?.profile_social?.whatsupLink}
+                        target="_blank"
+                        rel="noreferrer"
+                        style={{
+                          pointerEvents: guest?.profile_social?.whatsupLink ? 'auto' : 'none',
+                        }}
+                      >
+                        <Icon
+                          viewBox="0 0 29.865 29.999"
+                          width={px(30)}
+                          height={px(30)}
+                          type={TypesIcon.WHATSAPP}
+                        />
+                      </a>
+                    </div>
+                    <div>
+                      <a
+                        href={guest?.profile_social?.viberLink}
+                        target="_blank"
+                        rel="noreferrer"
+                        style={{
+                          pointerEvents: guest?.profile_social?.viberLink ? 'auto' : 'none',
+                        }}
+                      >
+                        <Icon
+                          viewBox="0 0 28.814 31.106"
+                          width={px(28.81)}
+                          height={px(31.11)}
+                          type={TypesIcon.VIBERSMALL}
+                        />
+                      </a>
+                    </div>
                   </div>
-                  <div style={{ paddingTop: px(9) }}>
-                    <a
-                      href={guest?.profile_social?.telegramLink}
-                      target="_blank"
-                      rel="noreferrer"
-                      style={{
-                        pointerEvents: guest?.profile_social?.telegramLink ? 'auto' : 'none',
-                      }}
-                    >
-                      <Icon
-                        viewBox="0 0 50 50"
-                        width={px(29)}
-                        height={px(29)}
-                        type={TypesIcon.TELEGRAM}
-                      />
-                    </a>
-                  </div>
-                  <div style={{ paddingLeft: px(9) }}>
-                    <a
-                      href={guest?.profile_social?.whatsupLink}
-                      target="_blank"
-                      rel="noreferrer"
-                      style={{
-                        pointerEvents: guest?.profile_social?.whatsupLink ? 'auto' : 'none',
-                      }}
-                    >
-                      <Icon
-                        viewBox="0 0 29.865 29.999"
-                        width={px(30)}
-                        height={px(30)}
-                        type={TypesIcon.WHATSAPP}
-                      />
-                    </a>
-                  </div>
-                  <div>
-                    <a
-                      href={guest?.profile_social?.viberLink}
-                      target="_blank"
-                      rel="noreferrer"
-                      style={{ pointerEvents: guest?.profile_social?.viberLink ? 'auto' : 'none' }}
-                    >
-                      <Icon
-                        viewBox="0 0 28.814 31.106"
-                        width={px(28.81)}
-                        height={px(31.11)}
-                        type={TypesIcon.VIBERSMALL}
-                      />
-                    </a>
-                  </div>
-                </div>
-              )}
+                )}
             </div>
           )}
-          {(reserve?.status === ReservationStatusType.START ||
-            (reserve?.status === ReservationStatusType.CONFIRMED && hoursUntil < 0)) && (
+          {(reserve?.status === ReservationStatus.START ||
+            (reserve?.status === ReservationStatus.CONFIRMED &&
+              timeDifferenceStartCurrent < 0)) && (
             <div>
               <p
                 style={{
@@ -308,21 +303,24 @@ export const GuestCard = ({ reserve, guest }) => {
               </p>
               <p
                 aria-hidden
+                className="text-[#FFFFFF] hover:text-[#0A84FE]"
                 style={{
                   marginBottom: px(41),
                   fontSize: px(15),
                   lineHeight: px(20),
                   fontWeight: 400,
-                  color: '#0A84FE',
                   textAlign: 'center',
                 }}
-                onClick={() => setShowAlert(true)}
+                onClick={() => {
+                  if (reserve?.status === ReservationStatus.START) return;
+                  setShowAlert(true);
+                }}
               >
                 ЗАЕХАЛ
               </p>
             </div>
           )}
-          {reserve?.status === ReservationStatusType.START && (
+          {reserve?.status === ReservationStatus.START && (
             <div>
               <Icon
                 viewBox="0 0 32.988 41.772"
@@ -332,9 +330,9 @@ export const GuestCard = ({ reserve, guest }) => {
               />
             </div>
           )}
-          {(reserve?.status === ReservationStatusType.CONFIRMED ||
-            reserve?.status === ReservationStatusType.CANCELLED ||
-            reserve?.status === ReservationStatusType.REJECTED) &&
+          {((reserve?.status === ReservationStatus.CONFIRMED && timeDifferenceStartCurrent > 0) ||
+            reserve?.status === ReservationStatus.CANCELLED ||
+            reserve?.status === ReservationStatus.REJECTED) &&
             !activeType && (
               <div
                 className="flex items-center justify-center"
@@ -369,7 +367,7 @@ export const GuestCard = ({ reserve, guest }) => {
         </div> */}
         </>
       )}
-      {reserve?.status === ReservationStatusType.COMPLETE && !activeType && (
+      {reserve?.status === ReservationStatus.COMPLETE && !activeType && (
         <>
           <p
             style={{
