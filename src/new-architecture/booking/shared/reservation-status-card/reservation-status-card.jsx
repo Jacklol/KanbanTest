@@ -229,7 +229,7 @@ export const ReservationStatusCard = ({ reserve }) => {
       {/* Предстоящее */}
       {reserve?.status === ReservationStatusType.CONFIRMED && timeDifferenceStartCurrent > 0 && (
         <>
-          <div style={{ marginBottom: px(40) }}>
+          <div style={{ marginBottom: px(40), opacity: 0.3 }}>
             <Icon viewBox="0 0 41 41" width={px(41)} height={px(41)} type={TypesIcon.REDCLOSEMIN} />
           </div>
           <p

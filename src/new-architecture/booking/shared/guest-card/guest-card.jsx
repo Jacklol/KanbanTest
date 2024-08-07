@@ -1,4 +1,5 @@
 /* eslint-disable react/jsx-no-useless-fragment */
+import RegistrationCardModal from '@components/registration-card-modal';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -15,6 +16,7 @@ import { useBooking } from '../../hooks';
 
 export const GuestCard = ({ reserve, guest }) => {
   const [showAlert, setShowAlert] = useState(false);
+  const [registrationCardModalOpen, setRegistrationCardModalOpen] = useState();
   const navigate = useNavigate();
   const currentTime = new Date();
   const startTime = new Date(reserve?.startDate);
@@ -73,6 +75,8 @@ export const GuestCard = ({ reserve, guest }) => {
           <div style={{ marginBottom: px(20) }}>
             <div>
               <div
+                aria-hidden
+                onClick={() => setRegistrationCardModalOpen(true)}
                 style={{
                   transform: `rotateZ(${0}deg)`,
                   transformOrigin: '50% 50%',
@@ -457,6 +461,11 @@ export const GuestCard = ({ reserve, guest }) => {
           </div>
         </>
       )}
+      <RegistrationCardModal
+        isOpen={registrationCardModalOpen}
+        onClose={() => setRegistrationCardModalOpen(false)}
+        data={{ profileId: guest?.id, eventId: reserve?.sections?.[0]?.location?.object?.id }}
+      />
       {showAlert && (
         <CustomAlert
           onClickButtonSubmit={() => {

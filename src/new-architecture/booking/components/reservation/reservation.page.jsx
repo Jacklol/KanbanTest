@@ -79,7 +79,7 @@ export const ReservationPage = () => {
                 viewBox="0 0 25 27"
                 width={px(29.4)}
                 height={px(32.42)}
-                onClick={() => navigate('/booking/menu')}
+                onClick={() => navigate(activeType ? `/booking/${id}/menu` : '/booking/menu')}
               />
             </div>
             <p
@@ -102,7 +102,9 @@ export const ReservationPage = () => {
                 viewBox="0 0 30 30"
                 width={px(30)}
                 height={px(30)}
-                onClick={() => navigate('/booking/reservations')}
+                onClick={() =>
+                  navigate(activeType ? `/booking/${id}/reservations` : `/booking/reservations`)
+                }
               />
             </div>
           </div>
@@ -121,9 +123,9 @@ export const ReservationPage = () => {
                         ? reservationFromId.isPenalty
                           ? (reservationFromId.penalty /
                               reservationFromId.priceRate.checkoutPenalty) *
-                            CheckoutTime[reservationFromId?.priceRate.checkoutTimeLimit]
+                            CheckoutTime[reservationFromId?.priceRate?.checkoutTimeLimit]
                           : 0
-                        : CheckoutTime[reservationFromId?.priceRate.checkoutTimeLimit],
+                        : CheckoutTime[reservationFromId?.priceRate?.checkoutTimeLimit],
                     gothicPeriod:
                       computedGothicPeriod > 0 &&
                       computedGothicPeriod <
