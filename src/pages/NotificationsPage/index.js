@@ -1,29 +1,28 @@
-import React, { Fragment, useContext, useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-// eslint-disable-next-line import/no-unresolved
-import { Swiper, SwiperSlide } from 'swiper/react';
-
-import { getNotification } from '../../actions/notification';
-import { Banner, DateContainer, HeaderWithSearch, LoaderComponent } from '../../components';
+import { getNotification } from '@actions/notification';
+import { Banner, DateContainer, HeaderWithSearch, LoaderComponent } from '@components';
 import {
   NotificationTypeInvite,
   NotificationTypeInviteRequest,
   NotificationTypeInviteResponse,
-} from '../../components/notification-type';
-import { NotificationSubscription } from '../../components/notification-type/notification-subscription';
-import { NotificationTypeInviteResponseDirect } from '../../components/notification-type/notification-type-invite-response-direct';
-import { RegistrationCardModal } from '../../components/registration-card-modal';
-import { StateContext } from '../../components/state-provider';
-import { getFormatDate, getFormatDateHours } from '../../constants/Function';
-import { px } from '../../constants/Px/index';
+} from '@components/notification-type';
+import { NotificationSubscription } from '@components/notification-type/notification-subscription';
+import { NotificationTypeInviteResponseDirect } from '@components/notification-type/notification-type-invite-response-direct';
+import { RegistrationCardModal } from '@components/registration-card-modal';
+import { StateContext } from '@components/state-provider';
+import { notificationsTypes, profileTypes } from '@constants/Component';
+import { getFormatDate, getFormatDateHours } from '@constants/Function';
+import { px } from '@constants/Px/index';
 import {
   eventDateSelector,
   eventNameSelector,
   notificationEventsSelector,
   notificationSelector,
   offersSelector,
-} from '../../selectors/notification';
-import { profileTypes } from '../../constants/Component';
+} from '@selectors/notification';
+import React, { Fragment, useContext, useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+// eslint-disable-next-line import/no-unresolved
+import { Swiper, SwiperSlide } from 'swiper/react';
 
 export const NotificationsPage = () => {
   const { showSearch, setShowSearch } = useContext(StateContext);
@@ -379,7 +378,7 @@ export const NotificationsPage = () => {
                                   }}
                                   className="flex  flex-1 flex-col bg-[#F7F9FC]"
                                 >
-                                  {item?.notificationType === 'INVITE_REQUEST' ? (
+                                  {item?.notificationType === notificationsTypes.INVITE_REQUEST ? (
                                     <NotificationTypeInviteRequest
                                       item={item}
                                       states={{
@@ -388,11 +387,12 @@ export const NotificationsPage = () => {
                                         setRegistrationEventId,
                                       }}
                                     />
-                                  ) : item?.notificationType === 'INVITE' ? (
+                                  ) : item?.notificationType === notificationsTypes.INVITE ? (
                                     <NotificationTypeInvite item={item} />
-                                  ) : item?.notificationType === 'INVITE_RESPONSE' ? (
+                                  ) : item?.notificationType ===
+                                    notificationsTypes.INVITE_RESPONSE ? (
                                     <NotificationTypeInviteResponse item={item} />
-                                  ) : item?.notificationType === 'INVITE_RESPONSE_DIRECT' ? (
+                                  ) : item?.notificationType === notificationsTypes.INVITE_RESPONSE_DIRECT ? (
                                     <NotificationTypeInviteResponseDirect item={item} />
                                   ) : item?.body.entityType ===
                                       profileTypes.COMPETITION.toUpperCase() ||

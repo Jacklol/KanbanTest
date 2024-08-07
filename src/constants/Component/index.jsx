@@ -12,6 +12,13 @@ export const profileTypes = {
   ADMINISTERED_GUIDE: 'administeredGuide',
 };
 
+export const notificationsTypes = {
+  INVITE: 'INVITE',
+  INVITE_RESPONSE: 'INVITE_RESPONSE',
+  INVITE_RESPONSE_DIRECT: 'INVITE_RESPONSE_DIRECT',
+  INVITE_REQUEST: 'INVITE_REQUEST',
+};
+
 export const faceIdPageConstant = [
   { id: '1', value: '1', isIcon: false, position: 'left' },
   { id: '2', value: '2', isIcon: false, position: 'center' },

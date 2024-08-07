@@ -1,9 +1,8 @@
+import { addActiveObjectId, addActiveType } from '@actions/auth';
+import { px } from '@constants/Px';
 import React, { useCallback } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
-
-import { addActiveObjectId, addActiveType } from '../../../actions/auth';
-import { px } from '../../../constants/Px';
 
 export const NotificationSubscription = ({ item }) => {
   const dispatch = useDispatch();
