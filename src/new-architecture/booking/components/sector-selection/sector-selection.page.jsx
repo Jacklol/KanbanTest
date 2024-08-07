@@ -17,7 +17,7 @@ import { Link } from 'react-router-dom';
 // eslint-disable-next-line import/no-unresolved
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { Sector } from '../../../profile/offers/components/fishing-menu/components';
+import { Sector } from '../sector';
 import {
   AlcoveIcon,
   AwningIcon,
@@ -1748,19 +1748,26 @@ export const SectorSelection = () => {
                   fill: '#0D84FB',
                 }}
                 onClick={() => {
-                  if (isUserOwnerObject) {
-                    setBooking({
-                      competitionData: {
-                        pauseSportPageType:
-                          showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
-                            ? LocationTypes.SPORT
-                            : LocationTypes.PAUSE,
-                        competitionId: showButtonSportPauseForOwner?.id,
-                        startDate: showButtonSportPauseForOwner.startDate,
-                        endDate: showButtonSportPauseForOwner.endDate,
-                      },
-                    });
-                    navigate(`/booking/${object?.id}/pause-sport`);
+                  if (isUserOwnerObject && pauseSportPageType && !showButtonSportPauseForOwner) {
+                    if (showButtonSportPauseForOwner === false) {
+                      setDataPreview();
+                      return;
+                    }
+
+                    if (showButtonSportPauseForOwner !== false) {
+                      setBooking({
+                        competitionData: {
+                          pauseSportPageType:
+                            showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
+                              ? LocationTypes.SPORT
+                              : LocationTypes.PAUSE,
+                          competitionId: showButtonSportPauseForOwner?.id,
+                          startDate: showButtonSportPauseForOwner.startDate,
+                          endDate: showButtonSportPauseForOwner.endDate,
+                        },
+                      });
+                      navigate(`/booking/${object?.id}/pause-sport`);
+                    }
                   }
 
                   if (!isUserOwnerObject) {
