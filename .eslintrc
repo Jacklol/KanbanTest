@@ -29,12 +29,6 @@
   },
   "plugins": ["react", "prettier", "import", "simple-import-sort", "unicorn"],
   "settings": {
-    "import/resolver": {
-      "node": {
-        "paths": ["src"],
-        "extensions": [".js", ".ts", ".jsx", ".tsx"]
-      }
-    },
     "react": {
       "version": "detect"
     }
