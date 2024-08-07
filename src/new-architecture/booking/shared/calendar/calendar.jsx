@@ -245,10 +245,9 @@ export const Calendar = ({
           }
         }
       } else {
-        // TODO: remove after test
-        /* document
+        document
           ?.querySelector?.(`#month-${date?.getMonth?.()}-${date?.getFullYear?.()}`)
-          ?.scrollIntoView?.({ behavior: smooth ? 'smooth' : 'instant' }); */
+          ?.scrollIntoView?.({ behavior: smooth ? 'smooth' : 'instant' });
       }
     },
     [horizontal, monthsByWeeks, monthsSwiper, weeksSwipersArray],
