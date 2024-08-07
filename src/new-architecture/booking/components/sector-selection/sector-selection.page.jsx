@@ -10,7 +10,7 @@ import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { format } from 'date-fns';
 import moment from 'moment';
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -111,6 +111,7 @@ export const SectorSelection = () => {
   const [showSearch, setShowSearch] = useState(false);
   const [penaltyModalOptions, setPenaltyModalOptions] = useState({ show: false, title: '' });
   const [isCantReservModal, setIsCantReservModal] = useState(false);
+  const containerScrolableRef = useRef(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -141,6 +142,7 @@ export const SectorSelection = () => {
     },
     [selectedSector, isPagePauseOrSport, multySelectSectors, multySelectSectorsTime],
   );
+
   const renderSector = item => (
     <Sector
       isBookingStyle
@@ -150,7 +152,6 @@ export const SectorSelection = () => {
       locations={locations}
       selectedLocationId={selectedLocationId}
       onClick={() => {
-        window.scrollTo(0, 0);
         setSelectedSector(item);
 
         setBooking({
@@ -690,6 +691,23 @@ export const SectorSelection = () => {
     object,
     locations,
   ]);
+
+  const haveTimeArrayOnSector = useMemo(
+    () => filteredSectors.flatMap(({ time }) => time)[0] === undefined,
+  );
+
+  const showHorisontalButton = useMemo(
+    () => isObjectSearch && filteredSectors.length >= 2 && haveTimeArrayOnSector,
+    [isObjectSearch, filteredSectors, multySelectSectorsTime],
+  );
+
+  useEffect(() => {
+    setIsHorisontalSectorView(haveTimeArrayOnSector);
+    containerScrolableRef?.current?.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+  }, [haveTimeArrayOnSector]);
 
   const reservations = useMemo(() => {
     const { data } = objectReservations ?? {};
@@ -1343,7 +1361,11 @@ export const SectorSelection = () => {
               zIndex: -1,
             }}
           />
-          <div className="relative" style={{ height: '100dvh', overflowY: 'scroll' }}>
+          <div
+            className="relative"
+            style={{ height: '100dvh', overflowY: 'scroll' }}
+            ref={containerScrolableRef}
+          >
             <div style={{ position: 'fixed', top: px(10), width: px(320), zIndex: 20 }}>
               <Header
                 topMargin={0}
@@ -1668,7 +1690,7 @@ export const SectorSelection = () => {
               }}
             />
           )}
-          {isObjectSearch && filteredSectors.length >= 2 && (
+          {showHorisontalButton && (
             <CircleButton
               className={isHorisontalSectorView ? 'rotate-90' : ''}
               icon={{
