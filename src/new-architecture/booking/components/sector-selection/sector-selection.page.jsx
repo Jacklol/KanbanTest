@@ -17,7 +17,7 @@ import { Link } from 'react-router-dom';
 // eslint-disable-next-line import/no-unresolved
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { Sector } from '../../../profile/offers/components/fishing-menu/components';
+import { Sector } from '../sector';
 import {
   AlcoveIcon,
   AwningIcon,
