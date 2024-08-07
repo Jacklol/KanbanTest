@@ -1749,18 +1749,25 @@ export const SectorSelection = () => {
                 }}
                 onClick={() => {
                   if (isUserOwnerObject) {
-                    setBooking({
-                      competitionData: {
-                        pauseSportPageType:
-                          showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
-                            ? LocationTypes.SPORT
-                            : LocationTypes.PAUSE,
-                        competitionId: showButtonSportPauseForOwner?.id,
-                        startDate: showButtonSportPauseForOwner.startDate,
-                        endDate: showButtonSportPauseForOwner.endDate,
-                      },
-                    });
-                    navigate(`/booking/${object?.id}/pause-sport`);
+                    if (showButtonSportPauseForOwner === false) {
+                      setDataPreview();
+                      return;
+                    }
+
+                    if (showButtonSportPauseForOwner !== false) {
+                      setBooking({
+                        competitionData: {
+                          pauseSportPageType:
+                            showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
+                              ? LocationTypes.SPORT
+                              : LocationTypes.PAUSE,
+                          competitionId: showButtonSportPauseForOwner?.id,
+                          startDate: showButtonSportPauseForOwner.startDate,
+                          endDate: showButtonSportPauseForOwner.endDate,
+                        },
+                      });
+                      navigate(`/booking/${object?.id}/pause-sport`);
+                    }
                   }
 
                   if (!isUserOwnerObject) {
