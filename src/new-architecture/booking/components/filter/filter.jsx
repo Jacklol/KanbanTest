@@ -499,7 +499,7 @@ export const Filter = () => {
                         /**
                          * Disable multy select
                          */
-                        if (selectedLocations.type === LocationTypes.REST) {
+                        if (selectedLocations?.type === LocationTypes.REST) {
                           if (changedActiveFilters.length > 0) {
                             changedActiveFilters.splice(activeFilters.indexOf(icon?.key), 1);
                           }
@@ -513,8 +513,8 @@ export const Filter = () => {
                          * Enable multy select
                          */
                         if (
-                          selectedLocations.type === LocationTypes.FISHING ||
-                          selectedLocations.type === LocationTypes.SERVICE
+                          selectedLocations?.type === LocationTypes.FISHING ||
+                          selectedLocations?.type === LocationTypes.SERVICE
                         ) {
                           const indexIcon = iconsArray.findIndex(item => item.key === icon?.key);
                           iconsArray[indexIcon].checked = !iconsArray[indexIcon].checked;
@@ -555,7 +555,7 @@ export const Filter = () => {
                 period ?? {};
 
               const getDisabled = () => {
-                if (selectedLocations.type === LocationTypes.FISHING)
+                if (selectedLocations?.type === LocationTypes.FISHING)
                   return !(
                     isCaught ||
                     isHelp ||
