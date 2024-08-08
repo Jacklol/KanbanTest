@@ -180,7 +180,7 @@ export const ReservationPage = () => {
               borderRadius={0}
               onClick={() => {
                 if (
-                  !activeType &&
+                  !activeType ||
                   currentTime - endTime <
                     CheckoutTime[reservationFromId?.sections[0].section_allowance.prefDeparture] *
                       60_000
