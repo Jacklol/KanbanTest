@@ -587,6 +587,7 @@ export const Filter = () => {
                     disabled={getDisabled()}
                     bgClassName="transparent rounded-[15%] border-[1px] border-solid border-[#444444]"
                     priceColor="#0A84FE"
+                    showCostCaption={false}
                   />
                 </div>
               );

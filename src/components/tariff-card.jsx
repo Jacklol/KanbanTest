@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
@@ -19,6 +19,7 @@ export const TariffCard = ({
   checked = false,
   handler = () => {},
   borderColor = 'none',
+  showCostCaption = true,
 }) => (
   <button
     type="button"
@@ -85,15 +86,18 @@ export const TariffCard = ({
     </p>
 
     <div>
-      <p
-        style={{
-          fontSize: px(10),
-          lineHeight: px(13),
-        }}
-        className="font-light text-[#FFFFFF] opacity-50"
-      >
-        стоимость от
-      </p>
+      {showCostCaption ? (
+        <p
+          style={{
+            fontSize: px(10),
+            lineHeight: px(13),
+          }}
+          className="font-light text-[#FFFFFF] opacity-50"
+        >
+          стоимость от
+        </p>
+      ) : null}
+
       {priceDiscountAction === 'discount' && (
         <p
           style={{
