@@ -103,6 +103,7 @@ export const SectorSelection = () => {
   const [showButtonSportPauseForOwner, setShowButtonSportPauseForOwner] = useState(false);
 
   const [showButtonSportPauseForClient, setShowButtonSportPauseForClient] = useState(false);
+
   const [controller, setController] = useState(null);
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -700,6 +701,37 @@ export const SectorSelection = () => {
     () => isObjectSearch && filteredSectors.length >= 2 && haveTimeArrayOnSector,
     [isObjectSearch, filteredSectors, multySelectSectorsTime],
   );
+
+  const showEdit = useMemo(() => {
+    if (isUserOwnerObject === false) {
+      return false;
+    }
+    let result = false;
+
+    if (showButtonSportPauseForOwner) {
+      result = true;
+    }
+
+    if (
+      isPagePauseOrSport === true &&
+      multySelectSectors?.length > 0 &&
+      calendarData.startDate !== null &&
+      calendarData.endDate !== null
+    ) {
+      result = true;
+    }
+
+    if (isPagePauseOrSport === false && multySelectSectors?.length > 0) {
+      result = true;
+    }
+    return result;
+  }, [
+    isUserOwnerObject,
+    isPagePauseOrSport,
+    calendarData,
+    multySelectSectors?.length,
+    showButtonSportPauseForOwner,
+  ]);
 
   useEffect(() => {
     setIsHorisontalSectorView(haveTimeArrayOnSector);
@@ -1731,6 +1763,18 @@ export const SectorSelection = () => {
               }}
             />
           )}
+          {isPagePauseOrSport && filteredSectors.length > 3 && (
+            <CircleButton
+              onClick={handleSelectAll}
+              icon={{
+                type: TypesIcon.GROUP,
+                viewBox: '0 0 30.783 30.783',
+                width: px(30.783),
+                height: px(30.783),
+              }}
+              noFill
+            />
+          )}
           {showButtonSportPauseForOwner && !showButtonSportPauseForOwner.competitionId && (
             <div
               className="flex items-center justify-center bg-white"
@@ -1759,48 +1803,47 @@ export const SectorSelection = () => {
               </div>
             </div>
           )}
-          {showButtonSportPauseForOwner ||
-            (multySelectSectors?.length > 0 && isUserOwnerObject && (
-              <CircleButton
-                icon={{
-                  type: TypesIcon.PENSIL,
-                  viewBox: '0 0 18.51 23.87',
-                  width: px(18.51),
-                  height: px(23.87),
-                  fill: '#0D84FB',
-                }}
-                onClick={() => {
-                  if (isUserOwnerObject && pauseSportPageType && !showButtonSportPauseForOwner) {
-                    if (showButtonSportPauseForOwner === false) {
-                      setDataPreview();
-                      return;
-                    }
-
-                    if (showButtonSportPauseForOwner !== false) {
-                      setBooking({
-                        competitionData: {
-                          pauseSportPageType:
-                            showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
-                              ? LocationTypes.SPORT
-                              : LocationTypes.PAUSE,
-                          competitionId: showButtonSportPauseForOwner?.id,
-                          startDate: showButtonSportPauseForOwner.startDate,
-                          endDate: showButtonSportPauseForOwner.endDate,
-                        },
-                      });
-                      navigate(`/booking/${object?.id}/pause-sport`);
-                    }
+          {showEdit === true && (
+            <CircleButton
+              icon={{
+                type: TypesIcon.PENSIL,
+                viewBox: '0 0 18.51 23.87',
+                width: px(18.51),
+                height: px(23.87),
+                fill: '#0D84FB',
+              }}
+              onClick={() => {
+                if (isUserOwnerObject && pauseSportPageType && !showButtonSportPauseForOwner) {
+                  if (showButtonSportPauseForOwner === false) {
+                    setDataPreview();
+                    return;
                   }
 
-                  if (!isUserOwnerObject) {
-                    // eslint-disable-next-line unicorn/no-lonely-if
-                    if (showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT) {
-                      navigate(`competition/${showButtonSportPauseForOwner?.id}`);
-                    }
+                  if (showButtonSportPauseForOwner !== false) {
+                    setBooking({
+                      competitionData: {
+                        pauseSportPageType:
+                          showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
+                            ? LocationTypes.SPORT
+                            : LocationTypes.PAUSE,
+                        competitionId: showButtonSportPauseForOwner?.id,
+                        startDate: showButtonSportPauseForOwner.startDate,
+                        endDate: showButtonSportPauseForOwner.endDate,
+                      },
+                    });
+                    navigate(`/booking/${object?.id}/pause-sport`);
                   }
-                }}
-              />
-            ))}
+                }
+
+                if (!isUserOwnerObject) {
+                  // eslint-disable-next-line unicorn/no-lonely-if
+                  if (showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT) {
+                    navigate(`competition/${showButtonSportPauseForOwner?.id}`);
+                  }
+                }
+              }}
+            />
+          )}
           {showButtonSportPauseForClient && (
             <CircleButton
               icon={{
@@ -1812,18 +1855,6 @@ export const SectorSelection = () => {
               onClick={() => {
                 navigate(`/competition/${showButtonSportPauseForClient}`);
               }}
-            />
-          )}
-          {isPagePauseOrSport && filteredSectors.length > 3 && (
-            <CircleButton
-              onClick={handleSelectAll}
-              icon={{
-                type: TypesIcon.GROUP,
-                viewBox: '0 0 30.783 30.783',
-                width: px(30.783),
-                height: px(30.783),
-              }}
-              noFill
             />
           )}
         </ScrollButtonsContainer>
