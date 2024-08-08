@@ -1571,9 +1571,14 @@ export const SectorSelection = () => {
                           order: isObjectSearch ? 0 : 1,
                         }}
                       >
-                        <Swiper spaceBetween={0} slidesPerView={3}>
+                        <Swiper
+                          spaceBetween={3}
+                          slidesPerView={3}
+                          style={{ marginTop: px(-5), marginLeft: px(-5) }}
+                        >
                           {filteredSectors.map(item => (
                             <SwiperSlide
+                              style={{ paddingTop: px(5), paddingLeft: px(5) }}
                               key={
                                 selectedSector && filterData?.seletedTariff.type === PeriodType.HOUR
                                   ? item?.time?.id

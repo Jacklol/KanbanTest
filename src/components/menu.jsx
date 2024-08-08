@@ -7,7 +7,7 @@ import { px } from '../new-architecture/utils';
 import { authActiveType } from '../selectors/auth';
 import { TypesIcon } from '../types/TypesIcon';
 import { eventObjectSelector } from '../selectors/get-event';
-import checkBookingAvailability from '@/helpers/booking/checkBookingAvailability';
+import checkBookingAvailability from '@helpers/booking/checkBookingAvailability';
 
 export const Menu = ({ activeObjectId }) => {
   const navigate = useNavigate();
