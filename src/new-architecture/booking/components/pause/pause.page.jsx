@@ -44,8 +44,8 @@ export const PauseSportPage = () => {
     setFields({
       sectionIds: previewObjectData?.sections?.map(item => item?.id),
       isClose: previewObjectData?.isClose || !!competitionData,
-      firstDay: previewObjectData?.firstDay || competitionData?.firstDay,
-      lastDay: previewObjectData?.lastDay || competitionData?.lastDay,
+      firstDay: previewObjectData?.firstDay || competitionData?.firstDay || false,
+      lastDay: previewObjectData?.lastDay || competitionData?.lastDay || false,
       startDate: previewObjectData?.startDate
         ? `${previewObjectData?.startDate.slice(0, 10)} ${previewObjectData?.startDate.slice(11, 19)}`
         : `${competitionData?.startDate?.toString().slice(11, 15)}-${MonthAbbrTypes[competitionData?.startDate?.toString().slice(4, 7)]}-${competitionData?.startDate?.toString().slice(8, 10)} ${competitionData?.startDate?.toString().slice(16, 24)}`,
