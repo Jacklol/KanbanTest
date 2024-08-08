@@ -402,9 +402,7 @@ export const ReservationStatusCard = ({ reserve }) => {
                 мин.
               </span>
             </p>
-          ) : (
-            <></>
-          )}
+          ) : null}
         </>
       )}
       {/* REJECTED / CANCELLED */}
