@@ -75,13 +75,16 @@ export const GuestCard = ({ reserve, guest }) => {
           <div style={{ marginBottom: px(20) }}>
             <div>
               <div
-                aria-hidden
-                onClick={() => setRegistrationCardModalOpen(true)}
                 style={{
                   transform: `rotateZ(${0}deg)`,
                   transformOrigin: '50% 50%',
                   width: px(32),
                   height: px(38.5),
+                  opacity:
+                    reserve?.status === ReservationStatus.CONFIRMED &&
+                    timeDifferenceStartCurrent < 0
+                      ? 0.3
+                      : 1,
                 }}
               >
                 <div className="relative">
@@ -146,6 +149,8 @@ export const GuestCard = ({ reserve, guest }) => {
           ) && (
             <div style={{ paddingTop: px(20) }} className="flex flex-col items-center">
               <p
+                aria-hidden
+                onClick={() => setRegistrationCardModalOpen(true)}
                 className="text-[#FFFFFF] hover:text-[#0A84FE]"
                 style={{
                   marginBottom: px(19),

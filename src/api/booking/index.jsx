@@ -1,7 +1,10 @@
 export { cancelPenalty } from './cancel-penalty';
 export { cancelReservation } from './cancel-reservation';
 export { completeReservation } from './complete-reservation';
+export { delayReservation } from './delay-reservation';
 export { deleteReservation } from './delete-reservation';
+export { getObjectBlock } from './get-object-block';
+export { getObjectPenalty } from './get-object-penalty';
 export { getObjectReservations } from './get-object-reservations';
 export { getReservation } from './get-reservation';
 export { getReservationId } from './get-reservation-id';
@@ -13,5 +16,3 @@ export { setPause } from './set-pause';
 export { setSport } from './set-sport';
 export { startReservation } from './start-reservation';
 export { updateReservation } from './update-reservation';
-export { getObjectPenalty } from './get-object-penalty';
-export { getObjectBlock } from './get-object-block';

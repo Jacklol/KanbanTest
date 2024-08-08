@@ -43,6 +43,8 @@ export const ReservationPage = () => {
       const date = new Date(
         `${reservationFromId?.completeDate?.slice(0, 10)}T${reservationFromId?.completeDate?.slice(11)}.000000Z`,
       );
+
+      if (date - new Date(reservationFromId?.endDate) < 0) return -1;
       return Math.floor((date - new Date(reservationFromId?.endDate)) / (1000 * 60));
     }
     return 0;
@@ -116,8 +118,10 @@ export const ReservationPage = () => {
                 single
                 status={reservationFromId?.status}
                 hourOvertimePayment={reservationFromId?.priceRate?.checkoutPenalty}
+                endTime={reservationFromId?.endDate}
                 reservations={[
                   {
+                    penaltyPaymentDate: reservationFromId?.penaltyPaymentDate,
                     overtimePeriod:
                       reservationFromId?.status === ReservationStatus.COMPLETE
                         ? reservationFromId.isPenalty
@@ -133,10 +137,20 @@ export const ReservationPage = () => {
                           reservationFromId?.sections[0]?.section_allowance.prefDeparture
                         ]
                         ? computedGothicPeriod
-                        : CheckoutTime[
-                            reservationFromId?.sections[0]?.section_allowance.prefDeparture
-                          ],
-                    endDate: new Date(reservationFromId?.endDate?.toString()),
+                        : computedGothicPeriod < 0
+                          ? 0
+                          : CheckoutTime[
+                              reservationFromId?.sections[0]?.section_allowance.prefDeparture
+                            ],
+                    endDate:
+                      reservationFromId?.status === ReservationStatus.COMPLETE &&
+                      new Date(
+                        `${reservationFromId?.completeDate?.slice(0, 10)}T${reservationFromId?.completeDate?.slice(11)}.000000Z`,
+                      ) < new Date(reservationFromId?.endDate?.toString())
+                        ? new Date(
+                            `${reservationFromId?.completeDate?.slice(0, 10)}T${reservationFromId?.completeDate?.slice(11)}.000000Z`,
+                          )
+                        : new Date(reservationFromId?.endDate?.toString()),
                     id: 1885,
                     startDate: new Date(reservationFromId?.startDate?.toString()),
                   },
@@ -166,9 +180,10 @@ export const ReservationPage = () => {
               borderRadius={0}
               onClick={() => {
                 if (
+                  !activeType &&
                   currentTime - endTime <
-                  CheckoutTime[reservationFromId?.sections[0].section_allowance.prefDeparture] *
-                    60_000
+                    CheckoutTime[reservationFromId?.sections[0].section_allowance.prefDeparture] *
+                      60_000
                 )
                   setShowAlert(true);
                 else setShowCloseBooking(true);
