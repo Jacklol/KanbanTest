@@ -17,7 +17,7 @@ import { Link } from 'react-router-dom';
 // eslint-disable-next-line import/no-unresolved
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { Sector } from '../sector';
+import { placeTypes } from '../../../constants/types';
 import {
   AlcoveIcon,
   AwningIcon,
@@ -54,13 +54,23 @@ import {
 import { useBooking } from '../../hooks';
 import { Calendar } from '../../shared/calendar';
 import { Header } from '../../shared/header';
-import { placeTypes } from '../../../constants/types';
+import { Sector } from '../sector';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
   PRICE: { label: 'По цене', value: 'price' },
   CONSISTENTLY: { label: 'Последовательно', value: 'consistently' },
   DISCOUNTS: { label: 'Сначала акции', value: 'discounts' },
+};
+
+const INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER = {
+  type: '',
+  id: null,
+  startDate: null,
+  endDate: null,
+  firstDay: false,
+  lastDay: false,
+  competitionId: null,
 };
 
 const wh100d = '100dvw 100dvh';
@@ -100,9 +110,11 @@ export const SectorSelection = () => {
   const [multySelectSectors, setMultySelectSectors] = useState([]);
   const [multySelectSectorsTime, setMultySelectSectorsTime] = useState([]);
   const [showCalendarModal, setShowCalendarModal] = useState(false);
-  const [showButtonSportPauseForOwner, setShowButtonSportPauseForOwner] = useState(false);
+  const [showButtonSportPauseForOwner, setShowButtonSportPauseForOwner] = useState(
+    INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER,
+  );
 
-  const [showButtonSportPauseForClient, setShowButtonSportPauseForClient] = useState(false);
+  const [showButtonSportPauseForClient, setShowButtonSportPauseForClient] = useState(null);
 
   const [controller, setController] = useState(null);
   const navigate = useNavigate();
@@ -708,7 +720,7 @@ export const SectorSelection = () => {
     }
     let result = false;
 
-    if (showButtonSportPauseForOwner) {
+    if (showButtonSportPauseForOwner.id !== null) {
       result = true;
     }
 
@@ -783,8 +795,9 @@ export const SectorSelection = () => {
                 id: item?.id,
                 startDate: new Date(item.startDate),
                 endDate: new Date(item.endDate),
-                firstDay: item.firstDay,
-                lastDay: item.lastDay,
+                firstDay: item.firstDay || false,
+                lastDay: item.lastDay || false,
+                competitionId: null,
               });
             }
 
@@ -794,8 +807,8 @@ export const SectorSelection = () => {
                 id: item?.id,
                 startDate: new Date(item.startDate),
                 endDate: new Date(item.endDate),
-                firstDay: item.firstDay,
-                lastDay: item.lastDay,
+                firstDay: item.firstDay || false,
+                lastDay: item.lastDay || false,
                 competitionId: item?.competition?.id,
               });
             }
@@ -850,8 +863,8 @@ export const SectorSelection = () => {
     /**
      * Resset buttons pause and sport
      */
-    setShowButtonSportPauseForOwner(false);
-    setShowButtonSportPauseForClient(false);
+    setShowButtonSportPauseForOwner(INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER);
+    setShowButtonSportPauseForClient(null);
 
     setCalendarData(value);
 
@@ -1781,34 +1794,35 @@ export const SectorSelection = () => {
               noFill
             />
           )}
-          {showButtonSportPauseForOwner && !showButtonSportPauseForOwner.competitionId && (
-            <div
-              className="flex items-center justify-center bg-white"
-              style={{ height: px(50), width: px(50), borderRadius: px(25) }}
-            >
+          {showButtonSportPauseForOwner.id !== null &&
+            showButtonSportPauseForOwner.competitionId !== null && (
               <div
-                aria-hidden
-                className="flex items-center justify-center"
-                style={{
-                  width: px(30),
-                  height: px(30),
-                  borderRadius: px(15),
-                  backgroundColor: '#FE00FF',
-                }}
-                onClick={() => {
-                  setSearchMenuOpen(true);
-                  setShowSearch(true);
-                }}
+                className="flex items-center justify-center bg-white"
+                style={{ height: px(50), width: px(50), borderRadius: px(25) }}
               >
-                <Icon
-                  type={TypesIcon.INFOCURSIVEWHITE}
-                  width={px(12.672)}
-                  height={px(19.136)}
-                  viewBox="0 0 12.672 19.136"
-                />
+                <div
+                  aria-hidden
+                  className="flex items-center justify-center"
+                  style={{
+                    width: px(30),
+                    height: px(30),
+                    borderRadius: px(15),
+                    backgroundColor: '#FE00FF',
+                  }}
+                  onClick={() => {
+                    setSearchMenuOpen(true);
+                    setShowSearch(true);
+                  }}
+                >
+                  <Icon
+                    type={TypesIcon.INFOCURSIVEWHITE}
+                    width={px(12.672)}
+                    height={px(19.136)}
+                    viewBox="0 0 12.672 19.136"
+                  />
+                </div>
               </div>
-            </div>
-          )}
+            )}
           {showEdit === true && (
             <CircleButton
               icon={{
@@ -1819,20 +1833,24 @@ export const SectorSelection = () => {
                 fill: '#0D84FB',
               }}
               onClick={() => {
-                if (isUserOwnerObject && pauseSportPageType && !showButtonSportPauseForOwner) {
-                  if (showButtonSportPauseForOwner === false) {
+                if (
+                  isUserOwnerObject &&
+                  pauseSportPageType &&
+                  showButtonSportPauseForOwner.id === null
+                ) {
+                  if (showButtonSportPauseForOwner.id === null) {
                     setDataPreview();
                     return;
                   }
 
-                  if (showButtonSportPauseForOwner !== false) {
+                  if (showButtonSportPauseForOwner.id !== null) {
                     setBooking({
                       competitionData: {
                         pauseSportPageType:
                           showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
                             ? LocationTypes.SPORT
                             : LocationTypes.PAUSE,
-                        competitionId: showButtonSportPauseForOwner?.id,
+                        competitionId: showButtonSportPauseForOwner?.id || null,
                         startDate: showButtonSportPauseForOwner.startDate,
                         endDate: showButtonSportPauseForOwner.endDate,
                       },
@@ -1843,14 +1861,17 @@ export const SectorSelection = () => {
 
                 if (!isUserOwnerObject) {
                   // eslint-disable-next-line unicorn/no-lonely-if
-                  if (showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT) {
-                    navigate(`competition/${showButtonSportPauseForOwner?.id}`);
+                  if (
+                    showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT &&
+                    showButtonSportPauseForOwner.id !== null
+                  ) {
+                    navigate(`competition/${showButtonSportPauseForOwner.id}`);
                   }
                 }
               }}
             />
           )}
-          {showButtonSportPauseForClient && (
+          {showButtonSportPauseForClient !== null && (
             <CircleButton
               icon={{
                 type: TypesIcon.CIRCLE_ICON_CURSIVE_BUTTON,
