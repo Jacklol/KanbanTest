@@ -15,4 +15,5 @@ export { setObjectReservationsPreview } from './set-object-reservations-preview'
 export { setPause } from './set-pause';
 export { setSport } from './set-sport';
 export { startReservation } from './start-reservation';
+export { surchargeReservation } from './surcharge-reservation';
 export { updateReservation } from './update-reservation';
