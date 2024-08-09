@@ -1,13 +1,13 @@
 /* eslint-disable react/jsx-no-useless-fragment */
+import { cancelReservation, rejectReservation } from '@api/booking';
+import { blockUser, unblockUser } from '@api/event';
+import { CustomAlert } from '@components';
 import { feedbackRatingSelector } from '@selectors/event-review';
+import { TypesIcon } from '@types/TypesIcon';
 import React, { useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { cancelReservation, rejectReservation } from '../../../../api/booking';
-import { blockUser, unblockUser } from '../../../../api/event';
-import { CustomAlert } from '../../../../components';
-import { TypesIcon } from '../../../../types/TypesIcon';
 import { CircleButton, Icon } from '../../../shared';
 import { px } from '../../../utils';
 import { useBooking } from '../../hooks';
@@ -50,7 +50,7 @@ export const ReservationStatusCard = ({ reserve }) => {
     [startTime, currentTime, hoursUntil],
   );
 
-  const navigateToObjectReview = () => navigate('/object-feedback');
+  const navigateToObjectReviewHandler = () => navigate('/object-feedback');
 
   const isGuestBlocked = useMemo(
     () =>
@@ -106,7 +106,7 @@ export const ReservationStatusCard = ({ reserve }) => {
             style={{ gap: px(4.5), marginBottom: px(60) }}
             className="flex"
             aria-hidden
-            onClick={navigateToObjectReview}
+            onClick={navigateToObjectReviewHandler}
           >
             {[1, 2, 3, 4, 5].map(item => (
               <Icon

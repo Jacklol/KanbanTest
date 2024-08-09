@@ -26,6 +26,5 @@ export const addObjectFeedback = createAsyncThunk(
   createRequest({
     type: ADD_OBJECT_FEEDBACK,
     loader: data => authApi.addObjectFeedback(data),
-    // onSuccess,
   }),
 );

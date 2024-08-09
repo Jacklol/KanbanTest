@@ -13,17 +13,18 @@ import {
   createFeedbackButtonIcons,
   createFeedbackPageFeedbackButtonIcons,
   feedbackComponentCriterion,
+  profileTypes,
   userCardMonthDate,
 } from '@constants/Component';
 import { authActiveType } from '@selectors/auth';
 import { feedbackSelector } from '@selectors/event-review';
 import { profileSelector } from '@selectors/profile';
+import { TypesIcon } from '@types/TypesIcon';
 import { capitalizeFirstLetter, px } from '@utils';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
-import { TypesIcon } from '../../../types/TypesIcon';
 import { useObject } from '../hooks';
 
 export const FeedbackPage = () => {
@@ -52,6 +53,9 @@ export const FeedbackPage = () => {
 
   const [feedback, setFeedback] = useState({ goodFeedback: '', badFeedback: '' });
 
+  const isObjectType =
+    activeType === profileTypes.OBJECT || activeType === profileTypes.ADMINISTERED_OBJECT;
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -63,20 +67,20 @@ export const FeedbackPage = () => {
     setIsLoading(true);
     e.preventDefault();
     try {
+      const { guarantees, cleanliness, silence, payment, rules } = estimate;
       await dispatch(
         addObjectFeedback({
-          guarantees: estimate.guarantees,
-          cleanliness: estimate.cleanliness,
-          silence: estimate.silence,
-          payment: estimate.payment,
-          rules: estimate.rules,
+          guarantees,
+          cleanliness,
+          silence,
+          payment,
+          rules,
           positiveText: feedback.goodFeedback,
           negativeText: feedback.badFeedback,
           eventId: object?.id,
         }),
       );
       await dispatch(getObjectFeedback({ id: object?.id }));
-      // await updateGuide();
       navigate(-1);
     } catch (error) {
       console.error(error);
@@ -85,9 +89,13 @@ export const FeedbackPage = () => {
     }
   };
 
+  const isRatingListFull = useMemo(
+    () => !Object.values(estimate).every(num => num > 0),
+    [JSON.stringify(estimate)],
+  );
+
   useEffect(() => {
-    if (object?.id && (activeType === 'object' || activeType === 'administeredObject'))
-      dispatch(getObjectFeedback({ id: object?.id }));
+    if (object?.id && isObjectType) dispatch(getObjectFeedback({ id: object?.id }));
   }, [object?.id]);
 
   return (
@@ -133,7 +141,7 @@ export const FeedbackPage = () => {
           </div>
         )}
 
-        {(activeType === 'object' || activeType === 'administeredObject') && (
+        {isObjectType && (
           <div
             className="flex-column flex"
             style={{ gap: px(10), marginTop: px(36), marginBottom: px(20) }}
@@ -166,7 +174,7 @@ export const FeedbackPage = () => {
           </div>
         )}
 
-        {!(activeType === 'object' || activeType === 'administeredObject') && (
+        {!isObjectType && (
           <div className="flex-column flex ">
             {createFeedbackPageFeedbackButtonIcons.map(item => (
               <>
@@ -219,7 +227,7 @@ export const FeedbackPage = () => {
           </div>
         )}
 
-        {(activeType === 'object' || activeType === 'administeredObject') &&
+        {isObjectType &&
           reviews?.map(item_ => {
             if (item_.positiveText !== '' || item_.negativeText !== '')
               return (
@@ -359,7 +367,7 @@ export const FeedbackPage = () => {
               );
           })}
 
-        {!(activeType === 'object' || activeType === 'administeredObject') && (
+        {!isObjectType && (
           <Button
             className="w-full"
             borderRadius={5}
@@ -367,31 +375,29 @@ export const FeedbackPage = () => {
             fontSize={24}
             lineHeight={32}
             height={60}
-            disabled={!Object.values(estimate).every(num => num > 0)}
+            disabled={isRatingListFull}
             onClick={() => setShowSend(true)}
           >
             Отправить
           </Button>
         )}
 
-        {reviews?.map(item => item.profileId)?.includes(profile?.id) &&
-          !(activeType === 'object' || activeType === 'administeredObject') && (
-            <div
-              aria-hidden
-              onClick={() => setShowDelete(true)}
-              className="w-full"
-              style={{
-                fontSize: px(15),
-                lineHeight: px(20),
-                color: '#0A84FE',
-                // marginBottom: px(60),
-                marginTop: px(20),
-                textAlign: 'center',
-              }}
-            >
-              Очистить свои прошлые оценки
-            </div>
-          )}
+        {reviews?.map(item => item.profileId)?.includes(profile?.id) && !isObjectType && (
+          <div
+            aria-hidden
+            onClick={() => setShowDelete(true)}
+            className="w-full"
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+              color: '#0A84FE',
+              marginTop: px(20),
+              textAlign: 'center',
+            }}
+          >
+            Очистить свои прошлые оценки
+          </div>
+        )}
       </Main>
       {showSend && (
         <CustomAlert
@@ -406,7 +412,6 @@ export const FeedbackPage = () => {
           onClickButtonSubmit={async () => {
             // TODO: delete request await dispatch(deleteGuideReview({ guideId: object?.id }));
             await dispatch(getObjectFeedback({ id: object?.id }));
-            // await updateGuide();
             setShowDelete(false);
           }}
           onClickButtonClose={() => setShowDelete(false)}
