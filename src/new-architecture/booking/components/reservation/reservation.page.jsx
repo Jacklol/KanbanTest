@@ -11,7 +11,6 @@ import { useBooking } from '../../hooks';
 import { Clock } from '../../shared/clock/clock';
 import { GuestCard } from '../../shared/guest-card';
 import { ReservationStatusCard } from '../../shared/reservation-status-card/reservation-status-card';
-import moment from 'moment';
 
 const wh100d = '100dvw 100dvh';
 
