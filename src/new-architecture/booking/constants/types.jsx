@@ -291,7 +291,7 @@ export const IconsType = {
       <Icon type={TypesIcon.AWNINGICON} width={px(31)} height={px(25.68)} viewBox="0 0 31 25.68" />
     ),
     type: [LocationTypes.FISHING, LocationTypes.REST],
-    conditions: ['safary'],
+    conditions: ['safari'],
     conditionsUnInclude: [],
   },
   BATHICON: {
