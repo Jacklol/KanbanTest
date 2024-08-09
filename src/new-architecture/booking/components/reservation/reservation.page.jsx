@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
-import { cancelPenalty, completeReservation } from '../../../../api/booking';
+import { cancelPenalty, completeReservation, surchargeReservation } from '../../../../api/booking';
 import { Checkbox, CustomAlert, Header } from '../../../../components';
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { Button, Icon, Modal } from '../../../shared';
@@ -50,6 +50,30 @@ export const ReservationPage = () => {
     return 0;
   }, [JSON.stringify(reservationFromId)]);
 
+  const toBookingMenu = () => navigate(activeType ? `/booking/${id}/menu` : '/booking/menu');
+
+  const toTicketPage = () => navigate(`/booking/${id}/bookable-object/ticket/${ticketId}`);
+
+  const toBookingReservations = () =>
+    navigate(activeType ? `/booking/${id}/reservations` : `/booking/reservations`);
+
+  const surcharge = () => {
+    surchargeReservation(reserve?.id)
+      .then(response => {
+        if (response?.data?.data?.paymentLink)
+          window.location.href = response?.data?.data?.paymentLink;
+      })
+      .catch(error => console.error(error));
+  };
+
+  const completeDate = useMemo(
+    () =>
+      new Date(
+        `${reservationFromId?.completeDate?.slice(0, 10)}T${reservationFromId?.completeDate?.slice(11)}.000000Z`,
+      ),
+    [JSON.stringify(reservationFromId)],
+  );
+
   useEffect(() => {
     setGuest(reservationFromId?.user);
     setReserve(reservationFromId);
@@ -81,7 +105,7 @@ export const ReservationPage = () => {
                 viewBox="0 0 25 27"
                 width={px(29.4)}
                 height={px(32.42)}
-                onClick={() => navigate(activeType ? `/booking/${id}/menu` : '/booking/menu')}
+                onClick={toBookingMenu}
               />
             </div>
             <p
@@ -92,9 +116,7 @@ export const ReservationPage = () => {
                 fontWeight: 400,
                 color: '#0A84FE',
               }}
-              onClick={() => {
-                navigate(`/booking/${id}/bookable-object/ticket/${ticketId}`);
-              }}
+              onClick={toTicketPage}
             >
               {reservationFromId?.id}
             </p>
@@ -104,9 +126,7 @@ export const ReservationPage = () => {
                 viewBox="0 0 30 30"
                 width={px(30)}
                 height={px(30)}
-                onClick={() =>
-                  navigate(activeType ? `/booking/${id}/reservations` : `/booking/reservations`)
-                }
+                onClick={toBookingReservations}
               />
             </div>
           </div>
@@ -144,18 +164,13 @@ export const ReservationPage = () => {
                             ],
                     endDate:
                       reservationFromId?.status === ReservationStatus.COMPLETE &&
-                      new Date(
-                        `${reservationFromId?.completeDate?.slice(0, 10)}T${reservationFromId?.completeDate?.slice(11)}.000000Z`,
-                      ) < new Date(reservationFromId?.endDate?.toString())
-                        ? new Date(
-                            `${reservationFromId?.completeDate?.slice(0, 10)}T${reservationFromId?.completeDate?.slice(11)}.000000Z`,
-                          )
+                      completeDate < new Date(reservationFromId?.endDate?.toString())
+                        ? completeDate
                         : new Date(reservationFromId?.endDate?.toString()),
                     id: 1885,
                     startDate: new Date(reservationFromId?.startDate?.toString()),
                   },
                 ]}
-                // onPinClick={handlePinClick}
               />
             ) : (
               <div>
@@ -205,8 +220,7 @@ export const ReservationPage = () => {
                 fontSize={20}
                 lineHeight={26}
                 borderRadius={0}
-                // TODO: request for payment
-                onClick={() => console.log('ROBOKASSA')}
+                onClick={surcharge}
               >
                 Доплатить
               </Button>
