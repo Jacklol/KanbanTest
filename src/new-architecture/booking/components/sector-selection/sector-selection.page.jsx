@@ -1272,9 +1272,9 @@ export const SectorSelection = () => {
     });
 
     dispatch(setObjectReservationsPreview(data))
-      .then(responce => {
-        if (responce?.payload?.statusCode === 402) {
-          const { penalty, reservationId } = JSON.parse(responce?.payload?.data?.message);
+      .then(response => {
+        if (response?.payload?.statusCode === 402) {
+          const { penalty, reservationId } = JSON.parse(response?.payload?.data?.message);
 
           const options = { ...penaltyModalOptions };
           options.show = true;
@@ -1307,19 +1307,19 @@ export const SectorSelection = () => {
           return;
         }
 
-        if (responce?.payload?.statusCode === 403) {
+        if (response?.payload?.statusCode === 403) {
           setIsCantReservModal(!isCantReservModal);
           return;
         }
 
         const {
           payload: {
-            data: { data: responceData },
+            data: { data: responseData },
           },
-        } = responce;
+        } = response;
 
         setBooking({
-          previewObjectData: responceData,
+          previewObjectData: responseData,
         });
 
         if (!isUserOwnerObject) {
