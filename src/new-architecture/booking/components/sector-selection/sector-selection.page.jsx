@@ -851,7 +851,7 @@ export const SectorSelection = () => {
         endTime = multySelectSectorsTime[0].time.end;
       }
 
-      if (multySelectSectorsTime.length > 1) {
+      if (multySelectSectorsTime.length >= 1) {
         startTime = multySelectSectorsTime[0]?.time?.start;
         endTime = multySelectSectorsTime.at(-1)?.time?.end;
       }
@@ -1237,11 +1237,12 @@ export const SectorSelection = () => {
       customRates,
       configTariff: { custumTarifData, isCaughtValue, withNorm, withoutNorm },
     } = filterData ?? {};
+
     const data = {
       sectionId: selectedSector?.id,
       rateId: selectedRatesId,
-      startDate: format(calendarData?.startDate, 'yyyy-MM-dd'),
-      endDate: format(calendarData?.endDate, 'yyyy-MM-dd'),
+      startDate: format(calendarData?.startDate, 'yyyy-MM-dd HH:mm:ss'),
+      endDate: format(calendarData?.endDate, 'yyyy-MM-dd HH:mm:ss'),
       /**
        * guestsCount = counterService
        */
@@ -1309,17 +1310,17 @@ export const SectorSelection = () => {
         });
 
         if (!isUserOwnerObject) {
-          navigate(`/booking/${object.id}/access-reservation`);
+          // navigate(`/booking/${object.id}/access-reservation`);
         }
 
         if (isUserOwnerObject && pauseSportPageType) {
           setBooking({ multySelectSectors });
-          navigate(`/booking/${object?.id}/pause-sport`);
+          // navigate(`/booking/${object?.id}/pause-sport`);
           return;
         }
 
         if (isUserOwnerObject) {
-          navigate(`/booking/${object.id}/access-reservation`);
+          // navigate(`/booking/${object.id}/access-reservation`);
         }
       })
       .catch(error => console.error(error));
