@@ -1370,17 +1370,17 @@ export const SectorSelection = () => {
         });
 
         if (!isUserOwnerObject) {
-          // navigate(`/booking/${object.id}/access-reservation`);
+          navigate(`/booking/${object.id}/access-reservation`);
         }
 
         if (isUserOwnerObject && pauseSportPageType) {
           setBooking({ multySelectSectors });
-          // navigate(`/booking/${object?.id}/pause-sport`);
+          navigate(`/booking/${object?.id}/pause-sport`);
           return;
         }
 
         if (isUserOwnerObject) {
-          // navigate(`/booking/${object.id}/access-reservation`);
+          navigate(`/booking/${object.id}/access-reservation`);
         }
       })
       .catch(error => console.error(error));

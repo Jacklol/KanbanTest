@@ -26,6 +26,7 @@ export const PauseSportPage = () => {
 
   const {
     data: { previewObjectData, pauseSportPageType, object, competitionData, multySelectSectors },
+    setData: setBooking,
     updateFunction: updateBookingFunc,
   } = useBooking();
 
@@ -38,12 +39,12 @@ export const PauseSportPage = () => {
 
   useEffect(() => {
     if (pauseSportPageType === LocationTypes.SPORT) dispatch(getCompetitions());
-  }, [pauseSportPageType]);
+  }, [pauseSportPageType, dispatch]);
 
   useEffect(() => {
     setFields({
       sectionIds: previewObjectData?.sections?.map(item => item?.id),
-      isClose: previewObjectData?.isClose || !!competitionData,
+      isClose: previewObjectData?.isClose || !!competitionData || false,
       firstDay: previewObjectData?.firstDay || competitionData?.firstDay || false,
       lastDay: previewObjectData?.lastDay || competitionData?.lastDay || false,
       startDate: previewObjectData?.startDate
@@ -53,20 +54,27 @@ export const PauseSportPage = () => {
         ? `${previewObjectData?.endDate.slice(0, 10)} ${previewObjectData?.endDate.slice(11, 19)}`
         : `${competitionData?.endDate?.toString().slice(11, 15)}-${MonthAbbrTypes[competitionData?.endDate?.toString().slice(4, 7)]}-${competitionData?.endDate?.toString().slice(8, 10)} ${competitionData?.endDate?.toString().slice(16, 24)}`,
     });
+  }, [pauseSportPageType, previewObjectData, competitionData]);
+
+  // eslint-disable-next-line arrow-body-style
+  useEffect(() => {
+    return () =>
+      setBooking(prev => ({ ...prev, competitionData: false, previewObjectData: false }));
+    // TODO: memoize setData function and all other booking object values
   }, []);
 
   const startTime = useMemo(
     () => ({
       hour: fields?.startDate?.slice(11, 16),
     }),
-    [JSON.stringify(fields)],
+    [fields?.startDate],
   );
 
   const endTime = useMemo(
     () => ({
       hour: fields?.endDate?.slice(11, 16),
     }),
-    [JSON.stringify(fields)],
+    [fields?.endDate],
   );
 
   const startDateValue = useMemo(
@@ -75,7 +83,7 @@ export const PauseSportPage = () => {
       month: MonthTypes[fields?.startDate?.slice(5, 7)],
       day: fields?.startDate?.slice(8, 10),
     }),
-    [JSON.stringify(fields)],
+    [fields?.startDate],
   );
 
   const endDateValue = useMemo(
@@ -84,7 +92,7 @@ export const PauseSportPage = () => {
       month: MonthTypes[fields?.endDate?.slice(5, 7)],
       day: fields?.endDate?.slice(8, 10),
     }),
-    [JSON.stringify(fields)],
+    [fields?.endDate],
   );
 
   const items = useMemo(() => {
