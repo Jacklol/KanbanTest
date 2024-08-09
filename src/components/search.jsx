@@ -15,6 +15,7 @@ export const Search = ({
   setShowSearch,
   sport,
   reservation,
+  handler = () => {},
 }) => {
   const { selectedPreferences, resultsListOpen, setResultsListOpen } = useContext(StateContext);
   const [searchInputOpen, setSearchInputOpen] = useState(false);
@@ -46,6 +47,7 @@ export const Search = ({
           setShowSearch={setShowSearch}
           sport={sport}
           reservation={reservation}
+          handler={handler}
         />
 
         {!sport && (

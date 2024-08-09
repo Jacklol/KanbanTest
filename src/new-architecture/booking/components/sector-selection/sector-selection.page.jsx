@@ -757,12 +757,6 @@ export const SectorSelection = () => {
     showButtonSportPauseForOwner,
   ]);
 
-  console.log(
-    showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
-      ? pauseSportPageType === LocationTypes.SPORT
-      : false,
-  );
-
   const showCompetitionSearchButton = useMemo(
     () =>
       isUserOwnerObject &&
@@ -805,7 +799,6 @@ export const SectorSelection = () => {
         startDate: new Date(item.startDate),
         endDate: new Date(item.endDate),
         onClick: () => {
-          console.log(item);
           if (!isUserOwnerObject) {
             if (item.type === ReservetionsTypes.PAUSE) {
               return;
@@ -887,7 +880,7 @@ export const SectorSelection = () => {
 
     return [];
   }, [objectReservations, selectedSector]);
-
+  console.log(reservations);
   const calendarOnchangeHandler = value => {
     /**
      * Resset buttons pause and sport
@@ -1406,6 +1399,18 @@ export const SectorSelection = () => {
     } else {
       setMultySelectSectors(filteredSectors);
     }
+  };
+
+  const onSubmitCompetitionSearch = reservation => {
+    setBooking(prev => ({
+      ...prev,
+      objectReservations: {
+        ...prev.objectReservations,
+        data: [...prev.objectReservations.data, reservation],
+      },
+    }));
+    setShowButtonSportPauseForOwner(INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER);
+    setShowSearch(false);
   };
 
   return (
@@ -2109,6 +2114,7 @@ export const SectorSelection = () => {
           searchMenuOpen={searchMenuOpen}
           setSearchMenuOpen={setSearchMenuOpen}
           setShowSearch={setShowSearch}
+          handler={onSubmitCompetitionSearch}
         />
       </Modal>
       {penaltyModalOptions?.show && (

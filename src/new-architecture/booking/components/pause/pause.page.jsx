@@ -59,7 +59,7 @@ export const PauseSportPage = () => {
       endDate: previewObjectData?.endDate
         ? `${previewObjectData?.endDate.slice(0, 10)} ${previewObjectData?.endDate.slice(11, 19)}`
         : `${competitionData?.endDate?.toString().slice(11, 15)}-${MonthAbbrTypes[competitionData?.endDate?.toString().slice(4, 7)]}-${competitionData?.endDate?.toString().slice(8, 10)} ${competitionData?.endDate?.toString().slice(16, 24)}`,
-      competitionId: competitionData.competitionId || null,
+      competitionId: competitionData?.competitionId || null,
     });
   }, [pauseSportPageType, previewObjectData, competitionData]);
 
