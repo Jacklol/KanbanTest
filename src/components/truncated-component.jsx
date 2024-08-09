@@ -56,7 +56,7 @@ export const TruncatedComponent = ({ text, style }) => {
           }}
         >
           {clippedText}{' '}
-          {clippedText.length < text.length && (
+          {clippedText?.length < text?.length && (
             <span aria-hidden onClick={() => setExpanded(true)}>
               &nbsp;...&nbsp;<u>далее</u>
             </span>
