@@ -131,7 +131,15 @@ const TimeArc = ({ start = 0, end = 0, time = 0, gothicPeriod = 0, overtimePerio
 };
 
 export const Clock = React.memo(
-  ({ reservations = [], onPinClick, single, status, hourOvertimePayment = 0, ...props }) => {
+  ({
+    reservations = [],
+    onPinClick,
+    single,
+    status,
+    endTime,
+    hourOvertimePayment = 0,
+    ...props
+  }) => {
     const [selectedToShow, setSelectedToShow] = useState(null);
     const [reservationTime, setReservationTime] = useState(null);
 
@@ -389,7 +397,7 @@ export const Clock = React.memo(
                   }}
                 />
               )}
-              {single && !showDate && (
+              {single && !showDate && overtimePayment !== 0 && (
                 <span
                   className="text-right font-light uppercase leading-none text-[#05FCDD] opacity-50"
                   style={{
@@ -401,7 +409,7 @@ export const Clock = React.memo(
                   доплата
                 </span>
               )}
-              {single && !showDate && (
+              {single && !showDate && overtimePayment !== 0 && (
                 <span
                   className="text-right font-normal uppercase leading-none text-[#05FCDD]"
                   style={{
@@ -410,11 +418,12 @@ export const Clock = React.memo(
                 >
                   <span
                     style={{
-                      color: overtimePayment ? '#FF0A0A' : '#05FCDD',
+                      color:
+                        overtimePayment && !reservation?.penaltyPaymentDate ? '#FF0A0A' : '#05FCDD',
                       opacity: overtimePayment ? 1 : 0.5,
                     }}
                   >
-                    {overtimePayment}
+                    {reservation?.penaltyPaymentDate ? 0 : overtimePayment}
                   </span>
                   &nbsp;
                   <span
@@ -492,7 +501,7 @@ export const Clock = React.memo(
                     marginBottom: px(8),
                   }}
                 >
-                  {format(reservation.endDate, 'HH:mm')}
+                  {format(endTime || reservation.endDate, 'HH:mm')}
                 </span>
               )}
               {!single && (

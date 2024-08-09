@@ -1,4 +1,5 @@
 /* eslint-disable react/jsx-no-useless-fragment */
+import RegistrationCardModal from '@components/registration-card-modal';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -15,6 +16,7 @@ import { useBooking } from '../../hooks';
 
 export const GuestCard = ({ reserve, guest }) => {
   const [showAlert, setShowAlert] = useState(false);
+  const [registrationCardModalOpen, setRegistrationCardModalOpen] = useState();
   const navigate = useNavigate();
   const currentTime = new Date();
   const startTime = new Date(reserve?.startDate);
@@ -78,6 +80,11 @@ export const GuestCard = ({ reserve, guest }) => {
                   transformOrigin: '50% 50%',
                   width: px(32),
                   height: px(38.5),
+                  opacity:
+                    reserve?.status === ReservationStatus.CONFIRMED &&
+                    timeDifferenceStartCurrent < 0
+                      ? 0.3
+                      : 1,
                 }}
               >
                 <div className="relative">
@@ -142,6 +149,8 @@ export const GuestCard = ({ reserve, guest }) => {
           ) && (
             <div style={{ paddingTop: px(20) }} className="flex flex-col items-center">
               <p
+                aria-hidden
+                onClick={() => setRegistrationCardModalOpen(true)}
                 className="text-[#FFFFFF] hover:text-[#0A84FE]"
                 style={{
                   marginBottom: px(19),
@@ -216,72 +225,62 @@ export const GuestCard = ({ reserve, guest }) => {
                     className="flex flex-wrap content-between justify-between"
                     style={{ width: px(118), height: px(89), paddingRight: px(9) }}
                   >
-                    <div>
-                      <a
-                        href={`tel:${guest?.phone}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        style={{ pointerEvents: guest?.phone ? 'auto' : 'none' }}
-                      >
-                        <Icon
-                          viewBox="0 0 47 47"
-                          width={px(47)}
-                          height={px(47)}
-                          type={TypesIcon.PHONERED}
-                        />
-                      </a>
-                    </div>
-                    <div style={{ paddingTop: px(9) }}>
-                      <a
-                        href={guest?.profile_social?.telegramLink}
-                        target="_blank"
-                        rel="noreferrer"
-                        style={{
-                          pointerEvents: guest?.profile_social?.telegramLink ? 'auto' : 'none',
-                        }}
-                      >
-                        <Icon
-                          viewBox="0 0 50 50"
-                          width={px(29)}
-                          height={px(29)}
-                          type={TypesIcon.TELEGRAM}
-                        />
-                      </a>
-                    </div>
-                    <div style={{ paddingLeft: px(9) }}>
-                      <a
-                        href={guest?.profile_social?.whatsupLink}
-                        target="_blank"
-                        rel="noreferrer"
-                        style={{
-                          pointerEvents: guest?.profile_social?.whatsupLink ? 'auto' : 'none',
-                        }}
-                      >
-                        <Icon
-                          viewBox="0 0 29.865 29.999"
-                          width={px(30)}
-                          height={px(30)}
-                          type={TypesIcon.WHATSAPP}
-                        />
-                      </a>
-                    </div>
-                    <div>
-                      <a
-                        href={guest?.profile_social?.viberLink}
-                        target="_blank"
-                        rel="noreferrer"
-                        style={{
-                          pointerEvents: guest?.profile_social?.viberLink ? 'auto' : 'none',
-                        }}
-                      >
-                        <Icon
-                          viewBox="0 0 28.814 31.106"
-                          width={px(28.81)}
-                          height={px(31.11)}
-                          type={TypesIcon.VIBERSMALL}
-                        />
-                      </a>
-                    </div>
+                    {guest?.phone && (
+                      <div>
+                        <a href={`tel:${guest?.phone}`} target="_blank" rel="noreferrer">
+                          <Icon
+                            viewBox="0 0 47 47"
+                            width={px(47)}
+                            height={px(47)}
+                            type={TypesIcon.PHONERED}
+                          />
+                        </a>
+                      </div>
+                    )}
+                    {guest?.profile_social?.telegramLink && (
+                      <div style={{ paddingTop: px(9) }}>
+                        <a
+                          href={guest?.profile_social?.telegramLink}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          <Icon
+                            viewBox="0 0 50 50"
+                            width={px(29)}
+                            height={px(29)}
+                            type={TypesIcon.TELEGRAM}
+                          />
+                        </a>
+                      </div>
+                    )}
+                    {guest?.profile_social?.whatsupLink && (
+                      <div style={{ paddingLeft: px(9) }}>
+                        <a
+                          href={guest?.profile_social?.whatsupLink}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          <Icon
+                            viewBox="0 0 29.865 29.999"
+                            width={px(30)}
+                            height={px(30)}
+                            type={TypesIcon.WHATSAPP}
+                          />
+                        </a>
+                      </div>
+                    )}
+                    {guest?.profile_social?.viberLink && (
+                      <div>
+                        <a href={guest?.profile_social?.viberLink} target="_blank" rel="noreferrer">
+                          <Icon
+                            viewBox="0 0 28.814 31.106"
+                            width={px(28.81)}
+                            height={px(31.11)}
+                            type={TypesIcon.VIBERSMALL}
+                          />
+                        </a>
+                      </div>
+                    )}
                   </div>
                 )}
             </div>
@@ -457,6 +456,11 @@ export const GuestCard = ({ reserve, guest }) => {
           </div>
         </>
       )}
+      <RegistrationCardModal
+        isOpen={registrationCardModalOpen}
+        onClose={() => setRegistrationCardModalOpen(false)}
+        data={{ profileId: guest?.id, eventId: reserve?.sections?.[0]?.location?.object?.id }}
+      />
       {showAlert && (
         <CustomAlert
           onClickButtonSubmit={() => {

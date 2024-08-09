@@ -229,7 +229,7 @@ export const ReservationStatusCard = ({ reserve }) => {
       {/* Предстоящее */}
       {reserve?.status === ReservationStatusType.CONFIRMED && timeDifferenceStartCurrent > 0 && (
         <>
-          <div style={{ marginBottom: px(40) }}>
+          <div style={{ marginBottom: px(40), opacity: 0.3 }}>
             <Icon viewBox="0 0 41 41" width={px(41)} height={px(41)} type={TypesIcon.REDCLOSEMIN} />
           </div>
           <p
@@ -366,41 +366,43 @@ export const ReservationStatusCard = ({ reserve }) => {
           >
             ЗАДЕРЖКА
           </p>
-          <p
-            className="flex items-end"
-            style={{
-              gap: px(6),
-              marginBottom: px(13),
-              fontSize: px(20),
-              lineHeight: px(27),
-              color: '#FF0A0A',
-            }}
-          >
-            <span>{-hoursUntil}</span>
-            <span
+          {reserve?.status === ReservationStatusType.CONFIRMED ? (
+            <p
+              className="flex items-end"
               style={{
-                fontSize: px(6),
-                lineHeight: px(13),
-                fontWeight: 400,
-                color: '#05FCDD',
-                opacity: 0.5,
+                gap: px(6),
+                marginBottom: px(13),
+                fontSize: px(20),
+                lineHeight: px(27),
+                color: '#FF0A0A',
               }}
             >
-              ч.
-            </span>
-            <span>{-minutesUntil}</span>
-            <span
-              style={{
-                fontSize: px(6),
-                lineHeight: px(13),
-                fontWeight: 400,
-                color: '#05FCDD',
-                opacity: 0.5,
-              }}
-            >
-              мин.
-            </span>
-          </p>
+              <span>{-hoursUntil}</span>
+              <span
+                style={{
+                  fontSize: px(6),
+                  lineHeight: px(13),
+                  fontWeight: 400,
+                  color: '#05FCDD',
+                  opacity: 0.5,
+                }}
+              >
+                ч.
+              </span>
+              <span>{-minutesUntil}</span>
+              <span
+                style={{
+                  fontSize: px(6),
+                  lineHeight: px(13),
+                  fontWeight: 400,
+                  color: '#05FCDD',
+                  opacity: 0.5,
+                }}
+              >
+                мин.
+              </span>
+            </p>
+          ) : null}
         </>
       )}
       {/* REJECTED / CANCELLED */}
