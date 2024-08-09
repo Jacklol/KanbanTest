@@ -114,6 +114,8 @@ export const SectorSelection = () => {
     INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER,
   );
 
+  console.log(showButtonSportPauseForOwner);
+
   const [showButtonSportPauseForClient, setShowButtonSportPauseForClient] = useState(null);
 
   const [controller, setController] = useState(null);
@@ -720,25 +722,37 @@ export const SectorSelection = () => {
     }
     let result = false;
 
-    if (showButtonSportPauseForOwner.id !== null) {
+    if (
+      isPagePauseOrSport === true &&
+      multySelectSectors?.length > 0 &&
+      showButtonSportPauseForOwner.id &&
+      (showButtonSportPauseForOwner.type === 'COMPETITION'
+        ? pauseSportPageType === LocationTypes.SPORT
+        : showButtonSportPauseForOwner.type === 'PAUSE'
+          ? pauseSportPageType === LocationTypes.PAUSE
+          : true)
+    ) {
       result = true;
     }
 
     if (
-      isPagePauseOrSport === true &&
+      isPagePauseOrSport &&
       multySelectSectors?.length > 0 &&
-      calendarData.startDate !== null &&
-      calendarData.endDate !== null
+      !showButtonSportPauseForOwner.id &&
+      calendarData.startDate &&
+      calendarData.endDate
     ) {
-      result = true;
+      return true;
     }
 
     if (isPagePauseOrSport === false && multySelectSectors?.length > 0) {
       result = true;
     }
+
     return result;
   }, [
     isUserOwnerObject,
+    pauseSportPageType,
     isPagePauseOrSport,
     calendarData,
     multySelectSectors?.length,
@@ -777,6 +791,7 @@ export const SectorSelection = () => {
         startDate: new Date(item.startDate),
         endDate: new Date(item.endDate),
         onClick: () => {
+          console.log(item);
           if (!isUserOwnerObject) {
             if (item.type === ReservetionsTypes.PAUSE) {
               return;
@@ -1833,11 +1848,7 @@ export const SectorSelection = () => {
                 fill: '#0D84FB',
               }}
               onClick={() => {
-                if (
-                  isUserOwnerObject &&
-                  pauseSportPageType &&
-                  showButtonSportPauseForOwner.id === null
-                ) {
+                if (isUserOwnerObject && pauseSportPageType) {
                   if (showButtonSportPauseForOwner.id === null) {
                     setDataPreview();
                     return;
