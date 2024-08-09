@@ -114,8 +114,6 @@ export const SectorSelection = () => {
     INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER,
   );
 
-  console.log(showButtonSportPauseForOwner);
-
   const [showButtonSportPauseForClient, setShowButtonSportPauseForClient] = useState(null);
 
   const [controller, setController] = useState(null);
@@ -716,7 +714,7 @@ export const SectorSelection = () => {
     [isObjectSearch, filteredSectors, multySelectSectorsTime],
   );
 
-  const showEdit = useMemo(() => {
+  const showEditButton = useMemo(() => {
     if (isUserOwnerObject === false) {
       return false;
     }
@@ -726,9 +724,9 @@ export const SectorSelection = () => {
       isPagePauseOrSport === true &&
       multySelectSectors?.length > 0 &&
       showButtonSportPauseForOwner.id &&
-      (showButtonSportPauseForOwner.type === 'COMPETITION'
+      (showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
         ? pauseSportPageType === LocationTypes.SPORT
-        : showButtonSportPauseForOwner.type === 'PAUSE'
+        : showButtonSportPauseForOwner.type === ReservetionsTypes.PAUSE
           ? pauseSportPageType === LocationTypes.PAUSE
           : true)
     ) {
@@ -758,6 +756,22 @@ export const SectorSelection = () => {
     multySelectSectors?.length,
     showButtonSportPauseForOwner,
   ]);
+
+  console.log(
+    showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
+      ? pauseSportPageType === LocationTypes.SPORT
+      : false,
+  );
+
+  const showCompetitionSearchButton = useMemo(
+    () =>
+      isUserOwnerObject &&
+      pauseSportPageType === LocationTypes.SPORT &&
+      showButtonSportPauseForOwner.id !== null &&
+      showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT &&
+      showButtonSportPauseForOwner.competitionId === null,
+    [isUserOwnerObject, pauseSportPageType, showButtonSportPauseForOwner],
+  );
 
   useEffect(() => {
     setIsHorisontalSectorView(haveTimeArrayOnSector);
@@ -824,7 +838,7 @@ export const SectorSelection = () => {
                 endDate: new Date(item.endDate),
                 firstDay: item.firstDay || false,
                 lastDay: item.lastDay || false,
-                competitionId: item?.competition?.id,
+                competitionId: item?.competition?.id || null,
               });
             }
           }
@@ -1809,36 +1823,35 @@ export const SectorSelection = () => {
               noFill
             />
           )}
-          {showButtonSportPauseForOwner.id !== null &&
-            showButtonSportPauseForOwner.competitionId !== null && (
+          {showCompetitionSearchButton === true ? (
+            <div
+              className="flex items-center justify-center bg-white"
+              style={{ height: px(50), width: px(50), borderRadius: px(25) }}
+            >
               <div
-                className="flex items-center justify-center bg-white"
-                style={{ height: px(50), width: px(50), borderRadius: px(25) }}
+                aria-hidden
+                className="flex items-center justify-center"
+                style={{
+                  width: px(30),
+                  height: px(30),
+                  borderRadius: px(15),
+                  backgroundColor: '#FE00FF',
+                }}
+                onClick={() => {
+                  setSearchMenuOpen(true);
+                  setShowSearch(true);
+                }}
               >
-                <div
-                  aria-hidden
-                  className="flex items-center justify-center"
-                  style={{
-                    width: px(30),
-                    height: px(30),
-                    borderRadius: px(15),
-                    backgroundColor: '#FE00FF',
-                  }}
-                  onClick={() => {
-                    setSearchMenuOpen(true);
-                    setShowSearch(true);
-                  }}
-                >
-                  <Icon
-                    type={TypesIcon.INFOCURSIVEWHITE}
-                    width={px(12.672)}
-                    height={px(19.136)}
-                    viewBox="0 0 12.672 19.136"
-                  />
-                </div>
+                <Icon
+                  type={TypesIcon.INFOCURSIVEWHITE}
+                  width={px(12.672)}
+                  height={px(19.136)}
+                  viewBox="0 0 12.672 19.136"
+                />
               </div>
-            )}
-          {showEdit === true && (
+            </div>
+          ) : null}
+          {showEditButton === true && (
             <CircleButton
               icon={{
                 type: TypesIcon.PENSIL,
