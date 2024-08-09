@@ -11,6 +11,7 @@ import { useBooking } from '../../hooks';
 import { Clock } from '../../shared/clock/clock';
 import { GuestCard } from '../../shared/guest-card';
 import { ReservationStatusCard } from '../../shared/reservation-status-card/reservation-status-card';
+import moment from 'moment';
 
 const wh100d = '100dvw 100dvh';
 
@@ -50,12 +51,13 @@ export const ReservationPage = () => {
     return 0;
   }, [JSON.stringify(reservationFromId)]);
 
-  const toBookingMenu = () => navigate(activeType ? `/booking/${id}/menu` : '/booking/menu');
+  const navigateToBookingMenu = () =>
+    activeType ? navigate(`/booking/${id}/menu`) : navigate('/booking/menu');
 
-  const toTicketPage = () => navigate(`/booking/${id}/bookable-object/ticket/${ticketId}`);
+  const navigateToTicketPage = () => navigate(`/booking/${id}/bookable-object/ticket/${ticketId}`);
 
-  const toBookingReservations = () =>
-    navigate(activeType ? `/booking/${id}/reservations` : `/booking/reservations`);
+  const navigateToBookingReservations = () =>
+    activeType ? navigate(`/booking/${id}/reservations`) : navigate(`/booking/reservations`);
 
   const surcharge = () => {
     surchargeReservation(reserve?.id)
@@ -66,12 +68,13 @@ export const ReservationPage = () => {
       .catch(error => console.error(error));
   };
 
-  const completeDate = useMemo(
+  const endDate = useMemo(
     () =>
-      new Date(
-        `${reservationFromId?.completeDate?.slice(0, 10)}T${reservationFromId?.completeDate?.slice(11)}.000000Z`,
-      ),
-    [JSON.stringify(reservationFromId)],
+      reservationFromId?.status === ReservationStatus.COMPLETE &&
+      new Date(reservationFromId?.completeDate) < new Date(reservationFromId?.endDate)
+        ? new Date(reservationFromId?.completeDate)
+        : new Date(reservationFromId?.endDate),
+    [reservationFromId?.completeDate, reservationFromId?.endDate, reservationFromId?.status],
   );
 
   useEffect(() => {
@@ -105,7 +108,7 @@ export const ReservationPage = () => {
                 viewBox="0 0 25 27"
                 width={px(29.4)}
                 height={px(32.42)}
-                onClick={toBookingMenu}
+                onClick={navigateToBookingMenu}
               />
             </div>
             <p
@@ -116,7 +119,7 @@ export const ReservationPage = () => {
                 fontWeight: 400,
                 color: '#0A84FE',
               }}
-              onClick={toTicketPage}
+              onClick={navigateToTicketPage}
             >
               {reservationFromId?.id}
             </p>
@@ -126,7 +129,7 @@ export const ReservationPage = () => {
                 viewBox="0 0 30 30"
                 width={px(30)}
                 height={px(30)}
-                onClick={toBookingReservations}
+                onClick={navigateToBookingReservations}
               />
             </div>
           </div>
@@ -162,11 +165,7 @@ export const ReservationPage = () => {
                           : CheckoutTime[
                               reservationFromId?.sections[0]?.section_allowance.prefDeparture
                             ],
-                    endDate:
-                      reservationFromId?.status === ReservationStatus.COMPLETE &&
-                      completeDate < new Date(reservationFromId?.endDate?.toString())
-                        ? completeDate
-                        : new Date(reservationFromId?.endDate?.toString()),
+                    endDate,
                     id: 1885,
                     startDate: new Date(reservationFromId?.startDate?.toString()),
                   },
