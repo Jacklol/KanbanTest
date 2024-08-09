@@ -1064,13 +1064,27 @@ export const SectorSelection = () => {
   );
 
   const renderHeaderRightIcon = useMemo(() => {
+    const onClickHandler = () => {
+      if (multySelectSectors.length > 0) {
+        window.location.href = `#${multySelectSectors[0]?.id}`;
+        return;
+      }
+
+      if (multySelectSectorsTime.length > 0) {
+        window.location.href = `#${multySelectSectorsTime[0]?.id}`;
+        return;
+      }
+
+      if (selectedSector?.id) {
+        window.location.href = `#${selectedSector?.id}`;
+      }
+    };
+
     if (selectedSector?.place?.find(item => item === 'free')) {
       return (
-        <div
-          aria-hidden
-          onClick={() => {
-            window.location.href = `#${multySelectSectors[0]?.id || multySelectSectorsTime[0]?.id}`;
-          }}
+        <button
+          type="button"
+          onClick={onClickHandler}
           className="relative"
           style={{
             width: px(45),
@@ -1081,7 +1095,8 @@ export const SectorSelection = () => {
             padding: px(4),
           }}
         >
-          <div
+          <button
+            type="button"
             style={{
               width: px(3),
               height: px(3),
@@ -1089,8 +1104,8 @@ export const SectorSelection = () => {
             }}
           >
             {iconMode('black')}
-          </div>
-        </div>
+          </button>
+        </button>
       );
     }
 
@@ -1098,9 +1113,7 @@ export const SectorSelection = () => {
       return (
         <div
           aria-hidden
-          onClick={() => {
-            window.location.href = `#${multySelectSectors[0]?.id || multySelectSectorsTime[0]?.id}`;
-          }}
+          onClick={onClickHandler}
           className="relative"
           style={{
             width: px(45),
@@ -1310,17 +1323,17 @@ export const SectorSelection = () => {
         });
 
         if (!isUserOwnerObject) {
-          // navigate(`/booking/${object.id}/access-reservation`);
+          navigate(`/booking/${object.id}/access-reservation`);
         }
 
         if (isUserOwnerObject && pauseSportPageType) {
           setBooking({ multySelectSectors });
-          // navigate(`/booking/${object?.id}/pause-sport`);
+          navigate(`/booking/${object?.id}/pause-sport`);
           return;
         }
 
         if (isUserOwnerObject) {
-          // navigate(`/booking/${object.id}/access-reservation`);
+          navigate(`/booking/${object.id}/access-reservation`);
         }
       })
       .catch(error => console.error(error));
@@ -1525,7 +1538,7 @@ export const SectorSelection = () => {
                       paddingBottom: px(5),
                       paddingLeft: px(23 - 15),
                       order: isObjectSearch ? 1 : 0,
-                      maxHeight: px(280),
+                      maxHeight: px(300),
                       overflow: 'hidden',
                     }}
                   >
