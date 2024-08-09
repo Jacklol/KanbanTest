@@ -1874,7 +1874,7 @@ export const SectorSelection = () => {
                           showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
                             ? LocationTypes.SPORT
                             : LocationTypes.PAUSE,
-                        competitionId: showButtonSportPauseForOwner?.id || null,
+                        competitionId: showButtonSportPauseForOwner?.competitionId || null,
                         startDate: showButtonSportPauseForOwner.startDate,
                         endDate: showButtonSportPauseForOwner.endDate,
                       },

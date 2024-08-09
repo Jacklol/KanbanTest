@@ -19,6 +19,8 @@ export const Search = ({
   const { selectedPreferences, resultsListOpen, setResultsListOpen } = useContext(StateContext);
   const [searchInputOpen, setSearchInputOpen] = useState(false);
   const [searchValue, setSearchValue] = useState('');
+  // TODO: add useDebounce hook (there's code on usehooks-ts.com)
+  // const debouncedSearchValue = useDebounce()
   const [resultsListItems, setResultsListItems] = useState([]);
   const dispatch = useDispatch();
   const searchedData = useSelector(sport ? searchCompetitionSelector : searchSelector);
@@ -26,9 +28,10 @@ export const Search = ({
     setSearchValue('');
   };
   useEffect(() => {
+    if (searchValue.length === 0) return;
     if (sport) dispatch(searchCompetition(searchValue));
     else dispatch(search(searchValue));
-  }, [searchValue]);
+  }, [sport, searchValue, dispatch]);
 
   return (
     <>

@@ -1,5 +1,6 @@
 /* eslint-disable no-shadow */
 import { px } from '@utils';
+import moment from 'moment';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -30,6 +31,11 @@ export const PauseSportPage = () => {
     updateFunction: updateBookingFunc,
   } = useBooking();
 
+  const submitButtonDisabled = useMemo(
+    () => moment(fields?.startDate).isBefore(moment()) || !fields?.isClose,
+    [fields?.startDate, fields?.isClose],
+  );
+
   const openPicker = value => {
     if (value === 1 || value === 3) {
       setPickerId(value);
@@ -53,6 +59,7 @@ export const PauseSportPage = () => {
       endDate: previewObjectData?.endDate
         ? `${previewObjectData?.endDate.slice(0, 10)} ${previewObjectData?.endDate.slice(11, 19)}`
         : `${competitionData?.endDate?.toString().slice(11, 15)}-${MonthAbbrTypes[competitionData?.endDate?.toString().slice(4, 7)]}-${competitionData?.endDate?.toString().slice(8, 10)} ${competitionData?.endDate?.toString().slice(16, 24)}`,
+      competitionId: competitionData.competitionId || null,
     });
   }, [pauseSportPageType, previewObjectData, competitionData]);
 
@@ -295,6 +302,7 @@ export const PauseSportPage = () => {
             )}
           </div>
           <Button
+            disabled={submitButtonDisabled}
             style={{
               width: '100%',
               marginBottom: px(20),
@@ -303,7 +311,6 @@ export const PauseSportPage = () => {
             fontSize={20}
             lineHeight={26}
             borderRadius={0}
-            disabled={!fields?.isClose}
             onClick={() => {
               let requestData = null;
 
