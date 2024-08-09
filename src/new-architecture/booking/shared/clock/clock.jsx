@@ -7,6 +7,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useDeepCompareMemo } from 'use-deep-compare';
 
 import { px } from '../../../utils';
+import { ReservationStatus } from '../../constants/types';
 import { noTime } from '../calendar/utils';
 import clockCircleImage from './assets/clock-circle.png';
 import { ClockFace, ReservationPin } from './components';
@@ -130,7 +131,15 @@ const TimeArc = ({ start = 0, end = 0, time = 0, gothicPeriod = 0, overtimePerio
 };
 
 export const Clock = React.memo(
-  ({ reservations = [], onPinClick, single, hourOvertimePayment = 0, ...props }) => {
+  ({
+    reservations = [],
+    onPinClick,
+    single,
+    status,
+    endTime,
+    hourOvertimePayment = 0,
+    ...props
+  }) => {
     const [selectedToShow, setSelectedToShow] = useState(null);
     const [reservationTime, setReservationTime] = useState(null);
 
@@ -297,6 +306,14 @@ export const Clock = React.memo(
       return [Math.ceil(value), value ? Math.ceil(hourOvertimePayment * (value / 60)) : 0];
     }, [reservation, reservationTime]);
 
+    const showDate = useMemo(
+      () =>
+        status === ReservationStatus.CANCELLED ||
+        status === ReservationStatus.REJECTED ||
+        (status === ReservationStatus.CONFIRMED && reservationTime < 0),
+      [status, reservationTime],
+    );
+
     return (
       <div
         style={{
@@ -380,7 +397,7 @@ export const Clock = React.memo(
                   }}
                 />
               )}
-              {single && (
+              {single && !showDate && overtimePayment !== 0 && (
                 <span
                   className="text-right font-light uppercase leading-none text-[#05FCDD] opacity-50"
                   style={{
@@ -392,7 +409,7 @@ export const Clock = React.memo(
                   доплата
                 </span>
               )}
-              {single && (
+              {single && !showDate && overtimePayment !== 0 && (
                 <span
                   className="text-right font-normal uppercase leading-none text-[#05FCDD]"
                   style={{
@@ -401,11 +418,12 @@ export const Clock = React.memo(
                 >
                   <span
                     style={{
-                      color: overtimePayment ? '#FF0A0A' : '#05FCDD',
+                      color:
+                        overtimePayment && !reservation?.penaltyPaymentDate ? '#FF0A0A' : '#05FCDD',
                       opacity: overtimePayment ? 1 : 0.5,
                     }}
                   >
-                    {overtimePayment}
+                    {reservation?.penaltyPaymentDate ? 0 : overtimePayment}
                   </span>
                   &nbsp;
                   <span
@@ -418,6 +436,29 @@ export const Clock = React.memo(
                   >
                     руб.
                   </span>
+                </span>
+              )}
+              {single && showDate && (
+                <span
+                  className="text-right font-light uppercase leading-none text-[#05FCDD] opacity-50"
+                  style={{
+                    fontSize: px(6),
+                    letterSpacing: px(1.3),
+                    marginBottom: px(12),
+                  }}
+                >
+                  дата
+                </span>
+              )}
+              {single && showDate && reservation && (
+                <span
+                  className="text-right uppercase leading-none text-[#05FCDD] opacity-50"
+                  style={{
+                    fontSize: px(20),
+                    fontWeight: 300,
+                  }}
+                >
+                  {format(reservation?.startDate, 'dd.LL.yy')}
                 </span>
               )}
             </div>
@@ -460,7 +501,7 @@ export const Clock = React.memo(
                     marginBottom: px(8),
                   }}
                 >
-                  {format(reservation.endDate, 'HH:mm')}
+                  {format(endTime || reservation.endDate, 'HH:mm')}
                 </span>
               )}
               {!single && (
@@ -483,7 +524,7 @@ export const Clock = React.memo(
                   textAlign: single ? 'left' : 'center',
                 }}
               >
-                с задержкой
+                {showDate ? 'дата' : 'с задержкой'}
               </span>
               {!single && (
                 <span
@@ -515,7 +556,7 @@ export const Clock = React.memo(
                   }
                 </span>
               )}
-              {reservation && (
+              {reservation && !showDate && (
                 <span
                   className="text-left font-normal uppercase leading-none text-[#05FCDD]"
                   style={{
@@ -561,6 +602,17 @@ export const Clock = React.memo(
                   >
                     мин.
                   </span>
+                </span>
+              )}
+              {reservation && showDate && (
+                <span
+                  className="text-left uppercase leading-none text-[#05FCDD] opacity-50"
+                  style={{
+                    fontSize: px(20),
+                    fontWeight: 300,
+                  }}
+                >
+                  {format(reservation?.endDate, 'dd.LL.yy')}
                 </span>
               )}
             </div>

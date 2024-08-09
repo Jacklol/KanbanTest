@@ -137,15 +137,15 @@ const Stack = () => {
   const objectId = match?.params?.id;
   const ticketId = match?.params?.ticketId;
 
-  const getData = () => {
-    setBooking({ loading: true });
-    getBooking({ objectId, activeType, ticketId })
-      .then(setBooking)
-      .finally(() => setBooking({ loading: false }));
-  };
-
   useEffect(() => {
     if (onStack) {
+      const getData = () => {
+        setBooking({ loading: true });
+        getBooking({ objectId, activeType, ticketId })
+          .then(setBooking)
+          .finally(() => setBooking({ loading: false }));
+      };
+
       clearDataBooking();
       setUpdateBookingFunction(() => getData);
       getData();
