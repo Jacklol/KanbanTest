@@ -52,7 +52,6 @@ export const routes = {
   addAdministrator: '/add-administrator',
   feedback: '/feedback',
   objectCreateFeedback: '/object-create-feedback',
-  objectFeedback: '/object-feedback',
   demand: '/demand',
   notificationExtractStatistics: '/notification/extract/statistics',
   notificationExtractBooking: '/notification/extract/booking',

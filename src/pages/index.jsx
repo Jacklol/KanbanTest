@@ -48,7 +48,6 @@ import { NotificationPushCodes } from './NotificationPushCodes';
 import { NotificationSendingTime } from './NotificationSendingTime';
 import { NotificationsPage } from './NotificationsPage';
 import { ObjectCreateFeedbackPage } from './ObjectCreateFeedbackPage';
-import { ObjectFeedbackPage } from './ObjectFeedbackPage';
 import { ObjectNewsPage } from './ObjectNewsPage';
 import { OfUsePage } from './OfUsePage';
 import { OpenSoonPage } from './OpenSoonPage';
@@ -400,7 +399,6 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      <Route path={routes.objectFeedback} element={<ObjectFeedbackPage />} />
       <Route
         path={routes.demand}
         element={

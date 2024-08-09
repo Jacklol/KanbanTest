@@ -2,6 +2,7 @@
 /* eslint-disable sonarjs/no-duplicate-string */
 /* eslint-disable consistent-return */
 /* eslint-disable import/no-unresolved */
+import { getObjectBlock, getObjectPenalty } from '@api/booking';
 import map1 from '@assets/images/apples-maps.png';
 import glory from '@assets/images/glory.png';
 import map4 from '@assets/images/google-maps.png';
@@ -14,6 +15,8 @@ import { Map, YMaps } from '@pbe/react-yandex-maps';
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+
+import checkBookingAvailability from '@/helpers/booking/checkBookingAvailability';
 
 import { getObjectFeedbackNoAuth } from '../../actions/event-review';
 import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-feedback';
@@ -35,10 +38,6 @@ import { ClubCardsModal } from './components/club-cards-modal/club-cards-modal';
 import { GetDirectionsModal } from './components/get-directions-modal';
 import { ObjectOffersModal } from './components/object-offers-modal';
 import { useObject } from './hooks';
-import { setObjectReservationsPreview } from '@actions/booking';
-import { getObjectBlock, getObjectPenalty } from '@api/booking';
-import moment from 'moment/moment';
-import checkBookingAvailability from '@/helpers/booking/checkBookingAvailability';
 
 export const ObjectPage = () => {
   const navigate = useNavigate();

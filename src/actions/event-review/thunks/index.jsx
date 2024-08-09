@@ -1,9 +1,4 @@
-export { addObjectFeedback, ADD_OBJECT_FEEDBACK} from './add-object-feedback';
-export { getObjectFeedback, GET_OBJECT_FEEDBACK} from './get-object-feedback';
-export { getObjectFeedbackNoAuth, GET_OBJECT_FEEDBACK_NOAUTH} from './get-object-feedback-noAuth';
-
-
-
-
-
-
+export { ADD_OBJECT_FEEDBACK, addObjectFeedback } from './add-object-feedback';
+export { DELETE_OBJECT_FEEDBACK, deleteObjectFeedback } from './delete-object-feedback';
+export { GET_OBJECT_FEEDBACK, getObjectFeedback } from './get-object-feedback';
+export { GET_OBJECT_FEEDBACK_NOAUTH, getObjectFeedbackNoAuth } from './get-object-feedback-noAuth';

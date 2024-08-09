@@ -1,5 +1,8 @@
 /* eslint-disable react/jsx-no-useless-fragment */
+import { feedbackRatingSelector } from '@selectors/event-review';
 import React, { useMemo, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router';
 
 import { cancelReservation, rejectReservation } from '../../../../api/booking';
 import { blockUser, unblockUser } from '../../../../api/event';
@@ -19,12 +22,14 @@ const ReservationStatusType = {
 };
 
 export const ReservationStatusCard = ({ reserve }) => {
+  const navigate = useNavigate();
   const currentTime = new Date();
   const startTime = new Date(reserve?.startDate);
   const cancellationTime = new Date(reserve?.cancellationDate);
 
   const [showRejectAlert, setShowRejectAlert] = useState(false);
 
+  const rating = useSelector(feedbackRatingSelector);
   const {
     data: { activeType, object },
     updateFunction: updateBookingFunc,
@@ -44,6 +49,8 @@ export const ReservationStatusCard = ({ reserve }) => {
     () => Math.floor((startTime - currentTime - hoursUntil * (1000 * 60 * 60)) / (1000 * 60)),
     [startTime, currentTime, hoursUntil],
   );
+
+  const navigateToObjectReview = () => navigate('/object-feedback');
 
   const isGuestBlocked = useMemo(
     () =>
@@ -95,15 +102,23 @@ export const ReservationStatusCard = ({ reserve }) => {
           >
             ОЦЕНКА
           </p>
-          <div style={{ gap: px(4.5), marginBottom: px(60) }} className="flex">
+          <div
+            style={{ gap: px(4.5), marginBottom: px(60) }}
+            className="flex"
+            aria-hidden
+            onClick={navigateToObjectReview}
+          >
             {[1, 2, 3, 4, 5].map(item => (
               <Icon
                 key={item}
-                viewBox="0 0 15 16"
+                type={
+                  rating >= item - 0.5
+                    ? TypesIcon.LITTLEFEEDBACKSTARFILL
+                    : TypesIcon.LITTLEFEEDBACKSTARBORDER
+                }
                 width={px(15)}
                 height={px(16)}
-                type={TypesIcon.LITTLEFEEDBACKSTARFILL}
-                fill="#39CA1C"
+                viewBox="0 0 15 16"
               />
             ))}
           </div>
