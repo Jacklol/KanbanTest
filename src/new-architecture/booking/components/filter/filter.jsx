@@ -367,7 +367,6 @@ export const Filter = () => {
     });
 
     const filteredSections = allSections?.filter(section => {
-      console.log('text', section);
       if (seletedTariff?.type) {
         return section.rates.some(
           rate =>
