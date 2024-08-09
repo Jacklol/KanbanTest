@@ -10,7 +10,7 @@ import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { format } from 'date-fns';
 import moment from 'moment';
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -111,6 +111,7 @@ export const SectorSelection = () => {
   const [showSearch, setShowSearch] = useState(false);
   const [penaltyModalOptions, setPenaltyModalOptions] = useState({ show: false, title: '' });
   const [isCantReservModal, setIsCantReservModal] = useState(false);
+  const containerScrolableRef = useRef(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -141,6 +142,7 @@ export const SectorSelection = () => {
     },
     [selectedSector, isPagePauseOrSport, multySelectSectors, multySelectSectorsTime],
   );
+
   const renderSector = item => (
     <Sector
       isBookingStyle
@@ -150,7 +152,6 @@ export const SectorSelection = () => {
       locations={locations}
       selectedLocationId={selectedLocationId}
       onClick={() => {
-        window.scrollTo(0, 0);
         setSelectedSector(item);
 
         setBooking({
@@ -691,6 +692,23 @@ export const SectorSelection = () => {
     locations,
   ]);
 
+  const haveTimeArrayOnSector = useMemo(
+    () => filteredSectors.flatMap(({ time }) => time)[0] === undefined,
+  );
+
+  const showHorisontalButton = useMemo(
+    () => isObjectSearch && filteredSectors.length >= 2 && haveTimeArrayOnSector,
+    [isObjectSearch, filteredSectors, multySelectSectorsTime],
+  );
+
+  useEffect(() => {
+    setIsHorisontalSectorView(haveTimeArrayOnSector);
+    containerScrolableRef?.current?.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+  }, [haveTimeArrayOnSector]);
+
   const reservations = useMemo(() => {
     const { data } = objectReservations ?? {};
 
@@ -833,7 +851,7 @@ export const SectorSelection = () => {
         endTime = multySelectSectorsTime[0].time.end;
       }
 
-      if (multySelectSectorsTime.length > 1) {
+      if (multySelectSectorsTime.length >= 1) {
         startTime = multySelectSectorsTime[0]?.time?.start;
         endTime = multySelectSectorsTime.at(-1)?.time?.end;
       }
@@ -1219,11 +1237,12 @@ export const SectorSelection = () => {
       customRates,
       configTariff: { custumTarifData, isCaughtValue, withNorm, withoutNorm },
     } = filterData ?? {};
+
     const data = {
       sectionId: selectedSector?.id,
       rateId: selectedRatesId,
-      startDate: format(calendarData?.startDate, 'yyyy-MM-dd'),
-      endDate: format(calendarData?.endDate, 'yyyy-MM-dd'),
+      startDate: format(calendarData?.startDate, 'yyyy-MM-dd HH:mm:ss'),
+      endDate: format(calendarData?.endDate, 'yyyy-MM-dd HH:mm:ss'),
       /**
        * guestsCount = counterService
        */
@@ -1291,17 +1310,17 @@ export const SectorSelection = () => {
         });
 
         if (!isUserOwnerObject) {
-          navigate(`/booking/${object.id}/access-reservation`);
+          // navigate(`/booking/${object.id}/access-reservation`);
         }
 
         if (isUserOwnerObject && pauseSportPageType) {
           setBooking({ multySelectSectors });
-          navigate(`/booking/${object?.id}/pause-sport`);
+          // navigate(`/booking/${object?.id}/pause-sport`);
           return;
         }
 
         if (isUserOwnerObject) {
-          navigate(`/booking/${object.id}/access-reservation`);
+          // navigate(`/booking/${object.id}/access-reservation`);
         }
       })
       .catch(error => console.error(error));
@@ -1343,7 +1362,11 @@ export const SectorSelection = () => {
               zIndex: -1,
             }}
           />
-          <div className="relative" style={{ height: '100dvh', overflowY: 'scroll' }}>
+          <div
+            className="relative"
+            style={{ height: '100dvh', overflowY: 'scroll' }}
+            ref={containerScrolableRef}
+          >
             <div style={{ position: 'fixed', top: px(10), width: px(320), zIndex: 20 }}>
               <Header
                 topMargin={0}
@@ -1517,9 +1540,14 @@ export const SectorSelection = () => {
                           order: isObjectSearch ? 0 : 1,
                         }}
                       >
-                        <Swiper spaceBetween={0} slidesPerView={3}>
+                        <Swiper
+                          spaceBetween={3}
+                          slidesPerView={3}
+                          style={{ marginTop: px(-5), marginLeft: px(-5) }}
+                        >
                           {filteredSectors.map(item => (
                             <SwiperSlide
+                              style={{ paddingTop: px(5), paddingLeft: px(5) }}
                               key={
                                 selectedSector && filterData?.seletedTariff.type === PeriodType.HOUR
                                   ? item?.time?.id
@@ -1668,7 +1696,7 @@ export const SectorSelection = () => {
               }}
             />
           )}
-          {isObjectSearch && filteredSectors.length >= 2 && (
+          {showHorisontalButton && (
             <CircleButton
               className={isHorisontalSectorView ? 'rotate-90' : ''}
               icon={{
