@@ -10,6 +10,7 @@ import clockCircleImage from '@/new-architecture/booking/shared/clock/assets/clo
 import ad7Image from '@assets/images/ads/7.png';
 import { useBooking } from '@/new-architecture/booking/hooks';
 import { ReservationStatusForMenu } from '@/new-architecture/booking/constants/types';
+
 export const BookingMenu = () => {
   const navigate = useNavigate();
   const {
@@ -51,13 +52,6 @@ export const BookingMenu = () => {
             position: 'relative',
           }}
         >
-          <ClosePopupLine
-            style={{
-              paddingTop: px(10),
-              paddingBottom: px(10),
-              height: px(0),
-            }}
-          />
           <div
             style={{
               position: 'fixed',
@@ -77,6 +71,25 @@ export const BookingMenu = () => {
             paddingLeft: px(15),
           }}
         >
+          <div
+            className="relative flex justify-center opacity-50"
+            style={{
+              top: px(10),
+            }}
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="4" viewBox="0 0 30 4">
+              <line
+                id="Линия_141"
+                data-name="Линия 141"
+                x2="30"
+                transform="translate(0 2)"
+                fill="none"
+                stroke="white"
+                strokeWidth="4"
+                opacity="0.298"
+              />
+            </svg>
+          </div>
           <div
             style={{
               paddingTop: px(14),
