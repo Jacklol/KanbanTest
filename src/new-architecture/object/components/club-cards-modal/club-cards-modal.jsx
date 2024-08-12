@@ -10,6 +10,7 @@ import { BackButton, CardInformation, CircleButton, ScrollButtonsContainer } fro
 import { format2DigitDate, px } from '../../../utils';
 import { useObject } from '../../hooks';
 import { RequestClubCardModal } from '../request-club-card-modal/request-club-card-modal';
+import { purchaseOfAClubCard } from '@api/card-holder/purchase-of-a-club-card';
 
 export const ClubCardsModal = ({ show, onClose }) => {
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
@@ -18,6 +19,7 @@ export const ClubCardsModal = ({ show, onClose }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const dispatch = useDispatch();
   const profile = useSelector(profileSelector);
+
   useEffect(() => {
     if (!profile?.id) {
       dispatch(getProfile());
@@ -69,6 +71,19 @@ export const ClubCardsModal = ({ show, onClose }) => {
       })),
     [clubCards],
   );
+
+  const rubButtonHandler = () => {
+    if (clubCards?.[activeIndex]?.id !== undefined) {
+      const cartId = clubCards?.[activeIndex]?.id;
+      purchaseOfAClubCard(cartId)
+        .then(res => {
+          const { paymentLink } = res.data.data;
+          window.location.href = paymentLink;
+        })
+        .catch(error => console.error(error));
+    }
+  };
+
   return (
     <>
       <div className="draggable-modal-container z-[101]">
@@ -234,6 +249,7 @@ export const ClubCardsModal = ({ show, onClose }) => {
               {clubCards?.[activeIndex]?.cardPaymentType === 'PAID' && (
                 <ScrollButtonsContainer>
                   <CircleButton
+                    onClick={rubButtonHandler}
                     icon={{
                       type: TypesIcon.RUB,
                       viewBox: '0 0 24 24',
