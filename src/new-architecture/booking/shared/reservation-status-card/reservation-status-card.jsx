@@ -13,7 +13,7 @@ import { px } from '../../../utils';
 import { ReservationStatus } from '../../constants/types';
 import { useBooking } from '../../hooks';
 
-const notificationText = {
+const NOTIFICATION_TEXT = {
   CANCEL: 'ОТМЕНА ЗАЕЗДА',
   REJECT: 'ОТКАЗ В ЗАЕЗДЕ',
   CONFIRM_REJECT: 'ОТКАЗ ПОДТВЕРЖДЕН',
@@ -268,7 +268,7 @@ export const ReservationStatusCard = ({ reserve }) => {
               if (reserve?.status === ReservationStatus.CONFIRMED) setShowRejectAlert(true);
             }}
           >
-            {activeType ? notificationText.REJECT : notificationText.CANCEL}
+            {activeType ? NOTIFICATION_TEXT.REJECT : NOTIFICATION_TEXT.CANCEL}
           </p>
           <p
             style={{
@@ -445,8 +445,8 @@ export const ReservationStatusCard = ({ reserve }) => {
             }}
           >
             {reserve?.status === ReservationStatus.REJECTED
-              ? notificationText.REJECT
-              : notificationText.CANCEL}
+              ? NOTIFICATION_TEXT.REJECT
+              : NOTIFICATION_TEXT.CANCEL}
           </p>
           <p
             style={{
@@ -458,8 +458,8 @@ export const ReservationStatusCard = ({ reserve }) => {
             }}
           >
             {reserve?.status === ReservationStatus.REJECTED
-              ? notificationText.CONFIRM_REJECT
-              : notificationText.CONFIRM_CANCEL}
+              ? NOTIFICATION_TEXT.CONFIRM_REJECT
+              : NOTIFICATION_TEXT.CONFIRM_CANCEL}
           </p>
           {((reserve?.status === ReservationStatus.REJECTED && activeType) ||
             (reserve?.status === ReservationStatus.CANCELLED && !activeType)) && (
@@ -494,7 +494,7 @@ export const ReservationStatusCard = ({ reserve }) => {
                   opacity: 0.5,
                 }}
               >
-                {activeType ? notificationText.BACK_SUM : notificationText.BACK_SIZE}
+                {activeType ? NOTIFICATION_TEXT.BACK_SUM : NOTIFICATION_TEXT.BACK_SIZE}
               </p>
               <p
                 className="flex items-end justify-center"
