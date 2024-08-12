@@ -368,7 +368,15 @@ export const Filter = () => {
 
     const filteredSections = allSections?.filter(section => {
       if (seletedTariff?.type) {
-        return section.rates.some(rate => rate.periodStart && rate.type === seletedTariff?.type);
+        return section.rates.some(
+          rate =>
+            (rate.isCaught ||
+              rate.isWithNorm ||
+              rate.isWithoutNorm ||
+              rate.isHelp ||
+              rate.customRates.find(customRate => customRate.checked)) &&
+            rate.type === seletedTariff?.type,
+        );
       }
     });
 

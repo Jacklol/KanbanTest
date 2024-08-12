@@ -4,6 +4,7 @@ import { matchRoutes, Navigate, Route, Routes, useLocation } from 'react-router-
 
 import { authSelector } from '../../selectors/auth';
 import { ObjectProvider } from './context';
+import { FeedbackPage } from './feedback';
 import { useObject } from './hooks';
 import { ObjectPage } from './object.page';
 import { getObject } from './object.service';
@@ -12,6 +13,10 @@ const ROUTES = [
   {
     path: '/object/:id',
     element: ObjectPage,
+  },
+  {
+    path: '/object-feedback',
+    element: FeedbackPage,
   },
 ];
 
@@ -28,9 +33,10 @@ const Stack = () => {
   } = useObject();
   const getData = async () => {
     setObject({ loading: true });
-    await getObject({ objectId: activeId })
-      .then(setObject)
-      .finally(() => setObject({ loading: false }));
+    if (activeId)
+      await getObject({ objectId: activeId })
+        .then(setObject)
+        .finally(() => setObject({ loading: false }));
   };
 
   useEffect(() => {

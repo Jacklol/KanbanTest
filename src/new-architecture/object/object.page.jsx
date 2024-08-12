@@ -2,6 +2,10 @@
 /* eslint-disable sonarjs/no-duplicate-string */
 /* eslint-disable consistent-return */
 /* eslint-disable import/no-unresolved */
+import { getObjectFeedbackNoAuth } from '@actions/event-review';
+import { getObjectFeedback } from '@actions/event-review/thunks/get-object-feedback';
+import { addFavourites, deleteFavourites, getFavourites } from '@actions/favourites';
+import { getObjectBlock, getObjectPenalty } from '@api/booking';
 import map1 from '@assets/images/apples-maps.png';
 import glory from '@assets/images/glory.png';
 import map4 from '@assets/images/google-maps.png';
@@ -10,35 +14,30 @@ import statisticsImage from '@assets/images/object-statistics.png';
 import map3 from '@assets/images/yandex-maps.png';
 import map2 from '@assets/images/yandex-nav.png';
 import { CustomAlert, Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
+import { LoaderComponent } from '@components';
+import { StateContext } from '@components/state-provider';
+import { px } from '@constants/Px';
 import { Map, YMaps } from '@pbe/react-yandex-maps';
-import React, { useContext, useEffect, useRef, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
-
-import { getObjectFeedbackNoAuth } from '../../actions/event-review';
-import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-feedback';
-import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
-import { LoaderComponent } from '../../components';
-import { StateContext } from '../../components/state-provider';
-import { px } from '../../constants/Px';
-import { authSelector } from '../../selectors/auth';
+import { authSelector } from '@selectors/auth';
 import {
   feedbackRatingSelector,
   feedbackRatingSelectorNoAuth,
   feedbackSelector,
   feedbackSelectorNoAuth,
-} from '../../selectors/event-review';
-import { favouritesSelector } from '../../selectors/favourites';
-import { TypesIcon } from '../../types/TypesIcon';
+} from '@selectors/event-review';
+import { favouritesSelector } from '@selectors/favourites';
+import { TypesIcon } from '@types/TypesIcon';
+import React, { useContext, useEffect, useRef, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+
+import checkBookingAvailability from '@/helpers/booking/checkBookingAvailability';
+
 import { CircleButton, Icon } from '../shared';
 import { ClubCardsModal } from './components/club-cards-modal/club-cards-modal';
 import { GetDirectionsModal } from './components/get-directions-modal';
 import { ObjectOffersModal } from './components/object-offers-modal';
 import { useObject } from './hooks';
-import { setObjectReservationsPreview } from '@actions/booking';
-import { getObjectBlock, getObjectPenalty } from '@api/booking';
-import moment from 'moment/moment';
-import checkBookingAvailability from '@/helpers/booking/checkBookingAvailability';
 
 export const ObjectPage = () => {
   const navigate = useNavigate();

@@ -1131,13 +1131,27 @@ export const SectorSelection = () => {
   );
 
   const renderHeaderRightIcon = useMemo(() => {
+    const onClickHandler = () => {
+      if (multySelectSectors.length > 0) {
+        window.location.href = `#${multySelectSectors[0]?.id}`;
+        return;
+      }
+
+      if (multySelectSectorsTime.length > 0) {
+        window.location.href = `#${multySelectSectorsTime[0]?.id}`;
+        return;
+      }
+
+      if (selectedSector?.id) {
+        window.location.href = `#${selectedSector?.id}`;
+      }
+    };
+
     if (selectedSector?.place?.find(item => item === 'free')) {
       return (
-        <div
-          aria-hidden
-          onClick={() => {
-            window.location.href = `#${multySelectSectors[0]?.id || multySelectSectorsTime[0]?.id}`;
-          }}
+        <button
+          type="button"
+          onClick={onClickHandler}
           className="relative"
           style={{
             width: px(45),
@@ -1148,7 +1162,8 @@ export const SectorSelection = () => {
             padding: px(4),
           }}
         >
-          <div
+          <button
+            type="button"
             style={{
               width: px(3),
               height: px(3),
@@ -1156,8 +1171,8 @@ export const SectorSelection = () => {
             }}
           >
             {iconMode('black')}
-          </div>
-        </div>
+          </button>
+        </button>
       );
     }
 
@@ -1165,9 +1180,7 @@ export const SectorSelection = () => {
       return (
         <div
           aria-hidden
-          onClick={() => {
-            window.location.href = `#${multySelectSectors[0]?.id || multySelectSectorsTime[0]?.id}`;
-          }}
+          onClick={onClickHandler}
           className="relative"
           style={{
             width: px(45),
@@ -1264,6 +1277,17 @@ export const SectorSelection = () => {
   }, [selectedSector, JSON.stringify(multySelectSectors), JSON.stringify(multySelectSectorsTime)]);
 
   const renderIconInMenu = useMemo(() => {
+    if (multySelectSectors?.length > 1 || multySelectSectors?.length === 0) {
+      return (
+        <Icon
+          type={TypesIcon.SHORE}
+          viewBox="0 0 30.31 28.63"
+          width={px(30.31)}
+          height={px(28.63)}
+        />
+      );
+    }
+
     if (selectedSector?.id && iconMode('white')) {
       return iconMode('white');
     }
@@ -1294,7 +1318,7 @@ export const SectorSelection = () => {
     return (
       <Icon type={TypesIcon.SHORE} viewBox="0 0 30.31 28.63" width={px(30.31)} height={px(28.63)} />
     );
-  }, [locationSelected, iconMode]);
+  }, [locationSelected, iconMode, multySelectSectors]);
 
   const setDataPreview = () => {
     const {
@@ -1326,9 +1350,9 @@ export const SectorSelection = () => {
     });
 
     dispatch(setObjectReservationsPreview(data))
-      .then(responce => {
-        if (responce?.payload?.statusCode === 402) {
-          const { penalty, reservationId } = JSON.parse(responce?.payload?.data?.message);
+      .then(response => {
+        if (response?.payload?.statusCode === 402) {
+          const { penalty, reservationId } = JSON.parse(response?.payload?.data?.message);
 
           const options = { ...penaltyModalOptions };
           options.show = true;
@@ -1361,19 +1385,19 @@ export const SectorSelection = () => {
           return;
         }
 
-        if (responce?.payload?.statusCode === 403) {
+        if (response?.payload?.statusCode === 403) {
           setIsCantReservModal(!isCantReservModal);
           return;
         }
 
         const {
           payload: {
-            data: { data: responceData },
+            data: { data: responseData },
           },
-        } = responce;
+        } = response;
 
         setBooking({
-          previewObjectData: responceData,
+          previewObjectData: responseData,
         });
 
         if (!isUserOwnerObject) {
@@ -1413,6 +1437,20 @@ export const SectorSelection = () => {
     setShowButtonSportPauseForOwner(INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER);
     setShowSearch(false);
   };
+
+  const showIconPlus = useMemo(() => {
+    if (multySelectSectors?.length <= 0 && filterData?.activeFilters?.length > 1) {
+      return true;
+    }
+
+    if (multySelectSectors?.length > 1) {
+      return true;
+    }
+
+    if (multySelectSectorsTime?.length > 1) {
+      return false;
+    }
+  }, [filterData, multySelectSectors]);
 
   return (
     <main style={{ background: 'none' }}>
@@ -1509,31 +1547,22 @@ export const SectorSelection = () => {
                   }}
                 >
                   {renderIconInMenu}
-                  {(multySelectSectors?.length > 1 || multySelectSectorsTime?.length > 1) &&
-                    multySelectSectors?.[0]?.watersideObject.length === 0 &&
-                    multySelectSectors?.[0]?.place?.some(el =>
-                      [
-                        placeTypes.PONTOON,
-                        placeTypes.BRIDGE,
-                        placeTypes.WILD,
-                        placeTypes.ENGLISH,
-                      ].includes(el),
-                    ) && (
-                      <div
-                        className="absolute"
-                        style={{
-                          right: px(-6),
-                          top: 0,
-                        }}
-                      >
-                        <Icon
-                          type={TypesIcon.CIRCLEPLUS}
-                          viewBox="0 0 23 23"
-                          width={px(23)}
-                          height={px(23)}
-                        />
-                      </div>
-                    )}
+                  {showIconPlus && (
+                    <div
+                      className="absolute"
+                      style={{
+                        right: px(-6),
+                        top: 0,
+                      }}
+                    >
+                      <Icon
+                        type={TypesIcon.CIRCLEPLUS}
+                        viewBox="0 0 23 23"
+                        width={px(23)}
+                        height={px(23)}
+                      />
+                    </div>
+                  )}
                 </button>
                 <Link
                   className="flex items-center justify-center"
@@ -1605,7 +1634,7 @@ export const SectorSelection = () => {
                       paddingBottom: px(5),
                       paddingLeft: px(23 - 15),
                       order: isObjectSearch ? 1 : 0,
-                      maxHeight: px(280),
+                      maxHeight: px(300),
                       overflow: 'hidden',
                     }}
                   >
@@ -1945,6 +1974,11 @@ export const SectorSelection = () => {
               <button
                 type="button"
                 onClick={() => {
+                  if (calendarData?.startDate) {
+                    controller?.jumpToDate(new Date(calendarData.startDate));
+                    return;
+                  }
+
                   controller?.jumpToDate(new Date());
                 }}
                 style={{
