@@ -1630,12 +1630,13 @@ export const SectorSelection = () => {
                   <div
                     style={{
                       paddingTop: px(24),
-                      paddingRight: px(23 - 15),
+                      paddingRight: px(8),
                       paddingBottom: px(5),
-                      paddingLeft: px(23 - 15),
+                      paddingLeft: px(8),
                       order: isObjectSearch ? 1 : 0,
-                      maxHeight: px(300),
-                      overflow: 'hidden',
+                      height: `calc(100dvh - ${px(98)})`,
+                      overflow: 'scroll',
+                      overflowX: 'hidden',
                     }}
                   >
                     {renderCalendar(!isObjectSearch)}
