@@ -17,7 +17,7 @@ export const SearchInput = ({
   clearSearchInput,
   setShowSearch,
   type = '',
-  handler = null,
+  handler = () => {},
   sport,
   reservation,
 }) => {
