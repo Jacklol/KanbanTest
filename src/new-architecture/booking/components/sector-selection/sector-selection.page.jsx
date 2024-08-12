@@ -1277,7 +1277,10 @@ export const SectorSelection = () => {
   }, [selectedSector, JSON.stringify(multySelectSectors), JSON.stringify(multySelectSectorsTime)]);
 
   const renderIconInMenu = useMemo(() => {
-    if (multySelectSectors?.length > 1 || multySelectSectors?.length === 0) {
+    if (
+      multySelectSectors?.length > 1 ||
+      (multySelectSectors?.length === 0 && !selectedSector?.id)
+    ) {
       return (
         <Icon
           type={TypesIcon.SHORE}
