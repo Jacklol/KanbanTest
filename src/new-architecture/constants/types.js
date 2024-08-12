@@ -7,6 +7,11 @@ export const attachmentTypes = {
   LOGO: 'LOGO',
   BANNER: 'BANNER',
   POSTCARD: 'POSTCARD',
+  GAME: 'GAME',
+  RECREATION: 'RECREATION',
+  SERVICE: 'SERVICE',
+  GALLERY: 'GALLERY',
+  SCHEMA: 'SCHEMA',
 };
 
 export const placeTypes = {

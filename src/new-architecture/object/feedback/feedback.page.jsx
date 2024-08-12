@@ -28,7 +28,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { useObject } from '../hooks';
 
 export const FeedbackPage = () => {
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation();
   const dispatch = useDispatch();
   const profile = useSelector(profileSelector);
   const reviews = useSelector(feedbackSelector);
@@ -40,7 +40,6 @@ export const FeedbackPage = () => {
 
   const {
     data: { object },
-    updateFunction: updateGuide,
   } = useObject();
 
   const [estimate, setEstimate] = useState({
@@ -77,7 +76,7 @@ export const FeedbackPage = () => {
           rules,
           positiveText: feedback.goodFeedback,
           negativeText: feedback.badFeedback,
-          eventId: object?.id,
+          eventId: state?.eventId || object?.id,
         }),
       );
       await dispatch(getObjectFeedback({ id: object?.id }));
@@ -107,7 +106,7 @@ export const FeedbackPage = () => {
         fontSize={32}
         lineHeight={43}
         light
-        withUserId={object?.id}
+        withUserId={state?.eventId || object?.id}
         paddingBottom={60}
       >
         {!(activeType === 'object' || activeType === 'administeredObject') && (

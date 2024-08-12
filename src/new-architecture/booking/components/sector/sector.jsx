@@ -1,9 +1,9 @@
 /* eslint-disable unicorn/no-lonely-if */
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable no-param-reassign */
+import { px } from '@utils';
 import React, { useEffect, useMemo, useState } from 'react';
 
-import { px } from '@utils';
 import { INITIAL_STATE } from '../../constants';
 import {
   AlcoveIcon,
@@ -205,13 +205,8 @@ export const Sector = ({
   }, [isBookingStyle, active]);
 
   return (
-    <div
-      style={getStyleContainer}
-      className="relative"
-      onClick={onClick}
-      onKeyDown={onClick}
-      id={id}
-    >
+    <div style={getStyleContainer} className="relative" onClick={onClick} onKeyDown={onClick}>
+      <div className="absolute" id={id} style={{ top: px(-60) }} />
       {promotion !== 0 && (
         <div
           style={{

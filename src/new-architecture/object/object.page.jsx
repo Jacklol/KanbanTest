@@ -33,6 +33,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import checkBookingAvailability from '@/helpers/booking/checkBookingAvailability';
 
+import { attachmentTypes, cabinetStatusTypes } from '../constants/types';
 import { CircleButton, Icon } from '../shared';
 import { ClubCardsModal } from './components/club-cards-modal/club-cards-modal';
 import { GetDirectionsModal } from './components/get-directions-modal';
@@ -167,12 +168,14 @@ export const ObjectPage = () => {
   ];
   const icons = ['shore', 'canopy', 'house', 'free', 'ice'];
 
-  if (object && object?.status === 'BLOCKED')
+  const navigateToFeedbackPage = () => navigate('/object-feedback');
+
+  if (object && object?.status === cabinetStatusTypes.BLOCKED)
     navigate('/holiday', {
       state: { blockMessage: object?.blockMessage || '', endDate: object?.blockEndsAt },
     });
 
-  if (object && object?.status === 'ACTIVE')
+  if (object && object?.status === cabinetStatusTypes.ACTIVE)
     return (
       <>
         {loading && <LoaderComponent />}
@@ -197,10 +200,13 @@ export const ObjectPage = () => {
                 <div className="relative" style={{ marginBottom: px(75) }}>
                   <div style={{ height: px(183) }}>
                     {object?.EventAttachment &&
-                    object?.EventAttachment?.find(item => item.type === 'BANNER')?.imageUrl ? (
+                    object?.EventAttachment?.find(item => item.type === attachmentTypes.BANNER)
+                      ?.imageUrl ? (
                       <img
                         src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
-                          object?.EventAttachment?.find(item => item.type === 'BANNER')?.imageUrl
+                          object?.EventAttachment?.find(
+                            item => item.type === attachmentTypes.BANNER,
+                          )?.imageUrl
                         }`}
                         alt="heroImage"
                         className="h-full w-full object-cover"
@@ -219,10 +225,12 @@ export const ObjectPage = () => {
                     }}
                   >
                     {object?.EventAttachment &&
-                    object?.EventAttachment?.find(item => item.type === 'LOGO')?.imageUrl ? (
+                    object?.EventAttachment?.find(item => item.type === attachmentTypes.LOGO)
+                      ?.imageUrl ? (
                       <img
                         src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
-                          object?.EventAttachment?.find(item => item.type === 'LOGO')?.imageUrl
+                          object?.EventAttachment?.find(item => item.type === attachmentTypes.LOGO)
+                            ?.imageUrl
                         }`}
                         alt="heroImage"
                         className="w-full"
@@ -273,7 +281,7 @@ export const ObjectPage = () => {
                     lineHeight: px(26),
                     gap: px(11),
                   }}
-                  onClick={() => navigate('/object-feedback', { state: object?.id })}
+                  onClick={navigateToFeedbackPage}
                   aria-hidden
                 >
                   <div className="flex flex-row" style={{ gap: px(4.7) }}>
@@ -414,12 +422,14 @@ export const ObjectPage = () => {
                             >
                               <div style={{ width: px(141), height: px(110) }}>
                                 {object?.EventAttachment &&
-                                object?.EventAttachment?.find(item => item.type === 'GAME')
-                                  ?.imageUrl ? (
+                                object?.EventAttachment?.find(
+                                  item => item.type === attachmentTypes.GAME,
+                                )?.imageUrl ? (
                                   <img
                                     src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
-                                      object?.EventAttachment?.find(item => item.type === 'GAME')
-                                        ?.imageUrl
+                                      object?.EventAttachment?.find(
+                                        item => item.type === attachmentTypes.GAME,
+                                      )?.imageUrl
                                     }`}
                                     alt="Рыбалка"
                                     className="h-full w-full object-cover"
@@ -452,12 +462,13 @@ export const ObjectPage = () => {
                             >
                               <div style={{ width: px(141), height: px(110) }}>
                                 {object?.EventAttachment &&
-                                object?.EventAttachment?.find(item => item.type === 'RECREATION')
-                                  ?.imageUrl ? (
+                                object?.EventAttachment?.find(
+                                  item => item.type === attachmentTypes.RECREATION,
+                                )?.imageUrl ? (
                                   <img
                                     src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
                                       object?.EventAttachment?.find(
-                                        item => item.type === 'RECREATION',
+                                        item => item.type === attachmentTypes.RECREATION,
                                       )?.imageUrl
                                     }`}
                                     alt="Игра"
@@ -495,11 +506,14 @@ export const ObjectPage = () => {
                             >
                               <div style={{ width: px(141), height: px(110) }}>
                                 {object?.EventAttachment &&
-                                object?.EventAttachment?.find(item => item.type === 'SERVICE') ? (
+                                object?.EventAttachment?.find(
+                                  item => item.type === attachmentTypes.SERVICE,
+                                ) ? (
                                   <img
                                     src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
-                                      object?.EventAttachment?.find(item => item.type === 'SERVICE')
-                                        ?.imageUrl
+                                      object?.EventAttachment?.find(
+                                        item => item.type === attachmentTypes.SERVICE,
+                                      )?.imageUrl
                                     }`}
                                     alt="Игра"
                                     className="h-full w-full object-cover"
@@ -522,7 +536,9 @@ export const ObjectPage = () => {
                       ),
                     },
                     object?.EventAttachment &&
-                      object?.EventAttachment.some(image => image.type === 'GALLERY') && {
+                      object?.EventAttachment.some(
+                        image => image.type === attachmentTypes.GALLERY,
+                      ) && {
                         title: 'Галерея',
                         body: (
                           <div
@@ -544,7 +560,7 @@ export const ObjectPage = () => {
                             </p>
                             <Slider
                               images={object?.EventAttachment?.filter(
-                                item => item.type === 'GALLERY',
+                                item => item.type === attachmentTypes.GALLERY,
                               )
                                 ?.sort((a, b) => a.priority - b.priority)
                                 ?.map(image => ({
@@ -568,8 +584,9 @@ export const ObjectPage = () => {
                             minHeight: activeTab === 'Новости' ? `calc(100dvh - ${px(60)})` : '0',
                           }}
                         >
-                          {object?.EventNews?.filter?.(item => item.status === 'ACTIVE')?.length >
-                            0 && (
+                          {object?.EventNews?.filter?.(
+                            item => item.status === cabinetStatusTypes.ACTIVE,
+                          )?.length > 0 && (
                             <p
                               className="container"
                               style={{
@@ -583,7 +600,7 @@ export const ObjectPage = () => {
                           )}
                           <SliderNews
                             images={object?.EventNews?.filter?.(
-                              item => item.status === 'ACTIVE',
+                              item => item.status === cabinetStatusTypes.ACTIVE,
                             )?.map(image => ({
                               type: 'image',
                               title: image.title,
@@ -637,7 +654,9 @@ export const ObjectPage = () => {
                       ),
                     },
                     object?.EventAttachment &&
-                      object?.EventAttachment.some(image => image.type === 'SCHEMA') && {
+                      object?.EventAttachment.some(
+                        image => image.type === attachmentTypes.SCHEMA,
+                      ) && {
                         title: 'Карты, Схемы',
                         body: (
                           <div
@@ -659,12 +678,14 @@ export const ObjectPage = () => {
                               Карты, Схемы
                             </p>
                             {object?.EventAttachment &&
-                              object?.EventAttachment.some(image => image.type === 'SCHEMA') && (
+                              object?.EventAttachment.some(
+                                image => image.type === attachmentTypes.SCHEMA,
+                              ) && (
                                 <SliderMaps
                                   setVideo={setVideo}
                                   setShowVideo={setShowVideo}
                                   images={object?.EventAttachment?.filter(
-                                    item => item.type === 'SCHEMA',
+                                    item => item.type === attachmentTypes.SCHEMA,
                                   )
                                     ?.sort((a, b) => a.priority - b.priority)
                                     ?.map(item => ({
@@ -1151,48 +1172,6 @@ export const ObjectPage = () => {
                               )}
                             </div>
                           </div>
-                          {/* <div
-                        className="absolute flex"
-                        style={{ left: px(75), gap: px(10), bottom: px(241) }}
-                      >
-                        <CircleButton
-                          onClick={openBooking}
-                          icon={{
-                            type: TypesIcon.CHAIR,
-                            viewBox: '0 0 24.1 26.8',
-                            width: px(24.1),
-                            height: px(26.8),
-                          }}
-                          className="!bg-[#0A84FE]"
-                        />
-                        <CircleButton
-                          onClick={() => setShowAdPopup(true)}
-                          icon={{
-                            type: TypesIcon.DIRECTION,
-                            viewBox: '0 0 23.4 23.4',
-                            width: px(23.4),
-                            height: px(23.4),
-                            fill: '#0A84FE',
-                          }}
-                        />
-                        <CircleButton
-                          onClick={handleFavourites}
-                          icon={{
-                            type: TypesIcon.STAR,
-                            viewBox: '0 0 27.5 26.233',
-                            width: px(27.5),
-                            height: px(26.233),
-                            fill: favouritesCards?.some(item => item?.eventId === object?.id)
-                              ? 'white'
-                              : '#0a84fe',
-                          }}
-                          className={`${
-                            favouritesCards?.some(item => item?.eventId === object?.id)
-                              ? '!bg-[#39CA1C]'
-                              : ''
-                          }`}
-                        />
-                      </div> */}
                         </div>
                       ),
                     },

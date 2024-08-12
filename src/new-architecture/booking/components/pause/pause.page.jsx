@@ -1,12 +1,13 @@
 /* eslint-disable no-shadow */
 import { px } from '@utils';
+import moment from 'moment';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { setPause, setSport } from '../../../../actions/booking';
 import { getCompetitions } from '../../../../actions/competition';
-import { deleteReservation } from '../../../../api/booking';
+import { deleteReservation, updateReservation } from '../../../../api/booking';
 import { PeriodDatepicker, Switch } from '../../../../components';
 import { getDaysInMonth, selectionsDate, timeDate } from '../../../../constants/Component';
 import { listOfCompetitionsSelector } from '../../../../selectors/competition';
@@ -26,8 +27,14 @@ export const PauseSportPage = () => {
 
   const {
     data: { previewObjectData, pauseSportPageType, object, competitionData, multySelectSectors },
+    setData: setBooking,
     updateFunction: updateBookingFunc,
   } = useBooking();
+
+  const submitButtonDisabled = useMemo(
+    () => moment(fields?.startDate).isBefore(moment()) || !fields?.isClose,
+    [fields?.startDate, fields?.isClose],
+  );
 
   const openPicker = value => {
     if (value === 1 || value === 3) {
@@ -36,37 +43,95 @@ export const PauseSportPage = () => {
     }
   };
 
+  const onSubmit = async () => {
+    let requestData = null;
+
+    const formatDate = dateString => {
+      if (dateString !== null && dateString !== undefined) {
+        const ISOString = new Date(dateString).toISOString().slice(0, -1);
+
+        return moment(ISOString).format('YYYY-MM-DD HH:mm:ss');
+      }
+      return null;
+    };
+
+    requestData = {
+      startDate: formatDate(fields?.startDate),
+      endDate: formatDate(fields?.endDate),
+      firstDay: fields?.firstDay,
+      lastDay: fields?.lastDay,
+    };
+
+    if (multySelectSectors instanceof Object) {
+      requestData.sectionIds = multySelectSectors.flatMap(({ id }) => id);
+    }
+
+    if (fields?.competitionId !== null && fields?.competitionId !== undefined) {
+      requestData.competitionId = fields?.competitionId;
+    }
+
+    if (fields?.id === null) {
+      dispatch(
+        pauseSportPageType === LocationTypes.PAUSE
+          ? setPause(requestData)
+          : setSport({ ...requestData, competitionId: fields?.competitionId }),
+      )
+        .then(() => updateBookingFunc())
+        .then(res => {
+          navigate(`/booking/${object?.id}/sector-selection`);
+        })
+        .catch(error => console.error(error));
+    } else {
+      try {
+        await updateReservation({ id: fields?.id, data: requestData });
+        await updateBookingFunc();
+        navigate(`/booking/${object?.id}/sector-selection`);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+  };
+
   useEffect(() => {
     if (pauseSportPageType === LocationTypes.SPORT) dispatch(getCompetitions());
-  }, [pauseSportPageType]);
+  }, [pauseSportPageType, dispatch]);
 
   useEffect(() => {
     setFields({
       sectionIds: previewObjectData?.sections?.map(item => item?.id),
-      isClose: previewObjectData?.isClose || !!competitionData,
-      firstDay: previewObjectData?.firstDay || competitionData?.firstDay,
-      lastDay: previewObjectData?.lastDay || competitionData?.lastDay,
+      isClose: previewObjectData?.isClose || !!competitionData || false,
+      firstDay: previewObjectData?.firstDay || competitionData?.firstDay || false,
+      lastDay: previewObjectData?.lastDay || competitionData?.lastDay || false,
       startDate: previewObjectData?.startDate
         ? `${previewObjectData?.startDate.slice(0, 10)} ${previewObjectData?.startDate.slice(11, 19)}`
         : `${competitionData?.startDate?.toString().slice(11, 15)}-${MonthAbbrTypes[competitionData?.startDate?.toString().slice(4, 7)]}-${competitionData?.startDate?.toString().slice(8, 10)} ${competitionData?.startDate?.toString().slice(16, 24)}`,
       endDate: previewObjectData?.endDate
         ? `${previewObjectData?.endDate.slice(0, 10)} ${previewObjectData?.endDate.slice(11, 19)}`
         : `${competitionData?.endDate?.toString().slice(11, 15)}-${MonthAbbrTypes[competitionData?.endDate?.toString().slice(4, 7)]}-${competitionData?.endDate?.toString().slice(8, 10)} ${competitionData?.endDate?.toString().slice(16, 24)}`,
+      competitionId: competitionData?.competitionId || null,
+      id: competitionData?.id || null,
     });
+  }, [pauseSportPageType, previewObjectData, competitionData]);
+
+  // eslint-disable-next-line arrow-body-style
+  useEffect(() => {
+    return () =>
+      setBooking(prev => ({ ...prev, competitionData: false, previewObjectData: false }));
+    // TODO: memoize setData function and all other booking object values
   }, []);
 
   const startTime = useMemo(
     () => ({
       hour: fields?.startDate?.slice(11, 16),
     }),
-    [JSON.stringify(fields)],
+    [fields?.startDate],
   );
 
   const endTime = useMemo(
     () => ({
       hour: fields?.endDate?.slice(11, 16),
     }),
-    [JSON.stringify(fields)],
+    [fields?.endDate],
   );
 
   const startDateValue = useMemo(
@@ -75,7 +140,7 @@ export const PauseSportPage = () => {
       month: MonthTypes[fields?.startDate?.slice(5, 7)],
       day: fields?.startDate?.slice(8, 10),
     }),
-    [JSON.stringify(fields)],
+    [fields?.startDate],
   );
 
   const endDateValue = useMemo(
@@ -84,7 +149,7 @@ export const PauseSportPage = () => {
       month: MonthTypes[fields?.endDate?.slice(5, 7)],
       day: fields?.endDate?.slice(8, 10),
     }),
-    [JSON.stringify(fields)],
+    [fields?.endDate],
   );
 
   const items = useMemo(() => {
@@ -287,6 +352,7 @@ export const PauseSportPage = () => {
             )}
           </div>
           <Button
+            disabled={submitButtonDisabled}
             style={{
               width: '100%',
               marginBottom: px(20),
@@ -295,38 +361,14 @@ export const PauseSportPage = () => {
             fontSize={20}
             lineHeight={26}
             borderRadius={0}
-            disabled={!fields?.isClose}
-            onClick={() => {
-              let requestData = null;
-
-              if (multySelectSectors instanceof Object) {
-                requestData = {
-                  sectionIds: multySelectSectors.flatMap(({ id }) => id),
-                  startDate: fields?.startDate,
-                  endDate: fields?.endDate,
-                  firstDay: fields?.firstDay,
-                  lastDay: fields?.lastDay,
-                };
-              }
-
-              dispatch(
-                pauseSportPageType === LocationTypes.PAUSE
-                  ? setPause(requestData)
-                  : setSport({ ...requestData, competitionId: fields?.competitionId }),
-              )
-                .then(() => updateBookingFunc())
-                .then(res => {
-                  navigate(`/booking/${object?.id}/sector-selection`);
-                })
-                .catch(error => console.error(error));
-            }}
+            onClick={onSubmit}
           >
             Применить
           </Button>
           <p
             aria-hidden
             onClick={() => {
-              deleteReservation(competitionData?.competitionId)
+              deleteReservation(fields?.id)
                 .then(() => updateBookingFunc())
                 .then(() => {
                   navigate(`/booking/${object?.id}/sector-selection`);

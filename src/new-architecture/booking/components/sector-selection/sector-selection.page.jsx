@@ -17,7 +17,7 @@ import { Link } from 'react-router-dom';
 // eslint-disable-next-line import/no-unresolved
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { Sector } from '../sector';
+import { placeTypes } from '../../../constants/types';
 import {
   AlcoveIcon,
   AwningIcon,
@@ -54,13 +54,23 @@ import {
 import { useBooking } from '../../hooks';
 import { Calendar } from '../../shared/calendar';
 import { Header } from '../../shared/header';
-import { placeTypes } from '../../../constants/types';
+import { Sector } from '../sector';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
   PRICE: { label: 'По цене', value: 'price' },
   CONSISTENTLY: { label: 'Последовательно', value: 'consistently' },
   DISCOUNTS: { label: 'Сначала акции', value: 'discounts' },
+};
+
+const INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER = {
+  type: '',
+  id: null,
+  startDate: null,
+  endDate: null,
+  firstDay: false,
+  lastDay: false,
+  competitionId: null,
 };
 
 const wh100d = '100dvw 100dvh';
@@ -100,9 +110,12 @@ export const SectorSelection = () => {
   const [multySelectSectors, setMultySelectSectors] = useState([]);
   const [multySelectSectorsTime, setMultySelectSectorsTime] = useState([]);
   const [showCalendarModal, setShowCalendarModal] = useState(false);
-  const [showButtonSportPauseForOwner, setShowButtonSportPauseForOwner] = useState(false);
+  const [showButtonSportPauseForOwner, setShowButtonSportPauseForOwner] = useState(
+    INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER,
+  );
 
-  const [showButtonSportPauseForClient, setShowButtonSportPauseForClient] = useState(false);
+  const [showButtonSportPauseForClient, setShowButtonSportPauseForClient] = useState(null);
+
   const [controller, setController] = useState(null);
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -701,6 +714,59 @@ export const SectorSelection = () => {
     [isObjectSearch, filteredSectors, multySelectSectorsTime],
   );
 
+  const showEditButton = useMemo(() => {
+    if (isUserOwnerObject === false) {
+      return false;
+    }
+    let result = false;
+
+    if (
+      isPagePauseOrSport === true &&
+      multySelectSectors?.length > 0 &&
+      showButtonSportPauseForOwner.id &&
+      (showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
+        ? pauseSportPageType === LocationTypes.SPORT
+        : showButtonSportPauseForOwner.type === ReservetionsTypes.PAUSE
+          ? pauseSportPageType === LocationTypes.PAUSE
+          : true)
+    ) {
+      result = true;
+    }
+
+    if (
+      isPagePauseOrSport &&
+      multySelectSectors?.length > 0 &&
+      !showButtonSportPauseForOwner.id &&
+      calendarData.startDate &&
+      calendarData.endDate
+    ) {
+      return true;
+    }
+
+    if (isPagePauseOrSport === false && multySelectSectors?.length > 0) {
+      result = true;
+    }
+
+    return result;
+  }, [
+    isUserOwnerObject,
+    pauseSportPageType,
+    isPagePauseOrSport,
+    calendarData,
+    multySelectSectors?.length,
+    showButtonSportPauseForOwner,
+  ]);
+
+  const showCompetitionSearchButton = useMemo(
+    () =>
+      isUserOwnerObject &&
+      pauseSportPageType === LocationTypes.SPORT &&
+      showButtonSportPauseForOwner.id !== null &&
+      showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT &&
+      showButtonSportPauseForOwner.competitionId === null,
+    [isUserOwnerObject, pauseSportPageType, showButtonSportPauseForOwner],
+  );
+
   useEffect(() => {
     setIsHorisontalSectorView(haveTimeArrayOnSector);
     containerScrolableRef?.current?.scrollTo({
@@ -751,8 +817,9 @@ export const SectorSelection = () => {
                 id: item?.id,
                 startDate: new Date(item.startDate),
                 endDate: new Date(item.endDate),
-                firstDay: item.firstDay,
-                lastDay: item.lastDay,
+                firstDay: item.firstDay || false,
+                lastDay: item.lastDay || false,
+                competitionId: null,
               });
             }
 
@@ -762,9 +829,9 @@ export const SectorSelection = () => {
                 id: item?.id,
                 startDate: new Date(item.startDate),
                 endDate: new Date(item.endDate),
-                firstDay: item.firstDay,
-                lastDay: item.lastDay,
-                competitionId: item?.competition?.id,
+                firstDay: item.firstDay || false,
+                lastDay: item.lastDay || false,
+                competitionId: item?.competition?.id || null,
               });
             }
           }
@@ -818,8 +885,8 @@ export const SectorSelection = () => {
     /**
      * Resset buttons pause and sport
      */
-    setShowButtonSportPauseForOwner(false);
-    setShowButtonSportPauseForClient(false);
+    setShowButtonSportPauseForOwner(INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER);
+    setShowButtonSportPauseForClient(null);
 
     setCalendarData(value);
 
@@ -859,6 +926,8 @@ export const SectorSelection = () => {
 
     return (
       <Calendar
+        monthsBackward={0}
+        monthsUpForward={24}
         startTime={startTime}
         endTime={endTime}
         multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
@@ -1095,16 +1164,18 @@ export const SectorSelection = () => {
             padding: px(4),
           }}
         >
-          <button
-            type="button"
+          <div
             style={{
+              position: 'absolute',
+              top: 2,
+              left: 4,
               width: px(3),
               height: px(3),
-              transform: 'scale(0.8) translate(110%, -80%)',
+              transform: 'scale(0.8)',
             }}
           >
             {iconMode('black')}
-          </button>
+          </div>
         </button>
       );
     }
@@ -1210,7 +1281,10 @@ export const SectorSelection = () => {
   }, [selectedSector, JSON.stringify(multySelectSectors), JSON.stringify(multySelectSectorsTime)]);
 
   const renderIconInMenu = useMemo(() => {
-    if (multySelectSectors?.length > 1 || multySelectSectors?.length === 0) {
+    if (
+      multySelectSectors?.length > 1 ||
+      (multySelectSectors?.length === 0 && !selectedSector?.id)
+    ) {
       return (
         <Icon
           type={TypesIcon.SHORE}
@@ -1356,6 +1430,19 @@ export const SectorSelection = () => {
     } else {
       setMultySelectSectors(filteredSectors);
     }
+  };
+
+  const onSubmitCompetitionSearch = reservation => {
+    setBooking(prev => ({
+      ...prev,
+      objectReservations: {
+        ...prev.objectReservations,
+        data: prev.objectReservations.data.map(el => (el.id === reservation.id ? reservation : el)),
+      },
+    }));
+
+    setShowButtonSportPauseForOwner(INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER);
+    setShowSearch(false);
   };
 
   const showIconPlus = useMemo(() => {
@@ -1550,12 +1637,13 @@ export const SectorSelection = () => {
                   <div
                     style={{
                       paddingTop: px(24),
-                      paddingRight: px(23 - 15),
+                      paddingRight: px(8),
                       paddingBottom: px(5),
-                      paddingLeft: px(23 - 15),
+                      paddingLeft: px(8),
                       order: isObjectSearch ? 1 : 0,
-                      maxHeight: px(300),
-                      overflow: 'hidden',
+                      height: `calc(100dvh - ${px(98)})`,
+                      overflow: 'scroll',
+                      overflowX: 'hidden',
                     }}
                   >
                     {renderCalendar(!isObjectSearch)}
@@ -1766,7 +1854,19 @@ export const SectorSelection = () => {
               }}
             />
           )}
-          {showButtonSportPauseForOwner && !showButtonSportPauseForOwner.competitionId && (
+          {isPagePauseOrSport && filteredSectors.length > 3 && (
+            <CircleButton
+              onClick={handleSelectAll}
+              icon={{
+                type: TypesIcon.GROUP,
+                viewBox: '0 0 30.783 30.783',
+                width: px(30.783),
+                height: px(30.783),
+              }}
+              noFill
+            />
+          )}
+          {showCompetitionSearchButton === true ? (
             <div
               className="flex items-center justify-center bg-white"
               style={{ height: px(50), width: px(50), borderRadius: px(25) }}
@@ -1793,50 +1893,53 @@ export const SectorSelection = () => {
                 />
               </div>
             </div>
+          ) : null}
+          {showEditButton === true && (
+            <CircleButton
+              icon={{
+                type: TypesIcon.PENSIL,
+                viewBox: '0 0 18.51 23.87',
+                width: px(18.51),
+                height: px(23.87),
+                fill: '#0D84FB',
+              }}
+              onClick={() => {
+                if (isUserOwnerObject && pauseSportPageType) {
+                  if (showButtonSportPauseForOwner.id === null) {
+                    setDataPreview();
+                    return;
+                  }
+
+                  if (showButtonSportPauseForOwner.id !== null) {
+                    setBooking({
+                      competitionData: {
+                        pauseSportPageType:
+                          showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
+                            ? LocationTypes.SPORT
+                            : LocationTypes.PAUSE,
+                        id: showButtonSportPauseForOwner.id,
+                        competitionId: showButtonSportPauseForOwner?.competitionId || null,
+                        startDate: showButtonSportPauseForOwner.startDate,
+                        endDate: showButtonSportPauseForOwner.endDate,
+                      },
+                    });
+                    navigate(`/booking/${object?.id}/pause-sport`);
+                  }
+                }
+
+                if (!isUserOwnerObject) {
+                  // eslint-disable-next-line unicorn/no-lonely-if
+                  if (
+                    showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT &&
+                    showButtonSportPauseForOwner.id !== null
+                  ) {
+                    navigate(`competition/${showButtonSportPauseForOwner.id}`);
+                  }
+                }
+              }}
+            />
           )}
-          {showButtonSportPauseForOwner ||
-            (multySelectSectors?.length > 0 && isUserOwnerObject && (
-              <CircleButton
-                icon={{
-                  type: TypesIcon.PENSIL,
-                  viewBox: '0 0 18.51 23.87',
-                  width: px(18.51),
-                  height: px(23.87),
-                  fill: '#0D84FB',
-                }}
-                onClick={() => {
-                  if (isUserOwnerObject && pauseSportPageType && !showButtonSportPauseForOwner) {
-                    if (showButtonSportPauseForOwner === false) {
-                      setDataPreview();
-                      return;
-                    }
-
-                    if (showButtonSportPauseForOwner !== false) {
-                      setBooking({
-                        competitionData: {
-                          pauseSportPageType:
-                            showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
-                              ? LocationTypes.SPORT
-                              : LocationTypes.PAUSE,
-                          competitionId: showButtonSportPauseForOwner?.id,
-                          startDate: showButtonSportPauseForOwner.startDate,
-                          endDate: showButtonSportPauseForOwner.endDate,
-                        },
-                      });
-                      navigate(`/booking/${object?.id}/pause-sport`);
-                    }
-                  }
-
-                  if (!isUserOwnerObject) {
-                    // eslint-disable-next-line unicorn/no-lonely-if
-                    if (showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT) {
-                      navigate(`competition/${showButtonSportPauseForOwner?.id}`);
-                    }
-                  }
-                }}
-              />
-            ))}
-          {showButtonSportPauseForClient && (
+          {showButtonSportPauseForClient !== null && (
             <CircleButton
               icon={{
                 type: TypesIcon.CIRCLE_ICON_CURSIVE_BUTTON,
@@ -1847,18 +1950,6 @@ export const SectorSelection = () => {
               onClick={() => {
                 navigate(`/competition/${showButtonSportPauseForClient}`);
               }}
-            />
-          )}
-          {isPagePauseOrSport && filteredSectors.length > 3 && (
-            <CircleButton
-              onClick={handleSelectAll}
-              icon={{
-                type: TypesIcon.GROUP,
-                viewBox: '0 0 30.783 30.783',
-                width: px(30.783),
-                height: px(30.783),
-              }}
-              noFill
             />
           )}
         </ScrollButtonsContainer>
@@ -2067,6 +2158,7 @@ export const SectorSelection = () => {
           searchMenuOpen={searchMenuOpen}
           setSearchMenuOpen={setSearchMenuOpen}
           setShowSearch={setShowSearch}
+          handler={onSubmitCompetitionSearch}
         />
       </Modal>
       {penaltyModalOptions?.show && (

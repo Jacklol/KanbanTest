@@ -282,8 +282,10 @@ import bookingCheareWtManBlack from './icons/booking-cheare-wt-man-black.svg?rea
 import bookingCheareRotateBlack from './icons/booking-cheare-rotate-black.svg?react';
 import bookingPulseBlack from './icons/booking-pulse-black.svg?react';
 import confitmSreenSmallForButton from './icons/confitm-green-small-for-button.svg?react';
+import feedbackStarGreen from './icons/feedback-star-green.svg?react';
 
 const sprite = {
+  [TypesIcon.FEEDBACKSTARGREEN]: feedbackStarGreen,
   [TypesIcon.FEEDBACKBOOKING]: feedbackBooking,
   [TypesIcon.PHONERED]: phoneRed,
   [TypesIcon.FINGER]: finger,
