@@ -13,6 +13,15 @@ import { px } from '../../../utils';
 import { ReservationStatus } from '../../constants/types';
 import { useBooking } from '../../hooks';
 
+const notificationText = {
+  CANCEL: 'ОТМЕНА ЗАЕЗДА',
+  REJECT: 'ОТКАЗ В ЗАЕЗДЕ',
+  CONFIRM_REJECT: 'ОТКАЗ ПОДТВЕРЖДЕН',
+  CONFIRM_CANCEL: 'ОТМЕНА ПОДТВЕРЖДЕНА',
+  BACK_SUM: 'СУММА К ВОЗВРАТУ',
+  BACK_SIZE: 'РАЗМЕР ВОЗВРАТА',
+};
+
 export const ReservationStatusCard = ({ reserve }) => {
   const navigate = useNavigate();
   const currentTime = new Date();
@@ -259,7 +268,7 @@ export const ReservationStatusCard = ({ reserve }) => {
               if (reserve?.status === ReservationStatus.CONFIRMED) setShowRejectAlert(true);
             }}
           >
-            {activeType ? 'ОТКАЗ В ЗАЕЗДЕ' : 'ОТМЕНА ЗАЕЗДА'}
+            {activeType ? notificationText.REJECT : notificationText.CANCEL}
           </p>
           <p
             style={{
@@ -435,7 +444,9 @@ export const ReservationStatusCard = ({ reserve }) => {
               color: '#FFFFFF',
             }}
           >
-            {reserve?.status === ReservationStatus.REJECTED ? 'ОТКАЗ В ЗАЕЗДЕ' : 'ОТМЕНА ЗАЕЗДА'}
+            {reserve?.status === ReservationStatus.REJECTED
+              ? notificationText.REJECT
+              : notificationText.CANCEL}
           </p>
           <p
             style={{
@@ -447,8 +458,8 @@ export const ReservationStatusCard = ({ reserve }) => {
             }}
           >
             {reserve?.status === ReservationStatus.REJECTED
-              ? 'ОТКАЗ ПОДТВЕРЖДЕН'
-              : 'ОТМЕНА ПОДТВЕРЖДЕНА'}
+              ? notificationText.CONFIRM_REJECT
+              : notificationText.CONFIRM_CANCEL}
           </p>
           {((reserve?.status === ReservationStatus.REJECTED && activeType) ||
             (reserve?.status === ReservationStatus.CANCELLED && !activeType)) && (
@@ -483,7 +494,7 @@ export const ReservationStatusCard = ({ reserve }) => {
                   opacity: 0.5,
                 }}
               >
-                {activeType ? 'СУММА К ВОЗВРАТУ' : 'РАЗМЕР ВОЗВРАТА'}
+                {activeType ? notificationText.BACK_SUM : notificationText.BACK_SIZE}
               </p>
               <p
                 className="flex items-end justify-center"
