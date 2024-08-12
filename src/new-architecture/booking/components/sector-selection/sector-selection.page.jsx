@@ -1162,16 +1162,18 @@ export const SectorSelection = () => {
             padding: px(4),
           }}
         >
-          <button
-            type="button"
+          <div
             style={{
+              position: 'absolute',
+              top: 2,
+              left: 4,
               width: px(3),
               height: px(3),
-              transform: 'scale(0.8) translate(110%, -80%)',
+              transform: 'scale(0.8)',
             }}
           >
             {iconMode('black')}
-          </button>
+          </div>
         </button>
       );
     }
