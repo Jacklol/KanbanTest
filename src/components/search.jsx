@@ -8,6 +8,7 @@ import { ResultsList } from './results-list';
 import { SearchInput } from './search-input';
 import { SearchMenu } from './search-menu';
 import { StateContext } from './state-provider';
+import { useDebounce } from '@/new-architecture/hooks';
 
 export const Search = ({
   searchMenuOpen,
@@ -19,6 +20,7 @@ export const Search = ({
   const { selectedPreferences, resultsListOpen, setResultsListOpen } = useContext(StateContext);
   const [searchInputOpen, setSearchInputOpen] = useState(false);
   const [searchValue, setSearchValue] = useState('');
+  const debouncedSearchValue = useDebounce(searchValue, 250);
   const [resultsListItems, setResultsListItems] = useState([]);
   const dispatch = useDispatch();
   const searchedData = useSelector(sport ? searchCompetitionSelector : searchSelector);
@@ -26,9 +28,9 @@ export const Search = ({
     setSearchValue('');
   };
   useEffect(() => {
-    if (sport) dispatch(searchCompetition(searchValue));
-    else dispatch(search(searchValue));
-  }, [searchValue]);
+    if (sport) dispatch(searchCompetition(debouncedSearchValue));
+    else dispatch(search(debouncedSearchValue));
+  }, [debouncedSearchValue, dispatch, sport]);
 
   return (
     <>

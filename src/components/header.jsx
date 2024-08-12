@@ -11,6 +11,7 @@ import { px } from '../constants/Px';
 import useNotificationCount from '../hooks/useNotificationCount';
 import { LogoIcon } from '../new-architecture/icons';
 import { Modal } from '../new-architecture/shared';
+import ObjectSearchForOwnerModal from '../new-architecture/shared/object-search-for-owner-modal';
 import {
   authActiveIdSelector,
   authActiveType,
@@ -69,7 +70,6 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
 
   const handleOpen = () => {
     if (
-      activeType !== 'object' &&
       activeType !== 'administeredObject' &&
       activeType !== 'competition' &&
       activeType !== 'administeredCompetition' &&
@@ -261,18 +261,26 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
           </li>
         </ul>
       </nav>
-      <Modal
-        show={showSearch}
-        onClose={() => {
-          setShowSearch(false);
-        }}
-      >
-        <Search
-          searchMenuOpen={searchMenuOpen}
-          setSearchMenuOpen={setSearchMenuOpen}
-          setShowSearch={setShowSearch}
+      {activeType === 'object' ? (
+        <ObjectSearchForOwnerModal
+          objectId={id}
+          show={showSearch}
+          onClose={() => setShowSearch(false)}
         />
-      </Modal>
+      ) : (
+        <Modal
+          show={showSearch}
+          onClose={() => {
+            setShowSearch(false);
+          }}
+        >
+          <Search
+            searchMenuOpen={searchMenuOpen}
+            setSearchMenuOpen={setSearchMenuOpen}
+            setShowSearch={setShowSearch}
+          />
+        </Modal>
+      )}
       {showFilter}
     </header>
   );
