@@ -195,6 +195,7 @@ export const BookingPage = () => {
         }
 
         changeLocation();
+        moveToFilter();
       };
 
       const restHandlerOwner = () => {
@@ -211,13 +212,13 @@ export const BookingPage = () => {
       };
 
       const restHandlerClient = () => {
-        moveToFilter();
         changeLocation();
+        moveToFilter();
       };
 
       const serviceHandler = () => {
-        moveToFilter();
         changeLocation();
+        moveToFilter();
       };
 
       const pauseFishingHandler = () => {
