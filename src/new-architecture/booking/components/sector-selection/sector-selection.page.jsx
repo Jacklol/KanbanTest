@@ -1210,6 +1210,17 @@ export const SectorSelection = () => {
   }, [selectedSector, JSON.stringify(multySelectSectors), JSON.stringify(multySelectSectorsTime)]);
 
   const renderIconInMenu = useMemo(() => {
+    if (multySelectSectors?.length > 1 || multySelectSectors?.length === 0) {
+      return (
+        <Icon
+          type={TypesIcon.SHORE}
+          viewBox="0 0 30.31 28.63"
+          width={px(30.31)}
+          height={px(28.63)}
+        />
+      );
+    }
+
     if (selectedSector?.id && iconMode('white')) {
       return iconMode('white');
     }
@@ -1240,7 +1251,7 @@ export const SectorSelection = () => {
     return (
       <Icon type={TypesIcon.SHORE} viewBox="0 0 30.31 28.63" width={px(30.31)} height={px(28.63)} />
     );
-  }, [locationSelected, iconMode]);
+  }, [locationSelected, iconMode, multySelectSectors]);
 
   const setDataPreview = () => {
     const {
@@ -1347,6 +1358,20 @@ export const SectorSelection = () => {
     }
   };
 
+  const showIconPlus = useMemo(() => {
+    if (multySelectSectors?.length <= 0 && filterData?.activeFilters?.length > 1) {
+      return true;
+    }
+
+    if (multySelectSectors?.length > 1) {
+      return true;
+    }
+
+    if (multySelectSectorsTime?.length > 1) {
+      return false;
+    }
+  }, [filterData, multySelectSectors]);
+
   return (
     <main style={{ background: 'none' }}>
       <DraggableModal
@@ -1442,31 +1467,22 @@ export const SectorSelection = () => {
                   }}
                 >
                   {renderIconInMenu}
-                  {(multySelectSectors?.length > 1 || multySelectSectorsTime?.length > 1) &&
-                    multySelectSectors?.[0]?.watersideObject.length === 0 &&
-                    multySelectSectors?.[0]?.place?.some(el =>
-                      [
-                        placeTypes.PONTOON,
-                        placeTypes.BRIDGE,
-                        placeTypes.WILD,
-                        placeTypes.ENGLISH,
-                      ].includes(el),
-                    ) && (
-                      <div
-                        className="absolute"
-                        style={{
-                          right: px(-6),
-                          top: 0,
-                        }}
-                      >
-                        <Icon
-                          type={TypesIcon.CIRCLEPLUS}
-                          viewBox="0 0 23 23"
-                          width={px(23)}
-                          height={px(23)}
-                        />
-                      </div>
-                    )}
+                  {showIconPlus && (
+                    <div
+                      className="absolute"
+                      style={{
+                        right: px(-6),
+                        top: 0,
+                      }}
+                    >
+                      <Icon
+                        type={TypesIcon.CIRCLEPLUS}
+                        viewBox="0 0 23 23"
+                        width={px(23)}
+                        height={px(23)}
+                      />
+                    </div>
+                  )}
                 </button>
                 <Link
                   className="flex items-center justify-center"
