@@ -926,6 +926,8 @@ export const SectorSelection = () => {
 
     return (
       <Calendar
+        monthsBackward={0}
+        monthsUpForward={24}
         startTime={startTime}
         endTime={endTime}
         multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
