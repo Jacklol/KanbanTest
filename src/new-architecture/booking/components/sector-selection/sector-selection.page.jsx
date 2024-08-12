@@ -880,7 +880,7 @@ export const SectorSelection = () => {
 
     return [];
   }, [objectReservations, selectedSector]);
-  console.log(reservations);
+
   const calendarOnchangeHandler = value => {
     /**
      * Resset buttons pause and sport
@@ -1406,9 +1406,10 @@ export const SectorSelection = () => {
       ...prev,
       objectReservations: {
         ...prev.objectReservations,
-        data: [...prev.objectReservations.data, reservation],
+        data: prev.objectReservations.data.map(el => (el.id === reservation.id ? reservation : el)),
       },
     }));
+
     setShowButtonSportPauseForOwner(INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER);
     setShowSearch(false);
   };
@@ -1879,6 +1880,7 @@ export const SectorSelection = () => {
                           showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
                             ? LocationTypes.SPORT
                             : LocationTypes.PAUSE,
+                        id: showButtonSportPauseForOwner.id,
                         competitionId: showButtonSportPauseForOwner?.competitionId || null,
                         startDate: showButtonSportPauseForOwner.startDate,
                         endDate: showButtonSportPauseForOwner.endDate,
