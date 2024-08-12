@@ -10,16 +10,8 @@ import { useNavigate } from 'react-router';
 
 import { CircleButton, Icon } from '../../../shared';
 import { px } from '../../../utils';
+import { ReservationStatus } from '../../constants/types';
 import { useBooking } from '../../hooks';
-
-const ReservationStatusType = {
-  PENDING: 'PENDING',
-  CANCELLED: 'CANCELLED',
-  REJECTED: 'REJECTED',
-  CONFIRMED: 'CONFIRMED',
-  COMPLETE: 'COMPLETE',
-  START: 'START',
-};
 
 export const ReservationStatusCard = ({ reserve }) => {
   const navigate = useNavigate();
@@ -71,14 +63,23 @@ export const ReservationStatusCard = ({ reserve }) => {
     return 0;
   }, [JSON.stringify(reserve)]);
 
+  const objectRank = useMemo(
+    () =>
+      object?.EventReview?.map(review => review.totalRating)?.reduce(
+        (sum, current) => sum + current,
+        0,
+      ) / object?.EventReview?.length,
+    [object?.id],
+  );
+
   return (
     <div
       className="flex flex-col items-center"
       style={{
         width: px(140),
         height: px(
-          (reserve?.status === ReservationStatusType.CONFIRMED && timeDifferenceStartCurrent < 0) ||
-            reserve?.status === ReservationStatusType.START
+          (reserve?.status === ReservationStatus.CONFIRMED && timeDifferenceStartCurrent < 0) ||
+            reserve?.status === ReservationStatus.START
             ? 250
             : 388,
         ),
@@ -89,7 +90,7 @@ export const ReservationStatusCard = ({ reserve }) => {
       }}
     >
       {/* PAST */}
-      {reserve?.status === ReservationStatusType.COMPLETE && (
+      {reserve?.status === ReservationStatus.COMPLETE && (
         <>
           <p
             style={{
@@ -114,7 +115,7 @@ export const ReservationStatusCard = ({ reserve }) => {
                 key={item}
                 type={TypesIcon.FEEDBACKSTARGREEN}
                 width={px(15)}
-                fill={rating >= item - 0.5 ? '#39ca1c' : '#FFFFFF'}
+                fill={(objectRank || rating) >= item - 0.5 ? '#39ca1c' : '#FFFFFF'}
                 height={px(16)}
                 viewBox="0 0 15 16"
               />
@@ -240,7 +241,7 @@ export const ReservationStatusCard = ({ reserve }) => {
         </>
       )}
       {/* Предстоящее */}
-      {reserve?.status === ReservationStatusType.CONFIRMED && timeDifferenceStartCurrent > 0 && (
+      {reserve?.status === ReservationStatus.CONFIRMED && timeDifferenceStartCurrent > 0 && (
         <>
           <div style={{ marginBottom: px(40), opacity: 0.3 }}>
             <Icon viewBox="0 0 41 41" width={px(41)} height={px(41)} type={TypesIcon.REDCLOSEMIN} />
@@ -255,7 +256,7 @@ export const ReservationStatusCard = ({ reserve }) => {
               fontWeight: 400,
             }}
             onClick={() => {
-              if (reserve?.status === ReservationStatusType.CONFIRMED) setShowRejectAlert(true);
+              if (reserve?.status === ReservationStatus.CONFIRMED) setShowRejectAlert(true);
             }}
           >
             {activeType ? 'ОТКАЗ В ЗАЕЗДЕ' : 'ОТМЕНА ЗАЕЗДА'}
@@ -345,8 +346,8 @@ export const ReservationStatusCard = ({ reserve }) => {
       )}
 
       {/* CURRENT */}
-      {((reserve?.status === ReservationStatusType.CONFIRMED && timeDifferenceStartCurrent < 0) ||
-        reserve?.status === ReservationStatusType.START) && (
+      {((reserve?.status === ReservationStatus.CONFIRMED && timeDifferenceStartCurrent < 0) ||
+        reserve?.status === ReservationStatus.START) && (
         <>
           <div style={{ marginBottom: px(19) }}>
             <Icon
@@ -379,7 +380,7 @@ export const ReservationStatusCard = ({ reserve }) => {
           >
             ЗАДЕРЖКА
           </p>
-          {reserve?.status === ReservationStatusType.CONFIRMED ? (
+          {reserve?.status === ReservationStatus.CONFIRMED ? (
             <p
               className="flex items-end"
               style={{
@@ -419,8 +420,8 @@ export const ReservationStatusCard = ({ reserve }) => {
         </>
       )}
       {/* REJECTED / CANCELLED */}
-      {(reserve?.status === ReservationStatusType.REJECTED ||
-        reserve?.status === ReservationStatusType.CANCELLED) && (
+      {(reserve?.status === ReservationStatus.REJECTED ||
+        reserve?.status === ReservationStatus.CANCELLED) && (
         <>
           <div style={{ marginBottom: px(40) }}>
             <Icon viewBox="0 0 41 41" width={px(41)} height={px(41)} type={TypesIcon.REDCLOSEMIN} />
@@ -434,9 +435,7 @@ export const ReservationStatusCard = ({ reserve }) => {
               color: '#FFFFFF',
             }}
           >
-            {reserve?.status === ReservationStatusType.REJECTED
-              ? 'ОТКАЗ В ЗАЕЗДЕ'
-              : 'ОТМЕНА ЗАЕЗДА'}
+            {reserve?.status === ReservationStatus.REJECTED ? 'ОТКАЗ В ЗАЕЗДЕ' : 'ОТМЕНА ЗАЕЗДА'}
           </p>
           <p
             style={{
@@ -447,12 +446,12 @@ export const ReservationStatusCard = ({ reserve }) => {
               opacity: 0.5,
             }}
           >
-            {reserve?.status === ReservationStatusType.REJECTED
+            {reserve?.status === ReservationStatus.REJECTED
               ? 'ОТКАЗ ПОДТВЕРЖДЕН'
               : 'ОТМЕНА ПОДТВЕРЖДЕНА'}
           </p>
-          {((reserve?.status === ReservationStatusType.REJECTED && activeType) ||
-            (reserve?.status === ReservationStatusType.CANCELLED && !activeType)) && (
+          {((reserve?.status === ReservationStatus.REJECTED && activeType) ||
+            (reserve?.status === ReservationStatus.CANCELLED && !activeType)) && (
             <div style={{ marginBottom: px(30) }}>
               <Icon
                 viewBox="0 0 37.423 40.211"
@@ -462,8 +461,8 @@ export const ReservationStatusCard = ({ reserve }) => {
               />
             </div>
           )}
-          {((reserve?.status === ReservationStatusType.REJECTED && !activeType) ||
-            (reserve?.status === ReservationStatusType.CANCELLED && activeType)) && (
+          {((reserve?.status === ReservationStatus.REJECTED && !activeType) ||
+            (reserve?.status === ReservationStatus.CANCELLED && activeType)) && (
             <div style={{ marginTop: px(10.11), marginBottom: px(34.2) }}>
               <Icon
                 viewBox="0 0 32.988 41.772"
@@ -473,7 +472,7 @@ export const ReservationStatusCard = ({ reserve }) => {
               />
             </div>
           )}
-          {(!(activeType && reserve?.status === ReservationStatusType.REJECTED) || !activeType) && (
+          {(!(activeType && reserve?.status === ReservationStatus.REJECTED) || !activeType) && (
             <div>
               <p
                 style={{
