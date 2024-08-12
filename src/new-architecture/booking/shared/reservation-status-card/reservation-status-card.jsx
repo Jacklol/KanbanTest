@@ -50,7 +50,8 @@ export const ReservationStatusCard = ({ reserve }) => {
     [startTime, currentTime, hoursUntil],
   );
 
-  const navigateToObjectReviewHandler = () => navigate('/object-feedback');
+  const navigateToObjectReviewHandler = () =>
+    navigate('/object-feedback', { state: { eventId: object?.id } });
 
   const isGuestBlocked = useMemo(
     () =>
@@ -111,12 +112,9 @@ export const ReservationStatusCard = ({ reserve }) => {
             {[1, 2, 3, 4, 5].map(item => (
               <Icon
                 key={item}
-                type={
-                  rating >= item - 0.5
-                    ? TypesIcon.LITTLEFEEDBACKSTARFILL
-                    : TypesIcon.LITTLEFEEDBACKSTARBORDER
-                }
+                type={TypesIcon.FEEDBACKSTARGREEN}
                 width={px(15)}
+                fill={rating >= item - 0.5 ? '#39ca1c' : '#FFFFFF'}
                 height={px(16)}
                 viewBox="0 0 15 16"
               />
