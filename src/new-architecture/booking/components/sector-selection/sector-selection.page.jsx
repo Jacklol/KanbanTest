@@ -1891,6 +1891,11 @@ export const SectorSelection = () => {
               <button
                 type="button"
                 onClick={() => {
+                  if (calendarData?.startDate) {
+                    controller?.jumpToDate(new Date(calendarData.startDate));
+                    return;
+                  }
+
                   controller?.jumpToDate(new Date());
                 }}
                 style={{
