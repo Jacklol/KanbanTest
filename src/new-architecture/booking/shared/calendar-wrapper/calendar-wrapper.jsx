@@ -11,7 +11,7 @@ export const CalendarWrapper = ({ children, showCalendar, ...props }) => {
 
   const wrapperHeight = useMemo(
     () => window.innerHeight - (wrapperRef?.current?.offsetTop || 0),
-    [wrapperRef.current],
+    [wrapperRef?.current?.offsetTop],
   );
 
   useEffect(() => {
@@ -41,7 +41,7 @@ export const CalendarWrapper = ({ children, showCalendar, ...props }) => {
       {showCalendar && (
         <Calendar
           noScroll={noScroll}
-          offsetTop={wrapperRef.current.offsetTop - numberPx(15)}
+          offsetTop={(wrapperRef?.current?.offsetTop || 0) - numberPx(30)}
           {...props}
         />
       )}

@@ -118,7 +118,7 @@ export const Calendar = ({
 
   const wrapperHeight = useMemo(
     () => window.innerHeight - (wrapperRef?.current?.offsetTop || 0) + wrapperOffsetTop,
-    [wrapperRef.current],
+    [wrapperRef?.current?.offsetTop],
   );
 
   const months = useMemo(
