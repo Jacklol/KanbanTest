@@ -1,9 +1,8 @@
 /* eslint-disable unicorn/prefer-ternary */
 import bgBlue from '@assets/images/bg-blue.jpg';
+import { LoaderComponent } from '@components';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
-
-import { LoaderComponent } from '@/components';
 
 import { TypesIcon } from '../../types/TypesIcon';
 import { Dropdown, Icon } from '../shared';
@@ -36,11 +35,8 @@ export const BookingPage = () => {
 
   const changePageTypeInLocalStorage = useCallback(
     pageType => {
-      const dataToSet =  (filterData ? { ...filterData, pageType } : { pageType };
-      localStorage.setItem(
-        'filter_data',
-        JSON.stringify(dataToSet)),
-      );
+      const dataToSet = filterData ? { ...filterData, pageType } : { pageType };
+      localStorage.setItem('filter_data', JSON.stringify(dataToSet));
       setBooking({ filterData: dataToSet });
     },
     [filterData, setBooking],
