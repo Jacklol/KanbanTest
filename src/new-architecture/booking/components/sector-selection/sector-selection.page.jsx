@@ -16,8 +16,6 @@ import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 // eslint-disable-next-line import/no-unresolved
 import { Swiper, SwiperSlide } from 'swiper/react';
-
-import { placeTypes } from '../../../constants/types';
 import {
   AlcoveIcon,
   AwningIcon,
@@ -946,9 +944,10 @@ export const SectorSelection = () => {
   };
 
   const resetSelectedData = () => {
-    setSelectedSector(false);
+    setSelectedSector(null);
     setMultySelectSectors([]);
     setMultySelectSectorsTime([]);
+    setCalendarData({ startDate: null, endDate: null });
     controller?.clear();
   };
 
@@ -1459,6 +1458,18 @@ export const SectorSelection = () => {
     }
   }, [filterData, multySelectSectors]);
 
+  useEffect(() => {
+    resetSelectedData();
+  }, [isObjectSearch]);
+
+  useEffect(() => {
+    setTimeout(() => {
+      if (calendarData?.startDate !== null && calendarData?.endDate !== null) {
+        controller?.jumpToDate(new Date(calendarData?.startDate));
+      }
+    });
+  }, [calendarData, selectedSector]);
+
   return (
     <main style={{ background: 'none' }}>
       <DraggableModal
@@ -1524,7 +1535,6 @@ export const SectorSelection = () => {
                   className="flex items-center justify-center"
                   type="button"
                   onClick={() => {
-                    resetSelectedData();
                     setIsObjectSearch(false);
                   }}
                   style={{
@@ -1544,7 +1554,6 @@ export const SectorSelection = () => {
                   className="relative flex items-center justify-center"
                   type="button"
                   onClick={() => {
-                    resetSelectedData();
                     setIsObjectSearch(true);
                   }}
                   style={{
@@ -1641,8 +1650,8 @@ export const SectorSelection = () => {
                       paddingBottom: px(5),
                       paddingLeft: px(8),
                       order: isObjectSearch ? 1 : 0,
-                      height: `calc(100dvh - ${px(98)})`,
-                      overflow: 'scroll',
+                      maxHeight: px(300),
+                      overflow: 'hidden',
                       overflowX: 'hidden',
                     }}
                   >
@@ -1841,7 +1850,7 @@ export const SectorSelection = () => {
               }}
             />
           )}
-          {!isPagePauseOrSport && selectedSector.id && (
+          {!isPagePauseOrSport && selectedSector?.id && (
             <CircleButton
               icon={{
                 type: TypesIcon.EYEICONBLUE,
