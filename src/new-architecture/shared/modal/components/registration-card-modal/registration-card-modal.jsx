@@ -16,7 +16,12 @@ import { px } from '../../../../utils/px';
 import { Modal } from '../../modal';
 import { ClubCardViewModal } from '../club-card-view-modal';
 
-export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, eventId } }) => {
+export const RegistrationCardModal = ({
+  isOpen,
+  onClose,
+  data: { profileId, eventId },
+  modalStyle,
+}) => {
   const dispatch = useDispatch();
   const [registrationCardData, setRegistrationCardData] = useState();
   const [activeClubCard, setActiveClubCard] = useState();
@@ -30,7 +35,8 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
       }
     };
     fetchData();
-  }, [profileId, eventId]);
+  }, [profileId, eventId, dispatch]);
+
   useEffect(() => {
     if (isOpen) {
       document.documentElement.classList.add('lock');
@@ -54,7 +60,7 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
   );
   const [showCardTypeView, setShowCardTypeView] = useState(false);
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Регистрационная карта">
+    <Modal show={isOpen} onClose={onClose} title="Регистрационная карта" style={modalStyle}>
       <div className="cursor-pointer">
         <Slider
           images={[

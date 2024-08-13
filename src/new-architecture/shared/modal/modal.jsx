@@ -14,6 +14,7 @@ export const Modal = ({
   customHeader,
   customHeaderProps,
   additionalModal,
+  style,
 }) => {
   const modalRoot = document.querySelector('#modal');
 
@@ -44,6 +45,7 @@ export const Modal = ({
                 isLine={isLine}
                 customHeader={customHeader}
                 customHeaderProps={customHeaderProps}
+                style={style}
               >
                 {children}
               </DraggableModal>
