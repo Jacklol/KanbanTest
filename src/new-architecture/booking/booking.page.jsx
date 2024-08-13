@@ -36,11 +36,12 @@ export const BookingPage = () => {
 
   const changePageTypeInLocalStorage = useCallback(
     pageType => {
+      const dataToSet =  (filterData ? { ...filterData, pageType } : { pageType };
       localStorage.setItem(
         'filter_data',
-        JSON.stringify(filterData ? { ...filterData, pageType } : { pageType }),
+        JSON.stringify(dataToSet)),
       );
-      setBooking({ filterData: { ...filterData, pageType } });
+      setBooking({ filterData: dataToSet });
     },
     [filterData, setBooking],
   );
