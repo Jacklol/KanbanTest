@@ -679,7 +679,11 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                     РЫБАЛКА
                   </p>
                   <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
-                    <Checkbox checked={type === 'FISHING'} onChange={() => setType('FISHING')} />
+                    <Checkbox
+                      scrollDisable
+                      checked={type === 'FISHING'}
+                      onChange={() => setType('FISHING')}
+                    />
                   </div>
                 </div>
 
@@ -760,7 +764,11 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                     ОТДЫХ
                   </p>
                   <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
-                    <Checkbox checked={type === 'REST'} onChange={() => setType('REST')} />
+                    <Checkbox
+                      scrollDisable
+                      checked={type === 'REST'}
+                      onChange={() => setType('REST')}
+                    />
                   </div>
                 </div>
                 <div
@@ -839,7 +847,11 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                     УСЛУГИ
                   </p>
                   <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
-                    <Checkbox checked={type === 'SERVICE'} onChange={() => setType('SERVICE')} />
+                    <Checkbox
+                      scrollDisable
+                      checked={type === 'SERVICE'}
+                      onChange={() => setType('SERVICE')}
+                    />
                   </div>
                 </div>
               </div>
@@ -853,6 +865,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
             >
               <div style={{ marginBottom: px() }}>
                 <CheckboxFieldGroup
+                  scrollDisable
                   title="Скидки. Акции"
                   id="discountsFilter"
                   items={[
@@ -868,7 +881,6 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                   }
                 />
               </div>
-
               <Division
                 title="Берег.Ландшафт"
                 open={division1}
@@ -882,6 +894,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                 }}
               >
                 <CheckboxFieldGroup
+                  scrollDisable
                   multiple
                   title="Берег"
                   items={[
@@ -901,6 +914,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                   }
                 />
                 <CheckboxFieldGroup
+                  scrollDisable
                   multiple
                   title="Ландшафт"
                   items={[
@@ -921,6 +935,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                   }
                 />
                 <CheckboxFieldGroup
+                  scrollDisable
                   multiple
                   title="Условия на месте"
                   items={[
@@ -955,6 +970,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                 }}
               >
                 <CheckboxFieldGroup
+                  scrollDisable
                   multiple
                   title="Объект на берегу"
                   items={[
@@ -976,6 +992,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                   }
                 />
                 <CheckboxFieldGroup
+                  scrollDisable
                   title="Тип объекта"
                   items={[
                     { label: 'Открытый', value: 'opened' },
@@ -990,6 +1007,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                   }
                 />
                 <CheckboxFieldGroup
+                  scrollDisable
                   multiple
                   title="Удобства в объекте"
                   items={[
@@ -1040,6 +1058,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                 }}
               >
                 <CheckboxFieldGroup
+                  scrollDisable
                   title="Рыбалка"
                   items={[
                     { id: 1, label: 'Спортивная', value: 'sport' },
@@ -1055,6 +1074,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                   }
                 />
                 <CheckboxFieldGroup
+                  scrollDisable
                   title="Дисциплина"
                   multiple
                   items={[
@@ -1084,6 +1104,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                   }
                 />
                 <CheckboxFieldGroup
+                  scrollDisable
                   title="Направление"
                   multiple
                   items={[
@@ -1110,6 +1131,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                   }
                 />
                 <CheckboxFieldGroup
+                  scrollDisable
                   title="Доп. условия"
                   multiple
                   items={[
@@ -1126,6 +1148,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                   }
                 />
                 <CheckboxFieldGroup
+                  scrollDisable
                   title="Виды рыб"
                   multiple
                   items={[
@@ -1203,6 +1226,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
             >
               <div style={{ marginBottom: px() }}>
                 <CheckboxFieldGroup
+                  scrollDisable
                   title="Скидки. Акции"
                   id="discountsFilter"
                   items={[
@@ -1220,6 +1244,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
               </div>
               <Division type={type} open>
                 <CheckboxFieldGroup
+                  scrollDisable
                   title="Объект"
                   id="watersideObject"
                   items={[
@@ -1240,6 +1265,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                   }
                 />
                 <CheckboxFieldGroup
+                  scrollDisable
                   multiple
                   title="Ландшафт"
                   items={[
@@ -1260,6 +1286,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                   }
                 />
                 <CheckboxFieldGroup
+                  scrollDisable
                   multiple
                   title="Удобства в объекте"
                   items={[
@@ -1296,6 +1323,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                   }
                 />
                 <CheckboxFieldGroup
+                  scrollDisable
                   title="Тип объекта"
                   items={[
                     { label: 'Открытый', value: 'opened' },
@@ -1316,6 +1344,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                   }
                 />
                 <CheckboxFieldGroup
+                  scrollDisable
                   multiple
                   title="Аквазона"
                   items={[{ label: 'Бассейн', value: 'pool' }]}
@@ -1328,6 +1357,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                   }
                 />
                 <CheckboxFieldGroup
+                  scrollDisable
                   multiple
                   title="Для отдыха"
                   items={[
@@ -1373,6 +1403,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
             >
               <div style={{ marginBottom: px() }}>
                 <CheckboxFieldGroup
+                  scrollDisable
                   title="Скидки. Акции"
                   id="discountsFilter"
                   items={[
@@ -1390,6 +1421,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
               </div>
               <Division type={type} open>
                 <CheckboxFieldGroup
+                  scrollDisable
                   title="Услуги"
                   id="services"
                   items={[
@@ -1428,6 +1460,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
             <div className="search-menu-item-filter-items">
               {selectedItem?.eventType === 'guide' && (
                 <CheckboxFieldGroup
+                  scrollDisable
                   title="Стоимость"
                   items={[
                     { value: 2000, label: 'До 2000 р. за один час' },
@@ -1442,6 +1475,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
               )}
               {selectedItem?.filters?.map(filter => (
                 <CheckboxFieldGroup
+                  scrollDisable
                   multiple
                   key={filter?.value}
                   title={filter?.title}
