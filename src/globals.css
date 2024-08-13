@@ -22,6 +22,18 @@
   }
 }
 
+@layer utilities {
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+}
+
 #modal {
   z-index: 1000;
   position: relative;
@@ -33,7 +45,7 @@ input:disabled {
   color: #000000;
 }
 * {
-  scrollbar-color: #FF0A0A white;
+  scrollbar-color: #ff0a0a white;
   scrollbar-width: thin;
 }
 
