@@ -1445,7 +1445,11 @@ export const SectorSelection = () => {
   };
 
   const showIconPlus = useMemo(() => {
-    if (multySelectSectors?.length <= 0 && filterData?.activeFilters?.length > 1) {
+    if (
+      multySelectSectors?.length <= 0 &&
+      filterData?.activeFilters?.length > 1 &&
+      !selectedSector
+    ) {
       return true;
     }
 
@@ -1456,7 +1460,11 @@ export const SectorSelection = () => {
     if (multySelectSectorsTime?.length > 1) {
       return false;
     }
-  }, [filterData, multySelectSectors]);
+
+    if (multySelectSectors?.length <= 0 && selectedSector) {
+      return false;
+    }
+  }, [filterData, multySelectSectors, selectedSector]);
 
   useEffect(() => {
     resetSelectedData();
@@ -1650,7 +1658,7 @@ export const SectorSelection = () => {
                       paddingBottom: px(5),
                       paddingLeft: px(8),
                       order: isObjectSearch ? 1 : 0,
-                      maxHeight: px(300),
+                      maxHeight: px(600),
                       overflow: 'hidden',
                       overflowX: 'hidden',
                     }}
