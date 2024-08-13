@@ -321,10 +321,10 @@ export const SectorSelection = () => {
           ) {
             if (
               sectorConditions.length === 1 &&
-              (sectorConditions[0] === 'bridge' ||
-                sectorConditions[0] === 'pontoon' ||
-                sectorConditions[0] === 'english' ||
-                sectorConditions[0] === 'wild')
+              (sectorConditions[0] === placeTypes.BRIDGE ||
+                sectorConditions[0] === placeTypes.PONTOON ||
+                sectorConditions[0] === placeTypes.ENGLISH ||
+                sectorConditions[0] === placeTypes.WILD)
             ) {
               sectorFound = true;
             }
@@ -414,7 +414,7 @@ export const SectorSelection = () => {
                   item =>
                     item.customRateId ===
                     filterData?.configTariff?.custumTarifData?.item?.customRateId,
-                ).value,
+                )?.value,
               );
 
               if (foundCustomTarif) {
@@ -481,7 +481,7 @@ export const SectorSelection = () => {
               let sale = 1;
 
               if (discount) {
-                sale = Number(sectionDiscount?.withNormValue.replaceAll('%', '')) / 100;
+                sale = Number(sectionDiscount?.withNormValue?.replaceAll('%', '')) / 100;
               }
 
               if (promotion) {
