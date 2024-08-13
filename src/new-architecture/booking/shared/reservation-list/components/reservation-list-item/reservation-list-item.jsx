@@ -102,15 +102,15 @@ export const ReservationListItem = ({ reservation, onClick }) => {
             className="flex flex-col self-center text-left font-light leading-none text-white opacity-50"
           >
             <span>
-              {sector?.number && <span>Сектор {sector.number}</span>}
-              {sector?.type && (
+              {sector?.number === undefined ? null : <span>Сектор {sector.number}</span>}
+              {sector?.type === undefined ? null : (
                 <span>
                   {sector?.number ? ', ' : ''}
                   {sector.type}
                 </span>
               )}
             </span>
-            {sector?.id && <span>№ {id}</span>}
+            {sector?.id === undefined ? null : <span>№ {id}</span>}
           </span>
         </button>
         <span

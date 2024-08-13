@@ -190,7 +190,7 @@ export const NotificationsPage = () => {
                       className="... w-full truncate font-normal"
                       style={{ fontSize: px(20), lineHeight: px(26) }}
                     >
-                      {item || APP_NAME}
+                      {item === undefined ? APP_NAME : item}
                     </p>
                   </div>
                 </SwiperSlide>
@@ -354,7 +354,8 @@ export const NotificationsPage = () => {
                                           item?.notificationAvatar
                                         }`}
                                       />
-                                    ) : item?.body?.name || item?.body?.eventName ? (
+                                    ) : item?.body?.name !== undefined ||
+                                      item?.body?.eventName !== undefined ? (
                                       <div
                                         style={{ height: px(40), width: px(40) }}
                                         className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
