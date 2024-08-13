@@ -302,7 +302,9 @@ export const NotificationsPage = () => {
                                   item?.body.holderPlastic === searchReq.replace('№', '')),
                             )
                             ?.filter(
-                              item => getFormatDate(item?.createdAt, true).trim() === itemDate,
+                              item =>
+                                getFormatDate(item?.createdAt, true).trim() === itemDate &&
+                                item?.body?.entityType !== profileTypes.OBJECT.toUpperCase(),
                             )
                             .map(item => (
                               <div
