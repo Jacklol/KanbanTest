@@ -100,6 +100,7 @@ export const SectorSelection = () => {
       pauseSportPageType,
     },
   } = useBooking();
+  const pageType = filterData?.pageType || null;
 
   const [isObjectSearch, setIsObjectSearch] = useState(true);
   const [sortShow, setSortShow] = useState(false);
@@ -1281,6 +1282,19 @@ export const SectorSelection = () => {
   }, [selectedSector, JSON.stringify(multySelectSectors), JSON.stringify(multySelectSectorsTime)]);
 
   const renderIconInMenu = useMemo(() => {
+    if (pageType === LocationTypes.SERVICE) {
+      return (
+        <Icon
+          type={TypesIcon.SPINNINGICONFILLED}
+          viewBox="0 0 29.05 30.988"
+          width={px(30.31)}
+          height={px(28.63)}
+          style={{
+            color: '#fff',
+          }}
+        />
+      );
+    }
     if (
       multySelectSectors?.length > 1 ||
       (multySelectSectors?.length === 0 && !selectedSector?.id)
@@ -1325,7 +1339,7 @@ export const SectorSelection = () => {
     return (
       <Icon type={TypesIcon.SHORE} viewBox="0 0 30.31 28.63" width={px(30.31)} height={px(28.63)} />
     );
-  }, [locationSelected, iconMode, multySelectSectors]);
+  }, [locationSelected, iconMode, selectedSector?.id, multySelectSectors]);
 
   const setDataPreview = () => {
     const {
@@ -1446,6 +1460,10 @@ export const SectorSelection = () => {
   };
 
   const showIconPlus = useMemo(() => {
+    if (pageType === LocationTypes.SERVICE) {
+      return true;
+    }
+
     if (multySelectSectors?.length <= 0 && filterData?.activeFilters?.length > 1) {
       return true;
     }
@@ -1457,7 +1475,7 @@ export const SectorSelection = () => {
     if (multySelectSectorsTime?.length > 1) {
       return false;
     }
-  }, [filterData, multySelectSectors]);
+  }, [filterData, multySelectSectors?.length, pageType]);
 
   return (
     <main style={{ background: 'none' }}>
