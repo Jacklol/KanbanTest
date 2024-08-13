@@ -8,6 +8,7 @@ export const Banner = ({ noZIndex }) => (
   <div
     className={`relative ${noZIndex ? '' : 'z-30 '}bg-[#e8f2ff]`}
     style={{
+      height: px(85),
       padding: `${px(10)} ${px(15)}`,
     }}
   >

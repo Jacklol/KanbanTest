@@ -74,9 +74,9 @@ export const FooterDropdown = ({
       {isOpen && options?.length && (
         <ul className="dropdown-options">
           {options?.map(option => (
-            <a
+            <Link
               className={`${option?.disabledLinks && 'pointer-events-none'}`}
-              href={option?.link}
+              to={option?.link}
               key={option?.value}
             >
               <li
@@ -91,7 +91,7 @@ export const FooterDropdown = ({
               >
                 {option.label}
               </li>
-            </a>
+            </Link>
           ))}
         </ul>
       )}
