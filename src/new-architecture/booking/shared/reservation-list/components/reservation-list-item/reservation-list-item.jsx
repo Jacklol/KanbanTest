@@ -6,7 +6,7 @@ import { px } from '../../../../../utils';
 import { ReservationPin } from '../../../clock/components';
 
 export const ReservationListItem = ({ reservation, onClick }) => {
-  const { startDate, endDate, avatar, name, location, sector } = reservation;
+  const { startDate, endDate, avatar, name, location, sector, id } = reservation;
 
   return (
     <div
@@ -110,7 +110,7 @@ export const ReservationListItem = ({ reservation, onClick }) => {
                 </span>
               )}
             </span>
-            {sector?.id && <span>№ {String(sector.id).padStart(7, '0')}</span>}
+            {sector?.id && <span>№ {id}</span>}
           </span>
         </button>
         <span
