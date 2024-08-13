@@ -1,10 +1,10 @@
+import { searchByObject } from '@api/search';
 import React, { useEffect, useState } from 'react';
 
 import { useDebounce } from '../../hooks';
-import { DraggableModal } from '../modal';
+import { Modal } from '../modal';
 import SearchInput from '../search-input';
 import { objectSearchForOwnerModalStyles } from './styles';
-import { searchByObject } from '@api/search';
 
 export const ObjectSearchForOwnerModal = ({
   objectId = null,
@@ -28,19 +28,20 @@ export const ObjectSearchForOwnerModal = ({
         params: { term: debouncedSearch },
         signal,
       });
+      setSearchResult(data);
     };
     getData();
 
     return () => controller.abort();
   }, [debouncedSearch, objectId]);
 
-  return show ? (
-    <DraggableModal onClose={onClose}>
+  return (
+    <Modal show={show} onClose={onClose}>
       <div style={objectSearchForOwnerModalStyles.root}>
         <SearchInput value={search} setValue={setSearch} />
       </div>
-    </DraggableModal>
-  ) : null;
+    </Modal>
+  );
 };
 
 export default ObjectSearchForOwnerModal;
