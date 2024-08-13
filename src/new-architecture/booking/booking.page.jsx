@@ -1,5 +1,6 @@
 /* eslint-disable unicorn/prefer-ternary */
 import bgBlue from '@assets/images/bg-blue.jpg';
+import { LoaderComponent } from '@components';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
@@ -15,13 +16,12 @@ import {
 } from './constants/types';
 import { useBooking } from './hooks';
 import { Header } from './shared/header';
-import { LoaderComponent } from '@/components';
 
 export const BookingPage = () => {
   const navigate = useNavigate();
   const {
     setData: setBooking,
-    data: { locations, object, selectedLocationId, user, loading },
+    data: { locations, object, selectedLocationId, user, loading, filterData },
   } = useBooking();
 
   const [typePage, setTypePage] = useState(LocationTypes.FISHING);
@@ -32,6 +32,15 @@ export const BookingPage = () => {
   }, [pathname]);
 
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
+
+  const changePageTypeInLocalStorage = useCallback(
+    pageType => {
+      const dataToSet = filterData ? { ...filterData, pageType } : { pageType };
+      localStorage.setItem('filter_data', JSON.stringify(dataToSet));
+      setBooking({ filterData: dataToSet });
+    },
+    [filterData, setBooking],
+  );
 
   const arrayOfOffers = useMemo(() => {
     if (typePage === PageTypes.OWNERREST) {
@@ -212,11 +221,13 @@ export const BookingPage = () => {
       };
 
       const restHandlerClient = () => {
+        changePageTypeInLocalStorage(LocationTypes.REST);
         changeLocation();
         moveToFilter();
       };
 
       const serviceHandler = () => {
+        changePageTypeInLocalStorage(LocationTypes.SERVICE);
         changeLocation();
         moveToFilter();
       };

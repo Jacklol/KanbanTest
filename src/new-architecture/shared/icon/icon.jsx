@@ -234,6 +234,7 @@ import something from './icons/something.svg?react';
 import sort from './icons/sort.svg?react';
 import speed from './icons/speed.svg?react';
 import spinningIcon from './icons/spinning-icon.svg?react';
+import spinningIconFilled from './icons/spinning-icon-filled.svg?react';
 import star from './icons/star.svg?react';
 import statistics from './icons/statistics.svg?react';
 import stats from './icons/stats.svg?react';
@@ -649,6 +650,7 @@ const sprite = {
   [TypesIcon.FISHMATICON]: fishMatIcon,
   [TypesIcon.FISHINGRODICON]: fishingRodIcon,
   [TypesIcon.SPINNINGICON]: spinningIcon,
+  [TypesIcon.SPINNINGICONFILLED]: spinningIconFilled,
   [TypesIcon.LANDINGNETICON]: landingNetIcon,
   [TypesIcon.CAGEICON]: cageIcon,
   [TypesIcon.FLOATICON]: floatIcon,
