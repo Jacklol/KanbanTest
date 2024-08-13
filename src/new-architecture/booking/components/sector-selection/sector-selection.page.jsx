@@ -597,7 +597,7 @@ export const SectorSelection = () => {
                */
               if (filterData?.seletedTariff.type === PeriodType.HOUR) {
                 const selectedHour = allRatesHour?.find(
-                  item => item.groupId === selectedSector.priceId,
+                  item => item.groupId === selectedSector?.priceId,
                 );
 
                 if (selectedSector) {
