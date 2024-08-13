@@ -67,6 +67,8 @@ export const Calendar = ({
   onController,
   value,
   isPreviousDates = false,
+  offsetTop: wrapperOffsetTop = 0,
+  noScroll = false,
 }) => {
   const wrapperRef = useRef(null);
   const [monthsSwiper, setMonthsSwiper] = useState(null);
@@ -115,8 +117,8 @@ export const Calendar = ({
   );
 
   const wrapperHeight = useMemo(
-    () => window.innerHeight - (wrapperRef?.current?.offsetTop || 0),
-    [],
+    () => window.innerHeight - (wrapperRef?.current?.offsetTop || 0) + wrapperOffsetTop,
+    [wrapperRef.current],
   );
 
   const months = useMemo(
@@ -367,6 +369,10 @@ export const Calendar = ({
     [onController, monthsSwiper, weeksSwipersArray],
   );
 
+  useEffect(() => {
+    wrapperRef.current.scrollTo(0, 0);
+  }, [noScroll]);
+
   return (
     <div>
       <div
@@ -395,7 +401,7 @@ export const Calendar = ({
         style={{
           height: horizontal ? 'unset' : px(wrapperHeight),
           paddingBottom: px(24),
-          overflowY: horizontal ? 'unset' : 'auto',
+          overflowY: horizontal || noScroll ? 'hidden' : 'auto',
           overflowX: 'visible',
           marginLeft: px(-5),
           marginRight: px(-10),

@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const ClosePopupLine = ({ style = {}, onPointerDown, onClick }) => (
+export const ClosePopupLine = ({ style = {}, onPointerDown, onClick, stroke = '#000' }) => (
   <div
     style={style}
     onPointerDown={onPointerDown}
@@ -15,7 +15,7 @@ export const ClosePopupLine = ({ style = {}, onPointerDown, onClick }) => (
         x2="30"
         transform="translate(0 2)"
         fill="none"
-        stroke="#000"
+        stroke={stroke}
         strokeWidth="4"
         opacity="0.298"
       />

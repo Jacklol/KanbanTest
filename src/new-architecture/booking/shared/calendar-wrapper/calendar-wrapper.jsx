@@ -1,0 +1,52 @@
+/* eslint-disable import/no-unresolved */
+/* eslint-disable react-hooks/exhaustive-deps */
+import { numberPx, px } from '@constants/Px';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+
+import { Calendar } from '../calendar/calendar';
+
+export const CalendarWrapper = ({ children, showCalendar, ...props }) => {
+  const wrapperRef = useRef(null);
+  const [noScroll, setNoScroll] = useState(true);
+
+  const wrapperHeight = useMemo(
+    () => window.innerHeight - (wrapperRef?.current?.offsetTop || 0),
+    [wrapperRef.current],
+  );
+
+  useEffect(() => {
+    const scrollHandler = () => {
+      setNoScroll(
+        wrapperRef.current.scrollTop <
+          wrapperRef.current.scrollHeight - wrapperRef.current.offsetHeight - 1,
+      );
+    };
+
+    wrapperRef.current.addEventListener('scroll', scrollHandler);
+  }, []);
+
+  useEffect(() => {
+    wrapperRef.current.scrollTo(0, 0);
+  }, [showCalendar, children]);
+
+  return (
+    <div
+      style={{
+        height: px(wrapperHeight),
+      }}
+      className="no-scrollbar overflow-y-auto"
+      ref={wrapperRef}
+    >
+      {children}
+      {showCalendar && (
+        <Calendar
+          noScroll={noScroll}
+          offsetTop={wrapperRef.current.offsetTop - numberPx(15)}
+          {...props}
+        />
+      )}
+    </div>
+  );
+};
+
+export default CalendarWrapper;

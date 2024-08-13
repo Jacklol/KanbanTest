@@ -73,7 +73,7 @@ const TimeArc = ({ start, end, defaultColor = '#39CA1C', overtimeColor = '#0A84F
       {
         length: difference,
         firstPoint: startAngle > 360 ? overtimeColor : defaultColor,
-        secondPoint: endAngle > 360 ? overtimeColor : defaultColor,
+        secondPoint: difference > 360 ? overtimeColor : defaultColor,
         color: startAngle > 360 ? overtimeColor : defaultColor,
       },
     ];

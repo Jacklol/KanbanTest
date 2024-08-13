@@ -1,16 +1,11 @@
+import ad7Image from '@assets/images/ads/7.png';
+import { ClosePopupLine } from '@assets/svgs/close-popup-line';
+import TypesIcon from '@types/TypesIcon';
+import { px } from '@utils';
+import { isArray } from 'lodash';
 import React, { useCallback, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { px } from '@utils';
-import { DraggableModal } from '../../../shared/modal';
-import { ClosePopupLine } from '@assets/svgs/close-popup-line';
-import { Icon } from '@/new-architecture/shared';
-import TypesIcon from '@types/TypesIcon';
-import ad7Image from '@assets/images/ads/7.png';
-import { useBooking } from '@/new-architecture/booking/hooks';
-import { Calendar } from '@/new-architecture/booking/shared/calendar';
-import { Clock } from '@/new-architecture/booking/shared/clock';
-import testAvatarImage from '@/new-architecture/booking/shared/clock/assets/test-avatar.jpg';
-import { OpportunityFeed } from '../../shared/opportunity-feed/opportunity-feed';
+
 import {
   CheckoutTime,
   PlaceTypes,
@@ -18,6 +13,9 @@ import {
   ReservationStatusForMenu,
   ReservetionsTypes,
 } from '@/new-architecture/booking/constants/types';
+import { useBooking } from '@/new-architecture/booking/hooks';
+import { Calendar } from '@/new-architecture/booking/shared/calendar';
+import { Clock } from '@/new-architecture/booking/shared/clock';
 import {
   AlcoveIcon,
   AwningIcon,
@@ -41,8 +39,11 @@ import {
   SpinningIcon,
 } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons';
 import { BoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/boat';
-import { isArray } from 'lodash';
-import { CalendarModal } from '@/new-architecture/booking/shared/calendar-modal';
+import { Icon } from '@/new-architecture/shared';
+
+import { DraggableModal } from '../../../shared/modal';
+import { OpportunityFeed } from '../../shared/opportunity-feed/opportunity-feed';
+
 export const CurrentReservations = () => {
   const {
     data: { activeType, object, user, reservationStatus, reservations, objectReservations },
@@ -371,10 +372,12 @@ export const CurrentReservations = () => {
           }}
         >
           <ClosePopupLine
+            stroke="#FFF"
             style={{
               paddingTop: px(10),
               paddingBottom: px(10),
               height: px(0),
+              backgroundImage: `linear-gradient(to right, black, #13125E)`,
             }}
           />
           <div
