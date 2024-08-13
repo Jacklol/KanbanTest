@@ -399,7 +399,7 @@ export const Calendar = ({
       </div>
       <div
         style={{
-          height: horizontal ? 'unset' : px(wrapperHeight),
+          height: horizontal ? 'unset' : wrapperHeight,
           paddingBottom: px(24),
           overflowY: horizontal || noScroll ? 'hidden' : 'auto',
           overflowX: 'visible',

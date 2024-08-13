@@ -32,18 +32,25 @@ export const CalendarWrapper = ({ children, showCalendar, ...props }) => {
   return (
     <div
       style={{
-        height: px(wrapperHeight),
+        height: wrapperHeight,
       }}
       className="no-scrollbar overflow-y-auto"
       ref={wrapperRef}
     >
       {children}
       {showCalendar && (
-        <Calendar
-          noScroll={noScroll}
-          offsetTop={(wrapperRef?.current?.offsetTop || 0) - numberPx(30)}
-          {...props}
-        />
+        <div
+          style={{
+            paddingLeft: px(10),
+            paddingRight: px(10),
+          }}
+        >
+          <Calendar
+            noScroll={noScroll}
+            offsetTop={(wrapperRef?.current?.offsetTop || 0) - numberPx(30)}
+            {...props}
+          />
+        </div>
       )}
     </div>
   );
