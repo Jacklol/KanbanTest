@@ -8,6 +8,7 @@ import {
   userCardMonthDate,
 } from '../Component';
 import { headers } from '../Component/modal-price';
+import { isString } from 'lodash';
 
 const optionsFormat = {
   year: 'numeric',
@@ -198,6 +199,7 @@ export function formatDateForCardGet(month, year) {
   const formattedYear = year?.toString()?.slice(-2);
   return `${formattedMonth}/${formattedYear}`;
 }
+
 export const formatMonth = string => {
   const formattedMonth = months?.[string];
 
@@ -278,7 +280,8 @@ export function standartDate(dateString) {
     'НОЯ',
     'ДЕК',
   ];
-  const str = `${dateString.slice(0, -5)}-03:00`;
+  console.log('text', dateString);
+  const str = isString(dateString) ? `${dateString.slice(0, -5)}-03:00` : null;
   const date = new Date(str);
   const hours = date.getUTCHours();
   const minutes = date.getUTCMinutes();
