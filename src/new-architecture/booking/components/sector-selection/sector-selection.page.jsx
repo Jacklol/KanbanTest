@@ -54,6 +54,7 @@ import { Calendar } from '../../shared/calendar';
 import { CalendarWrapper } from '../../shared/calendar-wrapper';
 import { Header } from '../../shared/header';
 import { Sector } from '../sector';
+import { placeTypes } from '@/new-architecture/constants/types';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
