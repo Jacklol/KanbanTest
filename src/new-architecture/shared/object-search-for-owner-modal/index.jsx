@@ -7,8 +7,8 @@ import { useNavigate } from 'react-router';
 import { useDebounce } from '../../hooks';
 import { CircleButton } from '../circle-button';
 import { Icon } from '../icon';
-import { Modal } from '../modal';
-import RegistrationCardModal from '../modal/components/registration-card-modal/registration-card-modal';
+import { ClubCardViewModal, Modal } from '../modal';
+import RegistrationCardModal from '@components/registration-card-modal';
 import { ScrollButtonsContainer } from '../scroll-buttons-container';
 import SearchInput from '../search-input';
 import OwnerObjectSearchOnboarding from './components/search-oboarding';
@@ -35,25 +35,58 @@ export const ObjectSearchForOwnerModal = ({
   const [searchResult, setSearchResult] = useState(INITIAL_SEARCH_RESULT);
   const debouncedSearch = useDebounce(search, 250);
   const [selectedUserId, setSelectedUserId] = useState(null);
-
-  const isSearchResult = useMemo(
-    () => Object.values(searchResult).some(el => el.length),
-    [searchResult],
-  );
+  const [selectedClubCardId, setSelectedClubCardId] = useState(null);
 
   const clearSearch = useCallback(() => {
     setSearch('');
     setSearchResult(INITIAL_SEARCH_RESULT);
   }, []);
 
-  const closeUserModal = () => setSelectedUserId(null);
+  const onChangeSearch = value => {
+    setSearch(value);
+    if (value.length === 0) {
+      clearSearch();
+    }
+  };
+
+  const selectedClubCardData = useMemo(
+    () =>
+      selectedClubCardId
+        ? searchResult.clubCards.find(clubCard => clubCard.id === selectedClubCardId)
+        : null,
+    [selectedClubCardId, searchResult.clubCards],
+  );
+
+  const isSearchResult = useMemo(
+    () => Object.values(searchResult).some(el => el.length),
+    [searchResult],
+  );
 
   const onClickUser = id => {
     setSelectedUserId(id);
   };
 
-  const onCLickReservation = id => {
+  const onClickReservation = id => {
     navigate(`/booking/${objectId}/reservation/${id}`);
+  };
+
+  const closeUserModal = () => setSelectedUserId(null);
+
+  const closeClubCardModal = () => setSelectedClubCardId(null);
+
+  const handleChangeClubHolder = data => {
+    setSearchResult(prev => ({
+      ...prev,
+      clubCards: prev.clubCards.map(clubCard =>
+        clubCard.id === selectedClubCardId
+          ? { ...clubCard, holderData: { ...clubCard.holderData, ...data } }
+          : clubCard,
+      ),
+    }));
+  };
+
+  const onClickClubCard = id => {
+    setSelectedClubCardId(id);
   };
 
   useEffect(() => {
@@ -69,7 +102,20 @@ export const ObjectSearchForOwnerModal = ({
         params: { term: debouncedSearch },
         signal,
       });
-      setSearchResult(result?.data?.data || INITIAL_SEARCH_RESULT);
+      const resultData = result?.data?.data;
+      const data = resultData
+        ? {
+            ...resultData,
+            clubCards: resultData.clubCards.flatMap(clubCard =>
+              clubCard.club_card_holders.map(cardHolder => ({
+                cardData: clubCard,
+                holderData: cardHolder,
+                id: cardHolder.id,
+              })),
+            ),
+          }
+        : INITIAL_SEARCH_RESULT;
+      setSearchResult(data);
     };
     getData();
 
@@ -92,7 +138,7 @@ export const ObjectSearchForOwnerModal = ({
       <div style={objectSearchForOwnerModalStyles.root}>
         <SearchInput
           value={search}
-          setValue={setSearch}
+          setValue={onChangeSearch}
           containerStyle={objectSearchForOwnerModalStyles.searchContainer}
         />
         {search.length === 0 && !isSearchResult ? (
@@ -119,8 +165,8 @@ export const ObjectSearchForOwnerModal = ({
         {searchResult.reservations.map(reservation => (
           <ObjectOwnerSearchResultItem
             key={reservation.id}
-            title={`ID: ${reservation.id}`}
-            subtitle={`${reservation.user?.surname || ''} ${reservation.user?.name}`}
+            title={`№: ${reservation.id}`}
+            subtitle={`${reservation.user?.surname || ''} ${reservation.user?.name}`.trim()}
             Icon={
               <Icon
                 type={TypesIcon.BOOKING_CHEARE_BLACK}
@@ -129,16 +175,26 @@ export const ObjectSearchForOwnerModal = ({
                 height={px(26.85)}
               />
             }
-            onClick={() => onCLickReservation(reservation.id)}
+            onClick={() => onClickReservation(reservation.id)}
+          />
+        ))}
+        {searchResult.clubCards.map(clubCard => (
+          <ObjectOwnerSearchResultItem
+            key={clubCard.id}
+            title={`№: ${clubCard.id}`}
+            subtitle={`${clubCard.holderData.profile?.surname || ''} ${clubCard.holderData.profile?.name}`.trim()}
+            Icon={
+              <Icon
+                type={TypesIcon.CLUBCARTS}
+                viewBox="0 0 27.41 19.172"
+                width={px(27.41)}
+                height={px(19.17)}
+              />
+            }
+            onClick={() => onClickClubCard(clubCard.id)}
           />
         ))}
       </div>
-      <RegistrationCardModal
-        isOpen={selectedUserId !== null}
-        onClose={closeUserModal}
-        data={{ profileId: selectedUserId, eventId: objectId }}
-        modalStyle={{ overflowY: 'auto' }}
-      />
       {search.length > 0 ? (
         <ScrollButtonsContainer>
           <CircleButton
@@ -154,6 +210,21 @@ export const ObjectSearchForOwnerModal = ({
           />
         </ScrollButtonsContainer>
       ) : null}
+      <RegistrationCardModal
+        isOpen={selectedUserId !== null}
+        onClose={closeUserModal}
+        data={{ profileId: selectedUserId, eventId: objectId }}
+        modalStyle={{ overflowY: 'auto' }}
+      />
+      {selectedClubCardId === null ? null : (
+        <ClubCardViewModal
+          showCardTypeView={selectedClubCardId !== null}
+          onClose={closeClubCardModal}
+          data={selectedClubCardData?.cardData || null}
+          cardHolderId={selectedClubCardData?.holderData || null}
+          setCardHolderId={handleChangeClubHolder}
+        />
+      )}
     </Modal>
   );
 };

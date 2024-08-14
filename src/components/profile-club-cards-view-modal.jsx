@@ -46,7 +46,6 @@ export const ProfileClubCardsViewModal = ({ data, setShowProfileClubCardsView })
     [data],
   );
 
-  console.log(cards);
   return (
     <div className="fixed top-0 z-[101] h-full w-full max-w-[768px] bg-white">
       <div className="scrollable-container h-full">

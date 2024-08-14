@@ -1,5 +1,6 @@
 import qrCode from '@assets/images/qr-code.png';
 import React, { useEffect, useMemo, useState } from 'react';
+import QRCode from 'react-qr-code';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
@@ -24,12 +25,12 @@ import { BackButton } from '../../../back-button';
 import { Button } from '../../../button';
 import { CardInformation } from '../../../card-information';
 import { CircleButton } from '../../../circle-button';
-import QRCode from 'react-qr-code';
 
 export const ClubCardViewModal = ({
   data,
   showCardTypeView,
-  setShowCardTypeView,
+  setShowCardTypeView = () => {},
+  onClose,
   setCards,
   removeDeleteButton,
   cardHolderId,
@@ -169,6 +170,7 @@ export const ClubCardViewModal = ({
       setDisabledButtonDelete(false);
       setShowAlertDeleteCard(false);
       setShowCardTypeView(false);
+      onClose();
     }
   };
   const [showInfo, setShowInfo] = useState(false);
@@ -177,7 +179,9 @@ export const ClubCardViewModal = ({
     <>
       <RegistrationCardModal
         isOpen={registrationCardModalOpen}
-        onClose={() => setRegistrationCardModalOpen(false)}
+        onClose={() => {
+          setRegistrationCardModalOpen(false);
+        }}
         data={{
           profileId: clubCardData?.holderId?.slice(4),
           eventId: clubCardData?.eventId,
@@ -190,6 +194,7 @@ export const ClubCardViewModal = ({
               <BackButton
                 onClick={() => {
                   setShowCardTypeView(false);
+                  onClose();
                 }}
               />
               <div
