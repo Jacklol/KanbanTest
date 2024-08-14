@@ -4,8 +4,8 @@ import { px } from '@constants/Px';
 import TypesIcon from '@types/TypesIcon';
 import React from 'react';
 
-const SearchInput = ({ value = '', setValue = () => {} }) => (
-  <div className="search-input-container">
+const SearchInput = ({ value = '', setValue = () => {}, containerStyle = {} }) => (
+  <div className="search-input-container" style={containerStyle}>
     <div
       onPointerDown={e => {
         dragControls.start(e);

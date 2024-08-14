@@ -1,8 +1,18 @@
 import { px } from '@utils/px';
 
 export const objectSearchForOwnerModalStyles = {
+  draggableModal: {
+    overflowY: 'auto',
+  },
+  popupLineStyle: {
+    position: 'sticky',
+    top: 0,
+  },
   root: {
     padding: 'calc(min(0vw, 0px) * -1) min(4.6875vw, 36px)',
+  },
+  searchContainer: {
+    marginBottom: px(10),
   },
 };
 
@@ -13,6 +23,13 @@ export const objectSearchForOwnerResultItemStyles = {
     paddingBottom: px(4),
     display: 'flex',
     alignItems: 'center',
+  },
+  iconContainer: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: px(40),
+    width: px(40),
   },
   textBlock: {
     marginLeft: px(24),
