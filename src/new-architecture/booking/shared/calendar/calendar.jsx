@@ -118,7 +118,7 @@ export const Calendar = ({
 
   const wrapperHeight = useMemo(
     () => window.innerHeight - (wrapperRef?.current?.offsetTop || 0) + wrapperOffsetTop,
-    [wrapperRef.current],
+    [wrapperRef?.current?.offsetTop],
   );
 
   const months = useMemo(
@@ -399,7 +399,7 @@ export const Calendar = ({
       </div>
       <div
         style={{
-          height: horizontal ? 'unset' : px(wrapperHeight),
+          height: horizontal ? 'unset' : wrapperHeight,
           paddingBottom: px(24),
           overflowY: horizontal || noScroll ? 'hidden' : 'auto',
           overflowX: 'visible',

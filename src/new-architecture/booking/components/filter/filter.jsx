@@ -7,16 +7,17 @@ import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
+import { mapSectorToFields } from '@/new-architecture/profile/offers/helpers/sector.helpers';
+
 import { Dropdown, Icon } from '../../../shared';
 import { IconsType, LocationTypes, PeriodType, TarifPriceType } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
-import { mapSectorToFields } from '@/new-architecture/profile/offers/helpers/sector.helpers';
 
 export const Filter = () => {
   const {
     setData: setBooking,
-    data: { locations, object, selectedLocationId },
+    data: { filterData, locations, object, selectedLocationId },
   } = useBooking();
 
   const navigate = useNavigate();
@@ -1089,6 +1090,7 @@ export const Filter = () => {
                 onClick={() => {
                   setBooking({
                     filterData: {
+                      ...filterData,
                       activeFilters,
                       seletedTariff,
                       counterGuests,

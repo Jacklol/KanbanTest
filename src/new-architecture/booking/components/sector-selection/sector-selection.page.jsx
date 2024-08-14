@@ -54,6 +54,8 @@ import { Calendar } from '../../shared/calendar';
 import { CalendarWrapper } from '../../shared/calendar-wrapper';
 import { Header } from '../../shared/header';
 import { Sector } from '../sector';
+import { placeTypes } from '@/new-architecture/constants/types';
+import { surchargeReservation } from '@api/booking';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
@@ -99,6 +101,7 @@ export const SectorSelection = () => {
       pauseSportPageType,
     },
   } = useBooking();
+  const pageType = filterData?.pageType || null;
 
   const [isObjectSearch, setIsObjectSearch] = useState(true);
   const [sortShow, setSortShow] = useState(false);
@@ -597,7 +600,7 @@ export const SectorSelection = () => {
                */
               if (filterData?.seletedTariff.type === PeriodType.HOUR) {
                 const selectedHour = allRatesHour?.find(
-                  item => item.groupId === selectedSector.priceId,
+                  item => item.groupId === selectedSector?.priceId,
                 );
 
                 if (selectedSector) {
@@ -1261,6 +1264,19 @@ export const SectorSelection = () => {
   }, [selectedSector, JSON.stringify(multySelectSectors), JSON.stringify(multySelectSectorsTime)]);
 
   const renderIconInMenu = useMemo(() => {
+    if (pageType === LocationTypes.SERVICE) {
+      return (
+        <Icon
+          type={TypesIcon.SPINNINGICONFILLED}
+          viewBox="0 0 29.05 30.988"
+          width={px(30.31)}
+          height={px(28.63)}
+          style={{
+            color: '#fff',
+          }}
+        />
+      );
+    }
     if (
       multySelectSectors?.length > 1 ||
       (multySelectSectors?.length === 0 && !selectedSector?.id)
@@ -1305,7 +1321,7 @@ export const SectorSelection = () => {
     return (
       <Icon type={TypesIcon.SHORE} viewBox="0 0 30.31 28.63" width={px(30.31)} height={px(28.63)} />
     );
-  }, [locationSelected, iconMode, multySelectSectors]);
+  }, [locationSelected, iconMode, selectedSector?.id, multySelectSectors]);
 
   const setDataPreview = () => {
     const {
@@ -1313,7 +1329,7 @@ export const SectorSelection = () => {
       counterGuests,
       counterHelpers,
       customRates,
-      configTariff: { custumTarifData, isCaughtValue, withNorm, withoutNorm },
+      configTariff: { isCaughtValue, withNorm, withoutNorm },
     } = filterData ?? {};
 
     const data = {
@@ -1342,31 +1358,22 @@ export const SectorSelection = () => {
           const { penalty, reservationId } = JSON.parse(response?.payload?.data?.message);
 
           const options = { ...penaltyModalOptions };
+
+          surchargeReservation(reservationId)
+            .then(res => {
+              const {
+                data: {
+                  data: { paymentLink },
+                },
+              } = res;
+
+              options.paymentLink = paymentLink;
+            })
+            .catch(error => console.error(error));
+
           options.show = true;
-          options.children = (
-            <div className="flex items-center justify-center" style={{}}>
-              <p
-                className="text-center font-normal"
-                style={{
-                  width: px(256),
-                  height: px(92),
-                  fontSize: px(20),
-                }}
-              >
-                Бронирование недоступно. Имеется задолженность {penalty} рублей Бронь{' '}
-                <Link
-                  className="font-normal"
-                  style={{
-                    color: '#0A84FE',
-                  }}
-                  to={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${object?.id}/reservation/${reservationId}`}
-                  target="_blank"
-                >
-                  {reservationId}
-                </Link>
-              </p>
-            </div>
-          );
+          options.reservationId = reservationId;
+          options.penalty = penalty;
 
           setPenaltyModalOptions(options);
           return;
@@ -1426,6 +1433,10 @@ export const SectorSelection = () => {
   };
 
   const showIconPlus = useMemo(() => {
+    if (pageType === LocationTypes.SERVICE) {
+      return true;
+    }
+
     if (
       multySelectSectors?.length <= 0 &&
       filterData?.activeFilters?.length > 1 &&
@@ -1445,7 +1456,7 @@ export const SectorSelection = () => {
     if (multySelectSectors?.length <= 0 && selectedSector) {
       return false;
     }
-  }, [filterData, multySelectSectors, selectedSector]);
+  }, [filterData, multySelectSectors?.length, pageType, selectedSector]);
 
   useEffect(() => {
     resetSelectedData();
@@ -1460,34 +1471,34 @@ export const SectorSelection = () => {
   }, [calendarData, selectedSector]);
 
   return (
-    <main style={{ background: 'none' }}>
+    <main style={{ background: 'none', height: '100dvh' }}>
       <DraggableModal
         isShowClosePopupLine={false}
         onClose={() => {
           navigate(`/booking/${object?.id}/filter`);
         }}
       >
-        <div>
-          <ClosePopupLine
-            style={{
-              paddingTop: px(10),
-              paddingBottom: px(0),
-              height: px(0),
-            }}
-          />
-          <div
-            style={{
-              position: 'fixed',
-              top: 0,
-              width: px(320),
-              height: '100dvh',
-              backgroundImage: `url(${bgBlue})`,
-              backgroundRepeat: 'no-repeat',
-              backgroundSize: wh100d,
-              zIndex: -1,
-            }}
-          />
-          <div className="relative" ref={containerScrolableRef}>
+        <div
+          style={{
+            position: 'fixed',
+            top: 0,
+            width: px(320),
+            height: '100dvh',
+            backgroundImage: `url(${bgBlue})`,
+            backgroundRepeat: 'no-repeat',
+            backgroundSize: wh100d,
+            zIndex: -1,
+          }}
+        />
+        <div className="h-full">
+          <div className="relative h-full" ref={containerScrolableRef}>
+            <ClosePopupLine
+              style={{
+                paddingTop: px(10),
+                paddingBottom: px(0),
+                height: px(0),
+              }}
+            />
             <div style={{ position: 'fixed', top: px(10), width: px(320), zIndex: 20 }}>
               <Header
                 topMargin={0}
@@ -1502,10 +1513,10 @@ export const SectorSelection = () => {
             </div>
 
             <div
+              className="flex h-full flex-col"
               style={{
                 paddingTop: px(51),
                 paddingRight: px(15),
-                paddingBottom: px(15),
                 paddingLeft: px(15),
               }}
             >
@@ -1626,7 +1637,12 @@ export const SectorSelection = () => {
                 </button>
               </div>
 
-              <div>
+              <div
+                className="flex flex-col"
+                style={{
+                  height: `calc(100% - ${px(65)})`,
+                }}
+              >
                 {isObjectSearch ? (
                   <CalendarWrapper
                     monthsBackward={0}
@@ -1649,7 +1665,7 @@ export const SectorSelection = () => {
                   >
                     {isShowSectors && (
                       <div>
-                        {isHorisontalSectorView && (
+                        {isHorisontalSectorView ? (
                           <div
                             style={{
                               order: isObjectSearch ? 0 : 1,
@@ -1681,8 +1697,7 @@ export const SectorSelection = () => {
                               ))}
                             </Swiper>
                           </div>
-                        )}
-                        {!isHorisontalSectorView && (
+                        ) : (
                           <div
                             className="grid grid-cols-3"
                             style={{
@@ -1733,95 +1748,94 @@ export const SectorSelection = () => {
                       />
                     ) : null}
                     {isShowSectors && (
-                      <div
-                        className="grid grid-cols-3"
-                        style={{
-                          order: isObjectSearch ? 0 : 1,
-                        }}
-                      >
-                        {filteredSectors.map(item => (
-                          <div
-                            key={
-                              selectedSector && filterData?.seletedTariff.type === PeriodType.HOUR
-                                ? item?.time?.id
-                                : item?.id
-                            }
-                            style={{
-                              height: px(100),
-                            }}
-                          >
-                            {renderSector(item)}
-                          </div>
-                        ))}
+                      <div className="overflow-y-auto">
+                        <div
+                          className="grid grid-cols-3"
+                          style={{
+                            order: isObjectSearch ? 0 : 1,
+                            paddingBottom: px(15),
+                          }}
+                        >
+                          {filteredSectors.map(item => (
+                            <div
+                              key={
+                                selectedSector && filterData?.seletedTariff.type === PeriodType.HOUR
+                                  ? item?.time?.id
+                                  : item?.id
+                              }
+                              style={{
+                                height: px(100),
+                              }}
+                            >
+                              {renderSector(item)}
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     )}
                   </>
                 )}
               </div>
-              <div
-                style={{
-                  paddingTop: px(29),
-                }}
-              >
-                {isObjectSearch
-                  ? !selectedSector?.id && (
-                      <div
-                        className="opacity-50"
+              {isObjectSearch
+                ? !selectedSector?.id && (
+                    <div
+                      className="opacity-50"
+                      style={{
+                        color: 'white',
+                        paddingTop: px(29),
+                      }}
+                    >
+                      <h3
+                        className="font-light"
                         style={{
-                          color: 'white',
+                          fontSize: px(32),
+                          marginBottom: px(6),
+                          lineHeight: px(18),
                         }}
                       >
-                        <h3
-                          className="font-light"
-                          style={{
-                            fontSize: px(32),
-                            marginBottom: px(6),
-                            lineHeight: px(18),
-                          }}
-                        >
-                          Поиск по объекту
-                        </h3>
-                        <p
-                          className="font-normal"
-                          style={{
-                            fontSize: px(15),
-                          }}
-                        >
-                          Чтобы загрузить свободные даты, выберите нажатием нужный объект
-                        </p>
-                      </div>
-                    )
-                  : !calendarData && (
-                      <div
-                        className="opacity-50"
+                        Поиск по объекту
+                      </h3>
+                      <p
+                        className="font-normal"
                         style={{
-                          color: 'white',
+                          fontSize: px(15),
                         }}
                       >
-                        <h3
-                          className="font-light"
-                          style={{
-                            fontSize: px(32),
-                            marginBottom: px(6),
-                            lineHeight: px(18),
-                          }}
-                        >
-                          Поиск по дате
-                        </h3>
-                        <p
-                          className="font-normal"
-                          style={{
-                            fontSize: px(15),
-                          }}
-                        >
-                          Чтобы загрузить объекты, выберите нажатием нужные даты, прокручивая влево
-                          - вправо, календарную сетку. Параметры заезда и выезда отобразятся на
-                          календаре если выделить объект нажатием. Синим цветом отображается
-                          итоговая сумма
-                        </p>
-                      </div>
-                    )}
-              </div>
+                        Чтобы загрузить свободные даты, выберите нажатием нужный объект
+                      </p>
+                    </div>
+                  )
+                : !calendarData?.startDate && (
+                    <div
+                      className="opacity-50"
+                      style={{
+                        color: 'white',
+                        paddingTop: px(29),
+                      }}
+                    >
+                      <h3
+                        className="font-light"
+                        style={{
+                          fontSize: px(32),
+                          marginBottom: px(6),
+                          lineHeight: px(18),
+                        }}
+                      >
+                        Поиск по дате
+                      </h3>
+                      <p
+                        className="font-normal"
+                        style={{
+                          fontSize: px(15),
+                        }}
+                      >
+                        Чтобы загрузить объекты, выберите нажатием нужные даты, прокручивая влево -
+                        вправо, календарную сетку. Параметры заезда и выезда отобразятся на
+                        календаре если выделить объект нажатием. Синим цветом отображается итоговая
+                        сумма
+                      </p>
+                    </div>
+                  )}
             </div>
           </div>
         </div>
@@ -2209,13 +2223,38 @@ export const SectorSelection = () => {
             const options = { ...penaltyModalOptions };
             options.show = !options.show;
             setPenaltyModalOptions(options);
+            window.location.href = options.paymentLink;
           }}
           onClickButtonClose={() => {
             const options = { ...penaltyModalOptions };
             options.show = !options.show;
             setPenaltyModalOptions(options);
           }}
-          children={penaltyModalOptions.children}
+          children={
+            <div className="flex items-center justify-center" style={{}}>
+              <p
+                className="text-center font-normal"
+                style={{
+                  width: px(256),
+                  height: px(92),
+                  fontSize: px(20),
+                }}
+              >
+                Бронирование недоступно. Имеется задолженность {penaltyModalOptions?.penalty} рублей
+                Бронь{' '}
+                <Link
+                  className="font-normal"
+                  style={{
+                    color: '#0A84FE',
+                  }}
+                  to={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${object?.id}/reservation/${penaltyModalOptions?.reservationId}`}
+                  target="_blank"
+                >
+                  {penaltyModalOptions.reservationId}
+                </Link>
+              </p>
+            </div>
+          }
           buttonLeftText="Нет"
           buttonRightText="Оплатить"
         />
