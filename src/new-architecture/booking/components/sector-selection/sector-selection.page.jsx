@@ -1812,7 +1812,7 @@ export const SectorSelection = () => {
                       </p>
                     </div>
                   )
-                : !calendarData && (
+                : !calendarData?.startDate && (
                     <div
                       className="opacity-50"
                       style={{
