@@ -54,7 +54,12 @@ import { Calendar } from '../../shared/calendar';
 import { CalendarWrapper } from '../../shared/calendar-wrapper';
 import { Header } from '../../shared/header';
 import { Sector } from '../sector';
+<<<<<<< HEAD
 import { IconInMenu } from '../../shared/icon-in-menu';
+=======
+import { placeTypes } from '@/new-architecture/constants/types';
+import { surchargeReservation } from '@api/booking';
+>>>>>>> develop
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
@@ -1328,7 +1333,7 @@ export const SectorSelection = () => {
       counterGuests,
       counterHelpers,
       customRates,
-      configTariff: { custumTarifData, isCaughtValue, withNorm, withoutNorm },
+      configTariff: { isCaughtValue, withNorm, withoutNorm },
     } = filterData ?? {};
 
     const data = {
@@ -1357,31 +1362,22 @@ export const SectorSelection = () => {
           const { penalty, reservationId } = JSON.parse(response?.payload?.data?.message);
 
           const options = { ...penaltyModalOptions };
+
+          surchargeReservation(reservationId)
+            .then(res => {
+              const {
+                data: {
+                  data: { paymentLink },
+                },
+              } = res;
+
+              options.paymentLink = paymentLink;
+            })
+            .catch(error => console.error(error));
+
           options.show = true;
-          options.children = (
-            <div className="flex items-center justify-center" style={{}}>
-              <p
-                className="text-center font-normal"
-                style={{
-                  width: px(256),
-                  height: px(92),
-                  fontSize: px(20),
-                }}
-              >
-                Бронирование недоступно. Имеется задолженность {penalty} рублей Бронь{' '}
-                <Link
-                  className="font-normal"
-                  style={{
-                    color: '#0A84FE',
-                  }}
-                  to={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${object?.id}/reservation/${reservationId}`}
-                  target="_blank"
-                >
-                  {reservationId}
-                </Link>
-              </p>
-            </div>
-          );
+          options.reservationId = reservationId;
+          options.penalty = penalty;
 
           setPenaltyModalOptions(options);
           return;
@@ -2237,13 +2233,38 @@ export const SectorSelection = () => {
             const options = { ...penaltyModalOptions };
             options.show = !options.show;
             setPenaltyModalOptions(options);
+            window.location.href = options.paymentLink;
           }}
           onClickButtonClose={() => {
             const options = { ...penaltyModalOptions };
             options.show = !options.show;
             setPenaltyModalOptions(options);
           }}
-          children={penaltyModalOptions.children}
+          children={
+            <div className="flex items-center justify-center" style={{}}>
+              <p
+                className="text-center font-normal"
+                style={{
+                  width: px(256),
+                  height: px(92),
+                  fontSize: px(20),
+                }}
+              >
+                Бронирование недоступно. Имеется задолженность {penaltyModalOptions?.penalty} рублей
+                Бронь{' '}
+                <Link
+                  className="font-normal"
+                  style={{
+                    color: '#0A84FE',
+                  }}
+                  to={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${object?.id}/reservation/${penaltyModalOptions?.reservationId}`}
+                  target="_blank"
+                >
+                  {penaltyModalOptions.reservationId}
+                </Link>
+              </p>
+            </div>
+          }
           buttonLeftText="Нет"
           buttonRightText="Оплатить"
         />
