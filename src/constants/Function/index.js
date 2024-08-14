@@ -280,7 +280,6 @@ export function standartDate(dateString) {
     'НОЯ',
     'ДЕК',
   ];
-  console.log('text', dateString);
   const str = isString(dateString) ? `${dateString.slice(0, -5)}-03:00` : null;
   const date = new Date(str);
   const hours = date.getUTCHours();
