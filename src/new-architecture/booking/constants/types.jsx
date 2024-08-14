@@ -1,7 +1,7 @@
 import schema from '@assets/images/schema.png';
+import TariffCard from '@components/tariff-card';
 import React from 'react';
 
-import { TariffCard } from '../../../components';
 import { TypesIcon } from '../../../types/TypesIcon';
 import {
   AlcoveIcon,
