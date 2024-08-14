@@ -9,7 +9,7 @@ import { NotificationSubscription } from '@components/notification-type/notifica
 import { NotificationTypeInviteResponseDirect } from '@components/notification-type/notification-type-invite-response-direct';
 import { RegistrationCardModal } from '@components/registration-card-modal';
 import { StateContext } from '@components/state-provider';
-import { notificationsTypes, profileTypes } from '@constants/Component';
+import { APP_NAME, notificationsTypes, profileTypes } from '@constants/Component';
 import { getFormatDate, getFormatDateHours } from '@constants/Function';
 import { px } from '@constants/Px/index';
 import {
@@ -190,7 +190,7 @@ export const NotificationsPage = () => {
                       className="... w-full truncate font-normal"
                       style={{ fontSize: px(20), lineHeight: px(26) }}
                     >
-                      {item}
+                      {item === undefined ? APP_NAME : item}
                     </p>
                   </div>
                 </SwiperSlide>
@@ -302,7 +302,9 @@ export const NotificationsPage = () => {
                                   item?.body.holderPlastic === searchReq.replace('№', '')),
                             )
                             ?.filter(
-                              item => getFormatDate(item?.createdAt, true).trim() === itemDate,
+                              item =>
+                                getFormatDate(item?.createdAt, true).trim() === itemDate &&
+                                item?.body?.entityType !== profileTypes.OBJECT.toUpperCase(),
                             )
                             .map(item => (
                               <div
@@ -352,7 +354,8 @@ export const NotificationsPage = () => {
                                           item?.notificationAvatar
                                         }`}
                                       />
-                                    ) : (
+                                    ) : item?.body?.name !== undefined ||
+                                      item?.body?.eventName !== undefined ? (
                                       <div
                                         style={{ height: px(40), width: px(40) }}
                                         className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
@@ -365,6 +368,25 @@ export const NotificationsPage = () => {
                                             ? item?.body?.name?.charAt(0)?.toUpperCase()
                                             : item?.body?.eventName?.charAt(0)?.toUpperCase()}
                                         </p>
+                                      </div>
+                                    ) : (
+                                      <div
+                                        className="flex items-center justify-center"
+                                        style={{
+                                          width: px(40),
+                                          height: px(40),
+                                          borderRadius: px(40),
+                                          backgroundColor: '#06AAEC',
+                                        }}
+                                      >
+                                        <img
+                                          src="logo.svg"
+                                          alt="avatar"
+                                          style={{
+                                            width: px(23.387),
+                                            height: px(23.387),
+                                          }}
+                                        />
                                       </div>
                                     )}
                                   </div>
@@ -392,7 +414,8 @@ export const NotificationsPage = () => {
                                   ) : item?.notificationType ===
                                     notificationsTypes.INVITE_RESPONSE ? (
                                     <NotificationTypeInviteResponse item={item} />
-                                  ) : item?.notificationType === notificationsTypes.INVITE_RESPONSE_DIRECT ? (
+                                  ) : item?.notificationType ===
+                                    notificationsTypes.INVITE_RESPONSE_DIRECT ? (
                                     <NotificationTypeInviteResponseDirect item={item} />
                                   ) : item?.body.entityType ===
                                       profileTypes.COMPETITION.toUpperCase() ||

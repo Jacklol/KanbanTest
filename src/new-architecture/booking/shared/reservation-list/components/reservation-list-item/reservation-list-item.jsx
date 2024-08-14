@@ -6,7 +6,7 @@ import { px } from '../../../../../utils';
 import { ReservationPin } from '../../../clock/components';
 
 export const ReservationListItem = ({ reservation, onClick }) => {
-  const { startDate, endDate, avatar, name, location, sector } = reservation;
+  const { startDate, endDate, avatar, name, location, sector, id } = reservation;
 
   return (
     <div
@@ -102,15 +102,15 @@ export const ReservationListItem = ({ reservation, onClick }) => {
             className="flex flex-col self-center text-left font-light leading-none text-white opacity-50"
           >
             <span>
-              {sector?.number && <span>Сектор {sector.number}</span>}
-              {sector?.type && (
+              {sector?.number === undefined ? null : <span>Сектор {sector.number}</span>}
+              {sector?.type === undefined ? null : (
                 <span>
                   {sector?.number ? ', ' : ''}
                   {sector.type}
                 </span>
               )}
             </span>
-            {sector?.id && <span>№ {String(sector.id).padStart(7, '0')}</span>}
+            {sector?.id === undefined ? null : <span>№ {id}</span>}
           </span>
         </button>
         <span
