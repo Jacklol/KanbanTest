@@ -54,6 +54,7 @@ import { Calendar } from '../../shared/calendar';
 import { CalendarWrapper } from '../../shared/calendar-wrapper';
 import { Header } from '../../shared/header';
 import { Sector } from '../sector';
+import { IconInMenu } from '../../shared/icon-in-menu';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
@@ -1261,7 +1262,7 @@ export const SectorSelection = () => {
     }
   }, [selectedSector, JSON.stringify(multySelectSectors), JSON.stringify(multySelectSectorsTime)]);
 
-  const renderIconInMenu = useMemo(() => {
+  /* const renderIconInMenu = useMemo(() => {
     if (pageType === LocationTypes.SERVICE) {
       return (
         <Icon
@@ -1319,7 +1320,7 @@ export const SectorSelection = () => {
     return (
       <Icon type={TypesIcon.SHORE} viewBox="0 0 30.31 28.63" width={px(30.31)} height={px(28.63)} />
     );
-  }, [locationSelected, iconMode, selectedSector?.id, multySelectSectors]);
+  }, [locationSelected, iconMode, selectedSector?.id, multySelectSectors]); */
 
   const setDataPreview = () => {
     const {
@@ -1565,7 +1566,13 @@ export const SectorSelection = () => {
                     opacity: isObjectSearch ? '100%' : '50%',
                   }}
                 >
-                  {renderIconInMenu}
+                  {/* {renderIconInMenu} */}
+                  <IconInMenu
+                    multySelectSectors={multySelectSectors}
+                    activeFilters={filterData?.activeFilters}
+                    iconMode={iconMode}
+                    selectedSector={selectedSector}
+                  />
                   {showIconPlus && (
                     <div
                       className="absolute"
