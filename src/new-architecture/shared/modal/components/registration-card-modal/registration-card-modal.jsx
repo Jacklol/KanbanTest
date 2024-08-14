@@ -28,6 +28,7 @@ export const RegistrationCardModal = ({
   useEffect(() => {
     const fetchData = async () => {
       try {
+        if (!profileId) return;
         const result = await dispatch(getRegistrationCard({ profileId, eventId }));
         setRegistrationCardData(result?.payload?.data);
       } catch (error) {

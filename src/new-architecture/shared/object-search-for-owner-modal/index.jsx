@@ -1,17 +1,22 @@
 import { searchByObject } from '@api/search';
 import { px } from '@constants/Px';
 import TypesIcon from '@types/TypesIcon';
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router';
 
 import { useDebounce } from '../../hooks';
+import { CircleButton } from '../circle-button';
 import { Icon } from '../icon';
 import { Modal } from '../modal';
 import RegistrationCardModal from '../modal/components/registration-card-modal/registration-card-modal';
+import { ScrollButtonsContainer } from '../scroll-buttons-container';
 import SearchInput from '../search-input';
-import UserSearchResultItem from './components/user-search-result-item';
-import ObjectOwnerSearchResultItem from './components/user-search-result-item/search-result-item';
+import OwnerObjectSearchOnboarding from './components/search-oboarding';
+import OwnerObjectSearchPlaceholder from './components/search-placeholder';
+import ObjectOwnerSearchResultItem from './components/search-result-item';
 import { objectSearchForOwnerModalStyles } from './styles';
-import { useNavigate } from 'react-router';
+import BannerContainer from './banner-container';
+import UserSearchResultItem from './components/user-search-result-item';
 
 const INITIAL_SEARCH_RESULT = {
   users: [],
@@ -30,6 +35,16 @@ export const ObjectSearchForOwnerModal = ({
   const [searchResult, setSearchResult] = useState(INITIAL_SEARCH_RESULT);
   const debouncedSearch = useDebounce(search, 250);
   const [selectedUserId, setSelectedUserId] = useState(null);
+
+  const isSearchResult = useMemo(
+    () => Object.values(searchResult).some(el => el.length),
+    [searchResult],
+  );
+
+  const clearSearch = useCallback(() => {
+    setSearch('');
+    setSearchResult(INITIAL_SEARCH_RESULT);
+  }, []);
 
   const closeUserModal = () => setSelectedUserId(null);
 
@@ -61,6 +76,12 @@ export const ObjectSearchForOwnerModal = ({
     return () => controller.abort();
   }, [debouncedSearch, objectId]);
 
+  useEffect(() => {
+    if (show === false) {
+      clearSearch();
+    }
+  }, [show, clearSearch]);
+
   return (
     <Modal
       show={show}
@@ -74,6 +95,15 @@ export const ObjectSearchForOwnerModal = ({
           setValue={setSearch}
           containerStyle={objectSearchForOwnerModalStyles.searchContainer}
         />
+        {search.length === 0 && !isSearchResult ? (
+          <BannerContainer>
+            <OwnerObjectSearchOnboarding />
+          </BannerContainer>
+        ) : search.length > 0 && !isSearchResult ? (
+          <BannerContainer>
+            <OwnerObjectSearchPlaceholder />
+          </BannerContainer>
+        ) : null}
         {searchResult.users?.map(user => (
           <UserSearchResultItem
             key={user.id}
@@ -90,6 +120,7 @@ export const ObjectSearchForOwnerModal = ({
           <ObjectOwnerSearchResultItem
             key={reservation.id}
             title={`ID: ${reservation.id}`}
+            subtitle={`${reservation.user?.surname || ''} ${reservation.user?.name}`}
             Icon={
               <Icon
                 type={TypesIcon.BOOKING_CHEARE_BLACK}
@@ -108,6 +139,21 @@ export const ObjectSearchForOwnerModal = ({
         data={{ profileId: selectedUserId, eventId: objectId }}
         modalStyle={{ overflowY: 'auto' }}
       />
+      {search.length > 0 ? (
+        <ScrollButtonsContainer>
+          <CircleButton
+            onClick={clearSearch}
+            icon={{
+              type: TypesIcon.ROUNDEDRETURN,
+              viewBox: '0 0 28.451 26.164',
+              width: px(28.451),
+              height: px(26.164),
+              className: 'text-[#0a84fe]',
+              fill: '#0a84fe',
+            }}
+          />
+        </ScrollButtonsContainer>
+      ) : null}
     </Modal>
   );
 };

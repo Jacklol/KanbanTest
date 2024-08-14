@@ -9,10 +9,13 @@ export const objectSearchForOwnerModalStyles = {
     top: 0,
   },
   root: {
+    boxSizing: 'border-box',
     padding: 'calc(min(0vw, 0px) * -1) min(4.6875vw, 36px)',
+    paddingBottom: px(60),
+    height: `calc(100% - ${px(20)}`,
   },
   searchContainer: {
-    marginBottom: px(10),
+    marginBottom: px(13),
   },
 };
 
