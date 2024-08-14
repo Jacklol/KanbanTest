@@ -1,11 +1,14 @@
+import { getRegistrationCard } from '@actions/profile';
+import { getFeedbackAverageTotal } from '@api/booking';
+import { addLeadingZeros } from '@constants/Function';
+import { px } from '@constants/Px/index';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router';
 
-import { getRegistrationCard } from '../actions/profile';
-import { addLeadingZeros } from '../constants/Function';
-import { px } from '../constants/Px/index';
+import { TypesIcon } from '@/types/TypesIcon';
+
 import { ClubCardViewModal } from '../new-architecture/shared/modal';
-import { TypesIcon } from '../types/TypesIcon';
 import { Banner } from './banner';
 import { Icon } from './Icon';
 import { LoaderComponent } from './loader';
@@ -14,9 +17,13 @@ import { Slider } from './slider';
 
 export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, eventId } }) => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const [registrationCardData, setRegistrationCardData] = useState();
   const [activeClubCard, setActiveClubCard] = useState();
   const [isLoading, setIsLoading] = useState(false);
+  const [rank, setRank] = useState(0);
+
+  const navigateToFeedbackPage = () => navigate('/booking/feedback', { state: { profileId } });
 
   useEffect(() => {
     const fetchData = async () => {
@@ -60,6 +67,11 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
   );
 
   const [showCardTypeView, setShowCardTypeView] = useState(false);
+
+  useEffect(() => {
+    getFeedbackAverageTotal(profileId).then(result => setRank(result.data.data?.total_average));
+  }, [profileId]);
+
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Регистрационная карта">
       {isLoading && <LoaderComponent />}
@@ -74,12 +86,7 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                       type: 'image',
                       src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${item?.url}` || '',
                     }))
-                : [
-                    // {
-                    //   type: 'image',
-                    //   src: `${bannerPlaceholder}` || '',
-                    // },
-                  ]
+                : []
             }
             isOpen={isOpen}
           />
@@ -138,19 +145,28 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                 }}
                 aria-hidden
               >
-                <div className="flex flex-row" style={{ gap: px(4.7) }}>
+                <div
+                  className="flex flex-row"
+                  style={{ gap: px(4.7) }}
+                  aria-hidden
+                  onClick={navigateToFeedbackPage}
+                >
                   {[1, 2, 3, 4, 5].map(e => (
                     <Icon
                       key={e}
-                      type={TypesIcon.LITTLEFEEDBACKSTARFILL}
+                      type={
+                        rank >= e - 0.5
+                          ? TypesIcon.LITTLEFEEDBACKSTARFILL
+                          : TypesIcon.LITTLEFEEDBACKSTARBORDER
+                      }
                       width={px(15)}
                       height={px(16)}
                       viewBox="0 0 15 16"
                     />
                   ))}
                 </div>
-                <p>10</p>
-                <p>Отзывов</p>
+                {/* <p>10</p>
+                <p>Отзывов</p> */}
               </div>
               <div className="flex w-full flex-col items-start justify-start">
                 <h3
@@ -253,35 +269,6 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                   </div>
                 </div>
               </div>
-              {/* <div
-              className="flex items-center justify-center font-normal text-[#39CA1C]"
-              style={{
-                marginBottom: px(20),
-                fontSize: px(20),
-                lineHeight: px(26),
-                gap: px(11),
-              }}
-              // onClick={() => navigate('/object-feedback', { state: event?.id })}
-              aria-hidden
-            >
-              <div className="flex flex-row" style={{ gap: px(4.7) }}>
-                {[1, 2, 3, 4, 5].map(e => (
-                  <Icon
-                    key={e}
-                    type={
-                      rating >= e - 0.5
-                        ? TypesIcon.LITTLEFEEDBACKSTARFILL
-                        : TypesIcon.LITTLEFEEDBACKSTARBORDER
-                    }
-                    width={px(15)}
-                    height={px(16)}
-                    viewBox="0 0 15 16"
-                  />
-                ))}
-              </div>
-              <p>{auth ? feedback?.length : feedbackNoAuth?.length}</p>
-              <p>Отзывов</p>
-            </div> */}
             </div>
           </div>
         </div>

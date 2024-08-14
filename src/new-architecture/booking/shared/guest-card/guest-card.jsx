@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { addFavourites, deleteFavourites, getFavourites } from '../../../../actions/favourites';
-import { startReservation } from '../../../../api/booking';
+import { getFeedbackAverageTotal, startReservation } from '../../../../api/booking';
 import { CustomAlert } from '../../../../components';
 import { favouritesSelector } from '../../../../selectors/favourites';
 import { TypesIcon } from '../../../../types/TypesIcon';
@@ -16,6 +16,7 @@ import { useBooking } from '../../hooks';
 
 export const GuestCard = ({ reserve, guest }) => {
   const [showAlert, setShowAlert] = useState(false);
+  const [rank, setRank] = useState(0);
   const [registrationCardModalOpen, setRegistrationCardModalOpen] = useState();
   const navigate = useNavigate();
   const currentTime = new Date();
@@ -26,6 +27,16 @@ export const GuestCard = ({ reserve, guest }) => {
     data: { activeType, object },
     updateFunction: updateBookingFunc,
   } = useBooking();
+
+  const navigateToFeedbackPage = () =>
+    navigate('/booking/feedback', {
+      state: {
+        profileId: guest?.id,
+        editable: reserve?.status === ReservationStatus.COMPLETE,
+        reservationId: reserve?.id,
+        eventId: object?.id,
+      },
+    });
 
   const countOfGaranties = useMemo(() => {
     let count = 0;
@@ -47,6 +58,10 @@ export const GuestCard = ({ reserve, guest }) => {
   useEffect(() => {
     if (!activeType) dispatch(getFavourites());
   }, []);
+
+  useEffect(() => {
+    getFeedbackAverageTotal(guest?.id).then(result => setRank(result.data.data?.total_average));
+  }, [guest?.id]);
 
   return (
     <div
@@ -172,15 +187,20 @@ export const GuestCard = ({ reserve, guest }) => {
               >
                 ОЦЕНКА
               </p>
-              <div style={{ gap: px(4.5), marginBottom: px(19) }} className="flex">
+              <div
+                aria-hidden
+                style={{ gap: px(4.5), marginBottom: px(19) }}
+                className="flex"
+                onClick={navigateToFeedbackPage}
+              >
                 {[1, 2, 3, 4, 5].map(item => (
                   <Icon
                     key={item}
-                    viewBox="0 0 15 16"
+                    type={TypesIcon.FEEDBACKSTARGREEN}
                     width={px(15)}
                     height={px(16)}
-                    type={TypesIcon.LITTLEFEEDBACKSTARFILL}
-                    fill="#FFF"
+                    fill={rank >= item - 0.5 ? '#FED42D' : '#FFFFFF'}
+                    viewBox="0 0 15 16"
                   />
                 ))}
               </div>
