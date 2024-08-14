@@ -13,7 +13,7 @@ import React, {
 } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
-import { LocationTypes } from 'src/new-architecture/booking/constants/types';
+import { LocationTypes } from '@/new-architecture/booking/constants/types';
 
 import {
   getCompetitions,
@@ -43,6 +43,7 @@ import { Checkbox } from './checkbox';
 import { EventsCards } from './events-cards';
 import { RangeSlider } from './range-slider';
 import { StateContext } from './state-provider';
+import { profileTypes } from '@constants/Component';
 
 export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
   const { position } = usePosition();
@@ -257,7 +258,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
 
   const setFilerData = useCallback(
     debounce(() => {
-      if (selectedItem?.eventType === 'object') {
+      if (selectedItem?.eventType === profileTypes.OBJECT) {
         if (type === LocationTypes.FISHING) {
           setFilterTotalOptionsFishing(prevState => {
             dispatch(
@@ -601,7 +602,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
               />
             </div>
 
-            {selectedItem?.eventType === 'object' && (
+            {selectedItem?.eventType === profileTypes.OBJECT && (
               <div className="flex justify-between" style={{ marginBottom: px(20) }}>
                 <div
                   style={{
@@ -858,7 +859,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
             <div
               style={{
                 height:
-                  selectedItem?.eventType === 'object' && type === LocationTypes.FISHING
+                  selectedItem?.eventType === profileTypes.OBJECT && type === LocationTypes.FISHING
                     ? 'auto'
                     : 0,
                 overflow: 'hidden',
@@ -1211,7 +1212,9 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
             <div
               style={{
                 height:
-                  selectedItem?.eventType === 'object' && type === LocationTypes.REST ? 'auto' : 0,
+                  selectedItem?.eventType === profileTypes.OBJECT && type === LocationTypes.REST
+                    ? 'auto'
+                    : 0,
                 overflow: 'hidden',
               }}
             >
@@ -1382,7 +1385,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
             <div
               style={{
                 height:
-                  selectedItem?.eventType === 'object' && type === LocationTypes.SERVICE
+                  selectedItem?.eventType === profileTypes.OBJECT && type === LocationTypes.SERVICE
                     ? 'auto'
                     : 0,
                 overflow: 'hidden',
