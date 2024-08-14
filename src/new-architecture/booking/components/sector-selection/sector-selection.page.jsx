@@ -1672,7 +1672,7 @@ export const SectorSelection = () => {
                   >
                     {isShowSectors && (
                       <div>
-                        {isHorisontalSectorView && (
+                        {isHorisontalSectorView ? (
                           <div
                             style={{
                               order: isObjectSearch ? 0 : 1,
@@ -1703,6 +1703,29 @@ export const SectorSelection = () => {
                                 </SwiperSlide>
                               ))}
                             </Swiper>
+                          </div>
+                        ) : (
+                          <div
+                            className="grid grid-cols-3"
+                            style={{
+                              order: isObjectSearch ? 0 : 1,
+                            }}
+                          >
+                            {filteredSectors.map(item => (
+                              <div
+                                key={
+                                  selectedSector &&
+                                  filterData?.seletedTariff.type === PeriodType.HOUR
+                                    ? item?.time?.id
+                                    : item?.id
+                                }
+                                style={{
+                                  height: px(100),
+                                }}
+                              >
+                                {renderSector(item)}
+                              </div>
+                            ))}
                           </div>
                         )}
                       </div>
