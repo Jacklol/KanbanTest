@@ -3,8 +3,8 @@ import TypesIcon from '@types/TypesIcon';
 import { px } from '@utils/px';
 import React from 'react';
 
-import { Icon } from '@new-architecture/shared/icon';
-import { COLORS } from '@new-architecture/theme/colors';
+import { Icon } from '../../../shared/icon';
+import { COLORS } from '@colors';
 import { IconsType, LocationTypes } from '../../constants/types';
 
 export const IconInMenu = ({
