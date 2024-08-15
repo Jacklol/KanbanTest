@@ -57,6 +57,7 @@ import { Sector } from '../sector';
 import { placeTypes } from '@/new-architecture/constants/types';
 import { surchargeReservation } from '@api/booking';
 import CalendarSearchHint from '../../../shared/calendar-search-hint/calendar-search-hint';
+import COLORS from '@colors';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
@@ -2209,7 +2210,7 @@ export const SectorSelection = () => {
                 <Link
                   className="font-normal"
                   style={{
-                    color: '#0A84FE',
+                    color: COLORS.blueVivid,
                   }}
                   to={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${object?.id}/reservation/${penaltyModalOptions?.reservationId}`}
                   target="_blank"
@@ -2220,7 +2221,15 @@ export const SectorSelection = () => {
             </div>
           }
           buttonLeftText="Нет"
-          buttonRightText="Оплатить"
+          buttonRightText={
+            <span
+              style={{
+                color: COLORS.blueVivid,
+              }}
+            >
+              Оплатить
+            </span>
+          }
         />
       )}
       {isCantReservModal && (
