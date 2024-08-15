@@ -369,9 +369,9 @@ export const Calendar = ({
     [onController, monthsSwiper, weeksSwipersArray],
   );
 
-  useEffect(() => {
-    wrapperRef.current.scrollTo(0, 0);
-  }, [noScroll]);
+  // useEffect(() => {
+  //   wrapperRef.current.scrollTo(0, 0);
+  // }, [noScroll]);
 
   return (
     <div>
