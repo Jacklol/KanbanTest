@@ -1,5 +1,6 @@
 import qrCode from '@assets/images/qr-code.png';
 import React, { useEffect, useMemo, useState } from 'react';
+import QRCode from 'react-qr-code';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
@@ -24,12 +25,12 @@ import { BackButton } from '../../../back-button';
 import { Button } from '../../../button';
 import { CardInformation } from '../../../card-information';
 import { CircleButton } from '../../../circle-button';
-import QRCode from 'react-qr-code';
 
 export const ClubCardViewModal = ({
   data,
   showCardTypeView,
-  setShowCardTypeView,
+  setShowCardTypeView = () => {},
+  onClose,
   setCards,
   removeDeleteButton,
   cardHolderId,
@@ -134,9 +135,11 @@ export const ClubCardViewModal = ({
                   ? selectionsDate?.month?.indexOf(endDate?.month) + 1
                   : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
               }-${endDate?.day.length > 1 ? endDate?.day : `0${endDate?.day}`}T${
-                endTime?.hour
+                endTime?.hour > 9 ? endTime?.hour : `0${endTime?.hour}`
               }:00.000Z`,
       };
+
+      console.log(endDate?.hour, typeof endDate?.hour);
       const { payload } = await dispatch(cardHolderBlock({ holderId, data: jsonData }));
       if (payload?.status === 200) {
         setCardHolderId({
@@ -169,6 +172,7 @@ export const ClubCardViewModal = ({
       setDisabledButtonDelete(false);
       setShowAlertDeleteCard(false);
       setShowCardTypeView(false);
+      onClose();
     }
   };
   const [showInfo, setShowInfo] = useState(false);
@@ -177,7 +181,9 @@ export const ClubCardViewModal = ({
     <>
       <RegistrationCardModal
         isOpen={registrationCardModalOpen}
-        onClose={() => setRegistrationCardModalOpen(false)}
+        onClose={() => {
+          setRegistrationCardModalOpen(false);
+        }}
         data={{
           profileId: clubCardData?.holderId?.slice(4),
           eventId: clubCardData?.eventId,
@@ -190,6 +196,7 @@ export const ClubCardViewModal = ({
               <BackButton
                 onClick={() => {
                   setShowCardTypeView(false);
+                  onClose();
                 }}
               />
               <div

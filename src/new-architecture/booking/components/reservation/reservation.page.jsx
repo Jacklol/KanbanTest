@@ -18,6 +18,7 @@ export const ReservationPage = () => {
   const [showAlert, setShowAlert] = useState(false);
   const [showCloseBooking, setShowCloseBooking] = useState(false);
   const [isWithoutPenalty, setIsWithoutPenalty] = useState(true);
+  const [showSearch, setShowSearch] = useState(false);
 
   const { id, ticketId } = useParams();
   const navigate = useNavigate();
@@ -83,7 +84,7 @@ export const ReservationPage = () => {
 
   return (
     <>
-      <Header />
+      <Header showSearch={showSearch} setShowSearch={setShowSearch} />
       <main style={{ background: 'none' }}>
         <div
           style={{
