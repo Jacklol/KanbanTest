@@ -316,7 +316,7 @@ export const ObjectPage = () => {
                     className={`flex cursor-pointer items-center 
                     overflow-hidden border-[1px] 
                     border-[#0A84FE] bg-white font-normal text-[#0A84FE] 
-                    ${auth === false ? true : isBookingAvailable ? 'opacity-30' : ''}`}
+                    ${auth === false ? true : isBookingAvailable ? '' : 'opacity-30'}`}
                     style={{ height: px(50), fontSize: px(20), borderRadius: px(100) }}
                     onClick={openBooking}
                     disabled={auth === false ? false : !isBookingAvailable}
