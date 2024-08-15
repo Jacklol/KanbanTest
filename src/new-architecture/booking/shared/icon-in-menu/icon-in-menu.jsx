@@ -4,6 +4,7 @@ import { px } from '@utils/px';
 import React from 'react';
 
 import { Icon } from '../../../shared/icon';
+import { COLORS } from '../../../theme/colors';
 import { IconsType, LocationTypes } from '../../constants/types';
 
 export const IconInMenu = ({
@@ -21,7 +22,7 @@ export const IconInMenu = ({
         width={px(30.31)}
         height={px(28.63)}
         style={{
-          color: '#fff',
+          color: COLORS.white,
         }}
       />
     );
@@ -46,7 +47,7 @@ export const IconInMenu = ({
       );
     }
 
-    if (selectedSector) return iconMode('white');
+    if (selectedSector) return iconMode(COLORS.white);
 
     if (activeFilters?.length === 1 && !selectedSector)
       return IconsType?.[activeFilters?.[0]]?.icon;

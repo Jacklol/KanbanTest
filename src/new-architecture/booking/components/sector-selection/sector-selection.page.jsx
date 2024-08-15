@@ -1622,11 +1622,11 @@ export const SectorSelection = () => {
                             <Swiper
                               spaceBetween={3}
                               slidesPerView={3}
-                              style={{ marginTop: px(-5), marginLeft: px(-5) }}
+                              style={{ marginTop: px(-5), marginLeft: px(0) }}
                             >
                               {filteredSectors.map(item => (
                                 <SwiperSlide
-                                  style={{ paddingTop: px(5), paddingLeft: px(5) }}
+                                  style={{ paddingTop: px(5), paddingLeft: px(0) }}
                                   key={
                                     selectedSector &&
                                     filterData?.seletedTariff.type === PeriodType.HOUR
@@ -1638,6 +1638,7 @@ export const SectorSelection = () => {
                                     style={{
                                       height: px(100),
                                     }}
+                                    className="flex items-end justify-end"
                                   >
                                     {renderSector(item)}
                                   </div>
@@ -1663,6 +1664,7 @@ export const SectorSelection = () => {
                                 style={{
                                   height: px(100),
                                 }}
+                                className="flex items-end justify-end"
                               >
                                 {renderSector(item)}
                               </div>
@@ -1714,6 +1716,7 @@ export const SectorSelection = () => {
                               style={{
                                 height: px(100),
                               }}
+                              className="flex items-end justify-end"
                             >
                               {renderSector(item)}
                             </div>
