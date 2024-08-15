@@ -172,13 +172,15 @@ export const SectorSelection = () => {
       locations={locations}
       selectedLocationId={selectedLocationId}
       onClick={() => {
-        setSelectedSector(item);
+        const newItem = item?.id === selectedSector?.id ? null : item;
+
+        setSelectedSector(newItem);
 
         setBooking({
-          selectedSectorId: item?.id,
-          selectedRatesId: item?.selectedRatesId,
-          selectedPriceId: item?.priceId,
-          selectedPrice: item?.price,
+          selectedSectorId: newItem?.id || null,
+          selectedRatesId: newItem?.selectedRatesId || null,
+          selectedPriceId: newItem?.priceId || null,
+          selectedPrice: newItem?.price || null,
         });
 
         /**
@@ -789,9 +791,46 @@ export const SectorSelection = () => {
         (item.status === ReservationStatus.PENDING &&
           moment(Date.now()).diff(item?.createdAt) / 1000 / 60 <= 15)
       ) {
-        return item?.sections?.find(section => section?.id === selectedSector?.id);
+        return item?.sections?.some(section =>
+          multySelectSectors?.length > 0
+            ? multySelectSectors.some(multySector => multySector?.id === section?.id)
+            : section?.id === selectedSector?.id,
+        );
       }
       return false;
+    });
+
+    // eslint-disable-next-line no-restricted-syntax
+
+    const sectors = multySelectSectors?.length ? multySelectSectors : [selectedSector];
+
+    // eslint-disable-next-line unicorn/no-array-for-each
+    sectors.forEach(sector => {
+      const { sectionAllowance } = sector || {};
+      if (sectionAllowance?.isOpen) {
+        filteredData?.push(
+          {
+            id: sector?.id,
+            startDate: moment().subtract(1, 'day').toISOString(),
+            endDate: sectionAllowance?.openStart,
+            type: ReservetionsTypes.DEFAULT,
+          },
+          {
+            id: sector?.id,
+            startDate: sectionAllowance?.openEnd,
+            endDate: moment().add(3, 'years').toISOString(),
+            type: ReservetionsTypes.DEFAULT,
+          },
+        );
+      }
+      if (sectionAllowance?.isBlocked) {
+        filteredData?.push({
+          id: sector?.id,
+          startDate: sectionAllowance?.blockStart,
+          endDate: sectionAllowance?.blockEnd,
+          type: ReservetionsTypes.DEFAULT,
+        });
+      }
     });
 
     const filteredDataForSportAndPause = data?.filter(
@@ -875,16 +914,21 @@ export const SectorSelection = () => {
         canOwnerBook: true,
       }));
 
-    if (data && !selectedSector?.id && filteredDataForSportAndPause?.length > 0) {
+    if (
+      data &&
+      !selectedSector?.id &&
+      multySelectSectors?.length === 0 &&
+      filteredDataForSportAndPause?.length > 0
+    ) {
       return getItemBook(filteredDataForSportAndPause);
     }
 
-    if (data && selectedSector?.id && filteredData.length > 0) {
+    if (data && (selectedSector?.id || multySelectSectors?.length > 0) && filteredData.length > 0) {
       return getItemBook(filteredData);
     }
 
     return [];
-  }, [objectReservations, selectedSector]);
+  }, [objectReservations, selectedSector, multySelectSectors, isUserOwnerObject, navigate]);
 
   const calendarOnchangeHandler = value => {
     /**
