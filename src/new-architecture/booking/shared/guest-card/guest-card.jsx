@@ -329,6 +329,7 @@ export const GuestCard = ({ reserve, guest }) => {
                 type="button"
                 className={`text-[${COLORS.white}] hover:text-[${COLORS.blueVivid}]`}
                 style={{
+                  width: '100%',
                   marginBottom: px(41),
                   fontSize: px(15),
                   lineHeight: px(20),
@@ -471,7 +472,7 @@ export const GuestCard = ({ reserve, guest }) => {
                 viewBox: '0 0 61.584 34.768',
                 width: px(36.78),
                 height: px(20.76),
-                className: `[&_*]:!stroke-[${COLORS.blueVivid}] [&_*]:!fill-[${COLORS.white}F]`,
+                className: `[&_*]:!stroke-[${COLORS.blueVivid}] [&_*]:!fill-[${COLORS.white}]`,
               }}
             />
           </div>
