@@ -85,6 +85,11 @@ export const GuidePage = () => {
   }, [id]);
 
   const openBooking = () => {
+    if (auth === false) {
+      navigate('/login');
+      return;
+    }
+
     navigate(`/guide/offers/${id}`);
   };
 
@@ -236,7 +241,7 @@ export const GuidePage = () => {
                   opacity: cabinet?.offers?.length > 0 ? 1 : 0.5,
                 }}
                 onClick={openBooking}
-                disabled={cabinet.offers.length === 0}
+                disabled={auth === false ? false : cabinet.offers.length === 0}
               >
                 <span
                   className="flex h-full items-center bg-[#0A84FE]"

@@ -92,6 +92,11 @@ export const ObjectPage = () => {
   };
 
   const openBooking = () => {
+    if (auth === false) {
+      navigate('/login');
+      return;
+    }
+
     getObjectPenalty({ id: object?.id }).then(responce => {
       const { penalty, reservationId } = responce?.data ?? {};
       if (penalty && reservationId) {
@@ -308,10 +313,13 @@ export const ObjectPage = () => {
                 >
                   <button
                     type="button"
-                    className={`flex cursor-pointer items-center overflow-hidden border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE] ${!isBookingAvailable ? 'opacity-30' : ''}`}
+                    className={`flex cursor-pointer items-center 
+                    overflow-hidden border-[1px] 
+                    border-[#0A84FE] bg-white font-normal text-[#0A84FE] 
+                    ${auth === false ? true : isBookingAvailable ? 'opacity-30' : ''}`}
                     style={{ height: px(50), fontSize: px(20), borderRadius: px(100) }}
                     onClick={openBooking}
-                    disabled={!isBookingAvailable}
+                    disabled={auth === false ? false : !isBookingAvailable}
                   >
                     <span
                       className="flex h-full items-center bg-[#0A84FE]"
