@@ -6,6 +6,7 @@ import { feedbackComponentCriterion } from '@constants/Component';
 import { px } from '@utils';
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
+import COLORS from 'src/new-architecture/theme/colors';
 
 export const UserFeedbackPage = () => {
   const { pathname, state } = useLocation();
@@ -137,7 +138,7 @@ export const UserFeedbackPage = () => {
               style={{
                 fontSize: px(15),
                 lineHeight: px(20),
-                color: '#0A84FE',
+                color: COLORS.blueVivid,
                 marginTop: px(20),
                 textAlign: 'center',
               }}

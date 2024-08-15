@@ -9,6 +9,7 @@ import { TypesIcon } from '@types/TypesIcon';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
+import COLORS from 'src/new-architecture/theme/colors';
 
 import { CircleButton, Icon } from '../../../shared';
 import { px } from '../../../utils';
@@ -78,7 +79,7 @@ export const GuestCard = ({ reserve, guest }) => {
             : 388,
         ),
         paddingTop: px(20),
-        borderColor: '#444444',
+        borderColor: COLORS.darkGrayVery,
         borderWidth: px(1),
         borderRadius: px(15),
       }}
@@ -120,7 +121,7 @@ export const GuestCard = ({ reserve, guest }) => {
                         transform: `rotateZ(-45deg)`,
                         width: px(32),
                         height: px(32),
-                        background: '#0A84FE',
+                        background: COLORS.blueVivid,
                       }}
                     />
                   </div>
@@ -129,14 +130,14 @@ export const GuestCard = ({ reserve, guest }) => {
                     style={{
                       height: px(32),
                       padding: px(1.5),
-                      background: '#0A84FE',
+                      background: COLORS.blueVivid,
                     }}
                   >
                     <div
                       className="isolate flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-black"
                       style={{
                         transform: `rotateZ(${0}deg)`,
-                        background: 'white',
+                        background: COLORS.white,
                       }}
                     >
                       {guest?.avatar?.url ? (
@@ -169,7 +170,7 @@ export const GuestCard = ({ reserve, guest }) => {
               <button
                 type="button"
                 onClick={() => setRegistrationCardModalOpen(true)}
-                className="text-[#FFFFFF] hover:text-[#0A84FE]"
+                className={`text-[${COLORS.white}] hover:text-[${COLORS.blueVivid}]`}
                 style={{
                   marginBottom: px(19),
                   fontSize: px(15),
@@ -184,7 +185,7 @@ export const GuestCard = ({ reserve, guest }) => {
                   marginBottom: px(10),
                   fontSize: px(10),
                   lineHeight: px(14),
-                  color: '#FFFFFF',
+                  color: COLORS.white,
                   opacity: 0.5,
                 }}
               >
@@ -202,7 +203,7 @@ export const GuestCard = ({ reserve, guest }) => {
                     type={TypesIcon.FEEDBACKSTARGREEN}
                     width={px(15)}
                     height={px(16)}
-                    fill={rank >= item - 0.5 ? '#FED42D' : '#FFFFFF'}
+                    fill={rank >= item - 0.5 ? COLORS.brightYellow : COLORS.white}
                     viewBox="0 0 15 16"
                   />
                 ))}
@@ -212,7 +213,7 @@ export const GuestCard = ({ reserve, guest }) => {
                   marginBottom: px(10),
                   fontSize: px(10),
                   lineHeight: px(14),
-                  color: '#FFFFFF',
+                  color: COLORS.white,
                   opacity: 0.5,
                 }}
               >
@@ -227,15 +228,19 @@ export const GuestCard = ({ reserve, guest }) => {
                         style={{
                           width: px(15),
                           height: px(4),
-                          backgroundColor: '#0A84FE',
-                          border: '#0A84FE',
+                          backgroundColor: COLORS.blueVivid,
+                          border: COLORS.blueVivid,
                         }}
                       />
                     );
                   return (
                     <div
                       key={item}
-                      style={{ width: px(15), height: px(4), border: '1px solid #0A84FE' }}
+                      style={{
+                        width: px(15),
+                        height: px(4),
+                        border: `1px solid ${COLORS.blueVivid}`,
+                      }}
                     />
                   );
                 })}
@@ -314,7 +319,7 @@ export const GuestCard = ({ reserve, guest }) => {
                   marginBottom: px(39),
                   fontSize: px(10),
                   lineHeight: px(14),
-                  color: '#FFFFFF',
+                  color: COLORS.white,
                   opacity: 0.5,
                 }}
               >
@@ -322,7 +327,7 @@ export const GuestCard = ({ reserve, guest }) => {
               </p>
               <button
                 type="button"
-                className="text-[#FFFFFF] hover:text-[#0A84FE]"
+                className={`text-[${COLORS.white}] hover:text-[${COLORS.blueVivid}]`}
                 style={{
                   marginBottom: px(41),
                   fontSize: px(15),
@@ -362,7 +367,7 @@ export const GuestCard = ({ reserve, guest }) => {
                 width: px(50),
                 height: px(50),
                 borderRadius: px(50),
-                backgroundColor: '#0A84FE',
+                backgroundColor: COLORS.blueVivid,
               }}
             >
               <Icon
@@ -370,7 +375,7 @@ export const GuestCard = ({ reserve, guest }) => {
                 width={px(18.51)}
                 height={px(23.873)}
                 viewBox="0 0 18.51 23.873"
-                fill="#FFFFFF"
+                fill={COLORS.white}
                 type={TypesIcon.PENSIL}
               />
             </div>
@@ -386,7 +391,7 @@ export const GuestCard = ({ reserve, guest }) => {
               marginBottom: px(10),
               fontSize: px(10),
               lineHeight: px(14),
-              color: '#ffffff',
+              color: COLORS.white,
               opacity: 0.5,
             }}
           >
@@ -412,7 +417,11 @@ export const GuestCard = ({ reserve, guest }) => {
               width={px(55.3)}
               height={px(55.3)}
               viewBox="0 0 31 31"
-              fill={favorites?.map(f => f.event?.id).includes(object?.id) ? '#39CA24' : '#FFF'}
+              fill={
+                favorites?.map(f => f.event?.id).includes(object?.id)
+                  ? COLORS.strongLimeGreen
+                  : COLORS.white
+              }
             />
           </div>
           <p
@@ -421,7 +430,7 @@ export const GuestCard = ({ reserve, guest }) => {
               marginBottom: px(10),
               fontSize: px(10),
               lineHeight: px(14),
-              color: '#ffffff',
+              color: COLORS.white,
               opacity: 0.5,
             }}
           >
@@ -436,7 +445,7 @@ export const GuestCard = ({ reserve, guest }) => {
                 viewBox: '0 0 39.782 39.694',
                 width: px(28.86),
                 height: px(28.8),
-                className: '[&_*]:!stroke-[#0A84FE]',
+                className: `[&_*]:!stroke-[${COLORS.blueVivid}]`,
               }}
             />
           </div>
@@ -446,7 +455,7 @@ export const GuestCard = ({ reserve, guest }) => {
               marginBottom: px(10),
               fontSize: px(10),
               lineHeight: px(14),
-              color: '#ffffff',
+              color: COLORS.white,
               opacity: 0.5,
             }}
           >
@@ -456,13 +465,13 @@ export const GuestCard = ({ reserve, guest }) => {
             <CircleButton
               onClick={() => {}}
               style={{ width: px(60), height: px(60), opacity: 0.5 }}
-              className="!group-active:[&_*]:fill-[#0A84FE] ![&_*]:!fill-[#0A84FE]"
+              className={`!group-active:[&_*]:fill-[${COLORS.blueVivid}] ![&_*]:!fill-[${COLORS.blueVivid}]`}
               icon={{
                 type: TypesIcon.DIAGRAMS,
                 viewBox: '0 0 61.584 34.768',
                 width: px(36.78),
                 height: px(20.76),
-                className: '[&_*]:!stroke-[#0A84FE] [&_*]:!fill-[#FFFFFF]',
+                className: `[&_*]:!stroke-[${COLORS.blueVivid}] [&_*]:!fill-[${COLORS.white}F]`,
               }}
             />
           </div>
