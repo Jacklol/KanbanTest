@@ -54,6 +54,9 @@ import { Calendar } from '../../shared/calendar';
 import { CalendarWrapper } from '../../shared/calendar-wrapper';
 import { Header } from '../../shared/header';
 import { Sector } from '../sector';
+import { placeTypes } from '@/new-architecture/constants/types';
+import { surchargeReservation } from '@api/booking';
+import CalendarSearchHint from '../../../shared/calendar-search-hint/calendar-search-hint';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
@@ -1327,7 +1330,7 @@ export const SectorSelection = () => {
       counterGuests,
       counterHelpers,
       customRates,
-      configTariff: { custumTarifData, isCaughtValue, withNorm, withoutNorm },
+      configTariff: { isCaughtValue, withNorm, withoutNorm },
     } = filterData ?? {};
 
     const data = {
@@ -1356,31 +1359,22 @@ export const SectorSelection = () => {
           const { penalty, reservationId } = JSON.parse(response?.payload?.data?.message);
 
           const options = { ...penaltyModalOptions };
+
+          surchargeReservation(reservationId)
+            .then(res => {
+              const {
+                data: {
+                  data: { paymentLink },
+                },
+              } = res;
+
+              options.paymentLink = paymentLink;
+            })
+            .catch(error => console.error(error));
+
           options.show = true;
-          options.children = (
-            <div className="flex items-center justify-center" style={{}}>
-              <p
-                className="text-center font-normal"
-                style={{
-                  width: px(256),
-                  height: px(92),
-                  fontSize: px(20),
-                }}
-              >
-                Бронирование недоступно. Имеется задолженность {penalty} рублей Бронь{' '}
-                <Link
-                  className="font-normal"
-                  style={{
-                    color: '#0A84FE',
-                  }}
-                  to={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${object?.id}/reservation/${reservationId}`}
-                  target="_blank"
-                >
-                  {reservationId}
-                </Link>
-              </p>
-            </div>
-          );
+          options.reservationId = reservationId;
+          options.penalty = penalty;
 
           setPenaltyModalOptions(options);
           return;
@@ -1672,7 +1666,7 @@ export const SectorSelection = () => {
                   >
                     {isShowSectors && (
                       <div>
-                        {isHorisontalSectorView && (
+                        {isHorisontalSectorView ? (
                           <div
                             style={{
                               order: isObjectSearch ? 0 : 1,
@@ -1703,6 +1697,29 @@ export const SectorSelection = () => {
                                 </SwiperSlide>
                               ))}
                             </Swiper>
+                          </div>
+                        ) : (
+                          <div
+                            className="grid grid-cols-3"
+                            style={{
+                              order: isObjectSearch ? 0 : 1,
+                            }}
+                          >
+                            {filteredSectors.map(item => (
+                              <div
+                                key={
+                                  selectedSector &&
+                                  filterData?.seletedTariff.type === PeriodType.HOUR
+                                    ? item?.time?.id
+                                    : item?.id
+                                }
+                                style={{
+                                  height: px(100),
+                                }}
+                              >
+                                {renderSector(item)}
+                              </div>
+                            ))}
                           </div>
                         )}
                       </div>
@@ -1760,66 +1777,29 @@ export const SectorSelection = () => {
                   </>
                 )}
               </div>
-              {isObjectSearch
-                ? !selectedSector?.id && (
-                    <div
-                      className="opacity-50"
-                      style={{
-                        color: 'white',
-                        paddingTop: px(29),
-                      }}
-                    >
-                      <h3
-                        className="font-light"
-                        style={{
-                          fontSize: px(32),
-                          marginBottom: px(6),
-                          lineHeight: px(18),
-                        }}
-                      >
-                        Поиск по объекту
-                      </h3>
-                      <p
-                        className="font-normal"
-                        style={{
-                          fontSize: px(15),
-                        }}
-                      >
-                        Чтобы загрузить свободные даты, выберите нажатием нужный объект
-                      </p>
-                    </div>
-                  )
-                : !calendarData && (
-                    <div
-                      className="opacity-50"
-                      style={{
-                        color: 'white',
-                        paddingTop: px(29),
-                      }}
-                    >
-                      <h3
-                        className="font-light"
-                        style={{
-                          fontSize: px(32),
-                          marginBottom: px(6),
-                          lineHeight: px(18),
-                        }}
-                      >
-                        Поиск по дате
-                      </h3>
-                      <p
-                        className="font-normal"
-                        style={{
-                          fontSize: px(15),
-                        }}
-                      >
-                        Чтобы загрузить объекты, выберите нажатием нужные даты, прокручивая влево -
+              <div
+                className="absolute"
+                style={{
+                  top: px(250),
+                }}
+              >
+                {isObjectSearch ? (
+                  <CalendarSearchHint
+                    show={!selectedSector?.id && isHorisontalSectorView}
+                    title="Поиск по объекту"
+                    description="Чтобы загрузить свободные даты, выберите нажатием нужный объект"
+                  />
+                ) : (
+                  <CalendarSearchHint
+                    show={!calendarData?.startDate}
+                    title="Поиск по дате"
+                    description="Чтобы загрузить объекты, выберите нажатием нужные даты, прокручивая влево -
                         вправо, календарную сетку. Параметры заезда и выезда отобразятся на
                         календаре если выделить объект нажатием. Синим цветом отображается итоговая
-                        сумма
-                      </p>
-                    </div>
-                  )}
+                        сумма"
+                  />
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -2207,13 +2187,38 @@ export const SectorSelection = () => {
             const options = { ...penaltyModalOptions };
             options.show = !options.show;
             setPenaltyModalOptions(options);
+            window.location.href = options.paymentLink;
           }}
           onClickButtonClose={() => {
             const options = { ...penaltyModalOptions };
             options.show = !options.show;
             setPenaltyModalOptions(options);
           }}
-          children={penaltyModalOptions.children}
+          children={
+            <div className="flex items-center justify-center" style={{}}>
+              <p
+                className="text-center font-normal"
+                style={{
+                  width: px(256),
+                  height: px(92),
+                  fontSize: px(20),
+                }}
+              >
+                Бронирование недоступно. Имеется задолженность {penaltyModalOptions?.penalty} рублей
+                Бронь{' '}
+                <Link
+                  className="font-normal"
+                  style={{
+                    color: '#0A84FE',
+                  }}
+                  to={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${object?.id}/reservation/${penaltyModalOptions?.reservationId}`}
+                  target="_blank"
+                >
+                  {penaltyModalOptions.reservationId}
+                </Link>
+              </p>
+            </div>
+          }
           buttonLeftText="Нет"
           buttonRightText="Оплатить"
         />
