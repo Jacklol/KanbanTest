@@ -60,6 +60,7 @@ import { Calendar } from '../../shared/calendar';
 import { CalendarWrapper } from '../../shared/calendar-wrapper';
 import { Header } from '../../shared/header';
 import { Sector } from '../sector';
+import { IconInMenu } from '../../shared/icon-in-menu';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
@@ -1268,66 +1269,6 @@ export const SectorSelection = () => {
     }
   }, [selectedSector, JSON.stringify(multySelectSectors), JSON.stringify(multySelectSectorsTime)]);
 
-  const renderIconInMenu = useMemo(() => {
-    if (pageType === LocationTypes.SERVICE) {
-      return (
-        <Icon
-          type={TypesIcon.SPINNINGICONFILLED}
-          viewBox="0 0 29.05 30.988"
-          width={px(30.31)}
-          height={px(28.63)}
-          style={{
-            color: '#fff',
-          }}
-        />
-      );
-    }
-    if (
-      multySelectSectors?.length > 1 ||
-      (multySelectSectors?.length === 0 && !selectedSector?.id)
-    ) {
-      return (
-        <Icon
-          type={TypesIcon.SHORE}
-          viewBox="0 0 30.31 28.63"
-          width={px(30.31)}
-          height={px(28.63)}
-        />
-      );
-    }
-
-    if (selectedSector?.id && iconMode('white')) {
-      return iconMode('white');
-    }
-
-    if (!selectedSector?.id && iconMode('white')) {
-      if (locationSelected?.type === LocationTypes.SERVICE) {
-        return (
-          <Icon
-            type={TypesIcon.FISHINGRODICON}
-            viewBox="0 0 30.31 28.63"
-            width={px(30.31)}
-            height={px(28.63)}
-          />
-        );
-      }
-      if (locationSelected?.type === LocationTypes.FISHING) {
-        return (
-          <Icon
-            type={TypesIcon.SHORE}
-            viewBox="0 0 30.31 28.63"
-            width={px(30.31)}
-            height={px(28.63)}
-          />
-        );
-      }
-    }
-
-    return (
-      <Icon type={TypesIcon.SHORE} viewBox="0 0 30.31 28.63" width={px(30.31)} height={px(28.63)} />
-    );
-  }, [locationSelected, iconMode, selectedSector?.id, multySelectSectors]);
-
   const setDataPreview = () => {
     const {
       counterService,
@@ -1564,7 +1505,13 @@ export const SectorSelection = () => {
                     opacity: isObjectSearch ? '100%' : '50%',
                   }}
                 >
-                  {renderIconInMenu}
+                  <IconInMenu
+                    multySelectSectors={multySelectSectors}
+                    activeFilters={filterData?.activeFilters}
+                    iconMode={iconMode}
+                    selectedSector={selectedSector}
+                    locationSelected={locationSelected}
+                  />
                   {showIconPlus && (
                     <div
                       className="absolute"
@@ -1680,11 +1627,11 @@ export const SectorSelection = () => {
                             <Swiper
                               spaceBetween={3}
                               slidesPerView={3}
-                              style={{ marginTop: px(-5), marginLeft: px(-5) }}
+                              style={{ marginTop: px(-5), marginLeft: px(0) }}
                             >
                               {filteredSectors.map(item => (
                                 <SwiperSlide
-                                  style={{ paddingTop: px(5), paddingLeft: px(5) }}
+                                  style={{ paddingTop: px(5), paddingLeft: px(0) }}
                                   key={
                                     selectedSector &&
                                     filterData?.seletedTariff.type === PeriodType.HOUR
@@ -1696,6 +1643,7 @@ export const SectorSelection = () => {
                                     style={{
                                       height: px(100),
                                     }}
+                                    className="flex items-end justify-end"
                                   >
                                     {renderSector(item)}
                                   </div>
@@ -1721,6 +1669,7 @@ export const SectorSelection = () => {
                                 style={{
                                   height: px(100),
                                 }}
+                                className="flex items-end justify-end"
                               >
                                 {renderSector(item)}
                               </div>
@@ -1772,6 +1721,7 @@ export const SectorSelection = () => {
                               style={{
                                 height: px(100),
                               }}
+                              className="flex items-end justify-end"
                             >
                               {renderSector(item)}
                             </div>

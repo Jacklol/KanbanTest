@@ -1,0 +1,58 @@
+/* eslint-disable react/jsx-no-useless-fragment */
+import TypesIcon from '@types/TypesIcon';
+import { px } from '@utils/px';
+import React from 'react';
+
+import { Icon } from '../../../shared/icon';
+import { COLORS } from '@colors';
+import { IconsType, LocationTypes } from '../../constants/types';
+
+export const IconInMenu = ({
+  multySelectSectors,
+  selectedSector,
+  iconMode,
+  activeFilters,
+  locationSelected,
+}) => {
+  if (locationSelected?.type === LocationTypes.SERVICE) {
+    return (
+      <Icon
+        type={TypesIcon.SPINNINGICONFILLED}
+        viewBox="0 0 29.05 30.988"
+        width={px(30.31)}
+        height={px(28.63)}
+        style={{
+          color: COLORS.white,
+        }}
+      />
+    );
+  }
+
+  if (locationSelected?.type === LocationTypes.REST) {
+    return IconsType?.[activeFilters?.[0]]?.icon;
+  }
+
+  if (locationSelected?.type === LocationTypes.FISHING) {
+    if (
+      ((multySelectSectors?.length > 1 || activeFilters?.length > 1) && !selectedSector) ||
+      (multySelectSectors?.length > 1 && selectedSector)
+    ) {
+      return (
+        <Icon
+          type={TypesIcon.SHORE}
+          viewBox="0 0 30.31 28.63"
+          width={px(30.31)}
+          height={px(28.63)}
+        />
+      );
+    }
+
+    if (selectedSector) return iconMode(COLORS.white);
+
+    if (activeFilters?.length === 1 && !selectedSector)
+      return IconsType?.[activeFilters?.[0]]?.icon;
+  }
+  return null;
+};
+
+export default IconInMenu;
