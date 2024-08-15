@@ -1504,6 +1504,7 @@ export const SectorSelection = () => {
                     activeFilters={filterData?.activeFilters}
                     iconMode={iconMode}
                     selectedSector={selectedSector}
+                    locationSelected={locationSelected}
                   />
                   {showIconPlus && (
                     <div

@@ -1,22 +1,18 @@
 /* eslint-disable react/jsx-no-useless-fragment */
 import TypesIcon from '@types/TypesIcon';
 import { px } from '@utils/px';
-import React, { useMemo } from 'react';
+import React from 'react';
 
 import { Icon } from '../../../shared/icon';
 import { IconsType, LocationTypes } from '../../constants/types';
-import { useBooking } from '../../hooks';
 
-export const IconInMenu = ({ multySelectSectors, selectedSector, iconMode, activeFilters }) => {
-  const {
-    data: { locations, selectedLocationId },
-  } = useBooking();
-
-  const locationSelected = useMemo(
-    () => locations?.find(item => item.id === selectedLocationId),
-    [selectedLocationId, locations],
-  );
-
+export const IconInMenu = ({
+  multySelectSectors,
+  selectedSector,
+  iconMode,
+  activeFilters,
+  locationSelected,
+}) => {
   if (locationSelected?.type === LocationTypes.SERVICE) {
     return (
       <Icon
