@@ -91,44 +91,17 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
                         locations?.find(loc => loc?.id === selectedLocationId).type !== 'FISHING' &&
                           cost,
                       ),
-                      Number(isCaught && caughtValue),
-                      Number(isHelp && helpValue),
-                      Number(isWithNorm && withNormValue),
-                      Number(isWithoutNorm && withoutNormValue),
+                      Number(isCaught && Number(caughtValue) + Number(cost)),
+                      Number(isHelp && Number(helpValue) + Number(cost)),
+                      Number(isWithNorm && Number(withNormValue) + Number(cost)),
+                      Number(isWithoutNorm && Number(withoutNormValue) + Number(cost)),
                       Math?.min(
                         ...customRates.map(cr =>
                           Number(cr.checked && Number(cr.value) + Number(cost)),
                         ),
                       ),
                     ].filter(item => item !== 0),
-                  ) === Number.POSITIVE_INFINITY
-                    ? 0
-                    : Math?.min(
-                        ...[
-                          /* !isCaught &&
-                          !isHelp &&
-                          !isWithNorm &&
-                          !isWithoutNorm &&
-                          Math?.min(
-                            ...customRates.map(cr => Number(cr.checked && Number(cr.value))),
-                          ) === Number.POSITIVE_INFINITY
-                            ? Number(cost)
-                            : 0, */
-                          Number(
-                            locations?.find(loc => loc?.id === selectedLocationId).type !==
-                              'FISHING' && cost,
-                          ),
-                          Number(isCaught && Number(caughtValue) + Number(cost)),
-                          Number(isHelp && Number(helpValue) + Number(cost)),
-                          Number(isWithNorm && Number(withNormValue) + Number(cost)),
-                          Number(isWithoutNorm && Number(withoutNormValue) + Number(cost)),
-                          Math?.min(
-                            ...customRates.map(cr =>
-                              Number(cr.checked && Number(cr.value) + Number(cost)),
-                            ),
-                          ),
-                        ].filter(item => item !== 0),
-                      ),
+                  ),
               ),
           )
         : undefined,

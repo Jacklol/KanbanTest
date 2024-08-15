@@ -600,7 +600,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
             sector?.discount ? 'text-[#FF0000]' : 'text-[#0A84FE]'
           }`}
         >
-          {sector?.price}
+          {sector?.price === Number.POSITIVE_INFINITY ? null : sector?.price}
         </p>
       )}
     </div>
