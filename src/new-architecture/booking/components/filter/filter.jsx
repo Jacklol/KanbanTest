@@ -17,7 +17,7 @@ import { Header } from '../../shared/header';
 export const Filter = () => {
   const {
     setData: setBooking,
-    data: { filterData, locations, object, selectedLocationId },
+    data: { filterData, locations, object, selectedLocationId, user, pauseSportPageType },
   } = useBooking();
 
   const navigate = useNavigate();
@@ -31,9 +31,8 @@ export const Filter = () => {
   const [withNorm, setWithNorm] = useState(false);
   const [withoutNorm, setWithoutNorm] = useState(false);
   const [custumTarifData, setCustumTarifData] = useState(false);
-
   const [promotion, setPromotion] = useState(0);
-
+  const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
   const resetAllCheckboxeds = () => {
     setIsCaughtValue(false);
     setWithNorm(false);
@@ -648,8 +647,16 @@ export const Filter = () => {
             style={{ gap: px(10), height: px(150) }}
           >
             {periods.map(period => {
-              const { isCaught, isHelp, isWithNorm, isWithoutNorm, customRates, id, priceType } =
-                period ?? {};
+              const {
+                isCaught,
+                isHelp,
+                isWithNorm,
+                isWithoutNorm,
+                customRates,
+                id,
+                priceType,
+                type,
+              } = period ?? {};
 
               const getDisabled = () => {
                 if (selectedLocations?.type === LocationTypes.FISHING)
@@ -662,7 +669,7 @@ export const Filter = () => {
                   );
                 return false;
               };
-
+              
               return (
                 <div key={id ?? Math.random()}>
                   <TariffCard
@@ -681,7 +688,14 @@ export const Filter = () => {
                     startTime=" "
                     endTime=" "
                     typeTime={priceType}
-                    disabled={getDisabled()}
+                    disabled={
+                      isUserOwnerObject &&
+                      selectedLocations?.type === LocationTypes.REST &&
+                      pauseSportPageType === LocationTypes.PAUSE &&
+                      type === PeriodType.HOUR
+                        ? true
+                        : getDisabled()
+                    }
                     bgClassName="transparent rounded-[15%] border-[1px] border-solid border-[#444444]"
                     priceColor="#0A84FE"
                     showCostCaption={false}

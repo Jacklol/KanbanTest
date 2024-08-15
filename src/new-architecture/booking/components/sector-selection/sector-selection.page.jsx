@@ -722,6 +722,7 @@ export const SectorSelection = () => {
     if (isUserOwnerObject === false) {
       return false;
     }
+
     let result = false;
 
     if (
