@@ -1,8 +1,10 @@
 /* eslint-disable import/no-unresolved */
 // eslint-disable-next-line import/no-unresolved
 import { setObjectReservationsPreview } from '@actions/booking';
+import { surchargeReservation } from '@api/booking';
 import bgBlue from '@assets/images/bg-blue.jpg';
 import { ClosePopupLine } from '@assets/svgs/close-popup-line';
+import COLORS from '@colors';
 import { CustomAlert } from '@components';
 import { Checkbox } from '@components/checkbox';
 import { Search } from '@components/search';
@@ -16,6 +18,9 @@ import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 // eslint-disable-next-line import/no-unresolved
 import { Swiper, SwiperSlide } from 'swiper/react';
+
+import { placeTypes } from '@/new-architecture/constants/types';
+
 import {
   AlcoveIcon,
   AwningIcon,
@@ -41,6 +46,7 @@ import {
 import { BoatIcon } from '../../../profile/offers/components/fishing-menu/components/sector/icons/boat';
 import { mapSectorToFields } from '../../../profile/offers/helpers/sector.helpers';
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
+import { CalendarSearchHint } from '../../../shared/calendar-search-hint/calendar-search-hint';
 import { DraggableModal, Modal } from '../../../shared/modal';
 import {
   IconsType,
@@ -54,10 +60,7 @@ import { Calendar } from '../../shared/calendar';
 import { CalendarWrapper } from '../../shared/calendar-wrapper';
 import { Header } from '../../shared/header';
 import { Sector } from '../sector';
-import { placeTypes } from '@/new-architecture/constants/types';
-import { surchargeReservation } from '@api/booking';
-import CalendarSearchHint from '../../../shared/calendar-search-hint/calendar-search-hint';
-import COLORS from '@colors';
+import { IconInMenu } from '../../shared/icon-in-menu';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
@@ -721,6 +724,7 @@ export const SectorSelection = () => {
     if (isUserOwnerObject === false) {
       return false;
     }
+
     let result = false;
 
     if (
@@ -932,7 +936,7 @@ export const SectorSelection = () => {
      */
     setShowButtonSportPauseForOwner(INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER);
     setShowButtonSportPauseForClient(null);
-
+    console.log('value', value);
     setCalendarData(value);
 
     setBooking({
@@ -1161,6 +1165,7 @@ export const SectorSelection = () => {
     [selectedSector],
   );
 
+  // eslint-disable-next-line consistent-return
   const renderHeaderRightIcon = useMemo(() => {
     const onClickHandler = () => {
       if (multySelectSectors.length > 0) {
@@ -1309,66 +1314,6 @@ export const SectorSelection = () => {
     }
   }, [selectedSector, JSON.stringify(multySelectSectors), JSON.stringify(multySelectSectorsTime)]);
 
-  const renderIconInMenu = useMemo(() => {
-    if (pageType === LocationTypes.SERVICE) {
-      return (
-        <Icon
-          type={TypesIcon.SPINNINGICONFILLED}
-          viewBox="0 0 29.05 30.988"
-          width={px(30.31)}
-          height={px(28.63)}
-          style={{
-            color: '#fff',
-          }}
-        />
-      );
-    }
-    if (
-      multySelectSectors?.length > 1 ||
-      (multySelectSectors?.length === 0 && !selectedSector?.id)
-    ) {
-      return (
-        <Icon
-          type={TypesIcon.SHORE}
-          viewBox="0 0 30.31 28.63"
-          width={px(30.31)}
-          height={px(28.63)}
-        />
-      );
-    }
-
-    if (selectedSector?.id && iconMode('white')) {
-      return iconMode('white');
-    }
-
-    if (!selectedSector?.id && iconMode('white')) {
-      if (locationSelected?.type === LocationTypes.SERVICE) {
-        return (
-          <Icon
-            type={TypesIcon.FISHINGRODICON}
-            viewBox="0 0 30.31 28.63"
-            width={px(30.31)}
-            height={px(28.63)}
-          />
-        );
-      }
-      if (locationSelected?.type === LocationTypes.FISHING) {
-        return (
-          <Icon
-            type={TypesIcon.SHORE}
-            viewBox="0 0 30.31 28.63"
-            width={px(30.31)}
-            height={px(28.63)}
-          />
-        );
-      }
-    }
-
-    return (
-      <Icon type={TypesIcon.SHORE} viewBox="0 0 30.31 28.63" width={px(30.31)} height={px(28.63)} />
-    );
-  }, [locationSelected, iconMode, selectedSector?.id, multySelectSectors]);
-
   const setDataPreview = () => {
     const {
       counterService,
@@ -1478,6 +1423,7 @@ export const SectorSelection = () => {
     setShowSearch(false);
   };
 
+  // eslint-disable-next-line consistent-return
   const showIconPlus = useMemo(() => {
     if (pageType === LocationTypes.SERVICE) {
       return true;
@@ -1508,13 +1454,13 @@ export const SectorSelection = () => {
     resetSelectedData();
   }, [isObjectSearch]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setTimeout(() => {
       if (calendarData?.startDate !== null && calendarData?.endDate !== null) {
         controller?.jumpToDate(new Date(calendarData?.startDate));
       }
     });
-  }, [calendarData, selectedSector]);
+  }, [showCalendarModal]);
 
   return (
     <main style={{ background: 'none', height: '100dvh' }}>
@@ -1604,7 +1550,13 @@ export const SectorSelection = () => {
                     opacity: isObjectSearch ? '100%' : '50%',
                   }}
                 >
-                  {renderIconInMenu}
+                  <IconInMenu
+                    multySelectSectors={multySelectSectors}
+                    activeFilters={filterData?.activeFilters}
+                    iconMode={iconMode}
+                    selectedSector={selectedSector}
+                    locationSelected={locationSelected}
+                  />
                   {showIconPlus && (
                     <div
                       className="absolute"
@@ -1720,11 +1672,11 @@ export const SectorSelection = () => {
                             <Swiper
                               spaceBetween={3}
                               slidesPerView={3}
-                              style={{ marginTop: px(-5), marginLeft: px(-5) }}
+                              style={{ marginTop: px(-5), marginLeft: px(0) }}
                             >
                               {filteredSectors.map(item => (
                                 <SwiperSlide
-                                  style={{ paddingTop: px(5), paddingLeft: px(5) }}
+                                  style={{ paddingTop: px(5), paddingLeft: px(0) }}
                                   key={
                                     selectedSector &&
                                     filterData?.seletedTariff.type === PeriodType.HOUR
@@ -1736,6 +1688,7 @@ export const SectorSelection = () => {
                                     style={{
                                       height: px(100),
                                     }}
+                                    className="flex items-end justify-end"
                                   >
                                     {renderSector(item)}
                                   </div>
@@ -1761,6 +1714,7 @@ export const SectorSelection = () => {
                                 style={{
                                   height: px(100),
                                 }}
+                                className="flex items-end justify-end"
                               >
                                 {renderSector(item)}
                               </div>
@@ -1812,6 +1766,7 @@ export const SectorSelection = () => {
                               style={{
                                 height: px(100),
                               }}
+                              className="flex items-end justify-end"
                             >
                               {renderSector(item)}
                             </div>
@@ -2228,7 +2183,6 @@ export const SectorSelection = () => {
       {penaltyModalOptions?.show && (
         <CustomAlert
           onClickButtonSubmit={() => {
-            // TODO: move to robocassa
             const options = { ...penaltyModalOptions };
             options.show = !options.show;
             setPenaltyModalOptions(options);
@@ -2239,6 +2193,7 @@ export const SectorSelection = () => {
             options.show = !options.show;
             setPenaltyModalOptions(options);
           }}
+          /* eslint-disable-next-line react/no-children-prop */
           children={
             <div className="flex items-center justify-center" style={{}}>
               <p
