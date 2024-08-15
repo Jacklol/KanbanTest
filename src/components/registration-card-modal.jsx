@@ -2,11 +2,10 @@ import { getRegistrationCard } from '@actions/profile';
 import { getFeedbackAverageTotal } from '@api/booking';
 import { addLeadingZeros } from '@constants/Function';
 import { px } from '@constants/Px/index';
+import { TypesIcon } from '@types/TypesIcon';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
-
-import { TypesIcon } from '@/types/TypesIcon';
 
 import { ClubCardViewModal } from '../new-architecture/shared/modal';
 import { Banner } from './banner';
@@ -14,6 +13,8 @@ import { Icon } from './Icon';
 import { LoaderComponent } from './loader';
 import { Modal } from './portals';
 import { Slider } from './slider';
+
+const rating = [1, 2, 3, 4, 5];
 
 export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, eventId } }) => {
   const dispatch = useDispatch();
@@ -145,17 +146,17 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                 }}
                 aria-hidden
               >
-                <div
+                <button
+                  type="button"
                   className="flex flex-row"
                   style={{ gap: px(4.7) }}
-                  aria-hidden
                   onClick={navigateToFeedbackPage}
                 >
-                  {[1, 2, 3, 4, 5].map(e => (
+                  {rating.map(star => (
                     <Icon
-                      key={e}
+                      key={star}
                       type={
-                        rank >= e - 0.5
+                        rank >= star - 0.5
                           ? TypesIcon.LITTLEFEEDBACKSTARFILL
                           : TypesIcon.LITTLEFEEDBACKSTARBORDER
                       }
@@ -164,7 +165,7 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                       viewBox="0 0 15 16"
                     />
                   ))}
-                </div>
+                </button>
                 {/* <p>10</p>
                 <p>Отзывов</p> */}
               </div>
@@ -251,8 +252,8 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                     </h4>
                     {registrationCardInformation?.clubCards?.length > 0
                       ? registrationCardInformation?.clubCards?.map(item => (
-                          <div
-                            aria-hidden
+                          <button
+                            type="button"
                             key={item?.id}
                             className="flex items-center justify-start"
                             style={{ gap: px(40) }}
@@ -263,7 +264,7 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                           >
                             <p className="font-normal text-[#0A84FE]">{item?.id}</p>
                             <p className="font-normal text-[#0A84FE]">{item?.card?.name}</p>
-                          </div>
+                          </button>
                         ))
                       : ''}
                   </div>

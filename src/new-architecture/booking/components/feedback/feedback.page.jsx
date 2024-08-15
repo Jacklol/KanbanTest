@@ -4,7 +4,7 @@ import { createFeedback, deleteFeedback, getFeedbackAverage } from '@api/booking
 import { Button, CustomAlert, FeedbackStar, LoaderComponent, Main } from '@components';
 import { feedbackComponentCriterion } from '@constants/Component';
 import { px } from '@utils';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
 export const UserFeedbackPage = () => {
@@ -30,9 +30,9 @@ export const UserFeedbackPage = () => {
   const arr = [1, 2, 3, 4, 5];
 
   const onSubmit = async e => {
+    e.preventDefault();
     setShowSend(false);
     setIsLoading(true);
-    e.preventDefault();
     try {
       const { guarantees, cleanliness, silence, payment, rules } = estimate;
       await createFeedback({
@@ -52,10 +52,7 @@ export const UserFeedbackPage = () => {
     }
   };
 
-  const isRatingListFull = useMemo(
-    () => !Object.values(estimate).every(num => num > 0),
-    [JSON.stringify(estimate)],
-  );
+  const isRatingListFull = !Object.values(estimate).every(num => num > 0);
 
   useEffect(() => {
     if (state?.profileId && !state.editable)
@@ -81,7 +78,7 @@ export const UserFeedbackPage = () => {
 
   return (
     <>
-      {isLoading && <LoaderComponent />}
+      {isLoading === true ? <LoaderComponent /> : null}
       <Main
         feedback
         title="Оценка"
@@ -91,38 +88,64 @@ export const UserFeedbackPage = () => {
         withUserId={state?.profileId}
         paddingBottom={60}
       >
-        {state?.editable && (
-          <div className="flex-column flex" style={{ gap: px(10), marginTop: px(36) }}>
-            {feedbackComponentCriterion.map(item => (
-              <div
-                key={item.id}
-                className="flex flex-row items-center justify-between"
-                style={{ height: px(31) }}
-              >
-                <p className="font-normal" style={{ fontSize: px(15), lineHeight: px(20) }}>
-                  {item.title}
-                </p>
+        {state?.editable === true ? (
+          <>
+            <div className="flex-column flex" style={{ gap: px(10), marginTop: px(36) }}>
+              {feedbackComponentCriterion.map(item => (
                 <div
-                  className="flex flex-row items-center justify-center"
-                  style={{ marginTop: px(18), marginBottom: px(18), gap: px(10) }}
+                  key={item.id}
+                  className="flex flex-row items-center justify-between"
+                  style={{ height: px(31) }}
                 >
-                  {arr.map(e => (
-                    <FeedbackStar
-                      key={e}
-                      starId={e}
-                      objectKey={item.objectKey}
-                      estimate={estimate}
-                      setEstimate={setEstimate}
-                      createObjectFeedback
-                    />
-                  ))}
+                  <p className="font-normal" style={{ fontSize: px(15), lineHeight: px(20) }}>
+                    {item.title}
+                  </p>
+                  <div
+                    className="flex flex-row items-center justify-center"
+                    style={{ marginTop: px(18), marginBottom: px(18), gap: px(10) }}
+                  >
+                    {arr.map(star => (
+                      <FeedbackStar
+                        key={star}
+                        starId={star}
+                        objectKey={item.objectKey}
+                        estimate={estimate}
+                        setEstimate={setEstimate}
+                        createObjectFeedback
+                      />
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {!state?.editable && (
+              ))}
+            </div>
+            <Button
+              className="w-full"
+              borderRadius={5}
+              marginTop={20}
+              fontSize={24}
+              lineHeight={32}
+              height={60}
+              disabled={isRatingListFull}
+              onClick={() => setShowSend(true)}
+            >
+              Отправить
+            </Button>
+            <button
+              type="button"
+              onClick={() => setShowDelete(true)}
+              className="w-full"
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+                color: '#0A84FE',
+                marginTop: px(20),
+                textAlign: 'center',
+              }}
+            >
+              Очистить свои прошлые оценки
+            </button>
+          </>
+        ) : (
           <div
             className="flex-column flex"
             style={{ gap: px(10), marginTop: px(36), marginBottom: px(20) }}
@@ -140,10 +163,10 @@ export const UserFeedbackPage = () => {
                   className="flex flex-row items-center justify-center"
                   style={{ marginTop: px(18), marginBottom: px(18), gap: px(10) }}
                 >
-                  {arr.map(e => (
+                  {arr.map(star => (
                     <FeedbackStar
-                      key={e}
-                      starId={e}
+                      key={star}
+                      starId={star}
                       objectKey={item.objectKey}
                       objectFeedback
                       feedbackEstimate={reviews}
@@ -154,48 +177,17 @@ export const UserFeedbackPage = () => {
             ))}
           </div>
         )}
-
-        {state?.editable && (
-          <Button
-            className="w-full"
-            borderRadius={5}
-            marginTop={20}
-            fontSize={24}
-            lineHeight={32}
-            height={60}
-            disabled={isRatingListFull}
-            onClick={() => setShowSend(true)}
-          >
-            Отправить
-          </Button>
-        )}
-
-        {state?.editable && (
-          <div
-            aria-hidden
-            onClick={() => setShowDelete(true)}
-            className="w-full"
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-              color: '#0A84FE',
-              marginTop: px(20),
-              textAlign: 'center',
-            }}
-          >
-            Очистить свои прошлые оценки
-          </div>
-        )}
       </Main>
-      {showSend && (
+
+      {showSend === true ? (
         <CustomAlert
           onClickButtonSubmit={onSubmit}
           title="Спасибо за оценку"
           single
           buttonRightText="Ок"
         />
-      )}
-      {showDelete && (
+      ) : null}
+      {showDelete === true ? (
         <CustomAlert
           onClickButtonSubmit={async () => {
             await deleteFeedback({ eventId: state.eventId, profileId: state.profileId });
@@ -206,7 +198,7 @@ export const UserFeedbackPage = () => {
           buttonLeftText="Нет"
           buttonRightText="Да"
         />
-      )}
+      ) : null}
     </>
   );
 };
