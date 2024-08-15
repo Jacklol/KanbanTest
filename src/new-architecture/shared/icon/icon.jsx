@@ -228,6 +228,7 @@ import seven from './icons/seven.svg?react';
 import sevenLite from './icons/seven-lite.svg?react';
 import shipIcon from './icons/ship-icon.svg?react';
 import shore from './icons/shore.svg?react';
+import shoreWhite from './icons/shore-white.svg?react';
 import shoreLandscapeAvatar from './icons/shore_landscape_avatar.svg?react';
 import smallBasket from './icons/small-basket.svg?react';
 import something from './icons/something.svg?react';
@@ -286,6 +287,7 @@ import confitmSreenSmallForButton from './icons/confitm-green-small-for-button.s
 import feedbackStarGreen from './icons/feedback-star-green.svg?react';
 
 const sprite = {
+  [TypesIcon.SHOREWHITE]: shoreWhite,
   [TypesIcon.FEEDBACKSTARGREEN]: feedbackStarGreen,
   [TypesIcon.FEEDBACKBOOKING]: feedbackBooking,
   [TypesIcon.PHONERED]: phoneRed,
