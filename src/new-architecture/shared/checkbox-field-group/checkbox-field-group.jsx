@@ -117,6 +117,7 @@ export const CheckboxFieldGroup = ({
             <CheckboxField
               allowance={allownce}
               {...option}
+              scrollDisable={scrollDisable}
               checked={checked}
               key={option.label}
               onChange={c =>

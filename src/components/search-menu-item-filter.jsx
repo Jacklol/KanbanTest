@@ -13,6 +13,7 @@ import React, {
 } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
+import { LocationTypes } from '@/new-architecture/booking/constants/types';
 
 import {
   getCompetitions,
@@ -42,6 +43,7 @@ import { Checkbox } from './checkbox';
 import { EventsCards } from './events-cards';
 import { RangeSlider } from './range-slider';
 import { StateContext } from './state-provider';
+import { profileTypes } from '@constants/Component';
 
 export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
   const { position } = usePosition();
@@ -77,7 +79,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
   });
   // Объект c type FISHING
   const getDefaultStateMappingObjectFishing = () => ({
-    type: 'FISHING',
+    type: LocationTypes.FISHING,
     place: [],
     landscape: [],
     conditions: [],
@@ -93,7 +95,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
   });
   // Объект c type REST
   const getDefaultStateMappingObjectRest = () => ({
-    type: 'REST',
+    type: LocationTypes.REST,
     landscape: [],
     objects: null,
     conveniences: [],
@@ -105,7 +107,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
   });
   // Объект c type SERVICE
   const getDefaultStateMappingObjectService = () => ({
-    type: 'SERVICE',
+    type: LocationTypes.SERVICE,
     services: [],
     distance: 10_000,
     latitude: position ? position?.latitude?.toString() : '0',
@@ -256,8 +258,8 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
 
   const setFilerData = useCallback(
     debounce(() => {
-      if (selectedItem?.eventType === 'object') {
-        if (type === 'FISHING') {
+      if (selectedItem?.eventType === profileTypes.OBJECT) {
+        if (type === LocationTypes.FISHING) {
           setFilterTotalOptionsFishing(prevState => {
             dispatch(
               getFishingObjects({
@@ -271,7 +273,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
             );
             return prevState;
           });
-        } else if (type === 'REST')
+        } else if (type === LocationTypes.REST)
           setFilterTotalOptionsRest(prevState => {
             dispatch(
               getRestObjects({
@@ -286,7 +288,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
             );
             return prevState;
           });
-        else if (type === 'SERVICE')
+        else if (type === LocationTypes.SERVICE)
           setFilterTotalOptionsService(prevState => {
             dispatch(
               getServiceObjects({
@@ -445,10 +447,10 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
   };
 
   const handleClear = () => {
-    if (type === 'FISHING')
+    if (type === LocationTypes.FISHING)
       setFilterTotalOptionsFishing({
         ...filterTotalOptionsFishing,
-        type: 'FISHING',
+        type: LocationTypes.FISHING,
         place: [],
         landscape: [],
         conditions: [],
@@ -461,10 +463,10 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
         fishType: [],
         fishingType: null,
       });
-    if (type === 'REST')
+    if (type === LocationTypes.REST)
       setFilterTotalOptionsRest({
         ...filterTotalOptionsRest,
-        type: 'REST',
+        type: LocationTypes.REST,
         landscape: [],
         objects: null,
         discountsFilter: null,
@@ -472,10 +474,10 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
         aquazone: [],
         forRest: [],
       });
-    if (type === 'SERVICE')
+    if (type === LocationTypes.SERVICE)
       setFilterTotalOptionsService({
         ...filterTotalOptionsService,
-        type: 'SERVICE',
+        type: LocationTypes.SERVICE,
         services: null,
         discountsFilter: null,
       });
@@ -600,7 +602,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
               />
             </div>
 
-            {selectedItem?.eventType === 'object' && (
+            {selectedItem?.eventType === profileTypes.OBJECT && (
               <div className="flex justify-between" style={{ marginBottom: px(20) }}>
                 <div
                   style={{
@@ -679,7 +681,10 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                     РЫБАЛКА
                   </p>
                   <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
-                    <Checkbox checked={type === 'FISHING'} onChange={() => setType('FISHING')} />
+                    <Checkbox
+                      checked={type === LocationTypes.FISHING}
+                      onChange={() => setType(LocationTypes.FISHING)}
+                    />
                   </div>
                 </div>
 
@@ -760,7 +765,10 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                     ОТДЫХ
                   </p>
                   <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
-                    <Checkbox checked={type === 'REST'} onChange={() => setType('REST')} />
+                    <Checkbox
+                      checked={type === LocationTypes.REST}
+                      onChange={() => setType(LocationTypes.REST)}
+                    />
                   </div>
                 </div>
                 <div
@@ -839,7 +847,10 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                     УСЛУГИ
                   </p>
                   <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
-                    <Checkbox checked={type === 'SERVICE'} onChange={() => setType('SERVICE')} />
+                    <Checkbox
+                      checked={type === LocationTypes.SERVICE}
+                      onChange={() => setType(LocationTypes.SERVICE)}
+                    />
                   </div>
                 </div>
               </div>
@@ -847,7 +858,10 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
 
             <div
               style={{
-                height: selectedItem?.eventType === 'object' && type === 'FISHING' ? 'auto' : 0,
+                height:
+                  selectedItem?.eventType === profileTypes.OBJECT && type === LocationTypes.FISHING
+                    ? 'auto'
+                    : 0,
                 overflow: 'hidden',
               }}
             >
@@ -1197,7 +1211,10 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
 
             <div
               style={{
-                height: selectedItem?.eventType === 'object' && type === 'REST' ? 'auto' : 0,
+                height:
+                  selectedItem?.eventType === profileTypes.OBJECT && type === LocationTypes.REST
+                    ? 'auto'
+                    : 0,
                 overflow: 'hidden',
               }}
             >
@@ -1367,7 +1384,10 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
 
             <div
               style={{
-                height: selectedItem?.eventType === 'object' && type === 'SERVICE' ? 'auto' : 0,
+                height:
+                  selectedItem?.eventType === profileTypes.OBJECT && type === LocationTypes.SERVICE
+                    ? 'auto'
+                    : 0,
                 overflow: 'hidden',
               }}
             >
@@ -1465,9 +1485,9 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                 Применить
               </Button>
               <ScrollButtonsContainer>
-                {((type === 'FISHING' && isFishing) ||
-                  (type === 'REST' && isRest) ||
-                  (type === 'SERVICE' && isService) ||
+                {((type === LocationTypes.FISHING && isFishing) ||
+                  (type === LocationTypes.REST && isRest) ||
+                  (type === LocationTypes.SERVICE && isService) ||
                   isCompetition ||
                   isGuide) && (
                   <CircleButton
