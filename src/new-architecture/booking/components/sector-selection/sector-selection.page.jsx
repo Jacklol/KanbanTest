@@ -56,6 +56,7 @@ import { Header } from '../../shared/header';
 import { Sector } from '../sector';
 import { placeTypes } from '@/new-architecture/constants/types';
 import { surchargeReservation } from '@api/booking';
+import CalendarSearchHint from '../../../shared/calendar-search-hint/calendar-search-hint';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
@@ -1776,66 +1777,29 @@ export const SectorSelection = () => {
                   </>
                 )}
               </div>
-              {isObjectSearch
-                ? !selectedSector?.id && (
-                    <div
-                      className="opacity-50"
-                      style={{
-                        color: 'white',
-                        paddingTop: px(29),
-                      }}
-                    >
-                      <h3
-                        className="font-light"
-                        style={{
-                          fontSize: px(32),
-                          marginBottom: px(6),
-                          lineHeight: px(18),
-                        }}
-                      >
-                        Поиск по объекту
-                      </h3>
-                      <p
-                        className="font-normal"
-                        style={{
-                          fontSize: px(15),
-                        }}
-                      >
-                        Чтобы загрузить свободные даты, выберите нажатием нужный объект
-                      </p>
-                    </div>
-                  )
-                : !calendarData?.startDate && (
-                    <div
-                      className="opacity-50"
-                      style={{
-                        color: 'white',
-                        paddingTop: px(29),
-                      }}
-                    >
-                      <h3
-                        className="font-light"
-                        style={{
-                          fontSize: px(32),
-                          marginBottom: px(6),
-                          lineHeight: px(18),
-                        }}
-                      >
-                        Поиск по дате
-                      </h3>
-                      <p
-                        className="font-normal"
-                        style={{
-                          fontSize: px(15),
-                        }}
-                      >
-                        Чтобы загрузить объекты, выберите нажатием нужные даты, прокручивая влево -
+              <div
+                className="absolute"
+                style={{
+                  top: px(250),
+                }}
+              >
+                {isObjectSearch ? (
+                  <CalendarSearchHint
+                    show={!selectedSector?.id && isHorisontalSectorView}
+                    title="Поиск по объекту"
+                    description="Чтобы загрузить свободные даты, выберите нажатием нужный объект"
+                  />
+                ) : (
+                  <CalendarSearchHint
+                    show={!calendarData?.startDate}
+                    title="Поиск по дате"
+                    description="Чтобы загрузить объекты, выберите нажатием нужные даты, прокручивая влево -
                         вправо, календарную сетку. Параметры заезда и выезда отобразятся на
                         календаре если выделить объект нажатием. Синим цветом отображается итоговая
-                        сумма
-                      </p>
-                    </div>
-                  )}
+                        сумма"
+                  />
+                )}
+              </div>
             </div>
           </div>
         </div>
