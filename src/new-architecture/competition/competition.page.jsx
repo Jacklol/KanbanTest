@@ -68,11 +68,17 @@ export const CompetitionPage = () => {
   };
 
   const openReg = () => {
+    if (auth === false) {
+      navigate('/login');
+      return;
+    }
+
     if (
       cabinet?.competitionEvents?.length > 0 &&
       cabinet?.competitionEvents?.some(item => item.isRegistrationOpen)
-    )
+    ) {
       navigate(`/competition/registration/${id}`);
+    }
   };
   useEffect(() => {
     if (window.location.hash === '#ad') {
