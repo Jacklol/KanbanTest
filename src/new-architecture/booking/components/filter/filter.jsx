@@ -669,13 +669,18 @@ export const Filter = () => {
                   );
                 return false;
               };
-              
+
               return (
                 <div key={id ?? Math.random()}>
                   <TariffCard
                     showTime={false}
                     handler={() => {
-                      if (!getDisabled()) {
+                      const clickDisabled =
+                        isUserOwnerObject &&
+                        selectedLocations?.type === LocationTypes.REST &&
+                        pauseSportPageType === LocationTypes.PAUSE &&
+                        type === PeriodType.HOUR;
+                      if (!clickDisabled && !getDisabled()) {
                         setSeletedTarif(period);
                         resetAllCheckboxeds();
                         setActiveFilters([]);
