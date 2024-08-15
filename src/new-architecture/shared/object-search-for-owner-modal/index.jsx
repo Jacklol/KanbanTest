@@ -17,6 +17,8 @@ import ObjectOwnerSearchResultItem from './components/search-result-item';
 import { objectSearchForOwnerModalStyles } from './styles';
 import BannerContainer from './banner-container';
 import UserSearchResultItem from './components/user-search-result-item';
+import { useSelector } from 'react-redux';
+import { eventObjectSelector } from '@selectors/get-event';
 
 const INITIAL_SEARCH_RESULT = {
   users: [],
@@ -30,6 +32,8 @@ export const ObjectSearchForOwnerModal = ({
   onClose = () => {},
 }) => {
   const navigate = useNavigate();
+
+  const event = useSelector(eventObjectSelector);
 
   const [search, setSearch] = useState('');
   const [searchResult, setSearchResult] = useState(INITIAL_SEARCH_RESULT);
@@ -49,13 +53,18 @@ export const ObjectSearchForOwnerModal = ({
     }
   };
 
-  const selectedClubCardData = useMemo(
-    () =>
-      selectedClubCardId
-        ? searchResult.clubCards.find(clubCard => clubCard.id === selectedClubCardId)
-        : null,
-    [selectedClubCardId, searchResult.clubCards],
-  );
+  const selectedClubCardData = useMemo(() => {
+    if (selectedClubCardId !== null) {
+      const foundClubCard = searchResult.clubCards.find(
+        clubCard => clubCard.id === selectedClubCardId,
+      );
+      if (foundClubCard) {
+        return { ...foundClubCard, cardData: { ...foundClubCard.cardData, event } };
+      }
+      return null;
+    }
+    return null;
+  }, [selectedClubCardId, searchResult.clubCards, event]);
 
   const isSearchResult = useMemo(
     () => Object.values(searchResult).some(el => el.length),
@@ -68,6 +77,7 @@ export const ObjectSearchForOwnerModal = ({
 
   const onClickReservation = id => {
     navigate(`/booking/${objectId}/reservation/${id}`);
+    onClose();
   };
 
   const closeUserModal = () => setSelectedUserId(null);

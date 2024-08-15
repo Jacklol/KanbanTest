@@ -135,9 +135,11 @@ export const ClubCardViewModal = ({
                   ? selectionsDate?.month?.indexOf(endDate?.month) + 1
                   : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
               }-${endDate?.day.length > 1 ? endDate?.day : `0${endDate?.day}`}T${
-                endTime?.hour
+                endTime?.hour > 9 ? endTime?.hour : `0${endTime?.hour}`
               }:00.000Z`,
       };
+
+      console.log(endDate?.hour, typeof endDate?.hour);
       const { payload } = await dispatch(cardHolderBlock({ holderId, data: jsonData }));
       if (payload?.status === 200) {
         setCardHolderId({
