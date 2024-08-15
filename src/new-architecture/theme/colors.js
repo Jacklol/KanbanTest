@@ -5,6 +5,8 @@ export const COLORS = {
   blueVivid: '#0a84fe',
   magenta: '#FE00FF',
   darkGrayVery: '#444444',
+  brightYellow: '#FED42D',
+  strongLimeGreen: '#39CA24',
 };
 
 export default COLORS;
