@@ -13,6 +13,7 @@ import { Dropdown, Icon } from '../../../shared';
 import { IconsType, LocationTypes, PeriodType, TarifPriceType } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
+import COLORS from '@colors';
 
 export const Filter = () => {
   const {
@@ -686,7 +687,9 @@ export const Filter = () => {
                         setActiveFilters([]);
                       }
                     }}
-                    borderColor={seletedTariff?.id === period?.id ? '#0A84FE' : '#444444'}
+                    borderColor={
+                      seletedTariff?.id === period?.id ? COLORS.blueVivid : COLORS.darkGrayVery
+                    }
                     key={priceType}
                     price={0}
                     showPrice={false}
@@ -702,7 +705,7 @@ export const Filter = () => {
                         : getDisabled()
                     }
                     bgClassName="transparent rounded-[15%] border-[1px] border-solid border-[#444444]"
-                    priceColor="#0A84FE"
+                    priceColor={COLORS.blueVivid}
                     showCostCaption={false}
                   />
                 </div>
