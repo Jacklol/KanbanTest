@@ -9,9 +9,9 @@ import { TypesIcon } from '@types/TypesIcon';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
-import COLORS from 'src/new-architecture/theme/colors';
 
 import { CircleButton, Icon } from '../../../shared';
+import { COLORS } from '../../../theme/colors';
 import { px } from '../../../utils';
 import { ReservationStatus } from '../../constants/types';
 import { useBooking } from '../../hooks';

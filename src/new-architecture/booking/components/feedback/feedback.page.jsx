@@ -6,7 +6,8 @@ import { feedbackComponentCriterion } from '@constants/Component';
 import { px } from '@utils';
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
-import COLORS from 'src/new-architecture/theme/colors';
+
+import { COLORS } from '../../../theme/colors';
 
 export const UserFeedbackPage = () => {
   const { pathname, state } = useLocation();
