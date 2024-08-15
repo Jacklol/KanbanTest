@@ -238,7 +238,7 @@ export const GuidePage = () => {
                   height: px(50),
                   fontSize: px(20),
                   borderRadius: px(100),
-                  opacity: cabinet?.offers?.length > 0 ? 1 : 0.5,
+                  opacity: auth === false ? true : cabinet?.offers?.length > 0 ? 1 : 0.5,
                 }}
                 onClick={openBooking}
                 disabled={auth === false ? false : cabinet.offers.length === 0}
