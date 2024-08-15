@@ -2,39 +2,20 @@
 import TypesIcon from '@types/TypesIcon';
 import { px } from '@utils/px';
 import React, { useMemo } from 'react';
-import { Icon } from '../../../shared/icon';
 
-import { LocationTypes } from '../../constants/types';
+import { Icon } from '../../../shared/icon';
+import { IconsType, LocationTypes } from '../../constants/types';
 import { useBooking } from '../../hooks';
 
-export const IconInMenu = ({
-  pageType,
-  multySelectSectors,
-  selectedSector,
-  iconMode,
-  activeFilters,
-}) => {
+export const IconInMenu = ({ multySelectSectors, selectedSector, iconMode, activeFilters }) => {
   const {
-    setData: setBooking,
-    data: {
-      locations,
-      object,
-      filterData,
-      selectedSections,
-      selectedLocationId,
-      objectReservations,
-      selectedRatesId,
-      user,
-      pauseSportPageType,
-    },
+    data: { locations, selectedLocationId },
   } = useBooking();
 
   const locationSelected = useMemo(
     () => locations?.find(item => item.id === selectedLocationId),
     [selectedLocationId, locations],
   );
-
-  console.log(selectedSector);
 
   if (locationSelected?.type === LocationTypes.SERVICE) {
     return (
@@ -50,8 +31,15 @@ export const IconInMenu = ({
     );
   }
 
+  if (locationSelected?.type === LocationTypes.REST) {
+    return IconsType?.[activeFilters?.[0]]?.icon;
+  }
+
   if (locationSelected?.type === LocationTypes.FISHING) {
-    if ((multySelectSectors?.length > 1 || activeFilters?.length > 1) && !selectedSector) {
+    if (
+      ((multySelectSectors?.length > 1 || activeFilters?.length > 1) && !selectedSector) ||
+      (multySelectSectors?.length > 1 && selectedSector)
+    ) {
       return (
         <Icon
           type={TypesIcon.SHORE}
@@ -60,7 +48,12 @@ export const IconInMenu = ({
           height={px(28.63)}
         />
       );
-    } else return iconMode('white');
+    }
+
+    if (selectedSector) return iconMode('white');
+
+    if (activeFilters?.length === 1 && !selectedSector)
+      return IconsType?.[activeFilters?.[0]]?.icon;
   }
   return null;
 };
