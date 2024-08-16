@@ -209,6 +209,7 @@ export const SectorSelection = () => {
               newMultySelectSectorsTime.splice(index, 1);
             }
           } else {
+            // eslint-disable-next-line unicorn/no-abusive-eslint-disable,no-lonely-if
             if (item?.time?.id >= 0) {
               const sorted = newMultySelectSectorsTime.sort((a, b) => {
                 if (a.time.id > b.time.id) {
@@ -225,6 +226,7 @@ export const SectorSelection = () => {
               }
 
               if (newMultySelectSectorsTime.length > 0) {
+                // eslint-disable-next-line unicorn/no-abusive-eslint-disable,no-lonely-if
                 if (
                   sorted[0].time.end === item.time.start ||
                   item.time.end === sorted[0].time.start ||
