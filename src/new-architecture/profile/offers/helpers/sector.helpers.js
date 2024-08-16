@@ -59,7 +59,12 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
         ?.prices?.find(price => price?.sections?.map(section => section?.id)?.includes(sector?.id))
         ?.rates?.filter(
           ({ cost, caughtValue, helpValue, withNormValue, withoutNormValue, customRates }) =>
-            cost || caughtValue || helpValue || withNormValue || withoutNormValue,
+            cost ||
+            caughtValue ||
+            helpValue ||
+            withNormValue ||
+            withoutNormValue ||
+            customRates.some(item => item.checked),
         )?.length > 0
         ? Math?.min?.apply?.(
             null,
@@ -70,7 +75,12 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
               )
               ?.rates?.filter(
                 ({ cost, caughtValue, helpValue, withNormValue, withoutNormValue, customRates }) =>
-                  cost || caughtValue || helpValue || withNormValue || withoutNormValue,
+                  cost ||
+                  caughtValue ||
+                  helpValue ||
+                  withNormValue ||
+                  withoutNormValue ||
+                  customRates.some(item => item.checked),
               )
               ?.map(
                 ({
@@ -91,44 +101,17 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
                         locations?.find(loc => loc?.id === selectedLocationId).type !== 'FISHING' &&
                           cost,
                       ),
-                      Number(isCaught && caughtValue),
-                      Number(isHelp && helpValue),
-                      Number(isWithNorm && withNormValue),
-                      Number(isWithoutNorm && withoutNormValue),
+                      Number(isCaught && Number(caughtValue) + Number(cost)),
+                      Number(isHelp && Number(helpValue) + Number(cost)),
+                      Number(isWithNorm && Number(withNormValue) + Number(cost)),
+                      Number(isWithoutNorm && Number(withoutNormValue) + Number(cost)),
                       Math?.min(
-                        ...customRates.map(cr =>
-                          Number(cr.checked && Number(cr.value) + Number(cost)),
-                        ),
+                        ...customRates
+                          .filter(item => item.checked)
+                          .map(cr => Number(cr.value) + Number(cost)),
                       ),
                     ].filter(item => item !== 0),
-                  ) === Number.POSITIVE_INFINITY
-                    ? 0
-                    : Math?.min(
-                        ...[
-                          /* !isCaught &&
-                          !isHelp &&
-                          !isWithNorm &&
-                          !isWithoutNorm &&
-                          Math?.min(
-                            ...customRates.map(cr => Number(cr.checked && Number(cr.value))),
-                          ) === Number.POSITIVE_INFINITY
-                            ? Number(cost)
-                            : 0, */
-                          Number(
-                            locations?.find(loc => loc?.id === selectedLocationId).type !==
-                              'FISHING' && cost,
-                          ),
-                          Number(isCaught && Number(caughtValue) + Number(cost)),
-                          Number(isHelp && Number(helpValue) + Number(cost)),
-                          Number(isWithNorm && Number(withNormValue) + Number(cost)),
-                          Number(isWithoutNorm && Number(withoutNormValue) + Number(cost)),
-                          Math?.min(
-                            ...customRates.map(cr =>
-                              Number(cr.checked && Number(cr.value) + Number(cost)),
-                            ),
-                          ),
-                        ].filter(item => item !== 0),
-                      ),
+                  ),
               ),
           )
         : undefined,
