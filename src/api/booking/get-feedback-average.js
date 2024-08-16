@@ -1,15 +1,13 @@
 import { request } from '../../helpers/api/request';
 
 export const getFeedbackAverage = async (id, eventId) => {
+  const path = `event-to-profile-review/average?profileId=${id}`;
   // eslint-disable-next-line sonarjs/prefer-immediate-return
   const response = await request({
     headers: {
       'Access-Control-Allow-Credentials': 'true',
     },
-    url:
-      eventId === undefined
-        ? `event-to-profile-review/average?profileId=${id}`
-        : `event-to-profile-review/average?profileId=${id}&eventId=${eventId}`,
+    url: eventId === undefined ? path : `${path}&eventId=${eventId}`,
   });
 
   return response;

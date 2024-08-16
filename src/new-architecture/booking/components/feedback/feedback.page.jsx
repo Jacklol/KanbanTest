@@ -142,13 +142,12 @@ export const UserFeedbackPage = () => {
               <button
                 type="button"
                 onClick={() => setShowDelete(true)}
-                className="w-full"
+                className="w-full text-center"
                 style={{
                   fontSize: px(15),
                   lineHeight: px(20),
                   color: COLORS.blueVivid,
                   marginTop: px(20),
-                  textAlign: 'center',
                 }}
               >
                 Очистить свои прошлые оценки
