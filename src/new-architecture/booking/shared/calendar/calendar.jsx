@@ -365,7 +365,7 @@ export const Calendar = ({
       onController({
         jumpToDate,
         clear: () => {
-          setStartDate(null);А
+          setStartDate(null);
           setEndDate(null);
         },
       }),
