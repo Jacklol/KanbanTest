@@ -278,6 +278,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
             searchMenuOpen={searchMenuOpen}
             setSearchMenuOpen={setSearchMenuOpen}
             setShowSearch={setShowSearch}
+            sport={false}
           />
         </Modal>
       )}

@@ -9,7 +9,7 @@ export const SearchInputResultsItem = ({
   location,
   object,
   setShowSearch,
-  handler = null,
+  handler,
   sport,
 }) => {
   const navigate = useNavigate();
