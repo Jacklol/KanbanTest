@@ -79,7 +79,7 @@ export const FeedbackPage = () => {
           eventId: state?.eventId || object?.id,
         }),
       );
-      await dispatch(getObjectFeedback({ id: object?.id }));
+      await dispatch(getObjectFeedback({ id: state?.eventId || object?.id }));
       navigate(-1);
     } catch (error) {
       console.error(error);
