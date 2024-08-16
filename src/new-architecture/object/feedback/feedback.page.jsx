@@ -37,7 +37,8 @@ export const FeedbackPage = () => {
   const navigate = useNavigate();
   const activeType = useSelector(authActiveType);
   const [isLoading, setIsLoading] = useState(false);
-
+  console.log(reviews);
+  
   const {
     data: { object },
   } = useObject();
@@ -62,9 +63,9 @@ export const FeedbackPage = () => {
   const rank = [1, 2, 3, 4, 5];
 
   const onSubmit = async e => {
+    e.preventDefault();
     setShowSend(false);
     setIsLoading(true);
-    e.preventDefault();
     try {
       const { guarantees, cleanliness, silence, payment, rules } = estimate;
       await dispatch(
@@ -377,7 +378,7 @@ export const FeedbackPage = () => {
             >
               Отправить
             </Button>
-            {reviews?.map(item => item.profileId)?.includes(profile?.id) ? (
+            {reviews?.map(item => item.profile.id)?.includes(profile?.id) ? (
               <div
                 aria-hidden
                 onClick={() => setShowDelete(true)}
