@@ -172,16 +172,18 @@ export const SectorSelection = () => {
       locations={locations}
       selectedLocationId={selectedLocationId}
       onClick={() => {
-        const newItem = item?.id === selectedSector?.id ? null : item;
+        if (!isPagePauseOrSport) {
+          const newItem = item?.id === selectedSector?.id ? null : item;
 
-        setSelectedSector(newItem);
+          setSelectedSector(newItem);
 
-        setBooking({
-          selectedSectorId: newItem?.id || null,
-          selectedRatesId: newItem?.selectedRatesId || null,
-          selectedPriceId: newItem?.priceId || null,
-          selectedPrice: newItem?.price || null,
-        });
+          setBooking({
+            selectedSectorId: newItem?.id || null,
+            selectedRatesId: newItem?.selectedRatesId || null,
+            selectedPriceId: newItem?.priceId || null,
+            selectedPrice: newItem?.price || null,
+          });
+        }
 
         /**
          * Pause Sprot Multy Select
@@ -270,8 +272,8 @@ export const SectorSelection = () => {
       return true;
     }
 
-    return !!isObjectSearch && selectedSector;
-  }, [isObjectSearch, selectedSector]);
+    return !!isObjectSearch && (selectedSector?.id || multySelectSectors?.length > 0);
+  }, [isObjectSearch, selectedSector?.id, multySelectSectors?.length]);
 
   const isShowSectors = useMemo(() => {
     if (isObjectSearch) {
@@ -936,7 +938,7 @@ export const SectorSelection = () => {
      */
     setShowButtonSportPauseForOwner(INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER);
     setShowButtonSportPauseForClient(null);
-    console.log('value', value);
+
     setCalendarData(value);
 
     setBooking({
@@ -1403,8 +1405,9 @@ export const SectorSelection = () => {
   };
 
   const handleSelectAll = () => {
-    if (multySelectSectors.length === filteredSectors.length) {
+    if (multySelectSectors.length > 0 && multySelectSectors.length === filteredSectors.length) {
       setMultySelectSectors([]);
+      setSelectedSector(null);
     } else {
       setMultySelectSectors(filteredSectors);
     }
@@ -1785,7 +1788,11 @@ export const SectorSelection = () => {
               >
                 {isObjectSearch ? (
                   <CalendarSearchHint
-                    show={!selectedSector?.id && isHorisontalSectorView}
+                    show={
+                      !selectedSector?.id &&
+                      multySelectSectors?.length === 0 &&
+                      isHorisontalSectorView
+                    }
                     title="Поиск по объекту"
                     description="Чтобы загрузить свободные даты, выберите нажатием нужный объект"
                   />
