@@ -3,6 +3,7 @@ import { getCompetitionCabinet } from '@actions/competition/thunks';
 import { getEvent } from '@actions/event';
 import { getGuideCabinet } from '@actions/guide';
 import { getProfile, getProfileById } from '@actions/profile';
+import COLORS from '@colors';
 import { ImgLogoHeader } from '@components/header-component/img-logo-header';
 import { Icon } from '@components/Icon';
 import { Search } from '@components/search';
@@ -29,7 +30,6 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { LogoIcon } from '@/new-architecture/icons';
 import { Modal } from '@/new-architecture/shared';
 import ObjectSearchForOwnerModal from '@/new-architecture/shared/object-search-for-owner-modal';
-import COLORS from '@colors';
 
 export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, fixed }) => {
   const dispatch = useDispatch();

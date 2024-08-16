@@ -2,7 +2,7 @@ import { ImgLogoHeader } from '@components/header-component/img-logo-header';
 import { isFunction } from 'lodash';
 import React from 'react';
 import { useNavigate } from 'react-router';
-import { attachmentTypes } from 'src/new-architecture/constants/types';
+import { attachmentTypes } from '@/new-architecture/constants/types';
 
 export const SearchInputResultsItem = ({
   title,
