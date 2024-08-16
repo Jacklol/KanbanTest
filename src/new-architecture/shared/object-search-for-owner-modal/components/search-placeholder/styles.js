@@ -10,6 +10,5 @@ export const ownerObjectSearchPlaceholderStyles = {
     fontSize: px(20),
     lineHeight: px(26),
     opacity: 0.5,
-    maxWidth: 252,
   },
 };
