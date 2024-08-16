@@ -29,6 +29,9 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
   useEffect(() => {
     const fetchData = async () => {
       try {
+        if (Number.isInteger(profileId) === false || Number.isInteger(eventId) === false) {
+          return;
+        }
         setIsLoading(true);
         const result = await dispatch(getRegistrationCard({ profileId, eventId }));
         if (result?.payload?.data) {
@@ -70,7 +73,9 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
   const [showCardTypeView, setShowCardTypeView] = useState(false);
 
   useEffect(() => {
-    getFeedbackAverageTotal(profileId).then(result => setRank(result.data.data?.total_average));
+    if (Number.isInteger(profileId) === true) {
+      getFeedbackAverageTotal(profileId).then(result => setRank(result.data.data?.total_average));
+    }
   }, [profileId]);
 
   return (
