@@ -98,7 +98,7 @@ export const PauseSportPage = () => {
 
   useEffect(() => {
     setFields({
-      sectionIds: previewObjectData?.sections?.map(item => item?.id),
+      sectionIds: multySelectSectors?.map(item => item?.id),
       isClose: previewObjectData?.isClose || !!competitionData || false,
       firstDay: previewObjectData?.firstDay || competitionData?.firstDay || false,
       lastDay: previewObjectData?.lastDay || competitionData?.lastDay || false,
@@ -111,7 +111,7 @@ export const PauseSportPage = () => {
       competitionId: competitionData?.competitionId || null,
       id: competitionData?.id || null,
     });
-  }, [pauseSportPageType, previewObjectData, competitionData]);
+  }, [pauseSportPageType, previewObjectData, competitionData, multySelectSectors]);
 
   // eslint-disable-next-line arrow-body-style
   useEffect(() => {

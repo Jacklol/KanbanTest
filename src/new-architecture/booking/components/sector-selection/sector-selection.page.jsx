@@ -195,6 +195,9 @@ export const SectorSelection = () => {
           } else {
             newMultySelectSectors.push(item);
           }
+          if (newMultySelectSectors.length === 0) {
+            setSelectedSector(null);
+          }
           setMultySelectSectors(newMultySelectSectors);
         }
 
@@ -1342,63 +1345,64 @@ export const SectorSelection = () => {
       dataForReservation: data,
     });
 
-    dispatch(setObjectReservationsPreview(data))
-      .then(response => {
-        if (response?.payload?.statusCode === 402) {
-          const { penalty, reservationId } = JSON.parse(response?.payload?.data?.message);
+    if (!isPagePauseOrSport) {
+      dispatch(setObjectReservationsPreview(data))
+        .then(response => {
+          if (response?.payload?.statusCode === 402) {
+            const { penalty, reservationId } = JSON.parse(response?.payload?.data?.message);
 
-          const options = { ...penaltyModalOptions };
+            const options = { ...penaltyModalOptions };
 
-          surchargeReservation(reservationId)
-            .then(res => {
-              const {
-                data: {
-                  data: { paymentLink },
-                },
-              } = res;
+            surchargeReservation(reservationId)
+              .then(res => {
+                const {
+                  data: {
+                    data: { paymentLink },
+                  },
+                } = res;
 
-              options.paymentLink = paymentLink;
-            })
-            .catch(error => console.error(error));
+                options.paymentLink = paymentLink;
+              })
+              .catch(error => console.error(error));
 
-          options.show = true;
-          options.reservationId = reservationId;
-          options.penalty = penalty;
+            options.show = true;
+            options.reservationId = reservationId;
+            options.penalty = penalty;
 
-          setPenaltyModalOptions(options);
-          return;
-        }
+            setPenaltyModalOptions(options);
+            return;
+          }
 
-        if (response?.payload?.statusCode === 403) {
-          setIsCantReservModal(!isCantReservModal);
-          return;
-        }
+          if (response?.payload?.statusCode === 403) {
+            setIsCantReservModal(!isCantReservModal);
+            return;
+          }
 
-        const {
-          payload: {
-            data: { data: responseData },
-          },
-        } = response;
+          const {
+            payload: {
+              data: { data: responseData },
+            },
+          } = response;
 
-        setBooking({
-          previewObjectData: responseData,
-        });
+          if (!isUserOwnerObject) {
+            navigate(`/booking/${object.id}/access-reservation`);
+          }
 
-        if (!isUserOwnerObject) {
-          navigate(`/booking/${object.id}/access-reservation`);
-        }
+          if (isUserOwnerObject) {
+            navigate(`/booking/${object.id}/access-reservation`);
+          }
 
-        if (isUserOwnerObject && pauseSportPageType) {
-          setBooking({ multySelectSectors });
-          navigate(`/booking/${object?.id}/pause-sport`);
-          return;
-        }
+          setBooking({
+            previewObjectData: responseData,
+          });
+        })
+        .catch(error => console.error(error));
+    }
 
-        if (isUserOwnerObject) {
-          navigate(`/booking/${object.id}/access-reservation`);
-        }
-      })
-      .catch(error => console.error(error));
+    if (isUserOwnerObject && pauseSportPageType) {
+      setBooking({ multySelectSectors, previewObjectData: data });
+      navigate(`/booking/${object?.id}/pause-sport`);
+    }
   };
 
   const handleSelectAll = () => {
