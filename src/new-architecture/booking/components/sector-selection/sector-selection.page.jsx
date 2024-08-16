@@ -160,7 +160,7 @@ export const SectorSelection = () => {
     },
     [selectedSector, isPagePauseOrSport, multySelectSectors, multySelectSectorsTime],
   );
-
+  console.log(selectedSector);
   const renderSector = item => (
     <Sector
       isBookingStyle
@@ -170,7 +170,7 @@ export const SectorSelection = () => {
       locations={locations}
       selectedLocationId={selectedLocationId}
       onClick={() => {
-        if (!isPagePauseOrSport) {
+        if (isPagePauseOrSport === false) {
           const newItem = item?.id === selectedSector?.id ? null : item;
 
           setSelectedSector(newItem);
@@ -1693,7 +1693,7 @@ export const SectorSelection = () => {
                     )}
                     <CalendarSearchHint
                       show={
-                        !selectedSector?.id &&
+                        Number.isInteger(selectedSector?.id) === false &&
                         multySelectSectors?.length === 0 &&
                         isHorisontalSectorView
                       }
