@@ -1346,7 +1346,7 @@ export const SectorSelection = () => {
       dataForReservation: data,
     });
 
-    if (!isPagePauseOrSport) {
+    if (isPagePauseOrSport === false) {
       dispatch(setObjectReservationsPreview(data))
         .then(response => {
           if (response?.payload?.statusCode === 402) {
