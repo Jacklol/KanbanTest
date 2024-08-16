@@ -1692,7 +1692,11 @@ export const SectorSelection = () => {
                       </div>
                     )}
                     <CalendarSearchHint
-                      show={!selectedSector?.id && isHorisontalSectorView}
+                      show={
+                        !selectedSector?.id &&
+                        multySelectSectors?.length === 0 &&
+                        isHorisontalSectorView
+                      }
                       title="Поиск по объекту"
                       description="Чтобы загрузить свободные даты, выберите нажатием нужный объект"
                     />
