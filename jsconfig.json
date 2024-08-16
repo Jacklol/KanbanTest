@@ -34,7 +34,8 @@
       "@styles/*": ["./src/styles/*"],
       "@styles": ["./src/styles"],
       "@types/*": ["./src/types/*"],
-      "@types": ["./src/types"]
+      "@types": ["./src/types"],
+      "@colors": ["./src/new-architecture/theme/colors.js"]
     },
   },
 }

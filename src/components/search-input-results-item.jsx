@@ -1,8 +1,8 @@
+import { ImgLogoHeader } from '@components/header-component/img-logo-header';
 import { isFunction } from 'lodash';
 import React from 'react';
 import { useNavigate } from 'react-router';
-
-import { ImgLogoHeader } from './header-component/img-logo-header';
+import { attachmentTypes } from 'src/new-architecture/constants/types';
 
 export const SearchInputResultsItem = ({
   title,
@@ -37,9 +37,11 @@ export const SearchInputResultsItem = ({
           activeType="object"
           eventSelectorData={object}
           logo={
-            object?.event_attachments?.find(item => item?.type === 'LOGO')?.imageUrl ||
-            object?.competition_attachments?.find(item => item?.type === 'LOGO')?.url ||
-            object?.guide_attachments?.find(item => item?.type === 'LOGO')?.url
+            object?.event_attachments?.find(item => item?.type === attachmentTypes.LOGO)
+              ?.imageUrl ||
+            object?.competition_attachments?.find(item => item?.type === attachmentTypes.LOGO)
+              ?.url ||
+            object?.guide_attachments?.find(item => item?.type === attachmentTypes.LOGO)?.url
           }
         />
       </div>
