@@ -907,8 +907,8 @@ export const SectorSelection = () => {
           (item?.type === ReservetionsTypes.PAUSE && '#FAFA06') ||
           (item?.type === ReservetionsTypes.SPORT && '#FE00FF') ||
           (item?.type === ReservetionsTypes.DEFAULT && ''),
-        canBookFirstDay: true,
-        canBookLastDay: true,
+        canBookFirstDay: item.firstDay,
+        canBookLastDay: item.lastDay,
         canOwnerBook: true,
       }));
 
@@ -934,7 +934,6 @@ export const SectorSelection = () => {
      */
     setShowButtonSportPauseForOwner(INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER);
     setShowButtonSportPauseForClient(null);
-    console.log('value', value);
     setCalendarData(value);
 
     setBooking({
