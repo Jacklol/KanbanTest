@@ -16,7 +16,7 @@ export const Search = ({
   setShowSearch,
   sport,
   reservation,
-  handler = () => {},
+  handler,
 }) => {
   const { selectedPreferences, resultsListOpen, setResultsListOpen } = useContext(StateContext);
   const [searchInputOpen, setSearchInputOpen] = useState(false);

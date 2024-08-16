@@ -1,18 +1,18 @@
 /* eslint-disable camelcase */
 /* eslint-disable no-unsafe-optional-chaining */
 import { createFeedback, deleteFeedback, getFeedbackAverage } from '@api/booking';
+import { COLORS } from '@colors';
 import { Button, CustomAlert, FeedbackStar, LoaderComponent, Main } from '@components';
 import { feedbackComponentCriterion } from '@constants/Component';
 import { px } from '@utils';
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
-import { COLORS } from '../../../theme/colors';
-
 export const UserFeedbackPage = () => {
   const { pathname, state } = useLocation();
   const [showSend, setShowSend] = useState();
   const [showDelete, setShowDelete] = useState();
+  const [showDeleteButton, setShowDeleteButton] = useState();
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
   const [reviews, setReviews] = useState();
@@ -76,6 +76,12 @@ export const UserFeedbackPage = () => {
           },
         ]);
       });
+    else
+      getFeedbackAverage(state?.profileId, state?.eventId).then(res => {
+        const { guarantees_average } = res.data.data;
+        if (guarantees_average === 0) setShowDeleteButton(false);
+        else setShowDeleteButton(true);
+      });
   }, [state?.profileId]);
 
   return (
@@ -132,20 +138,21 @@ export const UserFeedbackPage = () => {
             >
               Отправить
             </Button>
-            <button
-              type="button"
-              onClick={() => setShowDelete(true)}
-              className="w-full"
-              style={{
-                fontSize: px(15),
-                lineHeight: px(20),
-                color: COLORS.blueVivid,
-                marginTop: px(20),
-                textAlign: 'center',
-              }}
-            >
-              Очистить свои прошлые оценки
-            </button>
+            {showDeleteButton === true ? (
+              <button
+                type="button"
+                onClick={() => setShowDelete(true)}
+                className="w-full text-center"
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  color: COLORS.blueVivid,
+                  marginTop: px(20),
+                }}
+              >
+                Очистить свои прошлые оценки
+              </button>
+            ) : null}
           </>
         ) : (
           <div

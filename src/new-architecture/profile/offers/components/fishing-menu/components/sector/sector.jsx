@@ -2,6 +2,7 @@
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable no-param-reassign */
 import React, { useEffect, useMemo, useState } from 'react';
+import COLORS from '@colors';
 
 import { px } from '../../../../../../utils';
 import { INITIAL_STATE } from '../../../../../constants';
@@ -595,12 +596,11 @@ export const Sector = ({ sector, active, onClick, id }) => {
             bottom: px(9),
             fontSize: px(20),
             lineHeight: px(26),
+            color: sector?.discount ? COLORS.red : COLORS.blueVivid,
           }}
-          className={`absolute w-full text-center font-normal ${
-            sector?.discount ? 'text-[#FF0000]' : 'text-[#0A84FE]'
-          }`}
+          className="absolute w-full text-center font-normal"
         >
-          {sector?.price}
+          {sector?.price === Number.POSITIVE_INFINITY ? null : sector?.price}
         </p>
       )}
     </div>

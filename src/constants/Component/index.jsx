@@ -7,6 +7,7 @@ export const APP_NAME = 'booking.fishing';
 
 export const profileTypes = {
   OBJECT: 'object',
+  ADMINISTERED_PROFILE: 'administeredProfile',
   ADMINISTERED_OBJECT: 'administeredObject',
   COMPETITION: 'competition',
   ADMINISTERED_COMPETITION: 'administeredCompetition',

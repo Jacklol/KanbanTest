@@ -1,9 +1,9 @@
 // eslint-disable-next-line import/no-unresolved
 import { request } from '@/helpers/api/request';
 
-export const deleteGuideReview = async data =>
+export const deleteObjectReview = async data =>
   request({
-    url: `guide-review/clear/previous?guideId=${data.guideId}`,
+    url: `eventReview`,
     method: 'DELETE',
     data,
   });

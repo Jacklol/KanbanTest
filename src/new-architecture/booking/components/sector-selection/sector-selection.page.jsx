@@ -170,18 +170,14 @@ export const SectorSelection = () => {
       locations={locations}
       selectedLocationId={selectedLocationId}
       onClick={() => {
-        if (isPagePauseOrSport === false) {
-          const newItem = item?.id === selectedSector?.id ? null : item;
+        setSelectedSector(item);
 
-          setSelectedSector(newItem);
-
-          setBooking({
-            selectedSectorId: newItem?.id || null,
-            selectedRatesId: newItem?.selectedRatesId || null,
-            selectedPriceId: newItem?.priceId || null,
-            selectedPrice: newItem?.price || null,
-          });
-        }
+        setBooking({
+          selectedSectorId: item?.id,
+          selectedRatesId: item?.selectedRatesId,
+          selectedPriceId: item?.priceId,
+          selectedPrice: item?.price,
+        });
 
         /**
          * Pause Sprot Multy Select
@@ -215,29 +211,34 @@ export const SectorSelection = () => {
             ) {
               newMultySelectSectorsTime.splice(index, 1);
             }
-          } else if (item?.time?.id >= 0) {
-            const sorted = newMultySelectSectorsTime.sort((a, b) => {
-              if (a.time.id > b.time.id) {
-                return 1;
-              }
-              if (a.time.id < b.time.id) {
-                return -1;
-              }
-              return 0;
-            });
+          } else {
+            // eslint-disable-next-line unicorn/no-abusive-eslint-disable,no-lonely-if
+            if (item?.time?.id >= 0) {
+              const sorted = newMultySelectSectorsTime.sort((a, b) => {
+                if (a.time.id > b.time.id) {
+                  return 1;
+                }
+                if (a.time.id < b.time.id) {
+                  return -1;
+                }
+                return 0;
+              });
 
-            if (newMultySelectSectorsTime.length <= 0) {
-              newMultySelectSectorsTime.push(item);
-            }
+              if (newMultySelectSectorsTime.length <= 0) {
+                newMultySelectSectorsTime.push(item);
+              }
 
-            if (
-              newMultySelectSectorsTime.length > 0 &&
-              (sorted[0].time.end === item.time.start ||
-                item.time.end === sorted[0].time.start ||
-                sorted.at(-1).time.end === item.time.start ||
-                item.time.end === sorted.at(-1).time.start)
-            ) {
-              newMultySelectSectorsTime.push(item);
+              if (newMultySelectSectorsTime.length > 0) {
+                // eslint-disable-next-line unicorn/no-abusive-eslint-disable,no-lonely-if
+                if (
+                  sorted[0].time.end === item.time.start ||
+                  item.time.end === sorted[0].time.start ||
+                  sorted.at(-1).time.end === item.time.start ||
+                  item.time.end === sorted.at(-1).time.start
+                ) {
+                  newMultySelectSectorsTime.push(item);
+                }
+              }
             }
           }
           setMultySelectSectorsTime(newMultySelectSectorsTime);

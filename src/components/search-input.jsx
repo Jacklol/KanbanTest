@@ -1,12 +1,10 @@
+import { Icon } from '@components/Icon';
+import Input from '@components/input';
+import { SearchInputResults } from '@components/search-input-results';
+import { StateContext } from '@components/state-provider';
+import { px } from '@constants/Px';
+import { TypesIcon } from '@types/TypesIcon';
 import React, { useContext } from 'react';
-
-import SearchSvg from '../assets/svgs/search';
-import { px } from '../constants/Px';
-import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
-import Input from './input';
-import { SearchInputResults } from './search-input-results';
-import { StateContext } from './state-provider';
 
 export const SearchInput = ({
   searchInputOpen,
@@ -17,7 +15,7 @@ export const SearchInput = ({
   clearSearchInput,
   setShowSearch,
   type = '',
-  handler = () => {},
+  handler,
   sport,
   reservation,
 }) => {

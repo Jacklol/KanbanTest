@@ -40,7 +40,6 @@ export const Header = ({
         paddingBottom: px(5),
         paddingLeft: px(15),
         borderColor: '#707070',
-        // backgroundColor: 'red',
         backgroundColor: 'white',
       }}
     >
