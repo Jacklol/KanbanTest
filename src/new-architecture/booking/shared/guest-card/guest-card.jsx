@@ -170,7 +170,7 @@ export const GuestCard = ({ reserve, guest }) => {
               <button
                 type="button"
                 onClick={() => setRegistrationCardModalOpen(true)}
-                className={`text-[${COLORS.white}] hover:text-[${COLORS.blueVivid}]`}
+                className="text-[#FFFFFF] hover:text-[#0a84fe]"
                 style={{
                   marginBottom: px(19),
                   fontSize: px(15),
@@ -327,7 +327,7 @@ export const GuestCard = ({ reserve, guest }) => {
               </p>
               <button
                 type="button"
-                className={`text-[${COLORS.white}] hover:text-[${COLORS.blueVivid}]`}
+                className="text-[#FFFFFF] hover:text-[#0a84fe]"
                 style={{
                   width: '100%',
                   marginBottom: px(41),
@@ -466,13 +466,13 @@ export const GuestCard = ({ reserve, guest }) => {
             <CircleButton
               onClick={() => {}}
               style={{ width: px(60), height: px(60), opacity: 0.5 }}
-              className={`!group-active:[&_*]:fill-[${COLORS.blueVivid}] ![&_*]:!fill-[${COLORS.blueVivid}]`}
+              className="!group-active:[&_*]:fill-[#0a84fe] ![&_*]:!fill-[#0a84fe]"
               icon={{
                 type: TypesIcon.DIAGRAMS,
                 viewBox: '0 0 61.584 34.768',
                 width: px(36.78),
                 height: px(20.76),
-                className: `[&_*]:!stroke-[${COLORS.blueVivid}] [&_*]:!fill-[${COLORS.white}]`,
+                className: `[&_*]:!stroke-[#0a84fe] [&_*]:!fill-[#FFFFFF]`,
               }}
             />
           </div>
