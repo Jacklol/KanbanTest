@@ -160,7 +160,7 @@ export const SectorSelection = () => {
     },
     [selectedSector, isPagePauseOrSport, multySelectSectors, multySelectSectorsTime],
   );
-  console.log(selectedSector);
+
   const renderSector = item => (
     <Sector
       isBookingStyle
