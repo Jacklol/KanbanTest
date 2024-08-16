@@ -408,8 +408,13 @@ export const FeedbackPage = () => {
       {showDelete === true ? (
         <CustomAlert
           onClickButtonSubmit={async () => {
-            await dispatch(deleteObjectFeedback({ eventId: object?.id, profileId: profile?.id }));
-            await dispatch(getObjectFeedback({ id: object?.id }));
+            await dispatch(
+              deleteObjectFeedback({
+                eventId: state?.eventId || object?.id,
+                profileId: profile?.id,
+              }),
+            );
+            await dispatch(getObjectFeedback({ id: state?.eventId || object?.id }));
             setShowDelete(false);
           }}
           onClickButtonClose={() => setShowDelete(false)}

@@ -10,6 +10,6 @@ export const deleteObjectFeedback = createAsyncThunk(
   DELETE_OBJECT_FEEDBACK,
   createRequest({
     type: DELETE_OBJECT_FEEDBACK,
-    loader: data => authApi.deleteObjectFeedback(data),
+    loader: data => authApi.deleteObjectReview(data),
   }),
 );
