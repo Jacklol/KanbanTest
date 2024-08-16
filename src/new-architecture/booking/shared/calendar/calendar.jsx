@@ -24,7 +24,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { useDidMountEffect } from '../../../hooks';
-import { px } from '../../../utils';
+import { numberPx, px } from '../../../utils';
 import { Day } from './components';
 import { noTime } from './utils';
 
@@ -117,7 +117,10 @@ export const Calendar = ({
   );
 
   const wrapperHeight = useMemo(
-    () => window.innerHeight - (wrapperRef?.current?.offsetTop || 0) + wrapperOffsetTop,
+    () =>
+      window.innerHeight -
+      (wrapperRef?.current?.offsetTop || 0) +
+      ((wrapperRef?.current?.offsetTop || 0) - wrapperOffsetTop - numberPx(12)),
     [wrapperRef?.current?.offsetTop],
   );
 
@@ -368,10 +371,6 @@ export const Calendar = ({
       }),
     [onController, monthsSwiper, weeksSwipersArray],
   );
-
-  // useEffect(() => {
-  //   wrapperRef.current.scrollTo(0, 0);
-  // }, [noScroll]);
 
   return (
     <div>
