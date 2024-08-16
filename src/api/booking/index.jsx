@@ -1,8 +1,12 @@
 export { cancelPenalty } from './cancel-penalty';
 export { cancelReservation } from './cancel-reservation';
 export { completeReservation } from './complete-reservation';
+export { createFeedback } from './create-feedback';
 export { delayReservation } from './delay-reservation';
+export { deleteFeedback } from './delete-feedback';
 export { deleteReservation } from './delete-reservation';
+export { getFeedbackAverage } from './get-feedback-average';
+export { getFeedbackAverageTotal } from './get-feedback-average-total';
 export { getObjectBlock } from './get-object-block';
 export { getObjectPenalty } from './get-object-penalty';
 export { getObjectReservations } from './get-object-reservations';
@@ -15,4 +19,5 @@ export { setObjectReservationsPreview } from './set-object-reservations-preview'
 export { setPause } from './set-pause';
 export { setSport } from './set-sport';
 export { startReservation } from './start-reservation';
+export { surchargeReservation } from './surcharge-reservation';
 export { updateReservation } from './update-reservation';

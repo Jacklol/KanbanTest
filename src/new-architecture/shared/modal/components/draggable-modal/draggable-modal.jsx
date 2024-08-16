@@ -37,6 +37,8 @@ export const DraggableModal = ({
   customHeaderProps,
   additionalModal,
   isShowClosePopupLine = true,
+  style,
+  popupLineStyle,
 }) => {
   const dragControls = useDragControls();
   const controls = useAnimation();
@@ -71,6 +73,7 @@ export const DraggableModal = ({
 
   return (
     <motion.div
+      style={style}
       initial={{
         y: window.innerHeight,
       }}
@@ -118,7 +121,7 @@ export const DraggableModal = ({
           }
         }}
       />
-      {isShowClosePopupLine && <ClosePopupLine />}
+      {isShowClosePopupLine && <ClosePopupLine style={popupLineStyle} />}
 
       {customHeader ? (
         <CustomHeader {...customHeaderProps} isLine={isLine} />

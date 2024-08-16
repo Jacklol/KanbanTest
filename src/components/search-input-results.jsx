@@ -1,12 +1,14 @@
+import { updateReservation } from '@api/booking';
+import COLORS from '@colors';
+import { SearchInputResultsItem } from '@components/search-input-results-item';
+import { SearchInputResultsNoItem } from '@components/search-input-results-no-item';
+import { px } from '@constants/Px';
 import React, { useState } from 'react';
 
-import { px } from '../constants/Px';
-import { CircleButton } from '../new-architecture/shared';
-import { ScrollButtonsContainer } from '../new-architecture/shared/scroll-buttons-container/scroll-buttons-container';
+import { CircleButton } from '@/new-architecture/shared';
+import { ScrollButtonsContainer } from '@/new-architecture/shared/scroll-buttons-container/scroll-buttons-container';
+
 import { TypesIcon } from '../types/TypesIcon';
-import { SearchInputResultsItem } from './search-input-results-item';
-import { SearchInputResultsNoItem } from './search-input-results-no-item';
-import { updateReservation } from '../api/booking';
 
 export const MonthAbbrTypes = {
   Jan: '01',
@@ -29,7 +31,7 @@ export const SearchInputResults = ({
   clearSearchInput,
   setShowSearch,
   type = '',
-  handler = null,
+  handler,
   sport,
   reservation,
 }) => {
@@ -64,6 +66,20 @@ export const SearchInputResults = ({
     return null;
   };
 
+  const onSubmitCompetition = async () => {
+    const data = {
+      id: reservation?.id,
+      data: {
+        ...reservation,
+        startDate: `${reservation?.startDate?.toString().slice(11, 15)}-${MonthAbbrTypes[reservation?.startDate?.toString().slice(4, 7)]}-${reservation?.startDate?.toString().slice(8, 10)} ${reservation?.startDate?.toString().slice(16, 24)}`,
+        endDate: `${reservation?.endDate?.toString().slice(11, 15)}-${MonthAbbrTypes[reservation?.endDate?.toString().slice(4, 7)]}-${reservation?.endDate?.toString().slice(8, 10)} ${reservation?.endDate?.toString().slice(16, 24)}`,
+        competitionId: competition,
+      },
+    };
+    const result = await updateReservation(data);
+    handler(result.data.data || {});
+  };
+
   return (
     <div className="search-input-results-container-overflow">
       <div className={`search-input-results-container ${noResultsFound() ?? 'no-items'}`}>
@@ -90,30 +106,20 @@ export const SearchInputResults = ({
             viewBox: '0 0 28.451 26.164',
             width: px(28.451),
             height: px(26.164),
-            className: 'text-[#0a84fe]',
-            fill: '#0a84fe',
+            className: `text-[#0a84fe]`,
+            fill: COLORS.blueVivid,
           }}
         />
         {competition && (
           <CircleButton
-            onClick={() => {
-              updateReservation({
-                id: reservation?.id,
-                data: {
-                  ...reservation,
-                  startDate: `${reservation?.startDate?.toString().slice(11, 15)}-${MonthAbbrTypes[reservation?.startDate?.toString().slice(4, 7)]}-${reservation?.startDate?.toString().slice(8, 10)} ${reservation?.startDate?.toString().slice(16, 24)}`,
-                  endDate: `${reservation?.endDate?.toString().slice(11, 15)}-${MonthAbbrTypes[reservation?.endDate?.toString().slice(4, 7)]}-${reservation?.endDate?.toString().slice(8, 10)} ${reservation?.endDate?.toString().slice(16, 24)}`,
-                  competitionId: competition,
-                },
-              });
-            }}
+            onClick={onSubmitCompetition}
             icon={{
               type: TypesIcon.CONFIRM,
               viewBox: '0 0 19.59 24.806',
               width: px(19.59),
               height: px(24.806),
-              className: 'text-[#0a84fe]',
-              fill: '#0a84fe',
+              className: `text-[#0a84fe]`,
+              fill: COLORS.blueVivid,
             }}
           />
         )}

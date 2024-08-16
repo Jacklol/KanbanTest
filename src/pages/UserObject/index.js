@@ -24,6 +24,7 @@ import { useProfile } from '../../new-architecture/profile/hooks';
 import { ImageLoaderModal, Modal } from '../../new-architecture/shared';
 import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveType } from '../../selectors/auth';
+import { getObjectFeedback } from '@actions/event-review';
 
 const removeAttachments = async (eventId, type) => {
   const {
@@ -90,6 +91,10 @@ export const UserObjectPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  useEffect(() => {
+    dispatch(getObjectFeedback({ id: object?.id }));
+  }, [object?.id]);
 
   return (
     <>

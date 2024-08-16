@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
-import { cancelPenalty, completeReservation } from '../../../../api/booking';
+import { cancelPenalty, completeReservation, surchargeReservation } from '../../../../api/booking';
 import { Checkbox, CustomAlert, Header } from '../../../../components';
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { Button, Icon, Modal } from '../../../shared';
@@ -18,6 +18,7 @@ export const ReservationPage = () => {
   const [showAlert, setShowAlert] = useState(false);
   const [showCloseBooking, setShowCloseBooking] = useState(false);
   const [isWithoutPenalty, setIsWithoutPenalty] = useState(true);
+  const [showSearch, setShowSearch] = useState(false);
 
   const { id, ticketId } = useParams();
   const navigate = useNavigate();
@@ -50,6 +51,32 @@ export const ReservationPage = () => {
     return 0;
   }, [JSON.stringify(reservationFromId)]);
 
+  const navigateToBookingMenu = () =>
+    activeType ? navigate(`/booking/${id}/menu`) : navigate('/booking/menu');
+
+  const navigateToTicketPage = () => navigate(`/booking/${id}/bookable-object/ticket/${ticketId}`);
+
+  const navigateToBookingReservations = () =>
+    activeType ? navigate(`/booking/${id}/reservations`) : navigate(`/booking/reservations`);
+
+  const surcharge = () => {
+    surchargeReservation(reserve?.id)
+      .then(response => {
+        if (response?.data?.data?.paymentLink)
+          window.location.href = response?.data?.data?.paymentLink;
+      })
+      .catch(error => console.error(error));
+  };
+
+  const endDate = useMemo(
+    () =>
+      reservationFromId?.status === ReservationStatus.COMPLETE &&
+      new Date(reservationFromId?.completeDate) < new Date(reservationFromId?.endDate)
+        ? new Date(reservationFromId?.completeDate)
+        : new Date(reservationFromId?.endDate),
+    [reservationFromId?.completeDate, reservationFromId?.endDate, reservationFromId?.status],
+  );
+
   useEffect(() => {
     setGuest(reservationFromId?.user);
     setReserve(reservationFromId);
@@ -57,7 +84,7 @@ export const ReservationPage = () => {
 
   return (
     <>
-      <Header />
+      <Header showSearch={showSearch} setShowSearch={setShowSearch} />
       <main style={{ background: 'none' }}>
         <div
           style={{
@@ -81,7 +108,7 @@ export const ReservationPage = () => {
                 viewBox="0 0 25 27"
                 width={px(29.4)}
                 height={px(32.42)}
-                onClick={() => navigate(activeType ? `/booking/${id}/menu` : '/booking/menu')}
+                onClick={navigateToBookingMenu}
               />
             </div>
             <p
@@ -92,9 +119,7 @@ export const ReservationPage = () => {
                 fontWeight: 400,
                 color: '#0A84FE',
               }}
-              onClick={() => {
-                navigate(`/booking/${id}/bookable-object/ticket/${ticketId}`);
-              }}
+              onClick={navigateToTicketPage}
             >
               {reservationFromId?.id}
             </p>
@@ -104,9 +129,7 @@ export const ReservationPage = () => {
                 viewBox="0 0 30 30"
                 width={px(30)}
                 height={px(30)}
-                onClick={() =>
-                  navigate(activeType ? `/booking/${id}/reservations` : `/booking/reservations`)
-                }
+                onClick={navigateToBookingReservations}
               />
             </div>
           </div>
@@ -142,20 +165,11 @@ export const ReservationPage = () => {
                           : CheckoutTime[
                               reservationFromId?.sections[0]?.section_allowance.prefDeparture
                             ],
-                    endDate:
-                      reservationFromId?.status === ReservationStatus.COMPLETE &&
-                      new Date(
-                        `${reservationFromId?.completeDate?.slice(0, 10)}T${reservationFromId?.completeDate?.slice(11)}.000000Z`,
-                      ) < new Date(reservationFromId?.endDate?.toString())
-                        ? new Date(
-                            `${reservationFromId?.completeDate?.slice(0, 10)}T${reservationFromId?.completeDate?.slice(11)}.000000Z`,
-                          )
-                        : new Date(reservationFromId?.endDate?.toString()),
+                    endDate,
                     id: 1885,
                     startDate: new Date(reservationFromId?.startDate?.toString()),
                   },
                 ]}
-                // onPinClick={handlePinClick}
               />
             ) : (
               <div>
@@ -205,8 +219,7 @@ export const ReservationPage = () => {
                 fontSize={20}
                 lineHeight={26}
                 borderRadius={0}
-                // TODO: request for payment
-                onClick={() => console.log('ROBOKASSA')}
+                onClick={surcharge}
               >
                 Доплатить
               </Button>

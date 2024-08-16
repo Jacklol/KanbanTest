@@ -1,26 +1,37 @@
+import { getRegistrationCard } from '@actions/profile';
+import { getFeedbackAverageTotal } from '@api/booking';
+import { addLeadingZeros } from '@constants/Function';
+import { px } from '@constants/Px/index';
+import { TypesIcon } from '@types/TypesIcon';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router';
 
-import { getRegistrationCard } from '../actions/profile';
-import { addLeadingZeros } from '../constants/Function';
-import { px } from '../constants/Px/index';
 import { ClubCardViewModal } from '../new-architecture/shared/modal';
-import { TypesIcon } from '../types/TypesIcon';
 import { Banner } from './banner';
 import { Icon } from './Icon';
 import { LoaderComponent } from './loader';
 import { Modal } from './portals';
 import { Slider } from './slider';
 
+const rating = [1, 2, 3, 4, 5];
+
 export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, eventId } }) => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const [registrationCardData, setRegistrationCardData] = useState();
   const [activeClubCard, setActiveClubCard] = useState();
   const [isLoading, setIsLoading] = useState(false);
+  const [rank, setRank] = useState(0);
+
+  const navigateToFeedbackPage = () => navigate('/booking/feedback', { state: { profileId } });
 
   useEffect(() => {
     const fetchData = async () => {
       try {
+        if (Number.isInteger(profileId) === false || Number.isInteger(eventId) === false) {
+          return;
+        }
         setIsLoading(true);
         const result = await dispatch(getRegistrationCard({ profileId, eventId }));
         if (result?.payload?.data) {
@@ -60,6 +71,13 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
   );
 
   const [showCardTypeView, setShowCardTypeView] = useState(false);
+
+  useEffect(() => {
+    if (Number.isInteger(profileId) === true) {
+      getFeedbackAverageTotal(profileId).then(result => setRank(result.data.data?.total_average));
+    }
+  }, [profileId]);
+
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Регистрационная карта">
       {isLoading && <LoaderComponent />}
@@ -74,12 +92,7 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                       type: 'image',
                       src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${item?.url}` || '',
                     }))
-                : [
-                    // {
-                    //   type: 'image',
-                    //   src: `${bannerPlaceholder}` || '',
-                    // },
-                  ]
+                : []
             }
             isOpen={isOpen}
           />
@@ -138,19 +151,28 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                 }}
                 aria-hidden
               >
-                <div className="flex flex-row" style={{ gap: px(4.7) }}>
-                  {[1, 2, 3, 4, 5].map(e => (
+                <button
+                  type="button"
+                  className="flex flex-row"
+                  style={{ gap: px(4.7) }}
+                  onClick={navigateToFeedbackPage}
+                >
+                  {rating.map(star => (
                     <Icon
-                      key={e}
-                      type={TypesIcon.LITTLEFEEDBACKSTARFILL}
+                      key={star}
+                      type={
+                        rank >= star - 0.5
+                          ? TypesIcon.LITTLEFEEDBACKSTARFILL
+                          : TypesIcon.LITTLEFEEDBACKSTARBORDER
+                      }
                       width={px(15)}
                       height={px(16)}
                       viewBox="0 0 15 16"
                     />
                   ))}
-                </div>
-                <p>10</p>
-                <p>Отзывов</p>
+                </button>
+                {/* <p>10</p>
+                <p>Отзывов</p> */}
               </div>
               <div className="flex w-full flex-col items-start justify-start">
                 <h3
@@ -235,8 +257,8 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                     </h4>
                     {registrationCardInformation?.clubCards?.length > 0
                       ? registrationCardInformation?.clubCards?.map(item => (
-                          <div
-                            aria-hidden
+                          <button
+                            type="button"
                             key={item?.id}
                             className="flex items-center justify-start"
                             style={{ gap: px(40) }}
@@ -247,41 +269,12 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                           >
                             <p className="font-normal text-[#0A84FE]">{item?.id}</p>
                             <p className="font-normal text-[#0A84FE]">{item?.card?.name}</p>
-                          </div>
+                          </button>
                         ))
                       : ''}
                   </div>
                 </div>
               </div>
-              {/* <div
-              className="flex items-center justify-center font-normal text-[#39CA1C]"
-              style={{
-                marginBottom: px(20),
-                fontSize: px(20),
-                lineHeight: px(26),
-                gap: px(11),
-              }}
-              // onClick={() => navigate('/object-feedback', { state: event?.id })}
-              aria-hidden
-            >
-              <div className="flex flex-row" style={{ gap: px(4.7) }}>
-                {[1, 2, 3, 4, 5].map(e => (
-                  <Icon
-                    key={e}
-                    type={
-                      rating >= e - 0.5
-                        ? TypesIcon.LITTLEFEEDBACKSTARFILL
-                        : TypesIcon.LITTLEFEEDBACKSTARBORDER
-                    }
-                    width={px(15)}
-                    height={px(16)}
-                    viewBox="0 0 15 16"
-                  />
-                ))}
-              </div>
-              <p>{auth ? feedback?.length : feedbackNoAuth?.length}</p>
-              <p>Отзывов</p>
-            </div> */}
             </div>
           </div>
         </div>

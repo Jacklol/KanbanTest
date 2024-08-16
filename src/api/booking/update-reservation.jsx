@@ -1,6 +1,6 @@
-import { request } from '@/helpers/api/request';
+import { request } from '@helpers/api/request';
 
-export const updateReservation = async ({data, id}) => {
+export const updateReservation = async ({ data, id }) => {
   const response = await request({
     url: `reservation/${id}`,
     headers: {

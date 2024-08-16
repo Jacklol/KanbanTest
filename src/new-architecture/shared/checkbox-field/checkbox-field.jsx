@@ -13,6 +13,7 @@ export const CheckboxField = ({
   redIfZero,
   allowance,
   style,
+  scrollDisable,
 }) => {
   const [checked, setChecked] = useState();
   const [showPicker, setShowPicker] = useState(false);
@@ -47,7 +48,13 @@ export const CheckboxField = ({
       >
         {label}
       </h5>
-      {!noCheckbox && <Checkbox className="search-menu-filter-block-checkbox" checked={checked} />}
+      {!noCheckbox && (
+        <Checkbox
+          className="search-menu-filter-block-checkbox"
+          checked={checked}
+          scrollDisable={scrollDisable}
+        />
+      )}
       {picker && (
         <>
           <p

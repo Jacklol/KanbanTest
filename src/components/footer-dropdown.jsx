@@ -1,9 +1,9 @@
+import { px } from '@constants/Px';
+import { TypesIcon } from '@types/TypesIcon';
 import React, { useState } from 'react';
-
-import { px } from '../constants/Px';
-import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
 import { Link } from 'react-router-dom';
+
+import { Icon } from './Icon';
 
 export const FooterDropdown = ({
   options,
@@ -19,7 +19,6 @@ export const FooterDropdown = ({
   children,
   handleComponentClick,
   isBorderOpacity,
-  disabledLinks,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -71,12 +70,12 @@ export const FooterDropdown = ({
           />
         </div>
       </div>
-      {isOpen && options?.length && (
+      {isOpen === true && options?.length > 0 ? (
         <ul className="dropdown-options">
           {options?.map(option => (
-            <a
+            <Link
               className={`${option?.disabledLinks && 'pointer-events-none'}`}
-              href={option?.link}
+              to={option?.link}
               key={option?.value}
             >
               <li
@@ -91,10 +90,10 @@ export const FooterDropdown = ({
               >
                 {option.label}
               </li>
-            </a>
+            </Link>
           ))}
         </ul>
-      )}
+      ) : null}
       {isOpen && children}
     </div>
   );

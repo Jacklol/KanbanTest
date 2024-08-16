@@ -3,6 +3,9 @@ import { useSelector } from 'react-redux';
 import { useMatch } from 'react-router';
 import { matchRoutes, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
+import { CurrentReservations } from '@/new-architecture/booking/components/current-reservations';
+import { ReservationPages } from '@/new-architecture/booking/components/reservations';
+
 import { authActiveType, authSelector } from '../../selectors/auth';
 import { BookingPage } from './booking.page';
 import { AccessReservation } from './components/access-reservation';
@@ -13,14 +16,13 @@ import { Hints } from './components/hints';
 import { BookingMenu } from './components/menu';
 import { PauseSportPage } from './components/pause';
 import { ReservationPage } from './components/reservation';
-import { SectorSelection } from './components/sector-selection';
+import { SectorSelection, SectorSelectionOld } from './components/sector-selection';
 import { TermsAndConditions } from './components/terms-and-conditions';
 import { Tiket } from './components/ticket';
 import { BookingProvider } from './context/booking.context';
 import { useBooking } from './hooks';
 import { getBooking } from './services/booking.service';
-import { ReservationPages } from '@/new-architecture/booking/components/reservations';
-import { CurrentReservations } from '@/new-architecture/booking/components/current-reservations';
+import { UserFeedbackPage } from './components/feedback';
 
 const ROUTES = [
   {
@@ -69,6 +71,11 @@ const ROUTES = [
     private_: true,
   },
   {
+    path: '/booking/:id/sector-selection-old',
+    element: SectorSelectionOld,
+    private_: true,
+  },
+  {
     path: '/booking/hints',
     element: Hints,
     private_: true,
@@ -111,6 +118,11 @@ const ROUTES = [
   {
     path: '/booking/current-reservations',
     element: CurrentReservations,
+    private_: true,
+  },
+  {
+    path: '/booking/feedback',
+    element: UserFeedbackPage,
     private_: true,
   },
 ];

@@ -1,5 +1,6 @@
 /* eslint-disable unicorn/prefer-ternary */
 import bgBlue from '@assets/images/bg-blue.jpg';
+import { LoaderComponent } from '@components';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
@@ -15,13 +16,13 @@ import {
 } from './constants/types';
 import { useBooking } from './hooks';
 import { Header } from './shared/header';
-import { LoaderComponent } from '@/components';
+import { COLORS } from '@colors';
 
 export const BookingPage = () => {
   const navigate = useNavigate();
   const {
     setData: setBooking,
-    data: { locations, object, selectedLocationId, user, loading },
+    data: { locations, object, selectedLocationId, user, loading, filterData },
   } = useBooking();
 
   const [typePage, setTypePage] = useState(LocationTypes.FISHING);
@@ -32,6 +33,15 @@ export const BookingPage = () => {
   }, [pathname]);
 
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
+
+  const changePageTypeInLocalStorage = useCallback(
+    pageType => {
+      const dataToSet = filterData ? { ...filterData, pageType } : { pageType };
+      localStorage.setItem('filter_data', JSON.stringify(dataToSet));
+      setBooking({ filterData: dataToSet });
+    },
+    [filterData, setBooking],
+  );
 
   const arrayOfOffers = useMemo(() => {
     if (typePage === PageTypes.OWNERREST) {
@@ -195,6 +205,7 @@ export const BookingPage = () => {
         }
 
         changeLocation();
+        moveToFilter();
       };
 
       const restHandlerOwner = () => {
@@ -211,13 +222,15 @@ export const BookingPage = () => {
       };
 
       const restHandlerClient = () => {
-        moveToFilter();
+        changePageTypeInLocalStorage(LocationTypes.REST);
         changeLocation();
+        moveToFilter();
       };
 
       const serviceHandler = () => {
-        moveToFilter();
+        changePageTypeInLocalStorage(LocationTypes.SERVICE);
         changeLocation();
+        moveToFilter();
       };
 
       const pauseFishingHandler = () => {
@@ -285,8 +298,8 @@ export const BookingPage = () => {
           className={
             buttonIsDisabled(el, locationsFound)
               ? 'border-[#444444]'
-              : `border-[#444444] 
-              ${el.type === LocationTypes.PAUSE ? 'hover:border-[#FAFA06]' : 'hover:border-[#0A84FE]'} 
+              : `border-[#444444]
+              ${el.type === LocationTypes.PAUSE ? 'hover:border-[#FAFA06]' : 'hover:border-[#0A84FE]'}
               ${el.type === LocationTypes.SPORT ? 'hover:border-[#FE00FF]' : 'hover:border-[#0A84FE]'}`
           }
           type="button"
@@ -345,7 +358,7 @@ export const BookingPage = () => {
           top: 0,
           width: px(320),
           zIndex: 20,
-          backgroundColor: '#FFFFFF',
+          backgroundColor: COLORS.white,
         }}
       >
         <Header

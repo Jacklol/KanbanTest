@@ -228,12 +228,14 @@ import seven from './icons/seven.svg?react';
 import sevenLite from './icons/seven-lite.svg?react';
 import shipIcon from './icons/ship-icon.svg?react';
 import shore from './icons/shore.svg?react';
+import shoreWhite from './icons/shore-white.svg?react';
 import shoreLandscapeAvatar from './icons/shore_landscape_avatar.svg?react';
 import smallBasket from './icons/small-basket.svg?react';
 import something from './icons/something.svg?react';
 import sort from './icons/sort.svg?react';
 import speed from './icons/speed.svg?react';
 import spinningIcon from './icons/spinning-icon.svg?react';
+import spinningIconFilled from './icons/spinning-icon-filled.svg?react';
 import star from './icons/star.svg?react';
 import statistics from './icons/statistics.svg?react';
 import stats from './icons/stats.svg?react';
@@ -282,8 +284,11 @@ import bookingCheareWtManBlack from './icons/booking-cheare-wt-man-black.svg?rea
 import bookingCheareRotateBlack from './icons/booking-cheare-rotate-black.svg?react';
 import bookingPulseBlack from './icons/booking-pulse-black.svg?react';
 import confitmSreenSmallForButton from './icons/confitm-green-small-for-button.svg?react';
+import feedbackStarGreen from './icons/feedback-star-green.svg?react';
 
 const sprite = {
+  [TypesIcon.SHOREWHITE]: shoreWhite,
+  [TypesIcon.FEEDBACKSTARGREEN]: feedbackStarGreen,
   [TypesIcon.FEEDBACKBOOKING]: feedbackBooking,
   [TypesIcon.PHONERED]: phoneRed,
   [TypesIcon.FINGER]: finger,
@@ -647,6 +652,7 @@ const sprite = {
   [TypesIcon.FISHMATICON]: fishMatIcon,
   [TypesIcon.FISHINGRODICON]: fishingRodIcon,
   [TypesIcon.SPINNINGICON]: spinningIcon,
+  [TypesIcon.SPINNINGICONFILLED]: spinningIconFilled,
   [TypesIcon.LANDINGNETICON]: landingNetIcon,
   [TypesIcon.CAGEICON]: cageIcon,
   [TypesIcon.FLOATICON]: floatIcon,

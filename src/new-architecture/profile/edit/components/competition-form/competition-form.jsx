@@ -716,6 +716,7 @@ export const CompetitionForm = ({ competition }) => {
               disabled
             />
           </form>
+
           <ScrollButtonsContainer>
             <CircleButton
               onClick={() => setFields(getInitialFields(competition))}

@@ -1,32 +1,35 @@
 /* eslint-disable react/jsx-no-useless-fragment */
-import React, { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-
-import { getCompetitionCabinet } from '../actions/competition/thunks';
-import { getEvent } from '../actions/event';
-import { getGuideCabinet } from '../actions/guide';
-import { getProfile, getProfileById } from '../actions/profile';
-import { px } from '../constants/Px';
-import useNotificationCount from '../hooks/useNotificationCount';
-import { LogoIcon } from '../new-architecture/icons';
-import { Modal } from '../new-architecture/shared';
+import { getCompetitionCabinet } from '@actions/competition/thunks';
+import { getEvent } from '@actions/event';
+import { getGuideCabinet } from '@actions/guide';
+import { getProfile, getProfileById } from '@actions/profile';
+import COLORS from '@colors';
+import { ImgLogoHeader } from '@components/header-component/img-logo-header';
+import { Icon } from '@components/Icon';
+import { Search } from '@components/search';
+import { profileTypes } from '@constants/Component';
+import { px } from '@constants/Px';
+import useNotificationCount from '@hooks/useNotificationCount';
 import {
   authActiveIdSelector,
   authActiveType,
   authSelector,
   isBiometricSelector,
   isCodeSelector,
-} from '../selectors/auth';
-import { competitionLogoSelector, competitionSelector } from '../selectors/competition';
-import { eventSelector } from '../selectors/event';
-import { logoObjectSelector } from '../selectors/get-event';
-import { guideLogoSelector, guideSelector } from '../selectors/guide';
-import { profileByIdSelector, profileSelector } from '../selectors/profile';
-import { TypesIcon } from '../types/TypesIcon';
-import { ImgLogoHeader } from './header-component/img-logo-header';
-import { Icon } from './Icon';
-import { Search } from './search';
+} from '@selectors/auth';
+import { competitionLogoSelector, competitionSelector } from '@selectors/competition';
+import { eventSelector } from '@selectors/event';
+import { logoObjectSelector } from '@selectors/get-event';
+import { guideLogoSelector, guideSelector } from '@selectors/guide';
+import { profileByIdSelector, profileSelector } from '@selectors/profile';
+import { TypesIcon } from '@types/TypesIcon';
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+
+import { LogoIcon } from '@/new-architecture/icons';
+import { Modal } from '@/new-architecture/shared';
+import ObjectSearchForOwnerModal from '@/new-architecture/shared/object-search-for-owner-modal';
 
 export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, fixed }) => {
   const dispatch = useDispatch();
@@ -39,19 +42,20 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
   const id = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
   const logo = useSelector(
-    activeType === 'object' || activeType === 'administeredObject'
+    activeType === profileTypes.OBJECT || activeType === profileTypes.ADMINISTERED_OBJECT
       ? logoObjectSelector
-      : activeType === 'competition' || activeType === 'administeredCompetition'
+      : activeType === profileTypes.COMPETITION ||
+          activeType === profileTypes.ADMINISTERED_COMPETITION
         ? competitionLogoSelector
         : guideLogoSelector,
   );
 
   const eventSelectorData = useSelector(eventSelector);
   const profile = useSelector(
-    activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
+    activeType === profileTypes.ADMINISTERED_PROFILE ? profileByIdSelector : profileSelector,
   );
   const competition = useSelector(
-    activeType === 'competition' || activeType === 'administeredCompetition'
+    activeType === profileTypes.COMPETITION || activeType === profileTypes.ADMINISTERED_COMPETITION
       ? competitionSelector
       : guideSelector,
   );
@@ -59,22 +63,22 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
 
   const golfButtonNavigate =
-    id === 100_000_000 || id === undefined || activeType === 'administeredProfile'
+    id === 100_000_000 || id === undefined || activeType === profileTypes.ADMINISTERED_PROFILE
       ? '/'
-      : activeType === 'object' || activeType === 'administeredObject'
+      : activeType === profileTypes.OBJECT || activeType === profileTypes.ADMINISTERED_OBJECT
         ? `/object/${id}`
-        : activeType === 'competition' || activeType === 'administeredCompetition'
+        : activeType === profileTypes.COMPETITION ||
+            activeType === profileTypes.ADMINISTERED_COMPETITION
           ? `/competition/${id}`
           : `/guide/${id}`;
 
   const handleOpen = () => {
     if (
-      activeType !== 'object' &&
-      activeType !== 'administeredObject' &&
-      activeType !== 'competition' &&
-      activeType !== 'administeredCompetition' &&
-      activeType !== 'guide' &&
-      activeType !== 'administeredGuide'
+      activeType !== profileTypes.ADMINISTERED_OBJECT &&
+      activeType !== profileTypes.COMPETITION &&
+      activeType !== profileTypes.ADMINISTERED_COMPETITION &&
+      activeType !== profileTypes.GUIDE &&
+      activeType !== profileTypes.ADMINISTERED_GUIDE
     )
       setShowSearch(true);
   };
@@ -93,16 +97,19 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
   }, [profile?.id]);
 
   useEffect(() => {
-    if (activeType === 'object' || activeType === 'administeredObject') {
+    if (activeType === profileTypes.OBJECT || activeType === profileTypes.ADMINISTERED_OBJECT) {
       dispatch(getEvent({ id }));
     }
-    if (activeType === 'competition' || activeType === 'administeredCompetition') {
+    if (
+      activeType === profileTypes.COMPETITION ||
+      activeType === profileTypes.ADMINISTERED_COMPETITION
+    ) {
       dispatch(getCompetitionCabinet({ id }));
     }
-    if (activeType === 'guide' || activeType === 'administeredGuide') {
+    if (activeType === profileTypes.GUIDE || activeType === profileTypes.ADMINISTERED_GUIDE) {
       dispatch(getGuideCabinet({ id }));
     }
-    if (activeType === 'administeredProfile') {
+    if (activeType === profileTypes.ADMINISTERED_PROFILE) {
       dispatch(getProfileById({ id }));
     }
   }, [id, activeType]);
@@ -174,7 +181,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
                       data-name="Контур 531"
                       d="M9.439,8.5l7.366-7.366A.664.664,0,1,0,15.866.2L8.5,7.562,1.133.2a.664.664,0,0,0-.939.939L7.561,8.5.194,15.867a.664.664,0,0,0,.939.939L8.5,9.44l7.366,7.366a.664.664,0,1,0,.939-.939Z"
                       transform="translate(0 -0.001)"
-                      fill="#3f3f3f"
+                      fill={COLORS.darkGrayVery}
                     />
                   </svg>
                 )}
@@ -209,7 +216,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
               to={`${auth ? '/select-profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
             >
               {auth &&
-              (id && id !== 100_000_000 && activeType !== 'administeredProfile'
+              (id && id !== 100_000_000 && activeType !== profileTypes.ADMINISTERED_PROFILE
                 ? logo
                 : profile?.id) ? (
                 <div
@@ -217,7 +224,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
                   className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
                 >
                   {(
-                    id && id !== 100_000_000 && activeType !== 'administeredProfile'
+                    id && id !== 100_000_000 && activeType !== profileTypes.ADMINISTERED_PROFILE
                       ? logo
                       : profile?.avatar?.url
                   ) ? (
@@ -229,7 +236,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
                         borderRadius: px(40),
                       }}
                       src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
-                        id && id !== 100_000_000 && activeType !== 'administeredProfile'
+                        id && id !== 100_000_000 && activeType !== profileTypes.ADMINISTERED_PROFILE
                           ? logo
                           : profile?.avatar?.url
                       }`}
@@ -261,18 +268,27 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
           </li>
         </ul>
       </nav>
-      <Modal
-        show={showSearch}
-        onClose={() => {
-          setShowSearch(false);
-        }}
-      >
-        <Search
-          searchMenuOpen={searchMenuOpen}
-          setSearchMenuOpen={setSearchMenuOpen}
-          setShowSearch={setShowSearch}
+      {activeType === profileTypes.OBJECT ? (
+        <ObjectSearchForOwnerModal
+          objectId={id}
+          show={showSearch}
+          onClose={() => setShowSearch(false)}
         />
-      </Modal>
+      ) : (
+        <Modal
+          show={showSearch}
+          onClose={() => {
+            setShowSearch(false);
+          }}
+        >
+          <Search
+            searchMenuOpen={searchMenuOpen}
+            setSearchMenuOpen={setSearchMenuOpen}
+            setShowSearch={setShowSearch}
+            sport={false}
+          />
+        </Modal>
+      )}
       {showFilter}
     </header>
   );

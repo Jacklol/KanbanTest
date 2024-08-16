@@ -24,7 +24,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { useDidMountEffect } from '../../../hooks';
-import { px } from '../../../utils';
+import { numberPx, px } from '../../../utils';
 import { Day } from './components';
 import { noTime } from './utils';
 
@@ -67,6 +67,8 @@ export const Calendar = ({
   onController,
   value,
   isPreviousDates = false,
+  offsetTop: wrapperOffsetTop = 0,
+  noScroll = false,
 }) => {
   const wrapperRef = useRef(null);
   const [monthsSwiper, setMonthsSwiper] = useState(null);
@@ -115,8 +117,11 @@ export const Calendar = ({
   );
 
   const wrapperHeight = useMemo(
-    () => window.innerHeight - (wrapperRef?.current?.offsetTop || 0),
-    [],
+    () =>
+      window.innerHeight -
+      (wrapperRef?.current?.offsetTop || 0) +
+      ((wrapperRef?.current?.offsetTop || 0) - wrapperOffsetTop - numberPx(12)),
+    [wrapperRef?.current?.offsetTop],
   );
 
   const months = useMemo(
@@ -393,9 +398,9 @@ export const Calendar = ({
       </div>
       <div
         style={{
-          height: horizontal ? 'unset' : px(wrapperHeight),
+          height: horizontal ? 'unset' : wrapperHeight,
           paddingBottom: px(24),
-          overflowY: horizontal ? 'unset' : 'auto',
+          overflowY: horizontal || noScroll ? 'hidden' : 'auto',
           overflowX: 'visible',
           marginLeft: px(-5),
           marginRight: px(-10),

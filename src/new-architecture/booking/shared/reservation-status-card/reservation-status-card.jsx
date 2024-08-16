@@ -1,30 +1,36 @@
 /* eslint-disable react/jsx-no-useless-fragment */
+import { cancelReservation, rejectReservation } from '@api/booking';
+import { blockUser, unblockUser } from '@api/event';
+import { CustomAlert } from '@components';
+import { feedbackRatingSelector } from '@selectors/event-review';
+import { TypesIcon } from '@types/TypesIcon';
 import React, { useMemo, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router';
 
-import { cancelReservation, rejectReservation } from '../../../../api/booking';
-import { blockUser, unblockUser } from '../../../../api/event';
-import { CustomAlert } from '../../../../components';
-import { TypesIcon } from '../../../../types/TypesIcon';
 import { CircleButton, Icon } from '../../../shared';
 import { px } from '../../../utils';
+import { ReservationStatus } from '../../constants/types';
 import { useBooking } from '../../hooks';
 
-const ReservationStatusType = {
-  PENDING: 'PENDING',
-  CANCELLED: 'CANCELLED',
-  REJECTED: 'REJECTED',
-  CONFIRMED: 'CONFIRMED',
-  COMPLETE: 'COMPLETE',
-  START: 'START',
+const NOTIFICATION_TEXT = {
+  CANCEL: 'ОТМЕНА ЗАЕЗДА',
+  REJECT: 'ОТКАЗ В ЗАЕЗДЕ',
+  CONFIRM_REJECT: 'ОТКАЗ ПОДТВЕРЖДЕН',
+  CONFIRM_CANCEL: 'ОТМЕНА ПОДТВЕРЖДЕНА',
+  BACK_SUM: 'СУММА К ВОЗВРАТУ',
+  BACK_SIZE: 'РАЗМЕР ВОЗВРАТА',
 };
 
 export const ReservationStatusCard = ({ reserve }) => {
+  const navigate = useNavigate();
   const currentTime = new Date();
   const startTime = new Date(reserve?.startDate);
   const cancellationTime = new Date(reserve?.cancellationDate);
 
   const [showRejectAlert, setShowRejectAlert] = useState(false);
 
+  const rating = useSelector(feedbackRatingSelector);
   const {
     data: { activeType, object },
     updateFunction: updateBookingFunc,
@@ -45,6 +51,9 @@ export const ReservationStatusCard = ({ reserve }) => {
     [startTime, currentTime, hoursUntil],
   );
 
+  const navigateToObjectReviewHandler = () =>
+    navigate('/object-feedback', { state: { eventId: object?.id } });
+
   const isGuestBlocked = useMemo(
     () =>
       reserve?.sections?.[0]?.location?.object?.blocked_profile_on_objects?.some(
@@ -63,14 +72,23 @@ export const ReservationStatusCard = ({ reserve }) => {
     return 0;
   }, [JSON.stringify(reserve)]);
 
+  const objectRank = useMemo(
+    () =>
+      object?.EventReview?.map(review => review.totalRating)?.reduce(
+        (sum, current) => sum + current,
+        0,
+      ) / object?.EventReview?.length,
+    [object?.id],
+  );
+
   return (
     <div
       className="flex flex-col items-center"
       style={{
         width: px(140),
         height: px(
-          (reserve?.status === ReservationStatusType.CONFIRMED && timeDifferenceStartCurrent < 0) ||
-            reserve?.status === ReservationStatusType.START
+          (reserve?.status === ReservationStatus.CONFIRMED && timeDifferenceStartCurrent < 0) ||
+            reserve?.status === ReservationStatus.START
             ? 250
             : 388,
         ),
@@ -81,7 +99,7 @@ export const ReservationStatusCard = ({ reserve }) => {
       }}
     >
       {/* PAST */}
-      {reserve?.status === ReservationStatusType.COMPLETE && (
+      {reserve?.status === ReservationStatus.COMPLETE && (
         <>
           <p
             style={{
@@ -95,15 +113,20 @@ export const ReservationStatusCard = ({ reserve }) => {
           >
             ОЦЕНКА
           </p>
-          <div style={{ gap: px(4.5), marginBottom: px(60) }} className="flex">
+          <div
+            style={{ gap: px(4.5), marginBottom: px(60) }}
+            className="flex"
+            aria-hidden
+            onClick={navigateToObjectReviewHandler}
+          >
             {[1, 2, 3, 4, 5].map(item => (
               <Icon
                 key={item}
-                viewBox="0 0 15 16"
+                type={TypesIcon.FEEDBACKSTARGREEN}
                 width={px(15)}
+                fill={(objectRank || rating) >= item - 0.5 ? '#39ca1c' : '#FFFFFF'}
                 height={px(16)}
-                type={TypesIcon.LITTLEFEEDBACKSTARFILL}
-                fill="#39CA1C"
+                viewBox="0 0 15 16"
               />
             ))}
           </div>
@@ -227,7 +250,7 @@ export const ReservationStatusCard = ({ reserve }) => {
         </>
       )}
       {/* Предстоящее */}
-      {reserve?.status === ReservationStatusType.CONFIRMED && timeDifferenceStartCurrent > 0 && (
+      {reserve?.status === ReservationStatus.CONFIRMED && timeDifferenceStartCurrent > 0 && (
         <>
           <div style={{ marginBottom: px(40), opacity: 0.3 }}>
             <Icon viewBox="0 0 41 41" width={px(41)} height={px(41)} type={TypesIcon.REDCLOSEMIN} />
@@ -242,10 +265,10 @@ export const ReservationStatusCard = ({ reserve }) => {
               fontWeight: 400,
             }}
             onClick={() => {
-              if (reserve?.status === ReservationStatusType.CONFIRMED) setShowRejectAlert(true);
+              if (reserve?.status === ReservationStatus.CONFIRMED) setShowRejectAlert(true);
             }}
           >
-            {activeType ? 'ОТКАЗ В ЗАЕЗДЕ' : 'ОТМЕНА ЗАЕЗДА'}
+            {activeType ? NOTIFICATION_TEXT.REJECT : NOTIFICATION_TEXT.CANCEL}
           </p>
           <p
             style={{
@@ -332,8 +355,8 @@ export const ReservationStatusCard = ({ reserve }) => {
       )}
 
       {/* CURRENT */}
-      {((reserve?.status === ReservationStatusType.CONFIRMED && timeDifferenceStartCurrent < 0) ||
-        reserve?.status === ReservationStatusType.START) && (
+      {((reserve?.status === ReservationStatus.CONFIRMED && timeDifferenceStartCurrent < 0) ||
+        reserve?.status === ReservationStatus.START) && (
         <>
           <div style={{ marginBottom: px(19) }}>
             <Icon
@@ -366,7 +389,7 @@ export const ReservationStatusCard = ({ reserve }) => {
           >
             ЗАДЕРЖКА
           </p>
-          {reserve?.status === ReservationStatusType.CONFIRMED ? (
+          {reserve?.status === ReservationStatus.CONFIRMED ? (
             <p
               className="flex items-end"
               style={{
@@ -406,8 +429,8 @@ export const ReservationStatusCard = ({ reserve }) => {
         </>
       )}
       {/* REJECTED / CANCELLED */}
-      {(reserve?.status === ReservationStatusType.REJECTED ||
-        reserve?.status === ReservationStatusType.CANCELLED) && (
+      {(reserve?.status === ReservationStatus.REJECTED ||
+        reserve?.status === ReservationStatus.CANCELLED) && (
         <>
           <div style={{ marginBottom: px(40) }}>
             <Icon viewBox="0 0 41 41" width={px(41)} height={px(41)} type={TypesIcon.REDCLOSEMIN} />
@@ -421,9 +444,9 @@ export const ReservationStatusCard = ({ reserve }) => {
               color: '#FFFFFF',
             }}
           >
-            {reserve?.status === ReservationStatusType.REJECTED
-              ? 'ОТКАЗ В ЗАЕЗДЕ'
-              : 'ОТМЕНА ЗАЕЗДА'}
+            {reserve?.status === ReservationStatus.REJECTED
+              ? NOTIFICATION_TEXT.REJECT
+              : NOTIFICATION_TEXT.CANCEL}
           </p>
           <p
             style={{
@@ -434,12 +457,12 @@ export const ReservationStatusCard = ({ reserve }) => {
               opacity: 0.5,
             }}
           >
-            {reserve?.status === ReservationStatusType.REJECTED
-              ? 'ОТКАЗ ПОДТВЕРЖДЕН'
-              : 'ОТМЕНА ПОДТВЕРЖДЕНА'}
+            {reserve?.status === ReservationStatus.REJECTED
+              ? NOTIFICATION_TEXT.CONFIRM_REJECT
+              : NOTIFICATION_TEXT.CONFIRM_CANCEL}
           </p>
-          {((reserve?.status === ReservationStatusType.REJECTED && activeType) ||
-            (reserve?.status === ReservationStatusType.CANCELLED && !activeType)) && (
+          {((reserve?.status === ReservationStatus.REJECTED && activeType) ||
+            (reserve?.status === ReservationStatus.CANCELLED && !activeType)) && (
             <div style={{ marginBottom: px(30) }}>
               <Icon
                 viewBox="0 0 37.423 40.211"
@@ -449,8 +472,8 @@ export const ReservationStatusCard = ({ reserve }) => {
               />
             </div>
           )}
-          {((reserve?.status === ReservationStatusType.REJECTED && !activeType) ||
-            (reserve?.status === ReservationStatusType.CANCELLED && activeType)) && (
+          {((reserve?.status === ReservationStatus.REJECTED && !activeType) ||
+            (reserve?.status === ReservationStatus.CANCELLED && activeType)) && (
             <div style={{ marginTop: px(10.11), marginBottom: px(34.2) }}>
               <Icon
                 viewBox="0 0 32.988 41.772"
@@ -460,7 +483,7 @@ export const ReservationStatusCard = ({ reserve }) => {
               />
             </div>
           )}
-          {(!(activeType && reserve?.status === ReservationStatusType.REJECTED) || !activeType) && (
+          {(!(activeType && reserve?.status === ReservationStatus.REJECTED) || !activeType) && (
             <div>
               <p
                 style={{
@@ -471,7 +494,7 @@ export const ReservationStatusCard = ({ reserve }) => {
                   opacity: 0.5,
                 }}
               >
-                {activeType ? 'СУММА К ВОЗВРАТУ' : 'РАЗМЕР ВОЗВРАТА'}
+                {activeType ? NOTIFICATION_TEXT.BACK_SUM : NOTIFICATION_TEXT.BACK_SIZE}
               </p>
               <p
                 className="flex items-end justify-center"

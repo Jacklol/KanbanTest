@@ -7,39 +7,18 @@ import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
+import { mapSectorToFields } from '@/new-architecture/profile/offers/helpers/sector.helpers';
+
 import { Dropdown, Icon } from '../../../shared';
 import { IconsType, LocationTypes, PeriodType, TarifPriceType } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
-import {
-  AlcoveIcon,
-  AwningIcon,
-  BathIcon,
-  CageIcon,
-  CanopyIcon,
-  CottageIcon,
-  DinghyIcon,
-  FishingRodIcon,
-  FishMatIcon,
-  FloatIcon,
-  FreeZoneIcon,
-  GrillIcon,
-  HotelIcon,
-  HouseIcon,
-  IceIcon,
-  InstructorIcon,
-  LandingNetIcon,
-  LureIcon,
-  ShoreIcon,
-  SpinningIcon,
-} from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons';
-import { BoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/boat';
-import { mapSectorToFields } from '@/new-architecture/profile/offers/helpers/sector.helpers';
+import COLORS from '@colors';
 
 export const Filter = () => {
   const {
     setData: setBooking,
-    data: { locations, object, selectedLocationId },
+    data: { filterData, locations, object, selectedLocationId, user, pauseSportPageType },
   } = useBooking();
 
   const navigate = useNavigate();
@@ -53,9 +32,8 @@ export const Filter = () => {
   const [withNorm, setWithNorm] = useState(false);
   const [withoutNorm, setWithoutNorm] = useState(false);
   const [custumTarifData, setCustumTarifData] = useState(false);
-
   const [promotion, setPromotion] = useState(0);
-
+  const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
   const resetAllCheckboxeds = () => {
     setIsCaughtValue(false);
     setWithNorm(false);
@@ -365,15 +343,27 @@ export const Filter = () => {
       ).rates;
       return section;
     });
-
     const filteredSections = allSections?.filter(section => {
       if (seletedTariff?.type) {
-        return section.rates.some(rate => rate.periodStart && rate.type === seletedTariff?.type);
+        if (selectedLocations.type === LocationTypes.FISHING) {
+          return section.rates.some(
+            rate =>
+              (rate.isCaught ||
+                rate.isWithNorm ||
+                rate.isWithoutNorm ||
+                rate.isHelp ||
+                rate.customRates.find(customRate => customRate.checked)) &&
+              rate.type === seletedTariff?.type,
+          );
+        }
+
+        if (selectedLocations.type !== LocationTypes.FISHING) {
+          return section.rates.some(rate => rate.type === seletedTariff?.type && rate.cost > 0);
+        }
       }
     });
 
     const iconFromPeriodArray = [];
-
     if (filteredSections?.length > 0) {
       for (const sector of filteredSections) {
         const sectorFormated = mapSectorToFields(sector, locations, selectedLocationId);
@@ -658,8 +648,16 @@ export const Filter = () => {
             style={{ gap: px(10), height: px(150) }}
           >
             {periods.map(period => {
-              const { isCaught, isHelp, isWithNorm, isWithoutNorm, customRates, id, priceType } =
-                period ?? {};
+              const {
+                isCaught,
+                isHelp,
+                isWithNorm,
+                isWithoutNorm,
+                customRates,
+                id,
+                priceType,
+                type,
+              } = period ?? {};
 
               const getDisabled = () => {
                 if (selectedLocations?.type === LocationTypes.FISHING)
@@ -678,22 +676,36 @@ export const Filter = () => {
                   <TariffCard
                     showTime={false}
                     handler={() => {
-                      if (!getDisabled()) {
+                      const clickDisabled =
+                        isUserOwnerObject &&
+                        selectedLocations?.type === LocationTypes.REST &&
+                        pauseSportPageType === LocationTypes.PAUSE &&
+                        type === PeriodType.HOUR;
+                      if (!clickDisabled && !getDisabled()) {
                         setSeletedTarif(period);
                         resetAllCheckboxeds();
                         setActiveFilters([]);
                       }
                     }}
-                    borderColor={seletedTariff?.id === period?.id ? '#0A84FE' : '#444444'}
+                    borderColor={
+                      seletedTariff?.id === period?.id ? COLORS.blueVivid : COLORS.darkGrayVery
+                    }
                     key={priceType}
                     price={0}
                     showPrice={false}
                     startTime=" "
                     endTime=" "
                     typeTime={priceType}
-                    disabled={getDisabled()}
+                    disabled={
+                      isUserOwnerObject &&
+                      selectedLocations?.type === LocationTypes.REST &&
+                      pauseSportPageType === LocationTypes.PAUSE &&
+                      type === PeriodType.HOUR
+                        ? true
+                        : getDisabled()
+                    }
                     bgClassName="transparent rounded-[15%] border-[1px] border-solid border-[#444444]"
-                    priceColor="#0A84FE"
+                    priceColor={COLORS.blueVivid}
                     showCostCaption={false}
                   />
                 </div>
@@ -1100,6 +1112,7 @@ export const Filter = () => {
                 onClick={() => {
                   setBooking({
                     filterData: {
+                      ...filterData,
                       activeFilters,
                       seletedTariff,
                       counterGuests,

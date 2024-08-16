@@ -882,12 +882,12 @@ export const BookableObject = () => {
             }}
             onClick={() => {
               dispatch(setObjectReservation(dataForReservation))
-                .then(responce => {
+                .then(response => {
                   const {
                     payload: {
                       data: { data },
                     },
-                  } = responce ?? {};
+                  } = response ?? {};
 
                   if (data) {
                     if (!isUserOwnerObject) {
