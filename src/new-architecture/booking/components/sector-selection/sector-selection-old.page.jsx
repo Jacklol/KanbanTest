@@ -1,0 +1,2205 @@
+/* eslint-disable import/no-unresolved */
+// eslint-disable-next-line import/no-unresolved
+import { setObjectReservationsPreview } from '@actions/booking';
+import { surchargeReservation } from '@api/booking';
+import bgBlue from '@assets/images/bg-blue.jpg';
+import { ClosePopupLine } from '@assets/svgs/close-popup-line';
+import COLORS from '@colors';
+import { CustomAlert } from '@components';
+import { Checkbox } from '@components/checkbox';
+import { Search } from '@components/search';
+import { TypesIcon } from '@types/TypesIcon';
+import { px } from '@utils';
+import { format } from 'date-fns';
+import moment from 'moment';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { useLocation, useNavigate } from 'react-router';
+import { Link } from 'react-router-dom';
+// eslint-disable-next-line import/no-unresolved
+import { Swiper, SwiperSlide } from 'swiper/react';
+
+import { placeTypes } from '@/new-architecture/constants/types';
+
+import {
+  AlcoveIcon,
+  AwningIcon,
+  BathIcon,
+  CageIcon,
+  CanopyIcon,
+  CottageIcon,
+  DinghyIcon,
+  FishingRodIcon,
+  FishMatIcon,
+  FloatIcon,
+  FreeZoneIcon,
+  GrillIcon,
+  HotelIcon,
+  HouseIcon,
+  IceIcon,
+  InstructorIcon,
+  LandingNetIcon,
+  LureIcon,
+  ShoreIcon,
+  SpinningIcon,
+} from '../../../profile/offers/components/fishing-menu/components/sector/icons';
+import { BoatIcon } from '../../../profile/offers/components/fishing-menu/components/sector/icons/boat';
+import { mapSectorToFields } from '../../../profile/offers/helpers/sector.helpers';
+import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
+import { CalendarSearchHint } from '../../../shared/calendar-search-hint/calendar-search-hint';
+import { DraggableModal, Modal } from '../../../shared/modal';
+import {
+  IconsType,
+  LocationTypes,
+  PeriodType,
+  ReservationStatus,
+  ReservetionsTypes,
+} from '../../constants/types';
+import { useBooking } from '../../hooks';
+import { Calendar } from '../../shared/calendar';
+import { CalendarWrapper } from '../../shared/calendar-wrapper';
+import { Header } from '../../shared/header';
+import { Sector } from '../sector';
+import { IconInMenu } from '../../shared/icon-in-menu';
+
+const SORT_TYPES = {
+  DEFAULT: { label: 'По умолчанию', value: 'default' },
+  PRICE: { label: 'По цене', value: 'price' },
+  CONSISTENTLY: { label: 'Последовательно', value: 'consistently' },
+  DISCOUNTS: { label: 'Сначала акции', value: 'discounts' },
+};
+
+const INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER = {
+  type: '',
+  id: null,
+  startDate: null,
+  endDate: null,
+  firstDay: false,
+  lastDay: false,
+  competitionId: null,
+};
+
+const wh100d = '100dvw 100dvh';
+
+const isFound = (sectorConditions, arrayConditions) => {
+  if (sectorConditions.length > 0) {
+    const foundConditions = arrayConditions.some(condition => sectorConditions.includes(condition));
+
+    return !!foundConditions;
+  }
+
+  return false;
+};
+
+export const SectorSelectionOld = () => {
+  const {
+    setData: setBooking,
+    data: {
+      locations,
+      object,
+      filterData,
+      selectedSections,
+      selectedLocationId,
+      objectReservations,
+      selectedRatesId,
+      user,
+      pauseSportPageType,
+    },
+  } = useBooking();
+  const pageType = filterData?.pageType || null;
+
+  const [isObjectSearch, setIsObjectSearch] = useState(true);
+  const [sortShow, setSortShow] = useState(false);
+  const [sortSelectedValue, setSortSelectedValue] = useState(SORT_TYPES.DEFAULT);
+  const [calendarData, setCalendarData] = useState({ startDate: null, endDate: null });
+  const [isHorisontalSectorView, setIsHorisontalSectorView] = useState(true);
+  const [selectedSector, setSelectedSector] = useState(false);
+  const [multySelectSectors, setMultySelectSectors] = useState([]);
+  const [multySelectSectorsTime, setMultySelectSectorsTime] = useState([]);
+  const [showCalendarModal, setShowCalendarModal] = useState(false);
+  const [showButtonSportPauseForOwner, setShowButtonSportPauseForOwner] = useState(
+    INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER,
+  );
+
+  const [showButtonSportPauseForClient, setShowButtonSportPauseForClient] = useState(null);
+
+  const [controller, setController] = useState(null);
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { pathname } = useLocation();
+  const [searchMenuOpen, setSearchMenuOpen] = useState(false);
+  const [showSearch, setShowSearch] = useState(false);
+  const [penaltyModalOptions, setPenaltyModalOptions] = useState({ show: false, title: '' });
+  const [isCantReservModal, setIsCantReservModal] = useState(false);
+  const containerScrolableRef = useRef(null);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
+
+  const isPagePauseOrSport = useMemo(
+    () => pauseSportPageType === LocationTypes.PAUSE || pauseSportPageType === LocationTypes.SPORT,
+    [pauseSportPageType],
+  );
+
+  const isActiveSector = useCallback(
+    item => {
+      if (!isPagePauseOrSport && filterData?.seletedTariff.type !== PeriodType.HOUR) {
+        return selectedSector?.id === item?.id;
+      }
+
+      if (isPagePauseOrSport && filterData?.seletedTariff.type !== PeriodType.HOUR) {
+        return !!multySelectSectors.some(el => el?.id === item?.id);
+      }
+
+      if (filterData?.seletedTariff.type === PeriodType.HOUR) {
+        return !!multySelectSectorsTime.some(el => el?.time?.id === item?.time?.id);
+      }
+
+      return false;
+    },
+    [selectedSector, isPagePauseOrSport, multySelectSectors, multySelectSectorsTime],
+  );
+
+  const renderSector = item => (
+    <Sector
+      isBookingStyle
+      id={item?.id}
+      sector={item}
+      active={isActiveSector(item)}
+      locations={locations}
+      selectedLocationId={selectedLocationId}
+      onClick={() => {
+        setSelectedSector(item);
+
+        setBooking({
+          selectedSectorId: item?.id,
+          selectedRatesId: item?.selectedRatesId,
+          selectedPriceId: item?.priceId,
+          selectedPrice: item?.price,
+        });
+
+        /**
+         * Pause Sprot Multy Select
+         */
+        if (isPagePauseOrSport) {
+          const newMultySelectSectors = [...multySelectSectors];
+          const index = newMultySelectSectors.findIndex(el => el.id === item?.id);
+
+          if (index >= 0) {
+            newMultySelectSectors.splice(index, 1);
+          } else {
+            newMultySelectSectors.push(item);
+          }
+          setMultySelectSectors(newMultySelectSectors);
+        }
+
+        /**
+         * Hour Multy Select
+         */
+        if (filterData?.seletedTariff.type === PeriodType.HOUR) {
+          const newMultySelectSectorsTime = [...multySelectSectorsTime];
+          const index = newMultySelectSectorsTime.findIndex(el => el?.time?.id === item?.time?.id);
+
+          if (index >= 0) {
+            if (
+              newMultySelectSectorsTime[0].time.id === item.time.id ||
+              newMultySelectSectorsTime.at(-1).time.id === item.time.id
+            ) {
+              newMultySelectSectorsTime.splice(index, 1);
+            }
+          } else if (item?.time?.id >= 0) {
+            const sorted = newMultySelectSectorsTime.sort((a, b) => {
+              if (a.time.id > b.time.id) {
+                return 1;
+              }
+              if (a.time.id < b.time.id) {
+                return -1;
+              }
+              return 0;
+            });
+
+            if (newMultySelectSectorsTime.length <= 0) {
+              newMultySelectSectorsTime.push(item);
+            }
+
+            if (
+              newMultySelectSectorsTime.length > 0 &&
+              (sorted[0].time.end === item.time.start ||
+                item.time.end === sorted[0].time.start ||
+                sorted.at(-1).time.end === item.time.start ||
+                item.time.end === sorted.at(-1).time.start)
+            ) {
+              newMultySelectSectorsTime.push(item);
+            }
+          }
+          setMultySelectSectorsTime(newMultySelectSectorsTime);
+        }
+      }}
+    />
+  );
+
+  useLayoutEffect(() => {
+    if (filterData && selectedSections && selectedLocationId) {
+      localStorage.setItem('filter_data', JSON.stringify(filterData));
+      localStorage.setItem('selected_sections', JSON.stringify(selectedSections));
+      localStorage.setItem('selected_location_id', Number(selectedLocationId));
+      localStorage.setItem('selected_sector', Number(selectedSector));
+      localStorage.setItem('is_user_owner_object', Number(isUserOwnerObject));
+    }
+  }, [filterData, selectedSections, selectedLocationId]);
+
+  useLayoutEffect(() => {
+    if (!filterData && !selectedSections && !selectedLocationId) {
+      setBooking({
+        filterData: JSON.parse(localStorage.getItem('filter_data')),
+        selectedSections: JSON.parse(localStorage.getItem('selected_sections')),
+        selectedLocationId: Number(localStorage.getItem('selected_location_id')),
+        selectedSector: Number(localStorage.getItem('selected_sector')),
+        isUserOwnerObject: Number(localStorage.getItem('is_user_owner_object')),
+      });
+    }
+  }, [locations]);
+
+  const isShowCalendar = useMemo(() => {
+    if (!isObjectSearch) {
+      return true;
+    }
+
+    return !!isObjectSearch && selectedSector;
+  }, [isObjectSearch, selectedSector]);
+
+  const isShowSectors = useMemo(() => {
+    if (isObjectSearch) {
+      return true;
+    }
+
+    return !isObjectSearch && calendarData.endDate && calendarData.startDate;
+  }, [isObjectSearch, selectedSector, calendarData]);
+
+  const locationSelected = useMemo(
+    () => locations?.find(item => item.id === selectedLocationId),
+    [selectedLocationId, locations],
+  );
+
+  const allRates = useMemo(
+    () => locationSelected?.prices?.flatMap(({ rates }) => rates),
+    [locationSelected],
+  );
+
+  const allRatesHour = useMemo(
+    () => allRates?.filter(item => item.type === PeriodType.HOUR),
+    [allRates],
+  );
+
+  const filteredSectors = useMemo(() => {
+    let sectors = [];
+
+    if (filterData?.activeFilters) {
+      /**
+       * Found for condition's
+       */
+      // eslint-disable-next-line no-restricted-syntax
+      for (const element of filterData.activeFilters) {
+        const { conditions, conditionsUnInclude } = IconsType[element];
+        // eslint-disable-next-line no-restricted-syntax
+        for (const section of selectedSections) {
+          const allPlace = section.place;
+          const allPlaceNames = allPlace?.flatMap(({ name }) => name);
+
+          const sectorConditions = [
+            ...(section.objects ?? []),
+            ...(allPlaceNames ?? []),
+            ...(section.direction ?? []),
+            ...(section.services ?? []),
+          ];
+
+          let sectorFound = false;
+          section.icon = IconsType[element]?.icon;
+
+          if (
+            filterData?.activeFilters?.length === 1 &&
+            filterData.activeFilters[0] === IconsType.SHORE.icon.props.type
+          ) {
+            if (
+              sectorConditions.length === 1 &&
+              (sectorConditions[0] === placeTypes.BRIDGE ||
+                sectorConditions[0] === placeTypes.PONTOON ||
+                sectorConditions[0] === placeTypes.ENGLISH ||
+                sectorConditions[0] === placeTypes.WILD)
+            ) {
+              sectorFound = true;
+            }
+          } else {
+            sectorFound =
+              conditionsUnInclude.length > 0
+                ? isFound(sectorConditions, conditions)
+                : isFound(sectorConditions, conditions) &&
+                  !isFound(sectorConditions, conditionsUnInclude);
+          }
+
+          if (sectorFound) {
+            const selectedPriceData = locationSelected?.prices
+              .find(item => item.id === section.priceId)
+              ?.rates?.find(item => item.type === filterData?.seletedTariff?.type);
+
+            /**
+             * Calculate price wht counter data
+             */
+            let price = Number(selectedPriceData?.cost);
+
+            let counterGuestsValue = 1;
+
+            if (locationSelected?.type === LocationTypes.FISHING) {
+              counterGuestsValue = Number(filterData?.counterGuests);
+            }
+
+            if (locationSelected?.type === LocationTypes.SERVICE) {
+              counterGuestsValue = Number(filterData?.counterService);
+            }
+
+            /**
+             * Calculate price witch tarif promotion:
+             */
+            const promotionArr = locationSelected?.promotions?.find(item =>
+              item?.sections?.find(i => i.id === section?.id),
+            )?.rates;
+
+            const discountArray = locationSelected?.discounts?.find(
+              item => item.id === section?.discountId,
+            )?.rates;
+
+            const selecterPromotionRate = promotionArr?.find(
+              item => item.type === filterData?.seletedTariff?.type,
+            );
+
+            const sectionDiscount = discountArray?.find(
+              item => item.type === filterData?.seletedTariff?.type,
+            );
+
+            const {
+              helpValue,
+              caughtValue,
+              withNormValue,
+              withoutNormValue,
+              cost: promotionCost,
+              customRates,
+            } = selecterPromotionRate ?? {};
+
+            const promotion = Number(promotionCost?.replaceAll('%', '')) / 100;
+            const discount = Number(sectionDiscount?.cost?.replaceAll('%', '')) / 100;
+
+            let costWithSale = Number(selectedPriceData?.cost);
+
+            /**
+             * Discount pryority
+             */
+            if (discount) {
+              costWithSale =
+                Number(selectedPriceData?.cost) - Number(selectedPriceData?.cost) * discount;
+            }
+
+            if (promotion) {
+              costWithSale =
+                Number(selectedPriceData?.cost) - Number(selectedPriceData?.cost) * promotion;
+            }
+
+            if (filterData?.configTariff?.custumTarifData?.checked) {
+              const foundCustomTarif = customRates?.find(
+                item =>
+                  item.customRateId ===
+                  filterData?.configTariff?.custumTarifData?.item?.customRateId,
+              );
+
+              let customRatesWithSale = Number(
+                selectedPriceData?.customRates?.find(
+                  item =>
+                    item.customRateId ===
+                    filterData?.configTariff?.custumTarifData?.item?.customRateId,
+                )?.value,
+              );
+
+              if (foundCustomTarif) {
+                const promotionCustom = Number(foundCustomTarif?.value?.replaceAll('%', '')) / 100;
+
+                if (promotionCustom) {
+                  const customRatesValue = selectedPriceData?.customRates.find(
+                    item =>
+                      item.customRateId ===
+                      filterData?.configTariff?.custumTarifData?.item?.customRateId,
+                  ).value;
+
+                  customRatesWithSale = customRatesValue - customRatesValue * promotionCustom;
+                }
+              }
+
+              price = costWithSale + customRatesWithSale;
+            }
+
+            if (filterData?.configTariff?.isCaughtValue) {
+              let caughtValueWithSale = Number(selectedPriceData?.caughtValue);
+              let sale = 1;
+
+              if (discount) {
+                sale = Number(sectionDiscount?.caughtValue.replaceAll('%', '')) / 100;
+              }
+
+              if (promotion) {
+                sale = Number(caughtValue?.replaceAll('%', '')) / 100;
+              }
+
+              if (sale !== 1) {
+                caughtValueWithSale =
+                  Number(selectedPriceData?.caughtValue) -
+                  Number(selectedPriceData?.caughtValue) * sale;
+              }
+
+              price = costWithSale + caughtValueWithSale;
+            }
+
+            if (filterData?.configTariff?.withoutNorm) {
+              let withoutNormValueWithSale = Number(selectedPriceData?.withoutNormValue);
+              let sale = 1;
+
+              if (discount) {
+                sale = Number(sectionDiscount?.withoutNormValue?.replaceAll('%', '')) / 100;
+              }
+
+              if (promotion) {
+                sale = Number(withoutNormValue?.replaceAll('%', '')) / 100;
+              }
+
+              if (sale !== 1) {
+                withoutNormValueWithSale =
+                  Number(selectedPriceData.withoutNormValue) -
+                  Number(selectedPriceData.withoutNormValue) * sale;
+              }
+
+              price = costWithSale + withoutNormValueWithSale;
+            }
+
+            if (filterData?.configTariff?.withNorm) {
+              let withNormValueWithPromotion = Number(selectedPriceData?.withNormValue);
+              let sale = 1;
+
+              if (discount) {
+                sale = Number(sectionDiscount?.withNormValue?.replaceAll('%', '')) / 100;
+              }
+
+              if (promotion) {
+                sale = Number(withNormValue?.replaceAll('%', '')) / 100;
+              }
+
+              if (sale !== 1) {
+                withNormValueWithPromotion =
+                  Number(selectedPriceData?.withNormValue) -
+                  Number(selectedPriceData?.withNormValue) * sale;
+              }
+
+              price = costWithSale + withNormValueWithPromotion;
+            }
+
+            /**
+             * Calculate Helprs with sale(discount and promotions)
+             */
+            const countHelper = filterData?.counterHelpers ?? 0;
+            let helperCostWithSale = Number(selectedPriceData?.helpValue) ?? 0;
+
+            let heplersSale = 1;
+            if (discount) {
+              heplersSale = Number(sectionDiscount?.helpValue?.replaceAll('%', '')) / 100;
+            }
+
+            if (promotion) {
+              heplersSale = Number(helpValue?.replaceAll('%', '')) / 100;
+            }
+
+            if (heplersSale) {
+              helperCostWithSale =
+                Number(selectedPriceData?.helpValue) -
+                Number(selectedPriceData?.helpValue) * heplersSale;
+            }
+
+            /**
+             * UnInclude dublicate:
+             */
+            if (!sectors?.find(item => item.id === section.id)) {
+              const sectionFormated = mapSectorToFields(section, locations, selectedLocationId);
+              const priceWithGuest =
+                price * counterGuestsValue + Math.round(helperCostWithSale) * countHelper;
+
+              sectionFormated.price = Math.round(priceWithGuest);
+              sectionFormated.selectedRatesId = selectedPriceData?.id;
+              sectionFormated.priceId = section.priceId;
+
+              sectionFormated.checked = false;
+
+              /**
+               * Allowance dependency:
+               */
+
+              if (sectionFormated?.sectionAllowance?.isOpen) {
+                const date = Date.now() + 10_800_000;
+                const dateNowFormated = new Date(date).toISOString();
+
+                if (
+                  isObjectSearch &&
+                  dateNowFormated > sectionFormated?.sectionAllowance?.openStart &&
+                  dateNowFormated < sectionFormated?.sectionAllowance?.openEnd
+                ) {
+                  // eslint-disable-next-line unicorn/no-lonely-if
+                  if (
+                    sectionFormated?.sectionAllowance?.isBlocked &&
+                    (dateNowFormated < sectionFormated?.sectionAllowance?.blockStart ||
+                      dateNowFormated > sectionFormated?.sectionAllowance?.blockEnd)
+                  ) {
+                    sectors.push(sectionFormated);
+                  }
+
+                  // eslint-disable-next-line unicorn/no-lonely-if
+                  if (!sectionFormated?.sectionAllowance?.isBlocked) {
+                    sectors.push(sectionFormated);
+                  }
+                }
+
+                if (!isObjectSearch) {
+                  if (!sectionFormated?.sectionAllowance?.isBlocked) {
+                    // eslint-disable-next-line unicorn/no-lonely-if
+                    if (calendarData?.startDate > 0) {
+                      // eslint-disable-next-line unicorn/no-lonely-if
+                      if (
+                        format(sectionFormated?.sectionAllowance?.openEnd, 'T') >
+                        format(calendarData?.startDate, 'T') <
+                        format(sectionFormated?.sectionAllowance?.openEnd, 'T')
+                      ) {
+                        sectors.push(sectionFormated);
+                      }
+                    }
+                  }
+
+                  // eslint-disable-next-line unicorn/no-lonely-if
+                  if (sectionFormated?.sectionAllowance?.isBlocked) {
+                    // eslint-disable-next-line unicorn/no-lonely-if
+                    if (calendarData?.startDate) {
+                      // eslint-disable-next-line unicorn/no-lonely-if
+                      if (
+                        format(calendarData?.startDate, 'T') <
+                          format(sectionFormated?.sectionAllowance?.openEnd, 'T') &&
+                        (format(calendarData?.startDate, 'T') <
+                          format(sectionFormated?.sectionAllowance?.blockStart, 'T') ||
+                          format(calendarData?.startDate, 'T') >
+                            format(sectionFormated?.sectionAllowance?.blockEnd, 'T'))
+                      ) {
+                        sectors.push(sectionFormated);
+                      }
+                    }
+                  }
+                }
+              }
+
+              /**
+               * Set to array of sectors
+               * separated by time depending on the tariff with changing id
+               */
+              if (filterData?.seletedTariff.type === PeriodType.HOUR) {
+                const selectedHour = allRatesHour?.find(
+                  item => item.groupId === selectedSector?.priceId,
+                );
+
+                if (selectedSector) {
+                  sectors = [];
+                  const splitInterval = (start, end, step) => {
+                    const result = [];
+                    const startMoment = moment(start, 'HH:mm');
+                    const endMoment = moment(end, 'HH:mm');
+
+                    if (!startMoment.isValid() || !endMoment.isValid()) {
+                      return result;
+                    }
+
+                    for (let m = startMoment; m.isBefore(endMoment); m.add(step, 'hours')) {
+                      const nextMoment = m.clone().add(step, 'hours');
+                      result.push({
+                        start: m.format('HH:mm'),
+                        end: nextMoment.format('HH:mm'),
+                      });
+                    }
+
+                    return result;
+                  };
+
+                  const hoursArray = splitInterval(
+                    selectedHour?.periodStart,
+                    selectedHour?.periodEnd,
+                    1,
+                  );
+
+                  // eslint-disable-next-line no-restricted-syntax
+                  for (const [id, item] of hoursArray.entries()) {
+                    const { start, end } = item;
+                    const sectorWitchTime = { ...selectedSector };
+                    sectorWitchTime.time = {
+                      start,
+                      end,
+                      id,
+                    };
+
+                    sectors.push(sectorWitchTime);
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    /**
+     * SORT:
+     * id
+     * price
+     * number where place:['free'] first
+     * discount
+     */
+    if (sortSelectedValue === SORT_TYPES.DEFAULT.value) {
+      return sectors.sort((a, b) => a.id - b.id);
+    }
+
+    if (sortSelectedValue === SORT_TYPES.PRICE.value) {
+      return sectors.sort((a, b) => a.price - b.price);
+    }
+
+    if (sortSelectedValue === SORT_TYPES.CONSISTENTLY.value) {
+      return sectors.sort((a, b) => {
+        if (a.place.includes('free') && !b.place.includes('free')) {
+          return -1;
+        }
+        if (!a.place.includes('free') && b.place.includes('free')) {
+          return 1;
+        }
+        return a.number - b.number;
+      });
+    }
+
+    if (sortSelectedValue === SORT_TYPES.DISCOUNTS.value) {
+      //  FIXME: finde promotion or discoutn and sort
+      return sectors.sort((a, b) => {
+        if (a.promotion === 0 && b.promotion !== 0) {
+          return 1;
+        }
+        if (a.promotion !== 0 && b.promotion === 0) {
+          return -1;
+        }
+        return a.promotion - b.promotion;
+      });
+    }
+
+    return sectors.filter(el => el.price > 0);
+  }, [
+    selectedSections,
+    filterData,
+    sortSelectedValue,
+    locationSelected,
+    isObjectSearch,
+    calendarData,
+    selectedSector,
+    object,
+    locations,
+  ]);
+
+  const haveTimeArrayOnSector = useMemo(
+    () => filteredSectors.flatMap(({ time }) => time)[0] === undefined,
+  );
+
+  const showHorisontalButton = useMemo(
+    () => isObjectSearch && filteredSectors.length >= 2 && haveTimeArrayOnSector,
+    [isObjectSearch, filteredSectors, multySelectSectorsTime],
+  );
+
+  const showEditButton = useMemo(() => {
+    if (isUserOwnerObject === false) {
+      return false;
+    }
+    let result = false;
+
+    if (
+      isPagePauseOrSport === true &&
+      multySelectSectors?.length > 0 &&
+      showButtonSportPauseForOwner.id &&
+      (showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
+        ? pauseSportPageType === LocationTypes.SPORT
+        : showButtonSportPauseForOwner.type === ReservetionsTypes.PAUSE
+          ? pauseSportPageType === LocationTypes.PAUSE
+          : true)
+    ) {
+      result = true;
+    }
+
+    if (
+      isPagePauseOrSport &&
+      multySelectSectors?.length > 0 &&
+      !showButtonSportPauseForOwner.id &&
+      calendarData.startDate &&
+      calendarData.endDate
+    ) {
+      return true;
+    }
+
+    if (isPagePauseOrSport === false && multySelectSectors?.length > 0) {
+      result = true;
+    }
+
+    return result;
+  }, [
+    isUserOwnerObject,
+    pauseSportPageType,
+    isPagePauseOrSport,
+    calendarData,
+    multySelectSectors?.length,
+    showButtonSportPauseForOwner,
+  ]);
+
+  const showCompetitionSearchButton = useMemo(
+    () =>
+      isUserOwnerObject &&
+      pauseSportPageType === LocationTypes.SPORT &&
+      showButtonSportPauseForOwner.id !== null &&
+      showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT &&
+      showButtonSportPauseForOwner.competitionId === null,
+    [isUserOwnerObject, pauseSportPageType, showButtonSportPauseForOwner],
+  );
+
+  useEffect(() => {
+    setIsHorisontalSectorView(haveTimeArrayOnSector);
+    containerScrolableRef?.current?.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+  }, [haveTimeArrayOnSector]);
+
+  const reservations = useMemo(() => {
+    const { data } = objectReservations ?? {};
+
+    const filteredData = data?.filter(item => {
+      if (
+        item.status === ReservationStatus.CONFIRMED ||
+        (item.status === ReservationStatus.PENDING &&
+          moment(Date.now()).diff(item?.createdAt) / 1000 / 60 <= 15)
+      ) {
+        return item?.sections?.find(section => section?.id === selectedSector?.id);
+      }
+      return false;
+    });
+
+    const filteredDataForSportAndPause = data?.filter(
+      item => item.type !== ReservetionsTypes.DEFAULT,
+    );
+
+    const getItemBook = array =>
+      array.map(item => ({
+        id: item?.id,
+        startDate: new Date(item.startDate),
+        endDate: new Date(item.endDate),
+        onClick: () => {
+          if (!isUserOwnerObject) {
+            if (item.type === ReservetionsTypes.PAUSE) {
+              return;
+            }
+
+            if (item.type === ReservetionsTypes.SPORT && item?.competition?.id) {
+              setShowButtonSportPauseForClient(item?.competition?.id);
+              if (!isUserOwnerObject) navigate(`/competition-preview/${item?.competition?.id}`);
+            }
+          }
+
+          if (isUserOwnerObject) {
+            if (item.type === ReservetionsTypes.PAUSE) {
+              setShowButtonSportPauseForOwner({
+                type: ReservetionsTypes.PAUSE,
+                id: item?.id,
+                startDate: new Date(item.startDate),
+                endDate: new Date(item.endDate),
+                firstDay: item.firstDay || false,
+                lastDay: item.lastDay || false,
+                competitionId: null,
+              });
+            }
+
+            if (item.type === ReservetionsTypes.SPORT) {
+              setShowButtonSportPauseForOwner({
+                type: ReservetionsTypes.SPORT,
+                id: item?.id,
+                startDate: new Date(item.startDate),
+                endDate: new Date(item.endDate),
+                firstDay: item.firstDay || false,
+                lastDay: item.lastDay || false,
+                competitionId: item?.competition?.id || null,
+              });
+            }
+          }
+        },
+        // eslint-disable-next-line react/no-unstable-nested-components
+        icon: () => {
+          if (item?.type === ReservetionsTypes.PAUSE) {
+            return (
+              <Icon
+                type={TypesIcon.SERVICE_BOOKING}
+                viewBox="0 0 16.79 16.79"
+                width={px(16.79)}
+                height={px(16.79)}
+              />
+            );
+          }
+          if (item?.type === ReservetionsTypes.SPORT && item?.competition !== null) {
+            return (
+              <Icon
+                type={TypesIcon.ICON_CURSIVE_BOOKING_SMALL}
+                viewBox="0 0 12.67 19.14"
+                width={px(12.67)}
+                height={px(19.14)}
+              />
+            );
+          }
+
+          return null;
+        },
+        color:
+          (item?.type === ReservetionsTypes.PAUSE && '#FAFA06') ||
+          (item?.type === ReservetionsTypes.SPORT && '#FE00FF') ||
+          (item?.type === ReservetionsTypes.DEFAULT && ''),
+        canBookFirstDay: true,
+        canBookLastDay: true,
+        canOwnerBook: true,
+      }));
+
+    if (data && !selectedSector?.id && filteredDataForSportAndPause?.length > 0) {
+      return getItemBook(filteredDataForSportAndPause);
+    }
+
+    if (data && selectedSector?.id && filteredData.length > 0) {
+      return getItemBook(filteredData);
+    }
+
+    return [];
+  }, [objectReservations, selectedSector]);
+
+  const calendarOnchangeHandler = value => {
+    /**
+     * Resset buttons pause and sport
+     */
+    setShowButtonSportPauseForOwner(INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER);
+    setShowButtonSportPauseForClient(null);
+    console.log('value', value);
+    setCalendarData(value);
+
+    setBooking({
+      calendarData: value,
+    });
+  };
+
+  const currentTariff = useMemo(
+    () =>
+      locationSelected?.prices
+        ?.find(price => price?.id === selectedSector?.priceId)
+        ?.rates.find(rate => rate?.type === filterData?.seletedTariff?.type),
+    [selectedSector, locationSelected, filterData],
+  );
+
+  const [startTime, endTime] = useMemo(() => {
+    let start = null;
+    let end = null;
+
+    if (currentTariff?.periodStart && currentTariff?.periodEnd) {
+      start = currentTariff?.periodStart;
+      end = currentTariff?.periodEnd;
+    }
+
+    if (multySelectSectorsTime.length > 0) {
+      if (multySelectSectorsTime.length === 1) {
+        start = multySelectSectorsTime[0].time.start;
+        end = multySelectSectorsTime[0].time.end;
+      }
+
+      // eslint-disable-next-line unicorn/explicit-length-check
+      if (multySelectSectorsTime.length >= 1) {
+        start = multySelectSectorsTime[0]?.time?.start;
+        end = multySelectSectorsTime.at(-1)?.time?.end;
+      }
+    }
+
+    return [start, end];
+  }, [currentTariff?.periodEnd, currentTariff?.periodStart, multySelectSectorsTime]);
+
+  const resetSelectedData = () => {
+    setSelectedSector(null);
+    setMultySelectSectors([]);
+    setMultySelectSectorsTime([]);
+    setCalendarData({ startDate: null, endDate: null });
+    controller?.clear();
+  };
+
+  const iconMode = useCallback(
+    colorIcon => {
+      const sector = filteredSectors.find(
+        item => item?.id === (multySelectSectors?.[0]?.id || selectedSector?.id),
+      );
+      return sector?.place?.includes?.('free') ? (
+        <FreeZoneIcon
+          style={{
+            height: px(47),
+            width: px(39),
+            color: colorIcon,
+          }}
+        />
+      ) : sector?.place?.includes?.('winterFromIce') ? (
+        <IceIcon
+          style={{
+            width: px(35),
+            height: px(32),
+            color: colorIcon,
+          }}
+        />
+      ) : sector?.services?.includes?.('boat') || sector?.services?.includes?.('myBoat') ? (
+        <DinghyIcon
+          style={{
+            width: px(53),
+            height: px(43),
+            color: colorIcon,
+          }}
+        />
+      ) : sector?.services?.includes?.('dinghy') || sector?.services?.includes?.('myDinghy') ? (
+        <BoatIcon
+          style={{
+            width: px(57),
+            height: px(25),
+            color: colorIcon,
+          }}
+        />
+      ) : sector?.services?.includes?.('fishMat') ? (
+        <FishMatIcon
+          style={{
+            width: px(41),
+            height: px(27),
+            color: colorIcon,
+          }}
+        />
+      ) : sector?.services?.includes?.('fishingRod') ? (
+        <FishingRodIcon
+          style={{
+            width: px(33),
+            height: px(41),
+            color: colorIcon,
+          }}
+        />
+      ) : sector?.services?.includes?.('spinning') ? (
+        <SpinningIcon
+          style={{
+            width: px(30),
+            height: px(31),
+            color: colorIcon,
+          }}
+        />
+      ) : sector?.services?.includes?.('landingNet') ? (
+        <LandingNetIcon
+          style={{
+            width: px(47),
+            height: px(47),
+            color: colorIcon,
+          }}
+        />
+      ) : sector?.services?.includes?.('cage') ? (
+        <CageIcon
+          style={{
+            width: px(57),
+            height: px(36),
+            color: colorIcon,
+          }}
+        />
+      ) : sector?.services?.includes?.('float') ? (
+        <FloatIcon
+          style={{
+            width: px(39),
+            height: px(37),
+            color: colorIcon,
+          }}
+        />
+      ) : sector?.services?.includes?.('instructor') ? (
+        <InstructorIcon
+          style={{
+            width: px(54),
+            height: px(37),
+            color: colorIcon,
+          }}
+        />
+      ) : sector?.services?.includes?.('grill') ? (
+        <GrillIcon
+          style={{
+            width: px(31),
+            height: px(32),
+            color: colorIcon,
+          }}
+        />
+      ) : sector?.watersideObject?.includes?.('cottage') ? (
+        <CottageIcon
+          style={{
+            width: px(40),
+            height: px(27),
+            color: colorIcon,
+          }}
+        />
+      ) : sector?.watersideObject?.includes?.('bath') ? (
+        <BathIcon
+          style={{
+            height: px(33),
+            width: px(36),
+            color: colorIcon,
+          }}
+        />
+      ) : sector?.watersideObject?.includes?.('safari') ? (
+        <AwningIcon
+          style={{
+            width: px(33),
+            height: px(28),
+            color: colorIcon,
+          }}
+        />
+      ) : sector?.watersideObject?.includes?.('house') ||
+        sector?.watersideObject?.includes?.('ecoHouse') ||
+        sector?.watersideObject?.includes?.('trailer') ? (
+        <HouseIcon
+          style={{
+            height: px(31),
+            width: px(27),
+            color: colorIcon,
+          }}
+        />
+      ) : sector?.watersideObject?.includes?.('alcove') ? (
+        <AlcoveIcon
+          style={{
+            height: px(27),
+            width: px(35),
+            color: colorIcon,
+          }}
+        />
+      ) : sector?.watersideObject?.includes?.('tent') ? (
+        <CanopyIcon
+          style={{
+            height: px(27),
+            width: px(35),
+            color: colorIcon,
+          }}
+        />
+      ) : sector?.watersideObject?.includes?.('hotel') ? (
+        <HotelIcon
+          style={{
+            height: px(34.262),
+            width: px(29.446),
+            color: colorIcon,
+          }}
+        />
+      ) : sector?.services?.find?.(i => i?.startsWith?.('lure')) ? (
+        <LureIcon
+          style={{
+            width: px(27),
+            height: px(24),
+            color: colorIcon,
+          }}
+        />
+      ) : (
+        <ShoreIcon
+          style={{
+            width: px(31),
+            height: px(29),
+            color: colorIcon,
+          }}
+        />
+      );
+    },
+    [selectedSector],
+  );
+
+  // eslint-disable-next-line consistent-return
+  const renderHeaderRightIcon = useMemo(() => {
+    const onClickHandler = () => {
+      if (multySelectSectors.length > 0) {
+        window.location.href = `#${multySelectSectors[0]?.id}`;
+        return;
+      }
+
+      if (multySelectSectorsTime.length > 0) {
+        window.location.href = `#${multySelectSectorsTime[0]?.id}`;
+        return;
+      }
+
+      if (selectedSector?.id) {
+        window.location.href = `#${selectedSector?.id}`;
+      }
+    };
+
+    if (selectedSector?.place?.find(item => item === 'free')) {
+      return (
+        <button
+          type="button"
+          onClick={onClickHandler}
+          className="relative"
+          style={{
+            width: px(45),
+            height: px(45),
+            borderWidth: px(1),
+            borderColor: '#0A84FE',
+            borderRadius: px(5),
+            padding: px(4),
+          }}
+        >
+          <div
+            style={{
+              position: 'absolute',
+              top: 2,
+              left: 4,
+              width: px(3),
+              height: px(3),
+              transform: 'scale(0.8)',
+            }}
+          >
+            {iconMode('black')}
+          </div>
+        </button>
+      );
+    }
+
+    if (selectedSector?.id) {
+      return (
+        <div
+          aria-hidden
+          onClick={onClickHandler}
+          className="relative"
+          style={{
+            width: px(45),
+            height: px(45),
+            borderWidth: px(1),
+            borderColor: '#0A84FE',
+            borderRadius: px(5),
+            padding: px(4),
+          }}
+        >
+          {(multySelectSectors?.length > 1 || multySelectSectorsTime?.length > 1) && (
+            <div
+              className="absolute flex items-center justify-center"
+              style={{
+                left:
+                  (multySelectSectors?.length !== 0 && multySelectSectors?.length < 9) ||
+                  (multySelectSectorsTime?.length !== 0 && multySelectSectorsTime?.length < 9)
+                    ? px(-19)
+                    : px(-27),
+                top: px(2),
+                width:
+                  (multySelectSectors?.length !== 0 && multySelectSectors?.length < 9) ||
+                  (multySelectSectorsTime?.length !== 0 && multySelectSectorsTime?.length < 9)
+                    ? px(23)
+                    : px(31),
+                height: px(23),
+                borderWidth: px(2),
+                borderColor: '#FFFFFF',
+                borderRadius: px(11.5),
+                opacity: 0.5,
+                backgroundColor: '#0A84FE',
+              }}
+            >
+              <p
+                style={{
+                  fontSize: px(17),
+                  color: '#FFFFFF',
+                }}
+              >
+                {multySelectSectors?.length || multySelectSectorsTime?.length}
+              </p>
+            </div>
+          )}
+          <div
+            className="relative flex justify-between"
+            style={{ height: px(13), marginBottom: px(3) }}
+          >
+            <div
+              style={{
+                width: px(3),
+                height: px(3),
+                transform: 'scale(0.5) translate(-210%, 40%)',
+              }}
+            >
+              {iconMode('black')}
+            </div>
+            <p
+              className="font-normal opacity-50"
+              style={{
+                color: 'black',
+                fontSize:
+                  (multySelectSectors?.[0]?.number.length ||
+                    multySelectSectorsTime?.[0]?.number.length ||
+                    selectedSector?.number.length) > 2
+                    ? px(11)
+                    : px(16),
+                marginRight: px(-2.5),
+                lineHeight: px(19),
+              }}
+            >
+              {multySelectSectors?.[0]?.number ||
+                multySelectSectorsTime?.[0]?.number ||
+                selectedSector?.number}
+            </p>
+          </div>
+          <div className="flex justify-center">
+            <span
+              className="text-center"
+              style={{ fontSize: px(7), height: px(7), marginBottom: px(3) }}
+            >
+              cектор
+            </span>
+          </div>
+          <div className="flex justify-center">
+            <span className="text-center font-normal" style={{ fontSize: px(10), height: px(10) }}>
+              {multySelectSectors?.[0]?.price ||
+                multySelectSectorsTime?.[0]?.price ||
+                selectedSector?.price}
+            </span>
+          </div>
+        </div>
+      );
+    }
+  }, [selectedSector, JSON.stringify(multySelectSectors), JSON.stringify(multySelectSectorsTime)]);
+
+  const setDataPreview = () => {
+    const {
+      counterService,
+      counterGuests,
+      counterHelpers,
+      customRates,
+      configTariff: { isCaughtValue, withNorm, withoutNorm },
+    } = filterData ?? {};
+
+    const data = {
+      sectionId: selectedSector?.id,
+      rateId: selectedRatesId,
+      startDate: format(calendarData?.startDate, 'yyyy-MM-dd HH:mm:ss'),
+      endDate: format(calendarData?.endDate, 'yyyy-MM-dd HH:mm:ss'),
+      /**
+       * guestsCount = counterService
+       */
+      guestsCount: counterService > 1 ? counterService : counterGuests ?? 1,
+      helpersCount: counterHelpers ?? 0,
+      isCaught: isCaughtValue ?? false,
+      isWithoutNorm: withoutNorm ?? false,
+      isWithNorm: withNorm ?? false,
+      optionIds: customRates ? [customRates?.filter(item => item.checked === true)?.id] : [],
+    };
+
+    setBooking({
+      dataForReservation: data,
+    });
+
+    dispatch(setObjectReservationsPreview(data))
+      .then(response => {
+        if (response?.payload?.statusCode === 402) {
+          const { penalty, reservationId } = JSON.parse(response?.payload?.data?.message);
+
+          const options = { ...penaltyModalOptions };
+
+          surchargeReservation(reservationId)
+            .then(res => {
+              const {
+                data: {
+                  data: { paymentLink },
+                },
+              } = res;
+
+              options.paymentLink = paymentLink;
+            })
+            .catch(error => console.error(error));
+
+          options.show = true;
+          options.reservationId = reservationId;
+          options.penalty = penalty;
+
+          setPenaltyModalOptions(options);
+          return;
+        }
+
+        if (response?.payload?.statusCode === 403) {
+          setIsCantReservModal(!isCantReservModal);
+          return;
+        }
+
+        const {
+          payload: {
+            data: { data: responseData },
+          },
+        } = response;
+
+        setBooking({
+          previewObjectData: responseData,
+        });
+
+        if (!isUserOwnerObject) {
+          navigate(`/booking/${object.id}/access-reservation`);
+        }
+
+        if (isUserOwnerObject && pauseSportPageType) {
+          setBooking({ multySelectSectors });
+          navigate(`/booking/${object?.id}/pause-sport`);
+          return;
+        }
+
+        if (isUserOwnerObject) {
+          navigate(`/booking/${object.id}/access-reservation`);
+        }
+      })
+      .catch(error => console.error(error));
+  };
+
+  const handleSelectAll = () => {
+    if (multySelectSectors.length === filteredSectors.length) {
+      setMultySelectSectors([]);
+    } else {
+      setMultySelectSectors(filteredSectors);
+    }
+  };
+
+  const onSubmitCompetitionSearch = reservation => {
+    setBooking(prev => ({
+      ...prev,
+      objectReservations: {
+        ...prev.objectReservations,
+        data: prev.objectReservations.data.map(el => (el.id === reservation.id ? reservation : el)),
+      },
+    }));
+
+    setShowButtonSportPauseForOwner(INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER);
+    setShowSearch(false);
+  };
+
+  // eslint-disable-next-line consistent-return
+  const showIconPlus = useMemo(() => {
+    if (pageType === LocationTypes.SERVICE) {
+      return true;
+    }
+
+    if (
+      multySelectSectors?.length <= 0 &&
+      filterData?.activeFilters?.length > 1 &&
+      !selectedSector
+    ) {
+      return true;
+    }
+
+    if (multySelectSectors?.length > 1) {
+      return true;
+    }
+
+    if (multySelectSectorsTime?.length > 1) {
+      return false;
+    }
+
+    if (multySelectSectors?.length <= 0 && selectedSector) {
+      return false;
+    }
+  }, [filterData, multySelectSectors?.length, pageType, selectedSector]);
+
+  useEffect(() => {
+    resetSelectedData();
+  }, [isObjectSearch]);
+
+  useLayoutEffect(() => {
+    setTimeout(() => {
+      if (calendarData?.startDate !== null && calendarData?.endDate !== null) {
+        controller?.jumpToDate(new Date(calendarData?.startDate));
+      }
+    });
+  }, [showCalendarModal]);
+
+  return (
+    <main style={{ background: 'none', height: '100dvh' }}>
+      <DraggableModal
+        isShowClosePopupLine={false}
+        onClose={() => {
+          navigate(`/booking/${object?.id}/filter`);
+        }}
+      >
+        <div
+          style={{
+            position: 'fixed',
+            top: 0,
+            width: px(320),
+            height: '100dvh',
+            backgroundImage: `url(${bgBlue})`,
+            backgroundRepeat: 'no-repeat',
+            backgroundSize: wh100d,
+            zIndex: -1,
+          }}
+        />
+        <div className="h-full">
+          <div className="relative h-full" ref={containerScrolableRef}>
+            <ClosePopupLine
+              style={{
+                paddingTop: px(10),
+                paddingBottom: px(0),
+                height: px(0),
+              }}
+            />
+            <div style={{ position: 'fixed', top: px(10), width: px(320), zIndex: 20 }}>
+              <Header
+                topMargin={0}
+                showHeaderTitle
+                showLeftBackButton={false}
+                showCrossButton={false}
+                rightChildElement={renderHeaderRightIcon}
+                backHandler={() => {
+                  navigate(`/booking/${object?.id}/filter`);
+                }}
+              />
+            </div>
+
+            <div
+              className="flex h-full flex-col"
+              style={{
+                paddingTop: px(51),
+                paddingRight: px(15),
+                paddingLeft: px(15),
+              }}
+            >
+              <div
+                className="flex justify-between"
+                style={{
+                  paddingTop: px(10),
+                  paddingBottom: px(10),
+                }}
+              >
+                <button
+                  className="flex items-center justify-center"
+                  type="button"
+                  onClick={() => {
+                    setIsObjectSearch(false);
+                  }}
+                  style={{
+                    width: px(45),
+                    height: px(45),
+                    opacity: isObjectSearch ? '50%' : '100%',
+                  }}
+                >
+                  <Icon
+                    type={TypesIcon.CALENDARSELECTED}
+                    viewBox="0 0 25 27.5"
+                    width={px(25)}
+                    height={px(27.5)}
+                  />
+                </button>
+                <button
+                  className="relative flex items-center justify-center"
+                  type="button"
+                  onClick={() => {
+                    setIsObjectSearch(true);
+                  }}
+                  style={{
+                    width: px(45),
+                    height: px(45),
+                    opacity: isObjectSearch ? '100%' : '50%',
+                  }}
+                >
+                  <IconInMenu
+                    multySelectSectors={multySelectSectors}
+                    activeFilters={filterData?.activeFilters}
+                    iconMode={iconMode}
+                    selectedSector={selectedSector}
+                    locationSelected={locationSelected}
+                  />
+                  {showIconPlus && (
+                    <div
+                      className="absolute"
+                      style={{
+                        right: px(-6),
+                        top: 0,
+                      }}
+                    >
+                      <Icon
+                        type={TypesIcon.CIRCLEPLUS}
+                        viewBox="0 0 23 23"
+                        width={px(23)}
+                        height={px(23)}
+                      />
+                    </div>
+                  )}
+                </button>
+                <Link
+                  className="flex items-center justify-center"
+                  type="button"
+                  to={`/booking/${object?.id}/filter`}
+                  style={{
+                    width: px(45),
+                    height: px(45),
+                  }}
+                >
+                  <Icon
+                    style={{
+                      opacity: '50%',
+                    }}
+                    type={TypesIcon.SETTINGSBOOKING}
+                    width={px(20)}
+                    height={px(19)}
+                    viewBox="0 0 20 19"
+                  />
+                </Link>
+                <Link
+                  className="flex items-center justify-center"
+                  onClick={() => {}}
+                  to="/booking/hints"
+                  style={{
+                    width: px(45),
+                    height: px(45),
+                  }}
+                >
+                  <Icon
+                    style={{
+                      opacity: '50%',
+                    }}
+                    type={TypesIcon.SEVENLITE}
+                    width={px(43)}
+                    height={px(36)}
+                    viewBox="0 0 43 36"
+                  />
+                </Link>
+                <button
+                  className="flex items-center justify-center"
+                  type="button"
+                  onClick={() => {
+                    setSortShow(true);
+                  }}
+                  style={{
+                    width: px(45),
+                    height: px(45),
+                  }}
+                >
+                  <Icon
+                    style={{
+                      opacity: '50%',
+                    }}
+                    type={TypesIcon.BIGSORTWHITE}
+                    width={px(24)}
+                    height={px(23.61)}
+                    viewBox="0 0 24 23.61"
+                  />
+                </button>
+              </div>
+
+              <div
+                className="flex flex-col"
+                style={{
+                  height: `calc(100% - ${px(65)})`,
+                }}
+              >
+                {isObjectSearch ? (
+                  <CalendarWrapper
+                    monthsBackward={0}
+                    monthsUpForward={24}
+                    startTime={startTime}
+                    endTime={endTime}
+                    multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
+                    value={calendarData}
+                    ownerView={
+                      filterData?.seletedTariff?.type === PeriodType.TWHOUR
+                        ? false
+                        : isUserOwnerObject
+                    }
+                    onController={setController}
+                    onChange={value => {
+                      calendarOnchangeHandler(value);
+                    }}
+                    events={reservations}
+                    showCalendar={isShowCalendar && !showCalendarModal}
+                  >
+                    {isShowSectors && (
+                      <div>
+                        {isHorisontalSectorView ? (
+                          <div
+                            style={{
+                              order: isObjectSearch ? 0 : 1,
+                            }}
+                          >
+                            <Swiper
+                              spaceBetween={3}
+                              slidesPerView={3}
+                              style={{ marginTop: px(-5), marginLeft: px(0) }}
+                            >
+                              {filteredSectors.map(item => (
+                                <SwiperSlide
+                                  style={{ paddingTop: px(5), paddingLeft: px(0) }}
+                                  key={
+                                    selectedSector &&
+                                    filterData?.seletedTariff.type === PeriodType.HOUR
+                                      ? item?.time?.id
+                                      : item?.id
+                                  }
+                                >
+                                  <div
+                                    style={{
+                                      height: px(100),
+                                    }}
+                                    className="flex items-end justify-end"
+                                  >
+                                    {renderSector(item)}
+                                  </div>
+                                </SwiperSlide>
+                              ))}
+                            </Swiper>
+                          </div>
+                        ) : (
+                          <div
+                            className="grid grid-cols-3"
+                            style={{
+                              order: isObjectSearch ? 0 : 1,
+                            }}
+                          >
+                            {filteredSectors.map(item => (
+                              <div
+                                key={
+                                  selectedSector &&
+                                  filterData?.seletedTariff.type === PeriodType.HOUR
+                                    ? item?.time?.id
+                                    : item?.id
+                                }
+                                style={{
+                                  height: px(100),
+                                }}
+                                className="flex items-end justify-end"
+                              >
+                                {renderSector(item)}
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </CalendarWrapper>
+                ) : (
+                  <>
+                    {isShowCalendar && !showCalendarModal ? (
+                      <Calendar
+                        monthsBackward={0}
+                        monthsUpForward={24}
+                        startTime={startTime}
+                        endTime={endTime}
+                        multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
+                        value={calendarData}
+                        horizontal
+                        ownerView={
+                          filterData?.seletedTariff?.type === PeriodType.TWHOUR
+                            ? false
+                            : isUserOwnerObject
+                        }
+                        onController={setController}
+                        onChange={value => {
+                          calendarOnchangeHandler(value);
+                        }}
+                        events={reservations}
+                      />
+                    ) : null}
+                    {isShowSectors && (
+                      <div className="overflow-y-auto">
+                        <div
+                          className="grid grid-cols-3"
+                          style={{
+                            order: isObjectSearch ? 0 : 1,
+                            paddingBottom: px(15),
+                          }}
+                        >
+                          {filteredSectors.map(item => (
+                            <div
+                              key={
+                                selectedSector && filterData?.seletedTariff.type === PeriodType.HOUR
+                                  ? item?.time?.id
+                                  : item?.id
+                              }
+                              style={{
+                                height: px(100),
+                              }}
+                              className="flex items-end justify-end"
+                            >
+                              {renderSector(item)}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </>
+                )}
+              </div>
+              <div
+                className="absolute"
+                style={{
+                  top: px(250),
+                }}
+              >
+                {isObjectSearch ? (
+                  <CalendarSearchHint
+                    show={!selectedSector?.id && isHorisontalSectorView}
+                    title="Поиск по объекту"
+                    description="Чтобы загрузить свободные даты, выберите нажатием нужный объект"
+                  />
+                ) : (
+                  <CalendarSearchHint
+                    show={!calendarData?.startDate}
+                    title="Поиск по дате"
+                    description="Чтобы загрузить объекты, выберите нажатием нужные даты, прокручивая влево -
+                        вправо, календарную сетку. Параметры заезда и выезда отобразятся на
+                        календаре если выделить объект нажатием. Синим цветом отображается итоговая
+                        сумма"
+                  />
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+        <ScrollButtonsContainer>
+          {!isObjectSearch && (
+            <CircleButton
+              icon={{
+                type: TypesIcon.CALENDAR,
+                viewBox: '0 0 26.09 27.72',
+                width: px(26.09),
+                height: px(27.72),
+              }}
+              onClick={() => {
+                setShowCalendarModal(true);
+              }}
+            />
+          )}
+          {showHorisontalButton && (
+            <CircleButton
+              className={isHorisontalSectorView ? 'rotate-90' : ''}
+              icon={{
+                type: TypesIcon.HORIZONTAL,
+                viewBox: '0 0 28 8',
+                width: px(28),
+                height: px(8),
+              }}
+              onClick={() => {
+                setIsHorisontalSectorView(!isHorisontalSectorView);
+              }}
+            />
+          )}
+          {selectedSector?.id && calendarData?.startDate && !isPagePauseOrSport && (
+            <CircleButton
+              icon={{
+                type: TypesIcon.INFOCURSIVE,
+                viewBox: '0 0 17 25',
+                width: px(17),
+                height: px(25),
+              }}
+              onClick={() => {
+                setBooking({ competitionData: false });
+                setDataPreview();
+              }}
+            />
+          )}
+          {!isPagePauseOrSport && selectedSector?.id && (
+            <CircleButton
+              icon={{
+                type: TypesIcon.EYEICONBLUE,
+                viewBox: '0 0 26.47 16.87',
+                width: px(26.47),
+                height: px(16.87),
+              }}
+              onClick={() => {
+                navigate(`/object/${object?.id}`);
+              }}
+            />
+          )}
+          {isPagePauseOrSport && filteredSectors.length > 3 && (
+            <CircleButton
+              onClick={handleSelectAll}
+              icon={{
+                type: TypesIcon.GROUP,
+                viewBox: '0 0 30.783 30.783',
+                width: px(30.783),
+                height: px(30.783),
+              }}
+              noFill
+            />
+          )}
+          {showCompetitionSearchButton === true ? (
+            <div
+              className="flex items-center justify-center bg-white"
+              style={{ height: px(50), width: px(50), borderRadius: px(25) }}
+            >
+              <div
+                aria-hidden
+                className="flex items-center justify-center"
+                style={{
+                  width: px(30),
+                  height: px(30),
+                  borderRadius: px(15),
+                  backgroundColor: '#FE00FF',
+                }}
+                onClick={() => {
+                  setSearchMenuOpen(true);
+                  setShowSearch(true);
+                }}
+              >
+                <Icon
+                  type={TypesIcon.INFOCURSIVEWHITE}
+                  width={px(12.672)}
+                  height={px(19.136)}
+                  viewBox="0 0 12.672 19.136"
+                />
+              </div>
+            </div>
+          ) : null}
+          {showEditButton === true && (
+            <CircleButton
+              icon={{
+                type: TypesIcon.PENSIL,
+                viewBox: '0 0 18.51 23.87',
+                width: px(18.51),
+                height: px(23.87),
+                fill: '#0D84FB',
+              }}
+              onClick={() => {
+                if (isUserOwnerObject && pauseSportPageType) {
+                  if (showButtonSportPauseForOwner.id === null) {
+                    setDataPreview();
+                    return;
+                  }
+
+                  if (showButtonSportPauseForOwner.id !== null) {
+                    setBooking({
+                      competitionData: {
+                        pauseSportPageType:
+                          showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
+                            ? LocationTypes.SPORT
+                            : LocationTypes.PAUSE,
+                        id: showButtonSportPauseForOwner.id,
+                        competitionId: showButtonSportPauseForOwner?.competitionId || null,
+                        startDate: showButtonSportPauseForOwner.startDate,
+                        endDate: showButtonSportPauseForOwner.endDate,
+                      },
+                    });
+                    navigate(`/booking/${object?.id}/pause-sport`);
+                  }
+                }
+
+                if (!isUserOwnerObject) {
+                  // eslint-disable-next-line unicorn/no-lonely-if
+                  if (
+                    showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT &&
+                    showButtonSportPauseForOwner.id !== null
+                  ) {
+                    navigate(`competition/${showButtonSportPauseForOwner.id}`);
+                  }
+                }
+              }}
+            />
+          )}
+          {showButtonSportPauseForClient !== null && (
+            <CircleButton
+              icon={{
+                type: TypesIcon.CIRCLE_ICON_CURSIVE_BUTTON,
+                viewBox: '9 6 30 30',
+                width: px(30),
+                height: px(30),
+              }}
+              onClick={() => {
+                navigate(`/competition/${showButtonSportPauseForClient}`);
+              }}
+            />
+          )}
+        </ScrollButtonsContainer>
+      </DraggableModal>
+      {showCalendarModal && (
+        <DraggableModal
+          isShowClosePopupLine={false}
+          onClose={() => {
+            setShowCalendarModal(false);
+          }}
+          isLine={false}
+        >
+          <ClosePopupLine
+            style={{
+              paddingTop: px(10),
+              paddingBottom: px(0),
+              height: px(0),
+            }}
+          />
+          <Header
+            backHandler={() => {
+              setShowCalendarModal(false);
+            }}
+            headerTitleText="Календарь"
+            topMargin={0}
+            showHeaderTitle
+            showLeftBackButton
+            showCrossButton={false}
+            rightChildElement={
+              <button
+                type="button"
+                onClick={() => {
+                  if (calendarData?.startDate) {
+                    controller?.jumpToDate(new Date(calendarData.startDate));
+                    return;
+                  }
+
+                  controller?.jumpToDate(new Date());
+                }}
+                style={{
+                  marginRight: px(-9),
+                }}
+              >
+                <Icon
+                  style={{
+                    opacity: '50%',
+                  }}
+                  type={TypesIcon.CALENDAR_202_NEXT}
+                  width={px(45)}
+                  height={px(45)}
+                  viewBox="0 0 45 45"
+                />
+              </button>
+            }
+          />
+          <div
+            style={{
+              position: 'fixed',
+              top: 0,
+              width: px(320),
+              height: '100dvh',
+              backgroundImage: `url(${bgBlue})`,
+              backgroundRepeat: 'no-repeat',
+              backgroundSize: wh100d,
+              zIndex: -1,
+            }}
+          />
+          <div
+            style={{
+              paddingRight: px(15),
+              paddingBottom: px(15),
+              paddingLeft: px(15),
+              paddingTop: px(22),
+            }}
+          >
+            <Calendar
+              monthsBackward={0}
+              monthsUpForward={24}
+              startTime={startTime}
+              endTime={endTime}
+              multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
+              value={calendarData}
+              ownerView={
+                filterData?.seletedTariff?.type === PeriodType.TWHOUR ? false : isUserOwnerObject
+              }
+              onController={setController}
+              onChange={value => {
+                calendarOnchangeHandler(value);
+              }}
+              events={reservations}
+            />
+          </div>
+          <ScrollButtonsContainer>
+            <CircleButton
+              icon={{
+                type: TypesIcon.CONFITM_SREEN_SMALL_FOR_BUTTON,
+                viewBox: '0 0 19.59 24.18',
+                width: px(19.59),
+                height: px(24.18),
+              }}
+              onClick={() => {
+                setShowCalendarModal(!showCalendarModal);
+              }}
+            />
+            <CircleButton
+              icon={{
+                type: TypesIcon.ROUNDEDRETURN,
+                viewBox: '1 0 27.45 25.16',
+                width: px(27.45),
+                height: px(25.16),
+              }}
+              onClick={() => {
+                controller?.clear();
+              }}
+            />
+          </ScrollButtonsContainer>
+        </DraggableModal>
+      )}
+      {sortShow && (
+        <DraggableModal
+          isShowClosePopupLine={false}
+          onClose={() => {
+            setSortShow(false);
+          }}
+          isLine={false}
+        >
+          <div>
+            <ClosePopupLine
+              style={{
+                paddingTop: px(10),
+                paddingBottom: px(0),
+                height: px(0),
+              }}
+            />
+            <Header
+              topMargin={0}
+              showCrossButton
+              showHeaderTitle
+              showLeftIconElement={false}
+              showLeftBackButton={false}
+              backHandler={() => {
+                setSortShow(false);
+              }}
+            />
+          </div>
+
+          <div
+            style={{
+              height: '100%',
+              backgroundImage: `url(${bgBlue})`,
+              backgroundRepeat: 'no-repeat',
+              backgroundSize: wh100d,
+              backgroundPosition: 'center top',
+              backgroundAttachment: 'fixed',
+              paddingRight: px(15),
+              paddingLeft: px(15),
+            }}
+          >
+            <div
+              className="flex justify-center"
+              style={{
+                paddingTop: px(29),
+                paddingBottom: px(43),
+              }}
+            >
+              <div style={{ width: px(30) }}>
+                <Icon
+                  style={{
+                    opacity: '50%',
+                  }}
+                  type={TypesIcon.SETTINGSBOOKING}
+                  width={px(20)}
+                  height={px(19)}
+                  viewBox="0 0 20 19"
+                />
+              </div>
+              <h4 style={{ fontSize: px(32), color: 'white', opacity: '50%' }}>Сортировка</h4>
+            </div>
+
+            <div>
+              {Object.values(SORT_TYPES).map(item => (
+                <div
+                  key={item?.value}
+                  className="flex flex-row items-center justify-between"
+                  style={{
+                    marginBottom: px(50),
+                  }}
+                >
+                  <span
+                    style={{
+                      color: 'white',
+                      fontSize: px(20),
+                      opacity: sortSelectedValue === item?.value ? '100%' : '50%',
+                    }}
+                  >
+                    {item?.label}
+                  </span>
+                  <Checkbox
+                    checked={sortSelectedValue === item?.value}
+                    value={item?.value}
+                    onChange={() => {
+                      setSortSelectedValue(item?.value);
+                    }}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </DraggableModal>
+      )}
+      <Modal
+        show={showSearch}
+        onClose={() => {
+          setShowSearch(false);
+        }}
+        additionalModal
+      >
+        <Search
+          sport
+          reservation={showButtonSportPauseForOwner}
+          searchMenuOpen={searchMenuOpen}
+          setSearchMenuOpen={setSearchMenuOpen}
+          setShowSearch={setShowSearch}
+          handler={onSubmitCompetitionSearch}
+        />
+      </Modal>
+      {penaltyModalOptions?.show && (
+        <CustomAlert
+          onClickButtonSubmit={() => {
+            const options = { ...penaltyModalOptions };
+            options.show = !options.show;
+            setPenaltyModalOptions(options);
+            window.location.href = options.paymentLink;
+          }}
+          onClickButtonClose={() => {
+            const options = { ...penaltyModalOptions };
+            options.show = !options.show;
+            setPenaltyModalOptions(options);
+          }}
+          /* eslint-disable-next-line react/no-children-prop */
+          children={
+            <div className="flex items-center justify-center" style={{}}>
+              <p
+                className="text-center font-normal"
+                style={{
+                  width: px(256),
+                  height: px(92),
+                  fontSize: px(20),
+                }}
+              >
+                Бронирование недоступно. Имеется задолженность {penaltyModalOptions?.penalty} рублей
+                Бронь{' '}
+                <Link
+                  className="font-normal"
+                  style={{
+                    color: COLORS.blueVivid,
+                  }}
+                  to={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${object?.id}/reservation/${penaltyModalOptions?.reservationId}`}
+                  target="_blank"
+                >
+                  {penaltyModalOptions.reservationId}
+                </Link>
+              </p>
+            </div>
+          }
+          buttonLeftText="Нет"
+          buttonRightText={
+            <span
+              style={{
+                color: COLORS.blueVivid,
+              }}
+            >
+              Оплатить
+            </span>
+          }
+        />
+      )}
+      {isCantReservModal && (
+        <CustomAlert
+          single
+          onClickButtonSubmit={() => {
+            setIsCantReservModal(!isCantReservModal);
+          }}
+          onClickButtonClose={() => {
+            setIsCantReservModal(!isCantReservModal);
+          }}
+          title="Вы не можете бронировать объекты и услуги на этом водоеме"
+          buttonLeftText="Ок"
+        />
+      )}
+    </main>
+  );
+};
+export default SectorSelectionOld;

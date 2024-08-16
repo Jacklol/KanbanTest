@@ -59,8 +59,8 @@ import { useBooking } from '../../hooks';
 import { Calendar } from '../../shared/calendar';
 import { CalendarWrapper } from '../../shared/calendar-wrapper';
 import { Header } from '../../shared/header';
-import { Sector } from '../sector';
 import { IconInMenu } from '../../shared/icon-in-menu';
+import { Sector } from '../sector';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
@@ -78,8 +78,6 @@ const INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER = {
   lastDay: false,
   competitionId: null,
 };
-
-const wh100d = '100dvw 100dvh';
 
 const isFound = (sectorConditions, arrayConditions) => {
   if (sectorConditions.length > 0) {
@@ -1463,7 +1461,7 @@ export const SectorSelection = () => {
   }, [showCalendarModal]);
 
   return (
-    <main style={{ background: 'none', height: '100dvh' }}>
+    <main>
       <DraggableModal
         isShowClosePopupLine={false}
         onClose={() => {
@@ -1471,19 +1469,12 @@ export const SectorSelection = () => {
         }}
       >
         <div
+          className="flex h-full flex-col"
           style={{
-            position: 'fixed',
-            top: 0,
-            width: px(320),
-            height: '100dvh',
-            backgroundImage: `url(${bgBlue})`,
-            backgroundRepeat: 'no-repeat',
-            backgroundSize: wh100d,
-            zIndex: -1,
+            background: `url(${bgBlue}) no-repeat center / 100% 101%`,
           }}
-        />
-        <div className="h-full">
-          <div className="relative h-full" ref={containerScrolableRef}>
+        >
+          <header>
             <ClosePopupLine
               style={{
                 paddingTop: px(10),
@@ -1491,7 +1482,7 @@ export const SectorSelection = () => {
                 height: px(0),
               }}
             />
-            <div style={{ position: 'fixed', top: px(10), width: px(320), zIndex: 20 }}>
+            <div style={{ top: px(10), width: px(320), zIndex: 20 }}>
               <Header
                 topMargin={0}
                 showHeaderTitle
@@ -1503,214 +1494,165 @@ export const SectorSelection = () => {
                 }}
               />
             </div>
-
-            <div
-              className="flex h-full flex-col"
-              style={{
-                paddingTop: px(51),
-                paddingRight: px(15),
-                paddingLeft: px(15),
-              }}
-            >
-              <div
-                className="flex justify-between"
+          </header>
+          <div
+            className="flex-1"
+            style={{
+              paddingRight: px(15),
+              paddingLeft: px(15),
+              paddingTop: px(10),
+              maxHeight: `calc(100% - ${px(60)})`,
+            }}
+          >
+            <div className="flex justify-between">
+              <button
+                className="flex items-center justify-center"
+                type="button"
+                onClick={() => setIsObjectSearch(false)}
                 style={{
-                  paddingTop: px(10),
-                  paddingBottom: px(10),
+                  width: px(45),
+                  height: px(45),
+                  opacity: isObjectSearch ? '50%' : '100%',
                 }}
               >
-                <button
-                  className="flex items-center justify-center"
-                  type="button"
-                  onClick={() => {
-                    setIsObjectSearch(false);
-                  }}
-                  style={{
-                    width: px(45),
-                    height: px(45),
-                    opacity: isObjectSearch ? '50%' : '100%',
-                  }}
-                >
-                  <Icon
-                    type={TypesIcon.CALENDARSELECTED}
-                    viewBox="0 0 25 27.5"
-                    width={px(25)}
-                    height={px(27.5)}
-                  />
-                </button>
-                <button
-                  className="relative flex items-center justify-center"
-                  type="button"
-                  onClick={() => {
-                    setIsObjectSearch(true);
-                  }}
-                  style={{
-                    width: px(45),
-                    height: px(45),
-                    opacity: isObjectSearch ? '100%' : '50%',
-                  }}
-                >
-                  <IconInMenu
-                    multySelectSectors={multySelectSectors}
-                    activeFilters={filterData?.activeFilters}
-                    iconMode={iconMode}
-                    selectedSector={selectedSector}
-                    locationSelected={locationSelected}
-                  />
-                  {showIconPlus && (
-                    <div
-                      className="absolute"
-                      style={{
-                        right: px(-6),
-                        top: 0,
-                      }}
-                    >
-                      <Icon
-                        type={TypesIcon.CIRCLEPLUS}
-                        viewBox="0 0 23 23"
-                        width={px(23)}
-                        height={px(23)}
-                      />
-                    </div>
-                  )}
-                </button>
-                <Link
-                  className="flex items-center justify-center"
-                  type="button"
-                  to={`/booking/${object?.id}/filter`}
-                  style={{
-                    width: px(45),
-                    height: px(45),
-                  }}
-                >
-                  <Icon
-                    style={{
-                      opacity: '50%',
-                    }}
-                    type={TypesIcon.SETTINGSBOOKING}
-                    width={px(20)}
-                    height={px(19)}
-                    viewBox="0 0 20 19"
-                  />
-                </Link>
-                <Link
-                  className="flex items-center justify-center"
-                  onClick={() => {}}
-                  to="/booking/hints"
-                  style={{
-                    width: px(45),
-                    height: px(45),
-                  }}
-                >
-                  <Icon
-                    style={{
-                      opacity: '50%',
-                    }}
-                    type={TypesIcon.SEVENLITE}
-                    width={px(43)}
-                    height={px(36)}
-                    viewBox="0 0 43 36"
-                  />
-                </Link>
-                <button
-                  className="flex items-center justify-center"
-                  type="button"
-                  onClick={() => {
-                    setSortShow(true);
-                  }}
-                  style={{
-                    width: px(45),
-                    height: px(45),
-                  }}
-                >
-                  <Icon
-                    style={{
-                      opacity: '50%',
-                    }}
-                    type={TypesIcon.BIGSORTWHITE}
-                    width={px(24)}
-                    height={px(23.61)}
-                    viewBox="0 0 24 23.61"
-                  />
-                </button>
-              </div>
-
-              <div
-                className="flex flex-col"
+                <Icon
+                  type={TypesIcon.CALENDARSELECTED}
+                  viewBox="0 0 25 27.5"
+                  width={px(25)}
+                  height={px(27.5)}
+                />
+              </button>
+              <button
+                className="relative flex items-center justify-center"
+                type="button"
+                onClick={() => {
+                  setIsObjectSearch(true);
+                }}
                 style={{
-                  height: `calc(100% - ${px(65)})`,
+                  width: px(45),
+                  height: px(45),
+                  opacity: isObjectSearch ? '100%' : '50%',
                 }}
               >
-                {isObjectSearch ? (
-                  <CalendarWrapper
-                    monthsBackward={0}
-                    monthsUpForward={24}
-                    startTime={startTime}
-                    endTime={endTime}
-                    multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
-                    value={calendarData}
-                    ownerView={
-                      filterData?.seletedTariff?.type === PeriodType.TWHOUR
-                        ? false
-                        : isUserOwnerObject
-                    }
-                    onController={setController}
-                    onChange={value => {
-                      calendarOnchangeHandler(value);
+                <IconInMenu
+                  multySelectSectors={multySelectSectors}
+                  activeFilters={filterData?.activeFilters}
+                  iconMode={iconMode}
+                  selectedSector={selectedSector}
+                  locationSelected={locationSelected}
+                />
+                {showIconPlus && (
+                  <div
+                    className="absolute"
+                    style={{
+                      right: px(-6),
+                      top: 0,
                     }}
-                    events={reservations}
-                    showCalendar={isShowCalendar && !showCalendarModal}
                   >
-                    {isShowSectors && (
-                      <div>
-                        {isHorisontalSectorView ? (
-                          <div
-                            style={{
-                              order: isObjectSearch ? 0 : 1,
-                            }}
-                          >
-                            <Swiper
-                              spaceBetween={3}
-                              slidesPerView={3}
-                              style={{ marginTop: px(-5), marginLeft: px(0) }}
+                    <Icon
+                      type={TypesIcon.CIRCLEPLUS}
+                      viewBox="0 0 23 23"
+                      width={px(23)}
+                      height={px(23)}
+                    />
+                  </div>
+                )}
+              </button>
+              <Link
+                className="flex items-center justify-center"
+                type="button"
+                to={`/booking/${object?.id}/filter`}
+                style={{
+                  width: px(45),
+                  height: px(45),
+                }}
+              >
+                <Icon
+                  style={{
+                    opacity: '50%',
+                  }}
+                  type={TypesIcon.SETTINGSBOOKING}
+                  width={px(20)}
+                  height={px(19)}
+                  viewBox="0 0 20 19"
+                />
+              </Link>
+              <Link
+                className="flex items-center justify-center"
+                onClick={() => {}}
+                to="/booking/hints"
+                style={{
+                  width: px(45),
+                  height: px(45),
+                }}
+              >
+                <Icon
+                  style={{
+                    opacity: '50%',
+                  }}
+                  type={TypesIcon.SEVENLITE}
+                  width={px(43)}
+                  height={px(36)}
+                  viewBox="0 0 43 36"
+                />
+              </Link>
+              <button
+                className="flex items-center justify-center"
+                type="button"
+                onClick={() => {
+                  setSortShow(true);
+                }}
+                style={{
+                  width: px(45),
+                  height: px(45),
+                }}
+              >
+                <Icon
+                  style={{
+                    opacity: '50%',
+                  }}
+                  type={TypesIcon.BIGSORTWHITE}
+                  width={px(24)}
+                  height={px(23.61)}
+                  viewBox="0 0 24 23.61"
+                />
+              </button>
+            </div>
+            {isObjectSearch ? (
+              <CalendarWrapper
+                monthsBackward={0}
+                monthsUpForward={24}
+                startTime={startTime}
+                endTime={endTime}
+                multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
+                value={calendarData}
+                ownerView={
+                  filterData?.seletedTariff?.type === PeriodType.TWHOUR ? false : isUserOwnerObject
+                }
+                onController={setController}
+                onChange={value => calendarOnchangeHandler(value)}
+                events={reservations}
+                showCalendar={isShowCalendar && !showCalendarModal}
+              >
+                {isShowSectors && (
+                  <div>
+                    {isHorisontalSectorView ? (
+                      <div
+                        style={{
+                          order: isObjectSearch ? 0 : 1,
+                        }}
+                      >
+                        <Swiper spaceBetween={3} slidesPerView={3}>
+                          {filteredSectors.map(item => (
+                            <SwiperSlide
+                              style={{ paddingTop: px(5), paddingLeft: px(0) }}
+                              key={
+                                selectedSector && filterData?.seletedTariff.type === PeriodType.HOUR
+                                  ? item?.time?.id
+                                  : item?.id
+                              }
                             >
-                              {filteredSectors.map(item => (
-                                <SwiperSlide
-                                  style={{ paddingTop: px(5), paddingLeft: px(0) }}
-                                  key={
-                                    selectedSector &&
-                                    filterData?.seletedTariff.type === PeriodType.HOUR
-                                      ? item?.time?.id
-                                      : item?.id
-                                  }
-                                >
-                                  <div
-                                    style={{
-                                      height: px(100),
-                                    }}
-                                    className="flex items-end justify-end"
-                                  >
-                                    {renderSector(item)}
-                                  </div>
-                                </SwiperSlide>
-                              ))}
-                            </Swiper>
-                          </div>
-                        ) : (
-                          <div
-                            className="grid grid-cols-3"
-                            style={{
-                              order: isObjectSearch ? 0 : 1,
-                            }}
-                          >
-                            {filteredSectors.map(item => (
                               <div
-                                key={
-                                  selectedSector &&
-                                  filterData?.seletedTariff.type === PeriodType.HOUR
-                                    ? item?.time?.id
-                                    : item?.id
-                                }
                                 style={{
                                   height: px(100),
                                 }}
@@ -1718,91 +1660,109 @@ export const SectorSelection = () => {
                               >
                                 {renderSector(item)}
                               </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </CalendarWrapper>
-                ) : (
-                  <>
-                    {isShowCalendar && !showCalendarModal ? (
-                      <Calendar
-                        monthsBackward={0}
-                        monthsUpForward={24}
-                        startTime={startTime}
-                        endTime={endTime}
-                        multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
-                        value={calendarData}
-                        horizontal
-                        ownerView={
-                          filterData?.seletedTariff?.type === PeriodType.TWHOUR
-                            ? false
-                            : isUserOwnerObject
-                        }
-                        onController={setController}
-                        onChange={value => {
-                          calendarOnchangeHandler(value);
-                        }}
-                        events={reservations}
-                      />
-                    ) : null}
-                    {isShowSectors && (
-                      <div className="overflow-y-auto">
-                        <div
-                          className="grid grid-cols-3"
-                          style={{
-                            order: isObjectSearch ? 0 : 1,
-                            paddingBottom: px(15),
-                          }}
-                        >
-                          {filteredSectors.map(item => (
-                            <div
-                              key={
-                                selectedSector && filterData?.seletedTariff.type === PeriodType.HOUR
-                                  ? item?.time?.id
-                                  : item?.id
-                              }
-                              style={{
-                                height: px(100),
-                              }}
-                              className="flex items-end justify-end"
-                            >
-                              {renderSector(item)}
-                            </div>
+                            </SwiperSlide>
                           ))}
-                        </div>
+                        </Swiper>
+                      </div>
+                    ) : (
+                      <div
+                        className="grid grid-cols-3"
+                        style={{
+                          order: isObjectSearch ? 0 : 1,
+                        }}
+                      >
+                        {filteredSectors.map(item => (
+                          <div
+                            key={
+                              selectedSector && filterData?.seletedTariff.type === PeriodType.HOUR
+                                ? item?.time?.id
+                                : item?.id
+                            }
+                            style={{
+                              height: px(100),
+                            }}
+                            className="flex items-end justify-end"
+                          >
+                            {renderSector(item)}
+                          </div>
+                        ))}
                       </div>
                     )}
-                  </>
+                    <CalendarSearchHint
+                      show={!selectedSector?.id && isHorisontalSectorView}
+                      title="Поиск по объекту"
+                      description="Чтобы загрузить свободные даты, выберите нажатием нужный объект"
+                    />
+                  </div>
                 )}
-              </div>
-              <div
-                className="absolute"
-                style={{
-                  top: px(250),
-                }}
-              >
-                {isObjectSearch ? (
-                  <CalendarSearchHint
-                    show={!selectedSector?.id && isHorisontalSectorView}
-                    title="Поиск по объекту"
-                    description="Чтобы загрузить свободные даты, выберите нажатием нужный объект"
+              </CalendarWrapper>
+            ) : (
+              <>
+                {isShowCalendar && !showCalendarModal && (
+                  <Calendar
+                    monthsBackward={0}
+                    monthsUpForward={24}
+                    startTime={startTime}
+                    endTime={endTime}
+                    multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
+                    value={calendarData}
+                    horizontal
+                    ownerView={
+                      filterData?.seletedTariff?.type === PeriodType.TWHOUR
+                        ? false
+                        : isUserOwnerObject
+                    }
+                    onController={setController}
+                    onChange={value => calendarOnchangeHandler(value)}
+                    events={reservations}
                   />
-                ) : (
-                  <CalendarSearchHint
-                    show={!calendarData?.startDate}
-                    title="Поиск по дате"
-                    description="Чтобы загрузить объекты, выберите нажатием нужные даты, прокручивая влево -
+                )}
+
+                {isShowSectors && (
+                  <div
+                    className="overflow-y-auto"
+                    style={{
+                      height: `calc(100% - ${px(164)})`,
+                    }}
+                  >
+                    <div
+                      className="grid grid-cols-3"
+                      style={{
+                        order: isObjectSearch ? 0 : 1,
+                        paddingBottom: px(15),
+                      }}
+                    >
+                      {filteredSectors.map(item => (
+                        <div
+                          key={
+                            selectedSector && filterData?.seletedTariff.type === PeriodType.HOUR
+                              ? item?.time?.id
+                              : item?.id
+                          }
+                          style={{
+                            height: px(100),
+                          }}
+                          className="flex items-end justify-end"
+                        >
+                          {renderSector(item)}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                <CalendarSearchHint
+                  show={!calendarData?.startDate}
+                  title="Поиск по дате"
+                  description="Чтобы загрузить объекты, выберите нажатием нужные даты, прокручивая влево -
                         вправо, календарную сетку. Параметры заезда и выезда отобразятся на
                         календаре если выделить объект нажатием. Синим цветом отображается итоговая
                         сумма"
-                  />
-                )}
-              </div>
-            </div>
+                />
+              </>
+            )}
           </div>
         </div>
+        {/* <img alt="bg" src={bgBlue} className="fixed -z-10 h-[101%] w-full" /> */}
         <ScrollButtonsContainer>
           {!isObjectSearch && (
             <CircleButton
@@ -2017,7 +1977,7 @@ export const SectorSelection = () => {
               height: '100dvh',
               backgroundImage: `url(${bgBlue})`,
               backgroundRepeat: 'no-repeat',
-              backgroundSize: wh100d,
+              backgroundSize: '100dvw 100dvh',
               zIndex: -1,
             }}
           />
@@ -2105,7 +2065,7 @@ export const SectorSelection = () => {
               height: '100%',
               backgroundImage: `url(${bgBlue})`,
               backgroundRepeat: 'no-repeat',
-              backgroundSize: wh100d,
+              backgroundSize: '100dvw 100dvh',
               backgroundPosition: 'center top',
               backgroundAttachment: 'fixed',
               paddingRight: px(15),
