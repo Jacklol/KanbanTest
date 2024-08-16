@@ -106,7 +106,7 @@ export const SearchInputResults = ({
             viewBox: '0 0 28.451 26.164',
             width: px(28.451),
             height: px(26.164),
-            className: `text-[${COLORS.blueVivid}]`,
+            className: `text-[#0a84fe]`,
             fill: COLORS.blueVivid,
           }}
         />
@@ -118,7 +118,7 @@ export const SearchInputResults = ({
               viewBox: '0 0 19.59 24.806',
               width: px(19.59),
               height: px(24.806),
-              className: `text-[${COLORS.blueVivid}]`,
+              className: `text-[#0a84fe]`,
               fill: COLORS.blueVivid,
             }}
           />
