@@ -59,7 +59,12 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
         ?.prices?.find(price => price?.sections?.map(section => section?.id)?.includes(sector?.id))
         ?.rates?.filter(
           ({ cost, caughtValue, helpValue, withNormValue, withoutNormValue, customRates }) =>
-            cost || caughtValue || helpValue || withNormValue || withoutNormValue,
+            cost ||
+            caughtValue ||
+            helpValue ||
+            withNormValue ||
+            withoutNormValue ||
+            customRates.some(item => item.checked),
         )?.length > 0
         ? Math?.min?.apply?.(
             null,
@@ -70,7 +75,12 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
               )
               ?.rates?.filter(
                 ({ cost, caughtValue, helpValue, withNormValue, withoutNormValue, customRates }) =>
-                  cost || caughtValue || helpValue || withNormValue || withoutNormValue,
+                  cost ||
+                  caughtValue ||
+                  helpValue ||
+                  withNormValue ||
+                  withoutNormValue ||
+                  customRates.some(item => item.checked),
               )
               ?.map(
                 ({
@@ -96,9 +106,9 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
                       Number(isWithNorm && Number(withNormValue) + Number(cost)),
                       Number(isWithoutNorm && Number(withoutNormValue) + Number(cost)),
                       Math?.min(
-                        ...customRates.map(cr =>
-                          Number(cr.checked && Number(cr.value) + Number(cost)),
-                        ),
+                        ...customRates
+                          .filter(item => item.checked)
+                          .map(cr => Number(cr.value) + Number(cost)),
                       ),
                     ].filter(item => item !== 0),
                   ),
