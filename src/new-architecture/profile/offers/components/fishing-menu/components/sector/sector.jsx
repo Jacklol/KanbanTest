@@ -2,6 +2,7 @@
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable no-param-reassign */
 import React, { useEffect, useMemo, useState } from 'react';
+import COLORS from '@colors';
 
 import { px } from '../../../../../../utils';
 import { INITIAL_STATE } from '../../../../../constants';
@@ -31,7 +32,6 @@ import {
 import { BoatIcon } from './icons/boat';
 import { IceText } from './icons/iceText';
 import { SnowFlakeIcon } from './icons/snowflake';
-import COLORS from 'src/new-architecture/theme/colors';
 
 const orderObject = unordered =>
   Object.keys(unordered)
