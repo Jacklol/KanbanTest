@@ -44,6 +44,7 @@ export const Menu = ({ activeObjectId }) => {
         }}
       >
         <button
+          disabled={!isBookingAvailable}
           onClick={() => {
             if (activeType) {
               navigate(`/booking/${activeObjectId}/menu`);
@@ -62,6 +63,7 @@ export const Menu = ({ activeObjectId }) => {
             height: px(130),
             width: px(130),
             borderRadius: px(100),
+            opacity: isBookingAvailable ? 1 : 0.3,
           }}
         >
           <img

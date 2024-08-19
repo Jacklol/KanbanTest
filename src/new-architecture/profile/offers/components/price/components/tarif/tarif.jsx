@@ -78,7 +78,7 @@ export const Tarif = ({ locationType }) => {
             weekendExtraCharge,
             checkoutPenalty,
             checkoutTimeLimit,
-            cost,
+            cost: cost === null ? '0' : cost,
             objectCheckoutPenalty,
             objectWeekendExtraCharge,
             objectCheckoutTimeLimit,

@@ -580,7 +580,7 @@ export const Filter = () => {
                   <button
                     className="flex items-center justify-center"
                     style={{
-                      opacity: icon?.active && seletedTariff?.id ? '100%' : '50%',
+                      opacity: icon?.active && seletedTariff?.id ? '100%' : '30%',
                       width: px(42),
                       height: px(43),
                       borderRadius: px(10),

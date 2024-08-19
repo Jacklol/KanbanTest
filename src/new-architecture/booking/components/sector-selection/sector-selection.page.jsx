@@ -1575,9 +1575,6 @@ export const SectorSelection = () => {
                 }}
               >
                 <Icon
-                  style={{
-                    opacity: '50%',
-                  }}
                   type={TypesIcon.SETTINGSBOOKING}
                   width={px(20)}
                   height={px(19)}
@@ -1594,9 +1591,6 @@ export const SectorSelection = () => {
                 }}
               >
                 <Icon
-                  style={{
-                    opacity: '50%',
-                  }}
                   type={TypesIcon.SEVENLITE}
                   width={px(43)}
                   height={px(36)}
@@ -1615,9 +1609,6 @@ export const SectorSelection = () => {
                 }}
               >
                 <Icon
-                  style={{
-                    opacity: '50%',
-                  }}
                   type={TypesIcon.BIGSORTWHITE}
                   width={px(24)}
                   height={px(23.61)}
@@ -1896,8 +1887,11 @@ export const SectorSelection = () => {
                         competitionId: showButtonSportPauseForOwner?.competitionId || null,
                         startDate: showButtonSportPauseForOwner.startDate,
                         endDate: showButtonSportPauseForOwner.endDate,
+                        firstDay: showButtonSportPauseForOwner?.firstDay || false,
+                        lastDay: showButtonSportPauseForOwner?.lastDay || false,
                       },
                     });
+
                     navigate(`/booking/${object?.id}/pause-sport`);
                   }
                 }
