@@ -1896,8 +1896,11 @@ export const SectorSelection = () => {
                         competitionId: showButtonSportPauseForOwner?.competitionId || null,
                         startDate: showButtonSportPauseForOwner.startDate,
                         endDate: showButtonSportPauseForOwner.endDate,
+                        firstDay: showButtonSportPauseForOwner?.firstDay || false,
+                        lastDay: showButtonSportPauseForOwner?.lastDay || false,
                       },
                     });
+
                     navigate(`/booking/${object?.id}/pause-sport`);
                   }
                 }
