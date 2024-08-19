@@ -100,7 +100,7 @@ export const CustomRate = ({ customRate, index }) => {
             weekendExtraCharge,
             checkoutPenalty,
             checkoutTimeLimit,
-            cost,
+            cost: cost === null ? '0' : cost,
             objectCheckoutPenalty,
             objectWeekendExtraCharge,
             objectCheckoutTimeLimit,
