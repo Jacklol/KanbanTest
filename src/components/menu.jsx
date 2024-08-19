@@ -63,6 +63,7 @@ export const Menu = ({ activeObjectId }) => {
             height: px(130),
             width: px(130),
             borderRadius: px(100),
+            opacity: isBookingAvailable ? 1 : 0.3,
           }}
         >
           <img
