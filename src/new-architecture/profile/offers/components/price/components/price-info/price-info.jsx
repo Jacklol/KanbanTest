@@ -117,7 +117,7 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
             weekendExtraCharge,
             checkoutPenalty,
             checkoutTimeLimit: checkoutTimeLimit || '1 час',
-            cost,
+            cost: cost === null ? '0' : cost,
             objectCheckoutPenalty,
             objectWeekendExtraCharge,
             objectCheckoutTimeLimit,
