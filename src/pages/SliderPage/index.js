@@ -14,7 +14,7 @@ export const SliderPage = () => {
   const [isLandscape, setIsLandscape] = useState(false);
   const [canPan, setCanPan] = useState(false);
   const transformWrapperRef = useRef();
-  const [auto, setAuto] = useState(false)
+  const [auto, setAuto] = useState(false);
 
   const { state } = useLocation();
   const closePopup = () => {
@@ -103,8 +103,9 @@ export const SliderPage = () => {
               <div className="h-full w-[100dvw]">
                 <Swiper
                   loop={state.loop}
-                  onSwiper={instance => swiper.current = instance}
+                  onSwiper={instance => (swiper.current = instance)}
                   spaceBetween={0}
+                  zoom
                   modules={[Navigation, Pagination, Zoom, Autoplay]}
                   pagination={{ clickable: true }}
                   navigation={{
@@ -123,7 +124,11 @@ export const SliderPage = () => {
                       key={img?.src}
                       className={canPan ? 'swiper-no-swiping' : ''}
                     >
-                      <img src={img.src} className="h-full object-contain" alt={`slider-${i}`} />
+                      <img
+                        src={img.src}
+                        className="swiper-zoom-container h-full object-contain"
+                        alt={`slider-${i}`}
+                      />
                     </SwiperSlide>
                   ))}
                 </Swiper>
