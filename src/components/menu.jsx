@@ -44,6 +44,7 @@ export const Menu = ({ activeObjectId }) => {
         }}
       >
         <button
+          disabled={!isBookingAvailable}
           onClick={() => {
             if (activeType) {
               navigate(`/booking/${activeObjectId}/menu`);
