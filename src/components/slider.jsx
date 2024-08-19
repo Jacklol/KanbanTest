@@ -7,7 +7,7 @@ import 'swiper/scss';
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
-import { Autoplay, Navigation, Pagination } from 'swiper/modules';
+import { Autoplay, Navigation, Pagination, Zoom } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { px } from '../constants/Px';
@@ -102,8 +102,9 @@ export const Slider = ({
       onSwiper={instance => swiper.current = instance}
       /* autoplay={{ delay: 3000, disableOnInteraction: false }} */
       spaceBetween={0}
-      modules={[Navigation, Pagination, Autoplay]}
+      modules={[Navigation, Pagination, Autoplay, Zoom]}
       pagination={{ clickable: true }}
+      zoom
       navigation={
         screenWidthHorizontal
           ? {
