@@ -27,16 +27,7 @@ export const BookableObject = () => {
   const navigate = useNavigate();
 
   const {
-    setData: setBooking,
-    data: {
-      locations,
-      object,
-      ticketId,
-      previewObjectData,
-      dataForReservation,
-      reservationFromId,
-      user,
-    },
+    data: { object, ticketId, previewObjectData, dataForReservation, reservationFromId, user },
   } = useBooking();
 
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
@@ -104,10 +95,8 @@ export const BookableObject = () => {
       prePayPercent,
     } = reservation ?? {};
 
-    // const surcharge =
-    //   100 - Number(sections[0]?.section_allowance?.prepayment.replaceAll('%', '') ?? 0);
-
-    const surcharge = undefined;
+    const surcharge =
+      100 - Number(sections[0]?.section_allowance?.prepayment.replaceAll('%', '') ?? 0);
     const surchargeValue = surcharge ? `${surcharge} %` : '-';
     const prepayment = prePayPercent ? `${prePayPercent}%` : '-';
     const people = guestsCount ? `${guestsCount} + ${helpersCount}` : '-';
