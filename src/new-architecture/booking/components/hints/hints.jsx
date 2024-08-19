@@ -9,7 +9,9 @@ import { Header } from '../../shared/header';
 
 export const Hints = () => (
   <main style={{ background: 'none' }}>
-    <Header topMargin={0} topPadding={10} showHeaderTitle showLeftBackButton={false} />
+    <div style={{ position: 'fixed', top: 0, width: px(320), zIndex: 20 }}>
+      <Header topMargin={0} topPadding={10} showHeaderTitle showLeftBackButton={false} />
+    </div>
     <div
       style={{
         position: 'fixed',
@@ -24,7 +26,7 @@ export const Hints = () => (
     />
     <div
       style={{
-        paddingTop: px(19),
+        paddingTop: px(79),
         paddingBottom: px(60),
       }}
     >
