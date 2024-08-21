@@ -32,9 +32,10 @@ export const TermsAndConditions = () => {
         <p
           className="font-light"
           style={{
+            whiteSpace: 'pre-wrap',
             paddingLeft: px(1),
             fontSize: px(15),
-            lineHeight: px(20),
+            lineHeight: px(18),
           }}
         >
           {object?.EventContact?.termsAndRules}
