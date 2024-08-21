@@ -31,6 +31,29 @@
   "settings": {
     "react": {
       "version": "detect"
+    },
+    "import/resolver": {
+      "alias": {
+        "extensions": [".js", ".jsx", ".json", ".css", ".scss"],
+        "map": [
+          ["@","./src"],
+          ["@actions", "./src/actions"],
+          ["@api","./src/api"],  
+          ["@utils","./src/new-architecture/utils"],
+          ["@assets","./src/assets"], ["@components","./src/components"],
+          ["@constants","./src/constants"], 
+          ["@data","./src/data"],
+          ["@helpers","./src/helpers"],
+          ["@hooks", "./src/hooks"],
+          ["@pages", "./src/pages"],
+          ["@reducers", "./src/reducers"],
+          ["@selectors","./src/selectors"],
+          ["@store", "./src/store"],
+          ["@styles", "./src/styles"],
+          ["@types", "./src/types"],
+          ["@colors", "./src/new-architecture/theme/colors.js"]
+        ]
+      }
     }
   },
   "rules": {
