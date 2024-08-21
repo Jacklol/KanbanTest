@@ -362,6 +362,7 @@ export const BookingPage = () => {
         }}
       >
         <Header
+          topMargin={0}
           backHandler={() => {
             if (typePage === PageTypes.OWNERFISHING || typePage === PageTypes.OWNERREST) {
               setTypePage(LocationTypes.FISHING);
