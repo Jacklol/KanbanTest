@@ -5,6 +5,8 @@
     "jsx": "react",
     "baseUrl": ".",
     "paths": {
+      "@": ["./src"],
+      "@/*": ["./src/*"],
       "@actions/*": ["./src/actions/*"],
       "@actions": ["./src/actions"],
       "@api/*": ["./src/api/*"],
@@ -28,7 +30,7 @@
       "@reducers/*": ["./src/reducers/*"],
       "@reducers": ["./src/reducers"],
       "@selectors/*": ["./src/selectors/*"],
-      "@selectors": ["./src/selector*"],
+      "@selectors": ["./src/selectors"],
       "@store/*": ["./src/store/*"],
       "@store": ["./src/store"],
       "@styles/*": ["./src/styles/*"],
