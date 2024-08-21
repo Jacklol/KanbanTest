@@ -67,7 +67,7 @@ export const BookingMenu = () => {
         <div
           style={{
             paddingRight: px(15),
-            paddingBottom: px(130),
+            paddingBottom: px(118),
             paddingLeft: px(15),
           }}
         >
@@ -148,11 +148,11 @@ export const BookingMenu = () => {
                 <div
                   className="flex justify-between"
                   style={{
-                    marginBottom: px(22),
                     zIndex: 10,
                   }}
                 >
                   <button
+                    className="relative"
                     type="button"
                     onClick={() => {
                       setBooking({
@@ -161,15 +161,28 @@ export const BookingMenu = () => {
                       moveToReservationsPage();
                     }}
                   >
-                    <Icon
-                      type={TypesIcon.BOOKING_CHEARE}
-                      viewBox="0 0 42.74 47.13"
-                      width={px(42.74)}
-                      height={px(47.13)}
-                    />
+                    <div
+                      className="absolute"
+                      style={{
+                        top: 0,
+                        left: px(16),
+                      }}
+                    >
+                      <Icon
+                        type={TypesIcon.BOOKING_CHEARE}
+                        viewBox="0 0 42.74 47.13"
+                        width={px(42.74)}
+                        height={px(47.13)}
+                      />
+                    </div>
                   </button>
                   <button
+                    className="relative"
                     type="button"
+                    style={{
+                      width: px(51),
+                      height: px(65),
+                    }}
                     onClick={() => {
                       setBooking({
                         reservationStatus: ReservationStatusForMenu.CURRENT,
@@ -177,7 +190,13 @@ export const BookingMenu = () => {
                       moveToCurrentReservationsPage();
                     }}
                   >
-                    <div style={{ marginTop: -18 }}>
+                    <div
+                      className="absolute"
+                      style={{
+                        top: px(-17),
+                        left: px(-8),
+                      }}
+                    >
                       <Icon
                         type={TypesIcon.BOOKING_CHEARE_WT_MAN}
                         viewBox="0 0 50.27 64.71"
@@ -189,7 +208,12 @@ export const BookingMenu = () => {
                 </div>
                 <div className="flex justify-between">
                   <button
+                    className="relative"
                     type="button"
+                    style={{
+                      width: px(51),
+                      height: px(65),
+                    }}
                     onClick={() => {
                       setBooking({
                         reservationStatus: ReservationStatusForMenu.PAST,
@@ -197,15 +221,28 @@ export const BookingMenu = () => {
                       moveToReservationsPage();
                     }}
                   >
-                    <Icon
-                      type={TypesIcon.BOOKING_CHEARE_ROTATE}
-                      viewBox="0 0 58 43"
-                      width={px(58)}
-                      height={px(43)}
-                    />
+                    <div
+                      className="absolute"
+                      style={{
+                        top: px(7),
+                        left: px(1),
+                      }}
+                    >
+                      <Icon
+                        type={TypesIcon.BOOKING_CHEARE_ROTATE}
+                        viewBox="0 0 58 43"
+                        width={px(58)}
+                        height={px(43)}
+                      />
+                    </div>
                   </button>
                   <button
+                    className="relative"
                     type="button"
+                    style={{
+                      width: px(51),
+                      height: px(65),
+                    }}
                     onClick={() => {
                       /**
                        * CANCELLED or REJECTED on next page in filter
@@ -215,16 +252,21 @@ export const BookingMenu = () => {
                       });
                       moveToReservationsPage();
                     }}
-                    style={{
-                      paddingRight: px(20),
-                    }}
                   >
-                    <Icon
-                      type={TypesIcon.BOOKING_PULSE}
-                      viewBox="0 0 19.74 47.13"
-                      width={px(19.74)}
-                      height={px(47.13)}
-                    />
+                    <div
+                      className="absolute"
+                      style={{
+                        top: px(6),
+                        left: px(6),
+                      }}
+                    >
+                      <Icon
+                        type={TypesIcon.BOOKING_PULSE}
+                        viewBox="0 0 19.74 47.13"
+                        width={px(19.74)}
+                        height={px(47.13)}
+                      />
+                    </div>
                   </button>
                 </div>
               </div>
