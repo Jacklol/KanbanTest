@@ -1,15 +1,16 @@
+import ad7Image from '@assets/images/ads/7.png';
+import { TypesIcon } from '@types/TypesIcon';
+import { px } from '@utils';
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { px } from '@utils';
-import { DraggableModal } from '../../../shared/modal';
-import { ClosePopupLine } from '@assets/svgs/close-popup-line';
-import { Icon } from '@/new-architecture/shared';
-import TypesIcon from '@types/TypesIcon';
-import { ClockFace } from '@/new-architecture/booking/shared/clock/components';
-import clockCircleImage from '@/new-architecture/booking/shared/clock/assets/clock-circle.png';
-import ad7Image from '@assets/images/ads/7.png';
-import { useBooking } from '@/new-architecture/booking/hooks';
+
 import { ReservationStatusForMenu } from '@/new-architecture/booking/constants/types';
+import { useBooking } from '@/new-architecture/booking/hooks';
+import clockCircleImage from '@/new-architecture/booking/shared/clock/assets/clock-circle.png';
+import { ClockFace } from '@/new-architecture/booking/shared/clock/components';
+import { Icon } from '@/new-architecture/shared';
+
+import { DraggableModal } from '../../../shared/modal';
 
 export const BookingMenu = () => {
   const navigate = useNavigate();
