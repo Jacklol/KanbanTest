@@ -20,19 +20,21 @@ export const TermsAndConditions = () => {
       <Header />
       <div style={{ paddingLeft: px(15), paddingRight: px(15) }}>
         <h1
+          className="font-light"
           style={{
             marginTop: px(33),
             marginBottom: px(30),
             fontSize: px(32),
-            fontWeight: 300,
           }}
         >
           Условия и Правила
         </h1>
         <p
+          className="font-light"
           style={{
+            paddingLeft: px(1),
             fontSize: px(15),
-            fontWeight: 300,
+            lineHeight: px(20),
           }}
         >
           {object?.EventContact?.termsAndRules}
