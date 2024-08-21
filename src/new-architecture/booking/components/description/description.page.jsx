@@ -20,11 +20,11 @@ export const DescriptionPage = () => {
       <Header />
       <div style={{ paddingLeft: px(15), paddingRight: px(15) }}>
         <h1
+          className="font-light"
           style={{
             marginTop: px(33),
             marginBottom: px(30),
             fontSize: px(32),
-            fontWeight: 300,
             textAlign: 'left',
           }}
         >
@@ -41,10 +41,12 @@ export const DescriptionPage = () => {
           Описание. Тарифы и Цены
         </p>
         <p
+          className="font-light"
           style={{
             fontSize: px(15),
             lineHeight: px(20),
             fontWeight: 300,
+            whiteSpace: 'pre-wrap',
           }}
         >
           {object?.description}
