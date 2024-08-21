@@ -33,7 +33,6 @@ export const Header = ({
       className="flex flex-row content-center items-center justify-between"
       style={{
         maxHeight: px(60),
-        height: px(60),
         width: '100%',
         paddingTop: px(topPadding),
         marginTop: px(topMargin),
@@ -55,21 +54,27 @@ export const Header = ({
             navigate(-1);
           }}
           style={{
-            width: px(12),
-            height: px(20),
+            width: px(45),
+            height: px(45),
             display: 'flex',
-            justifyContent: 'center',
+            justifyContent: 'left',
             alignItems: 'center',
           }}
         >
-          <Icon
-            type={TypesIcon.COLORBACK}
-            width={px(12)}
-            height={px(20)}
-            viewBox="0 0 17 17"
-            color="#0A84FE"
-            fill="#0A84FE"
-          />
+          <div
+            style={{
+              marginTop: px(-15),
+            }}
+          >
+            <Icon
+              type={TypesIcon.COLORBACK}
+              width={px(13)}
+              height={px(22)}
+              viewBox="0 0 16 16"
+              color="#0A84FE"
+              fill="#0A84FE"
+            />
+          </div>
         </button>
       ) : showLeftIconElement ? (
         leftChildElement ? (
@@ -118,8 +123,8 @@ export const Header = ({
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
-          marginTop: px(5),
-          marginLeft: px(-15),
+          marginTop: px(7),
+          marginLeft: px(-13),
         }}
       >
         {showHeaderTitle ? (
@@ -154,7 +159,7 @@ export const Header = ({
         >
           <div
             style={{
-              marginTop: px(-13),
+              marginTop: px(-7),
             }}
           >
             <Icon type={TypesIcon.CROSS} width={px(17)} height={px(17)} viewBox="0 0 17 17" />
