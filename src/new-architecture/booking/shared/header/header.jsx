@@ -63,12 +63,12 @@ export const Header = ({
         >
           <div
             style={{
-              marginTop: px(-15),
+              marginTop: px(-12),
             }}
           >
             <Icon
               type={TypesIcon.COLORBACK}
-              width={px(13)}
+              width={px(15)}
               height={px(22)}
               viewBox="0 0 16 16"
               color="#0A84FE"
@@ -166,7 +166,14 @@ export const Header = ({
           </div>
         </button>
       ) : rightChildElement ? (
-        { ...rightChildElement }
+        <div
+          style={{
+            marginLeft: px(-11),
+            marginRight: px(-12),
+          }}
+        >
+          {rightChildElement}
+        </div>
       ) : (
         <div
           style={{
