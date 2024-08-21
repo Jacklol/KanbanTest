@@ -117,13 +117,14 @@ export const Header = ({
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
-          marginTop: px(18),
+          marginTop: px(5),
+          marginLeft: px(-15),
         }}
       >
         {showHeaderTitle ? (
           <h4
             style={{
-              fontSize: px(17),
+              fontSize: px(20),
             }}
           >
             {headerTitleText || 'Бронирование'}
@@ -150,14 +151,13 @@ export const Header = ({
             height: px(17),
           }}
         >
-          <Icon
-            type={TypesIcon.CROSS}
-            width={px(17)}
-            height={px(17)}
-            viewBox="0 0 17 17"
-            color="black"
-            fill="black"
-          />
+          <div
+            style={{
+              marginTop: px(-13),
+            }}
+          >
+            <Icon type={TypesIcon.CROSS} width={px(17)} height={px(17)} viewBox="0 0 17 17" />
+          </div>
         </button>
       ) : rightChildElement ? (
         { ...rightChildElement }
