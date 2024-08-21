@@ -33,6 +33,7 @@ export const Header = ({
       className="flex flex-row content-center items-center justify-between"
       style={{
         maxHeight: px(60),
+        height: px(60),
         width: '100%',
         paddingTop: px(topPadding),
         marginTop: px(topMargin),
