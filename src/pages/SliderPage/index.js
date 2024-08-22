@@ -119,7 +119,7 @@ export const SliderPage = () => {
                   {state?.images?.map((img, i) => (
                     <SwiperSlide
                       style={{
-                        touchAction: 'none',
+                        touchAction: 'auto',
                       }}
                       key={img?.src}
                       className={canPan ? 'swiper-no-swiping' : ''}
