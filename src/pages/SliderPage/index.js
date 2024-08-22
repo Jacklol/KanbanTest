@@ -84,67 +84,69 @@ export const SliderPage = () => {
 
         <div className={`home_page-hero-popup-content ${isLandscape && 'horizontal'}`}>
           {!isLandscape && <h3>Фото. Видео</h3>}
-          <TransformWrapper
-            panning={{
-              disabled: !canPan,
-              velocityDisabled: true,
-            }}
-            onTransformed={({ state: { scale } }) => setCanPan(scale !== 1)}
-            zoomAnimation={{
-              disabled: true,
-            }}
-            doubleClick={{
-              disabled: true,
-            }}
-            centerOnInit
-            ref={transformWrapperRef}
-          >
-            <TransformComponent wrapperClass="!h-full" contentClass="!h-full">
-              <div className="h-full w-[100dvw]">
-                <Swiper
-                  loop={state.loop}
-                  onSwiper={instance => (swiper.current = instance)}
-                  spaceBetween={0}
-                  zoom
-                  modules={[Navigation, Pagination, Zoom, Autoplay]}
-                  pagination={{ clickable: true }}
-                  navigation={{
-                    prevEl: '.popup-arrow-prev',
-                    nextEl: '.popup-arrow-next',
-                  }}
-                  className="home_page-hero horizontal bg-black"
-                  noSwipingClass="swiper-no-swiping"
-                  onSlideChange={() => transformWrapperRef?.current?.resetTransform?.()}
-                >
-                  {state?.images?.map((img, i) => (
-                    <SwiperSlide
-                      style={{
-                        touchAction: 'auto',
-                      }}
-                      key={img?.src}
-                      className={canPan ? 'swiper-no-swiping' : ''}
-                    >
-                      <TransformWrapper
-                        centerOnInit
-                        panning={{
-                          disabled: true,
-                          velocityDisabled: true,
+          {state?.images?.length > 0 ? (
+            <TransformWrapper
+              panning={{
+                disabled: !canPan,
+                velocityDisabled: true,
+              }}
+              onTransformed={({ state: { scale } }) => setCanPan(scale !== 1)}
+              zoomAnimation={{
+                disabled: true,
+              }}
+              doubleClick={{
+                disabled: true,
+              }}
+              centerOnInit
+              ref={transformWrapperRef}
+            >
+              <TransformComponent wrapperClass="!h-full" contentClass="!h-full">
+                <div className="h-full w-[100dvw]">
+                  <Swiper
+                    loop={state.loop}
+                    onSwiper={instance => (swiper.current = instance)}
+                    spaceBetween={0}
+                    zoom
+                    modules={[Navigation, Pagination, Zoom, Autoplay]}
+                    pagination={{ clickable: true }}
+                    navigation={{
+                      prevEl: '.popup-arrow-prev',
+                      nextEl: '.popup-arrow-next',
+                    }}
+                    className="home_page-hero horizontal bg-black"
+                    noSwipingClass="swiper-no-swiping"
+                    onSlideChange={() => transformWrapperRef?.current?.resetTransform?.()}
+                  >
+                    {state?.images?.map((img, i) => (
+                      <SwiperSlide
+                        style={{
+                          touchAction: 'auto',
                         }}
+                        key={img?.src}
+                        className={canPan ? 'swiper-no-swiping' : ''}
                       >
-                        <TransformComponent>
-                          <img
-                            src={img.src}
-                            className="swiper-zoom-container h-full object-contain"
-                            alt={`slider-${i}`}
-                          />
-                        </TransformComponent>
-                      </TransformWrapper>
-                    </SwiperSlide>
-                  ))}
-                </Swiper>
-              </div>
-            </TransformComponent>
-          </TransformWrapper>
+                        <TransformWrapper
+                          centerOnInit
+                          panning={{
+                            disabled: true,
+                            velocityDisabled: true,
+                          }}
+                        >
+                          <TransformComponent>
+                            <img
+                              src={img.src}
+                              className="swiper-zoom-container h-full object-contain"
+                              alt={`slider-${i}`}
+                            />
+                          </TransformComponent>
+                        </TransformWrapper>
+                      </SwiperSlide>
+                    ))}
+                  </Swiper>
+                </div>
+              </TransformComponent>
+            </TransformWrapper>
+          ) : null}
           <div
             className="swiper-button-prev popup-arrow-prev  "
             style={{
