@@ -8,11 +8,6 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
-import img1 from '@assets/images/slider/new1.jpeg';
-import img2 from '@assets/images/slider/new2.png';
-import img3 from '@assets/images/slider/new3.jpeg';
-
-const imgs = [{ src: img1 }, { src: img2 }, { src: img3 }];
 
 export const SliderPage = () => {
   const navigate = useNavigate();
@@ -121,7 +116,7 @@ export const SliderPage = () => {
                   noSwipingClass="swiper-no-swiping"
                   onSlideChange={() => transformWrapperRef?.current?.resetTransform?.()}
                 >
-                  {imgs.map((img, i) => (
+                  {state?.images?.map((img, i) => (
                     <SwiperSlide
                       style={{
                         touchAction: 'auto',
