@@ -54,21 +54,27 @@ export const Header = ({
             navigate(-1);
           }}
           style={{
-            width: px(12),
-            height: px(20),
+            width: px(45),
+            height: px(45),
             display: 'flex',
-            justifyContent: 'center',
+            justifyContent: 'left',
             alignItems: 'center',
           }}
         >
-          <Icon
-            type={TypesIcon.COLORBACK}
-            width={px(12)}
-            height={px(20)}
-            viewBox="0 0 17 17"
-            color="#0A84FE"
-            fill="#0A84FE"
-          />
+          <div
+            style={{
+              marginTop: px(-12),
+            }}
+          >
+            <Icon
+              type={TypesIcon.COLORBACK}
+              width={px(15)}
+              height={px(22)}
+              viewBox="0 0 16 16"
+              color="#0A84FE"
+              fill="#0A84FE"
+            />
+          </div>
         </button>
       ) : showLeftIconElement ? (
         leftChildElement ? (
@@ -121,13 +127,14 @@ export const Header = ({
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
-          marginTop: px(18),
+          marginTop: px(7),
+          marginLeft: px(-13),
         }}
       >
         {showHeaderTitle ? (
           <h4
             style={{
-              fontSize: px(17),
+              fontSize: px(20),
             }}
           >
             {headerTitleText || 'Бронирование'}
@@ -154,17 +161,23 @@ export const Header = ({
             height: px(17),
           }}
         >
-          <Icon
-            type={TypesIcon.CROSS}
-            width={px(17)}
-            height={px(17)}
-            viewBox="0 0 17 17"
-            color="black"
-            fill="black"
-          />
+          <div
+            style={{
+              marginTop: px(-7),
+            }}
+          >
+            <Icon type={TypesIcon.CROSS} width={px(17)} height={px(17)} viewBox="0 0 17 17" />
+          </div>
         </button>
       ) : rightChildElement ? (
-        { ...rightChildElement }
+        <div
+          style={{
+            marginLeft: px(-11),
+            marginRight: px(-12),
+          }}
+        >
+          {rightChildElement}
+        </div>
       ) : (
         <div
           style={{

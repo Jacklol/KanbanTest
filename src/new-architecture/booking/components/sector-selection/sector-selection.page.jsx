@@ -1469,204 +1469,273 @@ export const SectorSelection = () => {
 
   return (
     <main>
-      <DraggableModal
-        isShowClosePopupLine={false}
-        onClose={() => {
-          navigate(`/booking/${object?.id}/filter`);
-        }}
-      >
-        <div
-          className="flex h-full flex-col"
-          style={{
-            background: `url(${bgBlue}) no-repeat center / 100% 101%`,
+      {showCalendarModal ? null : (
+        <DraggableModal
+          isShowClosePopupLine={false}
+          onClose={() => {
+            navigate(`/booking/${object?.id}/filter`);
           }}
         >
-          <header>
-            <ClosePopupLine
-              style={{
-                paddingTop: px(10),
-                paddingBottom: px(0),
-                height: px(0),
-              }}
-            />
-            <div style={{ top: px(10), width: px(320), zIndex: 20 }}>
-              <Header
-                topMargin={0}
-                showHeaderTitle
-                showLeftBackButton={false}
-                showCrossButton={false}
-                rightChildElement={renderHeaderRightIcon}
-                backHandler={() => {
-                  navigate(`/booking/${object?.id}/filter`);
-                }}
-              />
-            </div>
-          </header>
           <div
-            className="flex-1"
+            className="flex h-full flex-col"
             style={{
-              paddingRight: px(15),
-              paddingLeft: px(15),
-              paddingTop: px(10),
-              maxHeight: `calc(100% - ${px(60)})`,
+              background: `url(${bgBlue}) no-repeat center / 100% 101%`,
             }}
           >
-            <div className="flex justify-between">
-              <button
-                className="flex items-center justify-center"
-                type="button"
-                onClick={() => setIsObjectSearch(false)}
+            <header>
+              <ClosePopupLine
                 style={{
-                  width: px(45),
-                  height: px(45),
-                  opacity: isObjectSearch ? '50%' : '100%',
+                  paddingTop: px(10),
+                  paddingBottom: px(0),
+                  height: px(0),
                 }}
-              >
-                <Icon
-                  type={TypesIcon.CALENDARSELECTED}
-                  viewBox="0 0 25 27.5"
-                  width={px(25)}
-                  height={px(27.5)}
+              />
+              <div style={{ top: px(10), width: px(320), zIndex: 20 }}>
+                <Header
+                  topMargin={0}
+                  showHeaderTitle
+                  showLeftBackButton={false}
+                  showCrossButton={false}
+                  rightChildElement={renderHeaderRightIcon}
+                  backHandler={() => {
+                    navigate(`/booking/${object?.id}/filter`);
+                  }}
                 />
-              </button>
-              <button
-                className="relative flex items-center justify-center"
-                type="button"
-                onClick={() => {
-                  setIsObjectSearch(true);
-                }}
-                style={{
-                  width: px(45),
-                  height: px(45),
-                  opacity: isObjectSearch ? '100%' : '50%',
-                }}
-              >
-                <IconInMenu
-                  multySelectSectors={multySelectSectors}
-                  activeFilters={filterData?.activeFilters}
-                  iconMode={iconMode}
-                  selectedSector={selectedSector}
-                  locationSelected={locationSelected}
-                />
-                {showIconPlus && (
-                  <div
-                    className="absolute"
-                    style={{
-                      right: px(-6),
-                      top: 0,
-                    }}
-                  >
-                    <Icon
-                      type={TypesIcon.CIRCLEPLUS}
-                      viewBox="0 0 23 23"
-                      width={px(23)}
-                      height={px(23)}
-                    />
-                  </div>
-                )}
-              </button>
-              <Link
-                className="flex items-center justify-center"
-                type="button"
-                to={`/booking/${object?.id}/filter`}
-                style={{
-                  width: px(45),
-                  height: px(45),
-                }}
-              >
-                <Icon
-                  type={TypesIcon.SETTINGSBOOKING}
-                  width={px(20)}
-                  height={px(19)}
-                  viewBox="0 0 20 19"
-                />
-              </Link>
-              <Link
-                className="flex items-center justify-center"
-                onClick={() => {}}
-                to="/booking/hints"
-                style={{
-                  width: px(45),
-                  height: px(45),
-                }}
-              >
-                <Icon
-                  type={TypesIcon.SEVENLITE}
-                  width={px(43)}
-                  height={px(36)}
-                  viewBox="0 0 43 36"
-                />
-              </Link>
-              <button
-                className="flex items-center justify-center"
-                type="button"
-                onClick={() => {
-                  setSortShow(true);
-                }}
-                style={{
-                  width: px(45),
-                  height: px(45),
-                }}
-              >
-                <Icon
-                  type={TypesIcon.BIGSORTWHITE}
-                  width={px(24)}
-                  height={px(23.61)}
-                  viewBox="0 0 24 23.61"
-                />
-              </button>
-            </div>
-            {isObjectSearch ? (
-              <CalendarWrapper
-                monthsBackward={0}
-                monthsUpForward={24}
-                startTime={startTime}
-                endTime={endTime}
-                multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
-                value={calendarData}
-                ownerView={
-                  filterData?.seletedTariff?.type === PeriodType.TWHOUR ? false : isUserOwnerObject
-                }
-                onController={setController}
-                onChange={value => calendarOnchangeHandler(value)}
-                events={reservations}
-                showCalendar={isShowCalendar && !showCalendarModal}
-              >
-                {isShowSectors && (
-                  <div>
-                    {isHorisontalSectorView ? (
-                      <div
-                        style={{
-                          order: isObjectSearch ? 0 : 1,
-                        }}
-                      >
-                        <Swiper spaceBetween={3} slidesPerView={3}>
+              </div>
+            </header>
+            <div
+              className="flex-1"
+              style={{
+                paddingRight: px(15),
+                paddingLeft: px(15),
+                paddingTop: px(10),
+                maxHeight: `calc(100% - ${px(60)})`,
+              }}
+            >
+              <div className="flex justify-between">
+                <button
+                  className="flex items-center justify-center"
+                  type="button"
+                  onClick={() => setIsObjectSearch(false)}
+                  style={{
+                    width: px(45),
+                    height: px(45),
+                    opacity: isObjectSearch ? '50%' : '100%',
+                  }}
+                >
+                  <Icon
+                    type={TypesIcon.CALENDARSELECTED}
+                    viewBox="0 0 25 27.5"
+                    width={px(25)}
+                    height={px(27.5)}
+                  />
+                </button>
+                <button
+                  className="relative flex items-center justify-center"
+                  type="button"
+                  onClick={() => {
+                    setIsObjectSearch(true);
+                  }}
+                  style={{
+                    width: px(45),
+                    height: px(45),
+                    opacity: isObjectSearch ? '100%' : '50%',
+                  }}
+                >
+                  <IconInMenu
+                    multySelectSectors={multySelectSectors}
+                    activeFilters={filterData?.activeFilters}
+                    iconMode={iconMode}
+                    selectedSector={selectedSector}
+                    locationSelected={locationSelected}
+                  />
+                  {showIconPlus && (
+                    <div
+                      className="absolute"
+                      style={{
+                        right: px(-6),
+                        top: 0,
+                      }}
+                    >
+                      <Icon
+                        type={TypesIcon.CIRCLEPLUS}
+                        viewBox="0 0 23 23"
+                        width={px(23)}
+                        height={px(23)}
+                      />
+                    </div>
+                  )}
+                </button>
+                <Link
+                  className="flex items-center justify-center"
+                  type="button"
+                  to={`/booking/${object?.id}/filter`}
+                  style={{
+                    width: px(45),
+                    height: px(45),
+                  }}
+                >
+                  <Icon
+                    type={TypesIcon.SETTINGSBOOKING}
+                    width={px(20)}
+                    height={px(19)}
+                    viewBox="0 0 20 19"
+                  />
+                </Link>
+                <Link
+                  className="flex items-center justify-center"
+                  onClick={() => {}}
+                  to="/booking/hints"
+                  style={{
+                    width: px(45),
+                    height: px(45),
+                  }}
+                >
+                  <Icon
+                    type={TypesIcon.SEVENLITE}
+                    width={px(43)}
+                    height={px(36)}
+                    viewBox="0 0 43 36"
+                  />
+                </Link>
+                <button
+                  className="flex items-center justify-center"
+                  type="button"
+                  onClick={() => {
+                    setSortShow(true);
+                  }}
+                  style={{
+                    width: px(45),
+                    height: px(45),
+                  }}
+                >
+                  <Icon
+                    type={TypesIcon.BIGSORTWHITE}
+                    width={px(24)}
+                    height={px(23.61)}
+                    viewBox="0 0 24 23.61"
+                  />
+                </button>
+              </div>
+              {isObjectSearch ? (
+                <CalendarWrapper
+                  monthsBackward={0}
+                  monthsUpForward={24}
+                  startTime={startTime}
+                  endTime={endTime}
+                  multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
+                  value={calendarData}
+                  ownerView={
+                    filterData?.seletedTariff?.type === PeriodType.TWHOUR
+                      ? false
+                      : isUserOwnerObject
+                  }
+                  onController={setController}
+                  onChange={value => calendarOnchangeHandler(value)}
+                  events={reservations}
+                  showCalendar={isShowCalendar && !showCalendarModal}
+                >
+                  {isShowSectors && (
+                    <div>
+                      {isHorisontalSectorView ? (
+                        <div
+                          style={{
+                            order: isObjectSearch ? 0 : 1,
+                          }}
+                        >
+                          <Swiper spaceBetween={3} slidesPerView={3}>
+                            {filteredSectors.map(item => (
+                              <SwiperSlide
+                                style={{ paddingTop: px(5), paddingLeft: px(0) }}
+                                key={
+                                  selectedSector &&
+                                  filterData?.seletedTariff.type === PeriodType.HOUR
+                                    ? item?.time?.id
+                                    : item?.id
+                                }
+                              >
+                                <div
+                                  style={{
+                                    height: px(100),
+                                  }}
+                                  className="flex items-end justify-end"
+                                >
+                                  {renderSector(item)}
+                                </div>
+                              </SwiperSlide>
+                            ))}
+                          </Swiper>
+                        </div>
+                      ) : (
+                        <div
+                          className="grid grid-cols-3"
+                          style={{
+                            order: isObjectSearch ? 0 : 1,
+                          }}
+                        >
                           {filteredSectors.map(item => (
-                            <SwiperSlide
-                              style={{ paddingTop: px(5), paddingLeft: px(0) }}
+                            <div
                               key={
                                 selectedSector && filterData?.seletedTariff.type === PeriodType.HOUR
                                   ? item?.time?.id
                                   : item?.id
                               }
+                              style={{
+                                height: px(100),
+                              }}
+                              className="flex items-end justify-end"
                             >
-                              <div
-                                style={{
-                                  height: px(100),
-                                }}
-                                className="flex items-end justify-end"
-                              >
-                                {renderSector(item)}
-                              </div>
-                            </SwiperSlide>
+                              {renderSector(item)}
+                            </div>
                           ))}
-                        </Swiper>
-                      </div>
-                    ) : (
+                        </div>
+                      )}
+                      <CalendarSearchHint
+                        show={
+                          Number.isInteger(selectedSector?.id) === false &&
+                          multySelectSectors?.length === 0 &&
+                          isHorisontalSectorView
+                        }
+                        title="Поиск по объекту"
+                        description="Чтобы загрузить свободные даты, выберите нажатием нужный объект"
+                      />
+                    </div>
+                  )}
+                </CalendarWrapper>
+              ) : (
+                <>
+                  {isShowCalendar && !showCalendarModal && (
+                    <Calendar
+                      monthsBackward={0}
+                      monthsUpForward={24}
+                      startTime={startTime}
+                      endTime={endTime}
+                      multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
+                      value={calendarData}
+                      horizontal
+                      ownerView={
+                        filterData?.seletedTariff?.type === PeriodType.TWHOUR
+                          ? false
+                          : isUserOwnerObject
+                      }
+                      onController={setController}
+                      onChange={value => calendarOnchangeHandler(value)}
+                      events={reservations}
+                    />
+                  )}
+
+                  {isShowSectors && (
+                    <div
+                      className="overflow-y-auto"
+                      style={{
+                        height: `calc(100% - ${px(164)})`,
+                      }}
+                    >
                       <div
                         className="grid grid-cols-3"
                         style={{
                           order: isObjectSearch ? 0 : 1,
+                          paddingBottom: px(15),
                         }}
                       >
                         {filteredSectors.map(item => (
@@ -1685,244 +1754,244 @@ export const SectorSelection = () => {
                           </div>
                         ))}
                       </div>
-                    )}
-                    <CalendarSearchHint
-                      show={
-                        Number.isInteger(selectedSector?.id) === false &&
-                        multySelectSectors?.length === 0 &&
-                        isHorisontalSectorView
-                      }
-                      title="Поиск по объекту"
-                      description="Чтобы загрузить свободные даты, выберите нажатием нужный объект"
-                    />
-                  </div>
-                )}
-              </CalendarWrapper>
-            ) : (
-              <>
-                {isShowCalendar && !showCalendarModal && (
-                  <Calendar
-                    monthsBackward={0}
-                    monthsUpForward={24}
-                    startTime={startTime}
-                    endTime={endTime}
-                    multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
-                    value={calendarData}
-                    horizontal
-                    ownerView={
-                      filterData?.seletedTariff?.type === PeriodType.TWHOUR
-                        ? false
-                        : isUserOwnerObject
-                    }
-                    onController={setController}
-                    onChange={value => calendarOnchangeHandler(value)}
-                    events={reservations}
-                  />
-                )}
-
-                {isShowSectors && (
-                  <div
-                    className="overflow-y-auto"
-                    style={{
-                      height: `calc(100% - ${px(164)})`,
-                    }}
-                  >
-                    <div
-                      className="grid grid-cols-3"
-                      style={{
-                        order: isObjectSearch ? 0 : 1,
-                        paddingBottom: px(15),
-                      }}
-                    >
-                      {filteredSectors.map(item => (
-                        <div
-                          key={
-                            selectedSector && filterData?.seletedTariff.type === PeriodType.HOUR
-                              ? item?.time?.id
-                              : item?.id
-                          }
-                          style={{
-                            height: px(100),
-                          }}
-                          className="flex items-end justify-end"
-                        >
-                          {renderSector(item)}
-                        </div>
-                      ))}
                     </div>
-                  </div>
-                )}
-                <CalendarSearchHint
-                  show={!calendarData?.startDate}
-                  title="Поиск по дате"
-                  description="Чтобы загрузить объекты, выберите нажатием нужные даты, прокручивая влево -
+                  )}
+                  <CalendarSearchHint
+                    show={!calendarData?.startDate}
+                    title="Поиск по дате"
+                    description="Чтобы загрузить объекты, выберите нажатием нужные даты, прокручивая влево -
                         вправо, календарную сетку. Параметры заезда и выезда отобразятся на
                         календаре если выделить объект нажатием. Синим цветом отображается итоговая
                         сумма"
-                />
-              </>
-            )}
+                  />
+                </>
+              )}
+            </div>
           </div>
-        </div>
-        {/* <img alt="bg" src={bgBlue} className="fixed -z-10 h-[101%] w-full" /> */}
-        <ScrollButtonsContainer>
-          {!isObjectSearch && (
-            <CircleButton
-              icon={{
-                type: TypesIcon.CALENDAR,
-                viewBox: '0 0 26.09 27.72',
-                width: px(26.09),
-                height: px(27.72),
-              }}
-              onClick={() => {
-                setShowCalendarModal(true);
-              }}
-            />
-          )}
-          {showHorisontalButton && (
-            <CircleButton
-              className={isHorisontalSectorView ? 'rotate-90' : ''}
-              icon={{
-                type: TypesIcon.HORIZONTAL,
-                viewBox: '0 0 28 8',
-                width: px(28),
-                height: px(8),
-              }}
-              onClick={() => {
-                setIsHorisontalSectorView(!isHorisontalSectorView);
-              }}
-            />
-          )}
-          {selectedSector?.id && calendarData?.startDate && !isPagePauseOrSport && (
-            <CircleButton
-              icon={{
-                type: TypesIcon.INFOCURSIVE,
-                viewBox: '0 0 17 25',
-                width: px(17),
-                height: px(25),
-              }}
-              onClick={() => {
-                setBooking({ competitionData: false });
-                setDataPreview();
-              }}
-            />
-          )}
-          {!isPagePauseOrSport && selectedSector?.id && (
-            <CircleButton
-              icon={{
-                type: TypesIcon.EYEICONBLUE,
-                viewBox: '0 0 26.47 16.87',
-                width: px(26.47),
-                height: px(16.87),
-              }}
-              onClick={() => {
-                navigate(`/object/${object?.id}`);
-              }}
-            />
-          )}
-          {isPagePauseOrSport && filteredSectors.length > 3 && (
-            <CircleButton
-              onClick={handleSelectAll}
-              icon={{
-                type: TypesIcon.GROUP,
-                viewBox: '0 0 30.783 30.783',
-                width: px(30.783),
-                height: px(30.783),
-              }}
-              noFill
-            />
-          )}
-          {showCompetitionSearchButton === true ? (
-            <div
-              className="flex items-center justify-center bg-white"
-              style={{ height: px(50), width: px(50), borderRadius: px(25) }}
-            >
-              <div
-                aria-hidden
-                className="flex items-center justify-center"
-                style={{
-                  width: px(30),
-                  height: px(30),
-                  borderRadius: px(15),
-                  backgroundColor: '#FE00FF',
+          {/* <img alt="bg" src={bgBlue} className="fixed -z-10 h-[101%] w-full" /> */}
+          <ScrollButtonsContainer>
+            {!isObjectSearch && (
+              <CircleButton
+                icon={{
+                  type: TypesIcon.CALENDAR,
+                  viewBox: '0 0 26.09 27.72',
+                  width: px(26.09),
+                  height: px(27.72),
                 }}
                 onClick={() => {
-                  setSearchMenuOpen(true);
-                  setShowSearch(true);
+                  setShowCalendarModal(true);
+                }}
+              />
+            )}
+            {showHorisontalButton && (
+              <CircleButton
+                className={isHorisontalSectorView ? 'rotate-90' : ''}
+                icon={{
+                  type: TypesIcon.HORIZONTAL,
+                  viewBox: '0 0 28 8',
+                  width: px(28),
+                  height: px(8),
+                }}
+                onClick={() => {
+                  setIsHorisontalSectorView(!isHorisontalSectorView);
+                }}
+              />
+            )}
+            {selectedSector?.id && calendarData?.startDate && !isPagePauseOrSport && (
+              <CircleButton
+                icon={{
+                  type: TypesIcon.INFOCURSIVE,
+                  viewBox: '0 0 17 25',
+                  width: px(17),
+                  height: px(25),
+                }}
+                onClick={() => {
+                  setBooking({ competitionData: false });
+                  setDataPreview();
+                }}
+              />
+            )}
+            {!isPagePauseOrSport && selectedSector?.id && (
+              <CircleButton
+                icon={{
+                  type: TypesIcon.EYEICONBLUE,
+                  viewBox: '0 0 26.47 16.87',
+                  width: px(26.47),
+                  height: px(16.87),
+                }}
+                onClick={() => {
+                  navigate(`/object/${object?.id}`);
+                }}
+              />
+            )}
+            {isPagePauseOrSport && filteredSectors.length > 3 && (
+              <CircleButton
+                onClick={handleSelectAll}
+                icon={{
+                  type: TypesIcon.GROUP,
+                  viewBox: '0 0 30.783 30.783',
+                  width: px(30.783),
+                  height: px(30.783),
+                }}
+                noFill
+              />
+            )}
+            {showCompetitionSearchButton === true ? (
+              <div
+                className="flex items-center justify-center bg-white"
+                style={{ height: px(50), width: px(50), borderRadius: px(25) }}
+              >
+                <div
+                  aria-hidden
+                  className="flex items-center justify-center"
+                  style={{
+                    width: px(30),
+                    height: px(30),
+                    borderRadius: px(15),
+                    backgroundColor: '#FE00FF',
+                  }}
+                  onClick={() => {
+                    setSearchMenuOpen(true);
+                    setShowSearch(true);
+                  }}
+                >
+                  <Icon
+                    type={TypesIcon.INFOCURSIVEWHITE}
+                    width={px(12.672)}
+                    height={px(19.136)}
+                    viewBox="0 0 12.672 19.136"
+                  />
+                </div>
+              </div>
+            ) : null}
+            {showEditButton === true && (
+              <CircleButton
+                icon={{
+                  type: TypesIcon.PENSIL,
+                  viewBox: '0 0 18.51 23.87',
+                  width: px(18.51),
+                  height: px(23.87),
+                  fill: '#0D84FB',
+                }}
+                onClick={() => {
+                  if (isUserOwnerObject && pauseSportPageType) {
+                    if (showButtonSportPauseForOwner.id === null) {
+                      setDataPreview();
+                      return;
+                    }
+
+                    if (showButtonSportPauseForOwner.id !== null) {
+                      setBooking({
+                        competitionData: {
+                          pauseSportPageType:
+                            showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
+                              ? LocationTypes.SPORT
+                              : LocationTypes.PAUSE,
+                          id: showButtonSportPauseForOwner.id,
+                          competitionId: showButtonSportPauseForOwner?.competitionId || null,
+                          startDate: showButtonSportPauseForOwner.startDate,
+                          endDate: showButtonSportPauseForOwner.endDate,
+                          firstDay: showButtonSportPauseForOwner?.firstDay || false,
+                          lastDay: showButtonSportPauseForOwner?.lastDay || false,
+                        },
+                      });
+
+                      navigate(`/booking/${object?.id}/pause-sport`);
+                    }
+                  }
+
+                  if (!isUserOwnerObject) {
+                    // eslint-disable-next-line unicorn/no-lonely-if
+                    if (
+                      showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT &&
+                      showButtonSportPauseForOwner.id !== null
+                    ) {
+                      navigate(`competition/${showButtonSportPauseForOwner.id}`);
+                    }
+                  }
+                }}
+              />
+            )}
+            {showButtonSportPauseForClient !== null && (
+              <CircleButton
+                icon={{
+                  type: TypesIcon.CIRCLE_ICON_CURSIVE_BUTTON,
+                  viewBox: '9 6 30 30',
+                  width: px(30),
+                  height: px(30),
+                }}
+                onClick={() => {
+                  navigate(`/competition/${showButtonSportPauseForClient}`);
+                }}
+              />
+            )}
+          </ScrollButtonsContainer>
+        </DraggableModal>
+      )}
+      {penaltyModalOptions?.show && (
+        <CustomAlert
+          onClickButtonSubmit={() => {
+            const options = { ...penaltyModalOptions };
+            options.show = !options.show;
+            setPenaltyModalOptions(options);
+            window.location.href = options.paymentLink;
+          }}
+          onClickButtonClose={() => {
+            const options = { ...penaltyModalOptions };
+            options.show = !options.show;
+            setPenaltyModalOptions(options);
+          }}
+          /* eslint-disable-next-line react/no-children-prop */
+          children={
+            <div className="flex items-center justify-center" style={{}}>
+              <p
+                className="text-center font-normal"
+                style={{
+                  width: px(256),
+                  height: px(92),
+                  fontSize: px(20),
                 }}
               >
-                <Icon
-                  type={TypesIcon.INFOCURSIVEWHITE}
-                  width={px(12.672)}
-                  height={px(19.136)}
-                  viewBox="0 0 12.672 19.136"
-                />
-              </div>
+                Бронирование недоступно. Имеется задолженность {penaltyModalOptions?.penalty} рублей
+                Бронь{' '}
+                <Link
+                  className="font-normal"
+                  style={{
+                    color: COLORS.blueVivid,
+                  }}
+                  to={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${object?.id}/reservation/${penaltyModalOptions?.reservationId}`}
+                  target="_blank"
+                >
+                  {penaltyModalOptions.reservationId}
+                </Link>
+              </p>
             </div>
-          ) : null}
-          {showEditButton === true && (
-            <CircleButton
-              icon={{
-                type: TypesIcon.PENSIL,
-                viewBox: '0 0 18.51 23.87',
-                width: px(18.51),
-                height: px(23.87),
-                fill: '#0D84FB',
+          }
+          buttonLeftText="Нет"
+          buttonRightText={
+            <span
+              style={{
+                color: COLORS.blueVivid,
               }}
-              onClick={() => {
-                if (isUserOwnerObject && pauseSportPageType) {
-                  if (showButtonSportPauseForOwner.id === null) {
-                    setDataPreview();
-                    return;
-                  }
-
-                  if (showButtonSportPauseForOwner.id !== null) {
-                    setBooking({
-                      competitionData: {
-                        pauseSportPageType:
-                          showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
-                            ? LocationTypes.SPORT
-                            : LocationTypes.PAUSE,
-                        id: showButtonSportPauseForOwner.id,
-                        competitionId: showButtonSportPauseForOwner?.competitionId || null,
-                        startDate: showButtonSportPauseForOwner.startDate,
-                        endDate: showButtonSportPauseForOwner.endDate,
-                        firstDay: showButtonSportPauseForOwner?.firstDay || false,
-                        lastDay: showButtonSportPauseForOwner?.lastDay || false,
-                      },
-                    });
-
-                    navigate(`/booking/${object?.id}/pause-sport`);
-                  }
-                }
-
-                if (!isUserOwnerObject) {
-                  // eslint-disable-next-line unicorn/no-lonely-if
-                  if (
-                    showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT &&
-                    showButtonSportPauseForOwner.id !== null
-                  ) {
-                    navigate(`competition/${showButtonSportPauseForOwner.id}`);
-                  }
-                }
-              }}
-            />
-          )}
-          {showButtonSportPauseForClient !== null && (
-            <CircleButton
-              icon={{
-                type: TypesIcon.CIRCLE_ICON_CURSIVE_BUTTON,
-                viewBox: '9 6 30 30',
-                width: px(30),
-                height: px(30),
-              }}
-              onClick={() => {
-                navigate(`/competition/${showButtonSportPauseForClient}`);
-              }}
-            />
-          )}
-        </ScrollButtonsContainer>
-      </DraggableModal>
+            >
+              Оплатить
+            </span>
+          }
+        />
+      )}
+      {isCantReservModal && (
+        <CustomAlert
+          single
+          onClickButtonSubmit={() => {
+            setIsCantReservModal(!isCantReservModal);
+          }}
+          onClickButtonClose={() => {
+            setIsCantReservModal(!isCantReservModal);
+          }}
+          title="Вы не можете бронировать объекты и услуги на этом водоеме"
+          buttonLeftText="Ок"
+        />
+      )}
       {showCalendarModal && (
         <DraggableModal
           isShowClosePopupLine={false}
@@ -2145,70 +2214,6 @@ export const SectorSelection = () => {
           handler={onSubmitCompetitionSearch}
         />
       </Modal>
-      {penaltyModalOptions?.show && (
-        <CustomAlert
-          onClickButtonSubmit={() => {
-            const options = { ...penaltyModalOptions };
-            options.show = !options.show;
-            setPenaltyModalOptions(options);
-            window.location.href = options.paymentLink;
-          }}
-          onClickButtonClose={() => {
-            const options = { ...penaltyModalOptions };
-            options.show = !options.show;
-            setPenaltyModalOptions(options);
-          }}
-          /* eslint-disable-next-line react/no-children-prop */
-          children={
-            <div className="flex items-center justify-center" style={{}}>
-              <p
-                className="text-center font-normal"
-                style={{
-                  width: px(256),
-                  height: px(92),
-                  fontSize: px(20),
-                }}
-              >
-                Бронирование недоступно. Имеется задолженность {penaltyModalOptions?.penalty} рублей
-                Бронь{' '}
-                <Link
-                  className="font-normal"
-                  style={{
-                    color: COLORS.blueVivid,
-                  }}
-                  to={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${object?.id}/reservation/${penaltyModalOptions?.reservationId}`}
-                  target="_blank"
-                >
-                  {penaltyModalOptions.reservationId}
-                </Link>
-              </p>
-            </div>
-          }
-          buttonLeftText="Нет"
-          buttonRightText={
-            <span
-              style={{
-                color: COLORS.blueVivid,
-              }}
-            >
-              Оплатить
-            </span>
-          }
-        />
-      )}
-      {isCantReservModal && (
-        <CustomAlert
-          single
-          onClickButtonSubmit={() => {
-            setIsCantReservModal(!isCantReservModal);
-          }}
-          onClickButtonClose={() => {
-            setIsCantReservModal(!isCantReservModal);
-          }}
-          title="Вы не можете бронировать объекты и услуги на этом водоеме"
-          buttonLeftText="Ок"
-        />
-      )}
     </main>
   );
 };
