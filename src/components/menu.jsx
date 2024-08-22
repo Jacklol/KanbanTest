@@ -22,7 +22,9 @@ export const Menu = ({ activeObjectId }) => {
     [activeObjectId],
   );
 
-  console.log('text', activeType);
+  const handleClickHints = () => {
+    navigate('/booking/hints');
+  };
 
   return (
     <>
@@ -251,7 +253,7 @@ export const Menu = ({ activeObjectId }) => {
           }
         />
         <CircleButton
-          disabled
+          onClick={handleClickHints}
           style={{
             position: 'absolute',
             top: px(136),

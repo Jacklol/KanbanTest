@@ -87,7 +87,7 @@ export const Header = ({
           >
             {leftChildElement}
           </button>
-        ) : (
+        ) : logoUrl ? (
           <button
             type="button"
             className="shadow-md"
@@ -98,16 +98,20 @@ export const Header = ({
               overflow: 'hidden',
             }}
           >
-            {logoUrl ? (
-              <img
-                src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${logoUrl}`}
-                alt="object-alt"
-                style={{ objectFit: 'cover', width: px(45), height: px(45) }}
-              />
-            ) : (
-              <div style={{ objectFit: 'cover', width: px(45), height: px(45) }} />
-            )}
+            <img
+              src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${logoUrl}`}
+              alt="object-alt"
+              style={{ objectFit: 'cover', width: px(45), height: px(45) }}
+            />
           </button>
+        ) : (
+          <div
+            type="button"
+            style={{
+              width: px(45),
+              height: px(45),
+            }}
+          />
         )
       ) : (
         <div
