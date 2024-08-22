@@ -22,6 +22,10 @@ export const Menu = ({ activeObjectId }) => {
     [activeObjectId],
   );
 
+  const onClickHints = () => {
+    navigate('/booking/hints');
+  };
+
   return (
     <>
       <img
@@ -249,7 +253,7 @@ export const Menu = ({ activeObjectId }) => {
           }
         />
         <CircleButton
-          disabled
+          onClick={onClickHints}
           style={{
             position: 'absolute',
             top: px(136),
