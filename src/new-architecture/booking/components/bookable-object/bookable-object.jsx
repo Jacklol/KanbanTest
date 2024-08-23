@@ -1,7 +1,7 @@
 import bgGreen from '@assets/images/bg-green-black.jpg';
 import { px } from '@utils';
 import { setObjectReservation } from '@actions/booking';
-import { CustomAlert } from '@components';
+import { CustomAlert, Slider } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { format } from 'date-fns';
 import ru from 'date-fns/locale/ru';
@@ -11,9 +11,16 @@ import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
-import { CartTypeRu, CategoryTypes, ReservationStatus, TarifsTypes } from '../../constants/types';
+import {
+  CartTypeRu,
+  CategoryTypes,
+  LocationTypes,
+  ReservationStatus,
+  TarifsTypes,
+} from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
+import { mapSectorToFields } from '@/new-architecture/profile/offers/helpers/sector.helpers';
 
 const TIME_FORMAT = 'HH:mm';
 const DATE_FORMAT = 'EEE, dd MMM';
@@ -27,8 +34,35 @@ export const BookableObject = () => {
   const navigate = useNavigate();
 
   const {
-    data: { object, ticketId, previewObjectData, dataForReservation, reservationFromId, user },
+    data: {
+      object,
+      ticketId,
+      previewObjectData,
+      dataForReservation,
+      reservationFromId,
+      user,
+      selectedSectorId,
+      selectedLocationId,
+      locations,
+    },
   } = useBooking();
+
+  const currentSector = useMemo(() => {
+    if (
+      !Array.isArray(locations) ||
+      !Number.isInteger(selectedSectorId) ||
+      !Number.isInteger(selectedLocationId)
+    ) {
+      return null;
+    }
+    return mapSectorToFields(
+      locations
+        ?.find(location => location.id === selectedLocationId)
+        ?.sections?.find(el => el.id === selectedSectorId),
+      locations,
+      selectedLocationId,
+    );
+  }, [selectedSectorId, locations, selectedLocationId]);
 
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
 
@@ -169,8 +203,10 @@ export const BookableObject = () => {
       paymentType: { title: 'СПОСОБ ОПЛАТЫ', value: 'Электронный платеж' },
       // TODO: some data from server in ticketId
       checkNumber: { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: '-' },
+      locationType: sections[0]?.location?.type,
     };
 
+    // eslint-disable-next-line consistent-return
     return data;
   }, [previewObjectData, reservationFromId]);
 
@@ -849,6 +885,57 @@ export const BookableObject = () => {
             </div>
           </div>
         )}
+        {currentSector?.photos?.length > 0 ? (
+          <div
+            className="z-2 relative"
+            style={{ paddingTop: px(20), width: `calc(100% + ${px(30)})` }}
+          >
+            <p
+              className="container text-white"
+              style={{
+                marginBottom: px(9),
+                fontSize: px(32),
+                lineHeight: px(43),
+              }}
+            >
+              Фото. Видео
+            </p>
+            <div style={{ height: px(290), width: '100%' }}>
+              <Slider
+                imageClickDisabled
+                images={currentSector?.photos?.map(photo => ({
+                  type: 'image',
+                  src: photo?.src,
+                }))}
+              />
+            </div>
+          </div>
+        ) : null}
+        {dataBookable?.locationType !== undefined &&
+        dataBookable?.locationType !== LocationTypes.SERVICE &&
+        currentSector?.schemas?.length > 0 ? (
+          <div style={{ paddingTop: px(20), width: `calc(100% + ${px(30)})` }}>
+            <p
+              className="container text-white"
+              style={{
+                marginBottom: px(9),
+                fontSize: px(32),
+                lineHeight: px(43),
+              }}
+            >
+              На схеме
+            </p>
+            <div style={{ height: px(290), width: '100%' }}>
+              <Slider
+                imageClickDisabled
+                images={currentSector?.schemas?.map(schema => ({
+                  type: 'image',
+                  src: schema.src,
+                }))}
+              />
+            </div>
+          </div>
+        ) : null}
       </div>
       <ScrollButtonsContainer>
         {ticketId ? (
