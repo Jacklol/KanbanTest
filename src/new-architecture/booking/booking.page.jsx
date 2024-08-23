@@ -16,7 +16,6 @@ import {
 } from './constants/types';
 import { useBooking } from './hooks';
 import { Header } from './shared/header';
-import { COLORS } from '@colors';
 
 export const BookingPage = () => {
   const navigate = useNavigate();
@@ -298,8 +297,8 @@ export const BookingPage = () => {
           className={
             buttonIsDisabled(el, locationsFound)
               ? 'border-[#444444]'
-              : `border-[#444444]
-              ${el.type === LocationTypes.PAUSE ? 'hover:border-[#FAFA06]' : 'hover:border-[#0A84FE]'}
+              : `border-[#444444] 
+              ${el.type === LocationTypes.PAUSE ? 'hover:border-[#FAFA06]' : 'hover:border-[#0A84FE]'} 
               ${el.type === LocationTypes.SPORT ? 'hover:border-[#FE00FF]' : 'hover:border-[#0A84FE]'}`
           }
           type="button"
@@ -358,7 +357,7 @@ export const BookingPage = () => {
           top: 0,
           width: px(320),
           zIndex: 20,
-          backgroundColor: COLORS.white,
+          backgroundColor: '#FFFFFF',
         }}
       >
         <Header

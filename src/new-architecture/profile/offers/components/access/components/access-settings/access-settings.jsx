@@ -304,11 +304,11 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
           style={{ fontSize: px(15), lineHeight: px(20), marginBottom: px(20) }}
           className="font-normal"
         >
-          При бронировании. Указать период
+          при бронировании. Период
         </p>
         <div className="flex items-center justify-between" style={{ marginBottom: px(15) }}>
           <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-            100 % возврат за (часов)
+            100 % возврат минус 5% от аванса
           </p>
           <p
             style={{ fontSize: px(20), lineHeight: px(20) }}
