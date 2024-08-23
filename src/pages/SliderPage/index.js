@@ -119,26 +119,14 @@ export const SliderPage = () => {
                   {state?.images?.map((img, i) => (
                     <SwiperSlide
                       style={{
-                        touchAction: 'auto',
+                        touchAction: 'none',
                       }}
                       key={img?.src}
                       className={canPan ? 'swiper-no-swiping' : ''}
                     >
-                      <TransformWrapper
-                        centerOnInit
-                        panning={{
-                          disabled: true,
-                          velocityDisabled: true,
-                        }}
-                      >
-                        <TransformComponent>
-                          <img
-                            src={img.src}
-                            className="swiper-zoom-container h-full object-contain"
-                            alt={`slider-${i}`}
-                          />
-                        </TransformComponent>
-                      </TransformWrapper>
+                      <div className="swiper-zoom-container">
+                        <img src={img.src} className="h-full object-contain" alt={`slider-${i}`} />
+                      </div>
                     </SwiperSlide>
                   ))}
                 </Swiper>
