@@ -124,9 +124,11 @@ export const SliderPage = () => {
                       key={img?.src}
                       className={canPan ? 'swiper-no-swiping' : ''}
                     >
-                      <div className="swiper-zoom-container">
-                        <img src={img.src} className="h-full object-contain" alt={`slider-${i}`} />
-                      </div>
+                      <img
+                        src={img.src}
+                        className="swiper-zoom-container h-full object-contain"
+                        alt={`slider-${i}`}
+                      />
                     </SwiperSlide>
                   ))}
                 </Swiper>
