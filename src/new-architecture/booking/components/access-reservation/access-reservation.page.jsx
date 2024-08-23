@@ -1,10 +1,11 @@
-import Elips from '@assets/images/elips.png';
 import { cardHolderFind } from '@api/card-holder';
+import Elips from '@assets/images/elips.png';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { isObject } from 'lodash';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+
 import { Icon } from '../../../shared';
 import { IMPORTANT_RULES_ARRAY } from '../../constants/types';
 import { useBooking } from '../../hooks';
@@ -17,7 +18,7 @@ export const AccessReservation = () => {
   const { pathname } = useLocation();
   const {
     setData: setBooking,
-    data: { locations, object, selectedLocationId, selectedSectorId, user },
+    data: { locations, object, selectedLocationId, selectedSectorId, user, filterData },
   } = useBooking();
 
   useEffect(() => {
@@ -180,32 +181,62 @@ export const AccessReservation = () => {
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap' }}>
           <div style={{ width: px(190), height: px(64), marginBottom: px(6) }}>
-            <h1 style={{ fontSize: px(32), textAlign: 'left', fontWeight: 300 }}>
-              Принципы ловли рыбы
-            </h1>
+            {filterData?.configTariff?.isCaughtValue ? (
+              <h1 style={{ fontSize: px(32), textAlign: 'left', fontWeight: 300 }}>
+                Принципы ловли рыбы
+              </h1>
+            ) : (
+              <div
+                className="flex-column justify-centers flex"
+                style={{
+                  paddingTop: px(10),
+                  marginBottom: px(27),
+                }}
+              >
+                <h1 style={{ fontSize: px(32), textAlign: 'left', fontWeight: 300 }}>Я бронирую</h1>
+                <p
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(18),
+                    fontWeight: 400,
+                  }}
+                >
+                  рыбалку, отдых, услугу
+                </p>
+              </div>
+            )}
           </div>
-          <div
-            style={{ width: px(50), height: px(50), borderRadius: '50%' }}
-            className="shadow-2xl"
-          >
-            <Icon
-              type={TypesIcon.ERRORATTENTION}
-              viewBox="9 6 51 51"
-              width={px(50)}
-              height={px(50)}
-            />
-          </div>
-          <div>
-            <p
+          <div className="flex items-center justify-center">
+            <div
               style={{
-                fontSize: px(15),
-                lineHeight: px(18),
-                fontWeight: 400,
-                marginBottom: px(29),
+                width: px(50),
+                height: px(50),
+                borderRadius: '50%',
               }}
+              className="shadow-2xl"
             >
-              на спортивных водоемах и прудах с тарифом «поймал - отпусти»
-            </p>
+              <Icon
+                type={TypesIcon.ERRORATTENTION}
+                viewBox="9 6 51 51"
+                width={px(50)}
+                height={px(50)}
+              />
+            </div>
+          </div>
+
+          <div>
+            {filterData?.configTariff?.isCaughtValue ? (
+              <p
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(18),
+                  fontWeight: 400,
+                  marginBottom: px(29),
+                }}
+              >
+                на спортивных водоемах и прудах с тарифом «поймал - отпусти»
+              </p>
+            ) : null}
           </div>
         </div>
         <div>
@@ -283,32 +314,36 @@ export const AccessReservation = () => {
             </p>
           ) : null}
         </div>
-        <div>
-          {IMPORTANT_RULES_ARRAY.map(rule => (
-            <div
-              key={rule.label}
-              style={{ display: 'flex', alignItems: 'center', marginBottom: px(33) }}
-            >
+        {filterData?.configTariff?.isCaughtValue ? (
+          <div>
+            {IMPORTANT_RULES_ARRAY.map(rule => (
               <div
-                style={{
-                  width: px(20),
-                  height: px(10),
-                  borderRadius: px(15),
-                  overflow: 'hidden',
-                }}
+                key={rule.label}
+                style={{ display: 'flex', alignItems: 'center', marginBottom: px(33) }}
               >
-                <img
-                  src={`${Elips}`}
-                  alt="elips-alt"
-                  style={{ objectFit: 'cover', width: px(10), height: px(10) }}
-                />
+                <div
+                  style={{
+                    width: px(20),
+                    height: px(10),
+                    borderRadius: px(15),
+                    overflow: 'hidden',
+                  }}
+                >
+                  <img
+                    src={`${Elips}`}
+                    alt="elips-alt"
+                    style={{ objectFit: 'cover', width: px(10), height: px(10) }}
+                  />
+                </div>
+                <p
+                  style={{ width: px(267), fontSize: px(15), fontWeight: 400, lineHeight: px(18) }}
+                >
+                  {rule.label}
+                </p>
               </div>
-              <p style={{ width: px(267), fontSize: px(15), fontWeight: 400, lineHeight: px(18) }}>
-                {rule.label}
-              </p>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : null}
         <div style={{ display: 'flex', alignItems: 'center', marginBottom: px(24) }}>
           <input
             style={{
