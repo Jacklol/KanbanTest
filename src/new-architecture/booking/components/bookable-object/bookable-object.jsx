@@ -1,8 +1,8 @@
-import bgGreen from '@assets/images/bg-green-black.jpg';
-import { px } from '@utils';
 import { setObjectReservation } from '@actions/booking';
+import bgGreen from '@assets/images/bg-green-black.jpg';
 import { CustomAlert, Slider } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
+import { px } from '@utils';
 import { format } from 'date-fns';
 import ru from 'date-fns/locale/ru';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -10,17 +10,14 @@ import QRCode from 'react-qr-code';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
+
+import { mapSectorToFields } from '@/new-architecture/profile/offers/helpers/sector.helpers';
+
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
-import {
-  CartTypeRu,
-  CategoryTypes,
-  LocationTypes,
-  ReservationStatus,
-  TarifsTypes,
-} from '../../constants/types';
+import { CartTypeRu, CategoryTypes, ReservationStatus, TarifsTypes } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
-import { mapSectorToFields } from '@/new-architecture/profile/offers/helpers/sector.helpers';
+import BookingCharacteristics from '../booking-characteristics';
 
 const TIME_FORMAT = 'HH:mm';
 const DATE_FORMAT = 'EEE, dd MMM';
@@ -885,57 +882,12 @@ export const BookableObject = () => {
             </div>
           </div>
         )}
-        {currentSector?.photos?.length > 0 ? (
-          <div
-            className="z-2 relative"
-            style={{ paddingTop: px(20), width: `calc(100% + ${px(30)})` }}
-          >
-            <p
-              className="container text-white"
-              style={{
-                marginBottom: px(9),
-                fontSize: px(32),
-                lineHeight: px(43),
-              }}
-            >
-              Фото. Видео
-            </p>
-            <div style={{ height: px(290), width: '100%' }}>
-              <Slider
-                imageClickDisabled
-                images={currentSector?.photos?.map(photo => ({
-                  type: 'image',
-                  src: photo?.src,
-                }))}
-              />
-            </div>
-          </div>
-        ) : null}
-        {dataBookable?.locationType !== undefined &&
-        dataBookable?.locationType !== LocationTypes.SERVICE &&
-        currentSector?.schemas?.length > 0 ? (
-          <div style={{ paddingTop: px(20), width: `calc(100% + ${px(30)})` }}>
-            <p
-              className="container text-white"
-              style={{
-                marginBottom: px(9),
-                fontSize: px(32),
-                lineHeight: px(43),
-              }}
-            >
-              На схеме
-            </p>
-            <div style={{ height: px(290), width: '100%' }}>
-              <Slider
-                imageClickDisabled
-                images={currentSector?.schemas?.map(schema => ({
-                  type: 'image',
-                  src: schema.src,
-                }))}
-              />
-            </div>
-          </div>
-        ) : null}
+        <BookingCharacteristics
+          photos={currentSector?.photos}
+          schemas={currentSector?.schemas}
+          locationType={dataBookable?.locationType}
+          characteristics={currentSector}
+        />
       </div>
       <ScrollButtonsContainer>
         {ticketId ? (

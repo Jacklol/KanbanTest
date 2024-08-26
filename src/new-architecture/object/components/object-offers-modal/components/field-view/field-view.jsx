@@ -9,6 +9,7 @@ export const FieldView = ({
   pickerValue,
   checkBox = true,
   fontLabel,
+  scrollDisable = false,
 }) => (
   <div className="search-menu-filter-block-item disabled">
     <h5
@@ -33,6 +34,7 @@ export const FieldView = ({
         className={`search-menu-filter-block-checkbox ${checkBox === 'green' && 'green'}`}
         checked
         onChange={() => {}}
+        scrollDisable={scrollDisable}
       />
     ) : option?.number ? (
       <p>{option?.number}</p>

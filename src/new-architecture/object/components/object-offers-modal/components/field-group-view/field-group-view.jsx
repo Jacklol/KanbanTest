@@ -12,6 +12,7 @@ export const FieldGroupView = ({
   title,
   radio,
   options: { subtitle = '', fontLabel = 20, noHide = false } = {},
+  scrollDisable = false,
 }) => {
   const [show, setShow] = useState(false);
   useEffect(() => {
@@ -90,6 +91,7 @@ export const FieldGroupView = ({
               key={option?.label}
               fontLabel={fontLabel}
               checkBox={option?.checkBox}
+              scrollDisable={scrollDisable}
             />
           ))}
         </div>

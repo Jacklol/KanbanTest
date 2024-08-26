@@ -1,0 +1,186 @@
+import React, { useMemo } from 'react';
+
+import { Slider } from '@/components';
+import { FieldGroupView } from '@/new-architecture/object/components/object-offers-modal/components';
+import {
+  landscape,
+  LocationTypes,
+} from '@/new-architecture/object/components/object-offers-modal/types';
+import { px } from '@/new-architecture/utils';
+
+import {
+  OBJECT_TYPE_FISHING_CHARACTERISTICS,
+  OBJECT_TYPE_REST_CHARACTERISTICS,
+} from './constants/object-type-characteristics';
+import { getFacilityItemsFishing, getFacilityItemsRest } from './utils/facility-charactertics';
+
+const BookingCharacteristics = ({
+  photos = [],
+  schemas = [],
+  locationType = null,
+  characteristics = {},
+}) => {
+  const landscapeItems = useMemo(
+    () => landscape.filter(item => characteristics?.landscape?.includes(item?.value)),
+    [characteristics?.landscape],
+  );
+
+  const objectTypeItems = useMemo(() => {
+    if (
+      !characteristics?.objectTypeRaw ||
+      !Object?.values(characteristics?.objectTypeRaw).includes('true')
+    ) {
+      return [];
+    }
+    if (locationType === LocationTypes.FISHING) {
+      return [
+        ...OBJECT_TYPE_FISHING_CHARACTERISTICS,
+        {
+          label: 'Вместимость',
+          value: 'capacity',
+          number: characteristics?.objectTypeRaw.number,
+        },
+      ].filter(
+        item =>
+          characteristics?.objectTypeRaw[item.value] === 'true' ||
+          (item.value === 'capacity' && characteristics?.objectTypeRaw.number),
+      );
+    }
+
+    if (locationType === LocationTypes.REST) {
+      return [
+        ...OBJECT_TYPE_REST_CHARACTERISTICS,
+        {
+          label: 'Вместимость',
+          value: 'capacity',
+          number: characteristics?.objectTypeRaw.number,
+        },
+      ].filter(
+        item =>
+          characteristics?.objectTypeRaw[item.value] === 'true' ||
+          (item.value === 'capacity' && characteristics?.objectTypeRaw.number),
+      );
+    }
+    return [];
+  }, [characteristics?.objectTypeRaw, locationType]);
+
+  const facilitiesItems = useMemo(
+    () =>
+      locationType === LocationTypes.FISHING
+        ? getFacilityItemsFishing(
+            characteristics?.facilitiesRaw?.find(convenience => convenience.name === 'bed')?.number,
+          ).filter(item =>
+            characteristics.facilitiesRaw?.some(facility => facility.name === item.value),
+          )
+        : locationType === LocationTypes.REST
+          ? getFacilityItemsRest(
+              characteristics?.facilitiesRaw?.find(facility => facility.name === 'bed')?.number,
+            ).filter(item =>
+              characteristics?.facilitiesRaw?.some(facility => facility.name === item.value),
+            )
+          : null,
+    [locationType, characteristics?.facilitiesRaw],
+  );
+
+  console.log(characteristics);
+
+  return (
+    <div style={{ paddingBottom: px(80), width: '100%' }}>
+      {photos?.length > 0 ? (
+        <div
+          className="z-2 relative"
+          style={{
+            paddingTop: px(20),
+            paddingLeft: 0,
+            paddingRight: 0,
+          }}
+        >
+          <p
+            className="container text-white"
+            style={{
+              marginBottom: px(9),
+              fontSize: px(32),
+              lineHeight: px(43),
+              padding: 0,
+            }}
+          >
+            Фото. Видео
+          </p>
+          <div
+            style={{
+              height: px(290),
+              width: `calc(100% + ${px(30)})`,
+              marginLeft: px(-15),
+              marginRight: px(-15),
+            }}
+          >
+            <Slider
+              images={photos?.map(photo => ({
+                type: 'image',
+                src: photo?.src,
+              }))}
+            />
+          </div>
+        </div>
+      ) : null}
+      {locationType !== undefined &&
+      locationType !== LocationTypes.SERVICE &&
+      schemas?.length > 0 ? (
+        <div style={{ paddingTop: px(20), paddingLeft: 0, paddingRight: 0, width: '100%' }}>
+          <p
+            className="container text-white"
+            style={{
+              marginBottom: px(9),
+              fontSize: px(32),
+              lineHeight: px(43),
+              padding: 0,
+            }}
+          >
+            На схеме
+          </p>
+          <div
+            style={{
+              height: px(290),
+              width: `calc(100% + ${px(30)})`,
+              marginLeft: px(-15),
+              marginRight: px(-15),
+            }}
+          >
+            <Slider
+              imageClickDisabled
+              images={schemas?.map(schema => ({
+                type: 'image',
+                src: schema.src,
+              }))}
+            />
+          </div>
+        </div>
+      ) : null}
+      <div style={{ paddingTop: px(20), width: '100%' }}>
+        <p
+          className="container text-white"
+          style={{
+            marginBottom: px(25),
+            fontSize: px(32),
+            lineHeight: px(43),
+            paddingLeft: 0,
+          }}
+        >
+          Характеристики
+        </p>
+        <div className="container flex flex-col" style={{ gap: px(40), padding: 0 }}>
+          {characteristics?.landscape?.length > 0 ? (
+            <FieldGroupView title="Ландшафт" items={landscapeItems} scrollDisable />
+          ) : null}
+          {objectTypeItems.length > 0 ? (
+            <FieldGroupView title="Тип объекта" items={objectTypeItems} scrollDisable />
+          ) : null}
+          {characteristics?.facilitiesRaw?.length > 0 ? (
+            <FieldGroupView title="Удобства в объекте" items={facilitiesItems} scrollDisable />
+          ) : null}
+        </div>
+      </div>
+    </div>
+  );
+};
+export default BookingCharacteristics;
