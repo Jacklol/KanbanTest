@@ -44,56 +44,6 @@ export const BookableObject = () => {
     },
   } = useBooking();
 
-  const currentSector = useMemo(() => {
-    if (ticketId?.length > 0 && typeof reservationFromId === 'object') {
-      const section = reservationFromId?.sections?.[0];
-      const sectionId = section?.id;
-      const locationId = section?.location?.id;
-
-      if (!Number.isInteger(sectionId) || !Number.isInteger(locationId)) {
-        return null;
-      }
-
-      return mapSectorToFields(
-        locations
-          ?.find(location => location.id === locationId)
-          ?.sections?.find(el => el.id === sectionId),
-        locations,
-        locationId,
-      );
-    }
-    if (
-      !Array.isArray(locations) ||
-      !Number.isInteger(selectedSectorId) ||
-      !Number.isInteger(selectedLocationId)
-    ) {
-      return null;
-    }
-    return mapSectorToFields(
-      locations
-        ?.find(location => location.id === selectedLocationId)
-        ?.sections?.find(el => el.id === selectedSectorId),
-      locations,
-      selectedLocationId,
-    );
-  }, [ticketId, reservationFromId, selectedSectorId, locations, selectedLocationId]);
-
-  const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
-
-  const handleOnClickShare = async () => {
-    if (navigator?.share) {
-      try {
-        await navigator.share({
-          title: 'Booking Fishing',
-          text: 'Забронированный обьект',
-          url: `booking/${object?.id}/ticket/${ticketId}`,
-        });
-      } catch (error) {
-        console.error(error);
-      }
-    }
-  };
-
   const dataBookable = useMemo(() => {
     const getFormatedTime = date => format(date, TIME_FORMAT);
 
@@ -218,11 +168,72 @@ export const BookableObject = () => {
       // TODO: some data from server in ticketId
       checkNumber: { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: '-' },
       locationType: sections[0]?.location?.type,
+      priceRate,
     };
 
     // eslint-disable-next-line consistent-return
     return data;
   }, [previewObjectData, reservationFromId]);
+
+  const currentSector = useMemo(() => {
+    if (ticketId?.length > 0 && typeof reservationFromId === 'object') {
+      const section = reservationFromId?.sections?.[0];
+      const sectionId = section?.id;
+      const locationId = section?.location?.id;
+
+      if (!Number.isInteger(sectionId) || !Number.isInteger(locationId)) {
+        return null;
+      }
+
+      return mapSectorToFields(
+        locations
+          ?.find(location => location.id === locationId)
+          ?.sections?.find(el => el.id === sectionId),
+        locations,
+        locationId,
+      );
+    }
+    if (
+      !Array.isArray(locations) ||
+      !Number.isInteger(selectedSectorId) ||
+      !Number.isInteger(selectedLocationId)
+    ) {
+      return null;
+    }
+    return {
+      ...mapSectorToFields(
+        locations
+          ?.find(location => location.id === selectedLocationId)
+          ?.sections?.find(el => el.id === selectedSectorId),
+        locations,
+        selectedLocationId,
+      ),
+      priceRate: dataBookable?.priceRate || null,
+    };
+  }, [
+    ticketId,
+    reservationFromId,
+    selectedSectorId,
+    locations,
+    selectedLocationId,
+    dataBookable?.priceRate,
+  ]);
+
+  const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
+
+  const handleOnClickShare = async () => {
+    if (navigator?.share) {
+      try {
+        await navigator.share({
+          title: 'Booking Fishing',
+          text: 'Забронированный обьект',
+          url: `booking/${object?.id}/ticket/${ticketId}`,
+        });
+      } catch (error) {
+        console.error(error);
+      }
+    }
+  };
 
   const dataPaymentBack = useMemo(
     // TODO: send Data Form server about payment back

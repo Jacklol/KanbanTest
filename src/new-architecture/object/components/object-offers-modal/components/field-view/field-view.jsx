@@ -5,7 +5,7 @@ import { px } from '../../../../../utils';
 
 export const FieldView = ({
   option,
-  data: { label, value, number },
+  data: { label, value, number, fontSize: optionFontSize },
   pickerValue,
   checkBox = true,
   fontLabel,
@@ -15,7 +15,7 @@ export const FieldView = ({
     <h5
       className="text-[#ffffff]"
       style={{
-        fontSize: px(fontLabel),
+        fontSize: optionFontSize ? optionFontSize : px(fontLabel),
       }}
     >
       {label}

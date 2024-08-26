@@ -92,7 +92,12 @@ export const FieldGroupView = ({
             <FieldView
               {...option}
               checked
-              data={{ value: option?.value, number: option?.number, label: option?.label }}
+              data={{
+                value: option?.value,
+                number: option?.number,
+                label: option?.label,
+                fontSize: option?.fontSize,
+              }}
               key={option?.label}
               fontLabel={fontLabel}
               checkBox={option?.checkBox}

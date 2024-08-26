@@ -149,6 +149,47 @@ const BookingCharacteristics = ({
     [locationType, characteristics?.fish],
   );
 
+  const tariffItems = useMemo(() => {
+    const priceRate = characteristics?.priceRate;
+
+    if (typeof priceRate !== 'object') {
+      return [];
+    }
+
+    const rates = [];
+
+    if (priceRate?.isCaught === true) {
+      rates.push({ value: 'isCaught', label: 'Поймал-отпусти' });
+    }
+    if (priceRate?.isHelp === true) {
+      rates.push({ value: 'isHelp', label: 'Помощник' });
+    }
+    if (priceRate?.isWithoutNorm === true) {
+      rates.push({ value: 'isWithoutNorm', label: 'Без нормы вылова' });
+    }
+    if (priceRate?.withNormValue === true) {
+      rates.push({ value: 'withNormValue', label: 'С нормой вылова' });
+    }
+
+    // eslint-disable-next-line unicorn/no-array-for-each
+    priceRate?.customRates?.forEach(rate => {
+      if (rate.chcked) {
+        rates.push({ value: rate?.customRateId, label: rate?.name });
+      }
+    });
+
+    if (priceRate?.checkoutPenalty) {
+      rates.push({
+        value: 'checkoutPenalty',
+        label: 'Штраф за поздний выезд',
+        number: priceRate.checkoutPenalty,
+        fontSize: px(15),
+      });
+    }
+
+    return rates;
+  }, [characteristics?.priceRate]);
+
   console.log(characteristics);
 
   return (
@@ -270,6 +311,13 @@ const BookingCharacteristics = ({
           ) : null}
           {fishTypeItems?.length > 0 ? (
             <FieldGroupView title="Виды рыб" items={fishTypeItems} scrollDisable />
+          ) : null}
+          {tariffItems?.length > 0 ? (
+            <FieldGroupView
+              title={locationType === LocationTypes.FISHING ? 'Тариф для 1-го гостя' : 'Тариф'}
+              items={tariffItems}
+              scrollDisable
+            />
           ) : null}
 
           {characteristics?.objectDescription?.length > 0 ? (
