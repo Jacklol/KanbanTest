@@ -3,7 +3,7 @@ import { px } from '@utils';
 import { setObjectReservation } from '@actions/booking';
 import { CustomAlert } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
-import { format } from 'date-fns';
+import { format, subHours } from 'date-fns';
 import ru from 'date-fns/locale/ru';
 import React, { useEffect, useMemo, useState } from 'react';
 import QRCode from 'react-qr-code';
@@ -14,6 +14,7 @@ import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
 import { CartTypeRu, CategoryTypes, ReservationStatus, TarifsTypes } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
+import { COLORS } from '@colors';
 
 const TIME_FORMAT = 'HH:mm';
 const DATE_FORMAT = 'EEE, dd MMM';
@@ -47,7 +48,7 @@ export const BookableObject = () => {
   };
 
   const dataBookable = useMemo(() => {
-    const getFormatedTime = date => format(date, TIME_FORMAT);
+    const getFormatedTime = date => format(subHours(date, 3), TIME_FORMAT);
 
     const getFormatedDate = date => {
       const formattedDate = format(new Date(date), DATE_FORMAT, {
@@ -112,7 +113,7 @@ export const BookableObject = () => {
       sectorName: {
         title: 'Сектор',
         value: sections[0].number ?? '-',
-        color: '#39CA1C',
+        color: COLORS.greenStronglime,
       },
       dateStart: {
         title: 'РЕГИСТРАЦИЯ ЗАЕЗДА',

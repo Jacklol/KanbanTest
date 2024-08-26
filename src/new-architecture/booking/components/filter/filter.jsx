@@ -13,7 +13,7 @@ import { Dropdown, Icon } from '../../../shared';
 import { IconsType, LocationTypes, PeriodType, TarifPriceType } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
-import COLORS from '@colors';
+import { COLORS } from '@colors';
 
 export const Filter = () => {
   const {
