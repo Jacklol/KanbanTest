@@ -3,10 +3,15 @@ import React, { useMemo } from 'react';
 import { Slider } from '@/components';
 import { FieldGroupView } from '@/new-architecture/object/components/object-offers-modal/components';
 import {
+  additionalConditionsForFishing,
   disciplines,
   fishingTypes,
   landscape,
   LocationTypes,
+  recreationalServices,
+  typesOfAquaZones,
+  typesOfFish,
+  typesOfFishingDestinations,
 } from '@/new-architecture/object/components/object-offers-modal/types';
 import { px } from '@/new-architecture/utils';
 
@@ -66,6 +71,22 @@ const BookingCharacteristics = ({
     return [];
   }, [characteristics?.objectTypeRaw, locationType]);
 
+  const aquazoneItems = useMemo(
+    () =>
+      locationType === LocationTypes.REST && characteristics?.aquazone?.length > 0
+        ? typesOfAquaZones.filter(item => characteristics?.aquazone?.includes(item?.value))
+        : [],
+    [locationType, characteristics?.aquazone],
+  );
+
+  const recreationalServicesItems = useMemo(
+    () =>
+      locationType === LocationTypes.REST && characteristics?.forRest?.length > 0
+        ? recreationalServices.filter(item => characteristics?.forRest?.includes(item?.value))
+        : [],
+    [locationType, characteristics?.forRest],
+  );
+
   const facilitiesItems = useMemo(
     () =>
       locationType === LocationTypes.FISHING
@@ -89,7 +110,17 @@ const BookingCharacteristics = ({
       locationType === LocationTypes.FISHING && characteristics?.fishing
         ? fishingTypes.filter(item => characteristics?.fishing === item?.value)
         : [],
-    [characteristics?.fishing],
+    [locationType, characteristics?.fishing],
+  );
+
+  const directionItems = useMemo(
+    () =>
+      locationType === LocationTypes.FISHING && characteristics?.direction?.length > 0
+        ? typesOfFishingDestinations.filter(item =>
+            characteristics?.direction?.includes(item?.value),
+          )
+        : [],
+    [locationType, characteristics?.direction],
   );
 
   const disciplineItems = useMemo(
@@ -97,8 +128,28 @@ const BookingCharacteristics = ({
       locationType === LocationTypes.FISHING && characteristics?.discipline?.length > 0
         ? disciplines.filter(item => characteristics?.discipline?.includes(item?.value))
         : [],
-    [characteristics?.discipline],
+    [locationType, characteristics?.discipline],
   );
+
+  const additionalConditionsItems = useMemo(
+    () =>
+      locationType === LocationTypes.FISHING && characteristics?.addConditions?.length > 0
+        ? additionalConditionsForFishing.filter(item =>
+            characteristics?.addConditions?.includes(item?.value),
+          )
+        : [],
+    [locationType, characteristics?.addConditions],
+  );
+
+  const fishTypeItems = useMemo(
+    () =>
+      locationType === LocationTypes.FISHING && characteristics?.fish?.length > 0
+        ? typesOfFish.filter(item => characteristics?.fish?.includes(item?.value))
+        : [],
+    [locationType, characteristics?.fish],
+  );
+
+  console.log(characteristics);
 
   return (
     <div style={{ paddingBottom: px(80), width: '100%' }}>
@@ -191,7 +242,13 @@ const BookingCharacteristics = ({
           {objectTypeItems.length > 0 ? (
             <FieldGroupView title="Тип объекта" items={objectTypeItems} scrollDisable />
           ) : null}
-          {characteristics?.facilitiesRaw?.length > 0 ? (
+          {aquazoneItems?.length > 0 ? (
+            <FieldGroupView title="Аквазона" items={aquazoneItems} scrollDisable />
+          ) : null}
+          {recreationalServicesItems?.length > 0 ? (
+            <FieldGroupView title="Для отдыха" items={recreationalServicesItems} scrollDisable />
+          ) : null}
+          {facilitiesItems?.length > 0 ? (
             <FieldGroupView title="Удобства в объекте" items={facilitiesItems} scrollDisable />
           ) : null}
           {fishingTypeItem?.length ? (
@@ -204,6 +261,37 @@ const BookingCharacteristics = ({
           ) : null}
           {disciplineItems?.length > 0 ? (
             <FieldGroupView title="Дисциплина" items={disciplineItems} scrollDisable />
+          ) : null}
+          {directionItems?.length > 0 ? (
+            <FieldGroupView title="Направление" items={disciplineItems} scrollDisable />
+          ) : null}
+          {additionalConditionsItems?.length > 0 ? (
+            <FieldGroupView title="Доп. условия" items={additionalConditionsItems} scrollDisable />
+          ) : null}
+          {fishTypeItems?.length > 0 ? (
+            <FieldGroupView title="Виды рыб" items={fishTypeItems} scrollDisable />
+          ) : null}
+
+          {characteristics?.objectDescription?.length > 0 ? (
+            <div style={{ padding: 0 }}>
+              <p
+                className="container text-white"
+                style={{
+                  marginBottom: px(1),
+                  fontSize: px(32),
+                  lineHeight: px(43),
+                  paddingLeft: 0,
+                }}
+              >
+                Описание
+              </p>
+              <p
+                className="container text-white"
+                style={{ padding: 0, fontSize: px(15), lineHeight: px(20), fontWeight: 'lighter' }}
+              >
+                {characteristics?.objectDescription}
+              </p>
+            </div>
           ) : null}
         </div>
       </div>
