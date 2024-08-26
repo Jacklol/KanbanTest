@@ -816,12 +816,12 @@ export const SectorSelection = () => {
           {
             id: sector?.id,
             startDate: moment().subtract(1, 'day').toISOString(),
-            endDate: sectionAllowance?.openStart,
+            endDate: moment(sectionAllowance?.openStart).subtract(1, 'day').toISOString(),
             type: ReservetionsTypes.DEFAULT,
           },
           {
             id: sector?.id,
-            startDate: sectionAllowance?.openEnd,
+            startDate: moment(sectionAllowance?.openEnd).add(1, 'day').toISOString(),
             endDate: moment().add(3, 'years').toISOString(),
             type: ReservetionsTypes.DEFAULT,
           },
