@@ -3,6 +3,7 @@ import React, { useMemo } from 'react';
 import { Slider } from '@/components';
 import { FieldGroupView } from '@/new-architecture/object/components/object-offers-modal/components';
 import {
+  fishingTypes,
   landscape,
   LocationTypes,
 } from '@/new-architecture/object/components/object-offers-modal/types';
@@ -82,7 +83,13 @@ const BookingCharacteristics = ({
     [locationType, characteristics?.facilitiesRaw],
   );
 
-  console.log(characteristics);
+  const fishingType = useMemo(
+    () =>
+      locationType === LocationTypes.FISHING && characteristics?.fishing
+        ? fishingTypes.filter(item => characteristics?.fishing === item?.value)
+        : null,
+    [characteristics?.fishing],
+  );
 
   return (
     <div style={{ paddingBottom: px(80), width: '100%' }}>
@@ -177,6 +184,9 @@ const BookingCharacteristics = ({
           ) : null}
           {characteristics?.facilitiesRaw?.length > 0 ? (
             <FieldGroupView title="Удобства в объекте" items={facilitiesItems} scrollDisable />
+          ) : null}
+          {fishingType?.length ? (
+            <FieldGroupView radio title="Рыбалка" items={fishingType} />
           ) : null}
         </div>
       </div>

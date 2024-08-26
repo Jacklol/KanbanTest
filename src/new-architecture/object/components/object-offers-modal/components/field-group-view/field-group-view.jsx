@@ -11,6 +11,7 @@ export const FieldGroupView = ({
   items,
   title,
   radio,
+  separatorForRadio = true,
   options: { subtitle = '', fontLabel = 20, noHide = false } = {},
   scrollDisable = false,
 }) => {
@@ -27,7 +28,11 @@ export const FieldGroupView = ({
   return radio ? (
     <div className="search-menu-filter-block-game">
       {items?.map?.(option => (
-        <div aria-hidden key={option.label} className="search-menu-filter-block-game-item selected">
+        <div
+          aria-hidden
+          key={option.label}
+          className={`search-menu-filter-block-game-item selected ${separatorForRadio === false ? 'border-b-0' : ''}`}
+        >
           <div className="search-menu-filter-block-game-content">
             <div
               className="search-menu-filter-block-game-svg"
