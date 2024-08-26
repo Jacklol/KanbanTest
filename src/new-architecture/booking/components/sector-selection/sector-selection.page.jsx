@@ -811,22 +811,22 @@ export const SectorSelection = () => {
     // eslint-disable-next-line unicorn/no-array-for-each
     sectors.forEach(sector => {
       const { sectionAllowance } = sector || {};
-      if (sectionAllowance?.isOpen) {
-        filteredData?.push(
-          {
-            id: sector?.id,
-            startDate: moment().subtract(1, 'day').toISOString(),
-            endDate: sectionAllowance?.openStart,
-            type: ReservetionsTypes.DEFAULT,
-          },
-          {
-            id: sector?.id,
-            startDate: sectionAllowance?.openEnd,
-            endDate: moment().add(3, 'years').toISOString(),
-            type: ReservetionsTypes.DEFAULT,
-          },
-        );
-      }
+      // if (sectionAllowance?.isOpen) {
+      //   filteredData?.push(
+      //     {
+      //       id: sector?.id,
+      //       startDate: moment().subtract(1, 'day').toISOString(),
+      //       endDate: sectionAllowance?.openStart,
+      //       type: ReservetionsTypes.DEFAULT,
+      //     },
+      //     {
+      //       id: sector?.id,
+      //       startDate: sectionAllowance?.openEnd,
+      //       endDate: moment().add(3, 'years').toISOString(),
+      //       type: ReservetionsTypes.DEFAULT,
+      //     },
+      //   );
+      // }
       if (sectionAllowance?.isBlocked) {
         filteredData?.push({
           id: sector?.id,
