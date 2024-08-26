@@ -1,8 +1,9 @@
-import bgGreen from '@assets/images/bg-green-black.jpg';
-import { px } from '@utils';
 import { setObjectReservation } from '@actions/booking';
+import bgGreen from '@assets/images/bg-green-black.jpg';
+import { COLORS } from '@colors';
 import { CustomAlert } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
+import { px } from '@utils';
 import { format, subHours } from 'date-fns';
 import ru from 'date-fns/locale/ru';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -10,11 +11,11 @@ import QRCode from 'react-qr-code';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
+
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
 import { CartTypeRu, CategoryTypes, ReservationStatus, TarifsTypes } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
-import { COLORS } from '@colors';
 
 const TIME_FORMAT = 'HH:mm';
 const DATE_FORMAT = 'EEE, dd MMM';
@@ -161,7 +162,7 @@ export const BookableObject = () => {
       reservationNumber: { title: 'НОМЕР БРОНИ / E-ticket', value: id || '-' },
       userName: {
         title: 'ВЛАДЕЛЕЦ БИЛЕТА',
-        value: userObjectData?.name,
+        value: `${userObjectData?.name} ${userObjectData?.surname}`,
       },
       cabinetId: { title: 'ID КАБИНЕТА ВЛАДЕЛЕЦ БИЛЕТА', value: object?.createdById ?? '-' },
       people: { title: 'ГОСТЕЙ', value: people ?? '-' },
@@ -172,6 +173,7 @@ export const BookableObject = () => {
       checkNumber: { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: '-' },
     };
 
+    // eslint-disable-next-line consistent-return
     return data;
   }, [previewObjectData, reservationFromId]);
 
@@ -698,7 +700,7 @@ export const BookableObject = () => {
                 fontSize: px(15),
                 lineHeight: px(18),
               }}
-              to={`/booking/${object?.id}/access-reservation`}
+              to={`/booking/${object?.id}/terms-and-conditions`}
             >
               Условиям
             </Link>
