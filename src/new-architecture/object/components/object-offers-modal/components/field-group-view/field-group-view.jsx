@@ -31,7 +31,7 @@ export const FieldGroupView = ({
         <div
           aria-hidden
           key={option.label}
-          className={`search-menu-filter-block-game-item selected ${separatorForRadio === false ? 'border-b-0' : ''}`}
+          className={`search-menu-filter-block-game-item selected ${separatorForRadio === false ? '!border-b-0' : ''}`}
         >
           <div className="search-menu-filter-block-game-content">
             <div

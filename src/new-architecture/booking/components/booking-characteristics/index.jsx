@@ -3,6 +3,7 @@ import React, { useMemo } from 'react';
 import { Slider } from '@/components';
 import { FieldGroupView } from '@/new-architecture/object/components/object-offers-modal/components';
 import {
+  disciplines,
   fishingTypes,
   landscape,
   LocationTypes,
@@ -79,16 +80,24 @@ const BookingCharacteristics = ({
             ).filter(item =>
               characteristics?.facilitiesRaw?.some(facility => facility.name === item.value),
             )
-          : null,
+          : [],
     [locationType, characteristics?.facilitiesRaw],
   );
 
-  const fishingType = useMemo(
+  const fishingTypeItem = useMemo(
     () =>
       locationType === LocationTypes.FISHING && characteristics?.fishing
         ? fishingTypes.filter(item => characteristics?.fishing === item?.value)
-        : null,
+        : [],
     [characteristics?.fishing],
+  );
+
+  const disciplineItems = useMemo(
+    () =>
+      locationType === LocationTypes.FISHING && characteristics?.discipline?.length > 0
+        ? disciplines.filter(item => characteristics?.discipline?.includes(item?.value))
+        : [],
+    [characteristics?.discipline],
   );
 
   return (
@@ -185,8 +194,16 @@ const BookingCharacteristics = ({
           {characteristics?.facilitiesRaw?.length > 0 ? (
             <FieldGroupView title="Удобства в объекте" items={facilitiesItems} scrollDisable />
           ) : null}
-          {fishingType?.length ? (
-            <FieldGroupView radio title="Рыбалка" items={fishingType} />
+          {fishingTypeItem?.length ? (
+            <FieldGroupView
+              radio
+              title="Рыбалка"
+              items={fishingTypeItem}
+              separatorForRadio={false}
+            />
+          ) : null}
+          {disciplineItems?.length > 0 ? (
+            <FieldGroupView title="Дисциплина" items={disciplineItems} scrollDisable />
           ) : null}
         </div>
       </div>
