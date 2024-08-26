@@ -1,13 +1,9 @@
+import { deleteSection } from '@api/section';
+import { LoaderComponent } from '@components';
+import { Button } from '@components/button';
+import { alphabet, assistantData, sectorData } from '@constants/Component/date-picker';
 import React, { useEffect, useMemo, useState } from 'react';
 
-import { deleteSection } from '../../../../../../../api/section';
-import { LoaderComponent } from '../../../../../../../components';
-import { Button } from '../../../../../../../components/button';
-import {
-  alphabet,
-  assistantData,
-  sectorData,
-} from '../../../../../../../constants/Component/date-picker';
 import { useDidMountEffect } from '../../../../../../hooks';
 import { Picker, Popup } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
@@ -234,10 +230,11 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
               creation ? undefined : defaultSector?.id,
             )
               ?.then(() =>
-                updateProfile().then(() => {
-                  console.error('TEST THERE');
-                  onClose();
-                }),
+                updateProfile()
+                  .then(() => {
+                    onClose();
+                  })
+                  .catch(error_ => console.error(error_)),
               )
               .finally(() => setIsLoading(false));
           }}
