@@ -29,6 +29,10 @@ export const UserFeedbackPage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
+  useEffect(() => {
+    localStorage.setItem('feedbackState', JSON.stringify(state));
+  }, [state]);
+
   const arr = [1, 2, 3, 4, 5];
 
   const onSubmit = async e => {
@@ -43,8 +47,9 @@ export const UserFeedbackPage = () => {
         silence,
         payment,
         rules,
-        reservationId: state.reservationId,
-        profileId: state.profileId,
+        reservationId:
+          state.reservationId || JSON.parse(localStorage.getItem('feedbackState'))?.reservationId,
+        profileId: state.profileId || JSON.parse(localStorage.getItem('feedbackState'))?.profileId,
       });
       navigate(-1);
     } catch (error) {
@@ -57,8 +62,13 @@ export const UserFeedbackPage = () => {
   const isRatingListFull = !Object.values(estimate).every(num => num > 0);
 
   useEffect(() => {
-    if (state?.profileId && !state.editable)
-      getFeedbackAverage(state?.profileId).then(res => {
+    if (
+      (state.profileId || JSON.parse(localStorage.getItem('feedbackState'))?.profileId) &&
+      !(state.editable || JSON.parse(localStorage.getItem('feedbackState'))?.editable)
+    )
+      getFeedbackAverage(
+        state?.profileId || JSON.parse(localStorage.getItem('feedbackState'))?.profileId,
+      ).then(res => {
         const {
           guarantees_average,
           cleanliness_average,
@@ -77,7 +87,10 @@ export const UserFeedbackPage = () => {
         ]);
       });
     else
-      getFeedbackAverage(state?.profileId, state?.eventId).then(res => {
+      getFeedbackAverage(
+        state?.profileId || JSON.parse(localStorage.getItem('feedbackState'))?.profileId,
+        state?.eventId || JSON.parse(localStorage.getItem('feedbackState'))?.eventId,
+      ).then(res => {
         const { guarantees_average } = res.data.data;
         if (guarantees_average === 0) setShowDeleteButton(false);
         else setShowDeleteButton(true);
@@ -96,7 +109,8 @@ export const UserFeedbackPage = () => {
         withUserId={state?.profileId}
         paddingBottom={60}
       >
-        {state?.editable === true ? (
+        {state?.editable === true ||
+        JSON.parse(localStorage.getItem('feedbackState'))?.editable === true ? (
           <>
             <div className="flex-column flex" style={{ gap: px(10), marginTop: px(36) }}>
               {feedbackComponentCriterion.map(item => (
@@ -199,7 +213,11 @@ export const UserFeedbackPage = () => {
       {showDelete === true ? (
         <CustomAlert
           onClickButtonSubmit={async () => {
-            await deleteFeedback({ eventId: state.eventId, profileId: state.profileId });
+            await deleteFeedback({
+              eventId: state.eventId || JSON.parse(localStorage.getItem('feedbackState'))?.eventId,
+              profileId:
+                state.profileId || JSON.parse(localStorage.getItem('feedbackState'))?.profileId,
+            });
             setShowDelete(false);
           }}
           onClickButtonClose={() => setShowDelete(false)}
