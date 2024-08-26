@@ -45,6 +45,23 @@ export const BookableObject = () => {
   } = useBooking();
 
   const currentSector = useMemo(() => {
+    if (ticketId?.length > 0 && typeof reservationFromId === 'object') {
+      const section = reservationFromId?.sections?.[0];
+      const sectionId = section?.id;
+      const locationId = section?.location?.id;
+
+      if (!Number.isInteger(sectionId) || !Number.isInteger(locationId)) {
+        return null;
+      }
+
+      return mapSectorToFields(
+        locations
+          ?.find(location => location.id === locationId)
+          ?.sections?.find(el => el.id === sectionId),
+        locations,
+        locationId,
+      );
+    }
     if (
       !Array.isArray(locations) ||
       !Number.isInteger(selectedSectorId) ||
@@ -59,7 +76,7 @@ export const BookableObject = () => {
       locations,
       selectedLocationId,
     );
-  }, [selectedSectorId, locations, selectedLocationId]);
+  }, [ticketId, reservationFromId, selectedSectorId, locations, selectedLocationId]);
 
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
 
