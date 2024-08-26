@@ -36,7 +36,6 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
   const [showNumberPicker, setShowNumberPicker] = useState();
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [creation, setCreation] = useState(!defaultSector);
-  // const [loading, setLoading] = useState(false);
   const [error, setError] = useState();
   const [isLoading, setIsLoading] = useState(false);
 
@@ -220,7 +219,6 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
           height={60}
           borderRadius={0}
           disabled={isLoading}
-          // onClick={sectorId ? updateData : sendData}
           onClick={() => {
             if (!validate()) return;
             setIsLoading(true);
