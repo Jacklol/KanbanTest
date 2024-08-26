@@ -1,4 +1,5 @@
 import bgBlue from '@assets/images/bg-blue.jpg';
+import { COLORS } from '@colors';
 import { Switch, TariffCard } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
@@ -13,7 +14,6 @@ import { Dropdown, Icon } from '../../../shared';
 import { IconsType, LocationTypes, PeriodType, TarifPriceType } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
-import { COLORS } from '@colors';
 
 export const Filter = () => {
   const {
@@ -144,7 +144,7 @@ export const Filter = () => {
       }
 
       customRatesFound = unique(customRatesFound);
-
+      // eslint-disable-next-line consistent-return
       return {
         isCaught: filteredRates.flatMap(({ isCaught }) => isCaught).find(el => el === true),
         isHelp: filteredRates.flatMap(({ isHelp }) => isHelp).find(el => el === true),
@@ -157,6 +157,9 @@ export const Filter = () => {
         priceType: TarifPriceType[periodType],
         checked: false,
         id,
+        isActiveFormCoast: !filteredRates
+          .flatMap(({ cost }) => Number(cost))
+          .some(item => item > 0),
       };
     };
 
@@ -338,11 +341,14 @@ export const Filter = () => {
     const isFoundElementType = type => !!allSections?.some(el => type.includes(el.type));
 
     allSections?.map(section => {
+      // eslint-disable-next-line no-param-reassign
       section.rates = selectedLocations?.prices?.find(
         price => price?.id === section?.priceId,
       ).rates;
       return section;
     });
+
+    // eslint-disable-next-line array-callback-return,consistent-return
     const filteredSections = allSections?.filter(section => {
       if (seletedTariff?.type) {
         if (selectedLocations.type === LocationTypes.FISHING) {
@@ -365,15 +371,15 @@ export const Filter = () => {
 
     const iconFromPeriodArray = [];
     if (filteredSections?.length > 0) {
+      // eslint-disable-next-line no-restricted-syntax
       for (const sector of filteredSections) {
         const sectorFormated = mapSectorToFields(sector, locations, selectedLocationId);
         iconFromPeriodArray.push(iconMode(sectorFormated));
       }
     }
 
-    const isActiveElementType = icon => {
-      return iconFromPeriodArray.find(item => item === icon.icon.props.type);
-    };
+    const isActiveElementType = icon =>
+      iconFromPeriodArray.find(item => item === icon.icon.props.type);
 
     /**
      * Work around: for selecting icons by the selected period taking into account sectors
@@ -657,6 +663,7 @@ export const Filter = () => {
                 id,
                 priceType,
                 type,
+                isActiveFormCoast,
               } = period ?? {};
 
               const getDisabled = () => {
@@ -668,6 +675,14 @@ export const Filter = () => {
                     isWithoutNorm ||
                     customRates?.some(cr => cr?.checked)
                   );
+
+                if (
+                  selectedLocations?.type === LocationTypes.REST ||
+                  selectedLocations?.type === LocationTypes.SERVICE
+                ) {
+                  return isActiveFormCoast;
+                }
+
                 return false;
               };
 
