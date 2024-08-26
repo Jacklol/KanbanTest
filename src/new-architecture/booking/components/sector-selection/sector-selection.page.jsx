@@ -584,21 +584,22 @@ export const SectorSelection = () => {
                       }
                     }
                   }
-                }
-                // eslint-disable-next-line unicorn/no-lonely-if
-                if (sectionFormated?.sectionAllowance?.isBlocked) {
+
                   // eslint-disable-next-line unicorn/no-lonely-if
-                  if (calendarData?.startDate) {
+                  if (sectionFormated?.sectionAllowance?.isBlocked) {
                     // eslint-disable-next-line unicorn/no-lonely-if
-                    if (
-                      format(calendarData?.startDate, 'T') <
-                        format(sectionFormated?.sectionAllowance?.openEnd, 'T') &&
-                      (format(calendarData?.startDate, 'T') <
-                        format(sectionFormated?.sectionAllowance?.blockStart, 'T') ||
-                        format(calendarData?.startDate, 'T') >
-                          format(sectionFormated?.sectionAllowance?.blockEnd, 'T'))
-                    ) {
-                      sectors.push(sectionFormated);
+                    if (calendarData?.startDate) {
+                      // eslint-disable-next-line unicorn/no-lonely-if
+                      if (
+                        format(calendarData?.startDate, 'T') <
+                          format(sectionFormated?.sectionAllowance?.openEnd, 'T') &&
+                        (format(calendarData?.startDate, 'T') <
+                          format(sectionFormated?.sectionAllowance?.blockStart, 'T') ||
+                          format(calendarData?.startDate, 'T') >
+                            format(sectionFormated?.sectionAllowance?.blockEnd, 'T'))
+                      ) {
+                        sectors.push(sectionFormated);
+                      }
                     }
                   }
                 }
