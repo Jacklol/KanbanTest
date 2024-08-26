@@ -576,9 +576,10 @@ export const SectorSelection = () => {
                     if (calendarData?.startDate > 0) {
                       // eslint-disable-next-line unicorn/no-lonely-if
                       if (
-                        format(sectionFormated?.sectionAllowance?.openEnd, 'T') >
-                        format(calendarData?.startDate, 'T') <
-                        format(sectionFormated?.sectionAllowance?.openEnd, 'T')
+                        format(sectionFormated?.sectionAllowance?.openStart, 'T') >=
+                          format(calendarData?.startDate, 'T') &&
+                        format(calendarData?.startDate, 'T') <=
+                          format(sectionFormated?.sectionAllowance?.openEnd, 'T')
                       ) {
                         sectors.push(sectionFormated);
                       }
