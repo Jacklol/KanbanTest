@@ -251,12 +251,12 @@ export const Filter = () => {
     });
   }, [allSections]);
 
-  const conditions = useMemo(() => {
-    const allPlace = allSections?.flatMap(({ place }) => place);
+  const conditionIconsShow = sections => {
+    const allPlace = sections?.flatMap(({ place }) => place);
     const allPlaceNames = allPlace?.flatMap(({ name }) => name);
-    const allServices = allSections?.flatMap(({ services }) => services);
-    const allObjects = allSections?.flatMap(({ objects }) => objects);
-    const allDirection = allSections?.flatMap(({ direction }) => direction);
+    const allServices = sections?.flatMap(({ services }) => services);
+    const allObjects = sections?.flatMap(({ objects }) => objects);
+    const allDirection = sections?.flatMap(({ direction }) => direction);
 
     return [
       ...(allObjects ?? []),
@@ -264,7 +264,9 @@ export const Filter = () => {
       ...(allDirection ?? []),
       ...(allServices ?? []),
     ];
-  }, [allSections]);
+  };
+
+  const conditions = useMemo(() => conditionIconsShow(allSections), [allSections]);
 
   const isFound = arrayConditions => {
     if (conditions.length > 0) {
@@ -336,25 +338,21 @@ export const Filter = () => {
                                           : sector?.services?.find?.(i => i?.startsWith?.('lure'))
                                             ? 'LUREICON'
                                             : 'SHORE';
+  const isFoundElementType = icon => {
+    const sectionGroupsIsOpenFiltered = selectedLocations?.allowanceSectionGroups.filter(
+      sectionGroup => sectionGroup.isOpen === true,
+    );
 
-  const isFoundElementType = useCallback(
-    type => {
-      const sectionGroupsIsOpenFiltered = locations
-        ?.flatMap(({ allowanceSectionGroups }) => allowanceSectionGroups)
-        .filter(sectionGroup => sectionGroup.isOpen === true);
+    const sectionsFromGroupsIsOpenFiltered = sectionGroupsIsOpenFiltered?.flatMap(
+      ({ sections }) => sections,
+    );
 
-      const sectionsFromGroupsIsOpenFiltered = sectionGroupsIsOpenFiltered?.flatMap(
-        ({ sections }) => sections,
-      );
-
-      const foundSectorsFromSelectedLocations = sectionsFromGroupsIsOpenFiltered.filter(
-        section => section?.type === selectedLocations?.type,
-      );
-
-      return !!foundSectorsFromSelectedLocations?.some(el => type.includes(el.type));
-    },
-    [selectedLocations],
-  );
+    return (
+      !!icon?.conditions?.filter(condition =>
+        conditionIconsShow(sectionsFromGroupsIsOpenFiltered)?.includes(condition),
+      ).length > 0
+    );
+  };
 
   const icons = useMemo(() => {
     allSections?.map(section => {
@@ -415,7 +413,7 @@ export const Filter = () => {
             IconsType[item.key].conditions,
             IconsType[item.key].conditionsUnInclude,
           ),
-        visible: isFoundElementType(IconsType[item.key].type),
+        visible: isFoundElementType(IconsType[item.key]),
       }))
       ?.filter(icon => icon.visible === true)
       .sort((a, b) => {
