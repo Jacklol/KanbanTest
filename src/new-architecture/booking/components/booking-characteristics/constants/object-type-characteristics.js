@@ -1,15 +1,15 @@
 export const OBJECT_TYPE_FISHING_CHARACTERISTICS = [
-  { label: 'Открытый', value: 'opened' },
-  { label: 'Закрытый', value: 'closed' },
+  { label: 'Открытый', key: 'opened' },
+  { label: 'Закрытый', key: 'closed' },
 ];
 
 export const OBJECT_TYPE_REST_CHARACTERISTICS = [
-  { label: 'Открытый', value: 'opened' },
-  { label: 'Закрытый', value: 'closed' },
-  { label: 'Русская', value: 'russian' },
-  { label: 'Финская', value: 'fin' },
-  { label: 'Турецкая ', value: 'turkey' },
-  { label: 'Японская', value: 'japen' },
-  { label: 'Фитосауна', value: 'fito' },
-  { label: 'Римская', value: 'rome' },
+  { label: 'Открытый', key: 'opened' },
+  { label: 'Закрытый', key: 'closed' },
+  { label: 'Русская', key: 'russian' },
+  { label: 'Финская', key: 'fin' },
+  { label: 'Турецкая ', key: 'turkey' },
+  { label: 'Японская', key: 'japen' },
+  { label: 'Фитосауна', key: 'fito' },
+  { label: 'Римская', key: 'rome' },
 ];

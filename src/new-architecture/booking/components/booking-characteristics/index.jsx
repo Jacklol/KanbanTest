@@ -47,13 +47,14 @@ const BookingCharacteristics = ({
         ...OBJECT_TYPE_FISHING_CHARACTERISTICS,
         {
           label: 'Вместимость',
-          value: 'capacity',
-          number: characteristics?.objectTypeRaw.number,
+          key: 'capacity',
+          value: characteristics?.objectTypeRaw.number,
+          checkBox: false,
         },
       ].filter(
         item =>
-          characteristics?.objectTypeRaw[item.value] === 'true' ||
-          (item.value === 'capacity' && characteristics?.objectTypeRaw.number),
+          characteristics?.objectTypeRaw[item.key] === 'true' ||
+          (item.key === 'capacity' && characteristics?.objectTypeRaw.number),
       );
     }
 
@@ -62,13 +63,14 @@ const BookingCharacteristics = ({
         ...OBJECT_TYPE_REST_CHARACTERISTICS,
         {
           label: 'Вместимость',
-          value: 'capacity',
-          number: characteristics?.objectTypeRaw.number,
+          key: 'capacity',
+          value: characteristics?.objectTypeRaw.number,
+          checkBox: false,
         },
       ].filter(
         item =>
-          characteristics?.objectTypeRaw[item.value] === 'true' ||
-          (item.value === 'capacity' && characteristics?.objectTypeRaw.number),
+          characteristics?.objectTypeRaw[item.key] === 'true' ||
+          (item.key === 'capacity' && characteristics?.objectTypeRaw.number),
       );
     }
     return [];
@@ -96,18 +98,18 @@ const BookingCharacteristics = ({
         ? getFacilityItemsFishing(
             characteristics?.facilitiesRaw?.find(convenience => convenience.name === 'bed')?.number,
           ).filter(item =>
-            characteristics.facilitiesRaw?.some(facility => facility.name === item.value),
+            characteristics.facilitiesRaw?.some(facility => facility.name === item.key),
           )
         : locationType === LocationTypes.REST
           ? getFacilityItemsRest(
               characteristics?.facilitiesRaw?.find(facility => facility.name === 'bed')?.number,
             ).filter(item =>
-              characteristics?.facilitiesRaw?.some(facility => facility.name === item.value),
+              characteristics?.facilitiesRaw?.some(facility => facility.name === item.key),
             )
           : [],
     [locationType, characteristics?.facilitiesRaw],
   );
-
+  console.log(characteristics, facilitiesItems);
   const fishingTypeItem = useMemo(
     () =>
       locationType === LocationTypes.FISHING && characteristics?.fishing
