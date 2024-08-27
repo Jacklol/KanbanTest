@@ -960,17 +960,6 @@ export const BookableObject = () => {
             }}
           />
         )}
-        <CircleButton
-          icon={{
-            type: TypesIcon.EYEICONBLUE,
-            viewBox: '0 0 26.47 16.87',
-            width: px(26.47),
-            height: px(16.87),
-          }}
-          onClick={() => {
-            navigate(`/object/${object?.id}`);
-          }}
-        />
       </ScrollButtonsContainer>
       {showTimerAlert && (
         <CustomAlert

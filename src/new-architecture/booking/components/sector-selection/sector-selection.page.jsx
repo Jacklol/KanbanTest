@@ -1812,19 +1812,6 @@ export const SectorSelection = () => {
                 }}
               />
             )}
-            {!isPagePauseOrSport && selectedSector?.id && (
-              <CircleButton
-                icon={{
-                  type: TypesIcon.EYEICONBLUE,
-                  viewBox: '0 0 26.47 16.87',
-                  width: px(26.47),
-                  height: px(16.87),
-                }}
-                onClick={() => {
-                  navigate(`/object/${object?.id}`);
-                }}
-              />
-            )}
             {isPagePauseOrSport && filteredSectors.length > 3 && (
               <CircleButton
                 onClick={handleSelectAll}
