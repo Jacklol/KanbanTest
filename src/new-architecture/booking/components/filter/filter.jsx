@@ -338,7 +338,7 @@ export const Filter = () => {
                                           : sector?.services?.find?.(i => i?.startsWith?.('lure'))
                                             ? 'LUREICON'
                                             : 'SHORE';
-  const isFoundElementType = icon => {
+  const checkAllowanceIsOpen = icon => {
     const sectionGroupsIsOpenFiltered = selectedLocations?.allowanceSectionGroups.filter(
       sectionGroup => sectionGroup.isOpen === true,
     );
@@ -355,6 +355,7 @@ export const Filter = () => {
   };
 
   const icons = useMemo(() => {
+    const isFoundElementType = type => !!allSections?.some(el => type.includes(el.type));
     allSections?.map(section => {
       // eslint-disable-next-line no-param-reassign
       section.rates = selectedLocations?.prices?.find(
@@ -412,8 +413,9 @@ export const Filter = () => {
             IconsType[item.key].type,
             IconsType[item.key].conditions,
             IconsType[item.key].conditionsUnInclude,
-          ),
-        visible: isFoundElementType(IconsType[item.key]),
+          ) &&
+          checkAllowanceIsOpen(IconsType[item.key]),
+        visible: isFoundElementType(IconsType[item.key].type),
       }))
       ?.filter(icon => icon.visible === true)
       .sort((a, b) => {
