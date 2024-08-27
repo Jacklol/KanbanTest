@@ -5,9 +5,11 @@ import { FieldGroupView } from '@/new-architecture/object/components/object-offe
 import {
   additionalConditionsForFishing,
   disciplines,
+  discounts,
   fishingTypes,
   landscape,
   LocationTypes,
+  paymentTypes,
   recreationalServices,
   typesOfAquaZones,
   typesOfFish,
@@ -184,13 +186,73 @@ const BookingCharacteristics = ({
         label: 'Штраф за поздний выезд',
         number: priceRate.checkoutPenalty,
         fontSize: px(15),
+        checkBox: false,
       });
     }
 
     return rates;
   }, [characteristics?.priceRate]);
 
-  console.log(characteristics);
+  const paymentItems = useMemo(
+    () =>
+      characteristics?.sectionAllowance?.payment.length > 0
+        ? paymentTypes.filter(item =>
+            characteristics?.sectionAllowance?.payment.includes(item?.value),
+          )
+        : [],
+    [characteristics?.sectionAllowance?.payment],
+  );
+
+  const refundItems = useMemo(() => {
+    const result = [];
+    const { refund100, refund75, refund50, refund0 } = characteristics?.sectionAllowance || {};
+    const fontSize = px(15);
+    if (refund100?.length > 0) {
+      result.push({
+        label: '100 % возврат минус 5% от аванса',
+        value: refund100,
+        checkBox: false,
+        fontSize,
+      });
+    }
+    if (refund75) {
+      result.push({
+        label: `75% возврат в период (часов)`,
+        value: refund75,
+        checkBox: false,
+        fontSize,
+      });
+    }
+    if (refund50) {
+      result.push({
+        label: `50 % возврат за (часов)`,
+        value: refund50,
+        checkBox: false,
+        fontSize,
+      });
+    }
+    if (refund0) {
+      result.push({
+        label: '0 % возврат за менее (часов)',
+        value: refund0,
+        checkBox: false,
+        fontSize,
+      });
+    }
+    result.push({ label: '100 % при отказе в заезде', checkBox: 'green', fontSize });
+    return result;
+  }, [characteristics?.sectionAllowance]);
+
+  const discountItems = useMemo(
+    () =>
+      characteristics?.sectionAllowance?.discounts?.length > 0
+        ? discounts.filter(item =>
+            characteristics?.sectionAllowance?.discounts?.includes(item?.value),
+          )
+        : [],
+
+    [characteristics?.sectionAllowance?.discounts],
+  );
 
   return (
     <div style={{ paddingBottom: px(80), width: '100%' }}>
@@ -319,7 +381,24 @@ const BookingCharacteristics = ({
               scrollDisable
             />
           ) : null}
-
+          {paymentItems?.length > 0 ? (
+            <FieldGroupView title="Оплата при заезде" items={paymentItems} scrollDisable />
+          ) : null}
+          {refundItems?.length > 0 ? (
+            <FieldGroupView
+              title="Возврат денег"
+              options={{ subtitle: 'при бронировании. Период', noHide: true }}
+              items={refundItems}
+              scrollDisable
+            />
+          ) : null}
+          {discountItems?.length > 0 ? (
+            <FieldGroupView
+              title="Скидки при бронировании"
+              options={{ fontLabel: 20, noHide: true }}
+              items={discountItems}
+            />
+          ) : null}
           {characteristics?.objectDescription?.length > 0 ? (
             <div style={{ padding: 0 }}>
               <p

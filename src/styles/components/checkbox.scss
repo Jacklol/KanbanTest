@@ -7,14 +7,14 @@
     & .checkbox {
       &-input:checked + &-custom:after,
       &-input:checked + &-select-card:after {
-        background-color: #39ca1c;
+        background-color: #39ca1c !important;
       }
     }
   }
 }
 .green .checkbox-input:checked + .checkbox-custom:after,
 .checkbox-input:checked + .checkbox-select-card:after {
-  background-color: #39ca1c;
+  background-color: #39ca1c !important;
 }
 
 .checkbox {
