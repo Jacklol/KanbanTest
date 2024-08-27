@@ -15,6 +15,7 @@ import {
   typesOfFish,
   typesOfFishingDestinations,
 } from '@/new-architecture/object/components/object-offers-modal/types';
+import COLORS from '@/new-architecture/theme/colors';
 import { px } from '@/new-architecture/utils';
 
 import {
@@ -182,9 +183,8 @@ const BookingCharacteristics = ({
 
     if (priceRate?.checkoutPenalty) {
       rates.push({
-        value: 'checkoutPenalty',
         label: 'Штраф за поздний выезд',
-        number: priceRate.checkoutPenalty,
+        value: priceRate.checkoutPenalty,
         fontSize: px(15),
         checkBox: false,
       });
@@ -213,6 +213,7 @@ const BookingCharacteristics = ({
         value: refund100,
         checkBox: false,
         fontSize,
+        valueColor: COLORS.strongLimeGreen,
       });
     }
     if (refund75) {
@@ -221,6 +222,7 @@ const BookingCharacteristics = ({
         value: refund75,
         checkBox: false,
         fontSize,
+        valueColor: COLORS.strongLimeGreen,
       });
     }
     if (refund50) {

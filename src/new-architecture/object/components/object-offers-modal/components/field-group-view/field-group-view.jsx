@@ -97,6 +97,7 @@ export const FieldGroupView = ({
                 number: option?.number,
                 label: option?.label,
                 fontSize: option?.fontSize,
+                valueColor: option?.valueColor,
               }}
               key={option?.label}
               fontLabel={fontLabel}

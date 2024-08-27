@@ -5,7 +5,7 @@ import { px } from '../../../../../utils';
 
 export const FieldView = ({
   option,
-  data: { label, value, number, fontSize: optionFontSize },
+  data: { label, value, number, fontSize: optionFontSize, valueColor },
   pickerValue,
   checkBox = true,
   fontLabel,
@@ -24,7 +24,7 @@ export const FieldView = ({
       (
         <p
           className="whitespace-nowrap font-normal text-[#ffffff]"
-          style={{ fontSize: px(20), lineHeight: px(26) }}
+          style={{ fontSize: px(20), lineHeight: px(26), color: valueColor }}
         >
           {value}
         </p>
