@@ -337,9 +337,26 @@ export const Filter = () => {
                                             ? 'LUREICON'
                                             : 'SHORE';
 
-  const icons = useMemo(() => {
-    const isFoundElementType = type => !!allSections?.some(el => type.includes(el.type));
+  const isFoundElementType = useCallback(
+    type => {
+      const sectionGroupsIsOpenFiltered = locations
+        ?.flatMap(({ allowanceSectionGroups }) => allowanceSectionGroups)
+        .filter(sectionGroup => sectionGroup.isOpen === true);
 
+      const sectionsFromGroupsIsOpenFiltered = sectionGroupsIsOpenFiltered?.flatMap(
+        ({ sections }) => sections,
+      );
+
+      const foundSectorsFromSelectedLocations = sectionsFromGroupsIsOpenFiltered.filter(
+        section => section?.type === selectedLocations?.type,
+      );
+
+      return !!foundSectorsFromSelectedLocations?.some(el => type.includes(el.type));
+    },
+    [selectedLocations],
+  );
+
+  const icons = useMemo(() => {
     allSections?.map(section => {
       // eslint-disable-next-line no-param-reassign
       section.rates = selectedLocations?.prices?.find(
