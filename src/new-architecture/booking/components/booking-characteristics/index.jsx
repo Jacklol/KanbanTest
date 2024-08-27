@@ -109,7 +109,9 @@ const BookingCharacteristics = ({
           : [],
     [locationType, characteristics?.facilitiesRaw],
   );
-  console.log(characteristics, facilitiesItems);
+
+  console.log(characteristics);
+
   const fishingTypeItem = useMemo(
     () =>
       locationType === LocationTypes.FISHING && characteristics?.fishing
@@ -178,16 +180,36 @@ const BookingCharacteristics = ({
 
     // eslint-disable-next-line unicorn/no-array-for-each
     priceRate?.customRates?.forEach(rate => {
-      if (rate.chcked) {
+      if (rate.checked) {
         rates.push({ value: rate?.customRateId, label: rate?.name });
       }
     });
 
-    if (priceRate?.checkoutPenalty) {
+    if (priceRate?.cost?.length > 0 && priceRate?.cost !== '0') {
+      rates.push({ label: 'Стомость', value: priceRate?.cost, checkBox: false });
+    }
+
+    if (priceRate?.deposit?.length > 0 && priceRate?.deposit !== '0') {
+      rates.push({ label: 'Стоимость залога', value: priceRate?.deposit, checkBox: false });
+    }
+
+    if (priceRate?.damagePenalty?.length > 0 && priceRate?.damagePenalty !== '0') {
+      rates.push({ label: 'Штраф за порчу', value: priceRate?.damagePenalty, checkBox: false });
+    }
+
+    if (priceRate?.checkoutPenalty?.length > 0 && priceRate?.checkoutPenalty !== '0') {
       rates.push({
         label: 'Штраф за поздний выезд',
         value: priceRate.checkoutPenalty,
         fontSize: px(15),
+        checkBox: false,
+      });
+    }
+
+    if (priceRate?.objectCheckoutPenalty?.length > 0 && priceRate?.objectCheckoutPenalty !== '0') {
+      rates.push({
+        label: 'Штраф за поздний возврат',
+        value: priceRate?.objectCheckoutPenalty,
         checkBox: false,
       });
     }
