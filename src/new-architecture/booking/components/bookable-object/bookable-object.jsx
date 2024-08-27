@@ -1,7 +1,10 @@
 import { setObjectReservation } from '@actions/booking';
 import bgGreen from '@assets/images/bg-green-black.jpg';
-import { CustomAlert, Slider } from '@components';
+import { COLORS } from '@colors';
+import { CustomAlert } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
+import { px } from '@utils';
+import { format, subHours } from 'date-fns';
 import { px } from '@utils';
 import { format } from 'date-fns';
 import ru from 'date-fns/locale/ru';
@@ -45,7 +48,7 @@ export const BookableObject = () => {
   } = useBooking();
 
   const dataBookable = useMemo(() => {
-    const getFormatedTime = date => format(date, TIME_FORMAT);
+    const getFormatedTime = date => format(subHours(date, 3), TIME_FORMAT);
 
     const getFormatedDate = date => {
       const formattedDate = format(new Date(date), DATE_FORMAT, {
@@ -110,7 +113,7 @@ export const BookableObject = () => {
       sectorName: {
         title: 'Сектор',
         value: sections[0].number ?? '-',
-        color: '#39CA1C',
+        color: COLORS.greenStronglime,
       },
       dateStart: {
         title: 'РЕГИСТРАЦИЯ ЗАЕЗДА',
@@ -158,7 +161,7 @@ export const BookableObject = () => {
       reservationNumber: { title: 'НОМЕР БРОНИ / E-ticket', value: id || '-' },
       userName: {
         title: 'ВЛАДЕЛЕЦ БИЛЕТА',
-        value: userObjectData?.name,
+        value: `${userObjectData?.name} ${userObjectData?.surname}`,
       },
       cabinetId: { title: 'ID КАБИНЕТА ВЛАДЕЛЕЦ БИЛЕТА', value: object?.createdById ?? '-' },
       people: { title: 'ГОСТЕЙ', value: people ?? '-' },
@@ -758,7 +761,7 @@ export const BookableObject = () => {
                 fontSize: px(15),
                 lineHeight: px(18),
               }}
-              to={`/booking/${object?.id}/access-reservation`}
+              to={`/booking/${object?.id}/terms-and-conditions`}
             >
               Условиям
             </Link>

@@ -576,9 +576,10 @@ export const SectorSelection = () => {
                     if (calendarData?.startDate > 0) {
                       // eslint-disable-next-line unicorn/no-lonely-if
                       if (
-                        format(sectionFormated?.sectionAllowance?.openEnd, 'T') >
-                        format(calendarData?.startDate, 'T') <
-                        format(sectionFormated?.sectionAllowance?.openEnd, 'T')
+                        format(sectionFormated?.sectionAllowance?.openStart, 'T') >=
+                          format(calendarData?.startDate, 'T') &&
+                        format(calendarData?.startDate, 'T') <=
+                          format(sectionFormated?.sectionAllowance?.openEnd, 'T')
                       ) {
                         sectors.push(sectionFormated);
                       }
@@ -816,12 +817,12 @@ export const SectorSelection = () => {
           {
             id: sector?.id,
             startDate: moment().subtract(1, 'day').toISOString(),
-            endDate: sectionAllowance?.openStart,
+            endDate: moment(sectionAllowance?.openStart).subtract(1, 'day').toISOString(),
             type: ReservetionsTypes.DEFAULT,
           },
           {
             id: sector?.id,
-            startDate: sectionAllowance?.openEnd,
+            startDate: moment(sectionAllowance?.openEnd).add(1, 'day').toISOString(),
             endDate: moment().add(3, 'years').toISOString(),
             type: ReservetionsTypes.DEFAULT,
           },
