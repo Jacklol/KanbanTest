@@ -17,6 +17,7 @@ const ROUTES = [
   {
     path: '/object-feedback/:id',
     element: FeedbackPage,
+    private_: true,
   },
 ];
 
