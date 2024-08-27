@@ -5,8 +5,6 @@ import { CustomAlert } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { format, subHours } from 'date-fns';
-import { px } from '@utils';
-import { format } from 'date-fns';
 import ru from 'date-fns/locale/ru';
 import React, { useEffect, useMemo, useState } from 'react';
 import QRCode from 'react-qr-code';
