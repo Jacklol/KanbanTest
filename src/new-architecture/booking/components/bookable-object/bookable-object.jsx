@@ -710,11 +710,7 @@ export const BookableObject = () => {
             </div>
           ))}
         </div>
-        <div
-          style={{
-            paddingBottom: px(61),
-          }}
-        >
+        <div>
           <h4
             className="font-normal"
             style={{

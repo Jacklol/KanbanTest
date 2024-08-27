@@ -57,7 +57,7 @@ export const FieldGroupView = ({
               <p style={{ color: '#ffffff' }}>{option?.label}</p>
             </div>
           </div>
-          <Checkbox checked onChange={() => {}} />
+          <Checkbox checked onChange={() => {}} scrollDisable={scrollDisable} />
         </div>
       ))}
     </div>

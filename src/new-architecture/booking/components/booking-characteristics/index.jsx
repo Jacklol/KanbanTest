@@ -1,6 +1,9 @@
-import React, { useMemo } from 'react';
+import { Slider } from '@components';
+import Icon from '@components/Icon';
+import TypesIcon from '@types/TypesIcon';
+import { px } from '@utils';
+import React, { Fragment, useMemo, useState } from 'react';
 
-import { Slider } from '@/components';
 import { FieldGroupView } from '@/new-architecture/object/components/object-offers-modal/components';
 import {
   additionalConditionsForFishing,
@@ -16,13 +19,13 @@ import {
   typesOfFishingDestinations,
 } from '@/new-architecture/object/components/object-offers-modal/types';
 import COLORS from '@/new-architecture/theme/colors';
-import { px } from '@/new-architecture/utils';
 
 import {
   OBJECT_TYPE_FISHING_CHARACTERISTICS,
   OBJECT_TYPE_REST_CHARACTERISTICS,
 } from './constants/object-type-characteristics';
-import { getFacilityItemsFishing, getFacilityItemsRest } from './utils/facility-charactertics';
+import { eyeDarkButtonStyle } from './styles';
+import { getFacilityItemsFishing, getFacilityItemsRest } from './utils/facility-characteristics';
 
 const BookingCharacteristics = ({
   photos = [],
@@ -30,6 +33,12 @@ const BookingCharacteristics = ({
   locationType = null,
   characteristics = {},
 }) => {
+  const [showCharacteristics, setShowCharacteristics] = useState(true);
+
+  const toggleShowCharacteristics = () => {
+    setShowCharacteristics(prev => !prev);
+  };
+
   const landscapeItems = useMemo(
     () => landscape.filter(item => characteristics?.landscape?.includes(item?.value)),
     [characteristics?.landscape],
@@ -282,172 +291,201 @@ const BookingCharacteristics = ({
 
   return (
     <div style={{ paddingBottom: px(80), width: '100%' }}>
-      {photos?.length > 0 ? (
-        <div
-          className="z-2 relative"
-          style={{
-            paddingTop: px(20),
-            paddingLeft: 0,
-            paddingRight: 0,
-          }}
-        >
-          <p
-            className="container text-white"
-            style={{
-              marginBottom: px(9),
-              fontSize: px(32),
-              lineHeight: px(43),
-              padding: 0,
-            }}
-          >
-            Фото. Видео
-          </p>
-          <div
-            style={{
-              height: px(290),
-              width: `calc(100% + ${px(30)})`,
-              marginLeft: px(-15),
-              marginRight: px(-15),
-            }}
-          >
-            <Slider
-              images={photos?.map(photo => ({
-                type: 'image',
-                src: photo?.src,
-              }))}
-            />
-          </div>
-        </div>
-      ) : null}
-      {locationType !== undefined &&
-      locationType !== LocationTypes.SERVICE &&
-      schemas?.length > 0 ? (
-        <div style={{ paddingTop: px(20), paddingLeft: 0, paddingRight: 0, width: '100%' }}>
-          <p
-            className="container text-white"
-            style={{
-              marginBottom: px(9),
-              fontSize: px(32),
-              lineHeight: px(43),
-              padding: 0,
-            }}
-          >
-            На схеме
-          </p>
-          <div
-            style={{
-              height: px(290),
-              width: `calc(100% + ${px(30)})`,
-              marginLeft: px(-15),
-              marginRight: px(-15),
-            }}
-          >
-            <Slider
-              imageClickDisabled
-              images={schemas?.map(schema => ({
-                type: 'image',
-                src: schema.src,
-              }))}
-            />
-          </div>
-        </div>
-      ) : null}
-      <div style={{ paddingTop: px(20), width: '100%' }}>
-        <p
-          className="container text-white"
-          style={{
-            marginBottom: px(25),
-            fontSize: px(32),
-            lineHeight: px(43),
-            paddingLeft: 0,
-          }}
-        >
-          Характеристики
-        </p>
-        <div className="container flex flex-col" style={{ gap: px(40), padding: 0 }}>
-          {characteristics?.landscape?.length > 0 ? (
-            <FieldGroupView title="Ландшафт" items={landscapeItems} scrollDisable />
-          ) : null}
-          {objectTypeItems.length > 0 ? (
-            <FieldGroupView title="Тип объекта" items={objectTypeItems} scrollDisable />
-          ) : null}
-          {aquazoneItems?.length > 0 ? (
-            <FieldGroupView title="Аквазона" items={aquazoneItems} scrollDisable />
-          ) : null}
-          {recreationalServicesItems?.length > 0 ? (
-            <FieldGroupView title="Для отдыха" items={recreationalServicesItems} scrollDisable />
-          ) : null}
-          {facilitiesItems?.length > 0 ? (
-            <FieldGroupView title="Удобства в объекте" items={facilitiesItems} scrollDisable />
-          ) : null}
-          {fishingTypeItem?.length ? (
-            <FieldGroupView
-              radio
-              title="Рыбалка"
-              items={fishingTypeItem}
-              separatorForRadio={false}
-            />
-          ) : null}
-          {disciplineItems?.length > 0 ? (
-            <FieldGroupView title="Дисциплина" items={disciplineItems} scrollDisable />
-          ) : null}
-          {directionItems?.length > 0 ? (
-            <FieldGroupView title="Направление" items={disciplineItems} scrollDisable />
-          ) : null}
-          {additionalConditionsItems?.length > 0 ? (
-            <FieldGroupView title="Доп. условия" items={additionalConditionsItems} scrollDisable />
-          ) : null}
-          {fishTypeItems?.length > 0 ? (
-            <FieldGroupView title="Виды рыб" items={fishTypeItems} scrollDisable />
-          ) : null}
-          {tariffItems?.length > 0 ? (
-            <FieldGroupView
-              title={locationType === LocationTypes.FISHING ? 'Тариф для 1-го гостя' : 'Тариф'}
-              items={tariffItems}
-              scrollDisable
-            />
-          ) : null}
-          {paymentItems?.length > 0 ? (
-            <FieldGroupView title="Оплата при заезде" items={paymentItems} scrollDisable />
-          ) : null}
-          {refundItems?.length > 0 ? (
-            <FieldGroupView
-              title="Возврат денег"
-              options={{ subtitle: 'при бронировании. Период', noHide: true }}
-              items={refundItems}
-              scrollDisable
-            />
-          ) : null}
-          {discountItems?.length > 0 ? (
-            <FieldGroupView
-              title="Скидки при бронировании"
-              options={{ fontLabel: 20, noHide: true }}
-              items={discountItems}
-            />
-          ) : null}
-          {characteristics?.objectDescription?.length > 0 ? (
-            <div style={{ padding: 0 }}>
+      <div style={{ paddingTop: px(40), width: '100%' }}>
+        <button onClick={toggleShowCharacteristics} type="button" style={eyeDarkButtonStyle}>
+          <Icon
+            type={TypesIcon.EYEOPEN}
+            width={px(26.47)}
+            height={px(16.87)}
+            viewBox="0 0 26.47 16.87"
+          />
+        </button>
+      </div>
+      {showCharacteristics ? (
+        <>
+          {photos?.length > 0 ? (
+            <div
+              className="z-2 relative"
+              style={{
+                paddingTop: px(20),
+                paddingLeft: 0,
+                paddingRight: 0,
+              }}
+            >
               <p
                 className="container text-white"
                 style={{
-                  marginBottom: px(1),
+                  marginBottom: px(9),
                   fontSize: px(32),
                   lineHeight: px(43),
-                  paddingLeft: 0,
+                  padding: 0,
                 }}
               >
-                Описание
+                Фото. Видео
               </p>
-              <p
-                className="container text-white"
-                style={{ padding: 0, fontSize: px(15), lineHeight: px(20), fontWeight: 'lighter' }}
+              <div
+                style={{
+                  height: px(290),
+                  width: `calc(100% + ${px(30)})`,
+                  marginLeft: px(-15),
+                  marginRight: px(-15),
+                }}
               >
-                {characteristics?.objectDescription}
-              </p>
+                <Slider
+                  images={photos?.map(photo => ({
+                    type: 'image',
+                    src: photo?.src,
+                  }))}
+                />
+              </div>
             </div>
           ) : null}
-        </div>
-      </div>
+          {locationType !== undefined &&
+          locationType !== LocationTypes.SERVICE &&
+          schemas?.length > 0 ? (
+            <div style={{ paddingTop: px(20), paddingLeft: 0, paddingRight: 0, width: '100%' }}>
+              <p
+                className="container text-white"
+                style={{
+                  marginBottom: px(9),
+                  fontSize: px(32),
+                  lineHeight: px(43),
+                  padding: 0,
+                }}
+              >
+                На схеме
+              </p>
+              <div
+                style={{
+                  height: px(290),
+                  width: `calc(100% + ${px(30)})`,
+                  marginLeft: px(-15),
+                  marginRight: px(-15),
+                }}
+              >
+                <Slider
+                  imageClickDisabled
+                  images={schemas?.map(schema => ({
+                    type: 'image',
+                    src: schema.src,
+                  }))}
+                />
+              </div>
+            </div>
+          ) : null}
+          <div style={{ paddingTop: px(20), width: '100%' }}>
+            <p
+              className="container text-white"
+              style={{
+                marginBottom: px(25),
+                fontSize: px(32),
+                lineHeight: px(43),
+                paddingLeft: 0,
+              }}
+            >
+              Характеристики
+            </p>
+            <div className="container flex flex-col" style={{ gap: px(40), padding: 0 }}>
+              {characteristics?.landscape?.length > 0 ? (
+                <FieldGroupView title="Ландшафт" items={landscapeItems} scrollDisable />
+              ) : null}
+              {objectTypeItems.length > 0 ? (
+                <FieldGroupView title="Тип объекта" items={objectTypeItems} scrollDisable />
+              ) : null}
+              {aquazoneItems?.length > 0 ? (
+                <FieldGroupView title="Аквазона" items={aquazoneItems} scrollDisable />
+              ) : null}
+              {recreationalServicesItems?.length > 0 ? (
+                <FieldGroupView
+                  title="Для отдыха"
+                  items={recreationalServicesItems}
+                  scrollDisable
+                />
+              ) : null}
+              {facilitiesItems?.length > 0 ? (
+                <FieldGroupView title="Удобства в объекте" items={facilitiesItems} scrollDisable />
+              ) : null}
+              {fishingTypeItem?.length ? (
+                <FieldGroupView
+                  radio
+                  title="Рыбалка"
+                  items={fishingTypeItem}
+                  separatorForRadio={false}
+                  scrollDisable
+                />
+              ) : null}
+              {disciplineItems?.length > 0 ? (
+                <FieldGroupView title="Дисциплина" items={disciplineItems} scrollDisable />
+              ) : null}
+              {directionItems?.length > 0 ? (
+                <FieldGroupView title="Направление" items={disciplineItems} scrollDisable />
+              ) : null}
+              {additionalConditionsItems?.length > 0 ? (
+                <FieldGroupView
+                  title="Доп. условия"
+                  items={additionalConditionsItems}
+                  scrollDisable
+                />
+              ) : null}
+              {fishTypeItems?.length > 0 ? (
+                <FieldGroupView title="Виды рыб" items={fishTypeItems} scrollDisable />
+              ) : null}
+              {tariffItems?.length > 0 ? (
+                <FieldGroupView
+                  title={locationType === LocationTypes.FISHING ? 'Тариф для 1-го гостя' : 'Тариф'}
+                  items={tariffItems}
+                  scrollDisable
+                />
+              ) : null}
+              {paymentItems?.length > 0 ? (
+                <FieldGroupView title="Оплата при заезде" items={paymentItems} scrollDisable />
+              ) : null}
+              {refundItems?.length > 0 ? (
+                <FieldGroupView
+                  title="Возврат денег"
+                  options={{ subtitle: 'при бронировании. Период', noHide: true }}
+                  items={refundItems}
+                  scrollDisable
+                />
+              ) : null}
+              {discountItems?.length > 0 ? (
+                <FieldGroupView
+                  title="Скидки при бронировании"
+                  options={{ fontLabel: 20, noHide: true }}
+                  items={discountItems}
+                  scrollDisable
+                />
+              ) : null}
+              {characteristics?.objectDescription?.length > 0 ? (
+                <div style={{ padding: 0 }}>
+                  <p
+                    className="container text-white"
+                    style={{
+                      marginBottom: px(1),
+                      fontSize: px(32),
+                      lineHeight: px(43),
+                      paddingLeft: 0,
+                    }}
+                  >
+                    Описание
+                  </p>
+                  <p
+                    className="container text-white"
+                    style={{
+                      padding: 0,
+                      fontSize: px(15),
+                      lineHeight: px(20),
+                      fontWeight: 'lighter',
+                    }}
+                  >
+                    {characteristics?.objectDescription}
+                  </p>
+                </div>
+              ) : null}
+            </div>
+          </div>
+        </>
+      ) : null}
     </div>
   );
 };
