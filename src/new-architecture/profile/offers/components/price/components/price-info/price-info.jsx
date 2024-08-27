@@ -131,7 +131,6 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
   }, [JSON.stringify(currentPriceGroup)]);
 
   useEffect(() => {
-    // eslint-disable-next-line no-restricted-syntax
     for (const currentCustomRate of currentCustomRates) {
       if (
         customRates.filter(customRate => customRate.name === currentCustomRate.name).length === 0
@@ -147,10 +146,10 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
             },
           ],
         });
+        return;
       }
     }
     if (Array.isArray(customRates)) {
-      // eslint-disable-next-line no-restricted-syntax
       for (const customRate of customRates) {
         if (
           currentCustomRates.filter(currentCustomRate => currentCustomRate.name === customRate.name)
