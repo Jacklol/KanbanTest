@@ -332,6 +332,7 @@ const BookingCharacteristics = ({
                 }}
               >
                 <Slider
+                  mode="modal"
                   images={photos?.map(photo => ({
                     type: 'image',
                     src: photo?.src,
@@ -364,6 +365,7 @@ const BookingCharacteristics = ({
                 }}
               >
                 <Slider
+                  mode="modal"
                   imageClickDisabled
                   images={schemas?.map(schema => ({
                     type: 'image',
