@@ -1,13 +1,9 @@
+import { deleteSection } from '@api/section';
+import { LoaderComponent } from '@components';
+import { Button } from '@components/button';
+import { alphabet, assistantData, sectorData } from '@constants/Component/date-picker';
 import React, { useEffect, useMemo, useState } from 'react';
 
-import { deleteSection } from '../../../../../../../api/section';
-import { LoaderComponent } from '../../../../../../../components';
-import { Button } from '../../../../../../../components/button';
-import {
-  alphabet,
-  assistantData,
-  sectorData,
-} from '../../../../../../../constants/Component/date-picker';
 import { useDidMountEffect } from '../../../../../../hooks';
 import { Picker, Popup } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
@@ -40,7 +36,6 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
   const [showNumberPicker, setShowNumberPicker] = useState();
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [creation, setCreation] = useState(!defaultSector);
-  // const [loading, setLoading] = useState(false);
   const [error, setError] = useState();
   const [isLoading, setIsLoading] = useState(false);
 
@@ -224,7 +219,6 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
           height={60}
           borderRadius={0}
           disabled={isLoading}
-          // onClick={sectorId ? updateData : sendData}
           onClick={() => {
             if (!validate()) return;
             setIsLoading(true);
@@ -234,10 +228,11 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
               creation ? undefined : defaultSector?.id,
             )
               ?.then(() =>
-                updateProfile().then(() => {
-                  console.error('TEST THERE');
-                  onClose();
-                }),
+                updateProfile()
+                  .then(() => {
+                    onClose();
+                  })
+                  .catch(error_ => console.error(error_)),
               )
               .finally(() => setIsLoading(false));
           }}

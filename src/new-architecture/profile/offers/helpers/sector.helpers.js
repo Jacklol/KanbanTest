@@ -7,7 +7,8 @@ export const arrayToObject = arr =>
       ? Object.assign(...arr.map(k => ({ [k]: true })))
       : { [arr]: true };
 
-export const objectToArray = obj => Object?.keys(obj)?.filter(key => key !== 'id');
+export const objectToArray = obj =>
+  Object?.keys(obj)?.filter(key => key !== 'id' && key !== 'number');
 
 export const mapSectorToFields = (sector, locations, selectedLocationId) => {
   const def = INITIAL_STATE?.sectorFields;

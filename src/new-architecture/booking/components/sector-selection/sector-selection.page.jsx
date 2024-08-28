@@ -4,7 +4,7 @@ import { setObjectReservationsPreview } from '@actions/booking';
 import { surchargeReservation } from '@api/booking';
 import bgBlue from '@assets/images/bg-blue.jpg';
 import { ClosePopupLine } from '@assets/svgs/close-popup-line';
-import COLORS from '@colors';
+import { COLORS } from '@colors';
 import { CustomAlert } from '@components';
 import { Checkbox } from '@components/checkbox';
 import { Search } from '@components/search';
@@ -1460,14 +1460,21 @@ export const SectorSelection = () => {
     resetSelectedData();
   }, [isObjectSearch]);
 
-  useLayoutEffect(() => {
-    setTimeout(() => {
-      if (calendarData?.startDate !== null && calendarData?.endDate !== null) {
-        controller?.jumpToDate(new Date(calendarData?.startDate));
-      }
-    });
-  }, [showCalendarModal]);
-
+  // TODO: remove after ask klient
+  // useLayoutEffect(() => {
+  //   setTimeout(() => {
+  //     if (calendarData?.startDate !== null && calendarData?.endDate !== null) {
+  //       controller?.jumpToDate(new Date(calendarData?.startDate));
+  //     }
+  //   });
+  // }, [showCalendarModal]);
+  const moveToDateFromCalendarHandler = () => {
+    if (calendarData?.startDate !== null && calendarData?.endDate !== null) {
+      controller?.jumpToDate(new Date(calendarData?.startDate));
+    } else {
+      controller.jumpToDate(new Date());
+    }
+  };
   return (
     <main>
       {showCalendarModal ? null : (
@@ -1517,7 +1524,13 @@ export const SectorSelection = () => {
                 <button
                   className="flex items-center justify-center"
                   type="button"
-                  onClick={() => setIsObjectSearch(false)}
+                  onClick={() => {
+                    setIsObjectSearch(false);
+                    // TODO: ask obout it form client
+                    if (!isObjectSearch) {
+                      moveToDateFromCalendarHandler();
+                    }
+                  }}
                   style={{
                     width: px(45),
                     height: px(45),
@@ -1536,6 +1549,10 @@ export const SectorSelection = () => {
                   type="button"
                   onClick={() => {
                     setIsObjectSearch(true);
+                    // TODO: ask obout it form client
+                    if (isObjectSearch) {
+                      moveToDateFromCalendarHandler();
+                    }
                   }}
                   style={{
                     width: px(45),
