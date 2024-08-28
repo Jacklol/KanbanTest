@@ -138,7 +138,16 @@ export const Day = ({
       {...props}
     >
       {events.map(event => {
-        const { id, startDate, endDate, color, icon, canBookFirstDay, canBookLastDay } = event;
+        const {
+          id,
+          startDate,
+          endDate,
+          color,
+          icon,
+          canBookFirstDay,
+          canBookLastDay,
+          iconOpacity,
+        } = event;
 
         if (
           isEqual(noTime(startDate), noTime(endDate)) ||
@@ -158,6 +167,7 @@ export const Day = ({
                 zIndex: 1,
                 width: px(30),
                 height: px(30),
+                opacity: iconOpacity ? 0.3 : 1,
               }}
             >
               {icon?.()}

@@ -111,10 +111,7 @@ export const Calendar = ({
     [startHours, startMinutes, endHours, endMinutes],
   );
 
-  const multiple = useMemo(
-    () => (defaultMultiple || ownerView) && !isNextDay,
-    [defaultMultiple, ownerView, isNextDay],
-  );
+  const multiple = useMemo(() => defaultMultiple || ownerView, [defaultMultiple, ownerView]);
 
   const wrapperHeight = useMemo(
     () =>
@@ -267,18 +264,30 @@ export const Calendar = ({
       if (multiple) {
         if (!startDate && !endDate) {
           setStartDate(noTimeDate);
-          setEndDate(noTimeDate);
+          if (isNextDay) setEndDate(addDays(noTimeDate, 1));
+          else setEndDate(noTimeDate);
           return;
         }
 
-        if (isEqual(noTimeDate, noTimeStartDate) && isEqual(noTimeDate, noTimeEndDate)) {
-          setStartDate(null);
-          setEndDate(null);
+        if (isEqual(noTimeDate, noTimeStartDate)) {
+          if (
+            isEqual(noTimeDate, noTimeEndDate) ||
+            (isEqual(addDays(noTimeDate, 1), noTimeEndDate) && isNextDay)
+          ) {
+            setStartDate(null);
+            setEndDate(null);
+          }
           return;
         }
 
         if (isEqual(noTimeDate, noTimeStartDate)) setStartDate(addDays(startDate, 1));
-        if (isEqual(noTimeDate, noTimeEndDate)) setEndDate(subDays(endDate, 1));
+        if (isEqual(noTimeDate, noTimeEndDate)) {
+          if (isNextDay) setEndDate(addDays(endDate, 1));
+          else setEndDate(subDays(endDate, 1));
+        }
+        if (isEqual(noTimeDate, subDays(noTimeEndDate, 1)) && isNextDay) {
+          setEndDate(subDays(endDate, 1));
+        }
 
         if (differenceInDays(noTimeDate, noTimeEndDate) === 1) {
           setEndDate(noTimeDate);
@@ -400,7 +409,7 @@ export const Calendar = ({
         style={{
           height: horizontal ? 'unset' : wrapperHeight,
           paddingBottom: px(24),
-          overflowY: horizontal || noScroll ? 'hidden' : 'auto',
+          overflowY: noScroll ? 'hidden' : horizontal ? 'unset' : 'auto',
           overflowX: 'visible',
           marginLeft: px(-5),
           marginRight: px(-10),

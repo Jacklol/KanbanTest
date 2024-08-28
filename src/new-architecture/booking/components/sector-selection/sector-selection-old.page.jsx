@@ -59,8 +59,8 @@ import { useBooking } from '../../hooks';
 import { Calendar } from '../../shared/calendar';
 import { CalendarWrapper } from '../../shared/calendar-wrapper';
 import { Header } from '../../shared/header';
-import { Sector } from '../sector';
 import { IconInMenu } from '../../shared/icon-in-menu';
+import { Sector } from '../sector';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
