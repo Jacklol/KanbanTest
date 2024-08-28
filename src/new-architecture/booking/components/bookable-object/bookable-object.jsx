@@ -285,11 +285,10 @@ export const BookableObject = () => {
   }, [pathname]);
 
   useEffect(() => {
-    let timeout;
     const sector = dataBookable?.sector;
 
     if (Number.isInteger(sector?.id)) {
-      timeout = setTimeout(() => {
+      Promise.resolve().then(() => {
         setBooking(
           {
             selectedLocationId: sector?.location?.id,
@@ -297,11 +296,9 @@ export const BookableObject = () => {
           },
           0,
         );
-        // used to
+        // used to comprehend react state race conditions
       }, 0);
     }
-
-    return () => clearTimeout(timeout);
   }, [dataBookable?.sector, setBooking]);
 
   useEffect(() => {
