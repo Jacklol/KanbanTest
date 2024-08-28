@@ -420,7 +420,7 @@ const BookingCharacteristics = ({
               {facilitiesItems?.length > 0 ? (
                 <FieldGroupView title="Удобства в объекте" items={facilitiesItems} scrollDisable />
               ) : null}
-              {fishingTypeItem?.length ? (
+              {fishingTypeItem?.length > 0 ? (
                 <FieldGroupView
                   radio
                   title="Рыбалка"

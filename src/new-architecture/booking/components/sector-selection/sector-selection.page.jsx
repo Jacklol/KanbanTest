@@ -1388,17 +1388,9 @@ export const SectorSelection = () => {
 
           const accessReservationLocationState = { previewObjectData: responseData };
 
-          if (!isUserOwnerObject) {
-            navigate(`/booking/${object.id}/access-reservation`, {
-              state: accessReservationLocationState,
-            });
-          }
-
-          if (isUserOwnerObject) {
-            navigate(`/booking/${object.id}/access-reservation`, {
-              state: accessReservationLocationState,
-            });
-          }
+          navigate(`/booking/${object.id}/access-reservation`, {
+            state: accessReservationLocationState,
+          });
 
           setBooking({
             previewObjectData: responseData,

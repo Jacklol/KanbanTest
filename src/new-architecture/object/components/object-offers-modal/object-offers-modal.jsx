@@ -1,10 +1,8 @@
 import offersBackground from '@assets/images/offers-bg.png';
 import { Slider } from '@components/slider';
+import checkBookingAvailability from '@helpers/booking/checkBookingAvailability';
 import { px } from '@utils';
-import moment from 'moment';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-
-import checkBookingAvailability from '@/helpers/booking/checkBookingAvailability';
 
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { sortOptions } from '../../../constants/sort-options';
