@@ -57,7 +57,7 @@ const BookingCharacteristics = ({
         {
           label: 'Вместимость',
           key: 'capacity',
-          value: characteristics?.objectTypeRaw.number,
+          number: characteristics?.objectTypeRaw.number,
           checkBox: false,
         },
       ].filter(
@@ -73,7 +73,7 @@ const BookingCharacteristics = ({
         {
           label: 'Вместимость',
           key: 'capacity',
-          value: characteristics?.objectTypeRaw.number,
+          number: characteristics?.objectTypeRaw.number,
           checkBox: false,
         },
       ].filter(
@@ -201,12 +201,17 @@ const BookingCharacteristics = ({
     }
 
     if (priceRate?.damagePenalty?.length > 0 && priceRate?.damagePenalty !== '0') {
-      rates.push({ label: 'Штраф за порчу', value: priceRate?.damagePenalty, checkBox: false });
+      rates.push({
+        label: 'Штраф за порчу',
+        value: priceRate?.damagePenalty,
+        checkBox: false,
+        fontSize: px(15),
+      });
     }
 
     if (priceRate?.checkoutPenalty?.length > 0 && priceRate?.checkoutPenalty !== '0') {
       rates.push({
-        label: 'Штраф за поздний выезд',
+        label: 'Штраф за поздний выезд (1 час)',
         value: priceRate.checkoutPenalty,
         fontSize: px(15),
         checkBox: false,
@@ -215,8 +220,9 @@ const BookingCharacteristics = ({
 
     if (priceRate?.objectCheckoutPenalty?.length > 0 && priceRate?.objectCheckoutPenalty !== '0') {
       rates.push({
-        label: 'Штраф за поздний возврат',
+        label: 'Штраф за поздний возврат (1 час)',
         value: priceRate?.objectCheckoutPenalty,
+        fontSize: px(15),
         checkBox: false,
       });
     }
@@ -291,12 +297,21 @@ const BookingCharacteristics = ({
     <div style={{ paddingBottom: px(80), width: '100%' }}>
       <div style={{ paddingTop: px(40), width: '100%' }}>
         <button onClick={toggleShowCharacteristics} type="button" style={eyeDarkButtonStyle}>
-          <Icon
-            type={TypesIcon.EYEOPEN}
-            width={px(26.47)}
-            height={px(16.87)}
-            viewBox="0 0 26.47 16.87"
-          />
+          {showCharacteristics ? (
+            <Icon
+              type={TypesIcon.EYEOPEN}
+              width={px(26.47)}
+              height={px(16.87)}
+              viewBox="0 0 26.47 16.87"
+            />
+          ) : (
+            <Icon
+              type={TypesIcon.EYECLOSE}
+              width={px(26.47)}
+              height={px(16.87)}
+              viewBox="0 0 26.47 16.87"
+            />
+          )}
         </button>
       </div>
       {showCharacteristics ? (

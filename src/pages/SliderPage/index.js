@@ -1,14 +1,6 @@
-import { debounce } from 'lodash';
+import { SliderModal } from '@components/SliderModal';
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch';
-import { Autoplay, Navigation, Pagination, Zoom } from 'swiper/modules';
-import { Swiper, SwiperSlide } from 'swiper/react';
-
-import { Icon } from '../../components/Icon';
-import { px } from '../../constants/Px';
-import { TypesIcon } from '../../types/TypesIcon';
-import { SliderModal } from '@components/SliderModal';
 
 export const SliderPage = () => {
   const navigate = useNavigate();

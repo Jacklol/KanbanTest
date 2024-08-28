@@ -1,6 +1,5 @@
 import { debounce } from 'lodash';
 import React, { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
 import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch';
 import { Autoplay, Navigation, Pagination, Zoom } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -41,12 +40,6 @@ export const SliderModal = ({ open, onClose, loop = false, images = [] }) => {
 
     return onCloseModal;
   }, [open]);
-
-  const { pathname } = useLocation();
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
 
   const swiper = useRef();
 
