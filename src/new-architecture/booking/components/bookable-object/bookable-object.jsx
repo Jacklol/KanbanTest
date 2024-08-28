@@ -1,7 +1,7 @@
 import { setObjectReservation } from '@actions/booking';
 import bgGreen from '@assets/images/bg-green-black.jpg';
 import { COLORS } from '@colors';
-import { CustomAlert } from '@components';
+import { CustomAlert, LoaderComponent } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { format, subHours } from 'date-fns';
@@ -24,7 +24,7 @@ const TIME_FORMAT = 'HH:mm';
 const DATE_FORMAT = 'EEE, dd MMM';
 
 export const BookableObject = () => {
-  const { pathname } = useLocation();
+  const { pathname, state: locationState } = useLocation();
   const [showTimerAlert, setShowTimerAlert] = useState(false);
   const [showTimerFullAlert, setShowTimerFullAlert] = useState(false);
 
@@ -35,15 +35,24 @@ export const BookableObject = () => {
     data: {
       object,
       ticketId,
-      previewObjectData,
+      previewObjectData: previewObjectDataState,
       dataForReservation,
       reservationFromId,
       user,
       selectedSectorId,
       selectedLocationId,
       locations,
+      loading: bookingLoading,
     },
+    setData: setBooking,
   } = useBooking();
+
+  const previewObjectDataLocation = locationState?.previewObjectData || null;
+
+  const previewObjectData =
+    typeof previewObjectDataState === 'object'
+      ? previewObjectDataState
+      : previewObjectDataLocation || null;
 
   const dataBookable = useMemo(() => {
     const getFormatedTime = date => format(subHours(date, 3), TIME_FORMAT);
@@ -170,11 +179,12 @@ export const BookableObject = () => {
       checkNumber: { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: '-' },
       locationType: sections[0]?.location?.type,
       priceRate,
+      sector: sections?.[0] || null,
     };
 
     // eslint-disable-next-line consistent-return
     return data;
-  }, [previewObjectData, reservationFromId]);
+  }, [previewObjectData, reservationFromId, object, ticketId]);
 
   const currentSector = useMemo(() => {
     if (ticketId?.length > 0 && typeof reservationFromId === 'object') {
@@ -272,6 +282,26 @@ export const BookableObject = () => {
   }, [pathname]);
 
   useEffect(() => {
+    let timeout;
+    const sector = dataBookable?.sector;
+
+    if (Number.isInteger(sector?.id)) {
+      timeout = setTimeout(() => {
+        setBooking(
+          {
+            selectedLocationId: sector?.location?.id,
+            selectedSectorId: sector?.id,
+          },
+          0,
+        );
+        // used to
+      }, 0);
+    }
+
+    return () => clearTimeout(timeout);
+  }, [dataBookable?.sector, setBooking]);
+
+  useEffect(() => {
     const currentTime = new Date();
 
     const createdAt = new Date(previewObjectData?.createdAt);
@@ -290,7 +320,9 @@ export const BookableObject = () => {
     }
   }, []);
 
-  return (
+  return bookingLoading ? (
+    <LoaderComponent />
+  ) : (
     <main style={{ background: 'none' }}>
       <div
         style={{
@@ -907,12 +939,14 @@ export const BookableObject = () => {
             </div>
           </div>
         )}
-        <BookingCharacteristics
-          photos={currentSector?.photos}
-          schemas={currentSector?.schemas}
-          locationType={dataBookable?.locationType}
-          characteristics={currentSector}
-        />
+        {Number.isInteger(currentSector?.id) ? (
+          <BookingCharacteristics
+            photos={currentSector?.photos}
+            schemas={currentSector?.schemas}
+            locationType={dataBookable?.locationType}
+            characteristics={currentSector}
+          />
+        ) : null}
       </div>
       <ScrollButtonsContainer>
         {ticketId ? (

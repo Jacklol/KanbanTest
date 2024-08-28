@@ -12,6 +12,8 @@ import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
 
 export const AccessReservation = () => {
+  const location = useLocation();
+
   const [userCartHolder, setUserCartHolder] = useState(null);
   const [inputValue, setInputValue] = useState(false);
   const navigate = useNavigate();
@@ -389,7 +391,9 @@ export const AccessReservation = () => {
           }}
           type="button"
           onClick={() => {
-            navigate(`/booking/${object?.id}/bookable-object/preview`);
+            navigate(`/booking/${object?.id}/bookable-object/preview`, {
+              state: { previewObjectData: location.state?.previewObjectData },
+            });
           }}
         >
           Согласен

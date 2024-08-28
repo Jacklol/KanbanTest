@@ -119,8 +119,6 @@ const BookingCharacteristics = ({
     [locationType, characteristics?.facilitiesRaw],
   );
 
-  console.log(characteristics);
-
   const fishingTypeItem = useMemo(
     () =>
       locationType === LocationTypes.FISHING && characteristics?.fishing
