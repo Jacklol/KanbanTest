@@ -196,13 +196,16 @@ export const BookableObject = () => {
         return null;
       }
 
-      return mapSectorToFields(
-        locations
-          ?.find(location => location.id === locationId)
-          ?.sections?.find(el => el.id === sectionId),
-        locations,
-        locationId,
-      );
+      return {
+        ...mapSectorToFields(
+          locations
+            ?.find(location => location.id === locationId)
+            ?.sections?.find(el => el.id === sectionId),
+          locations,
+          locationId,
+        ),
+        priceRate: dataBookable?.priceRate || null,
+      };
     }
     if (
       !Array.isArray(locations) ||
