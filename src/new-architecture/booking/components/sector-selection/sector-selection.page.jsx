@@ -448,7 +448,7 @@ export const SectorSelection = () => {
               let caughtValueWithSale = Number(selectedPriceData?.caughtValue);
               let sale = 1;
 
-              if (discount) {
+              if (discount && sectionDiscount?.caughtValue) {
                 sale = Number(sectionDiscount?.caughtValue.replaceAll('%', '')) / 100;
               }
 
@@ -469,7 +469,7 @@ export const SectorSelection = () => {
               let withoutNormValueWithSale = Number(selectedPriceData?.withoutNormValue);
               let sale = 1;
 
-              if (discount) {
+              if (discount && sectionDiscount?.withoutNormValue !== null) {
                 sale = Number(sectionDiscount?.withoutNormValue?.replaceAll('%', '')) / 100;
               }
 
@@ -490,7 +490,7 @@ export const SectorSelection = () => {
               let withNormValueWithPromotion = Number(selectedPriceData?.withNormValue);
               let sale = 1;
 
-              if (discount) {
+              if (discount && sectionDiscount?.withNormValue !== null) {
                 sale = Number(sectionDiscount?.withNormValue?.replaceAll('%', '')) / 100;
               }
 
@@ -514,7 +514,8 @@ export const SectorSelection = () => {
             let helperCostWithSale = Number(selectedPriceData?.helpValue) ?? 0;
 
             let heplersSale = 1;
-            if (discount) {
+
+            if (discount && sectionDiscount?.helpValue !== null) {
               heplersSale = Number(sectionDiscount?.helpValue?.replaceAll('%', '')) / 100;
             }
 
