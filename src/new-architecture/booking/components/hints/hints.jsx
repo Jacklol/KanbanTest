@@ -77,7 +77,7 @@ export const Hints = () => (
           </div>
         ))}
       </div>
-      <div style={{ padding: `${px(0)} ${px(26)} ${px(0)} ${px(15)}`, marginBottom: px(19) }}>
+      <div style={{ padding: `${px(0)} ${px(23)} ${px(0)} ${px(15)}`, marginBottom: px(19) }}>
         {/* FIRST SECTOR */}
         <div
           className="flex items-center justify-between"
@@ -89,6 +89,7 @@ export const Hints = () => (
               height: px(90),
               borderRadius: px(15),
               border: `${px(1)} solid #444444`,
+              flexShrink: 0,
             }}
             className="relative"
           >
@@ -152,6 +153,7 @@ export const Hints = () => (
               height: px(90),
               borderRadius: px(15),
               border: `${px(1)} solid #444444`,
+              flexShrink: 0,
             }}
             className="relative"
           >
