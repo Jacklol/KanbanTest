@@ -1325,10 +1325,8 @@ export const SectorSelection = () => {
       counterService,
       counterGuests,
       counterHelpers,
-      customRates,
-      configTariff: { isCaughtValue, withNorm, withoutNorm },
+      configTariff: { isCaughtValue, withNorm, withoutNorm, custumTarifData },
     } = filterData ?? {};
-
     const data = {
       sectionId: selectedSector?.id,
       rateId: selectedRatesId,
@@ -1342,7 +1340,7 @@ export const SectorSelection = () => {
       isCaught: isCaughtValue ?? false,
       isWithoutNorm: withoutNorm ?? false,
       isWithNorm: withNorm ?? false,
-      optionIds: customRates ? [customRates?.filter(item => item.checked === true)?.id] : [],
+      optionIds: custumTarifData?.checkeCustomRateId ? [custumTarifData?.checkeCustomRateId] : [],
     };
 
     setBooking({
