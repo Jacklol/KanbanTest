@@ -911,6 +911,9 @@ export const SectorSelection = () => {
 
           return null;
         },
+        iconOpacity:
+          item?.type === ReservetionsTypes.SPORT &&
+          (item?.competitionId === undefined || item?.competitionId === null),
         color:
           (item?.type === ReservetionsTypes.PAUSE && '#FAFA06') ||
           (item?.type === ReservetionsTypes.SPORT && '#FE00FF') ||
