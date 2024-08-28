@@ -52,7 +52,7 @@ export const ReservationStatusCard = ({ reserve }) => {
   );
 
   const navigateToObjectReviewHandler = () =>
-    navigate('/object-feedback', { state: { eventId: object?.id } });
+    navigate(`/object-feedback/${object?.id}`, { state: { eventId: object?.id } });
 
   const isGuestBlocked = useMemo(
     () =>

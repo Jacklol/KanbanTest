@@ -173,7 +173,7 @@ export const ObjectPage = () => {
   ];
   const icons = ['shore', 'canopy', 'house', 'free', 'ice'];
 
-  const navigateToFeedbackPage = () => navigate('/object-feedback');
+  const navigateToFeedbackPage = () => navigate(`/object-feedback/${object?.id}`);
 
   if (object && object?.status === cabinetStatusTypes.BLOCKED)
     navigate('/holiday', {

@@ -205,7 +205,7 @@ export const GuidePage = () => {
                 style={{ gap: px(4.7) }}
                 aria-hidden
                 onClick={() => {
-                  navigate(`/guide-feedback`);
+                  navigate(`/guide-feedback/${cabinet?.id}`);
                 }}
               >
                 {[1, 2, 3, 4, 5].map(e => (

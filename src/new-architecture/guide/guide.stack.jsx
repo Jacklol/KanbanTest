@@ -22,8 +22,9 @@ const ROUTES = [
     element: GuideOffersEditPage,
   },
   {
-    path: '/guide-feedback',
+    path: '/guide-feedback/:id',
     element: FeedbackPage,
+    private_: true,
   },
   {
     path: '/guide/offers/:id',
