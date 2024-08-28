@@ -33,6 +33,8 @@ export const UserFeedbackPage = () => {
     localStorage.setItem('feedbackState', JSON.stringify(state));
   }, [state]);
 
+  const feedbackState = JSON.parse(localStorage.getItem('feedbackState'));
+
   const arr = [1, 2, 3, 4, 5];
 
   const onSubmit = async e => {
@@ -47,9 +49,8 @@ export const UserFeedbackPage = () => {
         silence,
         payment,
         rules,
-        reservationId:
-          state.reservationId || JSON.parse(localStorage.getItem('feedbackState'))?.reservationId,
-        profileId: state.profileId || JSON.parse(localStorage.getItem('feedbackState'))?.profileId,
+        reservationId: feedbackState?.reservationId,
+        profileId: feedbackState?.profileId,
       });
       navigate(-1);
     } catch (error) {
@@ -62,13 +63,8 @@ export const UserFeedbackPage = () => {
   const isRatingListFull = !Object.values(estimate).every(num => num > 0);
 
   useEffect(() => {
-    if (
-      (state.profileId || JSON.parse(localStorage.getItem('feedbackState'))?.profileId) &&
-      !(state.editable || JSON.parse(localStorage.getItem('feedbackState'))?.editable)
-    )
-      getFeedbackAverage(
-        state?.profileId || JSON.parse(localStorage.getItem('feedbackState'))?.profileId,
-      ).then(res => {
+    if (feedbackState?.profileId && !feedbackState?.editable)
+      getFeedbackAverage(feedbackState?.profileId).then(res => {
         const {
           guarantees_average,
           cleanliness_average,
@@ -87,10 +83,7 @@ export const UserFeedbackPage = () => {
         ]);
       });
     else
-      getFeedbackAverage(
-        state?.profileId || JSON.parse(localStorage.getItem('feedbackState'))?.profileId,
-        state?.eventId || JSON.parse(localStorage.getItem('feedbackState'))?.eventId,
-      ).then(res => {
+      getFeedbackAverage(feedbackState?.profileId, feedbackState?.eventId).then(res => {
         const { guarantees_average } = res.data.data;
         if (guarantees_average === 0) setShowDeleteButton(false);
         else setShowDeleteButton(true);
@@ -214,9 +207,8 @@ export const UserFeedbackPage = () => {
         <CustomAlert
           onClickButtonSubmit={async () => {
             await deleteFeedback({
-              eventId: state.eventId || JSON.parse(localStorage.getItem('feedbackState'))?.eventId,
-              profileId:
-                state.profileId || JSON.parse(localStorage.getItem('feedbackState'))?.profileId,
+              eventId: feedbackState?.eventId,
+              profileId: feedbackState?.profileId,
             });
             setShowDelete(false);
           }}
