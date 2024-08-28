@@ -1340,7 +1340,7 @@ export const SectorSelection = () => {
       isCaught: isCaughtValue ?? false,
       isWithoutNorm: withoutNorm ?? false,
       isWithNorm: withNorm ?? false,
-      optionIds: [custumTarifData?.checkeCustomRateId] ?? [],
+      optionIds: custumTarifData?.checkeCustomRateId ? [custumTarifData?.checkeCustomRateId] : [],
     };
 
     setBooking({
