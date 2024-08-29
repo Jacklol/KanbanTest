@@ -570,14 +570,13 @@ export const SectorSelection = () => {
                     sectors.push(sectionFormated);
                   }
                 }
-
                 if (!isObjectSearch) {
                   if (!sectionFormated?.sectionAllowance?.isBlocked) {
                     // eslint-disable-next-line unicorn/no-lonely-if
                     if (calendarData?.startDate > 0) {
                       // eslint-disable-next-line unicorn/no-lonely-if
                       if (
-                        format(sectionFormated?.sectionAllowance?.openStart, 'T') >=
+                        format(sectionFormated?.sectionAllowance?.openStart, 'T') <=
                           format(calendarData?.startDate, 'T') &&
                         format(calendarData?.startDate, 'T') <=
                           format(sectionFormated?.sectionAllowance?.openEnd, 'T')
@@ -606,7 +605,6 @@ export const SectorSelection = () => {
                   }
                 }
               }
-
               /**
                * Set to array of sectors
                * separated by time depending on the tariff with changing id
