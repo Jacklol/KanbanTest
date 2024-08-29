@@ -1,3 +1,7 @@
+import { AquaZoneLocalization } from '@/new-architecture/constants/booking-characteristics-localization/aquazone';
+import { LandscapeLocalization } from '@/new-architecture/constants/booking-characteristics-localization/landscape';
+import { RecreationalServicesLocalization } from '@/new-architecture/constants/booking-characteristics-localization/recreation-services';
+
 export const PriceType = {
   TWHOUR: 'СУТКИ',
   DAY: 'ДЕНЬ',
@@ -12,13 +16,13 @@ export const LocationTypes = {
 };
 
 export const landscape = [
-  { label: 'Поле, равнина', value: 'field' },
-  { label: 'Редкие деревья', value: 'tree' },
-  { label: 'Лесопосадка', value: 'trees' },
-  { label: 'Лес', value: 'forest' },
-  { label: 'Газон', value: 'lawn' },
-  { label: 'Возвышенность', value: 'hill' },
-  { label: 'Низменность', value: 'lowland' },
+  { label: LandscapeLocalization.FIELD, value: 'field' },
+  { label: LandscapeLocalization.TREE, value: 'tree' },
+  { label: LandscapeLocalization.TREES, value: 'trees' },
+  { label: LandscapeLocalization.FOREST, value: 'forest' },
+  { label: LandscapeLocalization.LAWN, value: 'lawn' },
+  { label: LandscapeLocalization.HILL, value: 'hill' },
+  { label: LandscapeLocalization.LOWLAND, value: 'lowland' },
 ];
 
 export const conditionsSector = [
@@ -153,40 +157,40 @@ export const typesOfFish = [
 ];
 
 export const typesOfAquaZones = [
-  { label: 'Бассейн', value: 'pool' },
-  { label: 'Водопад', value: 'waterFall' },
-  { label: 'Выход к реке,озеру,...', value: 'toRiver' },
-  { label: 'Гейзер', value: 'geizer' },
-  { label: 'Гидромассаж', value: 'hydroMassage' },
-  { label: 'Горка', value: 'gorka' },
-  { label: 'Джакузи', value: 'jacusi' },
-  { label: 'Душ', value: 'showerAqua' },
-  { label: 'Купель', value: 'cupel' },
-  { label: 'Ледяной бассейн', value: 'icePool' },
-  { label: 'Сауна с морской водой', value: 'seaSpa' },
-  { label: 'Теплый бассейн', value: 'wormPool' },
-  { label: 'Ушат', value: 'ushat' },
-  { label: 'Чан', value: 'chan' },
+  { label: AquaZoneLocalization.POOL, value: 'pool' },
+  { label: AquaZoneLocalization.WATERFALL, value: 'waterFall' },
+  { label: AquaZoneLocalization.TO_RIVER, value: 'toRiver' },
+  { label: AquaZoneLocalization.GEIZER, value: 'geizer' },
+  { label: AquaZoneLocalization.HYDRO_MASSAGE, value: 'hydroMassage' },
+  { label: AquaZoneLocalization.GORKA, value: 'gorka' },
+  { label: AquaZoneLocalization.JACUSI, value: 'jacusi' },
+  { label: AquaZoneLocalization.SHOWER_AREA, value: 'showerAqua' },
+  { label: AquaZoneLocalization.CUPEL, value: 'cupel' },
+  { label: AquaZoneLocalization.ICE_POOL, value: 'icePool' },
+  { label: AquaZoneLocalization.SEA_SPA, value: 'seaSpa' },
+  { label: AquaZoneLocalization.WARM_POOL, value: 'wormPool' },
+  { label: AquaZoneLocalization.USHAT, value: 'ushat' },
+  { label: AquaZoneLocalization.CHAN, value: 'chan' },
 ];
 
 export const recreationalServices = [
-  { label: 'Ароматы для парной', value: 'aroma' },
-  { label: 'Аудио-видео аппаратура', value: 'audioVideo' },
-  { label: 'Банные принадлежности', value: 'bathAccessories' },
-  { label: 'Бар', value: 'bar' },
-  { label: 'Бесплатный Wi-Fi', value: 'freeWiFi' },
-  { label: 'Веники', value: 'dust' },
-  { label: 'Камин', value: 'hearth' },
-  { label: 'Кондиционер', value: 'conditionerForRest' },
-  { label: 'Летняя веранда', value: 'summerHouse' },
-  { label: 'Мангал', value: 'grill' },
-  { label: 'Парковка', value: 'parkingForRest' },
-  { label: 'Со своей едой', value: 'yourFood' },
-  { label: 'Солярий', value: 'sunroom' },
-  { label: 'Бильярд', value: 'billiards' },
-  { label: 'Теннис', value: 'tennis' },
-  { label: 'Услуги банщика', value: 'rubber' },
-  { label: 'Настольные игры', value: 'boardgame' },
+  { label: RecreationalServicesLocalization.AROMA, value: 'aroma' },
+  { label: RecreationalServicesLocalization.AUDIO_VIDEO, value: 'audioVideo' },
+  { label: RecreationalServicesLocalization.BATH_ACCESSORIES, value: 'bathAccessories' },
+  { label: RecreationalServicesLocalization.BAR, value: 'bar' },
+  { label: RecreationalServicesLocalization.FREE_WIFI, value: 'freeWiFi' },
+  { label: RecreationalServicesLocalization.BROOM, value: 'dust' },
+  { label: RecreationalServicesLocalization.HEARTH, value: 'hearth' },
+  { label: RecreationalServicesLocalization.CONDITIONER_FOR_REST, value: 'conditionerForRest' },
+  { label: RecreationalServicesLocalization.SUMMER_HOUSE, value: 'summerHouse' },
+  { label: RecreationalServicesLocalization.GRILL, value: 'grill' },
+  { label: RecreationalServicesLocalization.PARKING_FOR_REST, value: 'parkingForRest' },
+  { label: RecreationalServicesLocalization.YOUR_FOOD, value: 'yourFood' },
+  { label: RecreationalServicesLocalization.SUNROOM, value: 'sunroom' },
+  { label: RecreationalServicesLocalization.POOL, value: 'billiards' },
+  { label: RecreationalServicesLocalization.TENISS, value: 'tennis' },
+  { label: RecreationalServicesLocalization.RUBBER, value: 'rubber' },
+  { label: RecreationalServicesLocalization.BOARD_GAMES, value: 'boardgame' },
 ];
 
 export const services = [

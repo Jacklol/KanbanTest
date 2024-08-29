@@ -26,6 +26,10 @@ import {
 } from './constants/object-type-characteristics';
 import { eyeDarkButtonStyle } from './styles';
 import { getFacilityItemsFishing, getFacilityItemsRest } from './utils/facility-characteristics';
+import {
+  ObjectTypeFishingLocalization,
+  ObjectTypeRestLocalization,
+} from '@/new-architecture/constants/booking-characteristics-localization/object-type';
 
 const BookingCharacteristics = ({
   photos = [],
@@ -55,7 +59,7 @@ const BookingCharacteristics = ({
       return [
         ...OBJECT_TYPE_FISHING_CHARACTERISTICS,
         {
-          label: 'Вместимость',
+          label: ObjectTypeFishingLocalization.CAPACITY,
           key: 'capacity',
           number: characteristics?.objectTypeRaw.number,
           checkBox: false,
@@ -71,7 +75,7 @@ const BookingCharacteristics = ({
       return [
         ...OBJECT_TYPE_REST_CHARACTERISTICS,
         {
-          label: 'Вместимость',
+          label: ObjectTypeRestLocalization.CAPACITY,
           key: 'capacity',
           number: characteristics?.objectTypeRaw.number,
           checkBox: false,
