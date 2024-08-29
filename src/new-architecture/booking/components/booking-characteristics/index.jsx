@@ -33,6 +33,7 @@ import {
 import { PriceRatesLocalization } from '@/new-architecture/constants/price-rates-localization/price-rates';
 import { PenaltiesLocalization } from '@/new-architecture/constants/price-rates-localization/penalties';
 import { RefundsLocalization } from '@/new-architecture/constants/booking-characteristics-localization/refunds';
+import { PriceRateTypes } from '@/new-architecture/constants/price-rates';
 
 const BookingCharacteristics = ({
   photos = [],
@@ -180,16 +181,22 @@ const BookingCharacteristics = ({
     const rates = [];
 
     if (priceRate?.isCaught === true) {
-      rates.push({ value: 'isCaught', label: PriceRatesLocalization.IS_CAUGHT });
+      rates.push({ value: PriceRateTypes.IS_CAUGHT, label: PriceRatesLocalization.IS_CAUGHT });
     }
     if (priceRate?.isHelp === true) {
-      rates.push({ value: 'isHelp', label: PriceRatesLocalization.IS_HELP });
+      rates.push({ value: PriceRateTypes.IS_HELP, label: PriceRatesLocalization.IS_HELP });
     }
     if (priceRate?.isWithoutNorm === true) {
-      rates.push({ value: 'isWithoutNorm', label: PriceRatesLocalization.IS_WITHOUT_NORM });
+      rates.push({
+        value: PriceRateTypes.IS_WITHOUT_NORM,
+        label: PriceRatesLocalization.IS_WITHOUT_NORM,
+      });
     }
     if (priceRate?.withNormValue === true) {
-      rates.push({ value: 'withNormValue', label: PriceRatesLocalization.IS_WITH_NORM });
+      rates.push({
+        value: PriceRateTypes.IS_WITH_NORM,
+        label: PriceRatesLocalization.IS_WITH_NORM,
+      });
     }
 
     // eslint-disable-next-line unicorn/no-array-for-each
