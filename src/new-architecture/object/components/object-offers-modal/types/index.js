@@ -1,4 +1,5 @@
 import { AquaZoneLocalization } from '@/new-architecture/constants/booking-characteristics-localization/aquazone';
+import { FishingTypesLocalization } from '@/new-architecture/constants/booking-characteristics-localization/fishing-types';
 import { LandscapeLocalization } from '@/new-architecture/constants/booking-characteristics-localization/landscape';
 import { RecreationalServicesLocalization } from '@/new-architecture/constants/booking-characteristics-localization/recreation-services';
 
@@ -91,8 +92,8 @@ export const typesOfFishingDestinations = [
 ];
 
 export const fishingTypes = [
-  { label: 'Спортивная', value: 'sport' },
-  { label: 'Любительская', value: 'love' },
+  { label: FishingTypesLocalization.SPORT, value: 'sport' },
+  { label: FishingTypesLocalization.LOVE, value: 'love' },
 ];
 
 export const additionalConditionsForFishing = [
