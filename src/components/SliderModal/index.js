@@ -1,3 +1,7 @@
+import { COLORS } from '@colors';
+import { Icon } from '@components/Icon';
+import { px } from '@constants/Px';
+import { TypesIcon } from '@types/TypesIcon';
 import { debounce } from 'lodash';
 import React, { useEffect, useRef, useState } from 'react';
 import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch';
@@ -5,10 +9,6 @@ import { Autoplay, Navigation, Pagination, Zoom } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { Modal } from '@/new-architecture/shared';
-
-import { px } from '../../constants/Px';
-import { TypesIcon } from '../../types/TypesIcon';
-import { Icon } from '../Icon';
 
 export const SliderModal = ({ open, onClose, loop = false, images = [] }) => {
   const [isLandscape, setIsLandscape] = useState(false);
@@ -24,7 +24,8 @@ export const SliderModal = ({ open, onClose, loop = false, images = [] }) => {
   useEffect(() => {
     const handleResize = debounce(() => {
       setIsLandscape(window.innerWidth > window.innerHeight);
-      document.body.style.backgroundColor = window.innerWidth > window.innerHeight ? 'black' : '';
+      document.body.style.backgroundColor =
+        window.innerWidth > window.innerHeight ? COLORS.black : '';
       transformWrapperRef?.current?.resetTransform?.();
     }, 100);
     handleResize();
@@ -54,19 +55,19 @@ export const SliderModal = ({ open, onClose, loop = false, images = [] }) => {
   return open === true ? (
     <Modal show={open} noDraggable className="draggable-modal-container">
       <main className={`${isLandscape ? '' : 'global-container'}`}>
-        <div className={` ${isLandscape && 'home_page-hero-popup horizontal'}`}>
+        <div className={` ${isLandscape ? 'home_page-hero-popup horizontal' : ''}`}>
           <div
             className="absolute right-0 top-0"
             style={{
-              height: !isLandscape && px(50),
-              width: !isLandscape && px(50),
+              height: isLandscape === false ? px(50) : undefined,
+              width: isLandscape === false ? px(50) : undefined,
             }}
             aria-hidden
             onClick={handleClose}
           >
             <div
               className={`${
-                isLandscape
+                isLandscape === true
                   ? 'search-menu-item-preferences-closeHorizontal'
                   : 'search-menu-item-preferences-close'
               }`}
@@ -75,11 +76,13 @@ export const SliderModal = ({ open, onClose, loop = false, images = [] }) => {
             </div>
           </div>
 
-          <div className={`home_page-hero-popup-content ${isLandscape && 'horizontal'}`}>
-            {!isLandscape && <h3>Фото. Видео</h3>}
+          <div
+            className={`home_page-hero-popup-content ${isLandscape === true ? 'horizontal' : ''}`}
+          >
+            {isLandscape === false ? <h3>Фото. Видео</h3> : null}
             <TransformWrapper
               panning={{
-                disabled: !canPan,
+                disabled: canPan === false,
                 velocityDisabled: true,
               }}
               onTransformed={({ state: { scale } }) => setCanPan(scale !== 1)}
@@ -115,7 +118,7 @@ export const SliderModal = ({ open, onClose, loop = false, images = [] }) => {
                           touchAction: 'none',
                         }}
                         key={img?.src}
-                        className={canPan ? 'swiper-no-swiping' : ''}
+                        className={canPan === true ? 'swiper-no-swiping' : ''}
                       >
                         <img
                           src={img.src}
@@ -132,14 +135,14 @@ export const SliderModal = ({ open, onClose, loop = false, images = [] }) => {
               className="swiper-button-prev popup-arrow-prev  "
               style={{
                 marginTop: px(0),
-                top: !isLandscape && '65%',
+                top: isLandscape === true ? '65%' : null,
               }}
             />
             <div
               className="swiper-button-next popup-arrow-next "
               style={{
                 marginTop: px(0),
-                top: !isLandscape && '65%',
+                top: isLandscape === true ? '65%' : null,
               }}
             />
           </div>

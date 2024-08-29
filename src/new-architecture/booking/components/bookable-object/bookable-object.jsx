@@ -47,12 +47,15 @@ export const BookableObject = () => {
     setData: setBooking,
   } = useBooking();
 
-  const previewObjectDataLocation = locationState?.previewObjectData || null;
+  const previewObjectDataLocation =
+    locationState?.previewObjectData === undefined ? null : locationState?.previewObjectData;
 
   const previewObjectData =
-    typeof previewObjectDataState === 'object'
+    previewObjectDataState !== null && previewObjectDataState !== undefined
       ? previewObjectDataState
-      : previewObjectDataLocation || null;
+      : previewObjectDataLocation !== null && previewObjectDataLocation !== undefined
+        ? previewObjectDataLocation
+        : null;
 
   const dataBookable = useMemo(() => {
     const getFormatedTime = date => format(subHours(date, 3), TIME_FORMAT);
@@ -179,7 +182,7 @@ export const BookableObject = () => {
       checkNumber: { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: '-' },
       locationType: sections[0]?.location?.type,
       priceRate,
-      sector: sections?.[0] || null,
+      sector: sections?.[0] === undefined ? null : sections[0],
     };
 
     // eslint-disable-next-line consistent-return
@@ -187,12 +190,12 @@ export const BookableObject = () => {
   }, [previewObjectData, reservationFromId, object, ticketId]);
 
   const currentSector = useMemo(() => {
-    if (ticketId?.length > 0 && typeof reservationFromId === 'object') {
+    if (ticketId?.length > 0 && reservationFromId !== null && reservationFromId !== undefined) {
       const section = reservationFromId?.sections?.[0];
       const sectionId = section?.id;
       const locationId = section?.location?.id;
 
-      if (!Number.isInteger(sectionId) || !Number.isInteger(locationId)) {
+      if (Number.isInteger(sectionId) === false || Number.isInteger(locationId) === false) {
         return null;
       }
 
@@ -204,13 +207,13 @@ export const BookableObject = () => {
           locations,
           locationId,
         ),
-        priceRate: dataBookable?.priceRate || null,
+        priceRate: dataBookable?.priceRate === undefined ? null : dataBookable?.priceRate,
       };
     }
     if (
-      !Array.isArray(locations) ||
-      !Number.isInteger(selectedSectorId) ||
-      !Number.isInteger(selectedLocationId)
+      Array.isArray(locations) === false ||
+      Number.isInteger(selectedSectorId) === false ||
+      Number.isInteger(selectedLocationId) === false
     ) {
       return null;
     }
@@ -222,7 +225,7 @@ export const BookableObject = () => {
         locations,
         selectedLocationId,
       ),
-      priceRate: dataBookable?.priceRate || null,
+      priceRate: dataBookable?.priceRate === undefined ? null : dataBookable?.priceRate,
     };
   }, [
     ticketId,
@@ -236,7 +239,7 @@ export const BookableObject = () => {
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
 
   const handleOnClickShare = async () => {
-    if (navigator?.share) {
+    if (navigator?.share === true) {
       try {
         await navigator.share({
           title: 'Booking Fishing',
@@ -287,7 +290,7 @@ export const BookableObject = () => {
   useEffect(() => {
     const sector = dataBookable?.sector;
 
-    if (Number.isInteger(sector?.id)) {
+    if (Number.isInteger(sector?.id) === true) {
       Promise.resolve().then(() => {
         setBooking(
           {
@@ -320,7 +323,7 @@ export const BookableObject = () => {
     }
   }, []);
 
-  return bookingLoading ? (
+  return bookingLoading === true ? (
     <LoaderComponent />
   ) : (
     <main style={{ background: 'none' }}>
@@ -939,7 +942,7 @@ export const BookableObject = () => {
             </div>
           </div>
         )}
-        {Number.isInteger(currentSector?.id) ? (
+        {Number.isInteger(currentSector?.id) === true ? (
           <BookingCharacteristics
             photos={currentSector?.photos}
             schemas={currentSector?.schemas}

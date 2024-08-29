@@ -1,8 +1,9 @@
+import { COLORS } from '@colors';
 import { Slider } from '@components';
 import Icon from '@components/Icon';
 import TypesIcon from '@types/TypesIcon';
 import { px } from '@utils';
-import React, { Fragment, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 
 import { FieldGroupView } from '@/new-architecture/object/components/object-offers-modal/components';
 import {
@@ -18,7 +19,6 @@ import {
   typesOfFish,
   typesOfFishingDestinations,
 } from '@/new-architecture/object/components/object-offers-modal/types';
-import COLORS from '@/new-architecture/theme/colors';
 
 import {
   OBJECT_TYPE_FISHING_CHARACTERISTICS,
@@ -121,7 +121,7 @@ const BookingCharacteristics = ({
 
   const fishingTypeItem = useMemo(
     () =>
-      locationType === LocationTypes.FISHING && characteristics?.fishing
+      locationType === LocationTypes.FISHING && characteristics?.fishing?.length > 0
         ? fishingTypes.filter(item => characteristics?.fishing === item?.value)
         : [],
     [locationType, characteristics?.fishing],

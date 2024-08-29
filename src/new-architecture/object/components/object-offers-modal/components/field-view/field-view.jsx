@@ -15,7 +15,8 @@ export const FieldView = ({
     <h5
       className="text-[#ffffff]"
       style={{
-        fontSize: optionFontSize ? optionFontSize : px(fontLabel),
+        fontSize:
+          optionFontSize === undefined || optionFontSize === null ? px(fontLabel) : optionFontSize,
       }}
     >
       {label}

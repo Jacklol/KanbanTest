@@ -4,21 +4,22 @@
 /* eslint-disable import/no-unresolved */
 import 'swiper/scss';
 
+import { COLORS } from '@colors';
+import { HeroSearch } from '@components/hero-search';
+import { SliderModal } from '@components/SliderModal';
+import { StateContext } from '@components/state-provider';
+import { StyledVideo } from '@components/styled-video';
+import { px } from '@constants/Px';
+import { authActiveIdSelector } from '@selectors/auth';
+import { emptyIndexObjectSelector } from '@selectors/get-event';
+import { TypesIcon } from '@types/TypesIcon';
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { Autoplay, Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { px } from '../constants/Px';
-import { CircleButton } from '../new-architecture/shared';
-import { authActiveIdSelector } from '../selectors/auth';
-import { emptyIndexObjectSelector } from '../selectors/get-event';
-import { TypesIcon } from '../types/TypesIcon';
-import { HeroSearch } from './hero-search';
-import { StateContext } from './state-provider';
-import { StyledVideo } from './styled-video';
-import { SliderModal } from '@components/SliderModal';
+import { CircleButton } from '@/new-architecture/shared';
 
 const SliderModes = {
   Page: 'page',
@@ -176,8 +177,8 @@ export const Slider = ({
                     viewBox: '0 0 18.51 23.873',
                     width: px(18.51),
                     height: px(23.873),
-                    fill: '#ffffff',
-                    stroke: '#0a84fe',
+                    fill: COLORS.white,
+                    stroke: COLORS.blueVivid,
                   }}
                 />
                 {emptyIndex !== -1 && (
@@ -198,7 +199,7 @@ export const Slider = ({
                       viewBox: '0 0 26.95 26.95',
                       width: px(26.95),
                       height: px(26.95),
-                      fill: '#0a84fe',
+                      fill: COLORS.blueVivid,
                     }}
                   />
                 )}
@@ -219,7 +220,7 @@ export const Slider = ({
                     viewBox: '0 0 18.51 23.873',
                     width: px(18.51),
                     height: px(23.873),
-                    fill: '#0a84fe',
+                    fill: COLORS.blueVivid,
                   }}
                 />
                 {emptyIndex !== -1 && (
@@ -234,7 +235,7 @@ export const Slider = ({
                       viewBox: '0 0 26.95 26.95',
                       width: px(26.95),
                       height: px(26.95),
-                      fill: '#0a84fe',
+                      fill: COLORS.blueVivid,
                     }}
                   />
                 )}
@@ -265,7 +266,7 @@ export const Slider = ({
                     viewBox: '0 0 18.51 23.873',
                     width: px(18.51),
                     height: px(23.873),
-                    fill: '#0a84fe',
+                    fill: COLORS.blueVivid,
                   }}
                 />
                 {emptyIndex !== -1 && (
@@ -280,7 +281,7 @@ export const Slider = ({
                       viewBox: '0 0 26.95 26.95',
                       width: px(26.95),
                       height: px(26.95),
-                      fill: '#0a84fe',
+                      fill: COLORS.blueVivid,
                     }}
                   />
                 )}
@@ -311,7 +312,7 @@ export const Slider = ({
                     viewBox: '0 0 18.51 23.873',
                     width: px(18.51),
                     height: px(23.873),
-                    fill: '#0a84fe',
+                    fill: COLORS.blueVivid,
                   }}
                 />
                 {emptyIndex !== -1 && (
@@ -326,7 +327,7 @@ export const Slider = ({
                       viewBox: '0 0 26.95 26.95',
                       width: px(26.95),
                       height: px(26.95),
-                      fill: '#0a84fe',
+                      fill: COLORS.blueVivid,
                     }}
                   />
                 )}
@@ -356,7 +357,7 @@ export const Slider = ({
                     viewBox: '0 0 18.51 23.873',
                     width: px(18.51),
                     height: px(23.873),
-                    fill: '#0a84fe',
+                    fill: COLORS.blueVivid,
                   }}
                 />
                 {emptyIndex !== -1 && (
@@ -371,7 +372,7 @@ export const Slider = ({
                       viewBox: '0 0 26.95 26.95',
                       width: px(26.95),
                       height: px(26.95),
-                      fill: '#0a84fe',
+                      fill: COLORS.blueVivid,
                     }}
                   />
                 )}
@@ -404,7 +405,7 @@ export const Slider = ({
                     viewBox: '0 0 18.51 23.873',
                     width: px(18.51),
                     height: px(23.873),
-                    fill: '#0a84fe',
+                    fill: COLORS.blueVivid,
                   }}
                 />
                 <CircleButton
@@ -420,7 +421,7 @@ export const Slider = ({
                     viewBox: '0 0 26.95 26.95',
                     width: px(26.95),
                     height: px(26.95),
-                    fill: '#0a84fe',
+                    fill: COLORS.blueVivid,
                   }}
                 />
                 <img
@@ -450,7 +451,7 @@ export const Slider = ({
                     viewBox: '0 0 18.51 23.873',
                     width: px(18.51),
                     height: px(23.873),
-                    fill: '#0a84fe',
+                    fill: COLORS.blueVivid,
                   }}
                 />
                 <CircleButton
@@ -466,7 +467,7 @@ export const Slider = ({
                     viewBox: '0 0 26.95 26.95',
                     width: px(26.95),
                     height: px(26.95),
-                    fill: '#0a84fe',
+                    fill: COLORS.blueVivid,
                   }}
                 />
                 <img
@@ -493,7 +494,7 @@ export const Slider = ({
                     viewBox: '0 0 26.95 26.95',
                     width: px(26.95),
                     height: px(26.95),
-                    fill: '#0a84fe',
+                    fill: COLORS.blueVivid,
                   }}
                 />
                 <img
@@ -518,7 +519,7 @@ export const Slider = ({
                     viewBox: '0 0 18.51 23.873',
                     width: px(18.51),
                     height: px(23.873),
-                    fill: '#0a84fe',
+                    fill: COLORS.blueVivid,
                   }}
                 />
                 {emptyIndex !== -1 && (
@@ -532,7 +533,7 @@ export const Slider = ({
                       viewBox: '0 0 26.95 26.95',
                       width: px(26.95),
                       height: px(26.95),
-                      fill: '#0a84fe',
+                      fill: COLORS.blueVivid,
                     }}
                   />
                 )}

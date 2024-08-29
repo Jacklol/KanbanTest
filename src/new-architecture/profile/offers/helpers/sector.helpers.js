@@ -17,7 +17,7 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
     ...def,
     id: sector?.id,
     facilities: sector?.conveniences?.map?.(({ name }) => name) ?? def?.facilities,
-    facilitiesRaw: sector?.conveniences || [],
+    facilitiesRaw: sector?.conveniences?.length > 0 ? sector.conveniences : [],
     fishing: sector?.fishingType ?? def?.fishing,
     discipline: sector?.discipline ?? def?.discipline,
     direction: sector?.direction ?? def?.direction,
