@@ -1384,13 +1384,11 @@ export const SectorSelection = () => {
             },
           } = response;
 
-          if (!isUserOwnerObject) {
-            navigate(`/booking/${object.id}/access-reservation`);
-          }
+          const accessReservationLocationState = { previewObjectData: responseData };
 
-          if (isUserOwnerObject) {
-            navigate(`/booking/${object.id}/access-reservation`);
-          }
+          navigate(`/booking/${object.id}/access-reservation`, {
+            state: accessReservationLocationState,
+          });
 
           setBooking({
             previewObjectData: responseData,
@@ -1824,19 +1822,6 @@ export const SectorSelection = () => {
                 onClick={() => {
                   setBooking({ competitionData: false });
                   setDataPreview();
-                }}
-              />
-            )}
-            {!isPagePauseOrSport && selectedSector?.id && (
-              <CircleButton
-                icon={{
-                  type: TypesIcon.EYEICONBLUE,
-                  viewBox: '0 0 26.47 16.87',
-                  width: px(26.47),
-                  height: px(16.87),
-                }}
-                onClick={() => {
-                  navigate(`/object/${object?.id}`);
                 }}
               />
             )}
