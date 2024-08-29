@@ -1,4 +1,6 @@
 import { AquaZoneLocalization } from '@/new-architecture/constants/booking-characteristics-localization/aquazone';
+import { DisciplinesLocalization } from '@/new-architecture/constants/booking-characteristics-localization/disciplines';
+import { FishingDestinationsLocalization } from '@/new-architecture/constants/booking-characteristics-localization/fishing-destinations';
 import { FishingTypesLocalization } from '@/new-architecture/constants/booking-characteristics-localization/fishing-types';
 import { LandscapeLocalization } from '@/new-architecture/constants/booking-characteristics-localization/landscape';
 import { RecreationalServicesLocalization } from '@/new-architecture/constants/booking-characteristics-localization/recreation-services';
@@ -57,38 +59,38 @@ export const sectorsLoacationRest = [
 ];
 
 export const disciplines = [
-  { label: 'Карпфишинг', value: 'carpfishing' },
-  { label: 'Ловля форели', value: 'troutFishing' },
-  { label: 'Фидер. Донка ', value: 'fider' },
-  { label: 'Матч', value: 'match' },
-  { label: 'Поплавок', value: 'float' },
-  { label: 'Спиннинг с берега', value: 'spinningShore' },
-  { label: 'Спиннинг с лодок', value: 'spinningBoat' },
-  { label: 'Троллинг', value: 'trolling' },
-  { label: 'Джиг', value: 'jig' },
-  { label: 'Квок', value: 'kvock' },
-  { label: 'На живца', value: 'forLiveBait' },
-  { label: 'Нахлыст', value: 'flyFishing' },
-  { label: 'Тенкара', value: 'tenkara' },
-  { label: 'Херабуна', value: 'herabuna' },
-  { label: 'Танаго', value: 'tanago' },
-  { label: 'Подводная охота', value: 'spearfishing' },
+  { label: DisciplinesLocalization.CARP_FISHING, value: 'carpfishing' },
+  { label: DisciplinesLocalization.TROUT_FISHING, value: 'troutFishing' },
+  { label: DisciplinesLocalization.FIDER, value: 'fider' },
+  { label: DisciplinesLocalization.MATCH, value: 'match' },
+  { label: DisciplinesLocalization.FLOAT, value: 'float' },
+  { label: DisciplinesLocalization.SPINNING_SHORE, value: 'spinningShore' },
+  { label: DisciplinesLocalization.SPINNING_BOAT, value: 'spinningBoat' },
+  { label: DisciplinesLocalization.TROLLING, value: 'trolling' },
+  { label: DisciplinesLocalization.JIG, value: 'jig' },
+  { label: DisciplinesLocalization.KVOCK, value: 'kvock' },
+  { label: DisciplinesLocalization.FOR_LIVE_BAIT, value: 'forLiveBait' },
+  { label: DisciplinesLocalization.FLY_FISHING, value: 'flyFishing' },
+  { label: DisciplinesLocalization.TENKARA, value: 'tenkara' },
+  { label: DisciplinesLocalization.HERABUNA, value: 'herabuna' },
+  { label: DisciplinesLocalization.TANAGO, value: 'tanago' },
+  { label: DisciplinesLocalization.SPEAR_FISHING, value: 'spearfishing' },
 ];
 
 export const typesOfFishingDestinations = [
-  { label: 'Платная', value: 'pay' },
-  { label: 'Трофейная (от 20 кг)', value: 'trofei' },
-  { label: 'Зимняя со льда', value: 'winter' },
-  { label: 'В городе', value: 'city' },
-  { label: 'Дикие места', value: 'wildPlace' },
-  { label: 'На реках с берега', value: 'river' },
-  { label: 'На реках с лодки', value: 'riverBoat' },
-  { label: 'На озерах с берега', value: 'lake' },
-  { label: 'На озерах с лодки', value: 'lakeBoat' },
-  { label: 'Морская с пляжа', value: 'sea' },
-  { label: 'Морская в море', value: 'seaSea' },
-  { label: 'На затонувших судах', value: 'suda' },
-  { label: 'Морская на рифах', value: 'rifs' },
+  { label: FishingDestinationsLocalization.PAY, value: 'pay' },
+  { label: FishingDestinationsLocalization.TROFEI, value: 'trofei' },
+  { label: FishingDestinationsLocalization.WINTER, value: 'winter' },
+  { label: FishingDestinationsLocalization.CITY, value: 'city' },
+  { label: FishingDestinationsLocalization.WILD_PLACE, value: 'wildPlace' },
+  { label: FishingDestinationsLocalization.RIVER, value: 'river' },
+  { label: FishingDestinationsLocalization.RIVER_BOAT, value: 'riverBoat' },
+  { label: FishingDestinationsLocalization.LAKE, value: 'lake' },
+  { label: FishingDestinationsLocalization.LAKE_BOAT, value: 'lakeBoat' },
+  { label: FishingDestinationsLocalization.SEA, value: 'sea' },
+  { label: FishingDestinationsLocalization.SEA_SEA, value: 'seaSea' },
+  { label: FishingDestinationsLocalization.SUDA, value: 'suda' },
+  { label: FishingDestinationsLocalization.RIFS, value: 'rifs' },
 ];
 
 export const fishingTypes = [

@@ -1,0 +1,15 @@
+export const FishingDestinationsLocalization = {
+  PAY: 'Платная',
+  TROFEI: 'Трофейная (от 20 кг)',
+  WINTER: 'Зимняя со льда',
+  CITY: 'В городе',
+  WILD_PLACE: 'Дикие места',
+  RIVER: 'На реках с берега',
+  RIVER_BOAT: 'На реках с лодки',
+  LAKE: 'На озерах с берега',
+  LAKE_BOAT: 'На озерах с лодки',
+  SEA: 'Морская с пляжа',
+  SEA_SEA: 'Морская в море',
+  SUDA: 'На затонувших судах',
+  RIFS: 'Морская на рифах',
+};
