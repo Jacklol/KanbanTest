@@ -397,8 +397,8 @@ export const BlockTheAccountPage = () => {
           onClickButtonClose={onClickButtonClose}
           title={
             event?.status === 'BLOCKED'
-              ? 'Разблокировать кабинет??'
-              : 'Временно заблокировать кабинет??'
+              ? 'Разблокировать кабинет?'
+              : 'Временно заблокировать кабинет?'
           }
           buttonLeftText="Отмена"
           buttonRightText="Да"
