@@ -30,6 +30,9 @@ import {
   ObjectTypeFishingLocalization,
   ObjectTypeRestLocalization,
 } from '@/new-architecture/constants/booking-characteristics-localization/object-type';
+import { PriceRatesLocalization } from '@/new-architecture/constants/price-rates-localization/price-rates';
+import { PenaltiesLocalization } from '@/new-architecture/constants/price-rates-localization/penalties';
+import { RefundsLocalization } from '@/new-architecture/constants/booking-characteristics-localization/refunds';
 
 const BookingCharacteristics = ({
   photos = [],
@@ -177,16 +180,16 @@ const BookingCharacteristics = ({
     const rates = [];
 
     if (priceRate?.isCaught === true) {
-      rates.push({ value: 'isCaught', label: 'Поймал-отпусти' });
+      rates.push({ value: 'isCaught', label: PriceRatesLocalization.IS_CAUGHT });
     }
     if (priceRate?.isHelp === true) {
-      rates.push({ value: 'isHelp', label: 'Помощник' });
+      rates.push({ value: 'isHelp', label: PriceRatesLocalization.IS_HELP });
     }
     if (priceRate?.isWithoutNorm === true) {
-      rates.push({ value: 'isWithoutNorm', label: 'Без нормы вылова' });
+      rates.push({ value: 'isWithoutNorm', label: PriceRatesLocalization.IS_WITHOUT_NORM });
     }
     if (priceRate?.withNormValue === true) {
-      rates.push({ value: 'withNormValue', label: 'С нормой вылова' });
+      rates.push({ value: 'withNormValue', label: PriceRatesLocalization.IS_WITH_NORM });
     }
 
     // eslint-disable-next-line unicorn/no-array-for-each
@@ -197,16 +200,20 @@ const BookingCharacteristics = ({
     });
 
     if (priceRate?.cost?.length > 0 && priceRate?.cost !== '0') {
-      rates.push({ label: 'Стомость', value: priceRate?.cost, checkBox: false });
+      rates.push({ label: PriceRatesLocalization.COST, value: priceRate?.cost, checkBox: false });
     }
 
     if (priceRate?.deposit?.length > 0 && priceRate?.deposit !== '0') {
-      rates.push({ label: 'Стоимость залога', value: priceRate?.deposit, checkBox: false });
+      rates.push({
+        label: PriceRatesLocalization.DEPOSIT,
+        value: priceRate?.deposit,
+        checkBox: false,
+      });
     }
 
     if (priceRate?.damagePenalty?.length > 0 && priceRate?.damagePenalty !== '0') {
       rates.push({
-        label: 'Штраф за порчу',
+        label: PenaltiesLocalization.DAMAGE_PENALTY,
         value: priceRate?.damagePenalty,
         checkBox: false,
         fontSize: px(15),
@@ -215,7 +222,7 @@ const BookingCharacteristics = ({
 
     if (priceRate?.checkoutPenalty?.length > 0 && priceRate?.checkoutPenalty !== '0') {
       rates.push({
-        label: 'Штраф за поздний выезд (1 час)',
+        label: PenaltiesLocalization.CHECKOUT_PENALTY,
         value: priceRate.checkoutPenalty,
         fontSize: px(15),
         checkBox: false,
@@ -224,7 +231,7 @@ const BookingCharacteristics = ({
 
     if (priceRate?.objectCheckoutPenalty?.length > 0 && priceRate?.objectCheckoutPenalty !== '0') {
       rates.push({
-        label: 'Штраф за поздний возврат (1 час)',
+        label: PenaltiesLocalization.OBJECT_CHECKOUT_PENALTY,
         value: priceRate?.objectCheckoutPenalty,
         fontSize: px(15),
         checkBox: false,
@@ -250,7 +257,7 @@ const BookingCharacteristics = ({
     const fontSize = px(15);
     if (refund100?.length > 0) {
       result.push({
-        label: '100 % возврат минус 5% от аванса',
+        label: RefundsLocalization[100],
         value: refund100,
         checkBox: false,
         fontSize,
@@ -259,7 +266,7 @@ const BookingCharacteristics = ({
     }
     if (refund75) {
       result.push({
-        label: `75% возврат в период (часов)`,
+        label: RefundsLocalization[75],
         value: refund75,
         checkBox: false,
         fontSize,
@@ -268,7 +275,7 @@ const BookingCharacteristics = ({
     }
     if (refund50) {
       result.push({
-        label: `50 % возврат за (часов)`,
+        label: RefundsLocalization[50],
         value: refund50,
         checkBox: false,
         fontSize,
@@ -276,13 +283,13 @@ const BookingCharacteristics = ({
     }
     if (refund0) {
       result.push({
-        label: '0 % возврат за менее (часов)',
+        label: RefundsLocalization[0],
         value: refund0,
         checkBox: false,
         fontSize,
       });
     }
-    result.push({ label: '100 % при отказе в заезде', checkBox: 'green', fontSize });
+    result.push({ label: RefundsLocalization['100_REFUSAL'], checkBox: 'green', fontSize });
     return result;
   }, [characteristics?.sectionAllowance]);
 

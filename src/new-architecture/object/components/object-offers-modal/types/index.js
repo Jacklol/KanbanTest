@@ -1,10 +1,12 @@
 import { AquaZoneLocalization } from '@/new-architecture/constants/booking-characteristics-localization/aquazone';
 import { DisciplinesLocalization } from '@/new-architecture/constants/booking-characteristics-localization/disciplines';
+import { DiscountsLocalization } from '@/new-architecture/constants/booking-characteristics-localization/discounts';
 import { FishSpeciesLocalization } from '@/new-architecture/constants/booking-characteristics-localization/fish-species';
 import { FishingAdditionalConditions } from '@/new-architecture/constants/booking-characteristics-localization/fishing-additional-conditions';
 import { FishingDestinationsLocalization } from '@/new-architecture/constants/booking-characteristics-localization/fishing-destinations';
 import { FishingTypesLocalization } from '@/new-architecture/constants/booking-characteristics-localization/fishing-types';
 import { LandscapeLocalization } from '@/new-architecture/constants/booking-characteristics-localization/landscape';
+import { PaymentTypesLocalization } from '@/new-architecture/constants/booking-characteristics-localization/payment-types';
 import { RecreationalServicesLocalization } from '@/new-architecture/constants/booking-characteristics-localization/recreation-services';
 
 export const PriceType = {
@@ -221,17 +223,17 @@ export const services = [
 ];
 
 export const paymentTypes = [
-  { label: 'Банковские карты', value: 'card' },
-  { label: 'Денежные переводы', value: 'money' },
-  { label: 'Наличная оплата', value: 'cash' },
+  { label: PaymentTypesLocalization.CARD, value: 'card' },
+  { label: PaymentTypesLocalization.MONEY, value: 'money' },
+  { label: PaymentTypesLocalization.CASH, value: 'cash' },
 ];
 
 export const discounts = [
-  { label: 'Клубные Карты', value: 'card' },
-  { label: 'Подарочные сертификаты', value: 'cert' },
-  { label: 'Клубные Карты', value: 'club' },
-  { label: 'Промокоды', value: 'promo' },
-  { label: 'Купоны', value: 'ticket' },
+  { label: DiscountsLocalization.CLUB_CARD, value: 'card' },
+  { label: DiscountsLocalization.CERTIFICATE, value: 'cert' },
+  { label: DiscountsLocalization.CLUB_CARD, value: 'club' },
+  { label: DiscountsLocalization.PROMO_CODES, value: 'promo' },
+  { label: DiscountsLocalization.TICKETS, value: 'ticket' },
 ];
 
 export const accessConditions = [
