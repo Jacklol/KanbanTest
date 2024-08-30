@@ -590,7 +590,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     )?.rates;
 
     if (enteredArray) {
-      returnedArray = ['DAY', 'TWHOUR', 'NIGHT'].map(type =>
+      returnedArray = ['DAY', 'TWHOUR', eventType === FISHING ? 'NIGHT' : 'HOUR'].map(type =>
         enteredArray.find(item => item.type === type),
       );
     }
