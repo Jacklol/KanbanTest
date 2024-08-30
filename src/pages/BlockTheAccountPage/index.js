@@ -1,31 +1,30 @@
 /* eslint-disable prefer-template */
 /* eslint-disable no-unsafe-optional-chaining */
 /* eslint-disable no-shadow */
-import React, { useEffect, useLayoutEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { useLocation, useNavigate } from 'react-router-dom';
-
-import { cabinetStatusTypes } from '@/new-architecture/constants/types';
-
-import { blockCompetitionCabinet } from '../../actions/competition';
-import { blockEvent } from '../../actions/event';
-import { blockGuideCabinet } from '../../actions/guide';
-import { CustomAlert, DatePicker, Main } from '../../components';
-import { Checkbox } from '../../components/checkbox';
-import { StyledInput } from '../../components/styled-input';
-import { Switch } from '../../components/switch';
+import { blockCompetitionCabinet } from '@actions/competition';
+import { blockEvent } from '@actions/event';
+import { blockGuideCabinet } from '@actions/guide';
+import { CustomAlert, DatePicker, Main } from '@components';
+import { Checkbox } from '@components/checkbox';
+import { StyledInput } from '@components/styled-input';
+import { Switch } from '@components/switch';
 import {
   blockTheAccountPageTimeData,
   getDaysInMonth,
   profileTypes,
   selectionsDate,
   timeDate,
-} from '../../constants/Component';
-import { px } from '../../constants/Px';
-import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
-import { competitionSelector } from '../../selectors/competition';
-import { eventObjectSelector } from '../../selectors/get-event';
-import { guideSelector } from '../../selectors/guide';
+} from '@constants/Component';
+import { px } from '@constants/Px';
+import { authActiveIdSelector, authActiveType } from '@selectors/auth';
+import { competitionSelector } from '@selectors/competition';
+import { eventObjectSelector } from '@selectors/get-event';
+import { guideSelector } from '@selectors/guide';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useLocation, useNavigate } from 'react-router-dom';
+
+import { cabinetStatusTypes } from '@/new-architecture/constants/types';
 
 export const months = {
   Jan: '01',
