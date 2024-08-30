@@ -1,15 +1,13 @@
 /* eslint-disable react/jsx-no-useless-fragment */
+import { COLORS } from '@colors';
+import { Icon } from '@components/Icon';
+import { AddressLineFormat, GuideTruncate } from '@components/line-component';
+import { useWindowSize } from '@components/line-component/useWndiwSize';
 import { px } from '@constants/Px';
 import { TypesIcon } from '@types/TypesIcon';
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
-
-import { COLORS } from '@/new-architecture/theme/colors';
-
-import { Icon } from './Icon';
-import { AddressLineFormat, GuideTruncate } from './line-component';
-import { useWindowSize } from './line-component/useWndiwSize';
 
 export const CardGuide = ({
   className,
@@ -60,7 +58,7 @@ export const CardGuide = ({
               alt="card-pic"
             />
           ) : (
-            <div style={{ width: px(141), height: px(304), backgroundColor: 'white' }} />
+            <div style={{ width: px(141), height: px(304), backgroundColor: COLORS.white }} />
           )}
         </Link>
       ) : (
@@ -88,7 +86,7 @@ export const CardGuide = ({
                 type={TypesIcon.BIGLOCK}
               />
             )}
-            {image || competitionImage ? (
+            {image !== undefined || competitionImage !== undefined ? (
               <img
                 style={{ width: px(141), height: px(304) }}
                 src={`${competitions ? competitionImage : image}`}
@@ -111,11 +109,11 @@ export const CardGuide = ({
             }}
             className="w-full text-left"
           >
-            {title ? (
+            {title === undefined ? null : (
               <>
                 <GuideTruncate fixTruncateKey={fixTruncateKey} title={title} linesQuantity={2} />
               </>
-            ) : null}
+            )}
             <div style={{ marginTop: px(2) }}>
               <div style={{ height: px(35) }}>
                 <AddressLineFormat line={addressTitle} isTitle />
