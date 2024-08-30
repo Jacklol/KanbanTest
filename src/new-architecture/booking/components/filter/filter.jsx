@@ -1,4 +1,3 @@
-import bgBlue from '@assets/images/bg-blue.jpg';
 import { COLORS } from '@colors';
 import { Switch, TariffCard } from '@components';
 import { TypesIcon } from '@types/TypesIcon';

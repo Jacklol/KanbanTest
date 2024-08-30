@@ -1,5 +1,4 @@
 /* eslint-disable unicorn/prefer-ternary */
-import bgBlue from '@assets/images/bg-blue.jpg';
 import { LoaderComponent } from '@components';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';

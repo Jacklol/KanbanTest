@@ -271,7 +271,7 @@ export const AccessReservation = () => {
                     fontWeight: 400,
                     lineHeight: px(18),
                   }}
-                  to="/profile/edit"
+                  to="/profile/edit#registration-card"
                 >
                   Регистрационную карту
                 </Link>
