@@ -11,18 +11,18 @@ import { BookingPage } from './booking.page';
 import { AccessReservation } from './components/access-reservation';
 import { BookableObject } from './components/bookable-object';
 import { DescriptionPage } from './components/description';
+import { UserFeedbackPage } from './components/feedback';
 import { Filter } from './components/filter';
 import { Hints } from './components/hints';
 import { BookingMenu } from './components/menu';
 import { PauseSportPage } from './components/pause';
 import { ReservationPage } from './components/reservation';
-import { SectorSelection, SectorSelectionOld } from './components/sector-selection';
+import { SectorSelection } from './components/sector-selection';
 import { TermsAndConditions } from './components/terms-and-conditions';
 import { Tiket } from './components/ticket';
 import { BookingProvider } from './context/booking.context';
 import { useBooking } from './hooks';
 import { getBooking } from './services/booking.service';
-import { UserFeedbackPage } from './components/feedback';
 
 const ROUTES = [
   {
@@ -68,11 +68,6 @@ const ROUTES = [
   {
     path: '/booking/:id/sector-selection',
     element: SectorSelection,
-    private_: true,
-  },
-  {
-    path: '/booking/:id/sector-selection-old',
-    element: SectorSelectionOld,
     private_: true,
   },
   {

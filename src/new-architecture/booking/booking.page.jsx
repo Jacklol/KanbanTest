@@ -16,6 +16,7 @@ import {
 } from './constants/types';
 import { useBooking } from './hooks';
 import { Header } from './shared/header';
+import BlueBackground from './shared/blue-background/blue-background';
 
 export const BookingPage = () => {
   const navigate = useNavigate();
@@ -375,18 +376,7 @@ export const BookingPage = () => {
           showHeaderTitle
         />
       </div>
-
-      <div
-        style={{
-          position: 'fixed',
-          width: px(320),
-          height: '100dvh',
-          backgroundImage: `url(${bgBlue})`,
-          backgroundRepeat: 'no-repeat',
-          backgroundSize: '100dvw 100dvh',
-          zIndex: -1,
-        }}
-      />
+      <BlueBackground />
       <div>
         <div
           className="flex"

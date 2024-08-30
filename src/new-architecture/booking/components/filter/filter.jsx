@@ -14,6 +14,7 @@ import { Dropdown, Icon } from '../../../shared';
 import { IconsType, LocationTypes, PeriodType, TarifPriceType } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
+import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
 
 export const Filter = () => {
   const {
@@ -451,18 +452,7 @@ export const Filter = () => {
 
   return (
     <main style={{ position: 'relative', background: 'none' }}>
-      <div
-        style={{
-          position: 'fixed',
-          top: 0,
-          width: px(320),
-          height: '100dvh',
-          backgroundImage: `url(${bgBlue})`,
-          backgroundRepeat: 'no-repeat',
-          backgroundSize: '100dvw 100dvh',
-          zIndex: -1,
-        }}
-      />
+      <BlueBackground />
       <div style={{ position: 'fixed', top: 0, width: px(320), zIndex: 20 }}>
         <Header
           topMargin={0}
