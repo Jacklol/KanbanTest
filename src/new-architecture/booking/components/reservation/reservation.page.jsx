@@ -84,8 +84,8 @@ export const ReservationPage = () => {
 
   return (
     <>
-      <Header showSearch={showSearch} setShowSearch={setShowSearch} />
-      <main style={{ background: 'none' }}>
+      <Header showSearch={showSearch} setShowSearch={setShowSearch} fixed />
+      <main style={{ paddingTop: px(60), background: 'none' }}>
         <div
           style={{
             position: 'fixed',
