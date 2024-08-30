@@ -342,6 +342,13 @@ export const ReservationPages = () => {
       setPickerValueEnd(DefaultDate);
     }
   }, [calendarData]);
+  const moveToDateFromCalendarHandler = () => {
+    if (calendarData?.startDate !== null && calendarData?.endDate !== null) {
+      controller?.jumpToDate(new Date(calendarData?.startDate));
+    } else {
+      controller.jumpToDate(new Date());
+    }
+  };
 
   return (
     <main style={{ background: 'none', borderTopWidth: px(1) }}>
@@ -378,7 +385,12 @@ export const ReservationPages = () => {
           }}
           className="flex justify-between"
         >
-          <button type="button">
+          <button
+            type="button"
+            onClick={() => {
+              moveToDateFromCalendarHandler();
+            }}
+          >
             <Icon
               type={TypesIcon.BOOKING_CHEARE_WT_TEXT}
               viewBox="0 0 29.1 33.31"
