@@ -1,4 +1,3 @@
-import bgBlue from '@assets/images/bg-blue.jpg';
 import React, { useMemo } from 'react';
 
 import {
