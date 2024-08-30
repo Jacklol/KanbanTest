@@ -229,7 +229,7 @@ export const SectorSelection = () => {
               }
 
               if (newMultySelectSectorsTime.length > 0) {
-                // eslint-disable-next-line unicorn/no-abusive-eslint-disable,no-lonely-if
+                // eslint-disable-next-line unicorn/no-lonely-if
                 if (
                   sorted[0].time.end === item.time.start ||
                   item.time.end === sorted[0].time.start ||
@@ -685,12 +685,26 @@ export const SectorSelection = () => {
         if (!a.place.includes('free') && b.place.includes('free')) {
           return 1;
         }
-        return a.number - b.number;
+
+        const extractParts = value => {
+          const numberMatch = value.match(/(\d+)(\D*)/);
+          const numberPart = numberMatch ? Number(numberMatch[1]) : 0;
+          const letterPart = numberMatch ? numberMatch[2] : '';
+          return { numberPart, letterPart };
+        };
+
+        const aParts = extractParts(a.number);
+        const bParts = extractParts(b.number);
+
+        if (aParts.numberPart !== bParts.numberPart) {
+          return aParts.numberPart - bParts.numberPart;
+        }
+
+        return aParts.letterPart.localeCompare(bParts.letterPart);
       });
     }
 
     if (sortSelectedValue === SORT_TYPES.DISCOUNTS.value) {
-      //  FIXME: finde promotion or discoutn and sort
       return sectors.sort((a, b) => {
         if (a.promotion === 0 && b.promotion !== 0) {
           return 1;
@@ -698,6 +712,7 @@ export const SectorSelection = () => {
         if (a.promotion !== 0 && b.promotion === 0) {
           return -1;
         }
+
         return a.promotion - b.promotion;
       });
     }
