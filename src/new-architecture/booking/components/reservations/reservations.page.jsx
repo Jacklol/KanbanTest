@@ -48,6 +48,7 @@ import { selectionsDate } from '@constants/Component';
 import moment from 'moment';
 import 'moment/locale/ru';
 import { format } from 'date-fns';
+import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
 
 const wh100d = '100dvw 100dvh';
 
@@ -810,18 +811,7 @@ export const ReservationPages = () => {
               </button>
             }
           />
-          <div
-            style={{
-              position: 'fixed',
-              top: 0,
-              width: px(320),
-              height: '100dvh',
-              backgroundImage: `url(${bgBlue})`,
-              backgroundRepeat: 'no-repeat',
-              backgroundSize: wh100d,
-              zIndex: -1,
-            }}
-          />
+          <BlueBackground />
           <div
             style={{
               paddingRight: px(15),

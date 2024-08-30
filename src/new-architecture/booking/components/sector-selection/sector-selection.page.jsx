@@ -61,6 +61,7 @@ import { CalendarWrapper } from '../../shared/calendar-wrapper';
 import { Header } from '../../shared/header';
 import { IconInMenu } from '../../shared/icon-in-menu';
 import { Sector } from '../sector';
+import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
@@ -1495,12 +1496,8 @@ export const SectorSelection = () => {
             navigate(`/booking/${object?.id}/filter`);
           }}
         >
-          <div
-            className="flex h-full flex-col"
-            style={{
-              background: `url(${bgBlue}) no-repeat center / 100% 101%`,
-            }}
-          >
+          <div className="flex h-full flex-col">
+            <BlueBackground />
             <header>
               <ClosePopupLine
                 style={{
@@ -2059,18 +2056,7 @@ export const SectorSelection = () => {
               </button>
             }
           />
-          <div
-            style={{
-              position: 'fixed',
-              top: 0,
-              width: px(320),
-              height: '100dvh',
-              backgroundImage: `url(${bgBlue})`,
-              backgroundRepeat: 'no-repeat',
-              backgroundSize: '100dvw 100dvh',
-              zIndex: -1,
-            }}
-          />
+          <BlueBackground />
           <div
             style={{
               paddingRight: px(15),
@@ -2150,18 +2136,8 @@ export const SectorSelection = () => {
             />
           </div>
 
-          <div
-            style={{
-              height: '100%',
-              backgroundImage: `url(${bgBlue})`,
-              backgroundRepeat: 'no-repeat',
-              backgroundSize: '100dvw 100dvh',
-              backgroundPosition: 'center top',
-              backgroundAttachment: 'fixed',
-              paddingRight: px(15),
-              paddingLeft: px(15),
-            }}
-          >
+          <div>
+            <BlueBackground />
             <div
               className="flex justify-center"
               style={{
