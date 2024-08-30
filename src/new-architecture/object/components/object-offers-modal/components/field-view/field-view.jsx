@@ -5,16 +5,18 @@ import { px } from '../../../../../utils';
 
 export const FieldView = ({
   option,
-  data: { label, value, number },
+  data: { label, value, number, fontSize: optionFontSize, valueColor },
   pickerValue,
   checkBox = true,
   fontLabel,
+  scrollDisable = false,
 }) => (
   <div className="search-menu-filter-block-item disabled">
     <h5
       className="text-[#ffffff]"
       style={{
-        fontSize: px(fontLabel),
+        fontSize:
+          optionFontSize === undefined || optionFontSize === null ? px(fontLabel) : optionFontSize,
       }}
     >
       {label}
@@ -23,7 +25,7 @@ export const FieldView = ({
       (
         <p
           className="whitespace-nowrap font-normal text-[#ffffff]"
-          style={{ fontSize: px(20), lineHeight: px(26) }}
+          style={{ fontSize: px(20), lineHeight: px(26), color: valueColor }}
         >
           {value}
         </p>
@@ -33,6 +35,7 @@ export const FieldView = ({
         className={`search-menu-filter-block-checkbox ${checkBox === 'green' && 'green'}`}
         checked
         onChange={() => {}}
+        scrollDisable={scrollDisable}
       />
     ) : option?.number ? (
       <p>{option?.number}</p>

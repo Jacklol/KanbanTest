@@ -11,7 +11,9 @@ export const FieldGroupView = ({
   items,
   title,
   radio,
+  separatorForRadio = true,
   options: { subtitle = '', fontLabel = 20, noHide = false } = {},
+  scrollDisable = false,
 }) => {
   const [show, setShow] = useState(false);
   useEffect(() => {
@@ -26,7 +28,11 @@ export const FieldGroupView = ({
   return radio ? (
     <div className="search-menu-filter-block-game">
       {items?.map?.(option => (
-        <div aria-hidden key={option.label} className="search-menu-filter-block-game-item selected">
+        <div
+          aria-hidden
+          key={option.label}
+          className={`search-menu-filter-block-game-item selected ${separatorForRadio === false ? '!border-b-0' : ''}`}
+        >
           <div className="search-menu-filter-block-game-content">
             <div
               className="search-menu-filter-block-game-svg"
@@ -51,7 +57,7 @@ export const FieldGroupView = ({
               <p style={{ color: '#ffffff' }}>{option?.label}</p>
             </div>
           </div>
-          <Checkbox checked onChange={() => {}} />
+          <Checkbox checked onChange={() => {}} scrollDisable={scrollDisable} />
         </div>
       ))}
     </div>
@@ -86,10 +92,17 @@ export const FieldGroupView = ({
             <FieldView
               {...option}
               checked
-              data={{ value: option?.value, number: option?.number, label: option?.label }}
+              data={{
+                value: option?.value,
+                number: option?.number,
+                label: option?.label,
+                fontSize: option?.fontSize,
+                valueColor: option?.valueColor,
+              }}
               key={option?.label}
               fontLabel={fontLabel}
               checkBox={option?.checkBox}
+              scrollDisable={scrollDisable}
             />
           ))}
         </div>

@@ -570,14 +570,13 @@ export const SectorSelection = () => {
                     sectors.push(sectionFormated);
                   }
                 }
-
                 if (!isObjectSearch) {
                   if (!sectionFormated?.sectionAllowance?.isBlocked) {
                     // eslint-disable-next-line unicorn/no-lonely-if
                     if (calendarData?.startDate > 0) {
                       // eslint-disable-next-line unicorn/no-lonely-if
                       if (
-                        format(sectionFormated?.sectionAllowance?.openStart, 'T') >=
+                        format(sectionFormated?.sectionAllowance?.openStart, 'T') <=
                           format(calendarData?.startDate, 'T') &&
                         format(calendarData?.startDate, 'T') <=
                           format(sectionFormated?.sectionAllowance?.openEnd, 'T')
@@ -606,7 +605,6 @@ export const SectorSelection = () => {
                   }
                 }
               }
-
               /**
                * Set to array of sectors
                * separated by time depending on the tariff with changing id
@@ -1325,10 +1323,8 @@ export const SectorSelection = () => {
       counterService,
       counterGuests,
       counterHelpers,
-      customRates,
-      configTariff: { isCaughtValue, withNorm, withoutNorm },
+      configTariff: { isCaughtValue, withNorm, withoutNorm, custumTarifData },
     } = filterData ?? {};
-
     const data = {
       sectionId: selectedSector?.id,
       rateId: selectedRatesId,
@@ -1342,7 +1338,7 @@ export const SectorSelection = () => {
       isCaught: isCaughtValue ?? false,
       isWithoutNorm: withoutNorm ?? false,
       isWithNorm: withNorm ?? false,
-      optionIds: customRates ? [customRates?.filter(item => item.checked === true)?.id] : [],
+      optionIds: custumTarifData?.checkeCustomRateId ? [custumTarifData?.checkeCustomRateId] : [],
     };
 
     setBooking({
@@ -1388,13 +1384,11 @@ export const SectorSelection = () => {
             },
           } = response;
 
-          if (!isUserOwnerObject) {
-            navigate(`/booking/${object.id}/access-reservation`);
-          }
+          const accessReservationLocationState = { previewObjectData: responseData };
 
-          if (isUserOwnerObject) {
-            navigate(`/booking/${object.id}/access-reservation`);
-          }
+          navigate(`/booking/${object.id}/access-reservation`, {
+            state: accessReservationLocationState,
+          });
 
           setBooking({
             previewObjectData: responseData,
@@ -1828,19 +1822,6 @@ export const SectorSelection = () => {
                 onClick={() => {
                   setBooking({ competitionData: false });
                   setDataPreview();
-                }}
-              />
-            )}
-            {!isPagePauseOrSport && selectedSector?.id && (
-              <CircleButton
-                icon={{
-                  type: TypesIcon.EYEICONBLUE,
-                  viewBox: '0 0 26.47 16.87',
-                  width: px(26.47),
-                  height: px(16.87),
-                }}
-                onClick={() => {
-                  navigate(`/object/${object?.id}`);
                 }}
               />
             )}

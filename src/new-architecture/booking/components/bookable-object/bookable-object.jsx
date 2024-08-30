@@ -1,7 +1,7 @@
 import { setObjectReservation } from '@actions/booking';
 import bgGreen from '@assets/images/bg-green-black.jpg';
 import { COLORS } from '@colors';
-import { CustomAlert } from '@components';
+import { CustomAlert, LoaderComponent } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { format, subHours } from 'date-fns';
@@ -12,16 +12,19 @@ import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
+import { mapSectorToFields } from '@/new-architecture/profile/offers/helpers/sector.helpers';
+
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
 import { CartTypeRu, CategoryTypes, ReservationStatus, TarifsTypes } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
+import BookingCharacteristics from '../booking-characteristics';
 
 const TIME_FORMAT = 'HH:mm';
 const DATE_FORMAT = 'EEE, dd MMM';
 
 export const BookableObject = () => {
-  const { pathname } = useLocation();
+  const { pathname, state: locationState } = useLocation();
   const [showTimerAlert, setShowTimerAlert] = useState(false);
   const [showTimerFullAlert, setShowTimerFullAlert] = useState(false);
 
@@ -29,24 +32,30 @@ export const BookableObject = () => {
   const navigate = useNavigate();
 
   const {
-    data: { object, ticketId, previewObjectData, dataForReservation, reservationFromId, user },
+    data: {
+      object,
+      ticketId,
+      previewObjectData: previewObjectDataState,
+      dataForReservation,
+      reservationFromId,
+      user,
+      selectedSectorId,
+      selectedLocationId,
+      locations,
+      loading: bookingLoading,
+    },
+    setData: setBooking,
   } = useBooking();
 
-  const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
+  const previewObjectDataLocation =
+    locationState?.previewObjectData === undefined ? null : locationState?.previewObjectData;
 
-  const handleOnClickShare = async () => {
-    if (navigator?.share) {
-      try {
-        await navigator.share({
-          title: 'Booking Fishing',
-          text: 'Забронированный обьект',
-          url: `booking/${object?.id}/ticket/${ticketId}`,
-        });
-      } catch (error) {
-        console.error(error);
-      }
-    }
-  };
+  const previewObjectData =
+    previewObjectDataState !== null && previewObjectDataState !== undefined
+      ? previewObjectDataState
+      : previewObjectDataLocation !== null && previewObjectDataLocation !== undefined
+        ? previewObjectDataLocation
+        : null;
 
   const dataBookable = useMemo(() => {
     const getFormatedTime = date => format(subHours(date, 3), TIME_FORMAT);
@@ -171,11 +180,77 @@ export const BookableObject = () => {
       paymentType: { title: 'СПОСОБ ОПЛАТЫ', value: 'Электронный платеж' },
       // TODO: some data from server in ticketId
       checkNumber: { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: '-' },
+      locationType: sections[0]?.location?.type,
+      priceRate,
+      sector: sections?.[0] === undefined ? null : sections[0],
     };
 
     // eslint-disable-next-line consistent-return
     return data;
-  }, [previewObjectData, reservationFromId]);
+  }, [previewObjectData, reservationFromId, object, ticketId]);
+
+  const currentSector = useMemo(() => {
+    if (ticketId?.length > 0 && reservationFromId !== null && reservationFromId !== undefined) {
+      const section = reservationFromId?.sections?.[0];
+      const sectionId = section?.id;
+      const locationId = section?.location?.id;
+
+      if (Number.isInteger(sectionId) === false || Number.isInteger(locationId) === false) {
+        return null;
+      }
+
+      return {
+        ...mapSectorToFields(
+          locations
+            ?.find(location => location.id === locationId)
+            ?.sections?.find(el => el.id === sectionId),
+          locations,
+          locationId,
+        ),
+        priceRate: dataBookable?.priceRate === undefined ? null : dataBookable?.priceRate,
+      };
+    }
+    if (
+      Array.isArray(locations) === false ||
+      Number.isInteger(selectedSectorId) === false ||
+      Number.isInteger(selectedLocationId) === false
+    ) {
+      return null;
+    }
+    return {
+      ...mapSectorToFields(
+        locations
+          ?.find(location => location.id === selectedLocationId)
+          ?.sections?.find(el => el.id === selectedSectorId),
+        locations,
+        selectedLocationId,
+      ),
+      priceRate: dataBookable?.priceRate === undefined ? null : dataBookable?.priceRate,
+    };
+  }, [
+    ticketId,
+    reservationFromId,
+    selectedSectorId,
+    locations,
+    selectedLocationId,
+    dataBookable?.priceRate,
+  ]);
+
+  const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
+
+  const handleOnClickShare = async () => {
+    if (navigator?.share === true) {
+      try {
+        await navigator.share({
+          title: 'Booking Fishing',
+          text: 'Забронированный обьект',
+          url: `booking/${object?.id}/ticket/${ticketId}`,
+        });
+      } catch (error) {
+        console.error(error);
+      }
+    }
+  };
 
   const dataPaymentBack = useMemo(
     // TODO: send Data Form server about payment back
@@ -213,6 +288,23 @@ export const BookableObject = () => {
   }, [pathname]);
 
   useEffect(() => {
+    const sector = dataBookable?.sector;
+
+    if (Number.isInteger(sector?.id) === true) {
+      Promise.resolve().then(() => {
+        setBooking(
+          {
+            selectedLocationId: sector?.location?.id,
+            selectedSectorId: sector?.id,
+          },
+          0,
+        );
+        // used to comprehend react state race conditions
+      }, 0);
+    }
+  }, [dataBookable?.sector, setBooking]);
+
+  useEffect(() => {
     const currentTime = new Date();
 
     const createdAt = new Date(previewObjectData?.createdAt);
@@ -231,7 +323,9 @@ export const BookableObject = () => {
     }
   }, []);
 
-  return (
+  return bookingLoading === true ? (
+    <LoaderComponent />
+  ) : (
     <main style={{ background: 'none' }}>
       <div
         style={{
@@ -651,11 +745,7 @@ export const BookableObject = () => {
             </div>
           ))}
         </div>
-        <div
-          style={{
-            paddingBottom: px(61),
-          }}
-        >
+        <div>
           <h4
             className="font-normal"
             style={{
@@ -852,6 +942,14 @@ export const BookableObject = () => {
             </div>
           </div>
         )}
+        {Number.isInteger(currentSector?.id) === true ? (
+          <BookingCharacteristics
+            photos={currentSector?.photos}
+            schemas={currentSector?.schemas}
+            locationType={dataBookable?.locationType}
+            characteristics={currentSector}
+          />
+        ) : null}
       </div>
       <ScrollButtonsContainer>
         {ticketId ? (
@@ -895,17 +993,6 @@ export const BookableObject = () => {
             }}
           />
         )}
-        <CircleButton
-          icon={{
-            type: TypesIcon.EYEICONBLUE,
-            viewBox: '0 0 26.47 16.87',
-            width: px(26.47),
-            height: px(16.87),
-          }}
-          onClick={() => {
-            navigate(`/object/${object?.id}`);
-          }}
-        />
       </ScrollButtonsContainer>
       {showTimerAlert && (
         <CustomAlert

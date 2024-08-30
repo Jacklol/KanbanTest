@@ -17,6 +17,7 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
     ...def,
     id: sector?.id,
     facilities: sector?.conveniences?.map?.(({ name }) => name) ?? def?.facilities,
+    facilitiesRaw: sector?.conveniences?.length > 0 ? sector.conveniences : [],
     fishing: sector?.fishingType ?? def?.fishing,
     discipline: sector?.discipline ?? def?.discipline,
     direction: sector?.direction ?? def?.direction,
@@ -33,6 +34,7 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
     watersideObject: sector?.objects ?? def?.watersideObject,
     place: sector?.place?.map?.(({ name }) => name) ?? def?.place,
     objectType: sector?.objectType ? objectToArray(sector?.objectType)?.[0] : def?.objectType,
+    objectTypeRaw: sector.objectType,
     sleepPlaces:
       sector?.conveniences?.find?.(({ name }) => name === 'bed')?.number ?? def?.sleepPlaces,
     capacityNumber: sector?.objectType?.number ?? def?.capacityNumber,

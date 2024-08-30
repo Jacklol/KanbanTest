@@ -1,13 +1,13 @@
 /* eslint-disable react/jsx-no-useless-fragment */
+import { COLORS } from '@colors';
+import { Icon } from '@components/Icon';
+import { AddressLineFormat, GuideTruncate } from '@components/line-component';
+import { useWindowSize } from '@components/line-component/useWndiwSize';
+import { px } from '@constants/Px';
+import { TypesIcon } from '@types/TypesIcon';
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
-
-import { px } from '../constants/Px';
-import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
-import { AddressLineFormat, GuideTruncate } from './line-component';
-import { useWindowSize } from './line-component/useWndiwSize';
 
 export const CardGuide = ({
   className,
@@ -53,26 +53,26 @@ export const CardGuide = ({
         >
           {image || competitionImage ? (
             <img
-              style={{ height: px(304), width: px(141) }}
+              style={{ width: px(141), height: px(304) }}
               src={`${competitions ? competitionImage : image}`}
               alt="card-pic"
             />
           ) : (
-            <div style={{ height: px(304), width: px(141), backgroundColor: 'white' }} />
+            <div style={{ width: px(141), height: px(304), backgroundColor: COLORS.white }} />
           )}
         </Link>
       ) : (
-        <div
+        <button
           {...props}
           style={{
             height: px(304),
             width: px(141),
             borderRadius: 0,
             position: 'relative',
-            marginBottom: px(16),
+            marginBottom: px(8),
           }}
           onClick={() => handleClick(id)}
-          aria-hidden
+          type="button"
         >
           <div className="relative mx-auto">
             {blocked === 'ACTIVE' ? (
@@ -86,30 +86,30 @@ export const CardGuide = ({
                 type={TypesIcon.BIGLOCK}
               />
             )}
-            {image || competitionImage ? (
+            {image !== undefined || competitionImage !== undefined ? (
               <img
-                style={{ height: px(304), width: px(141) }}
+                style={{ width: px(141), height: px(304) }}
                 src={`${competitions ? competitionImage : image}`}
                 className={`card__image ${fullSize ? 'card__image--full' : ''}`}
                 alt="card-pic"
               />
             ) : (
-              <div style={{ height: px(304), width: px(141), backgroundColor: 'white' }} />
+              <div style={{ width: px(141), height: px(304), backgroundColor: COLORS.white }} />
             )}
           </div>
           <div
             style={{
               position: 'absolute',
               top: px(195),
-              color: image || competitionImage ? 'white' : 'black',
               padding: `${px(3)} ${px(8)} ${px(8)} ${px(8)}`,
               height: px(102),
+              color: image || competitionImage ? COLORS.white : COLORS.black,
               lineHeight: px(20),
               textAlign: 'left',
             }}
             className="w-full text-left"
           >
-            {title && (
+            {title === undefined ? null : (
               <>
                 <GuideTruncate fixTruncateKey={fixTruncateKey} title={title} linesQuantity={2} />
               </>
@@ -123,7 +123,7 @@ export const CardGuide = ({
               </div>
             </div>
           </div>
-        </div>
+        </button>
       )}
     </>
   );

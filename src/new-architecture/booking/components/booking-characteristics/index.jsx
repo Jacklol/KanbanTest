@@ -1,0 +1,525 @@
+import { COLORS } from '@colors';
+import { Slider } from '@components';
+import Icon from '@components/Icon';
+import TypesIcon from '@types/TypesIcon';
+import { px } from '@utils';
+import React, { useMemo, useState } from 'react';
+
+import { FieldGroupView } from '@/new-architecture/object/components/object-offers-modal/components';
+import {
+  additionalConditionsForFishing,
+  disciplines,
+  discounts,
+  fishingTypes,
+  landscape,
+  LocationTypes,
+  paymentTypes,
+  recreationalServices,
+  typesOfAquaZones,
+  typesOfFish,
+  typesOfFishingDestinations,
+} from '@/new-architecture/object/components/object-offers-modal/types';
+
+import {
+  OBJECT_TYPE_FISHING_CHARACTERISTICS,
+  OBJECT_TYPE_REST_CHARACTERISTICS,
+} from './constants/object-type-characteristics';
+import { eyeDarkButtonStyle } from './styles';
+import { getFacilityItemsFishing, getFacilityItemsRest } from './utils/facility-characteristics';
+import {
+  ObjectTypeFishingLocalization,
+  ObjectTypeRestLocalization,
+} from '@/new-architecture/constants/booking-characteristics-localization/object-type';
+import { PriceRatesLocalization } from '@/new-architecture/constants/price-rates-localization/price-rates';
+import { PenaltiesLocalization } from '@/new-architecture/constants/price-rates-localization/penalties';
+import { RefundsLocalization } from '@/new-architecture/constants/booking-characteristics-localization/refunds';
+import { PriceRateTypes } from '@/new-architecture/constants/price-rates';
+
+const BookingCharacteristics = ({
+  photos = [],
+  schemas = [],
+  locationType = null,
+  characteristics = {},
+}) => {
+  const [showCharacteristics, setShowCharacteristics] = useState(true);
+
+  const toggleShowCharacteristics = () => {
+    setShowCharacteristics(prev => !prev);
+  };
+
+  const landscapeItems = useMemo(
+    () => landscape.filter(item => characteristics?.landscape?.includes(item?.value)),
+    [characteristics?.landscape],
+  );
+
+  const objectTypeItems = useMemo(() => {
+    if (
+      !characteristics?.objectTypeRaw ||
+      !Object?.values(characteristics?.objectTypeRaw).includes('true')
+    ) {
+      return [];
+    }
+    if (locationType === LocationTypes.FISHING) {
+      return [
+        ...OBJECT_TYPE_FISHING_CHARACTERISTICS,
+        {
+          label: ObjectTypeFishingLocalization.CAPACITY,
+          key: 'capacity',
+          number: characteristics?.objectTypeRaw.number,
+          checkBox: false,
+        },
+      ].filter(
+        item =>
+          characteristics?.objectTypeRaw[item.key] === 'true' ||
+          (item.key === 'capacity' && characteristics?.objectTypeRaw.number),
+      );
+    }
+
+    if (locationType === LocationTypes.REST) {
+      return [
+        ...OBJECT_TYPE_REST_CHARACTERISTICS,
+        {
+          label: ObjectTypeRestLocalization.CAPACITY,
+          key: 'capacity',
+          number: characteristics?.objectTypeRaw.number,
+          checkBox: false,
+        },
+      ].filter(
+        item =>
+          characteristics?.objectTypeRaw[item.key] === 'true' ||
+          (item.key === 'capacity' && characteristics?.objectTypeRaw.number),
+      );
+    }
+    return [];
+  }, [characteristics?.objectTypeRaw, locationType]);
+
+  const aquazoneItems = useMemo(
+    () =>
+      locationType === LocationTypes.REST && characteristics?.aquazone?.length > 0
+        ? typesOfAquaZones.filter(item => characteristics?.aquazone?.includes(item?.value))
+        : [],
+    [locationType, characteristics?.aquazone],
+  );
+
+  const recreationalServicesItems = useMemo(
+    () =>
+      locationType === LocationTypes.REST && characteristics?.forRest?.length > 0
+        ? recreationalServices.filter(item => characteristics?.forRest?.includes(item?.value))
+        : [],
+    [locationType, characteristics?.forRest],
+  );
+
+  const facilitiesItems = useMemo(
+    () =>
+      locationType === LocationTypes.FISHING
+        ? getFacilityItemsFishing(
+            characteristics?.facilitiesRaw?.find(convenience => convenience.name === 'bed')?.number,
+          ).filter(item =>
+            characteristics.facilitiesRaw?.some(facility => facility.name === item.key),
+          )
+        : locationType === LocationTypes.REST
+          ? getFacilityItemsRest(
+              characteristics?.facilitiesRaw?.find(facility => facility.name === 'bed')?.number,
+            ).filter(item =>
+              characteristics?.facilitiesRaw?.some(facility => facility.name === item.key),
+            )
+          : [],
+    [locationType, characteristics?.facilitiesRaw],
+  );
+
+  const fishingTypeItem = useMemo(
+    () =>
+      locationType === LocationTypes.FISHING && characteristics?.fishing?.length > 0
+        ? fishingTypes.filter(item => characteristics?.fishing === item?.value)
+        : [],
+    [locationType, characteristics?.fishing],
+  );
+
+  const directionItems = useMemo(
+    () =>
+      locationType === LocationTypes.FISHING && characteristics?.direction?.length > 0
+        ? typesOfFishingDestinations.filter(item =>
+            characteristics?.direction?.includes(item?.value),
+          )
+        : [],
+    [locationType, characteristics?.direction],
+  );
+
+  const disciplineItems = useMemo(
+    () =>
+      locationType === LocationTypes.FISHING && characteristics?.discipline?.length > 0
+        ? disciplines.filter(item => characteristics?.discipline?.includes(item?.value))
+        : [],
+    [locationType, characteristics?.discipline],
+  );
+
+  const additionalConditionsItems = useMemo(
+    () =>
+      locationType === LocationTypes.FISHING && characteristics?.addConditions?.length > 0
+        ? additionalConditionsForFishing.filter(item =>
+            characteristics?.addConditions?.includes(item?.value),
+          )
+        : [],
+    [locationType, characteristics?.addConditions],
+  );
+
+  const fishTypeItems = useMemo(
+    () =>
+      locationType === LocationTypes.FISHING && characteristics?.fish?.length > 0
+        ? typesOfFish.filter(item => characteristics?.fish?.includes(item?.value))
+        : [],
+    [locationType, characteristics?.fish],
+  );
+
+  const tariffItems = useMemo(() => {
+    const priceRate = characteristics?.priceRate;
+
+    if (typeof priceRate !== 'object') {
+      return [];
+    }
+
+    const rates = [];
+
+    if (priceRate?.isCaught === true) {
+      rates.push({ value: PriceRateTypes.IS_CAUGHT, label: PriceRatesLocalization.IS_CAUGHT });
+    }
+    if (priceRate?.isHelp === true) {
+      rates.push({ value: PriceRateTypes.IS_HELP, label: PriceRatesLocalization.IS_HELP });
+    }
+    if (priceRate?.isWithoutNorm === true) {
+      rates.push({
+        value: PriceRateTypes.IS_WITHOUT_NORM,
+        label: PriceRatesLocalization.IS_WITHOUT_NORM,
+      });
+    }
+    if (priceRate?.withNormValue === true) {
+      rates.push({
+        value: PriceRateTypes.IS_WITH_NORM,
+        label: PriceRatesLocalization.IS_WITH_NORM,
+      });
+    }
+
+    // eslint-disable-next-line unicorn/no-array-for-each
+    priceRate?.customRates?.forEach(rate => {
+      if (rate.checked) {
+        rates.push({ value: rate?.customRateId, label: rate?.name });
+      }
+    });
+
+    if (priceRate?.cost?.length > 0 && priceRate?.cost !== '0') {
+      rates.push({ label: PriceRatesLocalization.COST, value: priceRate?.cost, checkBox: false });
+    }
+
+    if (priceRate?.deposit?.length > 0 && priceRate?.deposit !== '0') {
+      rates.push({
+        label: PriceRatesLocalization.DEPOSIT,
+        value: priceRate?.deposit,
+        checkBox: false,
+      });
+    }
+
+    if (priceRate?.damagePenalty?.length > 0 && priceRate?.damagePenalty !== '0') {
+      rates.push({
+        label: PenaltiesLocalization.DAMAGE_PENALTY,
+        value: priceRate?.damagePenalty,
+        checkBox: false,
+        fontSize: px(15),
+      });
+    }
+
+    if (priceRate?.checkoutPenalty?.length > 0 && priceRate?.checkoutPenalty !== '0') {
+      rates.push({
+        label: PenaltiesLocalization.CHECKOUT_PENALTY,
+        value: priceRate.checkoutPenalty,
+        fontSize: px(15),
+        checkBox: false,
+      });
+    }
+
+    if (priceRate?.objectCheckoutPenalty?.length > 0 && priceRate?.objectCheckoutPenalty !== '0') {
+      rates.push({
+        label: PenaltiesLocalization.OBJECT_CHECKOUT_PENALTY,
+        value: priceRate?.objectCheckoutPenalty,
+        fontSize: px(15),
+        checkBox: false,
+      });
+    }
+
+    return rates;
+  }, [characteristics?.priceRate]);
+
+  const paymentItems = useMemo(
+    () =>
+      characteristics?.sectionAllowance?.payment.length > 0
+        ? paymentTypes.filter(item =>
+            characteristics?.sectionAllowance?.payment.includes(item?.value),
+          )
+        : [],
+    [characteristics?.sectionAllowance?.payment],
+  );
+
+  const refundItems = useMemo(() => {
+    const result = [];
+    const { refund100, refund75, refund50, refund0 } = characteristics?.sectionAllowance || {};
+    const fontSize = px(15);
+    if (refund100?.length > 0) {
+      result.push({
+        label: RefundsLocalization[100],
+        value: refund100,
+        checkBox: false,
+        fontSize,
+        valueColor: COLORS.strongLimeGreen,
+      });
+    }
+    if (refund75) {
+      result.push({
+        label: RefundsLocalization[75],
+        value: refund75,
+        checkBox: false,
+        fontSize,
+        valueColor: COLORS.strongLimeGreen,
+      });
+    }
+    if (refund50) {
+      result.push({
+        label: RefundsLocalization[50],
+        value: refund50,
+        checkBox: false,
+        fontSize,
+      });
+    }
+    if (refund0) {
+      result.push({
+        label: RefundsLocalization[0],
+        value: refund0,
+        checkBox: false,
+        fontSize,
+      });
+    }
+    result.push({ label: RefundsLocalization['100_REFUSAL'], checkBox: 'green', fontSize });
+    return result;
+  }, [characteristics?.sectionAllowance]);
+
+  const discountItems = useMemo(
+    () =>
+      characteristics?.sectionAllowance?.discounts?.length > 0
+        ? discounts.filter(item =>
+            characteristics?.sectionAllowance?.discounts?.includes(item?.value),
+          )
+        : [],
+
+    [characteristics?.sectionAllowance?.discounts],
+  );
+
+  return (
+    <div style={{ paddingBottom: px(80), width: '100%' }}>
+      <div style={{ paddingTop: px(40), width: '100%' }}>
+        <button onClick={toggleShowCharacteristics} type="button" style={eyeDarkButtonStyle}>
+          {showCharacteristics ? (
+            <Icon
+              type={TypesIcon.EYEOPEN}
+              width={px(26.47)}
+              height={px(16.87)}
+              viewBox="0 0 26.47 16.87"
+            />
+          ) : (
+            <Icon
+              type={TypesIcon.EYECLOSE}
+              width={px(26.47)}
+              height={px(16.87)}
+              viewBox="0 0 26.47 16.87"
+            />
+          )}
+        </button>
+      </div>
+      {showCharacteristics ? (
+        <>
+          {photos?.length > 0 ? (
+            <div
+              className="z-2 relative"
+              style={{
+                paddingTop: px(20),
+                paddingLeft: 0,
+                paddingRight: 0,
+              }}
+            >
+              <p
+                className="container text-white"
+                style={{
+                  marginBottom: px(9),
+                  fontSize: px(32),
+                  lineHeight: px(43),
+                  padding: 0,
+                }}
+              >
+                Фото. Видео
+              </p>
+              <div
+                style={{
+                  height: px(290),
+                  width: `calc(100% + ${px(30)})`,
+                  marginLeft: px(-15),
+                  marginRight: px(-15),
+                }}
+              >
+                <Slider
+                  mode="modal"
+                  images={photos?.map(photo => ({
+                    type: 'image',
+                    src: photo?.src,
+                  }))}
+                />
+              </div>
+            </div>
+          ) : null}
+          {locationType !== undefined &&
+          locationType !== LocationTypes.SERVICE &&
+          schemas?.length > 0 ? (
+            <div style={{ paddingTop: px(20), paddingLeft: 0, paddingRight: 0, width: '100%' }}>
+              <p
+                className="container text-white"
+                style={{
+                  marginBottom: px(9),
+                  fontSize: px(32),
+                  lineHeight: px(43),
+                  padding: 0,
+                }}
+              >
+                На схеме
+              </p>
+              <div
+                style={{
+                  height: px(290),
+                  width: `calc(100% + ${px(30)})`,
+                  marginLeft: px(-15),
+                  marginRight: px(-15),
+                }}
+              >
+                <Slider
+                  mode="modal"
+                  imageClickDisabled
+                  images={schemas?.map(schema => ({
+                    type: 'image',
+                    src: schema.src,
+                  }))}
+                />
+              </div>
+            </div>
+          ) : null}
+          <div style={{ paddingTop: px(20), width: '100%' }}>
+            <p
+              className="container text-white"
+              style={{
+                marginBottom: px(25),
+                fontSize: px(32),
+                lineHeight: px(43),
+                paddingLeft: 0,
+              }}
+            >
+              Характеристики
+            </p>
+            <div className="container flex flex-col" style={{ gap: px(40), padding: 0 }}>
+              {characteristics?.landscape?.length > 0 ? (
+                <FieldGroupView title="Ландшафт" items={landscapeItems} scrollDisable />
+              ) : null}
+              {objectTypeItems.length > 0 ? (
+                <FieldGroupView title="Тип объекта" items={objectTypeItems} scrollDisable />
+              ) : null}
+              {aquazoneItems?.length > 0 ? (
+                <FieldGroupView title="Аквазона" items={aquazoneItems} scrollDisable />
+              ) : null}
+              {recreationalServicesItems?.length > 0 ? (
+                <FieldGroupView
+                  title="Для отдыха"
+                  items={recreationalServicesItems}
+                  scrollDisable
+                />
+              ) : null}
+              {facilitiesItems?.length > 0 ? (
+                <FieldGroupView title="Удобства в объекте" items={facilitiesItems} scrollDisable />
+              ) : null}
+              {fishingTypeItem?.length > 0 ? (
+                <FieldGroupView
+                  radio
+                  title="Рыбалка"
+                  items={fishingTypeItem}
+                  separatorForRadio={false}
+                  scrollDisable
+                />
+              ) : null}
+              {disciplineItems?.length > 0 ? (
+                <FieldGroupView title="Дисциплина" items={disciplineItems} scrollDisable />
+              ) : null}
+              {directionItems?.length > 0 ? (
+                <FieldGroupView title="Направление" items={disciplineItems} scrollDisable />
+              ) : null}
+              {additionalConditionsItems?.length > 0 ? (
+                <FieldGroupView
+                  title="Доп. условия"
+                  items={additionalConditionsItems}
+                  scrollDisable
+                />
+              ) : null}
+              {fishTypeItems?.length > 0 ? (
+                <FieldGroupView title="Виды рыб" items={fishTypeItems} scrollDisable />
+              ) : null}
+              {tariffItems?.length > 0 ? (
+                <FieldGroupView
+                  title={locationType === LocationTypes.FISHING ? 'Тариф для 1-го гостя' : 'Тариф'}
+                  items={tariffItems}
+                  scrollDisable
+                />
+              ) : null}
+              {paymentItems?.length > 0 ? (
+                <FieldGroupView title="Оплата при заезде" items={paymentItems} scrollDisable />
+              ) : null}
+              {refundItems?.length > 0 ? (
+                <FieldGroupView
+                  title="Возврат денег"
+                  options={{ subtitle: 'при бронировании. Период', noHide: true }}
+                  items={refundItems}
+                  scrollDisable
+                />
+              ) : null}
+              {discountItems?.length > 0 ? (
+                <FieldGroupView
+                  title="Скидки при бронировании"
+                  options={{ fontLabel: 20, noHide: true }}
+                  items={discountItems}
+                  scrollDisable
+                />
+              ) : null}
+              {characteristics?.objectDescription?.length > 0 ? (
+                <div style={{ padding: 0 }}>
+                  <p
+                    className="container text-white"
+                    style={{
+                      marginBottom: px(1),
+                      fontSize: px(32),
+                      lineHeight: px(43),
+                      paddingLeft: 0,
+                    }}
+                  >
+                    Описание
+                  </p>
+                  <p
+                    className="container text-white"
+                    style={{
+                      padding: 0,
+                      fontSize: px(15),
+                      lineHeight: px(20),
+                      fontWeight: 'lighter',
+                    }}
+                  >
+                    {characteristics?.objectDescription}
+                  </p>
+                </div>
+              ) : null}
+            </div>
+          </div>
+        </>
+      ) : null}
+    </div>
+  );
+};
+export default BookingCharacteristics;

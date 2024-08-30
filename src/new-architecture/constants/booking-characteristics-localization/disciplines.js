@@ -1,0 +1,18 @@
+export const DisciplinesLocalization = {
+  CARP_FISHING: 'Карпфишинг',
+  TROUT_FISHING: 'Ловля форели',
+  FIDER: 'Фидер. Донка',
+  MATCH: 'Матч',
+  FLOAT: 'Поплавок',
+  SPINNING_SHORE: 'Спиннинг с берега',
+  SPINNING_BOAT: 'Спиннинг с лодок',
+  TROLLING: 'Троллинг',
+  JIG: 'Джиг',
+  KVOCK: 'Квок',
+  FOR_LIVE_BAIT: 'На живца',
+  FLY_FISHING: 'Нахлыст',
+  TENKARA: 'Тенкара',
+  HERABUNA: 'Херабуна',
+  TANAGO: 'Танаго',
+  SPEAR_FISHING: 'Подводная охота',
+};

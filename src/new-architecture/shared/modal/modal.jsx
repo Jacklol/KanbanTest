@@ -15,6 +15,7 @@ export const Modal = ({
   customHeaderProps,
   additionalModal,
   style,
+  className,
   popupLineStyle,
 }) => {
   const modalRoot = document.querySelector('#modal');
@@ -33,7 +34,13 @@ export const Modal = ({
   return modalRoot
     ? noDraggable
       ? ReactDOM.createPortal(
-          <AnimatePresence>{show && <div>{children}</div>}</AnimatePresence>,
+          <AnimatePresence>
+            {show && (
+              <div className={className} style={style}>
+                {children}
+              </div>
+            )}
+          </AnimatePresence>,
           modalRoot,
         )
       : ReactDOM.createPortal(

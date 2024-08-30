@@ -1,5 +1,6 @@
 import offersBackground from '@assets/images/offers-bg.png';
 import { Slider } from '@components/slider';
+import checkBookingAvailability from '@helpers/booking/checkBookingAvailability';
 import { px } from '@utils';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
@@ -34,8 +35,6 @@ import {
   typesOfFish,
   typesOfFishingDestinations,
 } from './types';
-import moment from 'moment';
-import checkBookingAvailability from '@/helpers/booking/checkBookingAvailability';
 
 const { FISHING, REST, SERVICE } = LocationTypes;
 
