@@ -5,6 +5,8 @@ import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+import { cabinetStatusTypes } from '@/new-architecture/constants/types';
+
 import { blockCompetitionCabinet } from '../../actions/competition';
 import { blockEvent } from '../../actions/event';
 import { blockGuideCabinet } from '../../actions/guide';
@@ -15,6 +17,7 @@ import { Switch } from '../../components/switch';
 import {
   blockTheAccountPageTimeData,
   getDaysInMonth,
+  profileTypes,
   selectionsDate,
   timeDate,
 } from '../../constants/Component';
@@ -63,8 +66,8 @@ export const BlockTheAccountPage = () => {
   );
   const [value, setValue] = useState();
   const [show, setShow] = useState(false);
-  const [isChecked, setIsChecked] = useState(event?.status === 'BLOCKED');
-  const [toggle, setToggle] = useState(event?.status === 'BLOCKED');
+  const [isChecked, setIsChecked] = useState(event?.status === cabinetStatusTypes.BLOCKED);
+  const [toggle, setToggle] = useState(event?.status === cabinetStatusTypes.BLOCKED);
   const [showAlert, setShowAlert] = useState(true);
   const [id, setId] = useState();
   const [time, setTime] = useState({
@@ -107,9 +110,9 @@ export const BlockTheAccountPage = () => {
   }, [toggle]);
 
   const onClickButtonSubmit = () => {
-    if (event?.status === 'BLOCKED') {
+    if (event?.status === cabinetStatusTypes.BLOCKED) {
       dispatch(
-        activeType === 'competition'
+        activeType === profileTypes.COMPETITION
           ? blockCompetitionCabinet({
               data: {
                 blockStartsAt: date.toISOString(),
@@ -135,9 +138,9 @@ export const BlockTheAccountPage = () => {
               }),
       );
       navigate(
-        activeType === 'competition'
+        activeType === profileTypes.COMPETITION
           ? '/user-competition'
-          : activeType === 'guide'
+          : activeType === profileTypes.GUIDE
             ? '/user-guide'
             : '/user-object',
       );
@@ -161,12 +164,12 @@ export const BlockTheAccountPage = () => {
         blockMessage: value,
       };
       dispatch(
-        activeType === 'competition'
+        activeType === profileTypes.ADMINISTERED_PROFILE
           ? blockCompetitionCabinet({
               data: requestData,
               id: activeId,
             })
-          : activeType === 'guide'
+          : activeType === profileTypes.COMPETITION
             ? blockGuideCabinet({
                 data: requestData,
                 id: activeId,
@@ -396,7 +399,7 @@ export const BlockTheAccountPage = () => {
           onClickButtonSubmit={onClickButtonSubmit}
           onClickButtonClose={onClickButtonClose}
           title={
-            event?.status === 'BLOCKED'
+            event?.status === cabinetStatusTypes.BLOCKED
               ? 'Разблокировать кабинет?'
               : 'Временно заблокировать кабинет?'
           }
