@@ -1,7 +1,6 @@
+import { StateContext } from '@components/state-provider';
+import { px } from '@utils'; // TODO: alias
 import React, { useContext } from 'react';
-
-import { StateContext } from '../../../../../components/state-provider';
-import { px } from '../../../../utils'; // TODO: alias
 
 export const ModalHeader = ({ title, isLine, onPointerDown }) => {
   const { dragControls } = useContext(StateContext);

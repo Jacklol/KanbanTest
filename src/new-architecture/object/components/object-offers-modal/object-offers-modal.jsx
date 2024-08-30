@@ -3,6 +3,16 @@ import { Slider } from '@components/slider';
 import checkBookingAvailability from '@helpers/booking/checkBookingAvailability';
 import { px } from '@utils';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate } from 'react-router';
+
+import {
+  OBJECT_TYPE_FISHING_CHARACTERISTICS,
+  OBJECT_TYPE_REST_CHARACTERISTICS,
+} from '@/new-architecture/booking/components/booking-characteristics/constants/object-type-characteristics';
+import {
+  ObjectTypeFishingLocalization,
+  ObjectTypeRestLocalization,
+} from '@/new-architecture/constants/booking-characteristics-localization/object-type';
 
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { sortOptions } from '../../../constants/sort-options';
@@ -16,6 +26,7 @@ import {
   ObjectOffersTariffCards,
   SortModal,
 } from './components';
+import { ObjectOffersModalHeader } from './components/header';
 import {
   accessConditions,
   additionalConditionsForFishing,
@@ -59,27 +70,26 @@ const countPrice = (price, eventType) => {
     }
   }
 
-  if (
-    price.cost * 1 &&
-    !price.isCaught &&
-    !price.isHelp &&
-    !price.isWithNorm &&
-    !price.isWithoutNorm &&
-    Math?.min(...price.customRates.map(cr => Number(cr.checked && Number(cr.value)))) === 0
-  )
+  if (eventType !== FISHING && price.cost * 1) {
     priceArray.push(+price.cost);
-  const fishingPrice = priceArray.length > 0 ? Math.min(...priceArray) : '0000';
+  }
+
+  const fishingPrice = priceArray.length > 0 ? Math.min(...priceArray) : 0;
+  const cost = eventType === FISHING ? fishingPrice : price?.cost;
+  const disabled = cost === 0 || cost === '0' || !price?.periodStart;
+
   return {
     id: price?.id,
     priceType: PriceType[price?.type],
-    periodStart: price?.periodStart,
-    periodEnd: price?.periodEnd,
-    cost: eventType === FISHING ? fishingPrice : price?.cost,
-    disabled: !price?.periodStart || !price?.periodEnd,
+    periodStart: disabled ? null : price?.periodStart,
+    periodEnd: disabled ? null : price?.periodEnd,
+    cost,
+    disabled,
   };
 };
 
 export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventType, onBook }) => {
+  const navigate = useNavigate();
   const topRef = useRef();
 
   const [eyeOpen, setEyeOpen] = useState(true);
@@ -758,6 +768,10 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     return null;
   };
 
+  const onClickSeven = () => {
+    navigate('/booking/hints');
+  };
+
   const tariffExtraPrices = useMemo(() => {
     const returnedObject = [];
     const enteredArray = locationsSelector?.[0]?.prices?.find(
@@ -781,7 +795,14 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
 
   return (
     <>
-      <Modal show={show} onClose={onClose} title={title}>
+      <Modal
+        show={show}
+        onClose={onClose}
+        title={title}
+        // eslint-disable-next-line react/no-unstable-nested-components
+        customHeader={() => <ObjectOffersModalHeader title={title} onPointerDown={onClose} />}
+        isShowClosePopupLine={false}
+      >
         <div
           style={{
             overflowY: 'auto',
@@ -826,7 +847,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     }}
                   >
                     <div style={{ marginRight: px(39.53) }}>{renderEyeIcon()}</div>
-                    <div style={{ marginRight: px(42.5) }}>
+                    <button type="button" style={{ marginRight: px(42.5) }} onClick={onClickSeven}>
                       <Icon
                         fill="#707070"
                         type={TypesIcon.SEVEN}
@@ -834,7 +855,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         height={px(29)}
                         viewBox="0 0 24.5 29"
                       />
-                    </div>
+                    </button>
                     <div
                       aria-hidden
                       className="text-[#707070]"
@@ -881,7 +902,6 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                 </div>
               </div>
             )}
-
             <div className="relative">
               {!eyeOpen && (
                 <img
@@ -1096,37 +1116,31 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         items={
                           eventType === FISHING
                             ? [
-                                { label: 'Открытый', value: 'opened' },
-                                { label: 'Закрытый', value: 'closed' },
+                                ...OBJECT_TYPE_FISHING_CHARACTERISTICS,
                                 {
-                                  label: 'Вместимость',
-                                  value: 'capacity',
+                                  label: ObjectTypeFishingLocalization.CAPACITY,
+                                  key: 'capacity',
                                   number: currentSector?.objectType.number,
+                                  checkBox: false,
                                 },
                               ].filter(
                                 item =>
-                                  currentSector?.objectType[item.value] === 'true' ||
-                                  (item.value === 'capacity' && currentSector?.objectType.number),
+                                  currentSector?.objectType[item.key] === 'true' ||
+                                  (item.key === 'capacity' && currentSector?.objectType.number),
                               )
                             : eventType === REST
                               ? [
-                                  { label: 'Открытый', value: 'opened' },
-                                  { label: 'Закрытый', value: 'closed' },
-                                  { label: 'Русская', value: 'russian' },
-                                  { label: 'Финская', value: 'fin' },
-                                  { label: 'Турецкая ', value: 'turkey' },
-                                  { label: 'Японская', value: 'japen' },
-                                  { label: 'Фитосауна', value: 'fito' },
-                                  { label: 'Римская', value: 'rome' },
+                                  ...OBJECT_TYPE_REST_CHARACTERISTICS,
                                   {
-                                    label: 'Вместимость',
-                                    value: 'capacity',
+                                    label: ObjectTypeRestLocalization.CAPACITY,
+                                    key: 'capacity',
                                     number: currentSector?.objectType.number,
+                                    checkBox: false,
                                   },
                                 ].filter(
                                   item =>
-                                    currentSector?.objectType[item.value] === 'true' ||
-                                    (item.value === 'capacity' && currentSector?.objectType.number),
+                                    currentSector?.objectType[item.key] === 'true' ||
+                                    (item.key === 'capacity' && currentSector?.objectType.number),
                                 )
                               : []
                         }
@@ -1309,7 +1323,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       items={[
                         {
                           label: 'Размер аванса',
-                          value: `${currentSector?.accessGroup?.prepayment} %`,
+                          value: `${currentSector?.accessGroup?.prepayment}`,
                           checkBox: false,
                         },
                       ]}
