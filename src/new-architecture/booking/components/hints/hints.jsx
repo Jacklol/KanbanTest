@@ -1,4 +1,3 @@
-import bgBlue from '@assets/images/bg-blue.jpg';
 import { px } from '@utils';
 import React from 'react';
 

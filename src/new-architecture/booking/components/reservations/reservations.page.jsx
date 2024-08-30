@@ -43,7 +43,6 @@ import {
 } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons';
 import { BoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/boat';
 import { DraggableModal } from '@/new-architecture/shared/modal';
-import bgBlue from '@assets/images/bg-blue.jpg';
 import { selectionsDate } from '@constants/Component';
 import moment from 'moment';
 import 'moment/locale/ru';

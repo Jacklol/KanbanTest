@@ -2,7 +2,6 @@
 // eslint-disable-next-line import/no-unresolved
 import { setObjectReservationsPreview } from '@actions/booking';
 import { surchargeReservation } from '@api/booking';
-import bgBlue from '@assets/images/bg-blue.jpg';
 import { ClosePopupLine } from '@assets/svgs/close-popup-line';
 import { COLORS } from '@colors';
 import { CustomAlert } from '@components';
@@ -19,6 +18,7 @@ import { Link } from 'react-router-dom';
 // eslint-disable-next-line import/no-unresolved
 import { Swiper, SwiperSlide } from 'swiper/react';
 
+import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
 import { placeTypes } from '@/new-architecture/constants/types';
 
 import {
@@ -61,7 +61,6 @@ import { CalendarWrapper } from '../../shared/calendar-wrapper';
 import { Header } from '../../shared/header';
 import { IconInMenu } from '../../shared/icon-in-menu';
 import { Sector } from '../sector';
-import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
