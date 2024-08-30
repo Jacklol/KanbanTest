@@ -163,12 +163,12 @@ export const BlockTheAccountPage = () => {
         blockMessage: value,
       };
       dispatch(
-        activeType === profileTypes.ADMINISTERED_PROFILE
+        activeType === profileTypes.COMPETITION
           ? blockCompetitionCabinet({
               data: requestData,
               id: activeId,
             })
-          : activeType === profileTypes.COMPETITION
+          : activeType === profileTypes.GUIDE
             ? blockGuideCabinet({
                 data: requestData,
                 id: activeId,
