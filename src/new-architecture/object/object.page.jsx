@@ -33,13 +33,13 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import checkBookingAvailability from '@/helpers/booking/checkBookingAvailability';
 
+import { LocationTypes } from '../booking/constants/types';
 import { attachmentTypes, cabinetStatusTypes } from '../constants/types';
 import { CircleButton, Icon } from '../shared';
 import { ClubCardsModal } from './components/club-cards-modal/club-cards-modal';
 import { GetDirectionsModal } from './components/get-directions-modal';
 import { ObjectOffersModal } from './components/object-offers-modal';
 import { useObject } from './hooks';
-import { LocationTypes } from '../booking/constants/types';
 
 export const ObjectPage = () => {
   const navigate = useNavigate();
@@ -194,7 +194,7 @@ export const ObjectPage = () => {
         {!loading && (
           <main>
             <div className="global-container">
-              {!(showAdPopup || offersModalEventType !== null) && (
+              {showAdPopup === false && offersModalEventType === null ? (
                 <Header
                   menuToggleOpen={menuToggleOpen}
                   setMenuToggleOpen={setMenuToggleOpen}
@@ -206,7 +206,7 @@ export const ObjectPage = () => {
                   showAdd={showAdd}
                   setShowAdd={setShowAdd}
                 />
-              )}
+              ) : null}
 
               <main>
                 <div className="relative" style={{ marginBottom: px(75) }}>

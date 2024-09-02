@@ -1,8 +1,9 @@
 import schema from '@assets/images/schema.png';
 import { TariffCard } from '@components/tariff-card';
+import { TypesIcon } from '@types/TypesIcon';
+import { px } from '@utils';
 import React from 'react';
 
-import { TypesIcon } from '../../../types/TypesIcon';
 import {
   AlcoveIcon,
   AwningIcon,
@@ -15,7 +16,6 @@ import {
   IceIcon,
 } from '../../profile/offers/components/fishing-menu/components/sector/icons';
 import { Icon } from '../../shared';
-import { px } from '../../utils';
 
 export const ReservationStatus = {
   PENDING: 'PENDING', // Unpaid reservations are not displayed

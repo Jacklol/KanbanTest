@@ -66,7 +66,7 @@ export const ObjectOffersModalHeader = ({ title, onPointerDown }) => {
               dragControls.start(event);
             }}
           >
-            {title || ''}
+            {typeof title === 'string' ? title : ''}
           </p>
           <div style={{ width: px(45), height: px(45) }} />
         </div>
