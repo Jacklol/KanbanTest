@@ -735,7 +735,7 @@ export const SectorSelection = () => {
   );
 
   const showHorisontalButton = useMemo(
-    () => isObjectSearch && filteredSectors.length >= 2 && haveTimeArrayOnSector,
+    () => isObjectSearch && filteredSectors.length > 3 && haveTimeArrayOnSector,
     [isObjectSearch, filteredSectors, multySelectSectorsTime],
   );
 
