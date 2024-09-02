@@ -1,8 +1,10 @@
 import offersBackground from '@assets/images/offers-bg.png';
 import { Slider } from '@components/slider';
 import checkBookingAvailability from '@helpers/booking/checkBookingAvailability';
+import { profileSelector } from '@selectors/profile';
 import { px } from '@utils';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import {
@@ -107,6 +109,11 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     () => locations?.filter(location => location?.type === eventType),
     [locations, eventType],
   );
+  const profile = useSelector(profileSelector);
+  const isUserOwnerObject = useMemo(
+    () => object?.createdById === profile?.id,
+    [profile?.id, object?.createdById],
+  );
 
   useEffect(() => {
     if (show) {
@@ -156,7 +163,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     setPromotion(promo);
   }, [locationsSelector, selectedLocation, currentSector, promotion]);
 
-  const isBookingAvailable = checkBookingAvailability(object);
+  const isBookingAvailable =
+    isUserOwnerObject && eventType === SERVICE ? false : checkBookingAvailability(object);
 
   const icons = useMemo(() => {
     const isFound = (sectorConditions, arrayConditions) => {
