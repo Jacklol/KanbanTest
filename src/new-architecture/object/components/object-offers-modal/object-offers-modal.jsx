@@ -1403,7 +1403,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     height: px(26.8),
                   }}
                   className="!bg-[#0A84FE]"
-                  onClick={onBook}
+                  onClick={() => onBook({ locationId: selectedLocation?.id })}
                 />
               </ScrollButtonsContainer>
             ) : null}

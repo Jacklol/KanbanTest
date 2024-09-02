@@ -52,7 +52,7 @@ export const Filter = () => {
         selectedLocationId: Number(localStorage.getItem('selected_locations_id')) || 0,
       });
     }
-  }, [selectedLocationId, locations]);
+  }, [selectedLocationId, setBooking, locations]);
 
   useLayoutEffect(() => {
     if (selectedLocationId) {

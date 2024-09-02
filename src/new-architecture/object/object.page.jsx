@@ -91,7 +91,7 @@ export const ObjectPage = () => {
     }
   };
 
-  const openBooking = () => {
+  const openBooking = ({ locationId }) => {
     if (auth === false) {
       navigate('/login');
       return;
@@ -132,12 +132,11 @@ export const ObjectPage = () => {
 
       getObjectBlock({ id: object?.id }).then(responceBlock => {
         if (responceBlock.data) {
-          navigate(`/booking/${object?.id}`);
+          navigate(`/booking/${object?.id}/filter`);
         }
 
         if (!responceBlock.data) {
           setIsCantReservModal(!isCantReservModal);
-          return;
         }
       });
     });
