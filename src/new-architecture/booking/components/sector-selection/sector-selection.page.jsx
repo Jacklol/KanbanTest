@@ -2158,7 +2158,12 @@ export const SectorSelection = () => {
               <h4 style={{ fontSize: px(32), color: 'white', opacity: '50%' }}>Сортировка</h4>
             </div>
 
-            <div>
+            <div
+              style={{
+                paddingRight: px(6),
+                paddingLeft: px(15),
+              }}
+            >
               {Object.values(SORT_TYPES).map(item => (
                 <div
                   key={item?.value}
