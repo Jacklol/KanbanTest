@@ -24,8 +24,18 @@ export const EditProfilePage = () => {
   } = useProfile();
 
   useEffect(() => {
-    if (hash.includes('#')) window.location.href = '#contacts';
-    else window.scrollTo(0, 0);
+    // eslint-disable-next-line sonarjs/no-duplicate-string
+    if (hash.includes('#') && !hash.includes('#registration-card')) {
+      window.location.href = '#contacts';
+      return;
+    }
+
+    if (hash.includes('#registration-card')) {
+      window.location.href = '#registration-card';
+      return;
+    }
+
+    window.scrollTo(0, 0);
   }, [pathname]);
 
   useEffect(() => {

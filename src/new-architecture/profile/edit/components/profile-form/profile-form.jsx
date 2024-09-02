@@ -392,7 +392,11 @@ export const ProfileForm = ({ profile }) => {
               paddingBottom: px(10),
             }}
           >
-            <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
+            <p
+              className="font-normal"
+              id="registration-card"
+              style={{ fontSize: px(20), lineHeight: px(26) }}
+            >
               Регистрационная карта
             </p>
             <p className="font-normal" style={{ fontSize: px(15), lineHeight: px(20) }}>

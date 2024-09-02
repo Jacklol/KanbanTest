@@ -1,28 +1,30 @@
 /* eslint-disable prefer-template */
 /* eslint-disable no-unsafe-optional-chaining */
 /* eslint-disable no-shadow */
+import { blockCompetitionCabinet } from '@actions/competition';
+import { blockEvent } from '@actions/event';
+import { blockGuideCabinet } from '@actions/guide';
+import { CustomAlert, DatePicker, Main } from '@components';
+import { Checkbox } from '@components/checkbox';
+import { StyledInput } from '@components/styled-input';
+import { Switch } from '@components/switch';
+import {
+  blockTheAccountPageTimeData,
+  getDaysInMonth,
+  profileTypes,
+  selectionsDate,
+  timeDate,
+} from '@constants/Component';
+import { px } from '@constants/Px';
+import { authActiveIdSelector, authActiveType } from '@selectors/auth';
+import { competitionSelector } from '@selectors/competition';
+import { eventObjectSelector } from '@selectors/get-event';
+import { guideSelector } from '@selectors/guide';
 import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { blockCompetitionCabinet } from '../../actions/competition';
-import { blockEvent } from '../../actions/event';
-import { blockGuideCabinet } from '../../actions/guide';
-import { CustomAlert, DatePicker, Main } from '../../components';
-import { Checkbox } from '../../components/checkbox';
-import { StyledInput } from '../../components/styled-input';
-import { Switch } from '../../components/switch';
-import {
-  blockTheAccountPageTimeData,
-  getDaysInMonth,
-  selectionsDate,
-  timeDate,
-} from '../../constants/Component';
-import { px } from '../../constants/Px';
-import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
-import { competitionSelector } from '../../selectors/competition';
-import { eventObjectSelector } from '../../selectors/get-event';
-import { guideSelector } from '../../selectors/guide';
+import { cabinetStatusTypes } from '@/new-architecture/constants/types';
 
 export const months = {
   Jan: '01',
@@ -63,8 +65,8 @@ export const BlockTheAccountPage = () => {
   );
   const [value, setValue] = useState();
   const [show, setShow] = useState(false);
-  const [isChecked, setIsChecked] = useState(event?.status === 'BLOCKED');
-  const [toggle, setToggle] = useState(event?.status === 'BLOCKED');
+  const [isChecked, setIsChecked] = useState(event?.status === cabinetStatusTypes.BLOCKED);
+  const [toggle, setToggle] = useState(event?.status === cabinetStatusTypes.BLOCKED);
   const [showAlert, setShowAlert] = useState(true);
   const [id, setId] = useState();
   const [time, setTime] = useState({
@@ -107,9 +109,9 @@ export const BlockTheAccountPage = () => {
   }, [toggle]);
 
   const onClickButtonSubmit = () => {
-    if (event?.status === 'BLOCKED') {
+    if (event?.status === cabinetStatusTypes.BLOCKED) {
       dispatch(
-        activeType === 'competition'
+        activeType === profileTypes.COMPETITION
           ? blockCompetitionCabinet({
               data: {
                 blockStartsAt: date.toISOString(),
@@ -135,9 +137,9 @@ export const BlockTheAccountPage = () => {
               }),
       );
       navigate(
-        activeType === 'competition'
+        activeType === profileTypes.COMPETITION
           ? '/user-competition'
-          : activeType === 'guide'
+          : activeType === profileTypes.GUIDE
             ? '/user-guide'
             : '/user-object',
       );
@@ -161,12 +163,12 @@ export const BlockTheAccountPage = () => {
         blockMessage: value,
       };
       dispatch(
-        activeType === 'competition'
+        activeType === profileTypes.COMPETITION
           ? blockCompetitionCabinet({
               data: requestData,
               id: activeId,
             })
-          : activeType === 'guide'
+          : activeType === profileTypes.GUIDE
             ? blockGuideCabinet({
                 data: requestData,
                 id: activeId,
@@ -396,9 +398,9 @@ export const BlockTheAccountPage = () => {
           onClickButtonSubmit={onClickButtonSubmit}
           onClickButtonClose={onClickButtonClose}
           title={
-            event?.status === 'BLOCKED'
-              ? 'Разблокировать кабинет??'
-              : 'Временно заблокировать кабинет??'
+            event?.status === cabinetStatusTypes.BLOCKED
+              ? 'Разблокировать кабинет?'
+              : 'Временно заблокировать кабинет?'
           }
           buttonLeftText="Отмена"
           buttonRightText="Да"

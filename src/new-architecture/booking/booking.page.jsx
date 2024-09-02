@@ -1,5 +1,4 @@
 /* eslint-disable unicorn/prefer-ternary */
-import bgBlue from '@assets/images/bg-blue.jpg';
 import { LoaderComponent } from '@components';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
@@ -16,6 +15,7 @@ import {
 } from './constants/types';
 import { useBooking } from './hooks';
 import { Header } from './shared/header';
+import BlueBackground from './shared/blue-background/blue-background';
 
 export const BookingPage = () => {
   const navigate = useNavigate();
@@ -375,18 +375,7 @@ export const BookingPage = () => {
           showHeaderTitle
         />
       </div>
-
-      <div
-        style={{
-          position: 'fixed',
-          width: px(320),
-          height: '100dvh',
-          backgroundImage: `url(${bgBlue})`,
-          backgroundRepeat: 'no-repeat',
-          backgroundSize: '100dvw 100dvh',
-          zIndex: -1,
-        }}
-      />
+      <BlueBackground />
       <div>
         <div
           className="flex"

@@ -10,6 +10,7 @@ export const COLORS = {
   strongLimeGreen: '#39CA24',
   red: '#FF0000',
   greenStronglime: '#39ca1c',
+  veryDarkGray: '#707070',
 };
 
 export default COLORS;
