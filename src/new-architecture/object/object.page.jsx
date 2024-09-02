@@ -39,10 +39,13 @@ import { ClubCardsModal } from './components/club-cards-modal/club-cards-modal';
 import { GetDirectionsModal } from './components/get-directions-modal';
 import { ObjectOffersModal } from './components/object-offers-modal';
 import { useObject } from './hooks';
+import { LocationTypes } from '../booking/constants/types';
 
 export const ObjectPage = () => {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, state: locationState } = useLocation();
+
+  const { offersModalEventType = null } = locationState || {};
   const { id } = useParams();
   const { showSearch, setShowSearch } = useContext(StateContext);
   const [showAdPopup, setShowAdPopup] = useState(false);
@@ -67,11 +70,16 @@ export const ObjectPage = () => {
 
   const rating = useSelector(auth ? feedbackRatingSelector : feedbackRatingSelectorNoAuth);
 
-  const [eventType, setEventType] = useState();
   const [showClubCards, setShowClubCards] = useState(false);
   const [activeTab, setActiveTab] = useState('');
 
   const isBookingAvailable = checkBookingAvailability(object);
+
+  const openOffersModal = type =>
+    navigate('.', { replace: true, state: { offersModalEventType: type } });
+  const closeOffersModal = () => {
+    navigate('.', { replace: true, state: { offersModalEventType: null } });
+  };
 
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
@@ -163,7 +171,6 @@ export const ObjectPage = () => {
     }
   }, []);
 
-  const [offersOpen, setOffersOpen] = useState(false);
   const [activeLocation, setActiveLocation] = useState(0);
   const directions = [
     { id: 1, imageSrc: map1, label: 'Apple Maps', link: '...' },
@@ -187,7 +194,7 @@ export const ObjectPage = () => {
         {!loading && (
           <main>
             <div className="global-container">
-              {!(showAdPopup || offersOpen) && (
+              {!(showAdPopup || offersModalEventType !== null) && (
                 <Header
                   menuToggleOpen={menuToggleOpen}
                   setMenuToggleOpen={setMenuToggleOpen}
@@ -418,11 +425,10 @@ export const ObjectPage = () => {
                               onClick={() => {
                                 if (
                                   locations
-                                    ?.filter(loc => loc.type === 'FISHING')
+                                    ?.filter(loc => loc.type === LocationTypes.FISHING)
                                     ?.some(loc => loc?.sections?.length > 0)
                                 ) {
-                                  setEventType('FISHING');
-                                  setOffersOpen(true);
+                                  openOffersModal(LocationTypes.FISHING);
                                 }
                               }}
                               className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.filter(loc => loc.type === 'FISHING')?.some(loc => loc?.sections?.length > 0) ? '' : ' opacity-50'}`}
@@ -459,10 +465,10 @@ export const ObjectPage = () => {
                               aria-hidden
                               onClick={() => {
                                 if (
-                                  locations?.find(loc => loc.type === 'REST').sections.length > 0
+                                  locations?.find(loc => loc.type === LocationTypes.REST).sections
+                                    .length > 0
                                 ) {
-                                  setEventType('REST');
-                                  setOffersOpen(true);
+                                  openOffersModal(LocationTypes.REST);
                                 }
                               }}
                               className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.find(loc => loc.type === 'REST').sections.length === 0 ? ' opacity-50' : ''}`}
@@ -503,10 +509,10 @@ export const ObjectPage = () => {
                               aria-hidden
                               onClick={() => {
                                 if (
-                                  locations?.find(loc => loc.type === 'SERVICE').sections.length > 0
+                                  locations?.find(loc => loc.type === LocationTypes.SERVICE)
+                                    .sections.length > 0
                                 ) {
-                                  setEventType('SERVICE');
-                                  setOffersOpen(true);
+                                  openOffersModal(LocationTypes.SERVICE);
                                 }
                               }}
                               className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.find(loc => loc.type === 'SERVICE').sections.length === 0 ? ' opacity-50' : ''}`}
@@ -1202,14 +1208,18 @@ export const ObjectPage = () => {
               />
             )}
             <ObjectOffersModal
-              show={offersOpen}
+              show={offersModalEventType !== null}
               onClose={() => {
-                setOffersOpen(false);
+                closeOffersModal();
               }}
               title={`${
-                eventType === 'FISHING' ? 'Рыбалка' : eventType === 'REST' ? 'Отдых' : 'Услуги'
+                offersModalEventType === 'FISHING'
+                  ? 'Рыбалка'
+                  : offersModalEventType === 'REST'
+                    ? 'Отдых'
+                    : 'Услуги'
               }`}
-              eventType={eventType}
+              eventType={offersModalEventType}
               icons={icons}
               activeLocation={activeLocation}
               setActiveLocation={setActiveLocation}
