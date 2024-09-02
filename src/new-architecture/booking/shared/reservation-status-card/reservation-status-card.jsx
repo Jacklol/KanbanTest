@@ -4,6 +4,7 @@ import { blockUser, unblockUser } from '@api/event';
 import { CustomAlert } from '@components';
 import { feedbackRatingSelector } from '@selectors/event-review';
 import { TypesIcon } from '@types/TypesIcon';
+import moment from 'moment';
 import React, { useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -25,7 +26,10 @@ const NOTIFICATION_TEXT = {
 export const ReservationStatusCard = ({ reserve }) => {
   const navigate = useNavigate();
   const currentTime = new Date();
-  const startTime = new Date(reserve?.startDate);
+  const startTime = useMemo(
+    () => new Date(moment(reserve?.startDate).subtract(3, 'hours')),
+    [reserve?.startDate],
+  );
   const cancellationTime = new Date(reserve?.cancellationDate);
 
   const [showRejectAlert, setShowRejectAlert] = useState(false);
