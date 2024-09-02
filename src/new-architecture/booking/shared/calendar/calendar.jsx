@@ -364,9 +364,12 @@ export const Calendar = ({
     setEndDate(null);
   }, [ownerView, isNextDay, multiple]);
 
-  useEffect(() => {
-    jumpToDate(today, false);
-  }, [today, jumpToDate]);
+  // TODO: remove during support
+  //  INFO: agreed with the client to disable calendar rewind to the current date
+
+  // useEffect(() => {
+  //   jumpToDate(today, false);
+  // }, [today, jumpToDate]);
 
   useEffect(
     () =>

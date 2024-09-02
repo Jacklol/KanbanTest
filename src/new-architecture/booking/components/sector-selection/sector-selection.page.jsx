@@ -2,7 +2,6 @@
 // eslint-disable-next-line import/no-unresolved
 import { setObjectReservationsPreview } from '@actions/booking';
 import { surchargeReservation } from '@api/booking';
-import bgBlue from '@assets/images/bg-blue.jpg';
 import { ClosePopupLine } from '@assets/svgs/close-popup-line';
 import { COLORS } from '@colors';
 import { CustomAlert } from '@components';
@@ -19,6 +18,7 @@ import { Link } from 'react-router-dom';
 // eslint-disable-next-line import/no-unresolved
 import { Swiper, SwiperSlide } from 'swiper/react';
 
+import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
 import { placeTypes } from '@/new-architecture/constants/types';
 
 import {
@@ -1495,12 +1495,8 @@ export const SectorSelection = () => {
             navigate(`/booking/${object?.id}/filter`);
           }}
         >
-          <div
-            className="flex h-full flex-col"
-            style={{
-              background: `url(${bgBlue}) no-repeat center / 100% 101%`,
-            }}
-          >
+          <div className="flex h-full flex-col">
+            <BlueBackground />
             <header>
               <ClosePopupLine
                 style={{
@@ -2059,18 +2055,7 @@ export const SectorSelection = () => {
               </button>
             }
           />
-          <div
-            style={{
-              position: 'fixed',
-              top: 0,
-              width: px(320),
-              height: '100dvh',
-              backgroundImage: `url(${bgBlue})`,
-              backgroundRepeat: 'no-repeat',
-              backgroundSize: '100dvw 100dvh',
-              zIndex: -1,
-            }}
-          />
+          <BlueBackground />
           <div
             style={{
               paddingRight: px(15),
@@ -2150,18 +2135,8 @@ export const SectorSelection = () => {
             />
           </div>
 
-          <div
-            style={{
-              height: '100%',
-              backgroundImage: `url(${bgBlue})`,
-              backgroundRepeat: 'no-repeat',
-              backgroundSize: '100dvw 100dvh',
-              backgroundPosition: 'center top',
-              backgroundAttachment: 'fixed',
-              paddingRight: px(15),
-              paddingLeft: px(15),
-            }}
-          >
+          <div>
+            <BlueBackground />
             <div
               className="flex justify-center"
               style={{
@@ -2183,7 +2158,12 @@ export const SectorSelection = () => {
               <h4 style={{ fontSize: px(32), color: 'white', opacity: '50%' }}>Сортировка</h4>
             </div>
 
-            <div>
+            <div
+              style={{
+                paddingRight: px(6),
+                paddingLeft: px(15),
+              }}
+            >
               {Object.values(SORT_TYPES).map(item => (
                 <div
                   key={item?.value}
