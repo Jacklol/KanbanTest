@@ -132,7 +132,8 @@ export const ObjectPage = () => {
 
       getObjectBlock({ id: object?.id }).then(responceBlock => {
         if (responceBlock.data) {
-          navigate(`/booking/${object?.id}/filter`);
+          console.log(locationId);
+          navigate(`/booking/${object?.id}/filter`, { state: { locationId } });
         }
 
         if (!responceBlock.data) {

@@ -1,5 +1,5 @@
 import schema from '@assets/images/schema.png';
-import TariffCard from '@components/tariff-card';
+import { TariffCard } from '@components/tariff-card';
 import React from 'react';
 
 import { TypesIcon } from '../../../types/TypesIcon';
