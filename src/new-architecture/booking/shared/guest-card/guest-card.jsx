@@ -42,6 +42,11 @@ export const GuestCard = ({ reserve, guest }) => {
       },
     });
 
+  const navigateToEditProfilePage = () =>
+    navigate('/profile/edit', {
+      state: { navigateBack: `/booking/${object?.id}/reservation/${reserve?.id}` },
+    });
+
   const countOfGaranties = useMemo(() => {
     let count = 0;
     if (guest?.departure?.images[0]) count += 1;
@@ -372,7 +377,7 @@ export const GuestCard = ({ reserve, guest }) => {
               }}
             >
               <Icon
-                onClick={() => navigate('/profile/edit')}
+                onClick={navigateToEditProfilePage}
                 width={px(18.51)}
                 height={px(23.873)}
                 viewBox="0 0 18.51 23.873"

@@ -1,7 +1,7 @@
 /* eslint-disable no-shadow */
 import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
 import { getProfileById } from '../../../../../actions/profile';
@@ -28,7 +28,7 @@ export const ProfileForm = ({ profile }) => {
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
   const activeType = useSelector(authActiveType);
-
+  const { state } = useLocation();
   const { updateFunction: updateProfileFunction } = useProfile();
 
   const navigate = useNavigate();
@@ -37,6 +37,18 @@ export const ProfileForm = ({ profile }) => {
 
   const [rec1Error, setRec1Error] = useState(false);
   const [rec2Error, setRec2Error] = useState(false);
+
+  const navigateBack = async () => {
+    if (!isLoading) {
+      setIsLoading(true);
+      await updateProfile(dispatch, fields, profile?.id);
+      await updateProfileFunction();
+      if (activeType === 'administeredProfile') await dispatch(getProfileById({ id: profile?.id }));
+      setIsLoading(false);
+      if (state?.navigateBack) navigate(state.navigateBack);
+      else navigate(`/profile`);
+    }
+  };
 
   useEffect(() => {
     const rec1 = fields?.recommends?.[0];
@@ -58,19 +70,7 @@ export const ProfileForm = ({ profile }) => {
     <>
       {isLoading && <LoaderComponent />}
       <div className="fixed top-0 z-10 w-full bg-[white]">
-        <BackButton
-          onClick={async () => {
-            if (!isLoading) {
-              setIsLoading(true);
-              await updateProfile(dispatch, fields, profile?.id);
-              await updateProfileFunction();
-              if (activeType === 'administeredProfile')
-                await dispatch(getProfileById({ id: profile?.id }));
-              setIsLoading(false);
-              navigate(`/profile`);
-            }
-          }}
-        />
+        <BackButton onClick={navigateBack} />
       </div>
       <div
         style={{
