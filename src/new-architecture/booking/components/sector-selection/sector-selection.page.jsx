@@ -1424,6 +1424,7 @@ export const SectorSelection = () => {
       setSelectedSector(null);
     } else {
       setMultySelectSectors(filteredSectors);
+      setSelectedSector(filteredSectors[0]);
     }
   };
 
