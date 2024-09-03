@@ -2002,7 +2002,7 @@ export const SectorSelection = () => {
             setIsCantReservModal(!isCantReservModal);
           }}
           title="Вы не можете бронировать объекты и услуги на этом водоеме"
-          buttonLeftText="Ок"
+          buttonRightText="Ок"
         />
       )}
       {showCalendarModal && (
