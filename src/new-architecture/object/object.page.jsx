@@ -13,12 +13,22 @@ import clubCardsObject from '@assets/images/object-club-cards.png';
 import statisticsImage from '@assets/images/object-statistics.png';
 import map3 from '@assets/images/yandex-maps.png';
 import map2 from '@assets/images/yandex-nav.png';
-import { CustomAlert, Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
-import { LoaderComponent } from '@components';
+import { COLORS } from '@colors';
+import {
+  CustomAlert,
+  Header,
+  LoaderComponent,
+  Slider,
+  SliderMaps,
+  SliderNews,
+  Tabs,
+} from '@components';
 import { StateContext } from '@components/state-provider';
+import { profileTypes } from '@constants/Component';
 import { px } from '@constants/Px';
+import { checkBookingAvailability } from '@helpers/booking/checkBookingAvailability';
 import { Map, YMaps } from '@pbe/react-yandex-maps';
-import { authSelector } from '@selectors/auth';
+import { authActiveType, authSelector } from '@selectors/auth';
 import {
   feedbackRatingSelector,
   feedbackRatingSelectorNoAuth,
@@ -30,7 +40,6 @@ import { TypesIcon } from '@types/TypesIcon';
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
-
 import checkBookingAvailability from '@/helpers/booking/checkBookingAvailability';
 
 import { LocationTypes } from '../booking/constants/types';
@@ -63,6 +72,7 @@ export const ObjectPage = () => {
   const [video, setVideo] = useState(false);
   const [penaltyModalOptions, setPenaltyModalOptions] = useState(false);
   const [isCantReservModal, setIsCantReservModal] = useState(false);
+  const activeType = useSelector(authActiveType);
 
   const {
     data: { object, locations, loading },
@@ -111,7 +121,7 @@ export const ObjectPage = () => {
         const options = { ...penaltyModalOptions };
         options.show = true;
         options.children = (
-          <div className="flex items-center justify-center" style={{}}>
+          <div className="flex items-center justify-center">
             <p
               className="text-center font-normal"
               style={{
@@ -124,7 +134,7 @@ export const ObjectPage = () => {
               <Link
                 className="font-normal"
                 style={{
-                  color: '#0A84FE',
+                  color: COLORS.blueVivid,
                 }}
                 to={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${object?.id}/reservation/${reservationId}`}
                 target="_blank"
@@ -180,7 +190,10 @@ export const ObjectPage = () => {
   ];
   const icons = ['shore', 'canopy', 'house', 'free', 'ice'];
 
-  const navigateToFeedbackPage = () => navigate(`/object-feedback/${object?.id}`);
+  const navigateToFeedbackPage = () => {
+    if (activeType === profileTypes.OBJECT || activeType === profileTypes.ADMINISTERED_OBJECT)
+      navigate(`/object-feedback/${object?.id}`);
+  };
 
   if (object && object?.status === cabinetStatusTypes.BLOCKED)
     navigate('/holiday', {
@@ -350,8 +363,8 @@ export const ObjectPage = () => {
                         width: px(27.5),
                         height: px(26.233),
                         fill: favouritesCards?.some(item => item?.eventId === object?.id)
-                          ? 'white'
-                          : '#0a84fe',
+                          ? COLORS.white
+                          : COLORS.blueVivid,
                       }}
                       className={`${
                         favouritesCards?.some(item => item?.eventId === object?.id)
@@ -450,7 +463,6 @@ export const ObjectPage = () => {
                                     style={{ height: px(110) }}
                                   />
                                 ) : (
-                                  // <img src={bannerPlaceholder} alt="banner-placeholder" />
                                   <div />
                                 )}
                               </div>
@@ -490,11 +502,6 @@ export const ObjectPage = () => {
                                     style={{ height: px(110) }}
                                   />
                                 ) : (
-                                  // <img
-                                  //   className="h-full w-full object-cover"
-                                  //   src={bannerPlaceholder}
-                                  //   alt="banner-placeholder"
-                                  // />
                                   <div />
                                 )}
                               </div>
@@ -534,7 +541,6 @@ export const ObjectPage = () => {
                                     style={{ height: px(110) }}
                                   />
                                 ) : (
-                                  // <img src={bannerPlaceholder} alt="banner-placeholder" />
                                   <div />
                                 )}
                               </div>
@@ -582,7 +588,6 @@ export const ObjectPage = () => {
                                   src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${image?.imageUrl}`,
                                 }))}
                               setShowSearch={setShowSearch}
-                              // sliderInRegistrationCard
                               sliderInObjectCard
                             />
                           </div>
@@ -718,7 +723,6 @@ export const ObjectPage = () => {
                         ),
                       },
                     {
-                      // eslint-disable-next-line sonarjs/no-duplicate-string
                       title: 'Клубные карты',
                       body: (
                         <div
@@ -785,12 +789,11 @@ export const ObjectPage = () => {
                             Статистика
                           </p>
                           <p
-                            className="text-center font-normal"
+                            className="relative text-center font-normal"
                             style={{
                               marginBottom: px(-20),
                               fontSize: px(15),
                               lineHeight: px(20),
-                              position: 'relative',
                             }}
                           >
                             Аналитика. Опыт. Исследования
@@ -806,9 +809,6 @@ export const ObjectPage = () => {
                           {activeTab === 'Статистика' && (
                             <div className="absolute" style={{ top: px(307), left: px(135) }}>
                               <CircleButton
-                                onClick={() => {
-                                  // setShowClubCards(true);
-                                }}
                                 icon={{
                                   type: TypesIcon.RUSTATS,
                                   width: px(18),
