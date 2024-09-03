@@ -1,3 +1,4 @@
+/* eslint-disable no-unsafe-optional-chaining */
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable no-unused-expressions */
 /* eslint-disable unicorn/no-array-callback-reference */
@@ -109,13 +110,13 @@ const TimeArc = ({ start = 0, end = 0, time = 0, gothicPeriod = 0, overtimePerio
         height: px(246),
       }}
     >
-      {timeStartAngle && timeEndAngle && (
+      {timeStartAngle >= 0 && timeEndAngle >= 0 && (
         <Arc startAngle={timeStartAngle} endAngle={timeEndAngle} color="#39CA1C" startPoint />
       )}
-      {gothicStartAngle && gothicEndAngle && (
+      {gothicStartAngle >= 0 && gothicEndAngle >= 0 && (
         <Arc startAngle={gothicStartAngle} endAngle={gothicEndAngle} color="#05FCDD" />
       )}
-      {overtimeStartAngle && overtimeEndAngle && (
+      {overtimeStartAngle >= 0 && overtimeEndAngle >= 0 && (
         <Arc startAngle={overtimeStartAngle} endAngle={overtimeEndAngle} color="#EA0A0A" />
       )}
 
@@ -622,8 +623,8 @@ export const Clock = React.memo(
         status !== ReservationStatus.CANCELLED &&
         status !== ReservationStatus.REJECTED ? (
           <TimeArc
-            start={reservation.startDate.getHours() * 60 + reservation.startDate.getMinutes()}
-            end={reservation.endDate.getHours() * 60 + reservation.endDate.getMinutes()}
+            start={reservation.startDate?.getHours() * 60 + reservation.startDate?.getMinutes()}
+            end={reservation.endDate?.getHours() * 60 + reservation.endDate?.getMinutes()}
             time={reservationTime}
             gothicPeriod={reservation.gothicPeriod}
             overtime={reservationOvertime}

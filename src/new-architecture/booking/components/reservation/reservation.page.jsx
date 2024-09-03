@@ -89,6 +89,10 @@ export const ReservationPage = () => {
     setReserve(reservationFromId);
   }, [JSON.stringify(reservationFromId)]);
 
+  console.log(endDate);
+  console.log(moment(reservationFromId?.endDate).subtract(3, 'hours').toISOString());
+  
+
   return (
     <>
       {loading === true ? <LoaderComponent /> : null}
@@ -174,7 +178,7 @@ export const ReservationPage = () => {
                               reservationFromId?.sections[0]?.section_allowance.prefDeparture
                             ],
                     endDate,
-                    id: 1885,
+                    id: reservationFromId?.id,
                     startDate: new Date(
                       moment(reservationFromId?.startDate).subtract(3, 'hours').toISOString(),
                     ),
