@@ -24,7 +24,9 @@ import {
   Tabs,
 } from '@components';
 import { StateContext } from '@components/state-provider';
+import { profileTypes } from '@constants/Component';
 import { px } from '@constants/Px';
+import { checkBookingAvailability } from '@helpers/booking/checkBookingAvailability';
 import { Map, YMaps } from '@pbe/react-yandex-maps';
 import { authActiveType, authSelector } from '@selectors/auth';
 import {
@@ -38,9 +40,6 @@ import { TypesIcon } from '@types/TypesIcon';
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
-
-import { profileTypes } from '@/constants/Component';
-import { checkBookingAvailability } from '@/helpers/booking/checkBookingAvailability';
 
 import { attachmentTypes, cabinetStatusTypes } from '../constants/types';
 import { CircleButton, Icon } from '../shared';
@@ -803,7 +802,6 @@ export const ObjectPage = () => {
                           {activeTab === 'Статистика' && (
                             <div className="absolute" style={{ top: px(307), left: px(135) }}>
                               <CircleButton
-                                onClick={() => {}}
                                 icon={{
                                   type: TypesIcon.RUSTATS,
                                   width: px(18),
