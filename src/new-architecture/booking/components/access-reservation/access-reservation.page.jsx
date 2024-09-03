@@ -1,5 +1,6 @@
 import { cardHolderFind } from '@api/card-holder';
 import Elips from '@assets/images/elips.png';
+import { Checkbox } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { isObject } from 'lodash';
@@ -10,7 +11,6 @@ import { Icon } from '../../../shared';
 import { IMPORTANT_RULES_ARRAY } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
-import { Checkbox } from '@/components';
 
 export const AccessReservation = () => {
   const location = useLocation();
