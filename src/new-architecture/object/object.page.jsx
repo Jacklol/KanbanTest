@@ -41,6 +41,7 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 
+import { LocationTypes } from '../booking/constants/types';
 import { attachmentTypes, cabinetStatusTypes } from '../constants/types';
 import { CircleButton, Icon } from '../shared';
 import { ClubCardsModal } from './components/club-cards-modal/club-cards-modal';
@@ -50,7 +51,9 @@ import { useObject } from './hooks';
 
 export const ObjectPage = () => {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, state: locationState } = useLocation();
+
+  const { offersModalEventType = null } = locationState || {};
   const { id } = useParams();
   const { showSearch, setShowSearch } = useContext(StateContext);
   const [showAdPopup, setShowAdPopup] = useState(false);
@@ -76,11 +79,16 @@ export const ObjectPage = () => {
 
   const rating = useSelector(auth ? feedbackRatingSelector : feedbackRatingSelectorNoAuth);
 
-  const [eventType, setEventType] = useState();
   const [showClubCards, setShowClubCards] = useState(false);
   const [activeTab, setActiveTab] = useState('');
 
   const isBookingAvailable = checkBookingAvailability(object);
+
+  const openOffersModal = type =>
+    navigate('.', { replace: true, state: { offersModalEventType: type } });
+  const closeOffersModal = () => {
+    navigate('.', { replace: true, state: { offersModalEventType: null } });
+  };
 
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
@@ -100,7 +108,7 @@ export const ObjectPage = () => {
     }
   };
 
-  const openBooking = () => {
+  const openBooking = ({ locationId }) => {
     if (auth === false) {
       navigate('/login');
       return;
@@ -141,12 +149,11 @@ export const ObjectPage = () => {
 
       getObjectBlock({ id: object?.id }).then(responceBlock => {
         if (responceBlock.data) {
-          navigate(`/booking/${object?.id}`);
+          navigate(`/booking/${object?.id}/filter`, { state: { locationId } });
         }
 
         if (!responceBlock.data) {
           setIsCantReservModal(!isCantReservModal);
-          return;
         }
       });
     });
@@ -172,7 +179,6 @@ export const ObjectPage = () => {
     }
   }, []);
 
-  const [offersOpen, setOffersOpen] = useState(false);
   const [activeLocation, setActiveLocation] = useState(0);
   const directions = [
     { id: 1, imageSrc: map1, label: 'Apple Maps', link: '...' },
@@ -199,7 +205,7 @@ export const ObjectPage = () => {
         {!loading && (
           <main>
             <div className="global-container">
-              {!(showAdPopup || offersOpen) && (
+              {showAdPopup === false && offersModalEventType === null ? (
                 <Header
                   menuToggleOpen={menuToggleOpen}
                   setMenuToggleOpen={setMenuToggleOpen}
@@ -211,7 +217,7 @@ export const ObjectPage = () => {
                   showAdd={showAdd}
                   setShowAdd={setShowAdd}
                 />
-              )}
+              ) : null}
 
               <main>
                 <div className="relative" style={{ marginBottom: px(75) }}>
@@ -430,14 +436,13 @@ export const ObjectPage = () => {
                               onClick={() => {
                                 if (
                                   locations
-                                    ?.filter(loc => loc.type === 'FISHING')
+                                    ?.filter(loc => loc.type === LocationTypes.FISHING)
                                     ?.some(loc => loc?.sections?.length > 0)
                                 ) {
-                                  setEventType('FISHING');
-                                  setOffersOpen(true);
+                                  openOffersModal(LocationTypes.FISHING);
                                 }
                               }}
-                              className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.filter(loc => loc.type === 'FISHING')?.some(loc => loc?.sections?.length > 0) ? '' : ' opacity-50'}`}
+                              className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.filter(loc => loc.type === LocationTypes.FISHING)?.some(loc => loc?.sections?.length > 0) ? '' : ' opacity-50'}`}
                               style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                             >
                               <div style={{ width: px(141), height: px(110) }}>
@@ -470,13 +475,13 @@ export const ObjectPage = () => {
                               aria-hidden
                               onClick={() => {
                                 if (
-                                  locations?.find(loc => loc.type === 'REST').sections.length > 0
+                                  locations?.find(loc => loc.type === LocationTypes.REST).sections
+                                    .length > 0
                                 ) {
-                                  setEventType('REST');
-                                  setOffersOpen(true);
+                                  openOffersModal(LocationTypes.REST);
                                 }
                               }}
-                              className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.find(loc => loc.type === 'REST').sections.length === 0 ? ' opacity-50' : ''}`}
+                              className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.find(loc => loc.type === LocationTypes.FISHING).sections.length === 0 ? ' opacity-50' : ''}`}
                               style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                             >
                               <div style={{ width: px(141), height: px(110) }}>
@@ -509,13 +514,13 @@ export const ObjectPage = () => {
                               aria-hidden
                               onClick={() => {
                                 if (
-                                  locations?.find(loc => loc.type === 'SERVICE').sections.length > 0
+                                  locations?.find(loc => loc.type === LocationTypes.SERVICE)
+                                    .sections.length > 0
                                 ) {
-                                  setEventType('SERVICE');
-                                  setOffersOpen(true);
+                                  openOffersModal(LocationTypes.SERVICE);
                                 }
                               }}
-                              className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.find(loc => loc.type === 'SERVICE').sections.length === 0 ? ' opacity-50' : ''}`}
+                              className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.find(loc => loc.type === LocationTypes.SERVICE).sections.length === 0 ? ' opacity-50' : ''}`}
                               style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                             >
                               <div style={{ width: px(141), height: px(110) }}>
@@ -1201,14 +1206,18 @@ export const ObjectPage = () => {
               />
             )}
             <ObjectOffersModal
-              show={offersOpen}
+              show={offersModalEventType !== null}
               onClose={() => {
-                setOffersOpen(false);
+                closeOffersModal();
               }}
               title={`${
-                eventType === 'FISHING' ? 'Рыбалка' : eventType === 'REST' ? 'Отдых' : 'Услуги'
+                offersModalEventType === LocationTypes.FISHING
+                  ? 'Рыбалка'
+                  : offersModalEventType === LocationTypes.REST
+                    ? 'Отдых'
+                    : 'Услуги'
               }`}
-              eventType={eventType}
+              eventType={offersModalEventType}
               icons={icons}
               activeLocation={activeLocation}
               setActiveLocation={setActiveLocation}

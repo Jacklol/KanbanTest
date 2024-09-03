@@ -7,6 +7,7 @@ import { Icon } from './Icon';
 export const TariffCard = ({
   price,
   showPrice = true,
+  showTime = true,
   startTime,
   endTime,
   typeTime,
@@ -73,7 +74,7 @@ export const TariffCard = ({
       }}
       className="font-light text-[#FFFFFF] opacity-50"
     >
-      {`${startTime || '00'}-${endTime || '00'}`}
+      {showTime === true ? `${startTime || '00'}-${endTime || '00'}` : '-'}
     </p>
     <p
       style={{

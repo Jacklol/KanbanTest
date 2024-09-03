@@ -3,19 +3,20 @@ import { Switch, TariffCard } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
+import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
 import { mapSectorToFields } from '@/new-architecture/profile/offers/helpers/sector.helpers';
 
 import { Dropdown, Icon } from '../../../shared';
 import { IconsType, LocationTypes, PeriodType, TarifPriceType } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
-import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
 
 export const Filter = () => {
+  const { state: locationState } = useLocation();
   const {
     setData: setBooking,
     data: { filterData, locations, object, selectedLocationId, user, pauseSportPageType },
@@ -49,10 +50,13 @@ export const Filter = () => {
   useLayoutEffect(() => {
     if (!selectedLocationId) {
       setBooking({
-        selectedLocationId: Number(localStorage.getItem('selected_locations_id')) || 0,
+        selectedLocationId:
+          locationState?.locationId === undefined
+            ? Number(localStorage.getItem('selected_locations_id')) || 0
+            : locationState?.locationId,
       });
     }
-  }, [selectedLocationId, locations]);
+  }, [selectedLocationId, setBooking, locations, locationState?.locationId]);
 
   useLayoutEffect(() => {
     if (selectedLocationId) {

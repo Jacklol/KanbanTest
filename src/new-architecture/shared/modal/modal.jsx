@@ -17,6 +17,7 @@ export const Modal = ({
   style,
   className,
   popupLineStyle,
+  isShowClosePopupLine = true,
 }) => {
   const modalRoot = document.querySelector('#modal');
 
@@ -47,6 +48,7 @@ export const Modal = ({
           <AnimatePresence>
             {show && (
               <DraggableModal
+                isShowClosePopupLine={isShowClosePopupLine}
                 additionalModal={additionalModal}
                 onClose={onClose}
                 title={title}

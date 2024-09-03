@@ -43,7 +43,9 @@ export const ObjectOffersTariffCards = ({ tariffCards, handler = () => {} }) => 
               handler(tariff);
             }}
             key={priceType}
+            showPrice={!disabled}
             price={cost}
+            showTime={!disabled}
             startTime={periodStart}
             endTime={periodEnd}
             typeTime={priceType}
