@@ -1,10 +1,5 @@
 /* eslint-disable no-unsafe-optional-chaining */
-import { capitalizeFirstLetter, px } from '@utils';
-import React, { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { useLocation, useNavigate } from 'react-router';
-
-import { createGuideFeedback, deleteGuideReview, getGuideReview } from '../../../actions/guide';
+import { createGuideFeedback, deleteGuideReview, getGuideReview } from '@actions/guide';
 import {
   Button,
   CustomAlert,
@@ -12,18 +7,24 @@ import {
   LoaderComponent,
   Main,
   TruncatedComponent,
-} from '../../../components';
-import { Icon } from '../../../components/Icon';
+} from '@components';
+import { Icon } from '@components/Icon';
 import {
   createFeedbackButtonIcons,
   createFeedbackPageFeedbackButtonIcons,
   createGuideFeedbackPage,
+  profileTypes,
   userCardMonthDate,
-} from '../../../constants/Component';
-import { authActiveType } from '../../../selectors/auth';
-import { guideReviewSelector } from '../../../selectors/guide';
-import { profileSelector } from '../../../selectors/profile';
-import { TypesIcon } from '../../../types/TypesIcon';
+} from '@constants/Component';
+import { authActiveType } from '@selectors/auth';
+import { guideReviewSelector } from '@selectors/guide';
+import { profileSelector } from '@selectors/profile';
+import { TypesIcon } from '@types/TypesIcon';
+import { capitalizeFirstLetter, px } from '@utils';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useLocation, useNavigate } from 'react-router';
+
 import { useGuide } from '../hooks';
 
 export const FeedbackPage = () => {
@@ -31,8 +32,8 @@ export const FeedbackPage = () => {
   const dispatch = useDispatch();
   const profile = useSelector(profileSelector);
   const reviews = useSelector(guideReviewSelector);
-  const [showSend, setShowSend] = useState();
-  const [showDelete, setShowDelete] = useState();
+  const [showSend, setShowSend] = useState(false);
+  const [showDelete, setShowDelete] = useState(false);
   const navigate = useNavigate();
   const activeType = useSelector(authActiveType);
   const [isLoading, setIsLoading] = useState(false);
@@ -76,7 +77,6 @@ export const FeedbackPage = () => {
         }),
       );
       await dispatch(getGuideReview({ id: cabinet?.id }));
-      // await updateGuide();
       navigate(-1);
     } catch (error) {
       console.error(error);
@@ -85,14 +85,21 @@ export const FeedbackPage = () => {
     }
   };
 
+  const isGuideType = useMemo(
+    () => activeType === profileTypes.GUIDE || activeType === profileTypes.ADMINISTERED_GUIDE,
+    [activeType],
+  );
+
   useEffect(() => {
-    if (cabinet?.id && (activeType === 'guide' || activeType === 'administeredGuide'))
-      dispatch(getGuideReview({ id: cabinet?.id }));
+    if (cabinet?.id && isGuideType) {
+      setIsLoading(true);
+      dispatch(getGuideReview({ id: cabinet?.id })).then(() => setIsLoading(false));
+    }
   }, [cabinet?.id]);
 
   return (
     <>
-      {isLoading && <LoaderComponent />}
+      {isLoading === true ? <LoaderComponent /> : null}
       <Main
         feedback
         title="Оценка"
@@ -100,9 +107,11 @@ export const FeedbackPage = () => {
         lineHeight={43}
         light
         withUserId={cabinet?.id}
+        paddingTop={1}
         paddingBottom={60}
+        banner
       >
-        {!(activeType === 'guide' || activeType === 'administeredGuide') && (
+        {isGuideType ? null : (
           <div className="flex-column flex" style={{ gap: px(10), marginTop: px(36) }}>
             {createGuideFeedbackPage.map(item => (
               <div
@@ -133,7 +142,7 @@ export const FeedbackPage = () => {
           </div>
         )}
 
-        {(activeType === 'guide' || activeType === 'administeredGuide') && (
+        {isGuideType ? (
           <div
             className="flex-column flex"
             style={{ gap: px(10), marginTop: px(36), marginBottom: px(20) }}
@@ -164,9 +173,9 @@ export const FeedbackPage = () => {
               </div>
             ))}
           </div>
-        )}
+        ) : null}
 
-        {!(activeType === 'guide' || activeType === 'administeredGuide') && (
+        {isGuideType ? null : (
           <div className="flex-column flex ">
             {createFeedbackPageFeedbackButtonIcons.map(item => (
               <>
@@ -219,147 +228,148 @@ export const FeedbackPage = () => {
           </div>
         )}
 
-        {(activeType === 'guide' || activeType === 'administeredGuide') &&
-          reviews?.map(item_ => {
-            if (item_.positiveText !== '' || item_.negativeText !== '')
-              return (
-                <div key={item_?.id} style={{ marginBottom: px(10) }}>
-                  {(item_.positiveText !== '' || item_.negativeText !== '') && (
-                    <div
-                      className="flex flex-row"
-                      style={{
-                        paddingBottom: px(0),
-                        gap: px(10),
-                      }}
-                    >
+        {isGuideType
+          ? reviews?.map(item_ => {
+              if (item_.positiveText !== '' || item_.negativeText !== '')
+                return (
+                  <div key={item_?.id} style={{ marginBottom: px(10) }}>
+                    {(item_.positiveText !== '' || item_.negativeText !== '') && (
                       <div
+                        className="flex flex-row"
                         style={{
-                          paddingTop: px(5),
+                          paddingBottom: px(0),
+                          gap: px(10),
                         }}
                       >
-                        {item_?.profile?.avatar?.url ? (
-                          <img
-                            className="rounded-[50%]"
-                            src={`${import.meta.env?.VITE_REACT_APP_STATIC_URL}${item_?.profile?.avatar?.url}`}
-                            alt="user"
-                            style={{
-                              height: px(60),
-                              width: px(60),
-                            }}
-                          />
-                        ) : (
-                          <div
-                            style={{ height: px(60), width: px(60) }}
-                            className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
-                          >
-                            <p
-                              className="font-light text-black"
-                              style={{ fontSize: px(40), lineHeight: px(43) }}
-                            >
-                              {item_?.profile?.name[0]}
-                            </p>
-                          </div>
-                        )}
-                      </div>
-                      <div>
-                        <p
-                          className="... overflow-hidden text-ellipsis whitespace-nowrap font-normal"
+                        <div
                           style={{
-                            fontSize: px(20),
-                            lineHeight: px(26),
-                            width: px(185),
+                            paddingTop: px(5),
                           }}
                         >
-                          {item_?.profile?.name}
-                        </p>
-                        <div className="flex" style={{ gap: px(13) }}>
-                          <p
-                            className="font-normal"
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                            }}
-                          >
-                            {new Date(item_?.createdAt).toString().slice(15, 21)}
-                          </p>
-                          <p
-                            className="font-normal"
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                            }}
-                          >
-                            {`${new Date(item_?.createdAt).getDate()} ${userCardMonthDate[new Date(item_?.createdAt).getMonth()].toLowerCase()}`}
-                          </p>
-                        </div>
-                        <div className="flex flex-row" style={{ gap: px(4.7) }}>
-                          {[1, 2, 3, 4, 5].map(e => (
-                            <Icon
-                              key={e}
-                              type={
-                                item_?.totalRating >= e - 0.5
-                                  ? TypesIcon.LITTLEFEEDBACKSTARFILL
-                                  : TypesIcon.LITTLEFEEDBACKSTARBORDER
-                              }
-                              width={px(15)}
-                              height={px(16)}
-                              viewBox="0 0 15 16"
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                  <div className="flex-column flex" key={item_?.id}>
-                    {createFeedbackButtonIcons.map((item, index) => (
-                      <>
-                        {((index === 0 && item_.positiveText !== '') ||
-                          (index === 1 && item_.negativeText !== '')) && (
-                          <div
-                            className="flex flex-row items-center"
-                            style={{ gap: px(17), marginBottom: px(10), marginTop: px(10) }}
-                          >
-                            <div
-                              className="  flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black "
+                          {item_?.profile?.avatar?.url ? (
+                            <img
+                              className="rounded-[50%]"
+                              src={`${import.meta.env?.VITE_REACT_APP_STATIC_URL}${item_?.profile?.avatar?.url}`}
+                              alt="user"
                               style={{
-                                height: px(31),
-                                width: px(31),
+                                height: px(60),
+                                width: px(60),
                               }}
+                            />
+                          ) : (
+                            <div
+                              style={{ height: px(60), width: px(60) }}
+                              className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
                             >
-                              <Icon
-                                type={item.iconType}
-                                viewBox={item.viewBox}
-                                width={item.iconWidth}
-                                height={item.iconHeight}
-                              />
+                              <p
+                                className="font-light text-black"
+                                style={{ fontSize: px(40), lineHeight: px(43) }}
+                              >
+                                {item_?.profile?.name[0]}
+                              </p>
                             </div>
+                          )}
+                        </div>
+                        <div>
+                          <p
+                            className="... overflow-hidden text-ellipsis whitespace-nowrap font-normal"
+                            style={{
+                              fontSize: px(20),
+                              lineHeight: px(26),
+                              width: px(185),
+                            }}
+                          >
+                            {item_?.profile?.name}
+                          </p>
+                          <div className="flex" style={{ gap: px(13) }}>
                             <p
                               className="font-normal"
-                              style={{ fontSize: px(20), lineHeight: px(27) }}
+                              style={{
+                                fontSize: px(15),
+                                lineHeight: px(20),
+                              }}
                             >
-                              {item.title}
+                              {new Date(item_?.createdAt).toString().slice(15, 21)}
+                            </p>
+                            <p
+                              className="font-normal"
+                              style={{
+                                fontSize: px(15),
+                                lineHeight: px(20),
+                              }}
+                            >
+                              {`${new Date(item_?.createdAt).getDate()} ${userCardMonthDate[new Date(item_?.createdAt).getMonth()].toLowerCase()}`}
                             </p>
                           </div>
-                        )}
-                        {index === 0 ? (
-                          <TruncatedComponent
-                            text={item_.positiveText}
-                            style={{ fontSize: px(20), lineHeight: px(27), fontWeight: 300 }}
-                          />
-                        ) : (
-                          <TruncatedComponent
-                            text={item_.negativeText}
-                            style={{ fontSize: px(20), lineHeight: px(27), fontWeight: 300 }}
-                          />
-                        )}
-                      </>
-                    ))}
+                          <div className="flex flex-row" style={{ gap: px(4.7) }}>
+                            {[1, 2, 3, 4, 5].map(e => (
+                              <Icon
+                                key={e}
+                                type={
+                                  item_?.totalRating >= e - 0.5
+                                    ? TypesIcon.LITTLEFEEDBACKSTARFILL
+                                    : TypesIcon.LITTLEFEEDBACKSTARBORDER
+                                }
+                                width={px(15)}
+                                height={px(16)}
+                                viewBox="0 0 15 16"
+                              />
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                    <div className="flex-column flex" key={item_?.id}>
+                      {createFeedbackButtonIcons.map((item, index) => (
+                        <>
+                          {((index === 0 && item_.positiveText !== '') ||
+                            (index === 1 && item_.negativeText !== '')) && (
+                            <div
+                              className="flex flex-row items-center"
+                              style={{ gap: px(17), marginBottom: px(10), marginTop: px(10) }}
+                            >
+                              <div
+                                className="  flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black "
+                                style={{
+                                  height: px(31),
+                                  width: px(31),
+                                }}
+                              >
+                                <Icon
+                                  type={item.iconType}
+                                  viewBox={item.viewBox}
+                                  width={item.iconWidth}
+                                  height={item.iconHeight}
+                                />
+                              </div>
+                              <p
+                                className="font-normal"
+                                style={{ fontSize: px(20), lineHeight: px(27) }}
+                              >
+                                {item.title}
+                              </p>
+                            </div>
+                          )}
+                          {index === 0 ? (
+                            <TruncatedComponent
+                              text={item_.positiveText}
+                              style={{ fontSize: px(20), lineHeight: px(27), fontWeight: 300 }}
+                            />
+                          ) : (
+                            <TruncatedComponent
+                              text={item_.negativeText}
+                              style={{ fontSize: px(20), lineHeight: px(27), fontWeight: 300 }}
+                            />
+                          )}
+                        </>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              );
-          })}
+                );
+            })
+          : null}
 
-        {!(activeType === 'guide' || activeType === 'administeredGuide') && (
+        {isGuideType ? null : (
           <Button
             className="w-full"
             borderRadius={5}
@@ -374,39 +384,37 @@ export const FeedbackPage = () => {
           </Button>
         )}
 
-        {reviews?.map(item => item.profileId)?.includes(profile?.id) &&
-          !(activeType === 'guide' || activeType === 'administeredGuide') && (
-            <div
-              aria-hidden
-              onClick={() => setShowDelete(true)}
-              className="w-full"
-              style={{
-                fontSize: px(15),
-                lineHeight: px(20),
-                color: '#0A84FE',
-                // marginBottom: px(60),
-                marginTop: px(20),
-                textAlign: 'center',
-              }}
-            >
-              Очистить свои прошлые оценки
-            </div>
-          )}
+        {reviews?.map(item => item.profileId)?.includes(profile?.id) && !isGuideType ? (
+          <div
+            aria-hidden
+            onClick={() => setShowDelete(true)}
+            className="w-full"
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+              color: '#0A84FE',
+              // marginBottom: px(60),
+              marginTop: px(20),
+              textAlign: 'center',
+            }}
+          >
+            Очистить свои прошлые оценки
+          </div>
+        ) : null}
       </Main>
-      {showSend && (
+      {showSend === true ? (
         <CustomAlert
           onClickButtonSubmit={onSubmit}
           title="Спасибо за оценку"
           single
           buttonRightText="Ок"
         />
-      )}
-      {showDelete && (
+      ) : null}
+      {showDelete === true ? (
         <CustomAlert
           onClickButtonSubmit={async () => {
             await dispatch(deleteGuideReview({ guideId: cabinet?.id }));
             await dispatch(getGuideReview({ id: cabinet?.id }));
-            // await updateGuide();
             setShowDelete(false);
           }}
           onClickButtonClose={() => setShowDelete(false)}
@@ -414,7 +422,7 @@ export const FeedbackPage = () => {
           buttonLeftText="Нет"
           buttonRightText="Да"
         />
-      )}
+      ) : null}
     </>
   );
 };

@@ -3,7 +3,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
 import { cancelPenalty, completeReservation, surchargeReservation } from '../../../../api/booking';
-import { Checkbox, CustomAlert, Header } from '../../../../components';
+import { Checkbox, CustomAlert, Header, LoaderComponent } from '../../../../components';
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { Button, Icon, Modal } from '../../../shared';
 import { px } from '../../../utils';
@@ -24,7 +24,7 @@ export const ReservationPage = () => {
   const { id, ticketId } = useParams();
   const navigate = useNavigate();
   const {
-    data: { reservationFromId, activeType },
+    data: { reservationFromId, activeType, loading },
     updateFunction: updateBookingFunc,
   } = useBooking();
 
@@ -91,6 +91,7 @@ export const ReservationPage = () => {
 
   return (
     <>
+      {loading === true ? <LoaderComponent /> : null}
       <Header showSearch={showSearch} setShowSearch={setShowSearch} fixed />
       <main style={{ paddingTop: px(60), background: 'none' }}>
         <div

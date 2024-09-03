@@ -94,19 +94,24 @@ export const FeedbackPage = () => {
   );
 
   useEffect(() => {
-    if (object?.id && isObjectType) dispatch(getObjectFeedback({ id: object?.id }));
+    if (object?.id && isObjectType) {
+      setIsLoading(true);
+      dispatch(getObjectFeedback({ id: object?.id })).then(() => setIsLoading(false));
+    }
   }, [object?.id]);
 
   return (
     <>
-      {isLoading && <LoaderComponent />}
+      {isLoading === true ? <LoaderComponent /> : null}
       <Main
+        banner
         feedback
         title="Оценка"
         fontSize={32}
         lineHeight={43}
         light
         withUserId={state?.eventId || object?.id}
+        paddingTop={1}
         paddingBottom={60}
       >
         {!(

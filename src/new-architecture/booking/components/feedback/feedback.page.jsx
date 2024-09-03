@@ -63,6 +63,7 @@ export const UserFeedbackPage = () => {
   const isRatingListFull = !Object.values(estimate).every(num => num > 0);
 
   useEffect(() => {
+    setIsLoading(true);
     if (feedbackState?.profileId && !feedbackState?.editable)
       getFeedbackAverage(feedbackState?.profileId).then(res => {
         const {
@@ -81,10 +82,12 @@ export const UserFeedbackPage = () => {
             rules: rules_average,
           },
         ]);
+        setIsLoading(false);
       });
     else
       getFeedbackAverage(feedbackState?.profileId, feedbackState?.eventId).then(res => {
         const { guarantees_average } = res.data.data;
+        setIsLoading(false);
         if (guarantees_average === 0) setShowDeleteButton(false);
         else setShowDeleteButton(true);
       });
@@ -94,12 +97,14 @@ export const UserFeedbackPage = () => {
     <>
       {isLoading === true ? <LoaderComponent /> : null}
       <Main
+        banner
         feedback
         title="Оценка"
         fontSize={32}
         lineHeight={43}
         light
         withUserId={state?.profileId}
+        paddingTop={1}
         paddingBottom={60}
       >
         {state?.editable === true ||
