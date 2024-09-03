@@ -257,6 +257,16 @@ export const Clock = React.memo(
       [reservations, single],
     );
 
+    const reservationStartDate = useMemo(
+      () => reservation.startDate?.getHours() * 60 + reservation.startDate?.getMinutes(),
+      [reservation.startDate],
+    );
+
+    const reservationEndDate = useMemo(
+      () => reservation.endDate?.getHours() * 60 + reservation.endDate?.getMinutes(),
+      [reservation.endDate],
+    );
+
     const handleSetReservationTime = useCallback(() => {
       const now = new Date();
 
@@ -623,8 +633,8 @@ export const Clock = React.memo(
         status !== ReservationStatus.CANCELLED &&
         status !== ReservationStatus.REJECTED ? (
           <TimeArc
-            start={reservation.startDate?.getHours() * 60 + reservation.startDate?.getMinutes()}
-            end={reservation.endDate?.getHours() * 60 + reservation.endDate?.getMinutes()}
+            start={reservationStartDate}
+            end={reservationEndDate}
             time={reservationTime}
             gothicPeriod={reservation.gothicPeriod}
             overtime={reservationOvertime}
