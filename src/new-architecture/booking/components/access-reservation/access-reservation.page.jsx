@@ -220,8 +220,8 @@ export const AccessReservation = () => {
               <Icon
                 type={TypesIcon.ERRORATTENTION}
                 viewBox="0 0 68 68"
-                width={px(50)}
-                height={px(50)}
+                width={px(59)}
+                height={px(59)}
               />
             </div>
           </div>
