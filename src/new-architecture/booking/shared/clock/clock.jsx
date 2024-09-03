@@ -260,13 +260,13 @@ export const Clock = React.memo(
     );
 
     const reservationStartDate = useMemo(
-      () => reservation.startDate?.getHours() * 60 + reservation.startDate?.getMinutes(),
-      [reservation.startDate],
+      () => reservation?.startDate?.getHours() * 60 + reservation?.startDate?.getMinutes(),
+      [reservation?.startDate],
     );
 
     const reservationEndDate = useMemo(
-      () => reservation.endDate?.getHours() * 60 + reservation.endDate?.getMinutes(),
-      [reservation.endDate],
+      () => reservation?.endDate?.getHours() * 60 + reservation?.endDate?.getMinutes(),
+      [reservation?.endDate],
     );
 
     const handleSetReservationTime = useCallback(() => {
