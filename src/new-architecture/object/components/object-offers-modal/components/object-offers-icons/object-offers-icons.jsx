@@ -19,7 +19,7 @@ export const ObjectOffersIcons = ({ icons }) => (
         <SwiperSlide key={icon?.key}>
           <div
             className={`flex items-center justify-center rounded-[15%] border-[1px] border-solid border-[#444444] ${
-              icon?.active ? '' : 'opacity-30'
+              icon?.active === true ? '' : 'opacity-30'
             }`}
             style={{ width: px(42), height: px(43) }}
           >

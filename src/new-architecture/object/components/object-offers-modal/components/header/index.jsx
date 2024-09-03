@@ -20,7 +20,7 @@ export const ObjectOffersModalHeader = ({ title, onPointerDown }) => {
   return (
     <>
       <ClosePopupLine
-        style={{ paddingBottom: 0, paddingTop: px(10), height: 0, backgroundColor: 'transparent' }}
+        style={{ height: 0, paddingTop: px(10), paddingBottom: 0, backgroundColor: 'transparent' }}
         onPointerDown={onPointerDown}
       />
       <div className="flex flex-col justify-center" onPointerDown={onPointerDown}>
@@ -55,12 +55,7 @@ export const ObjectOffersModalHeader = ({ title, onPointerDown }) => {
             </button>
           ) : null}
           <p
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-
-              marginTop: px(7),
-            }}
+            style={{ marginTop: px(7), fontSize: px(20), lineHeight: px(26) }}
             className="text-center font-light"
             onPointerDown={event => {
               dragControls.start(event);

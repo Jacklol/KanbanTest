@@ -1,5 +1,5 @@
 import { StateContext } from '@components/state-provider';
-import { px } from '@utils'; // TODO: alias
+import { px } from '@utils';
 import React, { useContext } from 'react';
 
 export const ModalHeader = ({ title, isLine, onPointerDown }) => {

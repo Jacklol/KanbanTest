@@ -40,7 +40,6 @@ import { TypesIcon } from '@types/TypesIcon';
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
-import checkBookingAvailability from '@/helpers/booking/checkBookingAvailability';
 
 import { LocationTypes } from '../booking/constants/types';
 import { attachmentTypes, cabinetStatusTypes } from '../constants/types';
@@ -150,7 +149,6 @@ export const ObjectPage = () => {
 
       getObjectBlock({ id: object?.id }).then(responceBlock => {
         if (responceBlock.data) {
-          console.log(locationId);
           navigate(`/booking/${object?.id}/filter`, { state: { locationId } });
         }
 
@@ -444,7 +442,7 @@ export const ObjectPage = () => {
                                   openOffersModal(LocationTypes.FISHING);
                                 }
                               }}
-                              className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.filter(loc => loc.type === 'FISHING')?.some(loc => loc?.sections?.length > 0) ? '' : ' opacity-50'}`}
+                              className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.filter(loc => loc.type === LocationTypes.FISHING)?.some(loc => loc?.sections?.length > 0) ? '' : ' opacity-50'}`}
                               style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                             >
                               <div style={{ width: px(141), height: px(110) }}>
@@ -483,7 +481,7 @@ export const ObjectPage = () => {
                                   openOffersModal(LocationTypes.REST);
                                 }
                               }}
-                              className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.find(loc => loc.type === 'REST').sections.length === 0 ? ' opacity-50' : ''}`}
+                              className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.find(loc => loc.type === LocationTypes.FISHING).sections.length === 0 ? ' opacity-50' : ''}`}
                               style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                             >
                               <div style={{ width: px(141), height: px(110) }}>
@@ -522,7 +520,7 @@ export const ObjectPage = () => {
                                   openOffersModal(LocationTypes.SERVICE);
                                 }
                               }}
-                              className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.find(loc => loc.type === 'SERVICE').sections.length === 0 ? ' opacity-50' : ''}`}
+                              className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.find(loc => loc.type === LocationTypes.SERVICE).sections.length === 0 ? ' opacity-50' : ''}`}
                               style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                             >
                               <div style={{ width: px(141), height: px(110) }}>
@@ -1213,9 +1211,9 @@ export const ObjectPage = () => {
                 closeOffersModal();
               }}
               title={`${
-                offersModalEventType === 'FISHING'
+                offersModalEventType === LocationTypes.FISHING
                   ? 'Рыбалка'
-                  : offersModalEventType === 'REST'
+                  : offersModalEventType === LocationTypes.REST
                     ? 'Отдых'
                     : 'Услуги'
               }`}
