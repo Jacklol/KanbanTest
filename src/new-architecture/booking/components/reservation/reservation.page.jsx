@@ -1,10 +1,10 @@
+import { cancelPenalty, completeReservation, surchargeReservation } from '@api/booking';
+import { Checkbox, CustomAlert, Header, LoaderComponent } from '@components';
+import { TypesIcon } from '@types/TypesIcon';
 import moment from 'moment';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
-import { cancelPenalty, completeReservation, surchargeReservation } from '../../../../api/booking';
-import { Checkbox, CustomAlert, Header, LoaderComponent } from '../../../../components';
-import { TypesIcon } from '../../../../types/TypesIcon';
 import { Button, Icon, Modal } from '../../../shared';
 import { px } from '../../../utils';
 import { CheckoutTime, ReservationStatus } from '../../constants/types';
