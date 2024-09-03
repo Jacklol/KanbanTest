@@ -24,6 +24,7 @@ export const Main = ({
   marginTop,
   paddingTop,
   fixed,
+  banner = false,
   // eslint-disable-next-line sonarjs/cognitive-complexity
 }) => {
   const navigete = useNavigate();
@@ -95,6 +96,11 @@ export const Main = ({
               padding: ` ${px(paddingTop || 19)} ${px(15)} ${px(18)} ${px(15)}`,
             }}
           >
+            {banner === true ? (
+              <div style={{ marginBottom: px(19) }}>
+                <Banner />
+              </div>
+            ) : null}
             {title &&
               (registration ? (
                 <div
