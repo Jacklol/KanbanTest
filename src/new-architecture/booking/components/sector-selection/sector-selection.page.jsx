@@ -111,7 +111,7 @@ export const SectorSelection = () => {
   const [sortSelectedValue, setSortSelectedValue] = useState(SORT_TYPES.DEFAULT);
   const [calendarData, setCalendarData] = useState({ startDate: null, endDate: null });
   const [isHorisontalSectorView, setIsHorisontalSectorView] = useState(true);
-  const [selectedSector, setSelectedSector] = useState(false);
+  const [selectedSector, setSelectedSector] = useState(null);
   const [multySelectSectors, setMultySelectSectors] = useState([]);
   const [multySelectSectorsTime, setMultySelectSectorsTime] = useState([]);
   const [showCalendarModal, setShowCalendarModal] = useState(false);
@@ -1006,9 +1006,16 @@ export const SectorSelection = () => {
 
   const iconMode = useCallback(
     colorIcon => {
-      const sector = filteredSectors.find(
-        item => item?.id === (multySelectSectors?.[0]?.id || selectedSector?.id),
-      );
+      let sector = null;
+
+      if (selectedSector?.id !== null) {
+        sector = filteredSectors.find(item => item?.id === selectedSector?.id);
+      }
+
+      if (multySelectSectors?.[0]?.id !== []) {
+        sector = filteredSectors.find(item => item?.id === multySelectSectors?.[0]?.id);
+      }
+
       return sector?.place?.includes?.('free') ? (
         <FreeZoneIcon
           style={{
@@ -1181,38 +1188,38 @@ export const SectorSelection = () => {
         />
       );
     },
-    [selectedSector],
+    [selectedSector, multySelectSectors],
   );
+
+  const onClickHandlerRightElement = () => {
+    if (multySelectSectors.length > 0) {
+      window.location.href = `#${multySelectSectors[0]?.id}`;
+      return;
+    }
+
+    if (multySelectSectorsTime.length > 0) {
+      window.location.href = `#${multySelectSectorsTime[0]?.id}`;
+      return;
+    }
+
+    if (selectedSector?.id) {
+      window.location.href = `#${selectedSector?.id}`;
+    }
+  };
 
   // eslint-disable-next-line consistent-return
   const renderHeaderRightIcon = useMemo(() => {
-    const onClickHandler = () => {
-      if (multySelectSectors.length > 0) {
-        window.location.href = `#${multySelectSectors[0]?.id}`;
-        return;
-      }
-
-      if (multySelectSectorsTime.length > 0) {
-        window.location.href = `#${multySelectSectorsTime[0]?.id}`;
-        return;
-      }
-
-      if (selectedSector?.id) {
-        window.location.href = `#${selectedSector?.id}`;
-      }
-    };
-
-    if (selectedSector?.place?.find(item => item === 'free')) {
+    if (selectedSector?.place?.find(item => item === 'free') && multySelectSectors.length === 0) {
       return (
         <button
           type="button"
-          onClick={onClickHandler}
+          onClick={onClickHandlerRightElement}
           className="relative"
           style={{
             width: px(45),
             height: px(45),
             borderWidth: px(1),
-            borderColor: '#0A84FE',
+            borderColor: COLORS.blueVivid,
             borderRadius: px(5),
             padding: px(4),
           }}
@@ -1227,7 +1234,7 @@ export const SectorSelection = () => {
               transform: 'scale(0.8)',
             }}
           >
-            {iconMode('black')}
+            {iconMode(COLORS.black)}
           </div>
         </button>
       );
@@ -1237,13 +1244,13 @@ export const SectorSelection = () => {
       return (
         <div
           aria-hidden
-          onClick={onClickHandler}
+          onClick={onClickHandlerRightElement}
           className="relative"
           style={{
             width: px(45),
             height: px(45),
             borderWidth: px(1),
-            borderColor: '#0A84FE',
+            borderColor: COLORS.blueVivid,
             borderRadius: px(5),
             padding: px(4),
           }}
@@ -1265,16 +1272,16 @@ export const SectorSelection = () => {
                     : px(31),
                 height: px(23),
                 borderWidth: px(2),
-                borderColor: '#FFFFFF',
+                borderColor: COLORS.white,
                 borderRadius: px(11.5),
                 opacity: 0.5,
-                backgroundColor: '#0A84FE',
+                backgroundColor: COLORS.blueVivid,
               }}
             >
               <p
                 style={{
                   fontSize: px(17),
-                  color: '#FFFFFF',
+                  color: COLORS.white,
                 }}
               >
                 {multySelectSectors?.length || multySelectSectorsTime?.length}
@@ -1292,7 +1299,7 @@ export const SectorSelection = () => {
                 transform: 'scale(0.5) translate(-210%, 40%)',
               }}
             >
-              {iconMode('black')}
+              {iconMode(COLORS.black)}
             </div>
             <p
               className="font-normal opacity-50"
