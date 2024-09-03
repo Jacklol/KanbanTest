@@ -90,17 +90,13 @@ export const Main = ({
               </div>
             </div>
           </div>
+          {banner === true ? <Banner /> : null}
           <div
             style={{
               marginTop: `${marginTop || 0}`,
               padding: ` ${px(paddingTop || 19)} ${px(15)} ${px(18)} ${px(15)}`,
             }}
           >
-            {banner === true ? (
-              <div style={{ marginBottom: px(19) }}>
-                <Banner />
-              </div>
-            ) : null}
             {title &&
               (registration ? (
                 <div
