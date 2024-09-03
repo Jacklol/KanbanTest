@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="68" height="68" viewBox="0 0 68 68">
   <defs>
-    <filter id="error-attention-backgroud" x="0" y="0" width="68" height="68" filterUnits="userSpaceOnUse">
+    <filter id="error-attention-background" x="0" y="0" width="68" height="68" filterUnits="userSpaceOnUse">
       <feOffset dy="3" input="SourceAlpha"/>
       <feGaussianBlur stdDeviation="3" result="blur"/>
       <feFlood flood-opacity="0.502"/>
@@ -13,7 +13,7 @@
       <g id="Сгруппировать_2854" data-name="Сгруппировать 2854" transform="translate(-17712 10249)">
         <g id="Сгруппировать_531" data-name="Сгруппировать 531" transform="translate(-48 18)">
           <g id="Сгруппировать_325" data-name="Сгруппировать 325" transform="translate(125 450)">
-            <g transform="matrix(1, 0, 0, 1, -9, -6)" filter="url(#error-attention-backgroud)">
+            <g transform="matrix(1, 0, 0, 1, -9, -6)" filter="url(#error-attention-background)">
               <circle id="Эллипс_98-2" data-name="Эллипс 98" cx="25" cy="25" r="25" transform="translate(9 6)" fill="#fd0303"/>
             </g>
           </g>

@@ -216,11 +216,11 @@ export const AccessReservation = () => {
                 height: px(50),
                 borderRadius: '50%',
               }}
-              className="shadow-2xl"
+              // className="shadow-2xl"
             >
               <Icon
                 type={TypesIcon.ERRORATTENTION}
-                viewBox="9 6 51 51"
+                viewBox="0 0 68 68"
                 width={px(50)}
                 height={px(50)}
               />
