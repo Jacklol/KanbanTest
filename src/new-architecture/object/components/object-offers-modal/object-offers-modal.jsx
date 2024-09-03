@@ -219,7 +219,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
       });
   }, [currentSector, eventType]);
 
-  const sectorCharactersticsString = useMemo(() => {
+  const sectorCharacteristicsString = useMemo(() => {
     const { place, objects, services: servicesArray } = currentSector ?? {};
     const placeNamesArray = place?.map(item => item.name);
 
@@ -230,7 +230,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     ];
 
     return sectorConditions.reduce(
-      (acc, curr) => acc + (PlaceTypes[curr]?.length > 0 ? `, ${PlaceTypes[curr]}` : ''),
+      (acc, curr) =>
+        acc +
+        (PlaceTypes[curr]?.length > 0 ? `${acc.length > 0 ? ', ' : ''}${PlaceTypes[curr]}` : ''),
       '',
     );
   }, [currentSector]);
@@ -631,7 +633,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     style={{ fontSize: px(15), lineHeight: px(20), width: px(240) }}
                   >
                     Сектор&nbsp;{`${currentSector?.number},`}&nbsp;
-                    {sectorCharactersticsString}
+                    {sectorCharacteristicsString}
                   </p>
                 </div>
               </div>
