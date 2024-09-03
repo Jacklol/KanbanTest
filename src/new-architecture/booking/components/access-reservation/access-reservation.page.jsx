@@ -1,5 +1,6 @@
 import { cardHolderFind } from '@api/card-holder';
 import Elips from '@assets/images/elips.png';
+import { Checkbox } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { isObject } from 'lodash';
@@ -215,13 +216,12 @@ export const AccessReservation = () => {
                 height: px(50),
                 borderRadius: '50%',
               }}
-              className="shadow-2xl"
             >
               <Icon
                 type={TypesIcon.ERRORATTENTION}
-                viewBox="9 6 51 51"
-                width={px(50)}
-                height={px(50)}
+                viewBox="0 0 68 68"
+                width={px(59)}
+                height={px(59)}
               />
             </div>
           </div>
@@ -347,23 +347,7 @@ export const AccessReservation = () => {
           </div>
         ) : null}
         <div style={{ display: 'flex', alignItems: 'center', marginBottom: px(24) }}>
-          <input
-            style={{
-              width: px(31),
-              height: px(31),
-              marginRight: px(10),
-            }}
-            type="radio"
-            name="inputRadio"
-            value={inputValue}
-            checked={inputValue}
-            onChange={() => {
-              setInputValue(!inputValue);
-            }}
-            onClick={() => {
-              setInputValue(!inputValue);
-            }}
-          />
+          <Checkbox scrollDisable checked={inputValue} onChange={setInputValue} />
           <Link
             style={{
               display: 'inline-block',
