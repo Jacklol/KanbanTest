@@ -31,7 +31,7 @@ import { listOfGuidesSelector } from '@selectors/guide';
 import { profileSelector } from '@selectors/profile';
 import { subscribeSelector } from '@selectors/subscription';
 import { TypesIcon } from '@types/TypesIcon';
-import React, { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
@@ -222,6 +222,13 @@ export const HomePage = () => {
   if (auth && (activeType === profileTypes.GUIDE || activeType === profileTypes.ADMINISTERED_GUIDE))
     navigate(`/guide/${activeID}`);
 
+  const arrayCompetition = useMemo(() => {
+    if (cards !== undefined && competitionCabinets !== undefined && guideCabinets !== undefined) {
+      return [...cards, ...competitionCabinets, ...guideCabinets];
+    }
+    return [];
+  }, [cards, competitionCabinets, guideCabinets]);
+
   if (!auth || activeType === undefined || activeType === profileTypes.ADMINISTERED_PROFILE)
     return (
       <>
@@ -327,7 +334,7 @@ export const HomePage = () => {
                         cards &&
                         competitionCabinets &&
                         guideCabinets &&
-                        [...cards, ...competitionCabinets, ...guideCabinets].sort(function (a, b) {
+                        arrayCompetition.sort(function (a, b) {
                           if (b.updatedAt > a.updatedAt) {
                             return 1;
                           }
@@ -341,8 +348,7 @@ export const HomePage = () => {
                       showAllEventsCards={showAllEventsCards}
                     />
                   </div>
-                  {showAllEventsCards === false &&
-                  [...cards, ...competitionCabinets, ...guideCabinets]?.length > 7 ? (
+                  {showAllEventsCards === false && arrayCompetition?.length > 7 ? (
                     <div
                       className="m-auto cursor-pointer whitespace-nowrap"
                       style={{
