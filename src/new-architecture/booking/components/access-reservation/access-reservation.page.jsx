@@ -216,7 +216,6 @@ export const AccessReservation = () => {
                 height: px(50),
                 borderRadius: '50%',
               }}
-              // className="shadow-2xl"
             >
               <Icon
                 type={TypesIcon.ERRORATTENTION}
