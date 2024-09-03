@@ -181,11 +181,11 @@ export const ReservationPages = () => {
           reservatonsFound.sort((a, b) => new Date(a.startDate) - new Date(b.startDate));
         }
 
-        if (sortSelectedValue?.value === SORT_TYPES.CONSISTENTLY) {
+        if (sortSelectedValue?.value === SORT_TYPES.CONSISTENTLY.value) {
           reservatonsFound.sort((a, b) => a.id - b.id);
         }
 
-        if (sortSelectedValue?.value === SORT_TYPES.DISCOUNTS) {
+        if (sortSelectedValue?.value === SORT_TYPES.DISCOUNTS.value) {
           // eslint-disable-next-line no-unsafe-optional-chaining
           reservatonsFound.sort((a, b) => a.sections[0]?.discount - b.sections[0]?.discount);
         }

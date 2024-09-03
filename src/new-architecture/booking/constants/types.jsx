@@ -561,9 +561,9 @@ export const SectorTypes = [
     icon: (
       <Icon
         type={TypesIcon.CALENDARSELECTED}
+        viewBox="0 0 25 27.5"
         width={px(25)}
         height={px(27.5)}
-        viewBox="0 0 0 0 25 27.5"
         className="opacity-50"
       />
     ),
@@ -762,7 +762,7 @@ export const IconsTypes = [
   },
   {
     id: 6,
-    icon: <img src={schema} alt="schema" />,
+    icon: <img src={schema} alt="schema" style={{ width: px(50), height: px(50) }} />,
     title: ['СХЕМА', 'Размещение', 'объекта на карте'],
   },
   {
