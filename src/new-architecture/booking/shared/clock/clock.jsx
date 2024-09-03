@@ -323,7 +323,7 @@ export const Clock = React.memo(
         className="relative"
       >
         <ClockFace />
-        {!single && (
+        {single === false || showDate === true ? (
           <img
             className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transform"
             style={{
@@ -333,7 +333,7 @@ export const Clock = React.memo(
             src={clockCircleImage}
             alt="clock-circle"
           />
-        )}
+        ) : null}
         {(selectedToShow === 'in' ? pinsIn : selectedToShow === 'out' ? pinsOut : pins).map(pin => (
           <ReservationPin key={pin.time} {...pin} onClick={() => onPinClick && onPinClick(pin)} />
         ))}
@@ -618,7 +618,9 @@ export const Clock = React.memo(
             </div>
           </div>
         </div>
-        {reservation && (
+        {reservation &&
+        status !== ReservationStatus.CANCELLED &&
+        status !== ReservationStatus.REJECTED ? (
           <TimeArc
             start={reservation.startDate.getHours() * 60 + reservation.startDate.getMinutes()}
             end={reservation.endDate.getHours() * 60 + reservation.endDate.getMinutes()}
@@ -627,7 +629,7 @@ export const Clock = React.memo(
             overtime={reservationOvertime}
             overtimePeriod={reservation.overtimePeriod}
           />
-        )}
+        ) : null}
       </div>
     );
   },

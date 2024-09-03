@@ -448,7 +448,7 @@ export const ReservationPages = () => {
             <button
               type="button"
               onClick={() => {
-                navigate(-1);
+                navigate('/booking/menu');
               }}
             >
               <Icon
