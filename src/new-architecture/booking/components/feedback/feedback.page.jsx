@@ -104,7 +104,6 @@ export const UserFeedbackPage = () => {
         lineHeight={43}
         light
         withUserId={state?.profileId}
-        paddingTop={1}
         paddingBottom={60}
       >
         {state?.editable === true ||

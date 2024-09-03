@@ -111,7 +111,6 @@ export const FeedbackPage = () => {
         lineHeight={43}
         light
         withUserId={state?.eventId || object?.id}
-        paddingTop={1}
         paddingBottom={60}
       >
         {!(
