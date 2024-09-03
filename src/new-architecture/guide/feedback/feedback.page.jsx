@@ -26,6 +26,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
 import { useGuide } from '../hooks';
+import COLORS from '@/new-architecture/theme/colors';
+
+const STARS = [1, 2, 3, 4, 5];
 
 export const FeedbackPage = () => {
   const { pathname } = useLocation();
@@ -56,8 +59,6 @@ export const FeedbackPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-
-  const arr = [1, 2, 3, 4, 5];
 
   const onSubmit = async e => {
     setShowSend(false);
@@ -91,11 +92,11 @@ export const FeedbackPage = () => {
   );
 
   useEffect(() => {
-    if (cabinet?.id && isGuideType) {
+    if (cabinet?.id && isGuideType === true) {
       setIsLoading(true);
       dispatch(getGuideReview({ id: cabinet?.id })).then(() => setIsLoading(false));
     }
-  }, [cabinet?.id]);
+  }, [cabinet?.id, dispatch, isGuideType]);
 
   return (
     <>
@@ -111,7 +112,7 @@ export const FeedbackPage = () => {
         paddingBottom={60}
         banner
       >
-        {isGuideType ? null : (
+        {isGuideType === true ? null : (
           <div className="flex-column flex" style={{ gap: px(10), marginTop: px(36) }}>
             {createGuideFeedbackPage.map(item => (
               <div
@@ -126,7 +127,7 @@ export const FeedbackPage = () => {
                   className="flex flex-row items-center justify-center"
                   style={{ marginTop: px(18), marginBottom: px(18), gap: px(10) }}
                 >
-                  {arr.map(e => (
+                  {STARS.map(e => (
                     <FeedbackStar
                       key={e}
                       starId={e}
@@ -142,7 +143,7 @@ export const FeedbackPage = () => {
           </div>
         )}
 
-        {isGuideType ? (
+        {isGuideType === true ? (
           <div
             className="flex-column flex"
             style={{ gap: px(10), marginTop: px(36), marginBottom: px(20) }}
@@ -160,7 +161,7 @@ export const FeedbackPage = () => {
                   className="flex flex-row items-center justify-center"
                   style={{ marginTop: px(18), marginBottom: px(18), gap: px(10) }}
                 >
-                  {arr.map(e => (
+                  {STARS.map(e => (
                     <FeedbackStar
                       key={e}
                       starId={e}
@@ -175,7 +176,7 @@ export const FeedbackPage = () => {
           </div>
         ) : null}
 
-        {isGuideType ? null : (
+        {isGuideType === true ? null : (
           <div className="flex-column flex ">
             {createFeedbackPageFeedbackButtonIcons.map(item => (
               <>
@@ -228,7 +229,7 @@ export const FeedbackPage = () => {
           </div>
         )}
 
-        {isGuideType
+        {isGuideType === true
           ? reviews?.map(item_ => {
               if (item_.positiveText !== '' || item_.negativeText !== '')
                 return (
@@ -252,8 +253,8 @@ export const FeedbackPage = () => {
                               src={`${import.meta.env?.VITE_REACT_APP_STATIC_URL}${item_?.profile?.avatar?.url}`}
                               alt="user"
                               style={{
-                                height: px(60),
                                 width: px(60),
+                                height: px(60),
                               }}
                             />
                           ) : (
@@ -322,8 +323,8 @@ export const FeedbackPage = () => {
                     <div className="flex-column flex" key={item_?.id}>
                       {createFeedbackButtonIcons.map((item, index) => (
                         <>
-                          {((index === 0 && item_.positiveText !== '') ||
-                            (index === 1 && item_.negativeText !== '')) && (
+                          {(index === 0 && item_.positiveText !== '') ||
+                          (index === 1 && item_.negativeText !== '') ? (
                             <div
                               className="flex flex-row items-center"
                               style={{ gap: px(17), marginBottom: px(10), marginTop: px(10) }}
@@ -349,7 +350,7 @@ export const FeedbackPage = () => {
                                 {item.title}
                               </p>
                             </div>
-                          )}
+                          ) : null}
                           {index === 0 ? (
                             <TruncatedComponent
                               text={item_.positiveText}
@@ -369,7 +370,7 @@ export const FeedbackPage = () => {
             })
           : null}
 
-        {isGuideType ? null : (
+        {isGuideType === true ? null : (
           <Button
             className="w-full"
             borderRadius={5}
@@ -385,21 +386,20 @@ export const FeedbackPage = () => {
         )}
 
         {reviews?.map(item => item.profileId)?.includes(profile?.id) && !isGuideType ? (
-          <div
-            aria-hidden
+          <button
+            type="button"
             onClick={() => setShowDelete(true)}
             className="w-full"
             style={{
+              marginTop: px(20),
               fontSize: px(15),
               lineHeight: px(20),
-              color: '#0A84FE',
-              // marginBottom: px(60),
-              marginTop: px(20),
+              color: COLORS.blueVivid,
               textAlign: 'center',
             }}
           >
             Очистить свои прошлые оценки
-          </div>
+          </button>
         ) : null}
       </Main>
       {showSend === true ? (

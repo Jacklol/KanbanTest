@@ -98,7 +98,7 @@ export const FeedbackPage = () => {
       setIsLoading(true);
       dispatch(getObjectFeedback({ id: object?.id })).then(() => setIsLoading(false));
     }
-  }, [object?.id]);
+  }, [object?.id, dispatch, isObjectType]);
 
   return (
     <>
@@ -147,7 +147,7 @@ export const FeedbackPage = () => {
           </div>
         )}
 
-        {isObjectType ? (
+        {isObjectType === true ? (
           <>
             <div
               className="flex-column flex"
