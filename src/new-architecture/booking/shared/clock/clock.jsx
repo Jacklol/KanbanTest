@@ -110,15 +110,15 @@ const TimeArc = ({ start = 0, end = 0, time = 0, gothicPeriod = 0, overtimePerio
         height: px(246),
       }}
     >
-      {timeStartAngle >= 0 && timeEndAngle >= 0 && (
+      {timeStartAngle >= 0 && timeEndAngle >= 0 ? (
         <Arc startAngle={timeStartAngle} endAngle={timeEndAngle} color="#39CA1C" startPoint />
-      )}
-      {gothicStartAngle >= 0 && gothicEndAngle >= 0 && (
+      ) : null}
+      {gothicStartAngle >= 0 && gothicEndAngle >= 0 ? (
         <Arc startAngle={gothicStartAngle} endAngle={gothicEndAngle} color="#05FCDD" />
-      )}
-      {overtimeStartAngle >= 0 && overtimeEndAngle >= 0 && (
+      ) : null}
+      {overtimeStartAngle >= 0 && overtimeEndAngle >= 0 ? (
         <Arc startAngle={overtimeStartAngle} endAngle={overtimeEndAngle} color="#EA0A0A" />
-      )}
+      ) : null}
 
       {overtimeEndAngle && (
         <Point angle={overtimeEndAngle} color="#EA0A0A" x={123} y={123} radius={115} />
