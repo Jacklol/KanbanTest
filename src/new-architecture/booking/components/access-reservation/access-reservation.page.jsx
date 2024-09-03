@@ -24,6 +24,8 @@ export const AccessReservation = () => {
     data: { locations, object, selectedLocationId, selectedSectorId, user, filterData },
   } = useBooking();
 
+  const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -263,18 +265,22 @@ export const AccessReservation = () => {
               </div>
               <p style={{ width: px(267), fontSize: px(15), fontWeight: 400, lineHeight: px(18) }}>
                 Заполнить в Личном кабинете свою
-                <Link
-                  style={{
-                    display: 'inline-block',
-                    fontSize: px(15),
-                    color: '#0A84FE',
-                    fontWeight: 400,
-                    lineHeight: px(18),
-                  }}
-                  to="/profile/edit#registration-card"
-                >
-                  Регистрационную карту
-                </Link>
+                {isUserOwnerObject === false ? (
+                  <Link
+                    style={{
+                      display: 'inline-block',
+                      fontSize: px(15),
+                      color: '#0A84FE',
+                      fontWeight: 400,
+                      lineHeight: px(18),
+                    }}
+                    to="/profile/edit#registration-card"
+                  >
+                    Регистрационную карту
+                  </Link>
+                ) : (
+                  ' Регистрационную карту'
+                )}
                 &nbsp;если у вас недостает необходимых данных. На этом водоеме и/или секторе
                 доступно бронирование при наличии:
               </p>
