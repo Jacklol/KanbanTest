@@ -13,6 +13,11 @@ export const Dropdown = ({ items, value: defaultValue, light, onChange, style })
     [selectedValue, items],
   );
 
+  const filteredItems = useMemo(
+    () => (items?.length > 0 ? items.filter(i => i?.label !== selectedItem?.label) : []),
+    [items],
+  );
+
   useEffect(() => {
     setSelectedValue(defaultValue);
   }, [defaultValue, items]);
@@ -20,6 +25,7 @@ export const Dropdown = ({ items, value: defaultValue, light, onChange, style })
   return (
     <div
       style={{
+        position: 'relative',
         paddingTop: style?.paddingTop || px(19),
       }}
     >
@@ -30,7 +36,7 @@ export const Dropdown = ({ items, value: defaultValue, light, onChange, style })
         onClick={() => setIsOpen(!isOpen)}
         aria-hidden
         style={{
-          height: isOpen ? px(70) : px(60),
+          height: px(60),
           paddingLeft: px(18),
           paddingRight: px(18),
         }}
@@ -45,17 +51,25 @@ export const Dropdown = ({ items, value: defaultValue, light, onChange, style })
         >
           {selectedItem?.label}
         </p>
-        {!isOpen && (
+        {isOpen === false ? (
           <div className={`${light ? 'text-[#ffffff80]' : 'text-black text-opacity-50'}`}>
             <Icon width={px(8)} height={px(6)} viewBox="0 0 8 6" type={TypesIcon.ARROWDOWN} />
           </div>
-        )}
+        ) : null}
       </div>
-
-      {isOpen &&
-        items
-          ?.filter(i => i?.label !== selectedItem?.label)
-          ?.map(item => (
+      {isOpen === true && filteredItems.length > 0 ? (
+        <div
+          style={{
+            position: 'absolute',
+            zIndex: 3,
+            maxHeight: px(60 * 3),
+            width: '100%',
+            top: px(79),
+            overflowY: 'auto',
+            backdropFilter: `blur(10px)`,
+          }}
+        >
+          {filteredItems.map(item => (
             <div
               key={item?.label}
               aria-hidden
@@ -68,7 +82,7 @@ export const Dropdown = ({ items, value: defaultValue, light, onChange, style })
                 setIsOpen(false);
               }}
               style={{
-                height: px(70),
+                height: px(60),
                 paddingLeft: px(18),
                 paddingRight: px(18),
               }}
@@ -84,6 +98,8 @@ export const Dropdown = ({ items, value: defaultValue, light, onChange, style })
               </p>
             </div>
           ))}
+        </div>
+      ) : null}
     </div>
   );
 };
