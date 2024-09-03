@@ -1281,7 +1281,7 @@ export const ObjectPage = () => {
                   setIsCantReservModal(!isCantReservModal);
                 }}
                 title="Вы не можете бронировать объекты и услуги на этом водоеме"
-                buttonLeftText="Ок"
+                buttonRightText="Ок"
               />
             )}
           </main>
