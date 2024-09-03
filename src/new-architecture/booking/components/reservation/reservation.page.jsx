@@ -175,7 +175,7 @@ export const ReservationPage = () => {
                               reservationFromId?.sections[0]?.section_allowance.prefDeparture
                             ],
                     endDate,
-                    id: 1885,
+                    id: reservationFromId?.id,
                     startDate: new Date(
                       moment(reservationFromId?.startDate).subtract(3, 'hours').toISOString(),
                     ),
