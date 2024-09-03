@@ -10,6 +10,7 @@ import { Icon } from '../../../shared';
 import { IMPORTANT_RULES_ARRAY } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
+import { Checkbox } from '@/components';
 
 export const AccessReservation = () => {
   const location = useLocation();
@@ -347,23 +348,7 @@ export const AccessReservation = () => {
           </div>
         ) : null}
         <div style={{ display: 'flex', alignItems: 'center', marginBottom: px(24) }}>
-          <input
-            style={{
-              width: px(31),
-              height: px(31),
-              marginRight: px(10),
-            }}
-            type="radio"
-            name="inputRadio"
-            value={inputValue}
-            checked={inputValue}
-            onChange={() => {
-              setInputValue(!inputValue);
-            }}
-            onClick={() => {
-              setInputValue(!inputValue);
-            }}
-          />
+          <Checkbox scrollDisable checked={inputValue} onChange={setInputValue} />
           <Link
             style={{
               display: 'inline-block',
