@@ -1,24 +1,20 @@
 /* eslint-disable no-shadow */
+import { getProfileById } from '@actions/profile';
+import { getProfileById as getProfileByIdRequest } from '@api/profile';
+import ad7Image from '@assets/images/ads/7.png';
+import { Checkboxes, Footer, LoaderComponent, SettingProfileTitles } from '@components';
+import { StyledInput } from '@components/styled-input';
+import { profileTypes } from '@constants/Component';
+import { addLeadingZeros, getFormatDate } from '@constants/Function';
+import { authActiveType } from '@selectors/auth';
+import { TypesIcon } from '@types/TypesIcon';
+import { px } from '@utils';
 import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
-import { getProfileById } from '../../../../../actions/profile';
-import { getProfileById as getProfileByIdRequest } from '../../../../../api/profile';
-import ad7Image from '../../../../../assets/images/ads/7.png';
-import {
-  Checkboxes,
-  Footer,
-  LoaderComponent,
-  SettingProfileTitles,
-} from '../../../../../components';
-import { StyledInput } from '../../../../../components/styled-input';
-import { addLeadingZeros, getFormatDate } from '../../../../../constants/Function';
-import { authActiveType } from '../../../../../selectors/auth';
-import { TypesIcon } from '../../../../../types/TypesIcon';
 import { BackButton, DynamicImageSlider, Icon, InputWithMask } from '../../../../shared';
-import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { mapProfileToFields } from './helpers/profile.helpers';
 import { updateProfile } from './services/profile.service';
@@ -43,7 +39,8 @@ export const ProfileForm = ({ profile }) => {
       setIsLoading(true);
       await updateProfile(dispatch, fields, profile?.id);
       await updateProfileFunction();
-      if (activeType === 'administeredProfile') await dispatch(getProfileById({ id: profile?.id }));
+      if (activeType === profileTypes.ADMINISTERED_OBJECT)
+        await dispatch(getProfileById({ id: profile?.id }));
       setIsLoading(false);
       if (state?.navigateBack) navigate(state.navigateBack);
       else navigate(`/profile`);
@@ -92,31 +89,6 @@ export const ProfileForm = ({ profile }) => {
             Работа с сервисом будет возможна, если Вы заполните все формы
           </p>
         </div>
-        {/* <StyledInput
-          cursorPointer={index === 3}
-          phoneInput={key === 'phone'}
-          title={titles ? titles[index] : null}
-          isBigMarginBottom={isBigMarginBottom && index === 1 ? isBigMarginBottom : null}
-          placeholder={onePlaceholder || placeholders[index]}
-          value={
-            values[key]
-              ? key === 'number'
-                ? `ID: ${addLeadingZeros(values[key]?.split?.(' ')?.[1])}`
-                : values[key]?.toString()?.charAt(0)?.toUpperCase() +
-                  values[key]?.toString()?.slice(1)
-              : ''
-          }
-          onChange={e => handleInputChange(key, e.target.value)}
-          isMarginBottom={isMarginBottom}
-          isSettingsProfilePage={isSettingsProfilePage}
-          textOpacity={50}
-          disabled={
-            placeholders?.[index] === 'Введите телефон…' ||
-            placeholders?.[index] === '04.06.2021' ||
-            placeholders?.[index] === 'ID 87548475'
-          }
-          placeholderOpacity={50}
-        /> */}
 
         <div
           style={{
@@ -156,11 +128,11 @@ export const ProfileForm = ({ profile }) => {
           <div
             aria-hidden
             onClick={() => {
-              if (activeType !== 'administeredProfile') {
+              if (activeType !== profileTypes.ADMINISTERED_PROFILE) {
                 setFields(prevFields => {
                   updateProfile(dispatch, prevFields, profile?.id);
                   updateProfileFunction();
-                  if (activeType === 'administeredProfile')
+                  if (activeType === profileTypes.ADMINISTERED_PROFILE)
                     dispatch(getProfileById({ id: profile?.id }));
                   navigate(`/add-email`);
                   return prevFields;
@@ -476,7 +448,6 @@ export const ProfileForm = ({ profile }) => {
             isMarginBottom
             textOpacity={50}
             placeholderOpacity={50}
-            // isSettingsProfilePage
             numberType
           />
           <StyledInput
@@ -493,7 +464,6 @@ export const ProfileForm = ({ profile }) => {
             isMarginBottom
             textOpacity={50}
             placeholderOpacity={50}
-            // isSettingsProfilePage
             numberType
           />
 

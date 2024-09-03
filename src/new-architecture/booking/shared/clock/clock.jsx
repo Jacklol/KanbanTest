@@ -619,17 +619,17 @@ export const Clock = React.memo(
           </div>
         </div>
         {reservation &&
-          status !== ReservationStatus.CANCELLED &&
-          status !== ReservationStatus.REJECTED && (
-            <TimeArc
-              start={reservation.startDate.getHours() * 60 + reservation.startDate.getMinutes()}
-              end={reservation.endDate.getHours() * 60 + reservation.endDate.getMinutes()}
-              time={reservationTime}
-              gothicPeriod={reservation.gothicPeriod}
-              overtime={reservationOvertime}
-              overtimePeriod={reservation.overtimePeriod}
-            />
-          )}
+        status !== ReservationStatus.CANCELLED &&
+        status !== ReservationStatus.REJECTED ? (
+          <TimeArc
+            start={reservation.startDate.getHours() * 60 + reservation.startDate.getMinutes()}
+            end={reservation.endDate.getHours() * 60 + reservation.endDate.getMinutes()}
+            time={reservationTime}
+            gothicPeriod={reservation.gothicPeriod}
+            overtime={reservationOvertime}
+            overtimePeriod={reservation.overtimePeriod}
+          />
+        ) : null}
       </div>
     );
   },
