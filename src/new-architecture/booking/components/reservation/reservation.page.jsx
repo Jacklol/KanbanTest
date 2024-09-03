@@ -144,6 +144,7 @@ export const ReservationPage = () => {
           <div style={{ marginBottom: px(28) }}>
             {reservationFromId?.endDate ? (
               <Clock
+                circle
                 date={currentTime}
                 single
                 status={reservationFromId?.status}
