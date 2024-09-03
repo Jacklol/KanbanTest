@@ -11,7 +11,7 @@ import {
   OBJECT_TYPE_FISHING_CHARACTERISTICS,
   OBJECT_TYPE_REST_CHARACTERISTICS,
 } from '@/new-architecture/booking/components/booking-characteristics/constants/object-type-characteristics';
-import { IconsType } from '@/new-architecture/booking/constants/types';
+import { IconsType, PlaceTypes } from '@/new-architecture/booking/constants/types';
 import {
   ObjectTypeFishingLocalization,
   ObjectTypeRestLocalization,
@@ -218,6 +218,22 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
         return 0;
       });
   }, [currentSector, eventType]);
+
+  const sectorCharactersticsString = useMemo(() => {
+    const { place, objects, services: servicesArray } = currentSector ?? {};
+    const placeNamesArray = place?.map(item => item.name);
+
+    const sectorConditions = [
+      ...(placeNamesArray || []),
+      ...(objects || []),
+      ...(servicesArray || []),
+    ];
+
+    return sectorConditions.reduce(
+      (acc, curr) => acc + (PlaceTypes[curr]?.length > 0 ? `, ${PlaceTypes[curr]}` : ''),
+      '',
+    );
+  }, [currentSector]);
 
   const objectData = useMemo(
     () => ({
@@ -615,9 +631,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     style={{ fontSize: px(15), lineHeight: px(20), width: px(240) }}
                   >
                     Сектор&nbsp;{`${currentSector?.number},`}&nbsp;
-                    {icons
-                      ?.filter(icon => icon?.active)
-                      .map(icon => icon?.label && `${icon?.label}, `)}
+                    {sectorCharactersticsString}
                   </p>
                 </div>
               </div>
