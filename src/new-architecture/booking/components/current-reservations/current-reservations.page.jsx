@@ -270,6 +270,8 @@ export const CurrentReservations = () => {
               onPinClick={handlePinClick}
             />
             <Calendar
+              monthsBackward={1}
+              monthsUpForward={24}
               isPreviousDates
               value={calendarData}
               ownerView={false}
