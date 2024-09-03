@@ -10,6 +10,7 @@ import { px } from '../../../utils';
 import { ReservationStatus } from '../../constants/types';
 import { noTime } from '../calendar/utils';
 import clockCircleImage from './assets/clock-circle.png';
+import clockCircleImageBlue from './assets/clock-crc.png';
 import { ClockFace, ReservationPin } from './components';
 
 const polarToCartesian = (centerX, centerY, radius, angleInDegrees) => {
@@ -136,6 +137,7 @@ export const Clock = React.memo(
     onPinClick,
     single,
     status,
+    circle = false,
     endTime,
     hourOvertimePayment = 0,
     ...props
@@ -330,7 +332,7 @@ export const Clock = React.memo(
               width: px(224),
               height: px(224),
             }}
-            src={clockCircleImage}
+            src={circle === true ? clockCircleImageBlue : clockCircleImage}
             alt="clock-circle"
           />
         ) : null}
