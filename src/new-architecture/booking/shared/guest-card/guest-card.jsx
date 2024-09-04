@@ -3,9 +3,10 @@
 import { addFavourites, deleteFavourites, getFavourites } from '@actions/favourites';
 import { getFeedbackAverageTotal, startReservation } from '@api/booking';
 import { CustomAlert } from '@components';
-import RegistrationCardModal from '@components/registration-card-modal';
+import { RegistrationCardModal } from '@components/registration-card-modal';
 import { favouritesSelector } from '@selectors/favourites';
 import { TypesIcon } from '@types/TypesIcon';
+import moment from 'moment';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -24,7 +25,10 @@ export const GuestCard = ({ reserve, guest }) => {
   const [registrationCardModalOpen, setRegistrationCardModalOpen] = useState();
   const navigate = useNavigate();
   const currentTime = new Date();
-  const startTime = new Date(reserve?.startDate);
+  const startTime = useMemo(
+    () => new Date(moment(reserve?.startDate).subtract(3, 'hours')),
+    [reserve?.startDate],
+  );
   const dispatch = useDispatch();
   const favorites = useSelector(favouritesSelector);
   const {
@@ -40,6 +44,11 @@ export const GuestCard = ({ reserve, guest }) => {
         reservationId: reserve?.id,
         eventId: object?.id,
       },
+    });
+
+  const navigateToEditProfilePage = () =>
+    navigate('/profile/edit', {
+      state: { navigateBack: `/booking/${object?.id}/reservation/${reserve?.id}` },
     });
 
   const countOfGaranties = useMemo(() => {
@@ -372,7 +381,7 @@ export const GuestCard = ({ reserve, guest }) => {
               }}
             >
               <Icon
-                onClick={() => navigate('/profile/edit')}
+                onClick={navigateToEditProfilePage}
                 width={px(18.51)}
                 height={px(23.873)}
                 viewBox="0 0 18.51 23.873"

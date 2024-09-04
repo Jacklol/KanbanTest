@@ -1,0 +1,16 @@
+export const AquaZoneLocalization = {
+  POOL: 'Бассейн',
+  WATERFALL: 'Водопад',
+  TO_RIVER: 'Выход к реке, озеру,...',
+  GEIZER: 'Гейзер',
+  HYDRO_MASSAGE: 'Гидромассаж',
+  GORKA: 'Горка',
+  JACUSI: 'Джакузи',
+  SHOWER_AREA: 'Душ',
+  CUPEL: 'Купель',
+  ICE_POOL: 'Ледяной бассейн',
+  SEA_SPA: 'Сауна с морской водой',
+  WARM_POOL: 'Теплый бассейн',
+  USHAT: 'Ушат',
+  CHAN: 'Чан',
+};

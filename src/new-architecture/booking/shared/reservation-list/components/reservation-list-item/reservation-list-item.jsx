@@ -1,12 +1,20 @@
+import { px } from '@utils';
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
-import React from 'react';
+import moment from 'moment';
+import React, { useMemo } from 'react';
 
-import { px } from '../../../../../utils';
 import { ReservationPin } from '../../../clock/components';
 
 export const ReservationListItem = ({ reservation, onClick }) => {
   const { startDate, endDate, avatar, name, location, sector, id } = reservation;
+
+  const startReservation = useMemo(
+    () => new Date(moment(startDate).subtract(3, 'hours')),
+    [startDate],
+  );
+
+  const endReservation = useMemo(() => new Date(moment(endDate).subtract(3, 'hours')), [endDate]);
 
   return (
     <div
@@ -27,7 +35,7 @@ export const ReservationListItem = ({ reservation, onClick }) => {
           }}
           className="select-none self-center font-normal leading-none text-white"
         >
-          {format(startDate, 'HH:mm')}
+          {format(startReservation, 'HH:mm')}
         </span>
         <div
           style={{
@@ -119,10 +127,10 @@ export const ReservationListItem = ({ reservation, onClick }) => {
           }}
           className="flex flex-col text-left font-light leading-none text-white opacity-50"
         >
-          {format(startDate, 'HH:mm dd ')}
-          {format(startDate, 'LLLL', { locale: ru })?.slice(0, 3)?.toUpperCase?.()} -{' '}
-          {format(endDate, 'HH:mm dd ')}
-          {format(endDate, 'LLLL', { locale: ru })?.slice(0, 3)?.toUpperCase?.()}
+          {format(startReservation, 'HH:mm dd ')}
+          {format(startReservation, 'LLLL', { locale: ru })?.slice(0, 3)?.toUpperCase?.()} -{' '}
+          {format(endReservation, 'HH:mm dd ')}
+          {format(endReservation, 'LLLL', { locale: ru })?.slice(0, 3)?.toUpperCase?.()}
         </span>
       </div>
     </div>

@@ -1,29 +1,20 @@
 import bgBlue from '@assets/images/bg-blue.jpg';
+import { COLORS } from '@colors';
+import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import React from 'react';
 
-import { TypesIcon } from '@types/TypesIcon';
 import { Icon } from '../../../shared';
 import { IconsTypes, SectorTypes, Tariffs } from '../../constants/types';
 import { Header } from '../../shared/header';
+import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
 
 export const Hints = () => (
   <main style={{ background: 'none' }}>
     <div style={{ position: 'fixed', top: 0, width: px(320), zIndex: 20 }}>
       <Header topMargin={0} topPadding={10} showHeaderTitle showLeftBackButton={false} />
     </div>
-    <div
-      style={{
-        position: 'fixed',
-        top: 0,
-        width: px(320),
-        height: '100dvh',
-        backgroundImage: `url(${bgBlue})`,
-        backgroundRepeat: 'no-repeat',
-        backgroundSize: '100dvw 100dvh',
-        zIndex: -1,
-      }}
-    />
+    <BlueBackground />
     <div
       style={{
         paddingTop: px(79),
@@ -70,14 +61,14 @@ export const Hints = () => (
             </div>
             {item.title.map(row => (
               // eslint-disable-next-line react/no-array-index-key
-              <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white' }} key={row}>
+              <p style={{ fontSize: px(10), lineHeight: px(14), color: COLORS.white }} key={row}>
                 {row}
               </p>
             ))}
           </div>
         ))}
       </div>
-      <div style={{ padding: `${px(0)} ${px(26)} ${px(0)} ${px(15)}`, marginBottom: px(19) }}>
+      <div style={{ padding: `${px(0)} ${px(23)} ${px(0)} ${px(15)}`, marginBottom: px(19) }}>
         {/* FIRST SECTOR */}
         <div
           className="flex items-center justify-between"
@@ -88,7 +79,8 @@ export const Hints = () => (
               width: px(90),
               height: px(90),
               borderRadius: px(15),
-              border: `${px(1)} solid #444444`,
+              border: `${px(1)} solid ${COLORS.darkGrayVery}`,
+              flexShrink: 0,
             }}
             className="relative"
           >
@@ -140,7 +132,14 @@ export const Hints = () => (
             </p>
           </div>
 
-          <p style={{ fontSize: px(15), lineHeight: px(20), color: '#707070', fontWeight: 400 }}>
+          <p
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+              color: COLORS.veryDarkGray,
+              fontWeight: 400,
+            }}
+          >
             Сектор №18 с мостиком и итоговой стоимостью (синим цветом)
           </p>
         </div>
@@ -151,7 +150,8 @@ export const Hints = () => (
               width: px(90),
               height: px(90),
               borderRadius: px(15),
-              border: `${px(1)} solid #444444`,
+              border: `${px(1)} solid ${COLORS.darkGrayVery}`,
+              flexShrink: 0,
             }}
             className="relative"
           >
@@ -268,7 +268,14 @@ export const Hints = () => (
             </p>
           </div>
 
-          <p style={{ fontSize: px(15), lineHeight: px(20), color: '#707070', fontWeight: 400 }}>
+          <p
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+              color: COLORS.veryDarkGray,
+              fontWeight: 400,
+            }}
+          >
             Сектор №45 с навесом, шатром или зонтом Стоимость с учетом скидки 20%
           </p>
         </div>
@@ -306,7 +313,7 @@ export const Hints = () => (
             style={{
               fontSize: px(10),
               lineHeight: px(14),
-              color: 'white',
+              color: COLORS.white,
             }}
           >
             3 - го числа соревнования (мест нет)
@@ -329,7 +336,7 @@ export const Hints = () => (
             style={{
               fontSize: px(10),
               lineHeight: px(14),
-              color: 'white',
+              color: COLORS.white,
             }}
           >
             4 - го числа соревнования Свободно, заезд с 18:00
@@ -345,7 +352,7 @@ export const Hints = () => (
               style={{
                 fontSize: px(20),
                 lineHeight: px(27),
-                color: 'white',
+                color: COLORS.white,
                 opacity: '50%',
               }}
             >
@@ -356,7 +363,7 @@ export const Hints = () => (
             style={{
               fontSize: px(10),
               lineHeight: px(14),
-              color: 'white',
+              color: COLORS.white,
             }}
           >
             Мест нет
@@ -372,7 +379,7 @@ export const Hints = () => (
               style={{
                 fontSize: px(20),
                 lineHeight: px(27),
-                color: 'white',
+                color: COLORS.white,
               }}
             >
               6
@@ -382,7 +389,7 @@ export const Hints = () => (
             style={{
               fontSize: px(10),
               lineHeight: px(14),
-              color: 'white',
+              color: COLORS.white,
             }}
           >
             Бронь доступна
@@ -406,7 +413,7 @@ export const Hints = () => (
             style={{
               fontSize: px(10),
               lineHeight: px(14),
-              color: 'white',
+              color: COLORS.white,
             }}
           >
             ДЕНЬ (тариф) Заезд: с 06:00 Выезд: до 21:00
@@ -436,7 +443,7 @@ export const Hints = () => (
             style={{
               fontSize: px(10),
               lineHeight: px(14),
-              color: 'white',
+              color: COLORS.white,
             }}
           >
             СУТКИ (тариф) Заезд: с 12:00 Выезд: до 12:00
@@ -464,7 +471,7 @@ export const Hints = () => (
             style={{
               fontSize: px(10),
               lineHeight: px(14),
-              color: 'white',
+              color: COLORS.white,
             }}
           >
             Вечер. Выезд: до 21:00
@@ -492,7 +499,7 @@ export const Hints = () => (
             style={{
               fontSize: px(10),
               lineHeight: px(14),
-              color: 'white',
+              color: COLORS.white,
             }}
           >
             Вечер.
@@ -501,7 +508,7 @@ export const Hints = () => (
             style={{
               fontSize: px(10),
               lineHeight: px(14),
-              color: 'white',
+              color: COLORS.white,
             }}
           >
             c 18:00 до 21:00
@@ -536,7 +543,7 @@ export const Hints = () => (
             style={{
               fontSize: px(10),
               lineHeight: px(14),
-              color: 'white',
+              color: COLORS.white,
             }}
           >
             НОЧЬ (тариф) Заезд: с 18:00 Выезд: до 09:00
@@ -559,7 +566,7 @@ export const Hints = () => (
             style={{
               fontSize: px(10),
               lineHeight: px(14),
-              color: 'white',
+              color: COLORS.white,
             }}
           >
             День. Выезд: 09:00 - 12:00
@@ -587,7 +594,7 @@ export const Hints = () => (
             style={{
               fontSize: px(10),
               lineHeight: px(14),
-              color: 'white',
+              color: COLORS.white,
             }}
           >
             День. Заезд: с 09:00
@@ -615,7 +622,7 @@ export const Hints = () => (
             style={{
               fontSize: px(10),
               lineHeight: px(14),
-              color: 'white',
+              color: COLORS.white,
             }}
           >
             День.
@@ -624,7 +631,7 @@ export const Hints = () => (
             style={{
               fontSize: px(10),
               lineHeight: px(14),
-              color: 'white',
+              color: COLORS.white,
             }}
           >
             c 09:00 до 12:00
@@ -654,7 +661,7 @@ export const Hints = () => (
                 style={{
                   fontSize: px(10),
                   lineHeight: px(14),
-                  color: 'white',
+                  color: COLORS.white,
                 }}
                 key={row}
               >
@@ -685,7 +692,7 @@ export const Hints = () => (
             style={{
               fontSize: px(10),
               lineHeight: px(14),
-              color: 'white',
+              color: COLORS.white,
             }}
           >
             ОТМЕНЕННЫЕ
@@ -694,7 +701,7 @@ export const Hints = () => (
             style={{
               fontSize: px(10),
               lineHeight: px(14),
-              color: 'white',
+              color: COLORS.white,
             }}
           >
             Бронирования
@@ -714,7 +721,7 @@ export const Hints = () => (
             style={{
               fontSize: px(10),
               lineHeight: px(14),
-              color: 'white',
+              color: COLORS.white,
             }}
           >
             ПРОШЛЫЕ
@@ -723,7 +730,7 @@ export const Hints = () => (
             style={{
               fontSize: px(10),
               lineHeight: px(14),
-              color: 'white',
+              color: COLORS.white,
             }}
           >
             Бронирования
@@ -743,7 +750,7 @@ export const Hints = () => (
             style={{
               fontSize: px(10),
               lineHeight: px(14),
-              color: 'white',
+              color: COLORS.white,
             }}
           >
             ТЕКУЩИЕ
@@ -752,7 +759,7 @@ export const Hints = () => (
             style={{
               fontSize: px(10),
               lineHeight: px(14),
-              color: 'white',
+              color: COLORS.white,
             }}
           >
             Бронирования
@@ -771,7 +778,7 @@ export const Hints = () => (
             style={{
               fontSize: px(10),
               lineHeight: px(14),
-              color: 'white',
+              color: COLORS.white,
             }}
           >
             ПРЕДСТОЯЩИЕ
@@ -780,7 +787,7 @@ export const Hints = () => (
             style={{
               fontSize: px(10),
               lineHeight: px(14),
-              color: 'white',
+              color: COLORS.white,
             }}
           >
             Бронирования

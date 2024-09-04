@@ -2,9 +2,8 @@
 // eslint-disable-next-line import/no-unresolved
 import { setObjectReservationsPreview } from '@actions/booking';
 import { surchargeReservation } from '@api/booking';
-import bgBlue from '@assets/images/bg-blue.jpg';
 import { ClosePopupLine } from '@assets/svgs/close-popup-line';
-import COLORS from '@colors';
+import { COLORS } from '@colors';
 import { CustomAlert } from '@components';
 import { Checkbox } from '@components/checkbox';
 import { Search } from '@components/search';
@@ -19,6 +18,7 @@ import { Link } from 'react-router-dom';
 // eslint-disable-next-line import/no-unresolved
 import { Swiper, SwiperSlide } from 'swiper/react';
 
+import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
 import { placeTypes } from '@/new-architecture/constants/types';
 
 import {
@@ -111,7 +111,7 @@ export const SectorSelection = () => {
   const [sortSelectedValue, setSortSelectedValue] = useState(SORT_TYPES.DEFAULT);
   const [calendarData, setCalendarData] = useState({ startDate: null, endDate: null });
   const [isHorisontalSectorView, setIsHorisontalSectorView] = useState(true);
-  const [selectedSector, setSelectedSector] = useState(false);
+  const [selectedSector, setSelectedSector] = useState(null);
   const [multySelectSectors, setMultySelectSectors] = useState([]);
   const [multySelectSectorsTime, setMultySelectSectorsTime] = useState([]);
   const [showCalendarModal, setShowCalendarModal] = useState(false);
@@ -229,7 +229,7 @@ export const SectorSelection = () => {
               }
 
               if (newMultySelectSectorsTime.length > 0) {
-                // eslint-disable-next-line unicorn/no-abusive-eslint-disable,no-lonely-if
+                // eslint-disable-next-line unicorn/no-lonely-if
                 if (
                   sorted[0].time.end === item.time.start ||
                   item.time.end === sorted[0].time.start ||
@@ -274,7 +274,10 @@ export const SectorSelection = () => {
       return true;
     }
 
-    return !!isObjectSearch && (selectedSector?.id || multySelectSectors?.length > 0);
+    return (
+      isObjectSearch === true &&
+      (Number.isInteger(selectedSector?.id) || multySelectSectors?.length > 0)
+    );
   }, [isObjectSearch, selectedSector?.id, multySelectSectors?.length]);
 
   const isShowSectors = useMemo(() => {
@@ -282,8 +285,10 @@ export const SectorSelection = () => {
       return true;
     }
 
-    return !isObjectSearch && calendarData.endDate && calendarData.startDate;
-  }, [isObjectSearch, selectedSector, calendarData]);
+    return (
+      isObjectSearch === false && calendarData.endDate !== null && calendarData.startDate !== null
+    );
+  }, [isObjectSearch, calendarData?.startDate, calendarData?.endDate]);
 
   const locationSelected = useMemo(
     () => locations?.find(item => item.id === selectedLocationId),
@@ -448,7 +453,7 @@ export const SectorSelection = () => {
               let caughtValueWithSale = Number(selectedPriceData?.caughtValue);
               let sale = 1;
 
-              if (discount) {
+              if (discount && sectionDiscount?.caughtValue) {
                 sale = Number(sectionDiscount?.caughtValue.replaceAll('%', '')) / 100;
               }
 
@@ -469,7 +474,7 @@ export const SectorSelection = () => {
               let withoutNormValueWithSale = Number(selectedPriceData?.withoutNormValue);
               let sale = 1;
 
-              if (discount) {
+              if (discount && sectionDiscount?.withoutNormValue !== null) {
                 sale = Number(sectionDiscount?.withoutNormValue?.replaceAll('%', '')) / 100;
               }
 
@@ -490,7 +495,7 @@ export const SectorSelection = () => {
               let withNormValueWithPromotion = Number(selectedPriceData?.withNormValue);
               let sale = 1;
 
-              if (discount) {
+              if (discount && sectionDiscount?.withNormValue !== null) {
                 sale = Number(sectionDiscount?.withNormValue?.replaceAll('%', '')) / 100;
               }
 
@@ -514,7 +519,8 @@ export const SectorSelection = () => {
             let helperCostWithSale = Number(selectedPriceData?.helpValue) ?? 0;
 
             let heplersSale = 1;
-            if (discount) {
+
+            if (discount && sectionDiscount?.helpValue !== null) {
               heplersSale = Number(sectionDiscount?.helpValue?.replaceAll('%', '')) / 100;
             }
 
@@ -569,16 +575,16 @@ export const SectorSelection = () => {
                     sectors.push(sectionFormated);
                   }
                 }
-
                 if (!isObjectSearch) {
                   if (!sectionFormated?.sectionAllowance?.isBlocked) {
                     // eslint-disable-next-line unicorn/no-lonely-if
                     if (calendarData?.startDate > 0) {
                       // eslint-disable-next-line unicorn/no-lonely-if
                       if (
-                        format(sectionFormated?.sectionAllowance?.openEnd, 'T') >
-                        format(calendarData?.startDate, 'T') <
-                        format(sectionFormated?.sectionAllowance?.openEnd, 'T')
+                        format(sectionFormated?.sectionAllowance?.openStart, 'T') <=
+                          format(calendarData?.startDate, 'T') &&
+                        format(calendarData?.startDate, 'T') <=
+                          format(sectionFormated?.sectionAllowance?.openEnd, 'T')
                       ) {
                         sectors.push(sectionFormated);
                       }
@@ -604,7 +610,6 @@ export const SectorSelection = () => {
                   }
                 }
               }
-
               /**
                * Set to array of sectors
                * separated by time depending on the tariff with changing id
@@ -685,12 +690,26 @@ export const SectorSelection = () => {
         if (!a.place.includes('free') && b.place.includes('free')) {
           return 1;
         }
-        return a.number - b.number;
+
+        const extractParts = value => {
+          const numberMatch = value.match(/(\d+)(\D*)/);
+          const numberPart = numberMatch ? Number(numberMatch[1]) : 0;
+          const letterPart = numberMatch ? numberMatch[2] : '';
+          return { numberPart, letterPart };
+        };
+
+        const aParts = extractParts(a.number);
+        const bParts = extractParts(b.number);
+
+        if (aParts.numberPart !== bParts.numberPart) {
+          return aParts.numberPart - bParts.numberPart;
+        }
+
+        return aParts.letterPart.localeCompare(bParts.letterPart);
       });
     }
 
     if (sortSelectedValue === SORT_TYPES.DISCOUNTS.value) {
-      //  FIXME: finde promotion or discoutn and sort
       return sectors.sort((a, b) => {
         if (a.promotion === 0 && b.promotion !== 0) {
           return 1;
@@ -698,6 +717,7 @@ export const SectorSelection = () => {
         if (a.promotion !== 0 && b.promotion === 0) {
           return -1;
         }
+
         return a.promotion - b.promotion;
       });
     }
@@ -720,7 +740,7 @@ export const SectorSelection = () => {
   );
 
   const showHorisontalButton = useMemo(
-    () => isObjectSearch && filteredSectors.length >= 2 && haveTimeArrayOnSector,
+    () => isObjectSearch && filteredSectors.length > 3 && haveTimeArrayOnSector,
     [isObjectSearch, filteredSectors, multySelectSectorsTime],
   );
 
@@ -816,12 +836,12 @@ export const SectorSelection = () => {
           {
             id: sector?.id,
             startDate: moment().subtract(1, 'day').toISOString(),
-            endDate: sectionAllowance?.openStart,
+            endDate: moment(sectionAllowance?.openStart).subtract(1, 'day').toISOString(),
             type: ReservetionsTypes.DEFAULT,
           },
           {
             id: sector?.id,
-            startDate: sectionAllowance?.openEnd,
+            startDate: moment(sectionAllowance?.openEnd).add(1, 'day').toISOString(),
             endDate: moment().add(3, 'years').toISOString(),
             type: ReservetionsTypes.DEFAULT,
           },
@@ -909,6 +929,7 @@ export const SectorSelection = () => {
 
           return null;
         },
+        iconOpacity: item.type === ReservetionsTypes.SPORT && item.competition === null,
         color:
           (item?.type === ReservetionsTypes.PAUSE && '#FAFA06') ||
           (item?.type === ReservetionsTypes.SPORT && '#FE00FF') ||
@@ -990,9 +1011,16 @@ export const SectorSelection = () => {
 
   const iconMode = useCallback(
     colorIcon => {
-      const sector = filteredSectors.find(
-        item => item?.id === (multySelectSectors?.[0]?.id || selectedSector?.id),
-      );
+      let sector = null;
+
+      if ([null, undefined].includes(selectedSector?.id) === false) {
+        sector = filteredSectors.find(item => item?.id === selectedSector?.id);
+      }
+
+      if ([null, undefined].includes(multySelectSectors?.[0]?.id) === false) {
+        sector = filteredSectors.find(item => item?.id === multySelectSectors?.[0]?.id);
+      }
+
       return sector?.place?.includes?.('free') ? (
         <FreeZoneIcon
           style={{
@@ -1165,38 +1193,38 @@ export const SectorSelection = () => {
         />
       );
     },
-    [selectedSector],
+    [selectedSector, multySelectSectors],
   );
+
+  const onClickHandlerRightElement = () => {
+    if (multySelectSectors.length > 0) {
+      window.location.href = `#${multySelectSectors[0]?.id}`;
+      return;
+    }
+
+    if (multySelectSectorsTime.length > 0) {
+      window.location.href = `#${multySelectSectorsTime[0]?.id}`;
+      return;
+    }
+
+    if (selectedSector?.id) {
+      window.location.href = `#${selectedSector?.id}`;
+    }
+  };
 
   // eslint-disable-next-line consistent-return
   const renderHeaderRightIcon = useMemo(() => {
-    const onClickHandler = () => {
-      if (multySelectSectors.length > 0) {
-        window.location.href = `#${multySelectSectors[0]?.id}`;
-        return;
-      }
-
-      if (multySelectSectorsTime.length > 0) {
-        window.location.href = `#${multySelectSectorsTime[0]?.id}`;
-        return;
-      }
-
-      if (selectedSector?.id) {
-        window.location.href = `#${selectedSector?.id}`;
-      }
-    };
-
-    if (selectedSector?.place?.find(item => item === 'free')) {
+    if (selectedSector?.place?.find(item => item === 'free') && multySelectSectors.length === 0) {
       return (
         <button
           type="button"
-          onClick={onClickHandler}
+          onClick={onClickHandlerRightElement}
           className="relative"
           style={{
             width: px(45),
             height: px(45),
             borderWidth: px(1),
-            borderColor: '#0A84FE',
+            borderColor: COLORS.blueVivid,
             borderRadius: px(5),
             padding: px(4),
           }}
@@ -1211,7 +1239,7 @@ export const SectorSelection = () => {
               transform: 'scale(0.8)',
             }}
           >
-            {iconMode('black')}
+            {iconMode(COLORS.black)}
           </div>
         </button>
       );
@@ -1221,13 +1249,13 @@ export const SectorSelection = () => {
       return (
         <div
           aria-hidden
-          onClick={onClickHandler}
+          onClick={onClickHandlerRightElement}
           className="relative"
           style={{
             width: px(45),
             height: px(45),
             borderWidth: px(1),
-            borderColor: '#0A84FE',
+            borderColor: COLORS.blueVivid,
             borderRadius: px(5),
             padding: px(4),
           }}
@@ -1249,16 +1277,16 @@ export const SectorSelection = () => {
                     : px(31),
                 height: px(23),
                 borderWidth: px(2),
-                borderColor: '#FFFFFF',
+                borderColor: COLORS.white,
                 borderRadius: px(11.5),
                 opacity: 0.5,
-                backgroundColor: '#0A84FE',
+                backgroundColor: COLORS.blueVivid,
               }}
             >
               <p
                 style={{
                   fontSize: px(17),
-                  color: '#FFFFFF',
+                  color: COLORS.white,
                 }}
               >
                 {multySelectSectors?.length || multySelectSectorsTime?.length}
@@ -1276,7 +1304,7 @@ export const SectorSelection = () => {
                 transform: 'scale(0.5) translate(-210%, 40%)',
               }}
             >
-              {iconMode('black')}
+              {iconMode(COLORS.black)}
             </div>
             <p
               className="font-normal opacity-50"
@@ -1315,17 +1343,20 @@ export const SectorSelection = () => {
         </div>
       );
     }
-  }, [selectedSector, JSON.stringify(multySelectSectors), JSON.stringify(multySelectSectorsTime)]);
+  }, [
+    selectedSector,
+    iconMode,
+    JSON.stringify(multySelectSectors),
+    JSON.stringify(multySelectSectorsTime),
+  ]);
 
   const setDataPreview = () => {
     const {
       counterService,
       counterGuests,
       counterHelpers,
-      customRates,
-      configTariff: { isCaughtValue, withNorm, withoutNorm },
+      configTariff: { isCaughtValue, withNorm, withoutNorm, custumTarifData },
     } = filterData ?? {};
-
     const data = {
       sectionId: selectedSector?.id,
       rateId: selectedRatesId,
@@ -1339,7 +1370,7 @@ export const SectorSelection = () => {
       isCaught: isCaughtValue ?? false,
       isWithoutNorm: withoutNorm ?? false,
       isWithNorm: withNorm ?? false,
-      optionIds: customRates ? [customRates?.filter(item => item.checked === true)?.id] : [],
+      optionIds: custumTarifData?.checkeCustomRateId ? [custumTarifData?.checkeCustomRateId] : [],
     };
 
     setBooking({
@@ -1385,13 +1416,11 @@ export const SectorSelection = () => {
             },
           } = response;
 
-          if (!isUserOwnerObject) {
-            navigate(`/booking/${object.id}/access-reservation`);
-          }
+          const accessReservationLocationState = { previewObjectData: responseData };
 
-          if (isUserOwnerObject) {
-            navigate(`/booking/${object.id}/access-reservation`);
-          }
+          navigate(`/booking/${object.id}/access-reservation`, {
+            state: accessReservationLocationState,
+          });
 
           setBooking({
             previewObjectData: responseData,
@@ -1412,6 +1441,7 @@ export const SectorSelection = () => {
       setSelectedSector(null);
     } else {
       setMultySelectSectors(filteredSectors);
+      setSelectedSector(filteredSectors[0]);
     }
   };
 
@@ -1459,14 +1489,21 @@ export const SectorSelection = () => {
     resetSelectedData();
   }, [isObjectSearch]);
 
-  useLayoutEffect(() => {
-    setTimeout(() => {
-      if (calendarData?.startDate !== null && calendarData?.endDate !== null) {
-        controller?.jumpToDate(new Date(calendarData?.startDate));
-      }
-    });
-  }, [showCalendarModal]);
-
+  // TODO: remove after ask klient
+  // useLayoutEffect(() => {
+  //   setTimeout(() => {
+  //     if (calendarData?.startDate !== null && calendarData?.endDate !== null) {
+  //       controller?.jumpToDate(new Date(calendarData?.startDate));
+  //     }
+  //   });
+  // }, [showCalendarModal]);
+  const moveToDateFromCalendarHandler = () => {
+    if (calendarData?.startDate !== null && calendarData?.endDate !== null) {
+      controller?.jumpToDate(new Date(calendarData?.startDate));
+    } else {
+      controller.jumpToDate(new Date());
+    }
+  };
   return (
     <main>
       {showCalendarModal ? null : (
@@ -1476,12 +1513,8 @@ export const SectorSelection = () => {
             navigate(`/booking/${object?.id}/filter`);
           }}
         >
-          <div
-            className="flex h-full flex-col"
-            style={{
-              background: `url(${bgBlue}) no-repeat center / 100% 101%`,
-            }}
-          >
+          <div className="flex h-full flex-col">
+            <BlueBackground />
             <header>
               <ClosePopupLine
                 style={{
@@ -1516,7 +1549,13 @@ export const SectorSelection = () => {
                 <button
                   className="flex items-center justify-center"
                   type="button"
-                  onClick={() => setIsObjectSearch(false)}
+                  onClick={() => {
+                    setIsObjectSearch(false);
+                    // TODO: ask obout it form client
+                    if (!isObjectSearch) {
+                      moveToDateFromCalendarHandler();
+                    }
+                  }}
                   style={{
                     width: px(45),
                     height: px(45),
@@ -1535,6 +1574,10 @@ export const SectorSelection = () => {
                   type="button"
                   onClick={() => {
                     setIsObjectSearch(true);
+                    // TODO: ask obout it form client
+                    if (isObjectSearch) {
+                      moveToDateFromCalendarHandler();
+                    }
                   }}
                   style={{
                     width: px(45),
@@ -1811,19 +1854,6 @@ export const SectorSelection = () => {
                 }}
               />
             )}
-            {!isPagePauseOrSport && selectedSector?.id && (
-              <CircleButton
-                icon={{
-                  type: TypesIcon.EYEICONBLUE,
-                  viewBox: '0 0 26.47 16.87',
-                  width: px(26.47),
-                  height: px(16.87),
-                }}
-                onClick={() => {
-                  navigate(`/object/${object?.id}`);
-                }}
-              />
-            )}
             {isPagePauseOrSport && filteredSectors.length > 3 && (
               <CircleButton
                 onClick={handleSelectAll}
@@ -1989,7 +2019,7 @@ export const SectorSelection = () => {
             setIsCantReservModal(!isCantReservModal);
           }}
           title="Вы не можете бронировать объекты и услуги на этом водоеме"
-          buttonLeftText="Ок"
+          buttonRightText="Ок"
         />
       )}
       {showCalendarModal && (
@@ -2043,18 +2073,7 @@ export const SectorSelection = () => {
               </button>
             }
           />
-          <div
-            style={{
-              position: 'fixed',
-              top: 0,
-              width: px(320),
-              height: '100dvh',
-              backgroundImage: `url(${bgBlue})`,
-              backgroundRepeat: 'no-repeat',
-              backgroundSize: '100dvw 100dvh',
-              zIndex: -1,
-            }}
-          />
+          <BlueBackground />
           <div
             style={{
               paddingRight: px(15),
@@ -2134,18 +2153,8 @@ export const SectorSelection = () => {
             />
           </div>
 
-          <div
-            style={{
-              height: '100%',
-              backgroundImage: `url(${bgBlue})`,
-              backgroundRepeat: 'no-repeat',
-              backgroundSize: '100dvw 100dvh',
-              backgroundPosition: 'center top',
-              backgroundAttachment: 'fixed',
-              paddingRight: px(15),
-              paddingLeft: px(15),
-            }}
-          >
+          <div>
+            <BlueBackground />
             <div
               className="flex justify-center"
               style={{
@@ -2167,7 +2176,12 @@ export const SectorSelection = () => {
               <h4 style={{ fontSize: px(32), color: 'white', opacity: '50%' }}>Сортировка</h4>
             </div>
 
-            <div>
+            <div
+              style={{
+                paddingRight: px(6),
+                paddingLeft: px(15),
+              }}
+            >
               {Object.values(SORT_TYPES).map(item => (
                 <div
                   key={item?.value}
@@ -2186,6 +2200,7 @@ export const SectorSelection = () => {
                     {item?.label}
                   </span>
                   <Checkbox
+                    scrollDisable
                     checked={sortSelectedValue === item?.value}
                     value={item?.value}
                     onChange={() => {

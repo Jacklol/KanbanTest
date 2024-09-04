@@ -1,21 +1,4 @@
-.checkbox-label {
-  display: inline-flex;
-  align-items: center;
-  cursor: pointer;
-  user-select: none;
-  &.green {
-    & .checkbox {
-      &-input:checked + &-custom:after,
-      &-input:checked + &-select-card:after {
-        background-color: #39ca1c;
-      }
-    }
-  }
-}
-.green .checkbox-input:checked + .checkbox-custom:after,
-.checkbox-input:checked + .checkbox-select-card:after {
-  background-color: #39ca1c;
-}
+@import '../utils/functions';
 
 .checkbox {
   &-input {
@@ -52,7 +35,7 @@
     transform: translate(-50%, -50%);
     min-width: px(17);
     min-height: px(17);
-    background-color: #0a84fe !important;
+    background-color: #0a84fe;
     border-radius: 50%;
   }
   &-label {
@@ -66,10 +49,9 @@
       font-size: px(15);
       line-height: px(20);
       font-weight: 400;
-      color: #0a84fe !important;
-
+      color: #0a84fe;
       & > a {
-        color: #0a84fe !important;
+        color: #0a84fe;
         font-weight: 400;
       }
     }
@@ -87,4 +69,23 @@
       text-decoration: underline;
     }
   }
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  &.green {
+    & .checkbox {
+      &-input:checked + &-custom:after,
+      &-input:checked + &-select-card:after {
+        background-color: #39ca1c;
+      }
+    }
+  }
+}
+.green .checkbox-input:checked + .checkbox-custom:after,
+.checkbox-input:checked + .checkbox-select-card:after {
+  background-color: #39ca1c;
 }

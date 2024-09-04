@@ -1,3 +1,4 @@
+/* eslint-disable no-unsafe-optional-chaining */
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable no-unused-expressions */
 /* eslint-disable unicorn/no-array-callback-reference */
@@ -10,6 +11,7 @@ import { px } from '../../../utils';
 import { ReservationStatus } from '../../constants/types';
 import { noTime } from '../calendar/utils';
 import clockCircleImage from './assets/clock-circle.png';
+import clockCircleImageBlue from './assets/clock-crc.png';
 import { ClockFace, ReservationPin } from './components';
 
 const polarToCartesian = (centerX, centerY, radius, angleInDegrees) => {
@@ -109,15 +111,15 @@ const TimeArc = ({ start = 0, end = 0, time = 0, gothicPeriod = 0, overtimePerio
         height: px(246),
       }}
     >
-      {timeStartAngle && timeEndAngle && (
+      {timeStartAngle >= 0 && timeEndAngle >= 0 ? (
         <Arc startAngle={timeStartAngle} endAngle={timeEndAngle} color="#39CA1C" startPoint />
-      )}
-      {gothicStartAngle && gothicEndAngle && (
+      ) : null}
+      {gothicStartAngle >= 0 && gothicEndAngle >= 0 ? (
         <Arc startAngle={gothicStartAngle} endAngle={gothicEndAngle} color="#05FCDD" />
-      )}
-      {overtimeStartAngle && overtimeEndAngle && (
+      ) : null}
+      {overtimeStartAngle >= 0 && overtimeEndAngle >= 0 ? (
         <Arc startAngle={overtimeStartAngle} endAngle={overtimeEndAngle} color="#EA0A0A" />
-      )}
+      ) : null}
 
       {overtimeEndAngle && (
         <Point angle={overtimeEndAngle} color="#EA0A0A" x={123} y={123} radius={115} />
@@ -136,6 +138,7 @@ export const Clock = React.memo(
     onPinClick,
     single,
     status,
+    circle = false,
     endTime,
     hourOvertimePayment = 0,
     ...props
@@ -256,6 +259,16 @@ export const Clock = React.memo(
       [reservations, single],
     );
 
+    const reservationStartDate = useMemo(
+      () => reservation?.startDate?.getHours() * 60 + reservation?.startDate?.getMinutes(),
+      [reservation?.startDate],
+    );
+
+    const reservationEndDate = useMemo(
+      () => reservation?.endDate?.getHours() * 60 + reservation?.endDate?.getMinutes(),
+      [reservation?.endDate],
+    );
+
     const handleSetReservationTime = useCallback(() => {
       const now = new Date();
 
@@ -323,17 +336,17 @@ export const Clock = React.memo(
         className="relative"
       >
         <ClockFace />
-        {!single && (
+        {single === false || showDate === true ? (
           <img
             className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transform"
             style={{
               width: px(224),
               height: px(224),
             }}
-            src={clockCircleImage}
+            src={circle === true ? clockCircleImageBlue : clockCircleImage}
             alt="clock-circle"
           />
-        )}
+        ) : null}
         {(selectedToShow === 'in' ? pinsIn : selectedToShow === 'out' ? pinsOut : pins).map(pin => (
           <ReservationPin key={pin.time} {...pin} onClick={() => onPinClick && onPinClick(pin)} />
         ))}
@@ -618,16 +631,18 @@ export const Clock = React.memo(
             </div>
           </div>
         </div>
-        {reservation && (
+        {reservation &&
+        status !== ReservationStatus.CANCELLED &&
+        status !== ReservationStatus.REJECTED ? (
           <TimeArc
-            start={reservation.startDate.getHours() * 60 + reservation.startDate.getMinutes()}
-            end={reservation.endDate.getHours() * 60 + reservation.endDate.getMinutes()}
+            start={reservationStartDate}
+            end={reservationEndDate}
             time={reservationTime}
             gothicPeriod={reservation.gothicPeriod}
             overtime={reservationOvertime}
             overtimePeriod={reservation.overtimePeriod}
           />
-        )}
+        ) : null}
       </div>
     );
   },

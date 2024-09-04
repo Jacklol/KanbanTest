@@ -1,9 +1,10 @@
+import { cancelPenalty, completeReservation, surchargeReservation } from '@api/booking';
+import { Checkbox, CustomAlert, Header, LoaderComponent } from '@components';
+import { TypesIcon } from '@types/TypesIcon';
+import moment from 'moment';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
-import { cancelPenalty, completeReservation, surchargeReservation } from '../../../../api/booking';
-import { Checkbox, CustomAlert, Header } from '../../../../components';
-import { TypesIcon } from '../../../../types/TypesIcon';
 import { Button, Icon, Modal } from '../../../shared';
 import { px } from '../../../utils';
 import { CheckoutTime, ReservationStatus } from '../../constants/types';
@@ -23,7 +24,7 @@ export const ReservationPage = () => {
   const { id, ticketId } = useParams();
   const navigate = useNavigate();
   const {
-    data: { reservationFromId, activeType },
+    data: { reservationFromId, activeType, loading },
     updateFunction: updateBookingFunc,
   } = useBooking();
 
@@ -31,8 +32,11 @@ export const ReservationPage = () => {
   const [reserve, setReserve] = useState();
 
   const currentTime = new Date();
-  const startTime = new Date(reserve?.startDate);
-  const endTime = new Date(reserve?.endDate);
+  const startTime = useMemo(
+    () => new Date(moment(reserve?.startDate).subtract(3, 'hours')),
+    [reserve?.startDate],
+  );
+  const endTime = new Date(moment(reserve?.endDate).subtract(3, 'hours'));
 
   const hoursUntil = useMemo(
     () => Math.floor((startTime - currentTime) / (1000 * 60 * 60)),
@@ -45,8 +49,10 @@ export const ReservationPage = () => {
         `${reservationFromId?.completeDate?.slice(0, 10)}T${reservationFromId?.completeDate?.slice(11)}.000000Z`,
       );
 
-      if (date - new Date(reservationFromId?.endDate) < 0) return -1;
-      return Math.floor((date - new Date(reservationFromId?.endDate)) / (1000 * 60));
+      if (date - new Date(moment(reservationFromId?.endDate).subtract(3, 'hours')) < 0) return -1;
+      return Math.floor(
+        (date - new Date(moment(reservationFromId?.endDate).subtract(3, 'hours'))) / (1000 * 60),
+      );
     }
     return 0;
   }, [JSON.stringify(reservationFromId)]);
@@ -71,9 +77,10 @@ export const ReservationPage = () => {
   const endDate = useMemo(
     () =>
       reservationFromId?.status === ReservationStatus.COMPLETE &&
-      new Date(reservationFromId?.completeDate) < new Date(reservationFromId?.endDate)
+      new Date(reservationFromId?.completeDate) <
+        new Date(moment(reservationFromId?.endDate).subtract(3, 'hours'))
         ? new Date(reservationFromId?.completeDate)
-        : new Date(reservationFromId?.endDate),
+        : new Date(moment(reservationFromId?.endDate).subtract(3, 'hours')),
     [reservationFromId?.completeDate, reservationFromId?.endDate, reservationFromId?.status],
   );
 
@@ -84,8 +91,9 @@ export const ReservationPage = () => {
 
   return (
     <>
-      <Header showSearch={showSearch} setShowSearch={setShowSearch} />
-      <main style={{ background: 'none' }}>
+      {loading === true ? <LoaderComponent /> : null}
+      <Header showSearch={showSearch} setShowSearch={setShowSearch} fixed />
+      <main style={{ paddingTop: px(60), background: 'none' }}>
         <div
           style={{
             position: 'fixed',
@@ -137,11 +145,12 @@ export const ReservationPage = () => {
           <div style={{ marginBottom: px(28) }}>
             {reservationFromId?.endDate ? (
               <Clock
+                circle
                 date={currentTime}
                 single
                 status={reservationFromId?.status}
                 hourOvertimePayment={reservationFromId?.priceRate?.checkoutPenalty}
-                endTime={reservationFromId?.endDate}
+                endTime={moment(reservationFromId?.endDate).subtract(3, 'hours').toISOString()}
                 reservations={[
                   {
                     penaltyPaymentDate: reservationFromId?.penaltyPaymentDate,
@@ -166,8 +175,10 @@ export const ReservationPage = () => {
                               reservationFromId?.sections[0]?.section_allowance.prefDeparture
                             ],
                     endDate,
-                    id: 1885,
-                    startDate: new Date(reservationFromId?.startDate?.toString()),
+                    id: reservationFromId?.id,
+                    startDate: new Date(
+                      moment(reservationFromId?.startDate).subtract(3, 'hours').toISOString(),
+                    ),
                   },
                 ]}
               />
@@ -343,7 +354,6 @@ export const ReservationPage = () => {
                 <Checkbox
                   margin
                   checked={!isWithoutPenalty}
-                  // value={item?.value}
                   onChange={() => setIsWithoutPenalty(false)}
                   style={{
                     margin: '0px',
@@ -375,7 +385,6 @@ export const ReservationPage = () => {
                 <Checkbox
                   margin
                   checked={isWithoutPenalty}
-                  // value={item?.value}
                   onChange={() => setIsWithoutPenalty(true)}
                   style={{
                     margin: '0px',

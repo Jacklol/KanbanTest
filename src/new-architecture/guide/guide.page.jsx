@@ -15,7 +15,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
-import { getGuideCabinet } from '../../actions/guide';
+import { getGuideCabinet, getGuideReview } from '../../actions/guide';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { authSelector } from '../../selectors/auth';
@@ -82,6 +82,7 @@ export const GuidePage = () => {
 
   useEffect(() => {
     dispatch(getGuideCabinet({ id }));
+    dispatch(getGuideReview({ id }));
   }, [id]);
 
   const openBooking = () => {
@@ -205,7 +206,7 @@ export const GuidePage = () => {
                 style={{ gap: px(4.7) }}
                 aria-hidden
                 onClick={() => {
-                  navigate(`/guide-feedback`);
+                  navigate(`/guide-feedback/${cabinet?.id}`);
                 }}
               >
                 {[1, 2, 3, 4, 5].map(e => (

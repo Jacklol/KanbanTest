@@ -1,3 +1,5 @@
+import { useMemo } from 'react';
+
 import { INITIAL_STATE } from '../../constants';
 
 export const arrayToObject = arr =>
@@ -7,15 +9,72 @@ export const arrayToObject = arr =>
       ? Object.assign(...arr.map(k => ({ [k]: true })))
       : { [arr]: true };
 
-export const objectToArray = obj => Object?.keys(obj)?.filter(key => key !== 'id');
+export const objectToArray = obj =>
+  Object?.keys(obj)?.filter(key => key !== 'id' && key !== 'number');
 
 export const mapSectorToFields = (sector, locations, selectedLocationId) => {
   const def = INITIAL_STATE?.sectorFields;
+  const getPromotion = () => {
+    const promotionArr = locations
+      ?.find(item => item.id === selectedLocationId)
+      ?.promotions?.find(item => item.sections.find(i => i.id === sector?.id))?.rates;
+    let promo = 0;
+    if (promotionArr) {
+      // eslint-disable-next-line no-restricted-syntax
+      for (const pr of promotionArr) {
+        if (pr.isCaught && pr.caughtValue && pr.caughtValue !== '0 %') {
+          // eslint-disable-next-line unicorn/no-lonely-if
+          if (+pr.caughtValue.slice(0, -1) > promo) {
+            promo = pr.caughtValue.slice(0, -1);
+          }
+        }
+        if (pr.isWithNorm && pr.withNormValue && pr.withNormValue !== '0 %') {
+          // eslint-disable-next-line unicorn/no-lonely-if
+          if (+pr.withNormValue.slice(0, -1) > promo) {
+            promo = pr.withNormValue.slice(0, -1);
+          }
+        }
+        if (pr.isWithoutNorm && pr.withoutNormValue && pr.withoutNormValue !== '0 %') {
+          // eslint-disable-next-line unicorn/no-lonely-if
+          if (+pr.withoutNormValue.slice(0, -1) > promo) {
+            promo = pr.withoutNormValue.slice(0, -1);
+          }
+        }
+        if (pr.isHelp && pr.helpValue && pr.helpValue !== '0 %') {
+          // eslint-disable-next-line unicorn/no-lonely-if
+          if (+pr.helpValue.slice(0, -1) > promo) {
+            promo = pr.helpValue.slice(0, -1);
+          }
+        }
+        if (pr.cost && pr.cost !== '0 %') {
+          // eslint-disable-next-line unicorn/no-lonely-if
+          if (+pr.cost.slice(0, -1) > promo) {
+            promo = pr.cost.slice(0, -1);
+          }
+        }
+        if (pr.customRates) {
+          // eslint-disable-next-line no-restricted-syntax
+          for (const cr of pr.customRates) {
+            // eslint-disable-next-line unicorn/no-lonely-if
+            if (cr.checked && cr?.value !== '0 %') {
+              // eslint-disable-next-line unicorn/no-lonely-if
+              if (+cr.value.slice(0, -1) > promo) {
+                promo = cr?.value.slice(0, -1);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    return promo;
+  };
 
   return {
     ...def,
     id: sector?.id,
     facilities: sector?.conveniences?.map?.(({ name }) => name) ?? def?.facilities,
+    facilitiesRaw: sector?.conveniences?.length > 0 ? sector.conveniences : [],
     fishing: sector?.fishingType ?? def?.fishing,
     discipline: sector?.discipline ?? def?.discipline,
     direction: sector?.direction ?? def?.direction,
@@ -32,6 +91,7 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
     watersideObject: sector?.objects ?? def?.watersideObject,
     place: sector?.place?.map?.(({ name }) => name) ?? def?.place,
     objectType: sector?.objectType ? objectToArray(sector?.objectType)?.[0] : def?.objectType,
+    objectTypeRaw: sector?.objectType,
     sleepPlaces:
       sector?.conveniences?.find?.(({ name }) => name === 'bed')?.number ?? def?.sleepPlaces,
     capacityNumber: sector?.objectType?.number ?? def?.capacityNumber,
@@ -149,6 +209,7 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
               ),
           )
         : undefined,
+    promotion: getPromotion(),
     sectionAllowance: locations
       ?.find(loc => loc?.id === selectedLocationId)
       ?.allowanceSectionGroups?.find(item => item.id === sector?.sectionAllowanceGroupId),

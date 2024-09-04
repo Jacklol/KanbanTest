@@ -92,7 +92,7 @@ export const RestFields = ({ error }) => {
           { label: 'Домик', value: 'house' },
           { label: 'Эко - Домик', value: 'ecoHouse' },
           { label: 'Беседка', value: 'alcove' },
-          { label: 'Сафари - тент,лодж,...', value: 'tent' },
+          { label: 'Сафари - тент,лодж,...', value: 'safari' },
           { label: 'Баня,сауна,...', value: 'bath' },
         ]}
         value={watersideObject?.[0]}

@@ -1,6 +1,7 @@
 // Use for naming: https://www.colorhexa.com/f5f5b0
 export const COLORS = {
   white: '#ffffff',
+  black: '#000000',
   yellowVivid: '#fafa06',
   blueVivid: '#0a84fe',
   magenta: '#FE00FF',
@@ -8,6 +9,8 @@ export const COLORS = {
   brightYellow: '#FED42D',
   strongLimeGreen: '#39CA24',
   red: '#FF0000',
+  greenStronglime: '#39ca1c',
+  veryDarkGray: '#707070',
 };
 
 export default COLORS;

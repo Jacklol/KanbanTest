@@ -195,7 +195,7 @@ export const Tiket = () => {
               <Banner />
             </div>
             <div className="flex justify-center">
-              {isUserOwnerObject && (
+              {isUserOwnerObject === true && (
                 <div>
                   {reservationFromId?.status === ReservationStatus.CONFIRMED && (
                     <div
@@ -244,22 +244,21 @@ export const Tiket = () => {
                     ))}
                 </div>
               )}
-              {!isUserOwnerObject ||
-                (reservationFromId?.user?.id === user?.id && (
-                  <div
-                    className="flex items-center justify-center"
-                    style={{
-                      width: px(118),
-                      height: px(118),
-                      padding: px(5),
-                      backgroundColor: ticketId ? 'white' : 'none',
-                    }}
-                  >
-                    <QRCode
-                      value={`${import.meta.env.VITE_REACT_APP_STATIC_URL}/booking/${objectId}/ticket/${ticketId}`}
-                    />
-                  </div>
-                ))}
+              {isUserOwnerObject === false && reservationFromId?.user?.id === user?.id ? (
+                <div
+                  className="flex items-center justify-center"
+                  style={{
+                    width: px(118),
+                    height: px(118),
+                    padding: px(5),
+                    backgroundColor: ticketId ? 'white' : 'none',
+                  }}
+                >
+                  <QRCode
+                    value={`${import.meta.env.VITE_REACT_APP_STATIC_URL}/booking/${objectId}/ticket/${ticketId}`}
+                  />
+                </div>
+              ) : null}
             </div>
           </div>
           <ScrollButtonsContainer>

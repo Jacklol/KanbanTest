@@ -1,6 +1,6 @@
 /* eslint-disable import/no-unresolved */
 /* eslint-disable react-hooks/exhaustive-deps */
-import { numberPx, px } from '@constants/Px';
+import { px } from '@constants/Px';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 import { Calendar } from '../calendar/calendar';
@@ -27,17 +27,23 @@ export const CalendarWrapper = ({ children, showCalendar, ...props }) => {
 
   useEffect(() => {
     wrapperRef.current.scrollTo(0, 0);
-  }, [showCalendar, children]);
+  }, [showCalendar]);
 
   return (
     <div
+      ref={wrapperRef}
+      className="no-scrollbar overflow-y-auto overscroll-none"
       style={{
         height: wrapperHeight,
       }}
-      className="no-scrollbar overflow-y-auto"
-      ref={wrapperRef}
     >
-      <div style={{ marginBottom: px(10) }}>{children}</div>
+      <div
+        style={{ marginBottom: px(10) }}
+        // onClick={() => setTimeout(() => wrapperRef.current.scrollTo(0, 0))}
+        aria-hidden
+      >
+        {children}
+      </div>
       {showCalendar && (
         <div
           style={{
