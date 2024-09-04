@@ -1,5 +1,6 @@
 import { cardHolderFind } from '@api/card-holder';
 import Elips from '@assets/images/elips.png';
+import { COLORS } from '@colors';
 import { Checkbox } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
@@ -23,6 +24,8 @@ export const AccessReservation = () => {
     setData: setBooking,
     data: { locations, object, selectedLocationId, selectedSectorId, user, filterData },
   } = useBooking();
+
+  const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -263,18 +266,22 @@ export const AccessReservation = () => {
               </div>
               <p style={{ width: px(267), fontSize: px(15), fontWeight: 400, lineHeight: px(18) }}>
                 Заполнить в Личном кабинете свою
-                <Link
-                  style={{
-                    display: 'inline-block',
-                    fontSize: px(15),
-                    color: '#0A84FE',
-                    fontWeight: 400,
-                    lineHeight: px(18),
-                  }}
-                  to="/profile/edit#registration-card"
-                >
-                  Регистрационную карту
-                </Link>
+                {isUserOwnerObject === false ? (
+                  <Link
+                    style={{
+                      display: 'inline-block',
+                      fontSize: px(15),
+                      color: COLORS.blueVivid,
+                      fontWeight: 400,
+                      lineHeight: px(18),
+                    }}
+                    to="/profile/edit#registration-card"
+                  >
+                    Регистрационную карту
+                  </Link>
+                ) : (
+                  ' Регистрационную карту'
+                )}
                 &nbsp;если у вас недостает необходимых данных. На этом водоеме и/или секторе
                 доступно бронирование при наличии:
               </p>
@@ -300,7 +307,9 @@ export const AccessReservation = () => {
                   {el.label}
                 </span>
                 {el.required ? (
-                  <div style={{ width: px(17), height: px(17), backgroundColor: '#0A84FE' }} />
+                  <div
+                    style={{ width: px(17), height: px(17), backgroundColor: COLORS.blueVivid }}
+                  />
                 ) : (
                   <div
                     style={{ width: px(17), height: px(17), borderWidth: 1, borderColor: 'black' }}
@@ -352,7 +361,7 @@ export const AccessReservation = () => {
             style={{
               display: 'inline-block',
               fontSize: px(15),
-              color: '#0A84FE',
+              color: COLORS.blueVivid,
               fontWeight: 400,
               lineHeight: px(18),
             }}
@@ -367,7 +376,7 @@ export const AccessReservation = () => {
             width: px(290),
             height: px(60),
             marginBottom: px(60),
-            backgroundColor: '#0A84FE',
+            backgroundColor: COLORS.blueVivid,
             color: 'white',
             fontSize: px(20),
             cursor: 'pointer',

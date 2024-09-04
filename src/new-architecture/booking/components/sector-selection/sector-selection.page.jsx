@@ -1013,11 +1013,11 @@ export const SectorSelection = () => {
     colorIcon => {
       let sector = null;
 
-      if (selectedSector?.id !== null) {
+      if ([null, undefined].includes(selectedSector?.id) === false) {
         sector = filteredSectors.find(item => item?.id === selectedSector?.id);
       }
 
-      if (multySelectSectors?.[0]?.id !== null) {
+      if ([null, undefined].includes(multySelectSectors?.[0]?.id) === false) {
         sector = filteredSectors.find(item => item?.id === multySelectSectors?.[0]?.id);
       }
 
@@ -1343,7 +1343,12 @@ export const SectorSelection = () => {
         </div>
       );
     }
-  }, [selectedSector, JSON.stringify(multySelectSectors), JSON.stringify(multySelectSectorsTime)]);
+  }, [
+    selectedSector,
+    iconMode,
+    JSON.stringify(multySelectSectors),
+    JSON.stringify(multySelectSectorsTime),
+  ]);
 
   const setDataPreview = () => {
     const {
