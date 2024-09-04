@@ -276,6 +276,7 @@ export const AccessReservation = () => {
                       lineHeight: px(18),
                     }}
                     to="/profile/edit#registration-card"
+                    state={{ navigateBack: `/booking/${object?.id}/access-reservation` }}
                   >
                     Регистрационную карту
                   </Link>
