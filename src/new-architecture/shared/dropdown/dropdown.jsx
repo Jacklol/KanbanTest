@@ -60,11 +60,11 @@ export const Dropdown = ({ items, value: defaultValue, light, onChange, style })
       </div>
       {isOpen === true && filteredItems.length > 0 ? (
         <div
+          className="w-full"
           style={{
             position: 'absolute',
             zIndex: 3,
             maxHeight: px(60 * 3),
-            width: '100%',
             top: px(79),
             overflowY: 'auto',
             ...(light === true ? { background: COLORS.white } : { backdropFilter: `blur(10px)` }),
