@@ -30,7 +30,7 @@ export const TransferPage = () => {
   const dispatch = useDispatch();
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState();
-  console.log(selectedOption);
+
   const [show, setShow] = useState(false);
   const [id, setId] = useState(null);
   const [toggle, setToggle] = useState(false);
