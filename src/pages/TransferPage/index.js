@@ -1,5 +1,5 @@
 /* eslint-disable no-shadow */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { transferCompetition } from '../../actions/competition/thunks';
@@ -24,11 +24,13 @@ import { eventsSelector } from '../../selectors/event';
 import { guidesSelector } from '../../selectors/guide';
 import { profileByIdSelector, profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
+import { Dropdown } from '@/new-architecture/shared';
 
 export const TransferPage = () => {
   const dispatch = useDispatch();
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState();
+  console.log(selectedOption);
   const [show, setShow] = useState(false);
   const [id, setId] = useState(null);
   const [toggle, setToggle] = useState(false);
@@ -58,12 +60,14 @@ export const TransferPage = () => {
     year: `${currentYear}` || '2023',
   });
 
-  function select(e) {
-    [...profileEvent, ...competitions, ...guides]?.map(elem => {
-      if (e === elem?.id) setSelectedOption(elem?.name);
-    });
-    setIsOpen(false);
-  }
+  const cabinets = useMemo(
+    () =>
+      [...(profileEvent || []), ...(competitions || []), ...(guides || [])].map(el => ({
+        value: el?.id,
+        label: el?.name,
+      })),
+    [profileEvent, competitions, guides],
+  );
 
   function mainSelect() {
     if (
@@ -177,73 +181,16 @@ export const TransferPage = () => {
       >
         Смена управляющего вашего кабинета с сохранением данных:
       </p>
-
-      <div
-        style={{
-          paddingTop: px(18),
+      <Dropdown
+        placeholder="Выбрать кабинет"
+        value={selectedOption}
+        onChange={item => {
+          setSelectedOption(item);
+          setEventId(item);
         }}
-      >
-        <div
-          aria-hidden
-          className="flex flex-row items-center justify-between border-[1px] border-solid border-black border-opacity-30"
-          onClick={mainSelect}
-          style={{
-            width: px(290),
-            height: isOpen ? px(70) : px(60),
-            paddingLeft: px(18),
-            paddingRight: px(18),
-          }}
-        >
-          <p
-            className="... w-full overflow-hidden text-ellipsis whitespace-nowrap font-normal"
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-              paddingRight: px(4),
-            }}
-          >
-            {isOpen && (profileEvent || competitions || guides)
-              ? [...profileEvent, ...competitions, ...guides][0]?.name
-              : selectedOption || 'Выбрать кабинет'}
-          </p>
-          {!isOpen && (
-            <Icon width={px(8)} height={px(6)} viewBox="0 0 8 6" type={TypesIcon.ARROWDOWN} />
-          )}
-        </div>
-      </div>
-      {isOpen &&
-        [...profileEvent, ...competitions, ...guides]?.map(
-          item =>
-            item?.id !== 1 && (
-              <div key={item?.name}>
-                <div
-                  aria-hidden
-                  className=" flex flex-row items-center justify-start border-[1px] border-t-[0px] border-solid border-black border-opacity-30"
-                  onClick={() => {
-                    select(item?.id);
-                    setEventId(item?.id);
-                  }}
-                  style={{
-                    height: px(70),
-                    paddingLeft: px(18),
-                    paddingRight: px(18),
-                  }}
-                >
-                  <p
-                    style={{
-                      fontSize: px(20),
-                      lineHeight: px(26),
-                    }}
-                    className="... w-full overflow-hidden text-ellipsis whitespace-nowrap font-normal"
-                  >
-                    {item?.name}
-                  </p>
-                </div>
-              </div>
-            ),
-        )}
-
-      {selectedOption && !isOpen && (
+        items={cabinets}
+      />
+      {selectedOption !== undefined && selectedOption !== null ? (
         <div
           style={{
             width: px(290),
@@ -488,7 +435,7 @@ export const TransferPage = () => {
             </div>
           )}
         </div>
-      )}
+      ) : null}
       {confirm && (
         <CustomAlert
           onClickButtonSubmit={handleSubmit}

@@ -5,7 +5,14 @@ import React, { useEffect, useMemo, useState } from 'react';
 
 import { Icon } from '../icon';
 
-export const Dropdown = ({ items, value: defaultValue, light, onChange, style }) => {
+export const Dropdown = ({
+  items,
+  value: defaultValue,
+  light,
+  onChange,
+  style,
+  placeholder = '',
+}) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedValue, setSelectedValue] = useState(defaultValue);
 
@@ -50,7 +57,7 @@ export const Dropdown = ({ items, value: defaultValue, light, onChange, style })
             lineHeight: px(26),
           }}
         >
-          {selectedItem?.label}
+          {selectedItem?.label?.length > 0 ? selectedItem?.label : placeholder}
         </p>
         {isOpen === false ? (
           <div className={`${light ? 'text-[#ffffff80]' : 'text-black text-opacity-50'}`}>
@@ -67,7 +74,7 @@ export const Dropdown = ({ items, value: defaultValue, light, onChange, style })
             maxHeight: px(60 * 3),
             top: px(79),
             overflowY: 'auto',
-            ...(light === true ? { background: COLORS.white } : { backdropFilter: `blur(10px)` }),
+            ...(light === true ? { backdropFilter: `blur(10px)` } : { background: COLORS.white }),
           }}
         >
           {filteredItems.map(item => (
