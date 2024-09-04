@@ -274,7 +274,10 @@ export const SectorSelection = () => {
       return true;
     }
 
-    return !!isObjectSearch && (selectedSector?.id || multySelectSectors?.length > 0);
+    return (
+      isObjectSearch === true &&
+      (Number.isInteger(selectedSector?.id) || multySelectSectors?.length > 0)
+    );
   }, [isObjectSearch, selectedSector?.id, multySelectSectors?.length]);
 
   const isShowSectors = useMemo(() => {
@@ -282,8 +285,10 @@ export const SectorSelection = () => {
       return true;
     }
 
-    return !isObjectSearch && calendarData.endDate && calendarData.startDate;
-  }, [isObjectSearch, selectedSector, calendarData]);
+    return (
+      isObjectSearch === false && calendarData.endDate !== null && calendarData.startDate !== null
+    );
+  }, [isObjectSearch, calendarData?.startDate, calendarData?.endDate]);
 
   const locationSelected = useMemo(
     () => locations?.find(item => item.id === selectedLocationId),
@@ -1012,7 +1017,7 @@ export const SectorSelection = () => {
         sector = filteredSectors.find(item => item?.id === selectedSector?.id);
       }
 
-      if (multySelectSectors?.[0]?.id !== []) {
+      if (multySelectSectors?.[0]?.id !== null) {
         sector = filteredSectors.find(item => item?.id === multySelectSectors?.[0]?.id);
       }
 
@@ -2190,6 +2195,7 @@ export const SectorSelection = () => {
                     {item?.label}
                   </span>
                   <Checkbox
+                    scrollDisable
                     checked={sortSelectedValue === item?.value}
                     value={item?.value}
                     onChange={() => {
