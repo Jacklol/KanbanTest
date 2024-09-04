@@ -1,42 +1,47 @@
 /* eslint-disable jsx-a11y/media-has-caption */
 /* eslint-disable react/no-unknown-property */
+import { getProfile } from '@actions/profile';
+import { addSubscription } from '@actions/subscription';
 import ad5Image from '@assets/images/ads/5.png';
 import ad7Image from '@assets/images/ads/7.png';
 import ad8Image from '@assets/images/ads/8.png';
-// import ad2Image from '@assets/images/ad-2.png';
-// import ad3Image from '@assets/images/ad-3.png';
-// import ad5Image from '@assets/images/ad-5.png';
 import mapBtnImg from '@assets/images/map-btn-img.png';
-import { Button, Checkbox, Footer, Header, ImageBlock, Input, Slider } from '@components';
-import DraggableModal from '@components/draggable-modal';
+import {
+  Button,
+  Checkbox,
+  Footer,
+  Header,
+  ImageBlock,
+  Input,
+  LoaderComponent,
+  Slider,
+} from '@components';
+import { Banner } from '@components/banner';
+import { DraggableModal } from '@components/draggable-modal';
+import { EventsCards } from '@components/events-cards';
+import { Icon } from '@components/Icon';
 import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
-import React, { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { StateContext } from '@components/state-provider';
+import { profileTypes, regexEmail } from '@constants/Component/index';
+import { px } from '@constants/Px';
+import { authActiveIdSelector, authActiveType, authSelector } from '@selectors/auth';
+import { listOfCompetitionsSelector } from '@selectors/competition';
+import { cardsSelector } from '@selectors/event';
+import { listOfGuidesSelector } from '@selectors/guide';
+import { profileSelector } from '@selectors/profile';
+import { subscribeSelector } from '@selectors/subscription';
+import { TypesIcon } from '@types/TypesIcon';
+import React, { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
-import { getProfile } from '../../actions/profile';
-import { addSubscription } from '../../actions/subscription';
-import { GuideCards, LoaderComponent } from '../../components';
-import { Banner } from '../../components/banner';
-import { EventsCards } from '../../components/events-cards';
-import { Icon } from '../../components/Icon';
-import { StateContext } from '../../components/state-provider';
-import { regexEmail } from '../../constants/Component/index';
-import { px } from '../../constants/Px';
 import { LogoIcon } from '../../new-architecture/icons/logo';
 import { CircleButton, Popup, ScrollButtonsContainer } from '../../new-architecture/shared';
 import { Modal } from '../../new-architecture/shared/modal';
-import { authActiveIdSelector, authActiveType, authSelector } from '../../selectors/auth';
-import { listOfCompetitionsSelector } from '../../selectors/competition';
-import { cardsSelector } from '../../selectors/event';
-import { listOfGuidesSelector } from '../../selectors/guide';
-import { profileSelector } from '../../selectors/profile';
-import { subscribeSelector } from '../../selectors/subscription';
-import { TypesIcon } from '../../types/TypesIcon';
 
 export const HomePage = () => {
   const navigate = useNavigate();
-  const { pathname, hash } = useLocation();
+  const { hash } = useLocation();
   const [showSubscriptionPopup, setShowSubscriptionPopup] = useState(false);
 
   const { showSearch, setShowSearch } = useContext(StateContext);
@@ -73,9 +78,6 @@ export const HomePage = () => {
   const [block, setBlock] = useState([]);
   const [isDynamic, setIsDynamic] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-
-  const [showAllCompetitionsCards, setShowAllCompetitionsCards] = useState(false);
-  const [showAllGuidesCards, setShowAllGuidesCards] = useState(false);
 
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
@@ -204,16 +206,30 @@ export const HomePage = () => {
     fetchReq();
   }, []);
 
-  if (auth && (activeType === 'object' || activeType === 'administeredObject'))
+  if (
+    auth &&
+    (activeType === profileTypes.OBJECT || activeType === profileTypes.ADMINISTERED_OBJECT)
+  )
     navigate(`/object/${activeID}`);
 
-  if (auth && (activeType === 'competition' || activeType === 'administeredCompetition'))
+  if (
+    auth &&
+    (activeType === profileTypes.COMPETITION ||
+      activeType === profileTypes.ADMINISTERED_COMPETITION)
+  )
     navigate(`/competition/${activeID}`);
 
-  if (auth && (activeType === 'guide' || activeType === 'administeredGuide'))
+  if (auth && (activeType === profileTypes.GUIDE || activeType === profileTypes.ADMINISTERED_GUIDE))
     navigate(`/guide/${activeID}`);
 
-  if (!auth || activeType === undefined || activeType === 'administeredProfile')
+  const arrayCompetition = useMemo(() => {
+    if (cards !== undefined && competitionCabinets !== undefined && guideCabinets !== undefined) {
+      return [...cards, ...competitionCabinets, ...guideCabinets];
+    }
+    return [];
+  }, [cards, competitionCabinets, guideCabinets]);
+
+  if (!auth || activeType === undefined || activeType === profileTypes.ADMINISTERED_PROFILE)
     return (
       <>
         {isLoading && <LoaderComponent />}
@@ -318,7 +334,7 @@ export const HomePage = () => {
                         cards &&
                         competitionCabinets &&
                         guideCabinets &&
-                        [...cards, ...competitionCabinets, ...guideCabinets].sort(function (a, b) {
+                        arrayCompetition.sort(function (a, b) {
                           if (b.updatedAt > a.updatedAt) {
                             return 1;
                           }
@@ -332,7 +348,7 @@ export const HomePage = () => {
                       showAllEventsCards={showAllEventsCards}
                     />
                   </div>
-                  {!showAllEventsCards && cards?.length > 7 && (
+                  {showAllEventsCards === false && arrayCompetition?.length > 7 ? (
                     <div
                       className="m-auto cursor-pointer whitespace-nowrap"
                       style={{
@@ -342,7 +358,7 @@ export const HomePage = () => {
                     >
                       <Button onClick={() => setShowAllEventsCards(true)}>Показать все</Button>
                     </div>
-                  )}
+                  ) : null}
                 </div>
               </section>
               <section className="home__ad home__ad--2">

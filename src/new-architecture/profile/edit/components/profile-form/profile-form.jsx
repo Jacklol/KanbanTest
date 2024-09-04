@@ -357,7 +357,6 @@ export const ProfileForm = ({ profile }) => {
               onChange={files => setFields({ ...fields, documents: files })}
             />
           </div>
-
           <div
             style={{
               paddingTop: px(29),
@@ -366,8 +365,12 @@ export const ProfileForm = ({ profile }) => {
           >
             <p
               className="font-normal"
-              id="registration-card"
-              style={{ fontSize: px(20), lineHeight: px(26) }}
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+                paddingTop: px(29),
+                marginTop: px(-29),
+              }}
             >
               Регистрационная карта
             </p>

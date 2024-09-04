@@ -94,13 +94,17 @@ export const FeedbackPage = () => {
   );
 
   useEffect(() => {
-    if (object?.id && isObjectType) dispatch(getObjectFeedback({ id: object?.id }));
-  }, [object?.id]);
+    if (object?.id && isObjectType) {
+      setIsLoading(true);
+      dispatch(getObjectFeedback({ id: object?.id })).then(() => setIsLoading(false));
+    }
+  }, [object?.id, dispatch, isObjectType]);
 
   return (
     <>
-      {isLoading && <LoaderComponent />}
+      {isLoading === true ? <LoaderComponent /> : null}
       <Main
+        banner
         feedback
         title="Оценка"
         fontSize={32}
@@ -142,7 +146,7 @@ export const FeedbackPage = () => {
           </div>
         )}
 
-        {isObjectType ? (
+        {isObjectType === true ? (
           <>
             <div
               className="flex-column flex"

@@ -91,7 +91,7 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
     watersideObject: sector?.objects ?? def?.watersideObject,
     place: sector?.place?.map?.(({ name }) => name) ?? def?.place,
     objectType: sector?.objectType ? objectToArray(sector?.objectType)?.[0] : def?.objectType,
-    objectTypeRaw: sector.objectType,
+    objectTypeRaw: sector?.objectType,
     sleepPlaces:
       sector?.conveniences?.find?.(({ name }) => name === 'bed')?.number ?? def?.sleepPlaces,
     capacityNumber: sector?.objectType?.number ?? def?.capacityNumber,

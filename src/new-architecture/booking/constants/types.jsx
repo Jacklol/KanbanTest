@@ -204,11 +204,43 @@ export const IMPORTANT_RULES_ARRAY = [
   { label: 'Использовать септик для обработки ран у рыбы' },
 ];
 
+const lurePlace = 'прикормка';
+
 export const PlaceTypes = {
   bridge: 'мостик',
   pontoon: 'пантон',
   english: 'английский',
   wild: 'дикий берег',
+  free: 'FREE ZONE',
+  winterFromIce: 'зимняя со льда',
+  bath: 'баня',
+  cottage: 'коттедж',
+  safari: 'сафари',
+  trailer: 'вагончик',
+  house: 'домик',
+  ecoHouse: 'эко-домик',
+  alcove: 'беседка',
+  tent: 'навес',
+  hotel: 'отель',
+  boat: 'прокат лодки',
+  myBoat: 'со своей лодкой',
+  dinghy: 'аренда кораблика',
+  myDinghy: 'со своим корабликом',
+  fishMat: 'аренда мата для рыбы',
+  fishingRod: 'аренда удилища',
+  spinning: 'аренда спининга',
+  landingNet: 'аренда подсака',
+  cage: 'садок',
+  float: 'аренда маркер. поплавка',
+  instructor: 'инструктор',
+  grill: 'аренда мангала',
+  lure1: lurePlace,
+  lure2: lurePlace,
+  lure3: lurePlace,
+  lure4: lurePlace,
+  lure5: lurePlace,
+  lure6: lurePlace,
+  lure7: lurePlace,
 };
 
 export const TarifsTypes = {

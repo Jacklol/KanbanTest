@@ -39,7 +39,7 @@ export const CalendarWrapper = ({ children, showCalendar, ...props }) => {
     >
       <div
         style={{ marginBottom: px(10) }}
-        onClick={() => setTimeout(() => wrapperRef.current.scrollTo(0, 0))}
+        // onClick={() => setTimeout(() => wrapperRef.current.scrollTo(0, 0))}
         aria-hidden
       >
         {children}
