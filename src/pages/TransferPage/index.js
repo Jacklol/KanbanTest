@@ -1,29 +1,28 @@
 /* eslint-disable no-shadow */
-import React, { useEffect, useMemo, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-
-import { transferCompetition } from '../../actions/competition/thunks';
-import { getProfileEvent, transferEvent } from '../../actions/event';
-import { transferGuide } from '../../actions/guide';
-import { getProfile, getProfileById } from '../../actions/profile';
-import { Button, CustomAlert, DatePicker, Main } from '../../components';
-import { Checkbox } from '../../components/checkbox';
-import { Icon } from '../../components/Icon';
-import { StyledInput } from '../../components/styled-input';
-import { Switch } from '../../components/switch';
+import { transferCompetition } from '@actions/competition/thunks';
+import { getProfileEvent, transferEvent } from '@actions/event';
+import { transferGuide } from '@actions/guide';
+import { getProfile, getProfileById } from '@actions/profile';
+import { Button, CustomAlert, DatePicker, Main } from '@components';
+import { Checkbox } from '@components/checkbox';
+import { Icon } from '@components/Icon';
+import { StyledInput } from '@components/styled-input';
+import { Switch } from '@components/switch';
 import {
   getDaysInMonth,
   selectionsDate,
   timeDate,
   transferTheAccountPageTimeData,
-} from '../../constants/Component';
-import { addLeadingZeros, toISO8601 } from '../../constants/Function';
-import { px } from '../../constants/Px';
-import { competitionsSelector } from '../../selectors/competition';
-import { eventsSelector } from '../../selectors/event';
-import { guidesSelector } from '../../selectors/guide';
-import { profileByIdSelector, profileSelector } from '../../selectors/profile';
-import { TypesIcon } from '../../types/TypesIcon';
+} from '@constants/Component';
+import { addLeadingZeros, toISO8601 } from '@constants/Function';
+import { px } from '@constants/Px';
+import { competitionsSelector } from '@selectors/competition';
+import { eventsSelector } from '@selectors/event';
+import { guidesSelector } from '@selectors/guide';
+import { profileByIdSelector, profileSelector } from '@selectors/profile';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+
 import { Dropdown } from '@/new-architecture/shared';
 
 export const TransferPage = () => {
@@ -134,7 +133,7 @@ export const TransferPage = () => {
       dispatch(getProfileEvent({ id: profile?.id }));
       // dispatch(getCompetitions());
     }
-  }, [profile?.id]);
+  }, [profile?.id, dispatch]);
 
   return (
     <Main
@@ -436,7 +435,7 @@ export const TransferPage = () => {
           )}
         </div>
       ) : null}
-      {confirm && (
+      {confirm === true ? (
         <CustomAlert
           onClickButtonSubmit={handleSubmit}
           onClickButtonClose={() => setConfirm(false)}
@@ -514,8 +513,8 @@ export const TransferPage = () => {
             </div>
           </div>
         </CustomAlert>
-      )}
-      {submit && (
+      ) : null}
+      {submit === true ? (
         <CustomAlert
           onClickButtonSubmit={() => setSubmit(false)}
           /* onClickButtonClose={() => setSubmit(false)} */
@@ -523,7 +522,7 @@ export const TransferPage = () => {
           single
           buttonRightText="Ок"
         />
-      )}
+      ) : null}
     </Main>
   );
 };
