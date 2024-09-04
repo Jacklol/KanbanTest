@@ -1,7 +1,8 @@
+import { COLORS } from '@colors';
+import { TypesIcon } from '@types/TypesIcon';
+import { px } from '@utils';
 import React, { useEffect, useMemo, useState } from 'react';
 
-import { TypesIcon } from '../../../types/TypesIcon';
-import { px } from '../../utils';
 import { Icon } from '../icon';
 
 export const Dropdown = ({ items, value: defaultValue, light, onChange, style }) => {
@@ -66,7 +67,7 @@ export const Dropdown = ({ items, value: defaultValue, light, onChange, style })
             width: '100%',
             top: px(79),
             overflowY: 'auto',
-            backdropFilter: `blur(10px)`,
+            ...(light === true ? { background: COLORS.white } : { backdropFilter: `blur(10px)` }),
           }}
         >
           {filteredItems.map(item => (
