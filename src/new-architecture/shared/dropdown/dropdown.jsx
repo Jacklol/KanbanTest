@@ -67,14 +67,14 @@ export const Dropdown = ({
       </div>
       {isOpen === true && filteredItems.length > 0 ? (
         <div
-          className="w-full"
+          className={`w-full ${light ? 'backdrop-blur-md' : null}`}
           style={{
             position: 'absolute',
             zIndex: 3,
             maxHeight: px(60 * 3),
             top: px(79),
             overflowY: 'auto',
-            ...(light === true ? { backdropFilter: `blur(10px)` } : { background: COLORS.white }),
+            ...(light === true ? undefined : { background: COLORS.white }),
           }}
         >
           {filteredItems.map(item => (
