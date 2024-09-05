@@ -806,8 +806,8 @@ export const SectorSelection = () => {
     });
   }, [haveTimeArrayOnSector]);
 
-  const getReservationItem = array => {
-    return array.map(item => ({
+  const getReservationItem = array =>
+    array.map(item => ({
       id: item?.id,
       startDate: new Date(item.startDate),
       endDate: new Date(item.endDate),
@@ -883,7 +883,6 @@ export const SectorSelection = () => {
       canBookLastDay: item.lastDay,
       canOwnerBook: true,
     }));
-  };
 
   const reservations = useMemo(() => {
     const { data } = objectReservations ?? {};
