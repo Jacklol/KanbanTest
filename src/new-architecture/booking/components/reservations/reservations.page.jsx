@@ -352,17 +352,7 @@ export const ReservationPages = () => {
 
   return (
     <main style={{ background: 'none', borderTopWidth: px(1) }}>
-      <div
-        style={{
-          position: 'fixed',
-          width: px(320),
-          height: '100dvh',
-          backgroundImage: `linear-gradient(to right, black, #13125E)`,
-          backgroundRepeat: 'no-repeat',
-          backgroundSize: wh100d,
-          zIndex: -1,
-        }}
-      />
+      <BlueBackground />
       <Header
         topPadding={10}
         topMargin={0}
@@ -480,17 +470,7 @@ export const ReservationPages = () => {
           isLine={false}
         >
           <div>
-            <div
-              style={{
-                position: 'fixed',
-                width: px(320),
-                height: '100dvh',
-                backgroundImage: `linear-gradient(to right, black, #13125E)`,
-                backgroundRepeat: 'no-repeat',
-                backgroundSize: wh100d,
-                zIndex: -1,
-              }}
-            />
+            <BlueBackground />
             <Header
               headerTitleText="Бронирования"
               topMargin={0}

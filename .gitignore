@@ -26,3 +26,6 @@ yarn-error.log*
 #env 
 .env
 /.idea
+
+#git command
+delete_branches.sh
