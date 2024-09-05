@@ -3,6 +3,7 @@ import { DisciplinesLocalization } from '@/new-architecture/constants/booking-ch
 import { DiscountsLocalization } from '@/new-architecture/constants/booking-characteristics-localization/discounts';
 import { FishSpeciesLocalization } from '@/new-architecture/constants/booking-characteristics-localization/fish-species';
 import { FishingAdditionalConditions } from '@/new-architecture/constants/booking-characteristics-localization/fishing-additional-conditions';
+import { FishingConditionsLocalization } from '@/new-architecture/constants/booking-characteristics-localization/fishing-conditions';
 import { FishingDestinationsLocalization } from '@/new-architecture/constants/booking-characteristics-localization/fishing-destinations';
 import { FishingTypesLocalization } from '@/new-architecture/constants/booking-characteristics-localization/fishing-types';
 import { LandscapeLocalization } from '@/new-architecture/constants/booking-characteristics-localization/landscape';
@@ -33,12 +34,12 @@ export const landscape = [
 ];
 
 export const conditionsSector = [
-  { id: 1, label: 'Стоянка у места ловли', value: 'parking' },
-  { id: 2, label: 'Электричество', value: 'electricity' },
-  { id: 3, label: 'Wi-Fi', value: 'wifi' },
-  { id: 4, label: 'Видеонаблюдение', value: 'video' },
-  { id: 5, label: 'Туалет', value: 'toilet' },
-  { id: 6, label: 'Уборка мусора', value: 'cleaning' },
+  { id: 1, label: FishingConditionsLocalization.PARKING, value: 'parking' },
+  { id: 2, label: FishingConditionsLocalization.ELECTRICITY, value: 'electricity' },
+  { id: 3, label: FishingConditionsLocalization.WIFI, value: 'wifi' },
+  { id: 4, label: FishingConditionsLocalization.VIDEO, value: 'video' },
+  { id: 5, label: FishingConditionsLocalization.TOILET, value: 'toilet' },
+  { id: 6, label: FishingConditionsLocalization.CLEANING, value: 'cleaning' },
 ];
 
 export const sectorsLoacationFishing = [
