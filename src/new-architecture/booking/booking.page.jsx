@@ -14,8 +14,8 @@ import {
   PageTypes,
 } from './constants/types';
 import { useBooking } from './hooks';
-import { Header } from './shared/header';
 import BlueBackground from './shared/blue-background/blue-background';
+import { Header } from './shared/header';
 
 export const BookingPage = () => {
   const navigate = useNavigate();
@@ -164,9 +164,8 @@ export const BookingPage = () => {
         if (typePage === LocationTypes.FISHING) {
           if (el.type === LocationTypes.FISHING) {
             setTypePage(PageTypes.OWNERFISHING);
-          } else {
-            changeLocation();
           }
+          changeLocation();
 
           return;
         }
