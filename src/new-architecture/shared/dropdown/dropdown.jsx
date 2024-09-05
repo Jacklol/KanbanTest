@@ -71,7 +71,7 @@ export const Dropdown = ({
           style={{
             position: 'absolute',
             zIndex: 3,
-            maxHeight: px(60 * 3),
+            maxHeight: px(60 * 4),
             top: px(79),
             overflowY: 'auto',
             ...(light === true ? undefined : { background: COLORS.white }),
