@@ -806,6 +806,85 @@ export const SectorSelection = () => {
     });
   }, [haveTimeArrayOnSector]);
 
+  const getReservationItem = array => {
+    return array.map(item => ({
+      id: item?.id,
+      startDate: new Date(item.startDate),
+      endDate: new Date(item.endDate),
+      onClick: () => {
+        if (!isUserOwnerObject) {
+          if (item.type === ReservetionsTypes.PAUSE) {
+            return;
+          }
+
+          if (item.type === ReservetionsTypes.SPORT && item?.competition?.id) {
+            setShowButtonSportPauseForClient(item?.competition?.id);
+            if (!isUserOwnerObject) navigate(`/competition-preview/${item?.competition?.id}`);
+          }
+        }
+
+        if (isUserOwnerObject) {
+          if (item.type === ReservetionsTypes.PAUSE) {
+            setShowButtonSportPauseForOwner({
+              type: ReservetionsTypes.PAUSE,
+              id: item?.id,
+              startDate: new Date(item.startDate),
+              endDate: new Date(item.endDate),
+              firstDay: item.firstDay || false,
+              lastDay: item.lastDay || false,
+              competitionId: null,
+            });
+          }
+
+          if (item.type === ReservetionsTypes.SPORT) {
+            setShowButtonSportPauseForOwner({
+              type: ReservetionsTypes.SPORT,
+              id: item?.id,
+              startDate: new Date(item.startDate),
+              endDate: new Date(item.endDate),
+              firstDay: item.firstDay || false,
+              lastDay: item.lastDay || false,
+              competitionId: item?.competition?.id || null,
+            });
+          }
+        }
+      },
+      // eslint-disable-next-line react/no-unstable-nested-components
+      icon: () => {
+        if (item?.type === ReservetionsTypes.PAUSE) {
+          return (
+            <Icon
+              type={TypesIcon.SERVICE_BOOKING}
+              viewBox="0 0 16.79 16.79"
+              width={px(16.79)}
+              height={px(16.79)}
+            />
+          );
+        }
+        if (item?.type === ReservetionsTypes.SPORT && item?.competition !== null) {
+          return (
+            <Icon
+              type={TypesIcon.ICON_CURSIVE_BOOKING_SMALL}
+              viewBox="0 0 12.67 19.14"
+              width={px(12.67)}
+              height={px(19.14)}
+            />
+          );
+        }
+
+        return null;
+      },
+      iconOpacity: item.type === ReservetionsTypes.SPORT && item.competition === null,
+      color:
+        (item?.type === ReservetionsTypes.PAUSE && '#FAFA06') ||
+        (item?.type === ReservetionsTypes.SPORT && '#FE00FF') ||
+        (item?.type === ReservetionsTypes.DEFAULT && ''),
+      canBookFirstDay: item.firstDay,
+      canBookLastDay: item.lastDay,
+      canOwnerBook: true,
+    }));
+  };
+
   const reservations = useMemo(() => {
     const { data } = objectReservations ?? {};
 
@@ -860,84 +939,6 @@ export const SectorSelection = () => {
     const filteredDataForSportAndPause = data?.filter(
       item => item.type !== ReservetionsTypes.DEFAULT,
     );
-
-    const getReservationItem = array =>
-      array.map(item => ({
-        id: item?.id,
-        startDate: new Date(item.startDate),
-        endDate: new Date(item.endDate),
-        onClick: () => {
-          if (!isUserOwnerObject) {
-            if (item.type === ReservetionsTypes.PAUSE) {
-              return;
-            }
-
-            if (item.type === ReservetionsTypes.SPORT && item?.competition?.id) {
-              setShowButtonSportPauseForClient(item?.competition?.id);
-              if (!isUserOwnerObject) navigate(`/competition-preview/${item?.competition?.id}`);
-            }
-          }
-
-          if (isUserOwnerObject) {
-            if (item.type === ReservetionsTypes.PAUSE) {
-              setShowButtonSportPauseForOwner({
-                type: ReservetionsTypes.PAUSE,
-                id: item?.id,
-                startDate: new Date(item.startDate),
-                endDate: new Date(item.endDate),
-                firstDay: item.firstDay || false,
-                lastDay: item.lastDay || false,
-                competitionId: null,
-              });
-            }
-
-            if (item.type === ReservetionsTypes.SPORT) {
-              setShowButtonSportPauseForOwner({
-                type: ReservetionsTypes.SPORT,
-                id: item?.id,
-                startDate: new Date(item.startDate),
-                endDate: new Date(item.endDate),
-                firstDay: item.firstDay || false,
-                lastDay: item.lastDay || false,
-                competitionId: item?.competition?.id || null,
-              });
-            }
-          }
-        },
-        // eslint-disable-next-line react/no-unstable-nested-components
-        icon: () => {
-          if (item?.type === ReservetionsTypes.PAUSE) {
-            return (
-              <Icon
-                type={TypesIcon.SERVICE_BOOKING}
-                viewBox="0 0 16.79 16.79"
-                width={px(16.79)}
-                height={px(16.79)}
-              />
-            );
-          }
-          if (item?.type === ReservetionsTypes.SPORT && item?.competition !== null) {
-            return (
-              <Icon
-                type={TypesIcon.ICON_CURSIVE_BOOKING_SMALL}
-                viewBox="0 0 12.67 19.14"
-                width={px(12.67)}
-                height={px(19.14)}
-              />
-            );
-          }
-
-          return null;
-        },
-        iconOpacity: item.type === ReservetionsTypes.SPORT && item.competition === null,
-        color:
-          (item?.type === ReservetionsTypes.PAUSE && '#FAFA06') ||
-          (item?.type === ReservetionsTypes.SPORT && '#FE00FF') ||
-          (item?.type === ReservetionsTypes.DEFAULT && ''),
-        canBookFirstDay: item.firstDay,
-        canBookLastDay: item.lastDay,
-        canOwnerBook: true,
-      }));
 
     if (
       data &&
