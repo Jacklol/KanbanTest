@@ -445,8 +445,6 @@ export const SectorSelection = () => {
               customRates,
             } = selecterPromotionRate ?? {};
 
-            // helpValue = Number(helpValue) + Number(helpValue) * ratesCharge;
-
             const promotion = Number(promotionCost?.replaceAll('%', '')) / 100;
             const discount = Number(sectionDiscount?.cost?.replaceAll('%', '')) / 100;
 
