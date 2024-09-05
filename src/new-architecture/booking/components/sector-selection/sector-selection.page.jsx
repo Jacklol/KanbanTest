@@ -356,10 +356,56 @@ export const SectorSelection = () => {
               .find(item => item.id === section.priceId)
               ?.rates?.find(item => item.type === filterData?.seletedTariff?.type);
 
+            const sectionFormated = mapSectorToFields(section, locations, selectedLocationId);
+
+            /**
+             * Weekend surcharge cost calculation
+             */
+            let costCharge = 0;
+            let ratesCharge = 0;
+
+            const getDaysInRange = (startDate, endDate) => {
+              const start = moment(startDate);
+              const end = moment(endDate);
+              const days = [];
+
+              while (start.isSameOrBefore(end)) {
+                days.push(start.format('YYYY-MM-DD'), end.format('YYYY-MM-DD'));
+                start.add(1, 'days');
+              }
+
+              const numbersOfDaysOfTheWeek = days.map(date => {
+                return moment(date).day() === 0 ? 7 : moment(date).day();
+              });
+
+              return numbersOfDaysOfTheWeek.filter(
+                (value, index, self) => self.indexOf(value) === index,
+              );
+            };
+
+            const indexsDayOfArray = sectionFormated?.sectionAllowance?.weekends
+              .map((value, index) => (value ? index : -1))
+              .filter(index => index !== -1)
+              .map(day => day + 1);
+
+            const foundDaysOnSelected = getDaysInRange(
+              calendarData?.startDate,
+              calendarData?.endDate,
+            ).filter(day => indexsDayOfArray.includes(day));
+
+            if (foundDaysOnSelected.length > 0) {
+              if (selectedPriceData?.objectWeekendExtraCharge !== null) {
+                costCharge =
+                  Number(selectedPriceData?.objectWeekendExtraCharge?.replace('%', '')) / 100;
+                ratesCharge = Number(selectedPriceData?.weekendExtraCharge?.replace('%', '')) / 100;
+              }
+            }
+
             /**
              * Calculate price wht counter data
              */
-            let price = Number(selectedPriceData?.cost);
+            let price =
+              Number(selectedPriceData?.cost) + Number(selectedPriceData?.cost) * costCharge;
 
             let counterGuestsValue = 1;
 
@@ -399,22 +445,28 @@ export const SectorSelection = () => {
               customRates,
             } = selecterPromotionRate ?? {};
 
+            // helpValue = Number(helpValue) + Number(helpValue) * ratesCharge;
+
             const promotion = Number(promotionCost?.replaceAll('%', '')) / 100;
             const discount = Number(sectionDiscount?.cost?.replaceAll('%', '')) / 100;
 
-            let costWithSale = Number(selectedPriceData?.cost);
-
+            let costWithSale =
+              Number(selectedPriceData?.cost) + Number(selectedPriceData?.cost) * costCharge;
             /**
              * Discount pryority
              */
             if (discount) {
               costWithSale =
-                Number(selectedPriceData?.cost) - Number(selectedPriceData?.cost) * discount;
+                Number(selectedPriceData?.cost) +
+                Number(selectedPriceData?.cost) * costCharge -
+                Number(selectedPriceData?.cost) * discount;
             }
 
             if (promotion) {
               costWithSale =
-                Number(selectedPriceData?.cost) - Number(selectedPriceData?.cost) * promotion;
+                Number(selectedPriceData?.cost) +
+                Number(selectedPriceData?.cost) * costCharge -
+                Number(selectedPriceData?.cost) * promotion;
             }
 
             if (filterData?.configTariff?.custumTarifData?.checked) {
@@ -432,6 +484,8 @@ export const SectorSelection = () => {
                 )?.value,
               );
 
+              customRatesWithSale += customRatesWithSale * ratesCharge;
+
               if (foundCustomTarif) {
                 const promotionCustom = Number(foundCustomTarif?.value?.replaceAll('%', '')) / 100;
 
@@ -442,7 +496,10 @@ export const SectorSelection = () => {
                       filterData?.configTariff?.custumTarifData?.item?.customRateId,
                   ).value;
 
-                  customRatesWithSale = customRatesValue - customRatesValue * promotionCustom;
+                  customRatesWithSale =
+                    customRatesValue +
+                    customRatesValue * ratesCharge -
+                    customRatesValue * promotionCustom;
                 }
               }
 
@@ -450,7 +507,9 @@ export const SectorSelection = () => {
             }
 
             if (filterData?.configTariff?.isCaughtValue) {
-              let caughtValueWithSale = Number(selectedPriceData?.caughtValue);
+              let caughtValueWithSale =
+                Number(selectedPriceData?.caughtValue) +
+                Number(selectedPriceData?.caughtValue) * ratesCharge;
               let sale = 1;
 
               if (discount && sectionDiscount?.caughtValue) {
@@ -463,7 +522,8 @@ export const SectorSelection = () => {
 
               if (sale !== 1) {
                 caughtValueWithSale =
-                  Number(selectedPriceData?.caughtValue) -
+                  Number(selectedPriceData?.caughtValue) +
+                  Number(selectedPriceData?.caughtValue) * ratesCharge -
                   Number(selectedPriceData?.caughtValue) * sale;
               }
 
@@ -471,7 +531,9 @@ export const SectorSelection = () => {
             }
 
             if (filterData?.configTariff?.withoutNorm) {
-              let withoutNormValueWithSale = Number(selectedPriceData?.withoutNormValue);
+              let withoutNormValueWithSale =
+                Number(selectedPriceData?.withoutNormValue) +
+                Number(selectedPriceData?.withoutNormValue) * ratesCharge;
               let sale = 1;
 
               if (discount && sectionDiscount?.withoutNormValue !== null) {
@@ -484,7 +546,8 @@ export const SectorSelection = () => {
 
               if (sale !== 1) {
                 withoutNormValueWithSale =
-                  Number(selectedPriceData.withoutNormValue) -
+                  Number(selectedPriceData.withoutNormValue) +
+                  Number(selectedPriceData.withoutNormValue) * ratesCharge -
                   Number(selectedPriceData.withoutNormValue) * sale;
               }
 
@@ -492,7 +555,9 @@ export const SectorSelection = () => {
             }
 
             if (filterData?.configTariff?.withNorm) {
-              let withNormValueWithPromotion = Number(selectedPriceData?.withNormValue);
+              let withNormValueWithPromotion =
+                Number(selectedPriceData?.withNormValue) +
+                Number(selectedPriceData?.withNormValue) * ratesCharge;
               let sale = 1;
 
               if (discount && sectionDiscount?.withNormValue !== null) {
@@ -505,7 +570,8 @@ export const SectorSelection = () => {
 
               if (sale !== 1) {
                 withNormValueWithPromotion =
-                  Number(selectedPriceData?.withNormValue) -
+                  Number(selectedPriceData?.withNormValue) +
+                  Number(selectedPriceData?.withNormValue) * ratesCharge -
                   Number(selectedPriceData?.withNormValue) * sale;
               }
 
@@ -516,9 +582,11 @@ export const SectorSelection = () => {
              * Calculate Helprs with sale(discount and promotions)
              */
             const countHelper = filterData?.counterHelpers ?? 0;
-            let helperCostWithSale = Number(selectedPriceData?.helpValue) ?? 0;
+            let helperCostWithSale =
+              Number(selectedPriceData?.helpValue) +
+                Number(selectedPriceData?.helpValue) * ratesCharge ?? 0;
 
-            let heplersSale = 1;
+            let heplersSale = 0;
 
             if (discount && sectionDiscount?.helpValue !== null) {
               heplersSale = Number(sectionDiscount?.helpValue?.replaceAll('%', '')) / 100;
@@ -530,7 +598,8 @@ export const SectorSelection = () => {
 
             if (heplersSale) {
               helperCostWithSale =
-                Number(selectedPriceData?.helpValue) -
+                Number(selectedPriceData?.helpValue) +
+                Number(selectedPriceData?.helpValue) * ratesCharge -
                 Number(selectedPriceData?.helpValue) * heplersSale;
             }
 
@@ -538,7 +607,6 @@ export const SectorSelection = () => {
              * UnInclude dublicate:
              */
             if (!sectors?.find(item => item.id === section.id)) {
-              const sectionFormated = mapSectorToFields(section, locations, selectedLocationId);
               const priceWithGuest =
                 price * counterGuestsValue + Math.round(helperCostWithSale) * countHelper;
 
