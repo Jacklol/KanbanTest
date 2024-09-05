@@ -12,6 +12,7 @@ import { useBooking } from '../../hooks';
 import { Clock } from '../../shared/clock/clock';
 import { GuestCard } from '../../shared/guest-card';
 import { ReservationStatusCard } from '../../shared/reservation-status-card/reservation-status-card';
+import BlueBackground from '../../shared/blue-background/blue-background';
 
 const wh100d = '100dvw 100dvh';
 
@@ -94,17 +95,7 @@ export const ReservationPage = () => {
       {loading === true ? <LoaderComponent /> : null}
       <Header showSearch={showSearch} setShowSearch={setShowSearch} fixed />
       <main style={{ paddingTop: px(60), background: 'none' }}>
-        <div
-          style={{
-            position: 'fixed',
-            width: px(320),
-            height: '100dvh',
-            backgroundImage: `linear-gradient(to right, black, #13125E)`,
-            backgroundRepeat: 'no-repeat',
-            backgroundSize: wh100d,
-            zIndex: -1,
-          }}
-        />
+        <BlueBackground />
         <div className="" style={{ paddingRight: px(15), paddingLeft: px(15) }}>
           <div
             className="flex items-center justify-between"

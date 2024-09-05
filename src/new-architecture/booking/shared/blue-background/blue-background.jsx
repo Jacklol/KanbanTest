@@ -7,7 +7,7 @@ export const BlueBackground = () => (
       position: 'fixed',
       width: px(320),
       height: '100dvh',
-      backgroundImage: `linear-gradient(142deg, rgba(30,78,140,1) 0%, rgba(2,6,17,1) 50%, rgba(2,6,16,1) 100%, rgba(254,255,255,1) 100%)`,
+      backgroundImage: `linear-gradient(to right, black, #13125E)`,
       backgroundRepeat: 'no-repeat',
       backgroundSize: '100dvw 100dvh',
       zIndex: -1,
