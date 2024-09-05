@@ -5,6 +5,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 
 import { Icon } from '../icon';
 
+const DROPDOWN_ITEM_HEIGHT = 60;
+
 export const Dropdown = ({
   items,
   value: defaultValue,
@@ -71,7 +73,7 @@ export const Dropdown = ({
           style={{
             position: 'absolute',
             zIndex: 3,
-            maxHeight: px(60 * 4),
+            maxHeight: px(DROPDOWN_ITEM_HEIGHT * 4),
             top: px(79),
             overflowY: 'auto',
             ...(light === true ? undefined : { background: COLORS.white }),
@@ -90,7 +92,7 @@ export const Dropdown = ({
                 setIsOpen(false);
               }}
               style={{
-                height: px(60),
+                height: px(DROPDOWN_ITEM_HEIGHT),
                 paddingLeft: px(18),
                 paddingRight: px(18),
               }}
