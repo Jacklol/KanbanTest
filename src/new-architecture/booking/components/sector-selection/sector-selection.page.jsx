@@ -861,7 +861,7 @@ export const SectorSelection = () => {
       item => item.type !== ReservetionsTypes.DEFAULT,
     );
 
-    const getItemBook = array =>
+    const getReservationItem = array =>
       array.map(item => ({
         id: item?.id,
         startDate: new Date(item.startDate),
@@ -945,11 +945,11 @@ export const SectorSelection = () => {
       multySelectSectors?.length === 0 &&
       filteredDataForSportAndPause?.length > 0
     ) {
-      return getItemBook(filteredDataForSportAndPause);
+      return getReservationItem(filteredDataForSportAndPause);
     }
 
     if (data && (selectedSector?.id || multySelectSectors?.length > 0) && filteredData.length > 0) {
-      return getItemBook(filteredData);
+      return getReservationItem(filteredData);
     }
 
     return [];
