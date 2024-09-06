@@ -24,7 +24,9 @@ export const NotificationTypeInviteResponse = ({ item }) => {
         : '',
       cardStatus: item?.body?.cardStatus ? `Статус карты: ${item?.body?.cardStatus}%` : '',
       cardActiveDate: item?.body?.cardActiveDate
-        ? `Срок действия карты: ${format2DigitDate(item?.body?.openUntill)}`
+        ? item?.body?.cardActiveDate === 'Бессрочно'
+          ? 'Срок действия карты: Бессрочно'
+          : `Срок действия карты: ${format2DigitDate(item?.body?.openUntill)}`
         : '',
       message: item?.body?.message || '',
     }),
