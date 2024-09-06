@@ -45,6 +45,8 @@ export const Tiket = () => {
   return (
     <main>
       <DraggableModal
+        stroke="#FFF"
+        popupLineStyle={{ backgroundImage: `linear-gradient(to right, black, #13125E)` }}
         isShowClosePopupLine
         onClose={() => {
           navigate(`/object/${objectId}`);

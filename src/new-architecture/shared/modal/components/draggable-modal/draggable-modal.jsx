@@ -33,6 +33,7 @@ export const DraggableModal = ({
   isDragControls = true,
   title,
   isLine,
+  stroke = '#000',
   customHeader,
   customHeaderProps,
   additionalModal,
@@ -121,7 +122,7 @@ export const DraggableModal = ({
           }
         }}
       />
-      {isShowClosePopupLine && <ClosePopupLine style={popupLineStyle} />}
+      {isShowClosePopupLine && <ClosePopupLine style={popupLineStyle} stroke={stroke} />}
 
       {customHeader ? (
         <CustomHeader {...customHeaderProps} isLine={isLine} />
