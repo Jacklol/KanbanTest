@@ -1035,7 +1035,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       ]}
                     />
                   )}
-                  {currentSector?.accessGroup?.refund50 && currentSector?.accessGroup?.refund0 && (
+                  {refundItems?.length > 0 ? (
                     <FieldGroupView
                       title="Возврат денег"
                       options={{
@@ -1045,8 +1045,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       }}
                       items={refundItems}
                     />
-                  )}
-                  {currentSector?.accessGroup?.discounts.length > 0 && (
+                  ) : null}
+                  {currentSector?.accessGroup?.discounts?.length > 0 ? (
                     <FieldGroupView
                       title="Скидки при бронировании"
                       options={{ fontLabel: 20, noHide: true }}
@@ -1054,8 +1054,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         currentSector?.accessGroup?.discounts?.includes(item?.value),
                       )}
                     />
-                  )}
-                  {currentSector?.accessGroup?.booking.length > 0 && (
+                  ) : null}
+                  {currentSector?.accessGroup?.booking.length > 0 ? (
                     <FieldGroupView
                       title="Бронирование при наличии"
                       options={{ fontLabel: 20, noHide: true }}
@@ -1063,10 +1063,10 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         currentSector?.accessGroup?.booking?.includes(item?.value),
                       )}
                     />
-                  )}
+                  ) : null}
                 </div>
               </div>
-              {currentSector?.description && (
+              {currentSector?.description?.length > 0 ? (
                 <div style={{ paddingTop: px(20) }}>
                   <p
                     className="container text-[#ffffff]"
@@ -1082,7 +1082,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     {currentSector?.description}
                   </p>
                 </div>
-              )}
+              ) : null}
             </div>
             {isBookingAvailable ? (
               <ScrollButtonsContainer>
