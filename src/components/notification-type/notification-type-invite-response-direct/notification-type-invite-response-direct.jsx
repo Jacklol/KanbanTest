@@ -1,10 +1,6 @@
+import { px } from '@constants/Px';
+import { format2DigitDate } from '@utils';
 import React, { useMemo } from 'react';
-import { useNavigate } from 'react-router';
-
-import { px } from '../../../constants/Px';
-import { format2DigitDate, formatCreditCardNumber } from '../../../new-architecture/utils';
-import { TypesIcon } from '../../../types/TypesIcon';
-import { Icon } from '../../Icon';
 
 export const NotificationTypeInviteResponseDirect = ({ item }) => {
   const notificationMessage = useMemo(
