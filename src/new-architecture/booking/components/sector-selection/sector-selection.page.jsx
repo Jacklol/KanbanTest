@@ -944,6 +944,10 @@ export const SectorSelection = () => {
       color:
         (item?.type === ReservetionsTypes.PAUSE && '#FAFA06') ||
         (item?.type === ReservetionsTypes.SPORT && '#FE00FF') ||
+        // TODO: fixed after ask max and alex
+        // (item?.type === ReservetionsTypes.DEFAULT &&
+        //   isUserOwnerObject &&
+        //   'rgba(108, 122, 137, 0.9)') ||
         (item?.type === ReservetionsTypes.DEFAULT && ''),
       canBookFirstDay: item.firstDay,
       canBookLastDay: item.lastDay,
