@@ -283,6 +283,26 @@ export const BookableObject = () => {
     [],
   );
 
+  const bookIcon = useMemo(
+    () =>
+      isUserOwnerObject
+        ? {
+            type: TypesIcon.CHECK,
+            viewBox: '0 0 19.59 24.806',
+            width: px(19.59),
+            height: px(24.806),
+            currentColor: COLORS.blueVivid,
+          }
+        : {
+            type: TypesIcon.RUB,
+            viewBox: '0 0 24 24',
+            width: px(24),
+            height: px(24),
+            currentColor: COLORS.blueVivid,
+          },
+    [isUserOwnerObject],
+  );
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -964,12 +984,7 @@ export const BookableObject = () => {
           />
         ) : (
           <CircleButton
-            icon={{
-              type: TypesIcon.RUBICON,
-              viewBox: '0 0 16 32',
-              width: px(16),
-              height: px(32),
-            }}
+            icon={bookIcon}
             onClick={() => {
               dispatch(setObjectReservation(dataForReservation))
                 .then(response => {
