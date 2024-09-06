@@ -1,25 +1,25 @@
-import qrCode from '@assets/images/qr-code.png';
-import React, { useEffect, useMemo, useState } from 'react';
-import QRCode from 'react-qr-code';
-import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router';
-
-import { cardHolderBlock } from '../../../../../actions/card-holder/thunks/card-holder-block';
-import { getCardHolderCards } from '../../../../../api/card-holder';
-import { restoreDeleteCardHolder } from '../../../../../api/card-holder/delete-card-holder';
-import { CustomAlert } from '../../../../../components/custom-alert';
-import { DatePicker } from '../../../../../components/date-picker';
-import RegistrationCardModal from '../../../../../components/registration-card-modal';
-import { Switch } from '../../../../../components/switch';
+import { cardHolderBlock } from '@actions/card-holder/thunks/card-holder-block';
+import { getCardHolderCards } from '@api/card-holder';
+import { restoreDeleteCardHolder } from '@api/card-holder/delete-card-holder';
+import { CustomAlert } from '@components/custom-alert';
+import { DatePicker } from '@components/date-picker';
+import RegistrationCardModal from '@components/registration-card-modal';
+import { Switch } from '@components/switch';
 import {
   blockTheAccountPageTimeData,
   getDaysInMonth,
   selectionsDate,
   timeDate,
-} from '../../../../../constants/Component';
-import { formattedExpirationDate } from '../../../../../constants/Function';
-import { TypesIcon } from '../../../../../types/TypesIcon';
-import { format2DigitDate } from '../../../../utils';
+} from '@constants/Component';
+import { formattedExpirationDate } from '@constants/Function';
+import { TypesIcon } from '@types/TypesIcon';
+import React, { useEffect, useMemo, useState } from 'react';
+import QRCode from 'react-qr-code';
+import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router';
+
+import { cabinetStatusTypes } from '@/new-architecture/constants/types';
+
 import { px } from '../../../../utils/px';
 import { BackButton } from '../../../back-button';
 import { Button } from '../../../button';
@@ -125,21 +125,23 @@ export const ClubCardViewModal = ({
     try {
       setDisabledButtonBlock(true);
       const jsonData = {
-        status: clubCardData?.status === 'BLOCKED' ? 'ACTIVE' : 'BLOCKED',
+        status:
+          clubCardData?.status === cabinetStatusTypes.BLOCKED
+            ? cabinetStatusTypes.ACTIVE
+            : cabinetStatusTypes.BLOCKED,
         openUntill: clubCardData?.openUntill,
         blockedUntill:
-          clubCardData?.status === 'BLOCKED'
+          clubCardData?.status === cabinetStatusTypes.BLOCKED
             ? null
             : `${endDate?.year}-${
                 selectionsDate?.month?.indexOf(endDate?.month) > 9
                   ? selectionsDate?.month?.indexOf(endDate?.month) + 1
                   : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
               }-${endDate?.day.length > 1 ? endDate?.day : `0${endDate?.day}`}T${
-                endTime?.hour > 9 ? endTime?.hour : `0${endTime?.hour}`
+                endTime?.hour?.length > 4 ? endTime?.hour : `0${endTime?.hour}`
               }:00.000Z`,
       };
 
-      console.log(endDate?.hour, typeof endDate?.hour);
       const { payload } = await dispatch(cardHolderBlock({ holderId, data: jsonData }));
       if (payload?.status === 200) {
         setCardHolderId({
