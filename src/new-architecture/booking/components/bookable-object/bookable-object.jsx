@@ -15,7 +15,7 @@ import { Link } from 'react-router-dom';
 import { mapSectorToFields } from '@/new-architecture/profile/offers/helpers/sector.helpers';
 
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
-import { CartTypeRu, CategoryTypes, ReservationStatus, TarifsTypes } from '../../constants/types';
+import { CategoryTypes, ReservationStatus, TarifsTypes } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
 import BookingCharacteristics from '../booking-characteristics';
@@ -155,7 +155,7 @@ export const BookableObject = () => {
         value: TarifsTypes[priceRate?.type] ?? '-',
         color: 'white',
       },
-      saleType: { title: 'СКИДКА', value: CartTypeRu[clubCard?.cardType] ?? '-', color: 'white' },
+      saleType: { title: 'СКИДКА', value: clubCard?.name ?? '-', color: 'white' },
       prepayment: {
         title: 'ПРЕДОПЛАТА',
         value: prepayment ?? '-',
