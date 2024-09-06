@@ -3,6 +3,7 @@ import { COLORS } from '@colors';
 import { Slider } from '@components/slider';
 import checkBookingAvailability from '@helpers/booking/checkBookingAvailability';
 import { profileSelector } from '@selectors/profile';
+import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
@@ -18,11 +19,10 @@ import {
   ObjectTypeRestLocalization,
 } from '@/new-architecture/constants/booking-characteristics-localization/object-type';
 import { RefundsLocalization } from '@/new-architecture/constants/booking-characteristics-localization/refunds';
+import { sortOptions } from '@/new-architecture/constants/sort-options';
 import { CircleButton, Dropdown, Modal, ScrollButtonsContainer } from '@/new-architecture/shared';
+import { Icon } from '@/new-architecture/shared/icon';
 
-import { TypesIcon } from '../../../../types/TypesIcon';
-import { sortOptions } from '../../../constants/sort-options';
-import { Icon } from '../../../shared/icon';
 import { useObject } from '../../hooks';
 import {
   FieldGroupView,
