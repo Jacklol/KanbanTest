@@ -1,25 +1,24 @@
-import qrCode from '@assets/images/qr-code.png';
-import React, { useEffect, useMemo, useState } from 'react';
-import QRCode from 'react-qr-code';
-import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router';
-
-import { cardHolderBlock } from '../../../../../actions/card-holder/thunks/card-holder-block';
-import { getCardHolderCards } from '../../../../../api/card-holder';
-import { restoreDeleteCardHolder } from '../../../../../api/card-holder/delete-card-holder';
-import { CustomAlert } from '../../../../../components/custom-alert';
-import { DatePicker } from '../../../../../components/date-picker';
-import RegistrationCardModal from '../../../../../components/registration-card-modal';
-import { Switch } from '../../../../../components/switch';
+import { cardHolderBlock } from '@actions/card-holder/thunks/card-holder-block';
+import { getCardHolderCards } from '@api/card-holder';
+import { restoreDeleteCardHolder } from '@api/card-holder/delete-card-holder';
+import { CustomAlert } from '@components/custom-alert';
+import { DatePicker } from '@components/date-picker';
+import RegistrationCardModal from '@components/registration-card-modal';
+import { Switch } from '@components/switch';
 import {
   blockTheAccountPageTimeData,
   getDaysInMonth,
   selectionsDate,
   timeDate,
-} from '../../../../../constants/Component';
-import { formattedExpirationDate } from '../../../../../constants/Function';
-import { TypesIcon } from '../../../../../types/TypesIcon';
-import { format2DigitDate } from '../../../../utils';
+} from '@constants/Component';
+import { formattedExpirationDate } from '@constants/Function';
+import { TypesIcon } from '@types/TypesIcon';
+import React, { useEffect, useMemo, useState } from 'react';
+import QRCode from 'react-qr-code';
+import { useDispatch } from 'react-redux';
+
+import { attachmentTypes, cabinetStatusTypes } from '@/new-architecture/constants/types';
+
 import { px } from '../../../../utils/px';
 import { BackButton } from '../../../back-button';
 import { Button } from '../../../button';
@@ -45,12 +44,12 @@ export const ClubCardViewModal = ({
     return () => document.documentElement.classList.remove('lock');
   }, [showCardTypeView]);
 
-  const navigate = useNavigate();
   const dispatch = useDispatch();
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
   const [disabledButtonDelete, setDisabledButtonDelete] = useState(false);
   const [disabledButtonBlock, setDisabledButtonBlock] = useState(false);
   const [event, setEvent] = useState();
+  const [showInfo, setShowInfo] = useState(false);
   const [toggle, setToggle] = useState(false);
   const [time, setTime] = useState({
     hour: event?.blockStartAt?.slice(11, 16) || `${new Date()?.getHours()}:00` || '1',
@@ -86,9 +85,11 @@ export const ClubCardViewModal = ({
       cardIdToShow: cardHolderId ? cardHolderId?.id : data?.id,
       cardId: cardHolderId ? cardHolderId?.id : data?.id,
       logoUrl: cardHolderId
-        ? data?.event?.EventAttachment?.find(attachment => attachment.type === 'LOGO')?.imageUrl
-        : data?.card?.event?.EventAttachment?.find(attachment => attachment.type === 'LOGO')
-            ?.imageUrl || '',
+        ? data?.event?.EventAttachment?.find(attachment => attachment.type === attachmentTypes.LOGO)
+            ?.imageUrl
+        : data?.card?.event?.EventAttachment?.find(
+            attachment => attachment.type === attachmentTypes.LOGO,
+          )?.imageUrl || '',
       cardDiscount: `${cardHolderId ? data?.cardDiscount : data?.card?.cardDiscount}%` || '',
       profileName: cardHolderId ? cardHolderId?.profile?.name : data?.profile?.name || '',
       openUntill: cardHolderId ? cardHolderId?.openUntill : data?.openUntill,
@@ -125,21 +126,23 @@ export const ClubCardViewModal = ({
     try {
       setDisabledButtonBlock(true);
       const jsonData = {
-        status: clubCardData?.status === 'BLOCKED' ? 'ACTIVE' : 'BLOCKED',
+        status:
+          clubCardData?.status === cabinetStatusTypes.BLOCKED
+            ? cabinetStatusTypes.ACTIVE
+            : cabinetStatusTypes.BLOCKED,
         openUntill: clubCardData?.openUntill,
         blockedUntill:
-          clubCardData?.status === 'BLOCKED'
+          clubCardData?.status === cabinetStatusTypes.BLOCKED
             ? null
             : `${endDate?.year}-${
                 selectionsDate?.month?.indexOf(endDate?.month) > 9
                   ? selectionsDate?.month?.indexOf(endDate?.month) + 1
                   : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
               }-${endDate?.day.length > 1 ? endDate?.day : `0${endDate?.day}`}T${
-                endTime?.hour > 9 ? endTime?.hour : `0${endTime?.hour}`
+                endTime?.hour?.length > 4 ? endTime?.hour : `0${endTime?.hour}`
               }:00.000Z`,
       };
 
-      console.log(endDate?.hour, typeof endDate?.hour);
       const { payload } = await dispatch(cardHolderBlock({ holderId, data: jsonData }));
       if (payload?.status === 200) {
         setCardHolderId({
@@ -175,7 +178,6 @@ export const ClubCardViewModal = ({
       onClose();
     }
   };
-  const [showInfo, setShowInfo] = useState(false);
 
   return (
     <>
@@ -299,7 +301,6 @@ export const ClubCardViewModal = ({
                     className="relative flex flex-col items-center justify-center"
                     style={{ paddingTop: px(10), paddingBottom: px(10) }}
                   >
-                    {/* <img src={qrCode} alt="qr-code" style={{ width: px(118), height: px(118) }} /> */}
                     <QRCode
                       size={118}
                       style={{ height: 'auto', maxWidth: px(118), width: px(118) }}
@@ -385,11 +386,6 @@ export const ClubCardViewModal = ({
                           ),
                           disabled: clubCardData?.status === 'BLOCKED',
                         },
-                        /* {
-                          id: 4,
-                          title: { label: 'Условия получения' },
-                          value: clubCardData?.receiptConditions,
-                        }, */
                       ]}
                     />
                   )}
@@ -426,15 +422,7 @@ export const ClubCardViewModal = ({
                           id: 5,
                           title: { label: 'Обслуживание клиентов' },
                           disabled: event?.EventContact?.email === '',
-                          /* event?.EventContact?.mainPhone === '' &&
-                            event?.EventContact?.secondaryPhone === '' */
                           text: [
-                            /* {
-                              value: clubCardData?.contacts?.mainPhone,
-                            },
-                            {
-                              value: clubCardData?.contacts?.secondaryPhone,
-                            }, */
                             {
                               label: 'Email:',
                               value: clubCardData?.contacts?.email,
