@@ -155,7 +155,7 @@ export const BookableObject = () => {
         value: TarifsTypes[priceRate?.type] ?? '-',
         color: 'white',
       },
-      saleType: { title: 'СКИДКА', value: CartTypeRu[clubCard?.cardType] ?? '-', color: 'white' },
+      saleType: { title: 'СКИДКА', value: clubCard?.name ?? '-', color: 'white' },
       prepayment: {
         title: 'ПРЕДОПЛАТА',
         value: prepayment ?? '-',
