@@ -391,7 +391,7 @@ export const SectorSelection = () => {
             const foundDaysOnSelected = getDaysInRange(
               calendarData?.startDate,
               calendarData?.endDate,
-            ).filter(day => indexsDayOfArray.includes(day));
+            ).filter(day => indexsDayOfArray?.includes(day));
 
             if (foundDaysOnSelected.length > 0) {
               if (selectedPriceData?.objectWeekendExtraCharge !== null) {
