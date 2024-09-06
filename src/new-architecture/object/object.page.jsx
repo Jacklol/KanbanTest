@@ -354,7 +354,7 @@ export const ObjectPage = () => {
                         viewBox="0 0 24.1 26.8"
                       />
                     </span>
-                    <span style={{ paddingRight: px(5), paddingLeft: px(10) }}>Бронировать</span>
+                    <span style={{ paddingRight: px(10), paddingLeft: px(10) }}>Бронировать</span>
                   </button>
                   <div>
                     <CircleButton
