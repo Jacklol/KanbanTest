@@ -228,7 +228,7 @@ export const CompetitionPage = () => {
                     viewBox="0 0 24.1 26.8"
                   />
                 </span>
-                <span style={{ paddingRight: px(5), paddingLeft: px(10) }}>Участвовать</span>
+                <span style={{ paddingRight: px(10), paddingLeft: px(10) }}>Участвовать</span>
               </button>
               <div>
                 <CircleButton
