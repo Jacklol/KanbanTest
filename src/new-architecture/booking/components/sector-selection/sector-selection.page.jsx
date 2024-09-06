@@ -374,9 +374,9 @@ export const SectorSelection = () => {
                 start.add(1, 'days');
               }
 
-              const numbersOfDaysOfTheWeek = days.map(date => {
-                return moment(date).day() === 0 ? 7 : moment(date).day();
-              });
+              const numbersOfDaysOfTheWeek = days.map(date =>
+                moment(date).day() === 0 ? 7 : moment(date).day(),
+              );
 
               return numbersOfDaysOfTheWeek.filter(
                 (value, index, self) => self.indexOf(value) === index,
