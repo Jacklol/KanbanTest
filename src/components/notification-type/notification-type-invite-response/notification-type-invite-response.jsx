@@ -2,6 +2,9 @@ import { px } from '@constants/Px';
 import { format2DigitDate } from '@utils';
 import React, { useMemo } from 'react';
 
+import { CartTypeRu } from '@/new-architecture/booking/constants/types';
+import { CardTypes } from '@/new-architecture/constants/card-types';
+
 export const NotificationTypeInviteResponse = ({ item }) => {
   const notificationMessage = useMemo(
     () => ({
@@ -9,11 +12,11 @@ export const NotificationTypeInviteResponse = ({ item }) => {
       cardName: item?.body?.cardName ? `Имя карты: ${item?.body?.cardName}` : '',
       cardType: item?.body?.cardType
         ? `Вид карты: ${
-            item?.body?.cardType === 'CLUB'
-              ? 'Клубная'
-              : item?.body?.cardType === 'DISCOUNT'
-                ? 'Скидочная'
-                : 'Льготная'
+            item?.body?.cardType === CardTypes.CLUB
+              ? CartTypeRu.CLUB
+              : item?.body?.cardType === CardTypes.DISCOUNT
+                ? CartTypeRu.DISCOUNT
+                : CartTypeRu.PREFERENTIAL
           }`
         : '',
       cardStatus: item?.body?.cardStatus ? `Статус карты: ${item?.body?.cardStatus}%` : '',
