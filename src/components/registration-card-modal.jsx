@@ -278,7 +278,7 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
             </div>
           </div>
         </div>
-        <div style={{ paddingBottom: px(20) }}>
+        <div style={{ paddingBottom: px(60) }}>
           <Banner />
         </div>
         {showCardTypeView && (
