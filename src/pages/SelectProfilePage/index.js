@@ -21,6 +21,8 @@ import { Link, useLocation } from 'react-router-dom';
 
 import { cabinetStatusTypes } from '@/new-architecture/constants/types';
 
+const ACTIVE_ID = 100_000_000;
+
 export const SelectProfile = () => {
   const dispatch = useDispatch();
   const profile = useSelector(profileSelector);
@@ -60,7 +62,7 @@ export const SelectProfile = () => {
   }
 
   const PROFILE = events
-    ? [{ id: 100_000_000, name: profile?.name, iconName: '' }]
+    ? [{ id: ACTIVE_ID, name: profile?.name, iconName: '' }]
         ?.concat(
           profile?.administered
             ?.filter(item => item.status === cabinetStatusTypes.ACTIVE)
@@ -103,7 +105,7 @@ export const SelectProfile = () => {
     if (cabinetType === profileTypes.COMPETITION) dispatch(cancelDeleteCabinet({ id: active }));
     if (cabinetType === profileTypes.GUIDE) dispatch(cancelDeleteGuideCabinet({ id: active }));
     dispatch(addActiveType({ activeType: cabinetType }));
-    if (active === 100_000_000 || cabinetType === profileTypes.ADMINISTERED_PROFILE)
+    if (active === ACTIVE_ID || cabinetType === profileTypes.ADMINISTERED_PROFILE)
       navigate('/profile');
     if (cabinetType === profileTypes.OBJECT || cabinetType === profileTypes.ADMINISTERED_OBJECT)
       navigate(`/user-object`);
@@ -119,7 +121,7 @@ export const SelectProfile = () => {
   useEffect(() => {
     setIsLoading(true);
     if (profile?.id) {
-      if (activeId && activeId !== 100_000_000 && activeType === profileTypes.ADMINISTERED_PROFILE)
+      if (activeId && activeId !== ACTIVE_ID && activeType === profileTypes.ADMINISTERED_PROFILE)
         dispatch(getProfileById({ id: activeId }));
       Promise.all([
         dispatch(getEvents({ profileId: profile?.id })),
