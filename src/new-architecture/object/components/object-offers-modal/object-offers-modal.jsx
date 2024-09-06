@@ -1,4 +1,5 @@
 import offersBackground from '@assets/images/offers-bg.png';
+import { COLORS } from '@colors';
 import { Slider } from '@components/slider';
 import checkBookingAvailability from '@helpers/booking/checkBookingAvailability';
 import { profileSelector } from '@selectors/profile';
@@ -16,6 +17,7 @@ import {
   ObjectTypeFishingLocalization,
   ObjectTypeRestLocalization,
 } from '@/new-architecture/constants/booking-characteristics-localization/object-type';
+import { RefundsLocalization } from '@/new-architecture/constants/booking-characteristics-localization/refunds';
 import { CircleButton, Dropdown, Modal, ScrollButtonsContainer } from '@/new-architecture/shared';
 
 import { TypesIcon } from '../../../../types/TypesIcon';
@@ -114,6 +116,44 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     () => object?.createdById === profile?.id,
     [profile?.id, object?.createdById],
   );
+
+  const refundItems = useMemo(() => {
+    const result = [];
+    const { refund100, refund75, refund50, refund0 } = currentSector?.sectionAllowance || {};
+
+    if (refund100?.length > 0) {
+      result.push({
+        label: RefundsLocalization[100],
+        value: refund100,
+        checkBox: false,
+        valueColor: COLORS.strongLimeGreen,
+      });
+    }
+    if (refund75?.length > 0) {
+      result.push({
+        label: RefundsLocalization[75],
+        value: refund75,
+        checkBox: false,
+        valueColor: COLORS.strongLimeGreen,
+      });
+    }
+    if (refund50?.length > 0) {
+      result.push({
+        label: RefundsLocalization[50],
+        value: refund50,
+        checkBox: false,
+      });
+    }
+    if (refund0?.length > 0) {
+      result.push({
+        label: RefundsLocalization[0],
+        value: refund0,
+        checkBox: false,
+      });
+    }
+    result.push({ label: RefundsLocalization['100_REFUSAL'], checkBox: 'green' });
+    return result;
+  }, [currentSector?.sectionAllowance]);
 
   useEffect(() => {
     if (show) {
@@ -998,27 +1038,12 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   {currentSector?.accessGroup?.refund50 && currentSector?.accessGroup?.refund0 && (
                     <FieldGroupView
                       title="Возврат денег"
-                      options={{ fontLabel: 15, subtitle: 'При бронировании.', noHide: true }}
-                      items={[
-                        { label: '100 % возврат за (часов)', value: '120', checkBox: false },
-                        // eslint-disable-next-line sonarjs/no-duplicate-string
-                        {
-                          label: `75% возврат в период (часов)`,
-                          value: '72',
-                          checkBox: false,
-                        },
-                        currentSector?.accessGroup?.refund50 && {
-                          label: `50 % возврат за (часов)`,
-                          value: `${currentSector?.accessGroup?.refund50}` || '48',
-                          checkBox: false,
-                        },
-                        currentSector?.accessGroup?.refund0 && {
-                          label: '0 % возврат за менее (часов)',
-                          value: `${currentSector?.accessGroup?.refund0}` || '24',
-                          checkBox: false,
-                        },
-                        { label: '100 % при отказе в заезде', checkBox: 'green' },
-                      ]}
+                      options={{
+                        fontLabel: 15,
+                        subtitle: 'При бронировании. Период',
+                        noHide: true,
+                      }}
+                      items={refundItems}
                     />
                   )}
                   {currentSector?.accessGroup?.discounts.length > 0 && (

@@ -280,7 +280,7 @@ const BookingCharacteristics = ({
         valueColor: COLORS.strongLimeGreen,
       });
     }
-    if (refund75) {
+    if (refund75?.length > 0) {
       result.push({
         label: RefundsLocalization[75],
         value: refund75,
@@ -289,7 +289,7 @@ const BookingCharacteristics = ({
         valueColor: COLORS.strongLimeGreen,
       });
     }
-    if (refund50) {
+    if (refund50?.length > 0) {
       result.push({
         label: RefundsLocalization[50],
         value: refund50,
@@ -297,7 +297,7 @@ const BookingCharacteristics = ({
         fontSize,
       });
     }
-    if (refund0) {
+    if (refund0?.length > 0) {
       result.push({
         label: RefundsLocalization[0],
         value: refund0,
