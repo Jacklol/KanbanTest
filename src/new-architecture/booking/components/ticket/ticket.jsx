@@ -1,16 +1,16 @@
-import banner from '@assets/images/banner.jpg';
+import { COLORS } from '@colors';
+import { Banner } from '@components';
+import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import React, { useLayoutEffect, useMemo, useState } from 'react';
 import QRCode from 'react-qr-code';
 import { useMatch, useNavigate } from 'react-router';
 
-import { TypesIcon } from '@types/TypesIcon';
 import { LogoIcon } from '../../../icons';
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
 import { DraggableModal } from '../../../shared/modal';
 import { ReservationStatus } from '../../constants/types';
 import { useBooking } from '../../hooks';
-import { Banner } from '@components';
 
 export const Tiket = () => {
   const {
@@ -45,7 +45,7 @@ export const Tiket = () => {
   return (
     <main>
       <DraggableModal
-        stroke="#FFF"
+        stroke={COLORS.white}
         popupLineStyle={{ backgroundImage: `linear-gradient(to right, black, #13125E)` }}
         isShowClosePopupLine
         onClose={() => {

@@ -1,4 +1,5 @@
 /* eslint-disable no-param-reassign */
+import { COLORS } from '@colors';
 import { motion, useAnimation, useDragControls } from 'framer-motion';
 import React, { useEffect, useRef } from 'react';
 
@@ -33,7 +34,7 @@ export const DraggableModal = ({
   isDragControls = true,
   title,
   isLine,
-  stroke = '#000',
+  stroke = COLORS.black,
   customHeader,
   customHeaderProps,
   additionalModal,
