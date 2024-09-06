@@ -7,6 +7,7 @@ import { getProfile, getProfileById } from '@actions/profile';
 import { Button, CustomAlert, LoaderComponent } from '@components';
 import { Header } from '@components/header';
 import { Icon } from '@components/Icon';
+import { profileTypes } from '@constants/Component';
 import { px } from '@constants/Px';
 import { authActiveIdSelector, authActiveType } from '@selectors/auth';
 import { competitionsSelector } from '@selectors/competition';
@@ -18,7 +19,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link, useLocation } from 'react-router-dom';
 
-import { profileTypes } from '@/constants/Component';
 import { cabinetStatusTypes } from '@/new-architecture/constants/types';
 
 export const SelectProfile = () => {
