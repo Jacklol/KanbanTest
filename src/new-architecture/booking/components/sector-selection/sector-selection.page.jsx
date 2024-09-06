@@ -393,12 +393,13 @@ export const SectorSelection = () => {
               calendarData?.endDate,
             ).filter(day => indexsDayOfArray?.includes(day));
 
-            if (foundDaysOnSelected.length > 0) {
-              if (selectedPriceData?.objectWeekendExtraCharge !== null) {
-                costCharge =
-                  Number(selectedPriceData?.objectWeekendExtraCharge?.replace('%', '')) / 100;
-                ratesCharge = Number(selectedPriceData?.weekendExtraCharge?.replace('%', '')) / 100;
-              }
+            if (
+              foundDaysOnSelected?.length > 0 &&
+              selectedPriceData?.objectWeekendExtraCharge !== null
+            ) {
+              costCharge =
+                Number(selectedPriceData?.objectWeekendExtraCharge?.replace('%', '')) / 100;
+              ratesCharge = Number(selectedPriceData?.weekendExtraCharge?.replace('%', '')) / 100;
             }
 
             /**
