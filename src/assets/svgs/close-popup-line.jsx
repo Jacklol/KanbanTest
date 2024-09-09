@@ -1,6 +1,7 @@
+import { COLORS } from '@colors';
 import React from 'react';
 
-export const ClosePopupLine = ({ style = {}, onPointerDown, onClick, stroke = '#000' }) => (
+export const ClosePopupLine = ({ style = {}, onPointerDown, onClick, stroke = COLORS.black }) => (
   <div
     style={style}
     onPointerDown={onPointerDown}

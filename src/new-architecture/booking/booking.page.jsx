@@ -14,7 +14,7 @@ import {
   PageTypes,
 } from './constants/types';
 import { useBooking } from './hooks';
-import BlueBackground from './shared/blue-background/blue-background';
+import { BlueBackground } from './shared/blue-background/blue-background';
 import { Header } from './shared/header';
 
 export const BookingPage = () => {

@@ -725,6 +725,7 @@ export const Icon = props => {
     height = '24px',
     fill = colors.black,
     color = '',
+    currentColor,
     onClick,
     onMouseDown,
     opacity,
@@ -746,6 +747,7 @@ export const Icon = props => {
       height={height}
       fill={fill}
       stroke={color}
+      color={currentColor}
       className={className}
       onMouseDown={onMouseDown}
       opacity={opacity}

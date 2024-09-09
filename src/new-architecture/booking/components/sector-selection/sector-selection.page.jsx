@@ -374,9 +374,9 @@ export const SectorSelection = () => {
                 start.add(1, 'days');
               }
 
-              const numbersOfDaysOfTheWeek = days.map(date => {
-                return moment(date).day() === 0 ? 7 : moment(date).day();
-              });
+              const numbersOfDaysOfTheWeek = days.map(date =>
+                moment(date).day() === 0 ? 7 : moment(date).day(),
+              );
 
               return numbersOfDaysOfTheWeek.filter(
                 (value, index, self) => self.indexOf(value) === index,
@@ -391,14 +391,15 @@ export const SectorSelection = () => {
             const foundDaysOnSelected = getDaysInRange(
               calendarData?.startDate,
               calendarData?.endDate,
-            ).filter(day => indexsDayOfArray.includes(day));
+            ).filter(day => indexsDayOfArray?.includes(day));
 
-            if (foundDaysOnSelected.length > 0) {
-              if (selectedPriceData?.objectWeekendExtraCharge !== null) {
-                costCharge =
-                  Number(selectedPriceData?.objectWeekendExtraCharge?.replace('%', '')) / 100;
-                ratesCharge = Number(selectedPriceData?.weekendExtraCharge?.replace('%', '')) / 100;
-              }
+            if (
+              foundDaysOnSelected?.length > 0 &&
+              selectedPriceData?.objectWeekendExtraCharge !== null
+            ) {
+              costCharge =
+                Number(selectedPriceData?.objectWeekendExtraCharge?.replace('%', '')) / 100;
+              ratesCharge = Number(selectedPriceData?.weekendExtraCharge?.replace('%', '')) / 100;
             }
 
             /**
@@ -944,6 +945,10 @@ export const SectorSelection = () => {
       color:
         (item?.type === ReservetionsTypes.PAUSE && '#FAFA06') ||
         (item?.type === ReservetionsTypes.SPORT && '#FE00FF') ||
+        // TODO: fixed after ask max and alex
+        // (item?.type === ReservetionsTypes.DEFAULT &&
+        //   isUserOwnerObject &&
+        //   'rgba(108, 122, 137, 0.9)') ||
         (item?.type === ReservetionsTypes.DEFAULT && ''),
       canBookFirstDay: item.firstDay,
       canBookLastDay: item.lastDay,
@@ -1563,6 +1568,7 @@ export const SectorSelection = () => {
   //     }
   //   });
   // }, [showCalendarModal]);
+
   const moveToDateFromCalendarHandler = () => {
     if (calendarData?.startDate !== null && calendarData?.endDate !== null) {
       controller?.jumpToDate(new Date(calendarData?.startDate));
@@ -1570,6 +1576,7 @@ export const SectorSelection = () => {
       controller.jumpToDate(new Date());
     }
   };
+
   return (
     <main>
       {showCalendarModal ? null : (
@@ -2179,21 +2186,23 @@ export const SectorSelection = () => {
                 setShowCalendarModal(!showCalendarModal);
               }}
             />
-            <CircleButton
-              icon={{
-                type: TypesIcon.ROUNDEDRETURN,
-                viewBox: '1 0 27.45 25.16',
-                width: px(27.45),
-                height: px(25.16),
-              }}
-              onClick={() => {
-                controller?.clear();
-              }}
-            />
+            {calendarData?.startDate !== null && calendarData?.endDate !== null ? (
+              <CircleButton
+                icon={{
+                  type: TypesIcon.ROUNDEDRETURN,
+                  viewBox: '1 0 27.45 25.16',
+                  width: px(27.45),
+                  height: px(25.16),
+                }}
+                onClick={() => {
+                  controller?.clear();
+                }}
+              />
+            ) : null}
           </ScrollButtonsContainer>
         </DraggableModal>
       )}
-      {sortShow && (
+      {sortShow === true ? (
         <DraggableModal
           isShowClosePopupLine={false}
           onClose={() => {
@@ -2273,6 +2282,7 @@ export const SectorSelection = () => {
                     value={item?.value}
                     onChange={() => {
                       setSortSelectedValue(item?.value);
+                      setSortShow(false);
                     }}
                   />
                 </div>
@@ -2280,7 +2290,7 @@ export const SectorSelection = () => {
             </div>
           </div>
         </DraggableModal>
-      )}
+      ) : null}
       <Modal
         show={showSearch}
         onClose={() => {
