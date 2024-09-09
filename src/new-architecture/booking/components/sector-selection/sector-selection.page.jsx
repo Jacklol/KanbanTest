@@ -2202,7 +2202,7 @@ export const SectorSelection = () => {
           </ScrollButtonsContainer>
         </DraggableModal>
       )}
-      {sortShow && (
+      {sortShow === true ? (
         <DraggableModal
           isShowClosePopupLine={false}
           onClose={() => {
@@ -2282,6 +2282,7 @@ export const SectorSelection = () => {
                     value={item?.value}
                     onChange={() => {
                       setSortSelectedValue(item?.value);
+                      setSortShow(false);
                     }}
                   />
                 </div>
@@ -2289,7 +2290,7 @@ export const SectorSelection = () => {
             </div>
           </div>
         </DraggableModal>
-      )}
+      ) : null}
       <Modal
         show={showSearch}
         onClose={() => {
