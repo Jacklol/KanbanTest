@@ -13,6 +13,8 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
+import BookingButton from '@/new-architecture/shared/booking-button';
+
 import { getCompetitionCabinet } from '../../actions/competition/thunks';
 import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
 import { StateContext } from '../../components/state-provider';
@@ -202,34 +204,16 @@ export const CompetitionPage = () => {
               className="flex items-center justify-center"
               style={{ gap: px(10), marginBottom: px(20) }}
             >
-              <button
-                type="button"
-                className="flex cursor-pointer items-center overflow-hidden border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE]"
-                style={{
-                  height: px(50),
-                  fontSize: px(20),
-                  borderRadius: px(100),
-                  opacity:
-                    cabinet?.competitionEvents?.length > 0 &&
-                    cabinet?.competitionEvents?.some(item => item.isRegistrationOpen)
-                      ? 1
-                      : 0.5,
-                }}
+              <BookingButton
                 onClick={openReg}
+                disabled={
+                  cabinet?.competitionEvents?.length === 0 ||
+                  (cabinet?.competitionEvents?.length > 0 &&
+                    cabinet?.competitionEvents?.some(item => item.isRegistrationOpen) === false)
+                }
               >
-                <span
-                  className="flex h-full items-center bg-[#0A84FE]"
-                  style={{ paddingRight: px(9), paddingLeft: px(13) }}
-                >
-                  <Icon
-                    type={TypesIcon.CHAIR}
-                    width={px(24.1)}
-                    height={px(26.8)}
-                    viewBox="0 0 24.1 26.8"
-                  />
-                </span>
-                <span style={{ paddingRight: px(10), paddingLeft: px(10) }}>Участвовать</span>
-              </button>
+                Участвовать
+              </BookingButton>
               <div>
                 <CircleButton
                   onClick={handleFavourites}
