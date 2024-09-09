@@ -899,7 +899,7 @@ export const SectorSelection = () => {
                 type: ReservetionsTypes.PAUSE,
                 id: item?.id,
                 startDate: new Date(moment(item.startDate).format(FORMAT_DATA)),
-                endDate: new Date(new Date(item.endDate).format(FORMAT_DATA)),
+                endDate: new Date(moment(item.endDate).format(FORMAT_DATA)),
                 firstDay: item.firstDay || false,
                 lastDay: item.lastDay || false,
                 competitionId: null,
