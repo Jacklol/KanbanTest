@@ -1,3 +1,4 @@
+import { COLORS } from '@colors';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import React from 'react';
@@ -11,13 +12,16 @@ const BookingButton = ({ children, onClick, disabled }) => {
   return (
     <button
       type="button"
-      className="flex cursor-pointer items-center overflow-hidden border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE]"
+      className="flex items-center overflow-hidden font-normal"
       style={{
         height: px(50),
         fontSize: px(20),
+        color: COLORS.blueVivid,
+        backgroundColor: COLORS.white,
+        border: `1px solid ${COLORS.blueVivid}`,
         borderRadius: px(100),
         opacity: isPressedIn ? 0.7 : disabled ? 0.3 : 1,
-        cursor: disabled && 'default',
+        cursor: disabled ? 'default' : 'pointer',
         transition: 'opacity 0.2s ease-in-out',
         userSelect: 'none',
       }}
@@ -27,8 +31,8 @@ const BookingButton = ({ children, onClick, disabled }) => {
       disabled={disabled === true}
     >
       <span
-        className="flex h-full items-center bg-[#0A84FE]"
-        style={{ paddingRight: px(9), paddingLeft: px(13) }}
+        className="flex h-full items-center"
+        style={{ paddingRight: px(9), paddingLeft: px(13), backgroundColor: COLORS.blueVivid }}
       >
         <Icon type={TypesIcon.CHAIR} width={px(24.1)} height={px(26.8)} viewBox="0 0 24.1 26.8" />
       </span>

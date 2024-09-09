@@ -1,3 +1,4 @@
+import { COLORS } from '@colors';
 import { px } from '@constants/Px/index';
 import React from 'react';
 
@@ -45,8 +46,8 @@ export const Button = ({
         marginBottom: px(marginBottom),
         fontSize: px(fontSize || 20),
         lineHeight: px(lineHeight || 26),
-        color: color ? `${color}` : '#fff',
-        background: bgColor ? `${bgColor}` : '#0a84fe',
+        color: color ? `${color}` : COLORS.white,
+        background: bgColor ? `${bgColor}` : COLORS.blueVivid,
         borderRadius: borderRadius === undefined ? px(25) : px(borderRadius),
         opacity: isPressedIn ? 0.7 : disabled ? bgOpacityDisabled || 0.5 : null,
         transition: onClickAnimationDisabled === true ? null : 'opacity 0.2s ease-in-out',

@@ -1,8 +1,8 @@
+import { COLORS } from '@colors';
+import { px } from '@constants/Px';
 import React from 'react'; // TODO: check and refactor
 
 import { useOnPressAnimation } from '@/new-architecture/hooks/use-on-press-animation';
-
-import { px } from '../../../constants/Px/index';
 
 export const Button = ({
   className,
@@ -43,8 +43,8 @@ export const Button = ({
         marginBottom: px(marginBottom),
         fontSize: px(fontSize || 20),
         lineHeight: px(lineHeight || 26),
-        color: color ? `${color}` : '#fff',
-        background: bgColor === undefined ? '#0a84fe' : `${bgColor}`,
+        color: color ? `${color}` : COLORS.white,
+        background: bgColor === undefined ? COLORS.blueVivid : `${bgColor}`,
         border: border ? '1px solid rgba(0, 0, 0, 0.3)' : null,
         borderRadius: borderRadius === undefined ? px(25) : px(borderRadius),
         opacity: isPressedIn ? 0.7 : disabled ? bgOpacityDisabled || 0.5 : null,
