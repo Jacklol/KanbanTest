@@ -2,30 +2,31 @@ import { px } from '@constants/Px';
 import { format2DigitDate } from '@utils';
 import React, { useMemo } from 'react';
 
-import { CartTypeRu } from '@/new-architecture/booking/constants/types';
 import { CardTypes } from '@/new-architecture/constants/card-types';
+import { CardTypesLocalization } from '@/new-architecture/constants/card-types/localization';
 
 export const NotificationTypeInviteResponseDirect = ({ item }) => {
   const notificationMessage = useMemo(
     () => ({
-      eventName: item?.body?.eventName ? `Объект: ${item?.body?.eventName}` : '',
-      cardName: item?.body?.cardName ? `Имя карты: ${item?.body?.cardName}` : '',
+      eventName: item?.body?.eventName?.length > 0 ? `Объект: ${item?.body?.eventName}` : '',
+      cardName: item?.body?.cardName?.length > 0 ? `Имя карты: ${item?.body?.cardName}` : '',
       cardType: item?.body?.cardType
         ? `Вид карты: ${
             item?.body?.cardType === CardTypes.CLUB
-              ? CartTypeRu.CLUB
+              ? CardTypesLocalization.CLUB
               : item?.body?.cardType === CardTypes.DISCOUNT
-                ? CartTypeRu.DISCOUNT
-                : CartTypeRu.PREFERENTIAL
+                ? CardTypesLocalization.DISCOUNT
+                : CardTypesLocalization.PREFERENTIAL
           }`
         : '',
-      cardStatus: item?.body?.cardStatus ? `Статус карты: ${item?.body?.cardStatus}%` : '',
+      cardStatus:
+        item?.body?.cardStatus?.length > 0 ? `Статус карты: ${item?.body?.cardStatus}%` : '',
       cardActiveDate: item?.body?.cardActiveDate
         ? item?.body?.cardActiveDate === 'Бессрочно'
           ? 'Срок действия карты: Бессрочно'
           : `Срок действия карты: ${format2DigitDate(item?.body?.openUntill)}`
         : '',
-      message: item?.body?.message ? `${item?.body?.message}` : '',
+      message: item?.body?.message?.length > 0 ? `${item?.body?.message}` : '',
     }),
     [item],
   );
