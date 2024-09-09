@@ -1568,6 +1568,7 @@ export const SectorSelection = () => {
   //     }
   //   });
   // }, [showCalendarModal]);
+
   const moveToDateFromCalendarHandler = () => {
     if (calendarData?.startDate !== null && calendarData?.endDate !== null) {
       controller?.jumpToDate(new Date(calendarData?.startDate));
@@ -1575,6 +1576,7 @@ export const SectorSelection = () => {
       controller.jumpToDate(new Date());
     }
   };
+
   return (
     <main>
       {showCalendarModal ? null : (
@@ -2184,17 +2186,19 @@ export const SectorSelection = () => {
                 setShowCalendarModal(!showCalendarModal);
               }}
             />
-            <CircleButton
-              icon={{
-                type: TypesIcon.ROUNDEDRETURN,
-                viewBox: '1 0 27.45 25.16',
-                width: px(27.45),
-                height: px(25.16),
-              }}
-              onClick={() => {
-                controller?.clear();
-              }}
-            />
+            {calendarData?.startDate !== null && calendarData?.endDate !== null ? (
+              <CircleButton
+                icon={{
+                  type: TypesIcon.ROUNDEDRETURN,
+                  viewBox: '1 0 27.45 25.16',
+                  width: px(27.45),
+                  height: px(25.16),
+                }}
+                onClick={() => {
+                  controller?.clear();
+                }}
+              />
+            ) : null}
           </ScrollButtonsContainer>
         </DraggableModal>
       )}
