@@ -1,6 +1,8 @@
+import { COLORS } from '@colors';
+import { px } from '@constants/Px/index';
 import React from 'react';
 
-import { px } from '../constants/Px/index';
+import { useOnPressAnimation } from '@/new-architecture/hooks';
 
 export const Button = ({
   className,
@@ -18,13 +20,18 @@ export const Button = ({
   marginTop,
   marginBottom,
   borderRadius,
+  onClickAnimationDisabled = false,
   ...props
-}) => (
-  <button
-    type="button"
-    {...props}
-    className={`button ${className || ''}  
-      
+}) => {
+  const { isPressedIn, handlePointerIn, handlePointerOut } = useOnPressAnimation({
+    disabled: onClickAnimationDisabled || disabled,
+  });
+
+  return (
+    <button
+      type="button"
+      {...props}
+      className={`button ${className || ''}  
       ${bgColor ? `active:bg-[${bgColor}]` : 'active:bg-[#0873de]'}
       
        ${bgColor ? `hover:bg-[${bgColor}]` : 'hover:bg-[#087bef]'}
@@ -33,24 +40,29 @@ export const Button = ({
        ${fontWeight ? `font-[${fontWeight}]` : 'font-normal'}
       
        `}
-    style={{
-      fontSize: px(fontSize || 20),
-      lineHeight: px(lineHeight || 26),
-      height: px(height || 50),
-      marginTop: px(marginTop),
-      marginBottom: px(marginBottom),
-      borderRadius: borderRadius === undefined ? px(25) : px(borderRadius),
-      color: color ? `${color}` : '#fff',
-      background: bgColor ? `${bgColor}` : '#0a84fe',
-      opacity: disabled ? bgOpacityDisabled || 0.5 : null,
-      cursor: disabled && 'default',
-      ...style,
-    }}
-    onClick={onClick}
-    disabled={disabled}
-  >
-    {children}
-  </button>
-);
+      style={{
+        height: px(height || 50),
+        marginTop: px(marginTop),
+        marginBottom: px(marginBottom),
+        fontSize: px(fontSize || 20),
+        lineHeight: px(lineHeight || 26),
+        color: color ? `${color}` : COLORS.white,
+        background: bgColor ? `${bgColor}` : COLORS.blueVivid,
+        borderRadius: borderRadius === undefined ? px(25) : px(borderRadius),
+        opacity: isPressedIn ? 0.7 : disabled ? bgOpacityDisabled || 0.5 : null,
+        transition: onClickAnimationDisabled === true ? null : 'opacity 0.2s ease-in-out',
+        cursor: disabled ? 'default' : 'pointer',
+        userSelect: 'none',
+        ...style,
+      }}
+      onClick={onClick}
+      onPointerDown={handlePointerIn}
+      onPointerOut={handlePointerOut}
+      disabled={disabled}
+    >
+      {children}
+    </button>
+  );
+};
 
 export default Button;

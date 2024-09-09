@@ -4,30 +4,32 @@
 /* eslint-disable consistent-return */
 /* eslint-disable sonarjs/no-nested-template-literals */
 /* eslint-disable import/no-unresolved */
+import { addFavourites, deleteFavourites, getFavourites } from '@actions/favourites';
+import { getGuideCabinet, getGuideReview } from '@actions/guide';
 import map1 from '@assets/images/apples-maps.png';
 import map4 from '@assets/images/google-maps.png';
 import map3 from '@assets/images/yandex-maps.png';
 import map2 from '@assets/images/yandex-nav.png';
 import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
+import { StateContext } from '@components/state-provider';
+import { px } from '@constants/Px';
 import { Map, YMaps } from '@pbe/react-yandex-maps';
+import { authSelector } from '@selectors/auth';
+import { favouritesSelector } from '@selectors/favourites';
+import { TypesIcon } from '@types/TypesIcon';
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
-import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
-import { getGuideCabinet, getGuideReview } from '../../actions/guide';
-import { StateContext } from '../../components/state-provider';
-import { px } from '../../constants/Px';
-import { authSelector } from '../../selectors/auth';
-import { favouritesSelector } from '../../selectors/favourites';
+import { CircleButton, Icon } from '@/new-architecture/shared';
+import BookingButton from '@/new-architecture/shared/booking-button';
+
 import {
   guideGallerySelector,
   guideNewsSelector,
   guideReviewSelector,
 } from '../../selectors/guide';
-import { TypesIcon } from '../../types/TypesIcon';
 import { GetDirectionsModal } from '../object/components/get-directions-modal';
-import { CircleButton, Icon } from '../shared';
 import { useGuide } from './hooks';
 
 export const GuidePage = () => {
@@ -232,31 +234,12 @@ export const GuidePage = () => {
               className="flex items-center justify-center"
               style={{ gap: px(10), marginBottom: px(20) }}
             >
-              <button
-                type="button"
-                className="flex cursor-pointer items-center overflow-hidden border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE]"
-                style={{
-                  height: px(50),
-                  fontSize: px(20),
-                  borderRadius: px(100),
-                  opacity: auth === false ? true : cabinet?.offers?.length > 0 ? 1 : 0.5,
-                }}
+              <BookingButton
                 onClick={openBooking}
-                disabled={auth === false ? false : cabinet.offers.length === 0}
+                disabled={auth === false || cabinet?.offers?.length === 0}
               >
-                <span
-                  className="flex h-full items-center bg-[#0A84FE]"
-                  style={{ paddingRight: px(9), paddingLeft: px(13) }}
-                >
-                  <Icon
-                    type={TypesIcon.CHAIR}
-                    width={px(24.1)}
-                    height={px(26.8)}
-                    viewBox="0 0 24.1 26.8"
-                  />
-                </span>
-                <span style={{ paddingRight: px(10), paddingLeft: px(10) }}>Бронировать</span>
-              </button>
+                Бронировать
+              </BookingButton>
               <div>
                 <CircleButton
                   onClick={handleFavourites}
