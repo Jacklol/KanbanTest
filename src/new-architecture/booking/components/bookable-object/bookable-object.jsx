@@ -15,7 +15,7 @@ import { Link } from 'react-router-dom';
 import { mapSectorToFields } from '@/new-architecture/profile/offers/helpers/sector.helpers';
 
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
-import { CategoryTypes, ReservationStatus, TarifsTypes } from '../../constants/types';
+import { CategoryTypes, PlaceTypes, ReservationStatus, TarifsTypes } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
 import BookingCharacteristics from '../booking-characteristics';
@@ -67,7 +67,7 @@ export const BookableObject = () => {
       const parts = formattedDate.split(' ');
       const firstWord = parts[0].slice(0, 2).charAt(0).toUpperCase() + parts[0].slice(1, 2);
       const secondWord = parts[1];
-      const thirdWord = parts[2].replace('.', '');
+      const thirdWord = parts[2].replace('.', '').slice(0, 3);
       return `${firstWord}, ${secondWord} ${thirdWord}`;
     };
 
@@ -112,6 +112,19 @@ export const BookableObject = () => {
     const prepayment = prePayPercent ? `${prePayPercent}%` : '-';
     const people = guestsCount ? `${guestsCount} + ${helpersCount}` : '-';
 
+    const sectorConditions = [
+      ...(sections[0]?.place?.map(item => item.name) || []),
+      ...(sections[0]?.objects || []),
+      ...(sections[0]?.services || []),
+    ];
+
+    const sectorTypes = sectorConditions.reduce(
+      (acc, curr) =>
+        acc +
+        (PlaceTypes[curr]?.length > 0 ? `${acc.length > 0 ? ', ' : ''}${PlaceTypes[curr]}` : ''),
+      '',
+    );
+
     data = {
       name: object?.name ?? '-',
       address: `${object?.EventContact?.country},
@@ -122,7 +135,7 @@ export const BookableObject = () => {
       locationName: sections[0]?.location?.name ?? '-',
       sectorName: {
         title: 'Сектор',
-        value: sections[0].number ?? '-',
+        value: `${sections[0].number}${sectorTypes?.length > 0 ? ',' : ''} ${sectorTypes}` ?? '-',
         color: COLORS.greenStronglime,
       },
       dateStart: {
@@ -171,7 +184,7 @@ export const BookableObject = () => {
       reservationNumber: { title: 'НОМЕР БРОНИ / E-ticket', value: id || '-' },
       userName: {
         title: 'ВЛАДЕЛЕЦ БИЛЕТА',
-        value: `${userObjectData?.name} ${userObjectData?.surname}`,
+        value: `${userObjectData?.name?.toUpperCase()} ${userObjectData?.surname?.toUpperCase()}`,
       },
       cabinetId: { title: 'ID КАБИНЕТА ВЛАДЕЛЕЦ БИЛЕТА', value: object?.createdById ?? '-' },
       people: { title: 'ГОСТЕЙ', value: people ?? '-' },
@@ -377,6 +390,8 @@ export const BookableObject = () => {
           style={{
             width: px(50),
             height: px(50),
+            paddingRight: px(11),
+            marginBottom: px(6),
           }}
         >
           <Icon
@@ -391,7 +406,6 @@ export const BookableObject = () => {
           style={{
             color: 'white',
             fontSize: px(20),
-            marginBottom: px(7),
           }}
         >
           {dataBookable?.name}
@@ -414,20 +428,20 @@ export const BookableObject = () => {
             color: 'white',
             fontSize: px(15),
             lineHeight: px(18),
-            marginBottom: px(10),
+            marginBottom: px(2),
           }}
         >
-          {dataBookable?.locationName}
+          {dataBookable?.locationName?.toUpperCase()}
         </h3>
         <p
-          className="text-center font-normal"
+          className="line-clamp-1 text-center font-normal"
           style={{
             color: '#39CA1C',
             fontSize: px(15),
             marginBottom: px(10),
           }}
         >
-          {`${dataBookable?.sectorName?.title}  ${dataBookable?.sectorName?.value}`}
+          {`${dataBookable?.sectorName?.title} ${dataBookable?.sectorName?.value}`}
         </p>
         <div
           className="flex w-full flex-row justify-between"
@@ -441,7 +455,7 @@ export const BookableObject = () => {
               style={{
                 color: 'white',
                 fontSize: px(10),
-                lineHeight: px(12),
+                lineHeight: px(10),
               }}
             >
               {dataBookable?.dateStart?.title}
@@ -470,7 +484,7 @@ export const BookableObject = () => {
                   color: 'white',
                 }}
               >
-                {'\u00A0c\u00A0'}
+                {'\u00A0\u00A0c\u00A0\u00A0'}
               </p>
               <p
                 className="font-light"
@@ -519,7 +533,7 @@ export const BookableObject = () => {
                   color: 'white',
                 }}
               >
-                {'\u00A0до\u00A0'}
+                {'\u00A0\u00A0до\u00A0\u00A0'}
               </p>
               <p
                 className="font-light"
