@@ -340,7 +340,9 @@ export const ObjectForm = ({ object }) => {
               onChange={files => setFields({ ...fields, gallery: files })}
             />
           </div>
-
+          <div className="relative">
+            <div id="terms" className="absolute" style={{ top: px(-58) }} />
+          </div>
           <p
             className="whitespace-pre-wrap font-light"
             style={{ fontSize: px(32), lineHeight: px(32), marginTop: px(45) }}
