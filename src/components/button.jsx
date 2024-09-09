@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
+
+import { useOnPressAnimation } from '@/new-architecture/hooks';
 
 import { px } from '../constants/Px/index';
 
@@ -21,19 +23,9 @@ export const Button = ({
   onClickAnimationDisabled = false,
   ...props
 }) => {
-  const [isPressedIn, setIsPressIn] = useState(false);
-
-  const handlePointerIn = () => {
-    if (!disabled && !onClickAnimationDisabled) {
-      setIsPressIn(true);
-    }
-  };
-
-  const handlePointerOut = () => {
-    if (!onClickAnimationDisabled) {
-      setIsPressIn(false);
-    }
-  };
+  const { isPressedIn, handlePointerIn, handlePointerOut } = useOnPressAnimation({
+    disabled: onClickAnimationDisabled || disabled,
+  });
 
   return (
     <button
