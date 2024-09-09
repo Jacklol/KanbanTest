@@ -1,8 +1,7 @@
+import { px } from '@constants/Px/index';
 import React from 'react';
 
 import { useOnPressAnimation } from '@/new-architecture/hooks';
-
-import { px } from '../constants/Px/index';
 
 export const Button = ({
   className,
@@ -41,17 +40,17 @@ export const Button = ({
       
        `}
       style={{
-        fontSize: px(fontSize || 20),
-        lineHeight: px(lineHeight || 26),
         height: px(height || 50),
         marginTop: px(marginTop),
         marginBottom: px(marginBottom),
-        borderRadius: borderRadius === undefined ? px(25) : px(borderRadius),
+        fontSize: px(fontSize || 20),
+        lineHeight: px(lineHeight || 26),
         color: color ? `${color}` : '#fff',
         background: bgColor ? `${bgColor}` : '#0a84fe',
+        borderRadius: borderRadius === undefined ? px(25) : px(borderRadius),
         opacity: isPressedIn ? 0.7 : disabled ? bgOpacityDisabled || 0.5 : null,
-        cursor: disabled && 'default',
         transition: onClickAnimationDisabled === true ? null : 'opacity 0.2s ease-in-out',
+        cursor: disabled ? 'default' : 'pointer',
         userSelect: 'none',
         ...style,
       }}

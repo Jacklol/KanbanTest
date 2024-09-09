@@ -38,18 +38,18 @@ export const Button = ({
        ${fontWeight ? `font-[${fontWeight}]` : 'font-normal'}
        `}
       style={{
-        fontSize: px(fontSize || 20),
-        lineHeight: px(lineHeight || 26),
         height: px(height || 50),
         marginTop: px(marginTop),
         marginBottom: px(marginBottom),
-        border: border ? '1px solid rgba(0, 0, 0, 0.3)' : null,
-        borderRadius: borderRadius === undefined ? px(25) : px(borderRadius),
+        fontSize: px(fontSize || 20),
+        lineHeight: px(lineHeight || 26),
         color: color ? `${color}` : '#fff',
         background: bgColor === undefined ? '#0a84fe' : `${bgColor}`,
+        border: border ? '1px solid rgba(0, 0, 0, 0.3)' : null,
+        borderRadius: borderRadius === undefined ? px(25) : px(borderRadius),
         opacity: isPressedIn ? 0.7 : disabled ? bgOpacityDisabled || 0.5 : null,
-        cursor: disabled && 'default',
         transition: onClickAnimationDisabled === true ? null : 'opacity 0.2s ease-in-out',
+        cursor: disabled ? 'default' : 'pointer',
         userSelect: 'none',
         ...style,
       }}

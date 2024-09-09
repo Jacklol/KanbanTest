@@ -3,28 +3,28 @@
 /* eslint-disable consistent-return */
 /* eslint-disable sonarjs/no-nested-template-literals */
 /* eslint-disable import/no-unresolved */
+import { getCompetitionCabinet } from '@actions/competition/thunks';
+import { addFavourites, deleteFavourites, getFavourites } from '@actions/favourites';
 import map1 from '@assets/images/apples-maps.png';
 import map4 from '@assets/images/google-maps.png';
 import map3 from '@assets/images/yandex-maps.png';
 import map2 from '@assets/images/yandex-nav.png';
 import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
+import { StateContext } from '@components/state-provider';
+import { px } from '@constants/Px';
 import { Map, YMaps } from '@pbe/react-yandex-maps';
+import { authSelector } from '@selectors/auth';
+import { competitionGallerySelector, competitionNewsSelector } from '@selectors/competition';
+import { favouritesSelector } from '@selectors/favourites';
+import { TypesIcon } from '@types/TypesIcon';
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
+import { CircleButton, Icon } from '@/new-architecture/shared';
 import BookingButton from '@/new-architecture/shared/booking-button';
 
-import { getCompetitionCabinet } from '../../actions/competition/thunks';
-import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
-import { StateContext } from '../../components/state-provider';
-import { px } from '../../constants/Px';
-import { authSelector } from '../../selectors/auth';
-import { competitionGallerySelector, competitionNewsSelector } from '../../selectors/competition';
-import { favouritesSelector } from '../../selectors/favourites';
-import { TypesIcon } from '../../types/TypesIcon';
 import { GetDirectionsModal } from '../object/components/get-directions-modal';
-import { CircleButton, Icon } from '../shared';
 import { useCompetition } from './hooks';
 
 export const CompetitionPage = () => {
