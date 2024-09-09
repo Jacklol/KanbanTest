@@ -1,9 +1,8 @@
+import { px } from '@constants/Px';
+import { TypesIcon } from '@types/TypesIcon';
 import React from 'react';
 import QRCode from 'react-qr-code';
-import { useNavigate } from 'react-router';
 
-import { px } from '../constants/Px';
-import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 
 export const LoyaltyCard = ({
@@ -22,7 +21,7 @@ export const LoyaltyCard = ({
   <div
     style={{
       height: px(210),
-      padding: `${px(6)} ${px(10)} ${px(8)}   ${px(10)}`,
+      padding: `${px(6)} ${px(10)} ${px(8)} ${px(10)}`,
     }}
     className="border-[1px] border-solid border-[#DDDDDD] hover:border-[#0A84FE]"
     onClick={() => onChangeCardId()}
@@ -36,19 +35,22 @@ export const LoyaltyCard = ({
       }}
       className="flex w-full"
     >
-      <div className="relative" style={{ width: px(41), height: px(32), overflow: 'hidden' }}>
+      <div
+        className="relative"
+        style={{ width: px(41), height: px(32), overflow: 'hidden', flexShrink: 0 }}
+      >
         <div className="absolute z-[2] overflow-hidden" style={{ top: px(0), left: px(0) }}>
           <Icon type={TypesIcon.CARD} viewBox="0 0 41 33.02" width={px(41)} height={px(33)} />
           {!profileLogo && (
             <p
               style={{
-                fontSize: px(15),
-                lineHeight: px(20),
-                width: px(20),
-                height: px(20),
                 position: 'absolute',
                 top: '50%',
                 left: '40%',
+                width: px(20),
+                height: px(20),
+                fontSize: px(15),
+                lineHeight: px(20),
                 transform: 'translate(-50%, -50%)',
                 textAlign: 'center',
               }}
@@ -62,11 +64,11 @@ export const LoyaltyCard = ({
             src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${profileLogo}`}
             className="absolute z-[1]"
             style={{
+              top: px(1.5),
+              left: px(1),
               width: px(30),
               height: px(30),
               borderRadius: '100%',
-              top: px(1.5),
-              left: px(1),
             }}
             alt="imglogo"
           />
@@ -75,10 +77,10 @@ export const LoyaltyCard = ({
       <div>
         <p
           style={{
-            fontSize: px(15),
-            lineHeight: px(20),
             width: px(203),
             height: px(20),
+            fontSize: px(15),
+            lineHeight: px(20),
           }}
           className="... w-full truncate font-light"
         >
@@ -86,10 +88,10 @@ export const LoyaltyCard = ({
         </p>
         <p
           style={{
-            fontSize: px(15),
-            lineHeight: px(20),
             width: px(203),
             height: px(20),
+            fontSize: px(15),
+            lineHeight: px(20),
           }}
           className="... w-full truncate font-light"
         >
@@ -112,7 +114,7 @@ export const LoyaltyCard = ({
       }}
       className="flex"
     >
-      <div style={{ height: px(118), width: px(118), padding: px(5) }}>
+      <div style={{ width: px(118), height: px(118), padding: px(5) }}>
         <QRCode
           size={256}
           style={{ height: 'auto', maxWidth: '100%', width: '100%' }}
@@ -132,10 +134,9 @@ export const LoyaltyCard = ({
       </div>
       <div
         style={{
-          gap: px(10),
           marginTop: px(10),
         }}
-        className="flex flex-col"
+        className="flex flex-col justify-between"
       >
         <p
           style={{
@@ -169,7 +170,7 @@ export const LoyaltyCard = ({
         <p
           style={{
             fontSize: px(20),
-            lineHeight: px(26),
+            lineHeight: px(20),
           }}
           className="font-normal"
         >
