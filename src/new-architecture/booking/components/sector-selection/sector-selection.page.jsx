@@ -1287,7 +1287,46 @@ export const SectorSelection = () => {
 
   // eslint-disable-next-line consistent-return
   const renderHeaderRightIcon = useMemo(() => {
-    if (selectedSector?.place?.find(item => item === 'free') && multySelectSectors.length === 0) {
+    const isMoreThen1AndLessThen9Sectors =
+      (multySelectSectors?.length !== 0 && multySelectSectors?.length < 9) ||
+      (multySelectSectorsTime?.length !== 0 && multySelectSectorsTime?.length < 9);
+
+    const renderCounter = () => (
+      <div
+        className="absolute flex items-center justify-center"
+        style={{
+          left: isMoreThen1AndLessThen9Sectors ? px(-19) : px(-27),
+          top: px(2),
+          width: isMoreThen1AndLessThen9Sectors ? px(23) : px(31),
+          height: px(23),
+          borderWidth: px(2),
+          borderColor: COLORS.white,
+          borderRadius: px(11.5),
+          opacity: 0.5,
+          backgroundColor: COLORS.blueVivid,
+        }}
+      >
+        <p
+          style={{
+            fontSize: px(17),
+            color: COLORS.white,
+          }}
+        >
+          {multySelectSectors?.length > 0
+            ? multySelectSectors?.length
+            : multySelectSectorsTime?.length}
+        </p>
+      </div>
+    );
+
+    // WORKAROUND to show free zone icon with correct size in header with multiple select
+    if (
+      multySelectSectors?.length > 0
+        ? multySelectSectors[0]?.place?.includes('free')
+        : multySelectSectorsTime?.length > 0
+          ? multySelectSectors[0]?.place?.includes('free')
+          : selectedSector?.place?.find(item => item === 'free') !== undefined
+    ) {
       return (
         <button
           type="button"
@@ -1302,6 +1341,8 @@ export const SectorSelection = () => {
             padding: px(4),
           }}
         >
+          {(multySelectSectors?.length > 1 || multySelectSectorsTime?.length > 1) &&
+            renderCounter()}
           <div
             style={{
               position: 'absolute',
@@ -1333,39 +1374,8 @@ export const SectorSelection = () => {
             padding: px(4),
           }}
         >
-          {(multySelectSectors?.length > 1 || multySelectSectorsTime?.length > 1) && (
-            <div
-              className="absolute flex items-center justify-center"
-              style={{
-                left:
-                  (multySelectSectors?.length !== 0 && multySelectSectors?.length < 9) ||
-                  (multySelectSectorsTime?.length !== 0 && multySelectSectorsTime?.length < 9)
-                    ? px(-19)
-                    : px(-27),
-                top: px(2),
-                width:
-                  (multySelectSectors?.length !== 0 && multySelectSectors?.length < 9) ||
-                  (multySelectSectorsTime?.length !== 0 && multySelectSectorsTime?.length < 9)
-                    ? px(23)
-                    : px(31),
-                height: px(23),
-                borderWidth: px(2),
-                borderColor: COLORS.white,
-                borderRadius: px(11.5),
-                opacity: 0.5,
-                backgroundColor: COLORS.blueVivid,
-              }}
-            >
-              <p
-                style={{
-                  fontSize: px(17),
-                  color: COLORS.white,
-                }}
-              >
-                {multySelectSectors?.length || multySelectSectorsTime?.length}
-              </p>
-            </div>
-          )}
+          {(multySelectSectors?.length > 1 || multySelectSectorsTime?.length > 1) &&
+            renderCounter()}
           <div
             className="relative flex justify-between"
             style={{ height: px(13), marginBottom: px(3) }}
@@ -1590,7 +1600,7 @@ export const SectorSelection = () => {
         >
           <div className="flex h-full flex-col">
             <BlueBackground />
-            <header>
+            <header style={{ backgroundColor: COLORS.white }}>
               <ClosePopupLine
                 style={{
                   paddingTop: px(10),

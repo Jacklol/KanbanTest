@@ -1,10 +1,11 @@
 /* eslint-disable react/jsx-no-useless-fragment */
-import TypesIcon from '@types/TypesIcon';
+import { COLORS } from '@colors';
+import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils/px';
 import React from 'react';
 
-import { Icon } from '../../../shared/icon';
-import { COLORS } from '@colors';
+import { Icon } from '@/new-architecture/shared/icon';
+
 import { IconsType, LocationTypes } from '../../constants/types';
 
 export const IconInMenu = ({
@@ -46,6 +47,14 @@ export const IconInMenu = ({
         />
       );
     }
+
+    // WORKAROUND to show free zone icon with correct size in menu
+    // It is needed because iconMode is the same function for header & icon in menu
+    if (
+      selectedSector?.place?.includes('free') ||
+      multySelectSectors?.some(el => el?.place?.includes('free'))
+    )
+      return IconsType.FREEZONEICON.icon;
 
     if (selectedSector) return iconMode(COLORS.white);
 
