@@ -217,7 +217,7 @@ export const ReservationPages = () => {
       monthsUpForward={24}
       isPreviousDates
       value={calendarData}
-      ownerView={false}
+      ownerView={true}
       onController={setController}
       startTime={null}
       endTime={null}
@@ -225,8 +225,7 @@ export const ReservationPages = () => {
         setCalendarData(value);
       }}
       horizontal={horizontal}
-      // multiple={reservationStatus !== ReservationStatusForMenu.CURRENT}
-      multiple={false}
+      multiple={reservationStatus !== ReservationStatusForMenu.CURRENT}
     />
   );
   const getHeaderIcon = () => {
