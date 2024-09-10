@@ -7,7 +7,7 @@ import React, { useMemo } from 'react';
 import { ReservationPin } from '../../../clock/components';
 
 export const ReservationListItem = ({ reservation, onClick }) => {
-  const { startDate, endDate, avatar, name, location, sector, id } = reservation;
+  const { startDate, endDate, avatar, name, location, sector, id, surname } = reservation;
 
   const startReservation = useMemo(
     () => new Date(moment(startDate).subtract(3, 'hours')),
@@ -57,7 +57,7 @@ export const ReservationListItem = ({ reservation, onClick }) => {
               }}
               className="font-normal uppercase leading-none text-white"
             >
-              {name}
+              {`${name} ${surname}`}
             </p>
           )}
           {location && (

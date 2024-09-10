@@ -180,7 +180,7 @@ export const ReservationPages = () => {
           id,
           startDate,
           endDate,
-          user: { name, avatar, country, town },
+          user: { name, avatar, country, town, surname },
           sections,
         } = item ?? {};
         const transformedPlaceOfNames = sections[0].place.map(el => PlaceTypes[el?.name]);
@@ -194,6 +194,7 @@ export const ReservationPages = () => {
           endDate: new Date(endDate),
           avatar: avatar?.url ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${avatar?.url}` : null,
           name,
+          surname,
           location: `${country} ${town}`,
           sector: sections[0],
         });
@@ -395,8 +396,8 @@ export const ReservationPages = () => {
                   viewBox="0 0 8 30"
                   width={px(10)}
                   height={px(28)}
-                  color="#ffffff"
-                  fill="#FFFFFF"
+                  color={COLORS.white}
+                  fill={COLORS.white}
                 />
               ) : (
                 <Icon
@@ -404,8 +405,8 @@ export const ReservationPages = () => {
                   viewBox="0 0 30 8"
                   width={px(28)}
                   height={px(10)}
-                  color="#ffffff"
-                  fill="#FFFFFF"
+                  color={COLORS.white}
+                  fill={COLORS.white}
                 />
               )}
             </button>
@@ -482,7 +483,7 @@ export const ReservationPages = () => {
                   viewBox="0 0 20 19"
                 />
               </div>
-              <h4 style={{ fontSize: px(32), color: 'white', opacity: '50%' }}>Сортировка</h4>
+              <h4 style={{ fontSize: px(32), color: COLORS.white, opacity: '50%' }}>Сортировка</h4>
             </div>
             <div
               style={{
@@ -517,7 +518,7 @@ export const ReservationPages = () => {
                 >
                   <span
                     style={{
-                      color: 'white',
+                      color: COLORS.white,
                       fontSize: px(20),
                       opacity: sortSelectedValue.value === item?.value ? '100%' : '50%',
                     }}
@@ -665,15 +666,15 @@ export const ReservationPages = () => {
         isDatePeriod
         id={dataPickerId}
         onClick={e => {
-          if (event.target.type !== 'button' && dataPickerId === 1) {
+          if (e.target.type !== 'button' && dataPickerId === 1) {
             setDataPickerId(0);
           }
 
-          if (event.target.type !== 'button' && dataPickerId === 0) {
+          if (e.target.type !== 'button' && dataPickerId === 0) {
             setDataPickerId(1);
           }
 
-          if (event.target.type === 'button') {
+          if (e.target.type === 'button') {
             const monthMap = {
               Январь: '1',
               Февраль: '2',
