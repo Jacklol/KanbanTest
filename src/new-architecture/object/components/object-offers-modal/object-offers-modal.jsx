@@ -119,7 +119,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
 
   const refundItems = useMemo(() => {
     const result = [];
-    const { refund100, refund75, refund50, refund0 } = currentSector?.sectionAllowance || {};
+    const { refund100, refund75, refund50, refund0 } = currentSector?.accessGroup || {};
 
     if (refund100?.length > 0) {
       result.push({
