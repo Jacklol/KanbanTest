@@ -1,6 +1,6 @@
-import ad7Image from '@assets/images/ads/7.png';
+import { ad7Image } from '@assets/images/ads/7.png';
 import { ClosePopupLine } from '@assets/svgs/close-popup-line';
-import TypesIcon from '@types/TypesIcon';
+import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { isArray } from 'lodash';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
@@ -16,6 +16,7 @@ import {
 import { useBooking } from '@/new-architecture/booking/hooks';
 import { Calendar } from '@/new-architecture/booking/shared/calendar';
 import { Clock } from '@/new-architecture/booking/shared/clock';
+import { IconMode } from '@/new-architecture/booking/shared/icon-mode';
 import {
   AlcoveIcon,
   AwningIcon,
@@ -42,9 +43,8 @@ import { BoatIcon } from '@/new-architecture/profile/offers/components/fishing-m
 import { Icon } from '@/new-architecture/shared';
 
 import { DraggableModal } from '../../../shared/modal';
+import { BlueBackground } from '../../shared/blue-background/blue-background';
 import { OpportunityFeed } from '../../shared/opportunity-feed/opportunity-feed';
-import { IconMode } from '@/new-architecture/booking/shared/icon-mode';
-import BlueBackground from '../../shared/blue-background/blue-background';
 
 export const CurrentReservations = () => {
   const {
@@ -126,23 +126,21 @@ export const CurrentReservations = () => {
        * Filter CURRENT startDate < now date
        */
       if (reservationStatus === ReservationStatusForMenu.CURRENT) {
-        reservatonsFound = reservatonsFound.filter(item => {
-          return (
+        reservatonsFound = reservatonsFound.filter(
+          item =>
             item?.status === ReservationStatus.START ||
             (item?.status === ReservationStatus.CONFIRMED &&
               new Date(item.startDate) < new Date() &&
-              new Date(item.endDate) > new Date())
-          );
-        });
+              new Date(item.endDate) > new Date()),
+        );
       }
 
       if (calendarData?.startDate && calendarData?.endDate) {
-        reservatonsFound = reservatonsFound.filter(item => {
-          return (
+        reservatonsFound = reservatonsFound.filter(
+          item =>
             new Date(item.startDate) >= new Date(calendarData?.startDate) &&
-            new Date(item.startDate) <= new Date(calendarData.endDate)
-          );
-        });
+            new Date(item.startDate) <= new Date(calendarData.endDate),
+        );
       }
 
       // eslint-disable-next-line no-restricted-syntax
@@ -157,9 +155,7 @@ export const CurrentReservations = () => {
           priceRate,
         } = item ?? {};
 
-        const transformedPlaceOfNames = sections[0].place.map(el => {
-          return PlaceTypes[el?.name];
-        });
+        const transformedPlaceOfNames = sections[0].place.map(el => PlaceTypes[el?.name]);
 
         sections[0].icon = IconMode('white', sections[0]);
         sections[0].type = transformedPlaceOfNames.join(' ');
