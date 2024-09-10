@@ -1028,7 +1028,6 @@ export const SectorSelection = () => {
 
     return [];
   }, [objectReservations, selectedSector, multySelectSectors, isUserOwnerObject, navigate]);
-  console.log('reservations', reservations);
   const calendarOnchangeHandler = value => {
     /**
      * Resset buttons pause and sport
