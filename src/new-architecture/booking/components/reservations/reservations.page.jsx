@@ -667,15 +667,15 @@ export const ReservationPages = () => {
         isDatePeriod
         id={dataPickerId}
         onClick={e => {
-          if (e.target.type !== 'button' && dataPickerId === 1) {
+          if (event.target.type !== 'button' && dataPickerId === 1) {
             setDataPickerId(0);
           }
 
-          if (e.target.type !== 'button' && dataPickerId === 0) {
+          if (event.target.type !== 'button' && dataPickerId === 0) {
             setDataPickerId(1);
           }
 
-          if (e.target.type === 'button') {
+          if (event.target.type === 'button') {
             const monthMap = {
               Январь: '1',
               Февраль: '2',
