@@ -952,8 +952,8 @@ export const SectorSelection = () => {
           //   isUserOwnerObject &&
           //   'rgba(108, 122, 137, 0.9)') ||
           (item?.type === ReservetionsTypes.DEFAULT && ''),
-        canBookFirstDay: item.firstDay,
-        canBookLastDay: item.lastDay,
+        canBookFirstDay: item?.competition === null ? true : item.firstDay,
+        canBookLastDay: item?.competition === null ? true : item.lastDay,
         canOwnerBook: true,
       };
     });
@@ -1028,6 +1028,7 @@ export const SectorSelection = () => {
 
     return [];
   }, [objectReservations, selectedSector, multySelectSectors, isUserOwnerObject, navigate]);
+  console.log('reservations', reservations);
   const calendarOnchangeHandler = value => {
     /**
      * Resset buttons pause and sport
