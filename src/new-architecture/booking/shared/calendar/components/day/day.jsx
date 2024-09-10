@@ -150,8 +150,10 @@ export const Day = ({
         } = event;
 
         if (
-          isEqual(noTime(startDate), noTime(endDate)) ||
-          differenceInDays(date, noTime(startDate)) === 1
+          (isEqual(noTime(startDate), noTime(endDate)) ||
+            differenceInDays(date, noTime(startDate)) === 1) &&
+          !!color &&
+          !!icon
         ) {
           return (
             <div
