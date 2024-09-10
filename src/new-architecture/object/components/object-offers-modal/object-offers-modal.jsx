@@ -153,7 +153,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     }
     result.push({ label: RefundsLocalization['100_REFUSAL'], checkBox: 'green' });
     return result;
-  }, [currentSector?.sectionAllowance]);
+  }, [currentSector?.accessGroup]);
 
   useEffect(() => {
     if (show) {
