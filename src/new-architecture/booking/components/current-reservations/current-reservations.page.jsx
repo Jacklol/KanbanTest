@@ -1,4 +1,4 @@
-import { ad7Image } from '@assets/images/ads/7.png';
+import ad7Image from '@assets/images/ads/7.png';
 import { ClosePopupLine } from '@assets/svgs/close-popup-line';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
@@ -272,7 +272,7 @@ export const CurrentReservations = () => {
               monthsUpForward={24}
               isPreviousDates
               value={calendarData}
-              ownerView={false}
+              ownerView
               onController={setController}
               startTime={null}
               endTime={null}
