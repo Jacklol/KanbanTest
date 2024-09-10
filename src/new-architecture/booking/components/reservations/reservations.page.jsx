@@ -205,9 +205,10 @@ export const ReservationPages = () => {
           id,
           startDate,
           endDate,
-          user: { name, avatar, country, town },
+          user: { name, avatar, country, town, surname },
           sections,
         } = item ?? {};
+
         const transformedPlaceOfNames = sections[0].place.map(el => {
           return PlaceTypes[el?.name];
         });
@@ -221,6 +222,7 @@ export const ReservationPages = () => {
           endDate: new Date(endDate),
           avatar: avatar?.url ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${avatar?.url}` : null,
           name,
+          surname,
           location: `${country} ${town}`,
           sector: sections[0],
         });
