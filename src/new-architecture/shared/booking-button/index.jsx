@@ -7,7 +7,9 @@ import { useOnPressAnimation } from '@/new-architecture/hooks';
 import { Icon } from '@/new-architecture/shared/icon';
 
 const BookingButton = ({ children, onClick, disabled }) => {
-  const { isPressedIn, handlePointerIn, handlePointerOut } = useOnPressAnimation({ disabled });
+  const { isPressedIn, handlePointerUp, handlePointerDown, handlePointerOut } = useOnPressAnimation(
+    { disabled },
+  );
 
   return (
     <button
@@ -26,8 +28,9 @@ const BookingButton = ({ children, onClick, disabled }) => {
         userSelect: 'none',
       }}
       onClick={onClick}
-      onPointerDown={handlePointerIn}
-      onPointerUp={handlePointerOut}
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+      onPointerOut={handlePointerOut}
       disabled={disabled === true}
     >
       <span

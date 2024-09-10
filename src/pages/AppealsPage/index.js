@@ -1,10 +1,11 @@
+import { Checkbox, Main } from '@components';
+import { Icon } from '@components/Icon';
+import { appealsPage } from '@constants/Component';
+import { px } from '@constants/Px';
+import { TypesIcon } from '@types/TypesIcon';
 import React, { useState } from 'react';
 
-import { Checkbox, Main } from '../../components';
-import { Icon } from '../../components/Icon';
-import { appealsPage } from '../../constants/Component';
-import { px } from '../../constants/Px';
-import { TypesIcon } from '../../types/TypesIcon';
+import { Button } from '@/new-architecture/shared';
 
 export const AppealsPage = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -156,28 +157,15 @@ export const AppealsPage = () => {
               </div>
             </div>
           </div>
-          <a
-            href={messagerLinks[selectedMessager]}
-            target="_blank"
-            rel="noreferrer"
-            style={{
-              marginTop: '-2px',
-              display: 'block',
-              fontSize: px(24),
-              lineHeight: px(32),
-              height: px(60),
-              paddingTop: px(13),
-              textAlign: 'center',
-              borderRadius: 0,
-              color: '#fff',
-              fontWeight: '400',
-              background: '#0a84fe',
-            }}
-            disabled={!selectedMessager}
-            className={`w-fullC ${!selectedMessager && 'opacity-50'} `}
+          <Button
+            onClick={() => (window.location.href = messagerLinks[selectedMessager])}
+            disabled={selectedMessager?.length === undefined || selectedMessager?.length === 0}
+            borderRadius={0}
+            fontSize={24}
+            height={60}
           >
             Перейти для отправки
-          </a>
+          </Button>
         </div>
       )}
     </Main>
