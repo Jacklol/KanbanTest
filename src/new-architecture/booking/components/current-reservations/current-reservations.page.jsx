@@ -3,7 +3,7 @@ import { ClosePopupLine } from '@assets/svgs/close-popup-line';
 import TypesIcon from '@types/TypesIcon';
 import { px } from '@utils';
 import { isArray } from 'lodash';
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import {
@@ -55,6 +55,16 @@ export const CurrentReservations = () => {
   const isUserOwnerObject = object ? object?.createdById === user?.id : activeType;
   const [controller, setController] = useState(null);
   const currentTime = new Date();
+
+  useLayoutEffect(() => {
+    setTimeout(() => {
+      setCalendarData({
+        endDate: new Date(),
+        startDate: new Date(),
+      });
+    }, 1000);
+  }, []);
+
   const moveToReservationsPage = () => {
     if (activeType) {
       navigate(`/booking/${object?.id}/reservations`);
@@ -261,11 +271,12 @@ export const CurrentReservations = () => {
               onPinClick={handlePinClick}
             />
             <Calendar
+              isStartMove
               monthsBackward={1}
               monthsUpForward={24}
               isPreviousDates
               value={calendarData}
-              ownerView={false}
+              ownerView
               onController={setController}
               startTime={null}
               endTime={null}
