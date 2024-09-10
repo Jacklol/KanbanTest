@@ -1289,21 +1289,17 @@ export const SectorSelection = () => {
 
   // eslint-disable-next-line consistent-return
   const renderHeaderRightIcon = useMemo(() => {
+    const isMoreThen1AndLessThen9Sectors =
+      (multySelectSectors?.length !== 0 && multySelectSectors?.length < 9) ||
+      (multySelectSectorsTime?.length !== 0 && multySelectSectorsTime?.length < 9);
+
     const renderCounter = () => (
       <div
         className="absolute flex items-center justify-center"
         style={{
-          left:
-            (multySelectSectors?.length !== 0 && multySelectSectors?.length < 9) ||
-            (multySelectSectorsTime?.length !== 0 && multySelectSectorsTime?.length < 9)
-              ? px(-19)
-              : px(-27),
+          left: isMoreThen1AndLessThen9Sectors ? px(-19) : px(-27),
           top: px(2),
-          width:
-            (multySelectSectors?.length !== 0 && multySelectSectors?.length < 9) ||
-            (multySelectSectorsTime?.length !== 0 && multySelectSectorsTime?.length < 9)
-              ? px(23)
-              : px(31),
+          width: isMoreThen1AndLessThen9Sectors ? px(23) : px(31),
           height: px(23),
           borderWidth: px(2),
           borderColor: COLORS.white,
