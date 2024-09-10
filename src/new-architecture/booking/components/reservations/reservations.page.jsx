@@ -1,14 +1,14 @@
 import 'moment/locale/ru';
 
 import { ClosePopupLine } from '@assets/svgs/close-popup-line';
+import { COLORS } from '@colors';
 import { Checkbox, DatePicker } from '@components';
 import { selectionsDate } from '@constants/Component';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { format } from 'date-fns';
 import { isArray } from 'lodash';
 import moment from 'moment';
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import {
@@ -23,35 +23,10 @@ import { useBooking } from '@/new-architecture/booking/hooks';
 import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
 import { Calendar } from '@/new-architecture/booking/shared/calendar';
 import { Header } from '@/new-architecture/booking/shared/header';
+import { IconMode } from '@/new-architecture/booking/shared/icon-mode';
 import { ReservationList } from '@/new-architecture/booking/shared/reservation-list';
-import {
-  AlcoveIcon,
-  AwningIcon,
-  BathIcon,
-  CageIcon,
-  CanopyIcon,
-  CottageIcon,
-  DinghyIcon,
-  FishingRodIcon,
-  FishMatIcon,
-  FloatIcon,
-  FreeZoneIcon,
-  GrillIcon,
-  HotelIcon,
-  HouseIcon,
-  IceIcon,
-  InstructorIcon,
-  LandingNetIcon,
-  LureIcon,
-  ShoreIcon,
-  SpinningIcon,
-} from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons';
-import { BoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/boat';
 import { CircleButton, Dropdown, Icon, ScrollButtonsContainer } from '@/new-architecture/shared';
 import { DraggableModal } from '@/new-architecture/shared/modal';
-import { IconMode } from '@/new-architecture/booking/shared/icon-mode';
-
-const wh100d = '100dvw 100dvh';
 
 const SORT_TYPES = {
   TIME: { label: 'По времени', value: 'time' },
@@ -208,9 +183,7 @@ export const ReservationPages = () => {
           user: { name, avatar, country, town },
           sections,
         } = item ?? {};
-        const transformedPlaceOfNames = sections[0].place.map(el => {
-          return PlaceTypes[el?.name];
-        });
+        const transformedPlaceOfNames = sections[0].place.map(el => PlaceTypes[el?.name]);
 
         sections[0].icon = IconMode('white', sections[0]);
         sections[0].type = transformedPlaceOfNames.join(' ');
@@ -406,7 +379,8 @@ export const ReservationPages = () => {
                 viewBox="0 0 24 23.61"
                 width={px(24)}
                 height={px(23.61)}
-                color="#ffffff"
+                color={COLORS.white}
+                currentColor={COLORS.white}
               />
             </button>
             <button
