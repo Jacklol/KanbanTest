@@ -1,14 +1,14 @@
 import 'moment/locale/ru';
 
 import { ClosePopupLine } from '@assets/svgs/close-popup-line';
+import { COLORS } from '@colors';
 import { Checkbox, DatePicker } from '@components';
 import { selectionsDate } from '@constants/Component';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { format } from 'date-fns';
 import { isArray } from 'lodash';
 import moment from 'moment';
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import {
@@ -23,35 +23,10 @@ import { useBooking } from '@/new-architecture/booking/hooks';
 import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
 import { Calendar } from '@/new-architecture/booking/shared/calendar';
 import { Header } from '@/new-architecture/booking/shared/header';
+import { IconMode } from '@/new-architecture/booking/shared/icon-mode';
 import { ReservationList } from '@/new-architecture/booking/shared/reservation-list';
-import {
-  AlcoveIcon,
-  AwningIcon,
-  BathIcon,
-  CageIcon,
-  CanopyIcon,
-  CottageIcon,
-  DinghyIcon,
-  FishingRodIcon,
-  FishMatIcon,
-  FloatIcon,
-  FreeZoneIcon,
-  GrillIcon,
-  HotelIcon,
-  HouseIcon,
-  IceIcon,
-  InstructorIcon,
-  LandingNetIcon,
-  LureIcon,
-  ShoreIcon,
-  SpinningIcon,
-} from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons';
-import { BoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/boat';
 import { CircleButton, Dropdown, Icon, ScrollButtonsContainer } from '@/new-architecture/shared';
 import { DraggableModal } from '@/new-architecture/shared/modal';
-import { IconMode } from '@/new-architecture/booking/shared/icon-mode';
-
-const wh100d = '100dvw 100dvh';
 
 const SORT_TYPES = {
   TIME: { label: 'По времени', value: 'time' },
@@ -205,12 +180,10 @@ export const ReservationPages = () => {
           id,
           startDate,
           endDate,
-          user: { name, avatar, country, town },
+          user: { name, avatar, country, town, surname },
           sections,
         } = item ?? {};
-        const transformedPlaceOfNames = sections[0].place.map(el => {
-          return PlaceTypes[el?.name];
-        });
+        const transformedPlaceOfNames = sections[0].place.map(el => PlaceTypes[el?.name]);
 
         sections[0].icon = IconMode('white', sections[0]);
         sections[0].type = transformedPlaceOfNames.join(' ');
@@ -221,6 +194,7 @@ export const ReservationPages = () => {
           endDate: new Date(endDate),
           avatar: avatar?.url ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${avatar?.url}` : null,
           name,
+          surname,
           location: `${country} ${town}`,
           sector: sections[0],
         });
@@ -232,6 +206,7 @@ export const ReservationPages = () => {
 
   const renderCalendar = horizontal => (
     <Calendar
+      isStartMove
       monthsBackward={
         reservationStatus === ReservationStatusForMenu.PAST ||
         reservationStatus === ReservationStatusForMenu.CANCELLED ||
@@ -242,7 +217,7 @@ export const ReservationPages = () => {
       monthsUpForward={24}
       isPreviousDates
       value={calendarData}
-      ownerView
+      ownerView={true}
       onController={setController}
       startTime={null}
       endTime={null}
@@ -352,17 +327,7 @@ export const ReservationPages = () => {
 
   return (
     <main style={{ background: 'none', borderTopWidth: px(1) }}>
-      <div
-        style={{
-          position: 'fixed',
-          width: px(320),
-          height: '100dvh',
-          backgroundImage: `linear-gradient(to right, black, #13125E)`,
-          backgroundRepeat: 'no-repeat',
-          backgroundSize: wh100d,
-          zIndex: -1,
-        }}
-      />
+      <BlueBackground />
       <Header
         topPadding={10}
         topMargin={0}
@@ -416,7 +381,8 @@ export const ReservationPages = () => {
                 viewBox="0 0 24 23.61"
                 width={px(24)}
                 height={px(23.61)}
-                color="#ffffff"
+                color={COLORS.white}
+                currentColor={COLORS.white}
               />
             </button>
             <button
@@ -431,8 +397,8 @@ export const ReservationPages = () => {
                   viewBox="0 0 8 30"
                   width={px(10)}
                   height={px(28)}
-                  color="#ffffff"
-                  fill="#FFFFFF"
+                  color={COLORS.white}
+                  fill={COLORS.white}
                 />
               ) : (
                 <Icon
@@ -440,8 +406,8 @@ export const ReservationPages = () => {
                   viewBox="0 0 30 8"
                   width={px(28)}
                   height={px(10)}
-                  color="#ffffff"
-                  fill="#FFFFFF"
+                  color={COLORS.white}
+                  fill={COLORS.white}
                 />
               )}
             </button>
@@ -480,17 +446,7 @@ export const ReservationPages = () => {
           isLine={false}
         >
           <div>
-            <div
-              style={{
-                position: 'fixed',
-                width: px(320),
-                height: '100dvh',
-                backgroundImage: `linear-gradient(to right, black, #13125E)`,
-                backgroundRepeat: 'no-repeat',
-                backgroundSize: wh100d,
-                zIndex: -1,
-              }}
-            />
+            <BlueBackground />
             <Header
               headerTitleText="Бронирования"
               topMargin={0}
@@ -528,7 +484,7 @@ export const ReservationPages = () => {
                   viewBox="0 0 20 19"
                 />
               </div>
-              <h4 style={{ fontSize: px(32), color: 'white', opacity: '50%' }}>Сортировка</h4>
+              <h4 style={{ fontSize: px(32), color: COLORS.white, opacity: '50%' }}>Сортировка</h4>
             </div>
             <div
               style={{
@@ -563,7 +519,7 @@ export const ReservationPages = () => {
                 >
                   <span
                     style={{
-                      color: 'white',
+                      color: COLORS.white,
                       fontSize: px(20),
                       opacity: sortSelectedValue.value === item?.value ? '100%' : '50%',
                     }}
@@ -711,15 +667,15 @@ export const ReservationPages = () => {
         isDatePeriod
         id={dataPickerId}
         onClick={e => {
-          if (event.target.type !== 'button' && dataPickerId === 1) {
+          if (e.target.type !== 'button' && dataPickerId === 1) {
             setDataPickerId(0);
           }
 
-          if (event.target.type !== 'button' && dataPickerId === 0) {
+          if (e.target.type !== 'button' && dataPickerId === 0) {
             setDataPickerId(1);
           }
 
-          if (event.target.type === 'button') {
+          if (e.target.type === 'button') {
             const monthMap = {
               Январь: '1',
               Февраль: '2',

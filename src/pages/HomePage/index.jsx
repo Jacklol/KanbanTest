@@ -109,7 +109,7 @@ export const HomePage = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const { scrollTop } = document.documentElement;
+      const { scrollTop, scrollHeight } = document.documentElement;
       if (scrollTop > prevScrollTop.current + 3) {
         setScrollActive(false);
       } else if (scrollTop < prevScrollTop.current - 1) {
@@ -117,7 +117,7 @@ export const HomePage = () => {
       }
       prevScrollTop.current = scrollTop;
 
-      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollableHeight = scrollHeight - window.innerHeight;
       setScrollActiveBottom(window.scrollY >= scrollableHeight - 800);
     };
     window.addEventListener('scroll', handleScroll);

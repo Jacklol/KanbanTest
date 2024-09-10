@@ -1,13 +1,22 @@
 import { COLORS } from '@colors';
 import { Slider } from '@components';
-import Icon from '@components/Icon';
-import TypesIcon from '@types/TypesIcon';
+import { Icon } from '@components/Icon';
+import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import React, { useMemo, useState } from 'react';
 
+import {
+  ObjectTypeFishingLocalization,
+  ObjectTypeRestLocalization,
+} from '@/new-architecture/constants/booking-characteristics-localization/object-type';
+import { RefundsLocalization } from '@/new-architecture/constants/booking-characteristics-localization/refunds';
+import { PriceRateTypes } from '@/new-architecture/constants/price-rates';
+import { PenaltiesLocalization } from '@/new-architecture/constants/price-rates-localization/penalties';
+import { PriceRatesLocalization } from '@/new-architecture/constants/price-rates-localization/price-rates';
 import { FieldGroupView } from '@/new-architecture/object/components/object-offers-modal/components';
 import {
   additionalConditionsForFishing,
+  conditionsSector,
   disciplines,
   discounts,
   fishingTypes,
@@ -26,14 +35,6 @@ import {
 } from './constants/object-type-characteristics';
 import { eyeDarkButtonStyle } from './styles';
 import { getFacilityItemsFishing, getFacilityItemsRest } from './utils/facility-characteristics';
-import {
-  ObjectTypeFishingLocalization,
-  ObjectTypeRestLocalization,
-} from '@/new-architecture/constants/booking-characteristics-localization/object-type';
-import { PriceRatesLocalization } from '@/new-architecture/constants/price-rates-localization/price-rates';
-import { PenaltiesLocalization } from '@/new-architecture/constants/price-rates-localization/penalties';
-import { RefundsLocalization } from '@/new-architecture/constants/booking-characteristics-localization/refunds';
-import { PriceRateTypes } from '@/new-architecture/constants/price-rates';
 
 const BookingCharacteristics = ({
   photos = [],
@@ -50,6 +51,14 @@ const BookingCharacteristics = ({
   const landscapeItems = useMemo(
     () => landscape.filter(item => characteristics?.landscape?.includes(item?.value)),
     [characteristics?.landscape],
+  );
+
+  const conditionsItems = useMemo(
+    () =>
+      locationType === LocationTypes.FISHING && characteristics?.conditions?.length > 0
+        ? conditionsSector.filter(item => characteristics?.conditions.includes(item?.value))
+        : [],
+    [locationType, characteristics?.conditions],
   );
 
   const objectTypeItems = useMemo(() => {
@@ -271,7 +280,7 @@ const BookingCharacteristics = ({
         valueColor: COLORS.strongLimeGreen,
       });
     }
-    if (refund75) {
+    if (refund75?.length > 0) {
       result.push({
         label: RefundsLocalization[75],
         value: refund75,
@@ -280,7 +289,7 @@ const BookingCharacteristics = ({
         valueColor: COLORS.strongLimeGreen,
       });
     }
-    if (refund50) {
+    if (refund50?.length > 0) {
       result.push({
         label: RefundsLocalization[50],
         value: refund50,
@@ -288,7 +297,7 @@ const BookingCharacteristics = ({
         fontSize,
       });
     }
-    if (refund0) {
+    if (refund0?.length > 0) {
       result.push({
         label: RefundsLocalization[0],
         value: refund0,
@@ -419,8 +428,11 @@ const BookingCharacteristics = ({
               Характеристики
             </p>
             <div className="container flex flex-col" style={{ gap: px(40), padding: 0 }}>
-              {characteristics?.landscape?.length > 0 ? (
+              {landscapeItems?.length > 0 ? (
                 <FieldGroupView title="Ландшафт" items={landscapeItems} scrollDisable />
+              ) : null}
+              {conditionsItems?.length > 0 ? (
+                <FieldGroupView title="Условия на месте" items={landscapeItems} scrollDisable />
               ) : null}
               {objectTypeItems.length > 0 ? (
                 <FieldGroupView title="Тип объекта" items={objectTypeItems} scrollDisable />

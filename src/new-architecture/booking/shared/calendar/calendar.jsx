@@ -69,6 +69,7 @@ export const Calendar = ({
   isPreviousDates = false,
   offsetTop: wrapperOffsetTop = 0,
   noScroll = false,
+  isStartMove = false,
 }) => {
   const wrapperRef = useRef(null);
   const [monthsSwiper, setMonthsSwiper] = useState(null);
@@ -364,12 +365,11 @@ export const Calendar = ({
     setEndDate(null);
   }, [ownerView, isNextDay, multiple]);
 
-  // TODO: remove during support
-  //  INFO: agreed with the client to disable calendar rewind to the current date
-
-  // useEffect(() => {
-  //   jumpToDate(today, false);
-  // }, [today, jumpToDate]);
+  useEffect(() => {
+    if (isStartMove) {
+      jumpToDate(today, false);
+    }
+  }, [today, jumpToDate]);
 
   useEffect(
     () =>

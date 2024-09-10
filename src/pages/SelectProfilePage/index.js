@@ -1,23 +1,27 @@
+import { addActiveObjectId, addActiveType, logout } from '@actions/auth';
+import { getCompetitionCabinetByProfile } from '@actions/competition';
+import { cancelDeleteCabinet } from '@actions/competition/thunks/cancel-delete-cabinet';
+import { cancelDelete, getEvents } from '@actions/event';
+import { cancelDeleteGuideCabinet, getGuideCabinetByProfile } from '@actions/guide';
+import { getProfile, getProfileById } from '@actions/profile';
+import { Button, CustomAlert, LoaderComponent } from '@components';
+import { Header } from '@components/header';
+import { Icon } from '@components/Icon';
+import { profileTypes } from '@constants/Component';
+import { px } from '@constants/Px';
+import { authActiveIdSelector, authActiveType } from '@selectors/auth';
+import { competitionsSelector } from '@selectors/competition';
+import { eventsSelector } from '@selectors/event';
+import { guidesSelector } from '@selectors/guide';
+import { profileSelector } from '@selectors/profile';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link, useLocation } from 'react-router-dom';
 
-import { addActiveObjectId, addActiveType, logout } from '../../actions/auth';
-import { getCompetitionCabinetByProfile } from '../../actions/competition';
-import { cancelDeleteCabinet } from '../../actions/competition/thunks/cancel-delete-cabinet';
-import { cancelDelete, getEvents } from '../../actions/event';
-import { cancelDeleteGuideCabinet, getGuideCabinetByProfile } from '../../actions/guide';
-import { getProfile, getProfileById } from '../../actions/profile';
-import { Button, CustomAlert, LoaderComponent } from '../../components';
-import { Header } from '../../components/header';
-import { Icon } from '../../components/Icon';
-import { px } from '../../constants/Px';
-import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
-import { competitionsSelector } from '../../selectors/competition';
-import { eventsSelector } from '../../selectors/event';
-import { guidesSelector } from '../../selectors/guide';
-import { profileSelector } from '../../selectors/profile';
+import { cabinetStatusTypes } from '@/new-architecture/constants/types';
+
+const ACTIVE_ID = 100_000_000;
 
 export const SelectProfile = () => {
   const dispatch = useDispatch();
@@ -58,29 +62,32 @@ export const SelectProfile = () => {
   }
 
   const PROFILE = events
-    ? [{ id: 100_000_000, name: profile?.name, iconName: '' }]
+    ? [{ id: ACTIVE_ID, name: profile?.name, iconName: '' }]
         ?.concat(
           profile?.administered
-            ?.filter(item => item.status === 'ACTIVE')
-            ?.map(admin => ({ ...admin.profile, type: 'administeredProfile' })),
+            ?.filter(item => item.status === cabinetStatusTypes.ACTIVE)
+            ?.map(admin => ({ ...admin.profile, type: profileTypes.ADMINISTERED_PROFILE })),
         )
         ?.concat(
-          profile?.EventAdmin?.filter?.(item => item.eventAdminStatus === 'ACTIVE')
+          profile?.EventAdmin?.filter?.(item => item.eventAdminStatus === cabinetStatusTypes.ACTIVE)
             ?.filter(item => !events.map(ev => ev.id).includes(item.eventId))
-            ?.map(admin => ({ ...admin.event, type: 'administeredObject' })),
+            ?.map(admin => ({ ...admin.event, type: profileTypes.ADMINISTERED_OBJECT })),
         )
-        ?.concat(events?.map(event => ({ ...event, type: 'object' })))
-        ?.concat(competitions?.map(competition => ({ ...competition, type: 'competition' })))
+        ?.concat(events?.map(event => ({ ...event, type: profileTypes.OBJECT })))
+        ?.concat(
+          competitions?.map(competition => ({ ...competition, type: profileTypes.COMPETITION })),
+        )
         ?.concat(
           profile?.competitionAdmim
             ?.filter(item => !competitions?.map(ev => ev.id).includes(item.cabinetId))
-            ?.map(admin => ({ ...admin?.cabinet, type: 'administeredCompetition' })),
+            ?.map(admin => ({ ...admin?.cabinet, type: profileTypes.ADMINISTERED_COMPETITION })),
         )
-        ?.concat(guides?.map(guide => ({ ...guide, type: 'guide' })))
+        ?.concat(guides?.map(guide => ({ ...guide, type: profileTypes.GUIDE })))
         ?.concat(
           profile?.guideAdmin
+            ?.filter?.(item => item.eventAdminStatus === cabinetStatusTypes.ACTIVE)
             ?.filter(item => !guides?.map(ev => ev.id).includes(item.cabinetId))
-            ?.map(admin => ({ ...admin?.cabinet, type: 'administeredGuide' })),
+            ?.map(admin => ({ ...admin?.cabinet, type: profileTypes.ADMINISTERED_GUIDE })),
         )
     : [];
 
@@ -94,21 +101,27 @@ export const SelectProfile = () => {
   };
   const onClickButtonEnter = () => {
     dispatch(addActiveObjectId({ id: active }));
-    if (cabinetType === 'object') dispatch(cancelDelete({ id: active }));
-    if (cabinetType === 'competition') dispatch(cancelDeleteCabinet({ id: active }));
-    if (cabinetType === 'guide') dispatch(cancelDeleteGuideCabinet({ id: active }));
+    if (cabinetType === profileTypes.OBJECT) dispatch(cancelDelete({ id: active }));
+    if (cabinetType === profileTypes.COMPETITION) dispatch(cancelDeleteCabinet({ id: active }));
+    if (cabinetType === profileTypes.GUIDE) dispatch(cancelDeleteGuideCabinet({ id: active }));
     dispatch(addActiveType({ activeType: cabinetType }));
-    if (active === 100_000_000 || cabinetType === 'administeredProfile') navigate('/profile');
-    if (cabinetType === 'object' || cabinetType === 'administeredObject') navigate(`/user-object`);
-    if (cabinetType === 'competition' || cabinetType === 'administeredCompetition')
+    if (active === ACTIVE_ID || cabinetType === profileTypes.ADMINISTERED_PROFILE)
+      navigate('/profile');
+    if (cabinetType === profileTypes.OBJECT || cabinetType === profileTypes.ADMINISTERED_OBJECT)
+      navigate(`/user-object`);
+    if (
+      cabinetType === profileTypes.COMPETITION ||
+      cabinetType === profileTypes.ADMINISTERED_COMPETITION
+    )
       navigate(`/user-competition`);
-    if (cabinetType === 'guide' || cabinetType === 'administeredGuide') navigate(`/user-guide`);
+    if (cabinetType === profileTypes.GUIDE || cabinetType === profileTypes.ADMINISTERED_GUIDE)
+      navigate(`/user-guide`);
   };
 
   useEffect(() => {
     setIsLoading(true);
     if (profile?.id) {
-      if (activeId && activeId !== 100_000_000 && activeType === 'administeredProfile')
+      if (activeId && activeId !== ACTIVE_ID && activeType === profileTypes.ADMINISTERED_PROFILE)
         dispatch(getProfileById({ id: activeId }));
       Promise.all([
         dispatch(getEvents({ profileId: profile?.id })),
@@ -119,7 +132,7 @@ export const SelectProfile = () => {
       dispatch(getProfile());
       setIsLoading(false);
     }
-  }, [profile?.id]);
+  }, [profile?.id, dispatch]);
 
   return (
     <>
@@ -195,7 +208,7 @@ export const SelectProfile = () => {
                 >
                   {item?.name}
                 </div>
-                {item?.deletedAt && (
+                {item?.deletedAt && item?.deletedAt !== null ? (
                   <div className="absolute" style={{ top: px(-7), left: px(-2) }}>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -274,8 +287,8 @@ export const SelectProfile = () => {
                       </g>
                     </svg>
                   </div>
-                )}
-                {item?.status === 'BLOCKED' && (
+                ) : null}
+                {item?.status === cabinetStatusTypes.BLOCKED ? (
                   <div className="absolute" style={{ top: px(-7), left: px(-2) }}>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -348,7 +361,7 @@ export const SelectProfile = () => {
                       </g>
                     </svg>
                   </div>
-                )}
+                ) : null}
               </div>
             ))}
             <div
@@ -383,7 +396,7 @@ export const SelectProfile = () => {
                 Выйти
               </Button>
             </div>
-            {!activeType && (
+            {activeType === undefined ? (
               <Link to="/profile#registration">
                 <p
                   style={{
@@ -391,14 +404,14 @@ export const SelectProfile = () => {
                     lineHeight: px(20),
                     marginTop: px(20),
                   }}
-                  className="font-normal  text-[#0A84FE]"
+                  className="font-normal text-[#0A84FE]"
                 >
                   Регистрация нового Объекта или Услуги
                 </p>
               </Link>
-            )}
+            ) : null}
 
-            {showAlert && (
+            {showAlert === true ? (
               <CustomAlert
                 onClickButtonSubmit={onClickButtonSubmit}
                 // eslint-disable-next-line react/jsx-no-bind
@@ -407,7 +420,7 @@ export const SelectProfile = () => {
                 buttonLeftText="Отмена"
                 buttonRightText="Выйти"
               />
-            )}
+            ) : null}
           </div>
         </main>
       </div>

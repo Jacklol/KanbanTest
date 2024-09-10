@@ -26,7 +26,8 @@ export const EditProfilePage = () => {
   useEffect(() => {
     // eslint-disable-next-line sonarjs/no-duplicate-string
     if (hash.includes('#') && !hash.includes('#registration-card')) {
-      window.location.href = '#contacts';
+      if (hash === '#contacts') window.location.href = '#contacts';
+      if (hash === '#terms') window.location.href = '#terms';
       return;
     }
 

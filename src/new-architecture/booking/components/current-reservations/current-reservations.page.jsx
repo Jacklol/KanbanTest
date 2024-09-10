@@ -1,9 +1,9 @@
 import ad7Image from '@assets/images/ads/7.png';
 import { ClosePopupLine } from '@assets/svgs/close-popup-line';
-import TypesIcon from '@types/TypesIcon';
+import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { isArray } from 'lodash';
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import {
@@ -16,6 +16,7 @@ import {
 import { useBooking } from '@/new-architecture/booking/hooks';
 import { Calendar } from '@/new-architecture/booking/shared/calendar';
 import { Clock } from '@/new-architecture/booking/shared/clock';
+import { IconMode } from '@/new-architecture/booking/shared/icon-mode';
 import {
   AlcoveIcon,
   AwningIcon,
@@ -42,8 +43,8 @@ import { BoatIcon } from '@/new-architecture/profile/offers/components/fishing-m
 import { Icon } from '@/new-architecture/shared';
 
 import { DraggableModal } from '../../../shared/modal';
+import { BlueBackground } from '../../shared/blue-background/blue-background';
 import { OpportunityFeed } from '../../shared/opportunity-feed/opportunity-feed';
-import { IconMode } from '@/new-architecture/booking/shared/icon-mode';
 
 export const CurrentReservations = () => {
   const {
@@ -54,6 +55,16 @@ export const CurrentReservations = () => {
   const isUserOwnerObject = object ? object?.createdById === user?.id : activeType;
   const [controller, setController] = useState(null);
   const currentTime = new Date();
+
+  useLayoutEffect(() => {
+    setTimeout(() => {
+      setCalendarData({
+        endDate: new Date(),
+        startDate: new Date(),
+      });
+    }, 1000);
+  }, []);
+
   const moveToReservationsPage = () => {
     if (activeType) {
       navigate(`/booking/${object?.id}/reservations`);
@@ -115,23 +126,21 @@ export const CurrentReservations = () => {
        * Filter CURRENT startDate < now date
        */
       if (reservationStatus === ReservationStatusForMenu.CURRENT) {
-        reservatonsFound = reservatonsFound.filter(item => {
-          return (
+        reservatonsFound = reservatonsFound.filter(
+          item =>
             item?.status === ReservationStatus.START ||
             (item?.status === ReservationStatus.CONFIRMED &&
               new Date(item.startDate) < new Date() &&
-              new Date(item.endDate) > new Date())
-          );
-        });
+              new Date(item.endDate) > new Date()),
+        );
       }
 
       if (calendarData?.startDate && calendarData?.endDate) {
-        reservatonsFound = reservatonsFound.filter(item => {
-          return (
+        reservatonsFound = reservatonsFound.filter(
+          item =>
             new Date(item.startDate) >= new Date(calendarData?.startDate) &&
-            new Date(item.startDate) <= new Date(calendarData.endDate)
-          );
-        });
+            new Date(item.startDate) <= new Date(calendarData.endDate),
+        );
       }
 
       // eslint-disable-next-line no-restricted-syntax
@@ -146,9 +155,7 @@ export const CurrentReservations = () => {
           priceRate,
         } = item ?? {};
 
-        const transformedPlaceOfNames = sections[0].place.map(el => {
-          return PlaceTypes[el?.name];
-        });
+        const transformedPlaceOfNames = sections[0].place.map(el => PlaceTypes[el?.name]);
 
         sections[0].icon = IconMode('white', sections[0]);
         sections[0].type = transformedPlaceOfNames.join(' ');
@@ -207,17 +214,7 @@ export const CurrentReservations = () => {
               backgroundImage: `linear-gradient(to right, black, #13125E)`,
             }}
           />
-          <div
-            style={{
-              position: 'fixed',
-              width: px(320),
-              height: '100dvh',
-              backgroundImage: `linear-gradient(to right, black, #13125E)`,
-              backgroundRepeat: 'no-repeat',
-              backgroundSize: '100dvw 100dvh',
-              zIndex: -1,
-            }}
-          />
+          <BlueBackground />
         </div>
         <div
           style={{
@@ -270,11 +267,12 @@ export const CurrentReservations = () => {
               onPinClick={handlePinClick}
             />
             <Calendar
+              isStartMove
               monthsBackward={1}
               monthsUpForward={24}
               isPreviousDates
               value={calendarData}
-              ownerView={false}
+              ownerView
               onController={setController}
               startTime={null}
               endTime={null}

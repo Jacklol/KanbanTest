@@ -5,6 +5,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 
 import { Icon } from '../icon';
 
+const DROPDOWN_ITEM_HEIGHT = 60;
+
 export const Dropdown = ({
   items,
   value: defaultValue,
@@ -23,7 +25,7 @@ export const Dropdown = ({
 
   const filteredItems = useMemo(
     () => (items?.length > 0 ? items.filter(i => i?.label !== selectedItem?.label) : []),
-    [items],
+    [items, selectedItem?.label],
   );
 
   useEffect(() => {
@@ -67,14 +69,14 @@ export const Dropdown = ({
       </div>
       {isOpen === true && filteredItems.length > 0 ? (
         <div
-          className="w-full"
+          className={`w-full ${light ? 'backdrop-blur-md' : null}`}
           style={{
             position: 'absolute',
             zIndex: 3,
-            maxHeight: px(60 * 3),
+            maxHeight: px(DROPDOWN_ITEM_HEIGHT * 4),
             top: px(79),
             overflowY: 'auto',
-            ...(light === true ? { backdropFilter: `blur(10px)` } : { background: COLORS.white }),
+            ...(light === true ? undefined : { background: COLORS.white }),
           }}
         >
           {filteredItems.map(item => (
@@ -90,7 +92,7 @@ export const Dropdown = ({
                 setIsOpen(false);
               }}
               style={{
-                height: px(60),
+                height: px(DROPDOWN_ITEM_HEIGHT),
                 paddingLeft: px(18),
                 paddingRight: px(18),
               }}

@@ -11,6 +11,7 @@ import { ClockFace } from '@/new-architecture/booking/shared/clock/components';
 import { Icon } from '@/new-architecture/shared';
 
 import { DraggableModal } from '../../../shared/modal';
+import BlueBackground from '../../shared/blue-background/blue-background';
 
 export const BookingMenu = () => {
   const navigate = useNavigate();
@@ -53,17 +54,7 @@ export const BookingMenu = () => {
             position: 'relative',
           }}
         >
-          <div
-            style={{
-              position: 'fixed',
-              width: px(320),
-              height: '100dvh',
-              backgroundImage: `linear-gradient(to right, black, #13125E)`,
-              backgroundRepeat: 'no-repeat',
-              backgroundSize: '100dvw 100dvh',
-              zIndex: -1,
-            }}
-          />
+          <BlueBackground />
         </div>
         <div
           style={{

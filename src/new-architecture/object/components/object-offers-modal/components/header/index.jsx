@@ -36,7 +36,7 @@ export const ObjectOffersModalHeader = ({ title, onPointerDown }) => {
             backgroundColor: 'white',
           }}
         >
-          {logoUrl ? (
+          {logoUrl?.length > 0 ? (
             <button
               type="button"
               className="shadow-md"
@@ -53,7 +53,14 @@ export const ObjectOffersModalHeader = ({ title, onPointerDown }) => {
                 style={{ objectFit: 'cover', width: px(45), height: px(45) }}
               />
             </button>
-          ) : null}
+          ) : (
+            <div
+              style={{
+                width: px(45),
+                height: px(45),
+              }}
+            />
+          )}
           <p
             style={{ marginTop: px(7), fontSize: px(20), lineHeight: px(26) }}
             className="text-center font-light"

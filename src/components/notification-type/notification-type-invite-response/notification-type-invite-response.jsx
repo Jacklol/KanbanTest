@@ -1,32 +1,34 @@
+import { px } from '@constants/Px';
+import { format2DigitDate } from '@utils';
 import React, { useMemo } from 'react';
-import { useNavigate } from 'react-router';
 
-import { px } from '../../../constants/Px';
-import { format2DigitDate, formatCreditCardNumber } from '../../../new-architecture/utils';
-import { TypesIcon } from '../../../types/TypesIcon';
-import { Icon } from '../../Icon';
+import { CartTypeRu } from '@/new-architecture/booking/constants/types';
+import { CardTypes } from '@/new-architecture/constants/card-types';
 
 export const NotificationTypeInviteResponse = ({ item }) => {
-  const navigate = useNavigate();
-
   const notificationMessage = useMemo(
     () => ({
-      eventName: item?.body?.eventName ? `Объект: ${item?.body?.eventName}` : '',
-      cardName: item?.body?.cardName ? `Имя карты: ${item?.body?.cardName}` : '',
-      cardType: item?.body?.cardType
-        ? `Вид карты: ${
-            item?.body?.cardType === 'CLUB'
-              ? 'Клубная'
-              : item?.body?.cardType === 'DISCOUNT'
-                ? 'Скидочная'
-                : 'Льготная'
-          }`
-        : '',
-      cardStatus: item?.body?.cardStatus ? `Статус карты: ${item?.body?.cardStatus}%` : '',
-      cardActiveDate: item?.body?.cardActiveDate
-        ? `Срок действия карты: ${format2DigitDate(item?.body?.openUntill)}`
-        : '',
-      message: item?.body?.message || '',
+      eventName: item?.body?.eventName?.length > 0 ? `Объект: ${item?.body?.eventName}` : '',
+      cardName: item?.body?.cardName?.length > 0 ? `Имя карты: ${item?.body?.cardName}` : '',
+      cardType:
+        item?.body?.cardType?.length > 0
+          ? `Вид карты: ${
+              item?.body?.cardType === CardTypes.CLUB
+                ? CartTypeRu.CLUB
+                : item?.body?.cardType === CardTypes.DISCOUNT
+                  ? CartTypeRu.DISCOUNT
+                  : CartTypeRu.PREFERENTIAL
+            }`
+          : '',
+      cardStatus:
+        item?.body?.cardStatus?.length > 0 ? `Статус карты: ${item?.body?.cardStatus}%` : '',
+      cardActiveDate:
+        item?.body?.cardActiveDate?.length > 0
+          ? item?.body?.cardActiveDate === 'Бессрочно'
+            ? 'Срок действия карты: Бессрочно'
+            : `Срок действия карты: ${format2DigitDate(item?.body?.openUntill)}`
+          : '',
+      message: item?.body?.message?.length > 0 ? item?.body?.message : '',
     }),
     [item],
   );

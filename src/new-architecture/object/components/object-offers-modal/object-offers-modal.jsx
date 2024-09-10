@@ -1,7 +1,9 @@
 import offersBackground from '@assets/images/offers-bg.png';
+import { COLORS } from '@colors';
 import { Slider } from '@components/slider';
 import checkBookingAvailability from '@helpers/booking/checkBookingAvailability';
 import { profileSelector } from '@selectors/profile';
+import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
@@ -16,11 +18,11 @@ import {
   ObjectTypeFishingLocalization,
   ObjectTypeRestLocalization,
 } from '@/new-architecture/constants/booking-characteristics-localization/object-type';
+import { RefundsLocalization } from '@/new-architecture/constants/booking-characteristics-localization/refunds';
+import { sortOptions } from '@/new-architecture/constants/sort-options';
 import { CircleButton, Dropdown, Modal, ScrollButtonsContainer } from '@/new-architecture/shared';
+import { Icon } from '@/new-architecture/shared/icon';
 
-import { TypesIcon } from '../../../../types/TypesIcon';
-import { sortOptions } from '../../../constants/sort-options';
-import { Icon } from '../../../shared/icon';
 import { useObject } from '../../hooks';
 import {
   FieldGroupView,
@@ -114,6 +116,44 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     () => object?.createdById === profile?.id,
     [profile?.id, object?.createdById],
   );
+
+  const refundItems = useMemo(() => {
+    const result = [];
+    const { refund100, refund75, refund50, refund0 } = currentSector?.accessGroup || {};
+
+    if (refund100?.length > 0) {
+      result.push({
+        label: RefundsLocalization[100],
+        value: refund100,
+        checkBox: false,
+        valueColor: COLORS.strongLimeGreen,
+      });
+    }
+    if (refund75?.length > 0) {
+      result.push({
+        label: RefundsLocalization[75],
+        value: refund75,
+        checkBox: false,
+        valueColor: COLORS.strongLimeGreen,
+      });
+    }
+    if (refund50?.length > 0) {
+      result.push({
+        label: RefundsLocalization[50],
+        value: refund50,
+        checkBox: false,
+      });
+    }
+    if (refund0?.length > 0) {
+      result.push({
+        label: RefundsLocalization[0],
+        value: refund0,
+        checkBox: false,
+      });
+    }
+    result.push({ label: RefundsLocalization['100_REFUSAL'], checkBox: 'green' });
+    return result;
+  }, [currentSector?.accessGroup]);
 
   useEffect(() => {
     if (show) {
@@ -995,33 +1035,18 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       ]}
                     />
                   )}
-                  {currentSector?.accessGroup?.refund50 && currentSector?.accessGroup?.refund0 && (
+                  {refundItems?.length > 0 ? (
                     <FieldGroupView
                       title="Возврат денег"
-                      options={{ fontLabel: 15, subtitle: 'При бронировании.', noHide: true }}
-                      items={[
-                        { label: '100 % возврат за (часов)', value: '120', checkBox: false },
-                        // eslint-disable-next-line sonarjs/no-duplicate-string
-                        {
-                          label: `75% возврат в период (часов)`,
-                          value: '72',
-                          checkBox: false,
-                        },
-                        currentSector?.accessGroup?.refund50 && {
-                          label: `50 % возврат за (часов)`,
-                          value: `${currentSector?.accessGroup?.refund50}` || '48',
-                          checkBox: false,
-                        },
-                        currentSector?.accessGroup?.refund0 && {
-                          label: '0 % возврат за менее (часов)',
-                          value: `${currentSector?.accessGroup?.refund0}` || '24',
-                          checkBox: false,
-                        },
-                        { label: '100 % при отказе в заезде', checkBox: 'green' },
-                      ]}
+                      options={{
+                        fontLabel: 15,
+                        subtitle: 'При бронировании. Период',
+                        noHide: true,
+                      }}
+                      items={refundItems}
                     />
-                  )}
-                  {currentSector?.accessGroup?.discounts.length > 0 && (
+                  ) : null}
+                  {currentSector?.accessGroup?.discounts?.length > 0 ? (
                     <FieldGroupView
                       title="Скидки при бронировании"
                       options={{ fontLabel: 20, noHide: true }}
@@ -1029,8 +1054,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         currentSector?.accessGroup?.discounts?.includes(item?.value),
                       )}
                     />
-                  )}
-                  {currentSector?.accessGroup?.booking.length > 0 && (
+                  ) : null}
+                  {currentSector?.accessGroup?.booking.length > 0 ? (
                     <FieldGroupView
                       title="Бронирование при наличии"
                       options={{ fontLabel: 20, noHide: true }}
@@ -1038,10 +1063,10 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         currentSector?.accessGroup?.booking?.includes(item?.value),
                       )}
                     />
-                  )}
+                  ) : null}
                 </div>
               </div>
-              {currentSector?.description && (
+              {currentSector?.description?.length > 0 ? (
                 <div style={{ paddingTop: px(20) }}>
                   <p
                     className="container text-[#ffffff]"
@@ -1057,7 +1082,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     {currentSector?.description}
                   </p>
                 </div>
-              )}
+              ) : null}
             </div>
             {isBookingAvailable ? (
               <ScrollButtonsContainer>

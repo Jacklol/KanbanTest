@@ -6,6 +6,7 @@ import 'swiper/scss';
 
 import { COLORS } from '@colors';
 import { HeroSearch } from '@components/hero-search';
+// eslint-disable-next-line import/no-cycle
 import { SliderModal } from '@components/SliderModal';
 import { StateContext } from '@components/state-provider';
 import { StyledVideo } from '@components/styled-video';
@@ -13,7 +14,7 @@ import { px } from '@constants/Px';
 import { authActiveIdSelector } from '@selectors/auth';
 import { emptyIndexObjectSelector } from '@selectors/get-event';
 import { TypesIcon } from '@types/TypesIcon';
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { Autoplay, Navigation, Pagination } from 'swiper/modules';
@@ -24,6 +25,38 @@ import { CircleButton } from '@/new-architecture/shared';
 const SliderModes = {
   Page: 'page',
   Modal: 'modal',
+};
+
+const ImgTypes = {
+  YOUTUBE: 'youtube',
+  IMAGE: 'image',
+  BLUE_BG: 'blueBg',
+  LOGO: 'LOGO',
+  POSTCARD: 'POSTCARD',
+  GAME: 'GAME',
+  SERVICE: 'SERVICE',
+  RECREATION: 'RECREATION',
+  GALLERY: 'GALLERY',
+  MAP: 'MAP',
+  SCHEMA: 'SCHEMA',
+};
+
+const EmptyIndexCircleButton = (emptyIndex = 0, onClick = () => {}) => {
+  if (emptyIndex !== -1) {
+    return (
+      <CircleButton
+        onClick={onClick}
+        icon={{
+          type: TypesIcon.ADDPLUS,
+          // eslint-disable-next-line sonarjs/no-duplicate-string
+          viewBox: '0 0 26.95 26.95',
+          width: px(26.95),
+          height: px(26.95),
+          fill: COLORS.blueVivid,
+        }}
+      />
+    );
+  }
 };
 
 export const Slider = ({
@@ -111,29 +144,43 @@ export const Slider = ({
     }
   };
 
+  const navigationSwiper = useMemo(
+    () =>
+      screenWidthHorizontal
+        ? {
+            prevEl: '.popup-arrow-prev',
+            nextEl: '.popup-arrow-next',
+          }
+        : {
+            prevEl: '.swiper-button-prev',
+            nextEl: '.swiper-button-next',
+          },
+    [screenWidthHorizontal],
+  );
+
+  const classNameSwiper = useMemo(
+    () => `home_page-hero   ${(screenWidthVertical || screenWidthHorizontal) && 'horizontal'}`,
+    [screenWidthVertical, screenWidthHorizontal],
+  );
+
+  const emptyIndexCircleButtonHander = () => {
+    setIndex(emptyIndex);
+    handleShow();
+    setStyledComponent('Attachment');
+  };
+
   return (
     <>
       <Swiper
         loop={loop}
+        /* eslint-disable-next-line no-return-assign */
         onSwiper={instance => (swiper.current = instance)}
         /* autoplay={{ delay: 3000, disableOnInteraction: false }} */
         spaceBetween={0}
         modules={[Navigation, Pagination, Autoplay]}
         pagination={{ clickable: true }}
-        navigation={
-          screenWidthHorizontal
-            ? {
-                prevEl: '.popup-arrow-prev',
-                nextEl: '.popup-arrow-next',
-              }
-            : {
-                prevEl: '.swiper-button-prev',
-                nextEl: '.swiper-button-next',
-              }
-        }
-        className={`home_page-hero   ${
-          (screenWidthVertical || screenWidthHorizontal) && 'horizontal'
-        }`}
+        navigation={navigationSwiper}
+        className={classNameSwiper}
         initialSlide={index}
         ref={sliderReference}
         onRealIndexChange={element => {
@@ -144,8 +191,8 @@ export const Slider = ({
       >
         {images?.map((img, index_) => (
           // eslint-disable-next-line react/no-array-index-key
-          <SwiperSlide key={index_}>
-            {img.type === 'image' ? (
+          <SwiperSlide key={index_} style={{ overflow: 'hidden' }}>
+            {img.type === ImgTypes.IMAGE ? (
               <img
                 src={img.src}
                 className="slider__image"
@@ -153,11 +200,15 @@ export const Slider = ({
                 onClick={() => openPopup(index_)}
                 aria-hidden
               />
-            ) : img.type === 'youtube' ? (
+            ) : null}
+
+            {img.type === ImgTypes.YOUTUBE ? (
               <div className="swiper-youtube">
                 <StyledVideo src={img.src} />
               </div>
-            ) : img.type === 'blueBg' ? (
+            ) : null}
+
+            {img.type === ImgTypes.BLUE_BG ? (
               <div
                 className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
                 style={{ height: px(290) }}
@@ -174,6 +225,7 @@ export const Slider = ({
                   }}
                   icon={{
                     type: TypesIcon.PENSIL,
+                    // eslint-disable-next-line sonarjs/no-duplicate-string
                     viewBox: '0 0 18.51 23.873',
                     width: px(18.51),
                     height: px(23.873),
@@ -196,6 +248,7 @@ export const Slider = ({
                     }}
                     icon={{
                       type: TypesIcon.ADDPLUS,
+                      // eslint-disable-next-line sonarjs/no-duplicate-string
                       viewBox: '0 0 26.95 26.95',
                       width: px(26.95),
                       height: px(26.95),
@@ -204,7 +257,9 @@ export const Slider = ({
                   />
                 )}
               </div>
-            ) : img.type === 'LOGO' ? (
+            ) : null}
+
+            {img.type === ImgTypes.LOGO ? (
               <div
                 className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
                 style={{ height: px(290), width: '100%' }}
@@ -223,22 +278,12 @@ export const Slider = ({
                     fill: COLORS.blueVivid,
                   }}
                 />
-                {emptyIndex !== -1 && (
-                  <CircleButton
-                    onClick={() => {
-                      setIndex(emptyIndex);
-                      handleShow();
-                      setStyledComponent('Attachment');
-                    }}
-                    icon={{
-                      type: TypesIcon.ADDPLUS,
-                      viewBox: '0 0 26.95 26.95',
-                      width: px(26.95),
-                      height: px(26.95),
-                      fill: COLORS.blueVivid,
-                    }}
-                  />
-                )}
+                <EmptyIndexCircleButton
+                  emptyIndex={emptyIndex}
+                  onClick={() => {
+                    emptyIndexCircleButtonHander();
+                  }}
+                />
                 <img
                   src={img.src}
                   className="slider__image"
@@ -250,7 +295,9 @@ export const Slider = ({
                   alt={`slider-${index_}`}
                 />
               </div>
-            ) : img.type === 'POSTCARD' ? (
+            ) : null}
+
+            {img.type === ImgTypes.POSTCARD ? (
               <div
                 className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
                 style={{ height: px(290), width: '100%' }}
@@ -269,22 +316,12 @@ export const Slider = ({
                     fill: COLORS.blueVivid,
                   }}
                 />
-                {emptyIndex !== -1 && (
-                  <CircleButton
-                    onClick={() => {
-                      setIndex(emptyIndex);
-                      handleShow();
-                      setStyledComponent('Attachment');
-                    }}
-                    icon={{
-                      type: TypesIcon.ADDPLUS,
-                      viewBox: '0 0 26.95 26.95',
-                      width: px(26.95),
-                      height: px(26.95),
-                      fill: COLORS.blueVivid,
-                    }}
-                  />
-                )}
+                <EmptyIndexCircleButton
+                  emptyIndex={emptyIndex}
+                  onClick={() => {
+                    emptyIndexCircleButtonHander();
+                  }}
+                />
                 <img
                   src={img.src}
                   className="slider__image"
@@ -296,7 +333,9 @@ export const Slider = ({
                   alt={`slider-${index_}`}
                 />
               </div>
-            ) : img.type === 'BANNER' ? (
+            ) : null}
+
+            {img.type === 'BANNER' ? (
               <div
                 className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
                 style={{ height: px(290), width: '100%' }}
@@ -315,22 +354,12 @@ export const Slider = ({
                     fill: COLORS.blueVivid,
                   }}
                 />
-                {emptyIndex !== -1 && (
-                  <CircleButton
-                    onClick={() => {
-                      setIndex(emptyIndex);
-                      handleShow();
-                      setStyledComponent('Attachment');
-                    }}
-                    icon={{
-                      type: TypesIcon.ADDPLUS,
-                      viewBox: '0 0 26.95 26.95',
-                      width: px(26.95),
-                      height: px(26.95),
-                      fill: COLORS.blueVivid,
-                    }}
-                  />
-                )}
+                <EmptyIndexCircleButton
+                  emptyIndex={emptyIndex}
+                  onClick={() => {
+                    emptyIndexCircleButtonHander();
+                  }}
+                />
                 <img
                   src={img.src}
                   className="slider__image"
@@ -341,14 +370,19 @@ export const Slider = ({
                   alt={`slider-${index_}`}
                 />
               </div>
-            ) : img.type === 'GAME' || img.type === 'SERVICE' || img.type === 'RECREATION' ? (
+            ) : null}
+            {img.type === ImgTypes.GAME ||
+            img.type === ImgTypes.SERVICE ||
+            img.type === ImgTypes.RECREATION ? (
               <div
                 className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
                 style={{ height: px(290), width: '100%' }}
               >
                 <CircleButton
                   onClick={() => {
-                    setIndex(img.type === 'GAME' ? 3 : img.type === 'SERVICE' ? 5 : 4);
+                    setIndex(
+                      img.type === ImgTypes.GAME ? 3 : img.type === ImgTypes.SERVICE ? 5 : 4,
+                    );
                     handleShow();
                     setStyledComponent('Attachment');
                   }}
@@ -360,22 +394,12 @@ export const Slider = ({
                     fill: COLORS.blueVivid,
                   }}
                 />
-                {emptyIndex !== -1 && (
-                  <CircleButton
-                    onClick={() => {
-                      setIndex(emptyIndex);
-                      handleShow();
-                      setStyledComponent('Attachment');
-                    }}
-                    icon={{
-                      type: TypesIcon.ADDPLUS,
-                      viewBox: '0 0 26.95 26.95',
-                      width: px(26.95),
-                      height: px(26.95),
-                      fill: COLORS.blueVivid,
-                    }}
-                  />
-                )}
+                <EmptyIndexCircleButton
+                  emptyIndex={emptyIndex}
+                  onClick={() => {
+                    emptyIndexCircleButtonHander();
+                  }}
+                />
                 <img
                   src={img.src}
                   className="slider__image"
@@ -388,7 +412,9 @@ export const Slider = ({
                   alt={`slider-${index_}`}
                 />
               </div>
-            ) : img.type === 'GALLERY' ? (
+            ) : null}
+
+            {img.type === ImgTypes.GALLERY ? (
               <div
                 className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
                 style={{ height: px(290), width: '100%' }}
@@ -434,7 +460,9 @@ export const Slider = ({
                   alt={`slider-${index_}`}
                 />
               </div>
-            ) : img.type === 'MAP' ? (
+            ) : null}
+
+            {img.type === ImgTypes.MAP ? (
               <div
                 className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
                 style={{ height: px(290), width: '100%' }}
@@ -480,7 +508,9 @@ export const Slider = ({
                   alt={`slider-${index_}`}
                 />
               </div>
-            ) : img.type === 'SCHEMA' ? (
+            ) : null}
+
+            {img.type === ImgTypes.SCHEMA ? (
               <div
                 className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
                 style={{ height: px(290), width: '100%' }}
@@ -507,7 +537,9 @@ export const Slider = ({
                   alt={`slider-${index_}`}
                 />
               </div>
-            ) : (
+            ) : null}
+
+            {Object.values(ImgTypes).includes(img.type) ? null : (
               <div
                 className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
                 style={{ height: px(290), width: '100%' }}
@@ -522,21 +554,13 @@ export const Slider = ({
                     fill: COLORS.blueVivid,
                   }}
                 />
-                {emptyIndex !== -1 && (
-                  <CircleButton
-                    onClick={() => {
-                      setIndex(emptyIndex);
-                      handleShow();
-                    }}
-                    icon={{
-                      type: TypesIcon.ADDPLUS,
-                      viewBox: '0 0 26.95 26.95',
-                      width: px(26.95),
-                      height: px(26.95),
-                      fill: COLORS.blueVivid,
-                    }}
-                  />
-                )}
+                <EmptyIndexCircleButton
+                  emptyIndex={emptyIndex}
+                  onClick={() => {
+                    setIndex(emptyIndex);
+                    handleShow();
+                  }}
+                />
                 <img
                   src={img.src}
                   className="slider__image"

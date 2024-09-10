@@ -50,7 +50,7 @@ export const userObjectData = props => [
     width: 16,
     height: 24,
     viewBox: '0 0 16 24',
-    link: 'user-object',
+    link: 'profile/edit#terms',
     bottom: px(23.9),
   },
 

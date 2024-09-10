@@ -41,9 +41,11 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 
+import { attachmentTypes, cabinetStatusTypes } from '@/new-architecture/constants/types';
+import { CircleButton, Icon } from '@/new-architecture/shared';
+import BookingButton from '@/new-architecture/shared/booking-button';
+
 import { LocationTypes } from '../booking/constants/types';
-import { attachmentTypes, cabinetStatusTypes } from '../constants/types';
-import { CircleButton, Icon } from '../shared';
 import { ClubCardsModal } from './components/club-cards-modal/club-cards-modal';
 import { GetDirectionsModal } from './components/get-directions-modal';
 import { ObjectOffersModal } from './components/object-offers-modal';
@@ -333,29 +335,12 @@ export const ObjectPage = () => {
                   className="flex items-center justify-center"
                   style={{ gap: px(10), marginBottom: px(20) }}
                 >
-                  <button
-                    type="button"
-                    className={`flex cursor-pointer items-center 
-                    overflow-hidden border-[1px] 
-                    border-[#0A84FE] bg-white font-normal text-[#0A84FE] 
-                    ${auth === false ? true : isBookingAvailable ? '' : 'opacity-30'}`}
-                    style={{ height: px(50), fontSize: px(20), borderRadius: px(100) }}
+                  <BookingButton
                     onClick={openBooking}
-                    disabled={auth === false ? false : !isBookingAvailable}
+                    disabled={auth === false || isBookingAvailable === false}
                   >
-                    <span
-                      className="flex h-full items-center bg-[#0A84FE]"
-                      style={{ paddingRight: px(9), paddingLeft: px(13) }}
-                    >
-                      <Icon
-                        type={TypesIcon.CHAIR}
-                        width={px(24.1)}
-                        height={px(26.8)}
-                        viewBox="0 0 24.1 26.8"
-                      />
-                    </span>
-                    <span style={{ paddingRight: px(5), paddingLeft: px(10) }}>Бронировать</span>
-                  </button>
+                    Бронировать
+                  </BookingButton>
                   <div>
                     <CircleButton
                       onClick={handleFavourites}

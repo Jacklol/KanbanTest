@@ -472,7 +472,7 @@ export const Filter = () => {
         style={{
           paddingTop: px(61),
           paddingRight: px(15),
-          paddingBottom: px(15),
+          paddingBottom: px(60),
           paddingLeft: px(15),
         }}
       >
