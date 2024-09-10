@@ -82,15 +82,6 @@ export const ReservationPages = () => {
     }
   }, [reservationStatus]);
 
-  useLayoutEffect(() => {
-    setTimeout(() => {
-      setCalendarData({
-        endDate: new Date(),
-        startDate: new Date(),
-      });
-    }, 1000);
-  }, []);
-  
   const getReservations = useMemo(() => {
     // eslint-disable-next-line sonarjs/no-unused-collection
     const reservationArray = [];
@@ -226,7 +217,7 @@ export const ReservationPages = () => {
       monthsUpForward={24}
       isPreviousDates
       value={calendarData}
-      ownerView
+      ownerView={false}
       onController={setController}
       startTime={null}
       endTime={null}
@@ -234,7 +225,8 @@ export const ReservationPages = () => {
         setCalendarData(value);
       }}
       horizontal={horizontal}
-      multiple={reservationStatus !== ReservationStatusForMenu.CURRENT}
+      // multiple={reservationStatus !== ReservationStatusForMenu.CURRENT}
+      multiple={false}
     />
   );
   const getHeaderIcon = () => {
