@@ -6,10 +6,9 @@ import { Checkbox, DatePicker } from '@components';
 import { selectionsDate } from '@constants/Component';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { format } from 'date-fns';
 import { isArray } from 'lodash';
 import moment from 'moment';
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import {
@@ -26,33 +25,8 @@ import { Calendar } from '@/new-architecture/booking/shared/calendar';
 import { Header } from '@/new-architecture/booking/shared/header';
 import { IconMode } from '@/new-architecture/booking/shared/icon-mode';
 import { ReservationList } from '@/new-architecture/booking/shared/reservation-list';
-import {
-  AlcoveIcon,
-  AwningIcon,
-  BathIcon,
-  CageIcon,
-  CanopyIcon,
-  CottageIcon,
-  DinghyIcon,
-  FishingRodIcon,
-  FishMatIcon,
-  FloatIcon,
-  FreeZoneIcon,
-  GrillIcon,
-  HotelIcon,
-  HouseIcon,
-  IceIcon,
-  InstructorIcon,
-  LandingNetIcon,
-  LureIcon,
-  ShoreIcon,
-  SpinningIcon,
-} from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons';
-import { BoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/boat';
 import { CircleButton, Dropdown, Icon, ScrollButtonsContainer } from '@/new-architecture/shared';
 import { DraggableModal } from '@/new-architecture/shared/modal';
-
-const wh100d = '100dvw 100dvh';
 
 const SORT_TYPES = {
   TIME: { label: 'По времени', value: 'time' },
@@ -209,7 +183,6 @@ export const ReservationPages = () => {
           user: { name, avatar, country, town, surname },
           sections,
         } = item ?? {};
-
         const transformedPlaceOfNames = sections[0].place.map(el => PlaceTypes[el?.name]);
 
         sections[0].icon = IconMode('white', sections[0]);
@@ -408,6 +381,7 @@ export const ReservationPages = () => {
                 width={px(24)}
                 height={px(23.61)}
                 color={COLORS.white}
+                currentColor={COLORS.white}
               />
             </button>
             <button
