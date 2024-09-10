@@ -875,8 +875,7 @@ export const SectorSelection = () => {
 
   const getReservationItem = array =>
     array.map(item => {
-      const FORMAT_DATA = 'ddd MMM DD YYYY HH';
-
+      const FORMAT_DATA = 'ddd MMM DD YYYY HH:mm:ss';
       return {
         id: item?.id,
         startDate: new Date(moment(item.startDate).format(FORMAT_DATA)),
@@ -946,8 +945,8 @@ export const SectorSelection = () => {
         },
         iconOpacity: item.type === ReservetionsTypes.SPORT && item.competition === null,
         color:
-          (item?.type === ReservetionsTypes.PAUSE && '#FAFA06') ||
-          (item?.type === ReservetionsTypes.SPORT && '#FE00FF') ||
+          (item?.type === ReservetionsTypes.PAUSE && COLORS.yellowVivid) ||
+          (item?.type === ReservetionsTypes.SPORT && COLORS.magenta) ||
           // TODO: fixed after ask max and alex
           // (item?.type === ReservetionsTypes.DEFAULT &&
           //   isUserOwnerObject &&
@@ -1029,7 +1028,6 @@ export const SectorSelection = () => {
 
     return [];
   }, [objectReservations, selectedSector, multySelectSectors, isUserOwnerObject, navigate]);
-
   const calendarOnchangeHandler = value => {
     /**
      * Resset buttons pause and sport
