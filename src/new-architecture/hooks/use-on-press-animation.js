@@ -3,17 +3,19 @@ import { useCallback, useMemo, useState } from 'react';
 export const useOnPressAnimation = ({ disabled = false }) => {
   const [isPressedIn, setIsPressIn] = useState(false);
 
-  const handlePointerIn = useCallback(() => {
+  const handlePointerDown = useCallback(() => {
     if (disabled === false) {
       setIsPressIn(true);
     }
   }, [disabled]);
 
-  const handlePointerOut = useCallback(() => {
+  const handlePointerUp = useCallback(() => {
     if (disabled === false) {
       setIsPressIn(false);
     }
   }, [disabled]);
+
+  const handlePointerOut = handlePointerUp;
 
   const pressAnimationStyles = useMemo(
     () => ({
@@ -24,5 +26,11 @@ export const useOnPressAnimation = ({ disabled = false }) => {
     [disabled, isPressedIn],
   );
 
-  return { isPressedIn, handlePointerIn, handlePointerOut, pressAnimationStyles };
+  return {
+    isPressedIn,
+    handlePointerDown,
+    handlePointerUp,
+    handlePointerOut,
+    pressAnimationStyles,
+  };
 };

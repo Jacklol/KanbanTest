@@ -23,9 +23,11 @@ export const Button = ({
   onClickAnimationDisabled = false,
   ...props
 }) => {
-  const { isPressedIn, handlePointerIn, handlePointerOut } = useOnPressAnimation({
-    disabled: onClickAnimationDisabled || disabled,
-  });
+  const { isPressedIn, handlePointerDown, handlePointerUp, handlePointerOut } = useOnPressAnimation(
+    {
+      disabled: onClickAnimationDisabled || disabled,
+    },
+  );
 
   return (
     <button
@@ -56,7 +58,8 @@ export const Button = ({
         ...style,
       }}
       onClick={onClick}
-      onPointerDown={handlePointerIn}
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
       onPointerOut={handlePointerOut}
       disabled={disabled}
     >
