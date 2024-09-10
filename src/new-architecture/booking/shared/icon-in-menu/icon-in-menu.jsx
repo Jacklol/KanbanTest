@@ -48,6 +48,8 @@ export const IconInMenu = ({
       );
     }
 
+    // WORKAROUND to show free zone icon with correct size in menu
+    // It is needed because iconMode is the same function for header & icon in menu
     if (
       selectedSector?.place?.includes('free') ||
       multySelectSectors?.some(el => el?.place?.includes('free'))
