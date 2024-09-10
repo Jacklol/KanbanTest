@@ -82,6 +82,15 @@ export const ReservationPages = () => {
     }
   }, [reservationStatus]);
 
+  useLayoutEffect(() => {
+    setTimeout(() => {
+      setCalendarData({
+        endDate: new Date(),
+        startDate: new Date(),
+      });
+    }, 1000);
+  }, []);
+  
   const getReservations = useMemo(() => {
     // eslint-disable-next-line sonarjs/no-unused-collection
     const reservationArray = [];
@@ -206,6 +215,7 @@ export const ReservationPages = () => {
 
   const renderCalendar = horizontal => (
     <Calendar
+      isStartMove
       monthsBackward={
         reservationStatus === ReservationStatusForMenu.PAST ||
         reservationStatus === ReservationStatusForMenu.CANCELLED ||
