@@ -217,7 +217,7 @@ export const ReservationPages = () => {
       monthsUpForward={24}
       isPreviousDates
       value={calendarData}
-      ownerView={true}
+      ownerView
       onController={setController}
       startTime={null}
       endTime={null}
