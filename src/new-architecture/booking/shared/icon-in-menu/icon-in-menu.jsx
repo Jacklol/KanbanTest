@@ -1,10 +1,11 @@
 /* eslint-disable react/jsx-no-useless-fragment */
-import TypesIcon from '@types/TypesIcon';
+import { COLORS } from '@colors';
+import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils/px';
 import React from 'react';
 
-import { Icon } from '../../../shared/icon';
-import { COLORS } from '@colors';
+import { Icon } from '@/new-architecture/shared/icon';
+
 import { IconsType, LocationTypes } from '../../constants/types';
 
 export const IconInMenu = ({
@@ -46,6 +47,12 @@ export const IconInMenu = ({
         />
       );
     }
+
+    if (
+      selectedSector?.place?.includes('free') ||
+      multySelectSectors?.some(el => el?.place?.includes('free'))
+    )
+      return IconsType.FREEZONEICON.icon;
 
     if (selectedSector) return iconMode(COLORS.white);
 

@@ -1592,7 +1592,7 @@ export const SectorSelection = () => {
         >
           <div className="flex h-full flex-col">
             <BlueBackground />
-            <header>
+            <header style={{ backgroundColor: COLORS.white }}>
               <ClosePopupLine
                 style={{
                   paddingTop: px(10),
