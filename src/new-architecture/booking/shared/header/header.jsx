@@ -1,9 +1,10 @@
+import { TypesIcon } from '@types/TypesIcon';
+import { px } from '@utils';
 import React, { useMemo } from 'react';
 import { useNavigate } from 'react-router';
 
-import { TypesIcon } from '../../../../types/TypesIcon';
-import { Icon } from '../../../shared';
-import { px } from '../../../utils';
+import { Icon } from '@/new-architecture/shared';
+
 import { useBooking } from '../../hooks';
 
 export const Header = ({
@@ -17,6 +18,8 @@ export const Header = ({
   showLeftIconElement = true,
   topMargin = 10,
   topPadding = 0,
+  className = '',
+  style,
 }) => {
   const navigate = useNavigate();
   const {
@@ -30,7 +33,7 @@ export const Header = ({
 
   return (
     <div
-      className="flex flex-row content-center items-center justify-between"
+      className={`flex flex-row content-center items-center justify-between ${className}`}
       style={{
         maxHeight: px(60),
         width: '100%',
@@ -41,6 +44,7 @@ export const Header = ({
         paddingLeft: px(15),
         borderColor: '#707070',
         backgroundColor: 'white',
+        ...style,
       }}
     >
       {showLeftBackButton ? (

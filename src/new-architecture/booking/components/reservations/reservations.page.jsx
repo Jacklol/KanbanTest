@@ -326,7 +326,7 @@ export const ReservationPages = () => {
   };
 
   return (
-    <main style={{ background: 'none', borderTopWidth: px(1) }}>
+    <main style={{ background: 'none', borderTopWidth: px(1), borderTopColor: COLORS.white }}>
       <BlueBackground />
       <Header
         topPadding={10}
@@ -335,8 +335,8 @@ export const ReservationPages = () => {
         headerTitleText={ReservationStatusForMenuTranslate[reservationStatus]}
         showLeftIconElement={<div>123</div>}
         leftChildElement={getHeaderIcon()}
+        className="sticky top-0 z-10"
       />
-
       <div
         style={{
           paddingRight: px(14),
