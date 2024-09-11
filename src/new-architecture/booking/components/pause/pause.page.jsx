@@ -1,16 +1,17 @@
 /* eslint-disable no-shadow */
+import { setPause, setSport } from '@actions/booking';
+import { getCompetitions } from '@actions/competition';
+import { deleteReservation, updateReservation } from '@api/booking';
+import { COLORS } from '@colors';
+import { PeriodDatepicker, Switch } from '@components';
+import { getDaysInMonth, selectionsDate, timeDate } from '@constants/Component';
+import { listOfCompetitionsSelector } from '@selectors/competition';
 import { px } from '@utils';
 import moment from 'moment';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { setPause, setSport } from '../../../../actions/booking';
-import { getCompetitions } from '../../../../actions/competition';
-import { deleteReservation, updateReservation } from '../../../../api/booking';
-import { PeriodDatepicker, Switch } from '../../../../components';
-import { getDaysInMonth, selectionsDate, timeDate } from '../../../../constants/Component';
-import { listOfCompetitionsSelector } from '../../../../selectors/competition';
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { Button, Dropdown, Icon } from '../../../shared';
 import { LocationTypes, MonthAbbrTypes, MonthTypes } from '../../constants/types';
@@ -182,7 +183,7 @@ export const PauseSportPage = () => {
                 viewBox="0 0 36.961 35.778"
                 width={px(25.69)}
                 height={px(24.87)}
-                className="invert"
+                currentColor={COLORS.black}
               />
             ) : (
               <Icon
@@ -190,7 +191,7 @@ export const PauseSportPage = () => {
                 viewBox="0 0 31 35.778"
                 width={px(21.42)}
                 height={px(24.72)}
-                className="invert"
+                currentColor={COLORS.black}
               />
             )}
           </div>
@@ -203,7 +204,7 @@ export const PauseSportPage = () => {
             {pauseSportPageType === LocationTypes.PAUSE ? 'Закрыть' : 'Открыть'}
           </p>
           <p style={{ marginBottom: px(5), fontSize: px(32), lineHeight: px(32), fontWeight: 300 }}>
-            для провеления
+            для проведения
           </p>
           <p
             style={{ marginBottom: px(19), fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}
