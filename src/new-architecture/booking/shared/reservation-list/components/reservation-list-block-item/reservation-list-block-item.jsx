@@ -1,8 +1,7 @@
+import { px } from '@utils';
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
 import React from 'react';
-
-import { px } from '../../../../../utils';
 
 export const ReservationListBlockItem = ({ reservation, onClick }) => {
   const { startDate, endDate, avatar, name, sector } = reservation;
@@ -12,14 +11,14 @@ export const ReservationListBlockItem = ({ reservation, onClick }) => {
       type="button"
       className="flex flex-col justify-between active:!border-[#0A84FE]"
       style={{
+        height: px(207),
         width: px(110),
         minWidth: px(110),
-        height: px(207),
+        padding: `${px(16)} ${px(7)} ${px(11)} ${px(7)}`,
         border: `${px(1)} solid #444444`,
         borderRadius: px(12),
-        padding: `${px(16)} ${px(7)} ${px(11)} ${px(7)}`,
       }}
-      onClick={() => onClick && onClick(reservation)}
+      onClick={() => (typeof onClick === 'function' ? onClick(reservation) : null)}
     >
       <div className="flex flex-col items-start">
         <div
@@ -53,7 +52,7 @@ export const ReservationListBlockItem = ({ reservation, onClick }) => {
         >
           сектор
         </span>
-        {startDate && (
+        {startDate ?? (
           <span
             style={{
               fontSize: px(15),
@@ -65,7 +64,7 @@ export const ReservationListBlockItem = ({ reservation, onClick }) => {
             {format(startDate, 'LLLL', { locale: ru })?.slice(0, 3)?.toUpperCase?.()}
           </span>
         )}
-        {endDate && (
+        {endDate ?? (
           <span
             style={{
               fontSize: px(15),
@@ -76,7 +75,7 @@ export const ReservationListBlockItem = ({ reservation, onClick }) => {
             {format(endDate, 'LLLL', { locale: ru })?.slice(0, 3)?.toUpperCase?.()}
           </span>
         )}
-        {(avatar ?? name) && (
+        {(avatar?.length > 0 || name?.length > 0) && (
           <div
             className="isolate flex h-full w-full items-center justify-center self-center overflow-hidden rounded-full bg-black"
             style={{
@@ -86,7 +85,7 @@ export const ReservationListBlockItem = ({ reservation, onClick }) => {
               marginTop: px(11),
             }}
           >
-            {avatar ? (
+            {avatar?.length > 0 ? (
               <img className="h-full w-full" src={avatar} alt="pin" />
             ) : (
               <span
@@ -101,7 +100,7 @@ export const ReservationListBlockItem = ({ reservation, onClick }) => {
           </div>
         )}
       </div>
-      {sector?.id && (
+      {Number.isInteger(sector?.id) ? (
         <span
           style={{
             fontSize: px(15),
@@ -109,9 +108,9 @@ export const ReservationListBlockItem = ({ reservation, onClick }) => {
           }}
           className="self-center font-light leading-none text-white opacity-50"
         >
-          {String(sector.id).padStart(7, '0')}
+          {sector.id}
         </span>
-      )}
+      ) : null}
     </button>
   );
 };
