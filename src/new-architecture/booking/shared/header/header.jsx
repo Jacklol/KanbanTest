@@ -1,3 +1,4 @@
+import { COLORS } from '@colors';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import React, { useMemo } from 'react';
@@ -42,8 +43,8 @@ export const Header = ({
         paddingRight: px(28),
         paddingBottom: px(5),
         paddingLeft: px(15),
-        borderColor: '#707070',
-        backgroundColor: 'white',
+        borderColor: COLORS.veryDarkGray,
+        backgroundColor: COLORS.white,
         ...style,
       }}
     >
