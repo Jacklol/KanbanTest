@@ -1,4 +1,5 @@
 import schema from '@assets/images/schema.png';
+import { COLORS } from '@colors';
 import { TariffCard } from '@components/tariff-card';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
@@ -150,6 +151,8 @@ export const ArrayOfOffersOwnerFishing = [
         viewBox="0 0 36.96 35.78"
         width={px(36.96)}
         height={px(35.78)}
+        currentColor={COLORS.white}
+        opacity="0.5"
       />
     ),
     offers: ['РЕМОНТ', 'АВАРИЯ', 'УЧЕТ', 'ПЕРЕРЫВ', '...'],
@@ -158,7 +161,14 @@ export const ArrayOfOffersOwnerFishing = [
     name: 'СПОРТ',
     type: 'SPORT',
     icon: (
-      <Icon type={TypesIcon.COMPETITION} viewBox="0 0 31 35.78" width={px(31)} height={px(35.78)} />
+      <Icon
+        type={TypesIcon.COMPETITION}
+        viewBox="0 0 31 35.78"
+        width={px(31)}
+        height={px(35.78)}
+        currentColor={COLORS.white}
+        opacity="0.5"
+      />
     ),
     offers: ['ТУРНИР', 'ЧЕМПИОНАТ', 'СОРЕВНОВАНИЕ', 'ВСТРЕЧА', '...'],
   },
@@ -183,6 +193,8 @@ export const ArrayOfOffersOwnerRest = [
         viewBox="0 0 36.96 35.78"
         width={px(36.96)}
         height={px(35.78)}
+        currentColor={COLORS.white}
+        opacity="0.5"
       />
     ),
     offers: ['РЕМОНТ', 'АВАРИЯ', 'УЧЕТ', 'ПЕРЕРЫВ', '...'],

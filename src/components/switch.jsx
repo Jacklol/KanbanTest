@@ -1,9 +1,9 @@
+import { COLORS } from '@colors';
+import { px } from '@constants/Px';
 import { motion } from 'framer-motion';
 import React from 'react';
 
-import { px } from '../constants/Px';
-
-export const Switch = ({ className, toggle, setToggle, disabled, setShowAlert }) => (
+export const Switch = ({ className, toggle = false, setToggle, disabled = false }) => (
   <motion.div
     layout
     layoutRoot
@@ -12,12 +12,13 @@ export const Switch = ({ className, toggle, setToggle, disabled, setShowAlert })
       height: px(31),
       padding: px(2),
       paddingRight: px(2.5),
+      backgroundColor: !disabled && toggle ? COLORS.greenStronglime : COLORS.lightGray,
     }}
     className={`flex  cursor-pointer items-center rounded-full   transition-colors ${
-      !disabled && toggle ? 'justify-end bg-[#39CA1C]' : 'justify-start bg-[lightgray] '
+      !disabled && toggle ? 'justify-end' : 'justify-start '
     } ${className || ''}`}
     onClick={() => {
-      !disabled && setToggle(!toggle);
+      if (!disabled) setToggle(!toggle);
     }}
     aria-hidden
   >
