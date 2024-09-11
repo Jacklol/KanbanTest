@@ -1,3 +1,4 @@
+import { COLORS } from '@colors';
 import { px } from '@utils';
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
@@ -79,10 +80,10 @@ export const ReservationListBlockItem = ({ reservation, onClick }) => {
           <div
             className="isolate flex h-full w-full items-center justify-center self-center overflow-hidden rounded-full bg-black"
             style={{
-              background: 'white',
               width: px(40),
               height: px(40),
               marginTop: px(11),
+              background: COLORS.white,
             }}
           >
             {avatar?.length > 0 ? (
