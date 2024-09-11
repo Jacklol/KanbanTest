@@ -195,7 +195,7 @@ export const ReservationPages = () => {
           avatar: avatar?.url ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${avatar?.url}` : null,
           name,
           surname,
-          location: `${country} ${town}`,
+          location: `${country},  ${town}`,
           sector: sections[0],
         });
       }
