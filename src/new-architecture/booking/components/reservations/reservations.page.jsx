@@ -184,7 +184,7 @@ export const ReservationPages = () => {
           sections,
         } = item ?? {};
         const transformedPlaceOfNames = sections[0].place.map(el => PlaceTypes[el?.name]);
-
+        const location = town === '' ? country : `${country},  ${town}`;
         sections[0].icon = IconMode('white', sections[0]);
         sections[0].type = transformedPlaceOfNames.join(' ');
 
@@ -195,7 +195,7 @@ export const ReservationPages = () => {
           avatar: avatar?.url ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${avatar?.url}` : null,
           name,
           surname,
-          location: `${country},  ${town}`,
+          location,
           sector: sections[0],
         });
       }
