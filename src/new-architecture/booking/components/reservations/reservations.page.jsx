@@ -184,7 +184,7 @@ export const ReservationPages = () => {
           sections,
         } = item ?? {};
         const transformedPlaceOfNames = sections[0].place.map(el => PlaceTypes[el?.name]);
-
+        const location = town === '' ? country : `${country},  ${town}`;
         sections[0].icon = IconMode('white', sections[0]);
         sections[0].type = transformedPlaceOfNames.join(' ');
 
@@ -195,7 +195,7 @@ export const ReservationPages = () => {
           avatar: avatar?.url ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${avatar?.url}` : null,
           name,
           surname,
-          location: `${country},  ${town}`,
+          location,
           sector: sections[0],
         });
       }
@@ -326,7 +326,7 @@ export const ReservationPages = () => {
   };
 
   return (
-    <main style={{ background: 'none', borderTopWidth: px(1) }}>
+    <main style={{ background: 'none', borderTopWidth: px(1), borderTopColor: COLORS.white }}>
       <BlueBackground />
       <Header
         topPadding={10}
@@ -335,8 +335,8 @@ export const ReservationPages = () => {
         headerTitleText={ReservationStatusForMenuTranslate[reservationStatus]}
         showLeftIconElement={<div>123</div>}
         leftChildElement={getHeaderIcon()}
+        className="sticky top-0 z-10"
       />
-
       <div
         style={{
           paddingRight: px(14),
