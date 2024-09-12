@@ -360,17 +360,17 @@ export const SectorSelection = () => {
               );
             }
 
-            if (filterData?.configTariff?.isWithNorm === true) {
+            if (filterData?.configTariff?.withNorm === true) {
               return (
                 section?.rates.find(rate => rate.type === filterData?.seletedTariff?.type)
-                  .isWithNorm === filterData?.configTariff?.isWithNorm
+                  .isWithNorm === filterData?.configTariff?.withNorm
               );
             }
 
-            if (filterData?.configTariff?.isWithoutNorm === true) {
+            if (filterData?.configTariff?.withoutNorm === true) {
               return (
                 section?.rates.find(rate => rate.type === filterData?.seletedTariff?.type)
-                  .isWithoutNorm === filterData?.configTariff?.isWithoutNorm
+                  .isWithoutNorm === filterData?.configTariff?.withoutNorm
               );
             }
 
