@@ -2,6 +2,19 @@
 /* eslint-disable unicorn/prefer-switch */
 /* eslint-disable sonarjs/no-duplicate-string */
 /* eslint-disable import/no-cycle */
+import {
+  getCompetitions,
+  getFishingObjects,
+  getGuides,
+  getObjects,
+  getRestObjects,
+  getServiceObjects,
+} from '@actions/filters/thunks';
+import { profileTypes } from '@constants/Component';
+import { px } from '@constants/Px';
+import usePosition from '@hooks/usePosition';
+import { filtersSelector } from '@selectors/filters';
+import { TypesIcon } from '@types/TypesIcon';
 import { debounce } from 'lodash';
 import React, {
   useCallback,
@@ -13,37 +26,17 @@ import React, {
 } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
+
 import { LocationTypes } from '@/new-architecture/booking/constants/types';
 
-import {
-  getCompetitions,
-  getFishingObjects,
-  getGuides,
-  getObjects,
-  getRestObjects,
-  getServiceObjects,
-} from '../actions/filters/thunks';
-import { px } from '../constants/Px';
-import usePosition from '../hooks/usePosition';
 import { Division } from '../new-architecture/profile/offers/components/fishing-menu/components/sector-form/components';
 import { BackButton, CircleButton, Icon, ScrollButtonsContainer } from '../new-architecture/shared';
 import { CheckboxFieldGroup } from '../new-architecture/shared/checkbox-field-group';
-import {
-  filtersSelector,
-  /* filterCompetitionsSelector,
-  filterFishingSelector,
-  filterGuidesSelector,
-  filterObjectsSelector,
-  filterRestSelector,
-  filterServiceSelector, */
-} from '../selectors/filters';
-import { TypesIcon } from '../types/TypesIcon';
 import { Button } from './button';
 import { Checkbox } from './checkbox';
 import { EventsCards } from './events-cards';
 import { RangeSlider } from './range-slider';
 import { StateContext } from './state-provider';
-import { profileTypes } from '@constants/Component';
 
 export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
   const { position } = usePosition();
@@ -397,15 +390,15 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
     if (isFishing && isRest && isService)
       return filterFishing
         .filter(i => filterRest.map(rest => rest.id).includes(i.id))
-        .filter(i => filterService.map(service => service.id).includes(i.id)).length;
+        .filter(i => filterService.map(service => service.id).includes(i.id))?.length;
     if (isFishing && isRest && !isService)
-      return filterFishing.filter(i => filterRest.map(rest => rest.id).includes(i.id)).length;
+      return filterFishing.filter(i => filterRest.map(rest => rest.id).includes(i.id))?.length;
     if (isFishing && !isRest && isService)
-      return filterFishing.filter(i => filterService.map(rest => rest.id).includes(i.id)).length;
+      return filterFishing.filter(i => filterService.map(rest => rest.id).includes(i.id))?.length;
     if (!isFishing && isRest && isService)
-      return filterRest.filter(i => filterService.map(rest => rest.id).includes(i.id)).length;
-    if (isFishing && !isRest && !isService) return filterFishing.length;
-    return !isFishing && isRest && !isService ? filterRest.length : filterService.length;
+      return filterRest.filter(i => filterService.map(rest => rest.id).includes(i.id))?.length;
+    if (isFishing && !isRest && !isService) return filterFishing?.length;
+    return !isFishing && isRest && !isService ? filterRest?.length : filterService?.length;
   };
 
   const filtersCount = useMemo(
