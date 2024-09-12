@@ -395,11 +395,15 @@ export const SectorSelection = () => {
 
             if (
               foundDaysOnSelected?.length > 0 &&
-              selectedPriceData?.objectWeekendExtraCharge !== null
+              foundDaysOnSelected?.some(day => day === 6 || day === 7)
             ) {
-              costCharge =
-                Number(selectedPriceData?.objectWeekendExtraCharge?.replace('%', '')) / 100;
-              ratesCharge = Number(selectedPriceData?.weekendExtraCharge?.replace('%', '')) / 100;
+              if (selectedPriceData?.objectWeekendExtraCharge !== null) {
+                costCharge =
+                  Number(selectedPriceData?.objectWeekendExtraCharge?.replace('%', '')) / 100;
+              }
+              if (selectedPriceData?.weekendExtraCharge !== null) {
+                ratesCharge = Number(selectedPriceData?.weekendExtraCharge?.replace('%', '')) / 100;
+              }
             }
 
             /**
