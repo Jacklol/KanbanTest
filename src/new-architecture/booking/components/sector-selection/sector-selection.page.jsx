@@ -351,7 +351,40 @@ export const SectorSelection = () => {
                   !isFound(sectorConditions, conditionsUnInclude);
           }
 
-          if (sectorFound) {
+          // eslint-disable-next-line consistent-return
+          const sectorHaveFilerDataTarif = () => {
+            if (filterData?.configTariff?.isCaughtValue === true) {
+              return (
+                section?.rates.find(rate => rate.type === filterData?.seletedTariff?.type)
+                  .isCaught === filterData?.configTariff?.isCaughtValue
+              );
+            }
+
+            if (filterData?.configTariff?.isWithNorm === true) {
+              return (
+                section?.rates.find(rate => rate.type === filterData?.seletedTariff?.type)
+                  .isWithNorm === filterData?.configTariff?.isWithNorm
+              );
+            }
+
+            if (filterData?.configTariff?.isWithoutNorm === true) {
+              return (
+                section?.rates.find(rate => rate.type === filterData?.seletedTariff?.type)
+                  .isWithoutNorm === filterData?.configTariff?.isWithoutNorm
+              );
+            }
+
+            if (filterData?.configTariff?.custumTarifData instanceof Object) {
+              return (
+                section?.rates.find(rate => rate.type === filterData?.seletedTariff?.type)
+                  ?.customRates.length >
+                  0 ===
+                filterData?.configTariff?.custumTarifData.checked
+              );
+            }
+          };
+
+          if (sectorFound && sectorHaveFilerDataTarif()) {
             const selectedPriceData = locationSelected?.prices
               .find(item => item.id === section.priceId)
               ?.rates?.find(item => item.type === filterData?.seletedTariff?.type);
