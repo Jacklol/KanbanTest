@@ -53,7 +53,7 @@ export const ReservationListBlockItem = ({ reservation, onClick }) => {
         >
           сектор
         </span>
-        {startDate ?? (
+        {startDate !== undefined && startDate !== null ? (
           <span
             style={{
               fontSize: px(15),
@@ -64,8 +64,8 @@ export const ReservationListBlockItem = ({ reservation, onClick }) => {
             {format(startDate, 'HH:mm dd ')}
             {format(startDate, 'LLLL', { locale: ru })?.slice(0, 3)?.toUpperCase?.()}
           </span>
-        )}
-        {endDate ?? (
+        ) : null}
+        {endDate !== undefined && endDate !== null ? (
           <span
             style={{
               fontSize: px(15),
@@ -75,7 +75,7 @@ export const ReservationListBlockItem = ({ reservation, onClick }) => {
             {format(endDate, 'HH:mm dd ')}
             {format(endDate, 'LLLL', { locale: ru })?.slice(0, 3)?.toUpperCase?.()}
           </span>
-        )}
+        ) : null}
         {(avatar?.length > 0 || name?.length > 0) && (
           <div
             className="isolate flex h-full w-full items-center justify-center self-center overflow-hidden rounded-full bg-black"
