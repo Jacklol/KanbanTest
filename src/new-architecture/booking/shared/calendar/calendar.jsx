@@ -363,7 +363,11 @@ export const Calendar = ({
   useDidMountEffect(() => {
     setStartDate(null);
     setEndDate(null);
-  }, [ownerView, isNextDay, multiple]);
+    // IMPORTANT: changed in order to fix bug EFNG-1122
+    // In case of any problems with calendar, firstly revert next line
+    // to wat it was:
+    // [ownerView, isNextDay, multiple]) (previous version of effect dependencies)
+  }, [ownerView, multiple]);
 
   useEffect(() => {
     if (isStartMove) {
