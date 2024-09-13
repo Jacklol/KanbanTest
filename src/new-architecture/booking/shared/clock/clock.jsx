@@ -100,6 +100,11 @@ const TimeArc = ({ start = 0, end = 0, time = 0, gothicPeriod = 0, overtimePerio
     return null;
   }
 
+  console.log(gothicStartAngle);
+
+  console.log(gothicEndAngle);
+  
+
   return (
     <svg
       version="1.1"
@@ -111,13 +116,13 @@ const TimeArc = ({ start = 0, end = 0, time = 0, gothicPeriod = 0, overtimePerio
         height: px(246),
       }}
     >
-      {timeStartAngle >= 0 && timeEndAngle >= 0 ? (
+      {typeof timeStartAngle === 'number' && typeof timeEndAngle === 'number' ? (
         <Arc startAngle={timeStartAngle} endAngle={timeEndAngle} color="#39CA1C" startPoint />
       ) : null}
-      {gothicStartAngle >= 0 && gothicEndAngle >= 0 ? (
+      {typeof gothicStartAngle === 'number' && typeof gothicEndAngle === 'number' ? (
         <Arc startAngle={gothicStartAngle} endAngle={gothicEndAngle} color="#05FCDD" />
       ) : null}
-      {overtimeStartAngle >= 0 && overtimeEndAngle >= 0 ? (
+      {typeof overtimeStartAngle === 'number' && typeof overtimeEndAngle === 'number' ? (
         <Arc startAngle={overtimeStartAngle} endAngle={overtimeEndAngle} color="#EA0A0A" />
       ) : null}
 
