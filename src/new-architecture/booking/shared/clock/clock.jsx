@@ -100,11 +100,6 @@ const TimeArc = ({ start = 0, end = 0, time = 0, gothicPeriod = 0, overtimePerio
     return null;
   }
 
-  console.log(gothicStartAngle);
-
-  console.log(gothicEndAngle);
-  
-
   return (
     <svg
       version="1.1"

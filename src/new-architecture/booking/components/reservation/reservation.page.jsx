@@ -50,7 +50,6 @@ export const ReservationPage = () => {
         `${reservationFromId?.completeDate?.slice(0, 10)}T${reservationFromId?.completeDate?.slice(11)}.000000Z`,
       );
 
-      // TODO: check time
       if (date - new Date(moment(reservationFromId?.endDate).subtract(3, 'hours')) < 0) return -1;
       return Math.floor(
         (date - new Date(moment(reservationFromId?.endDate).subtract(3, 'hours'))) / (1000 * 60),
@@ -58,9 +57,6 @@ export const ReservationPage = () => {
     }
     return 0;
   }, [JSON.stringify(reservationFromId)]);
-
-  console.log(computedGothicPeriod);
-  console.log(CheckoutTime[reservationFromId?.sections[0]?.section_allowance.prefDeparture]);
 
   const navigateToBookingMenu = () =>
     activeType ? navigate(`/booking/${id}/menu`) : navigate('/booking/menu');
