@@ -51,11 +51,11 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
   const filterFishing = useSelector(filtersSelector.fishing);
   const filterRest = useSelector(filtersSelector.rest);
   const filterService = useSelector(filtersSelector.service);
-  const [isFishing, setIsFishing] = useState();
-  const [isRest, setIsRest] = useState();
-  const [isService, setIsService] = useState();
-  const [isCompetition, setIsCompetition] = useState();
-  const [isGuide, setIsGuide] = useState();
+  const [isFishing, setIsFishing] = useState(false);
+  const [isRest, setIsRest] = useState(false);
+  const [isService, setIsService] = useState(false);
+  const [isCompetition, setIsCompetition] = useState(false);
+  const [isGuide, setIsGuide] = useState(false);
 
   const [division1, setDivision1] = useState(false);
   const [division2, setDivision2] = useState(false);
@@ -337,23 +337,31 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
 
   const getResultObjects = () => {
     if (
-      (isFishing && filterFishing?.length === 0) ||
-      (isRest && filterRest?.length === 0) ||
-      (isService && filterService?.length === 0)
+      (isFishing === true && filterFishing?.length === 0) ||
+      (isRest === true && filterRest?.length === 0) ||
+      (isService === true && filterService?.length === 0)
     )
       return [];
-    if (isFishing && isRest && isService)
+    if (isFishing === true && isRest === true && isService === true) {
       return filterFishing
-        .filter(i => filterRest.map(rest => rest.id).includes(i.id))
-        .filter(i => filterService.map(service => service.id).includes(i.id));
-    if (isFishing && isRest && !isService)
-      return filterFishing.filter(i => filterRest.map(rest => rest.id).includes(i.id));
-    if (isFishing && !isRest && isService)
-      return filterFishing.filter(i => filterService.map(rest => rest.id).includes(i.id));
-    if (!isFishing && isRest && isService)
-      return filterRest.filter(i => filterService.map(rest => rest.id).includes(i.id));
-    if (isFishing && !isRest && !isService) return filterFishing;
-    return !isFishing && isRest && !isService ? filterRest : filterService;
+        ?.filter(i => filterRest?.map(rest => rest.id)?.includes(i.id))
+        ?.filter(i => filterService?.map(service => service.id)?.includes(i.id));
+    }
+    if (isFishing === true && isRest === true && isService === false) {
+      return filterFishing?.filter(i => filterRest?.map(rest => rest.id)?.includes(i.id));
+    }
+    if (isFishing === true && isRest === false && isService === true) {
+      return filterFishing?.filter(i => filterService?.map(rest => rest.id)?.includes(i.id));
+    }
+    if (isFishing === false && isRest === true && isService === true) {
+      return filterRest?.filter(i => filterService?.map(rest => rest.id)?.includes(i.id));
+    }
+    if (isFishing === true && isRest === false && isService === false) {
+      return filterFishing;
+    }
+    return isFishing === false && isRest === true && isService === false
+      ? filterRest
+      : filterService;
   };
 
   useEffect(() => {
