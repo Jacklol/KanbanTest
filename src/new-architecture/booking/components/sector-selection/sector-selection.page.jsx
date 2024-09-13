@@ -352,39 +352,43 @@ export const SectorSelection = () => {
           }
 
           // eslint-disable-next-line consistent-return
-          const sectorHaveFilerDataTarif = () => {
-            if (filterData?.configTariff?.isCaughtValue === true) {
-              return (
-                section?.rates.find(rate => rate.type === filterData?.seletedTariff?.type)
-                  .isCaught === filterData?.configTariff?.isCaughtValue
-              );
+          const sectorHasFilerDataTarif = () => {
+            if (locationSelected?.type === LocationTypes.FISHING) {
+              if (filterData?.configTariff?.isCaughtValue === true) {
+                return (
+                  section?.rates.find(rate => rate.type === filterData?.seletedTariff?.type)
+                    .isCaught === filterData?.configTariff?.isCaughtValue
+                );
+              }
+
+              if (filterData?.configTariff?.withNorm === true) {
+                return (
+                  section?.rates.find(rate => rate.type === filterData?.seletedTariff?.type)
+                    .isWithNorm === filterData?.configTariff?.withNorm
+                );
+              }
+
+              if (filterData?.configTariff?.withoutNorm === true) {
+                return (
+                  section?.rates.find(rate => rate.type === filterData?.seletedTariff?.type)
+                    .isWithoutNorm === filterData?.configTariff?.withoutNorm
+                );
+              }
+
+              if (filterData?.configTariff?.custumTarifData instanceof Object) {
+                return (
+                  section?.rates.find(rate => rate.type === filterData?.seletedTariff?.type)
+                    ?.customRates.length >
+                    0 ===
+                  filterData?.configTariff?.custumTarifData.checked
+                );
+              }
             }
 
-            if (filterData?.configTariff?.withNorm === true) {
-              return (
-                section?.rates.find(rate => rate.type === filterData?.seletedTariff?.type)
-                  .isWithNorm === filterData?.configTariff?.withNorm
-              );
-            }
-
-            if (filterData?.configTariff?.withoutNorm === true) {
-              return (
-                section?.rates.find(rate => rate.type === filterData?.seletedTariff?.type)
-                  .isWithoutNorm === filterData?.configTariff?.withoutNorm
-              );
-            }
-
-            if (filterData?.configTariff?.custumTarifData instanceof Object) {
-              return (
-                section?.rates.find(rate => rate.type === filterData?.seletedTariff?.type)
-                  ?.customRates.length >
-                  0 ===
-                filterData?.configTariff?.custumTarifData.checked
-              );
-            }
+            return true;
           };
 
-          if (sectorFound && sectorHaveFilerDataTarif()) {
+          if (sectorFound && sectorHasFilerDataTarif()) {
             const selectedPriceData = locationSelected?.prices
               .find(item => item.id === section.priceId)
               ?.rates?.find(item => item.type === filterData?.seletedTariff?.type);
