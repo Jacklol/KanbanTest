@@ -24,9 +24,10 @@ import {
   SpinningIcon,
 } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons';
 import { BoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/boat';
+import { ObjectLocationTypes } from './object-location.type';
 
 export const IconMode = ({ colorIcon, sector }) =>
-  sector?.place?.includes?.('free') ? (
+  sector?.place?.includes?.(ObjectLocationTypes.FREE) ? (
     <FreeZoneIcon
       style={{
         height: px(31),
@@ -34,7 +35,7 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.place?.includes?.('winterFromIce') ? (
+  ) : sector?.place?.includes?.(ObjectLocationTypes.WINTER_FROM_ICE) ? (
     <IceIcon
       style={{
         width: px(35),
@@ -42,7 +43,8 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.services?.includes?.('boat') || sector?.services?.includes?.('myBoat') ? (
+  ) : sector?.services?.includes?.(ObjectLocationTypes.BOAT) ||
+    sector?.services?.includes?.(ObjectLocationTypes.MY_BOAT) ? (
     <DinghyIcon
       style={{
         width: px(53),
@@ -50,7 +52,8 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.services?.includes?.('dinghy') || sector?.services?.includes?.('myDinghy') ? (
+  ) : sector?.services?.includes?.(ObjectLocationTypes.DINGHY) ||
+    sector?.services?.includes?.(ObjectLocationTypes.MY_DINGHY) ? (
     <BoatIcon
       style={{
         width: px(57),
@@ -58,7 +61,7 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.services?.includes?.('fishMat') ? (
+  ) : sector?.services?.includes?.(ObjectLocationTypes.FISH_MAT) ? (
     <FishMatIcon
       style={{
         width: px(41),
@@ -66,7 +69,7 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.services?.includes?.('fishingRod') ? (
+  ) : sector?.services?.includes?.(ObjectLocationTypes.FISHING_ROD) ? (
     <FishingRodIcon
       style={{
         width: px(33),
@@ -74,7 +77,7 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.services?.includes?.('spinning') ? (
+  ) : sector?.services?.includes?.(ObjectLocationTypes.SPINNING) ? (
     <SpinningIcon
       style={{
         width: px(30),
@@ -82,7 +85,7 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.services?.includes?.('landingNet') ? (
+  ) : sector?.services?.includes?.(ObjectLocationTypes.LANDING_NET) ? (
     <LandingNetIcon
       style={{
         width: px(47),
@@ -90,7 +93,7 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.services?.includes?.('cage') ? (
+  ) : sector?.services?.includes?.(ObjectLocationTypes.CAGE) ? (
     <CageIcon
       style={{
         width: px(57),
@@ -98,7 +101,7 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.services?.includes?.('float') ? (
+  ) : sector?.services?.includes?.(ObjectLocationTypes.FLOAT) ? (
     <FloatIcon
       style={{
         width: px(39),
@@ -106,7 +109,7 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.services?.includes?.('instructor') ? (
+  ) : sector?.services?.includes?.(ObjectLocationTypes.INSTRUCTOR) ? (
     <InstructorIcon
       style={{
         width: px(54),
@@ -114,7 +117,7 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.services?.includes?.('grill') ? (
+  ) : sector?.services?.includes?.(ObjectLocationTypes.GRILL) ? (
     <GrillIcon
       style={{
         width: px(31),
@@ -122,7 +125,7 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.watersideObject?.includes?.('cottage') ? (
+  ) : sector?.watersideObject?.includes?.(ObjectLocationTypes.COTTAGE) ? (
     <CottageIcon
       style={{
         width: px(40),
@@ -130,7 +133,7 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.watersideObject?.includes?.('bath') ? (
+  ) : sector?.watersideObject?.includes?.(ObjectLocationTypes.BATH) ? (
     <BathIcon
       style={{
         height: px(33),
@@ -138,7 +141,7 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.watersideObject?.includes?.('safari') ? (
+  ) : sector?.watersideObject?.includes?.(ObjectLocationTypes.SAFARI) ? (
     <AwningIcon
       style={{
         width: px(33),
@@ -146,9 +149,9 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.watersideObject?.includes?.('house') ||
-    sector?.watersideObject?.includes?.('ecoHouse') ||
-    sector?.watersideObject?.includes?.('trailer') ? (
+  ) : sector?.watersideObject?.includes?.(ObjectLocationTypes.HOUSE) ||
+    sector?.watersideObject?.includes?.(ObjectLocationTypes.ECO_HOUSE) ||
+    sector?.watersideObject?.includes?.(ObjectLocationTypes.TRAILER) ? (
     <HouseIcon
       style={{
         height: px(31),
@@ -156,7 +159,7 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.watersideObject?.includes?.('alcove') ? (
+  ) : sector?.watersideObject?.includes?.(ObjectLocationTypes.ALCOVE) ? (
     <AlcoveIcon
       style={{
         height: px(27),
@@ -164,7 +167,7 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.watersideObject?.includes?.('tent') ? (
+  ) : sector?.watersideObject?.includes?.(ObjectLocationTypes.TENT) ? (
     <CanopyIcon
       style={{
         height: px(27),
@@ -172,7 +175,7 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.watersideObject?.includes?.('hotel') ? (
+  ) : sector?.watersideObject?.includes?.(ObjectLocationTypes.HOTEL) ? (
     <HotelIcon
       style={{
         height: px(34.262),
@@ -180,7 +183,7 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.services?.find?.(i => i?.startsWith?.('lure')) ? (
+  ) : sector?.services?.find?.(i => i?.startsWith?.(ObjectLocationTypes.LURE)) ? (
     <LureIcon
       style={{
         width: px(27),
