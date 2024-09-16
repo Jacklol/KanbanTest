@@ -111,23 +111,25 @@ const TimeArc = ({ start = 0, end = 0, time = 0, gothicPeriod = 0, overtimePerio
         height: px(246),
       }}
     >
-      {timeStartAngle >= 0 && timeEndAngle >= 0 ? (
+      {typeof timeStartAngle === 'number' && typeof timeEndAngle === 'number' ? (
         <Arc startAngle={timeStartAngle} endAngle={timeEndAngle} color="#39CA1C" startPoint />
       ) : null}
-      {gothicStartAngle >= 0 && gothicEndAngle >= 0 ? (
+      {typeof gothicStartAngle === 'number' && typeof gothicEndAngle === 'number' ? (
         <Arc startAngle={gothicStartAngle} endAngle={gothicEndAngle} color="#05FCDD" />
       ) : null}
-      {overtimeStartAngle >= 0 && overtimeEndAngle >= 0 ? (
+      {typeof overtimeStartAngle === 'number' && typeof overtimeEndAngle === 'number' ? (
         <Arc startAngle={overtimeStartAngle} endAngle={overtimeEndAngle} color="#EA0A0A" />
       ) : null}
 
-      {overtimeEndAngle && (
+      {typeof overtimeEndAngle === 'number' ? (
         <Point angle={overtimeEndAngle} color="#EA0A0A" x={123} y={123} radius={115} />
-      )}
-      {gothicEndAngle && (
+      ) : null}
+      {typeof gothicEndAngle === 'number' ? (
         <Point angle={gothicEndAngle} color="#05FCDD" x={123} y={123} radius={115} />
-      )}
-      {timeEndAngle && <Point angle={timeEndAngle} color="#39CA1C" x={123} y={123} radius={115} />}
+      ) : null}
+      {typeof timeEndAngle === 'number' ? (
+        <Point angle={timeEndAngle} color="#39CA1C" x={123} y={123} radius={115} />
+      ) : null}
     </svg>
   );
 };
