@@ -95,6 +95,8 @@ export const ReservationListItem = ({ reservation, onClick }) => {
             style={{
               width: px(43),
               height: px(43),
+              minHeight: px(43),
+              minWidth: px(43),
               borderRadius: px(8),
               border: `${px(1)} solid #444444`,
             }}

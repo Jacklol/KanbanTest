@@ -6,7 +6,6 @@ import { Checkbox, DatePicker } from '@components';
 import { selectionsDate } from '@constants/Component';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { isArray } from 'lodash';
 import moment from 'moment';
 import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -82,127 +81,118 @@ export const ReservationPages = () => {
     }
   }, [reservationStatus]);
 
-  const getReservations = useMemo(() => {
-    // eslint-disable-next-line sonarjs/no-unused-collection
-    const reservationArray = [];
+  const formattedReservations = useMemo(() => {
+    const reservationsFound = isUserOwnerObject ? objectReservations?.data : reservations;
 
-    let reservatonsFound = isUserOwnerObject ? objectReservations?.data : reservations;
-
-    if (isArray(reservatonsFound) && reservatonsFound.length > 0) {
-      /**
-       * unInclide PENDING && PAUSE && SPORT
-       */
-      reservatonsFound = reservatonsFound.filter(
-        item =>
+    const filteredReservations =
+      reservationsFound?.filter(item => {
+        let isFound = false;
+        if (
           item?.status !== ReservationStatus.PENDING &&
           item?.type !== ReservetionsTypes.PAUSE &&
-          item?.type !== ReservetionsTypes.SPORT,
-      );
-      /**
-       * Filter CANCELLED & REJECTED
-       */
-      if (
-        reservationStatus === ReservationStatusForMenu.CANCELLED ||
-        reservationStatus === ReservationStatusForMenu.REJECTED
-      ) {
-        reservatonsFound = reservatonsFound.filter(
-          item =>
-            item?.status === ReservationStatus.CANCELLED ||
-            item?.status === ReservationStatus.REJECTED,
-        );
-      }
-      /**
-       * Filter PAST (COMPLETE)
-       */
-      if (reservationStatus === ReservationStatusForMenu.PAST) {
-        reservatonsFound = reservatonsFound.filter(
-          item => item?.status === ReservationStatus.COMPLETE,
-        );
-      }
+          item?.type !== ReservetionsTypes.SPORT
+        ) {
+          isFound = true;
+          if (
+            reservationStatus === ReservationStatusForMenu.CANCELLED ||
+            reservationStatus === ReservationStatusForMenu.REJECTED
+          ) {
+            isFound =
+              isFound &&
+              (item?.status === ReservationStatus.CANCELLED ||
+                item?.status === ReservationStatus.REJECTED);
+          }
 
-      /**
-       * Filter UPCOMING startDate > now date
-       */
-      if (reservationStatus === ReservationStatusForMenu.UPCOMING) {
-        reservatonsFound = reservatonsFound.filter(
-          item =>
-            item?.status === ReservationStatus.CONFIRMED && new Date(item.startDate) > new Date(),
-        );
-      }
-      /**
-       * Filter CURRENT startDate < now date
-       */
-      if (reservationStatus === ReservationStatusForMenu.CURRENT) {
-        reservatonsFound = reservatonsFound.filter(
-          item =>
-            item?.status === ReservationStatus.START &&
-            new Date(item.startDate) < new Date() &&
-            new Date(item.endDate) > new Date(),
-        );
-      }
-      /**
-       * Filter from Dropdown
-       */
-      if (dropdownValue && dropdownValue !== 'All') {
-        reservatonsFound = reservatonsFound?.filter(
-          item => item?.sections[0]?.locationId === dropdownValue,
-        );
-      }
-      /**
-       * Sort
-       */
-      if (sortSelectedValue) {
-        if (sortSelectedValue?.value === SORT_TYPES.TIME.value) {
-          reservatonsFound.sort((a, b) => new Date(a.startDate) - new Date(b.startDate));
+          if (reservationStatus === ReservationStatusForMenu.PAST) {
+            isFound = isFound && item?.status === ReservationStatus.COMPLETE;
+          }
+
+          if (reservationStatus === ReservationStatusForMenu.PAST) {
+            isFound = isFound && item?.status === ReservationStatus.COMPLETE;
+          }
+
+          if (reservationStatus === ReservationStatusForMenu.UPCOMING) {
+            isFound =
+              isFound && ReservationStatus.CONFIRMED && new Date(item.startDate) > new Date();
+          }
+
+          if (reservationStatus === ReservationStatusForMenu.CURRENT) {
+            isFound =
+              isFound &&
+              item?.status === ReservationStatus.START &&
+              new Date(item.startDate) < new Date() &&
+              new Date(item.endDate) > new Date();
+          }
+
+          if (dropdownValue && dropdownValue !== 'All') {
+            isFound = isFound && item?.sections[0]?.locationId === dropdownValue;
+          }
+
+          if (calendarData?.startDate && calendarData.endDate) {
+            isFound =
+              isFound &&
+              new Date(item.startDate) >= new Date(calendarData?.startDate) &&
+              new Date(item.startDate) <= new Date(calendarData.endDate);
+          }
         }
+        return isFound;
+      }) || [];
 
-        if (sortSelectedValue?.value === SORT_TYPES.CONSISTENTLY.value) {
-          reservatonsFound.sort((a, b) => a.id - b.id);
-        }
-
-        if (sortSelectedValue?.value === SORT_TYPES.DISCOUNTS.value) {
-          // eslint-disable-next-line no-unsafe-optional-chaining
-          reservatonsFound.sort((a, b) => a.sections[0]?.discount - b.sections[0]?.discount);
-        }
+    const sortedReservations = [...filteredReservations]?.sort((a, b) => {
+      if (sortSelectedValue?.value === SORT_TYPES.TIME.value) {
+        return new Date(a.startDate) - new Date(b.startDate);
       }
 
-      if (calendarData?.startDate && calendarData.endDate) {
-        reservatonsFound = reservatonsFound.filter(
-          item =>
-            new Date(item.startDate) >= new Date(calendarData?.startDate) &&
-            new Date(item.startDate) <= new Date(calendarData.endDate),
-        );
+      if (sortSelectedValue?.value === SORT_TYPES.CONSISTENTLY.value) {
+        return a.id - b.id;
       }
 
-      // eslint-disable-next-line no-restricted-syntax
-      for (const item of reservatonsFound) {
-        const {
-          id,
-          startDate,
-          endDate,
-          user: { name, avatar, country, town, surname },
-          sections,
-        } = item ?? {};
-        const transformedPlaceOfNames = sections[0].place.map(el => PlaceTypes[el?.name]);
-        const location = town === '' ? country : `${country},  ${town}`;
-        sections[0].icon = IconMode('white', sections[0]);
-        sections[0].type = transformedPlaceOfNames.join(' ');
-
-        reservationArray.push({
-          id,
-          startDate: new Date(startDate),
-          endDate: new Date(endDate),
-          avatar: avatar?.url ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${avatar?.url}` : null,
-          name,
-          surname,
-          location,
-          sector: sections[0],
-        });
+      if (sortSelectedValue?.value === SORT_TYPES.DISCOUNTS.value) {
+        return (a.sections[0]?.discount || 0) - (b.sections[0]?.discount || 0);
       }
-    }
 
-    return reservationArray;
-  }, [reservations, objectReservations, calendarData, dropdownValue, sortSelectedValue]);
+      return 0;
+    });
+
+    return sortedReservations?.map(item => {
+      const {
+        id,
+        startDate,
+        endDate,
+        user: { name, avatar, country, town, surname },
+        sections,
+      } = item ?? {};
+
+      const sector = {
+        ...sections[0],
+        place: sections[0].place?.map(el => el.name),
+        type: sections[0].place.map(el => PlaceTypes[el?.name]),
+      };
+
+      sector.icon = <IconMode colorIcon={COLORS.white} sector={sector} />;
+
+      const location = town === '' ? country : `${country},  ${town}`;
+
+      return {
+        id,
+        startDate: new Date(startDate),
+        endDate: new Date(endDate),
+        avatar: avatar?.url ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${avatar?.url}` : null,
+        name,
+        surname,
+        location,
+        sector,
+      };
+    });
+  }, [
+    reservations,
+    objectReservations,
+    calendarData,
+    dropdownValue,
+    sortSelectedValue,
+    isUserOwnerObject,
+    reservationStatus,
+  ]);
 
   const renderCalendar = horizontal => (
     <Calendar
@@ -428,7 +418,7 @@ export const ReservationPages = () => {
         </div>
         {!showCalendarModal && renderCalendar(true)}
         <ReservationList
-          reservations={getReservations}
+          reservations={formattedReservations}
           horizontal={isListReservationHorisontal}
           onReservationClick={reservation => {
             navigate(

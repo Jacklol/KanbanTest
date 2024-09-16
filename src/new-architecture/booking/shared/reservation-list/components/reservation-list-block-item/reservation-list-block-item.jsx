@@ -23,7 +23,7 @@ export const ReservationListBlockItem = ({ reservation, onClick }) => {
     >
       <div className="flex flex-col items-start">
         <div
-          className="flex"
+          className=" flex w-full justify-between"
           style={{
             gap: px(20),
           }}
