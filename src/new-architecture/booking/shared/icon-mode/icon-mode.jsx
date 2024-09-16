@@ -1,5 +1,5 @@
 import { px } from '@utils';
-import React, { useCallback } from 'react';
+import React from 'react';
 
 import {
   AlcoveIcon,
@@ -25,12 +25,12 @@ import {
 } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons';
 import { BoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/boat';
 
-export const IconMode = (colorIcon, sector) => {
-  return sector?.place?.includes?.('free') ? (
+export const IconMode = ({ colorIcon, sector }) =>
+  sector?.place?.includes?.('free') ? (
     <FreeZoneIcon
       style={{
-        height: px(47),
-        width: px(39),
+        height: px(31),
+        width: px(26),
         color: colorIcon,
       }}
     />
@@ -197,6 +197,4 @@ export const IconMode = (colorIcon, sector) => {
       }}
     />
   );
-};
-
 export default IconMode;
