@@ -121,13 +121,15 @@ const TimeArc = ({ start = 0, end = 0, time = 0, gothicPeriod = 0, overtimePerio
         <Arc startAngle={overtimeStartAngle} endAngle={overtimeEndAngle} color="#EA0A0A" />
       ) : null}
 
-      {overtimeEndAngle && (
+      {typeof overtimeEndAngle === 'number' ? (
         <Point angle={overtimeEndAngle} color="#EA0A0A" x={123} y={123} radius={115} />
-      )}
-      {gothicEndAngle && (
+      ) : null}
+      {typeof gothicEndAngle === 'number' ? (
         <Point angle={gothicEndAngle} color="#05FCDD" x={123} y={123} radius={115} />
-      )}
-      {timeEndAngle && <Point angle={timeEndAngle} color="#39CA1C" x={123} y={123} radius={115} />}
+      ) : null}
+      {typeof timeEndAngle === 'number' ? (
+        <Point angle={timeEndAngle} color="#39CA1C" x={123} y={123} radius={115} />
+      ) : null}
     </svg>
   );
 };
