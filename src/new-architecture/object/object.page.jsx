@@ -464,13 +464,13 @@ export const ObjectPage = () => {
                               aria-hidden
                               onClick={() => {
                                 if (
-                                  locations?.find(loc => loc.type === LocationTypes.REST).sections
-                                    .length > 0
+                                  locations?.find(loc => loc.type === LocationTypes.REST)?.sections
+                                    ?.length > 0
                                 ) {
                                   openOffersModal(LocationTypes.REST);
                                 }
                               }}
-                              className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.find(loc => loc.type === LocationTypes.FISHING).sections.length === 0 ? ' opacity-50' : ''}`}
+                              className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.find(loc => loc.type === LocationTypes.FISHING)?.sections?.length === 0 ? ' opacity-50' : ''}`}
                               style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                             >
                               <div style={{ width: px(141), height: px(110) }}>
@@ -504,12 +504,12 @@ export const ObjectPage = () => {
                               onClick={() => {
                                 if (
                                   locations?.find(loc => loc.type === LocationTypes.SERVICE)
-                                    .sections.length > 0
+                                    ?.sections?.length > 0
                                 ) {
                                   openOffersModal(LocationTypes.SERVICE);
                                 }
                               }}
-                              className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.find(loc => loc.type === LocationTypes.SERVICE).sections.length === 0 ? ' opacity-50' : ''}`}
+                              className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.find(loc => loc.type === LocationTypes.SERVICE)?.sections?.length === 0 ? ' opacity-50' : ''}`}
                               style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                             >
                               <div style={{ width: px(141), height: px(110) }}>
