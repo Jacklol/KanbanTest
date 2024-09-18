@@ -86,13 +86,12 @@ export const ReservationPages = () => {
 
     const filteredReservations =
       reservationsFound?.filter(item => {
-        let isFound = false;
+        let isFound = true;
         if (
           item?.status !== ReservationStatus.PENDING &&
           item?.type !== ReservetionsTypes.PAUSE &&
           item?.type !== ReservetionsTypes.SPORT
         ) {
-          isFound = true;
           if (
             reservationStatus === ReservationStatusForMenu.CANCELLED ||
             reservationStatus === ReservationStatusForMenu.REJECTED
@@ -113,7 +112,9 @@ export const ReservationPages = () => {
 
           if (reservationStatus === ReservationStatusForMenu.UPCOMING) {
             isFound =
-              isFound && ReservationStatus.CONFIRMED && new Date(item.startDate) > new Date();
+              isFound &&
+              item?.status === ReservationStatus.CONFIRMED &&
+              new Date(item.startDate) > new Date();
           }
 
           if (reservationStatus === ReservationStatusForMenu.CURRENT) {
@@ -134,6 +135,8 @@ export const ReservationPages = () => {
               new Date(item.startDate) >= new Date(calendarData?.startDate) &&
               new Date(item.startDate) <= new Date(calendarData.endDate);
           }
+        } else {
+          isFound = false;
         }
         return isFound;
       }) || [];
