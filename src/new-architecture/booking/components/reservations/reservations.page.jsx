@@ -199,8 +199,6 @@ export const ReservationPages = () => {
     reservationStatus,
   ]);
 
-  console.log(formattedReservations);
-
   const renderCalendar = horizontal => (
     <Calendar
       isStartMove
