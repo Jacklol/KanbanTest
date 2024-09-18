@@ -16,6 +16,7 @@ export const Header = ({
   showCrossButton = true,
   rightChildElement = false,
   leftChildElement = false,
+  onClickLeftChildElement,
   showLeftIconElement = true,
   topMargin = 10,
   topPadding = 0,
@@ -89,6 +90,7 @@ export const Header = ({
               width: px(45),
               height: px(45),
             }}
+            onClick={onClickLeftChildElement}
           >
             {leftChildElement}
           </button>

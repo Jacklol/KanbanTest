@@ -174,6 +174,8 @@ export const CurrentReservations = () => {
     navigate(`/booking/${eventId}/reservation/${id}`);
   }, []);
 
+  const onClickChair = () => navigate(`/booking/${object?.id}/menu`);
+
   return (
     <main style={{ background: 'none' }}>
       <DraggableModal
@@ -218,7 +220,7 @@ export const CurrentReservations = () => {
               }}
               className="flex justify-between"
             >
-              <button type="button">
+              <button type="button" onClick={onClickChair}>
                 <Icon
                   type={TypesIcon.BOOKING_CHEARE_WT_TEXT}
                   viewBox="0 0 29.1 33.31"
