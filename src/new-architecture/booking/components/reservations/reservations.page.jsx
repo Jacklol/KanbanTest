@@ -307,12 +307,9 @@ export const ReservationPages = () => {
       setPickerValueEnd(DefaultDate);
     }
   }, [calendarData]);
-  const moveToDateFromCalendarHandler = () => {
-    if (calendarData?.startDate !== null && calendarData?.endDate !== null) {
-      controller?.jumpToDate(new Date(calendarData?.startDate));
-    } else {
-      controller.jumpToDate(new Date());
-    }
+
+  const onClickChair = () => {
+    navigate(`/booking/${object?.id}/menu`);
   };
 
   return (
@@ -343,7 +340,7 @@ export const ReservationPages = () => {
           <button
             type="button"
             onClick={() => {
-              moveToDateFromCalendarHandler();
+              onClickChair();
             }}
           >
             <Icon
