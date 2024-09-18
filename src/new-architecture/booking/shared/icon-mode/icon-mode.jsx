@@ -24,6 +24,7 @@ import {
   SpinningIcon,
 } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons';
 import { BoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/boat';
+
 import { ObjectLocationTypes } from './object-location.type';
 
 export const IconMode = ({ colorIcon, sector }) =>
@@ -125,7 +126,7 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.watersideObject?.includes?.(ObjectLocationTypes.COTTAGE) ? (
+  ) : sector?.objects?.includes?.(ObjectLocationTypes.COTTAGE) ? (
     <CottageIcon
       style={{
         width: px(40),
@@ -133,7 +134,7 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.watersideObject?.includes?.(ObjectLocationTypes.BATH) ? (
+  ) : sector?.objects?.includes?.(ObjectLocationTypes.BATH) ? (
     <BathIcon
       style={{
         height: px(33),
@@ -141,7 +142,7 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.watersideObject?.includes?.(ObjectLocationTypes.SAFARI) ? (
+  ) : sector?.objects?.includes?.(ObjectLocationTypes.SAFARI) ? (
     <AwningIcon
       style={{
         width: px(33),
@@ -149,9 +150,9 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.watersideObject?.includes?.(ObjectLocationTypes.HOUSE) ||
-    sector?.watersideObject?.includes?.(ObjectLocationTypes.ECO_HOUSE) ||
-    sector?.watersideObject?.includes?.(ObjectLocationTypes.TRAILER) ? (
+  ) : sector?.objects?.includes?.(ObjectLocationTypes.HOUSE) ||
+    sector?.objects?.includes?.(ObjectLocationTypes.ECO_HOUSE) ||
+    sector?.objects?.includes?.(ObjectLocationTypes.TRAILER) ? (
     <HouseIcon
       style={{
         height: px(31),
@@ -159,7 +160,7 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.watersideObject?.includes?.(ObjectLocationTypes.ALCOVE) ? (
+  ) : sector?.objects?.includes?.(ObjectLocationTypes.ALCOVE) ? (
     <AlcoveIcon
       style={{
         height: px(27),
@@ -167,7 +168,7 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.watersideObject?.includes?.(ObjectLocationTypes.TENT) ? (
+  ) : sector?.objects?.includes?.(ObjectLocationTypes.TENT) ? (
     <CanopyIcon
       style={{
         height: px(27),
@@ -175,7 +176,7 @@ export const IconMode = ({ colorIcon, sector }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.watersideObject?.includes?.(ObjectLocationTypes.HOTEL) ? (
+  ) : sector?.objects?.includes?.(ObjectLocationTypes.HOTEL) ? (
     <HotelIcon
       style={{
         height: px(34.262),
