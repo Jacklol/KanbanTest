@@ -368,7 +368,7 @@ export const BookableObject = () => {
           height: '100%',
           backgroundImage: `url(${bgGreen})`,
           backgroundRepeat: 'no-repeat',
-          backgroundSize: '100dvh',
+          backgroundSize: '100%',
           zIndex: -1,
         }}
       />
