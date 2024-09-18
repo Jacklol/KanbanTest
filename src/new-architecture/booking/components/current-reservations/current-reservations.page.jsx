@@ -141,7 +141,9 @@ export const CurrentReservations = () => {
       const sector = {
         ...sections[0],
         place: sections[0].place?.map(el => el.name),
-        type: sections[0].place.map(el => PlaceTypes[el?.name]),
+        type: [...(sections[0]?.place || []), ...(sections[0]?.objects || [])]
+          .map(el => PlaceTypes[typeof el === 'string' ? el : el?.name])
+          .join(', '),
       };
 
       sector.icon = <IconMode colorIcon={COLORS.white} sector={sector} />;
