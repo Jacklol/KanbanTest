@@ -14,8 +14,6 @@ import { Clock } from '../../shared/clock/clock';
 import { GuestCard } from '../../shared/guest-card';
 import { ReservationStatusCard } from '../../shared/reservation-status-card/reservation-status-card';
 
-const wh100d = '100dvw 100dvh';
-
 export const ReservationPage = () => {
   const [showAlert, setShowAlert] = useState(false);
   const [showCloseBooking, setShowCloseBooking] = useState(false);
