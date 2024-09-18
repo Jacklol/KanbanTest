@@ -390,23 +390,25 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
 
   const getCount = () => {
     if (
-      (isFishing && filterFishing?.length === 0) ||
-      (isRest && filterRest?.length === 0) ||
-      (isService && filterService?.length === 0)
+      (isFishing === true && filterFishing?.length === 0) ||
+      (isRest === true && filterRest?.length === 0) ||
+      (isService === true && filterService?.length === 0)
     )
       return 0;
-    if (isFishing && isRest && isService)
+    if (isFishing === true && isRest === true && isService === true)
       return filterFishing
-        .filter(i => filterRest.map(rest => rest.id).includes(i.id))
-        .filter(i => filterService.map(service => service.id).includes(i.id))?.length;
-    if (isFishing && isRest && !isService)
-      return filterFishing.filter(i => filterRest.map(rest => rest.id).includes(i.id))?.length;
-    if (isFishing && !isRest && isService)
-      return filterFishing.filter(i => filterService.map(rest => rest.id).includes(i.id))?.length;
-    if (!isFishing && isRest && isService)
-      return filterRest.filter(i => filterService.map(rest => rest.id).includes(i.id))?.length;
-    if (isFishing && !isRest && !isService) return filterFishing?.length;
-    return !isFishing && isRest && !isService ? filterRest?.length : filterService?.length;
+        ?.filter(i => filterRest?.map(rest => rest.id)?.includes(i.id))
+        ?.filter(i => filterService?.map(service => service.id)?.includes(i.id))?.length;
+    if (isFishing === true && isRest === true && isService === false)
+      return filterFishing?.filter(i => filterRest?.map(rest => rest.id)?.includes(i.id))?.length;
+    if (isFishing === true && isRest === false && isService === true)
+      return filterFishing?.filter(i => filterService?.map(rest => rest.id)?.includes(i.id))
+        ?.length;
+    if (isFishing === false && isRest === true && isService === true)
+      return filterRest?.filter(i => filterService?.map(rest => rest.id)?.includes(i.id))?.length;
+    if (isFishing === true && isRest === false && isService === false) return filterFishing?.length;
+    if (isFishing === false && isRest === true && isService === false) return filterRest?.length;
+    return filterService?.length;
   };
 
   const filtersCount = useMemo(
