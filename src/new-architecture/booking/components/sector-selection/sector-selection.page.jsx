@@ -167,6 +167,13 @@ export const SectorSelection = () => {
       id={item?.id}
       sector={item}
       active={isActiveSector(item)}
+      disabled={
+        filterData?.seletedTariff.type === PeriodType.HOUR &&
+        calendarData.startDate === null &&
+        calendarData.endDate === null &&
+        item?.time?.id !== undefined &&
+        item?.time?.id !== null
+      }
       locations={locations}
       selectedLocationId={selectedLocationId}
       onClick={() => {
@@ -1069,6 +1076,19 @@ export const SectorSelection = () => {
 
     return [];
   }, [objectReservations, selectedSector, multySelectSectors, isUserOwnerObject, navigate]);
+
+  const reservationsOnSelectedDate = useMemo(
+    () =>
+      reservations.filter(
+        reservation =>
+          moment(reservation.startDate).isBetween(calendarData.startDate, calendarData.endDate) &&
+          moment(reservation.endDate).isBetween(reservation.startDate, reservation.endDate),
+      ),
+    [reservations, calendarData],
+  );
+
+  console.log(reservations, reservationsOnSelectedDate, calendarData);
+
   const calendarOnchangeHandler = value => {
     /**
      * Resset buttons pause and sport
