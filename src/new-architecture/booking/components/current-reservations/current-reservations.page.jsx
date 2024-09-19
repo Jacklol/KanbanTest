@@ -51,6 +51,7 @@ import { OpportunityFeed } from '../../shared/opportunity-feed/opportunity-feed'
 export const CurrentReservations = () => {
   const {
     data: { activeType, object, user, reservationStatus, reservations, objectReservations },
+    setData: setBooking,
   } = useBooking();
 
   const [calendarData, setCalendarData] = useState({ startDate: null, endDate: null });
@@ -58,6 +59,20 @@ export const CurrentReservations = () => {
   const isUserOwnerObject = object ? object?.createdById === user?.id : activeType;
   const [controller, setController] = useState(null);
   const currentTime = new Date();
+
+  useLayoutEffect(() => {
+    if (!reservationStatus) {
+      setBooking({
+        reservationStatus: localStorage.getItem('reservation_status'),
+      });
+    }
+  }, [reservationStatus]);
+
+  useLayoutEffect(() => {
+    if (reservationStatus) {
+      localStorage.setItem('reservation_status', reservationStatus);
+    }
+  }, [reservationStatus]);
 
   useLayoutEffect(() => {
     setTimeout(() => {
