@@ -314,7 +314,14 @@ export const ReservationPages = () => {
   }, [calendarData]);
 
   const onClickChair = () => {
-    navigate(`/booking/${object?.id}/menu`);
+    if (object?.id !== undefined && object?.id !== null) {
+      navigate(`/booking/${object?.id}/menu`);
+      return;
+    }
+
+    if (object?.id === undefined || object?.id === null) {
+      navigate(`/booking/menu`);
+    }
   };
 
   return (
