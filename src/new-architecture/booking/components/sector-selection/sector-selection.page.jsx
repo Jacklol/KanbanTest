@@ -161,99 +161,6 @@ export const SectorSelection = () => {
     [selectedSector, isPagePauseOrSport, multySelectSectors, multySelectSectorsTime],
   );
 
-  const renderSector = item => (
-    <Sector
-      isBookingStyle
-      id={item?.id}
-      sector={item}
-      active={isActiveSector(item)}
-      disabled={
-        filterData?.seletedTariff.type === PeriodType.HOUR &&
-        calendarData.startDate === null &&
-        calendarData.endDate === null &&
-        item?.time?.id !== undefined &&
-        item?.time?.id !== null
-      }
-      locations={locations}
-      selectedLocationId={selectedLocationId}
-      onClick={() => {
-        setSelectedSector(item);
-
-        setBooking({
-          selectedSectorId: item?.id,
-          selectedRatesId: item?.selectedRatesId,
-          selectedPriceId: item?.priceId,
-          selectedPrice: item?.price,
-        });
-
-        /**
-         * Pause Sprot Multy Select
-         */
-        if (isPagePauseOrSport) {
-          const newMultySelectSectors = [...multySelectSectors];
-          const index = newMultySelectSectors.findIndex(el => el.id === item?.id);
-
-          if (index >= 0) {
-            newMultySelectSectors.splice(index, 1);
-          } else {
-            newMultySelectSectors.push(item);
-          }
-          if (newMultySelectSectors.length === 0) {
-            setSelectedSector(null);
-          }
-          setMultySelectSectors(newMultySelectSectors);
-        }
-
-        /**
-         * Hour Multy Select
-         */
-        if (filterData?.seletedTariff.type === PeriodType.HOUR) {
-          const newMultySelectSectorsTime = [...multySelectSectorsTime];
-          const index = newMultySelectSectorsTime.findIndex(el => el?.time?.id === item?.time?.id);
-
-          if (index >= 0) {
-            if (
-              newMultySelectSectorsTime[0].time.id === item.time.id ||
-              newMultySelectSectorsTime.at(-1).time.id === item.time.id
-            ) {
-              newMultySelectSectorsTime.splice(index, 1);
-            }
-          } else {
-            // eslint-disable-next-line unicorn/no-abusive-eslint-disable,no-lonely-if
-            if (item?.time?.id >= 0) {
-              const sorted = newMultySelectSectorsTime.sort((a, b) => {
-                if (a.time.id > b.time.id) {
-                  return 1;
-                }
-                if (a.time.id < b.time.id) {
-                  return -1;
-                }
-                return 0;
-              });
-
-              if (newMultySelectSectorsTime.length <= 0) {
-                newMultySelectSectorsTime.push(item);
-              }
-
-              if (newMultySelectSectorsTime.length > 0) {
-                // eslint-disable-next-line unicorn/no-lonely-if
-                if (
-                  sorted[0].time.end === item.time.start ||
-                  item.time.end === sorted[0].time.start ||
-                  sorted.at(-1).time.end === item.time.start ||
-                  item.time.end === sorted.at(-1).time.start
-                ) {
-                  newMultySelectSectorsTime.push(item);
-                }
-              }
-            }
-          }
-          setMultySelectSectorsTime(newMultySelectSectorsTime);
-        }
-      }}
-    />
-  );
-
   useLayoutEffect(() => {
     if (filterData && selectedSections && selectedLocationId) {
       localStorage.setItem('filter_data', JSON.stringify(filterData));
@@ -1081,13 +988,127 @@ export const SectorSelection = () => {
     () =>
       reservations.filter(
         reservation =>
-          moment(reservation.startDate).isBetween(calendarData.startDate, calendarData.endDate) &&
-          moment(reservation.endDate).isBetween(reservation.startDate, reservation.endDate),
+          moment(reservation.startDate).isBetween(
+            calendarData.startDate,
+            calendarData.endDate,
+            undefined,
+            '[]',
+          ) &&
+          moment(reservation.endDate).isBetween(
+            calendarData.startDate,
+            calendarData.endDate,
+            undefined,
+            '[]',
+          ),
       ),
     [reservations, calendarData],
   );
 
-  console.log(reservations, reservationsOnSelectedDate, calendarData);
+  const renderSector = item => (
+    <Sector
+      isBookingStyle
+      id={item?.id}
+      sector={item}
+      active={isActiveSector(item)}
+      disabled={
+        (filterData?.seletedTariff.type === PeriodType.HOUR &&
+          calendarData.startDate === null &&
+          calendarData.endDate === null &&
+          item?.time?.id !== undefined &&
+          item?.time?.id !== null) ||
+        (filterData?.seletedTariff.type === PeriodType.HOUR &&
+          calendarData.startDate !== null &&
+          calendarData.endDate !== null &&
+          item?.time?.id &&
+          reservationsOnSelectedDate.some(reservation => {
+            const reservationStartTime = moment(reservation.startDate).format('HH:mm');
+            const reservationEndTime = moment(reservation.endDate).format('HH:mm');
+            return (
+              item?.time?.start >= reservationStartTime && item?.time?.end <= reservationEndTime
+            );
+          }))
+      }
+      locations={locations}
+      selectedLocationId={selectedLocationId}
+      onClick={() => {
+        setSelectedSector(item);
+
+        setBooking({
+          selectedSectorId: item?.id,
+          selectedRatesId: item?.selectedRatesId,
+          selectedPriceId: item?.priceId,
+          selectedPrice: item?.price,
+        });
+
+        /**
+         * Pause Sprot Multy Select
+         */
+        if (isPagePauseOrSport) {
+          const newMultySelectSectors = [...multySelectSectors];
+          const index = newMultySelectSectors.findIndex(el => el.id === item?.id);
+
+          if (index >= 0) {
+            newMultySelectSectors.splice(index, 1);
+          } else {
+            newMultySelectSectors.push(item);
+          }
+          if (newMultySelectSectors.length === 0) {
+            setSelectedSector(null);
+          }
+          setMultySelectSectors(newMultySelectSectors);
+        }
+
+        /**
+         * Hour Multy Select
+         */
+        if (filterData?.seletedTariff.type === PeriodType.HOUR) {
+          const newMultySelectSectorsTime = [...multySelectSectorsTime];
+          const index = newMultySelectSectorsTime.findIndex(el => el?.time?.id === item?.time?.id);
+
+          if (index >= 0) {
+            if (
+              newMultySelectSectorsTime[0].time.id === item.time.id ||
+              newMultySelectSectorsTime.at(-1).time.id === item.time.id
+            ) {
+              newMultySelectSectorsTime.splice(index, 1);
+            }
+          } else {
+            // eslint-disable-next-line unicorn/no-abusive-eslint-disable,no-lonely-if
+            if (item?.time?.id >= 0) {
+              const sorted = newMultySelectSectorsTime.sort((a, b) => {
+                if (a.time.id > b.time.id) {
+                  return 1;
+                }
+                if (a.time.id < b.time.id) {
+                  return -1;
+                }
+                return 0;
+              });
+
+              if (newMultySelectSectorsTime.length <= 0) {
+                newMultySelectSectorsTime.push(item);
+              }
+
+              if (newMultySelectSectorsTime.length > 0) {
+                // eslint-disable-next-line unicorn/no-lonely-if
+                if (
+                  sorted[0].time.end === item.time.start ||
+                  item.time.end === sorted[0].time.start ||
+                  sorted.at(-1).time.end === item.time.start ||
+                  item.time.end === sorted.at(-1).time.start
+                ) {
+                  newMultySelectSectorsTime.push(item);
+                }
+              }
+            }
+          }
+          setMultySelectSectorsTime(newMultySelectSectorsTime);
+        }
+      }}
+    />
+  );
+
+  console.log(reservations, reservationsOnSelectedDate, calendarData, multySelectSectorsTime);
 
   const calendarOnchangeHandler = value => {
     /**
@@ -1114,7 +1135,11 @@ export const SectorSelection = () => {
     let start = null;
     let end = null;
 
-    if (currentTariff?.periodStart && currentTariff?.periodEnd) {
+    if (
+      currentTariff?.periodStart &&
+      currentTariff?.periodEnd &&
+      currentTariff?.type !== PeriodType.HOUR
+    ) {
       start = currentTariff?.periodStart;
       end = currentTariff?.periodEnd;
     }
