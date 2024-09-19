@@ -2,6 +2,19 @@
 /* eslint-disable unicorn/prefer-switch */
 /* eslint-disable sonarjs/no-duplicate-string */
 /* eslint-disable import/no-cycle */
+import {
+  getCompetitions,
+  getFishingObjects,
+  getGuides,
+  getObjects,
+  getRestObjects,
+  getServiceObjects,
+} from '@actions/filters/thunks';
+import { profileTypes } from '@constants/Component';
+import { px } from '@constants/Px';
+import usePosition from '@hooks/usePosition';
+import { filtersSelector } from '@selectors/filters';
+import { TypesIcon } from '@types/TypesIcon';
 import { debounce } from 'lodash';
 import React, {
   useCallback,
@@ -13,37 +26,17 @@ import React, {
 } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
+
 import { LocationTypes } from '@/new-architecture/booking/constants/types';
 
-import {
-  getCompetitions,
-  getFishingObjects,
-  getGuides,
-  getObjects,
-  getRestObjects,
-  getServiceObjects,
-} from '../actions/filters/thunks';
-import { px } from '../constants/Px';
-import usePosition from '../hooks/usePosition';
 import { Division } from '../new-architecture/profile/offers/components/fishing-menu/components/sector-form/components';
 import { BackButton, CircleButton, Icon, ScrollButtonsContainer } from '../new-architecture/shared';
 import { CheckboxFieldGroup } from '../new-architecture/shared/checkbox-field-group';
-import {
-  filtersSelector,
-  /* filterCompetitionsSelector,
-  filterFishingSelector,
-  filterGuidesSelector,
-  filterObjectsSelector,
-  filterRestSelector,
-  filterServiceSelector, */
-} from '../selectors/filters';
-import { TypesIcon } from '../types/TypesIcon';
 import { Button } from './button';
 import { Checkbox } from './checkbox';
 import { EventsCards } from './events-cards';
 import { RangeSlider } from './range-slider';
 import { StateContext } from './state-provider';
-import { profileTypes } from '@constants/Component';
 
 export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
   const { position } = usePosition();
@@ -58,11 +51,11 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
   const filterFishing = useSelector(filtersSelector.fishing);
   const filterRest = useSelector(filtersSelector.rest);
   const filterService = useSelector(filtersSelector.service);
-  const [isFishing, setIsFishing] = useState();
-  const [isRest, setIsRest] = useState();
-  const [isService, setIsService] = useState();
-  const [isCompetition, setIsCompetition] = useState();
-  const [isGuide, setIsGuide] = useState();
+  const [isFishing, setIsFishing] = useState(false);
+  const [isRest, setIsRest] = useState(false);
+  const [isService, setIsService] = useState(false);
+  const [isCompetition, setIsCompetition] = useState(false);
+  const [isGuide, setIsGuide] = useState(false);
 
   const [division1, setDivision1] = useState(false);
   const [division2, setDivision2] = useState(false);
@@ -344,23 +337,31 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
 
   const getResultObjects = () => {
     if (
-      (isFishing && filterFishing?.length === 0) ||
-      (isRest && filterRest?.length === 0) ||
-      (isService && filterService?.length === 0)
+      (isFishing === true && filterFishing?.length === 0) ||
+      (isRest === true && filterRest?.length === 0) ||
+      (isService === true && filterService?.length === 0)
     )
       return [];
-    if (isFishing && isRest && isService)
+    if (isFishing === true && isRest === true && isService === true) {
       return filterFishing
-        .filter(i => filterRest.map(rest => rest.id).includes(i.id))
-        .filter(i => filterService.map(service => service.id).includes(i.id));
-    if (isFishing && isRest && !isService)
-      return filterFishing.filter(i => filterRest.map(rest => rest.id).includes(i.id));
-    if (isFishing && !isRest && isService)
-      return filterFishing.filter(i => filterService.map(rest => rest.id).includes(i.id));
-    if (!isFishing && isRest && isService)
-      return filterRest.filter(i => filterService.map(rest => rest.id).includes(i.id));
-    if (isFishing && !isRest && !isService) return filterFishing;
-    return !isFishing && isRest && !isService ? filterRest : filterService;
+        ?.filter(i => filterRest?.map(rest => rest.id)?.includes(i.id))
+        ?.filter(i => filterService?.map(service => service.id)?.includes(i.id));
+    }
+    if (isFishing === true && isRest === true && isService === false) {
+      return filterFishing?.filter(i => filterRest?.map(rest => rest.id)?.includes(i.id));
+    }
+    if (isFishing === true && isRest === false && isService === true) {
+      return filterFishing?.filter(i => filterService?.map(rest => rest.id)?.includes(i.id));
+    }
+    if (isFishing === false && isRest === true && isService === true) {
+      return filterRest?.filter(i => filterService?.map(rest => rest.id)?.includes(i.id));
+    }
+    if (isFishing === true && isRest === false && isService === false) {
+      return filterFishing;
+    }
+    return isFishing === false && isRest === true && isService === false
+      ? filterRest
+      : filterService;
   };
 
   useEffect(() => {
@@ -389,23 +390,25 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
 
   const getCount = () => {
     if (
-      (isFishing && filterFishing?.length === 0) ||
-      (isRest && filterRest?.length === 0) ||
-      (isService && filterService?.length === 0)
+      (isFishing === true && filterFishing?.length === 0) ||
+      (isRest === true && filterRest?.length === 0) ||
+      (isService === true && filterService?.length === 0)
     )
       return 0;
-    if (isFishing && isRest && isService)
+    if (isFishing === true && isRest === true && isService === true)
       return filterFishing
-        .filter(i => filterRest.map(rest => rest.id).includes(i.id))
-        .filter(i => filterService.map(service => service.id).includes(i.id)).length;
-    if (isFishing && isRest && !isService)
-      return filterFishing.filter(i => filterRest.map(rest => rest.id).includes(i.id)).length;
-    if (isFishing && !isRest && isService)
-      return filterFishing.filter(i => filterService.map(rest => rest.id).includes(i.id)).length;
-    if (!isFishing && isRest && isService)
-      return filterRest.filter(i => filterService.map(rest => rest.id).includes(i.id)).length;
-    if (isFishing && !isRest && !isService) return filterFishing.length;
-    return !isFishing && isRest && !isService ? filterRest.length : filterService.length;
+        ?.filter(i => filterRest?.map(rest => rest.id)?.includes(i.id))
+        ?.filter(i => filterService?.map(service => service.id)?.includes(i.id))?.length;
+    if (isFishing === true && isRest === true && isService === false)
+      return filterFishing?.filter(i => filterRest?.map(rest => rest.id)?.includes(i.id))?.length;
+    if (isFishing === true && isRest === false && isService === true)
+      return filterFishing?.filter(i => filterService?.map(rest => rest.id)?.includes(i.id))
+        ?.length;
+    if (isFishing === false && isRest === true && isService === true)
+      return filterRest?.filter(i => filterService?.map(rest => rest.id)?.includes(i.id))?.length;
+    if (isFishing === true && isRest === false && isService === false) return filterFishing?.length;
+    if (isFishing === false && isRest === true && isService === false) return filterRest?.length;
+    return filterService?.length;
   };
 
   const filtersCount = useMemo(

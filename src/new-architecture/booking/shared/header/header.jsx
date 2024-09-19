@@ -1,9 +1,11 @@
+import { COLORS } from '@colors';
+import { TypesIcon } from '@types/TypesIcon';
+import { px } from '@utils';
 import React, { useMemo } from 'react';
 import { useNavigate } from 'react-router';
 
-import { TypesIcon } from '../../../../types/TypesIcon';
-import { Icon } from '../../../shared';
-import { px } from '../../../utils';
+import { Icon } from '@/new-architecture/shared';
+
 import { useBooking } from '../../hooks';
 
 export const Header = ({
@@ -14,9 +16,12 @@ export const Header = ({
   showCrossButton = true,
   rightChildElement = false,
   leftChildElement = false,
+  onClickLeftChildElement,
   showLeftIconElement = true,
   topMargin = 10,
   topPadding = 0,
+  className = '',
+  style,
 }) => {
   const navigate = useNavigate();
   const {
@@ -30,7 +35,7 @@ export const Header = ({
 
   return (
     <div
-      className="flex flex-row content-center items-center justify-between"
+      className={`flex flex-row content-center items-center justify-between ${className}`}
       style={{
         maxHeight: px(60),
         width: '100%',
@@ -39,8 +44,9 @@ export const Header = ({
         paddingRight: px(28),
         paddingBottom: px(5),
         paddingLeft: px(15),
-        borderColor: '#707070',
-        backgroundColor: 'white',
+        borderColor: COLORS.veryDarkGray,
+        backgroundColor: COLORS.white,
+        ...style,
       }}
     >
       {showLeftBackButton ? (
@@ -84,6 +90,7 @@ export const Header = ({
               width: px(45),
               height: px(45),
             }}
+            onClick={onClickLeftChildElement}
           >
             {leftChildElement}
           </button>

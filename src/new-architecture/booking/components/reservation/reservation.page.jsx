@@ -9,12 +9,10 @@ import { Button, Icon, Modal } from '../../../shared';
 import { px } from '../../../utils';
 import { CheckoutTime, ReservationStatus } from '../../constants/types';
 import { useBooking } from '../../hooks';
+import { BlueBackground } from '../../shared/blue-background/blue-background';
 import { Clock } from '../../shared/clock/clock';
 import { GuestCard } from '../../shared/guest-card';
 import { ReservationStatusCard } from '../../shared/reservation-status-card/reservation-status-card';
-import BlueBackground from '../../shared/blue-background/blue-background';
-
-const wh100d = '100dvw 100dvh';
 
 export const ReservationPage = () => {
   const [showAlert, setShowAlert] = useState(false);

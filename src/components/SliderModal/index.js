@@ -38,6 +38,8 @@ export const SliderModal = ({ open, onClose, loop = false, images = [] }) => {
 
     if (open) {
       window.addEventListener('resize', handleResize);
+    } else {
+      onCloseModal();
     }
 
     return onCloseModal;
