@@ -46,6 +46,7 @@ import { Icon } from '@/new-architecture/shared';
 import { DraggableModal } from '../../../shared/modal';
 import { BlueBackground } from '../../shared/blue-background/blue-background';
 import { OpportunityFeed } from '../../shared/opportunity-feed/opportunity-feed';
+import moment from 'moment/moment';
 
 export const CurrentReservations = () => {
   const {
@@ -150,8 +151,8 @@ export const CurrentReservations = () => {
 
       return {
         id,
-        startDate: new Date(startDate.toString()),
-        endDate: new Date(endDate.toString()),
+        startDate: new Date(moment(startDate.toString()).subtract(3, 'hours')),
+        endDate: new Date(moment(endDate.toString()).subtract(3, 'hours')),
         avatar: avatar?.url ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${avatar?.url}` : null,
         name,
         location: `${country} ${town}`,
