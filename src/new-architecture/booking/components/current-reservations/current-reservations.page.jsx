@@ -4,6 +4,7 @@ import { COLORS } from '@colors';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { isArray } from 'lodash';
+import moment from 'moment/moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
@@ -46,12 +47,12 @@ import { Icon } from '@/new-architecture/shared';
 import { DraggableModal } from '../../../shared/modal';
 import { BlueBackground } from '../../shared/blue-background/blue-background';
 import { OpportunityFeed } from '../../shared/opportunity-feed/opportunity-feed';
-import moment from 'moment/moment';
 
 export const CurrentReservations = () => {
   const {
     data: { activeType, object, user, reservationStatus, reservations, objectReservations },
   } = useBooking();
+
   const [calendarData, setCalendarData] = useState({ startDate: null, endDate: null });
   const navigate = useNavigate();
   const isUserOwnerObject = object ? object?.createdById === user?.id : activeType;
@@ -177,8 +178,17 @@ export const CurrentReservations = () => {
     navigate(`/booking/${eventId}/reservation/${id}`);
   }, []);
 
-  const onClickChair = () => navigate(`/booking/${object?.id}/menu`);
+  const onClickChair = () => {
+    if (object?.id !== undefined && object?.id !== null) {
+      navigate(`/booking/${object?.id}/menu`);
+      return;
+    }
 
+    if (object?.id === undefined || object?.id === null) {
+      navigate(`/booking/menu`);
+    }
+  };
+  
   return (
     <main style={{ background: 'none' }}>
       <DraggableModal
