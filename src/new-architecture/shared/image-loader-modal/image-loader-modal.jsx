@@ -15,7 +15,7 @@ import { Popup } from '../popup';
 import { ImageLoaderModalHeader } from './components';
 import { getCroppedImg } from './helpers/image-cropper.helper';
 import emptyImage from './images/empty.png';
-import COLORS from '@colors';
+import { COLORS } from '@colors';
 
 export const ImageLoaderModal = ({
   show,
@@ -167,6 +167,7 @@ export const ImageLoaderModal = ({
                       cropAreaStyle: {
                         boxShadow: 'none',
                         background: COLORS.white,
+                        opacity: '60%',
                         border: 'none',
                         ...(currentItem?.crop?.style || {}),
                       },
