@@ -7,6 +7,7 @@
 /* eslint-disable import/no-unresolved */
 import 'swiper/scss';
 
+import { COLORS } from '@colors';
 import React, { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -16,7 +17,6 @@ import { px } from '../../utils';
 import { CircleButton } from '../circle-button';
 import { ImageLoaderModal } from '../image-loader-modal';
 import emptyImage from '../image-loader-modal/images/empty.png';
-import COLORS from '@colors';
 
 export const DynamicImageSlider = ({
   items: defaultItems,
@@ -106,8 +106,8 @@ export const DynamicImageSlider = ({
               // eslint-disable-next-line react/no-array-index-key
               <SwiperSlide key={item?.key}>
                 <div
-                  className="relative flex w-full items-center justify-center"
-                  style={{ height: px(290), backgroundColor: COLORS.verySoftBlue }}
+                  className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
+                  style={{ height: px(290) }}
                 >
                   <img
                     src={item?.src || emptyImage}
@@ -128,6 +128,7 @@ export const DynamicImageSlider = ({
                         className="absolute"
                         style={{
                           background: COLORS.white,
+                          opacity: '60%',
                           width: px(crop?.width),
                           height: px(crop?.height),
                           ...crop?.style,
@@ -284,8 +285,8 @@ export const DynamicImageSlider = ({
         ) : (
           <SwiperSlide>
             <div
-              className="relative flex w-full items-center justify-center"
-              style={{ height: px(290), backgroundColor: COLORS.verySoftBlue }}
+              className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
+              style={{ height: px(290) }}
             >
               <div className="absolute flex" style={{ gap: px(10) }}>
                 {withText ? (
