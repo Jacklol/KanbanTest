@@ -424,7 +424,7 @@ export const Sector = ({
               }}
             />
           </div>
-        ) : sector?.services?.includes?.('float') ? (
+        ) : sector?.services?.includes?.(ObjectLocationTypes.FLOAT) ? (
           <div
             style={{
               paddingTop: px(8),
