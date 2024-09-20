@@ -16,6 +16,7 @@ import { px } from '../../utils';
 import { CircleButton } from '../circle-button';
 import { ImageLoaderModal } from '../image-loader-modal';
 import emptyImage from '../image-loader-modal/images/empty.png';
+import COLORS from '@colors';
 
 export const DynamicImageSlider = ({
   items: defaultItems,
@@ -28,6 +29,7 @@ export const DynamicImageSlider = ({
   withText,
   clearText,
   onController,
+  buttonAddDisabled = false,
 }) => {
   const [slider, setSlider] = useState();
   const [showLoaderModal, setShowLoaderModal] = useState(false);
@@ -104,8 +106,8 @@ export const DynamicImageSlider = ({
               // eslint-disable-next-line react/no-array-index-key
               <SwiperSlide key={item?.key}>
                 <div
-                  className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
-                  style={{ height: px(290) }}
+                  className="relative flex w-full items-center justify-center"
+                  style={{ height: px(290), backgroundColor: COLORS.verySoftBlue }}
                 >
                   <img
                     src={item?.src || emptyImage}
@@ -125,7 +127,7 @@ export const DynamicImageSlider = ({
                       <div
                         className="absolute"
                         style={{
-                          background: '#ffffff60',
+                          background: COLORS.white,
                           width: px(crop?.width),
                           height: px(crop?.height),
                           ...crop?.style,
@@ -169,7 +171,7 @@ export const DynamicImageSlider = ({
                                   viewBox: '0 0 26.95 26.95',
                                   width: px(26.95),
                                   height: px(26.95),
-                                  fill: '#0A84FE',
+                                  fill: COLORS.blueVivid,
                                 }}
                               />
                             )}
@@ -192,7 +194,7 @@ export const DynamicImageSlider = ({
                                   viewBox: '0 0 18.51 23.873',
                                   width: px(18.51),
                                   height: px(23.873),
-                                  fill: '#0A84FE',
+                                  fill: COLORS.blueVivid,
                                 }}
                               />
                             )}
@@ -203,7 +205,7 @@ export const DynamicImageSlider = ({
                                 viewBox: '0 0 28.451 26.164',
                                 width: px(28.451),
                                 height: px(26.164),
-                                fill: '#0A84FE',
+                                fill: COLORS.blueVivid,
                               }}
                             />
                           </>
@@ -230,12 +232,13 @@ export const DynamicImageSlider = ({
                               viewBox: '0 0 18.51 23.873',
                               width: px(18.51),
                               height: px(23.873),
-                              fill: '#0A84FE',
+                              fill: COLORS.blueVivid,
                             }}
                           />
                         )}
                         {(!isStatic || !item?.src) && (
                           <CircleButton
+                            disabled={buttonAddDisabled}
                             onClick={() => {
                               if (item?.onAdd) {
                                 item.onAdd();
@@ -267,7 +270,7 @@ export const DynamicImageSlider = ({
                               viewBox: '0 0 26.95 26.95',
                               width: px(26.95),
                               height: px(26.95),
-                              fill: '#0A84FE',
+                              fill: COLORS.blueVivid,
                             }}
                           />
                         )}
@@ -281,8 +284,8 @@ export const DynamicImageSlider = ({
         ) : (
           <SwiperSlide>
             <div
-              className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
-              style={{ height: px(290) }}
+              className="relative flex w-full items-center justify-center"
+              style={{ height: px(290), backgroundColor: COLORS.verySoftBlue }}
             >
               <div className="absolute flex" style={{ gap: px(10) }}>
                 {withText ? (
@@ -294,7 +297,7 @@ export const DynamicImageSlider = ({
                         viewBox: '0 0 26.95 26.95',
                         width: px(26.95),
                         height: px(26.95),
-                        fill: '#0A84FE',
+                        fill: COLORS.blueVivid,
                       }}
                     />
                     <CircleButton
@@ -304,7 +307,7 @@ export const DynamicImageSlider = ({
                         viewBox: '0 0 28.451 26.164',
                         width: px(28.451),
                         height: px(26.164),
-                        fill: '#0A84FE',
+                        fill: COLORS.blueVivid,
                       }}
                     />
                   </>
@@ -316,7 +319,7 @@ export const DynamicImageSlider = ({
                       viewBox: '0 0 26.95 26.95',
                       width: px(26.95),
                       height: px(26.95),
-                      fill: '#0A84FE',
+                      fill: COLORS.blueVivid,
                     }}
                   />
                 )}
@@ -326,6 +329,7 @@ export const DynamicImageSlider = ({
         )}
       </Swiper>
       <ImageLoaderModal
+        buttonAddDisabled={buttonAddDisabled}
         onController={setImageLoaderController}
         show={showLoaderModal}
         onClose={() => setShowLoaderModal(false)}

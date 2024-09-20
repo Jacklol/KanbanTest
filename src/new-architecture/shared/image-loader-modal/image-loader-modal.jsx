@@ -15,6 +15,7 @@ import { Popup } from '../popup';
 import { ImageLoaderModalHeader } from './components';
 import { getCroppedImg } from './helpers/image-cropper.helper';
 import emptyImage from './images/empty.png';
+import COLORS from '@colors';
 
 export const ImageLoaderModal = ({
   show,
@@ -165,7 +166,7 @@ export const ImageLoaderModal = ({
                     style={{
                       cropAreaStyle: {
                         boxShadow: 'none',
-                        background: '#ffffff60',
+                        background: COLORS.white,
                         border: 'none',
                         ...(currentItem?.crop?.style || {}),
                       },
@@ -196,7 +197,8 @@ export const ImageLoaderModal = ({
                     width: px(40),
                     height: px(40),
                     zIndex: 5,
-                    border: '1px solid #0A84FE',
+                    border: '1px solid',
+                    borderColor: COLORS.blueVivid,
                     borderRadius: '50%',
                   }}
                   className="flex items-center justify-center"
@@ -212,7 +214,7 @@ export const ImageLoaderModal = ({
                     viewBox="0 0 16.971 16.971"
                     width={px(16.971)}
                     height={px(16.971)}
-                    fill="#0A84FE"
+                    fill={COLORS.blueVivid}
                     className="pointer-events-none relative"
                   />
                 </div>
@@ -224,7 +226,8 @@ export const ImageLoaderModal = ({
                     width: px(40),
                     height: px(40),
                     zIndex: 5,
-                    border: '1px solid #0A84FE',
+                    border: '1px solid',
+                    borderColor: COLORS.blueVivid,
                     borderRadius: '50%',
                   }}
                   className="flex items-center justify-center"
@@ -243,9 +246,9 @@ export const ImageLoaderModal = ({
                     viewBox="0 0 16.5 1"
                     width={px(16.5)}
                     height={px(1)}
-                    fill="#0A84FE"
-                    stroke="#0A84FE"
-                    currentColor="#0A84FE"
+                    fill={COLORS.blueVivid}
+                    stroke={COLORS.blueVivid}
+                    currentColor={COLORS.blueVivid}
                     className="pointer-events-none relative"
                   />
                 </div>
@@ -294,7 +297,7 @@ export const ImageLoaderModal = ({
               viewBox: '0 0 26.827 23.512',
               width: px(26.827),
               height: px(23.512),
-              fill: '#0A84FE',
+              fill: COLORS.blueVivid,
             }}
           >
             <label className="absolute inset-0 flex items-center justify-center">
