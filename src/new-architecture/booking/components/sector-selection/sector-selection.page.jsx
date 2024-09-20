@@ -1109,7 +1109,11 @@ export const SectorSelection = () => {
                   // eslint-disable-next-line unicorn/no-lonely-if
                   if (
                     sorted[0].time.end === item.time.start ||
-                    item.time.end === sorted[0].time.start ||
+                    item.time.end === sorted[0].time.start
+                  ) {
+                    newMultySelectSectorsTime.unshift(item);
+                  }
+                  if (
                     sorted.at(-1).time.end === item.time.start ||
                     item.time.end === sorted.at(-1).time.start
                   ) {
