@@ -4,16 +4,17 @@ export const COLORS = {
   black: '#000000',
   yellowVivid: '#fafa06',
   blueVivid: '#0a84fe',
-  magenta: '#FE00FF',
+  magenta: '#fe00ff',
   darkGrayVery: '#444444',
-  brightYellow: '#FED42D',
-  strongLimeGreen: '#39CA24',
-  red: '#FF0000',
+  brightYellow: '#fed42d',
+  strongLimeGreen: '#39ca24',
+  red: '#ff0000',
   greenStronglime: '#39ca1c',
-  lightGray: '#C7C7C7',
+  lightGray: '#c7c7c7',
   veryDarkGray: '#707070',
   veryDarkBlue: '#00064B',
   veryDarkDesaturatedBlue: '#212B35',
+  verySoftBlue: '#b6dafd',
 };
 
 export default COLORS;

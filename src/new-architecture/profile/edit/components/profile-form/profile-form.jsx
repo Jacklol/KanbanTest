@@ -34,16 +34,30 @@ export const ProfileForm = ({ profile }) => {
   const [rec1Error, setRec1Error] = useState(false);
   const [rec2Error, setRec2Error] = useState(false);
 
+  const navigateBackRools = () => {
+    if (state?.navigateBack === undefined) {
+      navigate(`/profile`);
+    }
+
+    if (state?.navigateBack !== undefined) {
+      navigate(state.navigateBack);
+    }
+  };
+
+  const administeredObjectGetProfile = () => {
+    if (activeType !== undefined && activeType === profileTypes.ADMINISTERED_OBJECT) {
+      dispatch(getProfileById({ id: profile?.id }));
+    }
+  };
+
   const navigateBack = async () => {
     if (!isLoading) {
       setIsLoading(true);
       await updateProfile(dispatch, fields, profile?.id);
       await updateProfileFunction();
-      if (activeType === profileTypes.ADMINISTERED_OBJECT)
-        await dispatch(getProfileById({ id: profile?.id }));
-      setIsLoading(false);
-      if (state?.navigateBack) navigate(state.navigateBack);
-      else navigate(`/profile`);
+      await administeredObjectGetProfile();
+      await setIsLoading(false);
+      await navigateBackRools();
     }
   };
 
@@ -353,6 +367,7 @@ export const ProfileForm = ({ profile }) => {
             }}
           >
             <DynamicImageSlider
+              buttonAddDisabled={fields?.documents.length >= 4}
               items={fields?.documents?.map?.(({ src, first }) => ({ src, first: !!first }))}
               onChange={files => setFields({ ...fields, documents: files })}
             />
@@ -422,6 +437,7 @@ export const ProfileForm = ({ profile }) => {
             }}
           >
             <DynamicImageSlider
+              buttonAddDisabled={fields?.departures.length >= 4}
               items={fields?.departures?.map?.(({ src, first }) => ({ src, first: !!first }))}
               onChange={files => setFields({ ...fields, departures: files })}
             />

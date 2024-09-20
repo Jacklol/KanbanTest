@@ -7,6 +7,7 @@
 /* eslint-disable import/no-unresolved */
 import 'swiper/scss';
 
+import { COLORS } from '@colors';
 import React, { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -28,6 +29,7 @@ export const DynamicImageSlider = ({
   withText,
   clearText,
   onController,
+  buttonAddDisabled = false,
 }) => {
   const [slider, setSlider] = useState();
   const [showLoaderModal, setShowLoaderModal] = useState(false);
@@ -125,7 +127,8 @@ export const DynamicImageSlider = ({
                       <div
                         className="absolute"
                         style={{
-                          background: '#ffffff60',
+                          background: COLORS.white,
+                          opacity: '60%',
                           width: px(crop?.width),
                           height: px(crop?.height),
                           ...crop?.style,
@@ -169,7 +172,7 @@ export const DynamicImageSlider = ({
                                   viewBox: '0 0 26.95 26.95',
                                   width: px(26.95),
                                   height: px(26.95),
-                                  fill: '#0A84FE',
+                                  fill: COLORS.blueVivid,
                                 }}
                               />
                             )}
@@ -192,7 +195,7 @@ export const DynamicImageSlider = ({
                                   viewBox: '0 0 18.51 23.873',
                                   width: px(18.51),
                                   height: px(23.873),
-                                  fill: '#0A84FE',
+                                  fill: COLORS.blueVivid,
                                 }}
                               />
                             )}
@@ -203,7 +206,7 @@ export const DynamicImageSlider = ({
                                 viewBox: '0 0 28.451 26.164',
                                 width: px(28.451),
                                 height: px(26.164),
-                                fill: '#0A84FE',
+                                fill: COLORS.blueVivid,
                               }}
                             />
                           </>
@@ -230,12 +233,13 @@ export const DynamicImageSlider = ({
                               viewBox: '0 0 18.51 23.873',
                               width: px(18.51),
                               height: px(23.873),
-                              fill: '#0A84FE',
+                              fill: COLORS.blueVivid,
                             }}
                           />
                         )}
                         {(!isStatic || !item?.src) && (
                           <CircleButton
+                            disabled={buttonAddDisabled}
                             onClick={() => {
                               if (item?.onAdd) {
                                 item.onAdd();
@@ -267,7 +271,7 @@ export const DynamicImageSlider = ({
                               viewBox: '0 0 26.95 26.95',
                               width: px(26.95),
                               height: px(26.95),
-                              fill: '#0A84FE',
+                              fill: COLORS.blueVivid,
                             }}
                           />
                         )}
@@ -294,7 +298,7 @@ export const DynamicImageSlider = ({
                         viewBox: '0 0 26.95 26.95',
                         width: px(26.95),
                         height: px(26.95),
-                        fill: '#0A84FE',
+                        fill: COLORS.blueVivid,
                       }}
                     />
                     <CircleButton
@@ -304,7 +308,7 @@ export const DynamicImageSlider = ({
                         viewBox: '0 0 28.451 26.164',
                         width: px(28.451),
                         height: px(26.164),
-                        fill: '#0A84FE',
+                        fill: COLORS.blueVivid,
                       }}
                     />
                   </>
@@ -316,7 +320,7 @@ export const DynamicImageSlider = ({
                       viewBox: '0 0 26.95 26.95',
                       width: px(26.95),
                       height: px(26.95),
-                      fill: '#0A84FE',
+                      fill: COLORS.blueVivid,
                     }}
                   />
                 )}
@@ -326,6 +330,7 @@ export const DynamicImageSlider = ({
         )}
       </Swiper>
       <ImageLoaderModal
+        buttonAddDisabled={buttonAddDisabled}
         onController={setImageLoaderController}
         show={showLoaderModal}
         onClose={() => setShowLoaderModal(false)}
