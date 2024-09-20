@@ -1,7 +1,6 @@
 import React from 'react';
 
 import chat from '../../../../assets/images/bs/chat.png';
-import cover from '../../../../assets/images/bs/cover.png';
 import diary from '../../../../assets/images/bs/diary.png';
 import glory from '../../../../assets/images/bs/glory.png';
 import stats from '../../../../assets/images/bs/stats.png';
@@ -69,22 +68,13 @@ const OPPORTUNITY_ITEMS = [
 
 export const OpportunityFeed = () => (
   <div className="relative" style={{ paddingBottom: px(60), paddingTop: px(40) }}>
-    <img
-      src={cover}
-      alt="cover"
-      style={{
-        position: 'absolute',
-        top: px(0),
-        minHeight: `calc(100% - ${px(60)})`,
-        width: px(320),
-        bottom: 0,
-        objectFit: 'cover',
-      }}
-    />
-    <div className="relative" style={{ zIndex: 5 }}>
+    <div>
       {OPPORTUNITY_ITEMS.map(item => (
-        <div key={item.id} style={{ marginBottom: px(item.marginBottom) }}>
-          <img src={item.image} alt={item.title} style={{ margin: '0 auto' }} />
+        <div
+          key={item.id}
+          style={{ marginBottom: px(item.marginBottom), paddingRight: px(25), paddingLeft: px(25) }}
+        >
+          <img src={item.image} alt={item.title} style={{ width: '100%', margin: '0 auto' }} />
           <div className="text-center text-white" style={{ marginTop: px(item.marginTop) }}>
             <p style={{ fontSize: px(32), lineHeight: px(32) }}>{item.title}</p>
             <p className="font-normal opacity-50" style={{ fontSize: px(15), lineHeight: px(20) }}>
