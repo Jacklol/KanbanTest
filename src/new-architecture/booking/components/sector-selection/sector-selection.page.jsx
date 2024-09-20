@@ -984,131 +984,146 @@ export const SectorSelection = () => {
     return [];
   }, [objectReservations, selectedSector, multySelectSectors, isUserOwnerObject, navigate]);
 
-  const reservationsOnSelectedDate = useMemo(
-    () =>
-      reservations.filter(
-        reservation =>
-          moment(reservation.startDate).isBetween(
-            calendarData.startDate,
-            calendarData.endDate,
-            undefined,
-            '[]',
-          ) &&
-          moment(reservation.endDate).isBetween(
-            calendarData.startDate,
-            calendarData.endDate,
-            undefined,
-            '[]',
-          ),
-      ),
-    [reservations, calendarData],
-  );
+  const reservationsOnSelectedDate = useMemo(() => {
+    const calendarDataStartMinimumTime = moment(calendarData.startDate).set({
+      hours: 0,
+      minutes: 0,
+      seconds: 0,
+      milliseconds: 0,
+    });
 
-  const renderSector = item => (
-    <Sector
-      isBookingStyle
-      id={item?.id}
-      sector={item}
-      active={isActiveSector(item)}
-      disabled={
-        (filterData?.seletedTariff.type === PeriodType.HOUR &&
-          calendarData.startDate === null &&
-          calendarData.endDate === null &&
-          item?.time?.id !== undefined &&
-          item?.time?.id !== null) ||
-        (filterData?.seletedTariff.type === PeriodType.HOUR &&
-          calendarData.startDate !== null &&
-          calendarData.endDate !== null &&
-          item?.time?.id &&
-          reservationsOnSelectedDate.some(reservation => {
-            const reservationStartTime = moment(reservation.startDate).format('HH:mm');
-            const reservationEndTime = moment(reservation.endDate).format('HH:mm');
-            return (
-              item?.time?.start >= reservationStartTime && item?.time?.end <= reservationEndTime
-            );
-          }))
-      }
-      locations={locations}
-      selectedLocationId={selectedLocationId}
-      onClick={() => {
-        setSelectedSector(item);
+    const calendarDataEndMaximumTime = moment(calendarData.endDate).set({
+      hours: 23,
+      minutes: 59,
+      seconds: 59,
+      millisecond: 999,
+    });
 
-        setBooking({
-          selectedSectorId: item?.id,
-          selectedRatesId: item?.selectedRatesId,
-          selectedPriceId: item?.priceId,
-          selectedPrice: item?.price,
-        });
+    return reservations.filter(
+      reservation =>
+        moment(reservation.startDate).isBetween(
+          calendarDataStartMinimumTime,
+          calendarDataEndMaximumTime,
+          undefined,
+          '[]',
+        ) &&
+        moment(reservation.endDate).isBetween(
+          calendarDataStartMinimumTime,
+          calendarDataEndMaximumTime,
+          undefined,
+          '[]',
+        ),
+    );
+  }, [reservations, calendarData]);
 
-        /**
-         * Pause Sprot Multy Select
-         */
-        if (isPagePauseOrSport) {
-          const newMultySelectSectors = [...multySelectSectors];
-          const index = newMultySelectSectors.findIndex(el => el.id === item?.id);
+  const renderSector = item => {
+    const isTimePeriodTypeSelectedWithoutDate =
+      filterData?.seletedTariff.type === PeriodType.HOUR &&
+      calendarData.startDate === null &&
+      calendarData.endDate === null &&
+      item?.time?.id !== undefined &&
+      item?.time?.id !== null;
 
-          if (index >= 0) {
-            newMultySelectSectors.splice(index, 1);
-          } else {
-            newMultySelectSectors.push(item);
-          }
-          if (newMultySelectSectors.length === 0) {
-            setSelectedSector(null);
-          }
-          setMultySelectSectors(newMultySelectSectors);
-        }
+    const isTimeAlreadyReserved =
+      filterData?.seletedTariff.type === PeriodType.HOUR &&
+      calendarData.startDate !== null &&
+      calendarData.endDate !== null &&
+      item?.time?.id &&
+      reservationsOnSelectedDate.some(reservation => {
+        const reservationStartTime = moment(reservation.startDate).format('HH:mm');
+        const reservationEndTime = moment(reservation.endDate).format('HH:mm');
+        return item?.time?.start >= reservationStartTime && item?.time?.end <= reservationEndTime;
+      });
 
-        /**
-         * Hour Multy Select
-         */
-        if (filterData?.seletedTariff.type === PeriodType.HOUR) {
-          const newMultySelectSectorsTime = [...multySelectSectorsTime];
-          const index = newMultySelectSectorsTime.findIndex(el => el?.time?.id === item?.time?.id);
+    return (
+      <Sector
+        isBookingStyle
+        id={item?.id}
+        sector={item}
+        active={isActiveSector(item)}
+        disabled={isTimePeriodTypeSelectedWithoutDate || isTimeAlreadyReserved}
+        locations={locations}
+        selectedLocationId={selectedLocationId}
+        onClick={() => {
+          setSelectedSector(item);
 
-          if (index >= 0) {
-            if (
-              newMultySelectSectorsTime[0].time.id === item.time.id ||
-              newMultySelectSectorsTime.at(-1).time.id === item.time.id
-            ) {
-              newMultySelectSectorsTime.splice(index, 1);
+          setBooking({
+            selectedSectorId: item?.id,
+            selectedRatesId: item?.selectedRatesId,
+            selectedPriceId: item?.priceId,
+            selectedPrice: item?.price,
+          });
+
+          /**
+           * Pause Sprot Multy Select
+           */
+          if (isPagePauseOrSport) {
+            const newMultySelectSectors = [...multySelectSectors];
+            const index = newMultySelectSectors.findIndex(el => el.id === item?.id);
+
+            if (index >= 0) {
+              newMultySelectSectors.splice(index, 1);
+            } else {
+              newMultySelectSectors.push(item);
             }
-          } else {
-            // eslint-disable-next-line unicorn/no-abusive-eslint-disable,no-lonely-if
-            if (item?.time?.id >= 0) {
-              const sorted = newMultySelectSectorsTime.sort((a, b) => {
-                if (a.time.id > b.time.id) {
-                  return 1;
-                }
-                if (a.time.id < b.time.id) {
-                  return -1;
-                }
-                return 0;
-              });
+            if (newMultySelectSectors.length === 0) {
+              setSelectedSector(null);
+            }
+            setMultySelectSectors(newMultySelectSectors);
+          }
 
-              if (newMultySelectSectorsTime.length <= 0) {
-                newMultySelectSectorsTime.push(item);
+          /**
+           * Hour Multy Select
+           */
+          if (filterData?.seletedTariff.type === PeriodType.HOUR) {
+            const newMultySelectSectorsTime = [...multySelectSectorsTime];
+            const index = newMultySelectSectorsTime.findIndex(
+              el => el?.time?.id === item?.time?.id,
+            );
+
+            if (index >= 0) {
+              if (
+                newMultySelectSectorsTime[0].time.id === item.time.id ||
+                newMultySelectSectorsTime.at(-1).time.id === item.time.id
+              ) {
+                newMultySelectSectorsTime.splice(index, 1);
               }
+            } else {
+              // eslint-disable-next-line unicorn/no-abusive-eslint-disable,no-lonely-if
+              if (item?.time?.id >= 0) {
+                const sorted = newMultySelectSectorsTime.sort((a, b) => {
+                  if (a.time.id > b.time.id) {
+                    return 1;
+                  }
+                  if (a.time.id < b.time.id) {
+                    return -1;
+                  }
+                  return 0;
+                });
 
-              if (newMultySelectSectorsTime.length > 0) {
-                // eslint-disable-next-line unicorn/no-lonely-if
-                if (
-                  sorted[0].time.end === item.time.start ||
-                  item.time.end === sorted[0].time.start ||
-                  sorted.at(-1).time.end === item.time.start ||
-                  item.time.end === sorted.at(-1).time.start
-                ) {
+                if (newMultySelectSectorsTime.length <= 0) {
                   newMultySelectSectorsTime.push(item);
                 }
+
+                if (newMultySelectSectorsTime.length > 0) {
+                  // eslint-disable-next-line unicorn/no-lonely-if
+                  if (
+                    sorted[0].time.end === item.time.start ||
+                    item.time.end === sorted[0].time.start ||
+                    sorted.at(-1).time.end === item.time.start ||
+                    item.time.end === sorted.at(-1).time.start
+                  ) {
+                    newMultySelectSectorsTime.push(item);
+                  }
+                }
               }
             }
+            setMultySelectSectorsTime(newMultySelectSectorsTime);
           }
-          setMultySelectSectorsTime(newMultySelectSectorsTime);
-        }
-      }}
-    />
-  );
-
-  console.log(reservations, reservationsOnSelectedDate, calendarData, multySelectSectorsTime);
+        }}
+      />
+    );
+  };
 
   const calendarOnchangeHandler = value => {
     /**
