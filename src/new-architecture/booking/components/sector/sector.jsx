@@ -1,10 +1,12 @@
 /* eslint-disable unicorn/no-lonely-if */
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable no-param-reassign */
+import COLORS from '@colors';
 import { px } from '@utils';
 import React, { useEffect, useMemo, useState } from 'react';
 
 import { INITIAL_STATE } from '../../constants';
+import { ObjectLocationTypes } from '../../shared/icon-mode/object-location.type';
 import {
   AlcoveIcon,
   AwningIcon,
@@ -166,7 +168,7 @@ export const Sector = ({
             height: px(90),
             borderRadius: px(15),
             borderWidth: px(1),
-            borderColor: active ? '#0A84FE' : '#444444',
+            borderColor: active ? COLORS.blueVivid : COLORS.darkGrayVery,
             backgroundColor: 'none',
           }
         : {
@@ -174,7 +176,7 @@ export const Sector = ({
             height: px(90),
             borderRadius: px(15),
             borderWidth: px(1),
-            borderColor: active ? '#0A84FE' : 'black',
+            borderColor: active ? COLORS.blueVivid : COLORS.black,
             backgroundColor:
               active ||
               isDefault ||
@@ -182,8 +184,8 @@ export const Sector = ({
                 (!sector?.place || sector?.place.length === 0) &&
                 !sector?.watersideObject &&
                 !sector?.services)
-                ? '#FFFFFF'
-                : '#212B35',
+                ? COLORS.white
+                : COLORS.veryDarkDesaturatedBlue,
           },
     [isBookingStyle, active],
   );
@@ -191,7 +193,7 @@ export const Sector = ({
   // eslint-disable-next-line consistent-return
   const getIconColor = useMemo(() => {
     if (isBookingStyle) {
-      return '#FFFFFF';
+      return COLORS.white;
     }
     if (!isBookingStyle) {
       return active ||
@@ -200,8 +202,8 @@ export const Sector = ({
           (!sector?.place || sector?.place.length === 0) &&
           !sector?.watersideObject &&
           !sector?.services)
-        ? '#212B35'
-        : '#FFFFFF';
+        ? COLORS.veryDarkDesaturatedBlue
+        : COLORS.white;
     }
   }, [isBookingStyle, active]);
 
@@ -254,7 +256,7 @@ export const Sector = ({
                     id="_20"
                     data-name="20"
                     transform="translate(155 252)"
-                    fill="#fff"
+                    fill={COLORS.white}
                     fontSize={promotion > 99 ? 8 : 10}
                     fontFamily="Helvetica-Bold, Helvetica"
                     fontWeight="700"
@@ -265,7 +267,7 @@ export const Sector = ({
                     id="_"
                     data-name="%"
                     transform="translate(166 252)"
-                    fill="#fff"
+                    fill={COLORS.white}
                     fontSize={promotion > 99 ? 8 : 10}
                     fontFamily="Helvetica"
                   >
@@ -276,7 +278,7 @@ export const Sector = ({
             </svg>
           </div>
         )}
-        {sector?.place?.includes?.('free') ? (
+        {sector?.place?.includes?.(ObjectLocationTypes.FREE) ? (
           <div
             style={{
               paddingTop: px(8),
@@ -292,7 +294,7 @@ export const Sector = ({
               }}
             />
           </div>
-        ) : sector?.place?.includes?.('winterFromIce') ? (
+        ) : sector?.place?.includes?.(ObjectLocationTypes.WINTER_FROM_ICE) ? (
           <div
             style={{
               paddingTop: px(8),
@@ -308,7 +310,8 @@ export const Sector = ({
               }}
             />
           </div>
-        ) : sector?.services?.includes?.('boat') || sector?.services?.includes?.('myBoat') ? (
+        ) : sector?.services?.includes?.(ObjectLocationTypes.BOAT) ||
+          sector?.services?.includes?.(ObjectLocationTypes.MY_BOAT) ? (
           <div
             style={{
               paddingTop: px(8),
@@ -324,7 +327,8 @@ export const Sector = ({
               }}
             />
           </div>
-        ) : sector?.services?.includes?.('dinghy') || sector?.services?.includes?.('myDinghy') ? (
+        ) : sector?.services?.includes?.(ObjectLocationTypes.DINGHY) ||
+          sector?.services?.includes?.(ObjectLocationTypes.MY_DINGHY) ? (
           <div
             style={{
               paddingTop: px(8),
@@ -340,7 +344,7 @@ export const Sector = ({
               }}
             />
           </div>
-        ) : sector?.services?.includes?.('fishMat') ? (
+        ) : sector?.services?.includes?.(ObjectLocationTypes.FISH_MAT) ? (
           <div
             style={{
               paddingTop: px(8),
@@ -356,7 +360,7 @@ export const Sector = ({
               }}
             />
           </div>
-        ) : sector?.services?.includes?.('fishingRod') ? (
+        ) : sector?.services?.includes?.(ObjectLocationTypes.FISHING_ROD) ? (
           <div
             style={{
               paddingTop: px(8),
@@ -372,7 +376,7 @@ export const Sector = ({
               }}
             />
           </div>
-        ) : sector?.services?.includes?.('spinning') ? (
+        ) : sector?.services?.includes?.(ObjectLocationTypes.SPINNING) ? (
           <div
             style={{
               paddingTop: px(8),
@@ -388,7 +392,7 @@ export const Sector = ({
               }}
             />
           </div>
-        ) : sector?.services?.includes?.('landingNet') ? (
+        ) : sector?.services?.includes?.(ObjectLocationTypes.LANDING_NET) ? (
           <div
             style={{
               paddingTop: px(8),
@@ -404,7 +408,7 @@ export const Sector = ({
               }}
             />
           </div>
-        ) : sector?.services?.includes?.('cage') ? (
+        ) : sector?.services?.includes?.(ObjectLocationTypes.CAGE) ? (
           <div
             style={{
               paddingTop: px(8),
@@ -436,7 +440,7 @@ export const Sector = ({
               }}
             />
           </div>
-        ) : sector?.services?.includes?.('instructor') ? (
+        ) : sector?.services?.includes?.(ObjectLocationTypes.INSTRUCTOR) ? (
           <div
             style={{
               paddingTop: px(8),
@@ -452,7 +456,7 @@ export const Sector = ({
               }}
             />
           </div>
-        ) : sector?.services?.includes?.('grill') ? (
+        ) : sector?.services?.includes?.(ObjectLocationTypes.GRILL) ? (
           <div
             style={{
               paddingTop: px(8),
@@ -473,13 +477,13 @@ export const Sector = ({
             <div
               style={{
                 height: px(35),
-                paddingLeft: px(5),
                 paddingRight: px(sector?.number?.length === 1 ? 15 : 5),
+                paddingLeft: px(5),
               }}
               className="flex justify-between "
             >
               <div className="flex items-end">
-                {sector?.watersideObject?.includes?.('cottage') ? (
+                {sector?.watersideObject?.includes?.(ObjectLocationTypes.COTTAGE) ? (
                   <CottageIcon
                     style={{
                       width: px(40),
@@ -487,7 +491,7 @@ export const Sector = ({
                       color: getIconColor,
                     }}
                   />
-                ) : sector?.watersideObject?.includes?.('bath') ? (
+                ) : sector?.watersideObject?.includes?.(ObjectLocationTypes.BATH) ? (
                   <BathIcon
                     style={{
                       height: px(33),
@@ -495,7 +499,7 @@ export const Sector = ({
                       color: getIconColor,
                     }}
                   />
-                ) : sector?.watersideObject?.includes?.('safari') ? (
+                ) : sector?.watersideObject?.includes?.(ObjectLocationTypes.SAFARI) ? (
                   <AwningIcon
                     style={{
                       width: px(33),
@@ -503,9 +507,9 @@ export const Sector = ({
                       color: getIconColor,
                     }}
                   />
-                ) : sector?.watersideObject?.includes?.('house') ||
-                  sector?.watersideObject?.includes?.('ecoHouse') ||
-                  sector?.watersideObject?.includes?.('trailer') ? (
+                ) : sector?.watersideObject?.includes?.(ObjectLocationTypes.HOUSE) ||
+                  sector?.watersideObject?.includes?.(ObjectLocationTypes.ECO_HOUSE) ||
+                  sector?.watersideObject?.includes?.(ObjectLocationTypes.TRAILER) ? (
                   <HouseIcon
                     style={{
                       height: px(31),
@@ -513,7 +517,7 @@ export const Sector = ({
                       color: getIconColor,
                     }}
                   />
-                ) : sector?.watersideObject?.includes?.('alcove') ? (
+                ) : sector?.watersideObject?.includes?.(ObjectLocationTypes.ALCOVE) ? (
                   <AlcoveIcon
                     style={{
                       height: px(27),
@@ -521,7 +525,7 @@ export const Sector = ({
                       color: getIconColor,
                     }}
                   />
-                ) : sector?.watersideObject?.includes?.('tent') ? (
+                ) : sector?.watersideObject?.includes?.(ObjectLocationTypes.TENT) ? (
                   <CanopyIcon
                     style={{
                       height: px(27),
@@ -529,7 +533,7 @@ export const Sector = ({
                       color: getIconColor,
                     }}
                   />
-                ) : sector?.watersideObject?.includes?.('hotel') ? (
+                ) : sector?.watersideObject?.includes?.(ObjectLocationTypes.HOTEL) ? (
                   <HotelIcon
                     style={{
                       height: px(34.262),
@@ -537,7 +541,7 @@ export const Sector = ({
                       color: getIconColor,
                     }}
                   />
-                ) : sector?.services?.find?.(i => i?.startsWith?.('lure')) ? (
+                ) : sector?.services?.find?.(i => i?.startsWith?.(ObjectLocationTypes.LURE)) ? (
                   <LureIcon
                     style={{
                       width: px(27),
@@ -581,13 +585,16 @@ export const Sector = ({
             </div>
             <div className="relative">
               {sector?.direction?.includes('winter') && (
-                <div className="absolute top-1/2 w-full -translate-y-1/2 text-[#FFFFFF]">
+                <div
+                  style={{ color: COLORS.white }}
+                  className="absolute top-1/2 w-full -translate-y-1/2"
+                >
                   <div style={{ marginLeft: px(4) }}>
                     <SnowFlakeIcon
                       style={{
                         width: px(14),
                         height: px(14),
-                        color: '#FFFFFF',
+                        color: COLORS.white,
                       }}
                     />
                   </div>
@@ -596,7 +603,7 @@ export const Sector = ({
                       style={{
                         width: px(24),
                         height: px(14),
-                        color: '#FFFFFF',
+                        color: COLORS.white,
                       }}
                     />
                   </div>
@@ -630,13 +637,22 @@ export const Sector = ({
               paddingLeft: px(5),
             }}
           >
-            <span className="font-normal opacity-50" style={{ fontSize: px(15), color: 'white' }}>
+            <span
+              className="font-normal opacity-50"
+              style={{ fontSize: px(15), color: COLORS.white }}
+            >
               {sector?.time?.start}
             </span>
-            <span className="font-normal opacity-50" style={{ fontSize: px(15), color: 'white' }}>
+            <span
+              className="font-normal opacity-50"
+              style={{ fontSize: px(15), color: COLORS.white }}
+            >
               -
             </span>
-            <span className="font-normal opacity-50" style={{ fontSize: px(15), color: 'white' }}>
+            <span
+              className="font-normal opacity-50"
+              style={{ fontSize: px(15), color: COLORS.white }}
+            >
               {sector?.time?.end}
             </span>
           </div>
@@ -647,10 +663,9 @@ export const Sector = ({
               bottom: px(9),
               fontSize: px(20),
               lineHeight: px(26),
+              color: sector?.discount ? COLORS.red : COLORS.blueVivid,
             }}
-            className={`absolute w-full text-center font-normal ${
-              sector?.discount ? 'text-[#FF0000]' : 'text-[#0A84FE]'
-            }`}
+            className="absolute w-full text-center font-normal"
           >
             {sector?.price}
           </p>

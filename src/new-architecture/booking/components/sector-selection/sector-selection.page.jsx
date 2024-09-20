@@ -1030,8 +1030,8 @@ export const SectorSelection = () => {
       calendarData.endDate !== null &&
       item?.time?.id &&
       reservationsOnSelectedDate.some(reservation => {
-        const reservationStartTime = moment(reservation.startDate).format('HH:mm');
-        const reservationEndTime = moment(reservation.endDate).format('HH:mm');
+        const reservationStartTime = moment(reservation.startDate, 'HH:mm');
+        const reservationEndTime = moment(reservation.endDate, 'HH:mm');
         return item?.time?.start >= reservationStartTime && item?.time?.end <= reservationEndTime;
       });
 

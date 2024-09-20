@@ -13,6 +13,7 @@ export const COLORS = {
   lightGray: '#C7C7C7',
   veryDarkGray: '#707070',
   veryDarkBlue: '#00064B',
+  veryDarkDesaturatedBlue: '#212B35',
 };
 
 export default COLORS;
