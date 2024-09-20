@@ -426,6 +426,19 @@ export const ReservationPages = () => {
           </div>
         </div>
         {!showCalendarModal && renderCalendar(true)}
+        {formattedReservations?.length <= 0 ? (
+          <p
+            className="text-center"
+            style={{
+              fontSize: px(15),
+              color: COLORS.white,
+              marginTop: px(-17),
+              marginBottom: px(17),
+            }}
+          >
+            Ничего не найдено
+          </p>
+        ) : null}
         <ReservationList
           reservations={formattedReservations}
           horizontal={isListReservationHorisontal}
