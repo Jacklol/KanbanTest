@@ -56,6 +56,7 @@ export const CurrentReservations = () => {
 
   const [calendarData, setCalendarData] = useState({ startDate: null, endDate: null });
   const navigate = useNavigate();
+
   const isUserOwnerObject = object ? object?.createdById === user?.id : activeType;
   const [controller, setController] = useState(null);
   const currentTime = new Date();
@@ -93,7 +94,7 @@ export const CurrentReservations = () => {
     }
   };
 
-  const getReservations = useMemo(() => {
+  const formattedReservations = useMemo(() => {
     // eslint-disable-next-line sonarjs/no-unused-collection
 
     const reservationsFound = isUserOwnerObject ? objectReservations?.data : reservations;
@@ -182,6 +183,8 @@ export const CurrentReservations = () => {
     });
   }, [reservations, objectReservations, calendarData, isUserOwnerObject, reservationStatus]);
 
+  const isToShowOpportunityFeed = formattedReservations?.length > 0 || isUserOwnerObject === true;
+
   const handlePinClick = useCallback(pin => {
     const {
       id,
@@ -203,7 +206,7 @@ export const CurrentReservations = () => {
       navigate(`/booking/menu`);
     }
   };
-  
+
   return (
     <main style={{ background: 'none' }}>
       <DraggableModal
@@ -276,7 +279,7 @@ export const CurrentReservations = () => {
               }
               single={false}
               hourOvertimePayment={700}
-              reservations={getReservations}
+              reservations={formattedReservations}
               onPinClick={handlePinClick}
             />
             <Calendar
@@ -303,7 +306,8 @@ export const CurrentReservations = () => {
               </Link>
             </div>
           </section>
-          <OpportunityFeed />
+
+          {isUserOwnerObject === true ? <OpportunityFeed /> : null}
         </div>
       </DraggableModal>
     </main>
