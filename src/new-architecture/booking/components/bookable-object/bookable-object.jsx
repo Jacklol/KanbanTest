@@ -252,7 +252,7 @@ export const BookableObject = () => {
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
 
   const handleOnClickShare = async () => {
-    if (typeof navigator?.share === 'function') {
+    if (navigator?.share instanceof Function) {
       try {
         await navigator.share({
           title: 'Booking Fishing',
