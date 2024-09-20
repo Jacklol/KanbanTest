@@ -252,7 +252,7 @@ export const BookableObject = () => {
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
 
   const handleOnClickShare = async () => {
-    if (navigator?.share === true) {
+    if (typeof navigator?.share === 'function') {
       try {
         await navigator.share({
           title: 'Booking Fishing',
@@ -552,9 +552,10 @@ export const BookableObject = () => {
           className="flex flex-row justify-between"
           style={{
             alignSelf: 'normal',
+            gap: px(4),
           }}
         >
-          <div className="flex flex-col">
+          <div className="flex flex-col" style={{ flex: 1 }}>
             {[dataBookable?.type, dataBookable?.coast, dataBookable?.economy].map(el => (
               <div
                 key={el?.title ?? Math.random()}
@@ -605,6 +606,7 @@ export const BookableObject = () => {
             className="flex flex-col"
             style={{
               marginTop: px(45),
+              flex: 1,
             }}
           >
             {[dataBookable?.rateType, dataBookable?.saleType].map(el => (
