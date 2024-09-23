@@ -1748,6 +1748,7 @@ export const SectorSelection = () => {
                     }
                   }}
                   style={{
+                    transform: 'translate(-10px, -3px)',
                     width: px(45),
                     height: px(45),
                     opacity: isObjectSearch ? '50%' : '100%',
@@ -1773,6 +1774,7 @@ export const SectorSelection = () => {
                   style={{
                     width: px(45),
                     height: px(45),
+                    transform: 'translate(-7px, -2px)',
                     opacity: isObjectSearch ? '100%' : '50%',
                   }}
                 >
@@ -1807,6 +1809,7 @@ export const SectorSelection = () => {
                   style={{
                     width: px(45),
                     height: px(45),
+                    transform: 'translate(-2px, -2px)',
                   }}
                 >
                   <Icon
@@ -1823,6 +1826,7 @@ export const SectorSelection = () => {
                   style={{
                     width: px(45),
                     height: px(45),
+                    transform: 'translate(-2px, -2px)',
                   }}
                 >
                   <Icon
@@ -1841,6 +1845,7 @@ export const SectorSelection = () => {
                   style={{
                     width: px(45),
                     height: px(45),
+                    transform: 'translate(10px, -3px)',
                   }}
                 >
                   <Icon
