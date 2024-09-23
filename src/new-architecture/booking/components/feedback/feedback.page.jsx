@@ -64,7 +64,7 @@ export const UserFeedbackPage = () => {
 
   useEffect(() => {
     setIsLoading(true);
-    if (feedbackState?.profileId && !feedbackState?.editable)
+    if (feedbackState?.profileId && !feedbackState?.editable) {
       getFeedbackAverage(feedbackState?.profileId).then(res => {
         const {
           guarantees_average,
@@ -73,6 +73,7 @@ export const UserFeedbackPage = () => {
           payment_average,
           rules_average,
         } = res.data.data;
+
         setReviews([
           {
             guarantees: guarantees_average,
@@ -84,14 +85,18 @@ export const UserFeedbackPage = () => {
         ]);
         setIsLoading(false);
       });
-    else
+    } else {
       getFeedbackAverage(feedbackState?.profileId, feedbackState?.eventId).then(res => {
         const { guarantees_average } = res.data.data;
         setIsLoading(false);
-        if (guarantees_average === 0) setShowDeleteButton(false);
-        else setShowDeleteButton(true);
+        if (guarantees_average === 0) {
+          setShowDeleteButton(false);
+        } else {
+          setShowDeleteButton(true);
+        }
       });
-  }, [state?.profileId]);
+    }
+  }, [state?.profileId, feedbackState?.profileId]);
 
   return (
     <>
