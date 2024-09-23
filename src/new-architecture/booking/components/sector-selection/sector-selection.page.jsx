@@ -831,10 +831,12 @@ export const SectorSelection = () => {
   const getReservationItem = array =>
     array.map(item => {
       const FORMAT_DATA = 'ddd MMM DD YYYY HH:mm:ss';
+
       return {
         id: item?.id,
-        startDate: new Date(moment(item.startDate).format(FORMAT_DATA)),
-        endDate: new Date(moment(item.endDate).format(FORMAT_DATA)),
+        // slice (0, -1) is converting date to GMT+0
+        startDate: new Date(moment(item.startDate?.slice(0, -1)).format(FORMAT_DATA)),
+        endDate: new Date(moment(item.endDate?.slice(0, -1)).format(FORMAT_DATA)),
         onClick: () => {
           if (!isUserOwnerObject) {
             if (item.type === ReservetionsTypes.PAUSE) {
