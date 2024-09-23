@@ -985,7 +985,7 @@ export const SectorSelection = () => {
 
     return [];
   }, [objectReservations, selectedSector, multySelectSectors, isUserOwnerObject, navigate]);
-  console.log('reservations', reservations);
+
   const reservationsOnSelectedDate = useMemo(() => {
     const calendarDataStartMinimumTime = moment(calendarData.startDate).set({
       hours: 0,
