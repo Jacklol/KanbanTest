@@ -74,10 +74,6 @@ export const ReservationPage = () => {
   };
 
   const endDate = useMemo(() => {
-    if (moment(currentTime) < moment(reservationFromId?.endDate)) {
-      return currentTime;
-    }
-
     return reservationFromId?.status === ReservationStatus.COMPLETE &&
       new Date(reservationFromId?.completeDate) <
         new Date(moment(reservationFromId?.endDate).subtract(3, 'hours'))
@@ -165,7 +161,10 @@ export const ReservationPage = () => {
                           : CheckoutTime[
                               reservationFromId?.sections[0]?.section_allowance.prefDeparture
                             ],
-                    endDate,
+                    endDate:
+                      moment(currentTime) < moment(reservationFromId?.endDate)
+                        ? currentTime
+                        : endDate,
                     id: reservationFromId?.id,
                     startDate: new Date(
                       moment(reservationFromId?.startDate).subtract(3, 'hours').toISOString(),
