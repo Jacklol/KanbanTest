@@ -558,7 +558,7 @@ export const SectorSelection = () => {
 
             let heplersSale = 0;
 
-            if (sectionDiscount?.helpValue !== null) {
+            if (sectionDiscount?.helpValue !== null && sectionDiscount?.helpValue !== undefined) {
               heplersSale = Number(sectionDiscount?.helpValue?.replaceAll('%', '')) / 100;
             }
 
