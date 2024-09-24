@@ -286,6 +286,7 @@ export const SectorSelection = () => {
     if (locationSelected?.type === LocationTypes.SERVICE) {
       counterGuestsValue = Number(filterData?.counterService);
     }
+    return counterGuestsValue;
   };
 
   const filteredSectors = useMemo(() => {
@@ -376,7 +377,6 @@ export const SectorSelection = () => {
              */
             let price =
               Number(selectedPriceData?.cost) + Number(selectedPriceData?.cost) * costCharge;
-
             // eslint-disable-next-line sonarjs/no-use-of-empty-return-value
             const counterGuestsValue = getCounterGuestsValue();
 
@@ -473,7 +473,10 @@ export const SectorSelection = () => {
                 Number(selectedPriceData?.caughtValue) * ratesCharge;
               let sale = 1;
 
-              if (sectionDiscount?.caughtValue) {
+              if (
+                sectionDiscount?.caughtValue !== null &&
+                sectionDiscount?.caughtValue !== undefined
+              ) {
                 sale = Number(sectionDiscount?.caughtValue.replaceAll('%', '')) / 100;
               }
 
@@ -497,7 +500,10 @@ export const SectorSelection = () => {
                 Number(selectedPriceData?.withoutNormValue) * ratesCharge;
               let sale = 1;
 
-              if (sectionDiscount?.withoutNormValue !== null) {
+              if (
+                sectionDiscount?.withoutNormValue !== null &&
+                sectionDiscount?.withoutNormValue !== undefined
+              ) {
                 sale = Number(sectionDiscount?.withoutNormValue?.replaceAll('%', '')) / 100;
               }
 
@@ -521,7 +527,10 @@ export const SectorSelection = () => {
                 Number(selectedPriceData?.withNormValue) * ratesCharge;
               let sale = 1;
 
-              if (sectionDiscount?.withNormValue !== null) {
+              if (
+                sectionDiscount?.withNormValue !== null &&
+                sectionDiscount?.withNormValue !== undefined
+              ) {
                 sale = Number(sectionDiscount?.withNormValue?.replaceAll('%', '')) / 100;
               }
 
@@ -574,7 +583,6 @@ export const SectorSelection = () => {
               sectionFormated.price = Math.round(priceWithGuest);
               sectionFormated.selectedRatesId = selectedPriceData?.id;
               sectionFormated.priceId = section.priceId;
-
               sectionFormated.checked = false;
 
               /**
