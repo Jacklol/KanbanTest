@@ -61,6 +61,7 @@ import { CalendarWrapper } from '../../shared/calendar-wrapper';
 import { Header } from '../../shared/header';
 import { IconInMenu } from '../../shared/icon-in-menu';
 import { Sector } from '../sector';
+import iconModeHelper from '@/new-architecture/booking/shared/icon-mode/icon-mode-helper';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
@@ -258,11 +259,10 @@ export const SectorSelection = () => {
               sectorFound = true;
             }
           } else {
-            sectorFound =
-              conditionsUnInclude.length > 0
-                ? isFound(sectorConditions, conditions)
-                : isFound(sectorConditions, conditions) &&
-                  !isFound(sectorConditions, conditionsUnInclude);
+            const icon = iconModeHelper(mapSectorToFields(section, locations, selectedLocationId));
+            sectorFound = !!filterData?.activeFilters.find(activeItem => {
+              return activeItem === icon;
+            });
           }
 
           // eslint-disable-next-line consistent-return
