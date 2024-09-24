@@ -19,6 +19,7 @@ import { Link } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
+import iconModeHelper from '@/new-architecture/booking/shared/icon-mode/icon-mode-helper';
 import { placeTypes } from '@/new-architecture/constants/types';
 
 import {
@@ -61,7 +62,6 @@ import { CalendarWrapper } from '../../shared/calendar-wrapper';
 import { Header } from '../../shared/header';
 import { IconInMenu } from '../../shared/icon-in-menu';
 import { Sector } from '../sector';
-import iconModeHelper from '@/new-architecture/booking/shared/icon-mode/icon-mode-helper';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
@@ -260,9 +260,7 @@ export const SectorSelection = () => {
             }
           } else {
             const icon = iconModeHelper(mapSectorToFields(section, locations, selectedLocationId));
-            sectorFound = !!filterData?.activeFilters.find(activeItem => {
-              return activeItem === icon;
-            });
+            sectorFound = !!filterData?.activeFilters.find(activeItem => activeItem === icon);
           }
 
           // eslint-disable-next-line consistent-return
