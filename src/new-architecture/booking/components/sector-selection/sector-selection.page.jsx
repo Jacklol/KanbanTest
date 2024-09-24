@@ -63,6 +63,9 @@ import { Header } from '../../shared/header';
 import { IconInMenu } from '../../shared/icon-in-menu';
 import { Sector } from '../sector';
 
+const FORMAT_DATA_YYYY = 'YYYY-MM-DD';
+const FORMAT_TIME = 'HH:mm';
+
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
   PRICE: { label: 'По цене', value: 'price' },
@@ -289,6 +292,23 @@ export const SectorSelection = () => {
     return counterGuestsValue;
   };
 
+  const getDaysInRange = (startDate, endDate) => {
+    const start = moment(startDate);
+    const end = moment(endDate);
+    const days = [];
+
+    while (start.isSameOrBefore(end)) {
+      days.push(start.format(FORMAT_DATA_YYYY), end.format(FORMAT_DATA_YYYY));
+      start.add(1, 'days');
+    }
+
+    const numbersOfDaysOfTheWeek = days.map(date =>
+      moment(date).day() === 0 ? 7 : moment(date).day(),
+    );
+
+    return numbersOfDaysOfTheWeek.filter((value, index, self) => self.indexOf(value) === index);
+  };
+
   const filteredSectors = useMemo(() => {
     let sectors = [];
 
@@ -329,25 +349,6 @@ export const SectorSelection = () => {
              */
             let costCharge = 0;
             let ratesCharge = 0;
-
-            const getDaysInRange = (startDate, endDate) => {
-              const start = moment(startDate);
-              const end = moment(endDate);
-              const days = [];
-
-              while (start.isSameOrBefore(end)) {
-                days.push(start.format('YYYY-MM-DD'), end.format('YYYY-MM-DD'));
-                start.add(1, 'days');
-              }
-
-              const numbersOfDaysOfTheWeek = days.map(date =>
-                moment(date).day() === 0 ? 7 : moment(date).day(),
-              );
-
-              return numbersOfDaysOfTheWeek.filter(
-                (value, index, self) => self.indexOf(value) === index,
-              );
-            };
 
             const indexsDayOfArray = sectionFormated?.sectionAllowance?.weekends
               .map((value, index) => (value ? index : -1))
@@ -660,8 +661,8 @@ export const SectorSelection = () => {
                   sectors = [];
                   const splitInterval = (start, end, step) => {
                     const result = [];
-                    const startMoment = moment(start, 'HH:mm');
-                    const endMoment = moment(end, 'HH:mm');
+                    const startMoment = moment(start, FORMAT_TIME);
+                    const endMoment = moment(end, FORMAT_TIME);
 
                     if (!startMoment.isValid() || !endMoment.isValid()) {
                       return result;
@@ -670,8 +671,8 @@ export const SectorSelection = () => {
                     for (let m = startMoment; m.isBefore(endMoment); m.add(step, 'hours')) {
                       const nextMoment = m.clone().add(step, 'hours');
                       result.push({
-                        start: m.format('HH:mm'),
-                        end: nextMoment.format('HH:mm'),
+                        start: m.format(FORMAT_TIME),
+                        end: nextMoment.format(FORMAT_TIME),
                       });
                     }
 
