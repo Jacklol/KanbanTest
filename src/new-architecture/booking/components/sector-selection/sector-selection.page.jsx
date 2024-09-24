@@ -220,6 +220,74 @@ export const SectorSelection = () => {
     [allRates],
   );
 
+  const isSectorFound = (section, element, sectorConditions) => {
+    let sectorFound = false;
+    if (
+      filterData?.activeFilters?.length === 1 &&
+      filterData.activeFilters[0] === IconsType.SHORE.icon.props.type
+    ) {
+      if (
+        sectorConditions.length === 1 &&
+        (sectorConditions[0] === placeTypes.BRIDGE ||
+          sectorConditions[0] === placeTypes.PONTOON ||
+          sectorConditions[0] === placeTypes.ENGLISH ||
+          sectorConditions[0] === placeTypes.WILD)
+      ) {
+        sectorFound = true;
+      }
+    } else {
+      const icon = iconModeHelper(mapSectorToFields(section, locations, selectedLocationId));
+      sectorFound = !!filterData?.activeFilters.find(activeItem => activeItem === icon);
+    }
+
+    return sectorFound;
+  };
+
+  const sectorHasFilerDataTarif = section => {
+    if (locationSelected?.type === LocationTypes.FISHING) {
+      const isRateMatching = (rate, configValue, property) => {
+        return rate?.[property] === configValue;
+      };
+
+      const rate = section?.rates.find(item => item.type === filterData?.seletedTariff?.type);
+
+      if (filterData?.configTariff?.isCaughtValue === true) {
+        return isRateMatching(rate, filterData?.configTariff?.isCaughtValue, 'isCaught');
+      }
+
+      if (filterData?.configTariff?.withNorm === true) {
+        return isRateMatching(rate, filterData?.configTariff?.withNorm, 'isWithNorm');
+      }
+
+      if (filterData?.configTariff?.withoutNorm === true) {
+        return isRateMatching(rate, filterData?.configTariff?.withoutNorm, 'isWithoutNorm');
+      }
+
+      if (filterData?.configTariff?.custumTarifData instanceof Object) {
+        return (
+          section?.rates.find(item => item.type === filterData?.seletedTariff?.type)?.customRates
+            .length >
+            0 ===
+          filterData?.configTariff?.custumTarifData.checked
+        );
+      }
+    }
+
+    return true;
+  };
+
+  const getCounterGuestsValue = () => {
+    let counterGuestsValue = 1;
+
+    if (locationSelected?.type === LocationTypes.FISHING) {
+      counterGuestsValue = Number(filterData?.counterGuests);
+    }
+
+    if (locationSelected?.type === LocationTypes.SERVICE) {
+      counterGuestsValue = Number(filterData?.counterService);
+    }
+  };
+
   const filteredSectors = useMemo(() => {
     let sectors = [];
 
@@ -232,6 +300,7 @@ export const SectorSelection = () => {
         const { conditions, conditionsUnInclude } = IconsType[element];
         // eslint-disable-next-line no-restricted-syntax
         for (const section of selectedSections) {
+          section.icon = IconsType[element]?.icon;
           const allPlace = section.place;
           const allPlaceNames = allPlace?.flatMap(({ name }) => name);
 
@@ -242,65 +311,12 @@ export const SectorSelection = () => {
             ...(section.services ?? []),
           ];
 
-          let sectorFound = false;
-          section.icon = IconsType[element]?.icon;
+          // eslint-disable-next-line consistent-return
 
           if (
-            filterData?.activeFilters?.length === 1 &&
-            filterData.activeFilters[0] === IconsType.SHORE.icon.props.type
+            isSectorFound(section, element, sectorConditions) &&
+            sectorHasFilerDataTarif(section)
           ) {
-            if (
-              sectorConditions.length === 1 &&
-              (sectorConditions[0] === placeTypes.BRIDGE ||
-                sectorConditions[0] === placeTypes.PONTOON ||
-                sectorConditions[0] === placeTypes.ENGLISH ||
-                sectorConditions[0] === placeTypes.WILD)
-            ) {
-              sectorFound = true;
-            }
-          } else {
-            const icon = iconModeHelper(mapSectorToFields(section, locations, selectedLocationId));
-            sectorFound = !!filterData?.activeFilters.find(activeItem => activeItem === icon);
-          }
-
-          // eslint-disable-next-line consistent-return
-          const sectorHasFilerDataTarif = () => {
-            if (locationSelected?.type === LocationTypes.FISHING) {
-              if (filterData?.configTariff?.isCaughtValue === true) {
-                return (
-                  section?.rates.find(rate => rate.type === filterData?.seletedTariff?.type)
-                    .isCaught === filterData?.configTariff?.isCaughtValue
-                );
-              }
-
-              if (filterData?.configTariff?.withNorm === true) {
-                return (
-                  section?.rates.find(rate => rate.type === filterData?.seletedTariff?.type)
-                    .isWithNorm === filterData?.configTariff?.withNorm
-                );
-              }
-
-              if (filterData?.configTariff?.withoutNorm === true) {
-                return (
-                  section?.rates.find(rate => rate.type === filterData?.seletedTariff?.type)
-                    .isWithoutNorm === filterData?.configTariff?.withoutNorm
-                );
-              }
-
-              if (filterData?.configTariff?.custumTarifData instanceof Object) {
-                return (
-                  section?.rates.find(rate => rate.type === filterData?.seletedTariff?.type)
-                    ?.customRates.length >
-                    0 ===
-                  filterData?.configTariff?.custumTarifData.checked
-                );
-              }
-            }
-
-            return true;
-          };
-
-          if (sectorFound && sectorHasFilerDataTarif()) {
             const selectedPriceData = locationSelected?.prices
               .find(item => item.id === section.priceId)
               ?.rates?.find(item => item.type === filterData?.seletedTariff?.type);
@@ -361,15 +377,8 @@ export const SectorSelection = () => {
             let price =
               Number(selectedPriceData?.cost) + Number(selectedPriceData?.cost) * costCharge;
 
-            let counterGuestsValue = 1;
-
-            if (locationSelected?.type === LocationTypes.FISHING) {
-              counterGuestsValue = Number(filterData?.counterGuests);
-            }
-
-            if (locationSelected?.type === LocationTypes.SERVICE) {
-              counterGuestsValue = Number(filterData?.counterService);
-            }
+            // eslint-disable-next-line sonarjs/no-use-of-empty-return-value
+            const counterGuestsValue = getCounterGuestsValue();
 
             /**
              * Calculate price witch tarif promotion:
@@ -686,7 +695,6 @@ export const SectorSelection = () => {
         }
       }
     }
-
     /**
      * SORT:
      * id
