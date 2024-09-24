@@ -831,10 +831,12 @@ export const SectorSelection = () => {
   const getReservationItem = array =>
     array.map(item => {
       const FORMAT_DATA = 'ddd MMM DD YYYY HH:mm:ss';
+
       return {
         id: item?.id,
-        startDate: new Date(moment(item.startDate).format(FORMAT_DATA)),
-        endDate: new Date(moment(item.endDate).format(FORMAT_DATA)),
+        // slice (0, -1) is converting date to GMT+0
+        startDate: new Date(moment(item.startDate?.slice(0, -1)).format(FORMAT_DATA)),
+        endDate: new Date(moment(item.endDate?.slice(0, -1)).format(FORMAT_DATA)),
         onClick: () => {
           if (!isUserOwnerObject) {
             if (item.type === ReservetionsTypes.PAUSE) {
@@ -1030,8 +1032,9 @@ export const SectorSelection = () => {
       calendarData.endDate !== null &&
       item?.time?.id &&
       reservationsOnSelectedDate.some(reservation => {
-        const reservationStartTime = moment(reservation.startDate, 'HH:mm');
-        const reservationEndTime = moment(reservation.endDate, 'HH:mm');
+        const reservationStartTime = moment(reservation.startDate).format('HH:mm');
+        const reservationEndTime = moment(reservation.endDate).format('HH:mm');
+
         return item?.time?.start >= reservationStartTime && item?.time?.end <= reservationEndTime;
       });
 
@@ -1747,6 +1750,7 @@ export const SectorSelection = () => {
                     }
                   }}
                   style={{
+                    transform: 'translate(-10px, -3px)',
                     width: px(45),
                     height: px(45),
                     opacity: isObjectSearch ? '50%' : '100%',
@@ -1772,6 +1776,7 @@ export const SectorSelection = () => {
                   style={{
                     width: px(45),
                     height: px(45),
+                    transform: 'translate(-7px, -2px)',
                     opacity: isObjectSearch ? '100%' : '50%',
                   }}
                 >
@@ -1806,6 +1811,7 @@ export const SectorSelection = () => {
                   style={{
                     width: px(45),
                     height: px(45),
+                    transform: 'translate(-2px, -2px)',
                   }}
                 >
                   <Icon
@@ -1822,6 +1828,7 @@ export const SectorSelection = () => {
                   style={{
                     width: px(45),
                     height: px(45),
+                    transform: 'translate(-2px, -2px)',
                   }}
                 >
                   <Icon
@@ -1840,6 +1847,7 @@ export const SectorSelection = () => {
                   style={{
                     width: px(45),
                     height: px(45),
+                    transform: 'translate(10px, -3px)',
                   }}
                 >
                   <Icon
