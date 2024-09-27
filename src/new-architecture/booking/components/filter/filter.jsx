@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
+import { IconModeHelper } from '@/new-architecture/booking/shared/icon-mode';
 import { mapSectorToFields } from '@/new-architecture/profile/offers/helpers/sector.helpers';
 
 import { Dropdown, Icon } from '../../../shared';
@@ -294,54 +295,6 @@ export const Filter = () => {
     return false;
   };
 
-  /**
-   * Work around:  for selecting icons by the selected period taking into account sectors
-   * START:
-   */
-  const iconMode = sector =>
-    sector?.place?.includes?.('free')
-      ? 'FREEZONEICON'
-      : sector?.place?.includes?.('winterFromIce')
-        ? 'ICEICON'
-        : sector?.services?.includes?.('boat') || sector?.services?.includes?.('myBoat')
-          ? 'SHIPICON'
-          : sector?.services?.includes?.('dinghy') || sector?.services?.includes?.('myDinghy')
-            ? 'BOATICON'
-            : sector?.services?.includes?.('fishMat')
-              ? 'FISHMATICON'
-              : sector?.services?.includes?.('fishingRod')
-                ? 'FISHINGRODICON'
-                : sector?.services?.includes?.('spinning')
-                  ? 'SPINNINGICON'
-                  : sector?.services?.includes?.('landingNet')
-                    ? 'LANDINGNETICON'
-                    : sector?.services?.includes?.('cage')
-                      ? 'CAGEICON'
-                      : sector?.services?.includes?.('float')
-                        ? 'FLOATICON'
-                        : sector?.services?.includes?.('instructor')
-                          ? 'INSTRUCTORICON'
-                          : sector?.services?.includes?.('grill')
-                            ? 'GRILLICON'
-                            : sector?.watersideObject?.includes?.('cottage')
-                              ? 'COTTAGEICON'
-                              : sector?.watersideObject?.includes?.('bath')
-                                ? 'BATHICON'
-                                : sector?.watersideObject?.includes?.('safari')
-                                  ? 'AWNINGICON'
-                                  : sector?.watersideObject?.includes?.('house') ||
-                                      sector?.watersideObject?.includes?.('ecoHouse') ||
-                                      sector?.watersideObject?.includes?.('trailer')
-                                    ? 'HOUSEOBJECT'
-                                    : sector?.watersideObject?.includes?.('alcove')
-                                      ? 'ALCOVE'
-                                      : sector?.watersideObject?.includes?.('tent')
-                                        ? 'CANOPY'
-                                        : sector?.watersideObject?.includes?.('hotel')
-                                          ? 'HOTELICON'
-                                          : sector?.services?.find?.(i => i?.startsWith?.('lure'))
-                                            ? 'LUREICON'
-                                            : 'SHORE';
   const checkAllowanceIsOpen = icon => {
     const sectionGroupsIsOpenFiltered = selectedLocations?.allowanceSectionGroups.filter(
       sectionGroup => sectionGroup.isOpen === true,
@@ -394,7 +347,7 @@ export const Filter = () => {
       // eslint-disable-next-line no-restricted-syntax
       for (const sector of filteredSections) {
         const sectorFormated = mapSectorToFields(sector, locations, selectedLocationId);
-        iconFromPeriodArray.push(iconMode(sectorFormated));
+        iconFromPeriodArray.push(IconModeHelper(sectorFormated));
       }
     }
 

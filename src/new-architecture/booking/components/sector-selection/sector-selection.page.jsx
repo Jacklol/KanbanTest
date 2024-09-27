@@ -19,6 +19,7 @@ import { Link } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
+import iconModeHelper from '@/new-architecture/booking/shared/icon-mode/icon-mode-helper';
 import { placeTypes } from '@/new-architecture/constants/types';
 
 import {
@@ -61,6 +62,9 @@ import { CalendarWrapper } from '../../shared/calendar-wrapper';
 import { Header } from '../../shared/header';
 import { IconInMenu } from '../../shared/icon-in-menu';
 import { Sector } from '../sector';
+
+const FORMAT_DATA_YYYY = 'YYYY-MM-DD';
+const FORMAT_TIME = 'HH:mm';
 
 const SORT_TYPES = {
   DEFAULT: { label: 'По умолчанию', value: 'default' },
@@ -219,6 +223,92 @@ export const SectorSelection = () => {
     [allRates],
   );
 
+  const isSectorFound = (section, element, sectorConditions) => {
+    let sectorFound = false;
+    if (
+      filterData?.activeFilters?.length === 1 &&
+      filterData.activeFilters[0] === IconsType.SHORE.icon.props.type
+    ) {
+      if (
+        sectorConditions.length === 1 &&
+        (sectorConditions[0] === placeTypes.BRIDGE ||
+          sectorConditions[0] === placeTypes.PONTOON ||
+          sectorConditions[0] === placeTypes.ENGLISH ||
+          sectorConditions[0] === placeTypes.WILD)
+      ) {
+        sectorFound = true;
+      }
+    } else {
+      const icon = iconModeHelper(mapSectorToFields(section, locations, selectedLocationId));
+      sectorFound = !!filterData?.activeFilters.find(activeItem => activeItem === icon);
+    }
+
+    return sectorFound;
+  };
+
+  const sectorHasFilerDataTarif = section => {
+    if (locationSelected?.type === LocationTypes.FISHING) {
+      const isRateMatching = (rate, configValue, property) => {
+        return rate?.[property] === configValue;
+      };
+
+      const rate = section?.rates.find(item => item.type === filterData?.seletedTariff?.type);
+
+      if (filterData?.configTariff?.isCaughtValue === true) {
+        return isRateMatching(rate, filterData?.configTariff?.isCaughtValue, 'isCaught');
+      }
+
+      if (filterData?.configTariff?.withNorm === true) {
+        return isRateMatching(rate, filterData?.configTariff?.withNorm, 'isWithNorm');
+      }
+
+      if (filterData?.configTariff?.withoutNorm === true) {
+        return isRateMatching(rate, filterData?.configTariff?.withoutNorm, 'isWithoutNorm');
+      }
+
+      if (filterData?.configTariff?.custumTarifData instanceof Object) {
+        return (
+          section?.rates.find(item => item.type === filterData?.seletedTariff?.type)?.customRates
+            .length >
+            0 ===
+          filterData?.configTariff?.custumTarifData.checked
+        );
+      }
+    }
+
+    return true;
+  };
+
+  const getCounterGuestsValue = () => {
+    let counterGuestsValue = 1;
+
+    if (locationSelected?.type === LocationTypes.FISHING) {
+      counterGuestsValue = Number(filterData?.counterGuests);
+    }
+
+    if (locationSelected?.type === LocationTypes.SERVICE) {
+      counterGuestsValue = Number(filterData?.counterService);
+    }
+    return counterGuestsValue;
+  };
+
+  const getDaysInRange = (startDate, endDate) => {
+    const start = moment(startDate);
+    const end = moment(endDate);
+    const days = [];
+
+    while (start.isSameOrBefore(end)) {
+      days.push(start.format(FORMAT_DATA_YYYY), end.format(FORMAT_DATA_YYYY));
+      start.add(1, 'days');
+    }
+
+    const numbersOfDaysOfTheWeek = days.map(date =>
+      moment(date).day() === 0 ? 7 : moment(date).day(),
+    );
+
+    return numbersOfDaysOfTheWeek.filter((value, index, self) => self.indexOf(value) === index);
+  };
+
   const filteredSectors = useMemo(() => {
     let sectors = [];
 
@@ -231,6 +321,7 @@ export const SectorSelection = () => {
         const { conditions, conditionsUnInclude } = IconsType[element];
         // eslint-disable-next-line no-restricted-syntax
         for (const section of selectedSections) {
+          section.icon = IconsType[element]?.icon;
           const allPlace = section.place;
           const allPlaceNames = allPlace?.flatMap(({ name }) => name);
 
@@ -241,68 +332,12 @@ export const SectorSelection = () => {
             ...(section.services ?? []),
           ];
 
-          let sectorFound = false;
-          section.icon = IconsType[element]?.icon;
+          // eslint-disable-next-line consistent-return
 
           if (
-            filterData?.activeFilters?.length === 1 &&
-            filterData.activeFilters[0] === IconsType.SHORE.icon.props.type
+            isSectorFound(section, element, sectorConditions) &&
+            sectorHasFilerDataTarif(section)
           ) {
-            if (
-              sectorConditions.length === 1 &&
-              (sectorConditions[0] === placeTypes.BRIDGE ||
-                sectorConditions[0] === placeTypes.PONTOON ||
-                sectorConditions[0] === placeTypes.ENGLISH ||
-                sectorConditions[0] === placeTypes.WILD)
-            ) {
-              sectorFound = true;
-            }
-          } else {
-            sectorFound =
-              conditionsUnInclude.length > 0
-                ? isFound(sectorConditions, conditions)
-                : isFound(sectorConditions, conditions) &&
-                  !isFound(sectorConditions, conditionsUnInclude);
-          }
-
-          // eslint-disable-next-line consistent-return
-          const sectorHasFilerDataTarif = () => {
-            if (locationSelected?.type === LocationTypes.FISHING) {
-              if (filterData?.configTariff?.isCaughtValue === true) {
-                return (
-                  section?.rates.find(rate => rate.type === filterData?.seletedTariff?.type)
-                    .isCaught === filterData?.configTariff?.isCaughtValue
-                );
-              }
-
-              if (filterData?.configTariff?.withNorm === true) {
-                return (
-                  section?.rates.find(rate => rate.type === filterData?.seletedTariff?.type)
-                    .isWithNorm === filterData?.configTariff?.withNorm
-                );
-              }
-
-              if (filterData?.configTariff?.withoutNorm === true) {
-                return (
-                  section?.rates.find(rate => rate.type === filterData?.seletedTariff?.type)
-                    .isWithoutNorm === filterData?.configTariff?.withoutNorm
-                );
-              }
-
-              if (filterData?.configTariff?.custumTarifData instanceof Object) {
-                return (
-                  section?.rates.find(rate => rate.type === filterData?.seletedTariff?.type)
-                    ?.customRates.length >
-                    0 ===
-                  filterData?.configTariff?.custumTarifData.checked
-                );
-              }
-            }
-
-            return true;
-          };
-
-          if (sectorFound && sectorHasFilerDataTarif()) {
             const selectedPriceData = locationSelected?.prices
               .find(item => item.id === section.priceId)
               ?.rates?.find(item => item.type === filterData?.seletedTariff?.type);
@@ -314,25 +349,6 @@ export const SectorSelection = () => {
              */
             let costCharge = 0;
             let ratesCharge = 0;
-
-            const getDaysInRange = (startDate, endDate) => {
-              const start = moment(startDate);
-              const end = moment(endDate);
-              const days = [];
-
-              while (start.isSameOrBefore(end)) {
-                days.push(start.format('YYYY-MM-DD'), end.format('YYYY-MM-DD'));
-                start.add(1, 'days');
-              }
-
-              const numbersOfDaysOfTheWeek = days.map(date =>
-                moment(date).day() === 0 ? 7 : moment(date).day(),
-              );
-
-              return numbersOfDaysOfTheWeek.filter(
-                (value, index, self) => self.indexOf(value) === index,
-              );
-            };
 
             const indexsDayOfArray = sectionFormated?.sectionAllowance?.weekends
               .map((value, index) => (value ? index : -1))
@@ -362,16 +378,8 @@ export const SectorSelection = () => {
              */
             let price =
               Number(selectedPriceData?.cost) + Number(selectedPriceData?.cost) * costCharge;
-
-            let counterGuestsValue = 1;
-
-            if (locationSelected?.type === LocationTypes.FISHING) {
-              counterGuestsValue = Number(filterData?.counterGuests);
-            }
-
-            if (locationSelected?.type === LocationTypes.SERVICE) {
-              counterGuestsValue = Number(filterData?.counterService);
-            }
+            // eslint-disable-next-line sonarjs/no-use-of-empty-return-value
+            const counterGuestsValue = getCounterGuestsValue();
 
             /**
              * Calculate price witch tarif promotion:
@@ -466,7 +474,10 @@ export const SectorSelection = () => {
                 Number(selectedPriceData?.caughtValue) * ratesCharge;
               let sale = 1;
 
-              if (sectionDiscount?.caughtValue) {
+              if (
+                sectionDiscount?.caughtValue !== null &&
+                sectionDiscount?.caughtValue !== undefined
+              ) {
                 sale = Number(sectionDiscount?.caughtValue.replaceAll('%', '')) / 100;
               }
 
@@ -490,7 +501,10 @@ export const SectorSelection = () => {
                 Number(selectedPriceData?.withoutNormValue) * ratesCharge;
               let sale = 1;
 
-              if (sectionDiscount?.withoutNormValue !== null) {
+              if (
+                sectionDiscount?.withoutNormValue !== null &&
+                sectionDiscount?.withoutNormValue !== undefined
+              ) {
                 sale = Number(sectionDiscount?.withoutNormValue?.replaceAll('%', '')) / 100;
               }
 
@@ -514,7 +528,10 @@ export const SectorSelection = () => {
                 Number(selectedPriceData?.withNormValue) * ratesCharge;
               let sale = 1;
 
-              if (sectionDiscount?.withNormValue !== null) {
+              if (
+                sectionDiscount?.withNormValue !== null &&
+                sectionDiscount?.withNormValue !== undefined
+              ) {
                 sale = Number(sectionDiscount?.withNormValue?.replaceAll('%', '')) / 100;
               }
 
@@ -542,7 +559,7 @@ export const SectorSelection = () => {
 
             let heplersSale = 0;
 
-            if (sectionDiscount?.helpValue !== null) {
+            if (sectionDiscount?.helpValue !== null && sectionDiscount?.helpValue !== undefined) {
               heplersSale = Number(sectionDiscount?.helpValue?.replaceAll('%', '')) / 100;
             }
 
@@ -567,7 +584,6 @@ export const SectorSelection = () => {
               sectionFormated.price = Math.round(priceWithGuest);
               sectionFormated.selectedRatesId = selectedPriceData?.id;
               sectionFormated.priceId = section.priceId;
-
               sectionFormated.checked = false;
 
               /**
@@ -645,8 +661,8 @@ export const SectorSelection = () => {
                   sectors = [];
                   const splitInterval = (start, end, step) => {
                     const result = [];
-                    const startMoment = moment(start, 'HH:mm');
-                    const endMoment = moment(end, 'HH:mm');
+                    const startMoment = moment(start, FORMAT_TIME);
+                    const endMoment = moment(end, FORMAT_TIME);
 
                     if (!startMoment.isValid() || !endMoment.isValid()) {
                       return result;
@@ -655,8 +671,8 @@ export const SectorSelection = () => {
                     for (let m = startMoment; m.isBefore(endMoment); m.add(step, 'hours')) {
                       const nextMoment = m.clone().add(step, 'hours');
                       result.push({
-                        start: m.format('HH:mm'),
-                        end: nextMoment.format('HH:mm'),
+                        start: m.format(FORMAT_TIME),
+                        end: nextMoment.format(FORMAT_TIME),
                       });
                     }
 
@@ -688,7 +704,6 @@ export const SectorSelection = () => {
         }
       }
     }
-
     /**
      * SORT:
      * id
