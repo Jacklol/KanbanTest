@@ -1080,6 +1080,8 @@ export const SectorSelection = () => {
         disabled={isTimePeriodTypeSelectedWithoutDate || isTimeAlreadyReserved}
         locations={locations}
         selectedLocationId={selectedLocationId}
+        calendarData={calendarData}
+        filterData={filterData}
         onClick={() => {
           setSelectedSector(item);
 
