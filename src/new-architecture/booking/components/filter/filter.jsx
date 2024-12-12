@@ -76,14 +76,25 @@ export const Filter = () => {
   );
 
   const getTspanPromotion = () => {
-    const promotions = selectedLocations?.promotions.at(0).rates;
+    const promotions = selectedLocations?.promotions.at(0)?.rates;
     const allPromotions = promotions?.find(rate => rate.type === selectedTariff.type);
     if (allPromotions) {
       let resultPromotion = null;
       if (isCaughtValue && allPromotions.caughtValue) resultPromotion = allPromotions.caughtValue;
-      else if (withNorm && allPromotions.isWithNorm) resultPromotion = allPromotions.isWithNorm;
+      else if (withNorm && allPromotions.isWithNorm) resultPromotion = allPromotions.withNormValue;
       else if (withoutNorm && allPromotions.isWithoutNorm) {
-        resultPromotion = allPromotions.isWithoutNorm;
+        resultPromotion = allPromotions.withoutNormValue;
+      } else if (custumTarifData?.checked && allPromotions.customRates.length > 0) {
+        const rate = allPromotions.customRates.find(
+          currentRate => currentRate.name === custumTarifData.item.name,
+        );
+        const currentPromotion = rate?.value;
+        if (currentPromotion) {
+          resultPromotion = currentPromotion;
+        }
+      }
+      if (Number(allPromotions.cost?.slice(0, -1)) > Number(resultPromotion?.slice(0, -1))) {
+        resultPromotion = allPromotions.cost;
       }
       if (resultPromotion) {
         resultPromotion = resultPromotion.slice(0, -1);
@@ -1080,12 +1091,18 @@ export const Filter = () => {
                       <Switch
                         toggle={item.customRateId === custumTarifData.checkeCustomRateId}
                         setToggle={() => {
-                          resetAllCheckboxeds();
-                          setCustumTarifData({
-                            item,
-                            checked: !custumTarifData.checked,
-                            checkeCustomRateId: item.customRateId,
+                          setCustumTarifData(prevState => {
+                            const nextSwitchState =
+                              prevState?.item?.name === item?.name ? !prevState.checked : true;
+                            return {
+                              item,
+                              checked: nextSwitchState,
+                              checkeCustomRateId: item.customRateId,
+                            };
                           });
+                          setIsCaughtValue(false);
+                          setWithNorm(false);
+                          setWithoutNorm(false);
                         }}
                       />
                     </div>

@@ -67,7 +67,7 @@ export const Sector = ({
       item.sections.find(i => i.id === id),
     );
     const currentPromotion = selectedSection?.rates?.find(rate => rate.type === selectedRange);
-    const { periodStart, periodEnd } = currentPromotion;
+    const { periodStart, periodEnd, cost } = currentPromotion;
     const isDateOverlappingPromotionPeriod = areIntervalsOverlapping(
       {
         start: startDate,
@@ -115,12 +115,12 @@ export const Sector = ({
               promo = currentPromotion.helpValue.slice(0, -1);
             }
           }
-          if (currentPromotion.cost && currentPromotion.cost !== '0 %') {
-            if (+currentPromotion.cost.slice(0, -1) > promo) {
-              console.log('there 5');
-              promo = currentPromotion.cost.slice(0, -1);
-            }
-          } */
+          */
+        if (cost && currentPromotion.cost !== '0 %') {
+          if (+currentPromotion.cost.slice(0, -1) > promo) {
+            promo = currentPromotion.cost.slice(0, -1);
+          }
+        }
         if (currentPromotion.customRates) {
           for (const cr of currentPromotion.customRates) {
             if (cr.checked && cr?.value !== '0 %')
