@@ -14,3 +14,7 @@ build:
       --context "${CI_PROJECT_DIR}"
       --dockerfile "${CI_PROJECT_DIR}/dockerfile.prod"
       --destination "${CI_REGISTRY}/${CI_PROJECT_PATH}:latest"
+      --build-arg VITE_REACT_APP_STATIC_URL=$REACT_APP_STATIC_URL
+      --build-arg VITE_REACT_APP_API_URL=$REACT_APP_API_URL
+      --build-arg VITE_REACT_APP_SITE_URL=$REACT_APP_SITE_URL
+      --build-arg VITE_REACT_APP_API_ADMIN=$REACT_APP_API_ADMIN
