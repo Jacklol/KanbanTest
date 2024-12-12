@@ -93,7 +93,10 @@ export const Filter = () => {
           resultPromotion = currentPromotion;
         }
       }
-      if (Number(allPromotions.cost?.slice(0, -1)) > Number(resultPromotion?.slice(0, -1))) {
+      if (
+        (allPromotions.cost && !resultPromotion) ||
+        Number(allPromotions.cost?.slice(0, -1)) > Number(resultPromotion?.slice(0, -1))
+      ) {
         resultPromotion = allPromotions.cost;
       }
       if (resultPromotion) {
