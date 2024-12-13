@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: px-client
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: px-client
+  template:
+    metadata:
+      labels:
+        app: px-client
+    spec:
+      containers:
+        - name: px-client
+          image: project-x.gitlab.yandexcloud.net:5050/project-x/project-x-frontend-mirror:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+
