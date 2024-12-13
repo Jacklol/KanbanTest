@@ -1,5 +1,6 @@
 stages:
   - build
+  - deploy
 
 build:
   stage: build
@@ -20,3 +21,16 @@ build:
       --build-arg VITE_REACT_APP_API_ADMIN=$REACT_APP_API_ADMIN
       --snapshot-mode=redo
       --single-snapshot
+
+deploy:
+  stage: deploy
+  image:
+    name: bitnami/kubectl:latest
+    entrypoint: [""] 
+
+  script:
+    - kubectl config get-conexts
+    # - kubectl config use contex
+    - kubectl get pods
+    - kubectl apply -f px-client.yaml
+    - kubectl get pods
