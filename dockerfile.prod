@@ -1,4 +1,4 @@
-#Stage 1: Build
+# Stage 1: Build
 FROM --platform=linux/amd64 node:20.11.1-alpine3.19 AS build
 
 # Установка рабочей директории
@@ -17,7 +17,9 @@ ENV PATH /app/node_modules/.bin:$PATH
 COPY . .
 
 # Оптимизация SVG-файлов
-RUN npm install -g svgo && svgo /app/src/components/Icon/icons/*.svg
+RUN apk add --no-cache svgo && \
+    find /app/src/components/Icon/icons -name "*.svg" -exec svgo --multipass --pretty --disable=removeViewBox {} \; && \
+    find /app/src/new-architecture/shared/icon/icons -name "*.svg" -exec svgo --multipass --pretty --disable=removeViewBox {} \;
 
 # Задание аргументов для сборки
 ARG VITE_REACT_APP_STATIC_URL
