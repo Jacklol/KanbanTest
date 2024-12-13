@@ -13,12 +13,14 @@ RUN npm install --legacy-peer-deps --no-audit --no-fund && npm cache clean --for
 # Установка пути к локальным модулям
 ENV PATH /app/node_modules/.bin:$PATH
 
+# Установка svgo через npm (так как пакет svgo не доступен через apk)
+RUN npm install -g svgo
+
 # Скопировать остальные файлы проекта
 COPY . .
 
 # Оптимизация SVG-файлов
-RUN apk add --no-cache svgo && \
-    find /app/src/components/Icon/icons -name "*.svg" -exec svgo --multipass --pretty --disable=removeViewBox {} \; && \
+RUN find /app/src/components/Icon/icons -name "*.svg" -exec svgo --multipass --pretty --disable=removeViewBox {} \; && \
     find /app/src/new-architecture/shared/icon/icons -name "*.svg" -exec svgo --multipass --pretty --disable=removeViewBox {} \;
 
 # Задание аргументов для сборки
