@@ -29,7 +29,7 @@ deploy:
     entrypoint: [""] 
 
   script:
-    - kubectl config get-conexts
+    #- kubectl config get-conexts
     # - kubectl config use contex
     - kubectl get pods
     - kubectl apply -f px-client.yaml
