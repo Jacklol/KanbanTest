@@ -18,5 +18,5 @@ build:
       --build-arg VITE_REACT_APP_API_URL=$REACT_APP_API_URL
       --build-arg VITE_REACT_APP_SITE_URL=$REACT_APP_SITE_URL
       --build-arg VITE_REACT_APP_API_ADMIN=$REACT_APP_API_ADMIN
-      --snapshotMode=redo
+      --snapshot-mode=redo
       --single-snapshot
