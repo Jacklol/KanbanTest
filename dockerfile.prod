@@ -19,9 +19,12 @@ RUN npm install -g svgo
 # Скопировать остальные файлы проекта
 COPY . .
 
-# Оптимизация SVG-файлов
-RUN find /app/src/components/Icon/icons -name "*.svg" -exec svgo --multipass --pretty --disable=removeViewBox {} \; && \
-    find /app/src/new-architecture/shared/icon/icons -name "*.svg" -exec svgo --multipass --pretty --disable=removeViewBox {} \;
+# Копирование конфигурации svgo
+COPY .svgo.yml /app/.svgo.yml
+
+# Оптимизация SVG-файлов с использованием конфигурационного файла
+RUN find /app/src/components/Icon/icons -name "*.svg" -exec svgo {} \; && \
+    find /app/src/new-architecture/shared/icon/icons -name "*.svg" -exec svgo {} \;
 
 # Задание аргументов для сборки
 ARG VITE_REACT_APP_STATIC_URL
