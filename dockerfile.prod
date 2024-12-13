@@ -1,4 +1,4 @@
-# Stage 1: Build
+ Stage 1: Build
 FROM --platform=linux/amd64 node:20.11.1-alpine3.19 AS build
 
 # Установка рабочей директории
@@ -16,6 +16,9 @@ ENV PATH /app/node_modules/.bin:$PATH
 # Скопировать остальные файлы проекта
 COPY . .
 
+# Оптимизация SVG-файлов
+RUN npm install -g svgo && svgo /app/src/components/Icon/icons/*.svg
+
 # Задание аргументов для сборки
 ARG VITE_REACT_APP_STATIC_URL
 ARG VITE_REACT_APP_API_URL
@@ -27,6 +30,9 @@ ENV VITE_REACT_APP_STATIC_URL=${VITE_REACT_APP_STATIC_URL}
 ENV VITE_REACT_APP_API_URL=${VITE_REACT_APP_API_URL}
 ENV VITE_REACT_APP_SITE_URL=${VITE_REACT_APP_SITE_URL}
 ENV VITE_REACT_APP_API_ADMIN=${VITE_REACT_APP_API_ADMIN}
+
+# Увеличение лимита памяти для Node.js
+ENV NODE_OPTIONS="--max_old_space_size=4096"
 
 # Сборка проекта
 RUN npm run build && npm cache clean --force
