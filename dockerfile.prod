@@ -2,15 +2,16 @@ FROM --platform=linux/amd64 node:20.11.1-alpine3.19 AS build
 
 WORKDIR /app
 
-COPY package.json ./
+COPY package*.json ./
 
 RUN npm install --legacy-peer-deps 
 
 ENV PATH /app/node_modules/.bin:$PATH
-RUN npm install -g svgo
+
 COPY . .
-COPY .svgo.yml /app/.svgo.yml
-RUN find /app/src/components/Icon/icons -name "*.svg" -exec svgo {} \; && \
+
+RUN npm install -g svgo &&\
+    find /app/src/components/Icon/icons -name "*.svg" -exec svgo {} \; && \
     find /app/src/new-architecture/shared/icon/icons -name "*.svg" -exec svgo {} \;
 
 ARG VITE_REACT_APP_STATIC_URL
