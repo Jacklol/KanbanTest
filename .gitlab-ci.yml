@@ -1,6 +1,7 @@
 stages:
   - build
   - deploy
+  - afterdeploy
 
 # Блок для стадии build
 build:
@@ -49,3 +50,16 @@ deploy:
     - kubectl get pods
     - kubectl apply -f px-client.yaml
     - kubectl get pods
+
+afterdeploy:
+  stage: afterdeploy
+  image:
+    name: bitnami/kubectl:latest
+    entrypoint: [""]
+  script:
+    - >-
+      if kubectl rollout status deployment/px-client --timeout=60s; then
+        echo "Deployment successful!";
+      else
+        echo "Deployment failed!" && exit 1;
+      fi
