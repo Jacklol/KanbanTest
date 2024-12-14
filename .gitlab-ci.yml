@@ -9,6 +9,10 @@ build:
     name: gcr.io/kaniko-project/executor:debug
     entrypoint: [""]
   script:
+    - echo "STATIC_URL=${REACT_APP_STATIC_URL}"
+    - echo "API_URL=${REACT_APP_API_URL}"
+    - echo "SITE_URL=${REACT_APP_SITE_URL}"
+    - echo "API_ADMIN=${REACT_APP_API_ADMIN}"
     - mkdir -p /kaniko/.docker
     - echo "{\"auths\":{\"${CI_REGISTRY}\":{\"auth\":\"$(printf "%s:%s" "${CI_REGISTRY_USER}" "${CI_REGISTRY_PASSWORD}" | base64 | tr -d '\n')\"}}}" > /kaniko/.docker/config.json
     - >-
