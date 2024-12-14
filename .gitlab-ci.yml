@@ -25,10 +25,6 @@ build:
   image:
     name: gcr.io/kaniko-project/executor:debug
     entrypoint: [""]
-  cache:
-    key: "${CI_COMMIT_REF_SLUG}"
-    paths:
-      - /kaniko/cache
   script:
     - echo "STATIC_URL=${VITE_REACT_APP_STATIC_URL}"
     - echo "API_URL=${VITE_REACT_APP_API_URL}"
@@ -41,9 +37,6 @@ build:
       --context "${CI_PROJECT_DIR}"
       --dockerfile "${CI_PROJECT_DIR}/dockerfile.prod"
       --destination "${CI_REGISTRY}/${CI_PROJECT_PATH}:latest"
-      --cache=true
-      --cache-repo "${CI_REGISTRY}/${CI_PROJECT_PATH}/cache"
-      --cache-ttl=6h
       --build-arg VITE_REACT_APP_STATIC_URL=$VITE_REACT_APP_STATIC_URL
       --build-arg VITE_REACT_APP_API_URL=$VITE_REACT_APP_API_URL
       --build-arg VITE_REACT_APP_SITE_URL=$VITE_REACT_APP_SITE_URL
