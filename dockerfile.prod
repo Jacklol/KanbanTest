@@ -17,11 +17,16 @@ COPY .svgo.yml /app/.svgo.yml
 RUN find /app/src/components/Icon/icons -name "*.svg" -exec svgo {} \; && \
     find /app/src/new-architecture/shared/icon/icons -name "*.svg" -exec svgo {} \;
 
-#test
+
 ARG VITE_REACT_APP_STATIC_URL
 ARG VITE_REACT_APP_API_URL
 ARG VITE_REACT_APP_SITE_URL
 ARG VITE_REACT_APP_API_ADMIN
+
+ENV VITE_REACT_APP_STATIC_URL=${VITE_REACT_APP_STATIC_URL}
+ENV VITE_REACT_APP_API_URL=${VITE_REACT_APP_API_URL}
+ENV VITE_REACT_APP_SITE_URL=${VITE_REACT_APP_SITE_URL}
+ENV VITE_REACT_APP_API_ADMIN=${VITE_REACT_APP_API_ADMIN}
 
 ENV NODE_OPTIONS="--max_old_space_size=4096"
 
