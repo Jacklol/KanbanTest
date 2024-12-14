@@ -8,6 +8,7 @@ RUN npm install --legacy-peer-deps
 
 ENV PATH /app/node_modules/.bin:$PATH
 
+COPY . .
 
 ARG VITE_REACT_APP_STATIC_URL
 ARG VITE_REACT_APP_API_URL
