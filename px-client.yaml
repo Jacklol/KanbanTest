@@ -21,3 +21,13 @@ spec:
       imagePullSecrets:
         - name: my-registry-secret      
 
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: px-client
+spec:
+  selector:
+    app: px-client
+  ports:
+    - port: 3000
