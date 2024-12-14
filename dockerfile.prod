@@ -17,7 +17,7 @@ COPY .svgo.yml /app/.svgo.yml
 RUN find /app/src/components/Icon/icons -name "*.svg" -exec svgo {} \; && \
     find /app/src/new-architecture/shared/icon/icons -name "*.svg" -exec svgo {} \;
 
-
+#test
 ARG VITE_REACT_APP_STATIC_URL
 ARG VITE_REACT_APP_API_URL
 ARG VITE_REACT_APP_SITE_URL
