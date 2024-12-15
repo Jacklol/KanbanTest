@@ -48,18 +48,8 @@ build:
       --single-snapshot
 
   # Пропускаем стадию, если не изменился Dockerfile или другие файлы
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "mainProd"'  # Для ветки mainProd
-      changes:
-        - Dockerfile
-        - dockerfile.prod
-        - '**/*.js'
-        - '**/*.ts'
-        - '**/*.jsx'
-        - '**/*.tsx'
-        - '**/*.html'
-        - '**/*.css'
-      when: on_success
+  only:
+    - mainProd
     
     
       
