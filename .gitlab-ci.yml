@@ -25,7 +25,10 @@ build:
   image:
     name: gcr.io/kaniko-project/executor:debug
     entrypoint: [""]
+  before_script:
+    - export COMMIT_HASH=$CI_COMMIT_SHA # Your current commit sha
   script:
+    - echo "Building..."
     - echo "STATIC_URL=${VITE_REACT_APP_STATIC_URL}"
     - echo "API_URL=${VITE_REACT_APP_API_URL}"
     - echo "SITE_URL=${VITE_REACT_APP_SITE_URL}"
@@ -36,7 +39,7 @@ build:
       /kaniko/executor
       --context "${CI_PROJECT_DIR}"
       --dockerfile "${CI_PROJECT_DIR}/dockerfile.prod"
-      --destination "${CI_REGISTRY}/${CI_PROJECT_PATH}:latest"
+      --destination "${CI_REGISTRY}/${CI_PROJECT_PATH}:${COMMIT_HASH}"
       --build-arg VITE_REACT_APP_STATIC_URL=$VITE_REACT_APP_STATIC_URL
       --build-arg VITE_REACT_APP_API_URL=$VITE_REACT_APP_API_URL
       --build-arg VITE_REACT_APP_SITE_URL=$VITE_REACT_APP_SITE_URL
@@ -55,6 +58,7 @@ build:
       - '**/*.tsx'
       - '**/*.html'
       - '**/*.css'
+      
 
 # Блок для стадии deploy
 deploy:
@@ -64,8 +68,12 @@ deploy:
     entrypoint: [""]
   script:
     - kubectl get pods
+    - sed -i "s|\${IMAGE_TAG}|$COMMIT_HASH|g" depl.yml
     - kubectl apply -f px-client.yaml
     - kubectl get pods
+
+  only:
+    - mainProd
 
 # Блок для стадии afterdeploy
 afterdeploy:
