@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: px-client
-          image: project-x.gitlab.yandexcloud.net:5050/project-x/project-x-frontend-mirror:${IMAGE_TAG}
+          image: project-x.gitlab.yandexcloud.net:5050/project-x/project-x-frontend-mirror:"${IMAGE_TAG}""
           imagePullPolicy: Always
           ports:
             - containerPort: 3000
