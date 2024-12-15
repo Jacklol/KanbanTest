@@ -71,8 +71,10 @@ deploy:
     name: bitnami/kubectl:latest
     entrypoint: [""]
   script:
+    - echo "IMAGE_TAG=${IMAGE_TAG}"
+    - echo "COMMIT_HASH=${COMMIT_HASH}"
     - kubectl get pods
-    - sed -i "s|\${IMAGE_TAG}|${COMMIT_HASH}|g" px-client.yaml
+    - sed -i "s|${IMAGE_TAG}|${COMMIT_HASH}|g" px-client.yaml
     - kubectl apply -f px-client.yaml
     - kubectl get pods
   only:
