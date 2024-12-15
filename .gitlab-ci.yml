@@ -48,16 +48,20 @@ build:
       --single-snapshot
 
   # Пропускаем стадию, если не изменился Dockerfile или другие файлы
-  only:
-    changes:
-      - Dockerfile
-      - dockerfile.prod
-      - '**/*.js'
-      - '**/*.ts'
-      - '**/*.jsx'
-      - '**/*.tsx'
-      - '**/*.html'
-      - '**/*.css'
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "mainProd"'  # Для ветки mainProd
+      changes:
+        - Dockerfile
+        - dockerfile.prod
+        - '**/*.js'
+        - '**/*.ts'
+        - '**/*.jsx'
+        - '**/*.tsx'
+        - '**/*.html'
+        - '**/*.css'
+      when: on_success
+    - when: always
+    
       
 
 # Блок для стадии deploy
@@ -68,10 +72,9 @@ deploy:
     entrypoint: [""]
   script:
     - kubectl get pods
-    - sed -i "s|\${IMAGE_TAG}|$COMMIT_HASH|g" depl.yml
+    - sed -i "s|\${IMAGE_TAG}|$COMMIT_HASH|g" px-client.yaml
     - kubectl apply -f px-client.yaml
     - kubectl get pods
-
   only:
     - mainProd
 
