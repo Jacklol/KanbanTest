@@ -68,7 +68,6 @@ build:
 deploy:
   before_script:
     - export COMMIT_HASH=$CI_COMMIT_SHA # Your current commit sha
-
   stage: deploy
   image:
     name: bitnami/kubectl:latest
