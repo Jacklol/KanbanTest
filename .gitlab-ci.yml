@@ -60,7 +60,7 @@ build:
         - '**/*.html'
         - '**/*.css'
       when: on_success
-    - when: always
+    
     
       
 
