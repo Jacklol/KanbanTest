@@ -67,7 +67,7 @@ export const Sector = ({
       item.sections.find(i => i.id === id),
     );
     const currentPromotion = selectedSection?.rates?.find(rate => rate.type === selectedRange);
-    const { periodStart, periodEnd, cost } = currentPromotion;
+    const { periodStart, periodEnd, cost } = currentPromotion || {};
     const isDateOverlappingPromotionPeriod = areIntervalsOverlapping(
       {
         start: startDate,
