@@ -3,6 +3,7 @@
 /* eslint-disable no-param-reassign */
 import COLORS from '@colors';
 import { px } from '@utils';
+import { areIntervalsOverlapping } from 'date-fns';
 import React, { useEffect, useMemo, useState } from 'react';
 
 import { INITIAL_STATE } from '../../constants';
@@ -49,45 +50,79 @@ export const Sector = ({
   id,
   locations,
   selectedLocationId,
+  calendarData,
   isBookingStyle = false,
   disabled,
+  filterData,
 }) => {
   const [promotion, setPromotion] = useState(0);
 
   useEffect(() => {
-    const promotionArr = locations
-      ?.find(item => item.id === selectedLocationId)
-      ?.promotions?.find(item => item.sections.find(i => i.id === id))?.rates;
-    let promo = 0;
-    if (promotionArr) {
-      for (const pr of promotionArr) {
-        if (pr.isCaught && pr.caughtValue && pr.caughtValue !== '0 %') {
-          if (+pr.caughtValue.slice(0, -1) > promo) {
-            promo = pr.caughtValue.slice(0, -1);
+    const { startDate, endDate } = calendarData;
+    const { configTariff, seletedTariff } = filterData;
+    const selectedRange = seletedTariff.type;
+    const isDateSelected = !!(startDate && endDate);
+    const selectedLocation = locations?.find(item => item.id === selectedLocationId);
+    const selectedSection = selectedLocation?.promotions?.find(item =>
+      item.sections.find(i => i.id === id),
+    );
+    const currentPromotion = selectedSection?.rates?.find(rate => rate.type === selectedRange);
+    const { periodStart, periodEnd, cost } = currentPromotion || {};
+    const isDateOverlappingPromotionPeriod = areIntervalsOverlapping(
+      {
+        start: startDate,
+        end: endDate || startDate,
+      },
+      { start: periodStart, end: periodEnd },
+    );
+    if (isDateSelected && isDateOverlappingPromotionPeriod) {
+      const { isCaughtValue, withNorm, withoutNorm } = configTariff;
+      let promo = 0;
+      if (currentPromotion) {
+        if (
+          isCaughtValue &&
+          currentPromotion.isCaught &&
+          currentPromotion.caughtValue &&
+          currentPromotion.caughtValue !== '0 %'
+        ) {
+          if (+currentPromotion.caughtValue.slice(0, -1) > promo) {
+            promo = currentPromotion.caughtValue.slice(0, -1);
           }
         }
-        if (pr.isWithNorm && pr.withNormValue && pr.withNormValue !== '0 %') {
-          if (+pr.withNormValue.slice(0, -1) > promo) {
-            promo = pr.withNormValue.slice(0, -1);
+        if (
+          withNorm &&
+          currentPromotion.isWithNorm &&
+          currentPromotion.withNormValue &&
+          currentPromotion.withNormValue !== '0 %'
+        ) {
+          if (+currentPromotion.withNormValue.slice(0, -1) > promo) {
+            promo = currentPromotion.withNormValue.slice(0, -1);
           }
         }
-        if (pr.isWithoutNorm && pr.withoutNormValue && pr.withoutNormValue !== '0 %') {
-          if (+pr.withoutNormValue.slice(0, -1) > promo) {
-            promo = pr.withoutNormValue.slice(0, -1);
+        if (
+          withoutNorm &&
+          currentPromotion.isWithoutNorm &&
+          currentPromotion.withoutNormValue &&
+          currentPromotion.withoutNormValue !== '0 %'
+        ) {
+          if (+currentPromotion.withoutNormValue.slice(0, -1) > promo) {
+            promo = currentPromotion.withoutNormValue.slice(0, -1);
           }
         }
-        if (pr.isHelp && pr.helpValue && pr.helpValue !== '0 %') {
-          if (+pr.helpValue.slice(0, -1) > promo) {
-            promo = pr.helpValue.slice(0, -1);
+        /* if (currentPromotion.isHelp && currentPromotion.helpValue && currentPromotion.helpValue !== '0 %') {
+            console.log('there 4');
+            if (+currentPromotion.helpValue.slice(0, -1) > promo) {
+              promo = currentPromotion.helpValue.slice(0, -1);
+            }
+          }
+          */
+        if (cost && currentPromotion.cost !== '0 %') {
+          if (+currentPromotion.cost.slice(0, -1) > promo) {
+            promo = currentPromotion.cost.slice(0, -1);
           }
         }
-        if (pr.cost && pr.cost !== '0 %') {
-          if (+pr.cost.slice(0, -1) > promo) {
-            promo = pr.cost.slice(0, -1);
-          }
-        }
-        if (pr.customRates) {
-          for (const cr of pr.customRates) {
+        if (currentPromotion.customRates) {
+          for (const cr of currentPromotion.customRates) {
             if (cr.checked && cr?.value !== '0 %')
               if (+cr.value.slice(0, -1) > promo) {
                 promo = cr?.value.slice(0, -1);
@@ -95,10 +130,12 @@ export const Sector = ({
           }
         }
       }
-    }
 
-    setPromotion(promo);
-  }, [JSON.stringify(locations), selectedLocationId]);
+      setPromotion(promo);
+    } else {
+      setPromotion(0);
+    }
+  }, [JSON.stringify(locations), selectedLocationId, calendarData]);
 
   const isDefault = useMemo(
     () =>

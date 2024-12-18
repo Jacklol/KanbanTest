@@ -15,6 +15,7 @@ import {
   getDaysInMonth,
   isEqual,
   isWithinInterval,
+  setHours,
   startOfMonth,
   startOfWeek,
   subDays,
@@ -22,6 +23,8 @@ import {
 } from 'date-fns';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
+
+import { useBooking } from '@/new-architecture/booking/hooks';
 
 import { useDidMountEffect } from '../../../hooks';
 import { numberPx, px } from '../../../utils';
@@ -307,9 +310,32 @@ export const Calendar = ({
     [multiple, isNextDay, startDate, endDate],
   );
 
+  const {
+    data: { reservations },
+  } = useBooking();
+
+  const isBookingDisabledBecauseDayType = date => {
+    // eslint-disable-next-line no-restricted-syntax
+    for (const reservation of reservations) {
+      if (reservation.priceRate.type === 'TWHOUR') {
+        const { startDate: reservationStartDate } = reservation;
+        if (reservationStartDate) {
+          const currentStartDate = setHours(reservationStartDate, 0);
+          const isDateReserved = isWithinInterval(date, {
+            start: currentStartDate,
+            end: reservation.endDate,
+          });
+          if (isDateReserved) return isDateReserved;
+        }
+      }
+    }
+    return false;
+  };
+
   const isDayDisabled = useCallback(
     ({ events: dayEvents, nextDayEvents, date }) =>
       (differenceInDays(date, today) < 0 && !isPreviousDates) ||
+      isBookingDisabledBecauseDayType(date) ||
       (isNextDay ? [...dayEvents, ...nextDayEvents] : dayEvents).some(event => {
         if (ownerView && event.canOwnerBook) {
           return false;
