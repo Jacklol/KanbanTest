@@ -664,34 +664,16 @@ export const SectorSelection = () => {
                     const startMoment = moment(start, FORMAT_TIME);
                     const endMoment = moment(end, FORMAT_TIME);
 
-                    const selectedDate = calendarData.startDate
-                      ? moment(calendarData.startDate).startOf('day')
-                      : moment().startOf('day');
-                    const isToday = selectedDate.isSame(moment().startOf('day'), 'day');
-                    const currentTime = moment();
-
                     if (!startMoment.isValid() || !endMoment.isValid()) {
                       return result;
                     }
 
                     for (let m = startMoment; m.isBefore(endMoment); m.add(step, 'hours')) {
                       const nextMoment = m.clone().add(step, 'hours');
-
-                      if (isToday) {
-                        const minutesUntilInterval = m.diff(currentTime, 'minutes');
-
-                        if (minutesUntilInterval >= 60) {
-                          result.push({
-                            start: m.format(FORMAT_TIME),
-                            end: nextMoment.format(FORMAT_TIME),
-                          });
-                        }
-                      } else {
-                        result.push({
-                          start: m.format(FORMAT_TIME),
-                          end: nextMoment.format(FORMAT_TIME),
-                        });
-                      }
+                      result.push({
+                        start: m.format(FORMAT_TIME),
+                        end: nextMoment.format(FORMAT_TIME),
+                      });
                     }
 
                     return result;
@@ -1080,8 +1062,6 @@ export const SectorSelection = () => {
         disabled={isTimePeriodTypeSelectedWithoutDate || isTimeAlreadyReserved}
         locations={locations}
         selectedLocationId={selectedLocationId}
-        calendarData={calendarData}
-        filterData={filterData}
         onClick={() => {
           setSelectedSector(item);
 

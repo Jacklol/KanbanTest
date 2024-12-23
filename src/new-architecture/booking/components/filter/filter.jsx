@@ -25,7 +25,7 @@ export const Filter = () => {
 
   const navigate = useNavigate();
   const [activeFilters, setActiveFilters] = useState([]);
-  const [selectedTariff, setSelectedTariff] = useState({});
+  const [seletedTariff, setSeletedTarif] = useState({});
   const [counterGuests, setCounterGuests] = useState(1);
   const [counterService, setCounterService] = useState(1);
   const [counterHelpers, setCounterHelpers] = useState(0);
@@ -76,58 +76,28 @@ export const Filter = () => {
   );
 
   const getTspanPromotion = () => {
-    const promotions = selectedLocations?.promotions.at(0)?.rates;
-    const allPromotions = promotions?.find(rate => rate.type === selectedTariff.type);
-    if (allPromotions) {
-      let resultPromotion = null;
-      if (isCaughtValue && allPromotions.caughtValue) resultPromotion = allPromotions.caughtValue;
-      else if (withNorm && allPromotions.isWithNorm) resultPromotion = allPromotions.withNormValue;
-      else if (withoutNorm && allPromotions.isWithoutNorm) {
-        resultPromotion = allPromotions.withoutNormValue;
-      } else if (custumTarifData?.checked && allPromotions.customRates.length > 0) {
-        const rate = allPromotions.customRates.find(
-          currentRate => currentRate.name === custumTarifData.item.name,
-        );
-        const currentPromotion = rate?.value;
-        if (currentPromotion) {
-          resultPromotion = currentPromotion;
-        }
-      }
-      if (
-        (allPromotions.cost && !resultPromotion) ||
-        Number(allPromotions.cost?.slice(0, -1)) > Number(resultPromotion?.slice(0, -1))
-      ) {
-        resultPromotion = allPromotions.cost;
-      }
-      if (resultPromotion) {
-        resultPromotion = resultPromotion.slice(0, -1);
-        if (resultPromotion <= 9 && resultPromotion <= 99) {
-          return (
-            <tspan x="3" y="0">
-              {resultPromotion}
-            </tspan>
-          );
-        }
-
-        if (resultPromotion > 99) {
-          return (
-            <tspan x="-1" y="0">
-              {resultPromotion}
-            </tspan>
-          );
-        }
-
-        return (
-          <tspan x="0" y="0">
-            {resultPromotion}
-          </tspan>
-        );
-      }
+    if (promotion <= 9 && promotion <= 99) {
+      return (
+        <tspan x="3" y="0">
+          {promotion}
+        </tspan>
+      );
     }
-    return null;
-  };
 
-  const resultPromotion = getTspanPromotion();
+    if (promotion > 99) {
+      return (
+        <tspan x="-1" y="0">
+          {promotion}
+        </tspan>
+      );
+    }
+
+    return (
+      <tspan x="0" y="0">
+        {promotion}
+      </tspan>
+    );
+  };
 
   const getTspanInterest = () => {
     if (promotion <= 9 && promotion <= 99) {
@@ -353,7 +323,7 @@ export const Filter = () => {
 
     // eslint-disable-next-line array-callback-return,consistent-return
     const filteredSections = allSections?.filter(section => {
-      if (selectedTariff?.type) {
+      if (seletedTariff?.type) {
         if (selectedLocations.type === LocationTypes.FISHING) {
           return section.rates.some(
             rate =>
@@ -362,12 +332,12 @@ export const Filter = () => {
                 rate.isWithoutNorm ||
                 rate.isHelp ||
                 rate.customRates.find(customRate => customRate.checked)) &&
-              rate.type === selectedTariff?.type,
+              rate.type === seletedTariff?.type,
           );
         }
 
         if (selectedLocations.type !== LocationTypes.FISHING) {
-          return section.rates.some(rate => rate.type === selectedTariff?.type && rate.cost > 0);
+          return section.rates.some(rate => rate.type === seletedTariff?.type && rate.cost > 0);
         }
       }
     });
@@ -420,7 +390,7 @@ export const Filter = () => {
         }
         return 0;
       });
-  }, [selectedLocations, conditions, allSections, selectedTariff]);
+  }, [selectedLocations, conditions, allSections, seletedTariff]);
 
   useEffect(() => {
     setIconsArray(icons);
@@ -428,11 +398,11 @@ export const Filter = () => {
 
   const buttonIsActive = useMemo(() => {
     if (selectedLocations?.type === LocationTypes.FISHING) {
-      return selectedTariff?.id && activeFilters.length > 0 && isTarifSelected;
+      return seletedTariff?.id && activeFilters.length > 0 && isTarifSelected;
     }
 
     return activeFilters.length > 0;
-  }, [selectedTariff, activeFilters, isTarifSelected]);
+  }, [seletedTariff, activeFilters, isTarifSelected]);
 
   const iconActive = useCallback(icon => activeFilters.includes(icon.key), [activeFilters]);
 
@@ -486,12 +456,11 @@ export const Filter = () => {
             marginBottom: px(20),
           }}
         >
-          {resultPromotion && (
+          {promotion !== 0 && (
             <div
               style={{
                 left: px(0),
                 top: px(15),
-                zIndex: 1,
               }}
               className="absolute "
             >
@@ -531,7 +500,7 @@ export const Filter = () => {
                       fontFamily="Helvetica-Bold, Helvetica"
                       fontWeight="700"
                     >
-                      {resultPromotion}
+                      {getTspanPromotion()}
                     </text>
                     <text
                       id="_"
@@ -580,7 +549,7 @@ export const Filter = () => {
                   <button
                     className="flex items-center justify-center"
                     style={{
-                      opacity: icon?.active && selectedTariff?.id ? '100%' : '30%',
+                      opacity: icon?.active && seletedTariff?.id ? '100%' : '30%',
                       width: px(42),
                       height: px(43),
                       borderRadius: px(10),
@@ -588,11 +557,11 @@ export const Filter = () => {
                       borderColor: iconActive(icon) ? '#0A84FE' : '#444444',
                     }}
                     type="button"
-                    disabled={!icon?.active && !selectedTariff?.id}
+                    disabled={!icon?.active && !seletedTariff?.id}
                     onClick={() => {
                       const changedActiveFilters = [...activeFilters];
 
-                      if (icon?.active && selectedTariff?.id) {
+                      if (icon?.active && seletedTariff?.id) {
                         /**
                          * Disable multy select
                          */
@@ -691,13 +660,13 @@ export const Filter = () => {
                         pauseSportPageType === LocationTypes.PAUSE &&
                         type === PeriodType.HOUR;
                       if (!clickDisabled && !getDisabled()) {
-                        setSelectedTariff(period);
+                        setSeletedTarif(period);
                         resetAllCheckboxeds();
                         setActiveFilters([]);
                       }
                     }}
                     borderColor={
-                      selectedTariff?.id === period?.id ? COLORS.blueVivid : COLORS.darkGrayVery
+                      seletedTariff?.id === period?.id ? COLORS.blueVivid : COLORS.darkGrayVery
                     }
                     key={priceType}
                     price={0}
@@ -900,7 +869,7 @@ export const Filter = () => {
               </div>
             )}
 
-            {selectedLocations.type === LocationTypes.FISHING && selectedTariff?.isCaught && (
+            {selectedLocations.type === LocationTypes.FISHING && seletedTariff?.isCaught && (
               <div
                 className="flex flex-row justify-between"
                 style={{
@@ -950,7 +919,7 @@ export const Filter = () => {
                 </div>
               </div>
             )}
-            {selectedLocations.type === LocationTypes.FISHING && selectedTariff.isWithoutNorm && (
+            {selectedLocations.type === LocationTypes.FISHING && seletedTariff.isWithoutNorm && (
               <div
                 className="flex flex-row justify-between"
                 style={{
@@ -1000,7 +969,7 @@ export const Filter = () => {
                 </div>
               </div>
             )}
-            {selectedLocations.type === LocationTypes.FISHING && selectedTariff?.isWithNorm && (
+            {selectedLocations.type === LocationTypes.FISHING && seletedTariff?.isWithNorm && (
               <div
                 className="flex flex-row justify-between"
                 style={{
@@ -1051,7 +1020,7 @@ export const Filter = () => {
               </div>
             )}
             {selectedLocations.type === LocationTypes.FISHING &&
-              selectedTariff?.customRates.map(item => (
+              seletedTariff?.customRates.map(item => (
                 <div
                   key={item.name}
                   className="flex flex-row justify-between"
@@ -1094,18 +1063,12 @@ export const Filter = () => {
                       <Switch
                         toggle={item.customRateId === custumTarifData.checkeCustomRateId}
                         setToggle={() => {
-                          setCustumTarifData(prevState => {
-                            const nextSwitchState =
-                              prevState?.item?.name === item?.name ? !prevState.checked : true;
-                            return {
-                              item,
-                              checked: nextSwitchState,
-                              checkeCustomRateId: item.customRateId,
-                            };
+                          resetAllCheckboxeds();
+                          setCustumTarifData({
+                            item,
+                            checked: !custumTarifData.checked,
+                            checkeCustomRateId: item.customRateId,
                           });
-                          setIsCaughtValue(false);
-                          setWithNorm(false);
-                          setWithoutNorm(false);
                         }}
                       />
                     </div>
@@ -1129,7 +1092,7 @@ export const Filter = () => {
                     filterData: {
                       ...filterData,
                       activeFilters,
-                      seletedTariff: selectedTariff,
+                      seletedTariff,
                       counterGuests,
                       counterHelpers,
                       counterService,
