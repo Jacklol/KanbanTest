@@ -108,6 +108,19 @@ export const SectorSelection = () => {
       pauseSportPageType,
     },
   } = useBooking();
+
+  console.log({
+    locations,
+    object,
+    filterData,
+    selectedSections,
+    selectedLocationId,
+    objectReservations,
+    selectedRatesId,
+    user,
+    pauseSportPageType,
+  });
+
   const pageType = filterData?.pageType || null;
 
   const [isObjectSearch, setIsObjectSearch] = useState(true);
@@ -248,9 +261,7 @@ export const SectorSelection = () => {
 
   const sectorHasFilerDataTarif = section => {
     if (locationSelected?.type === LocationTypes.FISHING) {
-      const isRateMatching = (rate, configValue, property) => {
-        return rate?.[property] === configValue;
-      };
+      const isRateMatching = (rate, configValue, property) => rate?.[property] === configValue;
 
       const rate = section?.rates.find(item => item.type === filterData?.seletedTariff?.type);
 
