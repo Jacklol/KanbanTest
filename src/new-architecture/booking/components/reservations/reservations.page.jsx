@@ -162,9 +162,10 @@ export const ReservationPages = () => {
         id,
         startDate,
         endDate,
-        user: { name, surname, avatar, country, town },
+        user: { name, avatar, country, town, surname },
         sections,
       } = item ?? {};
+
       const sector = {
         ...sections[0],
         place: sections[0].place?.map(el => el.name),
@@ -174,17 +175,16 @@ export const ReservationPages = () => {
       };
 
       sector.icon = <IconMode colorIcon={COLORS.white} sector={sector} />;
-      let location = '';
-      if (town || country) {
-        location = town ? country : `${country},  ${town}`;
-      }
+
+      const location = town === '' ? country : `${country},  ${town}`;
+
       return {
         id,
         startDate: new Date(startDate),
         endDate: new Date(endDate),
         avatar: avatar?.url ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${avatar?.url}` : null,
-        name: name || '',
-        surname: surname || '',
+        name,
+        surname,
         location,
         sector,
       };
