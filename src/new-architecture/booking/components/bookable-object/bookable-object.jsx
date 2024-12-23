@@ -109,8 +109,9 @@ export const BookableObject = () => {
     const surcharge =
       100 -
       Number(
-        (sections[0]?.section_allowance?.prepayment ?? '0').toString().replaceAll('%', '')
+        ((sections[0]?.section_allowance?.prepayment ?? '0').toString() || '0').replaceAll('%', '')
       );
+
     const surchargeValue = surcharge ? `${surcharge} %` : '-';
     const prepayment = prePayPercent ? `${prePayPercent}%` : '-';
     const people = guestsCount ? `${guestsCount} + ${helpersCount}` : '-';
