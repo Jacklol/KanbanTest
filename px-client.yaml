@@ -27,7 +27,7 @@ spec:
               memory: "512Mi"
               cpu: "500m"
       imagePullSecrets:
-        - name: my-registry-secret      
+        - name: gitlab-registry-secret
 
 ---
 apiVersion: v1
