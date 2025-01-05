@@ -1,25 +1,8 @@
 stages:
-  # - optimize-assets
   - build
   - deploy
   - afterdeploy
 
-# # Стадия для оптимизации SVG и изображений
-# optimize-assets:
-#   stage: optimize-assets
-#   image:
-#     name: node:20.11.1-alpine3.19
-#     entrypoint: [""]
-#   script:
-#     - apk add --no-cache imagemagick
-#     - npm install -g svgo
-#     - echo "Сжимаем SVG..."
-#     - find ./src/components/Icon/icons -name "*.svg" -exec svgo {} \;
-#     - find ./src/new-architecture/shared/icon/icons -name "*.svg" -exec svgo {} \;
-#     - echo "Сжимаем изображения..."
-#     - find ./src -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" \) -exec mogrify -strip -resize 1920x1080\> -quality 85 {} \;
-
-# Блок для стадии build
 build:
   stage: build
   image:
@@ -29,27 +12,19 @@ build:
     - export COMMIT_HASH=$CI_COMMIT_SHA # Your current commit sha
   script:
     - echo "Building..."
-    - echo "STATIC_URL=${VITE_REACT_APP_STATIC_URL}"
-    - echo "API_URL=${VITE_REACT_APP_API_URL}"
-    - echo "SITE_URL=${VITE_REACT_APP_SITE_URL}"
-    - echo "API_ADMIN=${VITE_REACT_APP_API_ADMIN}"
     - mkdir -p /kaniko/.docker
     - echo "{\"auths\":{\"${CI_REGISTRY}\":{\"auth\":\"$(printf "%s:%s" "${CI_REGISTRY_USER}" "${CI_REGISTRY_PASSWORD}" | base64 | tr -d '\n')\"}}}" > /kaniko/.docker/config.json
     - >-
       /kaniko/executor
       --context "${CI_PROJECT_DIR}"
-      --dockerfile "${CI_PROJECT_DIR}/dockerfile.prod"
+      --dockerfile "${CI_PROJECT_DIR}/dockerfile.dev"
       --destination "${CI_REGISTRY}/${CI_PROJECT_PATH}:${COMMIT_HASH}"
-      --build-arg VITE_REACT_APP_STATIC_URL=$VITE_REACT_APP_STATIC_URL
-      --build-arg VITE_REACT_APP_API_URL=$VITE_REACT_APP_API_URL
-      --build-arg VITE_REACT_APP_SITE_URL=$VITE_REACT_APP_SITE_URL
-      --build-arg VITE_REACT_APP_API_ADMIN=$VITE_REACT_APP_API_ADMIN
       --snapshot-mode=redo
       --single-snapshot
 
   # Пропускаем стадию, если не изменился Dockerfile или другие файлы
   only:
-    - mainProd
+    - mainDev
     
     
       
@@ -70,7 +45,7 @@ deploy:
     - kubectl apply -f px-client.yaml
     - kubectl get pods
   only:
-    - mainProd
+    - mainDev
 
 # Блок для стадии afterdeploy
 afterdeploy:
