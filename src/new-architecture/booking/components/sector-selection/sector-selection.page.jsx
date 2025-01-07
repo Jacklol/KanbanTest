@@ -9,7 +9,7 @@ import { Checkbox } from '@components/checkbox';
 import { Search } from '@components/search';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { format } from 'date-fns';
+import { areIntervalsOverlapping, format } from 'date-fns';
 import moment from 'moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
@@ -248,9 +248,7 @@ export const SectorSelection = () => {
 
   const sectorHasFilerDataTarif = section => {
     if (locationSelected?.type === LocationTypes.FISHING) {
-      const isRateMatching = (rate, configValue, property) => {
-        return rate?.[property] === configValue;
-      };
+      const isRateMatching = (rate, configValue, property) => rate?.[property] === configValue;
 
       const rate = section?.rates.find(item => item.type === filterData?.seletedTariff?.type);
 
@@ -777,7 +775,34 @@ export const SectorSelection = () => {
       });
     }
 
-    return sectors.filter(el => el.price > 0);
+    const preFilteredSectors = sectors.filter(el => el.price > 0);
+    const { data: reservations } = objectReservations ?? {};
+    const { startDate, endDate } = calendarData;
+    return preFilteredSectors.filter(sector => {
+      const reservationsForCurrentSector = reservations.filter(reservation =>
+        reservation.sections.find(reservationSector => reservationSector.id === sector.id),
+      );
+      if (reservationsForCurrentSector?.length) {
+        const reservationForCurrentSector = reservationsForCurrentSector.find(reservation => {
+          const { startDate: reservedStartDate, endDate: reservedEndDate } = reservation;
+          if (reservedStartDate && reservedEndDate) {
+            return areIntervalsOverlapping(
+              {
+                start: reservedStartDate,
+                end: reservedEndDate,
+              },
+              {
+                start: startDate,
+                end: endDate,
+              },
+            );
+          }
+          return false;
+        });
+        return !reservationForCurrentSector;
+      }
+      return true;
+    });
   }, [
     selectedSections,
     filterData,
