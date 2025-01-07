@@ -152,33 +152,30 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
     getDefaultStateMappingObjectService,
   );
 
+  const sharedFiltersOptions = {
+    latitude: (position && position?.latitude?.toString()) || '0',
+    longitude: (position && position?.longitude?.toString()) || '0',
+  };
+
   useEffect(() => {
     setFilterTotalOptions({
       ...filterTotalOptions,
-
-      latitude: position && position?.latitude?.toString(),
-      longitude: position && position?.longitude?.toString(),
+      ...sharedFiltersOptions,
     });
 
     setFilterTotalOptionsFishing({
       ...filterTotalOptionsFishing,
-
-      latitude: position && position?.latitude?.toString(),
-      longitude: position && position?.longitude?.toString(),
+      ...sharedFiltersOptions,
     });
 
     setFilterTotalOptionsRest({
       ...filterTotalOptionsRest,
-
-      latitude: position && position?.latitude?.toString(),
-      longitude: position && position?.longitude?.toString(),
+      ...sharedFiltersOptions,
     });
 
     setFilterTotalOptionsService({
       ...filterTotalOptionsService,
-
-      latitude: position && position?.latitude?.toString(),
-      longitude: position && position?.longitude?.toString(),
+      ...sharedFiltersOptions,
     });
   }, [position]);
 
@@ -324,7 +321,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
             ? getCompetitions({ data: filterTotalOptions })
             : getObjects({
                 data: {
-                  filterTotalOptions,
+                  ...filterTotalOptions,
                   // place: filterTotalOptions.place.map(p => ({ name: p })),
                   // conveniences: filterTotalOptions.conveniences.map(p => ({ name: p })),
                 },
