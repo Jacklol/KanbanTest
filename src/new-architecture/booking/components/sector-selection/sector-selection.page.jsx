@@ -9,7 +9,7 @@ import { Checkbox } from '@components/checkbox';
 import { Search } from '@components/search';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { format } from 'date-fns';
+import { differenceInDays, format } from 'date-fns';
 import moment from 'moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
@@ -379,6 +379,10 @@ export const SectorSelection = () => {
               Number(selectedPriceData?.cost) + Number(selectedPriceData?.cost) * costCharge;
             // eslint-disable-next-line sonarjs/no-use-of-empty-return-value
             const counterGuestsValue = getCounterGuestsValue();
+            const counterDaysDifference = calendarData.endDate
+              ? differenceInDays(calendarData.endDate, calendarData.startDate)
+              : 0;
+            const counterDaysValue = counterDaysDifference + 1;
 
             /**
              * Calculate price witch tarif promotion:
@@ -578,7 +582,8 @@ export const SectorSelection = () => {
              */
             if (!sectors?.find(item => item.id === section.id)) {
               const priceWithGuest =
-                price * counterGuestsValue + Math.round(helperCostWithSale) * countHelper;
+                price * counterGuestsValue * counterDaysValue +
+                Math.round(helperCostWithSale) * countHelper;
 
               sectionFormated.price = Math.round(priceWithGuest);
               sectionFormated.selectedRatesId = selectedPriceData?.id;
