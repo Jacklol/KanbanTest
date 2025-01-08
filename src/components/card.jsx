@@ -27,7 +27,6 @@ export const Card = ({
   setShowPopup,
   ...props
 }) => {
-  const { pathname } = useLocation();
   const { width } = useWindowSize();
   const fixTruncateKey = `event ${width} ${id}`;
   const navigate = useNavigate();
@@ -37,7 +36,7 @@ export const Card = ({
           state: {
             blockMessage: item?.blockMessage || '',
             endDate: item?.blockEndsAt,
-            link: pathname,
+            link: '/',
           },
         })
       : navigate(`/object/${objectId}`);

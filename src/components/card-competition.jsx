@@ -28,7 +28,6 @@ export const CardCompetition = ({
   ...props
 }) => {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
   const { width } = useWindowSize();
   const fixTruncateKey = `compit ${width} ${id}`;
 
@@ -38,7 +37,7 @@ export const CardCompetition = ({
           state: {
             blockMessage: item?.blockMessage || '',
             endDate: item?.blockEndsAt,
-            link: pathname,
+            link: '/',
           },
         })
       : navigate(`/competition/${id}`);

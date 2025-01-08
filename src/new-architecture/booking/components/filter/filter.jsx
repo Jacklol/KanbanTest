@@ -165,28 +165,23 @@ export const Filter = () => {
         .flatMap(({ customRates }) => customRates)
         .filter(el => el.value !== 0 && el.checked === true);
 
-      // eslint-disable-next-line no-inner-declarations
       function unique(arr) {
         const result = [];
-        // eslint-disable-next-line no-restricted-syntax
         for (const str of arr) {
           if (!result.some(item => item.customRateId === str.customRateId)) {
             result.push(str);
           }
         }
-
         return result;
       }
 
       customRatesFound = unique(customRatesFound);
-      // eslint-disable-next-line consistent-return
+
       return {
         isCaught: filteredRates.flatMap(({ isCaught }) => isCaught).find(el => el === true),
         isHelp: filteredRates.flatMap(({ isHelp }) => isHelp).find(el => el === true),
         isWithNorm: filteredRates.flatMap(({ isWithNorm }) => isWithNorm).find(el => el === true),
-        isWithoutNorm: filteredRates
-          .flatMap(({ isWithoutNorm }) => isWithoutNorm)
-          .find(el => el === true),
+        isWithoutNorm: filteredRates.flatMap(({ isWithoutNorm }) => isWithoutNorm).find(Boolean),
         customRates: customRatesFound,
         type: periodType,
         priceType: TarifPriceType[periodType],
@@ -202,9 +197,7 @@ export const Filter = () => {
       minCostDayObject = getPeriod(PeriodType.DAY, 1);
       minCostTwhourObject = getPeriod(PeriodType.TWHOUR, 2);
       minCostNightObject = getPeriod(PeriodType.NIGHT, 3);
-    }
-
-    if (selectedLocations?.type !== LocationTypes.FISHING) {
+    } else {
       minCostDayObject = getPeriod(PeriodType.DAY, 1);
       minCostTwhourObject = getPeriod(PeriodType.TWHOUR, 2);
       minCostNightObject = getPeriod(PeriodType.HOUR, 3);
@@ -220,10 +213,6 @@ export const Filter = () => {
 
     let promo = 0;
     if (promotionArr) {
-      /**
-       * get MAX promo
-       */
-      // eslint-disable-next-line no-restricted-syntax
       for (const pr of promotionArr) {
         if (
           pr.isCaught &&
@@ -261,12 +250,10 @@ export const Filter = () => {
           promo = pr.cost.slice(0, -1);
         }
         if (pr.customRates) {
-          // eslint-disable-next-line no-restricted-syntax
           for (const cr of pr.customRates) {
             if (cr.checked && cr?.value !== '0 %' && +cr.value.slice(0, -1) > promo) {
               promo = cr?.value.slice(0, -1);
             }
-            // priceArray.push(+cr.value + (cost !== '0' && cost ? +cost : 0));
           }
         }
       }
@@ -306,10 +293,8 @@ export const Filter = () => {
   const isFound = arrayConditions => {
     if (conditions.length > 0) {
       const foundConditions = arrayConditions.some(condition => conditions.includes(condition));
-
       return !!foundConditions;
     }
-
     return false;
   };
 
@@ -317,11 +302,9 @@ export const Filter = () => {
     if (includesConditionArray.length <= 0) {
       return isFound(conditionsArray);
     }
-
     if (includesConditionArray.length > 0) {
       return isFound(conditionsArray) && !isFound(includesConditionArray);
     }
-
     return false;
   };
 
@@ -329,7 +312,6 @@ export const Filter = () => {
     const sectionGroupsIsOpenFiltered = selectedLocations?.allowanceSectionGroups.filter(
       sectionGroup => sectionGroup.isOpen === true,
     );
-
     const sectionsFromGroupsIsOpenFiltered = sectionGroupsIsOpenFiltered?.flatMap(
       ({ sections }) => sections,
     );
@@ -343,51 +325,43 @@ export const Filter = () => {
 
   const icons = useMemo(() => {
     const isFoundElementType = type => !!allSections?.some(el => type.includes(el.type));
-    allSections?.map(section => {
-      // eslint-disable-next-line no-param-reassign
-      section.rates = selectedLocations?.prices?.find(
-        price => price?.id === section?.priceId,
-      ).rates;
-      return section;
-    });
+    if (allSections)
+      for (const section of allSections) {
+        section.rates = selectedLocations?.prices?.find(
+          price => price?.id === section?.priceId,
+        ).rates;
+      }
 
-    // eslint-disable-next-line array-callback-return,consistent-return
+    // Главное изменение — убираем проверку (rate.isCaught, rate.isWithNorm и т.д.) в случае FISHING:
     const filteredSections = allSections?.filter(section => {
       if (selectedTariff?.type) {
         if (selectedLocations.type === LocationTypes.FISHING) {
-          return section.rates.some(
-            rate =>
-              (rate.isCaught ||
-                rate.isWithNorm ||
-                rate.isWithoutNorm ||
-                rate.isHelp ||
-                rate.customRates.find(customRate => customRate.checked)) &&
-              rate.type === selectedTariff?.type,
-          );
+          return section.rates.some(rate => rate.type === selectedTariff?.type);
         }
-
         if (selectedLocations.type !== LocationTypes.FISHING) {
-          return section.rates.some(rate => rate.type === selectedTariff?.type && rate.cost > 0);
+          const isPositiveCost = val => {
+            if (!val) return false;
+            const num = Number(val);
+            return !Number.isNaN(num) && num > 0;
+          };
+          return section.rates.some(
+            rate => rate.type === selectedTariff?.type && isPositiveCost(rate.cost),
+          );
         }
       }
     });
 
     const iconFromPeriodArray = [];
     if (filteredSections?.length > 0) {
-      // eslint-disable-next-line no-restricted-syntax
       for (const sector of filteredSections) {
         const sectorFormated = mapSectorToFields(sector, locations, selectedLocationId);
-        iconFromPeriodArray.push(IconModeHelper(sectorFormated));
+        const debugIcon = IconModeHelper(sectorFormated);
+        iconFromPeriodArray.push(debugIcon);
       }
     }
 
     const isActiveElementType = icon =>
       iconFromPeriodArray.find(item => item === icon.icon.props.type);
-
-    /**
-     * Work around: for selecting icons by the selected period taking into account sectors
-     * END:
-     */
 
     return Object.entries(IconsType)
       .map(([key, value]) => ({ key, ...value }))
@@ -404,7 +378,7 @@ export const Filter = () => {
           checkAllowanceIsOpen(IconsType[item.key]),
         visible: isFoundElementType(IconsType[item.key].type),
       }))
-      ?.filter(icon => icon.visible === true)
+      .filter(icon => icon.visible === true)
       .sort((a, b) => {
         if (a.active && (a.label === 'winter_from_ice' || a.label === 'free_zone')) {
           return -1;
@@ -430,7 +404,6 @@ export const Filter = () => {
     if (selectedLocations?.type === LocationTypes.FISHING) {
       return selectedTariff?.id && activeFilters.length > 0 && isTarifSelected;
     }
-
     return activeFilters.length > 0;
   }, [selectedTariff, activeFilters, isTarifSelected]);
 
@@ -548,9 +521,6 @@ export const Filter = () => {
               </svg>
             </div>
           )}
-          {/*
-           * Location config:
-           */}
           <Dropdown
             light
             items={locations?.map(({ name: label, id: value }) => ({
@@ -564,9 +534,7 @@ export const Filter = () => {
             }}
           />
         </div>
-        {/*
-         * Icon filter:s
-         */}
+
         <div
           style={{
             marginBottom: px(20),
@@ -593,22 +561,15 @@ export const Filter = () => {
                       const changedActiveFilters = [...activeFilters];
 
                       if (icon?.active && selectedTariff?.id) {
-                        /**
-                         * Disable multy select
-                         */
                         if (selectedLocations?.type === LocationTypes.REST) {
                           if (changedActiveFilters.length > 0) {
                             changedActiveFilters.splice(activeFilters.indexOf(icon?.key), 1);
                           }
-
                           if (changedActiveFilters.length <= 0) {
                             changedActiveFilters.push(icon?.key);
                           }
                         }
 
-                        /**
-                         * Enable multy select
-                         */
                         if (
                           selectedLocations?.type === LocationTypes.FISHING ||
                           selectedLocations?.type === LocationTypes.SERVICE
@@ -622,7 +583,6 @@ export const Filter = () => {
                           if (indexFilter >= 0) {
                             changedActiveFilters.splice(activeFilters.indexOf(icon?.key), 1);
                           }
-
                           if (indexFilter < 0) {
                             changedActiveFilters.push(icon?.key);
                           }
@@ -639,9 +599,7 @@ export const Filter = () => {
             ))}
           </Swiper>
         </div>
-        {/*
-         * Period config:
-         */}
+
         <div style={{ marginBottom: px(36) }}>
           <div
             className="flex items-center justify-center"
@@ -661,22 +619,13 @@ export const Filter = () => {
               } = period ?? {};
 
               const getDisabled = () => {
-                if (selectedLocations?.type === LocationTypes.FISHING)
-                  return !(
-                    isCaught ||
-                    isHelp ||
-                    isWithNorm ||
-                    isWithoutNorm ||
-                    customRates?.some(cr => cr?.checked)
-                  );
-
+                if (selectedLocations?.type === LocationTypes.FISHING) return false;
                 if (
                   selectedLocations?.type === LocationTypes.REST ||
                   selectedLocations?.type === LocationTypes.SERVICE
                 ) {
                   return isActiveFormCoast;
                 }
-
                 return false;
               };
 
@@ -722,9 +671,7 @@ export const Filter = () => {
             })}
           </div>
         </div>
-        {/*
-         * Tarifs data config:
-         */}
+
         {activeFilters.length > 0 && (
           <div>
             <div
@@ -1125,6 +1072,23 @@ export const Filter = () => {
                 }}
                 type="button"
                 onClick={() => {
+                  console.log({
+                    filterData: {
+                      ...filterData,
+                      activeFilters,
+                      seletedTariff: selectedTariff,
+                      counterGuests,
+                      counterHelpers,
+                      counterService,
+                      configTariff: {
+                        custumTarifData,
+                        withoutNorm,
+                        withNorm,
+                        isCaughtValue,
+                      },
+                    },
+                  });
+
                   setBooking({
                     filterData: {
                       ...filterData,
@@ -1153,4 +1117,5 @@ export const Filter = () => {
     </main>
   );
 };
+
 export default Filter;
