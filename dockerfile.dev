@@ -1,0 +1,41 @@
+FROM --platform=linux/amd64 node:20.11.1-alpine3.19 AS build
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm install --legacy-peer-deps 
+
+ENV PATH /app/node_modules/.bin:$PATH
+
+COPY . .
+
+RUN npm install -g svgo &&\
+    find /app/src/components/Icon/icons -name "*.svg" -exec svgo {} \; && \
+    find /app/src/new-architecture/shared/icon/icons -name "*.svg" -exec svgo {} \;
+
+ARG VITE_REACT_APP_STATIC_URL
+ARG VITE_REACT_APP_API_URL
+ARG VITE_REACT_APP_SITE_URL
+ARG VITE_REACT_APP_API_ADMIN
+
+ 
+ENV VITE_REACT_APP_STATIC_URL=https://devapi.booking.fishing
+ENV VITE_REACT_APP_API_URL=https://devapi.booking.fishing/api
+ENV VITE_REACT_APP_SITE_URL=https://dev.booking.fishing
+ENV VITE_REACT_APP_API_ADMIN=https://devadmin.booking.fishing
+
+
+
+ENV NODE_OPTIONS="--max_old_space_size=4096"
+
+RUN npm run build
+
+FROM nginx:1.25.4-alpine3.18
+
+COPY ./nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist /var/www/html/
+
+EXPOSE 3000
+#test
+ENTRYPOINT ["nginx", "-g", "daemon off;"]
