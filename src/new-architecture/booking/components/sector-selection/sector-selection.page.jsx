@@ -9,7 +9,7 @@ import { Checkbox } from '@components/checkbox';
 import { Search } from '@components/search';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { differenceInDays, format } from 'date-fns';
+import { areIntervalsOverlapping, differenceInDays, format } from 'date-fns';
 import moment from 'moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
@@ -781,7 +781,34 @@ export const SectorSelection = () => {
       });
     }
 
-    return sectors.filter(el => el.price > 0);
+    const preFilteredSectors = sectors.filter(el => el.price > 0);
+    const { data: reservations } = objectReservations ?? {};
+    const { startDate, endDate } = calendarData;
+    return preFilteredSectors.filter(sector => {
+      const reservationsForCurrentSector = reservations.filter(reservation =>
+        reservation.sections.find(reservationSector => reservationSector.id === sector.id),
+      );
+      if (reservationsForCurrentSector?.length) {
+        const reservationForCurrentSector = reservationsForCurrentSector.find(reservation => {
+          const { startDate: reservedStartDate, endDate: reservedEndDate } = reservation;
+          if (reservedStartDate && reservedEndDate) {
+            return areIntervalsOverlapping(
+              {
+                start: reservedStartDate,
+                end: reservedEndDate,
+              },
+              {
+                start: startDate,
+                end: endDate,
+              },
+            );
+          }
+          return false;
+        });
+        return !reservationForCurrentSector;
+      }
+      return true;
+    });
   }, [
     selectedSections,
     filterData,
