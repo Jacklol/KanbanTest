@@ -109,18 +109,6 @@ export const SectorSelection = () => {
     },
   } = useBooking();
 
-  console.log({
-    locations,
-    object,
-    filterData,
-    selectedSections,
-    selectedLocationId,
-    objectReservations,
-    selectedRatesId,
-    user,
-    pauseSportPageType,
-  });
-
   const pageType = filterData?.pageType || null;
 
   const [isObjectSearch, setIsObjectSearch] = useState(true);
@@ -239,7 +227,7 @@ export const SectorSelection = () => {
   const isSectorFound = (section, element, sectorConditions) => {
     let sectorFound = false;
     if (
-      filterData?.activeFilters?.length === 1 &&
+      sectorConditions.length === 1 &&
       filterData.activeFilters[0] === IconsType.SHORE.icon.props.type
     ) {
       if (
