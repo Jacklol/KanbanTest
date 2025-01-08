@@ -22,7 +22,7 @@ export default defineConfig({
     enable: false,
   },
   server: {
-    port: 3003,
+    port: 3000,
   },
   plugins: [
     {
