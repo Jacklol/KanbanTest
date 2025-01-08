@@ -11,7 +11,7 @@ import { ClockFace } from '@/new-architecture/booking/shared/clock/components';
 import { Icon } from '@/new-architecture/shared';
 
 import { DraggableModal } from '../../../shared/modal';
-import BlueBackground from '../../shared/blue-background/blue-background';
+import { BlueBackground } from '../../shared/blue-background/blue-background';
 
 export const BookingMenu = () => {
   const navigate = useNavigate();

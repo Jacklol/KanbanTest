@@ -73,6 +73,7 @@ export const Calendar = ({
   offsetTop: wrapperOffsetTop = 0,
   noScroll = false,
   isStartMove = false,
+  isDisableSelection = false,
 }) => {
   const wrapperRef = useRef(null);
   const [monthsSwiper, setMonthsSwiper] = useState(null);
@@ -265,6 +266,10 @@ export const Calendar = ({
       const noTimeStartDate = noTime(startDate);
       const noTimeEndDate = noTime(endDate);
 
+      if (isDisableSelection) {
+        return;
+      }
+
       if (multiple) {
         if (!startDate && !endDate) {
           setStartDate(noTimeDate);
@@ -366,13 +371,14 @@ export const Calendar = ({
   );
 
   useDidMountEffect(() => {
-    if (onChange)
+    if (onChange && !isDisableSelection) {
       onChange({
         startDate: startDate
           ? addMinutes(addHours(startDate, startHours ?? 0), startMinutes ?? 0)
           : null,
         endDate: endDate ? addMinutes(addHours(endDate, endHours ?? 23), endMinutes ?? 59) : null,
       });
+    }
   }, [
     startDate?.getDate?.(),
     startDate?.getMonth?.(),

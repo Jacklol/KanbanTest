@@ -414,13 +414,13 @@ export const GuestCard = ({ reserve, guest }) => {
           >
             <Icon
               onClick={async () => {
-                if (favorites?.some(item => item?.eventId === object?.id))
-                  await dispatch(
-                    deleteFavourites({
-                      id: favorites.find(item => item?.eventId === object?.id)?.id,
-                    }),
-                  );
-                else await dispatch(addFavourites({ ...object, eventId: object?.id }));
+                await (favorites?.some(item => item?.eventId === object?.id)
+                  ? dispatch(
+                      deleteFavourites({
+                        id: favorites.find(item => item?.eventId === object?.id)?.id,
+                      }),
+                    )
+                  : dispatch(addFavourites({ ...object, eventId: object?.id })));
                 updateBookingFunc();
               }}
               type={TypesIcon.FEEDBACKBOOKING}
