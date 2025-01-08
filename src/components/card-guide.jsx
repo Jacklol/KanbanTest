@@ -27,7 +27,6 @@ export const CardGuide = ({
   ...props
 }) => {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
   const { width } = useWindowSize();
   const fixTruncateKey = `guide ${width} ${id}`;
 
@@ -37,7 +36,7 @@ export const CardGuide = ({
           state: {
             blockMessage: item?.blockMessage || '',
             endDate: item?.blockEndsAt,
-            link: pathname,
+            link: '/',
           },
         })
       : navigate(`/guide/${id}`);
