@@ -73,13 +73,15 @@ export const ReservationPage = () => {
       .catch(error => console.error(error));
   };
 
-  const endDate = useMemo(() => {
-    return reservationFromId?.status === ReservationStatus.COMPLETE &&
+  const endDate = useMemo(
+    () =>
+      reservationFromId?.status === ReservationStatus.COMPLETE &&
       new Date(reservationFromId?.completeDate) <
         new Date(moment(reservationFromId?.endDate).subtract(3, 'hours'))
-      ? new Date(reservationFromId?.completeDate)
-      : new Date(moment(reservationFromId?.endDate).subtract(3, 'hours'));
-  }, [reservationFromId?.completeDate, reservationFromId?.endDate, reservationFromId?.status]);
+        ? new Date(reservationFromId?.completeDate)
+        : new Date(moment(reservationFromId?.endDate).subtract(3, 'hours')),
+    [reservationFromId?.completeDate, reservationFromId?.endDate, reservationFromId?.status],
+  );
 
   useEffect(() => {
     setGuest(reservationFromId?.user);
@@ -161,10 +163,7 @@ export const ReservationPage = () => {
                           : CheckoutTime[
                               reservationFromId?.sections[0]?.section_allowance.prefDeparture
                             ],
-                    endDate:
-                      moment(currentTime) < moment(reservationFromId?.endDate)
-                        ? currentTime
-                        : endDate,
+                    endDate,
                     id: reservationFromId?.id,
                     startDate: new Date(
                       moment(reservationFromId?.startDate).subtract(3, 'hours').toISOString(),
