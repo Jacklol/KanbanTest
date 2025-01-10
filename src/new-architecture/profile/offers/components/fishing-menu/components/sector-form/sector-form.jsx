@@ -220,6 +220,8 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
           borderRadius={0}
           disabled={isLoading}
           onClick={() => {
+            console.log('fields', sectorFields);
+
             if (!validate()) return;
             setIsLoading(true);
             sectorRequest(

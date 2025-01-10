@@ -48,6 +48,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
     data: { locations, selectedLocationId },
   } = useProfile();
 
+  console.log('sector', sector);
+
   useEffect(() => {
     const promotionArr = locations
       ?.find(item => item.id === selectedLocationId)
