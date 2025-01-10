@@ -3,9 +3,8 @@ import { ClosePopupLine } from '@assets/svgs/close-popup-line';
 import { COLORS } from '@colors';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { isArray } from 'lodash';
 import moment from 'moment/moment';
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import React, { useCallback, useLayoutEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import {
@@ -19,29 +18,6 @@ import { useBooking } from '@/new-architecture/booking/hooks';
 import { Calendar } from '@/new-architecture/booking/shared/calendar';
 import { Clock } from '@/new-architecture/booking/shared/clock';
 import { IconMode } from '@/new-architecture/booking/shared/icon-mode';
-import {
-  AlcoveIcon,
-  AwningIcon,
-  BathIcon,
-  CageIcon,
-  CanopyIcon,
-  CottageIcon,
-  DinghyIcon,
-  FishingRodIcon,
-  FishMatIcon,
-  FloatIcon,
-  FreeZoneIcon,
-  GrillIcon,
-  HotelIcon,
-  HouseIcon,
-  IceIcon,
-  InstructorIcon,
-  LandingNetIcon,
-  LureIcon,
-  ShoreIcon,
-  SpinningIcon,
-} from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons';
-import { BoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/boat';
 import { Icon } from '@/new-architecture/shared';
 
 import { DraggableModal } from '../../../shared/modal';
@@ -53,6 +29,8 @@ export const CurrentReservations = () => {
     data: { activeType, object, user, reservationStatus, reservations, objectReservations },
     setData: setBooking,
   } = useBooking();
+
+  const isDisableSelection = true;
 
   const [calendarData, setCalendarData] = useState({ startDate: null, endDate: null });
   const navigate = useNavigate();
@@ -277,13 +255,14 @@ export const CurrentReservations = () => {
               date={
                 calendarData?.startDate ? new Date(calendarData?.startDate.toString()) : currentTime
               }
-              single={false}
+              single
               hourOvertimePayment={700}
               reservations={formattedReservations}
               onPinClick={handlePinClick}
             />
             <Calendar
               isStartMove
+              isDisableSelection={isDisableSelection}
               monthsBackward={1}
               monthsUpForward={24}
               isPreviousDates

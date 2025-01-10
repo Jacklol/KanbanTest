@@ -101,8 +101,8 @@ export const Filter = () => {
       ) {
         resultPromotion = allPromotions.cost;
       }
-      if (resultPromotion) {
-        resultPromotion = resultPromotion.slice(0, -1);
+      resultPromotion = resultPromotion?.slice(0, -1);
+      if (Number(resultPromotion)) {
         if (resultPromotion <= 9 && resultPromotion <= 99) {
           return (
             <tspan x="3" y="0">
