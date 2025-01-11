@@ -1,8 +1,8 @@
 /* eslint-disable unicorn/no-lonely-if */
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable no-param-reassign */
-import React, { useEffect, useMemo, useState } from 'react';
 import COLORS from '@colors';
+import React, { useEffect, useMemo, useState } from 'react';
 
 import { px } from '../../../../../../utils';
 import { INITIAL_STATE } from '../../../../../constants';

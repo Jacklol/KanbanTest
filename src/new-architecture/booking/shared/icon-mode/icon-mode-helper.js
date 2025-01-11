@@ -15,14 +15,14 @@ export const IconModeHelper = sector => {
     sector?.services?.includes?.(ObjectLocationTypes.BOAT) ||
     sector?.services?.includes?.(ObjectLocationTypes.MY_BOAT)
   ) {
-    return TypesIcon.SHIPICON;
+    return TypesIcon.BOATICON;
   }
 
   if (
     sector?.services?.includes?.(ObjectLocationTypes.DINGHY) ||
     sector?.services?.includes?.(ObjectLocationTypes.MY_DINGHY)
   ) {
-    return TypesIcon.BOATICON;
+    return TypesIcon.SHIPICON;
   }
 
   if (sector?.services?.includes?.(ObjectLocationTypes.FISH_MAT)) {
