@@ -129,13 +129,13 @@ export const BookableObject = () => {
       '',
     );
 
+    const { country, district, region, street, town } = object?.EventContact || {};
+
+    const address = [country, district, region, street, town].filter(Boolean).join(', ');
+
     data = {
       name: object?.name ?? '-',
-      address: `${object?.EventContact?.country},
-        ${object?.EventContact?.district},
-        ${object?.EventContact?.region},
-        ${object?.EventContact?.street},
-        ${object?.EventContact?.town}`,
+      address,
       locationName: sections[0]?.location?.name ?? '-',
       sectorName: {
         title: 'Сектор',

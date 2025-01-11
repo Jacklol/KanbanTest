@@ -216,7 +216,6 @@ export const Filter = () => {
 
   useEffect(() => {
     const currentPromotion = getPromotion();
-    console.log('currentPromotion', currentPromotion);
     setPromotion(currentPromotion);
   }, [
     JSON.stringify(locations),
