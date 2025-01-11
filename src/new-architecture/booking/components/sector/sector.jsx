@@ -59,7 +59,7 @@ export const Sector = ({
 
   useEffect(() => {
     const { startDate, endDate } = calendarData;
-    const { configTariff, seletedTariff } = filterData;
+    const { configTariff, seletedTariff, counterHelpers } = filterData;
     const selectedRange = seletedTariff.type;
     const isDateSelected = !!(startDate && endDate);
     const selectedLocation = locations?.find(item => item.id === selectedLocationId);
@@ -76,7 +76,7 @@ export const Sector = ({
       { start: periodStart, end: periodEnd },
     );
     if (isDateSelected && isDateOverlappingPromotionPeriod) {
-      const { isCaughtValue, withNorm, withoutNorm } = configTariff;
+      const { isCaughtValue, withNorm, withoutNorm, custumTarifData } = configTariff;
       let promo = 0;
       if (currentPromotion) {
         if (
@@ -109,19 +109,22 @@ export const Sector = ({
             promo = currentPromotion.withoutNormValue.slice(0, -1);
           }
         }
-        /* if (currentPromotion.isHelp && currentPromotion.helpValue && currentPromotion.helpValue !== '0 %') {
-            console.log('there 4');
-            if (+currentPromotion.helpValue.slice(0, -1) > promo) {
-              promo = currentPromotion.helpValue.slice(0, -1);
-            }
+        if (
+          counterHelpers &&
+          currentPromotion.isHelp &&
+          currentPromotion.helpValue &&
+          currentPromotion.helpValue !== '0 %'
+        ) {
+          if (+currentPromotion.helpValue.slice(0, -1) > promo) {
+            promo = currentPromotion.helpValue.slice(0, -1);
           }
-          */
+        }
         if (cost && currentPromotion.cost !== '0 %') {
           if (+currentPromotion.cost.slice(0, -1) > promo) {
             promo = currentPromotion.cost.slice(0, -1);
           }
         }
-        if (currentPromotion.customRates) {
+        if (custumTarifData && currentPromotion.customRates) {
           for (const cr of currentPromotion.customRates) {
             if (cr.checked && cr?.value !== '0 %')
               if (+cr.value.slice(0, -1) > promo) {
