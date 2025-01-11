@@ -50,7 +50,7 @@ export const Sector = ({
   id,
   locations,
   selectedLocationId,
-  calendarData = { startDate: null, endDate: null },
+  calendarData,
   isBookingStyle = false,
   disabled,
   filterData,
