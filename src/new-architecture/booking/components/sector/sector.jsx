@@ -700,7 +700,7 @@ export const Sector = ({
               bottom: px(9),
               fontSize: px(20),
               lineHeight: px(26),
-              color: sector?.discount ? COLORS.red : COLORS.blueVivid,
+              color: sector?.discount || promotion ? COLORS.red : COLORS.blueVivid,
             }}
             className="absolute w-full text-center font-normal"
           >

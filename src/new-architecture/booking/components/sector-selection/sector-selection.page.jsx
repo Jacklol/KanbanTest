@@ -316,7 +316,7 @@ export const SectorSelection = () => {
   ) => {
     const customTariff = filterData.configTariff.custumTarifData.item;
     const tariffName = customTariff.checked && customTariff.name;
-    if (tariffName) {
+    if (tariffName && sectionDiscount) {
       const discountRaw = sectionDiscount.customRates.find(
         item => (item.name = tariffName) && customRateId === item.customRateId,
       ).value;
@@ -474,16 +474,17 @@ export const SectorSelection = () => {
                 const promotionCustom = Number(foundCustomTarif?.value?.replaceAll('%', '')) / 100;
 
                 if (promotionCustom) {
-                  const customRatesValue = selectedPriceData?.customRates.find(
+                  const customRatesValueString = selectedPriceData?.customRates.find(
                     item =>
                       item.customRateId ===
                       filterData?.configTariff?.custumTarifData?.item?.customRateId,
                   ).value;
 
+                  const customRatesValue = Number(customRatesValueString);
+                  const weekendExtra = customRatesValue * ratesCharge;
+                  const customRateWithWeekendExtra = customRatesValue + weekendExtra;
                   customRatesWithSale =
-                    customRatesValue +
-                    customRatesValue * ratesCharge -
-                    customRatesValue * promotionCustom;
+                    customRateWithWeekendExtra - customRatesValue * promotionCustom;
                 }
               }
 
