@@ -792,7 +792,6 @@ export const SectorSelection = () => {
 
     const preFilteredSectors = sectors.filter(el => el.price > 0);
     const { data: reservations } = objectReservations ?? {};
-    console.log('Cslendarrrr',calendarData);
     const { startDate, endDate } = calendarData;
     return preFilteredSectors.filter(sector => {
       const reservationsForCurrentSector = reservations.filter(reservation =>
@@ -800,7 +799,6 @@ export const SectorSelection = () => {
       );
       if (reservationsForCurrentSector?.length) {
         const reservationForCurrentSector = reservationsForCurrentSector.find(reservation => {
-          console.log('2',reservation);
           const { startDate: reservedStartDate, endDate: reservedEndDate } = reservation;
           if (reservedStartDate && reservedEndDate) {
             return areIntervalsOverlapping(
