@@ -1,7 +1,9 @@
 import { COLORS } from '@colors';
 import { Switch, TariffCard } from '@components';
+import { getTariffPromotion } from '@helpers/booking/promotions';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
+import { isWithinInterval } from 'date-fns';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -105,32 +107,23 @@ export const Filter = () => {
     const promotions = selectedLocations?.promotions.at(0)?.rates;
     const allPromotions = promotions?.find(rate => rate.type === selectedTariff.type);
     if (allPromotions) {
-      let resultPromotion = null;
-      if (isCaughtValue && allPromotions.caughtValue) {
-        resultPromotion =
-          counterHelpers && allPromotions.helpValue
-            ? allPromotions.helpValue
-            : allPromotions.caughtValue;
-      } else if (withNorm && allPromotions.isWithNorm)
-        resultPromotion = allPromotions.withNormValue;
-      else if (withoutNorm && allPromotions.isWithoutNorm) {
-        resultPromotion = allPromotions.withoutNormValue;
-      } else if (custumTarifData?.checked && allPromotions.customRates.length > 0) {
-        const rate = allPromotions.customRates.find(
-          currentRate => currentRate.name === custumTarifData.item.name,
-        );
-        const currentPromotion = rate?.value;
-        if (currentPromotion) {
-          resultPromotion = currentPromotion;
-        }
-      }
-      if (
-        (allPromotions.cost && !resultPromotion) ||
-        Number(allPromotions.cost?.slice(0, -1)) > Number(resultPromotion?.slice(0, -1))
-      ) {
-        resultPromotion = allPromotions.cost;
-      }
-      return resultPromotion?.slice(0, -1);
+      const { periodStart, periodEnd, objectPeriodStart, objectperiodEnd } = allPromotions;
+      const today = new Date();
+      const isPromotionActiveNow = isWithinInterval(today, { start: periodStart, end: periodEnd });
+      const isObjectPromotionActiveNow = isWithinInterval(today, {
+        start: objectPeriodStart,
+        end: objectperiodEnd,
+      });
+      return getTariffPromotion(
+        allPromotions,
+        isCaughtValue,
+        withNorm,
+        withoutNorm,
+        custumTarifData,
+        isPromotionActiveNow,
+        isObjectPromotionActiveNow,
+        counterHelpers,
+      );
     }
     return null;
   };
