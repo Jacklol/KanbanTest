@@ -415,7 +415,7 @@ export const CompetitionRegistrationEditPage = () => {
                     >
                       Тип участников
                     </p>
-                    {competitions[activeIndex]?.participantType.map(item => (
+                    {competitions[activeIndex]?.participantsType.map(item => (
                       <div
                         key={item}
                         className="flex justify-between"

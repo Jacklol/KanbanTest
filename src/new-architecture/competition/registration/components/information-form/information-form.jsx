@@ -44,7 +44,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
     regulations,
     program,
     tournamentType,
-    participantType,
+    participantsType,
     periodStart,
     periodEnd,
     registrationStart,
@@ -85,7 +85,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
     registrationStartTimezone: '',
     registrationStart: '',
     tournamentType: [],
-    participantType: [],
+    participantsType: [],
     standings: [],
     discipline: [],
     direction: [],
@@ -480,8 +480,8 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
               { label: 'Женский', value: 'Женский' },
               { label: 'Мужской', value: 'Мужской' },
             ]}
-            value={participantType}
-            onChange={participantType => setFields({ participantType })}
+            value={participantsType}
+            onChange={participantsType => setFields({ participantsType })}
           />
         </div>
 

@@ -255,7 +255,7 @@ export const CurrentReservations = () => {
               date={
                 calendarData?.startDate ? new Date(calendarData?.startDate.toString()) : currentTime
               }
-              single
+              single={false}
               hourOvertimePayment={700}
               reservations={formattedReservations}
               onPinClick={handlePinClick}

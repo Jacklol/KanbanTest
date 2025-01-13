@@ -2,6 +2,7 @@
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable no-param-reassign */
 import COLORS from '@colors';
+import { getTariffPromotion } from '@helpers/booking/promotions';
 import { px } from '@utils';
 import { areIntervalsOverlapping } from 'date-fns';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -67,77 +68,37 @@ export const Sector = ({
       item.sections.find(i => i.id === id),
     );
     const currentPromotion = selectedSection?.rates?.find(rate => rate.type === selectedRange);
-    const { periodStart, periodEnd, cost } = currentPromotion || {};
-    const isDateOverlappingPromotionPeriod = areIntervalsOverlapping(
+    const { periodStart, periodEnd, objectPeriodStart, objectperiodEnd, cost } =
+      currentPromotion || {};
+    const isPromotionActiveNow = areIntervalsOverlapping(
       {
         start: startDate,
         end: endDate || startDate,
       },
       { start: periodStart, end: periodEnd },
     );
-    if (isDateSelected && isDateOverlappingPromotionPeriod) {
+    const isObjectPromotionActiveNow = areIntervalsOverlapping(
+      { start: startDate, end: endDate || startDate },
+      { start: objectPeriodStart, end: objectperiodEnd },
+    );
+    let promo = 0;
+    if (isDateSelected && isPromotionActiveNow) {
       const { isCaughtValue, withNorm, withoutNorm, custumTarifData } = configTariff;
-      let promo = 0;
       if (currentPromotion) {
-        if (
-          isCaughtValue &&
-          currentPromotion.isCaught &&
-          currentPromotion.caughtValue &&
-          currentPromotion.caughtValue !== '0 %'
-        ) {
-          if (+currentPromotion.caughtValue.slice(0, -1) > promo) {
-            promo = currentPromotion.caughtValue.slice(0, -1);
-          }
-        }
-        if (
-          withNorm &&
-          currentPromotion.isWithNorm &&
-          currentPromotion.withNormValue &&
-          currentPromotion.withNormValue !== '0 %'
-        ) {
-          if (+currentPromotion.withNormValue.slice(0, -1) > promo) {
-            promo = currentPromotion.withNormValue.slice(0, -1);
-          }
-        }
-        if (
-          withoutNorm &&
-          currentPromotion.isWithoutNorm &&
-          currentPromotion.withoutNormValue &&
-          currentPromotion.withoutNormValue !== '0 %'
-        ) {
-          if (+currentPromotion.withoutNormValue.slice(0, -1) > promo) {
-            promo = currentPromotion.withoutNormValue.slice(0, -1);
-          }
-        }
-        if (
-          counterHelpers &&
-          currentPromotion.isHelp &&
-          currentPromotion.helpValue &&
-          currentPromotion.helpValue !== '0 %'
-        ) {
-          if (+currentPromotion.helpValue.slice(0, -1) > promo) {
-            promo = currentPromotion.helpValue.slice(0, -1);
-          }
-        }
-        if (cost && currentPromotion.cost !== '0 %') {
-          if (+currentPromotion.cost.slice(0, -1) > promo) {
-            promo = currentPromotion.cost.slice(0, -1);
-          }
-        }
-        if (custumTarifData && currentPromotion.customRates) {
-          for (const cr of currentPromotion.customRates) {
-            if (cr.checked && cr?.value !== '0 %')
-              if (+cr.value.slice(0, -1) > promo) {
-                promo = cr?.value.slice(0, -1);
-              }
-          }
-        }
+        promo =
+          getTariffPromotion(
+            currentPromotion,
+            isCaughtValue,
+            withNorm,
+            withoutNorm,
+            custumTarifData,
+            isPromotionActiveNow,
+            isObjectPromotionActiveNow,
+            counterHelpers,
+          ) || 0;
       }
-
-      setPromotion(promo);
-    } else {
-      setPromotion(0);
     }
+    setPromotion(promo);
   }, [JSON.stringify(locations), selectedLocationId, calendarData]);
 
   const isDefault = useMemo(
