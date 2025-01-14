@@ -30,7 +30,9 @@ export const getTariffPromotion = (
   let resultPromotion = null;
   if (isPromotionActiveNow) {
     if (isCurrentTariffCaught && caughtValue) {
-      resultPromotion = counterHelpers && helpValue ? helpValue : caughtValue;
+      const parsedHelpValue = (counterHelpers && helpValue?.slice(0, -1)) || 0;
+      const parsedCaughtValue = caughtValue.slice(0, -1);
+      resultPromotion = parsedHelpValue > parsedCaughtValue ? helpValue : caughtValue;
     } else if (isCurrentTariffWithNorm && isWithNorm) resultPromotion = withNormValue;
     else if (isCurrentTariffWithoutNorm && isWithoutNorm) {
       resultPromotion = withoutNormValue;

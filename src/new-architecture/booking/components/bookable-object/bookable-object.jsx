@@ -61,9 +61,12 @@ export const BookableObject = () => {
     const getFormatedTime = date => format(subHours(date, 3), TIME_FORMAT);
 
     const getFormatedDate = date => {
+      console.log('date', date);
       const formattedDate = format(new Date(date), DATE_FORMAT, {
         locale: ru,
       });
+      console.log('formattedDate', formattedDate);
+
       const parts = formattedDate.split(' ');
       const firstWord = parts[0].slice(0, 2).charAt(0).toUpperCase() + parts[0].slice(1, 2);
       const secondWord = parts[1];
