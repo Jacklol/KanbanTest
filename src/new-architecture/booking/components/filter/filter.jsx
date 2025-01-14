@@ -43,8 +43,6 @@ export const Filter = () => {
     setCustumTarifData(false);
   };
 
-  console.log('selectedTariff', selectedTariff);
-
   const isTarifSelected = useMemo(
     () => isCaughtValue || withNorm || withoutNorm || custumTarifData?.checkeCustomRateId,
     [isCaughtValue, withNorm, withoutNorm, custumTarifData],
@@ -269,8 +267,6 @@ export const Filter = () => {
     [selectedLocations],
   );
 
-  console.log('selectedLocations', selectedLocations);
-
   useEffect(() => {
     setBooking({
       selectedSections: allSections,
@@ -294,11 +290,7 @@ export const Filter = () => {
 
   const conditions = useMemo(() => conditionIconsShow(allSections), [allSections]);
 
-  console.log('conditions', conditions);
-
   const isFound = arrayConditions => {
-    console.log('arrayConditions', arrayConditions);
-
     if (conditions.length > 0) {
       const foundConditions = arrayConditions.some(condition => conditions.includes(condition));
       return !!foundConditions;
@@ -330,8 +322,6 @@ export const Filter = () => {
       ).length > 0
     );
   };
-
-  console.log('allSections', allSections);
 
   const icons = useMemo(() => {
     const isFoundElementType = type => !!allSections?.some(el => type.includes(el.type));
@@ -372,49 +362,22 @@ export const Filter = () => {
 
     const isActiveElementType = icon =>
       iconFromPeriodArray.find(item => item === icon.icon.props.type);
-    console.log('filteredSections', filteredSections);
-    
-    console.log('iconFromPeriodArray', iconFromPeriodArray);
 
     return Object.entries(IconsType)
       .map(([key, value]) => ({ key, ...value }))
-      .map(item => {
-        if (isActiveElementType(IconsType[item.key])) {
-          console.log('item', item);
-          console.log(
-            ' isActiveElementType(IconsType[item.key])',
-            isActiveElementType(IconsType[item.key]),
-          );
-          console.log('props', IconsType[item.key]);
-
-          console.log(
-            'isActive',
-            isActive(
-              IconsType[item.key].type,
-              IconsType[item.key].conditions,
-              IconsType[item.key].conditionsUnInclude,
-            ),
-          );
-          console.log(
-            ' checkAllowanceIsOpen(IconsType[item.key]),',
-            checkAllowanceIsOpen(IconsType[item.key]),
-          );
-        }
-
-        return {
-          key: item.key,
-          iconJsx: IconsType[item.key].icon,
-          active:
-            isActiveElementType(IconsType[item.key]) &&
-            isActive(
-              IconsType[item.key].type,
-              IconsType[item.key].conditions,
-              IconsType[item.key].conditionsUnInclude,
-            ) &&
-            checkAllowanceIsOpen(IconsType[item.key]),
-          visible: isFoundElementType(IconsType[item.key].type),
-        };
-      })
+      .map(item => ({
+        key: item.key,
+        iconJsx: IconsType[item.key].icon,
+        active:
+          isActiveElementType(IconsType[item.key]) &&
+          isActive(
+            IconsType[item.key].type,
+            IconsType[item.key].conditions,
+            IconsType[item.key].conditionsUnInclude,
+          ) &&
+          checkAllowanceIsOpen(IconsType[item.key]),
+        visible: isFoundElementType(IconsType[item.key].type),
+      }))
       .filter(icon => icon.visible === true)
       .sort((a, b) => {
         if (a.active && (a.label === 'winter_from_ice' || a.label === 'free_zone')) {
@@ -432,8 +395,6 @@ export const Filter = () => {
         return 0;
       });
   }, [selectedLocations, conditions, allSections, selectedTariff]);
-
-  console.log('icons', icons);
 
   useEffect(() => {
     setIconsArray(icons);
@@ -1111,23 +1072,6 @@ export const Filter = () => {
                 }}
                 type="button"
                 onClick={() => {
-                  console.log({
-                    filterData: {
-                      ...filterData,
-                      activeFilters,
-                      seletedTariff: selectedTariff,
-                      counterGuests,
-                      counterHelpers,
-                      counterService,
-                      configTariff: {
-                        custumTarifData,
-                        withoutNorm,
-                        withNorm,
-                        isCaughtValue,
-                      },
-                    },
-                  });
-
                   setBooking({
                     filterData: {
                       ...filterData,

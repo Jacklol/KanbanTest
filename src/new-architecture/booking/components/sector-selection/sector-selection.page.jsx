@@ -1,3 +1,4 @@
+/* eslint-disable no-plusplus */
 /* eslint-disable import/no-unresolved */
 // eslint-disable-next-line import/no-unresolved
 import { setObjectReservationsPreview } from '@actions/booking';
@@ -9,7 +10,14 @@ import { Checkbox } from '@components/checkbox';
 import { Search } from '@components/search';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { areIntervalsOverlapping, differenceInDays, format } from 'date-fns';
+import {
+  addDays,
+  areIntervalsOverlapping,
+  differenceInDays,
+  eachDayOfInterval,
+  format,
+  getDay,
+} from 'date-fns';
 import moment from 'moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
@@ -291,22 +299,34 @@ export const SectorSelection = () => {
     return counterGuestsValue;
   };
 
-  const getDaysInRange = (startDate, endDate) => {
-    const start = moment(startDate);
-    const end = moment(endDate);
-    const days = [];
+  function getWeekendIntervals(startDate, endDate) {
+    if (!startDate && !endDate) return 0;
 
-    while (start.isSameOrBefore(end)) {
-      days.push(start.format(FORMAT_DATA_YYYY), end.format(FORMAT_DATA_YYYY));
-      start.add(1, 'days');
+    const days = eachDayOfInterval({ start: startDate, end: endDate });
+
+    if (days.length === 1) {
+      const singleDay = getDay(days[0]);
+      return singleDay === 6 || singleDay === 0 ? 1 : 0;
     }
 
-    const numbersOfDaysOfTheWeek = days.map(date =>
-      moment(date).day() === 0 ? 7 : moment(date).day(),
-    );
+    let satToSunCount = 0;
+    let sunToMonCount = 0;
 
-    return numbersOfDaysOfTheWeek.filter((value, index, self) => self.indexOf(value) === index);
-  };
+    for (let i = 0; i < days.length - 1; i++) {
+      const currentDay = getDay(days[i]);
+      const nextDay = getDay(addDays(days[i], 1));
+
+      if (currentDay === 6 && nextDay === 0) {
+        satToSunCount++;
+      }
+
+      if (currentDay === 0 && nextDay === 1) {
+        sunToMonCount++;
+      }
+    }
+
+    return satToSunCount + sunToMonCount;
+  }
 
   const filteredSectors = useMemo(() => {
     let sectors = [];
@@ -349,40 +369,49 @@ export const SectorSelection = () => {
             let costCharge = 0;
             let ratesCharge = 0;
 
-            const indexsDayOfArray = sectionFormated?.sectionAllowance?.weekends
-              .map((value, index) => (value ? index : -1))
-              .filter(index => index !== -1)
-              .map(day => day + 1);
-
-            const foundDaysOnSelected = getDaysInRange(
+            const countWeekendIntervals = getWeekendIntervals(
               calendarData?.startDate,
               calendarData?.endDate,
-            ).filter(day => indexsDayOfArray?.includes(day));
+            );
 
-            if (
-              foundDaysOnSelected?.length > 0 &&
-              foundDaysOnSelected?.some(day => day === 6 || day === 7)
-            ) {
-              if (selectedPriceData?.objectWeekendExtraCharge !== null) {
+            if (countWeekendIntervals > 0) {
+              if (selectedPriceData?.objectWeekendExtraCharge !== null)
                 costCharge =
                   Number(selectedPriceData?.objectWeekendExtraCharge?.replace('%', '')) / 100;
-              }
-              if (selectedPriceData?.weekendExtraCharge !== null) {
+
+              if (selectedPriceData?.weekendExtraCharge !== null)
                 ratesCharge = Number(selectedPriceData?.weekendExtraCharge?.replace('%', '')) / 100;
-              }
             }
 
             /**
              * Calculate price wht counter data
              */
-            let price =
-              Number(selectedPriceData?.cost) + Number(selectedPriceData?.cost) * costCharge;
+            let price = Number(selectedPriceData?.cost);
+
+            const getCounterDaysDifference = (endDate, startDate) => {
+              if (!endDate && !startDate) return 1;
+
+              const counterDaysDifference = differenceInDays(
+                calendarData.endDate,
+                calendarData.startDate,
+              );
+
+              if (filterData?.seletedTariff?.type === PeriodType.TWHOUR) {
+                return counterDaysDifference;
+              }
+              return counterDaysDifference + 1;
+            };
+
             // eslint-disable-next-line sonarjs/no-use-of-empty-return-value
             const counterGuestsValue = getCounterGuestsValue();
             const counterDaysDifference = calendarData.endDate
               ? differenceInDays(calendarData.endDate, calendarData.startDate)
               : 0;
-            const counterDaysValue = counterDaysDifference + 1;
+
+            const counterDaysValue = getCounterDaysDifference(
+              calendarData.endDate,
+              calendarData.startDate,
+            );
 
             /**
              * Calculate price witch tarif promotion:
@@ -581,11 +610,16 @@ export const SectorSelection = () => {
              * UnInclude dublicate:
              */
             if (!sectors?.find(item => item.id === section.id)) {
-              const priceWithGuest =
+              const priceWithGuestAndDays =
                 price * counterGuestsValue * counterDaysValue +
                 Math.round(helperCostWithSale) * countHelper;
 
-              sectionFormated.price = Math.round(priceWithGuest);
+              const totalWeekendCharge =
+                costCharge * countWeekendIntervals * price * counterGuestsValue;
+
+              const totalPrice = totalWeekendCharge + priceWithGuestAndDays;
+
+              sectionFormated.price = Math.round(totalPrice);
               sectionFormated.selectedRatesId = selectedPriceData?.id;
               sectionFormated.priceId = section.priceId;
               sectionFormated.checked = false;

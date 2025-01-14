@@ -111,8 +111,9 @@ export const Calendar = ({
     endMinutes,
   };
 
+  // поменял знак с > на < чтобы в суточном тарифе был заезд одним днем а выезд другим, при нажатии на одну дату
   const isNextDay = useMemo(
-    () => startHours * 60 + startMinutes > endHours * 60 + endMinutes,
+    () => startHours * 60 + startMinutes < endHours * 60 + endMinutes,
     [startHours, startMinutes, endHours, endMinutes],
   );
 
@@ -273,8 +274,9 @@ export const Calendar = ({
       if (multiple) {
         if (!startDate && !endDate) {
           setStartDate(noTimeDate);
-          if (isNextDay) setEndDate(addDays(noTimeDate, 1));
-          else setEndDate(noTimeDate);
+          if (isNextDay) {
+            setEndDate(addDays(noTimeDate, 1));
+          } else setEndDate(noTimeDate);
           return;
         }
 
@@ -286,6 +288,7 @@ export const Calendar = ({
             setStartDate(null);
             setEndDate(null);
           }
+
           return;
         }
 
@@ -294,6 +297,7 @@ export const Calendar = ({
           if (isNextDay) setEndDate(addDays(endDate, 1));
           else setEndDate(subDays(endDate, 1));
         }
+
         if (isEqual(noTimeDate, subDays(noTimeEndDate, 1)) && isNextDay) {
           setEndDate(subDays(endDate, 1));
         }
@@ -307,9 +311,10 @@ export const Calendar = ({
         }
       } else {
         setStartDate(noTimeDate);
-
-        if (isNextDay) setEndDate(addDays(noTimeDate, 1));
-        else setEndDate(noTimeDate);
+        setEndDate(noTimeDate);
+        // Закоментил и добавил верхнюю строчку чтобы в дневном тарифе выбиралось одно число а не как в суточном
+        // if (isNextDay) setEndDate(addDays(noTimeDate, 1));
+        // else setEndDate(noTimeDate);
       }
     },
     [multiple, isNextDay, startDate, endDate],
