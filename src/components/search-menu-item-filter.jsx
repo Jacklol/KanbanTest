@@ -109,7 +109,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
   // COMPETITION
   const getDefaultStateMapping = () => ({
     tournamentType: [],
-    participantType: [],
+    participantsType: [],
     standings: [],
     discipline: [],
     direction: [],
@@ -121,7 +121,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
   // GUIDE
   const getDefaultStateMappingGuide = () => ({
     tournamentType: [],
-    participantType: [],
+    participantsType: [],
     standings: [],
     discipline: [],
     direction: [],
@@ -214,7 +214,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
   useEffect(() => {
     if (
       filterTotalOptions?.tournamentType?.length > 0 ||
-      filterTotalOptions?.participantType?.length > 0 ||
+      filterTotalOptions?.participantsType?.length > 0 ||
       filterTotalOptions?.standings?.length > 0 ||
       filterTotalOptions?.discipline?.length > 0 ||
       filterTotalOptions?.direction?.length > 0 ||
@@ -226,7 +226,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
 
     if (
       filterTotalOptions?.tournamentType?.length > 0 ||
-      filterTotalOptions?.participantType?.length > 0 ||
+      filterTotalOptions?.participantsType?.length > 0 ||
       filterTotalOptions?.standings?.length > 0 ||
       filterTotalOptions?.discipline?.length > 0 ||
       filterTotalOptions?.direction?.length > 0 ||
@@ -486,7 +486,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
       setFilterTotalOptions({
         ...filterTotalOptions,
         tournamentType: [],
-        participantType: [],
+        participantsType: [],
         standings: [],
         discipline: [],
         direction: [],
@@ -499,7 +499,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
       setFilterTotalOptions({
         ...filterTotalOptions,
         tournamentType: [],
-        participantType: [],
+        participantsType: [],
         standings: [],
         discipline: [],
         direction: [],

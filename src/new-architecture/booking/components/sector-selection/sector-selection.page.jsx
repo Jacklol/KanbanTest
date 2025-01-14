@@ -328,6 +328,27 @@ export const SectorSelection = () => {
     return satToSunCount + sunToMonCount;
   }
 
+  const getCustomTariffDiscount = (
+    customRateId,
+    sectionDiscount,
+    selectedPriceData,
+    customRatesWithSale,
+  ) => {
+    const customTariff = filterData.configTariff.custumTarifData.item;
+    const tariffName = customTariff.checked && customTariff.name;
+    if (tariffName && sectionDiscount) {
+      const discountRaw = sectionDiscount.customRates.find(
+        // eslint-disable-next-line no-return-assign, no-param-reassign
+        item => (item.name = tariffName) && customRateId === item.customRateId,
+      ).value;
+      const price = customTariff.value;
+      const discount = Number(discountRaw.replaceAll('%', '')) / 100;
+      return price - price * discount;
+    }
+
+    return customRatesWithSale;
+  };
+
   const filteredSectors = useMemo(() => {
     let sectors = [];
 
@@ -386,7 +407,6 @@ export const SectorSelection = () => {
             /**
              * Calculate price wht counter data
              */
-            let price = Number(selectedPriceData?.cost);
 
             const getCounterDaysDifference = (endDate, startDate) => {
               if (!endDate && !startDate) return 1;
@@ -404,9 +424,6 @@ export const SectorSelection = () => {
 
             // eslint-disable-next-line sonarjs/no-use-of-empty-return-value
             const counterGuestsValue = getCounterGuestsValue();
-            const counterDaysDifference = calendarData.endDate
-              ? differenceInDays(calendarData.endDate, calendarData.startDate)
-              : 0;
 
             const counterDaysValue = getCounterDaysDifference(
               calendarData.endDate,
@@ -445,7 +462,8 @@ export const SectorSelection = () => {
             const discount = Number(sectionDiscount?.cost?.replaceAll('%', '')) / 100;
 
             let costWithSale =
-              Number(selectedPriceData?.cost) + Number(selectedPriceData?.cost) * costCharge;
+              Number(selectedPriceData?.cost) * counterDaysValue +
+              Number(selectedPriceData?.cost) * costCharge * countWeekendIntervals;
             /**
              * Discount pryority
              */
@@ -463,19 +481,18 @@ export const SectorSelection = () => {
                 Number(selectedPriceData?.cost) * promotion;
             }
 
+            let resultTariffPrice = 0;
+
+            const customRateId = filterData?.configTariff?.custumTarifData?.item?.customRateId;
+
             if (filterData?.configTariff?.custumTarifData?.checked) {
               const foundCustomTarif = customRates?.find(
-                item =>
-                  item.customRateId ===
-                  filterData?.configTariff?.custumTarifData?.item?.customRateId,
+                item => item.customRateId === customRateId,
               );
 
               let customRatesWithSale = Number(
-                selectedPriceData?.customRates?.find(
-                  item =>
-                    item.customRateId ===
-                    filterData?.configTariff?.custumTarifData?.item?.customRateId,
-                )?.value,
+                selectedPriceData?.customRates?.find(item => item.customRateId === customRateId)
+                  ?.value,
               );
 
               customRatesWithSale += customRatesWithSale * ratesCharge;
@@ -484,20 +501,27 @@ export const SectorSelection = () => {
                 const promotionCustom = Number(foundCustomTarif?.value?.replaceAll('%', '')) / 100;
 
                 if (promotionCustom) {
-                  const customRatesValue = selectedPriceData?.customRates.find(
+                  const customRatesValueString = selectedPriceData?.customRates.find(
                     item =>
                       item.customRateId ===
                       filterData?.configTariff?.custumTarifData?.item?.customRateId,
                   ).value;
 
+                  const customRatesValue = Number(customRatesValueString);
+                  const weekendExtra = customRatesValue * ratesCharge;
+                  const customRateWithWeekendExtra = customRatesValue + weekendExtra;
                   customRatesWithSale =
-                    customRatesValue +
-                    customRatesValue * ratesCharge -
-                    customRatesValue * promotionCustom;
+                    customRateWithWeekendExtra - customRatesValue * promotionCustom;
                 }
               }
 
-              price = costWithSale + customRatesWithSale;
+              customRatesWithSale = getCustomTariffDiscount(
+                customRateId,
+                sectionDiscount,
+                selectedPriceData,
+                customRatesWithSale,
+              );
+              resultTariffPrice = customRatesWithSale;
             }
 
             if (filterData?.configTariff?.isCaughtValue) {
@@ -524,7 +548,7 @@ export const SectorSelection = () => {
                   Number(selectedPriceData?.caughtValue) * sale;
               }
 
-              price = costWithSale + caughtValueWithSale;
+              resultTariffPrice = caughtValueWithSale;
             }
 
             if (filterData?.configTariff?.withoutNorm) {
@@ -551,7 +575,7 @@ export const SectorSelection = () => {
                   Number(selectedPriceData.withoutNormValue) * sale;
               }
 
-              price = costWithSale + withoutNormValueWithSale;
+              resultTariffPrice = withoutNormValueWithSale;
             }
 
             if (filterData?.configTariff?.withNorm) {
@@ -578,7 +602,7 @@ export const SectorSelection = () => {
                   Number(selectedPriceData?.withNormValue) * sale;
               }
 
-              price = costWithSale + withNormValueWithPromotion;
+              resultTariffPrice = withNormValueWithPromotion;
             }
 
             /**
@@ -610,14 +634,10 @@ export const SectorSelection = () => {
              * UnInclude dublicate:
              */
             if (!sectors?.find(item => item.id === section.id)) {
-              const priceWithGuestAndDays =
-                price * counterGuestsValue * counterDaysValue +
+              const totalPrice =
+                resultTariffPrice * counterGuestsValue * counterDaysValue +
+                costWithSale +
                 Math.round(helperCostWithSale) * countHelper;
-
-              const totalWeekendCharge =
-                costCharge * countWeekendIntervals * price * counterGuestsValue;
-
-              const totalPrice = totalWeekendCharge + priceWithGuestAndDays;
 
               sectionFormated.price = Math.round(totalPrice);
               sectionFormated.selectedRatesId = selectedPriceData?.id;

@@ -38,7 +38,7 @@ export const filtersDataArray = [
       {
         title: 'Тип участников',
         type: 'checkbox',
-        value: 'participantType',
+        value: 'participantsType',
         options: [
           { value: 'Все желающие', label: 'Все желающие' },
           {
@@ -225,7 +225,7 @@ export const filtersDataArray = [
       {
         title: 'Тип участников',
         type: 'checkbox',
-        value: 'participantType',
+        value: 'participantsType',
         options: [
           { value: 'Все желающие', label: 'Все желающие' },
           {

@@ -1,7 +1,9 @@
 import { COLORS } from '@colors';
 import { Switch, TariffCard } from '@components';
+import { getTariffPromotion } from '@helpers/booking/promotions';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
+import { isWithinInterval } from 'date-fns';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -15,6 +17,32 @@ import { Dropdown, Icon } from '../../../shared';
 import { IconsType, LocationTypes, PeriodType, TarifPriceType } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
+
+const getPromotionElement = resultPromotion => {
+  if (Number(resultPromotion)) {
+    if (resultPromotion <= 9 && resultPromotion <= 99) {
+      return (
+        <tspan x="3" y="0">
+          {resultPromotion}
+        </tspan>
+      );
+    }
+
+    if (resultPromotion > 99) {
+      return (
+        <tspan x="-1" y="0">
+          {resultPromotion}
+        </tspan>
+      );
+    }
+
+    return (
+      <tspan x="0" y="0">
+        {resultPromotion}
+      </tspan>
+    );
+  }
+};
 
 export const Filter = () => {
   const { state: locationState } = useLocation();
@@ -75,59 +103,32 @@ export const Filter = () => {
     [locations, selectedLocations],
   );
 
-  const getTspanPromotion = () => {
+  const getPromotion = () => {
     const promotions = selectedLocations?.promotions.at(0)?.rates;
     const allPromotions = promotions?.find(rate => rate.type === selectedTariff.type);
     if (allPromotions) {
-      let resultPromotion = null;
-      if (isCaughtValue && allPromotions.caughtValue) resultPromotion = allPromotions.caughtValue;
-      else if (withNorm && allPromotions.isWithNorm) resultPromotion = allPromotions.withNormValue;
-      else if (withoutNorm && allPromotions.isWithoutNorm) {
-        resultPromotion = allPromotions.withoutNormValue;
-      } else if (custumTarifData?.checked && allPromotions.customRates.length > 0) {
-        const rate = allPromotions.customRates.find(
-          currentRate => currentRate.name === custumTarifData.item.name,
-        );
-        const currentPromotion = rate?.value;
-        if (currentPromotion) {
-          resultPromotion = currentPromotion;
-        }
-      }
-      if (
-        (allPromotions.cost && !resultPromotion) ||
-        Number(allPromotions.cost?.slice(0, -1)) > Number(resultPromotion?.slice(0, -1))
-      ) {
-        resultPromotion = allPromotions.cost;
-      }
-      resultPromotion = resultPromotion?.slice(0, -1);
-      if (Number(resultPromotion)) {
-        if (resultPromotion <= 9 && resultPromotion <= 99) {
-          return (
-            <tspan x="3" y="0">
-              {resultPromotion}
-            </tspan>
-          );
-        }
-
-        if (resultPromotion > 99) {
-          return (
-            <tspan x="-1" y="0">
-              {resultPromotion}
-            </tspan>
-          );
-        }
-
-        return (
-          <tspan x="0" y="0">
-            {resultPromotion}
-          </tspan>
-        );
-      }
+      const { periodStart, periodEnd, objectPeriodStart, objectperiodEnd } = allPromotions;
+      const today = new Date();
+      const isPromotionActiveNow = isWithinInterval(today, { start: periodStart, end: periodEnd });
+      const isObjectPromotionActiveNow = isWithinInterval(today, {
+        start: objectPeriodStart,
+        end: objectperiodEnd,
+      });
+      return getTariffPromotion(
+        allPromotions,
+        isCaughtValue,
+        withNorm,
+        withoutNorm,
+        custumTarifData,
+        isPromotionActiveNow,
+        isObjectPromotionActiveNow,
+        counterHelpers,
+      );
     }
     return null;
   };
 
-  const resultPromotion = getTspanPromotion();
+  const promotionElement = useMemo(() => getPromotionElement(promotion), [promotion]);
 
   const getTspanInterest = () => {
     if (promotion <= 9 && promotion <= 99) {
@@ -207,60 +208,18 @@ export const Filter = () => {
   }, [allRates]);
 
   useEffect(() => {
-    const promotionArr = locations
-      ?.find(item => item.id === selectedLocationId)
-      ?.promotions?.flatMap(({ rates }) => rates);
-
-    let promo = 0;
-    if (promotionArr) {
-      for (const pr of promotionArr) {
-        if (
-          pr.isCaught &&
-          pr.caughtValue &&
-          pr.caughtValue !== '0 %' &&
-          +pr.caughtValue.slice(0, -1) > promo
-        ) {
-          promo = pr.caughtValue.slice(0, -1);
-        }
-        if (
-          pr.isWithNorm &&
-          pr.withNormValue &&
-          pr.withNormValue !== '0 %' &&
-          +pr.withNormValue.slice(0, -1) > promo
-        ) {
-          promo = pr.withNormValue.slice(0, -1);
-        }
-        if (
-          pr.isWithoutNorm &&
-          pr.withoutNormValue &&
-          pr.withoutNormValue !== '0 %' &&
-          +pr.withoutNormValue.slice(0, -1) > promo
-        ) {
-          promo = pr.withoutNormValue.slice(0, -1);
-        }
-        if (
-          pr.isHelp &&
-          pr.helpValue &&
-          pr.helpValue !== '0 %' &&
-          +pr.helpValue.slice(0, -1) > promo
-        ) {
-          promo = pr.helpValue.slice(0, -1);
-        }
-        if (pr.cost && pr.cost !== '0 %' && +pr.cost.slice(0, -1) > promo) {
-          promo = pr.cost.slice(0, -1);
-        }
-        if (pr.customRates) {
-          for (const cr of pr.customRates) {
-            if (cr.checked && cr?.value !== '0 %' && +cr.value.slice(0, -1) > promo) {
-              promo = cr?.value.slice(0, -1);
-            }
-          }
-        }
-      }
-    }
-
-    setPromotion(promo);
-  }, [JSON.stringify(locations), selectedLocationId, periods]);
+    const currentPromotion = getPromotion();
+    setPromotion(currentPromotion);
+  }, [
+    JSON.stringify(locations),
+    selectedLocationId,
+    periods,
+    isCaughtValue,
+    counterHelpers,
+    withNorm,
+    withoutNorm,
+    custumTarifData,
+  ]);
 
   const allSections = useMemo(
     () => selectedLocations?.prices.flatMap(({ sections }) => sections),
@@ -459,7 +418,7 @@ export const Filter = () => {
             marginBottom: px(20),
           }}
         >
-          {resultPromotion && (
+          {promotionElement && (
             <div
               style={{
                 left: px(0),
@@ -504,7 +463,7 @@ export const Filter = () => {
                       fontFamily="Helvetica-Bold, Helvetica"
                       fontWeight="700"
                     >
-                      {resultPromotion}
+                      {promotionElement}
                     </text>
                     <text
                       id="_"
