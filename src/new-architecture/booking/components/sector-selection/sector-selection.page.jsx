@@ -1160,7 +1160,7 @@ export const SectorSelection = () => {
         const hourIntervalAfterReservation = Math.abs(reservationEndTime - sectorTimeEnd);
 
         const isHourIntervalPassed =
-          hourIntervalBeforeReservation >= 2 && hourIntervalAfterReservation >= 2;
+          hourIntervalBeforeReservation > 2 && hourIntervalAfterReservation > 2;
 
         return !isHourIntervalPassed;
       });
