@@ -318,7 +318,13 @@ export const Clock = React.memo(
             : overtime
           : 0;
 
-      return [Math.ceil(value), value ? Math.ceil(hourOvertimePayment * (value / 60)) : 0];
+      const maxOvertimePayment =
+        reservation?.objectCheckoutTimeLimit > value ? value : reservation?.objectCheckoutTimeLimit;
+
+      return [
+        Math.ceil(value),
+        value ? Math.ceil(hourOvertimePayment * (maxOvertimePayment / 60)) : 0,
+      ];
     }, [reservation, reservationTime]);
 
     const showDate = useMemo(

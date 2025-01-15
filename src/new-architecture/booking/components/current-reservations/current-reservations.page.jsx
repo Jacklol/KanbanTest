@@ -3,8 +3,9 @@ import { ClosePopupLine } from '@assets/svgs/close-popup-line';
 import { COLORS } from '@colors';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
+import { isEqual, startOfDay } from 'date-fns';
 import moment from 'moment/moment';
-import React, { useCallback, useLayoutEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import {
@@ -53,13 +54,11 @@ export const CurrentReservations = () => {
     }
   }, [reservationStatus]);
 
-  useLayoutEffect(() => {
-    setTimeout(() => {
-      setCalendarData({
-        endDate: new Date(),
-        startDate: new Date(),
-      });
-    }, 1000);
+  useEffect(() => {
+    setCalendarData({
+      endDate: new Date(),
+      startDate: new Date(),
+    });
   }, []);
 
   const moveToReservationsPage = () => {
@@ -105,12 +104,12 @@ export const CurrentReservations = () => {
         }
 
         if (reservationStatus === ReservationStatusForMenu.CURRENT) {
-          isFound =
+          return (
             isFound &&
             (item?.status === ReservationStatus.START ||
               (item?.status === ReservationStatus.CONFIRMED &&
-                new Date(item.startDate) < new Date() &&
-                new Date(item.endDate) > new Date()));
+                isEqual(startOfDay(item.endDate), startOfDay(new Date()))))
+          );
         }
 
         if (calendarData?.startDate && calendarData?.endDate) {
