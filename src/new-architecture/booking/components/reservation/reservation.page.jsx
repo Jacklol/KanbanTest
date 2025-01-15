@@ -138,7 +138,7 @@ export const ReservationPage = () => {
                 date={currentTime}
                 single
                 status={reservationFromId?.status}
-                hourOvertimePayment={reservationFromId?.priceRate?.checkoutPenalty}
+                hourOvertimePayment={reservationFromId.priceRate?.objectCheckoutPenalty}
                 endTime={moment(reservationFromId?.endDate).subtract(3, 'hours').toISOString()}
                 reservations={[
                   {
@@ -148,9 +148,9 @@ export const ReservationPage = () => {
                         ? reservationFromId.isPenalty
                           ? (reservationFromId.penalty /
                               reservationFromId.priceRate.checkoutPenalty) *
-                            CheckoutTime[reservationFromId?.priceRate?.checkoutTimeLimit]
+                            CheckoutTime[reservationFromId?.priceRate?.objectCheckoutTimeLimit]
                           : 0
-                        : CheckoutTime[reservationFromId?.priceRate?.checkoutTimeLimit],
+                        : CheckoutTime[reservationFromId?.priceRate?.objectCheckoutTimeLimit],
                     gothicPeriod:
                       computedGothicPeriod > 0 &&
                       computedGothicPeriod <
@@ -168,6 +168,8 @@ export const ReservationPage = () => {
                     startDate: new Date(
                       moment(reservationFromId?.startDate).subtract(3, 'hours').toISOString(),
                     ),
+                    objectCheckoutTimeLimit:
+                      CheckoutTime[reservationFromId.priceRate?.objectCheckoutTimeLimit],
                   },
                 ]}
               />
