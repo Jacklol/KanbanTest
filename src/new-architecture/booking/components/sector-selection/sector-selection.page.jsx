@@ -117,18 +117,6 @@ export const SectorSelection = () => {
     },
   } = useBooking();
 
-  console.log({
-    locations,
-    object,
-    filterData,
-    selectedSections,
-    selectedLocationId,
-    objectReservations,
-    selectedRatesId,
-    user,
-    pauseSportPageType,
-  });
-
   const pageType = filterData?.pageType || null;
 
   const [isObjectSearch, setIsObjectSearch] = useState(true);
@@ -246,10 +234,8 @@ export const SectorSelection = () => {
 
   const isSectorFound = (section, element, sectorConditions) => {
     let sectorFound = false;
-    if (
-      sectorConditions.length === 1 &&
-      filterData.activeFilters[0] === IconsType.SHORE.icon.props.type
-    ) {
+
+    if (sectorConditions.length === 1 && element === IconsType.SHORE.icon.props.type) {
       if (
         sectorConditions.length === 1 &&
         (sectorConditions[0] === placeTypes.BRIDGE ||
@@ -261,6 +247,7 @@ export const SectorSelection = () => {
       }
     } else {
       const icon = iconModeHelper(mapSectorToFields(section, locations, selectedLocationId));
+
       sectorFound = !!filterData?.activeFilters.find(activeItem => activeItem === icon);
     }
 
