@@ -852,6 +852,7 @@ export const SectorSelection = () => {
     }
 
     const preFilteredSectors = sectors.filter(el => el.price > 0);
+    if (filterData?.seletedTariff.type === PeriodType.HOUR) return preFilteredSectors;
     const { data: reservations } = objectReservations ?? {};
     const { startDate, endDate } = calendarData;
     return preFilteredSectors.filter(sector => {
@@ -1160,16 +1161,24 @@ export const SectorSelection = () => {
       item?.time?.id !== undefined &&
       item?.time?.id !== null;
 
+    const sectorTimeStart = Number(item?.time?.start.slice(0, 2)) || 0;
+    const sectorTimeEnd = Number(item?.time?.end.slice(0, 2)) || 0;
+
     const isTimeAlreadyReserved =
       filterData?.seletedTariff.type === PeriodType.HOUR &&
       calendarData.startDate !== null &&
       calendarData.endDate !== null &&
       item?.time?.id &&
       reservationsOnSelectedDate.some(reservation => {
-        const reservationStartTime = moment(reservation.startDate).format('HH:mm');
-        const reservationEndTime = moment(reservation.endDate).format('HH:mm');
+        const reservationStartTime = Number(moment(reservation.startDate).format('HH'));
+        const reservationEndTime = Number(moment(reservation.endDate).format('HH'));
+        const hourIntervalBeforeReservation = Math.abs(reservationStartTime - sectorTimeStart);
+        const hourIntervalAfterReservation = Math.abs(reservationEndTime - sectorTimeEnd);
 
-        return item?.time?.start >= reservationStartTime && item?.time?.end <= reservationEndTime;
+        const isHourIntervalPassed =
+          hourIntervalBeforeReservation > 1 && hourIntervalAfterReservation > 1;
+
+        return !isHourIntervalPassed;
       });
 
     return (
@@ -1833,6 +1842,9 @@ export const SectorSelection = () => {
     }
   };
 
+  const isTimeSelectedIfHourTariff =
+    filterData?.seletedTariff.type === PeriodType.HOUR ? multySelectSectorsTime.length : true;
+
   return (
     <main>
       {showCalendarModal ? null : (
@@ -2177,20 +2189,23 @@ export const SectorSelection = () => {
                 }}
               />
             )}
-            {selectedSector?.id && calendarData?.startDate && !isPagePauseOrSport && (
-              <CircleButton
-                icon={{
-                  type: TypesIcon.INFOCURSIVE,
-                  viewBox: '0 0 17 25',
-                  width: px(17),
-                  height: px(25),
-                }}
-                onClick={() => {
-                  setBooking({ competitionData: false });
-                  setDataPreview();
-                }}
-              />
-            )}
+            {selectedSector?.id &&
+              calendarData?.startDate &&
+              !isPagePauseOrSport &&
+              isTimeSelectedIfHourTariff && (
+                <CircleButton
+                  icon={{
+                    type: TypesIcon.INFOCURSIVE,
+                    viewBox: '0 0 17 25',
+                    width: px(17),
+                    height: px(25),
+                  }}
+                  onClick={() => {
+                    setBooking({ competitionData: false });
+                    setDataPreview();
+                  }}
+                />
+              )}
             {isPagePauseOrSport && filteredSectors.length > 3 && (
               <CircleButton
                 onClick={handleSelectAll}
