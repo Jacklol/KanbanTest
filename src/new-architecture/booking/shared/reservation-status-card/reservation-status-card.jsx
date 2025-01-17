@@ -1,17 +1,18 @@
 /* eslint-disable react/jsx-no-useless-fragment */
-import { cancelReservation, rejectReservation } from '@api/booking';
+import { cancelReservation, delayReservation, rejectReservation } from '@api/booking';
 import { blockUser, unblockUser } from '@api/event';
 import { CustomAlert } from '@components';
+import { period } from '@constants/Component/date-picker';
 import { feedbackRatingSelector } from '@selectors/event-review';
 import { TypesIcon } from '@types/TypesIcon';
 import moment from 'moment';
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { CircleButton, Icon } from '../../../shared';
+import { CircleButton, Icon, Picker } from '../../../shared';
 import { px } from '../../../utils';
-import { ReservationStatus } from '../../constants/types';
+import { CheckoutTime, ReservationStatus } from '../../constants/types';
 import { useBooking } from '../../hooks';
 
 const NOTIFICATION_TEXT = {
@@ -33,6 +34,12 @@ export const ReservationStatusCard = ({ reserve }) => {
   const cancellationTime = new Date(reserve?.cancellationDate);
 
   const [showRejectAlert, setShowRejectAlert] = useState(false);
+  const [isShowPickerTime, setIsShowPickerTime] = useState(false);
+  const [delayTime, setDelayTime] = useState(reserve?.delay ?? 0);
+
+  useEffect(() => {
+    setDelayTime(reserve?.delay);
+  }, [reserve?.delay]);
 
   const rating = useSelector(feedbackRatingSelector);
   const {
@@ -390,9 +397,29 @@ export const ReservationStatusCard = ({ reserve }) => {
               lineHeight: px(20),
               color: '#ffffff',
             }}
+            onClick={() => setIsShowPickerTime(true)}
           >
             ЗАДЕРЖКА
           </p>
+
+          <Picker
+            singleItem
+            title="Время"
+            show={isShowPickerTime}
+            onClose={() => setIsShowPickerTime(false)}
+            data={{
+              delay: period.period,
+            }}
+            onChange={({ delay }) => {
+              setDelayTime(CheckoutTime[delay]);
+              delayReservation(reserve.id, { delay: CheckoutTime[delay] });
+            }}
+            value={{
+              delayTime,
+            }}
+            button
+            isLine
+          />
           {reserve?.status === ReservationStatus.CONFIRMED ? (
             <p
               className="flex items-end"
@@ -404,7 +431,7 @@ export const ReservationStatusCard = ({ reserve }) => {
                 color: '#FF0A0A',
               }}
             >
-              <span>{-hoursUntil}</span>
+              <span>{delayTime >= 60 ? delayTime / 60 : 0}</span>
               <span
                 style={{
                   fontSize: px(6),
@@ -416,7 +443,7 @@ export const ReservationStatusCard = ({ reserve }) => {
               >
                 ч.
               </span>
-              <span>{-minutesUntil}</span>
+              <span>{delayTime === 30 ? delayTime : 0}</span>
               <span
                 style={{
                   fontSize: px(6),
