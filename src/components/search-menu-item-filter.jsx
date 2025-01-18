@@ -980,14 +980,14 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                   multiple
                   title="Объект на берегу"
                   items={[
-                    { label: 'Навес, шатер, зонт,...', value: 'tent' },
+                    { label: 'Навес, шатер, зонт, ...', value: 'tent' },
                     { label: 'Беседка', value: 'alcove' },
                     { label: 'Домик', value: 'house' },
                     { label: 'Эко-Домик', value: 'ecoHouse' },
                     { label: 'Вагончик', value: 'trailer' },
-                    { label: 'Сафари - тент,лодж,...', value: 'safari' },
+                    { label: 'Сафари - тент, лодж, ...', value: 'safari' },
                     { label: 'Коттедж', value: 'cottage' },
-                    { label: 'Баня, сауна, …', value: 'bath' },
+                    { label: 'Баня, сауна, ...', value: 'bath' },
                   ]}
                   value={filterTotalOptionsFishing.objects}
                   onChange={objects =>
@@ -1262,8 +1262,8 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                     { label: 'Домик', value: 'house' },
                     { label: 'Эко - Домик', value: 'ecoHouse' },
                     { label: 'Беседка', value: 'alcove' },
-                    { label: 'Сафари - тент,лодж,...', value: 'tent' },
-                    { label: 'Баня,сауна,...', value: 'bath' },
+                    { label: 'Сафари - тент, лодж, ...', value: 'tent' },
+                    { label: 'Баня, сауна, ...', value: 'bath' },
                   ]}
                   value={filterTotalOptionsRest.objects}
                   onChange={objects =>

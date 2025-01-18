@@ -234,10 +234,8 @@ export const SectorSelection = () => {
 
   const isSectorFound = (section, element, sectorConditions) => {
     let sectorFound = false;
-    if (
-      sectorConditions.length === 1 &&
-      filterData.activeFilters[0] === IconsType.SHORE.icon.props.type
-    ) {
+
+    if (sectorConditions.length === 1 && element === IconsType.SHORE.icon.props.type) {
       if (
         sectorConditions.length === 1 &&
         (sectorConditions[0] === placeTypes.BRIDGE ||
@@ -249,6 +247,7 @@ export const SectorSelection = () => {
       }
     } else {
       const icon = iconModeHelper(mapSectorToFields(section, locations, selectedLocationId));
+
       sectorFound = !!filterData?.activeFilters.find(activeItem => activeItem === icon);
     }
 
@@ -302,30 +301,34 @@ export const SectorSelection = () => {
   function getWeekendIntervals(startDate, endDate) {
     if (!startDate && !endDate) return 0;
 
+    const weekendDays = locationSelected.allowanceSectionGroups[0].weekends; // Массив [true, false, ...]
+    const isWeekend = day => !!weekendDays[day === 0 ? 6 : day - 1]; // Преобразование 0 (воскресенье) в 6, остальные смещаем на -1
+
     const days = eachDayOfInterval({ start: startDate, end: endDate });
 
     if (days.length === 1) {
       const singleDay = getDay(days[0]);
-      return singleDay === 6 || singleDay === 0 ? 1 : 0;
+      return isWeekend(singleDay) ? 1 : 0;
     }
 
-    let satToSunCount = 0;
-    let sunToMonCount = 0;
+    let weekendCount = 0;
 
     for (let i = 0; i < days.length - 1; i++) {
       const currentDay = getDay(days[i]);
       const nextDay = getDay(addDays(days[i], 1));
 
-      if (currentDay === 6 && nextDay === 0) {
-        satToSunCount++;
-      }
+      const currentIsWeekend = isWeekend(currentDay);
+      const nextIsWeekend = isWeekend(nextDay);
 
-      if (currentDay === 0 && nextDay === 1) {
-        sunToMonCount++;
+      if (currentIsWeekend && nextIsWeekend) {
+        weekendCount++;
+        // eslint-disable-next-line sonarjs/no-duplicated-branches
+      } else if (currentIsWeekend && !nextIsWeekend) {
+        weekendCount++;
       }
     }
 
-    return satToSunCount + sunToMonCount;
+    return weekendCount;
   }
 
   const getCustomTariffDiscount = (
