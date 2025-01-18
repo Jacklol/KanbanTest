@@ -5,7 +5,7 @@ import { CustomAlert, LoaderComponent } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { format, subHours } from 'date-fns';
-import ru from 'date-fns/locale/ru';
+import moment from 'moment';
 import React, { useEffect, useMemo, useState } from 'react';
 import QRCode from 'react-qr-code';
 import { useDispatch } from 'react-redux';
@@ -21,7 +21,6 @@ import { Header } from '../../shared/header';
 import BookingCharacteristics from '../booking-characteristics';
 
 const TIME_FORMAT = 'HH:mm';
-const DATE_FORMAT = 'EEE, dd MMM';
 
 export const BookableObject = () => {
   const { pathname, state: locationState } = useLocation();
@@ -61,11 +60,7 @@ export const BookableObject = () => {
     const getFormatedTime = date => format(subHours(date, 3), TIME_FORMAT);
 
     const getFormatedDate = date => {
-      console.log('date', date);
-      const formattedDate = format(new Date(date), DATE_FORMAT, {
-        locale: ru,
-      });
-      console.log('formattedDate', formattedDate);
+      const formattedDate = moment(date).zone('+00:00').format('ddd, DD MMM');
 
       const parts = formattedDate.split(' ');
       const firstWord = parts[0].slice(0, 2).charAt(0).toUpperCase() + parts[0].slice(1, 2);

@@ -33,6 +33,15 @@ export const landscape = [
   { label: LandscapeLocalization.LOWLAND, value: 'lowland' },
 ];
 
+export const shore = [
+  { label: 'FREE ZONE', value: 'free' },
+  { label: 'ЗИМНЯЯ СО ЛЬДА', value: 'winterFromIce' },
+  { label: 'Мостик', value: 'bridge' },
+  { label: 'Понтон', value: 'pontoon' },
+  { label: 'Английский', value: 'english' },
+  { label: 'Дикий берег', value: 'wild' },
+];
+
 export const conditionsSector = [
   { id: 1, label: FishingConditionsLocalization.PARKING, value: 'parking' },
   { id: 2, label: FishingConditionsLocalization.ELECTRICITY, value: 'electricity' },
