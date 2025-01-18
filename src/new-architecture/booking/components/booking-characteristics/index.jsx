@@ -24,6 +24,7 @@ import {
   LocationTypes,
   paymentTypes,
   recreationalServices,
+  shore,
   typesOfAquaZones,
   typesOfFish,
   typesOfFishingDestinations,
@@ -51,6 +52,11 @@ const BookingCharacteristics = ({
   const landscapeItems = useMemo(
     () => landscape.filter(item => characteristics?.landscape?.includes(item?.value)),
     [characteristics?.landscape],
+  );
+
+  const shoreItems = useMemo(
+    () => shore.filter(item => characteristics?.place?.includes(item?.value)),
+    [characteristics?.place],
   );
 
   const conditionsItems = useMemo(
@@ -428,6 +434,9 @@ const BookingCharacteristics = ({
               Характеристики
             </p>
             <div className="container flex flex-col" style={{ gap: px(40), padding: 0 }}>
+              {shoreItems?.length > 0 ? (
+                <FieldGroupView title="Берег" items={shoreItems} scrollDisable />
+              ) : null}
               {landscapeItems?.length > 0 ? (
                 <FieldGroupView title="Ландшафт" items={landscapeItems} scrollDisable />
               ) : null}
