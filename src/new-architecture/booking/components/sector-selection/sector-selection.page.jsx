@@ -1152,10 +1152,12 @@ export const SectorSelection = () => {
       filterData?.seletedTariff.type === PeriodType.HOUR &&
       calendarData.startDate !== null &&
       calendarData.endDate !== null &&
-      item?.time?.id &&
+      (item?.time?.id || item?.time?.id === 0) &&
       reservationsOnSelectedDate.some(reservation => {
         const reservationStartTime = Number(moment(reservation.startDate).format('HH'));
         const reservationEndTime = Number(moment(reservation.endDate).format('HH'));
+        if (sectorTimeStart >= reservationStartTime && sectorTimeEnd <= reservationEndTime)
+          return true;
         const hourIntervalBeforeReservation = Math.abs(reservationStartTime - sectorTimeStart);
         const hourIntervalAfterReservation = Math.abs(reservationEndTime - sectorTimeEnd);
 
@@ -1295,16 +1297,25 @@ export const SectorSelection = () => {
       end = currentTariff?.periodEnd;
     }
 
-    if (multySelectSectorsTime.length > 0) {
-      if (multySelectSectorsTime.length === 1) {
-        start = multySelectSectorsTime[0].time.start;
-        end = multySelectSectorsTime[0].time.end;
+    const sortedMultySelectSectorsTime = multySelectSectorsTime
+      .filter(
+        (value, index, self) =>
+          index === self.findIndex(sector => sector.time.id === value.time.id),
+      )
+      .sort((sector1, sector2) =>
+        +sector1.time.start.slice(0, 2) < +sector2.time.start.slice(0, 2) ? -1 : 1,
+      );
+
+    if (sortedMultySelectSectorsTime.length > 0) {
+      if (sortedMultySelectSectorsTime.length === 1) {
+        start = sortedMultySelectSectorsTime[0].time.start;
+        end = sortedMultySelectSectorsTime[0].time.end;
       }
 
       // eslint-disable-next-line unicorn/explicit-length-check
-      if (multySelectSectorsTime.length >= 1) {
-        start = multySelectSectorsTime[0]?.time?.start;
-        end = multySelectSectorsTime.at(-1)?.time?.end;
+      if (sortedMultySelectSectorsTime.length >= 1) {
+        start = sortedMultySelectSectorsTime[0]?.time?.start;
+        end = sortedMultySelectSectorsTime.at(-1)?.time?.end;
       }
     }
 
