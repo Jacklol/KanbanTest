@@ -1843,6 +1843,8 @@ export const SectorSelection = () => {
   const isTimeSelectedIfHourTariff =
     filterData?.seletedTariff.type === PeriodType.HOUR ? multySelectSectorsTime.length : true;
 
+  console.log('filterData?.seletedTariff?.type', filterData?.seletedTariff?.type);
+
   return (
     <main>
       {showCalendarModal ? null : (
@@ -2010,7 +2012,10 @@ export const SectorSelection = () => {
                   monthsUpForward={24}
                   startTime={startTime}
                   endTime={endTime}
-                  multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
+                  multiple={
+                    filterData?.seletedTariff?.type === PeriodType.TWHOUR ||
+                    filterData?.seletedTariff?.type === PeriodType.NIGHT
+                  }
                   value={calendarData}
                   ownerView={
                     filterData?.seletedTariff?.type === PeriodType.TWHOUR
@@ -2100,7 +2105,10 @@ export const SectorSelection = () => {
                       monthsUpForward={24}
                       startTime={startTime}
                       endTime={endTime}
-                      multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
+                      multiple={
+                        filterData?.seletedTariff?.type === PeriodType.TWHOUR ||
+                        filterData?.seletedTariff?.type === PeriodType.NIGHT
+                      }
                       value={calendarData}
                       horizontal
                       ownerView={
@@ -2437,7 +2445,10 @@ export const SectorSelection = () => {
               monthsUpForward={24}
               startTime={startTime}
               endTime={endTime}
-              multiple={filterData?.seletedTariff?.type === PeriodType.TWHOUR}
+              multiple={
+                filterData?.seletedTariff?.type === PeriodType.TWHOUR ||
+                filterData?.seletedTariff?.type === PeriodType.NIGHT
+              }
               value={calendarData}
               ownerView={
                 filterData?.seletedTariff?.type === PeriodType.TWHOUR ? false : isUserOwnerObject
