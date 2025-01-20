@@ -30,6 +30,7 @@ import { useDidMountEffect } from '../../../hooks';
 import { numberPx, px } from '../../../utils';
 import { Day } from './components';
 import { noTime } from './utils';
+import { is } from 'date-fns/locale';
 
 const WEEKDAYS = [
   'Понедельник',
@@ -113,11 +114,15 @@ export const Calendar = ({
 
   // поменял знак с > на < чтобы в суточном тарифе был заезд одним днем а выезд другим, при нажатии на одну дату
   const isNextDay = useMemo(
-    () => startHours * 60 + startMinutes < endHours * 60 + endMinutes,
+    () => startHours * 60 + startMinutes > endHours * 60 + endMinutes,
     [startHours, startMinutes, endHours, endMinutes],
   );
 
   const multiple = useMemo(() => defaultMultiple || ownerView, [defaultMultiple, ownerView]);
+
+  console.log('defaultMultiple', defaultMultiple);
+  console.log('multiple', multiple);
+  console.log('isNextDay', isNextDay);
 
   const wrapperHeight = useMemo(
     () =>
