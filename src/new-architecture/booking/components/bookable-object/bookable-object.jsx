@@ -19,6 +19,7 @@ import { CategoryTypes, PlaceTypes, ReservationStatus, TarifsTypes } from '../..
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
 import BookingCharacteristics from '../booking-characteristics';
+import { ru } from 'date-fns/locale';
 
 const TIME_FORMAT = 'HH:mm';
 
@@ -59,14 +60,9 @@ export const BookableObject = () => {
   const dataBookable = useMemo(() => {
     const getFormatedTime = date => format(subHours(date, 3), TIME_FORMAT);
 
-    const getFormatedDate = date => {
-      const formattedDate = moment(date).zone('+00:00').format('ddd, DD MMM');
-
-      const parts = formattedDate.split(' ');
-      const firstWord = parts[0].slice(0, 2).charAt(0).toUpperCase() + parts[0].slice(1, 2);
-      const secondWord = parts[1];
-      const thirdWord = parts[2].replace('.', '').slice(0, 3);
-      return `${firstWord}, ${secondWord} ${thirdWord}`;
+    const getFormattedDate = date => {
+      const [day, dayNum, month] = format(date, 'eee dd MMMM', { locale: ru }).split(' ');
+      return `${day.slice(0, 2).charAt(0).toUpperCase() + day.slice(1, 2)}, ${dayNum} ${month.slice(0, 4)}`;
     };
 
     let reservation;
@@ -142,12 +138,12 @@ export const BookableObject = () => {
       },
       dateStart: {
         title: 'РЕГИСТРАЦИЯ ЗАЕЗДА',
-        value: getFormatedDate(startDate) ?? '-',
+        value: getFormattedDate(startDate) ?? '-',
         timeValue: getFormatedTime(startDate) ?? '-',
       },
       dateEnd: {
         title: 'РЕГИСТРАЦИЯ ОТЪЕЗДА',
-        value: getFormatedDate(endDate) ?? '-',
+        value: getFormattedDate(endDate) ?? '-',
         timeValue: getFormatedTime(endDate) ?? '-',
       },
       type: {
