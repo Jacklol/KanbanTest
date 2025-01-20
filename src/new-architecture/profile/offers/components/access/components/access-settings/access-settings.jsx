@@ -182,7 +182,15 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
       >
         {week.map((item, index) => (
           <div key={item.id} className="flex flex-col items-center" style={{ gap: px(20) }}>
-            <p style={{ fontSize: px(10), lineHeight: px(14) }}>{item.letter}</p>
+            <p
+              style={{
+                fontSize: px(15),
+                lineHeight: px(14),
+                fontWeight: index === 5 || index === 6 ? 500 : 300,
+              }}
+            >
+              {item.letter}
+            </p>
             <div>
               <Checkbox
                 checked={workdays[index] || false}
@@ -220,7 +228,15 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
       >
         {week.map((item, index) => (
           <div key={item.id} className="flex flex-col items-center" style={{ gap: px(20) }}>
-            <p style={{ fontSize: px(10), lineHeight: px(14) }}>{item.letter}</p>
+            <p
+              style={{
+                fontSize: px(15),
+                lineHeight: px(14),
+                fontWeight: index === 5 || index === 6 ? 500 : 300,
+              }}
+            >
+              {item.letter}
+            </p>
             <div>
               <Checkbox
                 checked={weekends[index] || false}
