@@ -19,6 +19,7 @@ import { CategoryTypes, PlaceTypes, ReservationStatus, TarifsTypes } from '../..
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
 import BookingCharacteristics from '../booking-characteristics';
+import { ru } from 'date-fns/locale';
 
 const TIME_FORMAT = 'HH:mm';
 
@@ -59,14 +60,9 @@ export const BookableObject = () => {
   const dataBookable = useMemo(() => {
     const getFormatedTime = date => format(subHours(date, 3), TIME_FORMAT);
 
-    const getFormatedDate = date => {
-      const formattedDate = moment(date).zone('+00:00').format('ddd, DD MMM');
-
-      const parts = formattedDate.split(' ');
-      const firstWord = parts[0].slice(0, 2).charAt(0).toUpperCase() + parts[0].slice(1, 2);
-      const secondWord = parts[1];
-      const thirdWord = parts[2].replace('.', '').slice(0, 3);
-      return `${firstWord}, ${secondWord} ${thirdWord}`;
+    const getFormattedDate = date => {
+      const [day, dayNum, month] = format(date, 'eee dd MMMM', { locale: ru }).split(' ');
+      return `${day.slice(0, 2).charAt(0).toUpperCase() + day.slice(1, 2)}, ${dayNum} ${month.slice(0, 4)}`;
     };
 
     let reservation;
@@ -142,12 +138,12 @@ export const BookableObject = () => {
       },
       dateStart: {
         title: 'РЕГИСТРАЦИЯ ЗАЕЗДА',
-        value: getFormatedDate(startDate) ?? '-',
+        value: getFormattedDate(startDate) ?? '-',
         timeValue: getFormatedTime(startDate) ?? '-',
       },
       dateEnd: {
         title: 'РЕГИСТРАЦИЯ ОТЪЕЗДА',
-        value: getFormatedDate(endDate) ?? '-',
+        value: getFormattedDate(endDate) ?? '-',
         timeValue: getFormatedTime(endDate) ?? '-',
       },
       type: {
@@ -358,6 +354,8 @@ export const BookableObject = () => {
     }
   }, []);
 
+  console.log(dataBookable);
+
   return bookingLoading === true ? (
     <LoaderComponent />
   ) : (
@@ -370,18 +368,25 @@ export const BookableObject = () => {
           height: '100%',
           backgroundImage: `url(${bgGreen})`,
           backgroundRepeat: 'no-repeat',
+          backgroundPosition: `center ${px(66)}`,
           backgroundSize: '100%',
           zIndex: -1,
         }}
       />
       <div style={{ position: 'fixed', top: 0, width: px(320), zIndex: 20 }}>
-        <Header topMargin={0} topPadding={10} showLeftBackButton={false} showHeaderTitle />
+        <Header
+          topMargin={0}
+          paddingBottom={11}
+          topPadding={10}
+          showLeftBackButton={false}
+          showHeaderTitle
+        />
       </div>
 
       <div
         className="flex flex-col items-center"
         style={{
-          paddingTop: px(74),
+          paddingTop: px(80),
           paddingRight: px(15),
           paddingLeft: px(15),
         }}
@@ -393,7 +398,7 @@ export const BookableObject = () => {
             width: px(50),
             height: px(50),
             paddingRight: px(11),
-            marginBottom: px(6),
+            marginBottom: px(14),
           }}
         >
           <Icon
@@ -404,10 +409,12 @@ export const BookableObject = () => {
           />
         </button>
         <h3
-          className="font-light"
+          className="font-light "
           style={{
             color: 'white',
             fontSize: px(20),
+            lineHeight: px(20),
+            marginBottom: px(7),
           }}
         >
           {dataBookable?.name}
@@ -418,7 +425,7 @@ export const BookableObject = () => {
             color: 'white',
             maxWidth: px(282),
             fontSize: px(10),
-            lineHeight: px(12),
+            lineHeight: px(11),
             marginBottom: px(14),
           }}
         >
@@ -430,7 +437,7 @@ export const BookableObject = () => {
             color: 'white',
             fontSize: px(15),
             lineHeight: px(18),
-            marginBottom: px(2),
+            marginBottom: px(10),
           }}
         >
           {dataBookable?.locationName?.toUpperCase()}
@@ -440,7 +447,8 @@ export const BookableObject = () => {
           style={{
             color: '#39CA1C',
             fontSize: px(15),
-            marginBottom: px(10),
+            lineHeight: px(15),
+            marginBottom: px(13),
           }}
         >
           {`${dataBookable?.sectorName?.title} ${dataBookable?.sectorName?.value}`}
@@ -457,7 +465,7 @@ export const BookableObject = () => {
               style={{
                 color: 'white',
                 fontSize: px(10),
-                lineHeight: px(10),
+                lineHeight: px(12),
               }}
             >
               {dataBookable?.dateStart?.title}

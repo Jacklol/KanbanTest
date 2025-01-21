@@ -419,9 +419,6 @@ export const SectorSelection = () => {
                 calendarData.startDate,
               );
 
-              if (filterData?.seletedTariff?.type === PeriodType.TWHOUR) {
-                return counterDaysDifference;
-              }
               return counterDaysDifference + 1;
             };
 
@@ -467,19 +464,20 @@ export const SectorSelection = () => {
             let costWithSale =
               Number(selectedPriceData?.cost) * counterDaysValue +
               Number(selectedPriceData?.cost) * costCharge * countWeekendIntervals;
+
             /**
              * Discount pryority
              */
             if (discount) {
               costWithSale =
-                Number(selectedPriceData?.cost) +
+                Number(selectedPriceData?.cost) * counterDaysValue +
                 Number(selectedPriceData?.cost) * costCharge -
                 Number(selectedPriceData?.cost) * discount;
             }
 
             if (promotion) {
               costWithSale =
-                Number(selectedPriceData?.cost) +
+                Number(selectedPriceData?.cost) * counterDaysValue +
                 Number(selectedPriceData?.cost) * costCharge -
                 Number(selectedPriceData?.cost) * promotion;
             }
@@ -498,7 +496,7 @@ export const SectorSelection = () => {
                   ?.value,
               );
 
-              customRatesWithSale += customRatesWithSale * ratesCharge;
+              customRatesWithSale += customRatesWithSale * ratesCharge * countWeekendIntervals;
 
               if (foundCustomTarif) {
                 const promotionCustom = Number(foundCustomTarif?.value?.replaceAll('%', '')) / 100;
@@ -529,8 +527,8 @@ export const SectorSelection = () => {
 
             if (filterData?.configTariff?.isCaughtValue) {
               let caughtValueWithSale =
-                Number(selectedPriceData?.caughtValue) +
-                Number(selectedPriceData?.caughtValue) * ratesCharge;
+                Number(selectedPriceData?.caughtValue) * counterDaysValue +
+                Number(selectedPriceData?.caughtValue) * ratesCharge * countWeekendIntervals;
               let sale = 1;
 
               if (
@@ -546,8 +544,8 @@ export const SectorSelection = () => {
 
               if (sale !== 1) {
                 caughtValueWithSale =
-                  Number(selectedPriceData?.caughtValue) +
-                  Number(selectedPriceData?.caughtValue) * ratesCharge -
+                  Number(selectedPriceData?.caughtValue) * counterDaysValue +
+                  Number(selectedPriceData?.caughtValue) * ratesCharge * countWeekendIntervals -
                   Number(selectedPriceData?.caughtValue) * sale;
               }
 
@@ -556,8 +554,8 @@ export const SectorSelection = () => {
 
             if (filterData?.configTariff?.withoutNorm) {
               let withoutNormValueWithSale =
-                Number(selectedPriceData?.withoutNormValue) +
-                Number(selectedPriceData?.withoutNormValue) * ratesCharge;
+                Number(selectedPriceData?.withoutNormValue) * counterDaysValue +
+                Number(selectedPriceData?.withoutNormValue) * ratesCharge * countWeekendIntervals;
               let sale = 1;
 
               if (
@@ -573,8 +571,8 @@ export const SectorSelection = () => {
 
               if (sale !== 1) {
                 withoutNormValueWithSale =
-                  Number(selectedPriceData.withoutNormValue) +
-                  Number(selectedPriceData.withoutNormValue) * ratesCharge -
+                  Number(selectedPriceData.withoutNormValue) * counterDaysValue +
+                  Number(selectedPriceData.withoutNormValue) * ratesCharge * countWeekendIntervals -
                   Number(selectedPriceData.withoutNormValue) * sale;
               }
 
@@ -583,8 +581,8 @@ export const SectorSelection = () => {
 
             if (filterData?.configTariff?.withNorm) {
               let withNormValueWithPromotion =
-                Number(selectedPriceData?.withNormValue) +
-                Number(selectedPriceData?.withNormValue) * ratesCharge;
+                Number(selectedPriceData?.withNormValue) * counterDaysValue +
+                Number(selectedPriceData?.withNormValue) * ratesCharge * countWeekendIntervals;
               let sale = 1;
 
               if (
@@ -600,8 +598,8 @@ export const SectorSelection = () => {
 
               if (sale !== 1) {
                 withNormValueWithPromotion =
-                  Number(selectedPriceData?.withNormValue) +
-                  Number(selectedPriceData?.withNormValue) * ratesCharge -
+                  Number(selectedPriceData?.withNormValue) * counterDaysValue +
+                  Number(selectedPriceData?.withNormValue) * ratesCharge * countWeekendIntervals -
                   Number(selectedPriceData?.withNormValue) * sale;
               }
 
@@ -613,7 +611,7 @@ export const SectorSelection = () => {
              */
             const countHelper = filterData?.counterHelpers ?? 0;
             let helperCostWithSale =
-              Number(selectedPriceData?.helpValue) +
+              Number(selectedPriceData?.helpValue) * counterDaysValue +
               Number(selectedPriceData?.helpValue) * (ratesCharge ?? 0);
 
             let heplersSale = 0;
@@ -628,17 +626,18 @@ export const SectorSelection = () => {
 
             if (heplersSale) {
               helperCostWithSale =
-                Number(selectedPriceData?.helpValue) +
-                Number(selectedPriceData?.helpValue) * ratesCharge -
+                Number(selectedPriceData?.helpValue) * counterDaysValue +
+                Number(selectedPriceData?.helpValue) * ratesCharge * countWeekendIntervals -
                 Number(selectedPriceData?.helpValue) * heplersSale;
             }
 
             /**
              * UnInclude dublicate:
              */
+
             if (!sectors?.find(item => item.id === section.id)) {
               const totalPrice =
-                resultTariffPrice * counterGuestsValue * counterDaysValue +
+                resultTariffPrice * counterGuestsValue +
                 costWithSale +
                 Math.round(helperCostWithSale) * countHelper;
 
@@ -661,6 +660,7 @@ export const SectorSelection = () => {
                   dateNowFormated < sectionFormated?.sectionAllowance?.openEnd
                 ) {
                   // eslint-disable-next-line unicorn/no-lonely-if
+
                   if (
                     sectionFormated?.sectionAllowance?.isBlocked &&
                     (dateNowFormated < sectionFormated?.sectionAllowance?.blockStart ||
@@ -790,6 +790,7 @@ export const SectorSelection = () => {
      * number where place:['free'] first
      * discount
      */
+
     if (sortSelectedValue === SORT_TYPES.DEFAULT.value) {
       return sectors.sort((a, b) => a.id - b.id);
     }
@@ -839,6 +840,7 @@ export const SectorSelection = () => {
     }
 
     const preFilteredSectors = sectors.filter(el => el.price > 0);
+
     if (filterData?.seletedTariff.type === PeriodType.HOUR) return preFilteredSectors;
     const { data: reservations } = objectReservations ?? {};
     const { startDate, endDate } = calendarData;
@@ -1842,8 +1844,6 @@ export const SectorSelection = () => {
 
   const isTimeSelectedIfHourTariff =
     filterData?.seletedTariff.type === PeriodType.HOUR ? multySelectSectorsTime.length : true;
-
-  console.log('filterData?.seletedTariff?.type', filterData?.seletedTariff?.type);
 
   return (
     <main>

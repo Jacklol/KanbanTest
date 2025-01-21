@@ -134,7 +134,6 @@ export const Menu = ({ activeObjectId }) => {
                     transform="translate(17 13)"
                     fill="#fff"
                     fontSize="10"
-                    fontFamily="SegoeUI-Light, Segoe UI"
                     fontWeight="300"
                     letterSpacing="0.3em"
                   >
@@ -147,7 +146,6 @@ export const Menu = ({ activeObjectId }) => {
                     transform="translate(17 28.001)"
                     fill="#fff"
                     fontSize="10"
-                    fontFamily="SegoeUI-Light, Segoe UI"
                     fontWeight="300"
                     letterSpacing="0.3em"
                   >
@@ -161,7 +159,6 @@ export const Menu = ({ activeObjectId }) => {
                   transform="translate(17 51)"
                   fill="#fff"
                   fontSize="10"
-                  fontFamily="SegoeUI-Light, Segoe UI"
                   fontWeight="300"
                   letterSpacing="0.3em"
                 >
@@ -174,7 +171,6 @@ export const Menu = ({ activeObjectId }) => {
                   transform="translate(17 66.001)"
                   fill="#fff"
                   fontSize="10"
-                  fontFamily="SegoeUI-Light, Segoe UI"
                   fontWeight="300"
                   letterSpacing="0.3em"
                 >

@@ -120,9 +120,7 @@ export const Calendar = ({
 
   const multiple = useMemo(() => defaultMultiple || ownerView, [defaultMultiple, ownerView]);
 
-  console.log('defaultMultiple', defaultMultiple);
-  console.log('multiple', multiple);
-  console.log('isNextDay', isNextDay);
+
 
   const wrapperHeight = useMemo(
     () =>

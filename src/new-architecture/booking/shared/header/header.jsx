@@ -20,6 +20,7 @@ export const Header = ({
   showLeftIconElement = true,
   topMargin = 10,
   topPadding = 0,
+  paddingBottom = 5,
   className = '',
   style,
 }) => {
@@ -37,12 +38,12 @@ export const Header = ({
     <div
       className={`flex flex-row content-center items-center justify-between ${className}`}
       style={{
-        maxHeight: px(60),
+        maxHeight: px(66),
         width: '100%',
         paddingTop: px(topPadding),
         marginTop: px(topMargin),
         paddingRight: px(28),
-        paddingBottom: px(5),
+        paddingBottom: px(paddingBottom),
         paddingLeft: px(15),
         borderColor: COLORS.veryDarkGray,
         backgroundColor: COLORS.white,
