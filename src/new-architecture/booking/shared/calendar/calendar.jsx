@@ -120,6 +120,8 @@ export const Calendar = ({
 
   const multiple = useMemo(() => defaultMultiple || ownerView, [defaultMultiple, ownerView]);
 
+
+
   const wrapperHeight = useMemo(
     () =>
       window.innerHeight -
