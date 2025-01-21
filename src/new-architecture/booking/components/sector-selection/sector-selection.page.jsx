@@ -419,9 +419,6 @@ export const SectorSelection = () => {
                 calendarData.startDate,
               );
 
-              if (filterData?.seletedTariff?.type === PeriodType.TWHOUR) {
-                return counterDaysDifference;
-              }
               return counterDaysDifference + 1;
             };
 
@@ -463,6 +460,8 @@ export const SectorSelection = () => {
 
             const promotion = Number(promotionCost?.replaceAll('%', '')) / 100;
             const discount = Number(sectionDiscount?.cost?.replaceAll('%', '')) / 100;
+
+            console.log();
 
             let costWithSale =
               Number(selectedPriceData?.cost) * counterDaysValue +
@@ -636,6 +635,9 @@ export const SectorSelection = () => {
             /**
              * UnInclude dublicate:
              */
+
+            console.log('counterDaysValue', counterDaysValue);
+
             if (!sectors?.find(item => item.id === section.id)) {
               const totalPrice =
                 resultTariffPrice * counterGuestsValue * counterDaysValue +
@@ -661,6 +663,7 @@ export const SectorSelection = () => {
                   dateNowFormated < sectionFormated?.sectionAllowance?.openEnd
                 ) {
                   // eslint-disable-next-line unicorn/no-lonely-if
+
                   if (
                     sectionFormated?.sectionAllowance?.isBlocked &&
                     (dateNowFormated < sectionFormated?.sectionAllowance?.blockStart ||
@@ -790,6 +793,7 @@ export const SectorSelection = () => {
      * number where place:['free'] first
      * discount
      */
+
     if (sortSelectedValue === SORT_TYPES.DEFAULT.value) {
       return sectors.sort((a, b) => a.id - b.id);
     }
@@ -839,6 +843,7 @@ export const SectorSelection = () => {
     }
 
     const preFilteredSectors = sectors.filter(el => el.price > 0);
+
     if (filterData?.seletedTariff.type === PeriodType.HOUR) return preFilteredSectors;
     const { data: reservations } = objectReservations ?? {};
     const { startDate, endDate } = calendarData;
@@ -1842,8 +1847,6 @@ export const SectorSelection = () => {
 
   const isTimeSelectedIfHourTariff =
     filterData?.seletedTariff.type === PeriodType.HOUR ? multySelectSectorsTime.length : true;
-
-  console.log('filterData?.seletedTariff?.type', filterData?.seletedTariff?.type);
 
   return (
     <main>
