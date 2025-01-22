@@ -1,0 +1,67 @@
+import { areIntervalsOverlapping } from 'date-fns';
+
+const tariffKeys = ['withNormValue', 'withoutNormValue', 'caughtValue', 'helpValue'];
+
+const getCustomTariffDiscount = (
+  customRateId,
+  sectionDiscount,
+  selectedPriceData,
+  customRatesWithSale,
+  filterData,
+) => {
+  const customTariff = filterData.configTariff.custumTarifData.item;
+  const tariffName = customTariff.checked && customTariff.name;
+  if (tariffName && sectionDiscount) {
+    const discountRaw = sectionDiscount.customRates.find(
+      // eslint-disable-next-line no-return-assign, no-param-reassign
+      item => (item.name = tariffName) && customRateId === item.customRateId,
+    ).value;
+    const price = customTariff.value;
+    const discount = Number(discountRaw.replaceAll('%', '')) / 100;
+    return price - price * discount;
+  }
+
+  return customRatesWithSale;
+};
+
+const parseTariffPrices = (tariffPricesRaw = {}) => {
+  const resultTariffKeys = [...tariffKeys, 'cost', 'helpValue'];
+  const tariffPrices = {};
+  // eslint-disable-next-line no-restricted-syntax
+  for (const key of resultTariffKeys) {
+    tariffPrices[key] = Number(tariffPricesRaw[key]) || 0;
+  }
+  return tariffPrices;
+};
+
+const parsePromotionsAndDiscounts = (calendarData, promotions = {}) => {
+  const { startDate, endDate } = calendarData;
+  const { periodStart, periodEnd, objectPeriodStart, objectperiodEnd, cost } = promotions;
+  const selectedCalendarInterval = { start: startDate, end: endDate };
+  const isTariffPromotionActive = areIntervalsOverlapping(selectedCalendarInterval, {
+    start: periodStart,
+    end: periodEnd,
+  });
+  const isObjectPromotionActive = areIntervalsOverlapping(selectedCalendarInterval, {
+    start: objectPeriodStart,
+    end: objectperiodEnd,
+  });
+  const filteredPromotions = {};
+  // eslint-disable-next-line no-restricted-syntax
+  for (const key of tariffKeys) {
+    const promotion = isTariffPromotionActive ? promotions[key] : null;
+    filteredPromotions[key] = promotion ? promotion.replaceAll('%', '') / 100 : null;
+  }
+  filteredPromotions.cost = isObjectPromotionActive ? cost : null;
+  return filteredPromotions;
+};
+
+const calculateResultTariffPrice = (tariffPrice, ratesCharge = 0, tariffSale = 1) =>
+  tariffPrice + tariffPrice * ratesCharge - tariffPrice * tariffSale;
+
+export {
+  calculateResultTariffPrice,
+  getCustomTariffDiscount,
+  parsePromotionsAndDiscounts,
+  parseTariffPrices,
+};

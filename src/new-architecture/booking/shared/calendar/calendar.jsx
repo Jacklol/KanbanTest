@@ -30,7 +30,6 @@ import { useDidMountEffect } from '../../../hooks';
 import { numberPx, px } from '../../../utils';
 import { Day } from './components';
 import { noTime } from './utils';
-import { is } from 'date-fns/locale';
 
 const WEEKDAYS = [
   'Понедельник',
@@ -119,8 +118,6 @@ export const Calendar = ({
   );
 
   const multiple = useMemo(() => defaultMultiple || ownerView, [defaultMultiple, ownerView]);
-
-
 
   const wrapperHeight = useMemo(
     () =>

@@ -26,6 +26,12 @@ import { Link } from 'react-router-dom';
 // eslint-disable-next-line import/no-unresolved
 import { Swiper, SwiperSlide } from 'swiper/react';
 
+import {
+  calculateResultTariffPrice,
+  getCustomTariffDiscount,
+  parsePromotionsAndDiscounts,
+  parseTariffPrices,
+} from '@/new-architecture/booking/components/sector-selection/helpers/pricesAndSalesHelper';
 import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
 import iconModeHelper from '@/new-architecture/booking/shared/icon-mode/icon-mode-helper';
 import { placeTypes } from '@/new-architecture/constants/types';
@@ -331,27 +337,6 @@ export const SectorSelection = () => {
     return weekendCount;
   }
 
-  const getCustomTariffDiscount = (
-    customRateId,
-    sectionDiscount,
-    selectedPriceData,
-    customRatesWithSale,
-  ) => {
-    const customTariff = filterData.configTariff.custumTarifData.item;
-    const tariffName = customTariff.checked && customTariff.name;
-    if (tariffName && sectionDiscount) {
-      const discountRaw = sectionDiscount.customRates.find(
-        // eslint-disable-next-line no-return-assign, no-param-reassign
-        item => (item.name = tariffName) && customRateId === item.customRateId,
-      ).value;
-      const price = customTariff.value;
-      const discount = Number(discountRaw.replaceAll('%', '')) / 100;
-      return price - price * discount;
-    }
-
-    return customRatesWithSale;
-  };
-
   const filteredSectors = useMemo(() => {
     let sectors = [];
 
@@ -449,38 +434,34 @@ export const SectorSelection = () => {
               item => item.type === filterData?.seletedTariff?.type,
             );
 
+            const { customRates } = selecterPromotionRate ?? {};
+
             const {
-              helpValue,
-              caughtValue,
-              withNormValue,
-              withoutNormValue,
-              cost: promotionCost,
-              customRates,
-            } = selecterPromotionRate ?? {};
+              withNormValue: withNormPromotion,
+              withoutNormValue: withoutNormPromotion,
+              caughtValue: caughtPromotion,
+              helpValue: helpersPromotion,
+              cost: objectPromotion,
+            } = parsePromotionsAndDiscounts(calendarData, selecterPromotionRate);
 
-            const promotion = Number(promotionCost?.replaceAll('%', '')) / 100;
-            const discount = Number(sectionDiscount?.cost?.replaceAll('%', '')) / 100;
+            const {
+              withNormValue: withNormDiscount,
+              withoutNormValue: withoutNormDiscount,
+              caughtValue: caughtDiscount,
+              helpValue: helpersDiscount,
+              cost: objectDiscount,
+            } = parsePromotionsAndDiscounts(calendarData, sectionDiscount);
 
-            let costWithSale =
-              Number(selectedPriceData?.cost) * counterDaysValue +
-              Number(selectedPriceData?.cost) * costCharge * countWeekendIntervals;
+            const { withNormValue, withoutNormValue, caughtValue, helpValue, cost } =
+              parseTariffPrices(selectedPriceData);
 
-            /**
-             * Discount pryority
-             */
-            if (discount) {
-              costWithSale =
-                Number(selectedPriceData?.cost) * counterDaysValue +
-                Number(selectedPriceData?.cost) * costCharge -
-                Number(selectedPriceData?.cost) * discount;
-            }
+            let costWithSale = cost * counterDaysValue + cost * costCharge * countWeekendIntervals;
 
-            if (promotion) {
-              costWithSale =
-                Number(selectedPriceData?.cost) * counterDaysValue +
-                Number(selectedPriceData?.cost) * costCharge -
-                Number(selectedPriceData?.cost) * promotion;
-            }
+            costWithSale = calculateResultTariffPrice(
+              costWithSale,
+              0,
+              objectPromotion || objectDiscount,
+            );
 
             let resultTariffPrice = 0;
 
@@ -521,115 +502,42 @@ export const SectorSelection = () => {
                 sectionDiscount,
                 selectedPriceData,
                 customRatesWithSale,
+                filterData,
               );
               resultTariffPrice = customRatesWithSale;
             }
 
             if (filterData?.configTariff?.isCaughtValue) {
-              let caughtValueWithSale =
-                Number(selectedPriceData?.caughtValue) * counterDaysValue +
-                Number(selectedPriceData?.caughtValue) * ratesCharge * countWeekendIntervals;
-              let sale = 1;
-
-              if (
-                sectionDiscount?.caughtValue !== null &&
-                sectionDiscount?.caughtValue !== undefined
-              ) {
-                sale = Number(sectionDiscount?.caughtValue.replaceAll('%', '')) / 100;
-              }
-
-              if (promotion) {
-                sale = Number(caughtValue?.replaceAll('%', '')) / 100;
-              }
-
-              if (sale !== 1) {
-                caughtValueWithSale =
-                  Number(selectedPriceData?.caughtValue) * counterDaysValue +
-                  Number(selectedPriceData?.caughtValue) * ratesCharge * countWeekendIntervals -
-                  Number(selectedPriceData?.caughtValue) * sale;
-              }
-
-              resultTariffPrice = caughtValueWithSale;
+              resultTariffPrice = calculateResultTariffPrice(
+                caughtValue,
+                ratesCharge,
+                caughtPromotion || caughtDiscount,
+              );
             }
 
             if (filterData?.configTariff?.withoutNorm) {
-              let withoutNormValueWithSale =
-                Number(selectedPriceData?.withoutNormValue) * counterDaysValue +
-                Number(selectedPriceData?.withoutNormValue) * ratesCharge * countWeekendIntervals;
-              let sale = 1;
-
-              if (
-                sectionDiscount?.withoutNormValue !== null &&
-                sectionDiscount?.withoutNormValue !== undefined
-              ) {
-                sale = Number(sectionDiscount?.withoutNormValue?.replaceAll('%', '')) / 100;
-              }
-
-              if (promotion) {
-                sale = Number(withoutNormValue?.replaceAll('%', '')) / 100;
-              }
-
-              if (sale !== 1) {
-                withoutNormValueWithSale =
-                  Number(selectedPriceData.withoutNormValue) * counterDaysValue +
-                  Number(selectedPriceData.withoutNormValue) * ratesCharge * countWeekendIntervals -
-                  Number(selectedPriceData.withoutNormValue) * sale;
-              }
-
-              resultTariffPrice = withoutNormValueWithSale;
+              resultTariffPrice = calculateResultTariffPrice(
+                withoutNormValue,
+                ratesCharge,
+                withoutNormPromotion || withoutNormDiscount,
+              );
             }
 
             if (filterData?.configTariff?.withNorm) {
-              let withNormValueWithPromotion =
-                Number(selectedPriceData?.withNormValue) * counterDaysValue +
-                Number(selectedPriceData?.withNormValue) * ratesCharge * countWeekendIntervals;
-              let sale = 1;
-
-              if (
-                sectionDiscount?.withNormValue !== null &&
-                sectionDiscount?.withNormValue !== undefined
-              ) {
-                sale = Number(sectionDiscount?.withNormValue?.replaceAll('%', '')) / 100;
-              }
-
-              if (promotion) {
-                sale = Number(withNormValue?.replaceAll('%', '')) / 100;
-              }
-
-              if (sale !== 1) {
-                withNormValueWithPromotion =
-                  Number(selectedPriceData?.withNormValue) * counterDaysValue +
-                  Number(selectedPriceData?.withNormValue) * ratesCharge * countWeekendIntervals -
-                  Number(selectedPriceData?.withNormValue) * sale;
-              }
-
-              resultTariffPrice = withNormValueWithPromotion;
+              resultTariffPrice = calculateResultTariffPrice(
+                withNormValue,
+                ratesCharge,
+                withNormPromotion || withNormDiscount,
+              );
             }
 
-            /**
-             * Calculate Helprs with sale(discount and promotions)
-             */
+
+            const helperCostWithSale = calculateResultTariffPrice(
+              helpValue,
+              ratesCharge,
+              helpersPromotion || helpersDiscount,
+            );
             const countHelper = filterData?.counterHelpers ?? 0;
-            let helperCostWithSale =
-              Number(selectedPriceData?.helpValue) * counterDaysValue +
-              Number(selectedPriceData?.helpValue) * (ratesCharge ?? 0);
-
-            let heplersSale = 0;
-
-            if (sectionDiscount?.helpValue !== null && sectionDiscount?.helpValue !== undefined) {
-              heplersSale = Number(sectionDiscount?.helpValue?.replaceAll('%', '')) / 100;
-            }
-
-            if (promotion) {
-              heplersSale = Number(helpValue?.replaceAll('%', '')) / 100;
-            }
-
-            if (heplersSale) {
-              helperCostWithSale =
-                Number(selectedPriceData?.helpValue) * counterDaysValue +
-                Number(selectedPriceData?.helpValue) * ratesCharge * countWeekendIntervals -
-                Number(selectedPriceData?.helpValue) * heplersSale;
-            }
 
             /**
              * UnInclude dublicate:
