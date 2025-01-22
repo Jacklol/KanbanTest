@@ -513,6 +513,9 @@ export const SectorSelection = () => {
                 customRatesWithSale,
                 filterData,
               );
+
+              console.log('customRatesWithSale', customRatesWithSale);
+
               resultTariffPrice = customRatesWithSale;
             }
 

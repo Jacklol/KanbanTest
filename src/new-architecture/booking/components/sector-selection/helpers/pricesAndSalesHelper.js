@@ -11,14 +11,17 @@ const getCustomTariffDiscount = (
 ) => {
   const customTariff = filterData.configTariff.custumTarifData.item;
   const tariffName = customTariff.checked && customTariff.name;
+
   if (tariffName && sectionDiscount) {
     const discountRaw = sectionDiscount.customRates.find(
       // eslint-disable-next-line no-return-assign, no-param-reassign
       item => (item.name = tariffName) && customRateId === item.customRateId,
-    ).value;
-    const price = customTariff.value;
-    const discount = Number(discountRaw.replaceAll('%', '')) / 100;
-    return price - price * discount;
+    )?.value;
+    if (discountRaw) {
+      const discount = Number(discountRaw.replaceAll('%', '')) / 100;
+      return customRatesWithSale - customRatesWithSale * discount;
+    }
+    return customRatesWithSale;
   }
 
   return customRatesWithSale;
