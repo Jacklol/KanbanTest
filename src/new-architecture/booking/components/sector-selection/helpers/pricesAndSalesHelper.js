@@ -56,8 +56,16 @@ const parsePromotionsAndDiscounts = (calendarData, promotions = {}) => {
   return filteredPromotions;
 };
 
-const calculateResultTariffPrice = (tariffPrice, ratesCharge = 0, tariffSale = 1) =>
-  tariffPrice + tariffPrice * ratesCharge - tariffPrice * tariffSale;
+const calculateResultTariffPrice = (
+  tariffPrice,
+  counterDays,
+  weekendCharge = 0,
+  counterWeekendDays = 0,
+  tariffSale = 0,
+) =>
+  tariffPrice * counterDays +
+  tariffPrice * weekendCharge * counterWeekendDays -
+  tariffPrice * tariffSale;
 
 export {
   calculateResultTariffPrice,

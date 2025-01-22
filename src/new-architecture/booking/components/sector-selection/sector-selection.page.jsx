@@ -77,7 +77,6 @@ import { Header } from '../../shared/header';
 import { IconInMenu } from '../../shared/icon-in-menu';
 import { Sector } from '../sector';
 
-const FORMAT_DATA_YYYY = 'YYYY-MM-DD';
 const FORMAT_TIME = 'HH:mm';
 
 const SORT_TYPES = {
@@ -375,8 +374,8 @@ export const SectorSelection = () => {
             /**
              * Weekend surcharge cost calculation
              */
-            let costCharge = 0;
-            let ratesCharge = 0;
+            let objectWeekendCharge = 0;
+            let ratesWeekendCharge = 0;
 
             const countWeekendIntervals = getWeekendIntervals(
               calendarData?.startDate,
@@ -385,11 +384,12 @@ export const SectorSelection = () => {
 
             if (countWeekendIntervals > 0) {
               if (selectedPriceData?.objectWeekendExtraCharge !== null)
-                costCharge =
+                objectWeekendCharge =
                   Number(selectedPriceData?.objectWeekendExtraCharge?.replace('%', '')) / 100;
 
               if (selectedPriceData?.weekendExtraCharge !== null)
-                ratesCharge = Number(selectedPriceData?.weekendExtraCharge?.replace('%', '')) / 100;
+                ratesWeekendCharge =
+                  Number(selectedPriceData?.weekendExtraCharge?.replace('%', '')) / 100;
             }
 
             /**
@@ -397,12 +397,20 @@ export const SectorSelection = () => {
              */
 
             const getCounterDaysDifference = (endDate, startDate) => {
-              if (!endDate && !startDate) return 1;
+              if (!endDate || !startDate) return 1;
 
-              const counterDaysDifference = differenceInDays(
-                calendarData.endDate,
-                calendarData.startDate,
-              );
+              const counterDaysDifference = differenceInDays(endDate, startDate);
+
+              if (filterData?.seletedTariff?.type === PeriodType.TWHOUR) {
+                const startDateTime = new Date(startDate);
+                const endDateTime = new Date(endDate);
+
+                // Extracting hours and minutes for specific days
+                const startTime = startDateTime.getHours() * 60 + startDateTime.getMinutes();
+                const endTime = endDateTime.getHours() * 60 + endDateTime.getMinutes();
+
+                return endTime < startTime ? counterDaysDifference + 1 : counterDaysDifference;
+              }
 
               return counterDaysDifference + 1;
             };
@@ -455,11 +463,11 @@ export const SectorSelection = () => {
             const { withNormValue, withoutNormValue, caughtValue, helpValue, cost } =
               parseTariffPrices(selectedPriceData);
 
-            let costWithSale = cost * counterDaysValue + cost * costCharge * countWeekendIntervals;
-
-            costWithSale = calculateResultTariffPrice(
-              costWithSale,
-              0,
+            const costWithSale = calculateResultTariffPrice(
+              cost,
+              counterDaysValue,
+              objectWeekendCharge,
+              countWeekendIntervals,
               objectPromotion || objectDiscount,
             );
 
@@ -477,7 +485,8 @@ export const SectorSelection = () => {
                   ?.value,
               );
 
-              customRatesWithSale += customRatesWithSale * ratesCharge * countWeekendIntervals;
+              customRatesWithSale +=
+                customRatesWithSale * ratesWeekendCharge * countWeekendIntervals;
 
               if (foundCustomTarif) {
                 const promotionCustom = Number(foundCustomTarif?.value?.replaceAll('%', '')) / 100;
@@ -490,7 +499,7 @@ export const SectorSelection = () => {
                   ).value;
 
                   const customRatesValue = Number(customRatesValueString);
-                  const weekendExtra = customRatesValue * ratesCharge;
+                  const weekendExtra = customRatesValue * ratesWeekendCharge;
                   const customRateWithWeekendExtra = customRatesValue + weekendExtra;
                   customRatesWithSale =
                     customRateWithWeekendExtra - customRatesValue * promotionCustom;
@@ -510,7 +519,9 @@ export const SectorSelection = () => {
             if (filterData?.configTariff?.isCaughtValue) {
               resultTariffPrice = calculateResultTariffPrice(
                 caughtValue,
-                ratesCharge,
+                counterDaysValue,
+                ratesWeekendCharge,
+                countWeekendIntervals,
                 caughtPromotion || caughtDiscount,
               );
             }
@@ -518,7 +529,9 @@ export const SectorSelection = () => {
             if (filterData?.configTariff?.withoutNorm) {
               resultTariffPrice = calculateResultTariffPrice(
                 withoutNormValue,
-                ratesCharge,
+                counterDaysValue,
+                ratesWeekendCharge,
+                countWeekendIntervals,
                 withoutNormPromotion || withoutNormDiscount,
               );
             }
@@ -526,15 +539,18 @@ export const SectorSelection = () => {
             if (filterData?.configTariff?.withNorm) {
               resultTariffPrice = calculateResultTariffPrice(
                 withNormValue,
-                ratesCharge,
+                counterDaysValue,
+                ratesWeekendCharge,
+                countWeekendIntervals,
                 withNormPromotion || withNormDiscount,
               );
             }
 
-
             const helperCostWithSale = calculateResultTariffPrice(
               helpValue,
-              ratesCharge,
+              counterDaysValue,
+              ratesWeekendCharge,
+              countWeekendIntervals,
               helpersPromotion || helpersDiscount,
             );
             const countHelper = filterData?.counterHelpers ?? 0;

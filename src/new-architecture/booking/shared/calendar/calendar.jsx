@@ -111,13 +111,14 @@ export const Calendar = ({
     endMinutes,
   };
 
-  // поменял знак с > на < чтобы в суточном тарифе был заезд одним днем а выезд другим, при нажатии на одну дату
+  const multiple = useMemo(() => defaultMultiple || ownerView, [defaultMultiple, ownerView]);
+
   const isNextDay = useMemo(
-    () => startHours * 60 + startMinutes > endHours * 60 + endMinutes,
+    () =>
+      startHours * 60 + startMinutes > endHours * 60 + endMinutes ||
+      (startHours * 60 + startMinutes <= endHours * 60 + endMinutes && multiple),
     [startHours, startMinutes, endHours, endMinutes],
   );
-
-  const multiple = useMemo(() => defaultMultiple || ownerView, [defaultMultiple, ownerView]);
 
   const wrapperHeight = useMemo(
     () =>
