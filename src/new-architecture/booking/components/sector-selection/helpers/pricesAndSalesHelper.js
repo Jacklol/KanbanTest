@@ -55,7 +55,8 @@ const parsePromotionsAndDiscounts = (calendarData, promotions = {}) => {
     const promotion = isTariffPromotionActive ? promotions[key] : null;
     filteredPromotions[key] = promotion ? promotion.replaceAll('%', '') / 100 : null;
   }
-  filteredPromotions.cost = isObjectPromotionActive ? cost : null;
+
+  filteredPromotions.cost = isObjectPromotionActive ? cost.replaceAll('%', '') / 100 : null;
   return filteredPromotions;
 };
 
@@ -68,7 +69,7 @@ const calculateResultTariffPrice = (
 ) =>
   tariffPrice * counterDays +
   tariffPrice * weekendCharge * counterWeekendDays -
-  tariffPrice * tariffSale;
+  tariffPrice * (tariffSale ?? 0);
 
 export {
   calculateResultTariffPrice,

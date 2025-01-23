@@ -322,25 +322,27 @@ export const Calendar = ({
   );
 
   const {
-    data: { reservations },
+    data: {
+      objectReservations: { data: reservationForObject },
+    },
   } = useBooking();
 
   const isBookingDisabledBecauseDayType = date => {
     // eslint-disable-next-line no-restricted-syntax
-    if (Array.isArray(reservations)) {
-      for (const reservation of reservations) {
-        if (reservation?.priceRate?.type === 'TWHOUR') {
-          const { startDate: reservationStartDate } = reservation;
-          if (reservationStartDate) {
-            const currentStartDate = setHours(reservationStartDate, 0);
-            const isDateReserved = isWithinInterval(date, {
-              start: currentStartDate,
-              end: reservation.endDate,
-            });
-            if (isDateReserved) return isDateReserved;
-          }
+
+    if (Array.isArray(reservationForObject)) {
+      return reservationForObject.some(reservation => {
+        const { startDate: reservationStartDate, endDate: reservationEndDate } = reservation;
+        if (reservationStartDate) {
+          const currentStartDate = setHours(reservationStartDate, 0);
+
+          return isWithinInterval(date, {
+            start: currentStartDate,
+            end: reservationEndDate,
+          });
         }
-      }
+        return false;
+      });
     }
     return false;
   };

@@ -463,6 +463,13 @@ export const SectorSelection = () => {
             const { withNormValue, withoutNormValue, caughtValue, helpValue, cost } =
               parseTariffPrices(selectedPriceData);
 
+            console.log('cost', cost);
+            console.log('counterDaysValue', counterDaysValue);
+            console.log('objectWeekendCharge', objectWeekendCharge);
+            console.log('countWeekendIntervals', countWeekendIntervals);
+            console.log('objectPromotion', objectPromotion);
+            console.log('objectDiscount', objectDiscount);
+
             const costWithSale = calculateResultTariffPrice(
               cost,
               counterDaysValue,
@@ -568,6 +575,14 @@ export const SectorSelection = () => {
                 costWithSale +
                 Math.round(helperCostWithSale) * countHelper;
 
+              console.log('resultTariffPrice', resultTariffPrice);
+              console.log('counterGuestsValue', counterGuestsValue);
+              console.log('costWithSale', costWithSale);
+              console.log('helperCostWithSale', helperCostWithSale);
+              console.log('countHelper', countHelper);
+
+              console.log(totalPrice);
+
               sectionFormated.price = Math.round(totalPrice);
               sectionFormated.selectedRatesId = selectedPriceData?.id;
               sectionFormated.priceId = section.priceId;
@@ -601,6 +616,7 @@ export const SectorSelection = () => {
                     sectors.push(sectionFormated);
                   }
                 }
+
                 if (!isObjectSearch) {
                   if (!sectionFormated?.sectionAllowance?.isBlocked) {
                     // eslint-disable-next-line unicorn/no-lonely-if
@@ -636,6 +652,7 @@ export const SectorSelection = () => {
                   }
                 }
               }
+
               /**
                * Set to array of sectors
                * separated by time depending on the tariff with changing id
@@ -710,6 +727,7 @@ export const SectorSelection = () => {
         }
       }
     }
+
     /**
      * SORT:
      * id
@@ -765,8 +783,11 @@ export const SectorSelection = () => {
         return a.promotion - b.promotion;
       });
     }
+    console.log('sectors', sectors);
 
     const preFilteredSectors = sectors.filter(el => el.price > 0);
+
+    console.log('preFilteredSectors', preFilteredSectors);
 
     if (filterData?.seletedTariff.type === PeriodType.HOUR) return preFilteredSectors;
     const { data: reservations } = objectReservations ?? {};
@@ -775,10 +796,27 @@ export const SectorSelection = () => {
       const reservationsForCurrentSector = reservations.filter(reservation =>
         reservation.sections.find(reservationSector => reservationSector.id === sector.id),
       );
+      console.log('reservationsForCurrentSector', reservationsForCurrentSector);
+
       if (reservationsForCurrentSector?.length) {
         const reservationForCurrentSector = reservationsForCurrentSector.find(reservation => {
-          const { startDate: reservedStartDate, endDate: reservedEndDate } = reservation;
-          if (reservedStartDate && reservedEndDate) {
+          const {
+            startDate: reservedStartDate,
+            endDate: reservedEndDate,
+            status: reservedStatus,
+          } = reservation;
+          if (
+            reservedStartDate &&
+            reservedEndDate &&
+            reservedStatus !== 'CANCELLED' &&
+            reservedStatus !== 'REJECTED'
+          ) {
+            console.log('reservedStatus', reservedStatus);
+            console.log('reservedStartDate', reservedStartDate);
+            console.log('reservedEndDate', reservedEndDate);
+            console.log('startDate', startDate);
+            console.log('endDate', endDate);
+
             return areIntervalsOverlapping(
               {
                 start: reservedStartDate,
@@ -1771,6 +1809,8 @@ export const SectorSelection = () => {
 
   const isTimeSelectedIfHourTariff =
     filterData?.seletedTariff.type === PeriodType.HOUR ? multySelectSectorsTime.length : true;
+
+  console.log('filteredSectors', filteredSectors);
 
   return (
     <main>
