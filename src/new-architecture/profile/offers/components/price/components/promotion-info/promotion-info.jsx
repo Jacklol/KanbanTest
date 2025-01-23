@@ -332,7 +332,7 @@ export const PromotionInfo = ({ locationType, setPromotion, priceInfo }) => {
             Период
           </p>
           <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-            Указать время работы
+            Указать время действия
           </p>
         </div>
         <PromotionPeriod start={periodStart} end={periodEnd} />
@@ -508,7 +508,7 @@ export const PromotionInfo = ({ locationType, setPromotion, priceInfo }) => {
                   Период
                 </p>
                 <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-                  Указать время работы
+                  Указать время
                 </p>
               </div>
               <PromotionPeriod start={objectPeriodStart} end={objectperiodEnd} object />

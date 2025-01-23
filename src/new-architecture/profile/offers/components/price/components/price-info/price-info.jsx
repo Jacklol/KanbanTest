@@ -406,7 +406,7 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
             Период
           </p>
           <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-            Указать время работы
+            Указать время действия
           </p>
         </div>
         <div
