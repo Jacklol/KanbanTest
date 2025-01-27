@@ -324,14 +324,23 @@ export const Calendar = ({
   const {
     data: {
       objectReservations: { data: reservationForObject },
+      selectedSectorId,
     },
   } = useBooking();
+
+  const reservationsForSector = useMemo(
+    () =>
+      reservationForObject.filter(reservations =>
+        reservations.sections.some(section => selectedSectorId === section.id),
+      ),
+    [reservationForObject, selectedSectorId],
+  );
 
   const isBookingDisabledBecauseDayType = date => {
     // eslint-disable-next-line no-restricted-syntax
 
-    if (Array.isArray(reservationForObject)) {
-      return reservationForObject.some(reservation => {
+    if (Array.isArray(reservationsForSector)) {
+      return reservationsForSector.some(reservation => {
         const { startDate: reservationStartDate, endDate: reservationEndDate } = reservation;
         if (reservationStartDate) {
           const currentStartDate = setHours(reservationStartDate, 0);
