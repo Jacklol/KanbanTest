@@ -578,7 +578,15 @@ export const Filter = () => {
               } = period ?? {};
 
               const getDisabled = () => {
-                if (selectedLocations?.type === LocationTypes.FISHING) return false;
+                if (selectedLocations?.type === LocationTypes.FISHING)
+                  return !(
+                    isCaught ||
+                    isHelp ||
+                    isWithNorm ||
+                    isWithoutNorm ||
+                    customRates?.some(cr => cr?.checked)
+                  );
+
                 if (
                   selectedLocations?.type === LocationTypes.REST ||
                   selectedLocations?.type === LocationTypes.SERVICE
