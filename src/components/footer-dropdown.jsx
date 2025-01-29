@@ -55,7 +55,7 @@ export const FooterDropdown = ({
               lineHeight: px(labelLineHeight || 26),
               color: color || '#ffffff',
             }}
-            className="font-normal"
+            className="notranslate font-normal"
           >
             {label}
           </p>
