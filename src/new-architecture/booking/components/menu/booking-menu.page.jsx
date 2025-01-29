@@ -78,7 +78,6 @@ export const BookingMenu = () => {
                 fill="none"
                 stroke="white"
                 strokeWidth="4"
-                opacity="0.298"
               />
             </svg>
           </div>
