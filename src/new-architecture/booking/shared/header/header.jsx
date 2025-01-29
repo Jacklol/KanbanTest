@@ -143,6 +143,7 @@ export const Header = ({
           <h4
             style={{
               fontSize: px(20),
+              lineHeight: px(26),
             }}
           >
             {headerTitleText || 'Бронирование'}
