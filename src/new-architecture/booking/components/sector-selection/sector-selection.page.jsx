@@ -2496,47 +2496,40 @@ export const SectorSelection = () => {
           }}
           isLine={false}
         >
-          <div>
-            <ClosePopupLine
-              style={{
-                paddingTop: px(10),
-                paddingBottom: px(0),
-                height: px(0),
-              }}
-            />
-            <Header
-              topMargin={0}
-              showCrossButton
-              showHeaderTitle
-              showLeftIconElement={false}
-              showLeftBackButton={false}
-              backHandler={() => {
-                setSortShow(false);
-              }}
-            />
-          </div>
-
+          <Header
+            topMargin={0}
+            showCrossButton
+            showHeaderTitle
+            showLeftIconElement={false}
+            showLeftBackButton={false}
+            backHandler={() => {
+              setSortShow(false);
+            }}
+          />
           <div>
             <BlueBackground />
             <div
-              className="flex justify-center"
+              className="flex items-center justify-center"
               style={{
-                paddingTop: px(29),
-                paddingBottom: px(43),
+                gap: px(10),
+                paddingTop: px(20),
+                paddingBottom: px(32),
               }}
             >
-              <div style={{ width: px(30) }}>
+              <div className="flex items-center justify-center">
                 <Icon
                   style={{
                     opacity: '50%',
                   }}
-                  type={TypesIcon.SETTINGSBOOKING}
-                  width={px(20)}
-                  height={px(19)}
-                  viewBox="0 0 20 19"
+                  type={TypesIcon.BIGSORTWHITE}
+                  width={px(24)}
+                  height={px(23.61)}
+                  viewBox="0 0 24 24"
                 />
               </div>
-              <h4 style={{ fontSize: px(32), color: 'white', opacity: '50%' }}>Сортировка</h4>
+              <h4 style={{ fontSize: px(32), lineHeight: px(43), color: 'white', opacity: '50%' }}>
+                Сортировка
+              </h4>
             </div>
 
             <div
@@ -2557,6 +2550,8 @@ export const SectorSelection = () => {
                     style={{
                       color: 'white',
                       fontSize: px(20),
+                      lineHeight: px(26),
+                      fontWeight: 400,
                       opacity: sortSelectedValue === item?.value ? '100%' : '50%',
                     }}
                   >

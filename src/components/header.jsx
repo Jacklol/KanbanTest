@@ -29,7 +29,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import { LogoIcon } from '@/new-architecture/icons';
 import { Modal } from '@/new-architecture/shared';
-import ObjectSearchForOwnerModal from '@/new-architecture/shared/object-search-for-owner-modal';
+import { ObjectSearchForOwnerModal } from '@/new-architecture/shared/object-search-for-owner-modal';
 
 export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, fixed }) => {
   const dispatch = useDispatch();
@@ -138,7 +138,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
 
           {!auth && (
             <Link className="text-black" to="/">
-              <p className="navbar__item-text whitespace-nowrap">booking.fishing</p>
+              <p className="navbar__item-text notranslate whitespace-nowrap">booking.fishing</p>
             </Link>
           )}
           {auth && (

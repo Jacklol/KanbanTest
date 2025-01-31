@@ -1,78 +1,76 @@
 .footer {
-    &__dropdowns {
+  &__dropdowns {
+    width: 100%;
+    padding: px(14) 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: px(0) px(15);
+    & .dropdown {
+      &-container {
+        cursor: pointer;
         width: 100%;
-        background-color: #001635;
-        padding: px(14) 0;
+        display: flex;
+        font-weight: 400;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        border-bottom: px(1) solid #363d45;
+        padding-top: px(14);
+        padding-bottom: px(30);
+        &.active {
+          padding-bottom: px(20);
+        }
+      }
+      &-header {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        &.active {
+          padding-bottom: px(20);
+          .footer-dropdown-svg {
+            transition: all 0.3s;
+            transform: rotate(180deg);
+            path {
+              transition: all 0.3s;
+            }
+          }
+        }
+        h3 {
+          font-size: px(20);
+          line-height: px(26);
+          font-weight: 400;
+          color: #ffffff;
+          transition: all 0.3s;
+        }
+        .footer-dropdown-svg {
+          transition: all 0.3s;
+          width: px(12);
+          height: px(7);
+        }
+      }
+      &-options {
+        width: 100%;
         display: flex;
         flex-direction: column;
         align-items: flex-start;
         justify-content: flex-start;
-       
-        padding: px(0) px(15);
-        & .dropdown {
-            &-container {
-                cursor: pointer;
-                width: 100%;
-                display: flex;
-                font-weight: 400;
-                flex-direction: column;
-                align-items: flex-start;
-                justify-content: flex-start;
-                border-bottom: px(1) solid #363d45;
-                padding-top: px(14);
-                padding-bottom: px(30);
-                &.active {
-                    padding-bottom: px(20);
-                }
-            }
-            &-header {
-                width: 100%;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                &.active {
-                    padding-bottom: px(20);
-                    .footer-dropdown-svg {
-                        transition: all 0.3s;
-                        transform: rotate(180deg);
-                        path {
-                            transition: all 0.3s;
-                        }
-                    }
-                }
-                h3 {
-                    font-size: px(20);
-                    line-height: px(26);
-                    font-weight: 400;
-                    color: #ffffff;
-                    transition: all 0.3s;
-                }
-                .footer-dropdown-svg {
-                    transition: all 0.3s;
-                    width: px(12);
-                    height: px(7);
-                }
-            }
-            &-options {
-                width: 100%;
-                display: flex;
-                flex-direction: column;
-                align-items: flex-start;
-                justify-content: flex-start;
-                a {
-                    color: #9b9b9b;
-                    margin-bottom: px(20);
-                  
-                    &:last-child {
-                        margin-bottom: px(0);
-                    }
-                    li {
-                        font-weight: 400;
-                        line-height: px(15);
-                        font-size: px(15);
-                    }
-                }
-            }
+        a {
+          color: #9b9b9b;
+          margin-bottom: px(20);
+
+          &:last-child {
+            margin-bottom: px(0);
+          }
+          li {
+            font-weight: 400;
+            line-height: px(15);
+            font-size: px(15);
+          }
         }
+      }
     }
+  }
 }
