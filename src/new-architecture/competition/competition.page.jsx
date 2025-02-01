@@ -186,7 +186,6 @@ export const CompetitionPage = () => {
               <p
                 className="... overflow-hidden text-ellipsis whitespace-nowrap text-center"
                 style={{
-                  marginBottom: px(10),
                   fontSize: px(15),
                   lineHeight: px(20),
                   paddingLeft: px(15),
@@ -202,7 +201,7 @@ export const CompetitionPage = () => {
 
             <div
               className="flex items-center justify-center"
-              style={{ gap: px(10), marginBottom: px(20) }}
+              style={{ gap: px(10), marginBottom: px(20), marginTop: px(10) }}
             >
               <BookingButton
                 onClick={openReg}

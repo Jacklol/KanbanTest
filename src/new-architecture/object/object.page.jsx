@@ -283,7 +283,7 @@ export const ObjectPage = () => {
                     {object?.name || ''}
                   </p>
                 </div>
-                {object?.EventContact?.country || object?.EventContact?.district ? (
+                {(object?.EventContact?.country || object?.EventContact?.district) && (
                   <p
                     style={{
                       marginBottom: px(10),
@@ -301,13 +301,8 @@ export const ObjectPage = () => {
                     )}
                     <span>{object?.EventContact?.district || ''}</span>
                   </p>
-                ) : (
-                  <div
-                    style={{
-                      height: px(30),
-                    }}
-                  />
                 )}
+
                 <div
                   className="flex items-center justify-center font-normal text-[#39CA1C]"
                   style={{
