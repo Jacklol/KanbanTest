@@ -5,7 +5,7 @@ import { CustomAlert, LoaderComponent } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { format, subHours } from 'date-fns';
-import moment from 'moment';
+import { ru } from 'date-fns/locale';
 import React, { useEffect, useMemo, useState } from 'react';
 import QRCode from 'react-qr-code';
 import { useDispatch } from 'react-redux';
@@ -19,7 +19,6 @@ import { CategoryTypes, PlaceTypes, ReservationStatus, TarifsTypes } from '../..
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
 import BookingCharacteristics from '../booking-characteristics';
-import { ru } from 'date-fns/locale';
 
 const TIME_FORMAT = 'HH:mm';
 
@@ -62,7 +61,7 @@ export const BookableObject = () => {
 
     const getFormattedDate = date => {
       const [day, dayNum, month] = format(date, 'eee dd MMMM', { locale: ru }).split(' ');
-      return `${day.slice(0, 2).charAt(0).toUpperCase() + day.slice(1, 2)}, ${dayNum} ${month.slice(0, 4)}`;
+      return `${day}, ${dayNum} ${month.slice(0, 4)}`;
     };
 
     let reservation;
