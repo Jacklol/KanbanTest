@@ -3,9 +3,9 @@ import { ClosePopupLine } from '@assets/svgs/close-popup-line';
 import { COLORS } from '@colors';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { isEqual, startOfDay } from 'date-fns';
+import { areIntervalsOverlapping, endOfDay, startOfDay } from 'date-fns';
 import moment from 'moment/moment';
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import {
@@ -31,51 +31,33 @@ export const CurrentReservations = () => {
     setData: setBooking,
   } = useBooking();
 
-  const isDisableSelection = true;
-
-  const [calendarData, setCalendarData] = useState({ startDate: null, endDate: null });
   const navigate = useNavigate();
+  const [controller, setController] = useState(null);
 
   const isUserOwnerObject = object ? object?.createdById === user?.id : activeType;
-  const [controller, setController] = useState(null);
-  const currentTime = new Date();
-
-  useLayoutEffect(() => {
-    if (!reservationStatus) {
-      setBooking({
-        reservationStatus: localStorage.getItem('reservation_status'),
-      });
-    }
-  }, [reservationStatus]);
-
-  useLayoutEffect(() => {
-    if (reservationStatus) {
-      localStorage.setItem('reservation_status', reservationStatus);
-    }
-  }, [reservationStatus]);
+  const today = useMemo(() => new Date(), []);
 
   useEffect(() => {
-    setCalendarData({
-      endDate: new Date(),
-      startDate: new Date(),
-    });
-  }, []);
+    if (reservationStatus) {
+      localStorage.setItem('reservation_status', reservationStatus);
+    } else {
+      const storedStatus = localStorage.getItem('reservation_status');
+      if (storedStatus) {
+        setBooking({ reservationStatus: storedStatus });
+      }
+    }
+  }, [reservationStatus, setBooking]);
 
-  const moveToReservationsPage = () => {
+  const moveToReservationsPage = useCallback(() => {
     if (activeType) {
       navigate(`/booking/${object?.id}/reservations`);
-    }
-
-    if (!activeType) {
+    } else {
       navigate('/booking/reservations');
     }
-  };
+  }, [activeType, navigate, object?.id]);
 
   const formattedReservations = useMemo(() => {
-    // eslint-disable-next-line sonarjs/no-unused-collection
-
     const reservationsFound = isUserOwnerObject ? objectReservations?.data : reservations;
-
     const filteredReservations = reservationsFound?.filter(item => {
       let isFound = false;
       if (
@@ -100,23 +82,26 @@ export const CurrentReservations = () => {
         }
 
         if (reservationStatus === ReservationStatusForMenu.UPCOMING) {
-          isFound = isFound && ReservationStatus.CONFIRMED && new Date(item.startDate) > new Date();
+          isFound =
+            isFound &&
+            item?.status === ReservationStatus.CONFIRMED &&
+            new Date(item.startDate) > today;
         }
 
         if (reservationStatus === ReservationStatusForMenu.CURRENT) {
-          return (
-            isFound &&
-            (item?.status === ReservationStatus.START ||
-              (item?.status === ReservationStatus.CONFIRMED &&
-                isEqual(startOfDay(item.endDate), startOfDay(new Date()))))
-          );
-        }
+          if (
+            item?.status !== ReservationStatus.START &&
+            item?.status !== ReservationStatus.CONFIRMED
+          ) {
+            return false;
+          }
+          const startOfToday = startOfDay(today);
+          const endOfToday = endOfDay(today);
 
-        if (calendarData?.startDate && calendarData?.endDate) {
-          isFound =
-            isFound &&
-            new Date(item.startDate) >= new Date(calendarData?.startDate) &&
-            new Date(item.startDate) <= new Date(calendarData.endDate);
+          return areIntervalsOverlapping(
+            { start: item.startDate, end: item.endDate },
+            { start: startOfToday, end: endOfToday },
+          );
         }
       }
       return isFound;
@@ -158,30 +143,45 @@ export const CurrentReservations = () => {
         gothicPeriod: CheckoutTime[sections[0].section_allowance.prefDeparture],
       };
     });
-  }, [reservations, objectReservations, calendarData, isUserOwnerObject, reservationStatus]);
+  }, [reservations, objectReservations, isUserOwnerObject, reservationStatus, today]);
 
-  const isToShowOpportunityFeed = formattedReservations?.length > 0 || isUserOwnerObject === true;
+  const handlePinClick = useCallback(
+    pin => {
+      const isDifficultPin = pin.reservations.length > 1;
 
-  const handlePinClick = useCallback(pin => {
-    const {
-      id,
-      sector: {
-        location: { eventId },
-      },
-    } = pin.reservations[0] ?? {};
+      if (isDifficultPin) {
+        console.log(pin);
 
-    navigate(`/booking/${eventId}/reservation/${id}`);
-  }, []);
+        const groupedByPinReservations = reservations.filter(reservation =>
+          pin.reservations.some(pinReservation => pinReservation.id === reservation.id),
+        );
+
+        console.log('groupedByPinReservations', groupedByPinReservations);
+
+        setBooking({
+          reservationStatus: ReservationStatusForMenu.CURRENT,
+          groupedByPinReservations,
+        });
+        moveToReservationsPage();
+      } else {
+        const {
+          id,
+          sector: {
+            location: { eventId },
+          },
+        } = pin.reservations[0] ?? {};
+        navigate(`/booking/${eventId}/reservation/${id}`);
+      }
+    },
+    [moveToReservationsPage, navigate, setBooking],
+  );
 
   const onClickChair = () => {
     if (object?.id !== undefined && object?.id !== null) {
       navigate(`/booking/${object?.id}/menu`);
       return;
     }
-
-    if (object?.id === undefined || object?.id === null) {
-      navigate(`/booking/menu`);
-    }
+    navigate(`/booking/menu`);
   };
 
   return (
@@ -193,11 +193,7 @@ export const CurrentReservations = () => {
           navigate('/user-account');
         }}
       >
-        <div
-          style={{
-            position: 'relative',
-          }}
-        >
+        <div style={{ position: 'relative' }}>
           <ClosePopupLine
             stroke="#FFF"
             style={{
@@ -209,23 +205,10 @@ export const CurrentReservations = () => {
           />
           <BlueBackground />
         </div>
-        <div
-          style={{
-            height: '100dvh',
-            overflowY: 'scroll',
-          }}
-        >
-          <div
-            style={{
-              paddingRight: px(15),
-              paddingLeft: px(15),
-            }}
-          >
+        <div style={{ height: '100dvh', overflowY: 'scroll' }}>
+          <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
             <div
-              style={{
-                paddingTop: px(14),
-                marginBottom: px(14),
-              }}
+              style={{ paddingTop: px(14), marginBottom: px(14) }}
               className="flex justify-between"
             >
               <button type="button" onClick={onClickChair}>
@@ -251,34 +234,28 @@ export const CurrentReservations = () => {
               </button>
             </div>
             <Clock
-              date={
-                calendarData?.startDate ? new Date(calendarData?.startDate.toString()) : currentTime
-              }
+              date={today}
               single={false}
               hourOvertimePayment={700}
               reservations={formattedReservations}
               onPinClick={handlePinClick}
             />
             <Calendar
-              isStartMove
-              isDisableSelection={isDisableSelection}
+              isDisableSelection
+              multiple={false}
+              autoScrollToToday
               monthsBackward={1}
               monthsUpForward={24}
-              isPreviousDates
-              value={calendarData}
+              disableReservedDates={false}
+              disablePreviousDates={false}
+              value={{ startDate: today, endDate: today }}
               ownerView
               onController={setController}
-              startTime={null}
-              endTime={null}
-              onChange={value => {
-                setCalendarData(value);
-              }}
               horizontal
-              multiple={false}
             />
           </div>
           <section className="home__ad home__ad--2">
-            <div className="container ">
+            <div className="container">
               <Link to="/" target="_blank" className="pointer-events-none">
                 <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
               </Link>
