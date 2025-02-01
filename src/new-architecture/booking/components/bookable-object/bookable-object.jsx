@@ -60,10 +60,9 @@ export const BookableObject = () => {
     const getFormatedTime = date => format(subHours(date, 3), TIME_FORMAT);
 
     const getFormattedDate = date => {
-      const [day, dayNum, month] = format(date, 'eee dd MMMM', { locale: ru }).split(' ');
-      return `${day}, ${dayNum} ${month.slice(0, 4)}`;
+      const [day, dayNum, month] = format(date, 'EEEEEE dd MMM', { locale: ru }).split(' ');
+      return `${day.charAt(0).toUpperCase()}${day.slice(1)}, ${dayNum} ${month}`;
     };
-
     let reservation;
 
     if (ticketId && !previewObjectData && reservationFromId) {
