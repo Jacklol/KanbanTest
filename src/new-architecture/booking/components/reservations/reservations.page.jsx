@@ -6,8 +6,9 @@ import { Checkbox, DatePicker } from '@components';
 import { selectionsDate } from '@constants/Component';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
+import { areIntervalsOverlapping, endOfDay, startOfDay } from 'date-fns';
 import moment from 'moment';
-import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import {
@@ -39,6 +40,127 @@ const DefaultDate = {
   month: MonthTypes[`0${(moment().month() + 1).toString()}`],
 };
 
+function getLocation(country, town) {
+  if (!country && !town) return '';
+  return town ? country : `${country},  ${town}`;
+}
+
+function getSectorData(section) {
+  if (!section) return {};
+  return {
+    ...section,
+    place: section.place?.map(el => el.name),
+    type: [...(section.place || []), ...(section.objects || [])]
+      .map(el => PlaceTypes[typeof el === 'string' ? el : el?.name])
+      .join(', '),
+  };
+}
+
+function filterByReservationStatus(item, status, today) {
+  if (
+    item?.status === ReservationStatus.PENDING ||
+    item?.type === ReservetionsTypes.PAUSE ||
+    item?.type === ReservetionsTypes.SPORT
+  ) {
+    return false;
+  }
+
+  if (
+    status === ReservationStatusForMenu.CANCELLED ||
+    status === ReservationStatusForMenu.REJECTED
+  ) {
+    return (
+      item?.status === ReservationStatus.CANCELLED || item?.status === ReservationStatus.REJECTED
+    );
+  }
+
+  if (status === ReservationStatusForMenu.PAST) {
+    return item?.status === ReservationStatus.COMPLETE;
+  }
+
+  if (status === ReservationStatusForMenu.UPCOMING) {
+    return item?.status === ReservationStatus.CONFIRMED && new Date(item.startDate) > today;
+  }
+
+  if (status === ReservationStatusForMenu.CURRENT) {
+    if (item?.status !== ReservationStatus.START && item?.status !== ReservationStatus.CONFIRMED) {
+      return false;
+    }
+    const startOfToday = startOfDay(today);
+    const endOfToday = endOfDay(today);
+
+    return areIntervalsOverlapping(
+      { start: item.startDate, end: item.endDate },
+      { start: startOfToday, end: endOfToday },
+    );
+  }
+
+  return true;
+}
+
+function filterReservations(
+  reservationsData,
+  reservationStatus,
+  dropdownValue,
+  calendarData,
+  today,
+) {
+  return (
+    reservationsData?.filter(item => {
+      let isFound = filterByReservationStatus(item, reservationStatus, today);
+
+      if (dropdownValue && dropdownValue !== 'All') {
+        isFound = isFound && item?.sections[0]?.locationId === dropdownValue;
+      }
+
+      if (calendarData?.startDate && calendarData.endDate) {
+        const startDate = new Date(calendarData.startDate);
+        const endDate = new Date(calendarData.endDate);
+        const itemDate = new Date(item.startDate);
+        isFound = isFound && itemDate >= startDate && itemDate <= endDate;
+      }
+
+      return isFound;
+    }) || []
+  );
+}
+
+function sortReservations(data, sortSelectedValue) {
+  if (!data) return [];
+
+  return [...data].sort((a, b) => {
+    if (sortSelectedValue.value === SORT_TYPES.TIME.value) {
+      return new Date(a.startDate) - new Date(b.startDate);
+    }
+    if (sortSelectedValue.value === SORT_TYPES.CONSISTENTLY.value) {
+      return a.id - b.id;
+    }
+    if (sortSelectedValue.value === SORT_TYPES.DISCOUNTS.value) {
+      return (a.sections[0]?.discount || 0) - (b.sections[0]?.discount || 0);
+    }
+    return 0;
+  });
+}
+
+function mapReservations(data) {
+  return data?.map(item => {
+    const { id, startDate, endDate, user, sections } = item ?? {};
+    const { name, surname, avatar, country, town } = user || {};
+    const sector = getSectorData(sections?.[0]);
+    sector.icon = <IconMode colorIcon={COLORS.white} sector={sector} />;
+    return {
+      id,
+      startDate: new Date(startDate),
+      endDate: new Date(endDate),
+      avatar: avatar?.url ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${avatar?.url}` : null,
+      name: name || '',
+      surname: surname || '',
+      location: getLocation(country, town),
+      sector,
+    };
+  });
+}
+
 export const ReservationPages = () => {
   const {
     setData: setBooking,
@@ -50,279 +172,183 @@ export const ReservationPages = () => {
       locations,
       reservations,
       objectReservations,
+      groupedByPinReservations,
     },
   } = useBooking();
 
   const [calendarData, setCalendarData] = useState({ startDate: null, endDate: null });
   const [controller, setController] = useState(null);
   const [sortShow, setSortShow] = useState(false);
+  const [isListReservationHorisontal, setIsListReservationHorisontal] = useState(false);
+  const [showCalendarModal, setShowCalendarModal] = useState(false);
+  const [dropdownValue, setDropdownValue] = useState('All');
+  const [sortSelectedValue, setSortSelectedValue] = useState(SORT_TYPES.TIME);
   const [showSearch, setShowSearch] = useState(false);
   const [pickerValueStart, setPickerValueStart] = useState(DefaultDate);
   const [pickerValueEnd, setPickerValueEnd] = useState(DefaultDate);
   const [dataPickerId, setDataPickerId] = useState(1);
-  const [showCalendarModal, setShowCalendarModal] = useState(false);
-  const [dropdownValue, setDropdownValue] = useState('All');
-  const [sortSelectedValue, setSortSelectedValue] = useState(SORT_TYPES.TIME);
-  const [isListReservationHorisontal, setIsListReservationHorisontal] = useState(false);
+
   const isUserOwnerObject = object ? object?.createdById === user?.id : activeType;
   const navigate = useNavigate();
+  const today = useMemo(() => new Date(), []);
 
-  useLayoutEffect(() => {
-    if (!reservationStatus) {
-      setBooking({
-        reservationStatus: localStorage.getItem('reservation_status'),
-      });
+  const onClickChair = useCallback(() => {
+    if (object?.id !== undefined && object?.id !== null) {
+      navigate(`/booking/${object?.id}/menu`);
+    } else {
+      navigate(`/booking/menu`);
     }
-  }, [reservationStatus]);
+  }, [object?.id, navigate]);
+
+  const getHeaderIcon = () => {
+    switch (reservationStatus) {
+      case ReservationStatusForMenu.UPCOMING: {
+        return (
+          <Icon
+            type={TypesIcon.BOOKING_CHEARE_BLACK}
+            viewBox="0 0 29.01 31.98"
+            width={px(29.01)}
+            height={px(31.98)}
+            fill="black"
+            color="black"
+          />
+        );
+      }
+      case ReservationStatusForMenu.CURRENT: {
+        return (
+          <div style={{ marginTop: px(-12) }}>
+            <Icon
+              type={TypesIcon.BOOKING_CHEARE_WT_MAN_BLACK}
+              viewBox="0 0 34.17 43.98"
+              width={px(34.17)}
+              height={px(43.98)}
+            />
+          </div>
+        );
+      }
+      case ReservationStatusForMenu.PAST: {
+        return (
+          <Icon
+            type={TypesIcon.BOOKING_CHEARE_ROTATE_BLACK}
+            viewBox="0 0 58 43"
+            width={px(58)}
+            height={px(43)}
+          />
+        );
+      }
+      case ReservationStatusForMenu.CANCELLED: {
+        return (
+          <Icon
+            type={TypesIcon.BOOKING_PULSE_BLACK}
+            viewBox="0 0 31.56 34.8"
+            width={px(31.56)}
+            height={px(34.8)}
+          />
+        );
+      }
+      default: {
+        return null;
+      }
+    }
+  };
 
   useLayoutEffect(() => {
     if (reservationStatus) {
       localStorage.setItem('reservation_status', reservationStatus);
-    }
-  }, [reservationStatus]);
-
-  const formattedReservations = useMemo(() => {
-    const reservationsFound = isUserOwnerObject ? objectReservations?.data : reservations;
-
-    const filteredReservations =
-      reservationsFound?.filter(item => {
-        let isFound = true;
-        if (
-          item?.status !== ReservationStatus.PENDING &&
-          item?.type !== ReservetionsTypes.PAUSE &&
-          item?.type !== ReservetionsTypes.SPORT
-        ) {
-          if (
-            reservationStatus === ReservationStatusForMenu.CANCELLED ||
-            reservationStatus === ReservationStatusForMenu.REJECTED
-          ) {
-            isFound =
-              isFound &&
-              (item?.status === ReservationStatus.CANCELLED ||
-                item?.status === ReservationStatus.REJECTED);
-          }
-
-          if (reservationStatus === ReservationStatusForMenu.PAST) {
-            isFound = isFound && item?.status === ReservationStatus.COMPLETE;
-          }
-
-          if (reservationStatus === ReservationStatusForMenu.PAST) {
-            isFound = isFound && item?.status === ReservationStatus.COMPLETE;
-          }
-
-          if (reservationStatus === ReservationStatusForMenu.UPCOMING) {
-            isFound =
-              isFound &&
-              item?.status === ReservationStatus.CONFIRMED &&
-              new Date(item.startDate) > new Date();
-          }
-
-          if (reservationStatus === ReservationStatusForMenu.CURRENT) {
-            isFound =
-              isFound &&
-              item?.status === ReservationStatus.START &&
-              new Date(item.startDate) < new Date() &&
-              new Date(item.endDate) > new Date();
-          }
-
-          if (dropdownValue && dropdownValue !== 'All') {
-            isFound = isFound && item?.sections[0]?.locationId === dropdownValue;
-          }
-
-          if (calendarData?.startDate && calendarData.endDate) {
-            isFound =
-              isFound &&
-              new Date(item.startDate) >= new Date(calendarData?.startDate) &&
-              new Date(item.startDate) <= new Date(calendarData.endDate);
-          }
-        } else {
-          isFound = false;
-        }
-        return isFound;
-      }) || [];
-
-    const sortedReservations = [...filteredReservations]?.sort((a, b) => {
-      if (sortSelectedValue?.value === SORT_TYPES.TIME.value) {
-        return new Date(a.startDate) - new Date(b.startDate);
-      }
-
-      if (sortSelectedValue?.value === SORT_TYPES.CONSISTENTLY.value) {
-        return a.id - b.id;
-      }
-
-      if (sortSelectedValue?.value === SORT_TYPES.DISCOUNTS.value) {
-        return (a.sections[0]?.discount || 0) - (b.sections[0]?.discount || 0);
-      }
-
-      return 0;
-    });
-
-    return sortedReservations?.map(item => {
-      const {
-        id,
-        startDate,
-        endDate,
-        user: { name, surname, avatar, country, town },
-        sections,
-      } = item ?? {};
-      const sector = {
-        ...sections[0],
-        place: sections[0].place?.map(el => el.name),
-        type: [...(sections[0]?.place || []), ...(sections[0]?.objects || [])]
-          .map(el => PlaceTypes[typeof el === 'string' ? el : el?.name])
-          .join(', '),
-      };
-
-      sector.icon = <IconMode colorIcon={COLORS.white} sector={sector} />;
-      let location = '';
-      if (town || country) {
-        location = town ? country : `${country},  ${town}`;
-      }
-      return {
-        id,
-        startDate: new Date(startDate),
-        endDate: new Date(endDate),
-        avatar: avatar?.url ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${avatar?.url}` : null,
-        name: name || '',
-        surname: surname || '',
-        location,
-        sector,
-      };
-    });
-  }, [
-    reservations,
-    objectReservations,
-    calendarData,
-    dropdownValue,
-    sortSelectedValue,
-    isUserOwnerObject,
-    reservationStatus,
-  ]);
-
-  const renderCalendar = horizontal => (
-    <Calendar
-      isStartMove
-      monthsBackward={
-        reservationStatus === ReservationStatusForMenu.PAST ||
-        reservationStatus === ReservationStatusForMenu.CANCELLED ||
-        reservationStatus === ReservationStatusForMenu.REJECTED
-          ? 1
-          : 0
-      }
-      monthsUpForward={24}
-      isPreviousDates
-      value={calendarData}
-      ownerView
-      onController={setController}
-      startTime={null}
-      endTime={null}
-      onChange={value => {
-        setCalendarData(value);
-      }}
-      horizontal={horizontal}
-      multiple={reservationStatus !== ReservationStatusForMenu.CURRENT}
-    />
-  );
-  const getHeaderIcon = () => {
-    if (reservationStatus === ReservationStatusForMenu.UPCOMING) {
-      return (
-        <Icon
-          type={TypesIcon.BOOKING_CHEARE_BLACK}
-          viewBox="0 0 29.01 31.98"
-          width={px(29.01)}
-          height={px(31.98)}
-          fill="black"
-          color="black"
-        />
-      );
+    } else {
+      setBooking({ reservationStatus: localStorage.getItem('reservation_status') });
     }
 
-    if (reservationStatus === ReservationStatusForMenu.CURRENT) {
-      return (
-        <div
-          style={{
-            marginTop: px(-12),
-          }}
-        >
-          <Icon
-            type={TypesIcon.BOOKING_CHEARE_WT_MAN_BLACK}
-            viewBox="0 0 34.17 43.98"
-            width={px(34.17)}
-            height={px(43.98)}
-          />
-        </div>
-      );
-    }
-
-    if (reservationStatus === ReservationStatusForMenu.PAST) {
-      return (
-        <Icon
-          type={TypesIcon.BOOKING_CHEARE_ROTATE_BLACK}
-          viewBox="0 0 58 43"
-          width={px(58)}
-          height={px(43)}
-        />
-      );
-    }
-
-    if (reservationStatus === ReservationStatusForMenu.CANCELLED) {
-      return (
-        <Icon
-          type={TypesIcon.BOOKING_PULSE_BLACK}
-          viewBox="0 0 31.56 34.8"
-          width={px(31.56)}
-          height={px(34.8)}
-        />
-      );
-    }
-
-    return null;
-  };
+    return () => {
+      setBooking({ groupedByPinReservations: undefined });
+    };
+  }, [reservationStatus, setBooking]);
 
   const locationsForDropdown = useMemo(() => {
-    if (locations) {
-      const locationWtPsevdoAll = [...locations];
-      locationWtPsevdoAll.push({ name: 'Все', id: 'All' });
-      return locationWtPsevdoAll;
-    }
-
-    return [];
+    if (!locations) return [];
+    const list = [...locations];
+    list.push({ name: 'Все', id: 'All' });
+    return list;
   }, [locations]);
+
+  const formattedReservations = useMemo(() => {
+    const dataSource =
+      groupedByPinReservations || (isUserOwnerObject ? objectReservations?.data : reservations);
+    const filtered = filterReservations(
+      dataSource,
+      reservationStatus,
+      dropdownValue,
+      calendarData,
+      today,
+    );
+
+    console.log('dataSource', groupedByPinReservations);
+
+    const sorted = sortReservations(filtered, sortSelectedValue);
+
+    return mapReservations(sorted);
+  }, [
+    groupedByPinReservations,
+    isUserOwnerObject,
+    objectReservations?.data,
+    reservations,
+    reservationStatus,
+    dropdownValue,
+    calendarData,
+    today,
+    sortSelectedValue,
+  ]);
 
   useEffect(() => {
     if (calendarData.startDate && calendarData.endDate) {
-      const start = {
-        year: moment(calendarData?.startDate).year().toString(),
-        day: moment(calendarData?.startDate).date().toString(),
-        month: MonthTypes[`0${(moment(calendarData?.startDate).month() + 1).toString()}`],
-      };
-
-      const end = {
-        year: moment(calendarData?.endDate).year().toString(),
-        day: moment(calendarData?.endDate).date().toString(),
-        month: MonthTypes[`0${(moment(calendarData?.endDate).month() + 1).toString()}`],
-      };
-
-      setPickerValueStart(start);
-      setPickerValueEnd(end);
-    }
-
-    if (calendarData.startDate === null && calendarData.endDate === null) {
+      setPickerValueStart({
+        year: moment(calendarData.startDate).year().toString(),
+        day: moment(calendarData.startDate).date().toString(),
+        month: MonthTypes[`0${(moment(calendarData.startDate).month() + 1).toString()}`],
+      });
+      setPickerValueEnd({
+        year: moment(calendarData.endDate).year().toString(),
+        day: moment(calendarData.endDate).date().toString(),
+        month: MonthTypes[`0${(moment(calendarData.endDate).month() + 1).toString()}`],
+      });
+    } else if (calendarData.startDate === null && calendarData.endDate === null) {
       setPickerValueStart(DefaultDate);
       setPickerValueEnd(DefaultDate);
     }
   }, [calendarData]);
 
-  const onClickChair = () => {
-    if (object?.id !== undefined && object?.id !== null) {
-      navigate(`/booking/${object?.id}/menu`);
-      return;
-    }
-
-    if (object?.id === undefined || object?.id === null) {
-      navigate(`/booking/menu`);
-    }
-  };
+  const renderCalendar = useCallback(
+    horizontal => (
+      <Calendar
+        autoScrollToToday
+        monthsBackward={
+          [
+            ReservationStatusForMenu.PAST,
+            ReservationStatusForMenu.CANCELLED,
+            ReservationStatusForMenu.REJECTED,
+          ].includes(reservationStatus)
+            ? 1
+            : 0
+        }
+        isDisableSelection={reservationStatus === ReservationStatusForMenu.CURRENT}
+        disableReservedDates={false}
+        monthsUpForward={24}
+        disablePreviousDates={false}
+        value={
+          reservationStatus === ReservationStatusForMenu.CURRENT
+            ? { startDate: today, endDate: today }
+            : calendarData
+        }
+        ownerView
+        onController={setController}
+        startTime={null}
+        endTime={null}
+        onChange={value => setCalendarData(value)}
+        horizontal={horizontal}
+      />
+    ),
+    [calendarData, reservationStatus],
+  );
 
   return (
     <main style={{ background: 'none', borderTopWidth: px(1), borderTopColor: COLORS.white }}>
@@ -336,25 +362,9 @@ export const ReservationPages = () => {
         leftChildElement={getHeaderIcon()}
         className="sticky top-0 z-10"
       />
-      <div
-        style={{
-          paddingRight: px(14),
-          paddingLeft: px(14),
-        }}
-      >
-        <div
-          style={{
-            paddingTop: px(14),
-            marginBottom: px(14),
-          }}
-          className="flex justify-between"
-        >
-          <button
-            type="button"
-            onClick={() => {
-              onClickChair();
-            }}
-          >
+      <div style={{ paddingRight: px(14), paddingLeft: px(14) }}>
+        <div className="flex justify-between" style={{ paddingTop: px(14), marginBottom: px(14) }}>
+          <button type="button" onClick={onClickChair}>
             <Icon
               type={TypesIcon.BOOKING_CHEARE_WT_TEXT}
               viewBox="0 0 29.1 33.31"
@@ -362,19 +372,8 @@ export const ReservationPages = () => {
               height={px(33.31)}
             />
           </button>
-          <div
-            className="flex justify-between"
-            style={{
-              width: px(159),
-            }}
-          >
-            <button
-              type="button"
-              className="opacity-50"
-              onClick={() => {
-                setSortShow(!sortShow);
-              }}
-            >
+          <div className="flex justify-between" style={{ width: px(159) }}>
+            <button type="button" className="opacity-50" onClick={() => setSortShow(!sortShow)}>
               <Icon
                 type={TypesIcon.SORT}
                 viewBox="0 0 24 23.61"
@@ -386,11 +385,9 @@ export const ReservationPages = () => {
             </button>
             <button
               type="button"
-              onClick={() => {
-                setIsListReservationHorisontal(!isListReservationHorisontal);
-              }}
+              onClick={() => setIsListReservationHorisontal(!isListReservationHorisontal)}
             >
-              {isListReservationHorisontal === true ? (
+              {isListReservationHorisontal ? (
                 <Icon
                   type={TypesIcon.HORISONTAL_WHITE_VERTICAL}
                   viewBox="0 0 8 30"
@@ -410,12 +407,7 @@ export const ReservationPages = () => {
                 />
               )}
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                navigate('/booking/menu');
-              }}
-            >
+            <button type="button" onClick={() => navigate('/booking/menu')}>
               <Icon
                 type={TypesIcon.BOOKING_CLOCK}
                 viewBox="0 0 31 31"
@@ -426,7 +418,7 @@ export const ReservationPages = () => {
           </div>
         </div>
         {!showCalendarModal && renderCalendar(true)}
-        {formattedReservations?.length <= 0 ? (
+        {formattedReservations?.length <= 0 && (
           <p
             className="text-center"
             style={{
@@ -438,23 +430,22 @@ export const ReservationPages = () => {
           >
             Ничего не найдено
           </p>
-        ) : null}
+        )}
         <ReservationList
           reservations={formattedReservations}
           horizontal={isListReservationHorisontal}
-          onReservationClick={reservation => {
+          onReservationClick={reservation =>
             navigate(
               `/booking/${reservation?.sector?.location?.eventId}/reservation/${reservation?.id}`,
-            );
-          }}
+            )
+          }
         />
       </div>
+
       {sortShow && (
         <DraggableModal
           isShowClosePopupLine={false}
-          onClose={() => {
-            setSortShow(false);
-          }}
+          onClose={() => setSortShow(false)}
           isLine={false}
         >
           <div>
@@ -467,29 +458,17 @@ export const ReservationPages = () => {
               showHeaderTitle
               showLeftIconElement={false}
               showLeftBackButton={false}
-              backHandler={() => {
-                setSortShow(false);
-              }}
+              backHandler={() => setSortShow(false)}
             />
           </div>
-          <div
-            style={{
-              paddingRight: px(15),
-              paddingLeft: px(15),
-            }}
-          >
+          <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
             <div
               className="flex justify-center"
-              style={{
-                paddingTop: px(29),
-                paddingBottom: px(20),
-              }}
+              style={{ paddingTop: px(29), paddingBottom: px(20) }}
             >
               <div style={{ width: px(30) }}>
                 <Icon
-                  style={{
-                    opacity: '50%',
-                  }}
+                  style={{ opacity: '50%' }}
                   type={TypesIcon.SETTINGSBOOKING}
                   width={px(20)}
                   height={px(19)}
@@ -498,14 +477,7 @@ export const ReservationPages = () => {
               </div>
               <h4 style={{ fontSize: px(32), color: COLORS.white, opacity: '50%' }}>Сортировка</h4>
             </div>
-            <div
-              style={{
-                marginBottom: px(33),
-              }}
-            >
-              {/*
-               * Location config:
-               */}
+            <div style={{ marginBottom: px(33) }}>
               {isUserOwnerObject && locations instanceof Object && (
                 <Dropdown
                   light
@@ -514,36 +486,30 @@ export const ReservationPages = () => {
                     value,
                   }))}
                   value={dropdownValue}
-                  onChange={value => {
-                    setDropdownValue(value);
-                  }}
+                  onChange={setDropdownValue}
                 />
               )}
             </div>
             <div>
               {Object.values(SORT_TYPES).map(item => (
                 <div
-                  key={item?.value}
+                  key={item.value}
                   className="flex flex-row items-center justify-between"
-                  style={{
-                    marginBottom: px(50),
-                  }}
+                  style={{ marginBottom: px(50) }}
                 >
                   <span
                     style={{
                       color: COLORS.white,
                       fontSize: px(20),
-                      opacity: sortSelectedValue.value === item?.value ? '100%' : '50%',
+                      opacity: sortSelectedValue.value === item.value ? '100%' : '50%',
                     }}
                   >
-                    {item?.label}
+                    {item.label}
                   </span>
                   <Checkbox
-                    checked={sortSelectedValue.value === item?.value}
-                    value={item?.value}
-                    onChange={() => {
-                      setSortSelectedValue(item);
-                    }}
+                    checked={sortSelectedValue.value === item.value}
+                    value={item.value}
+                    onChange={() => setSortSelectedValue(item)}
                   />
                 </div>
               ))}
@@ -551,6 +517,7 @@ export const ReservationPages = () => {
           </div>
         </DraggableModal>
       )}
+
       <ScrollButtonsContainer>
         <CircleButton
           icon={{
@@ -559,9 +526,7 @@ export const ReservationPages = () => {
             width: px(26.09),
             height: px(27.72),
           }}
-          onClick={() => {
-            setShowCalendarModal(!showCalendarModal);
-          }}
+          onClick={() => setShowCalendarModal(!showCalendarModal)}
         />
         <CircleButton
           icon={{
@@ -570,17 +535,14 @@ export const ReservationPages = () => {
             width: px(23.36),
             height: px(23.36),
           }}
-          onClick={() => {
-            setShowSearch(true);
-          }}
+          onClick={() => setShowSearch(true)}
         />
       </ScrollButtonsContainer>
+
       {showCalendarModal && (
         <DraggableModal
           isShowClosePopupLine={false}
-          onClose={() => {
-            setShowCalendarModal(false);
-          }}
+          onClose={() => setShowCalendarModal(false)}
           isLine={false}
         >
           <ClosePopupLine
@@ -591,9 +553,7 @@ export const ReservationPages = () => {
             }}
           />
           <Header
-            backHandler={() => {
-              setShowCalendarModal(false);
-            }}
+            backHandler={() => setShowCalendarModal(false)}
             headerTitleText="Календарь"
             topMargin={0}
             showHeaderTitle
@@ -605,19 +565,14 @@ export const ReservationPages = () => {
                 onClick={() => {
                   if (calendarData?.startDate) {
                     controller?.jumpToDate(new Date(calendarData.startDate));
-                    return;
+                  } else {
+                    controller?.jumpToDate(today);
                   }
-
-                  controller?.jumpToDate(new Date());
                 }}
-                style={{
-                  marginRight: px(-9),
-                }}
+                style={{ marginRight: px(-9) }}
               >
                 <Icon
-                  style={{
-                    opacity: '50%',
-                  }}
+                  style={{ opacity: '50%' }}
                   type={TypesIcon.CALENDAR_202_NEXT}
                   width={px(45)}
                   height={px(45)}
@@ -645,9 +600,7 @@ export const ReservationPages = () => {
                 width: px(19.59),
                 height: px(24.18),
               }}
-              onClick={() => {
-                setShowCalendarModal(!showCalendarModal);
-              }}
+              onClick={() => setShowCalendarModal(!showCalendarModal)}
             />
             <CircleButton
               icon={{
@@ -656,13 +609,12 @@ export const ReservationPages = () => {
                 width: px(27.45),
                 height: px(25.16),
               }}
-              onClick={() => {
-                controller.clear();
-              }}
+              onClick={() => controller?.clear()}
             />
           </ScrollButtonsContainer>
         </DraggableModal>
       )}
+
       <DatePicker
         singleItem={false}
         title="Календарь. Период"
@@ -679,15 +631,7 @@ export const ReservationPages = () => {
         isDatePeriod
         id={dataPickerId}
         onClick={e => {
-          if (event.target.type !== 'button' && dataPickerId === 1) {
-            setDataPickerId(0);
-          }
-
-          if (event.target.type !== 'button' && dataPickerId === 0) {
-            setDataPickerId(1);
-          }
-
-          if (event.target.type === 'button') {
+          if (e.target.type === 'button') {
             const monthMap = {
               Январь: '1',
               Февраль: '2',
@@ -704,21 +648,23 @@ export const ReservationPages = () => {
             };
 
             const startDate = moment(
-              `${pickerValueStart.year}-${monthMap[pickerValueStart.month]}-${pickerValueStart.day}`,
+              `${pickerValueStart.year}-${
+                monthMap[pickerValueStart.month]
+              }-${pickerValueStart.day}`,
               'YYYY-MM-DD',
             ).format('ddd MMM DD YYYY');
 
             const endDate = moment(
-              `${pickerValueStart.year}-${monthMap[pickerValueEnd.month]}-${pickerValueEnd.day}`,
-              'YYYY-M-DD',
+              `${pickerValueEnd.year}-${monthMap[pickerValueEnd.month]}-${pickerValueEnd.day}`,
+              'YYYY-MM-DD',
             ).format('ddd MMM DD YYYY');
 
-            const newCalendarData = {
+            setCalendarData({
               startDate: new Date(startDate),
               endDate: new Date(endDate),
-            };
-
-            setCalendarData(newCalendarData);
+            });
+          } else {
+            setDataPickerId(prev => (prev === 0 ? 1 : 0));
           }
         }}
         isLine
@@ -726,4 +672,5 @@ export const ReservationPages = () => {
     </main>
   );
 };
+
 export default ReservationPages;

@@ -5,6 +5,14 @@ import { px } from '../../../../../utils';
 const RADIUS = 145;
 const DISTANCE = 0.8;
 
+const COLORS = {
+  delayed: '#FF0000',
+  out: '#0A84FE',
+  available: '#39CA1C',
+  numberBackground: 'black',
+  defaultBackground: 'white',
+};
+
 export const ReservationPin = ({
   time,
   image,
@@ -28,6 +36,12 @@ export const ReservationPin = ({
     ],
     [angle],
   );
+
+  const backgroundColor = delayed ? COLORS.delayed : out ? COLORS.out : COLORS.available;
+  const circleBackground = out ? COLORS.out : COLORS.available;
+  const innerBackground = number && number > 1 ? COLORS.numberBackground : COLORS.defaultBackground;
+
+  console.log('circleBackground', circleBackground);
 
   return (
     <div
@@ -66,7 +80,7 @@ export const ReservationPin = ({
                   transform: `rotateZ(-45deg)`,
                   width: px(32),
                   height: px(32),
-                  background: delayed ? '#FF0000' : out ? '#0A84FE' : '#39CA1C',
+                  background: backgroundColor,
                 }}
               />
             </div>
@@ -75,14 +89,14 @@ export const ReservationPin = ({
               style={{
                 height: px(32),
                 padding: px(1.5),
-                background: out ? '#0A84FE' : '#39CA1C',
+                background: circleBackground,
               }}
             >
               <div
                 className="isolate flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-black"
                 style={{
                   transform: `rotateZ(${180 - angle}deg)`,
-                  background: number && number > 1 ? 'black' : 'white',
+                  background: innerBackground,
                 }}
               >
                 {number && number > 1 ? (

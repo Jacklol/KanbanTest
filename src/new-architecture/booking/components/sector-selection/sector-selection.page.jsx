@@ -2100,7 +2100,7 @@ export const SectorSelection = () => {
                 <>
                   {isShowCalendar && !showCalendarModal && (
                     <Calendar
-                      isStartMove
+                      autoScrollToToday
                       monthsBackward={0}
                       monthsUpForward={24}
                       startTime={startTime}
