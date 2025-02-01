@@ -3,7 +3,7 @@
 /* eslint-disable no-unused-expressions */
 /* eslint-disable unicorn/no-array-callback-reference */
 /* eslint-disable no-restricted-syntax */
-import { addMinutes, differenceInMinutes, format, isEqual } from 'date-fns';
+import { addMinutes, differenceInMinutes, format, isEqual, startOfDay } from 'date-fns';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useDeepCompareMemo } from 'use-deep-compare';
 
@@ -148,13 +148,15 @@ export const Clock = React.memo(
     const [selectedToShow, setSelectedToShow] = useState(null);
     const [reservationTime, setReservationTime] = useState(null);
 
+    const today = new Date();
+
     const date = useMemo(
-      () => noTime(props?.date ?? new Date()),
+      () => noTime(props?.date ?? today),
       [props?.date?.getFullYear?.(), props?.date?.getMonth?.(), props?.date?.getDate?.()],
     );
 
     const isReservationDelayed = reservation => {
-      const now = new Date();
+      const now = today;
 
       return (
         differenceInMinutes(
@@ -169,29 +171,45 @@ export const Clock = React.memo(
         ) > 0
       );
     };
+    console.log('reservations', reservations);
 
     const [pins, pinsIn, pinsOut] = useDeepCompareMemo(() => {
       if (single) return [[], [], []];
 
       const reservationsByTime = reservations.reduce((acc, reservation) => {
-        const startKey = format(reservation.startDate, 'hh:mm');
-        const endKey = format(reservation.endDate, 'hh:mm');
-        acc[startKey] = [...(acc[startKey] || []), reservation];
-        acc[endKey] = [...(acc[endKey] || []), reservation];
+        if (isEqual(startOfDay(reservation.startDate), startOfDay(reservation.endDate))) {
+          const endKey = format(reservation.endDate, 'hh:mm');
+          acc[endKey] = [...(acc[endKey] || []), reservation];
+          const startKey = format(reservation.startDate, 'hh:mm');
+          acc[startKey] = [...(acc[startKey] || []), reservation];
+        } else if (isEqual(date, startOfDay(reservation.endDate))) {
+          const endKey = format(reservation.endDate, 'hh:mm');
+          acc[endKey] = [...(acc[endKey] || []), reservation];
+        } else {
+          const startKey = format(reservation.startDate, 'hh:mm');
+          acc[startKey] = [...(acc[startKey] || []), reservation];
+        }
+
         return acc;
       }, {});
 
+      console.log('reservationsByTime', reservationsByTime);
+
       return Object.entries(reservationsByTime).reduce(
-        (acc, [time, r]) => {
-          const timeReservationsIn = r.filter(
-            reservation =>
-              format(reservation.startDate, 'hh:mm') === time &&
-              isEqual(noTime(date), noTime(reservation.startDate)),
+        (acc, [time, reservs]) => {
+          const timeReservationsIn = reservs.filter(reservation =>
+            format(reservation.startDate, 'hh:mm') === time &&
+            isEqual(startOfDay(reservation.startDate), startOfDay(reservation.endDate))
+              ? isEqual(date, startOfDay(reservation.startDate)) &&
+                isEqual(date, startOfDay(reservation.endDate))
+              : format(reservation.startDate, 'hh:mm') === time &&
+                date >= noTime(reservation.startDate) &&
+                date <= noTime(reservation.endDate),
           );
-          const timeReservationsOut = r.filter(
+          const timeReservationsOut = reservs.filter(
             reservation =>
               format(reservation.endDate, 'hh:mm') === time &&
-              isEqual(noTime(date), noTime(reservation.endDate)),
+              isEqual(date, noTime(reservation.endDate)),
           );
 
           if (timeReservationsOut?.length) {
@@ -256,6 +274,10 @@ export const Clock = React.memo(
       [pinsOut],
     );
 
+    console.log('pins', pins);
+    console.log('pinsIn', pinsIn);
+    console.log('pinsOut', pinsOut);
+
     const reservation = useDeepCompareMemo(
       () => (single ? reservations[0] : null),
       [reservations, single],
@@ -272,7 +294,7 @@ export const Clock = React.memo(
     );
 
     const handleSetReservationTime = useCallback(() => {
-      const now = new Date();
+      const now = today;
 
       const difference = differenceInMinutes(
         new Date(

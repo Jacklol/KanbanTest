@@ -30,7 +30,6 @@ import { useDidMountEffect } from '../../../hooks';
 import { numberPx, px } from '../../../utils';
 import { Day } from './components';
 import { noTime } from './utils';
-import { is } from 'date-fns/locale';
 
 const WEEKDAYS = [
   'Понедельник',
@@ -58,23 +57,24 @@ const MONTHS = [
 ];
 
 export const Calendar = ({
-  events = [],
-  ownerView,
-  multiple: defaultMultiple,
-  horizontal,
-  startTime,
-  endTime,
-  onChange,
-  onWeekChange,
-  monthsUpForward = 24,
-  monthsBackward = 24,
-  onController,
-  value,
-  isPreviousDates = false,
-  offsetTop: wrapperOffsetTop = 0,
-  noScroll = false,
-  isStartMove = false,
-  isDisableSelection = false,
+  events = [], // Список событий (мероприятий, бронирований)
+  ownerView, // Включает режим владельца (если владелец может бронировать дни, забронированные пользователями)
+  multiple: allowMultipleSelection, // Разрешает выбор диапазона дат
+  horizontal, // Горизонтальная ориентация календаря
+  startTime, // Время начала доступности бронирования
+  endTime, // Время окончания доступности бронирования
+  onChange, // Колбэк при изменении выбранных дат
+  onWeekChange, // Колбэк при смене недели
+  monthsUpForward = 24, // Количество будущих месяцев, доступных для выбора
+  monthsBackward = 24, // Количество прошлых месяцев, доступных для выбора
+  onController, // Управление внешними методами (например, принудительный скролл к дате)
+  value, // Выбранные даты (начальная и конечная)
+  wrapperOffsetTop = 0, // Смещение для корректного скролла
+  disableScroll = false, // Отключение прокрутки
+  autoScrollToToday, // Автоматический переход к сегодняшнему дню при загрузке
+  isDisableSelection = false, // Запрет выбора дат
+  disablePreviousDates = true, // Блокировка выбора прошедших дат
+  disableReservedDates = true, // Блокировка дат, занятых в бронировании
 }) => {
   const wrapperRef = useRef(null);
   const [monthsSwiper, setMonthsSwiper] = useState(null);
@@ -118,9 +118,10 @@ export const Calendar = ({
     [startHours, startMinutes, endHours, endMinutes],
   );
 
-  const multiple = useMemo(() => defaultMultiple || ownerView, [defaultMultiple, ownerView]);
-
-
+  const multiple = useMemo(
+    () => allowMultipleSelection || ownerView,
+    [allowMultipleSelection, ownerView],
+  );
 
   const wrapperHeight = useMemo(
     () =>
@@ -239,29 +240,34 @@ export const Calendar = ({
     (date, smooth = true) => {
       if (horizontal) {
         if (monthsSwiper) {
-          const activeMonthIndex = monthsByWeeks.findIndex(
-            month => month.number === date.getMonth() && month.year === date.getFullYear(),
+          const activeMonthIndex = monthsByWeeks.findIndex(month =>
+            month.weeks.some(week => week.some(day => isEqual(day.date, noTime(date)))),
           );
+          if (activeMonthIndex === -1) return;
+
           const activeWeekIndex = monthsByWeeks[activeMonthIndex].weeks.findIndex(week =>
             week.some(day => isEqual(day.date, noTime(date))),
           );
 
-          if (monthsSwiper) {
-            monthsSwiper?.slideTo?.(activeMonthIndex);
-          }
+          monthsSwiper.slideTo?.(activeMonthIndex);
+
           if (weeksSwipersArray?.length) {
-            weeksSwipersArray?.[activeMonthIndex]?.slideTo?.(activeWeekIndex);
-            if (onWeekChange)
-              onWeekChange?.(monthsByWeeks[activeMonthIndex].weeks[activeWeekIndex]);
+            weeksSwipersArray[activeMonthIndex].slideTo?.(activeWeekIndex);
+            if (onWeekChange) {
+              onWeekChange(monthsByWeeks[activeMonthIndex].weeks[activeWeekIndex]);
+            }
           }
         }
       } else {
+        const foundMonth = months.find(m => m.days.some(d => isEqual(d.date, noTime(date))));
+        if (!foundMonth) return;
+
         document
-          ?.querySelector?.(`#month-${date?.getMonth?.()}-${date?.getFullYear?.()}`)
-          ?.scrollIntoView?.({ behavior: smooth ? 'smooth' : 'instant' });
+          .querySelector(`#month-${foundMonth.number}-${foundMonth.year}`)
+          ?.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant' });
       }
     },
-    [horizontal, monthsByWeeks, monthsSwiper, weeksSwipersArray],
+    [horizontal, monthsByWeeks, monthsSwiper, weeksSwipersArray, onWeekChange, months],
   );
 
   const handleSelectDate = useCallback(
@@ -330,6 +336,7 @@ export const Calendar = ({
   const isBookingDisabledBecauseDayType = date => {
     // eslint-disable-next-line no-restricted-syntax
     if (Array.isArray(reservations)) {
+      // eslint-disable-next-line no-restricted-syntax
       for (const reservation of reservations) {
         if (reservation?.priceRate?.type === 'TWHOUR') {
           const { startDate: reservationStartDate } = reservation;
@@ -349,34 +356,35 @@ export const Calendar = ({
 
   const isDayDisabled = useCallback(
     ({ events: dayEvents, nextDayEvents, date }) =>
-      (differenceInDays(date, today) < 0 && !isPreviousDates) ||
-      isBookingDisabledBecauseDayType(date) ||
-      (isNextDay ? [...dayEvents, ...nextDayEvents] : dayEvents).some(event => {
-        if (ownerView && event.canOwnerBook) {
-          return false;
-        }
+      disableReservedDates &&
+      ((differenceInDays(date, today) < 0 && disablePreviousDates) ||
+        isBookingDisabledBecauseDayType(date) ||
+        (isNextDay ? [...dayEvents, ...nextDayEvents] : dayEvents).some(event => {
+          if (ownerView && event.canOwnerBook) {
+            return false;
+          }
 
-        const selectedInterval = {
-          start: new Date(
-            date.getFullYear(),
-            date.getMonth(),
-            date.getDate(),
-            startHours,
-            startMinutes,
-          ),
-          end: addDays(
-            new Date(date.getFullYear(), date.getMonth(), date.getDate(), endHours, endMinutes),
-            isNextDay ? 1 : 0,
-          ),
-        };
+          const selectedInterval = {
+            start: new Date(
+              date.getFullYear(),
+              date.getMonth(),
+              date.getDate(),
+              startHours,
+              startMinutes,
+            ),
+            end: addDays(
+              new Date(date.getFullYear(), date.getMonth(), date.getDate(), endHours, endMinutes),
+              isNextDay ? 1 : 0,
+            ),
+          };
 
-        const eventInterval = {
-          start: event.canBookFirstDay ? event.startDate : noTime(event.startDate),
-          end: event.canBookLastDay ? event.endDate : noTime(addDays(event.endDate, 1)),
-        };
+          const eventInterval = {
+            start: event.canBookFirstDay ? event.startDate : noTime(event.startDate),
+            end: event.canBookLastDay ? event.endDate : noTime(addDays(event.endDate, 1)),
+          };
 
-        return areIntervalsOverlapping(selectedInterval, eventInterval);
-      }),
+          return areIntervalsOverlapping(selectedInterval, eventInterval);
+        })),
     [startHours, endHours, startMinutes, endMinutes, ownerView],
   );
 
@@ -412,7 +420,7 @@ export const Calendar = ({
   }, [ownerView, multiple]);
 
   useEffect(() => {
-    if (isStartMove) {
+    if (autoScrollToToday) {
       jumpToDate(today, false);
     }
   }, [today, jumpToDate]);
@@ -458,7 +466,7 @@ export const Calendar = ({
         style={{
           height: horizontal ? 'unset' : wrapperHeight,
           paddingBottom: px(24),
-          overflowY: noScroll ? 'hidden' : horizontal ? 'unset' : 'auto',
+          overflowY: disableScroll ? 'hidden' : horizontal ? 'unset' : 'auto',
           overflowX: 'visible',
           marginLeft: px(-5),
           marginRight: px(-10),
