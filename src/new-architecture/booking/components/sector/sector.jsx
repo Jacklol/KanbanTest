@@ -5,6 +5,8 @@ import COLORS from '@colors';
 import { getTariffPromotion } from '@helpers/booking/promotions';
 import { px } from '@utils';
 import { areIntervalsOverlapping } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
+import moment from 'moment';
 import React, { useEffect, useMemo, useState } from 'react';
 
 import { INITIAL_STATE } from '../../constants';
@@ -67,19 +69,36 @@ export const Sector = ({
     const selectedSection = selectedLocation?.promotions?.find(item =>
       item.sections.find(i => i.id === id),
     );
+    const { timeZone } = selectedLocation;
     const currentPromotion = selectedSection?.rates?.find(rate => rate.type === selectedRange);
     const { periodStart, periodEnd, objectPeriodStart, objectperiodEnd, cost } =
       currentPromotion || {};
+    let compareStartDate = startDate;
+    let compareEndDate = endDate;
+    let comparePeriodStart = toZonedTime(periodStart, timeZone);
+    let comparePeriodEnd = toZonedTime(periodEnd, timeZone);
+    let compareObjectPeriodStart = toZonedTime(objectPeriodStart, timeZone);
+    let compareObjectPeriodEnd = toZonedTime(objectperiodEnd, timeZone);
+    if (filterData?.seletedTariff.type === 'HOUR') {
+      compareStartDate = moment(startDate).startOf('day').toString();
+      compareEndDate = moment(compareEndDate).startOf('day').toString();
+      comparePeriodStart = moment(comparePeriodStart).startOf('day').toString();
+      comparePeriodEnd = moment(comparePeriodEnd).startOf('day').toString();
+      compareObjectPeriodStart = moment(compareObjectPeriodStart).startOf('day').toString();
+      compareObjectPeriodEnd = moment(compareObjectPeriodEnd).startOf('day').toString();
+    }
     const isPromotionActiveNow = areIntervalsOverlapping(
       {
-        start: startDate,
-        end: endDate || startDate,
+        start: compareStartDate,
+        end: compareEndDate || compareStartDate,
       },
-      { start: periodStart, end: periodEnd },
+      { start: comparePeriodStart, end: comparePeriodEnd },
+      { inclusive: true },
     );
     const isObjectPromotionActiveNow = areIntervalsOverlapping(
-      { start: startDate, end: endDate || startDate },
-      { start: objectPeriodStart, end: objectperiodEnd },
+      { start: compareStartDate, end: compareEndDate || compareStartDate },
+      { start: compareObjectPeriodStart, end: compareObjectPeriodEnd },
+      { inclusive: true },
     );
     let promo = 0;
     if (isDateSelected && isPromotionActiveNow) {

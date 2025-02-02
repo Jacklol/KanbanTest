@@ -4,6 +4,8 @@ import { getTariffPromotion } from '@helpers/booking/promotions';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { isWithinInterval } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
+import moment from 'moment/moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -107,13 +109,33 @@ export const Filter = () => {
     const promotions = selectedLocations?.promotions.at(0)?.rates;
     const allPromotions = promotions?.find(rate => rate.type === selectedTariff.type);
     if (allPromotions) {
+      const { timeZone } = locations;
       const { periodStart, periodEnd, objectPeriodStart, objectperiodEnd } = allPromotions;
-      const today = new Date();
-      const isPromotionActiveNow = isWithinInterval(today, { start: periodStart, end: periodEnd });
-      const isObjectPromotionActiveNow = isWithinInterval(today, {
-        start: objectPeriodStart,
-        end: objectperiodEnd,
-      });
+      let today = new Date();
+      let comparePeriodStart = toZonedTime(periodStart, timeZone);
+      let comparePeriodEnd = toZonedTime(periodEnd, timeZone);
+      let compareObjectPeriodStart = toZonedTime(objectPeriodStart, timeZone);
+      let compareObjectPeriodEnd = toZonedTime(objectperiodEnd, timeZone);
+      if (filterData?.seletedTariff.type === 'HOUR') {
+        today = moment(today).startOf('day').toString();
+        comparePeriodStart = moment(comparePeriodStart).startOf('day').toString();
+        comparePeriodEnd = moment(comparePeriodEnd).startOf('day').toString();
+        compareObjectPeriodStart = moment(compareObjectPeriodStart).startOf('day').toString();
+        compareObjectPeriodEnd = moment(compareObjectPeriodEnd).startOf('day').toString();
+      }
+      const isPromotionActiveNow = isWithinInterval(
+        today,
+        { start: comparePeriodStart, end: comparePeriodEnd },
+        { inclusive: true },
+      );
+      const isObjectPromotionActiveNow = isWithinInterval(
+        today,
+        {
+          start: compareObjectPeriodStart,
+          end: compareObjectPeriodEnd,
+        },
+        { inclusive: true },
+      );
       return getTariffPromotion(
         allPromotions,
         isCaughtValue,
@@ -284,28 +306,31 @@ export const Filter = () => {
 
   const icons = useMemo(() => {
     const isFoundElementType = type => !!allSections?.some(el => type.includes(el.type));
-    if (allSections)
-      for (const section of allSections) {
-        section.rates = selectedLocations?.prices?.find(
-          price => price?.id === section?.priceId,
-        ).rates;
-      }
+    allSections?.map(section => {
+      // eslint-disable-next-line no-param-reassign
+      section.rates = selectedLocations?.prices?.find(
+        price => price?.id === section?.priceId,
+      ).rates;
+      return section;
+    });
 
-    // Главное изменение — убираем проверку (rate.isCaught, rate.isWithNorm и т.д.) в случае FISHING:
+    // eslint-disable-next-line array-callback-return,consistent-return
     const filteredSections = allSections?.filter(section => {
       if (selectedTariff?.type) {
         if (selectedLocations.type === LocationTypes.FISHING) {
-          return section.rates.some(rate => rate.type === selectedTariff?.type);
-        }
-        if (selectedLocations.type !== LocationTypes.FISHING) {
-          const isPositiveCost = val => {
-            if (!val) return false;
-            const num = Number(val);
-            return !Number.isNaN(num) && num > 0;
-          };
           return section.rates.some(
-            rate => rate.type === selectedTariff?.type && isPositiveCost(rate.cost),
+            rate =>
+              (rate.isCaught ||
+                rate.isWithNorm ||
+                rate.isWithoutNorm ||
+                rate.isHelp ||
+                rate.customRates.find(customRate => customRate.checked)) &&
+              rate.type === selectedTariff?.type,
           );
+        }
+
+        if (selectedLocations.type !== LocationTypes.FISHING) {
+          return section.rates.some(rate => rate.type === selectedTariff?.type && rate.cost > 0);
         }
       }
     });
@@ -578,7 +603,15 @@ export const Filter = () => {
               } = period ?? {};
 
               const getDisabled = () => {
-                if (selectedLocations?.type === LocationTypes.FISHING) return false;
+                if (selectedLocations?.type === LocationTypes.FISHING)
+                  return !(
+                    isCaught ||
+                    isHelp ||
+                    isWithNorm ||
+                    isWithoutNorm ||
+                    customRates?.some(cr => cr?.checked)
+                  );
+
                 if (
                   selectedLocations?.type === LocationTypes.REST ||
                   selectedLocations?.type === LocationTypes.SERVICE
