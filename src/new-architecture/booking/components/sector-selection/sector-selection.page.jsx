@@ -28,7 +28,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 
 import {
   calculateResultTariffPrice,
-  getCustomTariffDiscount,
+  getCustomTariffDiscountAndPromotion,
   parsePromotionsAndDiscounts,
   parseTariffPrices,
 } from '@/new-architecture/booking/components/sector-selection/helpers/pricesAndSalesHelper';
@@ -444,13 +444,20 @@ export const SectorSelection = () => {
 
             const { customRates } = selecterPromotionRate ?? {};
 
+            const timeZone = locationSelected?.timeZone || 'Europe/Moscow';
+
             const {
               withNormValue: withNormPromotion,
               withoutNormValue: withoutNormPromotion,
               caughtValue: caughtPromotion,
               helpValue: helpersPromotion,
               cost: objectPromotion,
-            } = parsePromotionsAndDiscounts(calendarData, selecterPromotionRate);
+            } = parsePromotionsAndDiscounts(
+              calendarData,
+              selecterPromotionRate,
+              filterData?.seletedTariff?.type,
+              timeZone,
+            );
 
             const {
               withNormValue: withNormDiscount,
@@ -458,7 +465,12 @@ export const SectorSelection = () => {
               caughtValue: caughtDiscount,
               helpValue: helpersDiscount,
               cost: objectDiscount,
-            } = parsePromotionsAndDiscounts(calendarData, sectionDiscount);
+            } = parsePromotionsAndDiscounts(
+              calendarData,
+              sectionDiscount,
+              filterData?.seletedTariff?.type,
+              timeZone,
+            );
 
             const { withNormValue, withoutNormValue, caughtValue, helpValue, cost } =
               parseTariffPrices(selectedPriceData);
@@ -506,14 +518,19 @@ export const SectorSelection = () => {
                 }
               }
 
-              customRatesWithSale = getCustomTariffDiscount(
+              console.log('1', customRatesWithSale);
+
+              customRatesWithSale = getCustomTariffDiscountAndPromotion(
                 customRateId,
                 sectionDiscount,
+                selecterPromotionRate,
                 selectedPriceData,
                 customRatesWithSale,
                 filterData,
+                timeZone,
+                calendarData,
               );
-
+              console.log('2', customRatesWithSale);
               resultTariffPrice = customRatesWithSale;
             }
 

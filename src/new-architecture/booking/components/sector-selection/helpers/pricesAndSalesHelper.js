@@ -1,27 +1,93 @@
 import { areIntervalsOverlapping } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
+import moment from 'moment/moment';
 
 const tariffKeys = ['withNormValue', 'withoutNormValue', 'caughtValue', 'helpValue'];
 
-const getCustomTariffDiscount = (
+const isPromotionAndDiscountActive = (
+  calendarData,
+  promotions = {},
+  selectedTariffType,
+  timeZone,
+) => {
+  const { startDate, endDate } = calendarData;
+  const { periodStart, periodEnd, objectPeriodStart, objectperiodEnd } = promotions;
+  let compareStartDate = startDate;
+  let compareEndDate = endDate;
+  let comparePeriodStart = toZonedTime(periodStart, timeZone);
+  let comparePeriodEnd = toZonedTime(periodEnd, timeZone);
+  let compareObjectPeriodStart = toZonedTime(objectPeriodStart, timeZone);
+  let compareObjectPeriodEnd = toZonedTime(objectperiodEnd, timeZone);
+  if (selectedTariffType === 'HOUR') {
+    compareStartDate = moment(startDate).startOf('day').toString();
+    compareEndDate = moment(compareEndDate).startOf('day').toString();
+    comparePeriodStart = moment(comparePeriodStart).startOf('day').toString();
+    comparePeriodEnd = moment(comparePeriodEnd).startOf('day').toString();
+    compareObjectPeriodStart = moment(compareObjectPeriodStart).startOf('day').toString();
+    compareObjectPeriodEnd = moment(compareObjectPeriodEnd).startOf('day').toString();
+  }
+  const selectedCalendarInterval = { start: compareStartDate, end: compareEndDate };
+  const isTariffPromotionActive = areIntervalsOverlapping(selectedCalendarInterval, {
+    start: comparePeriodStart,
+    end: comparePeriodEnd,
+  });
+  const isObjectPromotionActive = areIntervalsOverlapping(selectedCalendarInterval, {
+    start: compareObjectPeriodStart,
+    end: compareObjectPeriodEnd,
+  });
+
+  return { isTariffPromotionActive, isObjectPromotionActive };
+};
+
+const getCustomTariffDiscountAndPromotion = (
   customRateId,
   sectionDiscount,
+  sectionPromotion,
   selectedPriceData,
   customRatesWithSale,
   filterData,
+  timeZone,
+  calendarData,
 ) => {
   const customTariff = filterData.configTariff.custumTarifData.item;
   const tariffName = customTariff.checked && customTariff.name;
 
-  if (tariffName && sectionDiscount) {
+  const selectedTariffType = filterData?.seletedTariff?.type;
+
+  const { isTariffPromotionActive: isTariffDiscountActive } = isPromotionAndDiscountActive(
+    calendarData,
+    sectionDiscount,
+    selectedTariffType,
+    timeZone,
+  );
+
+  const { isTariffPromotionActive } = isPromotionAndDiscountActive(
+    calendarData,
+    sectionPromotion,
+    selectedTariffType,
+    timeZone,
+  );
+
+  if (tariffName && sectionDiscount && isTariffDiscountActive) {
     const discountRaw = sectionDiscount.customRates.find(
       // eslint-disable-next-line no-return-assign, no-param-reassign
       item => (item.name = tariffName) && customRateId === item.customRateId,
     )?.value;
-    if (discountRaw) {
-      const discount = Number(discountRaw.replaceAll('%', '')) / 100;
+    const discount = discountRaw ? Number(discountRaw.replaceAll('%', '')) / 100 : 0;
+    if (discount) {
       return customRatesWithSale - customRatesWithSale * discount;
     }
-    return customRatesWithSale;
+  }
+
+  if (tariffName && sectionPromotion && isTariffPromotionActive) {
+    const promotionRaw = sectionPromotion.customRates.find(
+      // eslint-disable-next-line no-return-assign, no-param-reassign
+      item => (item.name = tariffName) && customRateId === item.customRateId,
+    )?.value;
+    const promotion = promotionRaw ? Number(promotionRaw.replaceAll('%', '')) / 100 : 0;
+    if (promotion) {
+      return customRatesWithSale - customRatesWithSale * promotion;
+    }
   }
 
   return customRatesWithSale;
@@ -37,18 +103,19 @@ const parseTariffPrices = (tariffPricesRaw = {}) => {
   return tariffPrices;
 };
 
-const parsePromotionsAndDiscounts = (calendarData, promotions = {}) => {
-  const { startDate, endDate } = calendarData;
-  const { periodStart, periodEnd, objectPeriodStart, objectperiodEnd, cost } = promotions;
-  const selectedCalendarInterval = { start: startDate, end: endDate };
-  const isTariffPromotionActive = areIntervalsOverlapping(selectedCalendarInterval, {
-    start: periodStart,
-    end: periodEnd,
-  });
-  const isObjectPromotionActive = areIntervalsOverlapping(selectedCalendarInterval, {
-    start: objectPeriodStart,
-    end: objectperiodEnd,
-  });
+const parsePromotionsAndDiscounts = (
+  calendarData,
+  promotions = {},
+  selectedTariffType,
+  timeZone,
+) => {
+  const { isTariffPromotionActive, isObjectPromotionActive } = isPromotionAndDiscountActive(
+    calendarData,
+    promotions,
+    selectedTariffType,
+    timeZone,
+  );
+  const { cost } = promotions;
   const filteredPromotions = {};
   // eslint-disable-next-line no-restricted-syntax
   for (const key of tariffKeys) {
@@ -66,14 +133,17 @@ const calculateResultTariffPrice = (
   weekendCharge = 0,
   counterWeekendDays = 0,
   tariffSale = 0,
-) =>
-  tariffPrice * counterDays +
-  tariffPrice * weekendCharge * counterWeekendDays -
-  tariffPrice * (tariffSale ?? 0);
+) => {
+  const afterSalePrice = tariffPrice - tariffPrice * (tariffSale ?? 0);
+  const afterWeekendChargePrice =
+    afterSalePrice + afterSalePrice * weekendCharge * counterWeekendDays;
+  return afterWeekendChargePrice * counterDays;
+};
 
 export {
   calculateResultTariffPrice,
-  getCustomTariffDiscount,
+  getCustomTariffDiscountAndPromotion,
+  isPromotionAndDiscountActive,
   parsePromotionsAndDiscounts,
   parseTariffPrices,
 };
