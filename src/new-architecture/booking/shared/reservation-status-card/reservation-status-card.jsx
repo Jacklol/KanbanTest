@@ -25,8 +25,6 @@ const NOTIFICATION_TEXT = {
 };
 
 export const ReservationStatusCard = ({ reserve }) => {
-  console.log('reserve', reserve);
-
   const navigate = useNavigate();
   const [now, setNow] = useState(new Date());
   useEffect(() => {
@@ -39,9 +37,6 @@ export const ReservationStatusCard = ({ reserve }) => {
     () => new Date(moment(reserve?.startDate).subtract(3, 'hours')),
     [reserve?.startDate],
   );
-
-  console.log('currentTime', currentTime);
-  console.log('startTime', startTime);
 
   const cancellationTime = new Date(reserve?.cancellationDate);
 

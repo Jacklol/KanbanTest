@@ -154,13 +154,9 @@ export const CurrentReservations = () => {
       const isDifficultPin = pin.reservations.length > 1;
 
       if (isDifficultPin) {
-        console.log(pin);
-
         const groupedByPinReservations = reservations.filter(reservation =>
           pin.reservations.some(pinReservation => pinReservation.id === reservation.id),
         );
-
-        console.log('groupedByPinReservations', groupedByPinReservations);
 
         setBooking({
           reservationStatus: ReservationStatusForMenu.CURRENT,
