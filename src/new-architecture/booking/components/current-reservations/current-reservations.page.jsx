@@ -56,8 +56,12 @@ export const CurrentReservations = () => {
     }
   }, [activeType, navigate, object?.id]);
 
+  // !REMOVE костыль с юзером
+
   const formattedReservations = useMemo(() => {
-    const reservationsFound = isUserOwnerObject ? objectReservations?.data : reservations;
+    const reservationsFound = isUserOwnerObject
+      ? objectReservations?.data.map(reservation => ({ ...reservation, user }))
+      : reservations;
     const filteredReservations = reservationsFound?.filter(item => {
       let isFound = false;
       if (

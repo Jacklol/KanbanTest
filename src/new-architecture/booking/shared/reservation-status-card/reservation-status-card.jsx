@@ -25,12 +25,18 @@ const NOTIFICATION_TEXT = {
 };
 
 export const ReservationStatusCard = ({ reserve }) => {
+  console.log('reserve', reserve);
+
   const navigate = useNavigate();
   const currentTime = new Date();
   const startTime = useMemo(
     () => new Date(moment(reserve?.startDate).subtract(3, 'hours')),
     [reserve?.startDate],
   );
+
+  console.log('currentTime', currentTime);
+  console.log('startTime', startTime);
+
   const cancellationTime = new Date(reserve?.cancellationDate);
 
   const [showRejectAlert, setShowRejectAlert] = useState(false);
@@ -47,10 +53,7 @@ export const ReservationStatusCard = ({ reserve }) => {
     updateFunction: updateBookingFunc,
   } = useBooking();
 
-  const timeDifferenceStartCurrent = useMemo(
-    () => startTime - currentTime,
-    [startTime, currentTime],
-  );
+  const isReservationStarted = currentTime > startTime;
 
   const hoursUntil = useMemo(
     () => Math.trunc((startTime - currentTime) / (1000 * 60 * 60)),
@@ -98,7 +101,7 @@ export const ReservationStatusCard = ({ reserve }) => {
       style={{
         width: px(140),
         height: px(
-          (reserve?.status === ReservationStatus.CONFIRMED && timeDifferenceStartCurrent < 0) ||
+          (reserve?.status === ReservationStatus.CONFIRMED && isReservationStarted) ||
             reserve?.status === ReservationStatus.START
             ? 250
             : 388,
@@ -261,7 +264,7 @@ export const ReservationStatusCard = ({ reserve }) => {
         </>
       )}
       {/* Предстоящее */}
-      {reserve?.status === ReservationStatus.CONFIRMED && timeDifferenceStartCurrent > 0 && (
+      {reserve?.status === ReservationStatus.CONFIRMED && !isReservationStarted && (
         <>
           <div style={{ marginBottom: px(40), opacity: 0.3 }}>
             <Icon viewBox="0 0 41 41" width={px(41)} height={px(41)} type={TypesIcon.REDCLOSEMIN} />
@@ -366,7 +369,7 @@ export const ReservationStatusCard = ({ reserve }) => {
       )}
 
       {/* CURRENT */}
-      {((reserve?.status === ReservationStatus.CONFIRMED && timeDifferenceStartCurrent < 0) ||
+      {((reserve?.status === ReservationStatus.CONFIRMED && isReservationStarted) ||
         reserve?.status === ReservationStatus.START) && (
         <>
           <div style={{ marginBottom: px(19) }}>
@@ -397,7 +400,9 @@ export const ReservationStatusCard = ({ reserve }) => {
               lineHeight: px(20),
               color: '#ffffff',
             }}
-            onClick={() => setIsShowPickerTime(true)}
+            onClick={() => {
+              if (reserve?.status !== ReservationStatus.START) setIsShowPickerTime(true);
+            }}
           >
             ЗАДЕРЖКА
           </p>
