@@ -28,6 +28,12 @@ export const ReservationStatusCard = ({ reserve }) => {
   console.log('reserve', reserve);
 
   const navigate = useNavigate();
+  const [now, setNow] = useState(new Date());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
   const currentTime = new Date();
   const startTime = useMemo(
     () => new Date(moment(reserve?.startDate).subtract(3, 'hours')),
@@ -79,10 +85,6 @@ export const ReservationStatusCard = ({ reserve }) => {
   const refundedSum = useMemo(() => {
     const timeBetweenStartAndCancel = (startTime - cancellationTime) / (1000 * 60 * 60);
     // TODO: add logic sum refund
-    /* if (timeBetweenStartAndCancel < +reserve?.sections?.[0]?.section_allowance?.refund0) return {};
-    if (timeBetweenStartAndCancel < +reserve?.sections?.[0]?.section_allowance?.refund50) return 0;
-    if (timeBetweenStartAndCancel < +reserve?.sections?.[0]?.section_allowance?.refund75) return 0;
-    if (timeBetweenStartAndCancel < +reserve?.sections?.[0]?.section_allowance?.refund100) return 0; */
     return 0;
   }, [JSON.stringify(reserve)]);
 
@@ -94,6 +96,12 @@ export const ReservationStatusCard = ({ reserve }) => {
       ) / object?.EventReview?.length,
     [object?.id],
   );
+
+  // Таймер отсчета задержки от начала брони
+  const elapsedMinutes = Math.floor((now - startTime) / 60000);
+  const remainingDelay = Math.max(delayTime - elapsedMinutes, 0);
+  const remainingDelayHours = Math.floor(remainingDelay / 60);
+  const remainingDelayMinutes = remainingDelay % 60;
 
   return (
     <div
@@ -160,7 +168,6 @@ export const ReservationStatusCard = ({ reserve }) => {
               <div>
                 <CircleButton
                   onClick={async () => {
-                    // eslint-disable-next-line no-unused-expressions
                     isGuestBlocked
                       ? await unblockUser(object?.id, reserve?.user?.id)
                       : await blockUser(object?.id, reserve?.user?.id);
@@ -198,7 +205,7 @@ export const ReservationStatusCard = ({ reserve }) => {
                   width={px(34, 17)}
                   height={px(41)}
                   type={TypesIcon.HEADERBELL}
-                  fill="#39CA1C"
+                  fill="#39ca1c"
                 />
               </div>
               <div
@@ -378,7 +385,7 @@ export const ReservationStatusCard = ({ reserve }) => {
               width={px(34, 17)}
               height={px(41)}
               type={TypesIcon.HEADERBELL}
-              fill="#39CA1C"
+              fill="#39ca1c"
             />
           </div>
           <p
@@ -425,43 +432,45 @@ export const ReservationStatusCard = ({ reserve }) => {
             button
             isLine
           />
-          {reserve?.status === ReservationStatus.CONFIRMED ? (
-            <p
-              className="flex items-end"
+          <p
+            className="flex items-end"
+            style={{
+              gap: px(6),
+              marginBottom: px(13),
+              fontSize: px(20),
+              lineHeight: px(27),
+              color: '#FF0A0A',
+            }}
+          >
+            <span>
+              {remainingDelayHours < 10 ? `0${remainingDelayHours}` : remainingDelayHours}
+            </span>
+            <span
               style={{
-                gap: px(6),
-                marginBottom: px(13),
-                fontSize: px(20),
-                lineHeight: px(27),
-                color: '#FF0A0A',
+                fontSize: px(6),
+                lineHeight: px(13),
+                fontWeight: 400,
+                color: '#05FCDD',
+                opacity: 0.5,
               }}
             >
-              <span>{delayTime >= 60 ? delayTime / 60 : 0}</span>
-              <span
-                style={{
-                  fontSize: px(6),
-                  lineHeight: px(13),
-                  fontWeight: 400,
-                  color: '#05FCDD',
-                  opacity: 0.5,
-                }}
-              >
-                ч.
-              </span>
-              <span>{delayTime === 30 ? delayTime : 0}</span>
-              <span
-                style={{
-                  fontSize: px(6),
-                  lineHeight: px(13),
-                  fontWeight: 400,
-                  color: '#05FCDD',
-                  opacity: 0.5,
-                }}
-              >
-                мин.
-              </span>
-            </p>
-          ) : null}
+              ч.
+            </span>
+            <span>
+              {remainingDelayMinutes < 10 ? `0${remainingDelayMinutes}` : remainingDelayMinutes}
+            </span>
+            <span
+              style={{
+                fontSize: px(6),
+                lineHeight: px(13),
+                fontWeight: 400,
+                color: '#05FCDD',
+                opacity: 0.5,
+              }}
+            >
+              мин.
+            </span>
+          </p>
         </>
       )}
       {/* REJECTED / CANCELLED */}
@@ -581,17 +590,6 @@ export const ReservationStatusCard = ({ reserve }) => {
               РУБ.
             </span>
           </p>
-          {/* <p style={{ marginBottom: px(23), fontSize: px(10), lineHeight: px(14) }}>
-            ВОЗВРАТ ПОДТВЕРЖДЕН
-          </p>
-          <div>
-            <Icon
-              viewBox="0 0 32.988 41.772"
-              width={px(19.59)}
-              height={px(24.81)}
-              type={TypesIcon.CONFIRMGREEN}
-            />
-          </div> */}
         </>
       )}
       {showRejectAlert && (
