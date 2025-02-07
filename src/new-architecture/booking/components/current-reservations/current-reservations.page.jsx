@@ -56,8 +56,12 @@ export const CurrentReservations = () => {
     }
   }, [activeType, navigate, object?.id]);
 
+  // !REMOVE костыль с юзером
+
   const formattedReservations = useMemo(() => {
-    const reservationsFound = isUserOwnerObject ? objectReservations?.data : reservations;
+    const reservationsFound = isUserOwnerObject
+      ? objectReservations?.data.map(reservation => ({ ...reservation, user }))
+      : reservations;
     const filteredReservations = reservationsFound?.filter(item => {
       let isFound = false;
       if (
@@ -150,13 +154,9 @@ export const CurrentReservations = () => {
       const isDifficultPin = pin.reservations.length > 1;
 
       if (isDifficultPin) {
-        console.log(pin);
-
         const groupedByPinReservations = reservations.filter(reservation =>
           pin.reservations.some(pinReservation => pinReservation.id === reservation.id),
         );
-
-        console.log('groupedByPinReservations', groupedByPinReservations);
 
         setBooking({
           reservationStatus: ReservationStatusForMenu.CURRENT,

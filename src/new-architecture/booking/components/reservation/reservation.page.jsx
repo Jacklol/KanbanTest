@@ -23,14 +23,27 @@ export const ReservationPage = () => {
   const { id, ticketId } = useParams();
   const navigate = useNavigate();
   const {
-    data: { reservationFromId, activeType, loading },
+    data: { reservationFromId, activeType, loading, ...data },
     updateFunction: updateBookingFunc,
   } = useBooking();
+
+  console.log(reservationFromId);
+
+  const checkoutPenalty =
+    reservationFromId?.sections?.[0].type === 'FISHING'
+      ? reservationFromId?.priceRate.checkoutPenalty
+      : reservationFromId?.priceRate.objectCheckoutPenalty;
+
+  const checkoutTimeLimit =
+    reservationFromId?.sections?.[0].type === 'FISHING'
+      ? reservationFromId?.priceRate.checkoutTimeLimit
+      : reservationFromId?.priceRate.objectCheckoutTimeLimit;
 
   const [guest, setGuest] = useState();
   const [reserve, setReserve] = useState();
 
   const currentTime = new Date();
+
   const startTime = useMemo(
     () => new Date(moment(reserve?.startDate).subtract(3, 'hours')),
     [reserve?.startDate],
@@ -42,16 +55,15 @@ export const ReservationPage = () => {
     [startTime, currentTime],
   );
 
-  const computedGothicPeriod = useMemo(() => {
+  const checkoutDelayMinutes = useMemo(() => {
     if (reservationFromId?.completeDate && !reservationFromId?.isPenalty) {
-      const date = new Date(
-        `${reservationFromId?.completeDate?.slice(0, 10)}T${reservationFromId?.completeDate?.slice(11)}.000000Z`,
+      const actualCheckout = new Date(
+        `${reservationFromId.completeDate.slice(0, 10)}T${reservationFromId.completeDate.slice(11)}.000000Z`,
       );
+      const plannedCheckout = new Date(moment(reservationFromId.endDate).subtract(3, 'hours'));
 
-      if (date - new Date(moment(reservationFromId?.endDate).subtract(3, 'hours')) < 0) return -1;
-      return Math.floor(
-        (date - new Date(moment(reservationFromId?.endDate).subtract(3, 'hours'))) / (1000 * 60),
-      );
+      if (actualCheckout < plannedCheckout) return -1;
+      return Math.floor((actualCheckout - plannedCheckout) / (1000 * 60));
     }
     return 0;
   }, [JSON.stringify(reservationFromId)]);
@@ -86,7 +98,31 @@ export const ReservationPage = () => {
   useEffect(() => {
     setGuest(reservationFromId?.user);
     setReserve(reservationFromId);
-  }, [JSON.stringify(reservationFromId)]);
+  }, [reservationFromId]);
+
+  console.log('checkoutPenalty', checkoutPenalty);
+
+  const reservationOvertimePeriod =
+    reservationFromId?.status === ReservationStatus.COMPLETE
+      ? reservationFromId.isPenalty
+        ? (reservationFromId.penalty / checkoutPenalty) * CheckoutTime[checkoutTimeLimit]
+        : 0
+      : CheckoutTime[checkoutTimeLimit];
+
+  const benefitCheckoutMinutes =
+    CheckoutTime[reservationFromId?.sections[0]?.section_allowance.prefDeparture];
+
+  const reservationGothicPeriod = (() => {
+    if (checkoutDelayMinutes > 0 && checkoutDelayMinutes < benefitCheckoutMinutes) {
+      return checkoutDelayMinutes;
+    }
+    if (checkoutDelayMinutes < 0) {
+      return 0;
+    }
+    return benefitCheckoutMinutes;
+  })();
+
+  console.log('reservationFromId', reservationFromId);
 
   return (
     <>
@@ -138,38 +174,22 @@ export const ReservationPage = () => {
                 date={currentTime}
                 single
                 status={reservationFromId?.status}
-                hourOvertimePayment={reservationFromId.priceRate?.objectCheckoutPenalty}
+                hourOvertimePayment={checkoutPenalty}
                 endTime={moment(reservationFromId?.endDate).subtract(3, 'hours').toISOString()}
                 reservations={[
                   {
                     penaltyPaymentDate: reservationFromId?.penaltyPaymentDate,
-                    overtimePeriod:
-                      reservationFromId?.status === ReservationStatus.COMPLETE
-                        ? reservationFromId.isPenalty
-                          ? (reservationFromId.penalty /
-                              reservationFromId.priceRate.checkoutPenalty) *
-                            CheckoutTime[reservationFromId?.priceRate?.objectCheckoutTimeLimit]
-                          : 0
-                        : CheckoutTime[reservationFromId?.priceRate?.objectCheckoutTimeLimit],
-                    gothicPeriod:
-                      computedGothicPeriod > 0 &&
-                      computedGothicPeriod <
-                        CheckoutTime[
-                          reservationFromId?.sections[0]?.section_allowance.prefDeparture
-                        ]
-                        ? computedGothicPeriod
-                        : computedGothicPeriod < 0
-                          ? 0
-                          : CheckoutTime[
-                              reservationFromId?.sections[0]?.section_allowance.prefDeparture
-                            ],
+                    overtimePeriod: reservationOvertimePeriod,
+
+                    gothicPeriod: reservationGothicPeriod,
+
                     endDate,
                     id: reservationFromId?.id,
                     startDate: new Date(
                       moment(reservationFromId?.startDate).subtract(3, 'hours').toISOString(),
                     ),
-                    objectCheckoutTimeLimit:
-                      CheckoutTime[reservationFromId.priceRate?.objectCheckoutTimeLimit],
+                    // по возможности не переименовывать objectCheckoutTimeLimit чтобы не отьебнуло в другом месте
+                    objectCheckoutTimeLimit: CheckoutTime[checkoutTimeLimit],
                   },
                 ]}
               />

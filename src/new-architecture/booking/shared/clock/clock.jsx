@@ -171,7 +171,6 @@ export const Clock = React.memo(
         ) > 0
       );
     };
-    console.log('reservations', reservations);
 
     const [pins, pinsIn, pinsOut] = useDeepCompareMemo(() => {
       if (single) return [[], [], []];
@@ -192,8 +191,6 @@ export const Clock = React.memo(
 
         return acc;
       }, {});
-
-      console.log('reservationsByTime', reservationsByTime);
 
       return Object.entries(reservationsByTime).reduce(
         (acc, [time, reservs]) => {
@@ -274,10 +271,6 @@ export const Clock = React.memo(
       [pinsOut],
     );
 
-    console.log('pins', pins);
-    console.log('pinsIn', pinsIn);
-    console.log('pinsOut', pinsOut);
-
     const reservation = useDeepCompareMemo(
       () => (single ? reservations[0] : null),
       [reservations, single],
@@ -294,19 +287,7 @@ export const Clock = React.memo(
     );
 
     const handleSetReservationTime = useCallback(() => {
-      const now = today;
-
-      const difference = differenceInMinutes(
-        new Date(
-          date.getFullYear(),
-          date.getMonth(),
-          date.getDate(),
-          now.getHours(),
-          now.getMinutes(),
-        ),
-        reservation?.startDate,
-      );
-
+      const difference = differenceInMinutes(new Date(), reservation?.startDate);
       setReservationTime(difference);
     }, [date, reservation]);
 
@@ -322,6 +303,8 @@ export const Clock = React.memo(
 
       return () => clearInterval(intervalId);
     }, [reservation]);
+
+    console.log('reservation', reservation);
 
     const [reservationOvertime, overtimePayment] = useMemo(() => {
       if (!reservation) {
@@ -348,6 +331,10 @@ export const Clock = React.memo(
         value ? Math.ceil(hourOvertimePayment * (maxOvertimePayment / 60)) : 0,
       ];
     }, [reservation, reservationTime]);
+
+    console.log('reservationOvertime', reservationOvertime);
+
+    console.log('overtimePayment', overtimePayment);
 
     const showDate = useMemo(
       () =>

@@ -329,6 +329,7 @@ export const Calendar = ({
     [multiple, isNextDay, startDate, endDate],
   );
 
+  // неправильно, отсортировать по секторам
   const {
     data: { reservations },
   } = useBooking();
