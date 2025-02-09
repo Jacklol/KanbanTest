@@ -1,14 +1,89 @@
-import { areIntervalsOverlapping } from 'date-fns';
+import {
+  addDays,
+  eachDayOfInterval,
+  getDay,
+  getOverlappingDaysInIntervals,
+  isWithinInterval,
+} from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment/moment';
 
 const tariffKeys = ['withNormValue', 'withoutNormValue', 'caughtValue', 'helpValue'];
 
-const isPromotionAndDiscountActive = (
+const getWeekendIntervals = (startDate, endDate, weekendDays) => {
+  if (!startDate && !endDate) return 0;
+
+  const isWeekend = day => !!weekendDays[day === 0 ? 6 : day - 1]; // Преобразование 0 (воскресенье) в 6, остальные смещаем на -1
+
+  const days = eachDayOfInterval({ start: startDate, end: endDate });
+
+  if (days.length === 1) {
+    const singleDay = getDay(days[0]);
+    return isWeekend(singleDay) ? 1 : 0;
+  }
+
+  let weekendDaysCount = 0;
+
+  for (let i = 0; i < days.length - 1; i++) {
+    const currentDay = getDay(days[i]);
+    const nextDay = getDay(addDays(days[i], 1));
+
+    const currentIsWeekend = isWeekend(currentDay);
+    const nextIsWeekend = isWeekend(nextDay);
+
+    if (currentIsWeekend && nextIsWeekend) {
+      weekendDaysCount++;
+      // eslint-disable-next-line sonarjs/no-duplicated-branches
+    } else if (currentIsWeekend && !nextIsWeekend) {
+      weekendDaysCount++;
+    }
+  }
+
+  return weekendDaysCount;
+};
+
+const getDaysInPromotionCountHelper = (
+  startDate,
+  endDate,
+  promotionStartDate,
+  promotionEndDate,
+  weekendDays,
+) => {
+  const selectedCalendarInterval = { start: startDate, end: endDate };
+  const promotionInterval = { start: promotionStartDate, end: promotionEndDate };
+  let weekendDaysCount = 0;
+  const isStartOfSelectedPeriodInPromotion = isWithinInterval(startDate, promotionInterval);
+  const isEndOfSelectedPeriodInPromotion = isWithinInterval(endDate, promotionInterval);
+  // Если выбранный период полностью входит в период акции
+  if (isStartOfSelectedPeriodInPromotion && isEndOfSelectedPeriodInPromotion) {
+    weekendDaysCount = getWeekendIntervals(startDate, endDate, weekendDays);
+  }
+  // Если старт выбранного периода входит в период акции, а конец выбранного периода не входит в период акции
+  else if (isStartOfSelectedPeriodInPromotion && !isEndOfSelectedPeriodInPromotion) {
+    weekendDaysCount = getWeekendIntervals(startDate, promotionEndDate, weekendDays);
+  }
+  // Если старт выбранного периода не входит в период акции, а конец выбранного периода входит в период акции
+  else if (!isStartOfSelectedPeriodInPromotion && isEndOfSelectedPeriodInPromotion) {
+    weekendDaysCount = getWeekendIntervals(promotionStartDate, endDate, weekendDays);
+  }
+  // Если в выбранный период акции нет
+  else {
+    return null;
+  }
+  const workDaysCount =
+    getOverlappingDaysInIntervals(promotionInterval, selectedCalendarInterval) - weekendDaysCount;
+  return {
+    workDaysCount,
+    weekendDaysCount,
+  };
+};
+
+const getDaysInPromotionCount = (
   calendarData,
   promotions = {},
   selectedTariffType,
   timeZone,
+  weekendDays,
 ) => {
   const { startDate, endDate } = calendarData;
   const { periodStart, periodEnd, objectPeriodStart, objectperiodEnd } = promotions;
@@ -18,7 +93,7 @@ const isPromotionAndDiscountActive = (
   let comparePeriodEnd = toZonedTime(periodEnd, timeZone);
   let compareObjectPeriodStart = toZonedTime(objectPeriodStart, timeZone);
   let compareObjectPeriodEnd = toZonedTime(objectperiodEnd, timeZone);
-  if (selectedTariffType === 'HOUR') {
+  if (selectedTariffType !== 'HOUR') {
     compareStartDate = moment(startDate).startOf('day').toString();
     compareEndDate = moment(compareEndDate).startOf('day').toString();
     comparePeriodStart = moment(comparePeriodStart).startOf('day').toString();
@@ -26,17 +101,21 @@ const isPromotionAndDiscountActive = (
     compareObjectPeriodStart = moment(compareObjectPeriodStart).startOf('day').toString();
     compareObjectPeriodEnd = moment(compareObjectPeriodEnd).startOf('day').toString();
   }
-  const selectedCalendarInterval = { start: compareStartDate, end: compareEndDate };
-  const isTariffPromotionActive = areIntervalsOverlapping(selectedCalendarInterval, {
-    start: comparePeriodStart,
-    end: comparePeriodEnd,
-  });
-  const isObjectPromotionActive = areIntervalsOverlapping(selectedCalendarInterval, {
-    start: compareObjectPeriodStart,
-    end: compareObjectPeriodEnd,
-  });
-
-  return { isTariffPromotionActive, isObjectPromotionActive };
+  const tariffDaysInPromotion = getDaysInPromotionCountHelper(
+    compareStartDate,
+    compareEndDate,
+    comparePeriodStart,
+    comparePeriodEnd,
+    weekendDays,
+  );
+  const objectDaysInPromotion = getDaysInPromotionCountHelper(
+    compareStartDate,
+    compareEndDate,
+    compareObjectPeriodStart,
+    compareObjectPeriodEnd,
+    weekendDays,
+  );
+  return { tariffDaysInPromotion, objectDaysInPromotion };
 };
 
 const getCustomTariffDiscountAndPromotion = (
@@ -48,27 +127,33 @@ const getCustomTariffDiscountAndPromotion = (
   filterData,
   timeZone,
   calendarData,
+  weekendDays,
 ) => {
   const customTariff = filterData.configTariff.custumTarifData.item;
   const tariffName = customTariff.checked && customTariff.name;
 
   const selectedTariffType = filterData?.seletedTariff?.type;
 
-  const { isTariffPromotionActive: isTariffDiscountActive } = isPromotionAndDiscountActive(
-    calendarData,
-    sectionDiscount,
-    selectedTariffType,
-    timeZone,
-  );
+  /*
+  const { tariffDaysInPromotion: overlappingTariffDiscountDaysInPromotion } =
+    getDaysInPromotionCount(
+      calendarData,
+      sectionDiscount,
+      selectedTariffType,
+      timeZone,
+      weekendDays,
+    );
 
-  const { isTariffPromotionActive } = isPromotionAndDiscountActive(
+  const { overlappingDaysInPromotion } = getDaysInPromotionCount(
     calendarData,
     sectionPromotion,
     selectedTariffType,
     timeZone,
+    weekendDays,
   );
+*/
 
-  if (tariffName && sectionDiscount && isTariffDiscountActive) {
+  if (tariffName && sectionDiscount && false) {
     const discountRaw = sectionDiscount.customRates.find(
       // eslint-disable-next-line no-return-assign, no-param-reassign
       item => (item.name = tariffName) && customRateId === item.customRateId,
@@ -79,7 +164,7 @@ const getCustomTariffDiscountAndPromotion = (
     }
   }
 
-  if (tariffName && sectionPromotion && isTariffPromotionActive) {
+  if (tariffName && sectionPromotion && false) {
     const promotionRaw = sectionPromotion.customRates.find(
       // eslint-disable-next-line no-return-assign, no-param-reassign
       item => (item.name = tariffName) && customRateId === item.customRateId,
@@ -108,42 +193,76 @@ const parsePromotionsAndDiscounts = (
   promotions = {},
   selectedTariffType,
   timeZone,
+  weekendDays,
 ) => {
-  const { isTariffPromotionActive, isObjectPromotionActive } = isPromotionAndDiscountActive(
+  const { tariffDaysInPromotion, objectDaysInPromotion } = getDaysInPromotionCount(
     calendarData,
     promotions,
     selectedTariffType,
     timeZone,
+    weekendDays,
   );
   const { cost } = promotions;
   const filteredPromotions = {};
   // eslint-disable-next-line no-restricted-syntax
   for (const key of tariffKeys) {
-    const promotion = isTariffPromotionActive ? promotions[key] : null;
-    filteredPromotions[key] = promotion ? promotion.replaceAll('%', '') / 100 : null;
+    const promotion = tariffDaysInPromotion ? promotions[key] : null;
+    const resultPromotion = {
+      promotion: promotion ? promotion.replaceAll('%', '') / 100 : 0,
+      daysInPromotion: tariffDaysInPromotion,
+    };
+    filteredPromotions[key] = resultPromotion;
   }
-
-  filteredPromotions.cost = isObjectPromotionActive ? cost.replaceAll('%', '') / 100 : null;
+  const resultObjectPromotion = {
+    promotion: cost ? cost.replaceAll('%', '') / 100 : 0,
+    daysInPromotion: objectDaysInPromotion,
+  };
+  filteredPromotions.cost = resultObjectPromotion;
   return filteredPromotions;
 };
 
 const calculateResultTariffPrice = (
   tariffPrice,
-  counterDays,
+  allSelectedDays,
   weekendCharge = 0,
-  counterWeekendDays = 0,
-  tariffSale = 0,
+  selectedWeekendDays = 0,
+  tariffSale = { promotion: 0 },
 ) => {
-  const afterSalePrice = tariffPrice - tariffPrice * (tariffSale ?? 0);
-  const afterWeekendChargePrice =
-    afterSalePrice + afterSalePrice * weekendCharge * counterWeekendDays;
-  return afterWeekendChargePrice * counterDays;
+  const selectedWorkDays = allSelectedDays - selectedWeekendDays;
+  let priceForWorkDaysWithoutPromotion = tariffPrice * selectedWorkDays;
+  let priceWithWeekendCharge = tariffPrice + tariffPrice * weekendCharge;
+  let priceForWeekDaysWithoutPromotion = priceWithWeekendCharge * selectedWeekendDays;
+
+  const tariffPromotion = tariffSale.promotion ?? 0;
+  if (tariffPromotion) {
+    const afterSalePrice = tariffPrice - tariffPrice * tariffPromotion;
+    const { weekendDaysCount: promotionWeekendDaysCount, workDaysCount: promotionWorkDaysCount } =
+      tariffSale.daysInPromotion;
+    const workDaysWithoutPromotion = selectedWorkDays - promotionWorkDaysCount;
+    const weekendDaysWithoutPromotion = selectedWeekendDays - promotionWeekendDaysCount;
+
+    const priceForWorkDaysWithPromotion = afterSalePrice * promotionWorkDaysCount;
+    priceForWorkDaysWithoutPromotion = tariffPrice * workDaysWithoutPromotion;
+    priceWithWeekendCharge = afterSalePrice * weekendCharge * promotionWeekendDaysCount;
+    const priceForWeekDaysWithPromotion = priceWithWeekendCharge
+      ? afterSalePrice + priceWithWeekendCharge
+      : 0;
+    priceForWeekDaysWithoutPromotion = tariffPrice * weekendCharge * weekendDaysWithoutPromotion;
+    return (
+      priceForWorkDaysWithPromotion +
+      priceForWorkDaysWithoutPromotion +
+      priceForWeekDaysWithPromotion +
+      priceForWeekDaysWithoutPromotion
+    );
+  }
+  return priceForWorkDaysWithoutPromotion + priceForWeekDaysWithoutPromotion;
 };
 
 export {
   calculateResultTariffPrice,
   getCustomTariffDiscountAndPromotion,
-  isPromotionAndDiscountActive,
+  getDaysInPromotionCount,
+  getWeekendIntervals,
   parsePromotionsAndDiscounts,
   parseTariffPrices,
 };
