@@ -1,7 +1,8 @@
 import { cancelPenalty, completeReservation, surchargeReservation } from '@api/booking';
 import { Checkbox, CustomAlert, Header, LoaderComponent } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
-import moment from 'moment';
+import { differenceInMinutes, isBefore } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
@@ -23,11 +24,12 @@ export const ReservationPage = () => {
   const { id, ticketId } = useParams();
   const navigate = useNavigate();
   const {
-    data: { reservationFromId, activeType, loading, ...data },
+    data: { reservationFromId, activeType, loading, locations },
     updateFunction: updateBookingFunc,
   } = useBooking();
 
-  console.log(reservationFromId);
+  const selectedLocationId = reservationFromId?.sections[0].location.id;
+  const objectTimeZone = locations?.find(location => location.id === selectedLocationId)?.timeZone;
 
   const checkoutPenalty =
     reservationFromId?.sections?.[0].type === 'FISHING'
@@ -39,34 +41,38 @@ export const ReservationPage = () => {
       ? reservationFromId?.priceRate.checkoutTimeLimit
       : reservationFromId?.priceRate.objectCheckoutTimeLimit;
 
+  const currentTime = useMemo(
+    () => (objectTimeZone ? toZonedTime(new Date(), objectTimeZone) : new Date()),
+    [objectTimeZone],
+  );
+
   const [guest, setGuest] = useState();
   const [reserve, setReserve] = useState();
 
-  const currentTime = new Date();
-
   const startTime = useMemo(
-    () => new Date(moment(reserve?.startDate).subtract(3, 'hours')),
-    [reserve?.startDate],
+    () =>
+      reserve?.startDate && objectTimeZone
+        ? toZonedTime(new Date(reserve.startDate), objectTimeZone)
+        : null,
+    [reserve?.startDate, objectTimeZone],
   );
-  const endTime = new Date(moment(reserve?.endDate).subtract(3, 'hours'));
-
-  const hoursUntil = useMemo(
-    () => Math.floor((startTime - currentTime) / (1000 * 60 * 60)),
-    [startTime, currentTime],
+  const endTime = useMemo(
+    () =>
+      reserve?.endDate && objectTimeZone
+        ? toZonedTime(new Date(reserve.endDate), objectTimeZone)
+        : null,
+    [reserve?.endDate, objectTimeZone],
   );
 
   const checkoutDelayMinutes = useMemo(() => {
-    if (reservationFromId?.completeDate && !reservationFromId?.isPenalty) {
-      const actualCheckout = new Date(
-        `${reservationFromId.completeDate.slice(0, 10)}T${reservationFromId.completeDate.slice(11)}.000000Z`,
-      );
-      const plannedCheckout = new Date(moment(reservationFromId.endDate).subtract(3, 'hours'));
-
-      if (actualCheckout < plannedCheckout) return -1;
-      return Math.floor((actualCheckout - plannedCheckout) / (1000 * 60));
+    if (reservationFromId?.completeDate && !reservationFromId?.isPenalty && objectTimeZone) {
+      const actualCheckout = toZonedTime(new Date(reservationFromId.completeDate), objectTimeZone);
+      const plannedCheckout = toZonedTime(new Date(reservationFromId.endDate), objectTimeZone);
+      if (isBefore(actualCheckout, plannedCheckout)) return -1;
+      return differenceInMinutes(actualCheckout, plannedCheckout);
     }
     return 0;
-  }, [JSON.stringify(reservationFromId)]);
+  }, [reservationFromId, objectTimeZone]);
 
   const navigateToBookingMenu = () =>
     activeType ? navigate(`/booking/${id}/menu`) : navigate('/booking/menu');
@@ -85,22 +91,34 @@ export const ReservationPage = () => {
       .catch(error => console.error(error));
   };
 
-  const endDate = useMemo(
-    () =>
+  const endDate = useMemo(() => {
+    if (!objectTimeZone)
+      return reservationFromId?.completeDate
+        ? new Date(reservationFromId.completeDate)
+        : new Date(reservationFromId?.endDate);
+    const completeDate = reservationFromId?.completeDate
+      ? toZonedTime(new Date(reservationFromId.completeDate), objectTimeZone)
+      : null;
+    const endDateZoned = toZonedTime(new Date(reservationFromId?.endDate), objectTimeZone);
+    if (
       reservationFromId?.status === ReservationStatus.COMPLETE &&
-      new Date(reservationFromId?.completeDate) <
-        new Date(moment(reservationFromId?.endDate).subtract(3, 'hours'))
-        ? new Date(reservationFromId?.completeDate)
-        : new Date(moment(reservationFromId?.endDate).subtract(3, 'hours')),
-    [reservationFromId?.completeDate, reservationFromId?.endDate, reservationFromId?.status],
-  );
+      completeDate &&
+      isBefore(completeDate, endDateZoned)
+    ) {
+      return completeDate;
+    }
+    return endDateZoned;
+  }, [
+    reservationFromId?.completeDate,
+    reservationFromId?.endDate,
+    reservationFromId?.status,
+    objectTimeZone,
+  ]);
 
   useEffect(() => {
     setGuest(reservationFromId?.user);
     setReserve(reservationFromId);
   }, [reservationFromId]);
-
-  console.log('checkoutPenalty', checkoutPenalty);
 
   const reservationOvertimePeriod =
     reservationFromId?.status === ReservationStatus.COMPLETE
@@ -121,8 +139,6 @@ export const ReservationPage = () => {
     }
     return benefitCheckoutMinutes;
   })();
-
-  console.log('reservationFromId', reservationFromId);
 
   return (
     <>
@@ -175,20 +191,24 @@ export const ReservationPage = () => {
                 single
                 status={reservationFromId?.status}
                 hourOvertimePayment={checkoutPenalty}
-                endTime={moment(reservationFromId?.endDate).subtract(3, 'hours').toISOString()}
+                endTime={
+                  objectTimeZone
+                    ? toZonedTime(
+                        new Date(reservationFromId?.endDate),
+                        objectTimeZone,
+                      ).toISOString()
+                    : new Date(reservationFromId?.endDate).toISOString()
+                }
                 reservations={[
                   {
                     penaltyPaymentDate: reservationFromId?.penaltyPaymentDate,
                     overtimePeriod: reservationOvertimePeriod,
-
                     gothicPeriod: reservationGothicPeriod,
-
                     endDate,
                     id: reservationFromId?.id,
-                    startDate: new Date(
-                      moment(reservationFromId?.startDate).subtract(3, 'hours').toISOString(),
-                    ),
-                    // по возможности не переименовывать objectCheckoutTimeLimit чтобы не отьебнуло в другом месте
+                    startDate: objectTimeZone
+                      ? toZonedTime(new Date(reservationFromId?.startDate), objectTimeZone)
+                      : new Date(reservationFromId?.startDate),
                     objectCheckoutTimeLimit: CheckoutTime[checkoutTimeLimit],
                   },
                 ]}
@@ -203,7 +223,9 @@ export const ReservationPage = () => {
             <ReservationStatusCard reserve={reserve} />
             <GuestCard guest={guest} reserve={reserve} />
           </div>
-          {((reserve?.status === ReservationStatus.CONFIRMED && hoursUntil < 0) ||
+          {((reserve?.status === ReservationStatus.CONFIRMED &&
+            startTime &&
+            currentTime > startTime) ||
             reserve?.status === ReservationStatus.START) && (
             <Button
               style={{
@@ -217,9 +239,10 @@ export const ReservationPage = () => {
               onClick={() => {
                 if (
                   !activeType ||
-                  currentTime - endTime <
-                    CheckoutTime[reservationFromId?.sections[0].section_allowance.prefDeparture] *
-                      60_000
+                  (endTime &&
+                    currentTime.getTime() - endTime.getTime() <
+                      CheckoutTime[reservationFromId?.sections[0].section_allowance.prefDeparture] *
+                        60_000)
                 )
                   setShowAlert(true);
                 else setShowCloseBooking(true);
@@ -392,7 +415,6 @@ export const ReservationPage = () => {
                     за поздний выезд
                   </p>
                 </div>
-
                 <Checkbox
                   margin
                   checked={isWithoutPenalty}

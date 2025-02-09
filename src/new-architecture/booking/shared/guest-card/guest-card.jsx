@@ -449,7 +449,9 @@ export const GuestCard = ({ reserve, guest }) => {
           <div>
             <CircleButton
               onClick={() => {}}
-              style={{ width: px(60), height: px(60) }}
+              style={{ width: px(60), height: px(60), opacity: 0.5 }}
+              className="!group-active:[&_*]:fill-[#0a84fe] ![&_*]:!fill-[#0a84fe]"
+              disabled
               icon={{
                 type: TypesIcon.RECORDS,
                 viewBox: '0 0 39.782 39.694',

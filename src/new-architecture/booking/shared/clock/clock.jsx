@@ -4,6 +4,7 @@
 /* eslint-disable unicorn/no-array-callback-reference */
 /* eslint-disable no-restricted-syntax */
 import { addMinutes, differenceInMinutes, format, isEqual, startOfDay } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useDeepCompareMemo } from 'use-deep-compare';
 
@@ -16,7 +17,6 @@ import { ClockFace, ReservationPin } from './components';
 
 const polarToCartesian = (centerX, centerY, radius, angleInDegrees) => {
   const angleInRadians = ((angleInDegrees - 90) * Math.PI) / 180;
-
   return {
     x: centerX + radius * Math.cos(angleInRadians),
     y: centerY + radius * Math.sin(angleInRadians),
@@ -45,9 +45,7 @@ const Arc = ({ startAngle, endAngle: defaultEndAngle, color = '#39CA1C', startPo
   const path = useMemo(() => {
     const start = polarToCartesian(x, y, radius, endAngle);
     const end = polarToCartesian(x, y, radius, startAngle);
-
     const largeArcFlag = endAngle - startAngle <= 180 ? '0' : '1';
-
     return ['M', start.x, start.y, 'A', radius, radius, 0, largeArcFlag, 0, end.x, end.y].join(' ');
   }, [startAngle, endAngle, radius]);
 
@@ -151,23 +149,30 @@ export const Clock = React.memo(
     const today = new Date();
 
     const date = useMemo(
-      () => noTime(props?.date ?? today),
-      [props?.date?.getFullYear?.(), props?.date?.getMonth?.(), props?.date?.getDate?.()],
+      () => noTime(props?.date ? new Date(props.date) : today),
+      [props?.date, today],
     );
 
-    const isReservationDelayed = reservation => {
-      const now = today;
+    const timezone = 'UTC';
 
+    const isReservationDelayed = reservation => {
+      const now = toZonedTime(new Date(), timezone);
       return (
         differenceInMinutes(
-          new Date(
-            date.getFullYear(),
-            date.getMonth(),
-            date.getDate(),
-            now.getHours(),
-            now.getMinutes(),
+          toZonedTime(
+            new Date(
+              date.getFullYear(),
+              date.getMonth(),
+              date.getDate(),
+              now.getHours(),
+              now.getMinutes(),
+            ),
+            timezone,
           ),
-          addMinutes(reservation?.endDate, reservation?.gothicPeriod ?? 0),
+          addMinutes(
+            toZonedTime(new Date(reservation.endDate), timezone),
+            reservation?.gothicPeriod ?? 0,
+          ),
         ) > 0
       );
     };
@@ -176,44 +181,45 @@ export const Clock = React.memo(
       if (single) return [[], [], []];
 
       const reservationsByTime = reservations.reduce((acc, reservation) => {
-        if (isEqual(startOfDay(reservation.startDate), startOfDay(reservation.endDate))) {
-          const endKey = format(reservation.endDate, 'hh:mm');
+        const startZoned = toZonedTime(new Date(reservation.startDate), timezone);
+        const endZoned = toZonedTime(new Date(reservation.endDate), timezone);
+        if (isEqual(startOfDay(startZoned), startOfDay(endZoned))) {
+          const endKey = format(endZoned, 'HH:mm');
           acc[endKey] = [...(acc[endKey] || []), reservation];
-          const startKey = format(reservation.startDate, 'hh:mm');
+          const startKey = format(startZoned, 'HH:mm');
           acc[startKey] = [...(acc[startKey] || []), reservation];
-        } else if (isEqual(date, startOfDay(reservation.endDate))) {
-          const endKey = format(reservation.endDate, 'hh:mm');
+        } else if (isEqual(date, startOfDay(endZoned))) {
+          const endKey = format(endZoned, 'HH:mm');
           acc[endKey] = [...(acc[endKey] || []), reservation];
         } else {
-          const startKey = format(reservation.startDate, 'hh:mm');
+          const startKey = format(startZoned, 'HH:mm');
           acc[startKey] = [...(acc[startKey] || []), reservation];
         }
-
         return acc;
       }, {});
 
       return Object.entries(reservationsByTime).reduce(
         (acc, [time, reservs]) => {
-          const timeReservationsIn = reservs.filter(reservation =>
-            format(reservation.startDate, 'hh:mm') === time &&
-            isEqual(startOfDay(reservation.startDate), startOfDay(reservation.endDate))
-              ? isEqual(date, startOfDay(reservation.startDate)) &&
-                isEqual(date, startOfDay(reservation.endDate))
-              : format(reservation.startDate, 'hh:mm') === time &&
-                date >= noTime(reservation.startDate) &&
-                date <= noTime(reservation.endDate),
-          );
-          const timeReservationsOut = reservs.filter(
-            reservation =>
-              format(reservation.endDate, 'hh:mm') === time &&
-              isEqual(date, noTime(reservation.endDate)),
-          );
+          const timeReservationsIn = reservs.filter(reservation => {
+            const startZoned = toZonedTime(new Date(reservation.startDate), timezone);
+            const endZoned = toZonedTime(new Date(reservation.endDate), timezone);
+            return format(startZoned, 'HH:mm') === time &&
+              isEqual(startOfDay(startZoned), startOfDay(endZoned))
+              ? isEqual(date, startOfDay(startZoned)) && isEqual(date, startOfDay(endZoned))
+              : format(startZoned, 'HH:mm') === time &&
+                  date >= noTime(startZoned) &&
+                  date <= noTime(endZoned);
+          });
+          const timeReservationsOut = reservs.filter(reservation => {
+            const endZoned = toZonedTime(new Date(reservation.endDate), timezone);
+
+            return format(endZoned, 'HH:mm') === time && isEqual(date, noTime(endZoned));
+          });
 
           if (timeReservationsOut?.length) {
             acc[2].push({
               time,
-              reservations: timeReservationsOut,
-              out: true,
+              reservations: timeReservationsOut.map(reservation => ({ ...reservation, out: true })),
               image: timeReservationsOut?.[0]?.avatar,
               text: timeReservationsOut?.[0]?.name?.[0]?.toUpperCase?.(),
               number: timeReservationsOut.length,
@@ -224,8 +230,7 @@ export const Clock = React.memo(
           if (timeReservationsIn?.length) {
             acc[1].push({
               time,
-              reservations: timeReservationsIn,
-              out: false,
+              reservations: timeReservationsIn.map(reservation => ({ ...reservation, out: false })),
               image: timeReservationsIn?.[0]?.avatar,
               text: timeReservationsIn?.[0]?.name?.[0]?.toUpperCase?.(),
               number: timeReservationsIn.length,
@@ -238,28 +243,33 @@ export const Clock = React.memo(
           if (timeReservations?.length) {
             acc[0].push({
               time,
-              reservations: timeReservations,
-              out:
-                timeReservations.length === 1 &&
-                format(timeReservations[0].endDate, 'hh:mm') === time,
+              reservations: timeReservations.map(reservation => {
+                const endZoned = toZonedTime(new Date(reservation.endDate), timezone);
+                return {
+                  ...reservation,
+                  out: format(endZoned, 'HH:mm') === time && isEqual(date, noTime(endZoned)),
+                };
+              }),
               image: timeReservations?.[0]?.avatar,
               text: timeReservations?.[0]?.name?.[0]?.toUpperCase?.(),
               number: timeReservations.length,
               delayed: timeReservations.some(reservation =>
                 timeReservations.length > 1
                   ? !!reservation.delay || isReservationDelayed(reservation)
-                  : format(timeReservations[0].endDate, 'hh:mm') === time
+                  : format(
+                        toZonedTime(new Date(timeReservations[0].endDate), timezone),
+                        'HH:mm',
+                      ) === time
                     ? isReservationDelayed(timeReservations[0])
                     : !!timeReservations[0].delay,
               ),
             });
           }
-
           return acc;
         },
         [[], [], []],
       );
-    }, [reservations, single]);
+    }, [reservations, single, timezone]);
 
     const reservationsIn = useMemo(
       () => pinsIn.reduce((acc, pin) => [...acc, ...pin.reservations], []),
@@ -277,64 +287,77 @@ export const Clock = React.memo(
     );
 
     const reservationStartDate = useMemo(
-      () => reservation?.startDate?.getHours() * 60 + reservation?.startDate?.getMinutes(),
-      [reservation?.startDate],
+      () =>
+        reservation?.startDate ? toZonedTime(new Date(reservation.startDate), timezone) : null,
+      [reservation?.startDate, timezone],
     );
 
     const reservationEndDate = useMemo(
-      () => reservation?.endDate?.getHours() * 60 + reservation?.endDate?.getMinutes(),
-      [reservation?.endDate],
+      () => (reservation?.endDate ? toZonedTime(new Date(reservation.endDate), timezone) : null),
+      [reservation?.endDate, timezone],
+    );
+
+    const reservationStartMinutes = useMemo(
+      () =>
+        reservationStartDate
+          ? reservationStartDate.getHours() * 60 + reservationStartDate.getMinutes()
+          : 0,
+      [reservationStartDate],
+    );
+
+    const reservationEndMinutes = useMemo(
+      () =>
+        reservationEndDate
+          ? reservationEndDate.getHours() * 60 + reservationEndDate.getMinutes()
+          : 0,
+      [reservationEndDate],
     );
 
     const handleSetReservationTime = useCallback(() => {
-      const difference = differenceInMinutes(new Date(), reservation?.startDate);
-      setReservationTime(difference);
-    }, [date, reservation]);
+      if (reservationStartDate) {
+        const now = toZonedTime(new Date(), timezone);
+        const diff = differenceInMinutes(now, reservationStartDate);
+        setReservationTime(diff);
+      }
+    }, [reservationStartDate, timezone]);
 
     useEffect(() => {
       let intervalId;
-
       if (single) {
         handleSetReservationTime();
         intervalId = setInterval(() => {
           handleSetReservationTime();
         }, 1000);
       }
-
       return () => clearInterval(intervalId);
-    }, [reservation]);
-
-    console.log('reservation', reservation);
+    }, [reservation, handleSetReservationTime, single]);
 
     const [reservationOvertime, overtimePayment] = useMemo(() => {
       if (!reservation) {
         return [0, 0];
       }
-
-      const overtime = differenceInMinutes(
-        addMinutes(reservation.startDate, reservationTime),
-        addMinutes(reservation.endDate, reservation.gothicPeriod ?? 0),
-      );
-
+      const currentStart = addMinutes(reservationStartDate, reservationTime);
+      const adjustedEnd = addMinutes(reservationEndDate, reservation.gothicPeriod ?? 0);
+      const overtime = differenceInMinutes(currentStart, adjustedEnd);
       const value =
         overtime > 0
           ? overtime > reservation.overtimePeriod
             ? reservation.overtimePeriod
             : overtime
           : 0;
-
       const maxOvertimePayment =
         reservation?.objectCheckoutTimeLimit > value ? value : reservation?.objectCheckoutTimeLimit;
-
       return [
         Math.ceil(value),
         value ? Math.ceil(hourOvertimePayment * (maxOvertimePayment / 60)) : 0,
       ];
-    }, [reservation, reservationTime]);
-
-    console.log('reservationOvertime', reservationOvertime);
-
-    console.log('overtimePayment', overtimePayment);
+    }, [
+      reservation,
+      reservationTime,
+      reservationStartDate,
+      reservationEndDate,
+      hourOvertimePayment,
+    ]);
 
     const showDate = useMemo(
       () =>
@@ -343,6 +366,33 @@ export const Clock = React.memo(
         (status === ReservationStatus.CONFIRMED && reservationTime < 0),
       [status, reservationTime],
     );
+    console.log('selectedToShow', selectedToShow);
+
+    const filteredReservationsCount = useMemo(() => {
+      const list =
+        selectedToShow === 'in'
+          ? reservationsIn
+          : selectedToShow === 'out'
+            ? reservationsOut
+            : reservations;
+
+      const isValidReservation = reserv => {
+        if (selectedToShow === 'in') {
+          return Boolean(reserv.delay);
+        }
+        if (selectedToShow === 'out') {
+          return isReservationDelayed(reserv);
+        }
+
+        console.log('ХУЙЙЙЙЙ', reservations);
+
+        return Boolean(reserv.delay) || isReservationDelayed(reserv);
+      };
+
+      return list.filter(isValidReservation).length;
+    }, [selectedToShow, reservations, reservationsIn, reservationsOut, isReservationDelayed]);
+
+    console.log('zazahuyyyya', filteredReservationsCount);
 
     return (
       <div
@@ -413,7 +463,7 @@ export const Clock = React.memo(
                     marginBottom: px(8),
                   }}
                 >
-                  {format(reservation.startDate, 'HH:mm')}
+                  {reservationStartDate && format(reservationStartDate, 'HH:mm')}
                 </span>
               )}
               {!single && (
@@ -488,7 +538,7 @@ export const Clock = React.memo(
                     fontWeight: 300,
                   }}
                 >
-                  {format(reservation?.startDate, 'dd.LL.yy')}
+                  {reservationStartDate && format(reservationStartDate, 'dd.LL.yy')}
                 </span>
               )}
             </div>
@@ -531,7 +581,11 @@ export const Clock = React.memo(
                     marginBottom: px(8),
                   }}
                 >
-                  {format(endTime || reservation.endDate, 'HH:mm')}
+                  {reservationEndDate &&
+                    format(
+                      endTime ? toZonedTime(new Date(endTime), timezone) : reservationEndDate,
+                      'HH:mm',
+                    )}
                 </span>
               )}
               {!single && (
@@ -642,7 +696,7 @@ export const Clock = React.memo(
                     fontWeight: 300,
                   }}
                 >
-                  {format(reservation?.endDate, 'dd.LL.yy')}
+                  {reservationEndDate && format(reservationEndDate, 'dd.LL.yy')}
                 </span>
               )}
             </div>
@@ -652,11 +706,10 @@ export const Clock = React.memo(
         status !== ReservationStatus.CANCELLED &&
         status !== ReservationStatus.REJECTED ? (
           <TimeArc
-            start={reservationStartDate}
-            end={reservationEndDate}
+            start={reservationStartMinutes}
+            end={reservationEndMinutes}
             time={reservationTime}
             gothicPeriod={reservation.gothicPeriod}
-            overtime={reservationOvertime}
             overtimePeriod={reservation.overtimePeriod}
           />
         ) : null}
