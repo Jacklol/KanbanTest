@@ -18,16 +18,22 @@ export const ReservationPin = ({
   image,
   text,
   number,
-  out,
   delayed,
   onClick,
   notAbsolute,
+  reservations,
 }) => {
   const angle = useMemo(() => {
     const [hours, minutes] = time?.split?.(':')?.map?.(Number) || [];
     if (hours === undefined || minutes === undefined) return null;
     return ((hours * 60 + minutes) / 720) * 360;
   }, [time]);
+
+  console.log(reservations);
+
+  const out = reservations?.length === 1 ? reservations?.[0].out : false;
+
+  console.log('out', out, reservations);
 
   const [x, y] = useMemo(
     () => [
@@ -40,8 +46,6 @@ export const ReservationPin = ({
   const backgroundColor = delayed ? COLORS.delayed : out ? COLORS.out : COLORS.available;
   const circleBackground = out ? COLORS.out : COLORS.available;
   const innerBackground = number && number > 1 ? COLORS.numberBackground : COLORS.defaultBackground;
-
-  console.log('circleBackground', circleBackground);
 
   return (
     <div

@@ -54,6 +54,8 @@ export const ReservationStatusCard = ({ reserve }) => {
     updateFunction: updateBookingFunc,
   } = useBooking();
 
+  console.log('object', object);
+
   const isReservationStarted = currentTime > startTime;
 
   const hoursUntil = useMemo(
@@ -205,61 +207,65 @@ export const ReservationStatusCard = ({ reserve }) => {
               </div>
               <div
                 className="flex flex-wrap content-between justify-between"
-                style={{ width: px(118), height: px(89), paddingRight: px(9) }}
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'max-content max-content',
+                  rowGap: px(21),
+                  columnGap: px(41),
+                }}
               >
-                <div>
-                  <a
-                    href={`tel:${object?.EventContact?.mainPhone}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{ pointerEvents: object?.EventContact?.mainPhone ? 'auto' : 'none' }}
-                  >
-                    <Icon
-                      viewBox="0 0 47 47"
-                      width={px(47)}
-                      height={px(47)}
-                      type={TypesIcon.PHONERED}
-                    />
-                  </a>
-                </div>
-                <div style={{ paddingTop: px(9) }}>
-                  <a
-                    href={object?.EventContact?.telegramLink}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{ pointerEvents: object?.EventContact?.telegramLink ? 'auto' : 'none' }}
-                  >
-                    <Icon
-                      viewBox="0 0 50 50"
-                      width={px(29)}
-                      height={px(29)}
-                      type={TypesIcon.TELEGRAM}
-                    />
-                  </a>
-                </div>
-                <div style={{ paddingLeft: px(9) }}>
-                  <Icon
-                    viewBox="29.865 29.999"
-                    width={px(30)}
-                    height={px(30)}
-                    type={TypesIcon.WHATSAPP}
-                  />
-                </div>
-                <div>
-                  <a
-                    href={object?.EventContact?.viberLink}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{ pointerEvents: object?.EventContact?.viberLink ? 'auto' : 'none' }}
-                  >
-                    <Icon
-                      viewBox="0 0 28.814 31.106"
-                      width={px(28.81)}
-                      height={px(31.11)}
-                      type={TypesIcon.VIBERSMALL}
-                    />
-                  </a>
-                </div>
+                {object?.EventContact?.mainPhone && (
+                  <div>
+                    <a
+                      href={`tel:${object?.EventContact?.mainPhone}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <Icon
+                        viewBox="0 0 30 30"
+                        width={px(30)}
+                        height={px(30)}
+                        type={TypesIcon.PHONERED}
+                      />
+                    </a>
+                  </div>
+                )}
+                {object?.EventContact?.telegramLink && (
+                  <div>
+                    <a href={object?.EventContact?.telegramLink} target="_blank" rel="noreferrer">
+                      <Icon
+                        viewBox="0 0 30 30"
+                        width={px(30)}
+                        height={px(30)}
+                        type={TypesIcon.TELEGRAM}
+                      />
+                    </a>
+                  </div>
+                )}
+                {object?.EventContact?.whatsAppLink && (
+                  <div>
+                    <a href={object?.EventContact?.whatsAppLink} target="_blank" rel="noreferrer">
+                      <Icon
+                        viewBox="0 0 30 30"
+                        width={px(30)}
+                        height={px(30)}
+                        type={TypesIcon.WHATSAPP}
+                      />
+                    </a>
+                  </div>
+                )}
+                {object?.EventContact?.viberLink && (
+                  <div>
+                    <a href={object?.EventContact?.viberLink} target="_blank" rel="noreferrer">
+                      <Icon
+                        viewBox="0 0 30 30"
+                        width={px(30)}
+                        height={px(30)}
+                        type={TypesIcon.VIBERSMALL}
+                      />
+                    </a>
+                  </div>
+                )}
               </div>
             </div>
           )}

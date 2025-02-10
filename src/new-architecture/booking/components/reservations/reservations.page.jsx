@@ -83,7 +83,7 @@ function filterByReservationStatus(item, status, today) {
   }
 
   if (status === ReservationStatusForMenu.CURRENT) {
-    if (item?.status !== ReservationStatus.START && item?.status !== ReservationStatus.CONFIRMED) {
+    if (item?.status !== ReservationStatus.START) {
       return false;
     }
     const startOfToday = startOfDay(today);
@@ -518,26 +518,28 @@ export const ReservationPages = () => {
         </DraggableModal>
       )}
 
-      <ScrollButtonsContainer>
-        <CircleButton
-          icon={{
-            type: TypesIcon.CALENDAR,
-            viewBox: '0 0 26.09 27.72',
-            width: px(26.09),
-            height: px(27.72),
-          }}
-          onClick={() => setShowCalendarModal(!showCalendarModal)}
-        />
-        <CircleButton
-          icon={{
-            type: TypesIcon.SEARCH,
-            viewBox: '0 0 23.36 23.36',
-            width: px(23.36),
-            height: px(23.36),
-          }}
-          onClick={() => setShowSearch(true)}
-        />
-      </ScrollButtonsContainer>
+      {reservationStatus !== ReservationStatusForMenu.CURRENT && (
+        <ScrollButtonsContainer>
+          <CircleButton
+            icon={{
+              type: TypesIcon.CALENDAR,
+              viewBox: '0 0 26.09 27.72',
+              width: px(26.09),
+              height: px(27.72),
+            }}
+            onClick={() => setShowCalendarModal(!showCalendarModal)}
+          />
+          <CircleButton
+            icon={{
+              type: TypesIcon.SEARCH,
+              viewBox: '0 0 23.36 23.36',
+              width: px(23.36),
+              height: px(23.36),
+            }}
+            onClick={() => setShowSearch(true)}
+          />
+        </ScrollButtonsContainer>
+      )}
 
       {showCalendarModal && (
         <DraggableModal
@@ -592,6 +594,7 @@ export const ReservationPages = () => {
           >
             {renderCalendar(false)}
           </div>
+
           <ScrollButtonsContainer>
             <CircleButton
               icon={{
