@@ -4,7 +4,6 @@
 /* eslint-disable unicorn/no-array-callback-reference */
 /* eslint-disable no-restricted-syntax */
 import { addMinutes, differenceInMinutes, format, isEqual, startOfDay } from 'date-fns';
-import { toZonedTime } from 'date-fns-tz';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useDeepCompareMemo } from 'use-deep-compare';
 
@@ -15,14 +14,6 @@ import clockCircleImage from './assets/clock-circle.png';
 import clockCircleImageBlue from './assets/clock-crc.png';
 import { ClockFace, ReservationPin } from './components';
 
-const polarToCartesian = (centerX, centerY, radius, angleInDegrees) => {
-  const angleInRadians = ((angleInDegrees - 90) * Math.PI) / 180;
-  return {
-    x: centerX + radius * Math.cos(angleInRadians),
-    y: centerY + radius * Math.sin(angleInRadians),
-  };
-};
-
 const Point = ({ angle, color = '#39CA1C', distance = 1, radius, innerRadius = 7.5, x, y }) => (
   <circle
     r={innerRadius}
@@ -32,26 +23,62 @@ const Point = ({ angle, color = '#39CA1C', distance = 1, radius, innerRadius = 7
   />
 );
 
-const Arc = ({ startAngle, endAngle: defaultEndAngle, color = '#39CA1C', startPoint }) => {
+const Arc = ({ startAngle, endAngle: inputEndAngle, color = '#39CA1C', startPoint }) => {
   const x = 123;
   const y = 123;
   const radius = 115;
 
-  const endAngle = useMemo(
-    () => (startAngle > defaultEndAngle ? defaultEndAngle + 360 : defaultEndAngle),
-    [startAngle, defaultEndAngle],
-  );
+  let endAngle = inputEndAngle;
+  if (endAngle < startAngle) {
+    endAngle += 360;
+  }
+  const totalAngle = endAngle - startAngle;
 
-  const path = useMemo(() => {
-    const start = polarToCartesian(x, y, radius, endAngle);
-    const end = polarToCartesian(x, y, radius, startAngle);
-    const largeArcFlag = endAngle - startAngle <= 180 ? '0' : '1';
-    return ['M', start.x, start.y, 'A', radius, radius, 0, largeArcFlag, 0, end.x, end.y].join(' ');
-  }, [startAngle, endAngle, radius]);
+  const polarToCartesian = (centerX, centerY, r, angleInDegrees) => {
+    const angleInRadians = ((angleInDegrees - 90) * Math.PI) / 180;
+    return {
+      x: centerX + r * Math.cos(angleInRadians),
+      y: centerY + r * Math.sin(angleInRadians),
+    };
+  };
 
+  const createArcPath = (from, to) => {
+    const startCoord = polarToCartesian(x, y, radius, to);
+    const endCoord = polarToCartesian(x, y, radius, from);
+    const sweepFlag = to - from <= 180 ? '0' : '1';
+    return `M ${startCoord.x} ${startCoord.y} A ${radius} ${radius} 0 ${sweepFlag} 0 ${endCoord.x} ${endCoord.y}`;
+  };
+
+  if (totalAngle <= 360) {
+    const path = createArcPath(startAngle, endAngle);
+    return (
+      <>
+        <path stroke={color} strokeWidth="15" d={path} fill="none" />
+        {startPoint && (
+          <Point
+            angle={startAngle}
+            color={color}
+            x={x}
+            y={y}
+            distance={0.88}
+            radius={radius}
+            innerRadius={6}
+          />
+        )}
+      </>
+    );
+  }
+  const firstArcEnd = startAngle + 180;
+  const secondArcEnd = startAngle + 360;
+  const extraArcEnd = endAngle;
+  const path1 = createArcPath(startAngle, firstArcEnd);
+  const path2 = createArcPath(firstArcEnd, secondArcEnd);
+  const extraPath = createArcPath(secondArcEnd, extraArcEnd);
   return (
     <>
-      <path stroke={color} strokeWidth="15" d={path} fill="none" />
+      <path stroke={color} strokeWidth="15" d={path1} fill="none" />
+      <path stroke={color} strokeWidth="15" d={path2} fill="none" />
+      <path stroke={color} strokeWidth="15" d={extraPath} fill="none" />
       {startPoint && (
         <Point
           angle={startAngle}
@@ -67,36 +94,49 @@ const Arc = ({ startAngle, endAngle: defaultEndAngle, color = '#39CA1C', startPo
   );
 };
 
-const TimeArc = ({ start = 0, end = 0, time = 0, gothicPeriod = 0, overtimePeriod = 0 }) => {
-  const [timeStartAngle, timeEndAngle] = useMemo(
-    () => [(start / 2) % 360, (((start + time > end ? end : start + time) / 2) % 360) - 4],
-    [start, time, end],
-  );
+const TimeArc = ({ start, end, time = 0, gothicPeriod = 0, overtimePeriod = 0 }) => {
+  const {
+    timeStartAngle,
+    timeEndAngle,
+    gothicStartAngle,
+    gothicEndAngle,
+    overtimeStartAngle,
+    overtimeEndAngle,
+  } = useMemo(() => {
+    const anglePerMinute = 0.5; // 360°/720 мин = 0.5° за минуту
+    const rawStartMinutes = start.getHours() * 60 + start.getMinutes();
+    const startMinutes = rawStartMinutes % 720; // приводим к 12-часовому формату
 
-  const [gothicStartAngle, gothicEndAngle] = useMemo(
-    () => [
-      timeEndAngle,
-      (((start + time > end + gothicPeriod ? end + gothicPeriod : start + time) / 2) % 360) - 4,
-    ],
-    [timeEndAngle, start, time, end, gothicPeriod],
-  );
+    let diff = differenceInMinutes(end, start);
+    if (diff < 0) diff += 24 * 60; // если конец раньше начала, считаем, что он на следующий день
+    const endMinutes = startMinutes + diff;
 
-  const [overtimeStartAngle, overtimeEndAngle] = useMemo(
-    () => [
-      gothicEndAngle,
-      (((start + time > end + gothicPeriod + overtimePeriod
-        ? end + gothicPeriod + overtimePeriod
-        : start + time) /
-        2) %
-        360) -
-        4,
-    ],
-    [gothicEndAngle, start, time, end, overtimePeriod],
-  );
+    const effectiveTimeMinutes = Math.min(startMinutes + time, endMinutes);
+    const tStart = startMinutes * anglePerMinute;
+    const tEnd = effectiveTimeMinutes * anglePerMinute - 4;
 
-  if (time <= 0) {
-    return null;
-  }
+    const gothicEffectiveTimeMinutes = Math.min(startMinutes + time, endMinutes + gothicPeriod);
+    const gStart = tEnd;
+    const gEnd = gothicEffectiveTimeMinutes * anglePerMinute - 4;
+
+    const overtimeEffectiveTimeMinutes = Math.min(
+      startMinutes + time,
+      endMinutes + gothicPeriod + overtimePeriod,
+    );
+    const oStart = gEnd;
+    const oEnd = overtimeEffectiveTimeMinutes * anglePerMinute - 4;
+
+    return {
+      timeStartAngle: tStart,
+      timeEndAngle: tEnd,
+      gothicStartAngle: gStart,
+      gothicEndAngle: gEnd,
+      overtimeStartAngle: oStart,
+      overtimeEndAngle: oEnd,
+    };
+  }, [start, time, end, gothicPeriod, overtimePeriod]);
+
+  if (time <= 0) return null;
 
   return (
     <svg
@@ -104,30 +144,27 @@ const TimeArc = ({ start = 0, end = 0, time = 0, gothicPeriod = 0, overtimePerio
       viewBox="0 0 246 246"
       xmlns="http://www.w3.org/2000/svg"
       className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transform"
-      style={{
-        width: px(246),
-        height: px(246),
-      }}
+      style={{ width: px(246), height: px(246) }}
     >
-      {typeof timeStartAngle === 'number' && typeof timeEndAngle === 'number' ? (
+      {typeof timeStartAngle === 'number' && typeof timeEndAngle === 'number' && (
         <Arc startAngle={timeStartAngle} endAngle={timeEndAngle} color="#39CA1C" startPoint />
-      ) : null}
-      {typeof gothicStartAngle === 'number' && typeof gothicEndAngle === 'number' ? (
+      )}
+      {typeof gothicStartAngle === 'number' && typeof gothicEndAngle === 'number' && (
         <Arc startAngle={gothicStartAngle} endAngle={gothicEndAngle} color="#05FCDD" />
-      ) : null}
-      {typeof overtimeStartAngle === 'number' && typeof overtimeEndAngle === 'number' ? (
+      )}
+      {typeof overtimeStartAngle === 'number' && typeof overtimeEndAngle === 'number' && (
         <Arc startAngle={overtimeStartAngle} endAngle={overtimeEndAngle} color="#EA0A0A" />
-      ) : null}
+      )}
 
-      {typeof overtimeEndAngle === 'number' ? (
+      {typeof overtimeEndAngle === 'number' && (
         <Point angle={overtimeEndAngle} color="#EA0A0A" x={123} y={123} radius={115} />
-      ) : null}
-      {typeof gothicEndAngle === 'number' ? (
+      )}
+      {typeof gothicEndAngle === 'number' && (
         <Point angle={gothicEndAngle} color="#05FCDD" x={123} y={123} radius={115} />
-      ) : null}
-      {typeof timeEndAngle === 'number' ? (
+      )}
+      {typeof timeEndAngle === 'number' && (
         <Point angle={timeEndAngle} color="#39CA1C" x={123} y={123} radius={115} />
-      ) : null}
+      )}
     </svg>
   );
 };
@@ -156,23 +193,36 @@ export const Clock = React.memo(
     const timezone = 'UTC';
 
     const isReservationDelayed = reservation => {
-      const now = toZonedTime(new Date(), timezone);
+      const now = new Date();
+      console.log('now', now);
+
+      console.log(
+        '11111',
+        new Date(
+          date.getFullYear(),
+          date.getMonth(),
+          date.getDate(),
+          now.getHours(),
+          now.getMinutes(),
+        ),
+      );
+
+      console.log(
+        '2222',
+        addMinutes(new Date(reservation.endDate), reservation?.gothicPeriod ?? 0),
+      );
+
       return (
         differenceInMinutes(
-          toZonedTime(
-            new Date(
-              date.getFullYear(),
-              date.getMonth(),
-              date.getDate(),
-              now.getHours(),
-              now.getMinutes(),
-            ),
-            timezone,
+          new Date(
+            date.getFullYear(),
+            date.getMonth(),
+            date.getDate(),
+            now.getHours(),
+            now.getMinutes(),
           ),
-          addMinutes(
-            toZonedTime(new Date(reservation.endDate), timezone),
-            reservation?.gothicPeriod ?? 0,
-          ),
+
+          addMinutes(new Date(reservation.endDate), reservation?.gothicPeriod ?? 0),
         ) > 0
       );
     };
@@ -181,8 +231,8 @@ export const Clock = React.memo(
       if (single) return [[], [], []];
 
       const reservationsByTime = reservations.reduce((acc, reservation) => {
-        const startZoned = toZonedTime(new Date(reservation.startDate), timezone);
-        const endZoned = toZonedTime(new Date(reservation.endDate), timezone);
+        const startZoned = new Date(reservation.startDate);
+        const endZoned = new Date(reservation.endDate);
         if (isEqual(startOfDay(startZoned), startOfDay(endZoned))) {
           const endKey = format(endZoned, 'HH:mm');
           acc[endKey] = [...(acc[endKey] || []), reservation];
@@ -200,26 +250,30 @@ export const Clock = React.memo(
 
       return Object.entries(reservationsByTime).reduce(
         (acc, [time, reservs]) => {
-          const timeReservationsIn = reservs.filter(reservation => {
-            const startZoned = toZonedTime(new Date(reservation.startDate), timezone);
-            const endZoned = toZonedTime(new Date(reservation.endDate), timezone);
-            return format(startZoned, 'HH:mm') === time &&
-              isEqual(startOfDay(startZoned), startOfDay(endZoned))
-              ? isEqual(date, startOfDay(startZoned)) && isEqual(date, startOfDay(endZoned))
-              : format(startZoned, 'HH:mm') === time &&
-                  date >= noTime(startZoned) &&
-                  date <= noTime(endZoned);
-          });
-          const timeReservationsOut = reservs.filter(reservation => {
-            const endZoned = toZonedTime(new Date(reservation.endDate), timezone);
+          const timeReservationsIn = reservs
+            .filter(reservation => {
+              const startZoned = new Date(reservation.startDate);
+              const endZoned = new Date(reservation.endDate);
+              return format(startZoned, 'HH:mm') === time &&
+                isEqual(startOfDay(startZoned), startOfDay(endZoned))
+                ? isEqual(date, startOfDay(startZoned)) && isEqual(date, startOfDay(endZoned))
+                : format(startZoned, 'HH:mm') === time &&
+                    date >= noTime(startZoned) &&
+                    date <= noTime(endZoned);
+            })
+            .map(reserv => ({ ...reserv, out: false }));
+          const timeReservationsOut = reservs
+            .filter(reservation => {
+              const endZoned = new Date(reservation.endDate);
 
-            return format(endZoned, 'HH:mm') === time && isEqual(date, noTime(endZoned));
-          });
+              return format(endZoned, 'HH:mm') === time && isEqual(date, noTime(endZoned));
+            })
+            .map(reserv => ({ ...reserv, out: true }));
 
           if (timeReservationsOut?.length) {
             acc[2].push({
               time,
-              reservations: timeReservationsOut.map(reservation => ({ ...reservation, out: true })),
+              reservations: timeReservationsOut,
               image: timeReservationsOut?.[0]?.avatar,
               text: timeReservationsOut?.[0]?.name?.[0]?.toUpperCase?.(),
               number: timeReservationsOut.length,
@@ -230,7 +284,7 @@ export const Clock = React.memo(
           if (timeReservationsIn?.length) {
             acc[1].push({
               time,
-              reservations: timeReservationsIn.map(reservation => ({ ...reservation, out: false })),
+              reservations: timeReservationsIn,
               image: timeReservationsIn?.[0]?.avatar,
               text: timeReservationsIn?.[0]?.name?.[0]?.toUpperCase?.(),
               number: timeReservationsIn.length,
@@ -243,23 +297,14 @@ export const Clock = React.memo(
           if (timeReservations?.length) {
             acc[0].push({
               time,
-              reservations: timeReservations.map(reservation => {
-                const endZoned = toZonedTime(new Date(reservation.endDate), timezone);
-                return {
-                  ...reservation,
-                  out: format(endZoned, 'HH:mm') === time && isEqual(date, noTime(endZoned)),
-                };
-              }),
+              reservations: timeReservations,
               image: timeReservations?.[0]?.avatar,
               text: timeReservations?.[0]?.name?.[0]?.toUpperCase?.(),
               number: timeReservations.length,
               delayed: timeReservations.some(reservation =>
                 timeReservations.length > 1
                   ? !!reservation.delay || isReservationDelayed(reservation)
-                  : format(
-                        toZonedTime(new Date(timeReservations[0].endDate), timezone),
-                        'HH:mm',
-                      ) === time
+                  : format(new Date(timeReservations[0].endDate), 'HH:mm') === time
                     ? isReservationDelayed(timeReservations[0])
                     : !!timeReservations[0].delay,
               ),
@@ -287,39 +332,22 @@ export const Clock = React.memo(
     );
 
     const reservationStartDate = useMemo(
-      () =>
-        reservation?.startDate ? toZonedTime(new Date(reservation.startDate), timezone) : null,
+      () => (reservation?.startDate ? new Date(reservation.startDate) : null),
       [reservation?.startDate, timezone],
     );
 
     const reservationEndDate = useMemo(
-      () => (reservation?.endDate ? toZonedTime(new Date(reservation.endDate), timezone) : null),
-      [reservation?.endDate, timezone],
-    );
-
-    const reservationStartMinutes = useMemo(
-      () =>
-        reservationStartDate
-          ? reservationStartDate.getHours() * 60 + reservationStartDate.getMinutes()
-          : 0,
-      [reservationStartDate],
-    );
-
-    const reservationEndMinutes = useMemo(
-      () =>
-        reservationEndDate
-          ? reservationEndDate.getHours() * 60 + reservationEndDate.getMinutes()
-          : 0,
-      [reservationEndDate],
+      () => (reservation?.endDate ? new Date(reservation.endDate) : null),
+      [reservation?.endDate],
     );
 
     const handleSetReservationTime = useCallback(() => {
       if (reservationStartDate) {
-        const now = toZonedTime(new Date(), timezone);
+        const now = new Date();
         const diff = differenceInMinutes(now, reservationStartDate);
         setReservationTime(diff);
       }
-    }, [reservationStartDate, timezone]);
+    }, [reservationStartDate]);
 
     useEffect(() => {
       let intervalId;
@@ -366,7 +394,6 @@ export const Clock = React.memo(
         (status === ReservationStatus.CONFIRMED && reservationTime < 0),
       [status, reservationTime],
     );
-    console.log('selectedToShow', selectedToShow);
 
     const filteredReservationsCount = useMemo(() => {
       const list =
@@ -374,7 +401,7 @@ export const Clock = React.memo(
           ? reservationsIn
           : selectedToShow === 'out'
             ? reservationsOut
-            : reservations;
+            : [...reservationsOut, ...reservationsIn];
 
       const isValidReservation = reserv => {
         if (selectedToShow === 'in') {
@@ -384,15 +411,13 @@ export const Clock = React.memo(
           return isReservationDelayed(reserv);
         }
 
-        console.log('ХУЙЙЙЙЙ', reservations);
-
-        return Boolean(reserv.delay) || isReservationDelayed(reserv);
+        return reserv.out ? isReservationDelayed(reserv) : Boolean(reserv.delay);
       };
 
       return list.filter(isValidReservation).length;
-    }, [selectedToShow, reservations, reservationsIn, reservationsOut, isReservationDelayed]);
+    }, [selectedToShow, reservationsIn, reservationsOut, isReservationDelayed]);
 
-    console.log('zazahuyyyya', filteredReservationsCount);
+    console.log(pins);
 
     return (
       <div
@@ -582,10 +607,7 @@ export const Clock = React.memo(
                   }}
                 >
                   {reservationEndDate &&
-                    format(
-                      endTime ? toZonedTime(new Date(endTime), timezone) : reservationEndDate,
-                      'HH:mm',
-                    )}
+                    format(endTime ? new Date(endTime) : reservationEndDate, 'HH:mm')}
                 </span>
               )}
               {!single && (
@@ -624,20 +646,7 @@ export const Clock = React.memo(
                     opacity: selectedToShow === null ? 0.5 : 1,
                   }}
                 >
-                  {
-                    (selectedToShow === 'in'
-                      ? reservationsIn
-                      : selectedToShow === 'out'
-                        ? reservationsOut
-                        : reservations
-                    ).filter(r =>
-                      selectedToShow === 'in'
-                        ? !!r.delay
-                        : selectedToShow === 'out'
-                          ? isReservationDelayed(r)
-                          : !!r.delay || isReservationDelayed(r),
-                    ).length
-                  }
+                  {filteredReservationsCount}
                 </span>
               )}
               {reservation && !showDate && (
@@ -706,8 +715,8 @@ export const Clock = React.memo(
         status !== ReservationStatus.CANCELLED &&
         status !== ReservationStatus.REJECTED ? (
           <TimeArc
-            start={reservationStartMinutes}
-            end={reservationEndMinutes}
+            start={reservationStartDate}
+            end={reservationEndDate}
             time={reservationTime}
             gothicPeriod={reservation.gothicPeriod}
             overtimePeriod={reservation.overtimePeriod}

@@ -89,10 +89,7 @@ export const CurrentReservations = () => {
         }
 
         if (reservationStatus === ReservationStatusForMenu.CURRENT) {
-          if (
-            item?.status !== ReservationStatus.START &&
-            item?.status !== ReservationStatus.CONFIRMED
-          ) {
+          if (item?.status !== ReservationStatus.START) {
             return false;
           }
           const startOfToday = startOfDay(today);
@@ -108,6 +105,8 @@ export const CurrentReservations = () => {
     });
 
     return filteredReservations?.map(item => {
+      console.log('item', item);
+
       const {
         id,
         startDate,
@@ -115,6 +114,7 @@ export const CurrentReservations = () => {
         user: { name, avatar, country, town },
         sections,
         penalty,
+        delay,
         priceRate,
       } = item ?? {};
 
@@ -130,10 +130,11 @@ export const CurrentReservations = () => {
 
       return {
         id,
-        startDate: new Date(moment(startDate.toString()).subtract(3, 'hours')),
-        endDate: new Date(moment(endDate.toString()).subtract(3, 'hours')),
+        startDate,
+        endDate,
         avatar: avatar?.url ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${avatar?.url}` : null,
         name,
+        delay,
         location: `${country} ${town}`,
         sector: sections[0],
         overtimePeriod:

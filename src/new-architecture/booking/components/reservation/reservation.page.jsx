@@ -1,7 +1,7 @@
 import { cancelPenalty, completeReservation, surchargeReservation } from '@api/booking';
 import { Checkbox, CustomAlert, Header, LoaderComponent } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
-import { differenceInMinutes, isBefore } from 'date-fns';
+import { addMinutes, differenceInMinutes, isBefore } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
@@ -24,12 +24,11 @@ export const ReservationPage = () => {
   const { id, ticketId } = useParams();
   const navigate = useNavigate();
   const {
-    data: { reservationFromId, activeType, loading, locations },
+    data: { reservationFromId, activeType, loading },
     updateFunction: updateBookingFunc,
   } = useBooking();
 
-  const selectedLocationId = reservationFromId?.sections[0].location.id;
-  const objectTimeZone = locations?.find(location => location.id === selectedLocationId)?.timeZone;
+  const objectTimeZone = reservationFromId?.timeZone;
 
   const checkoutPenalty =
     reservationFromId?.sections?.[0].type === 'FISHING'
@@ -127,10 +126,19 @@ export const ReservationPage = () => {
         : 0
       : CheckoutTime[checkoutTimeLimit];
 
-  const benefitCheckoutMinutes =
-    CheckoutTime[reservationFromId?.sections[0]?.section_allowance.prefDeparture];
+  const benefitCheckoutMinutes = reservationFromId?.sections[0]?.section_allowance.isPrefDeparture
+    ? CheckoutTime[reservationFromId?.sections[0]?.section_allowance.prefDeparture]
+    : 0;
 
   const reservationGothicPeriod = (() => {
+    if (
+      reservationFromId?.status === ReservationStatus.COMPLETE &&
+      reservationFromId?.completeDate
+    ) {
+      const complete = toZonedTime(new Date(reservationFromId.completeDate), objectTimeZone);
+      const end = toZonedTime(new Date(reservationFromId.endDate), objectTimeZone);
+      if (isBefore(complete, addMinutes(end, benefitCheckoutMinutes))) return 0;
+    }
     if (checkoutDelayMinutes > 0 && checkoutDelayMinutes < benefitCheckoutMinutes) {
       return checkoutDelayMinutes;
     }
@@ -142,7 +150,7 @@ export const ReservationPage = () => {
 
   return (
     <>
-      {loading === true ? <LoaderComponent /> : null}
+      {loading ? <LoaderComponent /> : null}
       <Header showSearch={showSearch} setShowSearch={setShowSearch} fixed />
       <main style={{ paddingTop: px(60), background: 'none' }}>
         <BlueBackground />

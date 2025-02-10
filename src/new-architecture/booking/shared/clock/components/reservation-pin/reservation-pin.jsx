@@ -29,7 +29,11 @@ export const ReservationPin = ({
     return ((hours * 60 + minutes) / 720) * 360;
   }, [time]);
 
-  const out = reservations?.length === 0 ? reservations?.[0].out : false;
+  console.log(reservations);
+
+  const out = reservations?.length === 1 ? reservations?.[0].out : false;
+
+  console.log('out', out, reservations);
 
   const [x, y] = useMemo(
     () => [
