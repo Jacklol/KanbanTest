@@ -461,47 +461,27 @@ export const SectorSelection = () => {
             const customRateId = filterData?.configTariff?.custumTarifData?.item?.customRateId;
 
             if (filterData?.configTariff?.custumTarifData?.checked) {
-              const foundCustomTarif = customRates?.find(
-                item => item.customRateId === customRateId,
-              );
-
-              let customRatesWithSale = Number(
+              const tariffPrice = Number(
                 selectedPriceData?.customRates?.find(item => item.customRateId === customRateId)
                   ?.value,
               );
 
-              customRatesWithSale +=
-                customRatesWithSale * ratesWeekendCharge * countWeekendIntervals;
-
-              if (foundCustomTarif) {
-                const promotionCustom = Number(foundCustomTarif?.value?.replaceAll('%', '')) / 100;
-
-                if (promotionCustom) {
-                  const customRatesValueString = selectedPriceData?.customRates.find(
-                    item =>
-                      item.customRateId ===
-                      filterData?.configTariff?.custumTarifData?.item?.customRateId,
-                  ).value;
-
-                  const customRatesValue = Number(customRatesValueString);
-                  const weekendExtra = customRatesValue * ratesWeekendCharge;
-                  const customRateWithWeekendExtra = customRatesValue + weekendExtra;
-                  customRatesWithSale =
-                    customRateWithWeekendExtra - customRatesValue * promotionCustom;
-                }
-              }
-
-              customRatesWithSale = getCustomTariffDiscountAndPromotion(
+              const customTariffConfig = getCustomTariffDiscountAndPromotion(
                 customRateId,
                 sectionDiscount,
                 selecterPromotionRate,
-                selectedPriceData,
-                customRatesWithSale,
                 filterData,
                 timeZone,
                 calendarData,
+                weekendDays,
               );
-              resultTariffPrice = customRatesWithSale;
+              resultTariffPrice = calculateResultTariffPrice(
+                tariffPrice,
+                counterDaysValue,
+                ratesWeekendCharge,
+                countWeekendIntervals,
+                customTariffConfig,
+              );
             }
 
             if (filterData?.configTariff?.isCaughtValue) {

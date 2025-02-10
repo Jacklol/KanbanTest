@@ -122,8 +122,6 @@ const getCustomTariffDiscountAndPromotion = (
   customRateId,
   sectionDiscount,
   sectionPromotion,
-  selectedPriceData,
-  customRatesWithSale,
   filterData,
   timeZone,
   calendarData,
@@ -134,48 +132,54 @@ const getCustomTariffDiscountAndPromotion = (
 
   const selectedTariffType = filterData?.seletedTariff?.type;
 
-  /*
-  const { tariffDaysInPromotion: overlappingTariffDiscountDaysInPromotion } =
-    getDaysInPromotionCount(
-      calendarData,
-      sectionDiscount,
-      selectedTariffType,
-      timeZone,
-      weekendDays,
-    );
+  let tariffSaleData = {
+    promotion: 0,
+    daysInPromotion: 0,
+  };
 
-  const { overlappingDaysInPromotion } = getDaysInPromotionCount(
-    calendarData,
-    sectionPromotion,
-    selectedTariffType,
-    timeZone,
-    weekendDays,
-  );
-*/
-
-  if (tariffName && sectionDiscount && false) {
+  if (tariffName && sectionDiscount) {
     const discountRaw = sectionDiscount.customRates.find(
       // eslint-disable-next-line no-return-assign, no-param-reassign
       item => (item.name = tariffName) && customRateId === item.customRateId,
     )?.value;
     const discount = discountRaw ? Number(discountRaw.replaceAll('%', '')) / 100 : 0;
     if (discount) {
-      return customRatesWithSale - customRatesWithSale * discount;
+      const { tariffDaysInPromotion } = getDaysInPromotionCount(
+        calendarData,
+        sectionDiscount,
+        selectedTariffType,
+        timeZone,
+        weekendDays,
+      );
+      tariffSaleData = {
+        promotion: discount,
+        daysInPromotion: tariffDaysInPromotion,
+      };
     }
   }
 
-  if (tariffName && sectionPromotion && false) {
+  if (tariffName && sectionPromotion) {
     const promotionRaw = sectionPromotion.customRates.find(
       // eslint-disable-next-line no-return-assign, no-param-reassign
       item => (item.name = tariffName) && customRateId === item.customRateId,
     )?.value;
     const promotion = promotionRaw ? Number(promotionRaw.replaceAll('%', '')) / 100 : 0;
     if (promotion) {
-      return customRatesWithSale - customRatesWithSale * promotion;
+      const { tariffDaysInPromotion } = getDaysInPromotionCount(
+        calendarData,
+        sectionPromotion,
+        selectedTariffType,
+        timeZone,
+        weekendDays,
+      );
+      tariffSaleData = {
+        promotion,
+        daysInPromotion: tariffDaysInPromotion,
+      };
     }
   }
 
-  return customRatesWithSale;
+  return { tariffSaleData };
 };
 
 const parseTariffPrices = (tariffPricesRaw = {}) => {
