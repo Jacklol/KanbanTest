@@ -2,8 +2,7 @@ import { px } from '@utils';
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
 import { toZonedTime } from 'date-fns-tz';
-import moment from 'moment';
-import React, { useMemo } from 'react';
+import React from 'react';
 
 import { ReservationPin } from '../../../clock/components';
 
@@ -111,15 +110,15 @@ export const ReservationListItem = ({ reservation, onClick }) => {
             className="flex flex-col self-center text-left font-light leading-none text-white opacity-50"
           >
             <span>
-              {sector?.number === undefined ? null : <span>Сектор {sector.number}</span>}
-              {sector?.type === undefined ? null : (
+              {sector?.number && <span>Сектор {sector.number}</span>}
+              {sector?.type && (
                 <span>
                   {sector?.number ? ', ' : ''}
                   {sector.type}
                 </span>
               )}
             </span>
-            {sector?.id === undefined ? null : <span>№ {id}</span>}
+            {sector?.id && <span>№ {id}</span>}
           </span>
         </button>
         <span
