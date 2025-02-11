@@ -4,7 +4,7 @@ import { COLORS } from '@colors';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { areIntervalsOverlapping, endOfDay, startOfDay } from 'date-fns';
-import moment from 'moment/moment';
+import { toZonedTime } from 'date-fns-tz';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
@@ -23,13 +23,16 @@ import { Icon } from '@/new-architecture/shared';
 
 import { DraggableModal } from '../../../shared/modal';
 import { BlueBackground } from '../../shared/blue-background/blue-background';
-import { OpportunityFeed } from '../../shared/opportunity-feed/opportunity-feed';
+import ReservationFeatureList from '../reservation-feature-list/reservation-feature-list';
 
 export const CurrentReservations = () => {
   const {
     data: { activeType, object, user, reservationStatus, reservations, objectReservations },
     setData: setBooking,
   } = useBooking();
+
+  const ISOToZonedTime = (date, timeZone) =>
+    timeZone ? toZonedTime(date, timeZone) : new Date(date);
 
   const navigate = useNavigate();
   const [controller, setController] = useState(null);
@@ -58,12 +61,20 @@ export const CurrentReservations = () => {
 
   const formattedReservations = useMemo(() => {
     const reservationsFound = isUserOwnerObject ? objectReservations?.data : reservations;
+
     const filteredReservations = reservationsFound?.filter(item => {
       let isFound = false;
+
+      const { startDate, endDate, timeZone, status, type } = item;
+
+      const zonedToday = ISOToZonedTime(today, timeZone);
+      const zonedStartDate = ISOToZonedTime(startDate, timeZone);
+      const zonedEndDate = ISOToZonedTime(endDate, timeZone);
+
       if (
-        item?.status !== ReservationStatus.PENDING &&
-        item?.type !== ReservetionsTypes.PAUSE &&
-        item?.type !== ReservetionsTypes.SPORT
+        status !== ReservationStatus.PENDING &&
+        type !== ReservetionsTypes.PAUSE &&
+        type !== ReservetionsTypes.SPORT
       ) {
         isFound = true;
 
@@ -73,31 +84,26 @@ export const CurrentReservations = () => {
         ) {
           isFound =
             isFound &&
-            (item?.status === ReservationStatus.CANCELLED ||
-              item?.status === ReservationStatus.REJECTED);
+            (status === ReservationStatus.CANCELLED || status === ReservationStatus.REJECTED);
         }
 
         if (reservationStatus === ReservationStatusForMenu.PAST) {
-          isFound = isFound && item?.status === ReservationStatus.COMPLETE;
+          isFound = isFound && status === ReservationStatus.COMPLETE;
         }
 
         if (reservationStatus === ReservationStatusForMenu.UPCOMING) {
-          isFound =
-            isFound &&
-            item?.status === ReservationStatus.CONFIRMED &&
-            new Date(item.startDate) > today;
+          isFound = isFound && status === ReservationStatus.CONFIRMED && zonedEndDate > zonedToday;
         }
 
         if (reservationStatus === ReservationStatusForMenu.CURRENT) {
-          if (item?.status !== ReservationStatus.START) {
-            return false;
-          }
-          const startOfToday = startOfDay(today);
-          const endOfToday = endOfDay(today);
+          if (status !== ReservationStatus.START) return false;
+
+          const startOfZonedToday = startOfDay(zonedToday);
+          const endOfZonedToday = endOfDay(zonedToday);
 
           return areIntervalsOverlapping(
-            { start: item.startDate, end: item.endDate },
-            { start: startOfToday, end: endOfToday },
+            { start: zonedStartDate, end: zonedEndDate },
+            { start: startOfZonedToday, end: endOfZonedToday },
           );
         }
       }
@@ -105,8 +111,6 @@ export const CurrentReservations = () => {
     });
 
     return filteredReservations?.map(item => {
-      console.log('item', item);
-
       const {
         id,
         startDate,
@@ -116,6 +120,7 @@ export const CurrentReservations = () => {
         penalty,
         delay,
         priceRate,
+        timeZone,
       } = item ?? {};
 
       const sector = {
@@ -142,11 +147,10 @@ export const CurrentReservations = () => {
             ? (penalty / priceRate.checkoutPenalty) * CheckoutTime[priceRate?.checkoutTimeLimit]
             : CheckoutTime[priceRate?.checkoutTimeLimit],
         gothicPeriod: CheckoutTime[sections[0].section_allowance.prefDeparture],
+        timeZone,
       };
     });
   }, [reservations, objectReservations, isUserOwnerObject, reservationStatus, today]);
-
-  console.log('formattedReservations', formattedReservations);
 
   const handlePinClick = useCallback(
     pin => {
@@ -261,7 +265,7 @@ export const CurrentReservations = () => {
             </div>
           </section>
 
-          {isUserOwnerObject === true ? <OpportunityFeed /> : null}
+          {isUserOwnerObject && <ReservationFeatureList />}
         </div>
       </DraggableModal>
     </main>

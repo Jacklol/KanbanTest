@@ -1,15 +1,17 @@
+/* eslint-disable no-plusplus */
 /* eslint-disable unicorn/no-negated-condition */
 /* eslint-disable react/jsx-no-useless-fragment */
 import { addFavourites, deleteFavourites, getFavourites } from '@actions/favourites';
-import { getFeedbackAverageTotal, startReservation } from '@api/booking';
+import { getFeedbackAverageTotal } from '@api/booking';
 import { CustomAlert } from '@components';
 import { RegistrationCardModal } from '@components/registration-card-modal';
 import { favouritesSelector } from '@selectors/favourites';
 import { TypesIcon } from '@types/TypesIcon';
-import moment from 'moment';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
+
+import { confirmCheckIn } from '@/api/booking/confirmCheckIn';
 
 import { CircleButton, Icon } from '../../../shared';
 import { COLORS } from '../../../theme/colors';
@@ -22,19 +24,73 @@ const rating = [1, 2, 3, 4, 5];
 export const GuestCard = ({ reserve, guest }) => {
   const [showAlert, setShowAlert] = useState(false);
   const [rank, setRank] = useState(0);
-  const [registrationCardModalOpen, setRegistrationCardModalOpen] = useState();
-  const navigate = useNavigate();
-  const currentTime = new Date();
-  const startTime = useMemo(
-    () => new Date(moment(reserve?.startDate).subtract(3, 'hours')),
-    [reserve?.startDate],
-  );
+  const [isRegistrationModalOpen, setRegistrationModalOpen] = useState(false);
   const dispatch = useDispatch();
-  const favorites = useSelector(favouritesSelector);
+  const navigate = useNavigate();
   const {
     data: { activeType, object },
     updateFunction: updateBookingFunc,
   } = useBooking();
+  const favorites = useSelector(favouritesSelector);
+
+  const startTime = useMemo(() => new Date(reserve?.startDate), [reserve?.startDate]);
+  const timeDifference = startTime - Date.now();
+
+  const countOfGaranties = useMemo(() => {
+    let count = 0;
+    if (guest?.departure?.images?.[0]) count++;
+    if (guest?.sport_achivment?.club) count++;
+    if (guest?.sport_achivment?.team) count++;
+    if (guest?.sport_achivment?.image) count++;
+    if (guest?.recomendations?.[0]) count++;
+    if (reserve?.clubCard) count++;
+    return count;
+  }, [guest, reserve]);
+
+  const showMainCard =
+    activeType ||
+    [
+      ReservationStatus.CONFIRMED,
+      ReservationStatus.START,
+      ReservationStatus.CANCELLED,
+      ReservationStatus.REJECTED,
+    ].includes(reserve?.status);
+
+  const showRegistrationSection =
+    reserve?.status !== ReservationStatus.START &&
+    !(reserve?.status === ReservationStatus.CONFIRMED && timeDifference < 0);
+
+  const showContactIcons =
+    ((reserve?.status === ReservationStatus.CONFIRMED && timeDifference > 0) ||
+      reserve?.status === ReservationStatus.COMPLETE) &&
+    activeType;
+
+  const showEditProfile =
+    ((reserve?.status === ReservationStatus.CONFIRMED && timeDifference > 0) ||
+      [ReservationStatus.CANCELLED, ReservationStatus.REJECTED].includes(reserve?.status)) &&
+    !activeType;
+
+  const showFavoritesSection = reserve?.status === ReservationStatus.COMPLETE && !activeType;
+
+  const cardHeight =
+    (reserve?.status === ReservationStatus.CONFIRMED && timeDifference < 0) ||
+    reserve?.status === ReservationStatus.START
+      ? 250
+      : 388;
+
+  useEffect(() => {
+    if (!activeType) {
+      dispatch(getFavourites());
+    }
+  }, [activeType, dispatch]);
+
+  useEffect(() => {
+    if (guest?.id) {
+      getFeedbackAverageTotal(guest.id).then(result => {
+        setRank(result.data.data?.total_average);
+      });
+    }
+  }, [guest?.id]);
 
   const navigateToFeedbackPage = () =>
     navigate('/booking/feedback', {
@@ -51,83 +107,60 @@ export const GuestCard = ({ reserve, guest }) => {
       state: { navigateBack: `/booking/${object?.id}/reservation/${reserve?.id}` },
     });
 
-  const countOfGaranties = useMemo(() => {
-    let count = 0;
-    if (guest?.departure?.images[0]) count += 1;
-    if (guest?.sport_achivment?.club) count += 1;
-    if (guest?.sport_achivment?.team) count += 1;
-    if (guest?.sport_achivment?.image) count += 1;
-    if (guest?.recomendations[0]) count += 1;
-    if (reserve?.clubCard) count += 1;
+  const handleFavouriteToggle = () => {
+    const isFavourite = favorites?.some(item => item?.eventId === object?.id);
+    if (isFavourite) {
+      const favItem = favorites.find(item => item?.eventId === object?.id);
+      dispatch(deleteFavourites({ id: favItem?.id }));
+    } else {
+      dispatch(addFavourites({ ...object, eventId: object?.id }));
+    }
+    updateBookingFunc();
+  };
 
-    return count;
-  }, [JSON.stringify(guest), JSON.stringify(reserve)]);
-
-  const timeDifferenceStartCurrent = useMemo(
-    () => startTime - currentTime,
-    [startTime, currentTime],
-  );
-
-  useEffect(() => {
-    if (!activeType) dispatch(getFavourites());
-  }, []);
-
-  useEffect(() => {
-    getFeedbackAverageTotal(guest?.id).then(result => setRank(result.data.data?.total_average));
-  }, [guest?.id]);
+  const favouriteFill = favorites?.map(f => f.event?.id).includes(object?.id)
+    ? COLORS.strongLimeGreen
+    : COLORS.white;
 
   return (
     <div
       className="flex flex-col items-center"
       style={{
         width: px(140),
-        height: px(
-          (reserve?.status === ReservationStatus.CONFIRMED && timeDifferenceStartCurrent < 0) ||
-            reserve?.status === ReservationStatus.START
-            ? 250
-            : 388,
-        ),
+        height: px(cardHeight),
         paddingTop: px(20),
         borderColor: COLORS.darkGrayVery,
         borderWidth: px(1),
         borderRadius: px(15),
       }}
     >
-      {activeType ||
-      (!activeType &&
-        (reserve?.status === ReservationStatus.CONFIRMED ||
-          reserve?.status === ReservationStatus.START ||
-          reserve?.status === ReservationStatus.CANCELLED ||
-          reserve?.status === ReservationStatus.REJECTED)) ? (
+      {showMainCard && (
         <>
           <div style={{ marginBottom: px(20) }}>
             <div>
               <div
                 style={{
-                  transform: `rotateZ(${0}deg)`,
+                  transform: 'rotateZ(0deg)',
                   transformOrigin: '50% 50%',
                   width: px(32),
                   height: px(38.5),
                   opacity:
-                    reserve?.status === ReservationStatus.CONFIRMED &&
-                    timeDifferenceStartCurrent < 0
-                      ? 0.3
-                      : 1,
+                    reserve?.status === ReservationStatus.CONFIRMED && timeDifference < 0 ? 0.3 : 1,
                 }}
               >
                 <div className="relative">
                   <div
+                    className="absolute"
                     style={{
-                      transform: `scaleX(0.95)`,
+                      transform: 'scaleX(0.95)',
                       transformOrigin: '50% 50%',
                     }}
-                    className="absolute"
                   >
                     <div
                       style={{
                         borderRadius: '50% 50% 50% 0',
                         transformOrigin: '50% 50%',
-                        transform: `rotateZ(-45deg)`,
+                        transform: 'rotateZ(-45deg)',
                         width: px(32),
                         height: px(32),
                         background: COLORS.blueVivid,
@@ -145,24 +178,19 @@ export const GuestCard = ({ reserve, guest }) => {
                     <div
                       className="isolate flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-black"
                       style={{
-                        transform: `rotateZ(${0}deg)`,
+                        transform: 'rotateZ(0deg)',
                         background: COLORS.white,
                       }}
                     >
                       {guest?.avatar?.url ? (
                         <img
                           className="h-full w-full"
-                          src={`${import.meta.env?.VITE_REACT_APP_STATIC_URL}${guest?.avatar?.url}`}
-                          alt="pin"
+                          src={`${import.meta.env?.VITE_REACT_APP_STATIC_URL}${guest.avatar.url}`}
+                          alt="avatar"
                         />
                       ) : guest?.name ? (
-                        <span
-                          style={{
-                            fontSize: px(15),
-                            fontWeight: 400,
-                          }}
-                        >
-                          {guest?.name[0].toUpperCase()}
+                        <span style={{ fontSize: px(15), fontWeight: 400 }}>
+                          {guest.name[0].toUpperCase()}
                         </span>
                       ) : null}
                     </div>
@@ -171,14 +199,11 @@ export const GuestCard = ({ reserve, guest }) => {
               </div>
             </div>
           </div>
-          {!(
-            reserve?.status === ReservationStatus.START ||
-            (reserve?.status === ReservationStatus.CONFIRMED && timeDifferenceStartCurrent < 0)
-          ) ? (
+          {showRegistrationSection && (
             <div style={{ paddingTop: px(20) }} className="flex flex-col items-center">
               <button
                 type="button"
-                onClick={() => setRegistrationCardModalOpen(true)}
+                onClick={() => setRegistrationModalOpen(true)}
                 className="text-[#FFFFFF] hover:text-[#0a84fe]"
                 style={{
                   marginBottom: px(19),
@@ -229,20 +254,18 @@ export const GuestCard = ({ reserve, guest }) => {
                 ГАРАНТИИ
               </p>
               <div className="flex" style={{ gap: px(5), marginBottom: px(42) }}>
-                {[1, 2, 3, 4, 5, 6].map(item => {
-                  if (item <= countOfGaranties)
-                    return (
-                      <div
-                        key={item}
-                        style={{
-                          width: px(15),
-                          height: px(4),
-                          backgroundColor: COLORS.blueVivid,
-                          border: COLORS.blueVivid,
-                        }}
-                      />
-                    );
-                  return (
+                {[1, 2, 3, 4, 5, 6].map(item =>
+                  item <= countOfGaranties ? (
+                    <div
+                      key={item}
+                      style={{
+                        width: px(15),
+                        height: px(4),
+                        backgroundColor: COLORS.blueVivid,
+                        border: COLORS.blueVivid,
+                      }}
+                    />
+                  ) : (
                     <div
                       key={item}
                       style={{
@@ -251,21 +274,17 @@ export const GuestCard = ({ reserve, guest }) => {
                         border: `1px solid ${COLORS.blueVivid}`,
                       }}
                     />
-                  );
-                })}
+                  ),
+                )}
               </div>
-
-              {((reserve?.status === ReservationStatus.CONFIRMED &&
-                timeDifferenceStartCurrent > 0) ||
-                reserve?.status === ReservationStatus.COMPLETE) &&
-              activeType ? (
+              {showContactIcons && (
                 <div
                   className="flex flex-wrap content-between justify-between"
                   style={{ width: px(118), height: px(89), paddingRight: px(9) }}
                 >
                   {guest?.phone && (
                     <div>
-                      <a href={`tel:${guest?.phone}`} target="_blank" rel="noreferrer">
+                      <a href={`tel:${guest.phone}`} target="_blank" rel="noreferrer">
                         <Icon
                           viewBox="0 0 47 47"
                           width={px(47)}
@@ -277,11 +296,7 @@ export const GuestCard = ({ reserve, guest }) => {
                   )}
                   {guest?.profile_social?.telegramLink && (
                     <div style={{ paddingTop: px(9) }}>
-                      <a
-                        href={guest?.profile_social?.telegramLink}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
+                      <a href={guest.profile_social.telegramLink} target="_blank" rel="noreferrer">
                         <Icon
                           viewBox="0 0 50 50"
                           width={px(29)}
@@ -293,7 +308,7 @@ export const GuestCard = ({ reserve, guest }) => {
                   )}
                   {guest?.profile_social?.whatsupLink && (
                     <div style={{ paddingLeft: px(9) }}>
-                      <a href={guest?.profile_social?.whatsupLink} target="_blank" rel="noreferrer">
+                      <a href={guest.profile_social.whatsupLink} target="_blank" rel="noreferrer">
                         <Icon
                           viewBox="0 0 29.865 29.999"
                           width={px(30)}
@@ -305,7 +320,7 @@ export const GuestCard = ({ reserve, guest }) => {
                   )}
                   {guest?.profile_social?.viberLink && (
                     <div>
-                      <a href={guest?.profile_social?.viberLink} target="_blank" rel="noreferrer">
+                      <a href={guest.profile_social.viberLink} target="_blank" rel="noreferrer">
                         <Icon
                           viewBox="0 0 28.814 31.106"
                           width={px(28.81)}
@@ -316,46 +331,40 @@ export const GuestCard = ({ reserve, guest }) => {
                     </div>
                   )}
                 </div>
-              ) : null}
+              )}
             </div>
-          ) : null}
-
-          {reserve?.status === ReservationStatus.START ||
-          (reserve?.status === ReservationStatus.CONFIRMED && timeDifferenceStartCurrent < 0) ? (
-            <div>
-              <p
-                style={{
-                  marginBottom: px(39),
-                  fontSize: px(10),
-                  lineHeight: px(14),
-                  color: COLORS.white,
-                  opacity: 0.5,
-                }}
-              >
-                СООБЩИТЕ О ЗАЕЗДЕ
-              </p>
-              <button
-                type="button"
-                className="text-[#FFFFFF] hover:text-[#0a84fe]"
-                style={{
-                  width: '100%',
-                  marginBottom: px(41),
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  fontWeight: 400,
-                  textAlign: 'center',
-                }}
-                onClick={() => {
-                  if (reserve?.status === ReservationStatus.START) return;
-                  setShowAlert(true);
-                }}
-              >
-                ЗАЕХАЛ
-              </button>
-            </div>
-          ) : null}
-
-          {reserve?.status === ReservationStatus.START ? (
+          )}
+          <div>
+            <p
+              style={{
+                marginBottom: px(39),
+                fontSize: px(10),
+                lineHeight: px(14),
+                color: COLORS.white,
+                opacity: 0.5,
+              }}
+            >
+              СООБЩИТЕ О ЗАЕЗДЕ
+            </p>
+            <button
+              type="button"
+              className="text-[#FFFFFF] hover:text-[#0a84fe]"
+              style={{
+                width: '100%',
+                marginBottom: px(41),
+                fontSize: px(15),
+                lineHeight: px(20),
+                fontWeight: 400,
+                textAlign: 'center',
+              }}
+              onClick={() => {
+                if (!reserve?.isCheckedIn) setShowAlert(true);
+              }}
+            >
+              ЗАЕХАЛ
+            </button>
+          </div>
+          {reserve?.isCheckedIn && (
             <div>
               <Icon
                 viewBox="0 0 32.988 41.772"
@@ -364,12 +373,8 @@ export const GuestCard = ({ reserve, guest }) => {
                 type={TypesIcon.CONFIRMGREEN}
               />
             </div>
-          ) : null}
-
-          {((reserve?.status === ReservationStatus.CONFIRMED && timeDifferenceStartCurrent > 0) ||
-            reserve?.status === ReservationStatus.CANCELLED ||
-            reserve?.status === ReservationStatus.REJECTED) &&
-          !activeType ? (
+          )}
+          {showEditProfile && (
             <div
               className="flex items-center justify-center"
               style={{
@@ -389,11 +394,10 @@ export const GuestCard = ({ reserve, guest }) => {
                 type={TypesIcon.PENSIL}
               />
             </div>
-          ) : null}
+          )}
         </>
-      ) : null}
-
-      {reserve?.status === ReservationStatus.COMPLETE && !activeType ? (
+      )}
+      {showFavoritesSection && (
         <>
           <p
             style={{
@@ -407,31 +411,14 @@ export const GuestCard = ({ reserve, guest }) => {
           >
             ИЗБРАННОЕ
           </p>
-          <div
-            style={{
-              marginBottom: px(20),
-            }}
-          >
+          <div style={{ marginBottom: px(20) }}>
             <Icon
-              onClick={async () => {
-                await (favorites?.some(item => item?.eventId === object?.id)
-                  ? dispatch(
-                      deleteFavourites({
-                        id: favorites.find(item => item?.eventId === object?.id)?.id,
-                      }),
-                    )
-                  : dispatch(addFavourites({ ...object, eventId: object?.id })));
-                updateBookingFunc();
-              }}
+              onClick={handleFavouriteToggle}
               type={TypesIcon.FEEDBACKBOOKING}
               width={px(55.3)}
               height={px(55.3)}
               viewBox="0 0 31 31"
-              fill={
-                favorites?.map(f => f.event?.id).includes(object?.id)
-                  ? COLORS.strongLimeGreen
-                  : COLORS.white
-              }
+              fill={favouriteFill}
             />
           </div>
           <p
@@ -488,20 +475,21 @@ export const GuestCard = ({ reserve, guest }) => {
             />
           </div>
         </>
-      ) : null}
-
+      )}
       <RegistrationCardModal
-        isOpen={registrationCardModalOpen}
-        onClose={() => setRegistrationCardModalOpen(false)}
-        data={{ profileId: guest?.id, eventId: reserve?.sections?.[0]?.location?.object?.id }}
+        isOpen={isRegistrationModalOpen}
+        onClose={() => setRegistrationModalOpen(false)}
+        data={{
+          profileId: guest?.id,
+          eventId: reserve?.sections?.[0]?.location?.object?.id,
+        }}
       />
-
-      {showAlert === true ? (
+      {showAlert && (
         <CustomAlert
           onClickButtonSubmit={() => {
-            startReservation(reserve?.id)
-              .then(() => updateBookingFunc())
-              .catch(error => console.error(error))
+            confirmCheckIn(reserve?.id)
+              .then(updateBookingFunc)
+              .catch(error => console.error('error', error))
               .finally(() => setShowAlert(false));
           }}
           onClickButtonClose={() => setShowAlert(false)}
@@ -510,7 +498,7 @@ export const GuestCard = ({ reserve, guest }) => {
           buttonLeftText="Нет"
           buttonRightText="Да"
         />
-      ) : null}
+      )}
     </div>
   );
 };

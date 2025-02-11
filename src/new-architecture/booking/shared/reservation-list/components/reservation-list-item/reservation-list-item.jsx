@@ -1,20 +1,19 @@
 import { px } from '@utils';
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
+import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment';
 import React, { useMemo } from 'react';
 
 import { ReservationPin } from '../../../clock/components';
 
 export const ReservationListItem = ({ reservation, onClick }) => {
-  const { startDate, endDate, avatar, name, location, sector, id, surname } = reservation;
+  const { startDate, endDate, avatar, name, location, sector, id, surname, timeZone } = reservation;
 
-  const startReservation = useMemo(
-    () => new Date(moment(startDate).subtract(3, 'hours')),
-    [startDate],
-  );
+  const ISOToZonedTime = date => (timeZone ? toZonedTime(date, timeZone) : new Date(date));
 
-  const endReservation = useMemo(() => new Date(moment(endDate).subtract(3, 'hours')), [endDate]);
+  const zonedStartDate = ISOToZonedTime(startDate);
+  const zonedEndDate = ISOToZonedTime(endDate);
 
   return (
     <div
@@ -35,7 +34,7 @@ export const ReservationListItem = ({ reservation, onClick }) => {
           }}
           className="select-none self-center font-normal leading-none text-white"
         >
-          {format(startReservation, 'HH:mm')}
+          {format(zonedStartDate, 'HH:mm')}
         </span>
         <div
           style={{
@@ -129,10 +128,10 @@ export const ReservationListItem = ({ reservation, onClick }) => {
           }}
           className="flex flex-col text-left font-light leading-none text-white opacity-50"
         >
-          {format(startReservation, 'HH:mm dd ')}
-          {format(startReservation, 'LLLL', { locale: ru })?.slice(0, 3)?.toUpperCase?.()} -{' '}
-          {format(endReservation, 'HH:mm dd ')}
-          {format(endReservation, 'LLLL', { locale: ru })?.slice(0, 3)?.toUpperCase?.()}
+          {format(zonedStartDate, 'HH:mm dd ')}
+          {format(zonedStartDate, 'LLLL', { locale: ru })?.slice(0, 3)?.toUpperCase?.()} -{' '}
+          {format(zonedEndDate, 'HH:mm dd ')}
+          {format(zonedEndDate, 'LLLL', { locale: ru })?.slice(0, 3)?.toUpperCase?.()}
         </span>
       </div>
     </div>

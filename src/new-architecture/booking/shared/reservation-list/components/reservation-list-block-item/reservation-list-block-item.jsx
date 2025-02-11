@@ -2,10 +2,13 @@ import { COLORS } from '@colors';
 import { px } from '@utils';
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
+import { toZonedTime } from 'date-fns-tz';
 import React from 'react';
 
 export const ReservationListBlockItem = ({ reservation, onClick }) => {
-  const { startDate, endDate, avatar, name, sector } = reservation;
+  const { startDate, endDate, avatar, name, sector, timeZone } = reservation;
+
+  const ISOToZonedTime = date => (timeZone ? toZonedTime(date, timeZone) : new Date(date));
 
   return (
     <button
@@ -53,7 +56,7 @@ export const ReservationListBlockItem = ({ reservation, onClick }) => {
         >
           сектор
         </span>
-        {startDate !== undefined && startDate !== null ? (
+        {startDate && (
           <span
             style={{
               fontSize: px(15),
@@ -61,21 +64,23 @@ export const ReservationListBlockItem = ({ reservation, onClick }) => {
             }}
             className="flex flex-col whitespace-nowrap text-left font-light leading-none text-white opacity-50"
           >
-            {format(startDate, 'HH:mm dd ')}
-            {format(startDate, 'LLLL', { locale: ru })?.slice(0, 3)?.toUpperCase?.()}
+            {format(ISOToZonedTime(startDate), 'HH:mm dd ')}
+            {format(ISOToZonedTime(startDate), 'LLLL', { locale: ru })
+              ?.slice(0, 3)
+              ?.toUpperCase?.()}
           </span>
-        ) : null}
-        {endDate !== undefined && endDate !== null ? (
+        )}
+        {endDate && (
           <span
             style={{
               fontSize: px(15),
             }}
             className="flex flex-col whitespace-nowrap text-left font-light leading-none text-white opacity-50"
           >
-            {format(endDate, 'HH:mm dd ')}
-            {format(endDate, 'LLLL', { locale: ru })?.slice(0, 3)?.toUpperCase?.()}
+            {format(ISOToZonedTime(endDate), 'HH:mm dd ')}
+            {format(ISOToZonedTime(endDate), 'LLLL', { locale: ru })?.slice(0, 3)?.toUpperCase?.()}
           </span>
-        ) : null}
+        )}
         {(avatar?.length > 0 || name?.length > 0) && (
           <div
             className="isolate flex h-full w-full items-center justify-center self-center overflow-hidden rounded-full bg-black"

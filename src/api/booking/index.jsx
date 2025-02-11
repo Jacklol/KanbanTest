@@ -1,6 +1,7 @@
 export { cancelPenalty } from './cancel-penalty';
 export { cancelReservation } from './cancel-reservation';
 export { completeReservation } from './complete-reservation';
+export { confirmCheckIn } from './confirmCheckIn';
 export { createFeedback } from './create-feedback';
 export { delayReservation } from './delay-reservation';
 export { deleteFeedback } from './delete-feedback';
@@ -18,6 +19,5 @@ export { setObjectReservation } from './set-object-reservation';
 export { setObjectReservationsPreview } from './set-object-reservations-preview';
 export { setPause } from './set-pause';
 export { setSport } from './set-sport';
-export { startReservation } from './start-reservation';
 export { surchargeReservation } from './surcharge-reservation';
 export { updateReservation } from './update-reservation';
