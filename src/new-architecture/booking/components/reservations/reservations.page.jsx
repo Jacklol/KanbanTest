@@ -189,6 +189,7 @@ export const ReservationPages = () => {
   const [dataPickerId, setDataPickerId] = useState(1);
 
   const isUserOwnerObject = object ? object?.createdById === user?.id : activeType;
+
   const navigate = useNavigate();
   const today = useMemo(() => new Date(), []);
 
