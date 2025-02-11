@@ -10,14 +10,7 @@ import { Checkbox } from '@components/checkbox';
 import { Search } from '@components/search';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import {
-  addDays,
-  areIntervalsOverlapping,
-  differenceInDays,
-  eachDayOfInterval,
-  format,
-  getDay,
-} from 'date-fns';
+import { areIntervalsOverlapping, differenceInDays, format } from 'date-fns';
 import moment from 'moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
@@ -465,7 +458,6 @@ export const SectorSelection = () => {
                 selectedPriceData?.customRates?.find(item => item.customRateId === customRateId)
                   ?.value,
               );
-
               const customTariffConfig = getCustomTariffDiscountAndPromotion(
                 customRateId,
                 sectionDiscount,

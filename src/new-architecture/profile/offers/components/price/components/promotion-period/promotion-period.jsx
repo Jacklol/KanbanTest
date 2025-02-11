@@ -128,35 +128,35 @@ export const PromotionPeriod = ({ start, end, discount, object }) => {
           ? setCurrentDiscountGroup({
               objectPeriodStart: `${startDate.year}-${getMonthBack(startDate.month)}-${getDay(
                 startDate.day,
-              )}T${time.hour}:00.085Z`,
+              )} ${time.hour}:00`,
               objectperiodEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(
                 endDate.day,
-              )}T${endTime.hour}:00.085Z`,
+              )} ${endTime.hour}:00`,
             })
           : setCurrentDiscountGroup({
               periodStart: `${startDate.year}-${getMonthBack(startDate.month)}-${getDay(
                 startDate.day,
-              )}T${time.hour}:00.085Z`,
-              periodEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(endDate.day)}T${
+              )} ${time.hour}:00`,
+              periodEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(endDate.day)} ${
                 endTime.hour
-              }:00.085Z`,
+              }:00`,
             })
         : object
           ? setCurrentPromotionGroup({
               objectPeriodStart: `${startDate.year}-${getMonthBack(startDate.month)}-${getDay(
                 startDate.day,
-              )}T${time.hour}:00.085Z`,
+              )} ${time.hour}:00`,
               objectperiodEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(
                 endDate.day,
-              )}T${endTime.hour}:00.085Z`,
+              )} ${endTime.hour}:00`,
             })
           : setCurrentPromotionGroup({
               periodStart: `${startDate.year}-${getMonthBack(startDate.month)}-${getDay(
                 startDate.day,
-              )}T${time.hour}:00.085Z`,
-              periodEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(endDate.day)}T${
+              )} ${time.hour}:00`,
+              periodEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(endDate.day)} ${
                 endTime.hour
-              }:00.085Z`,
+              }:00`,
             }),
     [time, startDate, endTime, endDate],
   );

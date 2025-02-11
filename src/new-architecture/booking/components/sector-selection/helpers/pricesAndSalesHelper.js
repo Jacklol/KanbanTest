@@ -8,6 +8,8 @@ import {
 import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment/moment';
 
+import { PeriodType } from '@/new-architecture/booking/constants/types';
+
 const tariffKeys = ['withNormValue', 'withoutNormValue', 'caughtValue', 'helpValue'];
 
 const getWeekendIntervals = (startDate, endDate, weekendDays) => {
@@ -42,6 +44,12 @@ const getWeekendIntervals = (startDate, endDate, weekendDays) => {
   return weekendDaysCount;
 };
 
+const isSelectedSingleDay = (startDate, endDate) => {
+  const compareStartDate = moment(startDate).startOf('day').toString();
+  const compareEndDate = moment(endDate).startOf('day').toString();
+  return compareStartDate === compareEndDate;
+};
+
 const getDaysInPromotionCountHelper = (
   startDate,
   endDate,
@@ -70,8 +78,12 @@ const getDaysInPromotionCountHelper = (
   else {
     return null;
   }
-  const workDaysCount =
-    getOverlappingDaysInIntervals(promotionInterval, selectedCalendarInterval) - weekendDaysCount;
+  let allDaysCount;
+  allDaysCount =
+    isSelectedSingleDay(startDate, endDate) && isStartOfSelectedPeriodInPromotion
+      ? 1
+      : getOverlappingDaysInIntervals(promotionInterval, selectedCalendarInterval);
+  const workDaysCount = allDaysCount - weekendDaysCount;
   return {
     workDaysCount,
     weekendDaysCount,
@@ -93,7 +105,7 @@ const getDaysInPromotionCount = (
   let comparePeriodEnd = toZonedTime(periodEnd, timeZone);
   let compareObjectPeriodStart = toZonedTime(objectPeriodStart, timeZone);
   let compareObjectPeriodEnd = toZonedTime(objectperiodEnd, timeZone);
-  if (selectedTariffType !== 'HOUR') {
+  if (selectedTariffType !== PeriodType.HOUR) {
     compareStartDate = moment(startDate).startOf('day').toString();
     compareEndDate = moment(compareEndDate).startOf('day').toString();
     comparePeriodStart = moment(comparePeriodStart).startOf('day').toString();
@@ -138,12 +150,14 @@ const getCustomTariffDiscountAndPromotion = (
   };
 
   if (tariffName && sectionDiscount) {
-    const discountRaw = sectionDiscount.customRates.find(
+    const discountItem = sectionDiscount.customRates.find(
       // eslint-disable-next-line no-return-assign, no-param-reassign
       item => (item.name = tariffName) && customRateId === item.customRateId,
-    )?.value;
-    const discount = discountRaw ? Number(discountRaw.replaceAll('%', '')) / 100 : 0;
-    if (discount) {
+    );
+    if (discountItem?.checked) {
+      const discount = discountItem?.value
+        ? Number(discountItem?.value.replaceAll('%', '')) / 100
+        : 0;
       const { tariffDaysInPromotion } = getDaysInPromotionCount(
         calendarData,
         sectionDiscount,
@@ -159,12 +173,14 @@ const getCustomTariffDiscountAndPromotion = (
   }
 
   if (tariffName && sectionPromotion) {
-    const promotionRaw = sectionPromotion.customRates.find(
+    const promotionItem = sectionPromotion.customRates.find(
       // eslint-disable-next-line no-return-assign, no-param-reassign
       item => (item.name = tariffName) && customRateId === item.customRateId,
-    )?.value;
-    const promotion = promotionRaw ? Number(promotionRaw.replaceAll('%', '')) / 100 : 0;
-    if (promotion) {
+    );
+    if (promotionItem?.checked) {
+      const promotion = promotionItem.value
+        ? Number(promotionItem.value.replaceAll('%', '')) / 100
+        : 0;
       const { tariffDaysInPromotion } = getDaysInPromotionCount(
         calendarData,
         sectionPromotion,
@@ -179,7 +195,7 @@ const getCustomTariffDiscountAndPromotion = (
     }
   }
 
-  return { tariffSaleData };
+  return tariffSaleData;
 };
 
 const parseTariffPrices = (tariffPricesRaw = {}) => {
@@ -238,7 +254,7 @@ const calculateResultTariffPrice = (
   let priceForWeekDaysWithoutPromotion = priceWithWeekendCharge * selectedWeekendDays;
 
   const tariffPromotion = tariffSale.promotion ?? 0;
-  if (tariffPromotion) {
+  if (tariffPromotion && tariffSale.daysInPromotion) {
     const afterSalePrice = tariffPrice - tariffPrice * tariffPromotion;
     const { weekendDaysCount: promotionWeekendDaysCount, workDaysCount: promotionWorkDaysCount } =
       tariffSale.daysInPromotion;
