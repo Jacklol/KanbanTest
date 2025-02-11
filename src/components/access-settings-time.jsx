@@ -125,18 +125,18 @@ export const AccessSettingsTime = ({
         ? setAllownaceGroup({
             blockStart: `${startDate.year}-${getMonthBack(startDate.month)}-${getDay(
               startDate.day,
-            )}T${time?.hour.length < 5 ? `0${time?.hour}` : time?.hour}:00.085Z`,
-            blockEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(endDate.day)}T${
+            )} ${time?.hour.length < 5 ? `0${time?.hour}` : time?.hour}:00`,
+            blockEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(endDate.day)} ${
               endTime?.hour.length < 5 ? `0${endTime?.hour}` : endTime?.hour
-            }:00.085Z`,
+            }:00`,
           })
         : setAllownaceGroup({
             openStart: `${startDate.year}-${getMonthBack(startDate.month)}-${getDay(
               startDate.day,
-            )}T${time?.hour.length < 5 ? `0${time?.hour}` : time?.hour}:00.085Z`,
-            openEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(endDate.day)}T${
+            )} ${time?.hour.length < 5 ? `0${time?.hour}` : time?.hour}:00`,
+            openEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(endDate.day)} ${
               endTime?.hour.length < 5 ? `0${endTime?.hour}` : endTime?.hour
-            }:00.085Z`,
+            }:00`,
           }),
     [time, startDate, endTime, endDate, checked],
   );

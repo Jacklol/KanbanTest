@@ -10,14 +10,7 @@ import { Checkbox } from '@components/checkbox';
 import { Search } from '@components/search';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import {
-  addDays,
-  areIntervalsOverlapping,
-  differenceInDays,
-  eachDayOfInterval,
-  format,
-  getDay,
-} from 'date-fns';
+import { areIntervalsOverlapping, differenceInDays, format } from 'date-fns';
 import moment from 'moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
@@ -29,6 +22,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import {
   calculateResultTariffPrice,
   getCustomTariffDiscountAndPromotion,
+  getWeekendIntervals,
   parsePromotionsAndDiscounts,
   parseTariffPrices,
 } from '@/new-architecture/booking/components/sector-selection/helpers/pricesAndSalesHelper';
@@ -303,39 +297,6 @@ export const SectorSelection = () => {
     return counterGuestsValue;
   };
 
-  function getWeekendIntervals(startDate, endDate) {
-    if (!startDate && !endDate) return 0;
-
-    const weekendDays = locationSelected.allowanceSectionGroups[0].weekends; // Массив [true, false, ...]
-    const isWeekend = day => !!weekendDays[day === 0 ? 6 : day - 1]; // Преобразование 0 (воскресенье) в 6, остальные смещаем на -1
-
-    const days = eachDayOfInterval({ start: startDate, end: endDate });
-
-    if (days.length === 1) {
-      const singleDay = getDay(days[0]);
-      return isWeekend(singleDay) ? 1 : 0;
-    }
-
-    let weekendCount = 0;
-
-    for (let i = 0; i < days.length - 1; i++) {
-      const currentDay = getDay(days[i]);
-      const nextDay = getDay(addDays(days[i], 1));
-
-      const currentIsWeekend = isWeekend(currentDay);
-      const nextIsWeekend = isWeekend(nextDay);
-
-      if (currentIsWeekend && nextIsWeekend) {
-        weekendCount++;
-        // eslint-disable-next-line sonarjs/no-duplicated-branches
-      } else if (currentIsWeekend && !nextIsWeekend) {
-        weekendCount++;
-      }
-    }
-
-    return weekendCount;
-  }
-
   const filteredSectors = useMemo(() => {
     let sectors = [];
 
@@ -377,9 +338,12 @@ export const SectorSelection = () => {
             let objectWeekendCharge = 0;
             let ratesWeekendCharge = 0;
 
+            const weekendDays = locationSelected?.allowanceSectionGroups[0].weekends;
+
             const countWeekendIntervals = getWeekendIntervals(
               calendarData?.startDate,
               calendarData?.endDate,
+              weekendDays,
             );
 
             if (countWeekendIntervals > 0) {
@@ -457,6 +421,7 @@ export const SectorSelection = () => {
               selecterPromotionRate,
               filterData?.seletedTariff?.type,
               timeZone,
+              weekendDays,
             );
 
             const {
@@ -470,6 +435,7 @@ export const SectorSelection = () => {
               sectionDiscount,
               filterData?.seletedTariff?.type,
               timeZone,
+              weekendDays,
             );
 
             const { withNormValue, withoutNormValue, caughtValue, helpValue, cost } =
@@ -488,50 +454,26 @@ export const SectorSelection = () => {
             const customRateId = filterData?.configTariff?.custumTarifData?.item?.customRateId;
 
             if (filterData?.configTariff?.custumTarifData?.checked) {
-              const foundCustomTarif = customRates?.find(
-                item => item.customRateId === customRateId,
-              );
-
-              let customRatesWithSale = Number(
+              const tariffPrice = Number(
                 selectedPriceData?.customRates?.find(item => item.customRateId === customRateId)
                   ?.value,
               );
-
-              customRatesWithSale +=
-                customRatesWithSale * ratesWeekendCharge * countWeekendIntervals;
-
-              if (foundCustomTarif) {
-                const promotionCustom = Number(foundCustomTarif?.value?.replaceAll('%', '')) / 100;
-
-                if (promotionCustom) {
-                  const customRatesValueString = selectedPriceData?.customRates.find(
-                    item =>
-                      item.customRateId ===
-                      filterData?.configTariff?.custumTarifData?.item?.customRateId,
-                  ).value;
-
-                  const customRatesValue = Number(customRatesValueString);
-                  const weekendExtra = customRatesValue * ratesWeekendCharge;
-                  const customRateWithWeekendExtra = customRatesValue + weekendExtra;
-                  customRatesWithSale =
-                    customRateWithWeekendExtra - customRatesValue * promotionCustom;
-                }
-              }
-
-              console.log('1', customRatesWithSale);
-
-              customRatesWithSale = getCustomTariffDiscountAndPromotion(
+              const customTariffConfig = getCustomTariffDiscountAndPromotion(
                 customRateId,
                 sectionDiscount,
                 selecterPromotionRate,
-                selectedPriceData,
-                customRatesWithSale,
                 filterData,
                 timeZone,
                 calendarData,
+                weekendDays,
               );
-              console.log('2', customRatesWithSale);
-              resultTariffPrice = customRatesWithSale;
+              resultTariffPrice = calculateResultTariffPrice(
+                tariffPrice,
+                counterDaysValue,
+                ratesWeekendCharge,
+                countWeekendIntervals,
+                customTariffConfig,
+              );
             }
 
             if (filterData?.configTariff?.isCaughtValue) {

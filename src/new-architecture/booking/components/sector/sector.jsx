@@ -9,6 +9,8 @@ import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment';
 import React, { useEffect, useMemo, useState } from 'react';
 
+import { PeriodType } from '@/new-architecture/booking/constants/types';
+
 import { INITIAL_STATE } from '../../constants';
 import { ObjectLocationTypes } from '../../shared/icon-mode/object-location.type';
 import {
@@ -79,7 +81,7 @@ export const Sector = ({
     let comparePeriodEnd = toZonedTime(periodEnd, timeZone);
     let compareObjectPeriodStart = toZonedTime(objectPeriodStart, timeZone);
     let compareObjectPeriodEnd = toZonedTime(objectperiodEnd, timeZone);
-    if (filterData?.seletedTariff.type === 'HOUR') {
+    if (filterData?.seletedTariff.type !== PeriodType.HOUR) {
       compareStartDate = moment(startDate).startOf('day').toString();
       compareEndDate = moment(compareEndDate).startOf('day').toString();
       comparePeriodStart = moment(comparePeriodStart).startOf('day').toString();
@@ -133,27 +135,29 @@ export const Sector = ({
   );
 
   const getTspanPromotion = () => {
-    if (promotion <= 9 && promotion <= 99) {
+    if (Number(promotion)) {
+      if (promotion <= 9 && promotion <= 99) {
+        return (
+          <tspan x="3" y="0">
+            {promotion}
+          </tspan>
+        );
+      }
+
+      if (promotion > 99) {
+        return (
+          <tspan x="-1" y="0">
+            {promotion}
+          </tspan>
+        );
+      }
+
       return (
-        <tspan x="3" y="0">
+        <tspan x="0" y="0">
           {promotion}
         </tspan>
       );
     }
-
-    if (promotion > 99) {
-      return (
-        <tspan x="-1" y="0">
-          {promotion}
-        </tspan>
-      );
-    }
-
-    return (
-      <tspan x="0" y="0">
-        {promotion}
-      </tspan>
-    );
   };
 
   const getTspanInterest = () => {
@@ -227,6 +231,9 @@ export const Sector = ({
     }
   }, [isBookingStyle, active]);
 
+  const parsedPromotion = Number(promotion);
+  const isPromotionExist = !Number.isNaN(promotion) && !!parsedPromotion;
+
   return (
     <button
       type="button"
@@ -237,7 +244,7 @@ export const Sector = ({
     >
       <div style={getStyleContainer} className="relative">
         <div className="absolute" id={id} style={{ top: px(-60) }} />
-        {promotion !== 0 && (
+        {isPromotionExist && (
           <div
             style={{
               left: px(-5),
@@ -683,7 +690,7 @@ export const Sector = ({
               bottom: px(9),
               fontSize: px(20),
               lineHeight: px(26),
-              color: sector?.discount || promotion ? COLORS.red : COLORS.blueVivid,
+              color: isPromotionExist ? COLORS.red : COLORS.blueVivid,
             }}
             className="absolute w-full text-center font-normal"
           >

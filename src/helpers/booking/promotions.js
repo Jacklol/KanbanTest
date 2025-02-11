@@ -1,5 +1,7 @@
 const getCustomTariffPromotion = (customRates, custumTarifData) => {
-  const rate = customRates.find(currentRate => currentRate.name === custumTarifData.item.name);
+  const rate = customRates.find(
+    currentRate => currentRate.customRateId === custumTarifData.item.customRateId,
+  );
   const { value: currentPromotionValue, checked: isPromotionActive } = rate || {};
   if (currentPromotionValue && isPromotionActive) {
     return currentPromotionValue;
