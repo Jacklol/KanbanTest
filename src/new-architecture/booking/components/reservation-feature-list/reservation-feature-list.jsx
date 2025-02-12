@@ -51,7 +51,7 @@ const ReservationFeatureList = () => {
         <div style={blockTextStyle}>
           Общение в <br /> закрытом чате
         </div>
-        <Button type="button" style={blockButtonStyle}>
+        <Button disabled type="button" style={blockButtonStyle}>
           Войти
         </Button>
       </div>
@@ -77,7 +77,7 @@ const ReservationFeatureList = () => {
           Аналитические данные.
           <br /> Опыт. Исследования
         </div>
-        <Button type="button" style={blockButtonStyle}>
+        <Button disabled type="button" style={blockButtonStyle}>
           Изучить
         </Button>
       </div>
@@ -87,7 +87,7 @@ const ReservationFeatureList = () => {
         <div style={blockTextStyle}>
           Рекорды. Лидеры. <br /> Статистика
         </div>
-        <Button type="button" style={blockButtonStyle}>
+        <Button disabled type="button" style={blockButtonStyle}>
           Войти
         </Button>
       </div>

@@ -109,14 +109,11 @@ const TimeArc = ({ start, end, time = 0, gothicPeriod = 0, overtimePeriod = 0 })
     const startMinutes = rawStartMinutes % 720; // приводим к 12-часовому формату
 
     let diff = differenceInMinutes(end, start);
-    console.log('diffdiff', diff);
 
     if (diff < 0) diff += 24 * 60; // если конец раньше начала, считаем, что он на следующий день
     const endMinutes = startMinutes + diff;
-    console.log('endMinutes', endMinutes);
 
     const effectiveTimeMinutes = Math.min(startMinutes + time, endMinutes);
-    console.log('effectiveTimeMinutes', effectiveTimeMinutes);
 
     const tStart = startMinutes * anglePerMinute;
     const tEnd = effectiveTimeMinutes * anglePerMinute;
@@ -205,6 +202,15 @@ export const Clock = React.memo(
         zonedEndDate,
         (reservation?.gothicPeriod ?? 0) + (reservation?.overtimePeriod ?? 0),
       );
+
+      console.log(
+        'start',
+        set(zonedSelectedDate, {
+          hours: zonedToday.getHours(),
+          minutes: zonedToday.getMinutes(),
+        }),
+      );
+      console.log('end', totalEndDate);
 
       console.log(
         'set',

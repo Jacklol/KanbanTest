@@ -362,7 +362,7 @@ export const GuestCard = ({ reserve, guest }) => {
                 </p>
                 <button
                   type="button"
-                  className="text-[#FFFFFF] hover:text-[#0a84fe]"
+                  className={`text-[#FFFFFF] ${reserve?.isCheckedIn ? '' : 'hover:text-[#0a84fe]'}`}
                   style={{
                     width: '100%',
                     marginBottom: px(41),
@@ -371,6 +371,7 @@ export const GuestCard = ({ reserve, guest }) => {
                     fontWeight: 400,
                     textAlign: 'center',
                   }}
+                  disabled={reserve?.isCheckedIn}
                   onClick={() => {
                     if (!reserve?.isCheckedIn) setShowAlert(true);
                   }}
