@@ -27,7 +27,14 @@ import ReservationFeatureList from '../reservation-feature-list/reservation-feat
 
 export const CurrentReservations = () => {
   const {
-    data: { activeType, object, user, reservationStatus, reservations, objectReservations },
+    data: {
+      activeType,
+      object,
+      user,
+      reservationStatus: storedReservationStatus,
+      reservations,
+      objectReservations,
+    },
     setData: setBooking,
   } = useBooking();
 
@@ -41,15 +48,17 @@ export const CurrentReservations = () => {
   const today = useMemo(() => new Date(), []);
 
   useEffect(() => {
-    if (reservationStatus) {
-      localStorage.setItem('reservation_status', reservationStatus);
+    if (storedReservationStatus) {
+      localStorage.setItem('reservation_status', storedReservationStatus);
     } else {
       const storedStatus = localStorage.getItem('reservation_status');
+      console.log(storedStatus);
+
       if (storedStatus) {
         setBooking({ reservationStatus: storedStatus });
       }
     }
-  }, [reservationStatus, setBooking]);
+  }, [storedReservationStatus, setBooking]);
 
   const moveToReservationsPage = useCallback(() => {
     if (activeType) {
@@ -59,9 +68,13 @@ export const CurrentReservations = () => {
     }
   }, [activeType, navigate, object?.id]);
 
+  const reservationStatus = storedReservationStatus ?? localStorage.getItem('reservation_status');
+
   const formattedReservations = useMemo(() => {
     const reservationsFound = isUserOwnerObject ? objectReservations?.data : reservations;
-    console.log('reservationsFound', reservationsFound);
+    console.log(reservationsFound);
+    console.log('reservationStatusreservationStatusreservationStatus', reservationStatus);
+    
 
     const filteredReservations = reservationsFound?.filter(item => {
       let isFound = false;
@@ -71,7 +84,6 @@ export const CurrentReservations = () => {
       const zonedToday = ISOToZonedTime(today, timeZone);
       const zonedStartDate = ISOToZonedTime(startDate, timeZone);
       const zonedEndDate = ISOToZonedTime(endDate, timeZone);
-
       if (
         status !== ReservationStatus.PENDING &&
         type !== ReservetionsTypes.PAUSE &&
@@ -176,6 +188,10 @@ export const CurrentReservations = () => {
             location: { eventId },
           },
         } = pin.reservations[0] ?? {};
+
+        setBooking({
+          reservationStatus: ReservationStatusForMenu.CURRENT,
+        });
         navigate(`/booking/${eventId}/reservation/${id}`);
       }
     },

@@ -1,4 +1,3 @@
-
 import React from 'react'; // TODO: definitely refactor
 
 import { colors } from '../../../constants/Colors';
@@ -285,6 +284,7 @@ import whatsup from './icons/whatsUp.svg?react';
 import whiteLock from './icons/white-lock.svg?react';
 import whiteSearch from './icons/white-seach.svg?react';
 import withperson from './icons/withperson.svg?react';
+import past from './icons/past.svg?react';
 import youtube from './icons/youtube.svg?react';
 
 const sprite = {
@@ -672,6 +672,7 @@ const sprite = {
   [TypesIcon.CANCELED]: canceled,
   [TypesIcon.CURRENT]: current,
   [TypesIcon.WITHPERSON]: withperson,
+  [TypesIcon.PAST]: past,
   [TypesIcon.CALENDARCHOISE]: calendarChoise,
   [TypesIcon.CALENDARONE]: calendarOne,
   [TypesIcon.CALENDARFIVE]: calendarFive,

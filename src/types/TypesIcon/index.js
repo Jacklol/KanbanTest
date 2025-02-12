@@ -129,6 +129,7 @@ export const TypesIcon = {
   RESIZE: 'RESIZE',
   ADDPLUS: 'ADDPLUS',
   WATERSIDE: 'WATERSIDE',
+  PAST: 'PAST',
   FISH: 'FISH',
   HOUSE: 'HOUSE',
   BIGFISH: 'BIGFISH',
