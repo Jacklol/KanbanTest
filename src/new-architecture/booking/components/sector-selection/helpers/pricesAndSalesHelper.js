@@ -50,15 +50,29 @@ const isSelectedSingleDay = (startDate, endDate) => {
   return compareStartDate === compareEndDate;
 };
 
+const parsePromotionEndDate = (endDate, selectedTariffType) => {
+  let resultDate = endDate;
+  // Если выбранный тариф сутки, то если выбрана дата с 16 по 17, а акция\скидка заканчивается 16, то все равно необходимо применять акцию\скидку
+  if (selectedTariffType === PeriodType.TWHOUR) {
+    resultDate = moment(endDate).add(1, 'day').toString();
+  }
+  return resultDate;
+};
+
 const getDaysInPromotionCountHelper = (
   startDate,
   endDate,
   promotionStartDate,
   promotionEndDate,
   weekendDays,
+  selectedTariffType,
 ) => {
   const selectedCalendarInterval = { start: startDate, end: endDate };
-  const promotionInterval = { start: promotionStartDate, end: promotionEndDate };
+  const parsedPromotionEndDate = parsePromotionEndDate(promotionEndDate, selectedTariffType);
+  const promotionInterval = {
+    start: promotionStartDate,
+    end: parsedPromotionEndDate,
+  };
   let weekendDaysCount = 0;
   const isStartOfSelectedPeriodInPromotion = isWithinInterval(startDate, promotionInterval);
   const isEndOfSelectedPeriodInPromotion = isWithinInterval(endDate, promotionInterval);
@@ -68,7 +82,7 @@ const getDaysInPromotionCountHelper = (
   }
   // Если старт выбранного периода входит в период акции, а конец выбранного периода не входит в период акции
   else if (isStartOfSelectedPeriodInPromotion && !isEndOfSelectedPeriodInPromotion) {
-    weekendDaysCount = getWeekendIntervals(startDate, promotionEndDate, weekendDays);
+    weekendDaysCount = getWeekendIntervals(startDate, parsedPromotionEndDate, weekendDays);
   }
   // Если старт выбранного периода не входит в период акции, а конец выбранного периода входит в период акции
   else if (!isStartOfSelectedPeriodInPromotion && isEndOfSelectedPeriodInPromotion) {
@@ -78,8 +92,7 @@ const getDaysInPromotionCountHelper = (
   else {
     return null;
   }
-  let allDaysCount;
-  allDaysCount =
+  const allDaysCount =
     isSelectedSingleDay(startDate, endDate) && isStartOfSelectedPeriodInPromotion
       ? 1
       : getOverlappingDaysInIntervals(promotionInterval, selectedCalendarInterval);
@@ -119,6 +132,7 @@ const getDaysInPromotionCount = (
     comparePeriodStart,
     comparePeriodEnd,
     weekendDays,
+    selectedTariffType,
   );
   const objectDaysInPromotion = getDaysInPromotionCountHelper(
     compareStartDate,
@@ -126,6 +140,7 @@ const getDaysInPromotionCount = (
     compareObjectPeriodStart,
     compareObjectPeriodEnd,
     weekendDays,
+    selectedTariffType,
   );
   return { tariffDaysInPromotion, objectDaysInPromotion };
 };
@@ -244,13 +259,14 @@ const parsePromotionsAndDiscounts = (
 const calculateResultTariffPrice = (
   tariffPrice,
   allSelectedDays,
-  weekendCharge = 0,
+  weekendChargeRaw = 1,
   selectedWeekendDays = 0,
   tariffSale = { promotion: 0 },
 ) => {
+  const weekendCharge = weekendChargeRaw || 1;
   const selectedWorkDays = allSelectedDays - selectedWeekendDays;
   let priceForWorkDaysWithoutPromotion = tariffPrice * selectedWorkDays;
-  let priceWithWeekendCharge = tariffPrice + tariffPrice * weekendCharge;
+  const priceWithWeekendCharge = tariffPrice + tariffPrice * weekendCharge;
   let priceForWeekDaysWithoutPromotion = priceWithWeekendCharge * selectedWeekendDays;
 
   const tariffPromotion = tariffSale.promotion ?? 0;
@@ -263,11 +279,10 @@ const calculateResultTariffPrice = (
 
     const priceForWorkDaysWithPromotion = afterSalePrice * promotionWorkDaysCount;
     priceForWorkDaysWithoutPromotion = tariffPrice * workDaysWithoutPromotion;
-    priceWithWeekendCharge = afterSalePrice * weekendCharge * promotionWeekendDaysCount;
-    const priceForWeekDaysWithPromotion = priceWithWeekendCharge
-      ? afterSalePrice + priceWithWeekendCharge
-      : 0;
-    priceForWeekDaysWithoutPromotion = tariffPrice * weekendCharge * weekendDaysWithoutPromotion;
+    const priceForWeekDaysWithPromotion =
+      (afterSalePrice + afterSalePrice * weekendCharge) * promotionWeekendDaysCount;
+    priceForWeekDaysWithoutPromotion =
+      (tariffPrice + tariffPrice * weekendCharge) * weekendDaysWithoutPromotion;
     return (
       priceForWorkDaysWithPromotion +
       priceForWorkDaysWithoutPromotion +
