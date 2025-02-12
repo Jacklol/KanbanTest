@@ -292,7 +292,7 @@ export const ReservationPage = () => {
                 lineHeight={26}
                 borderRadius={0}
                 onClick={() =>
-                  cancelPenalty(id)
+                  cancelPenalty(ticketId)
                     .then(() => updateBookingFunc())
                     .catch(error => console.error(error))
                 }
