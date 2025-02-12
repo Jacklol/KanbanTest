@@ -144,7 +144,7 @@ function sortReservations(data, sortSelectedValue) {
 
 function mapReservations(data) {
   return data?.map(item => {
-    const { id, startDate, endDate, user, sections } = item ?? {};
+    const { id, startDate, endDate, user, sections, timeZone } = item ?? {};
     const { name, surname, avatar, country, town } = user || {};
     const sector = getSectorData(sections?.[0]);
     sector.icon = <IconMode colorIcon={COLORS.white} sector={sector} />;
@@ -157,6 +157,7 @@ function mapReservations(data) {
       surname: surname || '',
       location: getLocation(country, town),
       sector,
+      timeZone,
     };
   });
 }

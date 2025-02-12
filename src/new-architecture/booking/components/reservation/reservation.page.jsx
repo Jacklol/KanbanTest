@@ -52,6 +52,8 @@ export const ReservationPage = () => {
     return timeZone ? toZonedTime(date, timeZone) : new Date(date);
   };
 
+  console.log('timeZone', timeZone);
+
   const objectTimeZone = timeZone;
 
   const checkoutPenalty =
@@ -68,6 +70,10 @@ export const ReservationPage = () => {
   const zonedStartDate = ISOToZonedTime(startDate);
   const zonedEndDate = ISOToZonedTime(endDate);
   const zonedCompleteDate = ISOToZonedTime(completeDate);
+
+  console.log('zonedToday', zonedToday);
+  console.log('zonedEndDate', zonedEndDate);
+  console.log('zonedStartDate', zonedStartDate);
 
   const checkoutDelayMinutes = useMemo(() => {
     if (completeDate && !isPenalty && objectTimeZone) {
@@ -197,6 +203,7 @@ export const ReservationPage = () => {
                     id,
                     startDate,
                     objectCheckoutTimeLimit: CheckoutTime[checkoutTimeLimit],
+                    timeZone,
                   },
                 ]}
               />
