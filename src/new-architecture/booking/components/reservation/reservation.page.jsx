@@ -43,6 +43,7 @@ export const ReservationPage = () => {
     user,
     status,
     penalty,
+    checkoutDelayTime,
     penaltyPaymentDate,
     isCheckedIn,
   } = reservationFromId || {};
@@ -51,8 +52,6 @@ export const ReservationPage = () => {
     if (!date) return null;
     return timeZone ? toZonedTime(date, timeZone) : new Date(date);
   };
-
-  console.log('timeZone', timeZone);
 
   const objectTimeZone = timeZone;
 
@@ -88,7 +87,7 @@ export const ReservationPage = () => {
     activeType ? navigate(`/booking/${id}/reservations`) : navigate(`/booking/reservations`);
 
   const surcharge = () => {
-    surchargeReservation(id)
+    surchargeReservation(ticketId)
       .then(response => {
         if (response?.data?.data?.paymentLink)
           window.location.href = response?.data?.data?.paymentLink;
@@ -110,7 +109,7 @@ export const ReservationPage = () => {
   const reservationOvertimePeriod =
     status === ReservationStatus.COMPLETE
       ? isPenalty
-        ? (penalty / checkoutPenalty) * CheckoutTime[checkoutTimeLimit]
+        ? checkoutDelayTime
         : 0
       : CheckoutTime[checkoutTimeLimit];
 
@@ -154,10 +153,6 @@ export const ReservationPage = () => {
       }
     }
   })();
-
-  console.log('status', status);
-
-  console.log('headerIcon', headerIcon);
 
   return (
     <>
@@ -219,10 +214,12 @@ export const ReservationPage = () => {
                     overtimePeriod: reservationOvertimePeriod,
                     gothicPeriod: reservationGothicPeriod,
                     endDate: actualEndDate,
-                    id,
+                    id: ticketId,
                     startDate,
                     objectCheckoutTimeLimit: CheckoutTime[checkoutTimeLimit],
                     timeZone,
+                    checkoutDelayTime,
+                    penalty,
                   },
                 ]}
               />
@@ -295,7 +292,7 @@ export const ReservationPage = () => {
                 lineHeight={26}
                 borderRadius={0}
                 onClick={() =>
-                  cancelPenalty(id)
+                  cancelPenalty(ticketId)
                     .then(() => updateBookingFunc())
                     .catch(error => console.error(error))
                 }
@@ -336,12 +333,12 @@ export const ReservationPage = () => {
           <CustomAlert
             onClickButtonSubmit={() => {
               if (activeType) {
-                completeReservation(id, { isWithoutPenalty })
+                completeReservation(ticketId, { isWithoutPenalty })
                   .then(() => updateBookingFunc())
                   .catch(error => console.error(error))
                   .finally(() => setShowAlert(false));
               } else {
-                completeReservation(id)
+                completeReservation(ticketId)
                   .then(() => updateBookingFunc())
                   .catch(error => console.error(error))
                   .finally(() => setShowAlert(false));

@@ -52,7 +52,6 @@ export const CurrentReservations = () => {
       localStorage.setItem('reservation_status', storedReservationStatus);
     } else {
       const storedStatus = localStorage.getItem('reservation_status');
-      console.log(storedStatus);
 
       if (storedStatus) {
         setBooking({ reservationStatus: storedStatus });
@@ -72,9 +71,6 @@ export const CurrentReservations = () => {
 
   const formattedReservations = useMemo(() => {
     const reservationsFound = isUserOwnerObject ? objectReservations?.data : reservations;
-    console.log(reservationsFound);
-    console.log('reservationStatusreservationStatusreservationStatus', reservationStatus);
-    
 
     const filteredReservations = reservationsFound?.filter(item => {
       let isFound = false;
@@ -164,8 +160,6 @@ export const CurrentReservations = () => {
       };
     });
   }, [reservations, objectReservations, isUserOwnerObject, reservationStatus, today]);
-
-  console.log('formattedReservations', formattedReservations);
 
   const handlePinClick = useCallback(
     pin => {
