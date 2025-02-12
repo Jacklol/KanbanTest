@@ -7,6 +7,7 @@ import { selectionsDate } from '@constants/Component';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { areIntervalsOverlapping, endOfDay, startOfDay } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -56,41 +57,50 @@ function getSectorData(section) {
   };
 }
 
-function filterByReservationStatus(item, status, today) {
+const ISOToZonedTime = (date, timeZone) => {
+  if (!date) return null;
+  return timeZone ? toZonedTime(date, timeZone) : new Date(date);
+};
+
+function filterByReservationStatus(item, reservationStatus, today) {
+  const { startDate, endDate, timeZone, status, type } = item;
+
+  const zonedToday = ISOToZonedTime(today, timeZone);
+  const zonedStartDate = ISOToZonedTime(startDate, timeZone);
+  const zonedEndDate = ISOToZonedTime(endDate, timeZone);
+
   if (
-    item?.status === ReservationStatus.PENDING ||
-    item?.type === ReservetionsTypes.PAUSE ||
-    item?.type === ReservetionsTypes.SPORT
+    status === ReservationStatus.PENDING ||
+    type === ReservetionsTypes.PAUSE ||
+    type === ReservetionsTypes.SPORT
   ) {
     return false;
   }
 
   if (
-    status === ReservationStatusForMenu.CANCELLED ||
-    status === ReservationStatusForMenu.REJECTED
+    reservationStatus === ReservationStatusForMenu.CANCELLED ||
+    reservationStatus === ReservationStatusForMenu.REJECTED
   ) {
-    return (
-      item?.status === ReservationStatus.CANCELLED || item?.status === ReservationStatus.REJECTED
-    );
+    return status === ReservationStatus.CANCELLED || status === ReservationStatus.REJECTED;
   }
 
-  if (status === ReservationStatusForMenu.PAST) {
-    return item?.status === ReservationStatus.COMPLETE;
+  if (reservationStatus === ReservationStatusForMenu.PAST) {
+    return status === ReservationStatus.COMPLETE;
   }
 
-  if (status === ReservationStatusForMenu.UPCOMING) {
-    return item?.status === ReservationStatus.CONFIRMED && new Date(item.startDate) > today;
+  if (reservationStatus === ReservationStatusForMenu.UPCOMING) {
+    return status === ReservationStatus.CONFIRMED && zonedStartDate > zonedToday;
   }
 
-  if (status === ReservationStatusForMenu.CURRENT) {
-    if (item?.status !== ReservationStatus.START) {
+  if (reservationStatus === ReservationStatusForMenu.CURRENT) {
+    if (status !== ReservationStatus.START) {
       return false;
     }
-    const startOfToday = startOfDay(today);
-    const endOfToday = endOfDay(today);
+    const startOfToday = startOfDay(zonedEndDate);
+    const endOfToday = endOfDay(zonedStartDate);
 
     return areIntervalsOverlapping(
-      { start: item.startDate, end: item.endDate },
+      { start: zonedStartDate, end: zonedStartDate },
       { start: startOfToday, end: endOfToday },
     );
   }
@@ -109,16 +119,30 @@ function filterReservations(
     reservationsData?.filter(item => {
       let isFound = filterByReservationStatus(item, reservationStatus, today);
 
+      const { startDate, timeZone, sections } = item;
+
+      const zonedStartDate = ISOToZonedTime(startDate, timeZone);
+      const zonedCalendarStartDate = ISOToZonedTime(calendarData.startDate, timeZone);
+
+      const zonedCalendarEndDate = ISOToZonedTime(calendarData.endDate, timeZone);
+
       if (dropdownValue && dropdownValue !== 'All') {
-        isFound = isFound && item?.sections[0]?.locationId === dropdownValue;
+        isFound = isFound && sections?.[0]?.locationId === dropdownValue;
       }
 
-      if (calendarData?.startDate && calendarData.endDate) {
-        const startDate = new Date(calendarData.startDate);
-        const endDate = new Date(calendarData.endDate);
-        const itemDate = new Date(item.startDate);
-        isFound = isFound && itemDate >= startDate && itemDate <= endDate;
+      if (isFound) {
+        console.log('zonedStartDate', zonedStartDate);
+        console.log('zonedCalendarStartDate', zonedCalendarStartDate);
+        console.log('zonedCalendarEndDate', zonedCalendarEndDate);
       }
+      if (calendarData?.startDate && calendarData.endDate) {
+        isFound =
+          isFound &&
+          zonedStartDate >= startOfDay(zonedCalendarStartDate) &&
+          zonedStartDate <= endOfDay(zonedCalendarEndDate);
+      }
+
+      console.log('isFoundisFoundisFound', isFound);
 
       return isFound;
     }) || []
@@ -276,6 +300,9 @@ export const ReservationPages = () => {
   const formattedReservations = useMemo(() => {
     const dataSource =
       groupedByPinReservations || (isUserOwnerObject ? objectReservations?.data : reservations);
+
+    console.log('dataSourcedataSourcedataSource', dataSource);
+
     const filtered = filterReservations(
       dataSource,
       reservationStatus,
@@ -283,8 +310,6 @@ export const ReservationPages = () => {
       calendarData,
       today,
     );
-
-    console.log('dataSource', groupedByPinReservations);
 
     const sorted = sortReservations(filtered, sortSelectedValue);
 

@@ -61,6 +61,7 @@ export const CurrentReservations = () => {
 
   const formattedReservations = useMemo(() => {
     const reservationsFound = isUserOwnerObject ? objectReservations?.data : reservations;
+    console.log('reservationsFound', reservationsFound);
 
     const filteredReservations = reservationsFound?.filter(item => {
       let isFound = false;
