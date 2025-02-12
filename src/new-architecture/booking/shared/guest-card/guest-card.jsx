@@ -1,3 +1,5 @@
+/* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
+/* eslint-disable jsx-a11y/click-events-have-key-events */
 /* eslint-disable no-plusplus */
 /* eslint-disable unicorn/no-negated-condition */
 /* eslint-disable react/jsx-no-useless-fragment */
@@ -184,12 +186,22 @@ export const GuestCard = ({ reserve, guest }) => {
                     >
                       {guest?.avatar?.url ? (
                         <img
+                          onClick={() => {
+                            if (reserve?.status === ReservationStatus.START)
+                              setRegistrationModalOpen(true);
+                          }}
                           className="h-full w-full"
                           src={`${import.meta.env?.VITE_REACT_APP_STATIC_URL}${guest.avatar.url}`}
                           alt="avatar"
                         />
                       ) : guest?.name ? (
-                        <span style={{ fontSize: px(15), fontWeight: 400 }}>
+                        <span
+                          onClick={() => {
+                            if (reserve?.status === ReservationStatus.START)
+                              setRegistrationModalOpen(true);
+                          }}
+                          style={{ fontSize: px(15), fontWeight: 400 }}
+                        >
                           {guest.name[0].toUpperCase()}
                         </span>
                       ) : null}
@@ -334,45 +346,49 @@ export const GuestCard = ({ reserve, guest }) => {
               )}
             </div>
           )}
-          <div>
-            <p
-              style={{
-                marginBottom: px(39),
-                fontSize: px(10),
-                lineHeight: px(14),
-                color: COLORS.white,
-                opacity: 0.5,
-              }}
-            >
-              СООБЩИТЕ О ЗАЕЗДЕ
-            </p>
-            <button
-              type="button"
-              className="text-[#FFFFFF] hover:text-[#0a84fe]"
-              style={{
-                width: '100%',
-                marginBottom: px(41),
-                fontSize: px(15),
-                lineHeight: px(20),
-                fontWeight: 400,
-                textAlign: 'center',
-              }}
-              onClick={() => {
-                if (!reserve?.isCheckedIn) setShowAlert(true);
-              }}
-            >
-              ЗАЕХАЛ
-            </button>
-          </div>
-          {reserve?.isCheckedIn && (
-            <div>
-              <Icon
-                viewBox="0 0 32.988 41.772"
-                width={px(19.59)}
-                height={px(24.81)}
-                type={TypesIcon.CONFIRMGREEN}
-              />
-            </div>
+          {reserve?.status === ReservationStatus.START && (
+            <>
+              <div>
+                <p
+                  style={{
+                    marginBottom: px(39),
+                    fontSize: px(10),
+                    lineHeight: px(14),
+                    color: COLORS.white,
+                    opacity: 0.5,
+                  }}
+                >
+                  СООБЩИТЕ О ЗАЕЗДЕ
+                </p>
+                <button
+                  type="button"
+                  className="text-[#FFFFFF] hover:text-[#0a84fe]"
+                  style={{
+                    width: '100%',
+                    marginBottom: px(41),
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                    fontWeight: 400,
+                    textAlign: 'center',
+                  }}
+                  onClick={() => {
+                    if (!reserve?.isCheckedIn) setShowAlert(true);
+                  }}
+                >
+                  ЗАЕХАЛ
+                </button>
+              </div>
+              {reserve?.isCheckedIn && (
+                <div>
+                  <Icon
+                    viewBox="0 0 32.988 41.772"
+                    width={px(19.59)}
+                    height={px(24.81)}
+                    type={TypesIcon.CONFIRMGREEN}
+                  />
+                </div>
+              )}
+            </>
           )}
           {showEditProfile && (
             <div
