@@ -74,6 +74,7 @@ export const CurrentReservations = () => {
     const reservationsFound = isUserOwnerObject ? objectReservations?.data : reservations;
     console.log(reservationsFound);
     console.log('reservationStatusreservationStatusreservationStatus', reservationStatus);
+    
 
     const filteredReservations = reservationsFound?.filter(item => {
       let isFound = false;

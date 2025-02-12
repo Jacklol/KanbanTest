@@ -9,7 +9,7 @@ import { useNavigate, useParams } from 'react-router';
 
 import { Button, Icon, Modal } from '../../../shared';
 import { px } from '../../../utils';
-import { CheckoutTime, ReservationStatus } from '../../constants/types';
+import { CheckoutTime, ReservationStatus, ReservationStatusForMenu } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { BlueBackground } from '../../shared/blue-background/blue-background';
 import { Clock } from '../../shared/clock/clock';
@@ -134,6 +134,31 @@ export const ReservationPage = () => {
     return benefitCheckoutMinutes;
   })();
 
+  const headerIcon = (() => {
+    switch (status) {
+      case ReservationStatus.REJECTED:
+      case ReservationStatus.CANCELLED: {
+        return TypesIcon.CANCELED;
+      }
+      case ReservationStatus.START: {
+        return TypesIcon.WITHPERSON;
+      }
+      case ReservationStatus.CONFIRMED: {
+        return TypesIcon.CURRENT;
+      }
+      case ReservationStatus.COMPLETE: {
+        return TypesIcon.CURRENT;
+      }
+      default: {
+        return TypesIcon.CURRENT;
+      }
+    }
+  })();
+
+  console.log('status', status);
+
+  console.log('headerIcon', headerIcon);
+
   return (
     <>
       {loading ? <LoaderComponent /> : null}
@@ -145,12 +170,15 @@ export const ReservationPage = () => {
             className="flex items-center justify-between"
             style={{ paddingTop: px(15), paddingBottom: px(6.6) }}
           >
-            <div style={{ opacity: 0.5 }}>
+            <div>
               <Icon
-                type={TypesIcon.CHAIR}
-                viewBox="0 0 25 27"
-                width={px(29.4)}
-                height={px(32.42)}
+                viewBox="0 0 45 60"
+                type={headerIcon}
+                width={px(35)}
+                style={
+                  status === ReservationStatus.COMPLETE ? { transform: 'rotate(-156deg)' } : {}
+                }
+                height={px(45)}
                 onClick={navigateToBookingMenu}
               />
             </div>
