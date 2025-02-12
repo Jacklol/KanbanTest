@@ -204,6 +204,7 @@ import offerMenu from './icons/offer-menu.svg?react';
 import openLock from './icons/open-lock.svg?react';
 import openMail from './icons/open-mail.svg?react';
 import passport from './icons/passport.svg?react';
+import past from './icons/past.svg?react';
 import paypal from './icons/paypal.svg?react';
 import pensil from './icons/pensil.svg?react';
 import peoples from './icons/peoples.svg?react';
@@ -284,7 +285,6 @@ import whatsup from './icons/whatsUp.svg?react';
 import whiteLock from './icons/white-lock.svg?react';
 import whiteSearch from './icons/white-seach.svg?react';
 import withperson from './icons/withperson.svg?react';
-import past from './icons/past.svg?react';
 import youtube from './icons/youtube.svg?react';
 
 const sprite = {
