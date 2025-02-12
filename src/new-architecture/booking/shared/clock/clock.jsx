@@ -104,9 +104,6 @@ const TimeArc = ({ start, end, time = 0, gothicPeriod = 0, overtimePeriod = 0 })
     overtimeStartAngle,
     overtimeEndAngle,
   } = useMemo(() => {
-    console.log('start', start);
-    console.log('end', end);
-
     const anglePerMinute = 0.5; // 360°/720 мин = 0.5° за минуту
     const rawStartMinutes = start.getHours() * 60 + start.getMinutes();
     const startMinutes = rawStartMinutes % 720; // приводим к 12-часовому формату
@@ -190,11 +187,13 @@ export const Clock = React.memo(
     const ISOToZonedTime = (d, tz) => (tz ? toZonedTime(d, tz) : new Date(d));
 
     const today = new Date();
-    const selectedDate = useMemo(() => noTime(date ?? today), [date, today]);
+    const selectedDate = date ?? today;
 
     const isReservationDelayed = reservation => {
       const zonedToday = ISOToZonedTime(today);
       const zonedEndDate = ISOToZonedTime(reservation.endDate, reservation.timeZone);
+      const zonedSelectedDate = noTime(ISOToZonedTime(selectedDate, reservation.timeZone));
+
       const totalEndDate = addMinutes(
         zonedEndDate,
         (reservation?.gothicPeriod ?? 0) + (reservation?.overtimePeriod ?? 0),
@@ -203,9 +202,9 @@ export const Clock = React.memo(
       return (
         differenceInMinutes(
           new Date(
-            date.getFullYear(),
-            date.getMonth(),
-            date.getDate(),
+            zonedSelectedDate.getFullYear(),
+            zonedSelectedDate.getMonth(),
+            zonedSelectedDate.getDate(),
             zonedToday.getHours(),
             zonedToday.getMinutes(),
           ),
@@ -222,7 +221,7 @@ export const Clock = React.memo(
 
         const zonedStartDate = ISOToZonedTime(startDate, timeZone);
         const zonedEndDate = ISOToZonedTime(endDate, timeZone);
-        const zonedSelectedDate = ISOToZonedTime(selectedDate, timeZone);
+        const zonedSelectedDate = noTime(ISOToZonedTime(selectedDate, timeZone));
         const zonedEndKey = format(zonedEndDate, 'HH:mm');
         const zonedStartKey = format(zonedStartDate, 'HH:mm');
 
@@ -245,22 +244,27 @@ export const Clock = React.memo(
               const { startDate, endDate, timeZone } = reservation;
               const zonedStartDate = ISOToZonedTime(startDate, timeZone);
               const zonedEndDate = ISOToZonedTime(endDate, timeZone);
+              const zonedSelectedDate = noTime(ISOToZonedTime(selectedDate, timeZone));
 
               return format(zonedStartDate, 'HH:mm') === time &&
                 isEqual(startOfDay(zonedStartDate), startOfDay(zonedEndDate))
-                ? isEqual(date, startOfDay(zonedStartDate)) &&
-                    isEqual(date, startOfDay(zonedEndDate))
+                ? isEqual(zonedSelectedDate, startOfDay(zonedStartDate)) &&
+                    isEqual(zonedSelectedDate, startOfDay(zonedEndDate))
                 : format(zonedStartDate, 'HH:mm') === time &&
-                    date >= noTime(zonedStartDate) &&
-                    date <= noTime(zonedEndDate);
+                    zonedSelectedDate >= noTime(zonedStartDate) &&
+                    zonedSelectedDate <= noTime(zonedEndDate);
             })
             .map(reserv => ({ ...reserv, out: false }));
 
           const timeReservationsOut = reservs
             .filter(reservation => {
               const zonedEndDate = ISOToZonedTime(reservation.endDate, reservation.timeZone);
+              const zonedSelectedDate = noTime(ISOToZonedTime(selectedDate, reservation.timeZone));
 
-              return format(zonedEndDate, 'HH:mm') === time && isEqual(date, noTime(zonedEndDate));
+              return (
+                format(zonedEndDate, 'HH:mm') === time &&
+                isEqual(zonedSelectedDate, noTime(zonedEndDate))
+              );
             })
             .map(reserv => ({ ...reserv, out: true }));
 
@@ -324,8 +328,6 @@ export const Clock = React.memo(
       () => (single ? reservations[0] : null),
       [reservations, single],
     );
-
-    console.log('reservation', reservation);
 
     const zonedReservationStartDate = ISOToZonedTime(reservation?.startDate, reservation?.timeZone);
     const zonedReservationEndDate = ISOToZonedTime(reservation?.endDate, reservation?.timeZone);

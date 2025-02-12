@@ -189,7 +189,6 @@ export const ReservationPage = () => {
             {zonedEndDate ? (
               <Clock
                 circle
-                date={zonedToday}
                 single
                 status={status}
                 hourOvertimePayment={checkoutPenalty}
