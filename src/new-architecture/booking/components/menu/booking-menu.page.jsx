@@ -31,6 +31,8 @@ export const BookingMenu = () => {
   };
 
   const moveToCurrentReservationsPage = () => {
+    console.log('activeType', activeType);
+
     if (activeType) {
       navigate(`/booking/${object?.id}/current-reservations`);
     }
