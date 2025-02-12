@@ -71,10 +71,6 @@ export const ReservationPage = () => {
   const zonedEndDate = ISOToZonedTime(endDate);
   const zonedCompleteDate = ISOToZonedTime(completeDate);
 
-  console.log('zonedToday', zonedToday);
-  console.log('zonedEndDate', zonedEndDate);
-  console.log('zonedStartDate', zonedStartDate);
-
   const checkoutDelayMinutes = useMemo(() => {
     if (completeDate && !isPenalty && objectTimeZone) {
       if (isBefore(zonedCompleteDate, zonedEndDate)) return -1;
@@ -100,16 +96,12 @@ export const ReservationPage = () => {
       .catch(error => console.error(error));
   };
 
-  const zonedActualEndDate = useMemo(() => {
-    if (
-      status === ReservationStatus.COMPLETE &&
-      zonedCompleteDate &&
-      isBefore(zonedCompleteDate, zonedEndDate)
-    ) {
-      return zonedCompleteDate;
+  const actualEndDate = useMemo(() => {
+    if (status === ReservationStatus.COMPLETE && completeDate && isBefore(completeDate, endDate)) {
+      return completeDate;
     }
-    return zonedEndDate;
-  }, [zonedCompleteDate, status, zonedEndDate]);
+    return endDate;
+  }, [completeDate, status, endDate]);
 
   useEffect(() => {
     setGuest(user);
@@ -189,7 +181,6 @@ export const ReservationPage = () => {
             {zonedEndDate ? (
               <Clock
                 circle
-                date={zonedToday}
                 single
                 status={status}
                 hourOvertimePayment={checkoutPenalty}
@@ -199,7 +190,7 @@ export const ReservationPage = () => {
                     penaltyPaymentDate,
                     overtimePeriod: reservationOvertimePeriod,
                     gothicPeriod: reservationGothicPeriod,
-                    endDate: zonedActualEndDate,
+                    endDate: actualEndDate,
                     id,
                     startDate,
                     objectCheckoutTimeLimit: CheckoutTime[checkoutTimeLimit],

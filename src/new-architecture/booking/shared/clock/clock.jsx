@@ -3,7 +3,7 @@
 /* eslint-disable no-unused-expressions */
 /* eslint-disable unicorn/no-array-callback-reference */
 /* eslint-disable no-restricted-syntax */
-import { addMinutes, differenceInMinutes, format, isEqual, startOfDay } from 'date-fns';
+import { addMinutes, differenceInMinutes, format, isEqual, set, startOfDay } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useDeepCompareMemo } from 'use-deep-compare';
@@ -104,31 +104,33 @@ const TimeArc = ({ start, end, time = 0, gothicPeriod = 0, overtimePeriod = 0 })
     overtimeStartAngle,
     overtimeEndAngle,
   } = useMemo(() => {
-    console.log('start', start);
-    console.log('end', end);
-
     const anglePerMinute = 0.5; // 360°/720 мин = 0.5° за минуту
     const rawStartMinutes = start.getHours() * 60 + start.getMinutes();
     const startMinutes = rawStartMinutes % 720; // приводим к 12-часовому формату
 
     let diff = differenceInMinutes(end, start);
+    console.log('diffdiff', diff);
+
     if (diff < 0) diff += 24 * 60; // если конец раньше начала, считаем, что он на следующий день
     const endMinutes = startMinutes + diff;
+    console.log('endMinutes', endMinutes);
 
     const effectiveTimeMinutes = Math.min(startMinutes + time, endMinutes);
+    console.log('effectiveTimeMinutes', effectiveTimeMinutes);
+
     const tStart = startMinutes * anglePerMinute;
-    const tEnd = effectiveTimeMinutes * anglePerMinute - 4;
+    const tEnd = effectiveTimeMinutes * anglePerMinute;
 
     const gothicEffectiveTimeMinutes = Math.min(startMinutes + time, endMinutes + gothicPeriod);
     const gStart = tEnd;
-    const gEnd = gothicEffectiveTimeMinutes * anglePerMinute - 4;
+    const gEnd = gothicEffectiveTimeMinutes * anglePerMinute;
 
     const overtimeEffectiveTimeMinutes = Math.min(
       startMinutes + time,
       endMinutes + gothicPeriod + overtimePeriod,
     );
     const oStart = gEnd;
-    const oEnd = overtimeEffectiveTimeMinutes * anglePerMinute - 4;
+    const oEnd = overtimeEffectiveTimeMinutes * anglePerMinute;
 
     return {
       timeStartAngle: tStart,
@@ -190,25 +192,37 @@ export const Clock = React.memo(
     const ISOToZonedTime = (d, tz) => (tz ? toZonedTime(d, tz) : new Date(d));
 
     const today = new Date();
-    const selectedDate = useMemo(() => noTime(date ?? today), [date, today]);
+    const selectedDate = date ?? today;
 
     const isReservationDelayed = reservation => {
-      const zonedToday = ISOToZonedTime(today);
+      console.log('reservation', reservation);
+
+      const zonedToday = ISOToZonedTime(today, reservation.timeZone);
       const zonedEndDate = ISOToZonedTime(reservation.endDate, reservation.timeZone);
+      const zonedSelectedDate = noTime(ISOToZonedTime(selectedDate, reservation.timeZone));
+
       const totalEndDate = addMinutes(
         zonedEndDate,
         (reservation?.gothicPeriod ?? 0) + (reservation?.overtimePeriod ?? 0),
       );
 
+      console.log(
+        'set',
+        differenceInMinutes(
+          set(zonedSelectedDate, {
+            hours: zonedToday.getHours(),
+            minutes: zonedToday.getMinutes(),
+          }),
+          totalEndDate,
+        ) > 0,
+      );
+
       return (
         differenceInMinutes(
-          new Date(
-            date.getFullYear(),
-            date.getMonth(),
-            date.getDate(),
-            zonedToday.getHours(),
-            zonedToday.getMinutes(),
-          ),
+          set(zonedSelectedDate, {
+            hours: zonedToday.getHours(),
+            minutes: zonedToday.getMinutes(),
+          }),
           totalEndDate,
         ) > 0
       );
@@ -222,7 +236,7 @@ export const Clock = React.memo(
 
         const zonedStartDate = ISOToZonedTime(startDate, timeZone);
         const zonedEndDate = ISOToZonedTime(endDate, timeZone);
-        const zonedSelectedDate = ISOToZonedTime(selectedDate, timeZone);
+        const zonedSelectedDate = noTime(ISOToZonedTime(selectedDate, timeZone));
         const zonedEndKey = format(zonedEndDate, 'HH:mm');
         const zonedStartKey = format(zonedStartDate, 'HH:mm');
 
@@ -245,24 +259,37 @@ export const Clock = React.memo(
               const { startDate, endDate, timeZone } = reservation;
               const zonedStartDate = ISOToZonedTime(startDate, timeZone);
               const zonedEndDate = ISOToZonedTime(endDate, timeZone);
+              const zonedSelectedDate = noTime(ISOToZonedTime(selectedDate, timeZone));
 
               return format(zonedStartDate, 'HH:mm') === time &&
                 isEqual(startOfDay(zonedStartDate), startOfDay(zonedEndDate))
-                ? isEqual(date, startOfDay(zonedStartDate)) &&
-                    isEqual(date, startOfDay(zonedEndDate))
+                ? isEqual(zonedSelectedDate, startOfDay(zonedStartDate)) &&
+                    isEqual(zonedSelectedDate, startOfDay(zonedEndDate))
                 : format(zonedStartDate, 'HH:mm') === time &&
-                    date >= noTime(zonedStartDate) &&
-                    date <= noTime(zonedEndDate);
+                    zonedSelectedDate >= noTime(zonedStartDate) &&
+                    zonedSelectedDate <= noTime(zonedEndDate);
             })
-            .map(reserv => ({ ...reserv, out: false }));
+            .map(reserv => ({
+              ...reserv,
+              out: false,
+              delayed: !!reserv.delay,
+            }));
 
           const timeReservationsOut = reservs
             .filter(reservation => {
               const zonedEndDate = ISOToZonedTime(reservation.endDate, reservation.timeZone);
+              const zonedSelectedDate = noTime(ISOToZonedTime(selectedDate, reservation.timeZone));
 
-              return format(zonedEndDate, 'HH:mm') === time && isEqual(date, noTime(zonedEndDate));
+              return (
+                format(zonedEndDate, 'HH:mm') === time &&
+                isEqual(zonedSelectedDate, noTime(zonedEndDate))
+              );
             })
-            .map(reserv => ({ ...reserv, out: true }));
+            .map(reserv => ({
+              ...reserv,
+              out: true,
+              delayed: isReservationDelayed(reserv),
+            }));
 
           if (timeReservationsOut?.length) {
             acc[2].push({
@@ -271,7 +298,6 @@ export const Clock = React.memo(
               image: timeReservationsOut?.[0]?.avatar,
               text: timeReservationsOut?.[0]?.name?.[0]?.toUpperCase?.(),
               number: timeReservationsOut.length,
-              delayed: timeReservationsOut.some(reservation => isReservationDelayed(reservation)),
             });
           }
 
@@ -282,7 +308,6 @@ export const Clock = React.memo(
               image: timeReservationsIn?.[0]?.avatar,
               text: timeReservationsIn?.[0]?.name?.[0]?.toUpperCase?.(),
               number: timeReservationsIn.length,
-              delayed: timeReservationsIn.some(reservation => !!reservation.delay),
             });
           }
 
@@ -295,13 +320,6 @@ export const Clock = React.memo(
               image: timeReservations?.[0]?.avatar,
               text: timeReservations?.[0]?.name?.[0]?.toUpperCase?.(),
               number: timeReservations.length,
-              delayed: timeReservations.some(reservation =>
-                timeReservations.length > 1
-                  ? !!reservation.delay || isReservationDelayed(reservation)
-                  : format(new Date(timeReservations[0].endDate), 'HH:mm') === time
-                    ? isReservationDelayed(timeReservations[0])
-                    : !!timeReservations[0].delay,
-              ),
             });
           }
           return acc;
@@ -320,20 +338,27 @@ export const Clock = React.memo(
       [pinsOut],
     );
 
+    console.log('reservations', reservations);
+
     const reservation = useDeepCompareMemo(
       () => (single ? reservations[0] : null),
       [reservations, single],
     );
 
-    console.log('reservation', reservation);
-
     const zonedReservationStartDate = ISOToZonedTime(reservation?.startDate, reservation?.timeZone);
     const zonedReservationEndDate = ISOToZonedTime(reservation?.endDate, reservation?.timeZone);
+
+    console.log('reservation?.endDate', reservation?.endDate);
 
     const handleSetReservationTime = useCallback(() => {
       if (zonedReservationStartDate) {
         const zonedToday = ISOToZonedTime(today, reservation?.timeZone);
+        console.log('zonedToday', zonedToday);
+        console.log('zonedReservationStartDate', zonedReservationStartDate);
+
         const diff = differenceInMinutes(zonedToday, zonedReservationStartDate);
+        console.log('diff', diff);
+
         setReservationTime(diff);
       }
     }, [zonedReservationStartDate, today, reservation?.timeZone]);
@@ -352,7 +377,13 @@ export const Clock = React.memo(
     const [reservationOvertime, overtimePayment] = useMemo(() => {
       if (!reservation) return [0, 0];
 
+      console.log('zonedReservationEndDatezonedReservationEndDate', zonedReservationEndDate);
+
       const zonedCurrentStart = addMinutes(zonedReservationStartDate, reservationTime);
+
+      console.log('zonedCurrentStart', zonedCurrentStart);
+      console.log('zonedReservationEndDate', zonedReservationEndDate);
+
       const zonedGothicEnd = addMinutes(zonedReservationEndDate, reservation.gothicPeriod ?? 0);
       const overtimeMinutesDiff = differenceInMinutes(zonedCurrentStart, zonedGothicEnd);
       const appliedOvertimeMinutes =
@@ -367,6 +398,8 @@ export const Clock = React.memo(
         appliedOvertimeMinutes ? Math.ceil(hourOvertimePayment * (maxOvertimePayment / 60)) : 0,
       ];
     }, [reservation, reservationTime, hourOvertimePayment]);
+
+    console.log('reservationOvertime', reservationOvertime);
 
     const showDate = useMemo(
       () =>
@@ -406,6 +439,8 @@ export const Clock = React.memo(
         }
       }
     }, [selectedToShow, pins, pinsIn, pinsOut]);
+
+    console.log('pins', pins);
 
     return (
       <div

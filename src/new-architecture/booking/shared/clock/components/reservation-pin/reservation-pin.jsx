@@ -18,7 +18,7 @@ export const ReservationPin = ({
   image,
   text,
   number,
-  delayed,
+
   onClick,
   notAbsolute,
   reservations,
@@ -30,6 +30,7 @@ export const ReservationPin = ({
   }, [time]);
 
   const out = reservations?.length === 1 ? reservations?.[0].out : false;
+  const delayed = reservations?.length === 1 ? reservations?.[0].delayed : false;
 
   const [x, y] = useMemo(
     () => [

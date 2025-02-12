@@ -61,6 +61,7 @@ export const CurrentReservations = () => {
 
   const formattedReservations = useMemo(() => {
     const reservationsFound = isUserOwnerObject ? objectReservations?.data : reservations;
+    console.log('reservationsFound', reservationsFound);
 
     const filteredReservations = reservationsFound?.filter(item => {
       let isFound = false;
@@ -152,6 +153,8 @@ export const CurrentReservations = () => {
     });
   }, [reservations, objectReservations, isUserOwnerObject, reservationStatus, today]);
 
+  console.log('formattedReservations', formattedReservations);
+
   const handlePinClick = useCallback(
     pin => {
       const isDifficultPin = pin.reservations.length > 1;
@@ -237,7 +240,6 @@ export const CurrentReservations = () => {
               </button>
             </div>
             <Clock
-              date={today}
               single={false}
               hourOvertimePayment={700}
               reservations={formattedReservations}
