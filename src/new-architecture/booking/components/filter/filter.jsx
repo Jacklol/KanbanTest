@@ -4,7 +4,7 @@ import { getTariffPromotion } from '@helpers/booking/promotions';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { isWithinInterval } from 'date-fns';
-import { toZonedTime } from 'date-fns-tz';
+import { fromZonedTime, toZonedTime } from 'date-fns-tz';
 import moment from 'moment/moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
@@ -109,14 +109,14 @@ export const Filter = () => {
     const promotions = selectedLocations?.promotions.at(0)?.rates;
     const allPromotions = promotions?.find(rate => rate.type === selectedTariff.type);
     if (allPromotions) {
-      const { timeZone } = locations;
+      const { timeZone } = selectedLocations || {};
       const { periodStart, periodEnd, objectPeriodStart, objectperiodEnd } = allPromotions;
       let today = new Date();
       let comparePeriodStart = toZonedTime(periodStart, timeZone);
       let comparePeriodEnd = toZonedTime(periodEnd, timeZone);
       let compareObjectPeriodStart = toZonedTime(objectPeriodStart, timeZone);
       let compareObjectPeriodEnd = toZonedTime(objectperiodEnd, timeZone);
-      if (filterData?.seletedTariff.type === 'HOUR') {
+      if (filterData?.seletedTariff.type !== PeriodType.HOUR) {
         today = moment(today).startOf('day').toString();
         comparePeriodStart = moment(comparePeriodStart).startOf('day').toString();
         comparePeriodEnd = moment(comparePeriodEnd).startOf('day').toString();
