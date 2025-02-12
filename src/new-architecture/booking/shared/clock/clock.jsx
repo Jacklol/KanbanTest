@@ -109,23 +109,28 @@ const TimeArc = ({ start, end, time = 0, gothicPeriod = 0, overtimePeriod = 0 })
     const startMinutes = rawStartMinutes % 720; // приводим к 12-часовому формату
 
     let diff = differenceInMinutes(end, start);
+    console.log('diffdiff', diff);
+
     if (diff < 0) diff += 24 * 60; // если конец раньше начала, считаем, что он на следующий день
     const endMinutes = startMinutes + diff;
+    console.log('endMinutes', endMinutes);
 
     const effectiveTimeMinutes = Math.min(startMinutes + time, endMinutes);
+    console.log('effectiveTimeMinutes', effectiveTimeMinutes);
+
     const tStart = startMinutes * anglePerMinute;
-    const tEnd = effectiveTimeMinutes * anglePerMinute - 4;
+    const tEnd = effectiveTimeMinutes * anglePerMinute;
 
     const gothicEffectiveTimeMinutes = Math.min(startMinutes + time, endMinutes + gothicPeriod);
     const gStart = tEnd;
-    const gEnd = gothicEffectiveTimeMinutes * anglePerMinute - 4;
+    const gEnd = gothicEffectiveTimeMinutes * anglePerMinute;
 
     const overtimeEffectiveTimeMinutes = Math.min(
       startMinutes + time,
       endMinutes + gothicPeriod + overtimePeriod,
     );
     const oStart = gEnd;
-    const oEnd = overtimeEffectiveTimeMinutes * anglePerMinute - 4;
+    const oEnd = overtimeEffectiveTimeMinutes * anglePerMinute;
 
     return {
       timeStartAngle: tStart,
