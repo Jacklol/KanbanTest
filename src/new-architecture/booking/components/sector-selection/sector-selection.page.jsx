@@ -22,6 +22,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import {
   calculateResultTariffPrice,
   getCustomTariffDiscountAndPromotion,
+  getPromotionOrDiscount,
   getWeekendIntervals,
   parsePromotionsAndDiscounts,
   parseTariffPrices,
@@ -438,6 +439,14 @@ export const SectorSelection = () => {
               weekendDays,
             );
 
+            console.log('disc', {
+              withNormValue: withNormDiscount,
+              withoutNormValue: withoutNormDiscount,
+              caughtValue: caughtDiscount,
+              helpValue: helpersDiscount,
+              cost: objectDiscount,
+            });
+
             const { withNormValue, withoutNormValue, caughtValue, helpValue, cost } =
               parseTariffPrices(selectedPriceData);
 
@@ -446,7 +455,7 @@ export const SectorSelection = () => {
               counterDaysValue,
               objectWeekendCharge,
               countWeekendIntervals,
-              objectPromotion || objectDiscount,
+              getPromotionOrDiscount(objectPromotion, objectDiscount),
             );
 
             let resultTariffPrice = 0;
@@ -477,13 +486,21 @@ export const SectorSelection = () => {
             }
 
             if (filterData?.configTariff?.isCaughtValue) {
+              console.log('reult calc, bef', resultTariffPrice, {
+                caughtValue,
+                counterDaysValue,
+                ratesWeekendCharge,
+                countWeekendIntervals,
+                sale: getPromotionOrDiscount(caughtPromotion, caughtDiscount),
+              });
               resultTariffPrice = calculateResultTariffPrice(
                 caughtValue,
                 counterDaysValue,
                 ratesWeekendCharge,
                 countWeekendIntervals,
-                caughtPromotion || caughtDiscount,
+                getPromotionOrDiscount(caughtPromotion, caughtDiscount),
               );
+              console.log('af', resultTariffPrice);
             }
 
             if (filterData?.configTariff?.withoutNorm) {
@@ -492,7 +509,7 @@ export const SectorSelection = () => {
                 counterDaysValue,
                 ratesWeekendCharge,
                 countWeekendIntervals,
-                withoutNormPromotion || withoutNormDiscount,
+                getPromotionOrDiscount(withoutNormPromotion, withoutNormDiscount),
               );
             }
 
@@ -502,7 +519,7 @@ export const SectorSelection = () => {
                 counterDaysValue,
                 ratesWeekendCharge,
                 countWeekendIntervals,
-                withNormPromotion || withNormDiscount,
+                getPromotionOrDiscount(withNormPromotion, withNormDiscount),
               );
             }
 
@@ -511,7 +528,7 @@ export const SectorSelection = () => {
               counterDaysValue,
               ratesWeekendCharge,
               countWeekendIntervals,
-              helpersPromotion || helpersDiscount,
+              getPromotionOrDiscount(helpersPromotion, helpersDiscount),
             );
             const countHelper = filterData?.counterHelpers ?? 0;
 
