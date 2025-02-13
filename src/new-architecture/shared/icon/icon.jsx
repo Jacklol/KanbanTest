@@ -1,4 +1,3 @@
-
 import React from 'react'; // TODO: definitely refactor
 
 import { colors } from '../../../constants/Colors';
@@ -205,6 +204,7 @@ import offerMenu from './icons/offer-menu.svg?react';
 import openLock from './icons/open-lock.svg?react';
 import openMail from './icons/open-mail.svg?react';
 import passport from './icons/passport.svg?react';
+import past from './icons/past.svg?react';
 import paypal from './icons/paypal.svg?react';
 import pensil from './icons/pensil.svg?react';
 import peoples from './icons/peoples.svg?react';
@@ -672,6 +672,7 @@ const sprite = {
   [TypesIcon.CANCELED]: canceled,
   [TypesIcon.CURRENT]: current,
   [TypesIcon.WITHPERSON]: withperson,
+  [TypesIcon.PAST]: past,
   [TypesIcon.CALENDARCHOISE]: calendarChoise,
   [TypesIcon.CALENDARONE]: calendarOne,
   [TypesIcon.CALENDARFIVE]: calendarFive,

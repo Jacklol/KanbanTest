@@ -130,19 +130,12 @@ function filterReservations(
         isFound = isFound && sections?.[0]?.locationId === dropdownValue;
       }
 
-      if (isFound) {
-        console.log('zonedStartDate', zonedStartDate);
-        console.log('zonedCalendarStartDate', zonedCalendarStartDate);
-        console.log('zonedCalendarEndDate', zonedCalendarEndDate);
-      }
       if (calendarData?.startDate && calendarData.endDate) {
         isFound =
           isFound &&
           zonedStartDate >= startOfDay(zonedCalendarStartDate) &&
           zonedStartDate <= endOfDay(zonedCalendarEndDate);
       }
-
-      console.log('isFoundisFoundisFound', isFound);
 
       return isFound;
     }) || []
@@ -300,8 +293,6 @@ export const ReservationPages = () => {
   const formattedReservations = useMemo(() => {
     const dataSource =
       groupedByPinReservations || (isUserOwnerObject ? objectReservations?.data : reservations);
-
-    console.log('dataSourcedataSourcedataSource', dataSource);
 
     const filtered = filterReservations(
       dataSource,
@@ -536,7 +527,10 @@ export const ReservationPages = () => {
                   <Checkbox
                     checked={sortSelectedValue.value === item.value}
                     value={item.value}
-                    onChange={() => setSortSelectedValue(item)}
+                    onChange={() => {
+                      setSortSelectedValue(item);
+                      setSortShow(false);
+                    }}
                   />
                 </div>
               ))}
