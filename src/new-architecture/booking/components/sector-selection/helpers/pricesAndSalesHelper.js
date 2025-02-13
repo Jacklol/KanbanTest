@@ -259,11 +259,12 @@ const parsePromotionsAndDiscounts = (
 const calculateResultTariffPrice = (
   tariffPrice,
   allSelectedDays,
-  weekendChargeRaw = 1,
+  weekendChargeRaw = 0,
   selectedWeekendDays = 0,
   tariffSale = { promotion: 0 },
 ) => {
-  const weekendCharge = weekendChargeRaw || 1;
+  const weekendCharge = weekendChargeRaw || 0;
+  console.log('raw', weekendChargeRaw);
   const selectedWorkDays = allSelectedDays - selectedWeekendDays;
   let priceForWorkDaysWithoutPromotion = tariffPrice * selectedWorkDays;
   const priceWithWeekendCharge = tariffPrice + tariffPrice * weekendCharge;

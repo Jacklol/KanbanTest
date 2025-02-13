@@ -95,12 +95,12 @@ export const Sector = ({
         end: compareEndDate || compareStartDate,
       },
       { start: comparePeriodStart, end: comparePeriodEnd },
-      { inclusive: true },
+      { inclusive: false },
     );
     const isObjectPromotionActiveNow = areIntervalsOverlapping(
       { start: compareStartDate, end: compareEndDate || compareStartDate },
       { start: compareObjectPeriodStart, end: compareObjectPeriodEnd },
-      { inclusive: true },
+      { inclusive: false },
     );
     let promo = 0;
     if (isDateSelected && isPromotionActiveNow) {

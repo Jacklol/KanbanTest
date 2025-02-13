@@ -126,7 +126,7 @@ export const Filter = () => {
       const isPromotionActiveNow = isWithinInterval(
         today,
         { start: comparePeriodStart, end: comparePeriodEnd },
-        { inclusive: true },
+        { inclusive: false },
       );
       const isObjectPromotionActiveNow = isWithinInterval(
         today,
@@ -134,7 +134,7 @@ export const Filter = () => {
           start: compareObjectPeriodStart,
           end: compareObjectPeriodEnd,
         },
-        { inclusive: true },
+        { inclusive: false },
       );
       return getTariffPromotion(
         allPromotions,
