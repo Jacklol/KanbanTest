@@ -269,7 +269,6 @@ const calculateResultTariffPrice = (
   tariffSale = { promotion: 0 },
 ) => {
   const weekendCharge = weekendChargeRaw || 0;
-  console.log('raw', weekendChargeRaw);
   const selectedWorkDays = allSelectedDays - selectedWeekendDays;
   let priceForWorkDaysWithoutPromotion = tariffPrice * selectedWorkDays;
   const priceWithWeekendCharge = tariffPrice + tariffPrice * weekendCharge;

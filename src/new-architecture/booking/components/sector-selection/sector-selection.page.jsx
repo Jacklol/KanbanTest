@@ -407,8 +407,6 @@ export const SectorSelection = () => {
               item => item.type === filterData?.seletedTariff?.type,
             );
 
-            const { customRates } = selecterPromotionRate ?? {};
-
             const timeZone = locationSelected?.timeZone || 'Europe/Moscow';
 
             const {
@@ -438,14 +436,6 @@ export const SectorSelection = () => {
               timeZone,
               weekendDays,
             );
-
-            console.log('disc', {
-              withNormValue: withNormDiscount,
-              withoutNormValue: withoutNormDiscount,
-              caughtValue: caughtDiscount,
-              helpValue: helpersDiscount,
-              cost: objectDiscount,
-            });
 
             const { withNormValue, withoutNormValue, caughtValue, helpValue, cost } =
               parseTariffPrices(selectedPriceData);
@@ -486,13 +476,6 @@ export const SectorSelection = () => {
             }
 
             if (filterData?.configTariff?.isCaughtValue) {
-              console.log('reult calc, bef', resultTariffPrice, {
-                caughtValue,
-                counterDaysValue,
-                ratesWeekendCharge,
-                countWeekendIntervals,
-                sale: getPromotionOrDiscount(caughtPromotion, caughtDiscount),
-              });
               resultTariffPrice = calculateResultTariffPrice(
                 caughtValue,
                 counterDaysValue,
@@ -500,7 +483,6 @@ export const SectorSelection = () => {
                 countWeekendIntervals,
                 getPromotionOrDiscount(caughtPromotion, caughtDiscount),
               );
-              console.log('af', resultTariffPrice);
             }
 
             if (filterData?.configTariff?.withoutNorm) {
