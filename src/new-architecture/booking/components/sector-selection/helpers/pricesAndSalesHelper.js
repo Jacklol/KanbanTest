@@ -12,6 +12,11 @@ import { PeriodType } from '@/new-architecture/booking/constants/types';
 
 const tariffKeys = ['withNormValue', 'withoutNormValue', 'caughtValue', 'helpValue'];
 
+const getPromotionOrDiscount = (promotion, discount) => {
+  if (!promotion?.cost || !promotion?.daysInPromotion) return discount;
+  return promotion;
+};
+
 const getWeekendIntervals = (startDate, endDate, weekendDays) => {
   if (!startDate && !endDate) return 0;
 
@@ -259,11 +264,11 @@ const parsePromotionsAndDiscounts = (
 const calculateResultTariffPrice = (
   tariffPrice,
   allSelectedDays,
-  weekendChargeRaw = 1,
+  weekendChargeRaw = 0,
   selectedWeekendDays = 0,
   tariffSale = { promotion: 0 },
 ) => {
-  const weekendCharge = weekendChargeRaw || 1;
+  const weekendCharge = weekendChargeRaw || 0;
   const selectedWorkDays = allSelectedDays - selectedWeekendDays;
   let priceForWorkDaysWithoutPromotion = tariffPrice * selectedWorkDays;
   const priceWithWeekendCharge = tariffPrice + tariffPrice * weekendCharge;
@@ -297,6 +302,7 @@ export {
   calculateResultTariffPrice,
   getCustomTariffDiscountAndPromotion,
   getDaysInPromotionCount,
+  getPromotionOrDiscount,
   getWeekendIntervals,
   parsePromotionsAndDiscounts,
   parseTariffPrices,

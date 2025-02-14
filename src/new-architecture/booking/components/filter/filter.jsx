@@ -1,10 +1,13 @@
 import { COLORS } from '@colors';
 import { Switch, TariffCard } from '@components';
-import { getTariffPromotion } from '@helpers/booking/promotions';
+import {
+  getPromotionWithoutSelectedTariffAndSector,
+  getTariffPromotion,
+} from '@helpers/booking/promotions';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { isWithinInterval } from 'date-fns';
-import { fromZonedTime, toZonedTime } from 'date-fns-tz';
+import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment/moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
@@ -106,11 +109,19 @@ export const Filter = () => {
   );
 
   const getPromotion = () => {
+    const promotionWithoutSelectedTariffAndSector = getPromotionWithoutSelectedTariffAndSector(
+      locations,
+      selectedTariff,
+    );
+    if (promotionWithoutSelectedTariffAndSector) return promotionWithoutSelectedTariffAndSector;
     const promotions = selectedLocations?.promotions.at(0)?.rates;
-    const allPromotions = promotions?.find(rate => rate.type === selectedTariff.type);
-    if (allPromotions) {
+    const promotionsForCurrentPeriodType = promotions?.find(
+      rate => rate.type === selectedTariff.type,
+    );
+    if (promotionsForCurrentPeriodType) {
       const { timeZone } = selectedLocations || {};
-      const { periodStart, periodEnd, objectPeriodStart, objectperiodEnd } = allPromotions;
+      const { periodStart, periodEnd, objectPeriodStart, objectperiodEnd } =
+        promotionsForCurrentPeriodType;
       let today = new Date();
       let comparePeriodStart = toZonedTime(periodStart, timeZone);
       let comparePeriodEnd = toZonedTime(periodEnd, timeZone);
@@ -126,7 +137,7 @@ export const Filter = () => {
       const isPromotionActiveNow = isWithinInterval(
         today,
         { start: comparePeriodStart, end: comparePeriodEnd },
-        { inclusive: true },
+        { inclusive: false },
       );
       const isObjectPromotionActiveNow = isWithinInterval(
         today,
@@ -134,10 +145,10 @@ export const Filter = () => {
           start: compareObjectPeriodStart,
           end: compareObjectPeriodEnd,
         },
-        { inclusive: true },
+        { inclusive: false },
       );
       return getTariffPromotion(
-        allPromotions,
+        promotionsForCurrentPeriodType,
         isCaughtValue,
         withNorm,
         withoutNorm,
@@ -145,6 +156,7 @@ export const Filter = () => {
         isPromotionActiveNow,
         isObjectPromotionActiveNow,
         counterHelpers,
+        locations,
       );
     }
     return null;
@@ -240,6 +252,7 @@ export const Filter = () => {
     counterHelpers,
     withNorm,
     withoutNorm,
+    selectedTariff,
     custumTarifData,
   ]);
 
@@ -518,7 +531,6 @@ export const Filter = () => {
             }}
           />
         </div>
-
         <div
           style={{
             marginBottom: px(20),
@@ -583,7 +595,6 @@ export const Filter = () => {
             ))}
           </Swiper>
         </div>
-
         <div style={{ marginBottom: px(36) }}>
           <div
             className="flex items-center justify-center"
@@ -663,7 +674,6 @@ export const Filter = () => {
             })}
           </div>
         </div>
-
         {activeFilters.length > 0 && (
           <div>
             <div

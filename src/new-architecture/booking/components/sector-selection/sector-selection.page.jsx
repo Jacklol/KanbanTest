@@ -22,6 +22,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import {
   calculateResultTariffPrice,
   getCustomTariffDiscountAndPromotion,
+  getPromotionOrDiscount,
   getWeekendIntervals,
   parsePromotionsAndDiscounts,
   parseTariffPrices,
@@ -406,8 +407,6 @@ export const SectorSelection = () => {
               item => item.type === filterData?.seletedTariff?.type,
             );
 
-            const { customRates } = selecterPromotionRate ?? {};
-
             const timeZone = locationSelected?.timeZone || 'Europe/Moscow';
 
             const {
@@ -446,7 +445,7 @@ export const SectorSelection = () => {
               counterDaysValue,
               objectWeekendCharge,
               countWeekendIntervals,
-              objectPromotion || objectDiscount,
+              getPromotionOrDiscount(objectPromotion, objectDiscount),
             );
 
             let resultTariffPrice = 0;
@@ -482,7 +481,7 @@ export const SectorSelection = () => {
                 counterDaysValue,
                 ratesWeekendCharge,
                 countWeekendIntervals,
-                caughtPromotion || caughtDiscount,
+                getPromotionOrDiscount(caughtPromotion, caughtDiscount),
               );
             }
 
@@ -492,7 +491,7 @@ export const SectorSelection = () => {
                 counterDaysValue,
                 ratesWeekendCharge,
                 countWeekendIntervals,
-                withoutNormPromotion || withoutNormDiscount,
+                getPromotionOrDiscount(withoutNormPromotion, withoutNormDiscount),
               );
             }
 
@@ -502,7 +501,7 @@ export const SectorSelection = () => {
                 counterDaysValue,
                 ratesWeekendCharge,
                 countWeekendIntervals,
-                withNormPromotion || withNormDiscount,
+                getPromotionOrDiscount(withNormPromotion, withNormDiscount),
               );
             }
 
@@ -511,7 +510,7 @@ export const SectorSelection = () => {
               counterDaysValue,
               ratesWeekendCharge,
               countWeekendIntervals,
-              helpersPromotion || helpersDiscount,
+              getPromotionOrDiscount(helpersPromotion, helpersDiscount),
             );
             const countHelper = filterData?.counterHelpers ?? 0;
 
