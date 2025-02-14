@@ -3,6 +3,7 @@ export const PriceRateTypes = {
   IS_HELP: 'isHelp',
   IS_WITH_NORM: 'isWithNormValue',
   IS_WITHOUT_NORM: 'isWithoutNorm',
+  COST: 'cost',
 };
 
 export const PriceRateTypesValues = {

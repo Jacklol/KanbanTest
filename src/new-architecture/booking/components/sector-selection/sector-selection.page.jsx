@@ -448,6 +448,15 @@ export const SectorSelection = () => {
               getPromotionOrDiscount(objectPromotion, objectDiscount),
             );
 
+            /*            console.log('cost', {
+              cost,
+              counterDaysValue,
+              objectWeekendCharge,
+              countWeekendIntervals,
+              resCostDisc: getPromotionOrDiscount(objectPromotion, objectDiscount),
+              costWithSale,
+            }); */
+
             let resultTariffPrice = 0;
 
             const customRateId = filterData?.configTariff?.custumTarifData?.item?.customRateId;
@@ -476,6 +485,16 @@ export const SectorSelection = () => {
             }
 
             if (filterData?.configTariff?.isCaughtValue) {
+              /*              console.log('caugh pre', resultTariffPrice, {
+                caughtValue,
+                counterDaysValue,
+                ratesWeekendCharge,
+                countWeekendIntervals,
+                caughtPromotion,
+                sas1: !caughtPromotion.cost,
+                caughtDiscount,
+                sas: getPromotionOrDiscount(caughtPromotion, caughtDiscount),
+              }); */
               resultTariffPrice = calculateResultTariffPrice(
                 caughtValue,
                 counterDaysValue,
@@ -483,6 +502,13 @@ export const SectorSelection = () => {
                 countWeekendIntervals,
                 getPromotionOrDiscount(caughtPromotion, caughtDiscount),
               );
+              /*              console.log('caugh after', resultTariffPrice, {
+                caughtValue,
+                counterDaysValue,
+                ratesWeekendCharge,
+                countWeekendIntervals,
+                sas: getPromotionOrDiscount(caughtPromotion, caughtDiscount),
+              }); */
             }
 
             if (filterData?.configTariff?.withoutNorm) {
@@ -512,6 +538,13 @@ export const SectorSelection = () => {
               countWeekendIntervals,
               getPromotionOrDiscount(helpersPromotion, helpersDiscount),
             );
+            /* console.log('helper after', helperCostWithSale, {
+              helpValue,
+              counterDaysValue,
+              ratesWeekendCharge,
+              countWeekendIntervals,
+              sas: getPromotionOrDiscount(helpersPromotion, helpersDiscount),
+            }); */
             const countHelper = filterData?.counterHelpers ?? 0;
 
             /**
@@ -523,7 +556,6 @@ export const SectorSelection = () => {
                 resultTariffPrice * counterGuestsValue +
                 costWithSale +
                 Math.round(helperCostWithSale) * countHelper;
-
               sectionFormated.price = Math.round(totalPrice);
               sectionFormated.selectedRatesId = selectedPriceData?.id;
               sectionFormated.priceId = section.priceId;
