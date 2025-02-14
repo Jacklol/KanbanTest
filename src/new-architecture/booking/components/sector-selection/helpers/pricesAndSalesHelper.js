@@ -13,7 +13,7 @@ import { PeriodType } from '@/new-architecture/booking/constants/types';
 const tariffKeys = ['withNormValue', 'withoutNormValue', 'caughtValue', 'helpValue'];
 
 const getPromotionOrDiscount = (promotion, discount) => {
-  if (!promotion?.cost || !promotion?.daysInPromotion) return discount;
+  if (!promotion?.promotion) return discount;
   return promotion;
 };
 
@@ -72,6 +72,14 @@ const getDaysInPromotionCountHelper = (
   weekendDays,
   selectedTariffType,
 ) => {
+  console.log(
+    'sas',
+    promotionStartDate,
+    startDate,
+    startDate === promotionEndDate,
+    endDate,
+    selectedTariffType,
+  );
   const selectedCalendarInterval = { start: startDate, end: endDate };
   const parsedPromotionEndDate = parsePromotionEndDate(promotionEndDate, selectedTariffType);
   const promotionInterval = {
@@ -81,16 +89,26 @@ const getDaysInPromotionCountHelper = (
   let weekendDaysCount = 0;
   const isStartOfSelectedPeriodInPromotion = isWithinInterval(startDate, promotionInterval);
   const isEndOfSelectedPeriodInPromotion = isWithinInterval(endDate, promotionInterval);
+  const isEndOfSelectedPeriodIsEndOfPromotion = promotionStartDate === endDate;
+  const isStartOfSelectedPeriodIsEndOfPromotion = promotionEndDate === startDate;
   // Если выбранный период полностью входит в период акции
   if (isStartOfSelectedPeriodInPromotion && isEndOfSelectedPeriodInPromotion) {
     weekendDaysCount = getWeekendIntervals(startDate, endDate, weekendDays);
   }
   // Если старт выбранного периода входит в период акции, а конец выбранного периода не входит в период акции
-  else if (isStartOfSelectedPeriodInPromotion && !isEndOfSelectedPeriodInPromotion) {
+  else if (
+    isStartOfSelectedPeriodInPromotion &&
+    !isEndOfSelectedPeriodInPromotion &&
+    !isStartOfSelectedPeriodIsEndOfPromotion
+  ) {
     weekendDaysCount = getWeekendIntervals(startDate, parsedPromotionEndDate, weekendDays);
   }
   // Если старт выбранного периода не входит в период акции, а конец выбранного периода входит в период акции
-  else if (!isStartOfSelectedPeriodInPromotion && isEndOfSelectedPeriodInPromotion) {
+  else if (
+    !isStartOfSelectedPeriodInPromotion &&
+    isEndOfSelectedPeriodInPromotion &&
+    !isEndOfSelectedPeriodIsEndOfPromotion
+  ) {
     weekendDaysCount = getWeekendIntervals(promotionStartDate, endDate, weekendDays);
   }
   // Если в выбранный период акции нет
@@ -102,6 +120,7 @@ const getDaysInPromotionCountHelper = (
       ? 1
       : getOverlappingDaysInIntervals(promotionInterval, selectedCalendarInterval);
   const workDaysCount = allDaysCount - weekendDaysCount;
+  console.log('sas res', allDaysCount, workDaysCount, weekendDaysCount, promotionStartDate);
   return {
     workDaysCount,
     weekendDaysCount,
@@ -273,6 +292,14 @@ const calculateResultTariffPrice = (
   let priceForWorkDaysWithoutPromotion = tariffPrice * selectedWorkDays;
   const priceWithWeekendCharge = tariffPrice + tariffPrice * weekendCharge;
   let priceForWeekDaysWithoutPromotion = priceWithWeekendCharge * selectedWeekendDays;
+  /*
+  console.log('args', {
+    tariffPrice,
+    allSelectedDays,
+    weekendChargeRaw,
+    selectedWeekendDays,
+    tariffSale,
+  }); */
 
   const tariffPromotion = tariffSale.promotion ?? 0;
   if (tariffPromotion && tariffSale.daysInPromotion) {
@@ -288,6 +315,13 @@ const calculateResultTariffPrice = (
       (afterSalePrice + afterSalePrice * weekendCharge) * promotionWeekendDaysCount;
     priceForWeekDaysWithoutPromotion =
       (tariffPrice + tariffPrice * weekendCharge) * weekendDaysWithoutPromotion;
+    /* console.log(
+      'there',
+      priceForWorkDaysWithPromotion,
+      priceForWorkDaysWithoutPromotion,
+      priceForWeekDaysWithPromotion,
+      priceForWeekDaysWithoutPromotion,
+    ); */
     return (
       priceForWorkDaysWithPromotion +
       priceForWorkDaysWithoutPromotion +
@@ -295,6 +329,7 @@ const calculateResultTariffPrice = (
       priceForWeekDaysWithoutPromotion
     );
   }
+  // console.log('ther', priceForWorkDaysWithoutPromotion, priceForWeekDaysWithoutPromotion);
   return priceForWorkDaysWithoutPromotion + priceForWeekDaysWithoutPromotion;
 };
 

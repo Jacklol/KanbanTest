@@ -1,4 +1,4 @@
-import { PriceRateTypesValues } from '@/new-architecture/constants/price-rates';
+import { PriceRateTypes, PriceRateTypesValues } from '@/new-architecture/constants/price-rates';
 
 const getCustomTariffPromotion = (customRates, custumTarifData) => {
   const rate = customRates.find(
@@ -16,24 +16,26 @@ const getMaxPromotion = promotions => {
   // eslint-disable-next-line no-restricted-syntax
   for (const promotion of promotions) {
     // eslint-disable-next-line no-restricted-syntax
-    for (const key of Object.values(PriceRateTypesValues)) {
-      const currentPromotion = promotion[key];
-      let promotionValue = 0;
-      if (key === PriceRateTypesValues.CUSTOM_RATES) {
-        // eslint-disable-next-line no-restricted-syntax
-        for (const currentCustomPromotion of currentPromotion) {
-          const currentCustomPromotionValue =
-            currentCustomPromotion?.checked && currentCustomPromotion.value
-              ? currentCustomPromotion
-                ? currentCustomPromotion.value.replaceAll('%', '')
-                : 0
-              : 0;
-          promotionValue = Math.max(promotionValue, currentCustomPromotionValue);
+    for (const [key, valueKey] of Object.entries(PriceRateTypesValues)) {
+      const currentPromotion = promotion[valueKey];
+      if (currentPromotion) {
+        let promotionValue = 0;
+        if (valueKey === PriceRateTypesValues.CUSTOM_RATES) {
+          // eslint-disable-next-line no-restricted-syntax
+          for (const currentCustomPromotion of currentPromotion) {
+            const currentCustomPromotionValue =
+              currentCustomPromotion?.checked && currentCustomPromotion.value
+                ? currentCustomPromotion
+                  ? currentCustomPromotion.value.replaceAll('%', '')
+                  : 0
+                : 0;
+            promotionValue = Math.max(promotionValue, currentCustomPromotionValue);
+          }
+        } else if (promotion[PriceRateTypes[key]]) {
+          promotionValue = currentPromotion ? currentPromotion.replaceAll('%', '') : 0;
         }
-      } else {
-        promotionValue = currentPromotion ? currentPromotion.replaceAll('%', '') : 0;
+        maxPromotion = Math.max(maxPromotion, promotionValue);
       }
-      maxPromotion = Math.max(maxPromotion, promotionValue);
     }
   }
   return maxPromotion;
