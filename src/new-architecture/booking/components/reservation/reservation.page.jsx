@@ -4,12 +4,12 @@ import { Checkbox, CustomAlert, Header, LoaderComponent } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { addMinutes, differenceInMinutes, isBefore } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
 import { Button, Icon, Modal } from '../../../shared';
 import { px } from '../../../utils';
-import { CheckoutTime, ReservationStatus, ReservationStatusForMenu } from '../../constants/types';
+import { CheckoutTime, ReservationStatus } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { BlueBackground } from '../../shared/blue-background/blue-background';
 import { Clock } from '../../shared/clock/clock';
@@ -53,17 +53,15 @@ export const ReservationPage = () => {
     return timeZone ? toZonedTime(date, timeZone) : new Date(date);
   };
 
-  const objectTimeZone = timeZone;
-
   const checkoutPenalty =
     sections?.[0].type === 'FISHING'
-      ? priceRate?.checkoutPenalty
-      : priceRate?.objectCheckoutPenalty;
+      ? priceRate?.checkoutPenalty ?? 0
+      : priceRate?.objectCheckoutPenalty ?? 0;
 
   const checkoutTimeLimit =
-    sections?.[0].type === 'FISHING'
-      ? priceRate?.checkoutTimeLimit
-      : priceRate?.objectCheckoutTimeLimit;
+    sections?.[0]?.type === 'FISHING'
+      ? priceRate?.checkoutTimeLimit ?? 0
+      : priceRate?.objectCheckoutTimeLimit ?? 0;
 
   const zonedToday = ISOToZonedTime(new Date());
   const zonedStartDate = ISOToZonedTime(startDate);
@@ -71,12 +69,12 @@ export const ReservationPage = () => {
   const zonedCompleteDate = ISOToZonedTime(completeDate);
 
   const checkoutDelayMinutes = useMemo(() => {
-    if (completeDate && !isPenalty && objectTimeZone) {
+    if (completeDate && !isPenalty && timeZone) {
       if (isBefore(zonedCompleteDate, zonedEndDate)) return -1;
       return differenceInMinutes(zonedCompleteDate, zonedEndDate);
     }
     return 0;
-  }, [completeDate, isPenalty, objectTimeZone, zonedCompleteDate, zonedEndDate]);
+  }, [completeDate, isPenalty, timeZone, zonedCompleteDate, zonedEndDate]);
 
   const navigateToBookingMenu = () =>
     activeType ? navigate(`/booking/${id}/menu`) : navigate('/booking/menu');
