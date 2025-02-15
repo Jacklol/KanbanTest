@@ -95,6 +95,8 @@ export const ReservationStatusCard = ({ reserve }) => {
   const navigateToObjectReviewHandler = () =>
     navigate(`/object-feedback/${object?.id}`, { state: { eventId: object?.id } });
 
+  console.log('activeType', activeType);
+
   const renderPastSection = () => (
     <>
       <p
@@ -483,7 +485,7 @@ export const ReservationStatusCard = ({ reserve }) => {
                 opacity: 0.5,
               }}
             >
-              {activeType ? NOTIFICATION_TEXT.BACK_SUM : NOTIFICATION_TEXT.BACK_SIZE}
+              {NOTIFICATION_TEXT.BACK_SIZE}
             </p>
             <p
               className="flex items-end justify-center"
@@ -496,7 +498,7 @@ export const ReservationStatusCard = ({ reserve }) => {
                 opacity: 0.5,
               }}
             >
-              <span>75</span>
+              <span>{reserve.refundAmountPersentahe ?? 0}</span>
               <span
                 style={{ fontSize: px(6), lineHeight: px(19), fontWeight: 400, color: '#05FCDD' }}
               >
@@ -527,7 +529,7 @@ export const ReservationStatusCard = ({ reserve }) => {
             opacity: 0.5,
           }}
         >
-          <span>{reserve?.prePayCost}</span>
+          <span>{reserve?.returnAmount ?? 0}</span>
           <span style={{ fontSize: px(6), lineHeight: px(19), fontWeight: 400, color: '#05FCDD' }}>
             РУБ.
           </span>

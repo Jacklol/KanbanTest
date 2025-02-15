@@ -38,13 +38,15 @@ export const GuestCard = ({ reserve, guest }) => {
   const startTime = useMemo(() => new Date(reserve?.startDate), [reserve?.startDate]);
   const timeDifference = startTime - Date.now();
 
+  console.log('guest', guest);
+
   const countOfGaranties = useMemo(() => {
     let count = 0;
-    if (guest?.departure?.images?.[0]) count++;
+    if (guest?.departure?.images?.length > 0) count++;
     if (guest?.sport_achivment?.club) count++;
     if (guest?.sport_achivment?.team) count++;
     if (guest?.sport_achivment?.image) count++;
-    if (guest?.recomendations?.[0]) count++;
+    if (guest?.recomendations?.length > 0) count++;
     if (reserve?.clubCard) count++;
     return count;
   }, [guest, reserve]);
