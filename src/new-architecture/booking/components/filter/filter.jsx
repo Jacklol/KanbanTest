@@ -1,10 +1,14 @@
 import { COLORS } from '@colors';
 import { Switch, TariffCard } from '@components';
-import { getTariffPromotion } from '@helpers/booking/promotions';
+import { linkIconWithSector } from '@helpers/booking/linkIconWithSector';
+import {
+  getPromotionWithoutSelectedTariffAndSector,
+  getTariffPromotion,
+} from '@helpers/booking/promotions';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { isWithinInterval } from 'date-fns';
-import { fromZonedTime, toZonedTime } from 'date-fns-tz';
+import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment/moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
@@ -65,6 +69,8 @@ export const Filter = () => {
   const [withoutNorm, setWithoutNorm] = useState(false);
   const [custumTarifData, setCustumTarifData] = useState(false);
   const [promotion, setPromotion] = useState(0);
+
+  const [linkedIcons, setLinkedIcons] = useState([]);
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
   const resetAllCheckboxeds = () => {
     setIsCaughtValue(false);
@@ -101,16 +107,28 @@ export const Filter = () => {
   );
 
   const allRates = useMemo(
-    () => selectedLocations?.prices.flatMap(({ rates }) => rates),
+    () =>
+      selectedLocations?.prices.flatMap(location => {
+        const sectionsId = location.sections.map(section => section.id);
+        return location.rates.map(rate => ({ ...rate, sectionsId }));
+      }),
     [locations, selectedLocations],
   );
 
   const getPromotion = () => {
+    const promotionWithoutSelectedTariffAndSector = getPromotionWithoutSelectedTariffAndSector(
+      locations,
+      selectedTariff,
+    );
+    if (promotionWithoutSelectedTariffAndSector) return promotionWithoutSelectedTariffAndSector;
     const promotions = selectedLocations?.promotions.at(0)?.rates;
-    const allPromotions = promotions?.find(rate => rate.type === selectedTariff.type);
-    if (allPromotions) {
+    const promotionsForCurrentPeriodType = promotions?.find(
+      rate => rate.type === selectedTariff.type,
+    );
+    if (promotionsForCurrentPeriodType) {
       const { timeZone } = selectedLocations || {};
-      const { periodStart, periodEnd, objectPeriodStart, objectperiodEnd } = allPromotions;
+      const { periodStart, periodEnd, objectPeriodStart, objectperiodEnd } =
+        promotionsForCurrentPeriodType;
       let today = new Date();
       let comparePeriodStart = toZonedTime(periodStart, timeZone);
       let comparePeriodEnd = toZonedTime(periodEnd, timeZone);
@@ -126,7 +144,7 @@ export const Filter = () => {
       const isPromotionActiveNow = isWithinInterval(
         today,
         { start: comparePeriodStart, end: comparePeriodEnd },
-        { inclusive: true },
+        { inclusive: false },
       );
       const isObjectPromotionActiveNow = isWithinInterval(
         today,
@@ -134,10 +152,10 @@ export const Filter = () => {
           start: compareObjectPeriodStart,
           end: compareObjectPeriodEnd,
         },
-        { inclusive: true },
+        { inclusive: false },
       );
       return getTariffPromotion(
-        allPromotions,
+        promotionsForCurrentPeriodType,
         isCaughtValue,
         withNorm,
         withoutNorm,
@@ -145,6 +163,7 @@ export const Filter = () => {
         isPromotionActiveNow,
         isObjectPromotionActiveNow,
         counterHelpers,
+        locations,
       );
     }
     return null;
@@ -240,6 +259,7 @@ export const Filter = () => {
     counterHelpers,
     withNorm,
     withoutNorm,
+    selectedTariff,
     custumTarifData,
   ]);
 
@@ -340,10 +360,13 @@ export const Filter = () => {
       for (const sector of filteredSections) {
         const sectorFormated = mapSectorToFields(sector, locations, selectedLocationId);
         const debugIcon = IconModeHelper(sectorFormated);
+        const newLinkedIcons = linkIconWithSector(sectorFormated);
+        if (!linkedIcons.find(icon => icon.icon === newLinkedIcons.icon)) {
+          setLinkedIcons(prevLinkedIcons => [...prevLinkedIcons, newLinkedIcons]);
+        }
         iconFromPeriodArray.push(debugIcon);
       }
     }
-
     const isActiveElementType = icon =>
       iconFromPeriodArray.find(item => item === icon.icon.props.type);
 
@@ -392,6 +415,42 @@ export const Filter = () => {
   }, [selectedTariff, activeFilters, isTarifSelected]);
 
   const iconActive = useCallback(icon => activeFilters.includes(icon.key), [activeFilters]);
+
+  useEffect(() => {
+    setIsCaughtValue(false);
+    setWithNorm(false);
+    setWithoutNorm(false);
+    setCustumTarifData(false);
+    if (activeFilters.length > 0) {
+      const filteredRates = allRates.filter(item => item.type === selectedTariff?.type);
+      const newTariff = {
+        isCaught: false,
+        isHelp: false,
+        isWithNorm: false,
+        isWithoutNorm: false,
+        customRates: [],
+      };
+      const tariffKeys = ['isCaught', 'isHelp', 'isWithNorm', 'isWithoutNorm'];
+      if (linkedIcons.length > 0 && activeFilters?.length) {
+        for (const filter of activeFilters) {
+          const sectorId = linkedIcons.find(icon => icon.icon === filter)?.id;
+          if (sectorId) {
+            const tariff = filteredRates.find(rate => rate.sectionsId.includes(sectorId));
+            for (const key of tariffKeys) {
+              if (tariff[key]) newTariff[key] = true;
+            }
+            newTariff.customRates = [...newTariff.customRates, ...tariff.customRates];
+          }
+        }
+        newTariff.customRates = newTariff.customRates.filter(
+          (value, index, self) =>
+            index ===
+            self.findIndex(t => t.place === value.place && t.customRateId === value.customRateId),
+        );
+        setSelectedTariff(prevTariff => ({ ...prevTariff, ...newTariff }));
+      }
+    }
+  }, [activeFilters]);
 
   return (
     <main style={{ position: 'relative', background: 'none' }}>
@@ -518,7 +577,6 @@ export const Filter = () => {
             }}
           />
         </div>
-
         <div
           style={{
             marginBottom: px(20),
@@ -583,7 +641,6 @@ export const Filter = () => {
             ))}
           </Swiper>
         </div>
-
         <div style={{ marginBottom: px(36) }}>
           <div
             className="flex items-center justify-center"
@@ -663,7 +720,6 @@ export const Filter = () => {
             })}
           </div>
         </div>
-
         {activeFilters.length > 0 && (
           <div>
             <div

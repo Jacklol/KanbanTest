@@ -22,6 +22,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import {
   calculateResultTariffPrice,
   getCustomTariffDiscountAndPromotion,
+  getPromotionOrDiscount,
   getWeekendIntervals,
   parsePromotionsAndDiscounts,
   parseTariffPrices,
@@ -406,8 +407,6 @@ export const SectorSelection = () => {
               item => item.type === filterData?.seletedTariff?.type,
             );
 
-            const { customRates } = selecterPromotionRate ?? {};
-
             const timeZone = locationSelected?.timeZone || 'Europe/Moscow';
 
             const {
@@ -446,8 +445,17 @@ export const SectorSelection = () => {
               counterDaysValue,
               objectWeekendCharge,
               countWeekendIntervals,
-              objectPromotion || objectDiscount,
+              getPromotionOrDiscount(objectPromotion, objectDiscount),
             );
+
+            /*            console.log('cost', {
+              cost,
+              counterDaysValue,
+              objectWeekendCharge,
+              countWeekendIntervals,
+              resCostDisc: getPromotionOrDiscount(objectPromotion, objectDiscount),
+              costWithSale,
+            }); */
 
             let resultTariffPrice = 0;
 
@@ -477,13 +485,30 @@ export const SectorSelection = () => {
             }
 
             if (filterData?.configTariff?.isCaughtValue) {
+              /*              console.log('caugh pre', resultTariffPrice, {
+                caughtValue,
+                counterDaysValue,
+                ratesWeekendCharge,
+                countWeekendIntervals,
+                caughtPromotion,
+                sas1: !caughtPromotion.cost,
+                caughtDiscount,
+                sas: getPromotionOrDiscount(caughtPromotion, caughtDiscount),
+              }); */
               resultTariffPrice = calculateResultTariffPrice(
                 caughtValue,
                 counterDaysValue,
                 ratesWeekendCharge,
                 countWeekendIntervals,
-                caughtPromotion || caughtDiscount,
+                getPromotionOrDiscount(caughtPromotion, caughtDiscount),
               );
+              /*              console.log('caugh after', resultTariffPrice, {
+                caughtValue,
+                counterDaysValue,
+                ratesWeekendCharge,
+                countWeekendIntervals,
+                sas: getPromotionOrDiscount(caughtPromotion, caughtDiscount),
+              }); */
             }
 
             if (filterData?.configTariff?.withoutNorm) {
@@ -492,7 +517,7 @@ export const SectorSelection = () => {
                 counterDaysValue,
                 ratesWeekendCharge,
                 countWeekendIntervals,
-                withoutNormPromotion || withoutNormDiscount,
+                getPromotionOrDiscount(withoutNormPromotion, withoutNormDiscount),
               );
             }
 
@@ -502,7 +527,7 @@ export const SectorSelection = () => {
                 counterDaysValue,
                 ratesWeekendCharge,
                 countWeekendIntervals,
-                withNormPromotion || withNormDiscount,
+                getPromotionOrDiscount(withNormPromotion, withNormDiscount),
               );
             }
 
@@ -511,8 +536,15 @@ export const SectorSelection = () => {
               counterDaysValue,
               ratesWeekendCharge,
               countWeekendIntervals,
-              helpersPromotion || helpersDiscount,
+              getPromotionOrDiscount(helpersPromotion, helpersDiscount),
             );
+            /* console.log('helper after', helperCostWithSale, {
+              helpValue,
+              counterDaysValue,
+              ratesWeekendCharge,
+              countWeekendIntervals,
+              sas: getPromotionOrDiscount(helpersPromotion, helpersDiscount),
+            }); */
             const countHelper = filterData?.counterHelpers ?? 0;
 
             /**
@@ -524,7 +556,6 @@ export const SectorSelection = () => {
                 resultTariffPrice * counterGuestsValue +
                 costWithSale +
                 Math.round(helperCostWithSale) * countHelper;
-
               sectionFormated.price = Math.round(totalPrice);
               sectionFormated.selectedRatesId = selectedPriceData?.id;
               sectionFormated.priceId = section.priceId;

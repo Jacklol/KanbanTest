@@ -1,3 +1,5 @@
+import { PriceRateTypes, PriceRateTypesValues } from '@/new-architecture/constants/price-rates';
+
 const getCustomTariffPromotion = (customRates, custumTarifData) => {
   const rate = customRates.find(
     currentRate => currentRate.customRateId === custumTarifData.item.customRateId,
@@ -5,6 +7,52 @@ const getCustomTariffPromotion = (customRates, custumTarifData) => {
   const { value: currentPromotionValue, checked: isPromotionActive } = rate || {};
   if (currentPromotionValue && isPromotionActive) {
     return currentPromotionValue;
+  }
+  return null;
+};
+
+const getMaxPromotion = promotions => {
+  let maxPromotion = 0;
+  // eslint-disable-next-line no-restricted-syntax
+  for (const promotion of promotions) {
+    // eslint-disable-next-line no-restricted-syntax
+    for (const [key, valueKey] of Object.entries(PriceRateTypesValues)) {
+      const currentPromotion = promotion[valueKey];
+      if (currentPromotion) {
+        let promotionValue = 0;
+        if (valueKey === PriceRateTypesValues.CUSTOM_RATES) {
+          // eslint-disable-next-line no-restricted-syntax
+          for (const currentCustomPromotion of currentPromotion) {
+            const currentCustomPromotionValue =
+              currentCustomPromotion?.checked && currentCustomPromotion.value
+                ? currentCustomPromotion
+                  ? currentCustomPromotion.value.replaceAll('%', '')
+                  : 0
+                : 0;
+            promotionValue = Math.max(promotionValue, currentCustomPromotionValue);
+          }
+        } else if (promotion[PriceRateTypes[key]]) {
+          promotionValue = currentPromotion ? currentPromotion.replaceAll('%', '') : 0;
+        }
+        maxPromotion = Math.max(maxPromotion, promotionValue);
+      }
+    }
+  }
+  return maxPromotion;
+};
+
+const getMaxFromAllPromotions = locations => {
+  const allPromotions = locations
+    ?.map(currentLocation => currentLocation.promotions)
+    .filter(currentPromotions => currentPromotions.length)
+    .map(currentPromotions => currentPromotions.flatMap(currentPromotion => currentPromotion.rates))
+    .map(currentPromotionsData => getMaxPromotion(currentPromotionsData));
+  return allPromotions?.length > 0 ? Math.max(...allPromotions) : 0;
+};
+
+export const getPromotionWithoutSelectedTariffAndSector = (locations, selectedTariff) => {
+  if (Object.keys(selectedTariff).length === 0) {
+    return getMaxFromAllPromotions(locations);
   }
   return null;
 };
