@@ -134,7 +134,7 @@ export const Filter = () => {
       let comparePeriodEnd = toZonedTime(periodEnd, timeZone);
       let compareObjectPeriodStart = toZonedTime(objectPeriodStart, timeZone);
       let compareObjectPeriodEnd = toZonedTime(objectperiodEnd, timeZone);
-      if (filterData?.seletedTariff.type !== PeriodType.HOUR) {
+      if (filterData?.seletedTariff?.type !== PeriodType.HOUR) {
         today = moment(today).startOf('day').toString();
         comparePeriodStart = moment(comparePeriodStart).startOf('day').toString();
         comparePeriodEnd = moment(comparePeriodEnd).startOf('day').toString();
