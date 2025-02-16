@@ -81,8 +81,20 @@ const getDaysInPromotionCountHelper = (
   let weekendDaysCount = 0;
   const isStartOfSelectedPeriodInPromotion = isWithinInterval(startDate, promotionInterval);
   const isEndOfSelectedPeriodInPromotion = isWithinInterval(endDate, promotionInterval);
-  const isEndOfSelectedPeriodIsEndOfPromotion = promotionStartDate === endDate;
-  const isStartOfSelectedPeriodIsEndOfPromotion = promotionEndDate === startDate;
+  const isEndOfSelectedPeriodIsEndOfPromotion = parsedPromotionEndDate === endDate;
+  const isStartOfSelectedPeriodIsEndOfPromotion = parsedPromotionEndDate === startDate;
+  /* console.log(
+    'aboba',
+    selectedCalendarInterval,
+    promotionInterval,
+    isStartOfSelectedPeriodInPromotion,
+    isEndOfSelectedPeriodInPromotion,
+    isEndOfSelectedPeriodIsEndOfPromotion,
+    isStartOfSelectedPeriodIsEndOfPromotion,
+    parsedPromotionEndDate,
+    endDate,
+    parsedPromotionEndDate === endDate,
+  ); */
   // Если выбранный период полностью входит в период акции
   if (isStartOfSelectedPeriodInPromotion && isEndOfSelectedPeriodInPromotion) {
     weekendDaysCount = getWeekendIntervals(startDate, endDate, weekendDays);

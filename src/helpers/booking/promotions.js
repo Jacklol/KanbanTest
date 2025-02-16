@@ -78,15 +78,29 @@ export const getTariffPromotion = (
     customRates,
   } = promotion;
   let resultPromotion = null;
+  const isCustomTariffActive = custumTarifData?.checked && customRates.length > 0;
+  const isCaughtTariffActive = isCurrentTariffCaught && caughtValue;
+  const isWithNormTariffActive = isCurrentTariffWithNorm && isWithNorm;
+  const isWithoutNormTariffActive = isCurrentTariffWithoutNorm && isWithoutNorm;
+  if (
+    !(
+      isCustomTariffActive ||
+      isCaughtTariffActive ||
+      isWithNormTariffActive ||
+      isWithoutNormTariffActive
+    )
+  ) {
+    return null;
+  }
   if (isPromotionActiveNow) {
-    if (isCurrentTariffCaught && caughtValue) {
+    if (isCaughtTariffActive) {
       const parsedHelpValue = (counterHelpers && helpValue?.slice(0, -1)) || 0;
       const parsedCaughtValue = caughtValue.slice(0, -1);
       resultPromotion = parsedHelpValue > parsedCaughtValue ? helpValue : caughtValue;
-    } else if (isCurrentTariffWithNorm && isWithNorm) resultPromotion = withNormValue;
-    else if (isCurrentTariffWithoutNorm && isWithoutNorm) {
+    } else if (isWithNormTariffActive) resultPromotion = withNormValue;
+    else if (isWithoutNormTariffActive) {
       resultPromotion = withoutNormValue;
-    } else if (custumTarifData?.checked && customRates.length > 0) {
+    } else if (isCustomTariffActive) {
       resultPromotion = getCustomTariffPromotion(customRates, custumTarifData);
     }
   }
