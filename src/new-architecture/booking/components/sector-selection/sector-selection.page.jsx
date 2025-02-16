@@ -495,187 +495,188 @@ export const SectorSelection = () => {
                 getPromotionOrDiscount(caughtPromotion, caughtDiscount),
               );
 
-            if (selectedTariff?.withoutNorm) {
-              resultTariffPrice = calculateResultTariffPrice(
-                withoutNormValue,
+              if (selectedTariff?.withoutNorm) {
+                resultTariffPrice = calculateResultTariffPrice(
+                  withoutNormValue,
+                  counterDaysValue,
+                  ratesWeekendCharge,
+                  countWeekendIntervals,
+                  getPromotionOrDiscount(withoutNormPromotion, withoutNormDiscount),
+                );
+              }
+
+              if (selectedTariff?.withNorm) {
+                resultTariffPrice = calculateResultTariffPrice(
+                  withNormValue,
+                  counterDaysValue,
+                  ratesWeekendCharge,
+                  countWeekendIntervals,
+                  getPromotionOrDiscount(withNormPromotion, withNormDiscount),
+                );
+              }
+
+              const helperCostWithSale = calculateResultTariffPrice(
+                helpValue,
                 counterDaysValue,
                 ratesWeekendCharge,
                 countWeekendIntervals,
-                getPromotionOrDiscount(withoutNormPromotion, withoutNormDiscount),
+                getPromotionOrDiscount(helpersPromotion, helpersDiscount),
               );
-            }
-
-            if (selectedTariff?.withNorm) {
-              resultTariffPrice = calculateResultTariffPrice(
-                withNormValue,
-                counterDaysValue,
-                ratesWeekendCharge,
-                countWeekendIntervals,
-                getPromotionOrDiscount(withNormPromotion, withNormDiscount),
-              );
-            }
-
-            const helperCostWithSale = calculateResultTariffPrice(
-              helpValue,
-              counterDaysValue,
-              ratesWeekendCharge,
-              countWeekendIntervals,
-              getPromotionOrDiscount(helpersPromotion, helpersDiscount),
-            );
-            /* console.log('helper after', helperCostWithSale, {
+              /* console.log('helper after', helperCostWithSale, {
               helpValue,
               counterDaysValue,
               ratesWeekendCharge,
               countWeekendIntervals,
               sas: getPromotionOrDiscount(helpersPromotion, helpersDiscount),
             }); */
-            const countHelper = filterData?.counterHelpers ?? 0;
-
-            /**
-             * UnInclude dublicate:
-             */
-
-            if (!sectors?.find(item => item.id === section.id)) {
-              const totalPrice =
-                resultTariffPrice * counterGuestsValue +
-                costWithSale +
-                Math.round(helperCostWithSale) * countHelper;
-              sectionFormated.price = Math.round(totalPrice);
-              sectionFormated.selectedRatesId = selectedPriceData?.id;
-              sectionFormated.priceId = section.priceId;
-              sectionFormated.checked = false;
+              const countHelper = filterData?.counterHelpers ?? 0;
 
               /**
-               * Allowance dependency:
+               * UnInclude dublicate:
                */
 
-              if (sectionFormated?.sectionAllowance?.isOpen) {
-                const date = Date.now() + 10_800_000;
-                const dateNowFormated = new Date(date).toISOString();
+              if (!sectors?.find(item => item.id === section.id)) {
+                const totalPrice =
+                  resultTariffPrice * counterGuestsValue +
+                  costWithSale +
+                  Math.round(helperCostWithSale) * countHelper;
+                sectionFormated.price = Math.round(totalPrice);
+                sectionFormated.selectedRatesId = selectedPriceData?.id;
+                sectionFormated.priceId = section.priceId;
+                sectionFormated.checked = false;
 
-                if (
-                  isObjectSearch &&
-                  dateNowFormated > sectionFormated?.sectionAllowance?.openStart &&
-                  dateNowFormated < sectionFormated?.sectionAllowance?.openEnd
-                ) {
-                  // eslint-disable-next-line unicorn/no-lonely-if
+                /**
+                 * Allowance dependency:
+                 */
+
+                if (sectionFormated?.sectionAllowance?.isOpen) {
+                  const date = Date.now() + 10_800_000;
+                  const dateNowFormated = new Date(date).toISOString();
 
                   if (
-                    sectionFormated?.sectionAllowance?.isBlocked &&
-                    (dateNowFormated < sectionFormated?.sectionAllowance?.blockStart ||
-                      dateNowFormated > sectionFormated?.sectionAllowance?.blockEnd)
+                    isObjectSearch &&
+                    dateNowFormated > sectionFormated?.sectionAllowance?.openStart &&
+                    dateNowFormated < sectionFormated?.sectionAllowance?.openEnd
                   ) {
-                    sectors.push(sectionFormated);
-                  }
-
-                  // eslint-disable-next-line unicorn/no-lonely-if
-                  if (!sectionFormated?.sectionAllowance?.isBlocked) {
-                    sectors.push(sectionFormated);
-                  }
-                }
-
-                if (!isObjectSearch) {
-                  if (!sectionFormated?.sectionAllowance?.isBlocked) {
                     // eslint-disable-next-line unicorn/no-lonely-if
-                    if (calendarData?.startDate > 0) {
+
+                    if (
+                      sectionFormated?.sectionAllowance?.isBlocked &&
+                      (dateNowFormated < sectionFormated?.sectionAllowance?.blockStart ||
+                        dateNowFormated > sectionFormated?.sectionAllowance?.blockEnd)
+                    ) {
+                      sectors.push(sectionFormated);
+                    }
+
+                    // eslint-disable-next-line unicorn/no-lonely-if
+                    if (!sectionFormated?.sectionAllowance?.isBlocked) {
+                      sectors.push(sectionFormated);
+                    }
+                  }
+
+                  if (!isObjectSearch) {
+                    if (!sectionFormated?.sectionAllowance?.isBlocked) {
                       // eslint-disable-next-line unicorn/no-lonely-if
-                      if (
-                        format(sectionFormated?.sectionAllowance?.openStart, 'T') <=
-                          format(calendarData?.startDate, 'T') &&
-                        format(calendarData?.startDate, 'T') <=
-                          format(sectionFormated?.sectionAllowance?.openEnd, 'T')
-                      ) {
-                        sectors.push(sectionFormated);
+                      if (calendarData?.startDate > 0) {
+                        // eslint-disable-next-line unicorn/no-lonely-if
+                        if (
+                          format(sectionFormated?.sectionAllowance?.openStart, 'T') <=
+                            format(calendarData?.startDate, 'T') &&
+                          format(calendarData?.startDate, 'T') <=
+                            format(sectionFormated?.sectionAllowance?.openEnd, 'T')
+                        ) {
+                          sectors.push(sectionFormated);
+                        }
+                      }
+                    }
+
+                    // eslint-disable-next-line unicorn/no-lonely-if
+                    if (sectionFormated?.sectionAllowance?.isBlocked) {
+                      // eslint-disable-next-line unicorn/no-lonely-if
+                      if (calendarData?.startDate) {
+                        // eslint-disable-next-line unicorn/no-lonely-if
+                        if (
+                          format(calendarData?.startDate, 'T') <
+                            format(sectionFormated?.sectionAllowance?.openEnd, 'T') &&
+                          (format(calendarData?.startDate, 'T') <
+                            format(sectionFormated?.sectionAllowance?.blockStart, 'T') ||
+                            format(calendarData?.startDate, 'T') >
+                              format(sectionFormated?.sectionAllowance?.blockEnd, 'T'))
+                        ) {
+                          sectors.push(sectionFormated);
+                        }
                       }
                     }
                   }
-
-                  // eslint-disable-next-line unicorn/no-lonely-if
-                  if (sectionFormated?.sectionAllowance?.isBlocked) {
-                    // eslint-disable-next-line unicorn/no-lonely-if
-                    if (calendarData?.startDate) {
-                      // eslint-disable-next-line unicorn/no-lonely-if
-                      if (
-                        format(calendarData?.startDate, 'T') <
-                          format(sectionFormated?.sectionAllowance?.openEnd, 'T') &&
-                        (format(calendarData?.startDate, 'T') <
-                          format(sectionFormated?.sectionAllowance?.blockStart, 'T') ||
-                          format(calendarData?.startDate, 'T') >
-                            format(sectionFormated?.sectionAllowance?.blockEnd, 'T'))
-                      ) {
-                        sectors.push(sectionFormated);
-                      }
-                    }
-                  }
                 }
-              }
 
-              /**
-               * Set to array of sectors
-               * separated by time depending on the tariff with changing id
-               */
-              if (filterData?.seletedTariff.type === PeriodType.HOUR) {
-                const selectedHour = allRatesHour?.find(
-                  item => item.groupId === selectedSector?.priceId,
-                );
+                /**
+                 * Set to array of sectors
+                 * separated by time depending on the tariff with changing id
+                 */
+                if (filterData?.seletedTariff.type === PeriodType.HOUR) {
+                  const selectedHour = allRatesHour?.find(
+                    item => item.groupId === selectedSector?.priceId,
+                  );
 
-                if (selectedSector) {
-                  sectors = [];
-                  const splitInterval = (start, end, step) => {
-                    const result = [];
-                    const startMoment = moment(start, FORMAT_TIME);
-                    const endMoment = moment(end, FORMAT_TIME);
+                  if (selectedSector) {
+                    sectors = [];
+                    const splitInterval = (start, end, step) => {
+                      const result = [];
+                      const startMoment = moment(start, FORMAT_TIME);
+                      const endMoment = moment(end, FORMAT_TIME);
 
-                    const selectedDate = calendarData.startDate
-                      ? moment(calendarData.startDate).startOf('day')
-                      : moment().startOf('day');
-                    const isToday = selectedDate.isSame(moment().startOf('day'), 'day');
-                    const currentTime = moment();
+                      const selectedDate = calendarData.startDate
+                        ? moment(calendarData.startDate).startOf('day')
+                        : moment().startOf('day');
+                      const isToday = selectedDate.isSame(moment().startOf('day'), 'day');
+                      const currentTime = moment();
 
-                    if (!startMoment.isValid() || !endMoment.isValid()) {
-                      return result;
-                    }
+                      if (!startMoment.isValid() || !endMoment.isValid()) {
+                        return result;
+                      }
 
-                    for (let m = startMoment; m.isBefore(endMoment); m.add(step, 'hours')) {
-                      const nextMoment = m.clone().add(step, 'hours');
+                      for (let m = startMoment; m.isBefore(endMoment); m.add(step, 'hours')) {
+                        const nextMoment = m.clone().add(step, 'hours');
 
-                      if (isToday) {
-                        const minutesUntilInterval = m.diff(currentTime, 'minutes');
+                        if (isToday) {
+                          const minutesUntilInterval = m.diff(currentTime, 'minutes');
 
-                        if (minutesUntilInterval >= 60) {
+                          if (minutesUntilInterval >= 60) {
+                            result.push({
+                              start: m.format(FORMAT_TIME),
+                              end: nextMoment.format(FORMAT_TIME),
+                            });
+                          }
+                        } else {
                           result.push({
                             start: m.format(FORMAT_TIME),
                             end: nextMoment.format(FORMAT_TIME),
                           });
                         }
-                      } else {
-                        result.push({
-                          start: m.format(FORMAT_TIME),
-                          end: nextMoment.format(FORMAT_TIME),
-                        });
                       }
-                    }
 
-                    return result;
-                  };
-
-                  const hoursArray = splitInterval(
-                    selectedHour?.periodStart,
-                    selectedHour?.periodEnd,
-                    1,
-                  );
-
-                  // eslint-disable-next-line no-restricted-syntax
-                  for (const [id, item] of hoursArray.entries()) {
-                    const { start, end } = item;
-                    const sectorWitchTime = { ...selectedSector };
-                    sectorWitchTime.time = {
-                      start,
-                      end,
-                      id,
+                      return result;
                     };
 
-                    sectors.push(sectorWitchTime);
+                    const hoursArray = splitInterval(
+                      selectedHour?.periodStart,
+                      selectedHour?.periodEnd,
+                      1,
+                    );
+
+                    // eslint-disable-next-line no-restricted-syntax
+                    for (const [id, item] of hoursArray.entries()) {
+                      const { start, end } = item;
+                      const sectorWitchTime = { ...selectedSector };
+                      sectorWitchTime.time = {
+                        start,
+                        end,
+                        id,
+                      };
+
+                      sectors.push(sectorWitchTime);
+                    }
                   }
                 }
               }
@@ -683,104 +684,104 @@ export const SectorSelection = () => {
           }
         }
       }
-    }
 
-    /**
-     * SORT:
-     * id
-     * price
-     * number where place:['free'] first
-     * discount
-     */
+      /**
+       * SORT:
+       * id
+       * price
+       * number where place:['free'] first
+       * discount
+       */
 
-    if (sortSelectedValue === SORT_TYPES.DEFAULT.value) {
-      return sectors.sort((a, b) => a.id - b.id);
-    }
-
-    if (sortSelectedValue === SORT_TYPES.PRICE.value) {
-      return sectors.sort((a, b) => a.price - b.price);
-    }
-
-    if (sortSelectedValue === SORT_TYPES.CONSISTENTLY.value) {
-      return sectors.sort((a, b) => {
-        if (a.place.includes('free') && !b.place.includes('free')) {
-          return -1;
-        }
-        if (!a.place.includes('free') && b.place.includes('free')) {
-          return 1;
-        }
-
-        const extractParts = value => {
-          const numberMatch = value.match(/(\d+)(\D*)/);
-          const numberPart = numberMatch ? Number(numberMatch[1]) : 0;
-          const letterPart = numberMatch ? numberMatch[2] : '';
-          return { numberPart, letterPart };
-        };
-
-        const aParts = extractParts(a.number);
-        const bParts = extractParts(b.number);
-
-        if (aParts.numberPart !== bParts.numberPart) {
-          return aParts.numberPart - bParts.numberPart;
-        }
-
-        return aParts.letterPart.localeCompare(bParts.letterPart);
-      });
-    }
-
-    if (sortSelectedValue === SORT_TYPES.DISCOUNTS.value) {
-      return sectors.sort((a, b) => {
-        if (a.promotion === 0 && b.promotion !== 0) {
-          return 1;
-        }
-        if (a.promotion !== 0 && b.promotion === 0) {
-          return -1;
-        }
-
-        return a.promotion - b.promotion;
-      });
-    }
-
-    const preFilteredSectors = sectors.filter(el => el.price > 0);
-
-    if (filterData?.seletedTariff.type === PeriodType.HOUR) return preFilteredSectors;
-    const { data: reservations } = objectReservations ?? {};
-    const { startDate, endDate } = calendarData;
-    return preFilteredSectors.filter(sector => {
-      const reservationsForCurrentSector = reservations.filter(reservation =>
-        reservation.sections.find(reservationSector => reservationSector.id === sector.id),
-      );
-
-      if (reservationsForCurrentSector?.length) {
-        const reservationForCurrentSector = reservationsForCurrentSector.find(reservation => {
-          const {
-            startDate: reservedStartDate,
-            endDate: reservedEndDate,
-            status: reservedStatus,
-          } = reservation;
-          if (
-            reservedStartDate &&
-            reservedEndDate &&
-            reservedStatus !== 'CANCELLED' &&
-            reservedStatus !== 'REJECTED'
-          ) {
-            return areIntervalsOverlapping(
-              {
-                start: reservedStartDate,
-                end: reservedEndDate,
-              },
-              {
-                start: startDate,
-                end: endDate,
-              },
-            );
-          }
-          return false;
-        });
-        return !reservationForCurrentSector;
+      if (sortSelectedValue === SORT_TYPES.DEFAULT.value) {
+        return sectors.sort((a, b) => a.id - b.id);
       }
-      return true;
-    });
+
+      if (sortSelectedValue === SORT_TYPES.PRICE.value) {
+        return sectors.sort((a, b) => a.price - b.price);
+      }
+
+      if (sortSelectedValue === SORT_TYPES.CONSISTENTLY.value) {
+        return sectors.sort((a, b) => {
+          if (a.place.includes('free') && !b.place.includes('free')) {
+            return -1;
+          }
+          if (!a.place.includes('free') && b.place.includes('free')) {
+            return 1;
+          }
+
+          const extractParts = value => {
+            const numberMatch = value.match(/(\d+)(\D*)/);
+            const numberPart = numberMatch ? Number(numberMatch[1]) : 0;
+            const letterPart = numberMatch ? numberMatch[2] : '';
+            return { numberPart, letterPart };
+          };
+
+          const aParts = extractParts(a.number);
+          const bParts = extractParts(b.number);
+
+          if (aParts.numberPart !== bParts.numberPart) {
+            return aParts.numberPart - bParts.numberPart;
+          }
+
+          return aParts.letterPart.localeCompare(bParts.letterPart);
+        });
+      }
+
+      if (sortSelectedValue === SORT_TYPES.DISCOUNTS.value) {
+        return sectors.sort((a, b) => {
+          if (a.promotion === 0 && b.promotion !== 0) {
+            return 1;
+          }
+          if (a.promotion !== 0 && b.promotion === 0) {
+            return -1;
+          }
+
+          return a.promotion - b.promotion;
+        });
+      }
+
+      const preFilteredSectors = sectors.filter(el => el.price > 0);
+
+      if (filterData?.seletedTariff.type === PeriodType.HOUR) return preFilteredSectors;
+      const { data: reservations } = objectReservations ?? {};
+      const { startDate, endDate } = calendarData;
+      return preFilteredSectors.filter(sector => {
+        const reservationsForCurrentSector = reservations.filter(reservation =>
+          reservation.sections.find(reservationSector => reservationSector.id === sector.id),
+        );
+
+        if (reservationsForCurrentSector?.length) {
+          const reservationForCurrentSector = reservationsForCurrentSector.find(reservation => {
+            const {
+              startDate: reservedStartDate,
+              endDate: reservedEndDate,
+              status: reservedStatus,
+            } = reservation;
+            if (
+              reservedStartDate &&
+              reservedEndDate &&
+              reservedStatus !== 'CANCELLED' &&
+              reservedStatus !== 'REJECTED'
+            ) {
+              return areIntervalsOverlapping(
+                {
+                  start: reservedStartDate,
+                  end: reservedEndDate,
+                },
+                {
+                  start: startDate,
+                  end: endDate,
+                },
+              );
+            }
+            return false;
+          });
+          return !reservationForCurrentSector;
+        }
+        return true;
+      });
+    }
   }, [
     selectedSections,
     filterData,
@@ -794,11 +795,12 @@ export const SectorSelection = () => {
   ]);
 
   const haveTimeArrayOnSector = useMemo(
-    () => filteredSectors.flatMap(({ time }) => time)[0] === undefined,
+    () => filteredSectors?.flatMap(({ time }) => time)[0] === undefined,
+    [filteredSectors],
   );
 
   const showHorisontalButton = useMemo(
-    () => isObjectSearch && filteredSectors.length > 3 && haveTimeArrayOnSector,
+    () => isObjectSearch && filteredSectors?.length > 3 && haveTimeArrayOnSector,
     [isObjectSearch, filteredSectors, multySelectSectorsTime],
   );
 
@@ -1948,7 +1950,7 @@ export const SectorSelection = () => {
                           }}
                         >
                           <Swiper spaceBetween={3} slidesPerView={3}>
-                            {filteredSectors.map(item => (
+                            {filteredSectors?.map(item => (
                               <SwiperSlide
                                 style={{ paddingTop: px(5), paddingLeft: px(0) }}
                                 key={
