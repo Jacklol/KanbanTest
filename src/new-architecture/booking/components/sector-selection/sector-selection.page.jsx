@@ -494,7 +494,7 @@ export const SectorSelection = () => {
                 countWeekendIntervals,
                 getPromotionOrDiscount(caughtPromotion, caughtDiscount),
               );
-
+            }
             if (selectedTariff?.withoutNorm) {
               resultTariffPrice = calculateResultTariffPrice(
                 withoutNormValue,
