@@ -129,6 +129,7 @@ export const CurrentReservations = () => {
         penalty,
         delay,
         priceRate,
+        checkoutDelayTime,
         timeZone,
       } = item ?? {};
 
@@ -153,9 +154,11 @@ export const CurrentReservations = () => {
         sector: sections[0],
         overtimePeriod:
           item?.status === ReservetionsTypes.COMPLETE
-            ? (penalty / priceRate.checkoutPenalty) * CheckoutTime[priceRate?.checkoutTimeLimit]
+            ? Number(checkoutDelayTime)
             : CheckoutTime[priceRate?.checkoutTimeLimit],
-        gothicPeriod: CheckoutTime[sections[0].section_allowance.prefDeparture],
+        gothicPeriod: sections?.[0]?.section_allowance.isPrefDeparture
+          ? CheckoutTime[sections?.[0]?.section_allowance.prefDeparture]
+          : 0,
         timeZone,
       };
     });

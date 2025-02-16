@@ -1,5 +1,6 @@
 import { COLORS } from '@colors';
 import { Switch, TariffCard } from '@components';
+import { linkIconWithSector } from '@helpers/booking/linkIconWithSector';
 import {
   getPromotionWithoutSelectedTariffAndSector,
   getTariffPromotion,
@@ -68,6 +69,8 @@ export const Filter = () => {
   const [withoutNorm, setWithoutNorm] = useState(false);
   const [custumTarifData, setCustumTarifData] = useState(false);
   const [promotion, setPromotion] = useState(0);
+
+  const [linkedIcons, setLinkedIcons] = useState([]);
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
   const resetAllCheckboxeds = () => {
     setIsCaughtValue(false);
@@ -104,7 +107,11 @@ export const Filter = () => {
   );
 
   const allRates = useMemo(
-    () => selectedLocations?.prices.flatMap(({ rates }) => rates),
+    () =>
+      selectedLocations?.prices.flatMap(location => {
+        const sectionsId = location.sections.map(section => section.id);
+        return location.rates.map(rate => ({ ...rate, sectionsId }));
+      }),
     [locations, selectedLocations],
   );
 
@@ -127,7 +134,7 @@ export const Filter = () => {
       let comparePeriodEnd = toZonedTime(periodEnd, timeZone);
       let compareObjectPeriodStart = toZonedTime(objectPeriodStart, timeZone);
       let compareObjectPeriodEnd = toZonedTime(objectperiodEnd, timeZone);
-      if (filterData?.seletedTariff.type !== PeriodType.HOUR) {
+      if (filterData?.seletedTariff?.type !== PeriodType.HOUR) {
         today = moment(today).startOf('day').toString();
         comparePeriodStart = moment(comparePeriodStart).startOf('day').toString();
         comparePeriodEnd = moment(comparePeriodEnd).startOf('day').toString();
@@ -353,10 +360,13 @@ export const Filter = () => {
       for (const sector of filteredSections) {
         const sectorFormated = mapSectorToFields(sector, locations, selectedLocationId);
         const debugIcon = IconModeHelper(sectorFormated);
+        const newLinkedIcons = linkIconWithSector(sectorFormated);
+        if (!linkedIcons.find(icon => icon.icon === newLinkedIcons.icon)) {
+          setLinkedIcons(prevLinkedIcons => [...prevLinkedIcons, newLinkedIcons]);
+        }
         iconFromPeriodArray.push(debugIcon);
       }
     }
-
     const isActiveElementType = icon =>
       iconFromPeriodArray.find(item => item === icon.icon.props.type);
 
@@ -405,6 +415,42 @@ export const Filter = () => {
   }, [selectedTariff, activeFilters, isTarifSelected]);
 
   const iconActive = useCallback(icon => activeFilters.includes(icon.key), [activeFilters]);
+
+  useEffect(() => {
+    setIsCaughtValue(false);
+    setWithNorm(false);
+    setWithoutNorm(false);
+    setCustumTarifData(false);
+    if (activeFilters.length > 0) {
+      const filteredRates = allRates.filter(item => item.type === selectedTariff?.type);
+      const newTariff = {
+        isCaught: false,
+        isHelp: false,
+        isWithNorm: false,
+        isWithoutNorm: false,
+        customRates: [],
+      };
+      const tariffKeys = ['isCaught', 'isHelp', 'isWithNorm', 'isWithoutNorm'];
+      if (linkedIcons.length > 0 && activeFilters?.length) {
+        for (const filter of activeFilters) {
+          const sectorId = linkedIcons.find(icon => icon.icon === filter)?.id;
+          if (sectorId) {
+            const tariff = filteredRates.find(rate => rate.sectionsId.includes(sectorId));
+            for (const key of tariffKeys) {
+              if (tariff[key]) newTariff[key] = true;
+            }
+            newTariff.customRates = [...newTariff.customRates, ...tariff.customRates];
+          }
+        }
+        newTariff.customRates = newTariff.customRates.filter(
+          (value, index, self) =>
+            index ===
+            self.findIndex(t => t.place === value.place && t.customRateId === value.customRateId),
+        );
+        setSelectedTariff(prevTariff => ({ ...prevTariff, ...newTariff }));
+      }
+    }
+  }, [activeFilters]);
 
   return (
     <main style={{ position: 'relative', background: 'none' }}>

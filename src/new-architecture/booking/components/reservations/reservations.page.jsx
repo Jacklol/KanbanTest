@@ -119,22 +119,31 @@ function filterReservations(
     reservationsData?.filter(item => {
       let isFound = filterByReservationStatus(item, reservationStatus, today);
 
-      const { startDate, timeZone, sections } = item;
+      const { startDate, endDate, timeZone, sections } = item;
 
       const zonedStartDate = ISOToZonedTime(startDate, timeZone);
+      const zonedEndDate = ISOToZonedTime(endDate, timeZone);
       const zonedCalendarStartDate = ISOToZonedTime(calendarData.startDate, timeZone);
-
       const zonedCalendarEndDate = ISOToZonedTime(calendarData.endDate, timeZone);
+
+      console.log(zonedCalendarStartDate);
+      console.log(zonedCalendarEndDate);
 
       if (dropdownValue && dropdownValue !== 'All') {
         isFound = isFound && sections?.[0]?.locationId === dropdownValue;
       }
 
-      if (calendarData?.startDate && calendarData.endDate) {
-        isFound =
-          isFound &&
-          zonedStartDate >= startOfDay(zonedCalendarStartDate) &&
-          zonedStartDate <= endOfDay(zonedCalendarEndDate);
+      if (zonedCalendarStartDate && zonedCalendarEndDate) {
+        isFound = areIntervalsOverlapping(
+          {
+            start: zonedCalendarStartDate,
+            end: zonedCalendarEndDate,
+          },
+          {
+            start: zonedStartDate,
+            end: zonedEndDate,
+          },
+        );
       }
 
       return isFound;
