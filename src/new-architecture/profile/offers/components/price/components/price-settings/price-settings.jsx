@@ -45,15 +45,16 @@ export const PriceSettings = ({ data, type, priceDiscountAction, firstSector }) 
       },
     });
 
-  const handleChange = async time => {
-    await setPriceRate(time);
+  const handleChange = time => {
+    console.log('priceSettings', data);
+    setPriceRate(time);
     if (priceDiscountAction === 'price')
-      await setCurrentPriceGroup({ ...data?.rates?.find(item => item.type === time) });
+      setCurrentPriceGroup({ ...data?.rates?.find(item => item.type === time) });
     if (priceDiscountAction === 'action')
-      await setCurrentPromotionGroup({ ...data?.rates?.find(item => item.type === time) });
+      setCurrentPromotionGroup({ ...data?.rates?.find(item => item.type === time) });
     if (priceDiscountAction === 'discount')
-      await setCurrentDiscountGroup({ ...data?.rates?.find(item => item.type === time) });
-    await updateProfile();
+      setCurrentDiscountGroup({ ...data?.rates?.find(item => item.type === time) });
+    updateProfile();
   };
 
   return (

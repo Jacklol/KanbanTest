@@ -46,7 +46,7 @@ export const Tiket = () => {
         popupLineStyle={{ backgroundImage: `linear-gradient(to right, black, #13125E)` }}
         isShowClosePopupLine
         onClose={() => {
-          if (withHistoryBackNavigation) window.history.back();
+          if (withHistoryBackNavigation && window.history.length > 1) window.history.back();
           else navigate(`/object/${objectId}`);
         }}
       >
