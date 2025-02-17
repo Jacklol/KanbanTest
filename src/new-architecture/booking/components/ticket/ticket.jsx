@@ -2,9 +2,10 @@ import { COLORS } from '@colors';
 import { Banner } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import React, { useLayoutEffect, useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import QRCode from 'react-qr-code';
-import { useMatch, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
+import { useParams, useSearchParams } from 'react-router-dom';
 
 import { LogoIcon } from '../../../icons';
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
@@ -16,17 +17,13 @@ export const Tiket = () => {
   const {
     data: { object, user, reservationFromId },
   } = useBooking();
-  const [objectId, setObjectId] = useState(null);
-  const [ticketId, setTicketId] = useState(null);
+
+  const { id: objectId, ticketId } = useParams();
+  const [searchParams] = useSearchParams();
+  const withHistoryBackNavigation = searchParams.get('withHistoryBackNavigation') === 'true';
   const navigate = useNavigate();
-  const match = useMatch(`/booking/:id/ticket/:ticketId`);
 
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
-
-  useLayoutEffect(() => {
-    setObjectId(match.params.id);
-    setTicketId(match.params.ticketId);
-  }, [match]);
 
   const handleOnClickShare = async () => {
     if (navigator?.share) {
@@ -49,7 +46,8 @@ export const Tiket = () => {
         popupLineStyle={{ backgroundImage: `linear-gradient(to right, black, #13125E)` }}
         isShowClosePopupLine
         onClose={() => {
-          navigate(`/object/${objectId}`);
+          if (withHistoryBackNavigation) window.history.back();
+          else navigate(`/object/${objectId}`);
         }}
       >
         <div
