@@ -72,14 +72,6 @@ const getDaysInPromotionCountHelper = (
   weekendDays,
   selectedTariffType,
 ) => {
-  console.log(
-    'sas',
-    promotionStartDate,
-    startDate,
-    startDate === promotionEndDate,
-    endDate,
-    selectedTariffType,
-  );
   const selectedCalendarInterval = { start: startDate, end: endDate };
   const parsedPromotionEndDate = parsePromotionEndDate(promotionEndDate, selectedTariffType);
   const promotionInterval = {
@@ -89,8 +81,20 @@ const getDaysInPromotionCountHelper = (
   let weekendDaysCount = 0;
   const isStartOfSelectedPeriodInPromotion = isWithinInterval(startDate, promotionInterval);
   const isEndOfSelectedPeriodInPromotion = isWithinInterval(endDate, promotionInterval);
-  const isEndOfSelectedPeriodIsEndOfPromotion = promotionStartDate === endDate;
-  const isStartOfSelectedPeriodIsEndOfPromotion = promotionEndDate === startDate;
+  const isEndOfSelectedPeriodIsEndOfPromotion = parsedPromotionEndDate === endDate;
+  const isStartOfSelectedPeriodIsEndOfPromotion = parsedPromotionEndDate === startDate;
+  /* console.log(
+    'aboba',
+    selectedCalendarInterval,
+    promotionInterval,
+    isStartOfSelectedPeriodInPromotion,
+    isEndOfSelectedPeriodInPromotion,
+    isEndOfSelectedPeriodIsEndOfPromotion,
+    isStartOfSelectedPeriodIsEndOfPromotion,
+    parsedPromotionEndDate,
+    endDate,
+    parsedPromotionEndDate === endDate,
+  ); */
   // Если выбранный период полностью входит в период акции
   if (isStartOfSelectedPeriodInPromotion && isEndOfSelectedPeriodInPromotion) {
     weekendDaysCount = getWeekendIntervals(startDate, endDate, weekendDays);
@@ -120,7 +124,6 @@ const getDaysInPromotionCountHelper = (
       ? 1
       : getOverlappingDaysInIntervals(promotionInterval, selectedCalendarInterval);
   const workDaysCount = allDaysCount - weekendDaysCount;
-  console.log('sas res', allDaysCount, workDaysCount, weekendDaysCount, promotionStartDate);
   return {
     workDaysCount,
     weekendDaysCount,
@@ -253,6 +256,7 @@ const parsePromotionsAndDiscounts = (
   selectedTariffType,
   timeZone,
   weekendDays,
+  isNotFishing,
 ) => {
   const { tariffDaysInPromotion, objectDaysInPromotion } = getDaysInPromotionCount(
     calendarData,
@@ -274,7 +278,7 @@ const parsePromotionsAndDiscounts = (
   }
   const resultObjectPromotion = {
     promotion: cost ? cost.replaceAll('%', '') / 100 : 0,
-    daysInPromotion: objectDaysInPromotion,
+    daysInPromotion: isNotFishing ? tariffDaysInPromotion : objectDaysInPromotion,
   };
   filteredPromotions.cost = resultObjectPromotion;
   return filteredPromotions;
