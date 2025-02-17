@@ -79,7 +79,11 @@ export const ReservationPage = () => {
   const navigateToBookingMenu = () =>
     activeType ? navigate(`/booking/${id}/menu`) : navigate('/booking/menu');
 
-  const navigateToTicketPage = () => navigate(`/booking/${id}/bookable-object/ticket/${ticketId}`);
+  const navigateToTicketPage = () => {
+    if (status === ReservationStatus.CONFIRMED)
+      navigate(`/booking/${id}/ticket/${ticketId}?withHistoryBackNavigation=true`);
+    else navigate(`/booking/${id}/bookable-object/ticket/${ticketId}`);
+  };
 
   const navigateToBookingReservations = () =>
     activeType ? navigate(`/booking/${id}/reservations`) : navigate(`/booking/reservations`);

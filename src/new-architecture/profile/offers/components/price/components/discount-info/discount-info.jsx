@@ -324,6 +324,8 @@ export const DiscountInfo = ({ locationType, setPromotion, priceInfo }) => {
     JSON.stringify(priceInfo),
   ]);
 
+  console.log('tariffForFirstGuest', tariffForFirstGuest);
+
   return (
     <>
       <div style={{ marginBottom: px(20) }}>
@@ -358,10 +360,7 @@ export const DiscountInfo = ({ locationType, setPromotion, priceInfo }) => {
             >
               {tariffForFirstGuest?.map(item => (
                 <div key={item.id} className="flex">
-                  <div
-                    className="flex w-full  items-center justify-between "
-                    style={{ marginBottom: item.id === 2 ? px(40) : 0 }}
-                  >
+                  <div className="flex w-full items-center justify-between">
                     <div
                       style={{
                         width: px(item?.isCheckbox && 169),
@@ -373,50 +372,27 @@ export const DiscountInfo = ({ locationType, setPromotion, priceInfo }) => {
                       {item.title}
                     </div>
                     <div
-                      style={{
-                        width: px(item?.isCheckbox && 121),
-                      }}
-                      className={`flex items-center ${item?.isCheckbox && 'justify-between'} `}
+                      style={{ width: px(item?.isCheckbox && 121) }}
+                      className={`flex items-center ${item?.isCheckbox && 'justify-between'}`}
                     >
                       {item?.isCheckbox && (
                         <div
                           aria-hidden
                           onClick={() => {
-                            item.id === 1 &&
-                              caughtValue !== '0%' &&
-                              caughtValue &&
-                              setCurrentPromotionGroup({ isCaught: !isCaught });
-                            item.id === 2 &&
-                              helpValue !== '0%' &&
-                              helpValue &&
-                              setCurrentPromotionGroup({ isHelp: !isHelp });
-                            item.id === 3 &&
-                              withoutNormValue !== '0%' &&
-                              withoutNormValue &&
+                            if (item.id === 1) setCurrentPromotionGroup({ isCaught: !isCaught });
+                            if (item.id === 2) setCurrentPromotionGroup({ isHelp: !isHelp });
+                            if (item.id === 3)
                               setCurrentPromotionGroup({ isWithoutNorm: !isWithoutNorm });
-                            item.id === 4 &&
-                              withNormValue !== '0%' &&
-                              withNormValue &&
+                            if (item.id === 4)
                               setCurrentPromotionGroup({ isWithNorm: !isWithNorm });
                           }}
-                          className={` cursor-pointer ${
-                            currentDiscountGroup?.[item.checkedValue]
-                              ? 'bg-[#0a84fe]'
-                              : 'border-[1px] border-solid border-[#000] bg-white'
-                          }`}
-                          style={{
-                            width: px(17),
-                            height: px(17),
-                          }}
+                          className={`cursor-pointer ${currentDiscountGroup?.[item.checkedValue] ? 'bg-[#0a84fe]' : 'border-[1px] border-solid border-[#000] bg-white'}`}
+                          style={{ width: px(17), height: px(17) }}
                         />
                       )}
                       <div
-                        onClick={() => {
-                          item.setShow(true);
-                        }}
-                        onKeyDown={() => {
-                          item.setShow(true);
-                        }}
+                        onClick={() => item.setShow(true)}
+                        onKeyDown={() => item.setShow(true)}
                         style={{
                           fontSize: px(20),
                           lineHeight: px(26),
@@ -440,9 +416,7 @@ export const DiscountInfo = ({ locationType, setPromotion, priceInfo }) => {
                       title="Скидка"
                       show={showCaughtValue}
                       onClose={() => setShowCaughtValue(false)}
-                      data={{
-                        caughtValue: interestData.interest,
-                      }}
+                      data={{ caughtValue: interestData.interest }}
                       onChange={({ caughtValue }) => setCurrentPromotionGroup({ caughtValue })}
                       value={caughtValue || '0%'}
                       button
@@ -453,15 +427,11 @@ export const DiscountInfo = ({ locationType, setPromotion, priceInfo }) => {
                     <Picker
                       singleItem
                       title="Скидка"
-                      show={showWithoutNorm}
-                      onClose={() => setShowWithoutNorm(false)}
-                      data={{
-                        withoutNormValue: interestData.interest,
-                      }}
-                      onChange={({ withoutNormValue }) =>
-                        setCurrentPromotionGroup({ withoutNormValue })
-                      }
-                      value={withoutNormValue || '0%'}
+                      show={showHelp}
+                      onClose={() => setShowHelp(false)}
+                      data={{ helpValue: interestData.interest }}
+                      onChange={({ helpValue }) => setCurrentPromotionGroup({ helpValue })}
+                      value={helpValue || '0%'}
                       button
                       isLine
                     />
@@ -470,13 +440,13 @@ export const DiscountInfo = ({ locationType, setPromotion, priceInfo }) => {
                     <Picker
                       singleItem
                       title="Скидка"
-                      show={showWithNorm}
-                      onClose={() => setShowWithNorm(false)}
-                      data={{
-                        withNormValue: interestData.interest,
-                      }}
-                      onChange={({ withNormValue }) => setCurrentPromotionGroup({ withNormValue })}
-                      value={withNormValue || '0%'}
+                      show={showWithoutNorm}
+                      onClose={() => setShowWithoutNorm(false)}
+                      data={{ withoutNormValue: interestData.interest }}
+                      onChange={({ withoutNormValue }) =>
+                        setCurrentPromotionGroup({ withoutNormValue })
+                      }
+                      value={withoutNormValue || '0%'}
                       button
                       isLine
                     />
@@ -485,13 +455,11 @@ export const DiscountInfo = ({ locationType, setPromotion, priceInfo }) => {
                     <Picker
                       singleItem
                       title="Скидка"
-                      show={showHelp}
-                      onClose={() => setShowHelp(false)}
-                      data={{
-                        helpValue: interestData.interest,
-                      }}
-                      onChange={({ helpValue }) => setCurrentPromotionGroup({ helpValue })}
-                      value={helpValue || '0%'}
+                      show={showWithNorm}
+                      onClose={() => setShowWithNorm(false)}
+                      data={{ withNormValue: interestData.interest }}
+                      onChange={({ withNormValue }) => setCurrentPromotionGroup({ withNormValue })}
+                      value={withNormValue || '0%'}
                       button
                       isLine
                     />
