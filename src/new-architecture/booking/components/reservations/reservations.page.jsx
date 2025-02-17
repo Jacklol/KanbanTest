@@ -123,21 +123,18 @@ function filterReservations(
 
       const zonedStartDate = ISOToZonedTime(startDate, timeZone);
       const zonedEndDate = ISOToZonedTime(endDate, timeZone);
-      const zonedCalendarStartDate = ISOToZonedTime(calendarData.startDate, timeZone);
-      const zonedCalendarEndDate = ISOToZonedTime(calendarData.endDate, timeZone);
-
-      console.log(zonedCalendarStartDate);
-      console.log(zonedCalendarEndDate);
+      const calendarStartDate = calendarData.startDate;
+      const calendarEndDate = calendarData.endDate;
 
       if (dropdownValue && dropdownValue !== 'All') {
         isFound = isFound && sections?.[0]?.locationId === dropdownValue;
       }
 
-      if (zonedCalendarStartDate && zonedCalendarEndDate) {
+      if (calendarStartDate && calendarEndDate) {
         isFound = areIntervalsOverlapping(
           {
-            start: zonedCalendarStartDate,
-            end: zonedCalendarEndDate,
+            start: calendarStartDate,
+            end: calendarEndDate,
           },
           {
             start: zonedStartDate,
