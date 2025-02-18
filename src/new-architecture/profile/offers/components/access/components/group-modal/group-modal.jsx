@@ -1,6 +1,6 @@
 /* eslint-disable no-lonely-if */
 /* eslint-disable no-unused-expressions */
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { createGroup } from '../../../../../../../actions/allow-group/thunks';
@@ -143,10 +143,25 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
     if (selectedItems.length === 0) setSelectedAll(false);
   }, [JSON.stringify(selectedItems)]);
 
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    if (containerRef.current) {
+      const { scrollHeight, clientHeight } = containerRef.current;
+      containerRef.current.scrollTo({
+        top: scrollHeight - clientHeight - 80,
+        behavior: 'smooth',
+      });
+    }
+  }, []);
+
   return (
     <Modal {...props}>
       {isLoading && <LoaderComponent />}
-      <div className="fixed left-0 top-0 z-50 h-[100%] w-full overflow-y-auto bg-white">
+      <div
+        ref={containerRef}
+        className="fixed left-0 top-0 z-50 h-[100%] w-full overflow-y-auto bg-white"
+      >
         <SectorModal
           subTitle="Выбор"
           alternativeTitle="Рыбалка"
