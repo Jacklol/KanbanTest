@@ -6,6 +6,7 @@ import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { format, subHours } from 'date-fns';
 import { ru } from 'date-fns/locale';
+import { toZonedTime } from 'date-fns-tz';
 import React, { useEffect, useMemo, useState } from 'react';
 import QRCode from 'react-qr-code';
 import { useDispatch } from 'react-redux';
@@ -45,6 +46,11 @@ export const BookableObject = () => {
     },
     setData: setBooking,
   } = useBooking();
+
+  const ISOToZonedTime = (date, tz) => {
+    if (!date) return new Date();
+    return tz ? toZonedTime(date, tz) : new Date(date);
+  };
 
   const previewObjectDataLocation =
     locationState?.previewObjectData === undefined ? null : locationState?.previewObjectData;
@@ -94,6 +100,8 @@ export const BookableObject = () => {
       helpersCount,
       postPayCost,
       totalCost,
+      paymentDate,
+      timeZone,
       economy,
       prePayPercent,
     } = reservation ?? {};
@@ -184,8 +192,10 @@ export const BookableObject = () => {
       },
       cabinetId: { title: 'ID КАБИНЕТА ВЛАДЕЛЕЦ БИЛЕТА', value: object?.createdById ?? '-' },
       people: { title: 'ГОСТЕЙ', value: people ?? '-' },
-      // TODO: some data from server in ticketId
-      paymentDate: { title: 'ВРЕМЯ ОПЛАТЫ', value: '-' },
+      paymentDate: {
+        title: 'ВРЕМЯ ОПЛАТЫ',
+        value: format(ISOToZonedTime(paymentDate, timeZone), 'dd.MM.yyyy HH:mm'),
+      },
       paymentType: { title: 'СПОСОБ ОПЛАТЫ', value: 'Электронный платеж' },
       // TODO: some data from server in ticketId
       checkNumber: { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: '-' },
@@ -261,35 +271,82 @@ export const BookableObject = () => {
     }
   };
 
+  const {
+    id,
+    status,
+    user: bookedByUser,
+    refundAmountPersentahe,
+    prePayCost,
+    returnAmount,
+    paymentDate,
+    timeZone,
+  } = reservationFromId || {};
+
+  const getFormattedDate = date => {
+    const [day, dayNum, month] = format(date, 'EEEEEE dd MMM', { locale: ru }).split(' ');
+    return `${day.charAt(0).toUpperCase()}${day.slice(1)}, ${dayNum} ${month}`;
+  };
+
+  const valueDate = reservationFromId?.cancellationDate
+    ? getFormattedDate(
+        ISOToZonedTime(reservationFromId?.cancellationDate, reservationFromId?.timeZone),
+      )
+    : '-';
+
+  const valueTime = reservationFromId?.cancellationDate
+    ? format(
+        ISOToZonedTime(reservationFromId?.cancellationDate, reservationFromId?.timeZone),
+        'HH:mm',
+      )
+    : '-';
+
+  console.log('reservationFromId', reservationFromId);
+
   const dataPaymentBack = useMemo(
     // TODO: send Data Form server about payment back
     () => ({
-      isPaymentBack: false,
       generalTitle: 'Возврат прихода',
-      ticketNumber: { title: 'НОМЕР БРОНИ / E-ticket', value: '0000768' },
+      ticketNumber: { title: 'НОМЕР БРОНИ / E-ticket', value: id },
       dateCancel: {
         title: 'РЕГИСТРАЦИЯ ОТМЕНЫ ЗАЕЗДА',
-        valueDate: 'Чт, 08 авг',
-        valueTime: '19:23',
+        valueDate,
+        valueTime,
       },
-      cancellationReason: { title: 'ПРИЧИНА ОТМЕНЫ', value: 'ОТКАЗ / ОТМЕНА' },
+      cancellationReason: {
+        title: 'ПРИЧИНА ОТМЕНЫ',
+        value: status === ReservationStatus.REJECTED ? 'ОТКАЗ' : 'ОТМЕНА',
+      },
       retentionRariff: {
         title: 'ТАРИФ УДЕРЖАНИЕ',
         value: 'День в День / 48 ч. / 7 сут. / Стандарт -',
       },
-      retentionRate: { title: '% УДЕРЖАНИЯ', value: '100 / 50 / 20 / 3' },
-      retentionSumm: { title: 'СУММА УДЕРЖАНИЯ (₽)', value: '1000' },
-      forPayment: { title: 'К ОПЛАТЕ (₽)', value: '2500' },
+      retentionRate: {
+        title: '% УДЕРЖАНИЯ',
+        value: 100 - (refundAmountPersentahe?.replaceAll('%', '') ?? 0),
+      },
+      retentionSumm: { title: 'СУММА УДЕРЖАНИЯ (₽)', value: prePayCost - returnAmount },
+      forPayment: { title: 'К ОПЛАТЕ (₽)', value: returnAmount },
       objectOwnerName: { title: 'ПЛАТЕЛЬЩИК', value: 'ООО РАБОТАЕМ' },
-      userName: { title: 'ПОЛУЧАТЕЛЬ', value: 'ИЛЬЯ МУРОМЕЦ' },
-      cabinetId: { title: 'ID КАБИНЕТА ПОЛУЧАТЕЛЯ', value: '7579086' },
+      userName: { title: 'ПОЛУЧАТЕЛЬ', value: `${bookedByUser?.name} ${bookedByUser?.surname}` },
+      cabinetId: { title: 'ID КАБИНЕТА ПОЛУЧАТЕЛЯ', value: bookedByUser?.id },
       cartNumber: { title: '№ КАРТЫ', value: '-' },
       accountNumber: { title: '№ СЧЕТА', value: '-' },
-      paymentDate: { title: '№ СЧЕТА', value: '08.08.2022 20:12' },
+      paymentDate: { title: 'Время оплаты', value: '-' },
       paymentType: { title: 'СПОСОБ ОПЛАТЫ', value: 'Электронный платеж' },
-      checkNumber: { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: '1324333189' },
+      checkNumber: { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: '-' },
     }),
-    [],
+    [
+      bookedByUser?.id,
+      bookedByUser?.name,
+      bookedByUser?.surname,
+      id,
+      prePayCost,
+      refundAmountPersentahe,
+      returnAmount,
+      status,
+      valueDate,
+      valueTime,
+    ],
   );
 
   const bookIcon = useMemo(
@@ -843,8 +900,9 @@ export const BookableObject = () => {
           </p>
         </div>
 
-        {dataPaymentBack.isPaymentBack && (
-          <div className="flex w-full flex-col">
+        {(reservationFromId?.status === ReservationStatus.REJECTED ||
+          reservationFromId?.status === ReservationStatus.CANCELLED) && (
+          <div className="flex w-full flex-col" style={{ paddingTop: px(61) }}>
             <h3
               className="font-light opacity-50"
               style={{
@@ -945,7 +1003,6 @@ export const BookableObject = () => {
                   dataPaymentBack.retentionSumm,
                   dataPaymentBack.forPayment,
                   dataPaymentBack.objectOwnerName,
-                  dataPaymentBack.userName,
                   dataPaymentBack.userName,
                   dataPaymentBack.cabinetId,
                   dataPaymentBack.cartNumber,

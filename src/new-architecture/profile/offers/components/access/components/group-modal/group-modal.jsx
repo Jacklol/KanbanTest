@@ -96,26 +96,35 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
   useEffect(() => {
     if (hideIfInAGroup && selectedAll) {
       let allId;
-      if (price === 'discount')
-        allId = locations
-          ?.filter(item => item.id === selectedLocationId)[0]
-          .sections?.filter(section => !section.promotionId && !section?.discountId)
-          ?.map(item => item.id);
-      else if (price === 'action')
-        allId = locations
-          ?.filter(item => item.id === selectedLocationId)[0]
-          .sections?.filter(section => !section.discountId && !section?.promotionId)
-          ?.map(item => item.id);
-      else if (price === 'price')
-        allId = locations
-          ?.filter(item => item.id === selectedLocationId)[0]
-          .sections?.filter(section => !section.priceId)
-          ?.map(item => item.id);
-      else
-        allId = locations
-          ?.filter(item => item.id === selectedLocationId)[0]
-          .sections.filter(section => !section?.sectionAllowanceGroupId)
-          ?.map(item => item.id);
+      switch (price) {
+        case 'discount': {
+          allId = locations
+            ?.filter(item => item.id === selectedLocationId)[0]
+            .sections?.filter(section => !section.promotionId && !section?.discountId)
+            ?.map(item => item.id);
+          break;
+        }
+        case 'action': {
+          allId = locations
+            ?.filter(item => item.id === selectedLocationId)[0]
+            .sections?.filter(section => !section.discountId && !section?.promotionId)
+            ?.map(item => item.id);
+          break;
+        }
+        case 'price': {
+          allId = locations
+            ?.filter(item => item.id === selectedLocationId)[0]
+            .sections?.filter(section => !section.priceId)
+            ?.map(item => item.id);
+          break;
+        }
+        default: {
+          allId = locations
+            ?.filter(item => item.id === selectedLocationId)[0]
+            .sections.filter(section => !section?.sectionAllowanceGroupId)
+            ?.map(item => item.id);
+        }
+      }
       setSelectedItems(allId);
       setSelectedAll(true);
     } else if (selectedAll) {
@@ -143,25 +152,10 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
     if (selectedItems.length === 0) setSelectedAll(false);
   }, [JSON.stringify(selectedItems)]);
 
-  const containerRef = useRef(null);
-
-  useEffect(() => {
-    if (containerRef.current) {
-      const { scrollHeight, clientHeight } = containerRef.current;
-      containerRef.current.scrollTo({
-        top: scrollHeight - clientHeight - 80,
-        behavior: 'smooth',
-      });
-    }
-  }, []);
-
   return (
     <Modal {...props}>
       {isLoading && <LoaderComponent />}
-      <div
-        ref={containerRef}
-        className="fixed left-0 top-0 z-50 h-[100%] w-full overflow-y-auto bg-white"
-      >
+      <div className="fixed left-0 top-0 z-50 h-[100%] w-full overflow-y-auto bg-white">
         <SectorModal
           subTitle="Выбор"
           alternativeTitle="Рыбалка"
