@@ -431,13 +431,14 @@ export const Filter = () => {
         customRates: [],
       };
       const tariffKeys = ['isCaught', 'isHelp', 'isWithNorm', 'isWithoutNorm'];
+      const tariffCostKeys = ['caughtValue', 'helpValue', 'withNormValue', 'withoutNormValue'];
       if (linkedIcons.length > 0 && activeFilters?.length) {
         for (const filter of activeFilters) {
           const sectorId = linkedIcons.find(icon => icon.icon === filter)?.id;
           if (sectorId) {
             const tariff = filteredRates.find(rate => rate.sectionsId.includes(sectorId));
-            for (const key of tariffKeys) {
-              if (tariff[key]) newTariff[key] = true;
+            for (const [index, key] of tariffKeys.entries()) {
+              if (tariff[key] && tariffCostKeys[index]) newTariff[key] = true;
             }
             newTariff.customRates = [...newTariff.customRates, ...tariff.customRates];
           }
@@ -445,7 +446,9 @@ export const Filter = () => {
         newTariff.customRates = newTariff.customRates.filter(
           (value, index, self) =>
             index ===
-            self.findIndex(t => t.place === value.place && t.customRateId === value.customRateId),
+            self.findIndex(
+              t => t.place === value.place && t.customRateId === value.customRateId && value.value,
+            ),
         );
         setSelectedTariff(prevTariff => ({ ...prevTariff, ...newTariff }));
       }
@@ -610,6 +613,7 @@ export const Filter = () => {
                           if (changedActiveFilters.length <= 0) {
                             changedActiveFilters.push(icon?.key);
                           }
+                          console.log('sas', changedActiveFilters);
                         }
 
                         if (
