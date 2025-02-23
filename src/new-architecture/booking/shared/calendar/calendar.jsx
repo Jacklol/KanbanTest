@@ -118,10 +118,7 @@ export const Calendar = ({
     [startHours, startMinutes, endHours, endMinutes],
   );
 
-  const multiple = useMemo(
-    () => allowMultipleSelection || ownerView,
-    [allowMultipleSelection, ownerView],
-  );
+  const multiple = useMemo(() => allowMultipleSelection, [allowMultipleSelection]);
 
   const wrapperHeight = useMemo(
     () =>
@@ -538,7 +535,6 @@ export const Calendar = ({
                                 : false
                             }
                             onClick={() => handleSelectDate(day.date)}
-                            noSeleclionArc={ownerView}
                             noSelectionColor={isNextDay && isEqual(day.date, endDate)}
                             time={time}
                             events={day.events}
@@ -603,7 +599,6 @@ export const Calendar = ({
                               : false
                           }
                           onClick={() => handleSelectDate(day.date)}
-                          noSeleclionArc={ownerView}
                           noSelectionColor={isNextDay && isEqual(day.date, endDate)}
                           time={time}
                           events={day.events}
