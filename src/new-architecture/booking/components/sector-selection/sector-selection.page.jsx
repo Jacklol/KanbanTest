@@ -1977,7 +1977,8 @@ export const SectorSelection = () => {
                           className="grid grid-cols-3"
                           style={{
                             order: isObjectSearch ? 0 : 1,
-                            paddingTop: px(5),
+                            paddingTop:
+                              filterData?.seletedTariff?.type === PeriodType.HOUR ? px(25) : px(5),
                             columnGap: px(3),
                             rowGap:
                               filterData?.seletedTariff?.type === PeriodType.HOUR ? px(20) : 0,
