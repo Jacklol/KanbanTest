@@ -1979,6 +1979,8 @@ export const SectorSelection = () => {
                             order: isObjectSearch ? 0 : 1,
                             paddingTop: px(5),
                             columnGap: px(3),
+                            rowGap:
+                              filterData?.seletedTariff?.type === PeriodType.HOUR ? px(20) : 0,
                           }}
                         >
                           {filteredSectors.map(item => (
