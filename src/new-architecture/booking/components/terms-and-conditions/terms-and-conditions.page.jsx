@@ -17,8 +17,8 @@ export const TermsAndConditions = () => {
 
   return (
     <main>
-      <Header />
-      <div style={{ paddingLeft: px(15), paddingRight: px(15) }}>
+      <Header style={{ position: 'fixed', top: 0 }} />
+      <div style={{ paddingLeft: px(15), paddingRight: px(15), paddingTop: px(60) }}>
         <h1
           className="font-light"
           style={{
