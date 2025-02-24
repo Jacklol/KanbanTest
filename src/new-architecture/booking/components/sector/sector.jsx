@@ -192,12 +192,16 @@ export const Sector = ({
     );
   };
 
+  const isHourPeriodType = !!(sector?.time?.start && sector?.time?.end);
+
+  console.log('sas', isHourPeriodType);
+
   const getStyleContainer = useMemo(
     () =>
       isBookingStyle
         ? {
             width: px(90),
-            height: px(90),
+            height: isHourPeriodType ? px(110) : px(90),
             borderRadius: px(15),
             borderWidth: px(1),
             borderColor: active ? COLORS.blueVivid : COLORS.darkGrayVery,
@@ -662,7 +666,7 @@ export const Sector = ({
             </div>
           </>
         )}
-        {sector?.time?.start && sector?.time?.end && (
+        {isHourPeriodType && (
           <div
             className="flex justify-between"
             style={{
