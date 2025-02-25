@@ -65,9 +65,7 @@ export const Sector = ({
   useEffect(() => {
     if (filterData?.seletedTariff.type === PeriodType.HOUR) {
       const { hourPromotion } = sector;
-      if (hourPromotion) {
-        setPromotion(hourPromotion);
-      }
+      setPromotion(hourPromotion || 0);
     } else {
       const { startDate, endDate } = calendarData;
       const { configTariff, seletedTariff, counterHelpers } = filterData;
@@ -101,14 +99,6 @@ export const Sector = ({
         { start: comparePeriodStart, end: comparePeriodEnd },
         { inclusive: true },
       );
-      /*    console.log(
-        'flag',
-        compareStartDate,
-        compareEndDate,
-        isPromotionActiveNow,
-        comparePeriodStart,
-        comparePeriodEnd,
-      ); */
       const isObjectPromotionActiveNow = areIntervalsOverlapping(
         { start: compareStartDate, end: compareEndDate || compareStartDate },
         { start: compareObjectPeriodStart, end: compareObjectPeriodEnd },
