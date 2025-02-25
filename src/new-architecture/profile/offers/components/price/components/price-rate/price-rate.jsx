@@ -8,9 +8,232 @@ import { DiscountInfo } from '../discount-info';
 import { PriceInfo } from '../price-info';
 import { PromotionInfo } from '../promotion-info';
 
+export const calculatePriceWithDiscount = (currentDiscountGroup, cost, priceInfo) => {
+  const promo = [];
+
+  const calculateDiscount = (
+    priceValue,
+    isActive,
+    discountRate,
+    baseCostValue,
+    costDiscountRate,
+  ) => {
+    const value = +priceValue;
+
+    const costValue =
+      baseCostValue !== '0' && baseCostValue
+        ? +baseCostValue *
+          (costDiscountRate && costDiscountRate !== '0%'
+            ? (100 - +costDiscountRate.slice(0, -1)) / 100
+            : 1)
+        : 0;
+    const discountedValue =
+      isActive && discountRate && discountRate !== '0%'
+        ? value * ((100 - +discountRate.slice(0, -1)) / 100)
+        : value;
+
+    return discountedValue + costValue;
+  };
+
+  // Поймал - отпусти
+  if (priceInfo?.isCaught && priceInfo?.caughtValue && priceInfo.caughtValue !== '0') {
+    promo.push(
+      calculateDiscount(
+        priceInfo.caughtValue,
+        currentDiscountGroup.isCaught,
+        currentDiscountGroup.caughtValue,
+        priceInfo.cost,
+        cost,
+      ),
+    );
+  }
+
+  // Помощник
+  if (priceInfo?.isHelp && priceInfo?.helpValue && priceInfo.helpValue !== '0') {
+    promo.push(
+      calculateDiscount(
+        priceInfo.helpValue,
+        currentDiscountGroup.isHelp,
+        currentDiscountGroup.helpValue,
+        priceInfo.cost,
+        cost,
+      ),
+    );
+  }
+
+  // Без нормы
+  if (
+    priceInfo?.isWithoutNorm &&
+    priceInfo?.withoutNormValue &&
+    priceInfo.withoutNormValue !== '0'
+  ) {
+    promo.push(
+      calculateDiscount(
+        priceInfo.withoutNormValue,
+        currentDiscountGroup.isWithoutNorm,
+        currentDiscountGroup.withoutNormValue,
+        priceInfo.cost,
+        cost,
+      ),
+    );
+  }
+
+  // С нормой
+  if (priceInfo?.isWithNorm && priceInfo?.withNormValue && priceInfo.withNormValue !== '0') {
+    promo.push(
+      calculateDiscount(
+        priceInfo.withNormValue,
+        currentDiscountGroup.isWithNorm,
+        currentDiscountGroup.withNormValue,
+        priceInfo.cost,
+        cost,
+      ),
+    );
+  }
+
+  // Custom rates
+  if (currentDiscountGroup.customRates && priceInfo?.customRates) {
+    currentDiscountGroup.customRates.forEach(cr => {
+      const customRateItem = priceInfo.customRates.find(item => item.name === cr.name);
+      if (
+        customRateItem &&
+        customRateItem.checked &&
+        customRateItem.value &&
+        customRateItem.value !== '0'
+      ) {
+        promo.push(
+          calculateDiscount(customRateItem.value, cr.checked, cr.value, priceInfo.cost, cost),
+        );
+      }
+    });
+  }
+
+  const customRatesValues = (priceInfo?.customRates || []).map(cr =>
+    Number(cr.checked && Number(cr.value)),
+  );
+
+  if (
+    priceInfo?.cost &&
+    priceInfo.cost !== '0' &&
+    !priceInfo?.isCaught &&
+    !priceInfo?.isHelp &&
+    !priceInfo?.isWithNorm &&
+    !priceInfo?.isWithoutNorm &&
+    customRatesValues.every(value => value === 0)
+  ) {
+    const baseCost = +priceInfo.cost;
+    const costFactor = cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1;
+    promo.push(baseCost * costFactor);
+  }
+
+  return promo.length > 0 ? Math.min(...promo) : 0;
+};
+
+export const calculatePriceWithPromotion = (
+  currentPromotionGroup,
+  promotionPercentage,
+  priceInfo,
+) => {
+  const promo = [];
+
+  const getCostContribution = () => {
+    if (priceInfo?.cost && priceInfo.cost !== '0') {
+      return (
+        +priceInfo.cost *
+        (promotionPercentage && promotionPercentage !== '0%'
+          ? (100 - +promotionPercentage.slice(0, -1)) / 100
+          : 1)
+      );
+    }
+    return 0;
+  };
+
+  const computeValue = (value, activeFlag, discountValue) => {
+    const base = +value;
+    const costContribution = getCostContribution();
+    return activeFlag && discountValue && discountValue !== '0%'
+      ? base * ((100 - +discountValue.slice(0, -1)) / 100) + costContribution
+      : base + costContribution;
+  };
+
+  if (priceInfo?.isCaught && priceInfo.caughtValue && priceInfo.caughtValue !== '0') {
+    promo.push(
+      computeValue(
+        priceInfo.caughtValue,
+        currentPromotionGroup.isCaught,
+        currentPromotionGroup.caughtValue,
+      ),
+    );
+  }
+
+  if (priceInfo?.isHelp && priceInfo.helpValue && priceInfo.helpValue !== '0') {
+    promo.push(
+      computeValue(
+        priceInfo.helpValue,
+        currentPromotionGroup.isHelp,
+        currentPromotionGroup.helpValue,
+      ),
+    );
+  }
+
+  if (
+    priceInfo?.isWithoutNorm &&
+    priceInfo.withoutNormValue &&
+    priceInfo.withoutNormValue !== '0'
+  ) {
+    promo.push(
+      computeValue(
+        priceInfo.withoutNormValue,
+        currentPromotionGroup.isWithoutNorm,
+        currentPromotionGroup.withoutNormValue,
+      ),
+    );
+  }
+
+  if (priceInfo?.isWithNorm && priceInfo.withNormValue && priceInfo.withNormValue !== '0') {
+    promo.push(
+      computeValue(
+        priceInfo.withNormValue,
+        currentPromotionGroup.isWithNorm,
+        currentPromotionGroup.withNormValue,
+      ),
+    );
+  }
+
+  if (currentPromotionGroup?.customRates) {
+    currentPromotionGroup.customRates.forEach(cr => {
+      const priceCustomRate = priceInfo?.customRates?.find(item => item.name === cr.name);
+      if (priceCustomRate?.checked && priceCustomRate.value && priceCustomRate.value !== '0') {
+        promo.push(computeValue(priceCustomRate.value, cr.checked, cr.value));
+      }
+    });
+  }
+
+  const customRatesValues = (currentPromotionGroup?.customRates || []).map(cr => {
+    if (cr.checked) return Number(cr.value);
+  });
+
+  if (
+    priceInfo?.cost &&
+    priceInfo.cost !== '0' &&
+    !priceInfo?.isCaught &&
+    !priceInfo?.isHelp &&
+    !priceInfo?.isWithNorm &&
+    !priceInfo?.isWithoutNorm &&
+    customRatesValues.every(value => value === 0)
+  ) {
+    const baseCost = +priceInfo.cost;
+    promo.push(
+      promotionPercentage && promotionPercentage !== '0%'
+        ? baseCost * ((100 - +promotionPercentage.slice(0, -1)) / 100)
+        : baseCost,
+    );
+  }
+
+  return promo.length > 0 ? Math.min(...promo) : 0;
+};
+
 export const PriceRate = ({
-  promotionGroup,
-  discountGroup,
   priceInfo,
   discountInfo,
   promotionInfo,
@@ -27,11 +250,11 @@ export const PriceRate = ({
   const [priceStart, setPriceStart] = useState();
   const [priceEnd, setPriceEnd] = useState();
   const refDiv = useRef();
-  const { updateFunction: updateProfile } = useProfile();
+  const {
+    data: { locations, selectedLocationId },
+  } = useProfile();
 
-  useEffect(() => {
-    updateProfile();
-  }, [promotion]);
+  const { timeZone } = locations.find(location => location.id === selectedLocationId);
 
   useLayoutEffect(() => {
     setChecked(defaultChecked);
@@ -80,7 +303,7 @@ export const PriceRate = ({
     return results;
   };
 
-  const computeAdjustment = (priceInfo, info) => {
+  const computeAdjustment = info => {
     const results = [];
     const categories = [
       { flag: 'isCaught', value: 'caughtValue', infoKey: 'caughtValue' },
@@ -147,6 +370,11 @@ export const PriceRate = ({
           }
         });
       }
+
+      const customRatesValues = (priceInfo?.customRates || []).map(cr => {
+        if (cr.checked) return Number(cr.value);
+      });
+
       if (
         priceInfo?.cost !== '0' &&
         priceInfo?.cost &&
@@ -154,34 +382,38 @@ export const PriceRate = ({
         !priceInfo?.isHelp &&
         !priceInfo?.isWithNorm &&
         !priceInfo?.isWithoutNorm &&
-        Math.min(
-          ...(priceInfo?.customRates?.map(cr => Number(cr.checked && Number(cr.value))) || [
-            Number.POSITIVE_INFINITY,
-          ]),
-        ) === 0
+        customRatesValues.every(value => value === 0)
       ) {
         priceArray.push(+priceInfo.cost);
       }
+
+      console.log('priceArray', priceArray.length > 0 ? Math.min(...priceArray) : 0);
       return priceArray.length > 0 ? Math.min(...priceArray) : 0;
     }
     return priceInfo?.cost;
   };
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     setPriceValue(computePriceValue());
   }, [priceInfo, checked]);
 
   useEffect(() => {
-    const discountValues = computeAdjustment(priceInfo, discountInfo);
-    if (discountValues.length > 0) setDiscount(Math.min(...discountValues));
-    else setDiscount(0);
-
-    const promotionValues = computeAdjustment(priceInfo, promotionInfo);
-    if (promotionValues.length > 0) setPromotion(Math.min(...promotionValues));
-    else setPromotion(0);
-
-    setTimeout(() => updateProfile(), 100);
+    if (priceDiscountAction === 'action') {
+      setPromotion(calculatePriceWithPromotion(promotionInfo, promotionInfo?.cost, priceInfo));
+    }
+    if (priceDiscountAction === 'discount')
+      setDiscount(calculatePriceWithDiscount(discountInfo, discountInfo?.cost, priceInfo));
   }, []);
+
+  // useEffect(() => {
+  //   const discountValues = computeAdjustment(discountInfo);
+  //   if (discountValues.length > 0) setDiscount(Math.min(...discountValues));
+  //   else setDiscount(0);
+
+  //   const promotionValues = computeAdjustment(promotionInfo);
+  //   if (promotionValues.length > 0) setPromotion(Math.min(...promotionValues));
+  //   else setPromotion(0);
+  // }, []);
 
   useEffect(() => {
     setPriceStart(priceStart || priceInfo?.periodStart);
@@ -228,7 +460,7 @@ export const PriceRate = ({
       {checked && priceDiscountAction === 'price' && (
         <PriceInfo
           locationType={locationType}
-          priceInfo={priceInfo}
+          priceInfo={{ ...priceInfo, timeZone }}
           setPriceValue={setPriceValue}
           setPriceStart={setPriceStart}
           setPriceEnd={setPriceEnd}
@@ -238,14 +470,14 @@ export const PriceRate = ({
         <PromotionInfo
           locationType={locationType}
           setPromotion={setPromotion}
-          priceInfo={priceInfo}
+          priceInfo={{ ...priceInfo, timeZone }}
         />
       )}
       {checked && priceDiscountAction === 'discount' && (
         <DiscountInfo
           locationType={locationType}
-          setPromotion={setDiscount}
-          priceInfo={priceInfo}
+          setDiscount={setDiscount}
+          priceInfo={{ ...priceInfo, timeZone }}
         />
       )}
     </div>

@@ -95,8 +95,6 @@ export const ReservationStatusCard = ({ reserve }) => {
   const navigateToObjectReviewHandler = () =>
     navigate(`/object-feedback/${object?.id}`, { state: { eventId: object?.id } });
 
-  console.log('activeType', activeType);
-
   const renderPastSection = () => (
     <>
       <p

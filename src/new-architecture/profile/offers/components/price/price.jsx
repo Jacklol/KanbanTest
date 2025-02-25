@@ -52,9 +52,9 @@ export const Price = ({ locationCategory }) => {
 
   const handleMoveSector = async (data, sectionId) => {
     setIsLoading(true);
-    if (priceDiscountAction === 'price') await dispatch(changeSectionGroup(data, sectionId));
-    if (priceDiscountAction === 'action') await dispatch(changePromotionGroup(data, sectionId));
-    if (priceDiscountAction === 'discount') await dispatch(changeDiscountGroup(data, sectionId));
+    if (priceDiscountAction === 'price') dispatch(changeSectionGroup(data, sectionId));
+    if (priceDiscountAction === 'action') dispatch(changePromotionGroup(data, sectionId));
+    if (priceDiscountAction === 'discount') dispatch(changeDiscountGroup(data, sectionId));
     await updateProfile();
     setIsLoading(false);
   };

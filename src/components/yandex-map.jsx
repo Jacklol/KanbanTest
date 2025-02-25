@@ -188,10 +188,6 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
     }
   };
 
-  console.log(competitions);
-  console.log(guides);
-
-
   return (
     <div className="map-container">
       <BackButton
