@@ -21,8 +21,6 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
     updateFunction: updateProfile,
   } = useProfile();
 
-  console.log('data', data);
-
   const setPriceGroup = fields =>
     setProfile({
       priceGroup: {
@@ -108,7 +106,7 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
                 onClick={async () => {
                   setHide(!hide);
                   setPriceGroup(data);
-                  updateProfile();
+                  // updateProfile();
                 }}
                 style={{
                   fontSize: px(15),
@@ -127,7 +125,7 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
                 onClick={async () => {
                   setHide(!hide);
                   setPromotionGroup(data);
-                  updateProfile();
+                  // updateProfile();
                 }}
                 style={{
                   fontSize: px(15),
@@ -146,7 +144,7 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
                 onClick={async () => {
                   setHide(!hide);
                   setDiscountGroup(data);
-                  updateProfile();
+                  // updateProfile();
                 }}
                 style={{
                   fontSize: px(15),

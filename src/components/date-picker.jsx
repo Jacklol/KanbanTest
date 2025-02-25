@@ -12,8 +12,6 @@ import { Modal } from './portals';
 export const DatePicker = ({
   show,
   setShow,
-  pickerValue,
-  setPickerValue,
   data,
   isDate,
   title,
@@ -30,10 +28,26 @@ export const DatePicker = ({
   setDataPickerId,
   isLine,
   period,
+  pickerValue: value,
+  setPickerValue: onChange,
+  onSubmit,
+  defaultValue = {},
+  isData,
 }) => {
   const { pathname } = useLocation();
+  const [internalValue, setInternalValue] = useState(defaultValue);
+  const pickerValue = value ?? internalValue ?? defaultValue;
+  const handlePickerChange = newValue => {
+    if (!value) setInternalValue(newValue);
+    if (onChange) onChange(newValue);
+  };
 
-  const modifierData = isDate ? getData(pickerValue) : data;
+  useEffect(() => {
+    if (!internalValue) setInternalValue(defaultValue);
+  }, [defaultValue, internalValue]);
+
+  const modifierData = isDate && !isData ? getData(pickerValue) : data;
+
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const [type, setType] = useState('');
 
@@ -47,10 +61,13 @@ export const DatePicker = ({
 
   const handleClick = () => {
     if (isDatePeriod) {
-      id === 1 && saveEmptyFile(type);
-      onClick(pickerValue, true);
-
-      id === 1 && setShow(false);
+      if (id === 1) saveEmptyFile(type);
+      if (onSubmit) {
+        onSubmit(pickerValue, true);
+      } else if (onClick) {
+        onClick(pickerValue, true);
+      }
+      if (id === 1) setShow(false);
     } else if (isDocumentType && pickerValue?.statistic === 'Выбрать период') {
       setType(pickerValue?.documentType);
       setDataPickerId(prev => prev + 1);
@@ -58,6 +75,9 @@ export const DatePicker = ({
       saveEmptyFile(pickerValue?.documentType);
       setShow(false);
     } else {
+      if (onSubmit) {
+        onSubmit(pickerValue);
+      }
       setShow(false);
     }
   };
@@ -65,14 +85,15 @@ export const DatePicker = ({
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
   return (
     <Modal
       isOpen={show}
       title={title}
       isLine={isLine}
       onClose={() => {
-        // eslint-disable-next-line no-unused-expressions
-        isCloseWithParams ? closeWithParams() : setShow(false);
+        if (isCloseWithParams) closeWithParams(pickerValue);
+        else setShow(false);
       }}
     >
       <div
@@ -88,7 +109,7 @@ export const DatePicker = ({
           itemHeight={numberPx(43)}
           height={numberPx(216)}
           value={pickerValue}
-          onChange={setPickerValue}
+          onChange={handlePickerChange}
         >
           {Object?.keys(modifierData)?.map((name, index) => (
             <Picker.Column
@@ -174,7 +195,7 @@ export const DatePicker = ({
             }}
             className="flex"
           >
-            {Array?.from({ length: 2 }, (_, index) => (
+            {Array.from({ length: 2 }, (_, index) => (
               <div
                 aria-hidden
                 style={{
@@ -214,9 +235,7 @@ export const DatePicker = ({
             marginTop={isDatePeriod || isDocumentType ? 10 : 63}
             height={60}
             borderRadius={0}
-            onClick={() => {
-              handleClick();
-            }}
+            onClick={handleClick}
           >
             Применить
           </Button>

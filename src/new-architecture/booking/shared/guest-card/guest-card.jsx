@@ -38,8 +38,6 @@ export const GuestCard = ({ reserve, guest }) => {
   const startTime = useMemo(() => new Date(reserve?.startDate), [reserve?.startDate]);
   const timeDifference = startTime - Date.now();
 
-  console.log('guest', guest);
-
   const countOfGaranties = useMemo(() => {
     let count = 0;
     if (guest?.departure?.images?.length > 0) count++;

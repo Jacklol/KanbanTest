@@ -97,14 +97,7 @@ export const Sector = ({
       { start: comparePeriodStart, end: comparePeriodEnd },
       { inclusive: true },
     );
-    /*    console.log(
-      'flag',
-      compareStartDate,
-      compareEndDate,
-      isPromotionActiveNow,
-      comparePeriodStart,
-      comparePeriodEnd,
-    ); */
+
     const isObjectPromotionActiveNow = areIntervalsOverlapping(
       { start: compareStartDate, end: compareEndDate || compareStartDate },
       { start: compareObjectPeriodStart, end: compareObjectPeriodEnd },
