@@ -83,18 +83,7 @@ const getDaysInPromotionCountHelper = (
   const isEndOfSelectedPeriodInPromotion = isWithinInterval(endDate, promotionInterval);
   const isEndOfSelectedPeriodIsEndOfPromotion = parsedPromotionEndDate === endDate;
   const isStartOfSelectedPeriodIsEndOfPromotion = parsedPromotionEndDate === startDate;
-  /* console.log(
-    'aboba',
-    selectedCalendarInterval,
-    promotionInterval,
-    isStartOfSelectedPeriodInPromotion,
-    isEndOfSelectedPeriodInPromotion,
-    isEndOfSelectedPeriodIsEndOfPromotion,
-    isStartOfSelectedPeriodIsEndOfPromotion,
-    parsedPromotionEndDate,
-    endDate,
-    parsedPromotionEndDate === endDate,
-  ); */
+
   // Если выбранный период полностью входит в период акции
   if (isStartOfSelectedPeriodInPromotion && isEndOfSelectedPeriodInPromotion) {
     weekendDaysCount = getWeekendIntervals(startDate, endDate, weekendDays);
@@ -296,14 +285,6 @@ const calculateResultTariffPrice = (
   let priceForWorkDaysWithoutPromotion = tariffPrice * selectedWorkDays;
   const priceWithWeekendCharge = tariffPrice + tariffPrice * weekendCharge;
   let priceForWeekDaysWithoutPromotion = priceWithWeekendCharge * selectedWeekendDays;
-  /*
-  console.log('args', {
-    tariffPrice,
-    allSelectedDays,
-    weekendChargeRaw,
-    selectedWeekendDays,
-    tariffSale,
-  }); */
 
   const tariffPromotion = tariffSale.promotion ?? 0;
   if (tariffPromotion && tariffSale.daysInPromotion) {
@@ -319,13 +300,7 @@ const calculateResultTariffPrice = (
       (afterSalePrice + afterSalePrice * weekendCharge) * promotionWeekendDaysCount;
     priceForWeekDaysWithoutPromotion =
       (tariffPrice + tariffPrice * weekendCharge) * weekendDaysWithoutPromotion;
-    /* console.log(
-      'there',
-      priceForWorkDaysWithPromotion,
-      priceForWorkDaysWithoutPromotion,
-      priceForWeekDaysWithPromotion,
-      priceForWeekDaysWithoutPromotion,
-    ); */
+
     return (
       priceForWorkDaysWithPromotion +
       priceForWorkDaysWithoutPromotion +
@@ -333,7 +308,6 @@ const calculateResultTariffPrice = (
       priceForWeekDaysWithoutPromotion
     );
   }
-  // console.log('ther', priceForWorkDaysWithoutPromotion, priceForWeekDaysWithoutPromotion);
   return priceForWorkDaysWithoutPromotion + priceForWeekDaysWithoutPromotion;
 };
 

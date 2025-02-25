@@ -523,13 +523,7 @@ export const SectorSelection = () => {
               countWeekendIntervals,
               getPromotionOrDiscount(helpersPromotion, helpersDiscount),
             );
-            /* console.log('helper after', helperCostWithSale, {
-              helpValue,
-              counterDaysValue,
-              ratesWeekendCharge,
-              countWeekendIntervals,
-              sas: getPromotionOrDiscount(helpersPromotion, helpersDiscount),
-            }); */
+
             const countHelper = filterData?.counterHelpers ?? 0;
 
             /**

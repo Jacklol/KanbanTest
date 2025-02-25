@@ -300,8 +300,6 @@ export const BookableObject = () => {
       )
     : '-';
 
-  console.log('reservationFromId', reservationFromId);
-
   const dataPaymentBack = useMemo(
     // TODO: send Data Form server about payment back
     () => ({
@@ -408,8 +406,6 @@ export const BookableObject = () => {
       setTimeout(() => setShowTimerFullAlert(true), createdAt - currentTime + 900_000);
     }
   }, []);
-
-  console.log(dataBookable);
 
   return bookingLoading === true ? (
     <LoaderComponent />

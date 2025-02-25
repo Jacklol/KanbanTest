@@ -613,7 +613,6 @@ export const Filter = () => {
                           if (changedActiveFilters.length <= 0) {
                             changedActiveFilters.push(icon?.key);
                           }
-                          console.log('sas', changedActiveFilters);
                         }
 
                         if (

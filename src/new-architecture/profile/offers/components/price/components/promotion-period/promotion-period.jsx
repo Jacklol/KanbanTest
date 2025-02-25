@@ -1,7 +1,8 @@
-/* eslint-disable sonarjs/no-nested-template-literals */
-/* eslint-disable no-unsafe-optional-chaining */
-/* eslint-disable no-shadow */
+import { isValid } from 'date-fns';
+import { format } from 'date-fns-tz';
 import React, { useEffect, useState } from 'react';
+
+import { PeriodType } from '@/new-architecture/booking/constants/types';
 
 import { DatePicker } from '../../../../../../../components';
 import {
@@ -47,88 +48,105 @@ const getMonth = month => monthNames[month] || '';
 const getMonthBack = month => monthBack[month] || '';
 const getDay = day => (day.length === 1 ? `0${day}` : day);
 
-const formatDate = ({ day, month, year }) => {
-  const formattedDay = day.length < 2 ? `0${day}` : day;
-  const monthIndex = selectionsDate.month.indexOf(month) + 1;
-  const formattedMonth = monthIndex < 10 ? `0${monthIndex}` : monthIndex;
-  const formattedYear = String(year).slice(2, 4);
-  return `${formattedDay}.${formattedMonth}.${formattedYear}`;
+const getFormattedDate = (date, timeZone) => {
+  const parsedDate = typeof date === 'string' ? new Date(date) : date;
+  const validDate = parsedDate && isValid(parsedDate) ? parsedDate : new Date();
+  return {
+    year: format(validDate, 'yyyy', timeZone),
+    month: getMonth(format(validDate, 'MM', timeZone)),
+    day: format(validDate, 'dd', timeZone),
+  };
 };
 
-export const PromotionPeriod = ({ start, end, discount, object }) => {
+const formatPeriodDate = (dateObject, time) =>
+  `${dateObject.year}-${getMonthBack(dateObject.month)}-${getDay(
+    dateObject.day,
+  )} ${time ?? '00'}:00`;
+
+export const PromotionPeriod = ({
+  start,
+  end,
+  priceInfo,
+  discount,
+  object,
+  timeZone,
+  dispatchFunction,
+}) => {
   const [id, setId] = useState();
   const [show, setShow] = useState(false);
-
-  const date = new Date();
-  const hour = date.getHours();
-  const currentYear = date.getFullYear();
-  const currentMonth = date.getMonth();
-  const currentDay = date.getDate();
+  const [currentStart, setCurrentStart] = useState(getFormattedDate(start, timeZone));
+  const [currentEnd, setCurrentEnd] = useState(getFormattedDate(end, timeZone));
 
   const {
-    data: { currentPromotionGroup, currentDiscountGroup, ...asd },
+    data: { currentPromotionGroup, currentDiscountGroup, selectedLocationId, locations },
     setData: setProfile,
   } = useProfile();
 
-  console.log({ currentPromotionGroup, currentDiscountGroup, ...asd });
-
   const setCurrentPromotionGroup = payload => {
-    setProfile({
-      currentPromotionGroup: {
-        ...currentPromotionGroup,
-        ...payload,
-      },
+    const rateType = currentPromotionGroup.type;
+    const newPromotionGroup = { ...currentPromotionGroup, ...payload };
+
+    const newLocations = locations.map(location => {
+      if (location.id === selectedLocationId) {
+        return {
+          ...location,
+          promotions: location.promotions.map(discount => ({
+            ...discount,
+            rates: discount.rates.map(rate => (rate.type === rateType ? newPromotionGroup : rate)),
+          })),
+        };
+      }
+      return location;
     });
+
+    dispatchFunction(newPromotionGroup);
+    setProfile({ locations: newLocations, currentPromotionGroup: newPromotionGroup });
   };
 
-  console.log('currentDiscountGroupFROM', currentDiscountGroup);
+  const formatDate = ({ day, month, year } = {}) => {
+    if (!day || !month || !year) return '';
+    const formattedDay = day.length < 2 ? `0${day}` : day;
+    const monthIndex = selectionsDate.month.indexOf(month) + 1;
+    const formattedMonth = monthIndex < 10 ? `0${monthIndex}` : monthIndex;
+    const formattedYear = String(year).slice(2, 4);
+    return `${formattedDay}.${formattedMonth}.${formattedYear}`;
+  };
 
   const setCurrentDiscountGroup = payload => {
-    console.log('payload', payload);
-    console.log('setProfile', {
-      ...currentDiscountGroup,
-      ...payload,
+    const rateType = currentDiscountGroup.type;
+    const newDiscountGroup = { ...currentDiscountGroup, ...payload };
+
+    dispatchFunction(newDiscountGroup);
+
+    const newLocations = locations.map(location => {
+      if (location.id === selectedLocationId) {
+        return {
+          ...location,
+          discounts: location.discounts.map(discount => ({
+            ...discount,
+            rates: discount.rates.map(rate => (rate.type === rateType ? newDiscountGroup : rate)),
+          })),
+        };
+      }
+      return location;
     });
 
-    setProfile({
-      currentDiscountGroup: {
-        ...currentDiscountGroup,
-        ...payload,
-      },
-    });
+    setProfile({ locations: newLocations, currentDiscountGroup: newDiscountGroup });
   };
 
-  const [time, setTime] = useState({
-    hour: start?.slice(11, 16) || `${hour}:00`,
-  });
-  const [startDate, setStartDate] = useState({
-    year: start?.slice(0, 4) || `${currentYear}`,
-    month: (start && getMonth(start.slice(5, 7))) || selectionsDate.month[currentMonth] || 'Январь',
-    day: start?.slice(8, 10) || `${currentDay}` || '1',
-  });
+  const formattedStartDate = getFormattedDate(start, timeZone);
+  const formattedEndDate = getFormattedDate(end, timeZone);
 
-  const [endTime, setEndTime] = useState({
-    hour: end?.slice(11, 16) || `${hour}:00`,
-  });
-  const [endDate, setEndDate] = useState({
-    year: end?.slice(0, 4) || `${currentYear}`,
-    month: (end && getMonth(end.slice(5, 7))) || selectionsDate.month[currentMonth] || 'Январь',
-    day: end?.slice(8, 10) || `${currentDay}` || '1',
-  });
+  const formattedStartTime = { hour: start ? format(start, 'HH:mm', timeZone) : '00:00' };
+  const formattedEndTime = { hour: end ? format(end, 'HH:mm', timeZone) : '00:00' };
 
-  const openPicker = value => {
-    setId(value);
-    setShow(true);
-  };
+  const isHourRate = currentDiscountGroup.type === PeriodType.HOUR;
+  const isUsePeriodTime =
+    (formattedEndTime.hour !== priceInfo.periodEnd ||
+      formattedStartTime.hour !== priceInfo.periodStart) &&
+    !isHourRate;
 
-  useEffect(() => {
-    const formattedStart = `${startDate.year}-${getMonthBack(startDate.month)}-${getDay(
-      startDate.day,
-    )} ${time.hour}:00`;
-    const formattedEnd = `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(
-      endDate.day,
-    )} ${endTime.hour}:00`;
-
+  const updateCurrentGroup = (formattedStart, formattedEnd) => {
     if (discount) {
       if (object) {
         setCurrentDiscountGroup({
@@ -136,10 +154,7 @@ export const PromotionPeriod = ({ start, end, discount, object }) => {
           objectperiodEnd: formattedEnd,
         });
       } else {
-        setCurrentDiscountGroup({
-          periodStart: formattedStart,
-          periodEnd: formattedEnd,
-        });
+        setCurrentDiscountGroup({ periodStart: formattedStart, periodEnd: formattedEnd });
       }
     } else if (object) {
       setCurrentPromotionGroup({
@@ -147,24 +162,94 @@ export const PromotionPeriod = ({ start, end, discount, object }) => {
         objectperiodEnd: formattedEnd,
       });
     } else {
-      setCurrentPromotionGroup({
-        periodStart: formattedStart,
-        periodEnd: formattedEnd,
-      });
+      setCurrentPromotionGroup({ periodStart: formattedStart, periodEnd: formattedEnd });
     }
-  }, [time, startDate, endTime, endDate]);
+  };
+
+  useEffect(() => {
+    if (isUsePeriodTime) {
+      const formattedStart = formatPeriodDate(formattedStartDate, priceInfo.periodStart || '00:00');
+      const formattedEnd = formatPeriodDate(formattedEndDate, priceInfo.periodEnd || '00:00');
+      updateCurrentGroup(formattedStart, formattedEnd);
+    }
+  }, [priceInfo.periodEnd, priceInfo.periodStart]);
+
+  const openPicker = value => {
+    if ((value === 1 || value === 3) && currentDiscountGroup.type !== PeriodType.HOUR) return;
+    setId(value);
+    setShow(true);
+  };
+
+  const handlePickerValue = value => {
+    const isStartTime = id === 1;
+    const isEndTime = id === 3;
+    const timeStart = isHourRate
+      ? isStartTime
+        ? value.hour
+        : formattedStartTime.hour
+      : priceInfo.periodStart;
+    const timeEnd = isHourRate
+      ? isEndTime
+        ? value.hour
+        : formattedEndTime.hour
+      : priceInfo.periodEnd;
+    const startDate = id === 2 ? value : formattedStartDate;
+    const endDate = id === 4 ? value : formattedEndDate;
+    const formattedStart = formatPeriodDate(startDate, timeStart);
+    const formattedEnd = formatPeriodDate(endDate, timeEnd);
+    updateCurrentGroup(formattedStart, formattedEnd);
+  };
 
   const pickerMapping = {
-    1: { setter: setTime, value: time },
-    2: { setter: setStartDate, value: startDate },
-    3: { setter: setEndTime, value: endTime },
-    4: { setter: setEndDate, value: endDate },
+    1: { setter: handlePickerValue, value: formattedStartTime },
+    2: { setter: handlePickerValue, value: formattedStartDate },
+    3: { setter: handlePickerValue, value: formattedEndTime },
+    4: { setter: handlePickerValue, value: formattedEndDate },
   };
+
+  const startYearNum = Number(currentStart.year);
+  const endYearNum = Number(currentEnd.year);
+  const startMonthNum = Number(getMonthBack(currentStart.month));
+  const endMonthNum = Number(getMonthBack(currentEnd.month));
+  const startDayNum = Number(currentStart.day);
+  const endDayNum = Number(currentEnd.day);
+
+  const availableYears =
+    id === 2
+      ? selectionsDate.year.filter(year => Number(year) <= endYearNum)
+      : id === 4
+        ? selectionsDate.year.filter(year => Number(year) >= startYearNum)
+        : selectionsDate.year;
+
+  const availableMonths =
+    id === 2
+      ? startYearNum === endYearNum
+        ? selectionsDate.month.filter(month => Number(getMonthBack(month)) <= endMonthNum)
+        : selectionsDate.month
+      : id === 4
+        ? startYearNum === endYearNum
+          ? selectionsDate.month.filter(month => Number(getMonthBack(month)) >= startMonthNum)
+          : selectionsDate.month
+        : selectionsDate.month;
+
+  const availableDays =
+    id === 2
+      ? startYearNum === endYearNum && startMonthNum === endMonthNum
+        ? selectionsDate.day.filter(day => Number(day) <= endDayNum)
+        : selectionsDate.day.filter(
+            day => Number(day) <= getDaysInMonth(startYearNum, startMonthNum),
+          )
+      : id === 4
+        ? startYearNum === endYearNum && startMonthNum === endMonthNum
+          ? selectionsDate.day.filter(day => Number(day) >= startDayNum)
+          : selectionsDate.day.filter(day => Number(day) <= getDaysInMonth(endYearNum, endMonthNum))
+        : selectionsDate.day;
 
   return (
     <>
       <DatePicker
         isLine
+        isData
         singleItem={id === 1 || id === 3}
         title="Календарь"
         setShow={setShow}
@@ -173,82 +258,52 @@ export const PromotionPeriod = ({ start, end, discount, object }) => {
         data={
           id === 2 || id === 4
             ? {
-                ...selectionsDate,
-                day: selectionsDate.day.slice(
-                  0,
-                  1 +
-                    getDaysInMonth(
-                      startDate.year,
-                      selectionsDate.month.indexOf(startDate.month) + 1,
-                    ),
-                ),
+                month: availableMonths,
+                day: availableDays,
+                year: availableYears,
               }
             : timeDate
         }
-        setPickerValue={pickerMapping[id]?.setter || (() => {})}
-        pickerValue={pickerMapping[id]?.value || ''}
+        onSubmit={handlePickerValue}
+        setPickerValue={value => {
+          if (id === 2) setCurrentStart(value);
+          if (id === 4) setCurrentEnd(value);
+        }}
+        defaultValue={pickerMapping[id]?.value || ''}
         buttonTitle="Применить"
       />
 
-      <div
-        style={{
-          gap: px(14),
-        }}
-        className="flex"
-      >
+      <div style={{ gap: px(14) }} className="flex">
         {blockTheAccountPageTimeData.map(item => (
           <div key={item.id} className="flex flex-col">
-            <p
-              style={{
-                fontSize: px(15),
-                lineHeight: px(20),
-              }}
-              className="font-normal opacity-50"
-            >
+            <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal opacity-50">
               {item.title}
             </p>
 
-            <div
-              style={{
-                gap: px(10),
-              }}
-              className="flex flex-row"
-            >
+            <div style={{ gap: px(10) }} className="flex flex-row">
               {item.data.map(el => (
                 <div key={el.id}>
                   <p
-                    style={{
-                      fontSize: px(15),
-                      lineHeight: px(20),
-                      paddingBottom: px(20),
-                    }}
+                    style={{ fontSize: px(15), lineHeight: px(20), paddingBottom: px(20) }}
                     className="font-normal opacity-50"
                   >
                     {el.subTitle}
                   </p>
                   <p
-                    style={{
-                      fontSize: px(20),
-                      lineHeight: px(26),
-                    }}
+                    style={{ fontSize: px(20), lineHeight: px(26) }}
                     className="font-normal text-black"
                     onClick={() => openPicker(el.id)}
                     aria-hidden
                   >
                     {el.id === 1
-                      ? time.hour
+                      ? formattedStartTime.hour
                       : el.id === 3
-                        ? endTime.hour
+                        ? formattedEndTime.hour
                         : el.id === 2
-                          ? formatDate(startDate)
-                          : formatDate(endDate)}
+                          ? formatDate(formattedStartDate)
+                          : formatDate(formattedEndDate)}
                   </p>
-                  <hr
-                    className="text-black opacity-30"
-                    style={{
-                      marginTop: px(5),
-                    }}
-                  />
+                  <hr className="text-black opacity-30" style={{ marginTop: px(5) }} />
                 </div>
               ))}
             </div>

@@ -198,25 +198,6 @@ export const Clock = React.memo(
 
       const totalEndDate = addMinutes(zonedEndDate, reservation?.gothicPeriod ?? 0);
 
-      console.log(
-        set(zonedSelectedDate, {
-          hours: zonedToday.getHours(),
-          minutes: zonedToday.getMinutes(),
-        }),
-      );
-
-      console.log('totalEndDate', totalEndDate);
-
-      console.log(
-        differenceInMinutes(
-          set(zonedSelectedDate, {
-            hours: zonedToday.getHours(),
-            minutes: zonedToday.getMinutes(),
-          }),
-          totalEndDate,
-        ) > 0,
-      );
-
       return (
         differenceInMinutes(
           set(zonedSelectedDate, {
@@ -342,8 +323,6 @@ export const Clock = React.memo(
       () => (single ? reservations[0] : null),
       [reservations, single],
     );
-
-    console.log('overtimePeriod', reservation?.overtimePeriod);
 
     const zonedReservationStartDate = ISOToZonedTime(reservation?.startDate, reservation?.timeZone);
     const zonedReservationEndDate = ISOToZonedTime(reservation?.endDate, reservation?.timeZone);
