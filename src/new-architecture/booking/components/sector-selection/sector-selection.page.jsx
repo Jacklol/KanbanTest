@@ -535,6 +535,7 @@ export const SectorSelection = () => {
                 resultTariffPrice * counterGuestsValue +
                 costWithSale +
                 Math.round(helperCostWithSale) * countHelper;
+
               sectionFormated.price = Math.round(totalPrice);
               sectionFormated.selectedRatesId = selectedPriceData?.id;
               sectionFormated.priceId = section.priceId;
@@ -663,7 +664,60 @@ export const SectorSelection = () => {
                   // eslint-disable-next-line no-restricted-syntax
                   for (const [id, item] of hoursArray.entries()) {
                     const { start, end } = item;
-                    const sectorWitchTime = { ...selectedSector };
+                    const hour = start.slice(0, 2);
+                    const nextHour = (+hour + 1).toString();
+                    const currentTimeStartWithHourInterval = moment(calendarData.startDate);
+                    currentTimeStartWithHourInterval.set({
+                      hour,
+                      minutes: '00',
+                      seconds: '00',
+                    });
+                    const currentTimeEndWithHourInterval = moment(calendarData.startDate);
+                    currentTimeEndWithHourInterval.set({
+                      hour: nextHour,
+                      minutes: '00',
+                      seconds: '00',
+                    });
+                    const hourDate = {
+                      startDate: currentTimeStartWithHourInterval.toDate(),
+                      endDate: currentTimeEndWithHourInterval.toDate(),
+                    };
+                    const { cost: objectDiscountForCurrentHour } = parsePromotionsAndDiscounts(
+                      hourDate,
+                      sectionDiscount,
+                      PeriodType.HOUR,
+                      timeZone,
+                      weekendDays,
+                      true,
+                    );
+                    const { cost: objectPromotionForCurrentHour } = parsePromotionsAndDiscounts(
+                      hourDate,
+                      selecterPromotionRate,
+                      PeriodType.HOUR,
+                      timeZone,
+                      weekendDays,
+                      true,
+                    );
+                    const hourSale = getPromotionOrDiscount(
+                      objectPromotionForCurrentHour,
+                      objectDiscountForCurrentHour,
+                    );
+                    const hourPromotion = objectPromotionForCurrentHour?.daysInPromotion
+                      ? (objectPromotionForCurrentHour.promotion * 100).toString()
+                      : null;
+                    const costWithSaleForCurrentHour = calculateResultTariffPrice(
+                      cost,
+                      1,
+                      objectWeekendCharge,
+                      countWeekendIntervals,
+                      hourSale,
+                    );
+                    console.log('sele', objectPromotionForCurrentHour);
+                    const sectorWitchTime = {
+                      ...selectedSector,
+                      price: costWithSaleForCurrentHour,
+                      hourPromotion,
+                    };
                     sectorWitchTime.time = {
                       start,
                       end,
@@ -1123,7 +1177,7 @@ export const SectorSelection = () => {
            * Hour Multy Select
            */
           if (filterData?.seletedTariff.type === PeriodType.HOUR) {
-            const newMultySelectSectorsTime = [...multySelectSectorsTime];
+            let newMultySelectSectorsTime = [...multySelectSectorsTime];
             const index = newMultySelectSectorsTime.findIndex(
               el => el?.time?.id === item?.time?.id,
             );
@@ -1169,6 +1223,9 @@ export const SectorSelection = () => {
                 }
               }
             }
+            newMultySelectSectorsTime = newMultySelectSectorsTime.filter(
+              (value, index, self) => index === self.findIndex(t => t.time.id === value.time.id),
+            );
             setMultySelectSectorsTime(newMultySelectSectorsTime);
           }
         }}
@@ -1971,8 +2028,11 @@ export const SectorSelection = () => {
                           className="grid grid-cols-3"
                           style={{
                             order: isObjectSearch ? 0 : 1,
-                            paddingTop: px(5),
+                            paddingTop:
+                              filterData?.seletedTariff?.type === PeriodType.HOUR ? px(25) : px(5),
                             columnGap: px(3),
+                            rowGap:
+                              filterData?.seletedTariff?.type === PeriodType.HOUR ? px(20) : 0,
                           }}
                         >
                           {filteredSectors.map(item => (

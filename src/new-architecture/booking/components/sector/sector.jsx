@@ -63,64 +63,76 @@ export const Sector = ({
   const [promotion, setPromotion] = useState(0);
 
   useEffect(() => {
-    const { startDate, endDate } = calendarData;
-    const { configTariff, seletedTariff, counterHelpers } = filterData;
-    const selectedRange = seletedTariff.type;
-    const isDateSelected = !!(startDate && endDate);
-    const selectedLocation = locations?.find(item => item.id === selectedLocationId);
-    const selectedSection = selectedLocation?.promotions?.find(item =>
-      item.sections.find(i => i.id === id),
-    );
-    const { timeZone } = selectedLocation;
-    const currentPromotion = selectedSection?.rates?.find(rate => rate.type === selectedRange);
-    const { periodStart, periodEnd, objectPeriodStart, objectperiodEnd, cost } =
-      currentPromotion || {};
-    let compareStartDate = startDate;
-    let compareEndDate = endDate;
-    let comparePeriodStart = toZonedTime(periodStart, timeZone);
-    let comparePeriodEnd = toZonedTime(periodEnd, timeZone);
-    let compareObjectPeriodStart = toZonedTime(objectPeriodStart, timeZone);
-    let compareObjectPeriodEnd = toZonedTime(objectperiodEnd, timeZone);
-    if (filterData?.seletedTariff.type !== PeriodType.HOUR) {
-      compareStartDate = moment(startDate).startOf('day').toString();
-      compareEndDate = moment(compareEndDate).startOf('day').toString();
-      comparePeriodStart = moment(comparePeriodStart).startOf('day').toString();
-      comparePeriodEnd = moment(comparePeriodEnd).startOf('day').toString();
-      compareObjectPeriodStart = moment(compareObjectPeriodStart).startOf('day').toString();
-      compareObjectPeriodEnd = moment(compareObjectPeriodEnd).startOf('day').toString();
-    }
-    const isPromotionActiveNow = areIntervalsOverlapping(
-      {
-        start: compareStartDate,
-        end: compareEndDate || compareStartDate,
-      },
-      { start: comparePeriodStart, end: comparePeriodEnd },
-      { inclusive: true },
-    );
-
-    const isObjectPromotionActiveNow = areIntervalsOverlapping(
-      { start: compareStartDate, end: compareEndDate || compareStartDate },
-      { start: compareObjectPeriodStart, end: compareObjectPeriodEnd },
-      { inclusive: true },
-    );
-    let promo = 0;
-    if (isDateSelected && isPromotionActiveNow) {
-      const { isCaughtValue, withNorm, withoutNorm, custumTarifData } = configTariff;
-      if (currentPromotion) {
-        promo =
-          getTariffPromotion(
-            currentPromotion,
-            isCaughtValue,
-            withNorm,
-            withoutNorm,
-            custumTarifData,
-            isPromotionActiveNow,
-            isObjectPromotionActiveNow,
-            counterHelpers,
-          ) || 0;
+    if (filterData?.seletedTariff.type === PeriodType.HOUR) {
+      const { hourPromotion } = sector;
+      if (hourPromotion) {
+        setPromotion(hourPromotion);
       }
+    } else {
+      const { startDate, endDate } = calendarData;
+      const { configTariff, seletedTariff, counterHelpers } = filterData;
+      const selectedRange = seletedTariff.type;
+      const isDateSelected = !!(startDate && endDate);
+      const selectedLocation = locations?.find(item => item.id === selectedLocationId);
+      const selectedSection = selectedLocation?.promotions?.find(item =>
+        item.sections.find(i => i.id === id),
+      );
+      const { timeZone } = selectedLocation;
+      const currentPromotion = selectedSection?.rates?.find(rate => rate.type === selectedRange);
+      const { periodStart, periodEnd, objectPeriodStart, objectperiodEnd, cost } =
+        currentPromotion || {};
+      const compareStartDate = moment(startDate).startOf('day').toString();
+      const compareEndDate = moment(endDate).startOf('day').toString();
+      const comparePeriodStart = moment(toZonedTime(periodStart, timeZone))
+        .startOf('day')
+        .toString();
+      const comparePeriodEnd = moment(toZonedTime(periodEnd, timeZone)).startOf('day').toString();
+      const compareObjectPeriodStart = moment(toZonedTime(objectPeriodStart, timeZone))
+        .startOf('day')
+        .toString();
+      const compareObjectPeriodEnd = moment(toZonedTime(objectperiodEnd, timeZone))
+        .startOf('day')
+        .toString();
+      const isPromotionActiveNow = areIntervalsOverlapping(
+        {
+          start: compareStartDate,
+          end: compareEndDate || compareStartDate,
+        },
+        { start: comparePeriodStart, end: comparePeriodEnd },
+        { inclusive: true },
+      );
+      /*    console.log(
+        'flag',
+        compareStartDate,
+        compareEndDate,
+        isPromotionActiveNow,
+        comparePeriodStart,
+        comparePeriodEnd,
+      ); */
+      const isObjectPromotionActiveNow = areIntervalsOverlapping(
+        { start: compareStartDate, end: compareEndDate || compareStartDate },
+        { start: compareObjectPeriodStart, end: compareObjectPeriodEnd },
+        { inclusive: true },
+      );
+      let promo = 0;
+      if (isDateSelected && isPromotionActiveNow) {
+        const { isCaughtValue, withNorm, withoutNorm, custumTarifData } = configTariff;
+        if (currentPromotion) {
+          promo =
+            getTariffPromotion(
+              currentPromotion,
+              isCaughtValue,
+              withNorm,
+              withoutNorm,
+              custumTarifData,
+              isPromotionActiveNow,
+              isObjectPromotionActiveNow,
+              counterHelpers,
+            ) || 0;
+        }
+      }
+      setPromotion(promo);
     }
-    setPromotion(promo);
   }, [JSON.stringify(locations), selectedLocationId, calendarData]);
 
   const isDefault = useMemo(
@@ -185,12 +197,14 @@ export const Sector = ({
     );
   };
 
+  const isHourPeriodType = !!(sector?.time?.start && sector?.time?.end);
+
   const getStyleContainer = useMemo(
     () =>
       isBookingStyle
         ? {
             width: px(90),
-            height: px(90),
+            height: isHourPeriodType ? px(110) : px(90),
             borderRadius: px(15),
             borderWidth: px(1),
             borderColor: active ? COLORS.blueVivid : COLORS.darkGrayVery,
@@ -655,7 +669,7 @@ export const Sector = ({
             </div>
           </>
         )}
-        {sector?.time?.start && sector?.time?.end && (
+        {isHourPeriodType && (
           <div
             className="flex justify-between"
             style={{
