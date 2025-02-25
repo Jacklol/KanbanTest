@@ -48,18 +48,18 @@ export const calculatePriceWithDiscount = (currentDiscountGroup, cost, priceInfo
     );
   }
 
-  // Помощник
-  if (priceInfo?.isHelp && priceInfo?.helpValue && priceInfo.helpValue !== '0') {
-    promo.push(
-      calculateDiscount(
-        priceInfo.helpValue,
-        currentDiscountGroup.isHelp,
-        currentDiscountGroup.helpValue,
-        priceInfo.cost,
-        cost,
-      ),
-    );
-  }
+  // // Помощник
+  // if (priceInfo?.isHelp && priceInfo?.helpValue && priceInfo.helpValue !== '0') {
+  //   promo.push(
+  //     calculateDiscount(
+  //       priceInfo.helpValue,
+  //       currentDiscountGroup.isHelp,
+  //       currentDiscountGroup.helpValue,
+  //       priceInfo.cost,
+  //       cost,
+  //     ),
+  //   );
+  // }
 
   // Без нормы
   if (
@@ -166,15 +166,15 @@ export const calculatePriceWithPromotion = (
     );
   }
 
-  if (priceInfo?.isHelp && priceInfo.helpValue && priceInfo.helpValue !== '0') {
-    promo.push(
-      computeValue(
-        priceInfo.helpValue,
-        currentPromotionGroup.isHelp,
-        currentPromotionGroup.helpValue,
-      ),
-    );
-  }
+  // if (priceInfo?.isHelp && priceInfo.helpValue && priceInfo.helpValue !== '0') {
+  //   promo.push(
+  //     computeValue(
+  //       priceInfo.helpValue,
+  //       currentPromotionGroup.isHelp,
+  //       currentPromotionGroup.helpValue,
+  //     ),
+  //   );
+  // }
 
   if (
     priceInfo?.isWithoutNorm &&
@@ -349,7 +349,7 @@ export const PriceRate = ({
       const priceArray = [];
       const categories = [
         { flag: 'isCaught', value: 'caughtValue' },
-        { flag: 'isHelp', value: 'helpValue' },
+        // { flag: 'isHelp', value: 'helpValue' },
         { flag: 'isWithNorm', value: 'withNormValue' },
         { flag: 'isWithoutNorm', value: 'withoutNormValue' },
       ];
