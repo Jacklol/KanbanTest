@@ -712,19 +712,18 @@ export const SectorSelection = () => {
                       countWeekendIntervals,
                       hourSale,
                     );
-                    console.log('sele', objectPromotionForCurrentHour);
-                    const sectorWitchTime = {
+                    const resultPrice = costWithSaleForCurrentHour * counterGuestsValue;
+                    const sectorWithTime = {
                       ...selectedSector,
-                      price: costWithSaleForCurrentHour,
+                      price: resultPrice,
                       hourPromotion,
                     };
-                    sectorWitchTime.time = {
+                    sectorWithTime.time = {
                       start,
                       end,
                       id,
                     };
-
-                    sectors.push(sectorWitchTime);
+                    sectors.push(sectorWithTime);
                   }
                 }
               }
