@@ -5,7 +5,7 @@
 import { getObjectFeedbackNoAuth } from '@actions/event-review';
 import { getObjectFeedback } from '@actions/event-review/thunks/get-object-feedback';
 import { addFavourites, deleteFavourites, getFavourites } from '@actions/favourites';
-import { getObjectBlock, getObjectPenalty } from '@api/booking';
+import { getObjectBlock, getObjectPenalty, surchargeReservation } from '@api/booking';
 import map1 from '@assets/images/apples-maps.png';
 import glory from '@assets/images/glory.png';
 import map4 from '@assets/images/google-maps.png';
@@ -75,6 +75,8 @@ export const ObjectPage = () => {
   const [isCantReservModal, setIsCantReservModal] = useState(false);
   const activeType = useSelector(authActiveType);
 
+  console.log('penaltyModalOptions', penaltyModalOptions);
+
   const {
     data: { object, locations, loading },
   } = useObject();
@@ -118,9 +120,12 @@ export const ObjectPage = () => {
 
     getObjectPenalty({ id: object?.id }).then(responce => {
       const { penalty, reservationId } = responce?.data ?? {};
+      console.log('responce?.data', responce?.data);
+
       if (penalty && reservationId) {
         const options = { ...penaltyModalOptions };
         options.show = true;
+        options.ticketId = reservationId;
         options.children = (
           <div className="flex items-center justify-center">
             <p
@@ -1258,6 +1263,12 @@ export const ObjectPage = () => {
                 onClickButtonSubmit={() => {
                   const options = { ...penaltyModalOptions };
                   options.show = !options.show;
+                  surchargeReservation(options.ticketId)
+                    .then(response => {
+                      if (response?.data?.data?.paymentLink)
+                        window.location.href = response?.data?.data?.paymentLink;
+                    })
+                    .catch(error => console.error(error));
                   setPenaltyModalOptions(options);
                 }}
                 onClickButtonClose={() => {

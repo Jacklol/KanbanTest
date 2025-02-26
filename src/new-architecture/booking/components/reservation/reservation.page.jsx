@@ -123,13 +123,13 @@ export const ReservationPage = () => {
     if (
       status === ReservationStatus.COMPLETE &&
       zonedCompleteDate &&
-      isBefore(zonedCompleteDate, addMinutes(zonedEndDate, benefitCheckoutMinutes))
+      isBefore(zonedCompleteDate, zonedEndDate)
     )
       return 0;
-    if (checkoutDelayMinutes > 0 && checkoutDelayMinutes < benefitCheckoutMinutes) {
+    if (checkoutDelayMinutes > 0 && checkoutDelayMinutes <= benefitCheckoutMinutes) {
       return checkoutDelayMinutes;
     }
-    if (checkoutDelayMinutes < 0) {
+    if (checkoutDelayMinutes <= 0) {
       return 0;
     }
     return benefitCheckoutMinutes;
