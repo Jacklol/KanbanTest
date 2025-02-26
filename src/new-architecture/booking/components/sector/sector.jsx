@@ -9,6 +9,7 @@ import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment';
 import React, { useEffect, useMemo, useState } from 'react';
 
+import { isServiceOrRestSelected } from '@/new-architecture/booking/components/sector-selection/helpers/pricesAndSalesHelper';
 import { PeriodType } from '@/new-architecture/booking/constants/types';
 
 import { INITIAL_STATE } from '../../constants';
@@ -118,6 +119,7 @@ export const Sector = ({
               isPromotionActiveNow,
               isObjectPromotionActiveNow,
               counterHelpers,
+              isServiceOrRestSelected(selectedLocation.type),
             ) || 0;
         }
       }
