@@ -121,7 +121,7 @@ export const PresentCardPage = () => {
         ? date.getFullYear() + 1
         : card?.activeDate === '2 года'
           ? date.getFullYear() + 2
-          : date.getFullYear() + 5,
+          : date.getFullYear(),
     [card],
   );
   const [values, setValues] = useState({
@@ -132,6 +132,9 @@ export const PresentCardPage = () => {
     month: selectionsDate?.month[currentMonth] || 'Январь',
     year: '',
   });
+
+  console.log('values', values);
+
   useEffect(() => {
     setValues(prevValues => ({ ...prevValues, year: currentYear }));
   }, [card, currentYear]);
