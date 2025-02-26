@@ -66,6 +66,7 @@ export const getTariffPromotion = (
   isPromotionActiveNow,
   isObjectPromotionActiveNow,
   counterHelpers,
+  isServiceOrRestSelected,
 ) => {
   const {
     cost,
@@ -87,7 +88,8 @@ export const getTariffPromotion = (
       isCustomTariffActive ||
       isCaughtTariffActive ||
       isWithNormTariffActive ||
-      isWithoutNormTariffActive
+      isWithoutNormTariffActive ||
+      isServiceOrRestSelected
     )
   ) {
     return null;
@@ -107,8 +109,10 @@ export const getTariffPromotion = (
   const objectPromotion = Number(cost?.slice(0, -1)) || 0;
   const tariffPromotion = Number(resultPromotion?.slice(0, -1)) || 0;
   const isObjectPromotionBiggerTariffPromotion = objectPromotion > tariffPromotion;
+  const isCostPromotionActive =
+    isObjectPromotionActiveNow || (isServiceOrRestSelected && isPromotionActiveNow);
   if (
-    isObjectPromotionActiveNow &&
+    isCostPromotionActive &&
     ((cost && !resultPromotion) || isObjectPromotionBiggerTariffPromotion)
   ) {
     resultPromotion = cost;

@@ -23,6 +23,7 @@ import {
   calculateResultTariffPrice,
   getCustomTariffDiscountAndPromotion,
   getPromotionOrDiscount,
+  getTotalPrice,
   getWeekendIntervals,
   parsePromotionsAndDiscounts,
   parseTariffPrices,
@@ -288,7 +289,10 @@ export const SectorSelection = () => {
   const getCounterGuestsValue = () => {
     let counterGuestsValue = 1;
 
-    if (locationSelected?.type === LocationTypes.FISHING) {
+    if (
+      locationSelected?.type === LocationTypes.FISHING ||
+      locationSelected?.type === LocationTypes.REST
+    ) {
       counterGuestsValue = Number(filterData?.counterGuests);
     }
 
@@ -531,10 +535,14 @@ export const SectorSelection = () => {
              */
 
             if (!sectors?.find(item => item.id === section.id)) {
-              const totalPrice =
-                resultTariffPrice * counterGuestsValue +
-                costWithSale +
-                Math.round(helperCostWithSale) * countHelper;
+              const totalPrice = getTotalPrice(
+                resultTariffPrice,
+                counterGuestsValue,
+                costWithSale,
+                helperCostWithSale,
+                countHelper,
+                locationSelected?.type,
+              );
 
               sectionFormated.price = Math.round(totalPrice);
               sectionFormated.selectedRatesId = selectedPriceData?.id;

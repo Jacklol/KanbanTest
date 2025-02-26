@@ -8,9 +8,31 @@ import {
 import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment/moment';
 
-import { PeriodType } from '@/new-architecture/booking/constants/types';
+import { LocationTypes, PeriodType } from '@/new-architecture/booking/constants/types';
 
 const tariffKeys = ['withNormValue', 'withoutNormValue', 'caughtValue', 'helpValue'];
+
+const isServiceOrRestSelected = locationSelectedType =>
+  locationSelectedType === LocationTypes.SERVICE || locationSelectedType === LocationTypes.REST;
+
+const getTotalPrice = (
+  resultTariffPrice,
+  counterGuestsValue,
+  costWithSale,
+  helperCostWithSale,
+  countHelper,
+  locationSelectedType,
+) => {
+  console.log('sas', costWithSale, counterGuestsValue, helperCostWithSale, countHelper);
+  if (isServiceOrRestSelected(locationSelectedType)) {
+    return costWithSale * counterGuestsValue + Math.round(helperCostWithSale) * countHelper;
+  }
+  return (
+    resultTariffPrice * counterGuestsValue +
+    costWithSale +
+    Math.round(helperCostWithSale) * countHelper
+  );
+};
 
 const getPromotionOrDiscount = (promotion, discount) => {
   if (!promotion?.promotion) return discount;
@@ -83,7 +105,15 @@ const getDaysInPromotionCountHelper = (
   const isEndOfSelectedPeriodInPromotion = isWithinInterval(endDate, promotionInterval);
   const isEndOfSelectedPeriodIsEndOfPromotion = parsedPromotionEndDate === endDate;
   const isStartOfSelectedPeriodIsEndOfPromotion = parsedPromotionEndDate === startDate;
-
+  /*  console.log('debug getDaysInPromotionCountHelper', {
+    promotionInterval,
+    selectedCalendarInterval,
+    parsedPromotionEndDate,
+    isStartOfSelectedPeriodInPromotion,
+    isEndOfSelectedPeriodInPromotion,
+    isEndOfSelectedPeriodIsEndOfPromotion,
+    isStartOfSelectedPeriodIsEndOfPromotion,
+  }); */
   // Если выбранный период полностью входит в период акции
   if (isStartOfSelectedPeriodInPromotion && isEndOfSelectedPeriodInPromotion) {
     weekendDaysCount = getWeekendIntervals(startDate, endDate, weekendDays);
@@ -269,6 +299,7 @@ const parsePromotionsAndDiscounts = (
     promotion: cost ? cost.replaceAll('%', '') / 100 : 0,
     daysInPromotion: isNotFishing ? tariffDaysInPromotion : objectDaysInPromotion,
   };
+  // console.log('filt', tariffDaysInPromotion, objectDaysInPromotion);
   filteredPromotions.cost = resultObjectPromotion;
   return filteredPromotions;
 };
@@ -316,7 +347,9 @@ export {
   getCustomTariffDiscountAndPromotion,
   getDaysInPromotionCount,
   getPromotionOrDiscount,
+  getTotalPrice,
   getWeekendIntervals,
+  isServiceOrRestSelected,
   parsePromotionsAndDiscounts,
   parseTariffPrices,
 };
