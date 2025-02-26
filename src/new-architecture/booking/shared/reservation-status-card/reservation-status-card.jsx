@@ -58,7 +58,7 @@ export const ReservationStatusCard = ({ reserve }) => {
 
   const isGuestBlocked = useMemo(
     () =>
-      reserve?.sections?.[0]?.location?.object?.blocked_profile_on_objects?.some(
+      reserve?.sections?.[0]?.location?.object?.BlockedProfileOnObject?.some(
         profile => profile.profileId === reserve?.user?.id,
       ),
     [reserve],
