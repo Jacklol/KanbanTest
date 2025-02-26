@@ -28,13 +28,19 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
 
   useEffect(() => {
     const fetchData = async () => {
+      console.log('profileId', profileId);
+      console.log('eventId', eventId);
+
       try {
-        if (Number.isInteger(profileId) === false || Number.isInteger(eventId) === false) {
+        if (!eventId || !profileId) {
           return;
         }
         setIsLoading(true);
         const result = await dispatch(getRegistrationCard({ profileId, eventId }));
+        console.log('result?.payload?.data', result?.payload?.data);
         if (result?.payload?.data) {
+          console.log('result?.payload?.data', result?.payload?.data);
+
           setRegistrationCardData(result?.payload?.data);
         }
       } catch (error) {
