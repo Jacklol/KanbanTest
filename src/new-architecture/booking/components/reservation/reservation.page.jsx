@@ -119,21 +119,31 @@ export const ReservationPage = () => {
     ? CheckoutTime[sections?.[0]?.section_allowance.prefDeparture]
     : 0;
 
+  console.log(
+    'addMinutes(zonedEndDate, benefitCheckoutMinutes)',
+    addMinutes(zonedEndDate, benefitCheckoutMinutes),
+  );
+  console.log('zonedCompleteDate', zonedCompleteDate);
+  console.log('checkoutDelayMinutes', checkoutDelayMinutes);
+  console.log('benefitCheckoutMinutes', benefitCheckoutMinutes);
+
   const reservationGothicPeriod = (() => {
     if (
       status === ReservationStatus.COMPLETE &&
       zonedCompleteDate &&
-      isBefore(zonedCompleteDate, addMinutes(zonedEndDate, benefitCheckoutMinutes))
+      isBefore(zonedCompleteDate, zonedEndDate)
     )
       return 0;
-    if (checkoutDelayMinutes > 0 && checkoutDelayMinutes < benefitCheckoutMinutes) {
+    if (checkoutDelayMinutes > 0 && checkoutDelayMinutes <= benefitCheckoutMinutes) {
       return checkoutDelayMinutes;
     }
-    if (checkoutDelayMinutes < 0) {
+    if (checkoutDelayMinutes <= 0) {
       return 0;
     }
     return benefitCheckoutMinutes;
   })();
+
+  console.log('reservationGothicPeriod', reservationGothicPeriod);
 
   const headerIcon = (() => {
     switch (status) {
@@ -155,6 +165,8 @@ export const ReservationPage = () => {
       }
     }
   })();
+
+  console.log('checkoutDelayTime', checkoutDelayTime);
 
   return (
     <>
