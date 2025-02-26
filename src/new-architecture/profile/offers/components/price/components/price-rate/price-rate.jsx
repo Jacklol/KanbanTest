@@ -349,7 +349,6 @@ export const PriceRate = ({
       const priceArray = [];
       const categories = [
         { flag: 'isCaught', value: 'caughtValue' },
-        // { flag: 'isHelp', value: 'helpValue' },
         { flag: 'isWithNorm', value: 'withNormValue' },
         { flag: 'isWithoutNorm', value: 'withoutNormValue' },
       ];
@@ -387,7 +386,6 @@ export const PriceRate = ({
         priceArray.push(+priceInfo.cost);
       }
 
-      console.log('priceArray', priceArray.length > 0 ? Math.min(...priceArray) : 0);
       return priceArray.length > 0 ? Math.min(...priceArray) : 0;
     }
     return priceInfo?.cost;

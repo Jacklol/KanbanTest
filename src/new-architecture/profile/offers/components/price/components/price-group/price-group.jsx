@@ -20,6 +20,8 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
     setData: setProfile,
   } = useProfile();
 
+  console.log('sectors', sectors);
+
   const setPriceGroup = fields =>
     setProfile({
       priceGroup: {
