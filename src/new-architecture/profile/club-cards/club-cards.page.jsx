@@ -40,6 +40,7 @@ export const ClubCardsPage = () => {
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
   const profile = useSelector(profileSelector);
+
   useEffect(() => {
     if (!profile?.id) {
       setIsLoading(true);
