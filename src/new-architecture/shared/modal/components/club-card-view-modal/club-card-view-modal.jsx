@@ -568,7 +568,7 @@ export const ClubCardViewModal = ({
                   {cardHolderId && (
                     <Button
                       onClick={() => {
-                        if (!disabledButtonBlock && toggle) setShowAlertBlockCard(true);
+                        setShowAlertBlockCard(true);
                       }}
                       className="w-full"
                       height={60}
@@ -577,7 +577,9 @@ export const ClubCardViewModal = ({
                       marginBottom={cardHolderId && 20}
                       bgColor="#0A84FE"
                       color="#ffffff"
-                      disabled={disabledButtonBlock || !toggle}
+                      disabled={
+                        disabledButtonBlock || (!toggle && clubCardData?.status !== 'BLOCKED')
+                      }
                     >
                       {clubCardData?.status === 'BLOCKED' ? 'Восстановить' : 'Заблокировать карту'}
                     </Button>
