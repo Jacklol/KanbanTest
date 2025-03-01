@@ -39,7 +39,6 @@ export const SortModal = ({ options, closeButton, title, onChange, show, onClose
             style={{
               paddingTop: px(22),
               paddingBottom: px(12),
-              borderBottom: '1px solid #B1B1B1',
               marginBottom: px(19),
               fontSize: px(20),
               lineHeight: px(26),
