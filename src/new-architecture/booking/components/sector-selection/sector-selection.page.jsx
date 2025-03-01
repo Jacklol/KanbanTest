@@ -1935,6 +1935,7 @@ export const SectorSelection = () => {
                   }}
                 >
                   <Icon
+                    style={{ opacity: 0.5 }}
                     type={TypesIcon.SETTINGSBOOKING}
                     width={px(20)}
                     height={px(19)}
