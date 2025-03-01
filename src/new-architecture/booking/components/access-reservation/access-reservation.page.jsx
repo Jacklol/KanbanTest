@@ -376,6 +376,7 @@ export const AccessReservation = () => {
           style={{
             width: px(290),
             height: px(60),
+            fontWeight: 400,
             marginBottom: px(60),
             backgroundColor: COLORS.blueVivid,
             color: 'white',
