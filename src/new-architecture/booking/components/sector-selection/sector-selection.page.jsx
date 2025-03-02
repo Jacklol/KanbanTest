@@ -659,7 +659,6 @@ export const SectorSelection = () => {
                         });
                       }
                     }
-
                     return result;
                   };
 
@@ -713,8 +712,9 @@ export const SectorSelection = () => {
                     const hourPromotion = objectPromotionForCurrentHour?.daysInPromotion
                       ? (objectPromotionForCurrentHour.promotion * 100).toString()
                       : null;
+                    const rawCost = selectedSector?.price || cost;
                     const costWithSaleForCurrentHour = calculateResultTariffPrice(
-                      cost,
+                      rawCost,
                       1,
                       objectWeekendCharge,
                       countWeekendIntervals,
@@ -1813,7 +1813,6 @@ export const SectorSelection = () => {
       controller.jumpToDate(new Date());
     }
   };
-
   const isTimeSelectedIfHourTariff =
     filterData?.seletedTariff.type === PeriodType.HOUR ? multySelectSectorsTime.length : true;
 
