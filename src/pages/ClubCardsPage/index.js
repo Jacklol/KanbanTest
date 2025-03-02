@@ -206,7 +206,7 @@ export const ClubCardsPage = () => {
                             ? `${item?.profile?.town || ''}, ${item?.profile?.country || ''}`
                             : `${item?.profile?.town || ''}${item?.profile?.country || ''}`,
                         profileId: item?.profileId?.toString(),
-                        profileName: `${item?.profile?.name} ${item?.profile?.surname}` ,
+                        profileName: `${item?.profile?.name} ${item?.profile?.surname}`,
                         profileLogo: item?.profile?.avatar?.url,
                         createdAt: standartDate(item?.createdAt),
                         openUntill: standartDate(item?.openUntill),
@@ -282,6 +282,7 @@ export const ClubCardsPage = () => {
           showCardTypeView={showCardTypeView}
           setShowCardTypeView={setShowCardTypeView}
           data={activeCardView}
+          event={event}
           cardHolderId={cardHolderId}
           setCardHolderId={setCardHolderId}
         />

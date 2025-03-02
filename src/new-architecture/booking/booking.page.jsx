@@ -336,7 +336,7 @@ export const BookingPage = () => {
               </p>
             ))}
           </div>
-          <h4 style={{ color: 'white', fontSize: px(15) }}>{el.name}</h4>
+          <h4 style={{ color: 'white', fontSize: px(15), fontWeight: 400 }}>{el.name}</h4>
         </button>
       );
     });
@@ -379,12 +379,12 @@ export const BookingPage = () => {
         <div
           className="flex"
           style={{
-            paddingTop: px(90),
+            paddingTop: px(89),
             paddingRight: px(46),
             paddingLeft: px(42),
           }}
         >
-          <div style={{ width: px(30) }}>
+          <div style={{ width: px(30), display: 'flex', alignItems: 'center' }}>
             <Icon
               style={{
                 opacity: '50%',
@@ -395,7 +395,17 @@ export const BookingPage = () => {
               viewBox="0 0 20 19"
             />
           </div>
-          <h4 style={{ fontSize: px(32), color: 'white', opacity: '50%' }}>Предложения</h4>
+          <h4
+            style={{
+              fontSize: px(32),
+              lineHeight: px(32),
+              color: 'white',
+              opacity: '50%',
+              paddingBottom: px(1),
+            }}
+          >
+            Предложения
+          </h4>
         </div>
         <div
           style={{

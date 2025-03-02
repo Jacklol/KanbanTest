@@ -37,6 +37,7 @@ export const Dropdown = ({
       style={{
         position: 'relative',
         paddingTop: style?.paddingTop || px(19),
+        ...style,
       }}
     >
       <div

@@ -1857,7 +1857,7 @@ export const SectorSelection = () => {
                 maxHeight: `calc(100% - ${px(60)})`,
               }}
             >
-              <div className="flex justify-between">
+              <div style={{ marginBottom: px(26.5) }} className="flex justify-between">
                 <button
                   className="flex items-center justify-center"
                   type="button"
@@ -1934,6 +1934,7 @@ export const SectorSelection = () => {
                   }}
                 >
                   <Icon
+                    style={{ opacity: 0.5 }}
                     type={TypesIcon.SETTINGSBOOKING}
                     width={px(20)}
                     height={px(19)}
@@ -2009,7 +2010,7 @@ export const SectorSelection = () => {
                           <Swiper spaceBetween={3} slidesPerView={3}>
                             {filteredSectors?.map(item => (
                               <SwiperSlide
-                                style={{ paddingTop: px(5), paddingLeft: px(0) }}
+                                style={{ paddingLeft: px(0) }}
                                 key={
                                   selectedSector &&
                                   filterData?.seletedTariff.type === PeriodType.HOUR
@@ -2019,7 +2020,8 @@ export const SectorSelection = () => {
                               >
                                 <div
                                   style={{
-                                    height: px(100),
+                                    height: px(90),
+                                    marginBottom: px(26),
                                   }}
                                   className="flex items-end justify-end"
                                 >
@@ -2049,7 +2051,7 @@ export const SectorSelection = () => {
                                   : item?.id
                               }
                               style={{
-                                height: px(100),
+                                height: px(90),
                               }}
                               className="flex items-end justify-end"
                             >
@@ -2118,7 +2120,7 @@ export const SectorSelection = () => {
                                 : item?.id
                             }
                             style={{
-                              height: px(100),
+                              height: px(90),
                             }}
                             className="flex items-end justify-end"
                           >

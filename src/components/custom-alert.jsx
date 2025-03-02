@@ -17,9 +17,6 @@ export const CustomAlert = ({
   specialTitle,
   timerAlert,
 }) => {
-  /* const scrollTop = window.scrollY;
-
-  window.document.body.scroll(0, scrollTop); */
   useLockBodyScroll();
   return (
     <div
