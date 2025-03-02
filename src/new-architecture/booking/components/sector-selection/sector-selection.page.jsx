@@ -371,14 +371,7 @@ export const SectorSelection = () => {
               const counterDaysDifference = differenceInDays(endDate, startDate);
 
               if (filterData?.seletedTariff?.type === PeriodType.TWHOUR) {
-                const startDateTime = new Date(startDate);
-                const endDateTime = new Date(endDate);
-
-                // Extracting hours and minutes for specific days
-                const startTime = startDateTime.getHours() * 60 + startDateTime.getMinutes();
-                const endTime = endDateTime.getHours() * 60 + endDateTime.getMinutes();
-
-                return endTime < startTime ? counterDaysDifference + 1 : counterDaysDifference;
+                return moment(endDate).diff(moment(startDate), 'days') + 1;
               }
 
               return counterDaysDifference + 1;
