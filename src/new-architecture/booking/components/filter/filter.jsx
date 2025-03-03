@@ -1119,6 +1119,7 @@ export const Filter = () => {
                   backgroundColor: '#0A84FE',
                   color: 'white',
                   fontSize: px(20),
+                  fontWeight: 400,
                   opacity: buttonIsActive ? '100%' : '50%',
                 }}
                 type="button"
