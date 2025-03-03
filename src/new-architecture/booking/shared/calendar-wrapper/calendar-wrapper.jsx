@@ -37,20 +37,11 @@ export const CalendarWrapper = ({ children, showCalendar, ...props }) => {
         height: wrapperHeight,
       }}
     >
-      <div
-        style={{ marginBottom: px(10) }}
-        // onClick={() => setTimeout(() => wrapperRef.current.scrollTo(0, 0))}
-        aria-hidden
-      >
+      <div style={{ marginBottom: px(26) }} aria-hidden>
         {children}
       </div>
       {showCalendar && (
-        <div
-          style={{
-            paddingLeft: px(10),
-            paddingRight: px(10),
-          }}
-        >
+        <div>
           <Calendar
             disableScroll={noScroll}
             offsetTop={wrapperRef?.current?.offsetTop || 0}

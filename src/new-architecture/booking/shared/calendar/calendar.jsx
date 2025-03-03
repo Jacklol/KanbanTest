@@ -437,22 +437,21 @@ export const Calendar = ({
   );
 
   return (
-    <div>
+    <div style={{ position: 'relative' }}>
       <div
-        className="flex justify-between"
-        style={{
-          paddingLeft: px(8),
-          paddingRight: px(8),
-        }}
+        className="grid grid-cols-7"
+        style={{ gap: px(1.6), position: 'absolute', left: 0, top: px(23), width: '100%' }}
       >
         {WEEKDAYS.map((w, index) => (
           <span
             style={{
+              width: px(38),
+              textAlign: 'center',
               fontSize: px(10),
               fontWeight: 300,
               color: '#fff',
               opacity: index > 4 ? 0.5 : 1,
-              marginTop: horizontal ? px(30) : 0,
+              marginTop: 0,
             }}
             key={w ?? Math.random()}
           >
@@ -463,11 +462,8 @@ export const Calendar = ({
       <div
         style={{
           height: horizontal ? 'unset' : wrapperHeight,
-          paddingBottom: px(24),
           overflowY: disableScroll ? 'hidden' : horizontal ? 'unset' : 'auto',
           overflowX: 'visible',
-          marginLeft: px(-5),
-          marginRight: px(-10),
         }}
         ref={wrapperRef}
       >
@@ -484,18 +480,19 @@ export const Calendar = ({
               if (onWeekChange && Math.abs(activeIndex - previousIndex) === 1)
                 onWeekChange?.(weeks[activeIndex > previousIndex ? 0 : weeks.length - 1]);
             }}
+            slidesPerView={1}
           >
-            {monthsByWeeks.map(({ number: monthNumber, name: monthName, year, weeks }, index) => (
+            {monthsByWeeks.map(({ number: monthNumber, name: monthName, year, weeks }) => (
               <SwiperSlide key={`${monthNumber}-${year}`}>
                 <p
                   style={{
                     color: '#fff',
                     opacity: 1,
                     fontWeight: 300,
-                    marginTop: px(-40),
-                    marginBottom: px(30),
+                    paddingBottom: px(38),
                     fontSize: px(10),
-                    marginLeft: px(5),
+                    lineHeight: px(10),
+                    marginLeft: px(16),
                     scrollMarginTop: px(10),
                   }}
                   id={`month-${monthNumber}-${year}`}

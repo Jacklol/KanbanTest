@@ -272,7 +272,7 @@ export const CurrentReservations = () => {
               horizontal
             />
           </div>
-          <section className="home__ad home__ad--2">
+          <section style={{ marginTop: px(18) }} className="home__ad home__ad--2">
             <div className="container">
               <Link to="/" target="_blank" className="pointer-events-none">
                 <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />

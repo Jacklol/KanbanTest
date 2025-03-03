@@ -386,7 +386,7 @@ export const ReservationPages = () => {
         leftChildElement={getHeaderIcon()}
         className="sticky top-0 z-10"
       />
-      <div style={{ paddingRight: px(14), paddingLeft: px(14) }}>
+      <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
         <div className="flex justify-between" style={{ paddingTop: px(14), marginBottom: px(14) }}>
           <button type="button" onClick={onClickChair}>
             <Icon

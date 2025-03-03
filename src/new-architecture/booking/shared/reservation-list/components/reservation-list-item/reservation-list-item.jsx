@@ -17,43 +17,43 @@ export const ReservationListItem = ({ reservation, onClick }) => {
   return (
     <div
       style={{
+        marginTop: px(18),
         width: px(290),
       }}
     >
       <div
-        className="flex"
         style={{
+          display: 'grid',
+          gridTemplateColumns: 'max-content max-content minmax(0, 1fr)',
+          alignItems: 'center',
+          gap: px(10),
           height: px(35),
         }}
       >
         <span
           style={{
             fontSize: px(15),
-            marginRight: px(10),
           }}
-          className="select-none self-center font-normal leading-none text-white"
+          className="select-none self-center font-light leading-none text-white"
         >
           {format(zonedStartDate, 'HH:mm')}
         </span>
         <div
           style={{
-            marginTop: px(-2),
+            width: px(38.5),
           }}
         >
           <ReservationPin time="3:00" image={avatar} text={name?.[0]} notAbsolute />
         </div>
-        <div
-          className="flex flex-col justify-between"
-          style={{
-            marginLeft: px(45),
-          }}
-        >
+        <div className="flex flex-col justify-between">
           {name && (
             <p
               style={{
                 fontSize: px(15),
+                lineHeight: px(15),
+                marginBottom: px(5),
               }}
-              className="font-normal uppercase leading-none text-white"
+              className="font-light uppercase leading-none text-white"
             >
               {`${name} ${surname}`}
             </p>
@@ -104,21 +104,32 @@ export const ReservationListItem = ({ reservation, onClick }) => {
           </div>
           <span
             style={{
-              fontSize: px(15),
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center',
               gap: px(5),
             }}
-            className="flex flex-col self-center text-left font-light leading-none text-white opacity-50"
+            className="text-left font-light  text-white opacity-50"
           >
-            <span>
-              {sector?.number && <span>Сектор {sector.number}</span>}
-              {sector?.type && (
-                <span>
-                  {sector?.number ? ', ' : ''}
-                  {sector.type}
-                </span>
-              )}
-            </span>
-            {sector?.id && <span>№ {id}</span>}
+            <div
+              style={{
+                fontSize: px(15),
+                lineHeight: px(15),
+              }}
+            >
+              {sector?.number && `Сектор ${sector.number}`}
+              {sector?.type && `${sector?.number ? ', ' : ''} ${sector.type}`}
+            </div>
+            {sector?.id && (
+              <div
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(15),
+                }}
+              >
+                № {id}
+              </div>
+            )}
           </span>
         </button>
         <span

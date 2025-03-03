@@ -1797,15 +1797,6 @@ export const SectorSelection = () => {
     resetSelectedData();
   }, [isObjectSearch]);
 
-  // TODO: remove after ask klient
-  // useLayoutEffect(() => {
-  //   setTimeout(() => {
-  //     if (calendarData?.startDate !== null && calendarData?.endDate !== null) {
-  //       controller?.jumpToDate(new Date(calendarData?.startDate));
-  //     }
-  //   });
-  // }, [showCalendarModal]);
-
   const moveToDateFromCalendarHandler = () => {
     if (calendarData?.startDate !== null && calendarData?.endDate !== null) {
       controller?.jumpToDate(new Date(calendarData?.startDate));
@@ -1858,7 +1849,7 @@ export const SectorSelection = () => {
                 maxHeight: `calc(100% - ${px(60)})`,
               }}
             >
-              <div style={{ marginBottom: px(26.5) }} className="flex justify-between">
+              <div style={{ marginBottom: px(28) }} className="flex justify-between">
                 <button
                   className="flex items-center justify-center"
                   type="button"
@@ -2022,9 +2013,7 @@ export const SectorSelection = () => {
                                 <div
                                   style={{
                                     height: px(90),
-                                    marginBottom: px(26),
                                   }}
-                                  className="flex items-end justify-end"
                                 >
                                   {renderSector(item)}
                                 </div>
@@ -2054,7 +2043,6 @@ export const SectorSelection = () => {
                               style={{
                                 height: px(90),
                               }}
-                              className="flex items-end justify-end"
                             >
                               {renderSector(item)}
                             </div>
@@ -2109,6 +2097,7 @@ export const SectorSelection = () => {
                       <div
                         className="grid grid-cols-3"
                         style={{
+                          marginTop: px(26),
                           order: isObjectSearch ? 0 : 1,
                           paddingBottom: px(15),
                         }}
@@ -2123,7 +2112,6 @@ export const SectorSelection = () => {
                             style={{
                               height: px(90),
                             }}
-                            className="flex items-end justify-end"
                           >
                             {renderSector(item)}
                           </div>
@@ -2411,9 +2399,7 @@ export const SectorSelection = () => {
           <BlueBackground />
           <div
             style={{
-              paddingRight: px(15),
               paddingBottom: px(15),
-              paddingLeft: px(15),
               paddingTop: px(22),
             }}
           >
