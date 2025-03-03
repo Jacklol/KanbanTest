@@ -22,6 +22,7 @@ export const ReservationPin = ({
   onClick,
   notAbsolute,
   reservations,
+  style,
 }) => {
   const angle = useMemo(() => {
     const [hours, minutes] = time?.split?.(':')?.map?.(Number) || [];
@@ -46,85 +47,52 @@ export const ReservationPin = ({
 
   return (
     <div
-      className="absolute"
-      onClick={onClick}
-      aria-hidden
       style={{
-        left: px(x),
-        top: px(y),
-        width: 0,
-        height: 0,
-        position: notAbsolute ? 'static' : 'absolute',
+        position: 'relative',
+        width: px(41),
+        height: px(32),
       }}
     >
-      <div>
+      <div
+        style={{
+          position: 'absolute',
+          right: px(-5),
+          top: '50%',
+          width: 0,
+          height: 0,
+          borderLeft: `${px(14)} solid transparent`,
+          borderRight: `${px(14)} solid transparent`,
+          borderBottom: `${px(17)} solid ${backgroundColor}`,
+          transform: 'translateY(-50%) rotate(90deg)',
+        }}
+      />
+      <div
+        style={{
+          backgroundColor,
+          borderRadius: '100%',
+          width: px(32),
+          height: px(32),
+          padding: px(1),
+          position: 'relative',
+          zIndex: 2,
+        }}
+      >
         <div
           style={{
-            transform: `rotateZ(${angle - 180}deg)`,
-            transformOrigin: '50% 50%',
-            width: px(32),
-            height: px(38.5),
+            backgroundColor: innerBackground,
+            borderRadius: '100%',
+            overflow: 'hidden',
+            height: '100%',
+            fontSize: px(15),
+            fontWeight: 400,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
           }}
         >
-          <div className="relative">
-            <div
-              style={{
-                transform: `scaleX(0.95)`,
-                transformOrigin: '50% 50%',
-              }}
-              className="absolute"
-            >
-              <div
-                style={{
-                  borderRadius: '50% 50% 50% 0',
-                  transformOrigin: '50% 50%',
-                  transform: `rotateZ(-45deg)`,
-                  width: px(32),
-                  height: px(32),
-                  background: backgroundColor,
-                }}
-              />
-            </div>
-            <div
-              className="absolute w-full rounded-full"
-              style={{
-                height: px(32),
-                padding: px(1.5),
-                background: circleBackground,
-              }}
-            >
-              <div
-                className="isolate flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-black"
-                style={{
-                  transform: `rotateZ(${180 - angle}deg)`,
-                  background: innerBackground,
-                }}
-              >
-                {number && number > 1 ? (
-                  <span
-                    className="text-white"
-                    style={{
-                      fontSize: px(15),
-                      fontWeight: 400,
-                    }}
-                  >
-                    {number}
-                  </span>
-                ) : image ? (
-                  <img className="h-full w-full" src={image} alt="pin" />
-                ) : text ? (
-                  <span
-                    style={{
-                      fontSize: px(15),
-                      fontWeight: 400,
-                    }}
-                  >
-                    {text}
-                  </span>
-                ) : null}
-              </div>
-            </div>
-          </div>
+          {text && !number && !image && <span>{text}</span>}
+          {number && !image && <span style={{ color: 'black' }}>{number}</span>}
+          {image && <img className="h-full w-full" src={image} alt="pin" />}
         </div>
       </div>
     </div>
@@ -132,3 +100,90 @@ export const ReservationPin = ({
 };
 
 export default ReservationPin;
+
+// return (
+//   <div
+//     className="absolute"
+//     onClick={onClick}
+//     aria-hidden
+//     style={{
+//       left: px(x),
+//       top: px(y),
+//       width: 0,
+//       height: 0,
+//       position: notAbsolute ? 'static' : 'absolute',
+//       ...style,
+//     }}
+//   >
+//     <div>
+//       <div
+//         style={{
+//           transform: `rotateZ(${angle - 180}deg)`,
+//           transformOrigin: '50% 50%',
+//           width: px(32),
+//           height: px(38.5),
+//         }}
+//       >
+//         <div className="relative">
+//           <div
+//             style={{
+//               transform: `scaleX(0.95)`,
+//               transformOrigin: '50% 50%',
+//             }}
+//             className="absolute"
+//           >
+//             <div
+//               style={{
+//                 borderRadius: '50% 50% 50% 0',
+//                 transformOrigin: '50% 50%',
+//                 transform: `rotateZ(-45deg)`,
+//                 width: px(32),
+//                 height: px(32),
+//                 background: backgroundColor,
+//               }}
+//             />
+//           </div>
+//           <div
+//             className="absolute w-full rounded-full"
+//             style={{
+//               height: px(32),
+//               padding: px(1.5),
+//               background: circleBackground,
+//             }}
+//           >
+//             <div
+//               className="isolate flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-black"
+//               style={{
+//                 transform: `rotateZ(${180 - angle}deg)`,
+//                 background: innerBackground,
+//               }}
+//             >
+//               {number && number > 1 ? (
+//                 <span
+//                   className="text-white"
+//                   style={{
+//                     fontSize: px(15),
+//                     fontWeight: 400,
+//                   }}
+//                 >
+//                   {number}
+//                 </span>
+//               ) : image ? (
+//                 <img className="h-full w-full" src={image} alt="pin" />
+//               ) : text ? (
+//                 <span
+//                   style={{
+//                     fontSize: px(15),
+//                     fontWeight: 400,
+//                   }}
+//                 >
+//                   {text}
+//                 </span>
+//               ) : null}
+//             </div>
+//           </div>
+//         </div>
+//       </div>
+//     </div>
+//   </div>
+// );

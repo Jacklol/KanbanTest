@@ -16,9 +16,8 @@ export const CalendarSearchHint = ({ title, description, show = false }) => {
           className="font-light"
           style={{
             fontSize: px(32),
-            marginTop: px(5),
-            marginBottom: px(11),
-            lineHeight: px(18),
+            marginBottom: px(6),
+            lineHeight: px(32),
           }}
         >
           {title}
@@ -26,7 +25,7 @@ export const CalendarSearchHint = ({ title, description, show = false }) => {
         <p
           className="font-normal"
           style={{
-            lineHeight: px(20),
+            lineHeight: px(18),
             fontSize: px(15),
           }}
         >
