@@ -23,7 +23,6 @@ const getTotalPrice = (
   countHelper,
   locationSelectedType,
 ) => {
-  console.log('sas', costWithSale, counterGuestsValue, helperCostWithSale, countHelper);
   if (isServiceOrRestSelected(locationSelectedType)) {
     return costWithSale * counterGuestsValue + Math.round(helperCostWithSale) * countHelper;
   }
