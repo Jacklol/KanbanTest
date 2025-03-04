@@ -371,14 +371,7 @@ export const SectorSelection = () => {
               const counterDaysDifference = differenceInDays(endDate, startDate);
 
               if (filterData?.seletedTariff?.type === PeriodType.TWHOUR) {
-                const startDateTime = new Date(startDate);
-                const endDateTime = new Date(endDate);
-
-                // Extracting hours and minutes for specific days
-                const startTime = startDateTime.getHours() * 60 + startDateTime.getMinutes();
-                const endTime = endDateTime.getHours() * 60 + endDateTime.getMinutes();
-
-                return endTime < startTime ? counterDaysDifference + 1 : counterDaysDifference;
+                return moment(endDate).diff(moment(startDate), 'days') + 1;
               }
 
               return counterDaysDifference + 1;
@@ -659,7 +652,6 @@ export const SectorSelection = () => {
                         });
                       }
                     }
-
                     return result;
                   };
 
@@ -713,8 +705,9 @@ export const SectorSelection = () => {
                     const hourPromotion = objectPromotionForCurrentHour?.daysInPromotion
                       ? (objectPromotionForCurrentHour.promotion * 100).toString()
                       : null;
+                    const rawCost = selectedSector?.price || cost;
                     const costWithSaleForCurrentHour = calculateResultTariffPrice(
-                      cost,
+                      rawCost,
                       1,
                       objectWeekendCharge,
                       countWeekendIntervals,
@@ -1804,7 +1797,6 @@ export const SectorSelection = () => {
       controller.jumpToDate(new Date());
     }
   };
-
   const isTimeSelectedIfHourTariff =
     filterData?.seletedTariff.type === PeriodType.HOUR ? multySelectSectorsTime.length : true;
 
