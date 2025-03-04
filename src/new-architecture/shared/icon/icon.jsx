@@ -5,7 +5,6 @@ import React from 'react'; // TODO: definitely refactor
 // !REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR
 // !delete svg files and use file with compressed svgs
 
-
 import { colors } from '../../../constants/Colors';
 import { TypesIcon } from '../../../types/TypesIcon';
 import access from './icons/access.svg?react';
