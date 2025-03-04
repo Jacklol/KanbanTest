@@ -495,10 +495,7 @@ export const ReservationPages = () => {
             />
           </div>
           <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
-            <div
-              className="flex justify-center"
-              style={{ marginTop: px(29), marginBottom: px(20) }}
-            >
+            <div className="flex justify-center" style={{ marginTop: px(29), marginBottom: px(1) }}>
               <div
                 style={{ display: 'flex', alignItems: 'center', marginRight: px(10), opacity: 0.5 }}
               >
