@@ -1,4 +1,9 @@
+/* eslint-disable import/no-unresolved */
+/* eslint-disable simple-import-sort/imports */
 import React from 'react'; // TODO: definitely refactor
+
+// !REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR
+// !delete svg files and use file with compressed svgs
 
 import { colors } from '../../../constants/Colors';
 import { TypesIcon } from '../../../types/TypesIcon';
@@ -286,6 +291,7 @@ import whiteLock from './icons/white-lock.svg?react';
 import whiteSearch from './icons/white-seach.svg?react';
 import withperson from './icons/withperson.svg?react';
 import youtube from './icons/youtube.svg?react';
+import bookingCheareWtTextBlack from './icons/booking-cheare-wt-text-black.svg?react';
 
 const sprite = {
   [TypesIcon.SHOREWHITE]: shoreWhite,
@@ -703,6 +709,7 @@ const sprite = {
   [TypesIcon.CIRCLE_ICON_CURSIVE_BUTTON]: circleIconCursiveButton,
   [TypesIcon.LIST_FOR_BOOKING]: listForBooking,
   [TypesIcon.BOOKING_CHEARE_WT_TEXT]: bookingCheareWtText,
+  [TypesIcon.BOOKING_CHEARE_WT_TEXT_BLACK]: bookingCheareWtTextBlack,
   [TypesIcon.BOOKING_CHEARE]: bookingCheare,
   [TypesIcon.BOOKING_CHEARE_WT_MAN]: bookingCheareWtMan,
   [TypesIcon.BOOKING_PULSE]: bookingPulse,

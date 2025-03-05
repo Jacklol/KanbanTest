@@ -65,21 +65,14 @@ export const Header = ({
             height: px(45),
             display: 'flex',
             justifyContent: 'left',
-            alignItems: 'center',
           }}
         >
-          <div
-            style={{
-              marginTop: px(-12),
-            }}
-          >
+          <div style={{ paddingTop: px(10) }}>
             <Icon
               type={TypesIcon.COLORBACK}
-              width={px(15)}
-              height={px(22)}
-              viewBox="0 0 16 16"
-              color="#0A84FE"
-              fill="#0A84FE"
+              viewBox="0 0 11.6 19.76"
+              width={px(11.6)}
+              height={px(19.76)}
             />
           </div>
         </button>
@@ -164,15 +157,12 @@ export const Header = ({
           }}
           style={{
             display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            width: px(17),
-            height: px(17),
+            height: px(45),
           }}
         >
           <div
             style={{
-              marginTop: px(-7),
+              marginTop: px(10),
             }}
           >
             <Icon type={TypesIcon.CROSS} width={px(17)} height={px(17)} viewBox="0 0 17 17" />

@@ -205,7 +205,7 @@ export const ReservationPages = () => {
   const [sortShow, setSortShow] = useState(false);
   const [isListReservationHorisontal, setIsListReservationHorisontal] = useState(false);
   const [showCalendarModal, setShowCalendarModal] = useState(false);
-  const [dropdownValue, setDropdownValue] = useState('All');
+  const [dropdownValue, setDropdownValue] = useState(reservationStatus);
   const [sortSelectedValue, setSortSelectedValue] = useState(SORT_TYPES.TIME);
   const [showSearch, setShowSearch] = useState(false);
   const [pickerValueStart, setPickerValueStart] = useState(DefaultDate);
@@ -448,7 +448,7 @@ export const ReservationPages = () => {
             style={{
               fontSize: px(15),
               color: COLORS.white,
-              marginTop: px(-17),
+              marginTop: px(17),
               marginBottom: px(17),
             }}
           >
@@ -479,47 +479,68 @@ export const ReservationPages = () => {
               topMargin={0}
               topPadding={10}
               showCrossButton
+              leftChildElement={
+                <Icon
+                  type={TypesIcon.BOOKING_CHEARE_WT_TEXT_BLACK}
+                  viewBox="0 0 29.1 33.31"
+                  width={px(29.1)}
+                  height={px(33.31)}
+                  fill={COLORS.black}
+                />
+              }
               showHeaderTitle
-              showLeftIconElement={false}
+              showLeftIconElement
               showLeftBackButton={false}
               backHandler={() => setSortShow(false)}
             />
           </div>
           <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
-            <div
-              className="flex justify-center"
-              style={{ paddingTop: px(29), paddingBottom: px(20) }}
-            >
-              <div style={{ width: px(30) }}>
+            <div className="flex justify-center" style={{ marginTop: px(29), marginBottom: px(1) }}>
+              <div
+                style={{ display: 'flex', alignItems: 'center', marginRight: px(10), opacity: 0.5 }}
+              >
                 <Icon
-                  style={{ opacity: '50%' }}
-                  type={TypesIcon.SETTINGSBOOKING}
-                  width={px(20)}
-                  height={px(19)}
-                  viewBox="0 0 20 19"
+                  type={TypesIcon.SORT}
+                  viewBox="0 0 24 23.61"
+                  width={px(24)}
+                  height={px(23.61)}
+                  color={COLORS.white}
+                  currentColor={COLORS.white}
                 />
               </div>
-              <h4 style={{ fontSize: px(32), color: COLORS.white, opacity: '50%' }}>Сортировка</h4>
+              <h4
+                style={{
+                  fontSize: px(32),
+                  lineHeight: px(32),
+                  color: COLORS.white,
+                  opacity: '50%',
+                }}
+              >
+                Сортировка
+              </h4>
             </div>
             <div style={{ marginBottom: px(33) }}>
-              {isUserOwnerObject && locations instanceof Object && (
-                <Dropdown
-                  light
-                  items={locationsForDropdown?.map(({ name: label, id: value }) => ({
-                    label,
+              <Dropdown
+                light
+                items={Object.values(ReservationStatusForMenu)
+                  .filter(status => status !== ReservationStatus.REJECTED)
+                  ?.map(value => ({
+                    label: ReservationStatusForMenuTranslate[value],
                     value,
                   }))}
-                  value={dropdownValue}
-                  onChange={setDropdownValue}
-                />
-              )}
+                value={dropdownValue}
+                onChange={value => {
+                  setBooking({ reservationStatus: value });
+                  setDropdownValue(value);
+                }}
+              />
             </div>
             <div>
               {Object.values(SORT_TYPES).map(item => (
                 <div
                   key={item.value}
                   className="flex flex-row items-center justify-between"
-                  style={{ marginBottom: px(50) }}
+                  style={{ marginBottom: px(39) }}
                 >
                   <span
                     style={{
@@ -530,14 +551,16 @@ export const ReservationPages = () => {
                   >
                     {item.label}
                   </span>
-                  <Checkbox
-                    checked={sortSelectedValue.value === item.value}
-                    value={item.value}
-                    onChange={() => {
-                      setSortSelectedValue(item);
-                      setSortShow(false);
-                    }}
-                  />
+                  <div style={{ opacity: sortSelectedValue.value === item.value ? 1 : 0.5 }}>
+                    <Checkbox
+                      checked={sortSelectedValue.value === item.value}
+                      value={item.value}
+                      onChange={() => {
+                        setSortSelectedValue(item);
+                        setSortShow(false);
+                      }}
+                    />
+                  </div>
                 </div>
               ))}
             </div>
