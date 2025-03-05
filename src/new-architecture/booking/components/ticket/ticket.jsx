@@ -63,53 +63,41 @@ export const Tiket = () => {
           <div
             className="flex flex-row justify-between"
             style={{
-              paddingTop: px(14),
+              position: 'relative',
               paddingRight: px(15),
               paddingLeft: px(15),
-              height: px(66),
-              marginBottom: px(29),
+              marginBottom: px(20),
+              marginTop: px(-8),
+              zIndex: 40,
             }}
           >
-            <button
-              className="opacity-50"
-              type="button"
-              onClick={() => {
-                // TODO: move to ???
-              }}
-            >
-              <Icon
-                type={TypesIcon.BOOKINGICON}
-                viewBox="0 0 29.01 33.31"
-                width={px(29.01)}
-                height={px(33.31)}
-              />
-            </button>
+            <Icon
+              type={TypesIcon.BOOKINGICON}
+              viewBox="0 0 29.01 33.31"
+              width={px(29.01)}
+              height={px(33.31)}
+            />
+
             <div className="flex items-end opacity-50">
               <h4
                 className="font-light"
                 style={{
                   color: 'white',
                   fontSize: px(32),
+                  marginTop: px(14),
                   zIndex: 1,
                 }}
               >
                 Билет
               </h4>
             </div>
-            <button
-              type="button"
-              className="opacity-50"
-              onClick={() => {
-                // TODO: move to ???
-              }}
-            >
-              <Icon
-                type={TypesIcon.LISTBOOKINGICON}
-                viewBox="0 0 30 30"
-                width={px(30)}
-                height={px(30)}
-              />
-            </button>
+
+            <Icon
+              type={TypesIcon.LISTBOOKINGICON}
+              viewBox="0 0 30 30"
+              width={px(30)}
+              height={px(30)}
+            />
           </div>
           <div
             style={{
@@ -169,7 +157,7 @@ export const Tiket = () => {
               </div>
               <div className="flex flex-col items-end">
                 <p
-                  className="font-light"
+                  className="font-normal"
                   style={{
                     fontSize: px(10),
                     lineHeight: px(12),
@@ -178,6 +166,7 @@ export const Tiket = () => {
                   НОМЕР БРОНИ
                 </p>
                 <p
+                  className="font-normal"
                   style={{
                     fontSize: px(20),
                     lineHeight: px(34),
@@ -192,7 +181,7 @@ export const Tiket = () => {
                 marginBottom: px(14),
               }}
             >
-              <Banner />
+              <Banner style={{ padding: `${px(10)} 0`, height: 'max-content' }} />
             </div>
             <div className="flex justify-center">
               {isUserOwnerObject === true && (
@@ -244,7 +233,7 @@ export const Tiket = () => {
                     ))}
                 </div>
               )}
-              {isUserOwnerObject === false && reservationFromId?.user?.id === user?.id ? (
+              {!isUserOwnerObject && reservationFromId?.user?.id === user?.id && (
                 <div
                   className="flex items-center justify-center"
                   style={{
@@ -258,10 +247,12 @@ export const Tiket = () => {
                     value={`${import.meta.env.VITE_REACT_APP_STATIC_URL}/booking/${objectId}/ticket/${ticketId}`}
                   />
                 </div>
-              ) : null}
+              )}
             </div>
           </div>
-          <ScrollButtonsContainer>
+          <div
+            style={{ marginTop: px(20), display: 'flex', justifyContent: 'center', gap: px(10) }}
+          >
             {isUserOwnerObject && (
               <CircleButton
                 icon={{
@@ -310,7 +301,7 @@ export const Tiket = () => {
                 />
               </>
             )}
-          </ScrollButtonsContainer>
+          </div>
         </div>
       </DraggableModal>
     </main>
