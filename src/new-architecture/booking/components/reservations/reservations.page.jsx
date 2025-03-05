@@ -206,7 +206,8 @@ export const ReservationPages = () => {
   const [sortShow, setSortShow] = useState(false);
   const [isListReservationHorisontal, setIsListReservationHorisontal] = useState(false);
   const [showCalendarModal, setShowCalendarModal] = useState(false);
-  const [dropdownValue, setDropdownValue] = useState(reservationStatus);
+  const [statusDropdownValue, setStatusDropdownValue] = useState(reservationStatus);
+  const [dropdownValue, setDropdownValue] = useState('All');
   const [sortSelectedValue, setSortSelectedValue] = useState(SORT_TYPES.TIME);
   const [showSearch, setShowSearch] = useState(false);
   const [pickerValueStart, setPickerValueStart] = useState(DefaultDate);
@@ -289,6 +290,8 @@ export const ReservationPages = () => {
       setBooking({ groupedByPinReservations: undefined });
     };
   }, [reservationStatus, setBooking]);
+
+  console.log(locations);
 
   const locationsForDropdown = useMemo(() => {
     if (!locations) return [];
@@ -533,6 +536,20 @@ export const ReservationPages = () => {
                 Сортировка
               </h4>
             </div>
+            {isUserOwnerObject && locations instanceof Object && (
+              <div style={{ marginBottom: px(-9) }}>
+                <Dropdown
+                  light
+                  items={locationsForDropdown?.map(({ name: label, id: value }) => ({
+                    label,
+                    value,
+                  }))}
+                  value={dropdownValue}
+                  onChange={setDropdownValue}
+                />
+              </div>
+            )}
+
             <div style={{ marginBottom: px(33) }}>
               <Dropdown
                 light
@@ -542,10 +559,10 @@ export const ReservationPages = () => {
                     label: ReservationStatusForMenuTranslate[value],
                     value,
                   }))}
-                value={dropdownValue}
+                value={statusDropdownValue}
                 onChange={value => {
                   setBooking({ reservationStatus: value });
-                  setDropdownValue(value);
+                  setStatusDropdownValue(value);
                 }}
               />
             </div>
@@ -567,6 +584,7 @@ export const ReservationPages = () => {
                   </span>
                   <div style={{ opacity: sortSelectedValue.value === item.value ? 1 : 0.5 }}>
                     <Checkbox
+                      margin={1}
                       checked={sortSelectedValue.value === item.value}
                       value={item.value}
                       onChange={() => {
