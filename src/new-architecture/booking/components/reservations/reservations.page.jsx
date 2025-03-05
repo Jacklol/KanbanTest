@@ -1,5 +1,6 @@
 import 'moment/locale/ru';
 
+import ad7Image from '@assets/images/ads/7.png';
 import { ClosePopupLine } from '@assets/svgs/close-popup-line';
 import { COLORS } from '@colors';
 import { Checkbox, DatePicker } from '@components';
@@ -10,7 +11,7 @@ import { areIntervalsOverlapping, endOfDay, startOfDay } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 import {
   MonthTypes,
@@ -446,9 +447,10 @@ export const ReservationPages = () => {
           <p
             className="text-center"
             style={{
+              opacity: 0.5,
               fontSize: px(15),
               color: COLORS.white,
-              marginTop: px(17),
+              marginTop: px(22),
               marginBottom: px(17),
             }}
           >
@@ -465,6 +467,18 @@ export const ReservationPages = () => {
           }
         />
       </div>
+      {formattedReservations?.length <= 0 && (
+        <section
+          style={{ marginBottom: px(95), position: 'absolute', bottom: 0 }}
+          className="home__ad home__ad--2"
+        >
+          <div className="container">
+            <Link to="/" target="_blank" className="pointer-events-none">
+              <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
+            </Link>
+          </div>
+        </section>
+      )}
 
       {sortShow && (
         <DraggableModal
