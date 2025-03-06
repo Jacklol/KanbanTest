@@ -371,7 +371,17 @@ export const SectorSelection = () => {
               const counterDaysDifference = differenceInDays(endDate, startDate);
 
               if (filterData?.seletedTariff?.type === PeriodType.TWHOUR) {
-                return moment(endDate).diff(moment(startDate), 'days') + 1;
+                const momentStartDate = moment(startDate);
+                const momentEndDate = moment(endDate);
+                const hoursAreEqual = momentStartDate.get('hour') === momentEndDate.get('hour');
+                const minutesAreEqual =
+                  momentStartDate.get('minute') === momentEndDate.get('minute');
+                const secondsAreEqual =
+                  momentStartDate.get('second') === momentEndDate.get('second');
+                const timeIsEqual = hoursAreEqual && minutesAreEqual && secondsAreEqual;
+                const daysDifference = momentEndDate.diff(moment(momentStartDate), 'days');
+                if (timeIsEqual) return daysDifference;
+                return daysDifference + 1;
               }
 
               return counterDaysDifference + 1;
