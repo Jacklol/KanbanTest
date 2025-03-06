@@ -2467,22 +2467,19 @@ export const SectorSelection = () => {
               className="flex items-center justify-center"
               style={{
                 gap: px(10),
-                paddingTop: px(20),
-                paddingBottom: px(32),
+                paddingTop: px(29),
+                paddingBottom: px(34),
               }}
             >
               <div className="flex items-center justify-center">
                 <Icon
-                  style={{
-                    opacity: '50%',
-                  }}
                   type={TypesIcon.BIGSORTWHITE}
                   width={px(24)}
                   height={px(23.61)}
                   viewBox="0 0 24 24"
                 />
               </div>
-              <h4 style={{ fontSize: px(32), lineHeight: px(43), color: 'white', opacity: '50%' }}>
+              <h4 style={{ fontSize: px(32), lineHeight: px(32), color: 'white', opacity: '50%' }}>
                 Сортировка
               </h4>
             </div>
@@ -2498,7 +2495,7 @@ export const SectorSelection = () => {
                   key={item?.value}
                   className="flex flex-row items-center justify-between"
                   style={{
-                    marginBottom: px(50),
+                    marginBottom: px(39),
                   }}
                 >
                   <span

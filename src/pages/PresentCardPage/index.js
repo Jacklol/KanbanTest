@@ -1,11 +1,10 @@
 /* eslint-disable react/jsx-no-useless-fragment */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import Picker from 'react-mobile-picker';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
 import { findCard } from '../../actions/card';
-import { cardHolderAccept, cardHolderInvite } from '../../actions/card-holder/thunks';
+import { cardHolderAccept } from '../../actions/card-holder/thunks';
 import { getProfileById } from '../../actions/profile';
 import { getEvent } from '../../api/event';
 import {
@@ -132,8 +131,6 @@ export const PresentCardPage = () => {
     month: selectionsDate?.month[currentMonth] || 'Январь',
     year: '',
   });
-
-  console.log('values', values);
 
   useEffect(() => {
     setValues(prevValues => ({ ...prevValues, year: currentYear }));

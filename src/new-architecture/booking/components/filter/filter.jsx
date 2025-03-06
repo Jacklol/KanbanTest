@@ -644,7 +644,7 @@ export const Filter = () => {
             ))}
           </Swiper>
         </div>
-        <div style={{ marginBottom: px(36) }}>
+        <div style={{ marginBottom: px(29) }}>
           <div
             className="flex items-center justify-center"
             style={{ gap: px(10), height: px(150) }}
@@ -728,7 +728,7 @@ export const Filter = () => {
             <div
               className="flex flex-row justify-between"
               style={{
-                marginBottom: px(31),
+                marginBottom: px(22),
               }}
             >
               <div className="flex items-center">
@@ -746,11 +746,12 @@ export const Filter = () => {
 
               <div className="flex flex-row">
                 <button
-                  className="font-light"
+                  className="font-normal"
                   type="button"
                   style={{
                     color: 'white',
                     fontSize: px(50),
+                    marginRight: px(19),
                   }}
                   onClick={() => {
                     if (selectedLocations?.type === LocationTypes.SERVICE && counterService > 1) {
@@ -768,13 +769,7 @@ export const Filter = () => {
                     height={px(31)}
                   />
                 </button>
-                <div
-                  className="flex items-center justify-center"
-                  style={{
-                    width: px(31),
-                    height: px(31),
-                  }}
-                >
+                <div className="flex items-center justify-center">
                   <span
                     style={{
                       color: '#0A84FE',
@@ -793,6 +788,7 @@ export const Filter = () => {
                   style={{
                     color: 'white',
                     fontSize: px(32),
+                    marginLeft: px(19),
                   }}
                   onClick={() => {
                     if (selectedLocations?.type === LocationTypes.SERVICE) {
@@ -821,7 +817,7 @@ export const Filter = () => {
               <div
                 className="flex flex-row justify-between"
                 style={{
-                  marginBottom: px(31),
+                  marginBottom: px(22),
                 }}
               >
                 <div className="flex items-center">
@@ -843,6 +839,7 @@ export const Filter = () => {
                     style={{
                       color: 'white',
                       fontSize: px(50),
+                      marginRight: px(19),
                     }}
                     onClick={() => {
                       if (counterHelpers > 0) {
@@ -860,7 +857,6 @@ export const Filter = () => {
                   <div
                     className="flex items-center justify-center"
                     style={{
-                      width: px(31),
                       height: px(31),
                     }}
                   >
@@ -880,6 +876,7 @@ export const Filter = () => {
                     style={{
                       color: 'white',
                       fontSize: px(32),
+                      marginLeft: px(19),
                     }}
                     onClick={() => {
                       if (counterHelpers < 2) {
@@ -902,7 +899,7 @@ export const Filter = () => {
               <div
                 className="flex flex-row justify-between"
                 style={{
-                  marginBottom: px(31),
+                  marginBottom: px(11),
                 }}
               >
                 <div className="flex items-center">
@@ -927,6 +924,7 @@ export const Filter = () => {
                       fontSize: px(32),
                       width: px(50),
                       height: px(50),
+                      marginRight: px(27),
                     }}
                   >
                     <Icon
@@ -952,7 +950,7 @@ export const Filter = () => {
               <div
                 className="flex flex-row justify-between"
                 style={{
-                  marginBottom: px(31),
+                  marginBottom: px(11),
                 }}
               >
                 <div className="flex items-center">
@@ -977,6 +975,7 @@ export const Filter = () => {
                       fontSize: px(32),
                       width: px(50),
                       height: px(50),
+                      marginRight: px(27),
                     }}
                   >
                     <Icon
@@ -1002,7 +1001,7 @@ export const Filter = () => {
               <div
                 className="flex flex-row justify-between"
                 style={{
-                  marginBottom: px(31),
+                  marginBottom: px(11),
                 }}
               >
                 <div className="flex items-center">
@@ -1027,6 +1026,7 @@ export const Filter = () => {
                       fontSize: px(32),
                       width: px(50),
                       height: px(50),
+                      marginRight: px(27),
                     }}
                   >
                     <Icon
@@ -1054,7 +1054,7 @@ export const Filter = () => {
                   key={item.name}
                   className="flex flex-row justify-between"
                   style={{
-                    marginBottom: px(31),
+                    marginBottom: px(11),
                   }}
                 >
                   <div className="flex items-center">
@@ -1079,6 +1079,7 @@ export const Filter = () => {
                         fontSize: px(32),
                         width: px(50),
                         height: px(50),
+                        marginRight: px(27),
                       }}
                     >
                       <Icon
@@ -1110,7 +1111,7 @@ export const Filter = () => {
                   </div>
                 </div>
               ))}
-            <div style={{ backgroundColor: 'black' }}>
+            <div style={{ backgroundColor: 'black', marginTop: px(21) }}>
               <button
                 disabled={!buttonIsActive}
                 style={{
