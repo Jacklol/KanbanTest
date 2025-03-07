@@ -99,6 +99,7 @@ export const ReservationStatusCard = ({ reserve }) => {
     <>
       <p
         style={{
+          marginTop: px(24),
           marginBottom: px(30),
           fontSize: px(10),
           lineHeight: px(14),
@@ -129,6 +130,7 @@ export const ReservationStatusCard = ({ reserve }) => {
         <div>
           <p
             style={{
+              marginTop: px(22),
               marginBottom: px(10),
               fontSize: px(10),
               lineHeight: px(14),
@@ -339,7 +341,7 @@ export const ReservationStatusCard = ({ reserve }) => {
 
   const renderCurrentSection = () => (
     <>
-      <div style={{ marginBottom: px(19) }}>
+      <div style={{ marginBottom: px(19), opacity: delayTime ? 1 : 0.3 }}>
         <Icon
           viewBox="0 0 19.901 22.643"
           width={px(34, 17)}
@@ -362,7 +364,13 @@ export const ReservationStatusCard = ({ reserve }) => {
       </p>
       <button
         type="button"
-        style={{ marginBottom: px(40), fontSize: px(15), lineHeight: px(20), color: '#ffffff' }}
+        style={{
+          marginBottom: px(43),
+          fontSize: px(15),
+          lineHeight: px(20),
+          fontWeight: 400,
+          color: delayTime ? '#ffffff' : '#0A84FE',
+        }}
         onClick={() => setIsShowPickerTime(true)}
       >
         ЗАДЕРЖКА
@@ -371,11 +379,14 @@ export const ReservationStatusCard = ({ reserve }) => {
         singleItem
         title="Время"
         show={isShowPickerTime}
-        onClose={() => setIsShowPickerTime(false)}
+        onClose={() => {
+          setIsShowPickerTime(false);
+        }}
         data={{ delay: delayPeriods }}
         onChange={({ delay }) => {
-          const newDelay = CheckoutTime[delay];
+          const newDelay = typeof delay === 'string' ? CheckoutTime[delay] : 0;
           setDelayTime(newDelay);
+
           delayReservation(reserve.id, { delay: newDelay });
         }}
         value={{ delay: delayTime }}
@@ -388,15 +399,17 @@ export const ReservationStatusCard = ({ reserve }) => {
           gap: px(6),
           marginBottom: px(13),
           fontSize: px(20),
-          lineHeight: px(27),
+          fontWeight: 400,
+          lineHeight: px(20),
           color: '#FF0A0A',
+          opacity: delayTime ? 1 : 0.3,
         }}
       >
         <span>{Math.floor(delayTime / 60)}</span>
         <span
           style={{
             fontSize: px(6),
-            lineHeight: px(13),
+            lineHeight: px(6),
             fontWeight: 400,
             color: '#05FCDD',
             opacity: 0.5,
@@ -404,11 +417,11 @@ export const ReservationStatusCard = ({ reserve }) => {
         >
           ч.
         </span>
-        <span>{delayTime % 60}</span>
+        <span>{String(delayTime % 60).padStart(2, '0')}</span>
         <span
           style={{
             fontSize: px(6),
-            lineHeight: px(13),
+            lineHeight: px(6),
             fontWeight: 400,
             color: '#05FCDD',
             opacity: 0.5,

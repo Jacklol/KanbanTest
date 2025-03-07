@@ -138,7 +138,15 @@ export const GuestCard = ({ reserve, guest }) => {
     >
       {showMainCard && (
         <>
-          <div style={{ marginTop: px(20), marginBottom: px(46), height: px(40) }}>
+          <div
+            style={{
+              marginTop: px(20),
+              marginBottom: px(46),
+              height: px(40),
+              opacity:
+                !reserve?.isCheckedIn && reserve?.status === ReservationStatus.START ? 0.3 : 1,
+            }}
+          >
             <div style={{ transform: 'rotate(90deg)', marginTop: px(4) }}>
               <ReservationPin
                 defaultOut
@@ -305,6 +313,7 @@ export const GuestCard = ({ reserve, guest }) => {
                 <div
                   className="flex flex-wrap content-between justify-between"
                   style={{
+                    width: px(100),
                     display: 'grid',
                     gridTemplateColumns: 'max-content max-content',
                     rowGap: px(21),
@@ -323,7 +332,7 @@ export const GuestCard = ({ reserve, guest }) => {
                       </a>
                     </div>
                   )}
-                  {!guest?.profile_social?.telegramLink && (
+                  {guest?.profile_social?.telegramLink && (
                     <div>
                       <a href={guest?.profile_social.telegramLink} target="_blank" rel="noreferrer">
                         <Icon
@@ -335,7 +344,7 @@ export const GuestCard = ({ reserve, guest }) => {
                       </a>
                     </div>
                   )}
-                  {!guest?.profile_social?.whatsupLink && (
+                  {guest?.profile_social?.whatsupLink && (
                     <div>
                       <a href={guest?.profile_social.whatsupLink} target="_blank" rel="noreferrer">
                         <Icon
@@ -347,7 +356,7 @@ export const GuestCard = ({ reserve, guest }) => {
                       </a>
                     </div>
                   )}
-                  {!guest?.profile_social?.viberLink && (
+                  {guest?.profile_social?.viberLink && (
                     <div>
                       <a href={guest?.profile_social.viberLink} target="_blank" rel="noreferrer">
                         <Icon
@@ -388,6 +397,7 @@ export const GuestCard = ({ reserve, guest }) => {
                     lineHeight: px(20),
                     fontWeight: 400,
                     textAlign: 'center',
+                    color: reserve?.isCheckedIn ? '#ffffff' : '#0A84FE',
                   }}
                   disabled={reserve?.isCheckedIn}
                   onClick={() => {
