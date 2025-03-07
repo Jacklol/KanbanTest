@@ -715,7 +715,8 @@ export const SectorSelection = () => {
                     const hourPromotion = objectPromotionForCurrentHour?.daysInPromotion
                       ? (objectPromotionForCurrentHour.promotion * 100).toString()
                       : null;
-                    const rawCost = selectedSector?.price || cost;
+                    const rawCost = cost;
+                    console.log('cost', selectedSector?.price, cost);
                     const costWithSaleForCurrentHour = calculateResultTariffPrice(
                       rawCost,
                       1,
@@ -1236,6 +1237,7 @@ export const SectorSelection = () => {
             newMultySelectSectorsTime = newMultySelectSectorsTime.filter(
               (value, index, self) => index === self.findIndex(t => t.time.id === value.time.id),
             );
+            console.log('new', newMultySelectSectorsTime);
             setMultySelectSectorsTime(newMultySelectSectorsTime);
           }
         }}
