@@ -371,7 +371,17 @@ export const SectorSelection = () => {
               const counterDaysDifference = differenceInDays(endDate, startDate);
 
               if (filterData?.seletedTariff?.type === PeriodType.TWHOUR) {
-                return moment(endDate).diff(moment(startDate), 'days') + 1;
+                const momentStartDate = moment(startDate);
+                const momentEndDate = moment(endDate);
+                const hoursAreEqual = momentStartDate.get('hour') === momentEndDate.get('hour');
+                const minutesAreEqual =
+                  momentStartDate.get('minute') === momentEndDate.get('minute');
+                const secondsAreEqual =
+                  momentStartDate.get('second') === momentEndDate.get('second');
+                const timeIsEqual = hoursAreEqual && minutesAreEqual && secondsAreEqual;
+                const daysDifference = momentEndDate.diff(moment(momentStartDate), 'days');
+                if (timeIsEqual) return daysDifference;
+                return daysDifference + 1;
               }
 
               return counterDaysDifference + 1;
@@ -705,7 +715,8 @@ export const SectorSelection = () => {
                     const hourPromotion = objectPromotionForCurrentHour?.daysInPromotion
                       ? (objectPromotionForCurrentHour.promotion * 100).toString()
                       : null;
-                    const rawCost = selectedSector?.price || cost;
+                    const rawCost = cost;
+                    console.log('cost', selectedSector?.price, cost);
                     const costWithSaleForCurrentHour = calculateResultTariffPrice(
                       rawCost,
                       1,
@@ -1226,6 +1237,7 @@ export const SectorSelection = () => {
             newMultySelectSectorsTime = newMultySelectSectorsTime.filter(
               (value, index, self) => index === self.findIndex(t => t.time.id === value.time.id),
             );
+            console.log('new', newMultySelectSectorsTime);
             setMultySelectSectorsTime(newMultySelectSectorsTime);
           }
         }}
