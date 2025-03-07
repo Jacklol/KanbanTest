@@ -113,8 +113,9 @@ export const Calendar = ({
   };
 
   // поменял знак с > на < чтобы в суточном тарифе был заезд одним днем а выезд другим, при нажатии на одну дату
+  // поменял знак с < на <= чтобы в суточном тарифе при одинаковом указанном времени заезда и выезда был заезд одним днем а выезд другим, при нажатии на одну дату
   const isNextDay = useMemo(
-    () => startHours * 60 + startMinutes > endHours * 60 + endMinutes,
+    () => startHours * 60 + startMinutes >= endHours * 60 + endMinutes,
     [startHours, startMinutes, endHours, endMinutes],
   );
 
