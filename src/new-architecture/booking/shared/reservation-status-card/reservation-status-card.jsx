@@ -99,7 +99,6 @@ export const ReservationStatusCard = ({ reserve }) => {
     <>
       <p
         style={{
-          marginTop: px(21),
           marginBottom: px(30),
           fontSize: px(10),
           lineHeight: px(14),
@@ -246,13 +245,13 @@ export const ReservationStatusCard = ({ reserve }) => {
 
   const renderUpcomingSection = () => (
     <>
-      <div style={{ marginBottom: px(40), opacity: 0.3 }}>
+      <div style={{ marginBottom: px(44), opacity: 0.3 }}>
         <Icon viewBox="0 0 41 41" width={px(41)} height={px(41)} type={TypesIcon.REDCLOSEMIN} />
       </div>
       <p
         aria-hidden
         className="text-[#FFFFFF] hover:text-[#0A84FE]"
-        style={{ marginBottom: px(39), fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}
+        style={{ marginBottom: px(43), fontSize: px(15), lineHeight: px(15), fontWeight: 400 }}
         onClick={() => {
           if (reserve?.status === ReservationStatus.CONFIRMED) setShowRejectAlert(true);
         }}
@@ -261,9 +260,9 @@ export const ReservationStatusCard = ({ reserve }) => {
       </p>
       <p
         style={{
-          marginBottom: px(4),
+          marginBottom: px(12),
           fontSize: px(10),
-          lineHeight: px(14),
+          lineHeight: px(10),
           color: '#ffffff',
           opacity: 0.5,
         }}
@@ -274,17 +273,16 @@ export const ReservationStatusCard = ({ reserve }) => {
         className="flex items-end"
         style={{
           gap: px(6),
-          marginBottom: px(13),
+          marginBottom: px(16),
           fontSize: px(20),
-          lineHeight: px(27),
+          lineHeight: px(20),
+          fontWeight: 400,
           color: '#ffffff',
           opacity: 0.5,
         }}
       >
         <span>{hoursUntil}</span>
-        <span style={{ fontSize: px(6), lineHeight: px(13), fontWeight: 400, color: '#05FCDD' }}>
-          ч.
-        </span>
+        <span style={{ fontSize: px(6), lineHeight: px(13), color: '#05FCDD' }}>ч.</span>
         <span>{minutesUntil}</span>
         <span style={{ fontSize: px(6), lineHeight: px(13), fontWeight: 400, color: '#05FCDD' }}>
           мин.
@@ -292,9 +290,9 @@ export const ReservationStatusCard = ({ reserve }) => {
       </p>
       <p
         style={{
-          marginBottom: px(4),
+          marginBottom: px(12),
           fontSize: px(10),
-          lineHeight: px(14),
+          lineHeight: px(10),
           color: '#ffffff',
           opacity: 0.5,
         }}
@@ -307,7 +305,8 @@ export const ReservationStatusCard = ({ reserve }) => {
           gap: px(6),
           marginBottom: px(13),
           fontSize: px(20),
-          lineHeight: px(27),
+          lineHeight: px(20),
+          fontWeight: 400,
           color: '#FF0A0A',
         }}
       >
@@ -316,7 +315,6 @@ export const ReservationStatusCard = ({ reserve }) => {
           style={{
             fontSize: px(6),
             lineHeight: px(13),
-            fontWeight: 400,
             color: '#05FCDD',
             opacity: 0.5,
           }}

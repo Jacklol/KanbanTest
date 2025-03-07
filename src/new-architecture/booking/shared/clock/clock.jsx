@@ -436,7 +436,7 @@ export const Clock = React.memo(
         {selectedPins.map(pin => (
           <ReservationPin key={pin.time} {...pin} onClick={() => onPinClick?.(pin)} />
         ))}
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transform">
+        <div className="absolute left-1/2  -translate-x-1/2  transform" style={{ top: px(94) }}>
           <div
             className="flex"
             style={{
@@ -539,7 +539,7 @@ export const Clock = React.memo(
               )}
               {single && showDate && (
                 <span
-                  className="text-right font-light uppercase leading-none text-[#05FCDD] opacity-50"
+                  className="text-right font-normal uppercase leading-none text-[#05FCDD] opacity-50"
                   style={{
                     fontSize: px(6),
                     letterSpacing: px(1.3),
@@ -616,7 +616,7 @@ export const Clock = React.memo(
                 />
               )}
               <span
-                className="font-light uppercase leading-none text-[#05FCDD] opacity-50"
+                className="font-normal uppercase leading-none text-[#05FCDD] opacity-50"
                 style={{
                   fontSize: px(6),
                   letterSpacing: px(1.3),
