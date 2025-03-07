@@ -95,7 +95,7 @@ export const ReservationPin = ({
         >
           <div
             style={{
-              transform: `rotateZ(-${angle - 90}deg)`,
+              transform: `rotateZ(${angle - 90}deg)`,
               transformOrigin: '50% 50%',
               backgroundColor: innerBackground,
               borderRadius: '100%',

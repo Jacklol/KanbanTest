@@ -26,6 +26,10 @@ export const ReservationPage = () => {
   const [showSearch, setShowSearch] = useState(false);
   const [guest, setGuest] = useState();
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   const { id, ticketId } = useParams();
 
   const navigate = useNavigate();

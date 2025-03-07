@@ -143,7 +143,7 @@ export const GuestCard = ({ reserve, guest }) => {
               <ReservationPin
                 defaultOut
                 text={guest?.name.slice(0, 1)}
-                image={`${import.meta.env?.VITE_REACT_APP_STATIC_URL}${guest.avatar.url}`}
+                image={`${import.meta.env?.VITE_REACT_APP_STATIC_URL}${guest?.avatar.url}`}
                 style={{
                   opacity:
                     reserve?.status === ReservationStatus.CONFIRMED && timeDifference < 0 ? 0.3 : 1,
