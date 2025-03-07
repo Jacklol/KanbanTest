@@ -304,37 +304,42 @@ export const GuestCard = ({ reserve, guest }) => {
               {showContactIcons && (
                 <div
                   className="flex flex-wrap content-between justify-between"
-                  style={{ width: px(118), height: px(89), paddingRight: px(9) }}
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'max-content max-content',
+                    rowGap: px(21),
+                    columnGap: px(41),
+                  }}
                 >
                   {guest?.phone && (
                     <div>
                       <a href={`tel:${guest.phone}`} target="_blank" rel="noreferrer">
                         <Icon
-                          viewBox="0 0 47 47"
-                          width={px(47)}
-                          height={px(47)}
+                          viewBox="0 0 30 30"
+                          width={px(30)}
+                          height={px(30)}
                           type={TypesIcon.PHONERED}
                         />
                       </a>
                     </div>
                   )}
-                  {guest?.profile_social?.telegramLink && (
-                    <div style={{ paddingTop: px(9) }}>
-                      <a href={guest.profile_social.telegramLink} target="_blank" rel="noreferrer">
+                  {!guest?.profile_social?.telegramLink && (
+                    <div>
+                      <a href={guest?.profile_social.telegramLink} target="_blank" rel="noreferrer">
                         <Icon
-                          viewBox="0 0 50 50"
-                          width={px(29)}
-                          height={px(29)}
+                          viewBox="0 0 30 30"
+                          width={px(30)}
+                          height={px(30)}
                           type={TypesIcon.TELEGRAM}
                         />
                       </a>
                     </div>
                   )}
-                  {guest?.profile_social?.whatsupLink && (
-                    <div style={{ paddingLeft: px(9) }}>
-                      <a href={guest.profile_social.whatsupLink} target="_blank" rel="noreferrer">
+                  {!guest?.profile_social?.whatsupLink && (
+                    <div>
+                      <a href={guest?.profile_social.whatsupLink} target="_blank" rel="noreferrer">
                         <Icon
-                          viewBox="0 0 29.865 29.999"
+                          viewBox="0 0 30 30"
                           width={px(30)}
                           height={px(30)}
                           type={TypesIcon.WHATSAPP}
@@ -342,13 +347,13 @@ export const GuestCard = ({ reserve, guest }) => {
                       </a>
                     </div>
                   )}
-                  {guest?.profile_social?.viberLink && (
+                  {!guest?.profile_social?.viberLink && (
                     <div>
-                      <a href={guest.profile_social.viberLink} target="_blank" rel="noreferrer">
+                      <a href={guest?.profile_social.viberLink} target="_blank" rel="noreferrer">
                         <Icon
-                          viewBox="0 0 28.814 31.106"
-                          width={px(28.81)}
-                          height={px(31.11)}
+                          viewBox="0 0 30 30"
+                          width={px(30)}
+                          height={px(30)}
                           type={TypesIcon.VIBERSMALL}
                         />
                       </a>
