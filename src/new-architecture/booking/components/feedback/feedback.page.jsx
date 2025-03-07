@@ -106,7 +106,7 @@ export const UserFeedbackPage = () => {
         feedback
         title="Оценка"
         fontSize={32}
-        lineHeight={43}
+        lineHeight={32}
         light
         withUserId={state?.profileId}
         paddingBottom={60}
