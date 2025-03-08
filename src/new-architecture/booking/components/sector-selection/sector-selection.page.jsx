@@ -457,6 +457,7 @@ export const SectorSelection = () => {
 
             const { withNormValue, withoutNormValue, caughtValue, helpValue, cost } =
               parseTariffPrices(selectedPriceData);
+            console.log('cost', cost, selectedPriceData);
 
             const costWithSale = calculateResultTariffPrice(
               cost,
@@ -715,7 +716,15 @@ export const SectorSelection = () => {
                     const hourPromotion = objectPromotionForCurrentHour?.daysInPromotion
                       ? (objectPromotionForCurrentHour.promotion * 100).toString()
                       : null;
-                    const rawCost = cost;
+                    let rawCost = cost;
+                    if (selectedSector) {
+                      rawCost = Number(
+                        locationSelected?.prices
+                          .find(item => item.id === selectedSector.priceId)
+                          ?.rates?.find(item => item.type === filterData?.seletedTariff?.type)
+                          ?.cost,
+                      );
+                    }
                     const costWithSaleForCurrentHour = calculateResultTariffPrice(
                       rawCost,
                       1,
