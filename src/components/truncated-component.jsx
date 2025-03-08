@@ -1,45 +1,20 @@
-/* eslint-disable unicorn/prefer-dom-node-remove */
-/* eslint-disable prefer-template */
-/* eslint-disable no-restricted-syntax */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 import { px } from '../new-architecture/utils';
 
 export const TruncatedComponent = ({ text, style }) => {
-  const [clippedText, setClippedText] = useState('');
   const [expanded, setExpanded] = useState(false);
+  const [isTruncated, setIsTruncated] = useState(false);
+  const textRef = useRef(null);
 
   useEffect(() => {
-    const container = document.createElement('div');
-    container.style.display = 'block';
-    container.style.width = px(290);
-
-    container.style.fontSize = px(15);
-    container.style.lineHeight = px(20);
-    container.style.fontWeight = 400;
-
-    container.style.maxHeight = px(60);
-    container.style.overflow = 'hidden';
-    container.textContent = text;
-
-    document.body.append(container);
-
-    if (container.scrollHeight > container.clientHeight) {
-      const words = text.split(' ');
-      let clippedWords = '';
-      for (const word of words) {
-        container.textContent = clippedWords + ' ' + word;
-        if (container.scrollHeight > container.clientHeight) {
-          break;
-        }
-        clippedWords += ' ' + word;
+    if (textRef.current) {
+      if (textRef.current.scrollHeight > textRef.current.clientHeight) {
+        setIsTruncated(true);
+      } else {
+        setIsTruncated(false);
       }
-      setClippedText(clippedWords.trim().slice(0, -10));
-    } else {
-      setClippedText(text);
     }
-
-    document.body.removeChild(container);
   }, [text]);
 
   return (
@@ -47,27 +22,67 @@ export const TruncatedComponent = ({ text, style }) => {
       {!expanded && (
         <div
           style={{
-            fontSize: px(15),
-            lineHeight: px(20),
+            position: 'relative',
+            fontSize: px(20),
+            lineHeight: px(24),
             fontWeight: 400,
             whiteSpace: 'pre-wrap',
             overflowWrap: 'break-word',
             ...style,
           }}
         >
-          {clippedText}{' '}
-          {clippedText?.length < text?.length && (
-            <span aria-hidden onClick={() => setExpanded(true)}>
-              &nbsp;...&nbsp;<u>далее</u>
+          <span
+            ref={textRef}
+            style={{
+              overflow: 'hidden',
+              display: '-webkit-box',
+              WebkitBoxOrient: 'vertical',
+              WebkitLineClamp: expanded ? 0 : 4,
+            }}
+          >
+            <span style={{ display: 'inline' }}>{text}</span>
+          </span>
+          {isTruncated && (
+            <span
+              style={{
+                position: 'absolute',
+                bottom: 0,
+                right: 0,
+                background: 'white',
+                paddingLeft: px(4),
+                whiteSpace: 'nowrap',
+                fontSize: px(20),
+                lineHeight: px(24),
+              }}
+            >
+              <span style={{ fontWeight: 'bold' }}>...</span>{' '}
+              <span
+                aria-hidden
+                onClick={() => setExpanded(true)}
+                style={{ cursor: 'pointer', textDecoration: 'underline' }}
+              >
+                далее
+              </span>
             </span>
           )}
         </div>
       )}
       {expanded && (
-        <div style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400, ...style }}>
-          {text}{' '}
-          <span aria-hidden onClick={() => setExpanded(false)}>
-            <u>скрыть</u>
+        <div
+          style={{
+            fontSize: px(20),
+            lineHeight: px(24),
+            fontWeight: 400,
+            ...style,
+          }}
+        >
+          {text}
+          <span
+            aria-hidden
+            onClick={() => setExpanded(false)}
+            style={{ cursor: 'pointer', textDecoration: 'underline' }}
+          >
+            скрыть
           </span>
         </div>
       )}

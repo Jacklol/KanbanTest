@@ -1,11 +1,13 @@
 /* eslint-disable no-console */
 import { cancelPenalty, completeReservation, surchargeReservation } from '@api/booking';
+import ad7Image from '@assets/images/ads/7.png';
 import { Checkbox, CustomAlert, Header, LoaderComponent } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
-import { addMinutes, differenceInMinutes, isBefore } from 'date-fns';
+import { differenceInMinutes, isBefore } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
+import { Link } from 'react-router-dom';
 
 import { Button, Icon, Modal } from '../../../shared';
 import { px } from '../../../utils';
@@ -23,6 +25,10 @@ export const ReservationPage = () => {
   const [isWithoutPenalty, setIsWithoutPenalty] = useState(true);
   const [showSearch, setShowSearch] = useState(false);
   const [guest, setGuest] = useState();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const { id, ticketId } = useParams();
 
@@ -162,20 +168,30 @@ export const ReservationPage = () => {
       <Header showSearch={showSearch} setShowSearch={setShowSearch} fixed />
       <main style={{ paddingTop: px(60), background: 'none' }}>
         <BlueBackground />
-        <div className="" style={{ paddingRight: px(15), paddingLeft: px(15) }}>
+        <div
+          className=""
+          style={{
+            paddingRight: px(15),
+            paddingLeft: px(15),
+            paddingBottom: px(20),
+          }}
+        >
           <div
             className="flex items-center justify-between"
-            style={{ paddingTop: px(15), paddingBottom: px(6.6) }}
+            style={{ marginTop: px(15.5), marginBottom: px(16), height: px(30) }}
           >
             <div>
               <Icon
-                viewBox="0 0 45 60"
+                viewBox="0 0 42 60"
                 type={headerIcon}
-                width={px(35)}
-                style={
-                  status === ReservationStatus.COMPLETE ? { transform: 'rotate(-156deg)' } : {}
-                }
-                height={px(45)}
+                width={px(32)}
+                style={{
+                  ...(status === ReservationStatus.COMPLETE
+                    ? { transform: 'rotate(-156deg)' }
+                    : {}),
+                  marginBottom: px(-10),
+                }}
+                height={px(42)}
                 onClick={navigateToBookingMenu}
               />
             </div>
@@ -231,7 +247,7 @@ export const ReservationPage = () => {
               </div>
             )}
           </div>
-          <div className="flex justify-between" style={{ marginBottom: px(40) }}>
+          <div className="flex justify-between" style={{ marginBottom: px(29) }}>
             <ReservationStatusCard reserve={reservationFromId} />
             <GuestCard guest={guest} reserve={reservationFromId} />
           </div>
@@ -243,6 +259,7 @@ export const ReservationPage = () => {
               style={{
                 width: '100%',
                 marginBottom: px(20),
+                marginTop: px(-9),
               }}
               height={60}
               fontSize={20}
@@ -270,6 +287,7 @@ export const ReservationPage = () => {
                 style={{
                   width: '100%',
                   marginBottom: px(20),
+                  marginTop: px(-9),
                 }}
                 height={60}
                 fontSize={20}
@@ -329,6 +347,18 @@ export const ReservationPage = () => {
             </p>
           </div>
         </div>
+        <section
+          style={{
+            marginBottom: isCheckedIn ? px(20) : px(60),
+          }}
+          className="home__ad home__ad--2"
+        >
+          <div className="container">
+            <Link to="/" target="_blank" className="pointer-events-none">
+              <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
+            </Link>
+          </div>
+        </section>
         {isCheckedIn && <ReservationFeatureList />}
 
         {showAlert && (

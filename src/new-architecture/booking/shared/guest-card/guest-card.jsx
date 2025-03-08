@@ -20,6 +20,7 @@ import { COLORS } from '../../../theme/colors';
 import { px } from '../../../utils';
 import { ReservationStatus } from '../../constants/types';
 import { useBooking } from '../../hooks';
+import { ReservationPin } from '../clock/components';
 
 const rating = [1, 2, 3, 4, 5];
 
@@ -130,7 +131,6 @@ export const GuestCard = ({ reserve, guest }) => {
       style={{
         width: px(140),
         height: px(cardHeight),
-        paddingTop: px(20),
         borderColor: COLORS.darkGrayVery,
         borderWidth: px(1),
         borderRadius: px(15),
@@ -138,8 +138,29 @@ export const GuestCard = ({ reserve, guest }) => {
     >
       {showMainCard && (
         <>
-          <div style={{ marginBottom: px(20) }}>
-            <div>
+          <div
+            style={{
+              marginTop: px(20),
+              marginBottom: px(46),
+              height: px(40),
+              opacity:
+                !reserve?.isCheckedIn && reserve?.status === ReservationStatus.START ? 0.3 : 1,
+            }}
+          >
+            <div style={{ transform: 'rotate(90deg)', marginTop: px(4) }}>
+              <ReservationPin
+                defaultOut
+                text={guest?.name.slice(0, 1)}
+                image={`${import.meta.env?.VITE_REACT_APP_STATIC_URL}${guest?.avatar.url}`}
+                style={{
+                  opacity:
+                    reserve?.status === ReservationStatus.CONFIRMED && timeDifference < 0 ? 0.3 : 1,
+                }}
+              />
+            </div>
+          </div>
+
+          {/* <div>
               <div
                 style={{
                   transform: 'rotateZ(0deg)',
@@ -209,18 +230,17 @@ export const GuestCard = ({ reserve, guest }) => {
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
+            </div> */}
           {showRegistrationSection && (
-            <div style={{ paddingTop: px(20) }} className="flex flex-col items-center">
+            <div className="flex flex-col items-center">
               <button
                 type="button"
                 onClick={() => setRegistrationModalOpen(true)}
                 className="text-[#FFFFFF] hover:text-[#0a84fe]"
                 style={{
-                  marginBottom: px(19),
+                  marginBottom: px(43),
                   fontSize: px(15),
-                  lineHeight: px(20),
+                  lineHeight: px(15),
                   fontWeight: 400,
                 }}
               >
@@ -228,9 +248,9 @@ export const GuestCard = ({ reserve, guest }) => {
               </button>
               <p
                 style={{
-                  marginBottom: px(10),
+                  marginBottom: px(11),
                   fontSize: px(10),
-                  lineHeight: px(14),
+                  lineHeight: px(10),
                   color: COLORS.white,
                   opacity: 0.5,
                 }}
@@ -239,7 +259,7 @@ export const GuestCard = ({ reserve, guest }) => {
               </p>
               <button
                 type="button"
-                style={{ gap: px(4.5), marginBottom: px(19) }}
+                style={{ gap: px(4.5), marginBottom: px(22.3) }}
                 className="flex"
                 onClick={navigateToFeedbackPage}
               >
@@ -248,7 +268,7 @@ export const GuestCard = ({ reserve, guest }) => {
                     key={item}
                     type={TypesIcon.FEEDBACKSTARGREEN}
                     width={px(15)}
-                    height={px(16)}
+                    height={px(15)}
                     fill={rank >= item - 0.5 ? COLORS.brightYellow : COLORS.white}
                     viewBox="0 0 15 16"
                   />
@@ -256,9 +276,9 @@ export const GuestCard = ({ reserve, guest }) => {
               </button>
               <p
                 style={{
-                  marginBottom: px(10),
+                  marginBottom: px(11),
                   fontSize: px(10),
-                  lineHeight: px(14),
+                  lineHeight: px(10),
                   color: COLORS.white,
                   opacity: 0.5,
                 }}
@@ -292,37 +312,43 @@ export const GuestCard = ({ reserve, guest }) => {
               {showContactIcons && (
                 <div
                   className="flex flex-wrap content-between justify-between"
-                  style={{ width: px(118), height: px(89), paddingRight: px(9) }}
+                  style={{
+                    width: px(100),
+                    display: 'grid',
+                    gridTemplateColumns: 'max-content max-content',
+                    rowGap: px(21),
+                    columnGap: px(41),
+                  }}
                 >
                   {guest?.phone && (
                     <div>
                       <a href={`tel:${guest.phone}`} target="_blank" rel="noreferrer">
                         <Icon
-                          viewBox="0 0 47 47"
-                          width={px(47)}
-                          height={px(47)}
+                          viewBox="0 0 30 30"
+                          width={px(30)}
+                          height={px(30)}
                           type={TypesIcon.PHONERED}
                         />
                       </a>
                     </div>
                   )}
                   {guest?.profile_social?.telegramLink && (
-                    <div style={{ paddingTop: px(9) }}>
-                      <a href={guest.profile_social.telegramLink} target="_blank" rel="noreferrer">
+                    <div>
+                      <a href={guest?.profile_social.telegramLink} target="_blank" rel="noreferrer">
                         <Icon
-                          viewBox="0 0 50 50"
-                          width={px(29)}
-                          height={px(29)}
+                          viewBox="0 0 30 30"
+                          width={px(30)}
+                          height={px(30)}
                           type={TypesIcon.TELEGRAM}
                         />
                       </a>
                     </div>
                   )}
                   {guest?.profile_social?.whatsupLink && (
-                    <div style={{ paddingLeft: px(9) }}>
-                      <a href={guest.profile_social.whatsupLink} target="_blank" rel="noreferrer">
+                    <div>
+                      <a href={guest?.profile_social.whatsupLink} target="_blank" rel="noreferrer">
                         <Icon
-                          viewBox="0 0 29.865 29.999"
+                          viewBox="0 0 30 30"
                           width={px(30)}
                           height={px(30)}
                           type={TypesIcon.WHATSAPP}
@@ -332,11 +358,11 @@ export const GuestCard = ({ reserve, guest }) => {
                   )}
                   {guest?.profile_social?.viberLink && (
                     <div>
-                      <a href={guest.profile_social.viberLink} target="_blank" rel="noreferrer">
+                      <a href={guest?.profile_social.viberLink} target="_blank" rel="noreferrer">
                         <Icon
-                          viewBox="0 0 28.814 31.106"
-                          width={px(28.81)}
-                          height={px(31.11)}
+                          viewBox="0 0 30 30"
+                          width={px(30)}
+                          height={px(30)}
                           type={TypesIcon.VIBERSMALL}
                         />
                       </a>
@@ -351,6 +377,7 @@ export const GuestCard = ({ reserve, guest }) => {
               <div>
                 <p
                   style={{
+                    marginTop: px(-25),
                     marginBottom: px(39),
                     fontSize: px(10),
                     lineHeight: px(14),
@@ -370,6 +397,7 @@ export const GuestCard = ({ reserve, guest }) => {
                     lineHeight: px(20),
                     fontWeight: 400,
                     textAlign: 'center',
+                    color: reserve?.isCheckedIn ? '#ffffff' : '#0A84FE',
                   }}
                   disabled={reserve?.isCheckedIn}
                   onClick={() => {
