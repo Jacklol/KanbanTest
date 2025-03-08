@@ -24,6 +24,7 @@ import {
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
+import { PeriodType } from '@/new-architecture/booking/constants/types';
 import { useBooking } from '@/new-architecture/booking/hooks';
 
 import { useDidMountEffect } from '../../../hooks';
@@ -337,7 +338,7 @@ export const Calendar = ({
     if (Array.isArray(reservations)) {
       // eslint-disable-next-line no-restricted-syntax
       for (const reservation of reservations) {
-        if (reservation?.priceRate?.type === 'TWHOUR') {
+        if (reservation?.priceRate?.type === PeriodType.TWHOUR) {
           const { startDate: reservationStartDate } = reservation;
           if (reservationStartDate) {
             const currentStartDate = setHours(reservationStartDate, 0);

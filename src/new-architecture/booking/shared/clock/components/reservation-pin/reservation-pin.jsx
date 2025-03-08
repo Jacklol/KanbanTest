@@ -1,9 +1,10 @@
+/* eslint-disable jsx-a11y/click-events-have-key-events */
 import React, { useMemo } from 'react';
 
 import { px } from '../../../../../utils';
 
 const RADIUS = 145;
-const DISTANCE = 0.8;
+const DISTANCE = 0.75;
 
 const COLORS = {
   delayed: '#FF0000',
@@ -18,7 +19,7 @@ export const ReservationPin = ({
   image,
   text,
   number,
-
+  defaultOut = false,
   onClick,
   notAbsolute,
   reservations,
@@ -30,13 +31,13 @@ export const ReservationPin = ({
     return ((hours * 60 + minutes) / 720) * 360;
   }, [time]);
 
-  const out = reservations?.length === 1 ? reservations?.[0].out : false;
+  const out = reservations?.length === 1 ? reservations?.[0].out : defaultOut;
   const delayed = reservations?.length === 1 ? reservations?.[0].delayed : false;
 
   const [x, y] = useMemo(
     () => [
       RADIUS + RADIUS * Math.cos(((angle - 90) * Math.PI) / 180) * DISTANCE - 16,
-      RADIUS + RADIUS * Math.sin(((angle - 90) * Math.PI) / 180) * DISTANCE - 19.25,
+      RADIUS + RADIUS * Math.sin(((angle - 90) * Math.PI) / 180) * DISTANCE - 17,
     ],
     [angle],
   );
@@ -47,52 +48,70 @@ export const ReservationPin = ({
 
   return (
     <div
-      style={{
-        position: 'relative',
-        width: px(41),
-        height: px(32),
-      }}
+      style={
+        time
+          ? {
+              left: px(x),
+              transform: `rotateZ(${angle - 90}deg)`,
+              transformOrigin: '50% 50%',
+              top: px(y),
+              position: notAbsolute ? 'static' : 'absolute',
+            }
+          : {}
+      }
     >
       <div
         style={{
-          position: 'absolute',
-          right: px(-5),
-          top: '50%',
-          width: 0,
-          height: 0,
-          borderLeft: `${px(14)} solid transparent`,
-          borderRight: `${px(14)} solid transparent`,
-          borderBottom: `${px(17)} solid ${backgroundColor}`,
-          transform: 'translateY(-50%) rotate(90deg)',
-        }}
-      />
-      <div
-        style={{
-          backgroundColor,
-          borderRadius: '100%',
-          width: px(32),
-          height: px(32),
-          padding: px(1),
           position: 'relative',
-          zIndex: 2,
+          width: px(41),
+          height: px(32),
+          ...style,
         }}
+        onClick={onClick}
       >
         <div
           style={{
-            backgroundColor: innerBackground,
+            position: 'absolute',
+            right: px(-5),
+            top: '50%',
+            width: 0,
+            height: 0,
+            borderLeft: `${px(14)} solid transparent`,
+            borderRight: `${px(14)} solid transparent`,
+            borderBottom: `${px(17)} solid ${backgroundColor}`,
+            transform: 'translateY(-50%) rotate(90deg)',
+          }}
+        />
+        <div
+          style={{
+            backgroundColor: circleBackground,
             borderRadius: '100%',
-            overflow: 'hidden',
-            height: '100%',
-            fontSize: px(15),
-            fontWeight: 400,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
+            width: px(32),
+            height: px(32),
+            padding: px(1),
+            position: 'relative',
+            zIndex: 2,
           }}
         >
-          {text && !number && !image && <span>{text}</span>}
-          {number && !image && <span style={{ color: 'black' }}>{number}</span>}
-          {image && <img className="h-full w-full" src={image} alt="pin" />}
+          <div
+            style={{
+              transform: `rotateZ(${angle - 90}deg)`,
+              transformOrigin: '50% 50%',
+              backgroundColor: innerBackground,
+              borderRadius: '100%',
+              overflow: 'hidden',
+              height: '100%',
+              fontSize: px(15),
+              fontWeight: 400,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            {text && !number && !image && <span>{text}</span>}
+            {number && !image && <span style={{ color: 'black' }}>{number}</span>}
+            {image && <img className="h-full w-full" src={image} alt="pin" />}
+          </div>
         </div>
       </div>
     </div>
