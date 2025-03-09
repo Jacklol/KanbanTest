@@ -52,6 +52,17 @@ export const BookableObject = () => {
     return tz ? toZonedTime(date, tz) : new Date(date);
   };
 
+  const selectedLocation = locations?.find(location => location.id === selectedLocationId);
+  console.log('selectedLocation', selectedLocation);
+
+  const allowanceSectionGroup = selectedLocation?.allowanceSectionGroups.find(allowanceGroup =>
+    selectedLocation.sections.some(
+      section => section.sectionAllowanceGroupId === allowanceGroup.id,
+    ),
+  );
+
+  console.log('allowanceSectionGroup', allowanceSectionGroup);
+
   const previewObjectDataLocation =
     locationState?.previewObjectData === undefined ? null : locationState?.previewObjectData;
 
@@ -172,7 +183,11 @@ export const BookableObject = () => {
         value: TarifsTypes[priceRate?.type] ?? '-',
         color: 'white',
       },
-      saleType: { title: 'СКИДКА', value: clubCard?.name ?? '-', color: 'white' },
+      saleType: {
+        title: 'СКИДКА',
+        value: allowanceSectionGroup?.discounts.include('card') ? clubCard?.name : '-',
+        color: 'white',
+      },
       prepayment: {
         title: 'ПРЕДОПЛАТА',
         value: prepayment ?? '-',
@@ -300,6 +315,27 @@ export const BookableObject = () => {
       )
     : '-';
 
+  const retentionRate = 100 - (refundAmountPersentahe?.replaceAll('%', '') ?? 0);
+
+  const getRetentionRariff = () => {
+    if (status === ReservationStatus.REJECTED) {
+      return 'ОТКАЗ';
+    }
+    if (retentionRate + 95 === 100) {
+      return `120 ч.`;
+    }
+    if (retentionRate === 25) {
+      return `72 ч.`;
+    }
+    if (retentionRate === 50) {
+      return `24 ч.`;
+    }
+    if (retentionRate === 0) {
+      return `24 ч.`;
+    }
+    return '-';
+  };
+
   const dataPaymentBack = useMemo(
     // TODO: send Data Form server about payment back
     () => ({
@@ -316,11 +352,11 @@ export const BookableObject = () => {
       },
       retentionRariff: {
         title: 'ТАРИФ УДЕРЖАНИЕ',
-        value: 'День в День / 48 ч. / 7 сут. / Стандарт -',
+        value: getRetentionRariff(),
       },
       retentionRate: {
         title: '% УДЕРЖАНИЯ',
-        value: 100 - (refundAmountPersentahe?.replaceAll('%', '') ?? 0),
+        value: retentionRate,
       },
       retentionSumm: { title: 'СУММА УДЕРЖАНИЯ (₽)', value: prePayCost - returnAmount },
       forPayment: { title: 'К ОПЛАТЕ (₽)', value: returnAmount },
@@ -339,7 +375,7 @@ export const BookableObject = () => {
       bookedByUser?.surname,
       id,
       prePayCost,
-      refundAmountPersentahe,
+      retentionRate,
       returnAmount,
       status,
       valueDate,
