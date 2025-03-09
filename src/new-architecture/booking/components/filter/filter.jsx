@@ -751,7 +751,7 @@ export const Filter = () => {
                   style={{
                     color: 'white',
                     fontSize: px(50),
-                    marginRight: px(19),
+                    marginRight: px(10),
                   }}
                   onClick={() => {
                     if (selectedLocations?.type === LocationTypes.SERVICE && counterService > 1) {
@@ -775,6 +775,8 @@ export const Filter = () => {
                       color: '#0A84FE',
                       fontSize: px(32),
                       lineHeight: px(38),
+                      minWidth: px(36),
+                      textAlign: 'center',
                     }}
                   >
                     {selectedLocations?.type === LocationTypes.SERVICE
@@ -788,7 +790,7 @@ export const Filter = () => {
                   style={{
                     color: 'white',
                     fontSize: px(32),
-                    marginLeft: px(19),
+                    marginLeft: px(10),
                   }}
                   onClick={() => {
                     if (selectedLocations?.type === LocationTypes.SERVICE) {
@@ -839,7 +841,7 @@ export const Filter = () => {
                     style={{
                       color: 'white',
                       fontSize: px(50),
-                      marginRight: px(19),
+                      marginRight: px(10),
                     }}
                     onClick={() => {
                       if (counterHelpers > 0) {
@@ -865,6 +867,8 @@ export const Filter = () => {
                         color: '#0A84FE',
                         fontSize: px(32),
                         lineHeight: px(38),
+                        minWidth: px(36),
+                        textAlign: 'center',
                       }}
                     >
                       {counterHelpers}
@@ -876,7 +880,7 @@ export const Filter = () => {
                     style={{
                       color: 'white',
                       fontSize: px(32),
-                      marginLeft: px(19),
+                      marginLeft: px(10),
                     }}
                     onClick={() => {
                       if (counterHelpers < 2) {

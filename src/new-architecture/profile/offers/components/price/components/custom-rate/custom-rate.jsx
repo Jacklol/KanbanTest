@@ -76,7 +76,7 @@ export const CustomRate = ({ customRate, index }) => {
   };
 
   const handleValueChange = value => {
-    updateCustomRate({ value });
+    updateCustomRate({ value: value ?? '0' });
   };
 
   const handleDelete = async () => {
@@ -144,7 +144,7 @@ export const CustomRate = ({ customRate, index }) => {
           show={showPicker}
           onClose={() => setShowPicker(false)}
           onClick={handleValueChange}
-          value={customRates?.[index]?.value}
+          value={customRates?.[index]?.value ?? '0'}
           button
           isLine
         />
