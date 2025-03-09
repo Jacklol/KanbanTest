@@ -504,7 +504,10 @@ export const PriceInfo = ({
                           show={item.show}
                           onClose={() => item.setShow(false)}
                           onClick={vl =>
-                            setCurrentPriceGroup({ ...currentPriceGroup, ...{ [item.value]: vl } })
+                            setCurrentPriceGroup({
+                              ...currentPriceGroup,
+                              ...{ [item.value]: vl ?? 0 },
+                            })
                           }
                           value={value}
                           button
@@ -611,7 +614,7 @@ export const PriceInfo = ({
                           onClick={vl =>
                             setCurrentPriceGroup({
                               ...currentPriceGroup,
-                              ...{ [item.value]: vl },
+                              ...{ [item.value]: vl ?? 0 },
                             })
                           }
                           value={value}
@@ -622,19 +625,18 @@ export const PriceInfo = ({
                     </div>
                   );
                 })}
-              {/* <div
+              <div
                 aria-hidden
                 style={{
                   color: '#0a84fe',
                   fontSize: px(15),
                   lineHeight: px(20),
-                  marginBottom: px(40),
                 }}
                 className="font-normal"
                 onClick={() => setShowAddTariff(true)}
               >
                 Добавить тариф
-              </div> */}
+              </div>
 
               <div
                 style={{
@@ -773,7 +775,7 @@ export const PriceInfo = ({
                     show={item.show}
                     onClose={() => item.setShow(false)}
                     onClick={vl => {
-                      setCurrentPriceGroup({ ...currentPriceGroup, ...{ [item.value]: vl } });
+                      setCurrentPriceGroup({ ...currentPriceGroup, ...{ [item.value]: vl ?? 0 } });
                       updateProfile();
                     }}
                     value={currentPriceGroup[item.value]}
