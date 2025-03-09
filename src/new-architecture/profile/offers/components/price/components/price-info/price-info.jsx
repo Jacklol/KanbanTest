@@ -157,6 +157,11 @@ export const PriceInfo = ({
     setShowCheckoutPenalty,
   });
 
+  console.log(
+    'tariffForFirstGuest',
+    tariffForFirstGuest?.slice().sort((a, b) => a.id - b.id),
+  );
+
   const objectOnTheCoast = getObjectOnTheCoast({
     showCost,
     setShowcost,
@@ -401,21 +406,27 @@ export const PriceInfo = ({
             </p>
             <div
               style={{
+                display: 'grid',
+                gridAutoFlow: 'row',
+                gridAutoRows: 'max-content',
                 gap: px(14),
               }}
               className="flex  flex-col justify-center"
             >
               {tariffForFirstGuest
-                ?.filter(item => item.isCheckbox)
-                ?.map(item => {
+                ?.slice()
+                .sort((a, b) => a.id - b.id)
+                .filter(
+                  item =>
+                    item.title !== 'Наценка на выходные' &&
+                    item.title !== 'Штраф за поздний выезд (1 час)',
+                )
+                .map(item => {
                   const isSelected = currentPriceGroup?.[item.checkedValue];
                   const value = currentPriceGroup[item.value];
                   return (
                     <div key={item.id} className="flex">
-                      <div
-                        className="flex w-full  items-center justify-between "
-                        style={{ marginBottom: item.id === 2 ? px(40) : 0 }}
-                      >
+                      <div className="flex w-full  items-center justify-between ">
                         <div
                           style={{
                             width: px(item?.isCheckbox && 169),
@@ -506,7 +517,112 @@ export const PriceInfo = ({
               {currentCustomRates?.map((item, index) => (
                 <CustomRate key={item.id} customRate={item} index={index} />
               ))}
-              <div
+
+              {tariffForFirstGuest
+                ?.slice()
+                .sort((a, b) => a.id - b.id)
+                .filter(
+                  item =>
+                    item.title === 'Наценка на выходные' ||
+                    item.title === 'Штраф за поздний выезд (1 час)',
+                )
+                .map(item => {
+                  const isSelected = currentPriceGroup?.[item.checkedValue];
+                  const value = currentPriceGroup[item.value];
+                  return (
+                    <div key={item.id} className="flex">
+                      <div className="flex w-full items-center justify-between">
+                        <div
+                          style={{
+                            width: px(item?.isCheckbox && 169),
+                            fontSize: px(15),
+                            lineHeight: px(20),
+                          }}
+                          className="font-normal"
+                        >
+                          {item.title}
+                        </div>
+                        <div
+                          style={{
+                            width: px(item?.isCheckbox && 121),
+                          }}
+                          className={`flex items-center ${item?.isCheckbox && 'justify-between'} `}
+                        >
+                          {item?.isCheckbox && (
+                            <div
+                              aria-hidden
+                              onClick={() => {
+                                handleTariffSelect(item.id);
+                              }}
+                              className={` cursor-pointer ${
+                                isSelected
+                                  ? 'bg-[#0a84fe]'
+                                  : 'border-[1px] border-solid border-[#000] bg-white'
+                              }`}
+                              style={{
+                                width: px(17),
+                                height: px(17),
+                              }}
+                            />
+                          )}
+                          <div
+                            onClick={() => {
+                              item.setShow(true);
+                            }}
+                            onKeyDown={() => {
+                              item.setShow(true);
+                            }}
+                            style={{
+                              fontSize: px(20),
+                              lineHeight: px(26),
+                              color:
+                                isSelected || (value && value !== '0' && value !== '0%')
+                                  ? '#0a84fe'
+                                  : 'black',
+                            }}
+                            className="font-normal"
+                          >
+                            {item.value === 'weekendExtraCharge' ? value || '0%' : value || '0'}
+                          </div>
+                        </div>
+                      </div>
+                      {item.title === 'Наценка на выходные' ? (
+                        <Picker
+                          singleItem
+                          title="Наценка на выходные"
+                          show={item.show}
+                          onClose={() => item.setShow(false)}
+                          data={{
+                            weekendExtraCharge: interestData.interest,
+                          }}
+                          onChange={({ weekendExtraCharge }) =>
+                            setCurrentPriceGroup({ weekendExtraCharge })
+                          }
+                          value={value || '0 %'}
+                          button
+                          isLine
+                        />
+                      ) : (
+                        <PickerInput
+                          singleItem
+                          title="Стоимость. Цена"
+                          show={item.show}
+                          onClose={() => item.setShow(false)}
+                          onClick={vl =>
+                            setCurrentPriceGroup({
+                              ...currentPriceGroup,
+                              ...{ [item.value]: vl },
+                            })
+                          }
+                          value={value}
+                          button
+                          isLine
+                        />
+                      )}
+                    </div>
+                  );
+                })}
+              {/* <div
                 aria-hidden
                 style={{
                   color: '#0a84fe',
@@ -518,7 +634,7 @@ export const PriceInfo = ({
                 onClick={() => setShowAddTariff(true)}
               >
                 Добавить тариф
-              </div>
+              </div> */}
 
               <div
                 style={{
@@ -528,16 +644,17 @@ export const PriceInfo = ({
                 <p
                   style={{
                     fontSize: px(15),
-                    lineHeight: px(20),
+                    lineHeight: px(15),
+                    marginBottom: px(5),
                   }}
-                  className="font-normal opacity-50"
+                  className="opacity-59 font-normal"
                 >
                   Предельное время позднего выезда
                 </p>
                 <p
                   style={{
                     fontSize: px(15),
-                    lineHeight: px(20),
+                    lineHeight: px(15),
                   }}
                   className="font-normal opacity-50"
                 >
@@ -549,7 +666,7 @@ export const PriceInfo = ({
                   style={{
                     fontSize: px(20),
                     lineHeight: px(26),
-                    paddingBottom: px(3),
+                    paddingTop: px(6),
                   }}
                   className="inline-block border-b-[1px] border-solid border-black border-opacity-30 font-normal"
                   onClick={() => setShowCheckoutTimeLimit(true)}
