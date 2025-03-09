@@ -132,16 +132,18 @@ function filterReservations(
       }
 
       if (calendarStartDate && calendarEndDate) {
-        isFound = areIntervalsOverlapping(
-          {
-            start: calendarStartDate,
-            end: calendarEndDate,
-          },
-          {
-            start: zonedStartDate,
-            end: zonedEndDate,
-          },
-        );
+        isFound =
+          isFound &&
+          areIntervalsOverlapping(
+            {
+              start: calendarStartDate,
+              end: calendarEndDate,
+            },
+            {
+              start: zonedStartDate,
+              end: zonedEndDate,
+            },
+          );
       }
 
       return isFound;
