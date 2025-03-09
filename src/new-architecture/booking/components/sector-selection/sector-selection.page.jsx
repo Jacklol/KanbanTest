@@ -457,6 +457,7 @@ export const SectorSelection = () => {
 
             const { withNormValue, withoutNormValue, caughtValue, helpValue, cost } =
               parseTariffPrices(selectedPriceData);
+            console.log('cost', cost, selectedPriceData);
 
             const costWithSale = calculateResultTariffPrice(
               cost,
@@ -715,8 +716,15 @@ export const SectorSelection = () => {
                     const hourPromotion = objectPromotionForCurrentHour?.daysInPromotion
                       ? (objectPromotionForCurrentHour.promotion * 100).toString()
                       : null;
-                    const rawCost = cost;
-                    console.log('cost', selectedSector?.price, cost);
+                    let rawCost = cost;
+                    if (selectedSector) {
+                      rawCost = Number(
+                        locationSelected?.prices
+                          .find(item => item.id === selectedSector.priceId)
+                          ?.rates?.find(item => item.type === filterData?.seletedTariff?.type)
+                          ?.cost,
+                      );
+                    }
                     const costWithSaleForCurrentHour = calculateResultTariffPrice(
                       rawCost,
                       1,
@@ -824,10 +832,12 @@ export const SectorSelection = () => {
             reservedStatus !== 'CANCELLED' &&
             reservedStatus !== 'REJECTED'
           ) {
+            const reservedStartDateParsed = moment(reservedStartDate);
+            const reservedEndDateParsed = moment(reservedEndDate);
             return areIntervalsOverlapping(
               {
-                start: reservedStartDate,
-                end: reservedEndDate,
+                start: reservedStartDateParsed,
+                end: reservedEndDateParsed,
               },
               {
                 start: startDate,
@@ -1237,7 +1247,6 @@ export const SectorSelection = () => {
             newMultySelectSectorsTime = newMultySelectSectorsTime.filter(
               (value, index, self) => index === self.findIndex(t => t.time.id === value.time.id),
             );
-            console.log('new', newMultySelectSectorsTime);
             setMultySelectSectorsTime(newMultySelectSectorsTime);
           }
         }}
