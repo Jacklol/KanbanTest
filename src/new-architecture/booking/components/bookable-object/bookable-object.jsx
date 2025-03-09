@@ -52,6 +52,17 @@ export const BookableObject = () => {
     return tz ? toZonedTime(date, tz) : new Date(date);
   };
 
+  const selectedLocation = locations?.find(location => location.id === selectedLocationId);
+  console.log('selectedLocation', selectedLocation);
+
+  const allowanceSectionGroup = selectedLocation?.allowanceSectionGroups.find(allowanceGroup =>
+    selectedLocation.sections.some(
+      section => section.sectionAllowanceGroupId === allowanceGroup.id,
+    ),
+  );
+
+  console.log('allowanceSectionGroup', allowanceSectionGroup);
+
   const previewObjectDataLocation =
     locationState?.previewObjectData === undefined ? null : locationState?.previewObjectData;
 
@@ -172,7 +183,11 @@ export const BookableObject = () => {
         value: TarifsTypes[priceRate?.type] ?? '-',
         color: 'white',
       },
-      saleType: { title: 'СКИДКА', value: clubCard?.name ?? '-', color: 'white' },
+      saleType: {
+        title: 'СКИДКА',
+        value: allowanceSectionGroup?.discounts.include('card') ? clubCard?.name : '-',
+        color: 'white',
+      },
       prepayment: {
         title: 'ПРЕДОПЛАТА',
         value: prepayment ?? '-',
