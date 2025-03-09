@@ -318,6 +318,7 @@ export const BookableObject = () => {
     if (retentionRate === 0) {
       return `24 ч.`;
     }
+    return '-';
   };
 
   const dataPaymentBack = useMemo(
