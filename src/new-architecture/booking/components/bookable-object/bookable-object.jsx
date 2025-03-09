@@ -185,7 +185,7 @@ export const BookableObject = () => {
       },
       saleType: {
         title: 'СКИДКА',
-        value: allowanceSectionGroup?.discounts.include('card') ? clubCard?.name : '-',
+        value: allowanceSectionGroup?.discounts?.include('card') ? clubCard?.name : '-',
         color: 'white',
       },
       prepayment: {
