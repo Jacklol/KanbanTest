@@ -1,4 +1,3 @@
-/* eslint-disable no-unsafe-optional-chaining */
 import React, { useEffect, useState } from 'react';
 import Picker from 'react-mobile-picker';
 import { useLocation } from 'react-router';
@@ -33,6 +32,7 @@ export const DatePicker = ({
   onSubmit,
   defaultValue = {},
   isData,
+  withoutPreviousDates,
 }) => {
   const { pathname } = useLocation();
   const [internalValue, setInternalValue] = useState(defaultValue);
@@ -47,6 +47,48 @@ export const DatePicker = ({
   }, [defaultValue, internalValue]);
 
   const modifierData = isDate && !isData ? getData(pickerValue) : data;
+
+  if (withoutPreviousDates && modifierData) {
+    const today = new Date();
+    const monthMap = {
+      Январь: 0,
+      Февраль: 1,
+      Март: 2,
+      Апрель: 3,
+      Май: 4,
+      Июнь: 5,
+      Июль: 6,
+      Август: 7,
+      Сентябрь: 8,
+      Октябрь: 9,
+      Ноябрь: 10,
+      Декабрь: 11,
+    };
+    const selectedYear =
+      pickerValue && pickerValue.year ? Number(pickerValue.year) : today.getFullYear();
+
+    if (modifierData.year) {
+      modifierData.year = modifierData.year.filter(y => Number(y) >= today.getFullYear());
+    }
+
+    if (modifierData.month && selectedYear === today.getFullYear()) {
+      modifierData.month = modifierData.month.filter(m => monthMap[m] >= today.getMonth());
+    }
+
+    if (modifierData.day) {
+      const selectedMonthName =
+        pickerValue && pickerValue.month
+          ? pickerValue.month
+          : modifierData.month && modifierData.month[0];
+      const selectedMonthIndex =
+        monthMap[selectedMonthName] === undefined ? today.getMonth() : monthMap[selectedMonthName];
+      if (selectedYear === today.getFullYear() && selectedMonthIndex === today.getMonth()) {
+        modifierData.day = modifierData.day.filter(d => Number(d) >= today.getDate());
+      }
+    }
+  }
+
+  console.log('modifierData', modifierData);
 
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const [type, setType] = useState('');

@@ -245,6 +245,7 @@ export const PresentCardPage = () => {
             periodData?.year,
           )}
           setPickerValue={onChangeValue}
+          withoutPreviousDates
           pickerValue={values}
           buttonTitle="Применить"
         />
