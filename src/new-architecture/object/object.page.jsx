@@ -288,25 +288,24 @@ export const ObjectPage = () => {
                     {object?.name || ''}
                   </p>
                 </div>
-                {(object?.EventContact?.country || object?.EventContact?.district) && (
-                  <p
-                    style={{
-                      marginBottom: px(10),
-                      gap: px(5),
-                      fontSize: px(15),
-                      lineHeight: px(20),
-                      paddingLeft: px(15),
-                      paddingRight: px(15),
-                    }}
-                    className="... overflow-hidden text-ellipsis whitespace-nowrap text-center"
-                  >
-                    <span>{object?.EventContact?.country || ''}</span>
-                    {object?.EventContact?.country && object?.EventContact?.district && (
-                      <span> / </span>
-                    )}
-                    <span>{object?.EventContact?.district || ''}</span>
-                  </p>
-                )}
+                <p
+                  style={{
+                    marginBottom: px(10),
+                    gap: px(5),
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                    minHeight: px(20),
+                    paddingLeft: px(15),
+                    paddingRight: px(15),
+                  }}
+                  className="... overflow-hidden text-ellipsis whitespace-nowrap text-center"
+                >
+                  <span>{object?.EventContact?.country || ''}</span>
+                  {object?.EventContact?.country && object?.EventContact?.district && (
+                    <span> / </span>
+                  )}
+                  <span>{object?.EventContact?.district || ''}</span>
+                </p>
 
                 <div
                   className="flex items-center justify-center font-normal text-[#39CA1C]"

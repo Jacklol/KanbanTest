@@ -177,23 +177,22 @@ export const GuidePage = () => {
             >
               {cabinet?.name || ''}
             </p>
-            {cabinet?.contact?.country && (
-              <p
-                className="... overflow-hidden text-ellipsis whitespace-nowrap text-center"
-                style={{
-                  marginBottom: px(10),
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  paddingLeft: px(15),
-                  paddingRight: px(15),
-                  textAlign: 'center',
-                }}
-              >
-                <span>{cabinet?.contact?.country || ''}</span>
-                {cabinet?.contact?.country && cabinet?.contact?.district && <span> / </span>}
-                <span>{cabinet?.contact?.district || ''}</span>
-              </p>
-            )}
+            <p
+              className="... overflow-hidden text-ellipsis whitespace-nowrap text-center"
+              style={{
+                marginBottom: px(10),
+                fontSize: px(15),
+                lineHeight: px(20),
+                minHeight: px(20),
+                paddingLeft: px(15),
+                paddingRight: px(15),
+                textAlign: 'center',
+              }}
+            >
+              <span>{cabinet?.contact?.country || ''}</span>
+              {cabinet?.contact?.country && cabinet?.contact?.district && <span> / </span>}
+              <span>{cabinet?.contact?.district || ''}</span>
+            </p>
             <div
               className="flex items-center justify-center font-normal text-[#39CA1C]"
               style={{
