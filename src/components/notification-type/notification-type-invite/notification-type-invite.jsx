@@ -40,6 +40,9 @@ export const NotificationTypeInvite = ({ item }) => {
       console.error('Произошла ошибка:', error.message);
     }
   };
+
+  console.log('item', item);
+
   return (
     <div className="flex w-full flex-col items-start justify-start">
       <p className="w-full break-words">

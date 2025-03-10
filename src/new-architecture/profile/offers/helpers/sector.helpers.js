@@ -13,6 +13,8 @@ export const objectToArray = obj =>
   Object?.keys(obj)?.filter(key => key !== 'id' && key !== 'number');
 
 export const mapSectorToFields = (sector, locations, selectedLocationId) => {
+  console.log('mapSectorToFields', sector);
+
   const def = INITIAL_STATE?.sectorFields;
   const location = locations?.find(loc => loc.id === selectedLocationId);
 
@@ -110,13 +112,14 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
       const { cost, caughtValue, helpValue, withNormValue, withoutNormValue } = rate;
       return cost || caughtValue || helpValue || withNormValue || withoutNormValue;
     });
+
     if (validRates.length === 0) return;
 
     const rateValues = validRates.map(rate => {
       const { cost, caughtValue, helpValue, withNormValue, withoutNormValue } = rate;
       return Math.min(
         ...[
-          Number(cost),
+          Number(cost.replace('%', '')),
           Number(caughtValue),
           Number(helpValue),
           Number(withNormValue),
@@ -124,6 +127,7 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
         ].filter(val => val !== 0),
       );
     });
+
     return Math.min(...rateValues);
   };
 

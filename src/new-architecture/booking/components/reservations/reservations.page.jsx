@@ -70,6 +70,8 @@ function filterByReservationStatus(item, reservationStatus, today) {
   const zonedStartDate = ISOToZonedTime(startDate, timeZone);
   const zonedEndDate = ISOToZonedTime(endDate, timeZone);
 
+  console.log('item', item);
+
   if (
     status === ReservationStatus.PENDING ||
     type === ReservetionsTypes.PAUSE ||
@@ -97,8 +99,14 @@ function filterByReservationStatus(item, reservationStatus, today) {
     if (status !== ReservationStatus.START) {
       return false;
     }
-    const startOfToday = startOfDay(zonedEndDate);
-    const endOfToday = endOfDay(zonedStartDate);
+
+    const startOfToday = startOfDay(zonedToday);
+    const endOfToday = endOfDay(zonedToday);
+
+    console.log('zonedToday', zonedToday);
+
+    console.log('zonedStartDate', zonedStartDate, startOfToday);
+    console.log('zonedStartDate', zonedStartDate, endOfToday);
 
     return areIntervalsOverlapping(
       { start: zonedStartDate, end: zonedStartDate },
@@ -128,6 +136,9 @@ function filterReservations(
       const calendarEndDate = calendarData.endDate;
 
       console.log('isFound', isFound);
+      console.log('sections?.[0]?.locationId', sections?.[0]?.locationId);
+
+      console.log('dropdownValue', dropdownValue);
 
       if (dropdownValue && dropdownValue !== 'All') {
         isFound = isFound && sections?.[0]?.locationId === dropdownValue;
@@ -299,8 +310,6 @@ export const ReservationPages = () => {
     };
   }, [reservationStatus, setBooking]);
 
-  console.log(locations);
-
   const locationsForDropdown = useMemo(() => {
     if (!locations) return [];
     const list = [...locations];
@@ -320,8 +329,6 @@ export const ReservationPages = () => {
       today,
     );
 
-    console.log('filtered', filtered);
-
     const sorted = sortReservations(filtered, sortSelectedValue);
 
     return mapReservations(sorted);
@@ -336,9 +343,6 @@ export const ReservationPages = () => {
     today,
     sortSelectedValue,
   ]);
-  console.log('reservationStatus', reservationStatus);
-
-  console.log('formattedReservations', formattedReservations);
 
   useEffect(() => {
     if (calendarData.startDate && calendarData.endDate) {
