@@ -119,7 +119,7 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
       const { cost, caughtValue, helpValue, withNormValue, withoutNormValue } = rate;
       return Math.min(
         ...[
-          Number(cost.replace('%', '')),
+          Number(cost?.replace('%', '')),
           Number(caughtValue),
           Number(helpValue),
           Number(withNormValue),
