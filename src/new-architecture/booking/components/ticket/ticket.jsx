@@ -64,14 +64,13 @@ export const Tiket = () => {
             className="flex flex-row justify-between"
             style={{
               position: 'relative',
-              paddingRight: px(15),
-              paddingLeft: px(15),
               marginBottom: px(20),
-              marginTop: px(-8),
+              marginTop: px(-20),
               zIndex: 40,
             }}
           >
             <Icon
+              style={{ marginTop: px(14) }}
               type={TypesIcon.BOOKINGICON}
               viewBox="0 0 29.01 33.31"
               width={px(29.01)}
@@ -84,7 +83,8 @@ export const Tiket = () => {
                 style={{
                   color: 'white',
                   fontSize: px(32),
-                  marginTop: px(14),
+                  lineHeight: px(32),
+                  marginTop: px(29),
                   zIndex: 1,
                 }}
               >
@@ -93,6 +93,7 @@ export const Tiket = () => {
             </div>
 
             <Icon
+              style={{ marginTop: px(15) }}
               type={TypesIcon.LISTBOOKINGICON}
               viewBox="0 0 30 30"
               width={px(30)}

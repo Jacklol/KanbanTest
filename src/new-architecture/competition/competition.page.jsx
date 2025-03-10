@@ -182,22 +182,21 @@ export const CompetitionPage = () => {
             >
               {cabinet?.name || ''}
             </p>
-            {cabinet?.contacts?.country && (
-              <p
-                className="... overflow-hidden text-ellipsis whitespace-nowrap text-center"
-                style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  paddingLeft: px(15),
-                  paddingRight: px(15),
-                  textAlign: 'center',
-                }}
-              >
-                <span>{cabinet?.contacts?.country || ''}</span>
-                {cabinet?.contacts?.country && cabinet?.contacts?.district && <span> / </span>}
-                <span>{cabinet?.contacts?.district || ''}</span>
-              </p>
-            )}
+            <p
+              className="... overflow-hidden text-ellipsis whitespace-nowrap text-center"
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+                paddingLeft: px(15),
+                paddingRight: px(15),
+                textAlign: 'center',
+                minHeight: px(20),
+              }}
+            >
+              <span>{cabinet?.contacts?.country || ''}</span>
+              {cabinet?.contacts?.country && cabinet?.contacts?.district && <span> / </span>}
+              <span>{cabinet?.contacts?.district || ''}</span>
+            </p>
 
             <div
               className="flex items-center justify-center"

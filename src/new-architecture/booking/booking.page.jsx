@@ -321,7 +321,7 @@ export const BookingPage = () => {
           >
             {el.icon}
           </div>
-          <div style={{ marginBottom: px(15) }}>
+          <div style={{ height: px(71) }}>
             {el.offers.map(item => (
               <p
                 key={item}
