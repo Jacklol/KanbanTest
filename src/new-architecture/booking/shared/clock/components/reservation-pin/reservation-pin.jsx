@@ -3,7 +3,7 @@ import React, { useMemo } from 'react';
 
 import { px } from '../../../../../utils';
 
-const RADIUS = 145;
+const RADIUS = 143.5;
 const DISTANCE = 0.75;
 
 const COLORS = {
@@ -24,6 +24,7 @@ export const ReservationPin = ({
   notAbsolute,
   reservations,
   style,
+  defaultAngle,
 }) => {
   const angle = useMemo(() => {
     const [hours, minutes] = time?.split?.(':')?.map?.(Number) || [];
@@ -36,8 +37,8 @@ export const ReservationPin = ({
 
   const [x, y] = useMemo(
     () => [
-      RADIUS + RADIUS * Math.cos(((angle - 90) * Math.PI) / 180) * DISTANCE - 16,
-      RADIUS + RADIUS * Math.sin(((angle - 90) * Math.PI) / 180) * DISTANCE - 17,
+      RADIUS + RADIUS * Math.cos(((angle - 90) * Math.PI) / 180) * DISTANCE + 1,
+      RADIUS + RADIUS * Math.sin(((angle - 90) * Math.PI) / 180) * DISTANCE + 2,
     ],
     [angle],
   );
@@ -52,7 +53,7 @@ export const ReservationPin = ({
         time
           ? {
               left: px(x),
-              transform: `rotateZ(${angle - 90}deg)`,
+              transform: `translate(-50%, -50%) rotateZ(${angle - 90}deg)`,
               transformOrigin: '50% 50%',
               top: px(y),
               position: notAbsolute ? 'static' : 'absolute',
@@ -95,7 +96,7 @@ export const ReservationPin = ({
         >
           <div
             style={{
-              transform: `rotateZ(${angle - 90}deg)`,
+              transform: `rotateZ(${angle ? -(angle - 90) : 0}deg)`,
               transformOrigin: '50% 50%',
               backgroundColor: innerBackground,
               borderRadius: '100%',
