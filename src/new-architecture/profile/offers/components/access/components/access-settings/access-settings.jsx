@@ -100,7 +100,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
             weekends,
             workdays,
             refund0: refund0 || '24',
-            refund50: refund50 || '48',
+            refund50: refund50 || '24',
             refund75: refund75 || '72',
             refund100: refund100 || '120',
             isOpen,
@@ -356,7 +356,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
             onClick={() => setShowFiftyPicker(true)}
             aria-hidden
           >
-            {refund50 || '48'}
+            {refund50 || '24'}
           </p>
           <Picker
             singleItem

@@ -185,7 +185,7 @@ export const BookableObject = () => {
       },
       saleType: {
         title: 'СКИДКА',
-        value: allowanceSectionGroup?.discounts?.includes('card') ? clubCard?.name : '-',
+        value: allowanceSectionGroup?.discounts?.includes('card') ? clubCard?.name ?? '-' : '-',
         color: 'white',
       },
       prepayment: {
@@ -923,7 +923,7 @@ export const BookableObject = () => {
                 fontSize: px(15),
                 lineHeight: px(18),
               }}
-              to={`/booking/${object?.id}/terms-and-conditions`}
+              to="/terms-and-conditions"
             >
               Условиям
             </Link>
