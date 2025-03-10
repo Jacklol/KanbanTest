@@ -149,6 +149,9 @@ export const GuestCard = ({ reserve, guest }) => {
           >
             <div style={{ transform: 'rotate(90deg)', marginTop: px(4) }}>
               <ReservationPin
+                onClick={() => {
+                  if (reserve?.status === ReservationStatus.START) setRegistrationModalOpen(true);
+                }}
                 defaultOut
                 text={guest?.name.slice(0, 1)}
                 image={`${import.meta.env?.VITE_REACT_APP_STATIC_URL}${guest?.avatar.url}`}
