@@ -43,7 +43,7 @@ export const ReservationListItem = ({ reservation, onClick }) => {
             width: px(38.5),
           }}
         >
-          <ReservationPin time="3:00" image={avatar} text={name?.[0]} notAbsolute />
+          <ReservationPin image={avatar} text={name?.[0]} notAbsolute />
         </div>
         <div className="flex flex-col justify-between">
           {name && (

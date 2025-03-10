@@ -120,16 +120,20 @@ function filterReservations(
     reservationsData?.filter(item => {
       let isFound = filterByReservationStatus(item, reservationStatus, today);
 
-      const { startDate, endDate, timeZone, sections } = item;
+      const { startDate, endDate, timeZone, sections, id } = item;
 
       const zonedStartDate = ISOToZonedTime(startDate, timeZone);
       const zonedEndDate = ISOToZonedTime(endDate, timeZone);
       const calendarStartDate = calendarData.startDate;
       const calendarEndDate = calendarData.endDate;
 
+      console.log('isFound', isFound);
+
       if (dropdownValue && dropdownValue !== 'All') {
         isFound = isFound && sections?.[0]?.locationId === dropdownValue;
       }
+
+      console.log('isFound2', isFound);
 
       if (calendarStartDate && calendarEndDate) {
         isFound =
@@ -145,6 +149,8 @@ function filterReservations(
             },
           );
       }
+
+      console.log('return', isFound, id);
 
       return isFound;
     }) || []
@@ -314,6 +320,8 @@ export const ReservationPages = () => {
       today,
     );
 
+    console.log('filtered', filtered);
+
     const sorted = sortReservations(filtered, sortSelectedValue);
 
     return mapReservations(sorted);
@@ -328,6 +336,9 @@ export const ReservationPages = () => {
     today,
     sortSelectedValue,
   ]);
+  console.log('reservationStatus', reservationStatus);
+
+  console.log('formattedReservations', formattedReservations);
 
   useEffect(() => {
     if (calendarData.startDate && calendarData.endDate) {

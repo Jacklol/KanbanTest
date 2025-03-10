@@ -442,7 +442,13 @@ export const Calendar = ({
     <div style={{ position: 'relative' }}>
       <div
         className="grid grid-cols-7"
-        style={{ gap: px(1.6), position: 'absolute', left: 0, top: px(23), width: '100%' }}
+        style={{
+          gap: px(1.6),
+          position: horizontal ? 'absolute' : 'static',
+          left: 0,
+          top: px(23),
+          width: '100%',
+        }}
       >
         {WEEKDAYS.map((w, index) => (
           <span
