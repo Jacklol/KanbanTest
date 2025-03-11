@@ -1,56 +1,29 @@
-import { getRegistrationCard } from '@actions/profile';
 import { getFeedbackAverageTotal } from '@api/booking';
 import { addLeadingZeros } from '@constants/Function';
 import { px } from '@constants/Px/index';
 import { TypesIcon } from '@types/TypesIcon';
 import React, { useEffect, useMemo, useState } from 'react';
-import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { ClubCardViewModal } from '../new-architecture/shared/modal';
 import { Banner } from './banner';
 import { Icon } from './Icon';
-import { LoaderComponent } from './loader';
 import { Modal } from './portals';
 import { Slider } from './slider';
 
 const rating = [1, 2, 3, 4, 5];
 
-export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, eventId } }) => {
-  const dispatch = useDispatch();
+export const RegistrationCardModal = ({
+  isOpen,
+  onClose,
+  data: { profileId, registrationCardData },
+}) => {
   const navigate = useNavigate();
-  const [registrationCardData, setRegistrationCardData] = useState();
   const [activeClubCard, setActiveClubCard] = useState();
-  const [isLoading, setIsLoading] = useState(false);
   const [rank, setRank] = useState(0);
 
   const navigateToFeedbackPage = () => navigate('/booking/feedback', { state: { profileId } });
 
-  useEffect(() => {
-    const fetchData = async () => {
-      console.log('profileId', profileId);
-      console.log('eventId', eventId);
-
-      try {
-        if (!eventId || !profileId) {
-          return;
-        }
-        setIsLoading(true);
-        const result = await dispatch(getRegistrationCard({ profileId, eventId }));
-        console.log('result?.payload?.data', result?.payload?.data);
-        if (result?.payload?.data) {
-          console.log('result?.payload?.data', result?.payload?.data);
-
-          setRegistrationCardData(result?.payload?.data);
-        }
-      } catch (error) {
-        console.error('Error fetching registration card data:', error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-    fetchData();
-  }, [profileId, eventId]);
   useEffect(() => {
     if (isOpen) {
       document.documentElement.classList.add('lock');
@@ -86,7 +59,6 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Регистрационная карта">
-      {isLoading && <LoaderComponent />}
       <>
         <div className="cursor-pointer" style={{ height: px(290) }}>
           <Slider

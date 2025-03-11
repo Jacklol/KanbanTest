@@ -4,8 +4,9 @@
 /* eslint-disable unicorn/no-negated-condition */
 /* eslint-disable react/jsx-no-useless-fragment */
 import { addFavourites, deleteFavourites, getFavourites } from '@actions/favourites';
+import { getRegistrationCard } from '@actions/profile';
 import { getFeedbackAverageTotal } from '@api/booking';
-import { CustomAlert } from '@components';
+import { CustomAlert, LoaderComponent } from '@components';
 import { RegistrationCardModal } from '@components/registration-card-modal';
 import { favouritesSelector } from '@selectors/favourites';
 import { TypesIcon } from '@types/TypesIcon';
@@ -25,10 +26,12 @@ import { ReservationPin } from '../clock/components';
 const rating = [1, 2, 3, 4, 5];
 
 export const GuestCard = ({ reserve, guest }) => {
+  const dispatch = useDispatch();
   const [showAlert, setShowAlert] = useState(false);
   const [rank, setRank] = useState(0);
   const [isRegistrationModalOpen, setRegistrationModalOpen] = useState(false);
-  const dispatch = useDispatch();
+  const [isLoading, setIsLoading] = useState(false);
+  const [registrationCardData, setRegistrationCardData] = useState();
   const navigate = useNavigate();
   const {
     data: { activeType, object },
@@ -39,16 +42,40 @@ export const GuestCard = ({ reserve, guest }) => {
   const startTime = useMemo(() => new Date(reserve?.startDate), [reserve?.startDate]);
   const timeDifference = startTime - Date.now();
 
+  const profileId = guest?.id;
+  const eventId = reserve?.sections?.[0]?.location?.object?.id;
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        if (!eventId || !profileId) {
+          return;
+        }
+        setIsLoading(true);
+        const result = await dispatch(getRegistrationCard({ profileId, eventId }));
+        if (result?.payload?.data) {
+          setRegistrationCardData(result?.payload?.data);
+        }
+      } catch (error) {
+        console.error('Error fetching registration card data:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchData();
+  }, [profileId, eventId]);
+
   const countOfGaranties = useMemo(() => {
     let count = 0;
-    if (guest?.departure?.images?.length > 0) count++;
-    if (guest?.sport_achivment?.club) count++;
-    if (guest?.sport_achivment?.team) count++;
-    if (guest?.sport_achivment?.image) count++;
-    if (guest?.recomendations?.length > 0) count++;
-    if (reserve?.clubCard) count++;
+    if (registrationCardData?.departure?.images?.length > 0) count++;
+    if (registrationCardData?.sportAchivments?.club) count++;
+    if (registrationCardData?.sportAchivments?.team) count++;
+    if (registrationCardData?.sportAchivments?.image) count++;
+    if (registrationCardData?.recommends?.length > 0) count++;
+    if (registrationCardData?.ClubCardHolder?.length > 0) count++;
     return count;
-  }, [guest, reserve]);
+  }, [registrationCardData]);
 
   const showMainCard =
     activeType ||
@@ -136,6 +163,7 @@ export const GuestCard = ({ reserve, guest }) => {
         borderRadius: px(15),
       }}
     >
+      {isLoading && <LoaderComponent />}
       {showMainCard && (
         <>
           <div
@@ -457,8 +485,8 @@ export const GuestCard = ({ reserve, guest }) => {
         isOpen={isRegistrationModalOpen}
         onClose={() => setRegistrationModalOpen(false)}
         data={{
-          profileId: guest?.id,
-          eventId: reserve?.sections?.[0]?.location?.object?.id,
+          profileId,
+          registrationCardData,
         }}
       />
       {showAlert && (
