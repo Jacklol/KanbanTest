@@ -425,7 +425,11 @@ export const PriceInfo = ({
                   const isSelected = currentPriceGroup?.[item.checkedValue];
                   const value = currentPriceGroup[item.value];
                   return (
-                    <div key={item.id} className="flex">
+                    <div
+                      key={item.id}
+                      style={{ marginBottom: px(item.id === 2 ? 40 : 0) }}
+                      className="flex"
+                    >
                       <div className="flex w-full  items-center justify-between ">
                         <div
                           style={{
@@ -520,7 +524,19 @@ export const PriceInfo = ({
               {currentCustomRates?.map((item, index) => (
                 <CustomRate key={item.id} customRate={item} index={index} />
               ))}
-
+              <div
+                aria-hidden
+                style={{
+                  color: '#0a84fe',
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  marginBottom: px(40),
+                }}
+                className="font-normal"
+                onClick={() => setShowAddTariff(true)}
+              >
+                Добавить тариф
+              </div>
               {tariffForFirstGuest
                 ?.slice()
                 .sort((a, b) => a.id - b.id)
@@ -625,18 +641,6 @@ export const PriceInfo = ({
                     </div>
                   );
                 })}
-              <div
-                aria-hidden
-                style={{
-                  color: '#0a84fe',
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                }}
-                className="font-normal"
-                onClick={() => setShowAddTariff(true)}
-              >
-                Добавить тариф
-              </div>
 
               <div
                 style={{
