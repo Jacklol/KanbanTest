@@ -90,8 +90,7 @@ export const ClubCardViewModal = ({
   );
 
   console.log('cardHolderId', cardHolderId);
-
-  console.log('clubCardData', clubCardData);
+  console.log('data', clubCardData);
 
   const handleComponentClick = id => {
     if (openDropdownIds.includes(id)) {
