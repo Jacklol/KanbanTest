@@ -441,7 +441,7 @@ const BookingCharacteristics = ({
                 <FieldGroupView title="Ландшафт" items={landscapeItems} scrollDisable />
               ) : null}
               {conditionsItems?.length > 0 ? (
-                <FieldGroupView title="Условия на месте" items={landscapeItems} scrollDisable />
+                <FieldGroupView title="Условия на месте" items={conditionsItems} scrollDisable />
               ) : null}
               {objectTypeItems.length > 0 ? (
                 <FieldGroupView title="Тип объекта" items={objectTypeItems} scrollDisable />

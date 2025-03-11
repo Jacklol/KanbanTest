@@ -457,7 +457,6 @@ export const SectorSelection = () => {
 
             const { withNormValue, withoutNormValue, caughtValue, helpValue, cost } =
               parseTariffPrices(selectedPriceData);
-            console.log('cost', cost, selectedPriceData);
 
             const costWithSale = calculateResultTariffPrice(
               cost,
