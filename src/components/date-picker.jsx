@@ -88,8 +88,6 @@ export const DatePicker = ({
     }
   }
 
-  console.log('modifierData', modifierData);
-
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const [type, setType] = useState('');
 

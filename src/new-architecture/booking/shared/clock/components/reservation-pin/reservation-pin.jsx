@@ -109,9 +109,9 @@ export const ReservationPin = ({
               justifyContent: 'center',
             }}
           >
-            {text && !number && !image && <span>{text}</span>}
-            {number && !image && <span style={{ color: 'black' }}>{number}</span>}
-            {image && <img className="h-full w-full" src={image} alt="pin" />}
+            {text && !(number > 1) && !image && <span>{text}</span>}
+            {number > 1 && <span style={{ color: 'white' }}>{number}</span>}
+            {image && !(number > 1) && <img className="h-full w-full" src={image} alt="pin" />}
           </div>
         </div>
       </div>

@@ -24,23 +24,19 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
   const [isLoading, setIsLoading] = useState(false);
   const [rank, setRank] = useState(0);
 
+  console.log('activeClubCard', activeClubCard);
+
   const navigateToFeedbackPage = () => navigate('/booking/feedback', { state: { profileId } });
 
   useEffect(() => {
     const fetchData = async () => {
-      console.log('profileId', profileId);
-      console.log('eventId', eventId);
-
       try {
         if (!eventId || !profileId) {
           return;
         }
         setIsLoading(true);
         const result = await dispatch(getRegistrationCard({ profileId, eventId }));
-        console.log('result?.payload?.data', result?.payload?.data);
         if (result?.payload?.data) {
-          console.log('result?.payload?.data', result?.payload?.data);
-
           setRegistrationCardData(result?.payload?.data);
         }
       } catch (error) {
@@ -293,6 +289,7 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
             setShowCardTypeView={setShowCardTypeView}
             data={activeClubCard}
             removeDeleteButton
+            cardHolderId={{ ...activeClubCard, profile: registrationCardInformation }}
           />
         )}
       </>

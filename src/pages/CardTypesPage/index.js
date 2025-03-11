@@ -121,7 +121,7 @@ export const CardsTypesPage = () => {
                 <div
                   className="w-full"
                   style={{
-                    padding: `${px(16)} ${px(15)} ${px(0)} ${px(15)}`,
+                    paddingTop: px(16),
                   }}
                 >
                   <FooterSlider

@@ -75,12 +75,16 @@ export const ReservationPage = () => {
   const zonedCompleteDate = ISOToZonedTime(completeDate);
 
   const checkoutDelayMinutes = useMemo(() => {
-    if (completeDate && !isPenalty && timeZone) {
-      if (isBefore(zonedCompleteDate, zonedEndDate)) return -1;
-      return differenceInMinutes(zonedCompleteDate, zonedEndDate);
+    if (timeZone) {
+      if (completeDate) {
+        if (isBefore(zonedCompleteDate, zonedEndDate)) return -1;
+        return differenceInMinutes(zonedCompleteDate, zonedEndDate);
+      }
+      return differenceInMinutes(zonedToday, zonedEndDate);
     }
+
     return 0;
-  }, [completeDate, isPenalty, timeZone, zonedCompleteDate, zonedEndDate]);
+  }, [completeDate, timeZone, zonedCompleteDate, zonedEndDate, zonedToday]);
 
   const navigateToBookingMenu = () =>
     activeType ? navigate(`/booking/${id}/menu`) : navigate('/booking/menu');

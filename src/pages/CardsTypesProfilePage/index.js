@@ -92,6 +92,7 @@ export const CardsTypesProfilePage = () => {
           data: {
             bgImg: card?.card?.image?.url,
             ownerName: card?.profile?.name,
+            ownerSurname: card?.profile?.surname,
             cardType: card?.card?.name,
             cardDiscount: card?.card?.cardDiscount,
             displayLogo: card?.card?.displayLogo,
@@ -158,6 +159,7 @@ export const CardsTypesProfilePage = () => {
                             data={{
                               bgImg: item?.data?.bgImg,
                               ownerName: item?.data?.ownerName,
+                              ownerSurname: item?.data?.ownerSurname,
                               cardType: item?.data?.cardType,
                               percent: item?.data?.cardDiscount,
                               openUntill: item?.data?.openUntill,

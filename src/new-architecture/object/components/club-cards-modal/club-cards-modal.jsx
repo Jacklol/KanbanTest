@@ -1,3 +1,4 @@
+import { purchaseOfAClubCard } from '@api/card-holder/purchase-of-a-club-card';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { SwiperSlide } from 'swiper/react';
@@ -10,7 +11,6 @@ import { BackButton, CardInformation, CircleButton, ScrollButtonsContainer } fro
 import { format2DigitDate, px } from '../../../utils';
 import { useObject } from '../../hooks';
 import { RequestClubCardModal } from '../request-club-card-modal/request-club-card-modal';
-import { purchaseOfAClubCard } from '@api/card-holder/purchase-of-a-club-card';
 
 export const ClubCardsModal = ({ show, onClose }) => {
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
@@ -60,8 +60,10 @@ export const ClubCardsModal = ({ show, onClose }) => {
           bgImg: card?.image?.url,
           cardNumber: card?.id,
           ownerName: 'ИМЯ ВЛАДЕЛЬЦА',
+          ownerSurname: card?.surname,
           cardType: card?.name,
           cardDiscount: card?.cardDiscount,
+
           displayLogo: card?.displayLogo,
           logoSrc: object?.EventAttachment?.filter(attachment => attachment.type === 'LOGO')[0]
             ?.imageUrl,
@@ -140,6 +142,7 @@ export const ClubCardsModal = ({ show, onClose }) => {
                               bgImg: item?.data?.bgImg,
                               cardNumber: item?.data?.cardNumber,
                               ownerName: item?.data?.ownerName,
+                              ownerSurname: item?.data.ownerSurname,
                               cardType: item?.data?.cardType,
                               percent: item?.data?.cardDiscount,
                               openUntill: item?.data?.openUntill,

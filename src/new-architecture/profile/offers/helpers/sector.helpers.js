@@ -13,8 +13,6 @@ export const objectToArray = obj =>
   Object?.keys(obj)?.filter(key => key !== 'id' && key !== 'number');
 
 export const mapSectorToFields = (sector, locations, selectedLocationId) => {
-  console.log('mapSectorToFields', sector);
-
   const def = INITIAL_STATE?.sectorFields;
   const location = locations?.find(loc => loc.id === selectedLocationId);
 
