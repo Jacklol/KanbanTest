@@ -486,6 +486,7 @@ export const GuestCard = ({ reserve, guest }) => {
         onClose={() => setRegistrationModalOpen(false)}
         data={{
           profileId,
+          eventId,
           registrationCardData,
         }}
       />
