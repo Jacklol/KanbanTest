@@ -25,6 +25,8 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
     const rates = promotionRecord?.rates;
     if (!rates) return 0;
 
+    console.log('rates', rates);
+
     return rates.reduce((promo, pr) => {
       const values = [
         pr.isCaught && pr.caughtValue && pr.caughtValue !== '0 %'
@@ -43,6 +45,8 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
             )
           : []),
       ];
+
+      console.log('values', values);
 
       return Math.max(promo, ...values);
     }, 0);
@@ -113,20 +117,40 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
 
     if (validRates.length === 0) return;
 
-    const rateValues = validRates.map(rate => {
-      const { cost, caughtValue, helpValue, withNormValue, withoutNormValue } = rate;
-      return Math.min(
-        ...[
-          Number(cost?.replace('%', '')),
-          Number(caughtValue),
-          Number(helpValue),
-          Number(withNormValue),
-          Number(withoutNormValue),
-        ].filter(val => val !== 0),
-      );
-    });
+    const rateValues = validRates
+      .map(rate => {
+        const {
+          cost,
+          caughtValue,
+          withNormValue,
+          withoutNormValue,
+          isCaught,
+          isWithNorm,
+          isWithoutNorm,
+        } = rate;
 
-    return Math.min(...rateValues);
+        console.log({
+          cost,
+          caughtValue,
+          withNormValue,
+          withoutNormValue,
+          isCaught,
+          isWithNorm,
+          isWithoutNorm,
+        });
+
+        const values = [
+          Number(cost?.replace('%', '')) || 0,
+          Number(isCaught ? caughtValue?.replace('%', '') : 0) || 0,
+          Number(isWithNorm ? withNormValue?.replace('%', '') : 0) || 0,
+          Number(isWithoutNorm ? withoutNormValue?.replace('%', '') : 0) || 0,
+        ].filter(val => val > 0 && Number.isFinite(val));
+
+        if (values.length > 0) return Math.min(...values);
+      })
+      .filter(Boolean);
+
+    return rateValues.length === 0 ? 0 : Math.min(...rateValues);
   };
 
   return {
