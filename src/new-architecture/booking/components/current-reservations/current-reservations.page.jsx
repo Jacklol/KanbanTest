@@ -46,6 +46,7 @@ export const CurrentReservations = () => {
 
   const isUserOwnerObject = object ? object?.createdById === user?.id : activeType;
   const today = useMemo(() => new Date(), []);
+  const reservationsFound = isUserOwnerObject ? objectReservations?.data : reservations;
 
   useEffect(() => {
     if (storedReservationStatus) {
@@ -70,8 +71,6 @@ export const CurrentReservations = () => {
   const reservationStatus = storedReservationStatus ?? localStorage.getItem('reservation_status');
 
   const formattedReservations = useMemo(() => {
-    const reservationsFound = isUserOwnerObject ? objectReservations?.data : reservations;
-
     const filteredReservations = reservationsFound?.filter(item => {
       let isFound = false;
 
@@ -162,14 +161,14 @@ export const CurrentReservations = () => {
         timeZone,
       };
     });
-  }, [reservations, objectReservations, isUserOwnerObject, reservationStatus, today]);
+  }, [reservationsFound, today, reservationStatus]);
 
   const handlePinClick = useCallback(
     pin => {
       const isDifficultPin = pin.reservations.length > 1;
 
       if (isDifficultPin) {
-        const groupedByPinReservations = reservations.filter(reservation =>
+        const groupedByPinReservations = reservationsFound.filter(reservation =>
           pin.reservations.some(pinReservation => pinReservation.id === reservation.id),
         );
 

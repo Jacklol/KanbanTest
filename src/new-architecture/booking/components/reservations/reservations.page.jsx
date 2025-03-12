@@ -221,6 +221,7 @@ export const ReservationPages = () => {
 
   const navigate = useNavigate();
   const today = useMemo(() => new Date(), []);
+  const isLoading = !groupedByPinReservations && !reservations && !objectReservations?.data;
 
   const onClickChair = useCallback(() => {
     if (object?.id !== undefined && object?.id !== null) {
@@ -282,7 +283,7 @@ export const ReservationPages = () => {
     }
   };
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (reservationStatus) {
       localStorage.setItem('reservation_status', reservationStatus);
     } else {
@@ -304,6 +305,7 @@ export const ReservationPages = () => {
   const formattedReservations = useMemo(() => {
     const dataSource =
       groupedByPinReservations || (isUserOwnerObject ? objectReservations?.data : reservations);
+    console.log('dataSource', dataSource);
 
     const filtered = filterReservations(
       dataSource,
@@ -314,6 +316,7 @@ export const ReservationPages = () => {
     );
 
     const sorted = sortReservations(filtered, sortSelectedValue);
+    console.log('sorted', sorted);
 
     return mapReservations(sorted);
   }, [
@@ -447,7 +450,7 @@ export const ReservationPages = () => {
           </div>
         </div>
         {!showCalendarModal && renderCalendar(true)}
-        {formattedReservations?.length <= 0 && (
+        {!isLoading && formattedReservations?.length === 0 && (
           <p
             className="text-center"
             style={{
@@ -461,6 +464,18 @@ export const ReservationPages = () => {
             Ничего не найдено
           </p>
         )}
+        {formattedReservations?.length <= 0 && (
+          <section
+            style={{ marginTop: px(125), marginRight: px(-15), marginLeft: px(-15) }}
+            className="home__ad home__ad--2"
+          >
+            <div className="container">
+              <Link to="/" target="_blank" className="pointer-events-none">
+                <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
+              </Link>
+            </div>
+          </section>
+        )}
         <ReservationList
           reservations={formattedReservations}
           horizontal={isListReservationHorisontal}
@@ -471,18 +486,6 @@ export const ReservationPages = () => {
           }
         />
       </div>
-      {formattedReservations?.length <= 0 && (
-        <section
-          style={{ marginBottom: px(95), position: 'absolute', bottom: 0 }}
-          className="home__ad home__ad--2"
-        >
-          <div className="container">
-            <Link to="/" target="_blank" className="pointer-events-none">
-              <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
-            </Link>
-          </div>
-        </section>
-      )}
 
       {sortShow && (
         <DraggableModal
