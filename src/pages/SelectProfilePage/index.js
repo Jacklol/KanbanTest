@@ -79,6 +79,7 @@ export const SelectProfile = () => {
         )
         ?.concat(
           profile?.competitionAdmim
+            ?.filter?.(item => item.eventAdminStatus === cabinetStatusTypes.ACTIVE)
             ?.filter(item => !competitions?.map(ev => ev.id).includes(item.cabinetId))
             ?.map(admin => ({ ...admin?.cabinet, type: profileTypes.ADMINISTERED_COMPETITION })),
         )
