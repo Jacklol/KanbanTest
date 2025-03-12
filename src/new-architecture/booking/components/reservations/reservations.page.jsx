@@ -288,6 +288,7 @@ export const ReservationPages = () => {
       localStorage.setItem('reservation_status', reservationStatus);
     } else {
       setBooking({ reservationStatus: localStorage.getItem('reservation_status') });
+      setStatusDropdownValue(localStorage.getItem('reservation_status'));
     }
 
     return () => {
