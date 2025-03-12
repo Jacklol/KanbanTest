@@ -70,8 +70,6 @@ function filterByReservationStatus(item, reservationStatus, today) {
   const zonedStartDate = ISOToZonedTime(startDate, timeZone);
   const zonedEndDate = ISOToZonedTime(endDate, timeZone);
 
-  console.log('item', item);
-
   if (
     status === ReservationStatus.PENDING ||
     type === ReservetionsTypes.PAUSE ||
@@ -103,11 +101,6 @@ function filterByReservationStatus(item, reservationStatus, today) {
     const startOfToday = startOfDay(zonedToday);
     const endOfToday = endOfDay(zonedToday);
 
-    console.log('zonedToday', zonedToday);
-
-    console.log('zonedStartDate', zonedStartDate, startOfToday);
-    console.log('zonedStartDate', zonedStartDate, endOfToday);
-
     return areIntervalsOverlapping(
       { start: zonedStartDate, end: zonedStartDate },
       { start: startOfToday, end: endOfToday },
@@ -135,16 +128,9 @@ function filterReservations(
       const calendarStartDate = calendarData.startDate;
       const calendarEndDate = calendarData.endDate;
 
-      console.log('isFound', isFound);
-      console.log('sections?.[0]?.locationId', sections?.[0]?.locationId);
-
-      console.log('dropdownValue', dropdownValue);
-
       if (dropdownValue && dropdownValue !== 'All') {
         isFound = isFound && sections?.[0]?.locationId === dropdownValue;
       }
-
-      console.log('isFound2', isFound);
 
       if (calendarStartDate && calendarEndDate) {
         isFound =
@@ -160,8 +146,6 @@ function filterReservations(
             },
           );
       }
-
-      console.log('return', isFound, id);
 
       return isFound;
     }) || []

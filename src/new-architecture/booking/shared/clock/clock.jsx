@@ -327,8 +327,6 @@ export const Clock = React.memo(
     const zonedReservationStartDate = ISOToZonedTime(reservation?.startDate, reservation?.timeZone);
     const zonedReservationEndDate = ISOToZonedTime(reservation?.endDate, reservation?.timeZone);
 
-    console.log('zonedReservationEndDate', zonedReservationEndDate);
-
     const handleSetReservationTime = useCallback(() => {
       if (zonedReservationStartDate) {
         const zonedToday = ISOToZonedTime(today, reservation?.timeZone);
@@ -343,7 +341,7 @@ export const Clock = React.memo(
       if (!single) return;
 
       handleSetReservationTime();
-      const intervalId = setInterval(handleSetReservationTime, 60_000); // 15 min
+      const intervalId = setInterval(handleSetReservationTime, 60_000);
 
       () => {
         clearInterval(intervalId);

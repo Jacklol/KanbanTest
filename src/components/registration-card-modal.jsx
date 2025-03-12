@@ -22,6 +22,8 @@ export const RegistrationCardModal = ({
   const [activeClubCard, setActiveClubCard] = useState();
   const [rank, setRank] = useState(0);
 
+  console.log('activeClubCard', activeClubCard);
+
   const navigateToFeedbackPage = () => navigate('/booking/feedback', { state: { profileId } });
 
   useEffect(() => {
@@ -263,8 +265,9 @@ export const RegistrationCardModal = ({
           <ClubCardViewModal
             showCardTypeView={showCardTypeView}
             setShowCardTypeView={setShowCardTypeView}
-            data={activeClubCard}
+            data={activeClubCard.card}
             removeDeleteButton
+            cardHolderId={{ ...activeClubCard, profile: registrationCardInformation }}
           />
         )}
       </>

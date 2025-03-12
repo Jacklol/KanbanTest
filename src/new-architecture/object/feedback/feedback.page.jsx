@@ -38,8 +38,6 @@ export const FeedbackPage = () => {
   const activeType = useSelector(authActiveType);
   const [isLoading, setIsLoading] = useState(false);
 
-  console.log(reviews);
-
   const {
     data: { object },
   } = useObject();

@@ -56,7 +56,6 @@ export const ClubCardViewModal = ({
   const [toggle, setToggle] = useState(false);
 
   const today = new Date();
-  const timeZone = event?.timeZone ?? 'Europe/Moscow';
 
   const todayDateObject = {
     day: format(today, 'dd'),
@@ -89,6 +88,9 @@ export const ClubCardViewModal = ({
     () => getClubCardData(cardHolderId, data, attachmentTypes),
     [cardHolderId, data],
   );
+
+  console.log('cardHolderId', cardHolderId);
+  console.log('data', clubCardData);
 
   const handleComponentClick = id => {
     if (openDropdownIds.includes(id)) {

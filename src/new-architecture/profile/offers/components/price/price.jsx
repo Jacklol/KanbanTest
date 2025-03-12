@@ -137,8 +137,6 @@ export const Price = ({ locationCategory }) => {
     priceDiscountAction,
   ]);
 
-  console.log('selectedLocation', selectedLocation);
-
   return (
     <>
       {isLoading && <LoaderComponent />}

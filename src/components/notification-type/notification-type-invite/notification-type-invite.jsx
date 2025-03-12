@@ -11,7 +11,6 @@ import { Icon } from '../../Icon';
 
 export const NotificationTypeInvite = ({ item }) => {
   const dispatch = useDispatch();
-  console.log('item', item);
 
   const [showOkPopup, setShowOkPopup] = useState(false);
   const notificationMessage = useMemo(
@@ -40,8 +39,6 @@ export const NotificationTypeInvite = ({ item }) => {
       console.error('Произошла ошибка:', error.message);
     }
   };
-
-  console.log('item', item);
 
   return (
     <div className="flex w-full flex-col items-start justify-start">
