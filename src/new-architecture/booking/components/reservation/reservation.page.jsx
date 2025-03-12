@@ -36,6 +36,7 @@ export const ReservationPage = () => {
   const {
     data: { reservationFromId, activeType, loading },
     updateFunction: updateBookingFunc,
+    setData: setBooking,
   } = useBooking();
 
   const {
@@ -95,8 +96,15 @@ export const ReservationPage = () => {
     else navigate(`/booking/${id}/bookable-object/ticket/${ticketId}`);
   };
 
-  const navigateToBookingReservations = () =>
-    activeType ? navigate(`/booking/${id}/reservations`) : navigate(`/booking/reservations`);
+  const navigateToBookingReservations = () => {
+    setBooking({
+      groupedByPinReservations: undefined,
+      reservations: undefined,
+      objectReservations: { data: undefined },
+    });
+    if (activeType) navigate(`/booking/${id}/reservations`);
+    else navigate(`/booking/reservations`);
+  };
 
   const surcharge = () => {
     surchargeReservation(ticketId)
