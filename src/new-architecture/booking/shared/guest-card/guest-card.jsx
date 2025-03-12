@@ -487,7 +487,7 @@ export const GuestCard = ({ reserve, guest }) => {
         data={{
           profileId,
           eventId,
-          registrationCardData,
+          defaultRegistrationCardData: registrationCardData,
         }}
       />
       {showAlert && (
