@@ -282,7 +282,7 @@ export const ReservationPages = () => {
     }
   };
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (reservationStatus) {
       localStorage.setItem('reservation_status', reservationStatus);
     } else {
@@ -328,23 +328,23 @@ export const ReservationPages = () => {
     sortSelectedValue,
   ]);
 
-  useEffect(() => {
-    if (calendarData.startDate && calendarData.endDate) {
-      setPickerValueStart({
-        year: moment(calendarData.startDate).year().toString(),
-        day: moment(calendarData.startDate).date().toString(),
-        month: MonthTypes[`0${(moment(calendarData.startDate).month() + 1).toString()}`],
-      });
-      setPickerValueEnd({
-        year: moment(calendarData.endDate).year().toString(),
-        day: moment(calendarData.endDate).date().toString(),
-        month: MonthTypes[`0${(moment(calendarData.endDate).month() + 1).toString()}`],
-      });
-    } else if (calendarData.startDate === null && calendarData.endDate === null) {
-      setPickerValueStart(DefaultDate);
-      setPickerValueEnd(DefaultDate);
-    }
-  }, [calendarData]);
+  // useEffect(() => {
+  //   if (calendarData.startDate && calendarData.endDate) {
+  //     setPickerValueStart({
+  //       year: moment(calendarData.startDate).year().toString(),
+  //       day: moment(calendarData.startDate).date().toString(),
+  //       month: MonthTypes[`0${(moment(calendarData.startDate).month() + 1).toString()}`],
+  //     });
+  //     setPickerValueEnd({
+  //       year: moment(calendarData.endDate).year().toString(),
+  //       day: moment(calendarData.endDate).date().toString(),
+  //       month: MonthTypes[`0${(moment(calendarData.endDate).month() + 1).toString()}`],
+  //     });
+  //   } else if (calendarData.startDate === null && calendarData.endDate === null) {
+  //     setPickerValueStart(DefaultDate);
+  //     setPickerValueEnd(DefaultDate);
+  //   }
+  // }, [calendarData]);
 
   const renderCalendar = useCallback(
     horizontal => (
