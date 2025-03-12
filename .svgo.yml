@@ -1,0 +1,5 @@
+plugins:
+  - removeViewBox: false
+  - removeDimensions: true
+  - cleanupIDs: true
+  - removeTitle: true

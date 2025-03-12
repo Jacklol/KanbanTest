@@ -1,49 +1,62 @@
-build-docker-develop:
-  image: docker:24.0.6
+stages:
+  - build
+  - deploy
+  - afterdeploy
+
+build:
   stage: build
-  services:
-    - docker:24.0.6-dind
+  image:
+    name: gcr.io/kaniko-project/executor:debug
+    entrypoint: [""]
   before_script:
-    - export DOCKER_REGISTRY_USER=$CI_REGISTRY_USER # built-in GitLab Registry User
-    - export DOCKER_REGISTRY_PASSWORD=$CI_REGISTRY_PASSWORD # built-in GitLab Registry Password
-    - export DOCKER_REGISTRY_URL=$CI_REGISTRY # built-in GitLab Registry URL
     - export COMMIT_HASH=$CI_COMMIT_SHA # Your current commit sha
-    - export IMAGE_NAME_WITH_REGISTRY_PREFIX=$CI_REGISTRY_IMAGE # Your repository prefixed with GitLab Registry URL
-    - docker login -u "$DOCKER_REGISTRY_USER" -p "$DOCKER_REGISTRY_PASSWORD" $DOCKER_REGISTRY_URL # Instructs GitLab to login to its registry
-
   script:
-    - echo "Building..." # MAKE SURE NO SPACE ON EITHER SIDE OF = IN THE FOLLOWING LINE
-    - export CONTAINER_FULL_IMAGE_NAME_WITH_TAG=$IMAGE_NAME_WITH_REGISTRY_PREFIX/my-build-image:$COMMIT_HASH
-    - docker build -f ./dockerfile.prod --build-arg VITE_REACT_APP_STATIC_URL=$REACT_APP_DEV_STATIC_URL --build-arg VITE_REACT_APP_API_URL=$REACT_APP_DEV_API_URL --build-arg VITE_REACT_APP_SITE_URL=$REACT_APP_DEV_SITE_URL --build-arg VITE_REACT_APP_API_ADMIN=$REACT_APP_API_ADMIN --pull -t built-image-name .
-    - docker tag built-image-name "$CONTAINER_FULL_IMAGE_NAME_WITH_TAG"
-    - docker push "$CONTAINER_FULL_IMAGE_NAME_WITH_TAG"
-    - echo $CONTAINER_FULL_IMAGE_NAME_WITH_TAG
-    - echo "Deploying on CapRover..."
-    - docker run caprover/cli-caprover:2.3.0 caprover deploy -h $CAPROVER_URL -p $CAPROVER_PASSWORD -a $CAPROVER_APP -i $CONTAINER_FULL_IMAGE_NAME_WITH_TAG
-  only:
-    - develop
+    - echo "Building..."
+    - mkdir -p /kaniko/.docker
+    - echo "{\"auths\":{\"${CI_REGISTRY}\":{\"auth\":\"$(printf "%s:%s" "${CI_REGISTRY_USER}" "${CI_REGISTRY_PASSWORD}" | base64 | tr -d '\n')\"}}}" > /kaniko/.docker/config.json
+    - >-
+      /kaniko/executor
+      --context "${CI_PROJECT_DIR}"
+      --dockerfile "${CI_PROJECT_DIR}/dockerfile.dev"
+      --destination "${CI_REGISTRY}/${CI_PROJECT_PATH}:${COMMIT_HASH}"
+      --snapshot-mode=redo
+      --single-snapshot
 
-build-docker-main:
-  image: docker:24.0.6
-  stage: build
-  services:
-    - docker:24.0.6-dind
+  # Пропускаем стадию, если не изменился Dockerfile или другие файлы
+  only:
+    - mainDev
+    
+    
+      
+
+# Блок для стадии deploy
+deploy:
   before_script:
-    - export DOCKER_REGISTRY_USER=$CI_REGISTRY_USER # built-in GitLab Registry User
-    - export DOCKER_REGISTRY_PASSWORD=$CI_REGISTRY_PASSWORD # built-in GitLab Registry Password
-    - export DOCKER_REGISTRY_URL=$CI_REGISTRY # built-in GitLab Registry URL
     - export COMMIT_HASH=$CI_COMMIT_SHA # Your current commit sha
-    - export IMAGE_NAME_WITH_REGISTRY_PREFIX=$CI_REGISTRY_IMAGE # Your repository prefixed with GitLab Registry URL
-    - docker login -u "$DOCKER_REGISTRY_USER" -p "$DOCKER_REGISTRY_PASSWORD" $DOCKER_REGISTRY_URL # Instructs GitLab to login to its registry
-
+  stage: deploy
+  image:
+    name: bitnami/kubectl:latest
+    entrypoint: [""]
   script:
-    - echo "Building..." # MAKE SURE NO SPACE ON EITHER SIDE OF = IN THE FOLLOWING LINE
-    - export CONTAINER_FULL_IMAGE_NAME_WITH_TAG=$IMAGE_NAME_WITH_REGISTRY_PREFIX/my-build-image:$COMMIT_HASH
-    - docker build -f ./dockerfile.prod --build-arg VITE_REACT_APP_STATIC_URL=$REACT_APP_STATIC_URL --build-arg VITE_REACT_APP_API_URL=$REACT_APP_API_URL --build-arg VITE_REACT_APP_SITE_URL=$REACT_APP_SITE_URL --build-arg VITE_REACT_APP_API_ADMIN=$REACT_APP_API_ADMIN --pull -t built-image-name .
-    - docker tag built-image-name "$CONTAINER_FULL_IMAGE_NAME_WITH_TAG"
-    - docker push "$CONTAINER_FULL_IMAGE_NAME_WITH_TAG"
-    - echo $CONTAINER_FULL_IMAGE_NAME_WITH_TAG
-    - echo "Deploying on CapRover..."
-    - docker run caprover/cli-caprover:2.3.0 caprover deploy -h $CAPROVER_URL -p $CAPROVER_PASSWORD -a $CAPROVER_APP -i $CONTAINER_FULL_IMAGE_NAME_WITH_TAG
+    - echo "IMAGE_TAG=${IMAGE_TAG}"
+    - echo "COMMIT_HASH=${COMMIT_HASH}"
+    - kubectl get pods
+    - sed -i 's|IMAGE_TAG|'${COMMIT_HASH}'|g' px-client.yaml
+    - kubectl apply -f px-client.yaml
+    - kubectl get pods
   only:
-    - main
+    - mainDev
+
+# Блок для стадии afterdeploy
+afterdeploy:
+  stage: afterdeploy
+  image:
+    name: bitnami/kubectl:latest
+    entrypoint: [""]
+  script:
+    - >-
+      if kubectl rollout status deployment/px-client --timeout=60s; then
+        echo "Deployment successful!";
+      else
+        echo "Deployment failed!" && exit 1;
+      fi
