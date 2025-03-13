@@ -83,10 +83,11 @@ export const TeamRegistrationPage = () => {
           isIconRegistretion
           navigatePatch={`/competition/registration/${state?.id}`}
           paddingBottom
+          fixed
         >
           <div
             className="flex items-center justify-center"
-            style={{ gap: px(10), marginBottom: px(18) }}
+            style={{ gap: px(10), marginBottom: px(18), paddingTop: px(86) }}
           >
             <div>
               <Icon
