@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { debounce } from 'lodash';
+import React, { useCallback, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { getProfileById } from '../actions/profile';
@@ -74,6 +75,22 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
     setSearchNumberCardValue('');
   };
 
+  const debouncedGetProfile = useCallback(
+    debounce(async id => {
+      const result = await dispatch(getProfileById({ id }));
+      setIsValid(result?.payload?.status === 200);
+    }, 300),
+    [dispatch],
+  );
+
+  const inputHandler = e => {
+    if (!profileId) {
+      const idValue = e.target.value.replaceAll(/\D/g, '');
+      setSearchProfileIdValue(idValue);
+      debouncedGetProfile(idValue);
+    }
+  };
+
   return (
     <>
       <Modal title="Клубные карты" isOpen={isOpen} onClose={handleClose} isLine>
@@ -143,20 +160,21 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
             )}
 
             <StyledInput
+              style={{
+                border: '1px solid black',
+                borderColor: 'rgb(0, 0, 0, 0.3)',
+              }}
               disabled={profileId}
               textOpacity={profileId ? '#000000' : '#ffffff'}
               placeholder={profileId || 'ID кабинета'}
-              onChange={async e => {
-                if (!profileId) {
-                  setSearchPhoneNumberValue('');
-                  setSearchProfileIdValue(e.target.value.replaceAll(/\D/g, ''));
-                  const rezult = await dispatch(
-                    getProfileById({ id: e.target.value.replaceAll(/\D/g, '') }),
-                  );
-                  setIsValid(rezult?.payload?.status === 200);
-                }
+              onChange={e => {
+                inputHandler(e);
               }}
-              value={profileId ? `ID: ${profileId}` : searchProfileIdValue}
+              value={
+                searchProfileIdValue || profileId
+                  ? `ID: ${profileId ?? searchProfileIdValue}`
+                  : profileId ?? searchProfileIdValue
+              }
               error={!isValid}
             />
 

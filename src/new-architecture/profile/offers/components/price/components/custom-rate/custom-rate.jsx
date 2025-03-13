@@ -44,7 +44,9 @@ export const CustomRate = ({ customRate, index }) => {
 
   const handleUpdateCurrentPriceGroup = updatedGroup => {
     dispatchCurrentPriceGroup(updatedGroup);
-    const isNewCustomRate = customRates?.[index]?.value === 0 || customRates?.[index]?.value === '';
+    const isNewCustomRate =
+      updatedGroup.customRates?.[index]?.value === 0 ||
+      updatedGroup.customRates?.[index]?.value === '';
     setProfile({
       currentPriceGroup: updatedGroup,
       ...(isNewCustomRate && { newCustomRates: updatedGroup.customRates }),
@@ -53,6 +55,7 @@ export const CustomRate = ({ customRate, index }) => {
 
   const updateCustomRate = newFields => {
     const currentRate = customRates?.[index] || {};
+
     const updatedRate = {
       customRateId: customRate.id,
       name: customRate.name,

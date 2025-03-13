@@ -10,10 +10,11 @@ import { px } from '@utils';
 import { areIntervalsOverlapping, endOfDay, startOfDay } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment';
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import {
+  LocationTypes,
   MonthTypes,
   PlaceTypes,
   ReservationStatus,
@@ -30,10 +31,21 @@ import { ReservationList } from '@/new-architecture/booking/shared/reservation-l
 import { CircleButton, Dropdown, Icon, ScrollButtonsContainer } from '@/new-architecture/shared';
 import { DraggableModal } from '@/new-architecture/shared/modal';
 
-const SORT_TYPES = {
+const CLIENT_SORT_TYPES = {
   TIME: { label: 'По времени', value: 'time' },
   CONSISTENTLY: { label: 'Последовательно', value: 'consistently' },
   DISCOUNTS: { label: 'Сначала акции', value: 'discounts' },
+};
+
+const OWNER_SORT_TYPES = {
+  FISHING: { label: 'Только игра', value: 'fishing' },
+  REST: { label: 'Только отдых', value: 'rest' },
+  SERVICE: { label: 'Только услуги', value: 'service' },
+};
+
+const SORT_TYPES = {
+  ...CLIENT_SORT_TYPES,
+  ...OWNER_SORT_TYPES,
 };
 
 const DefaultDate = {
@@ -155,6 +167,15 @@ function filterReservations(
 function sortReservations(data, sortSelectedValue) {
   if (!data) return [];
 
+  if (sortSelectedValue.value === SORT_TYPES.FISHING.value)
+    return [...data].filter(value => value.sections?.[0]?.type === LocationTypes.FISHING);
+
+  if (sortSelectedValue.value === SORT_TYPES.REST.value)
+    return [...data].filter(value => value.sections?.[0]?.type === LocationTypes.REST);
+
+  if (sortSelectedValue.value === SORT_TYPES.SERVICE.value)
+    return [...data].filter(value => value.sections?.[0]?.type === LocationTypes.SERVICE);
+
   return [...data].sort((a, b) => {
     if (sortSelectedValue.value === SORT_TYPES.TIME.value) {
       return new Date(a.startDate) - new Date(b.startDate);
@@ -165,6 +186,7 @@ function sortReservations(data, sortSelectedValue) {
     if (sortSelectedValue.value === SORT_TYPES.DISCOUNTS.value) {
       return (a.sections[0]?.discount || 0) - (b.sections[0]?.discount || 0);
     }
+
     return 0;
   });
 }
@@ -572,7 +594,10 @@ export const ReservationPages = () => {
               />
             </div>
             <div>
-              {Object.values(SORT_TYPES).map(item => (
+              {Object.values({
+                ...CLIENT_SORT_TYPES,
+                ...(isUserOwnerObject ? OWNER_SORT_TYPES : {}),
+              }).map(item => (
                 <div
                   key={item.value}
                   className="flex flex-row items-center justify-between"

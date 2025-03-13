@@ -1,3 +1,4 @@
+/* eslint-disable sonarjs/no-duplicate-string */
 import React, { useState } from 'react';
 import InputMask from 'react-input-mask';
 
@@ -9,6 +10,7 @@ import { Icon } from './Icon';
 import { InputWithDataPicker } from './input-with-dataPicker';
 
 export const StyledInput = ({
+  className,
   isBigMarginBottom,
   title,
   error,
@@ -41,110 +43,131 @@ export const StyledInput = ({
   center,
   withoutPaddingLeft,
   readOnly,
+  onFocus,
+  onBlur,
+  style,
 }) => {
   const [isFocus, setIsFocus] = useState(false);
-  const onFocus = () => setIsFocus(true);
-  const onBlur = () => setIsFocus(false);
   const [isValidEmail, setIsValidEmail] = useState(true);
 
-  return (
-    <div
-      aria-hidden
-      className={`${options && `relative`} flex-column flex min-w-full justify-center ${
-        error ? 'border-[2px] border-solid !border-[red]' : ''
-      } ${
-        isValidEmail
-          ? `border-solid  border-black ${center ? 'border-opacity-10' : 'border-opacity-30'} ${
-              isFocus
-                ? 'border-[1px]'
-                : center || (value && !isBorder)
-                  ? 'border-0'
-                  : 'border-[1px]'
-            }`
-          : 'border-[2px] border-solid border-[red]'
-      }
-       `}
-      style={{
-        borderRight: center && 'none',
-        borderLeft: center && 'none',
-        height: center ? px(43) : px(60),
-        padding: isSettingsProfilePage
-          ? `${px(17)} ${px(18)} ${px(17)} ${px(18)} `
-          : `${px(4)} ${px(18)} ${px(4)} ${withoutPaddingLeft ? px(0) : px(18)} `,
-        marginBottom: isBigMarginBottom ? px(23) : isMarginBottom ? px(10) : null,
-        paddingBottom: center && 0,
-        paddingTop: center && 0,
-      }}
-      onClick={navigate}
-    >
-      {!isSettingsProfilePage && !withDatePicker && title ? (
+  const handleFocus = () => {
+    setIsFocus(true);
+    onFocus(true);
+  };
+
+  const handleBlur = () => {
+    setIsFocus(false);
+    onBlur(false);
+  };
+
+  const borderClass = error
+    ? 'border-[2px] border-solid !border-[red]'
+    : isValidEmail
+      ? `border-solid border-black ${center ? 'border-opacity-10' : 'border-opacity-30'} ${
+          isFocus || (!center && value && !isBorder) ? 'border-[1px]' : 'border-0'
+        }`
+      : 'border-[2px] border-solid border-[red]';
+
+  const containerClass = `${options ? 'relative' : ''} flex-column flex min-w-full justify-center ${borderClass}`;
+
+  const containerStyle = {
+    borderRight: center ? 'none' : undefined,
+    borderLeft: center ? 'none' : undefined,
+    height: center ? px(43) : px(60),
+    padding: isSettingsProfilePage
+      ? `${px(17)} ${px(18)} ${px(17)} ${px(18)}`
+      : `${px(4)} ${px(18)} ${px(4)} ${withoutPaddingLeft ? px(0) : px(18)}`,
+    marginBottom: isBigMarginBottom ? px(23) : isMarginBottom ? px(10) : undefined,
+    paddingBottom: center ? 0 : undefined,
+    paddingTop: center ? 0 : undefined,
+    ...style,
+  };
+
+  const textStyle = {
+    lineHeight: px(26),
+    fontSize: px(20),
+    marginRight: bigTitle ? px(-18) : undefined,
+    color: titleColor ? 'red' : undefined,
+  };
+
+  const commonInputStyle = {
+    lineHeight: px(26),
+    fontSize: px(20),
+    height: px(26),
+  };
+
+  const commonInputClass = `font-normal outline-none focus:outline-none ${
+    placeholderOpacity ? 'placeholder:opacity-50' : 'placeholder:opacity-30'
+  } min-w-full placeholder:text-black ${cursorPointer || readOnly ? 'cursor-pointer' : ''}`;
+
+  const handleInputChange = e => {
+    onChange(e, title);
+    if (letEmailValidation) {
+      setIsValidEmail(regexEmail.test(e.target.value));
+    }
+  };
+
+  const renderTitle = () => {
+    if (!isSettingsProfilePage && !withDatePicker && title) {
+      return (
         <p
-          className={`font-normal text-[black]  ${
+          className={`font-normal text-[black] ${
             textOpacity ? `opacity-${textOpacity}` : 'opacity-30'
-          }   ${options && 'absolute top-0'}`}
-          style={{
-            lineHeight: `${px(26)}`,
-            fontSize: `${px(20)}`,
-            marginRight: bigTitle && px(-18),
-            color: titleColor && 'red',
-          }}
+          } ${options ? 'absolute top-0' : ''}`}
+          style={textStyle}
         >
           {title}
         </p>
-      ) : (
-        !isSettingsProfilePage &&
-        withDatePicker && (
-          <div
-            className="flex w-full flex-row items-center"
-            style={{ gap: px(20), marginRight: bigTitle && withDatePicker && px(-18) }}
-          >
-            <p
-              className="font-normal text-[black]"
-              style={{
-                lineHeight: `${px(26)}`,
-                fontSize: `${px(20)}`,
-              }}
-            >
-              {title}
-            </p>
-            <InputWithDataPicker
-              id={id}
-              openPicker={openPicker}
-              endTimePhone={endTimePhone}
-              timePhone={timePhone}
-            />
-          </div>
-        )
-      )}
+      );
+    }
+    if (!isSettingsProfilePage && withDatePicker) {
+      return (
+        <div
+          className="flex w-full flex-row items-center"
+          style={{ gap: px(20), marginRight: bigTitle ? px(-18) : undefined }}
+        >
+          <p className="font-normal text-[black]" style={{ lineHeight: px(26), fontSize: px(20) }}>
+            {title}
+          </p>
+          <InputWithDataPicker
+            id={id}
+            openPicker={openPicker}
+            endTimePhone={endTimePhone}
+            timePhone={timePhone}
+          />
+        </div>
+      );
+    }
+    return null;
+  };
 
-      {phoneInput ? (
+  const renderInput = () => {
+    if (phoneInput) {
+      const mask =
+        country === 'Беларусь'
+          ? '+375 (99) 999-99-99'
+          : country
+            ? '+7 (999) 999-99-99'
+            : value[1] === '7'
+              ? '+7 (999) 999-99-99'
+              : '+375 (99) 999-99-99';
+      return (
         <InputMask
-          mask={
-            country
-              ? country === 'Беларусь'
-                ? '+375 (99) 999-99-99'
-                : '+7 (999) 999-99-99'
-              : value[1] === '7'
-                ? '+7 (999) 999-99-99'
-                : '+375 (99) 999-99-99'
-          }
-          className={`font-normal outline-none focus:outline-none  ${
-            placeholderOpacity ? `placeholder:opacity-50` : 'placeholder:opacity-30'
-          } min-w-full  placeholder:text-black disabled:text-black disabled:opacity-100`}
-          style={{
-            lineHeight: `${px(26)}`,
-            fontSize: `${px(20)}`,
-            height: `${px(26)}`,
-          }}
+          mask={mask}
+          className={`font-normal ${commonInputClass} disabled:text-black disabled:opacity-100`}
+          style={commonInputStyle}
           disabled={!!(navigate || disabled)}
           placeholder={placeholder}
           onChange={e => onChange(e, title)}
           value={value}
-          onFocus={onFocus}
-          onBlur={onBlur}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
         />
-      ) : options ? (
-        <div className="relative bottom-0 flex flex-row-reverse" style={{}}>
+      );
+    }
+    if (options) {
+      return (
+        <div className="relative bottom-0 flex flex-row-reverse">
           <div className="absolute top-1/2">
             <Icon type={TypesIcon.DROPDOWN} width={px(12)} height={px(7)} viewBox="0 0 12 7" />
           </div>
@@ -152,107 +175,88 @@ export const StyledInput = ({
             value={value}
             onChange={e => onChange(e, title)}
             style={{
-              lineHeight: `${px(26)}`,
-              fontSize: `${px(20)}`,
-              height: `${px(50)}`,
+              lineHeight: px(26),
+              fontSize: px(20),
+              height: px(50),
               paddingRight: px(28),
               paddingTop: px(26),
-              opacity: (value === 'Выбор из списка' || value === '') && 0.5,
+              opacity: value === 'Выбор из списка' || value === '' ? 0.5 : undefined,
               background: 'transparent',
               zIndex: 3,
             }}
-            className={` ... min-w-full appearance-none overflow-hidden text-ellipsis font-normal  outline-none focus:outline-none `}
-            onFocus={onFocus}
-            onBlur={onBlur}
+            className="min-w-full appearance-none overflow-hidden text-ellipsis font-normal outline-none focus:outline-none"
+            onFocus={handleFocus}
+            onBlur={handleBlur}
             disabled={!!(navigate || disabled)}
           >
             <option value="" selected>
               Выбор из списка
             </option>
-            {options?.map(e => (
-              <option className=" text-[black]" value={e} key={e}>
+            {options.map(e => (
+              <option className="text-[black]" value={e} key={e}>
                 {e}
               </option>
             ))}
           </select>
         </div>
-      ) : numberType ? (
+      );
+    }
+    if (numberType) {
+      return (
         <input
           maxLength={maxLength}
-          value={value ? value?.toString?.()?.replaceAll?.(/\D/g, '') : value}
-          /* value={value} */
+          value={value ? value.toString().replaceAll(/\D/g, '') : value}
           onKeyDown={onKeyDown ? e => onKeyDown(e) : () => {}}
-          onChange={
-            letEmailValidation
-              ? e => {
-                  onChange(e, title);
-                  setIsValidEmail(regexEmail.test(e.target.value));
-                }
-              : e => {
-                  onChange(e, title);
-                }
-          }
+          onChange={handleInputChange}
           style={{
-            lineHeight: `${center ? px(41) : px(26)}`,
-            fontSize: `${center ? px(32) : px(20)}`,
-            height: `${center ? px(43) : px(26)}`,
-            textAlign: `${center && 'center'}`,
+            lineHeight: center ? px(41) : px(26),
+            fontSize: center ? px(32) : px(20),
+            height: center ? px(43) : px(26),
+            textAlign: center ? 'center' : undefined,
+            ...style,
           }}
-          className={`outline-none ${
-            cursorPointer || readOnly ? 'cursor-pointer' : ''
-          } font-normal !text-black focus:outline-none  ${
+          className={`outline-none ${cursorPointer || readOnly ? 'cursor-pointer' : ''} font-normal !text-black focus:outline-none ${
             bluePlaceholder
               ? ''
               : placeholderOpacity
-                ? `placeholder:opacity-50`
+                ? 'placeholder:opacity-50'
                 : 'placeholder:opacity-30'
-          }  ${
-            bluePlaceholder ? 'placeholder:text-[#0A84FE]' : 'placeholder:text-black'
-          } min-w-full `}
+          } ${bluePlaceholder ? 'placeholder:text-[#0A84FE]' : 'placeholder:text-black'} min-w-full`}
           placeholder={placeholder}
-          onFocus={onFocus}
-          onBlur={onBlur}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
           disabled={!!(navigate || disabled)}
           readOnly={readOnly}
         />
-      ) : (
-        <input
-          maxLength={maxLength}
-          value={value}
-          onKeyDown={onKeyDown ? e => onKeyDown(e) : () => {}}
-          onChange={
-            letEmailValidation
-              ? e => {
-                  onChange(e, title);
-                  setIsValidEmail(regexEmail.test(e.target.value));
-                }
-              : e => {
-                  onChange(e, title);
-                }
-          }
-          style={{
-            lineHeight: `${px(26)}`,
-            fontSize: `${px(20)}`,
-            height: `${px(26)}`,
-          }}
-          className={`!text-black outline-none ${
-            cursorPointer || readOnly ? 'cursor-pointer' : ''
-          } font-normal focus:outline-none  ${
-            bluePlaceholder
-              ? ''
-              : placeholderOpacity
-                ? `placeholder:opacity-50`
-                : 'placeholder:opacity-30'
-          }  ${
-            bluePlaceholder ? 'placeholder:text-[#0A84FE]' : 'placeholder:text-black'
-          } min-w-full `}
-          placeholder={placeholder}
-          onFocus={onFocus}
-          onBlur={onBlur}
-          disabled={!!(navigate || disabled)}
-          readOnly={readOnly}
-        />
-      )}
+      );
+    }
+    return (
+      <input
+        maxLength={maxLength}
+        value={value}
+        onKeyDown={onKeyDown ? e => onKeyDown(e) : () => {}}
+        onChange={handleInputChange}
+        style={commonInputStyle}
+        className={`!text-black outline-none ${cursorPointer || readOnly ? 'cursor-pointer' : ''} font-normal focus:outline-none ${
+          bluePlaceholder
+            ? ''
+            : placeholderOpacity
+              ? 'placeholder:opacity-50'
+              : 'placeholder:opacity-30'
+        } ${bluePlaceholder ? 'placeholder:text-[#0A84FE]' : 'placeholder:text-black'} min-w-full`}
+        placeholder={placeholder}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+        disabled={!!(navigate || disabled)}
+        readOnly={readOnly}
+      />
+    );
+  };
+
+  return (
+    <div aria-hidden className={containerClass} style={containerStyle} onClick={navigate}>
+      {renderTitle()}
+      {renderInput()}
     </div>
   );
 };

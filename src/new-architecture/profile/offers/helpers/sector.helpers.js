@@ -25,8 +25,6 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
     const rates = promotionRecord?.rates;
     if (!rates) return 0;
 
-    console.log('rates', rates);
-
     return rates.reduce((promo, pr) => {
       const values = [
         pr.isCaught && pr.caughtValue && pr.caughtValue !== '0 %'
@@ -45,8 +43,6 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
             )
           : []),
       ];
-
-      console.log('values', values);
 
       return Math.max(promo, ...values);
     }, 0);
@@ -128,16 +124,6 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
           isWithNorm,
           isWithoutNorm,
         } = rate;
-
-        console.log({
-          cost,
-          caughtValue,
-          withNormValue,
-          withoutNormValue,
-          isCaught,
-          isWithNorm,
-          isWithoutNorm,
-        });
 
         const values = [
           Number(cost?.replace('%', '')) || 0,

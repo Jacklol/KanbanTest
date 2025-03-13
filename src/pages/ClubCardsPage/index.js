@@ -52,8 +52,6 @@ export const ClubCardsPage = () => {
     [cards, sortOption, cardHolderId],
   );
 
-  console.log('sorted', sortedCards);
-
   const sortedClubCardHolders = useMemo(() => {
     const holders = sortedCards[activeIndex]?.ClubCardHolders || [];
 
@@ -69,7 +67,11 @@ export const ClubCardsPage = () => {
     return holders
       .filter(element => filterFn(element))
       .sort(sortOption.cb)
-      .map(item => ({ ...item, activeDate: sortedCards[activeIndex].activeDate }));
+      .map(item => ({
+        ...item,
+        activeDate: sortedCards[activeIndex].activeDate,
+        eventId: sortedCards[activeIndex].eventId,
+      }));
   }, [sortedCards, activeIndex, sortOption]);
 
   const slider = useMemo(
@@ -87,8 +89,6 @@ export const ClubCardsPage = () => {
       })),
     [sortedCards, cardHolderId],
   );
-
-  console.log('slider', slider);
 
   useEffect(() => {
     if (activeId) {
