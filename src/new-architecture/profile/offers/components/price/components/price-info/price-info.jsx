@@ -157,11 +157,6 @@ export const PriceInfo = ({
     setShowCheckoutPenalty,
   });
 
-  console.log(
-    'tariffForFirstGuest',
-    tariffForFirstGuest?.slice().sort((a, b) => a.id - b.id),
-  );
-
   const objectOnTheCoast = getObjectOnTheCoast({
     showCost,
     setShowcost,
@@ -220,6 +215,8 @@ export const PriceInfo = ({
     setPriceEnd(periodEnd);
     setPriceValue(newPriceValue);
   }, [periodStart, periodEnd, setPriceStart, setPriceEnd, setPriceValue, newPriceValue]);
+
+  console.log('currentCustomRates', currentCustomRates);
 
   return (
     <>
@@ -852,7 +849,11 @@ export const PriceInfo = ({
           </>
         )}
         {showAddTariff && (
-          <AddTariff show={showAddTariff} onClose={() => setShowAddTariff(false)} />
+          <AddTariff
+            show={showAddTariff}
+            onChange={updateRates}
+            onClose={() => setShowAddTariff(false)}
+          />
         )}
       </div>
     </>

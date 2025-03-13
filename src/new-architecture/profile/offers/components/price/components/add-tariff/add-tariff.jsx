@@ -175,8 +175,10 @@ export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
                           types: array,
                         }),
                       );
-                      await updateProfile();
+                      updateProfile();
+
                       setIsLoading(false);
+                      onChange();
                       onClose();
                     }}
                   >
