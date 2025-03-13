@@ -216,8 +216,6 @@ export const PriceInfo = ({
     setPriceValue(newPriceValue);
   }, [periodStart, periodEnd, setPriceStart, setPriceEnd, setPriceValue, newPriceValue]);
 
-  console.log('currentCustomRates', currentCustomRates);
-
   return (
     <>
       <div

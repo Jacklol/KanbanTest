@@ -91,13 +91,6 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
     }
   };
 
-  console.log(
-    'value',
-    searchProfileIdValue || profileId
-      ? `ID: ${profileId ?? searchProfileIdValue}`
-      : profileId ?? searchProfileIdValue,
-  );
-
   return (
     <>
       <Modal title="Клубные карты" isOpen={isOpen} onClose={handleClose} isLine>

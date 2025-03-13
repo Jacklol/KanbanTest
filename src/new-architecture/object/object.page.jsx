@@ -75,8 +75,6 @@ export const ObjectPage = () => {
   const [isCantReservModal, setIsCantReservModal] = useState(false);
   const activeType = useSelector(authActiveType);
 
-  console.log('penaltyModalOptions', penaltyModalOptions);
-
   const {
     data: { object, locations, loading },
   } = useObject();
@@ -120,7 +118,6 @@ export const ObjectPage = () => {
 
     getObjectPenalty({ id: object?.id }).then(responce => {
       const { penalty, reservationId } = responce?.data ?? {};
-      console.log('responce?.data', responce?.data);
 
       if (penalty && reservationId) {
         const options = { ...penaltyModalOptions };
