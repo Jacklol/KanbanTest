@@ -38,10 +38,7 @@ export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
       {isLoading && <LoaderComponent />}
       <div className="fixed left-0 top-0 z-50 h-[100%] w-full overflow-y-auto bg-white">
         <div>
-          <div
-            className="home-add-popup-container"
-            style={{ position: 'relative', height: px(60) }}
-          >
+          <div className="home-add-popup-container" style={{ position: 'fixed', height: px(60) }}>
             <div className="home-add-popup-container-overflow" style={{ height: px(60) }}>
               <div className="home-add-popup-content">
                 <p
@@ -63,7 +60,7 @@ export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
           <div
             style={{
               maxWidth: '768px',
-              paddingTop: px(10),
+              paddingTop: px(92),
               overflowY: 'auto',
               minHeight: px(568),
               margin: '0 auto',
