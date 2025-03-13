@@ -168,7 +168,8 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
 
             <StyledInput
               style={{
-                border: '1px solid',
+                border: '1px solid black',
+                borderColor: 'rgb(0, 0, 0, 0.3)',
               }}
               disabled={profileId}
               textOpacity={profileId ? '#000000' : '#ffffff'}

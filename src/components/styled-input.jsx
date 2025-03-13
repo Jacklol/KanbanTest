@@ -10,6 +10,7 @@ import { Icon } from './Icon';
 import { InputWithDataPicker } from './input-with-dataPicker';
 
 export const StyledInput = ({
+  className,
   isBigMarginBottom,
   title,
   error,
