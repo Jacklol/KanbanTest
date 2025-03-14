@@ -21,8 +21,8 @@ spec:
             - containerPort: 3003
           resources:
             requests:
-              memory: "2Gi"
-              cpu: "2"
+              memory: "1Gi"
+              cpu: "1"
             limits:
               memory: "2Gi"
               cpu: "2"
