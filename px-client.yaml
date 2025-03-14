@@ -21,11 +21,11 @@ spec:
             - containerPort: 3003
           resources:
             requests:
-              memory: "256Mi"
-              cpu: "250m"
+              memory: "4Gi"
+              cpu: "2"
             limits:
-              memory: "512Mi"
-              cpu: "500m"
+              memory: "6Gi"
+              cpu: "3"
       imagePullSecrets:
         - name: gitlab-registry-secret
 
