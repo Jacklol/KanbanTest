@@ -173,7 +173,7 @@ export const ClubCardViewModal = ({
         }}
         data={{
           profileId: clubCardData?.holderId?.slice(4),
-          eventId: clubCardData?.eventId,
+          eventId: data?.eventId,
         }}
       />
       <div className="fixed top-0 z-[102] h-full w-full max-w-[768px] bg-white">
