@@ -655,8 +655,8 @@ export const ProfileForm = ({ profile }) => {
                     socials: { ...fields?.socials, telegramLink: value },
                   });
                 }}
-                isMarginBottom
                 error={!linksValid?.telegram}
+                isMarginBottom
                 textOpacity={50}
                 placeholderOpacity={50}
               />
