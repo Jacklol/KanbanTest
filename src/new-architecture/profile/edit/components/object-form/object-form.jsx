@@ -688,6 +688,7 @@ export const ObjectForm = ({ object }) => {
                   contacts: { ...fields?.contacts, telegramLink: value },
                 });
               }}
+              error={!linksValid?.telegram}
               title="Ссылка на чат в Telegram"
               textOpacity={50}
               placeholder="Прикрепить"
