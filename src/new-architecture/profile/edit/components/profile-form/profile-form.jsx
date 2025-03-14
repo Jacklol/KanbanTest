@@ -26,6 +26,11 @@ export const ProfileForm = ({ profile }) => {
   const activeType = useSelector(authActiveType);
   const { state } = useLocation();
   const { updateFunction: updateProfileFunction } = useProfile();
+  const [linksValid, setLinksValid] = useState({
+    viber: true,
+    telegram: true,
+    whatsapp: true,
+  });
 
   const navigate = useNavigate();
 
@@ -53,7 +58,19 @@ export const ProfileForm = ({ profile }) => {
   const navigateBack = async () => {
     if (!isLoading) {
       setIsLoading(true);
-      await updateProfile(dispatch, fields, profile?.id);
+      await updateProfile(
+        dispatch,
+        {
+          ...fields,
+          socials: {
+            ...fields.socials,
+            viberLink: linksValid.viber ? fields.socials.viberLink : '',
+            whatsupLink: linksValid.whatsapp ? fields.socials.whatsupLink : '',
+            telegramLink: linksValid.telegram ? fields.socials.telegramLink : '',
+          },
+        },
+        profile?.id,
+      );
       await updateProfileFunction();
       await administeredObjectGetProfile();
       await setIsLoading(false);
@@ -603,13 +620,21 @@ export const ProfileForm = ({ profile }) => {
                 title="WhatsUp"
                 placeholder="Например: https://api.whatsapp.com/send?phone=0000000"
                 value={fields?.socials?.whatsupLink}
-                onChange={e =>
+                onChange={e => {
+                  const { value } = e.target;
+                  const pattern = /^https:\/\/api\.whatsapp\.com\/send\?phone=\d+$/;
+                  if (!value || pattern.test(value)) {
+                    setLinksValid(prev => ({ ...prev, whatsapp: true }));
+                  } else {
+                    setLinksValid(prev => ({ ...prev, whatsapp: false }));
+                  }
                   setFields({
                     ...fields,
-                    socials: { ...fields?.socials, whatsupLink: e.target.value },
-                  })
-                }
+                    socials: { ...fields?.socials, whatsupLink: value },
+                  });
+                }}
                 isMarginBottom
+                error={!linksValid?.whatsapp}
                 textOpacity={50}
                 placeholderOpacity={50}
               />
@@ -617,13 +642,21 @@ export const ProfileForm = ({ profile }) => {
                 title="Telegram"
                 placeholder="Например: https://t.me/username"
                 value={fields?.socials?.telegramLink}
-                onChange={e =>
+                onChange={e => {
+                  const { value } = e.target;
+                  const pattern = /^https:\/\/t\.me\/\w+$/;
+                  if (!value || pattern.test(value)) {
+                    setLinksValid(prev => ({ ...prev, telegram: true }));
+                  } else {
+                    setLinksValid(prev => ({ ...prev, telegram: false }));
+                  }
                   setFields({
                     ...fields,
-                    socials: { ...fields?.socials, telegramLink: e.target.value },
-                  })
-                }
+                    socials: { ...fields?.socials, telegramLink: value },
+                  });
+                }}
                 isMarginBottom
+                error={!linksValid?.telegram}
                 textOpacity={50}
                 placeholderOpacity={50}
               />
@@ -631,13 +664,21 @@ export const ProfileForm = ({ profile }) => {
                 title="Viber"
                 placeholder="Например: https://www.viber.com/viber://chat?number=+0000000"
                 value={fields?.socials?.viberLink}
-                onChange={e =>
+                onChange={e => {
+                  const { value } = e.target;
+                  const pattern = /^https:\/\/www\.viber\.com\/viber:\/\/chat\?number=\+\d+$/;
+                  if (!value || pattern.test(value)) {
+                    setLinksValid(prev => ({ ...prev, viber: true }));
+                  } else {
+                    setLinksValid(prev => ({ ...prev, viber: false }));
+                  }
                   setFields({
                     ...fields,
-                    socials: { ...fields?.socials, viberLink: e.target.value },
-                  })
-                }
+                    socials: { ...fields?.socials, viberLink: value },
+                  });
+                }}
                 isMarginBottom
+                error={!linksValid?.viber}
                 textOpacity={50}
                 placeholderOpacity={50}
               />
