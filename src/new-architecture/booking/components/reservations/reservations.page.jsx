@@ -579,6 +579,7 @@ export const ReservationPages = () => {
             {isUserOwnerObject && locations instanceof Object && (
               <div style={{ marginBottom: px(-9) }}>
                 <Dropdown
+                  onPointerDown={e => e.stopPropagation()}
                   light
                   items={locationsForDropdown?.map(({ name: label, id: value }) => ({
                     label,
@@ -593,6 +594,7 @@ export const ReservationPages = () => {
             <div style={{ marginBottom: px(33) }}>
               <Dropdown
                 light
+                onPointerDown={e => e.stopPropagation()}
                 items={Object.values(ReservationStatusForMenu)
                   .filter(status => status !== ReservationStatus.REJECTED)
                   ?.map(value => ({

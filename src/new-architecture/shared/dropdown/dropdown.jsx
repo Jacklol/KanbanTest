@@ -12,6 +12,7 @@ export const Dropdown = ({
   value: defaultValue,
   light,
   onChange,
+  onPointerDown,
   style,
   placeholder = '',
 }) => {
@@ -34,6 +35,7 @@ export const Dropdown = ({
 
   return (
     <div
+      onPointerDown={onPointerDown}
       style={{
         position: 'relative',
         paddingTop: style?.paddingTop || px(19),
