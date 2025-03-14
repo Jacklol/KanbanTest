@@ -73,6 +73,8 @@ export const AccountControl = () => {
     dispatch(getAdmins());
   }, []);
 
+  
+
   return (
     <>
       {isLoading && <LoaderComponent />}

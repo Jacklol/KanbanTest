@@ -45,7 +45,10 @@ export const Main = ({
     <div className="global-container">
       <main>
         <div style={{ paddingBottom: paddingBottom && px(80) }}>
-          <div className={`w-full ${fixed && 'fixed bg-[white]'}`} style={{ height: px(60) }}>
+          <div
+            className={`w-full ${fixed && 'fixed bg-[white]'} `}
+            style={{ height: px(60), zIndex: 2 }}
+          >
             {withUserId && (
               <div
                 style={{ top: px(22) }}
