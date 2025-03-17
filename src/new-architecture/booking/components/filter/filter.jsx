@@ -7,7 +7,7 @@ import {
 } from '@helpers/booking/promotions';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { isWithinInterval } from 'date-fns';
+import { isAfter, isBefore, isWithinInterval } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment/moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
@@ -310,9 +310,37 @@ export const Filter = () => {
   };
 
   const checkAllowanceIsOpen = icon => {
+    const zonedToday = toZonedTime(new Date(), selectedLocations.timeZone);
+
+    const checkIsBlocked = sectionGroup => {
+      const zonedStart = toZonedTime(sectionGroup.blockStart, selectedLocations.timeZone);
+      const zonedEnd = toZonedTime(sectionGroup.blockEnd, selectedLocations.timeZone);
+
+      return (
+        sectionGroup.isBlocked && isWithinInterval(zonedToday, { start: zonedStart, end: zonedEnd })
+      );
+    };
+
+    const checkIsOpen = sectionGroup => {
+      const zonedStart = toZonedTime(sectionGroup.openStart, selectedLocations.timeZone);
+      const zonedEnd = toZonedTime(sectionGroup.openEnd, selectedLocations.timeZone);
+
+      return (
+        sectionGroup.isOpen && isWithinInterval(zonedToday, { start: zonedStart, end: zonedEnd })
+      );
+    };
+
     const sectionGroupsIsOpenFiltered = selectedLocations?.allowanceSectionGroups.filter(
-      sectionGroup => sectionGroup.isOpen === true,
+      sectionGroup => {
+        console.log(sectionGroup);
+
+        console.log('!checkIsBlocked(sectionGroup)', !checkIsBlocked(sectionGroup));
+        console.log('checkIsOpen(sectionGroup)', checkIsOpen(sectionGroup));
+
+        return !checkIsBlocked(sectionGroup) && checkIsOpen(sectionGroup);
+      },
     );
+
     const sectionsFromGroupsIsOpenFiltered = sectionGroupsIsOpenFiltered?.flatMap(
       ({ sections }) => sections,
     );
@@ -415,6 +443,7 @@ export const Filter = () => {
   }, [selectedTariff, activeFilters, isTarifSelected]);
 
   const iconActive = useCallback(icon => activeFilters.includes(icon.key), [activeFilters]);
+  console.log('icons');
 
   useEffect(() => {
     setIsCaughtValue(false);
@@ -661,6 +690,7 @@ export const Filter = () => {
                 type,
                 isActiveFormCoast,
               } = period ?? {};
+              console.log(selectedLocations);
 
               const getDisabled = () => {
                 if (selectedLocations?.type === LocationTypes.FISHING)

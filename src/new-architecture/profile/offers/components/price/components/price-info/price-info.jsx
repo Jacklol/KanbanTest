@@ -78,6 +78,8 @@ export const PriceInfo = ({
       cost: cost === null ? '0' : cost,
     };
 
+    console.log('dispatchCurrentPriceGroup', data);
+
     dispatch(
       updatePrice({
         data,
@@ -98,6 +100,8 @@ export const PriceInfo = ({
       ...currentPriceGroup,
       ...fields,
     };
+
+    console.log('setCurrentPriceGroup');
 
     dispatchCurrentPriceGroup(newPriceGroup);
     setProfile({ currentPriceGroup: newPriceGroup });

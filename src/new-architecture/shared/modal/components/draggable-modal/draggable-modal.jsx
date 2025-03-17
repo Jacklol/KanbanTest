@@ -75,7 +75,7 @@ export const DraggableModal = ({
 
   return (
     <motion.div
-      style={{ overflowY: 'auto', ...style }}
+      style={{ style }}
       initial={{
         y: window.innerHeight,
       }}

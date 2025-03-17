@@ -1,3 +1,5 @@
+import { format } from 'date-fns';
+import { ru } from 'date-fns/locale';
 import React, { useEffect, useState } from 'react';
 import Picker from 'react-mobile-picker';
 import { useLocation } from 'react-router';
@@ -7,6 +9,27 @@ import { saveEmptyFile } from '../constants/Function';
 import { numberPx, px } from '../constants/Px';
 import { Button } from './button';
 import { Modal } from './portals';
+
+const formatDate = dateObj => {
+  if (!dateObj || !dateObj.day || !dateObj.month || !dateObj.year) return '';
+  const monthMap = {
+    январь: 0,
+    февраль: 1,
+    март: 2,
+    апрель: 3,
+    май: 4,
+    июнь: 5,
+    июль: 6,
+    август: 7,
+    сентябрь: 8,
+    октябрь: 9,
+    ноябрь: 10,
+    декабрь: 11,
+  };
+  const monthIndex = monthMap[dateObj.month.toLowerCase()];
+  const dateInstance = new Date(Number(dateObj.year), monthIndex, Number(dateObj.day));
+  return format(dateInstance, 'dd MMM yyyy', { locale: ru });
+};
 
 export const DatePicker = ({
   show,
@@ -101,13 +124,13 @@ export const DatePicker = ({
 
   const handleClick = () => {
     if (isDatePeriod) {
-      if (id === 1) saveEmptyFile(type);
+      // if (id === 1) saveEmptyFile(type);
       if (onSubmit) {
         onSubmit(pickerValue, true);
       } else if (onClick) {
         onClick(pickerValue, true);
       }
-      if (id === 1) setShow(false);
+      setShow(false);
     } else if (isDocumentType && pickerValue?.statistic === 'Выбрать период') {
       setType(pickerValue?.documentType);
       setDataPickerId(prev => prev + 1);
@@ -125,6 +148,8 @@ export const DatePicker = ({
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  console.log('id', id);
 
   return (
     <Modal
@@ -247,23 +272,14 @@ export const DatePicker = ({
                   id === index ? 'border-[#0A84FE]' : 'border-black'
                 } w-full items-center justify-center border-opacity-30 font-normal`}
                 onClick={() => {
-                  onClick(pickerValue);
+                  onClick(pickerValue, index);
                 }}
                 key={index}
               >
-                {index === id
-                  ? `${
-                      +pickerValue?.day < 10 ? `0${pickerValue?.day}` : pickerValue?.day
-                    } ${pickerValue?.month?.slice(0, 3)?.toLowerCase()} ${pickerValue?.year}`
-                  : index === 0
-                    ? `${
-                        +date?.start?.day < 10 ? `0${date?.start?.day}` : date?.start?.day
-                      } ${date?.start?.month?.slice(0, 3)?.toLowerCase()} ${date?.start?.year}`
-                    : ` ${
-                        +date?.end?.day < 10
-                          ? date?.end?.day && `0${date?.end?.day}`
-                          : date?.end?.day
-                      } ${date?.end?.month?.slice(0, 3)?.toLowerCase()} ${date?.end?.year}`}
+                {/* {index === id
+                  ? formatDate(pickerValue)
+                  : */}
+                {index === 0 ? formatDate(date?.start) : formatDate(date?.end)}
               </div>
             ))}
           </div>

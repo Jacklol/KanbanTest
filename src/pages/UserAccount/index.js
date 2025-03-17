@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useMemo } from 'react';
+import React, { useContext, useEffect, useMemo, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { getProfile } from '../../actions/profile';
@@ -17,6 +17,8 @@ import { profileSelector } from '../../selectors/profile';
 export const UserAccount = () => {
   const { showSearch, setShowSearch } = useContext(StateContext);
   const dispatch = useDispatch();
+
+  const containerRef = useRef(null);
 
   const profile = useSelector(profileSelector);
   const activeObjectId = useSelector(authActiveIdSelector);
@@ -40,7 +42,10 @@ export const UserAccount = () => {
   }, [profile?.id]);
 
   useEffect(() => {
-    setTimeout(() => window.scrollTo(0, 0), 50);
+    window.scrollTo(0, 0);
+    if (containerRef.current) {
+      containerRef.current.scrollTop = 0;
+    }
   }, []);
 
   return (
@@ -49,6 +54,7 @@ export const UserAccount = () => {
         <div className="bg-[white]">
           <Header fixed profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />
           <div
+            ref={containerRef}
             style={{
               marginTop: px(60),
             }}

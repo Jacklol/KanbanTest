@@ -177,12 +177,17 @@ export const GuestCard = ({ reserve, guest }) => {
           >
             <div style={{ transform: 'rotate(90deg)', marginTop: px(4) }}>
               <ReservationPin
+                defaultAngle={180}
                 onClick={() => {
                   if (reserve?.status === ReservationStatus.START) setRegistrationModalOpen(true);
                 }}
                 defaultOut
                 text={guest?.name.slice(0, 1)}
-                image={`${import.meta.env?.VITE_REACT_APP_STATIC_URL}${guest?.avatar.url}`}
+                image={
+                  guest?.avatar?.url
+                    ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${guest?.avatar.url}`
+                    : null
+                }
                 style={{
                   opacity:
                     reserve?.status === ReservationStatus.CONFIRMED && timeDifference < 0 ? 0.3 : 1,
@@ -292,31 +297,41 @@ export const GuestCard = ({ reserve, guest }) => {
                       </a>
                     </div>
                   )}
-                  {guest?.profile_social?.telegramLink && (
-                    <div>
-                      <a href={guest?.profile_social.telegramLink} target="_blank" rel="noreferrer">
-                        <Icon
-                          viewBox="0 0 30 30"
-                          width={px(30)}
-                          height={px(30)}
-                          type={TypesIcon.TELEGRAM}
-                        />
-                      </a>
-                    </div>
-                  )}
-                  {guest?.profile_social?.whatsupLink && (
-                    <div>
-                      <a href={guest?.profile_social.whatsupLink} target="_blank" rel="noreferrer">
-                        <Icon
-                          viewBox="0 0 30 30"
-                          width={px(30)}
-                          height={px(30)}
-                          type={TypesIcon.WHATSAPP}
-                        />
-                      </a>
-                    </div>
-                  )}
-                  {guest?.profile_social?.viberLink && (
+                  {guest?.profile_social?.telegramLink &&
+                    guest?.profile_social?.telegramLinkVisible && (
+                      <div>
+                        <a
+                          href={guest?.profile_social.telegramLink}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          <Icon
+                            viewBox="0 0 30 30"
+                            width={px(30)}
+                            height={px(30)}
+                            type={TypesIcon.TELEGRAM}
+                          />
+                        </a>
+                      </div>
+                    )}
+                  {guest?.profile_social?.whatsupLink &&
+                    guest?.profile_social?.whatsupLinkVisible && (
+                      <div>
+                        <a
+                          href={guest?.profile_social.whatsupLink}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          <Icon
+                            viewBox="0 0 30 30"
+                            width={px(30)}
+                            height={px(30)}
+                            type={TypesIcon.WHATSAPP}
+                          />
+                        </a>
+                      </div>
+                    )}
+                  {guest?.profile_social?.viberLink && guest?.profile_social?.viberLinkVisible && (
                     <div>
                       <a href={guest?.profile_social.viberLink} target="_blank" rel="noreferrer">
                         <Icon

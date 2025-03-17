@@ -76,6 +76,7 @@ export const Calendar = ({
   isDisableSelection = false, // Запрет выбора дат
   disablePreviousDates = true, // Блокировка выбора прошедших дат
   disableReservedDates = true, // Блокировка дат, занятых в бронировании
+  noSeleclionArc,
 }) => {
   const wrapperRef = useRef(null);
   const [monthsSwiper, setMonthsSwiper] = useState(null);
@@ -521,6 +522,7 @@ export const Calendar = ({
                       <div className="grid grid-cols-7" style={{ gap: px(1.6) }}>
                         {week.map((day = {}) => (
                           <Day
+                            noSeleclionArc={noSeleclionArc}
                             key={`date-${day.date.getDate()}-${monthNumber}-${year}`}
                             disabled={isDayDisabled(day)}
                             selected={
@@ -587,6 +589,7 @@ export const Calendar = ({
                         <Day
                           key={`${dayNumber}-${monthNumber}-${year}`}
                           disabled={isDayDisabled(day)}
+                          noSeleclionArc={noSeleclionArc}
                           selected={
                             isWithinInterval(day.date, {
                               start: startDate,

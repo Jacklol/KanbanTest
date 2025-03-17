@@ -7,7 +7,14 @@ import { Checkbox, DatePicker } from '@components';
 import { selectionsDate } from '@constants/Component';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { areIntervalsOverlapping, endOfDay, startOfDay } from 'date-fns';
+import {
+  areIntervalsOverlapping,
+  endOfDay,
+  getDate,
+  getMonth,
+  getYear,
+  startOfDay,
+} from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
@@ -49,9 +56,9 @@ const SORT_TYPES = {
 };
 
 const DefaultDate = {
-  year: moment().year().toString(),
-  day: moment().day().toString(),
-  month: MonthTypes[`0${(moment().month() + 1).toString()}`],
+  year: getYear(new Date()).toString(),
+  day: getDate(new Date()).toString(),
+  month: MonthTypes[`0${(getMonth(new Date()) + 1).toString()}`],
 };
 
 function getLocation(country, town) {
@@ -372,10 +379,14 @@ export const ReservationPages = () => {
     }
   }, [calendarData]);
 
+  console.log(pickerValueStart, pickerValueEnd);
+
   const renderCalendar = useCallback(
     horizontal => (
       <Calendar
         autoScrollToToday
+        multiple={reservationStatus !== ReservationStatusForMenu.CURRENT}
+        noSeleclionArc
         monthsBackward={
           [
             ReservationStatusForMenu.PAST,
@@ -404,6 +415,8 @@ export const ReservationPages = () => {
     ),
     [calendarData, reservationStatus],
   );
+
+  console.log('reservationStatus', reservationStatus);
 
   return (
     <main style={{ background: 'none', borderTopWidth: px(1), borderTopColor: COLORS.white }}>
@@ -512,6 +525,7 @@ export const ReservationPages = () => {
 
       {sortShow && (
         <DraggableModal
+          style={{ overflowY: 'auto' }}
           isShowClosePopupLine={false}
           onClose={() => setSortShow(false)}
           isLine={false}
@@ -755,47 +769,64 @@ export const ReservationPages = () => {
           start: pickerValueStart,
           end: pickerValueEnd,
         }}
-        pickerValue={dataPickerId === 0 ? pickerValueStart : pickerValueEnd}
-        setPickerValue={dataPickerId === 0 ? setPickerValueStart : setPickerValueEnd}
+        pickerValue={
+          dataPickerId === 0 || reservationStatus === ReservationStatusForMenu.PAST
+            ? pickerValueStart
+            : pickerValueEnd
+        }
+        setPickerValue={
+          dataPickerId === 0 || reservationStatus === ReservationStatusForMenu.PAST
+            ? setPickerValueStart
+            : setPickerValueEnd
+        }
         buttonTitle="Применить"
         isDatePeriod
-        id={dataPickerId}
-        onClick={e => {
-          if (e.target.type === 'button') {
-            const monthMap = {
-              Январь: '1',
-              Февраль: '2',
-              Март: '3',
-              Апрель: '4',
-              Май: '5',
-              Июнь: '6',
-              Июль: '7',
-              Август: '8',
-              Сентябрь: '9',
-              Октябрь: '10',
-              Ноябрь: '11',
-              Декабрь: '12',
-            };
+        id={
+          reservationStatus === ReservationStatusForMenu.UPCOMING
+            ? 1
+            : reservationStatus === ReservationStatusForMenu.PAST
+              ? 0
+              : dataPickerId
+        }
+        onSubmit={() => {
+          const monthMap = {
+            Январь: '1',
+            Февраль: '2',
+            Март: '3',
+            Апрель: '4',
+            Май: '5',
+            Июнь: '6',
+            Июль: '7',
+            Август: '8',
+            Сентябрь: '9',
+            Октябрь: '10',
+            Ноябрь: '11',
+            Декабрь: '12',
+          };
 
-            const startDate = moment(
-              `${pickerValueStart.year}-${
-                monthMap[pickerValueStart.month]
-              }-${pickerValueStart.day}`,
-              'YYYY-MM-DD',
-            ).format('ddd MMM DD YYYY');
+          const startDate = moment(
+            `${pickerValueStart.year}-${monthMap[pickerValueStart.month]}-${pickerValueStart.day}`,
+            'YYYY-MM-DD',
+          ).format('ddd MMM DD YYYY');
 
-            const endDate = moment(
-              `${pickerValueEnd.year}-${monthMap[pickerValueEnd.month]}-${pickerValueEnd.day}`,
-              'YYYY-MM-DD',
-            ).format('ddd MMM DD YYYY');
-
-            setCalendarData({
-              startDate: new Date(startDate),
-              endDate: new Date(endDate),
-            });
-          } else {
-            setDataPickerId(prev => (prev === 0 ? 1 : 0));
-          }
+          const endDate = moment(
+            `${pickerValueEnd.year}-${monthMap[pickerValueEnd.month]}-${pickerValueEnd.day}`,
+            'YYYY-MM-DD',
+          ).format('ddd MMM DD YYYY');
+          setCalendarData({
+            startDate: new Date(startDate),
+            endDate: new Date(endDate),
+          });
+        }}
+        onClick={(e, index) => {
+          if (
+            index !== dataPickerId &&
+            !(
+              reservationStatus === ReservationStatusForMenu.UPCOMING ||
+              reservationStatus === ReservationStatusForMenu.PAST
+            )
+          )
+            setDataPickerId(index);
         }}
         isLine
       />

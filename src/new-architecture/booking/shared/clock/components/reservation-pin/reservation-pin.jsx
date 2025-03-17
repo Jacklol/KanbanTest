@@ -28,9 +28,9 @@ export const ReservationPin = ({
 }) => {
   const angle = useMemo(() => {
     const [hours, minutes] = time?.split?.(':')?.map?.(Number) || [];
-    if (hours === undefined || minutes === undefined) return null;
+    if (hours === undefined || minutes === undefined) return defaultAngle;
     return ((hours * 60 + minutes) / 720) * 360;
-  }, [time]);
+  }, [defaultAngle, time]);
 
   const out = reservations?.length === 1 ? reservations?.[0].out : defaultOut;
   const delayed = reservations?.length === 1 ? reservations?.[0].delayed : false;

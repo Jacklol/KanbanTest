@@ -86,6 +86,10 @@ export const CustomRate = ({ customRate, index }) => {
     setIsLoading(true);
     const ratesToDelete = locationCustomRates.filter(item => item.name === customRate.name);
     await Promise.all(ratesToDelete.map(item => dispatch(deleteCustomRates({ id: item.id }))));
+    const updatedCustomRates = currentPriceGroup.customRates.filter((_, i) => i !== index);
+    console.log('updatedCustomRates', updatedCustomRates);
+
+    handleUpdateCurrentPriceGroup({ ...currentPriceGroup, customRates: updatedCustomRates });
     await updateProfile();
     setIsLoading(false);
     setShowAlert(false);
