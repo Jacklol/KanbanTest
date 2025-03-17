@@ -41,6 +41,11 @@ export const ObjectForm = ({ object }) => {
   const dispatch = useDispatch();
   const [schemasIndex, setSchemasIndex] = useState(0);
   const activeType = useSelector(authActiveType);
+  const [linksValid, setLinksValid] = useState({
+    viber: true,
+    telegram: true,
+    whatsapp: true,
+  });
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
@@ -156,7 +161,15 @@ export const ObjectForm = ({ object }) => {
         onClick={async () => {
           if (!isLoading) {
             setIsLoading(true);
-            await updateProfile(dispatch, object, fields);
+            await updateProfile(dispatch, object, {
+              ...fields,
+              contacts: {
+                ...fields.contacts,
+                viberLink: linksValid.viber ? fields.contacts.viberLink : '',
+                whatsAppLink: linksValid.whatsapp ? fields.contacts.whatsAppLink : '',
+                telegramLink: linksValid.telegram ? fields.contacts.telegramLink : '',
+              },
+            });
             await updateProfileFunction();
             setIsLoading(false);
             navigate(`/user-object`);
@@ -637,12 +650,20 @@ export const ObjectForm = ({ object }) => {
               id={9}
               country={fields?.contacts?.country || 'Россия'}
               value={fields?.contacts?.whatsAppLink}
-              onChange={e =>
+              onChange={e => {
+                const { value } = e.target;
+                const pattern = /^https:\/\/api\.whatsapp\.com\/send\?phone=\d+$/;
+                if (!value || pattern.test(value)) {
+                  setLinksValid(prev => ({ ...prev, whatsapp: true }));
+                } else {
+                  setLinksValid(prev => ({ ...prev, whatsapp: false }));
+                }
                 setFields({
                   ...fields,
-                  contacts: { ...fields.contacts, whatsAppLink: e.target.value },
-                })
-              }
+                  contacts: { ...fields?.contacts, whatsAppLink: value },
+                });
+              }}
+              error={!linksValid?.whatsapp}
               title="Ссылка на чат WhatsApp"
               textOpacity={50}
               placeholder="Прикрепить"
@@ -654,12 +675,20 @@ export const ObjectForm = ({ object }) => {
               id={10}
               country={fields?.contacts?.country || 'Россия'}
               value={fields?.contacts?.telegramLink}
-              onChange={e =>
+              onChange={e => {
+                const { value } = e.target;
+                const pattern = /^https:\/\/t\.me\/\w+$/;
+                if (!value || pattern.test(value)) {
+                  setLinksValid(prev => ({ ...prev, telegram: true }));
+                } else {
+                  setLinksValid(prev => ({ ...prev, telegram: false }));
+                }
                 setFields({
                   ...fields,
-                  contacts: { ...fields.contacts, telegramLink: e.target.value },
-                })
-              }
+                  contacts: { ...fields?.contacts, telegramLink: value },
+                });
+              }}
+              error={!linksValid?.telegram}
               title="Ссылка на чат в Telegram"
               textOpacity={50}
               placeholder="Прикрепить"
@@ -671,12 +700,20 @@ export const ObjectForm = ({ object }) => {
               id={11}
               country={fields?.contacts?.country || 'Россия'}
               value={fields?.contacts?.viberLink}
-              onChange={e =>
+              onChange={e => {
+                const { value } = e.target;
+                const pattern = /^https:\/\/www\.viber\.com\/viber:\/\/chat\?number=\+\d+$/;
+                if (!value || pattern.test(value)) {
+                  setLinksValid(prev => ({ ...prev, viber: true }));
+                } else {
+                  setLinksValid(prev => ({ ...prev, viber: false }));
+                }
                 setFields({
                   ...fields,
-                  contacts: { ...fields.contacts, viberLink: e.target.value },
-                })
-              }
+                  contacts: { ...fields?.contacts, viberLink: value },
+                });
+              }}
+              error={!linksValid?.viber}
               title="Ссылка на чат в Viber"
               textOpacity={50}
               placeholder="Прикрепить"

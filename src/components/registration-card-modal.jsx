@@ -29,6 +29,14 @@ export const RegistrationCardModal = ({
   const [rank, setRank] = useState(0);
 
   const navigateToFeedbackPage = () => navigate('/booking/feedback', { state: { profileId } });
+  console.log('profileId', profileId);
+  console.log('eventId', eventId);
+
+  useEffect(() => {
+    if (!isOpen) {
+      setRegistrationCardData();
+    }
+  }, [isOpen]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -39,8 +47,11 @@ export const RegistrationCardModal = ({
           }
           setIsLoading(true);
           const result = await dispatch(getRegistrationCard({ profileId, eventId }));
+          console.log('result?.payload?.data', result?.payload?.data);
+
           if (result?.payload?.data) {
             setRegistrationCardData(result?.payload?.data);
+            console.log('result?.payload?.data', result?.payload?.data);
           }
         } catch (error) {
           console.error('Error fetching registration card data:', error);
@@ -52,6 +63,7 @@ export const RegistrationCardModal = ({
     fetchData();
   }, [profileId, eventId]);
 
+  console.log('registrationCardData', registrationCardData);
   useEffect(() => {
     if (isOpen) {
       document.documentElement.classList.add('lock');
@@ -84,6 +96,8 @@ export const RegistrationCardModal = ({
       getFeedbackAverageTotal(profileId).then(result => setRank(result.data.data?.total_average));
     }
   }, [profileId]);
+
+  console.log({ ...activeClubCard, profile: registrationCardInformation });
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Регистрационная карта">

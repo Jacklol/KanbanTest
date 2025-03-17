@@ -523,6 +523,12 @@ export const ReservationPages = () => {
               topMargin={0}
               topPadding={10}
               showCrossButton
+              style={{
+                position: 'fixed',
+                top: 0,
+                width: '100%',
+                zIndex: 100,
+              }}
               leftChildElement={
                 <Icon
                   type={TypesIcon.BOOKING_CHEARE_WT_TEXT_BLACK}
@@ -538,7 +544,14 @@ export const ReservationPages = () => {
               backHandler={() => setSortShow(false)}
             />
           </div>
-          <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
+          <div
+            style={{
+              paddingRight: px(15),
+              paddingLeft: px(15),
+              paddingTop: px(60),
+              paddingBottom: px(20),
+            }}
+          >
             <div className="flex justify-center" style={{ marginTop: px(29), marginBottom: px(1) }}>
               <div
                 style={{ display: 'flex', alignItems: 'center', marginRight: px(10), opacity: 0.5 }}
@@ -566,6 +579,7 @@ export const ReservationPages = () => {
             {isUserOwnerObject && locations instanceof Object && (
               <div style={{ marginBottom: px(-9) }}>
                 <Dropdown
+                  onPointerDown={e => e.stopPropagation()}
                   light
                   items={locationsForDropdown?.map(({ name: label, id: value }) => ({
                     label,
@@ -580,6 +594,7 @@ export const ReservationPages = () => {
             <div style={{ marginBottom: px(33) }}>
               <Dropdown
                 light
+                onPointerDown={e => e.stopPropagation()}
                 items={Object.values(ReservationStatusForMenu)
                   .filter(status => status !== ReservationStatus.REJECTED)
                   ?.map(value => ({

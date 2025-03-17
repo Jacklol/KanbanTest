@@ -2,12 +2,13 @@ import { StateContext } from '@components/state-provider';
 import { px } from '@utils';
 import React, { useContext } from 'react';
 
-export const ModalHeader = ({ title, isLine, onPointerDown }) => {
+export const ModalHeader = ({ title, isLine, onPointerDown, style }) => {
   const { dragControls } = useContext(StateContext);
   return (
     <div
       style={{
         paddingTop: px(2),
+        ...style,
       }}
       className="flex flex-col justify-center"
       onPointerDown={onPointerDown}
