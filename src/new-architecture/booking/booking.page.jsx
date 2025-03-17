@@ -16,6 +16,8 @@ import {
 import { useBooking } from './hooks';
 import { BlueBackground } from './shared/blue-background/blue-background';
 import { Header } from './shared/header';
+import { toZonedTime } from 'date-fns-tz';
+import { isWithinInterval } from 'date-fns';
 
 export const BookingPage = () => {
   const navigate = useNavigate();
@@ -87,7 +89,31 @@ export const BookingPage = () => {
             allowanceGroup => section.sectionAllowanceGroupId === allowanceGroup.id,
           );
 
-          return allowance === undefined ? false : allowance.isOpen;
+          const zonedToday = toZonedTime(new Date(), locationsFound.timeZone);
+
+          const checkIsBlocked = sectionGroup => {
+            const zonedStart = toZonedTime(sectionGroup.blockStart, locationsFound.timeZone);
+            const zonedEnd = toZonedTime(sectionGroup.blockEnd, locationsFound.timeZone);
+
+            return (
+              sectionGroup.isBlocked &&
+              isWithinInterval(zonedToday, { start: zonedStart, end: zonedEnd })
+            );
+          };
+
+          const checkIsOpen = sectionGroup => {
+            const zonedStart = toZonedTime(sectionGroup.openStart, locationsFound.timeZone);
+            const zonedEnd = toZonedTime(sectionGroup.openEnd, locationsFound.timeZone);
+
+            return (
+              sectionGroup.isOpen &&
+              isWithinInterval(zonedToday, { start: zonedStart, end: zonedEnd })
+            );
+          };
+
+          return allowance === undefined
+            ? false
+            : !checkIsBlocked(allowance) && checkIsOpen(allowance);
         });
         if (!isAllowance) {
           return true;
