@@ -1030,11 +1030,13 @@ export const SectorSelection = () => {
         (item.status === ReservationStatus.PENDING &&
           moment(Date.now()).diff(item?.createdAt) / 1000 / 60 <= 15)
       ) {
-        return item?.sections?.some(section =>
-          multySelectSectors?.length > 0
-            ? multySelectSectors.some(multySector => multySector?.id === section?.id)
-            : section?.id === selectedSector?.id,
-        );
+        return item?.sections?.some(section => {
+          const multipleSectorsSelected = multySelectSectors?.length > 0;
+          if (multipleSectorsSelected) {
+            return multySelectSectors.some(multySector => multySector?.number === section?.number);
+          }
+          return section?.number === selectedSector?.number;
+        });
       }
       return false;
     });
