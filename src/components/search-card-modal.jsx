@@ -160,10 +160,6 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
             )}
 
             <StyledInput
-              style={{
-                border: '1px solid black',
-                borderColor: 'rgb(0, 0, 0, 0.3)',
-              }}
               disabled={profileId}
               textOpacity={profileId ? '#000000' : '#ffffff'}
               placeholder={profileId || 'ID кабинета'}
@@ -176,6 +172,7 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
                   : profileId ?? searchProfileIdValue
               }
               error={!isValid}
+              isBorder
             />
 
             {/* <StyledInput
