@@ -621,11 +621,10 @@ export const CompetitionForm = ({ competition }) => {
                 });
               }}
               error={!linksValid?.whatsapp}
-              title="Ссылка на чат WhatsApp"
               textOpacity={50}
-              placeholder="Прикрепить"
+              title="Ссылка на чат в WhatsApp"
+              placeholder="Например: https://api.whatsapp.com/send?phone=0000000"
               placeholderOpacity
-              bluePlaceholder
             />
             <StyledInput
               isBorder
@@ -648,9 +647,8 @@ export const CompetitionForm = ({ competition }) => {
               error={!linksValid?.telegram}
               title="Ссылка на чат в Telegram"
               textOpacity={50}
-              placeholder="Прикрепить"
+              placeholder="Например: https://t.me/username"
               placeholderOpacity
-              bluePlaceholder
             />
             <StyledInput
               isBorder
@@ -673,9 +671,8 @@ export const CompetitionForm = ({ competition }) => {
               error={!linksValid?.viber}
               title="Ссылка на чат в Viber"
               textOpacity={50}
-              placeholder="Прикрепить"
+              placeholder="https://www.viber.com/viber://chat?number=+0000000"
               placeholderOpacity
-              bluePlaceholder
             />
             <StyledInput
               isBorder
