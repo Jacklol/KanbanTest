@@ -6,6 +6,8 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
+import { addHours, format } from 'date-fns';
+import { getTimezoneOffset, toZonedTime } from 'date-fns-tz';
 import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -45,26 +47,27 @@ export const CompetitionRegistrationEditPage = () => {
     updateFunction: updateCompetition,
   } = useCompetition();
 
+  const currentCompetition = competitions?.[activeIndex];
+  const registrationStart = toZonedTime(
+    currentCompetition?.registrationStart ?? new Date(),
+    'Europe/Moscow',
+  );
+
   const days =
     competitions &&
-    Math.floor(
-      (new Date(competitions[activeIndex]?.periodStart) - Date.now() - 10_800_000) / 86_400_000,
-    );
+    Math.floor((new Date(currentCompetition?.periodStart) - Date.now() - 10_800_000) / 86_400_000);
 
   const hours =
     competitions &&
     Math.floor(
-      (new Date(competitions[activeIndex]?.periodStart) -
-        Date.now() -
-        86_400_000 * days -
-        10_800_000) /
+      (new Date(currentCompetition?.periodStart) - Date.now() - 86_400_000 * days - 10_800_000) /
         3_600_000,
     );
 
   const minutes =
     competitions &&
     Math.floor(
-      (new Date(competitions[activeIndex]?.periodStart) -
+      (new Date(currentCompetition?.periodStart) -
         Date.now() -
         86_400_000 * days -
         3_600_000 * hours -
@@ -134,8 +137,7 @@ export const CompetitionRegistrationEditPage = () => {
                         lineHeight: px(43),
                       }}
                     >
-                      {(competitions && competitions[activeIndex]?.periodStart?.slice(0, 4)) ||
-                        '0000'}
+                      {(competitions && currentCompetition?.periodStart?.slice(0, 4)) || '0000'}
                     </span>
                     <span
                       style={{
@@ -150,9 +152,7 @@ export const CompetitionRegistrationEditPage = () => {
                       }}
                     >
                       {(Math.floor(
-                        (new Date(competitions[activeIndex]?.periodStart) -
-                          Date.now() -
-                          10_800_000) /
+                        (new Date(currentCompetition?.periodStart) - Date.now() - 10_800_000) /
                           86_400_000,
                       ) > 0 &&
                         days) ||
@@ -170,8 +170,7 @@ export const CompetitionRegistrationEditPage = () => {
                         textAlign: 'center',
                       }}
                     >
-                      {(new Date(competitions[activeIndex]?.periodStart) >
-                        Date.now() + 10_800_000 &&
+                      {(new Date(currentCompetition?.periodStart) > Date.now() + 10_800_000 &&
                         hours) ||
                         '00'}
                     </span>
@@ -187,8 +186,7 @@ export const CompetitionRegistrationEditPage = () => {
                         textAlign: 'center',
                       }}
                     >
-                      {(new Date(competitions[activeIndex]?.periodStart) >
-                        Date.now() + 10_800_000 &&
+                      {(new Date(currentCompetition?.periodStart) > Date.now() + 10_800_000 &&
                         minutes) ||
                         '00'}
                     </span>
@@ -217,7 +215,9 @@ export const CompetitionRegistrationEditPage = () => {
             {competitions?.length > 0 && (
               <CircleButton
                 onClick={() => {
-                  setInformation(competitions[activeIndex]);
+                  setInformation({
+                    ...currentCompetition,
+                  });
                   setShowInformationForm(true);
                 }}
                 icon={{
@@ -253,7 +253,7 @@ export const CompetitionRegistrationEditPage = () => {
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                   Место проведения
                 </p>
-                <TruncatedComponent text={competitions[activeIndex]?.placeDescription} />
+                <TruncatedComponent text={currentCompetition?.placeDescription} />
               </div>
 
               <div style={{ marginBottom: px(10) }}>
@@ -307,24 +307,24 @@ export const CompetitionRegistrationEditPage = () => {
                               className="font-normal text-black"
                             >
                               {el?.id === 1
-                                ? competitions[activeIndex]?.periodStart?.slice(11, 16)
+                                ? currentCompetition?.periodStart?.slice(11, 16)
                                 : el?.id === 3
-                                  ? competitions[activeIndex]?.periodEnd?.slice(11, 16)
+                                  ? currentCompetition?.periodEnd?.slice(11, 16)
                                   : el?.id === 2
-                                    ? `${competitions[activeIndex]?.periodStart?.slice(
+                                    ? `${currentCompetition?.periodStart?.slice(
                                         8,
                                         10,
-                                      )}.${competitions[activeIndex]?.periodStart?.slice(
+                                      )}.${currentCompetition?.periodStart?.slice(
                                         5,
                                         7,
-                                      )}.${competitions[activeIndex]?.periodStart?.slice(2, 4)}`
-                                    : `${competitions[activeIndex]?.periodEnd?.slice(
+                                      )}.${currentCompetition?.periodStart?.slice(2, 4)}`
+                                    : `${currentCompetition?.periodEnd?.slice(
                                         8,
                                         10,
-                                      )}.${competitions[activeIndex]?.periodEnd?.slice(
+                                      )}.${currentCompetition?.periodEnd?.slice(
                                         5,
                                         7,
-                                      )}.${competitions[activeIndex]?.periodEnd?.slice(2, 4)}`}
+                                      )}.${currentCompetition?.periodEnd?.slice(2, 4)}`}
                             </p>
                             <hr
                               className="text-black opacity-30"
@@ -344,7 +344,7 @@ export const CompetitionRegistrationEditPage = () => {
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                   Организаторы
                 </p>
-                <TruncatedComponent text={competitions[activeIndex]?.sponsors} />
+                <TruncatedComponent text={currentCompetition?.sponsors} />
               </div>
 
               <div className="flex items-center justify-between" style={{ marginBottom: px(10) }}>
@@ -382,7 +382,7 @@ export const CompetitionRegistrationEditPage = () => {
                     >
                       Вид турнира
                     </p>
-                    {competitions[activeIndex]?.tournamentType.map(item => (
+                    {currentCompetition?.tournamentType.map(item => (
                       <div
                         key={item}
                         className="flex justify-between"
@@ -415,7 +415,7 @@ export const CompetitionRegistrationEditPage = () => {
                     >
                       Тип участников
                     </p>
-                    {competitions[activeIndex]?.participantsType.map(item => (
+                    {currentCompetition?.participantsType.map(item => (
                       <div
                         key={item}
                         className="flex justify-between"
@@ -447,7 +447,7 @@ export const CompetitionRegistrationEditPage = () => {
                     >
                       Зачет
                     </p>
-                    {competitions[activeIndex]?.standings.map(item => (
+                    {currentCompetition?.standings.map(item => (
                       <div
                         key={item}
                         className="flex justify-between"
@@ -480,7 +480,7 @@ export const CompetitionRegistrationEditPage = () => {
                     >
                       Дисциплина
                     </p>
-                    {competitions[activeIndex]?.discipline.map(item => (
+                    {currentCompetition?.discipline.map(item => (
                       <div
                         key={item}
                         className="flex justify-between"
@@ -513,7 +513,7 @@ export const CompetitionRegistrationEditPage = () => {
                     >
                       Направление
                     </p>
-                    {competitions[activeIndex]?.direction.map(item => (
+                    {currentCompetition?.direction.map(item => (
                       <div
                         key={item}
                         className="flex justify-between"
@@ -546,7 +546,7 @@ export const CompetitionRegistrationEditPage = () => {
                     >
                       Виды рыб
                     </p>
-                    {competitions[activeIndex]?.fishType.map(item => (
+                    {currentCompetition?.fishType.map(item => (
                       <div
                         key={item}
                         className="flex justify-between"
@@ -573,7 +573,7 @@ export const CompetitionRegistrationEditPage = () => {
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                   Количество участников
                 </p>
-                <TruncatedComponent text={competitions[activeIndex]?.perticipantsNumber} />
+                <TruncatedComponent text={currentCompetition?.perticipantsNumber} />
               </div>
 
               <div style={{ marginBottom: px(10) }}>
@@ -584,15 +584,8 @@ export const CompetitionRegistrationEditPage = () => {
                   style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400, gap: px(9) }}
                   className="flex"
                 >
-                  <span>{competitions[activeIndex]?.registrationStart?.slice(11, 16)}</span>
-                  <span>
-                    {`${competitions[activeIndex]?.registrationStart?.slice(8, 10)}.${competitions[
-                      activeIndex
-                    ]?.periodStart?.slice(5, 7)}.${competitions[activeIndex]?.periodStart?.slice(
-                      2,
-                      4,
-                    )}`}
-                  </span>
+                  <span> {format(registrationStart, 'HH:mm')}</span>
+                  <span>{format(registrationStart, 'dd.MM.yy')}</span>
                   <span>по МСК</span>
                 </p>
               </div>
@@ -601,14 +594,14 @@ export const CompetitionRegistrationEditPage = () => {
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                   Призовой фонд
                 </p>
-                <TruncatedComponent text={competitions[activeIndex]?.prizePool} />
+                <TruncatedComponent text={currentCompetition?.prizePool} />
               </div>
 
               <div style={{ paddingBottom: px(10) }}>
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                   Сумма взносов
                 </p>
-                <TruncatedComponent text={competitions[activeIndex]?.contributionsAmount} />
+                <TruncatedComponent text={currentCompetition?.contributionsAmount} />
               </div>
             </div>
 
@@ -663,10 +656,7 @@ export const CompetitionRegistrationEditPage = () => {
                             whiteSpace: 'pre-wrap',
                           }}
                           dangerouslySetInnerHTML={{
-                            __html: competitions[activeIndex]?.participantsList.replace(
-                              '\n',
-                              '&#10;',
-                            ),
+                            __html: currentCompetition?.participantsList.replace('\n', '&#10;'),
                           }}
                         />
                       </div>
@@ -692,7 +682,7 @@ export const CompetitionRegistrationEditPage = () => {
                             whiteSpace: 'pre-wrap',
                           }}
                           dangerouslySetInnerHTML={{
-                            __html: competitions[activeIndex]?.registrationProcedure.replace(
+                            __html: currentCompetition?.registrationProcedure.replace(
                               '\n',
                               '&#10;',
                             ),
@@ -721,10 +711,7 @@ export const CompetitionRegistrationEditPage = () => {
                             whiteSpace: 'pre-wrap',
                           }}
                           dangerouslySetInnerHTML={{
-                            __html: competitions[activeIndex]?.participationPayment.replace(
-                              '\n',
-                              '&#10;',
-                            ),
+                            __html: currentCompetition?.participationPayment.replace('\n', '&#10;'),
                           }}
                         />
                       </div>
@@ -750,7 +737,7 @@ export const CompetitionRegistrationEditPage = () => {
                             whiteSpace: 'pre-wrap',
                           }}
                           dangerouslySetInnerHTML={{
-                            __html: competitions[activeIndex]?.regulations.replace('\n', '&#10;'),
+                            __html: currentCompetition?.regulations.replace('\n', '&#10;'),
                           }}
                         />
                       </div>
@@ -776,7 +763,7 @@ export const CompetitionRegistrationEditPage = () => {
                             whiteSpace: 'pre-wrap',
                           }}
                           dangerouslySetInnerHTML={{
-                            __html: competitions[activeIndex]?.program.replace('\n', '&#10;'),
+                            __html: currentCompetition?.program.replace('\n', '&#10;'),
                           }}
                         />
                       </div>
@@ -804,7 +791,7 @@ export const CompetitionRegistrationEditPage = () => {
                           >
                             1. Календарь
                           </p>
-                          <TruncatedComponent text={competitions[activeIndex]?.rules[0]} />
+                          <TruncatedComponent text={currentCompetition?.rules[0]} />
                         </div>
 
                         <div>
@@ -818,7 +805,7 @@ export const CompetitionRegistrationEditPage = () => {
                           >
                             2. Основные положения
                           </p>
-                          <TruncatedComponent text={competitions[activeIndex]?.rules[1]} />
+                          <TruncatedComponent text={currentCompetition?.rules[1]} />
                         </div>
 
                         <div>
@@ -832,7 +819,7 @@ export const CompetitionRegistrationEditPage = () => {
                           >
                             3. Регистрация. Взносы
                           </p>
-                          <TruncatedComponent text={competitions[activeIndex]?.rules[2]} />
+                          <TruncatedComponent text={currentCompetition?.rules[2]} />
                         </div>
 
                         <div>
@@ -846,7 +833,7 @@ export const CompetitionRegistrationEditPage = () => {
                           >
                             4. Результаты
                           </p>
-                          <TruncatedComponent text={competitions[activeIndex]?.rules[3]} />
+                          <TruncatedComponent text={currentCompetition?.rules[3]} />
                         </div>
 
                         <div>
@@ -860,7 +847,7 @@ export const CompetitionRegistrationEditPage = () => {
                           >
                             5. Рейтинг команд
                           </p>
-                          <TruncatedComponent text={competitions[activeIndex]?.rules[4]} />
+                          <TruncatedComponent text={currentCompetition?.rules[4]} />
                         </div>
 
                         <div>
@@ -874,7 +861,7 @@ export const CompetitionRegistrationEditPage = () => {
                           >
                             6. Основные правила
                           </p>
-                          <TruncatedComponent text={competitions[activeIndex]?.rules[5]} />
+                          <TruncatedComponent text={currentCompetition?.rules[5]} />
                         </div>
 
                         <div>
@@ -888,7 +875,7 @@ export const CompetitionRegistrationEditPage = () => {
                           >
                             7. Нарушения правил
                           </p>
-                          <TruncatedComponent text={competitions[activeIndex]?.rules[6]} />
+                          <TruncatedComponent text={currentCompetition?.rules[6]} />
                         </div>
                       </div>
                     ),
@@ -923,9 +910,9 @@ export const CompetitionRegistrationEditPage = () => {
                     await dispatch(
                       updateCompetitionEvent({
                         data: {
-                          isRegistrationOpen: !competitions[activeIndex]?.isRegistrationOpen,
+                          isRegistrationOpen: !currentCompetition?.isRegistrationOpen,
                         },
-                        id: competitions[activeIndex]?.id,
+                        id: currentCompetition?.id,
                       }),
                     );
                     await updateCompetition();
@@ -934,7 +921,7 @@ export const CompetitionRegistrationEditPage = () => {
                 >
                   {load ? (
                     <span className="loader-btn" />
-                  ) : competitions[activeIndex]?.isRegistrationOpen ? (
+                  ) : currentCompetition?.isRegistrationOpen ? (
                     'Остановить регистрацию'
                   ) : (
                     'Запустить регистрацию'
@@ -953,7 +940,7 @@ export const CompetitionRegistrationEditPage = () => {
                 }}
                 onClick={async () => {
                   setIsLoading(true);
-                  await dispatch(deleteCompetitionEvent(competitions[activeIndex]?.id));
+                  await dispatch(deleteCompetitionEvent(currentCompetition?.id));
                   await updateCompetition();
                   setIsLoading(false);
                 }}

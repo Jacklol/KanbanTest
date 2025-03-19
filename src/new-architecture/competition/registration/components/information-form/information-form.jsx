@@ -6,6 +6,7 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
+import { addHours, addMinutes } from 'date-fns';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -24,6 +25,7 @@ import {
 import { CheckboxFieldGroup } from '../../../../shared/checkbox-field-group';
 import { capitalizeFirstLetter } from '../../../../utils';
 import { useCompetition } from '../../../hooks';
+import { fromZonedTime, toZonedTime } from 'date-fns-tz';
 
 export const InformationForm = ({ information: defaultInformation, onClose }) => {
   const dispatch = useDispatch();
@@ -33,16 +35,6 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
   const { updateFunction: updateCompetition } = useCompetition();
 
   const {
-    placeDescription,
-    sponsors,
-    perticipantsNumber,
-    prizePool,
-    contributionsAmount,
-    participantsList,
-    registrationProcedure,
-    participationPayment,
-    regulations,
-    program,
     tournamentType,
     participantsType,
     periodStart,
@@ -65,7 +57,14 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
   const [fall, setFall] = useState(rules ? rules[6] : '');
   const [start, setStart] = useState(periodStart);
   const [end, setEnd] = useState(periodEnd);
-  const [startReg, setStartReg] = useState(registrationStart);
+  const defaultRegistrationStart = addHours(
+    addHours(registrationStart, Number(registrationStartTimezone)),
+    3,
+  );
+
+  console.log('defaultRegistrationStart', defaultRegistrationStart.toISOString());
+
+  const [startReg, setStartReg] = useState(defaultRegistrationStart.toISOString());
   const [enabled, setEnabled] = useState(false);
   const [showTimeZone, setShowTimeZone] = useState(false);
 
@@ -109,6 +108,8 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
   }, [start]);
 
   useEffect(() => {
+    console.log('startReg', startReg);
+
     setFields({ registrationStart: startReg });
   }, [startReg]);
 
@@ -226,7 +227,20 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
           Старт регистрации
         </p>
         <div className="flex justify-between">
-          <PeriodSetter start={startReg} onChangeStart={setStartReg} />
+          <PeriodSetter
+            start={startReg}
+            onChangeStart={value => {
+              console.log('value', value);
+
+              const timezoneStr =
+                dataForRequest?.registrationStartTimezone ?? registrationStartTimezone ?? '0';
+              const timezoneNumber = Number(timezoneStr);
+
+              const start = addHours(value, -timezoneNumber - 3);
+
+              setStartReg(start.toISOString());
+            }}
+          />
           <div style={{ marginBottom: px(19) }}>
             <div
               style={{

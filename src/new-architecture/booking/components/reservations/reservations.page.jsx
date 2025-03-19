@@ -769,25 +769,11 @@ export const ReservationPages = () => {
           start: pickerValueStart,
           end: pickerValueEnd,
         }}
-        pickerValue={
-          dataPickerId === 0 || reservationStatus === ReservationStatusForMenu.PAST
-            ? pickerValueStart
-            : pickerValueEnd
-        }
-        setPickerValue={
-          dataPickerId === 0 || reservationStatus === ReservationStatusForMenu.PAST
-            ? setPickerValueStart
-            : setPickerValueEnd
-        }
+        pickerValue={dataPickerId === 0 ? pickerValueStart : pickerValueEnd}
+        setPickerValue={dataPickerId === 0 ? setPickerValueStart : setPickerValueEnd}
         buttonTitle="Применить"
         isDatePeriod
-        id={
-          reservationStatus === ReservationStatusForMenu.UPCOMING
-            ? 1
-            : reservationStatus === ReservationStatusForMenu.PAST
-              ? 0
-              : dataPickerId
-        }
+        id={dataPickerId}
         onSubmit={() => {
           const monthMap = {
             Январь: '1',
@@ -819,14 +805,7 @@ export const ReservationPages = () => {
           });
         }}
         onClick={(e, index) => {
-          if (
-            index !== dataPickerId &&
-            !(
-              reservationStatus === ReservationStatusForMenu.UPCOMING ||
-              reservationStatus === ReservationStatusForMenu.PAST
-            )
-          )
-            setDataPickerId(index);
+          setDataPickerId(index);
         }}
         isLine
       />

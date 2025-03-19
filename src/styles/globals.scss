@@ -112,7 +112,8 @@ main {
   text-align: left;
 }
 
-.agreement > p, .agreement a {
+.agreement > p,
+.agreement a {
   margin-bottom: px(20);
   font-size: px(15);
   line-height: px(20);
@@ -131,5 +132,7 @@ main {
 }
 
 @keyframes s4 {
-  100% {transform: rotate(1turn)}
+  100% {
+    transform: rotate(1turn);
+  }
 }

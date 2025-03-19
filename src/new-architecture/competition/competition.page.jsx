@@ -70,15 +70,12 @@ export const CompetitionPage = () => {
   };
 
   const openReg = () => {
-    if (auth === false) {
+    if (!auth) {
       navigate('/login');
       return;
     }
 
-    if (
-      cabinet?.competitionEvents?.length > 0 &&
-      cabinet?.competitionEvents?.some(item => item.isRegistrationOpen)
-    ) {
+    if (cabinet?.competitionEvents?.length > 0) {
       navigate(`/competition/registration/${id}`);
     }
   };
@@ -115,6 +112,8 @@ export const CompetitionPage = () => {
     navigate('/holiday', {
       state: { blockMessage: cabinet?.blockMessage || '', endDate: cabinet?.blockEndsAt },
     });
+
+  console.log('cabinet', cabinet);
 
   if (cabinet && cabinet?.status === 'ACTIVE')
     return (
@@ -202,14 +201,7 @@ export const CompetitionPage = () => {
               className="flex items-center justify-center"
               style={{ gap: px(10), marginBottom: px(20), marginTop: px(10) }}
             >
-              <BookingButton
-                onClick={openReg}
-                disabled={
-                  cabinet?.competitionEvents?.length === 0 ||
-                  (cabinet?.competitionEvents?.length > 0 &&
-                    cabinet?.competitionEvents?.some(item => item.isRegistrationOpen) === false)
-                }
-              >
+              <BookingButton onClick={openReg} disabled={cabinet?.competitionEvents?.length === 0}>
                 Участвовать
               </BookingButton>
               <div>

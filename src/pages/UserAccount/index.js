@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useMemo, useRef } from 'react';
+import React, { useContext, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { getProfile } from '../../actions/profile';
@@ -41,7 +41,7 @@ export const UserAccount = () => {
     }
   }, [profile?.id]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     window.scrollTo(0, 0);
     if (containerRef.current) {
       containerRef.current.scrollTop = 0;

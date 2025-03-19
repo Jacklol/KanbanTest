@@ -17,7 +17,7 @@ const scrollToTab = (ref, number) => {
 
 const SCROLL_HEIGHT = 71;
 
-export const Tabs = ({ tabsArray, setActiveTab }) => {
+export const Tabs = ({ tabsArray, setActiveTab, activeTab }) => {
   const [tab, setTab] = useState(tabsArray[0].title);
   const ref = useRef();
 

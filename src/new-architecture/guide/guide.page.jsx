@@ -27,6 +27,7 @@ import BookingButton from '@/new-architecture/shared/booking-button';
 import {
   guideGallerySelector,
   guideNewsSelector,
+  guideOfferSelector,
   guideReviewSelector,
 } from '../../selectors/guide';
 import { GetDirectionsModal } from '../object/components/get-directions-modal';
@@ -96,8 +97,12 @@ export const GuidePage = () => {
     navigate(`/guide/offers/${id}`);
   };
 
-  const [offersOpen, setOffersOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('');
+  useEffect(() => {
+    if (window.location.hash === '#contacts') {
+      setActiveTab('Контакты');
+    }
+  }, []);
 
   const directions = [
     { id: 1, imageSrc: map1, label: 'Apple Maps', link: '...' },
@@ -115,7 +120,7 @@ export const GuidePage = () => {
     return (
       <main>
         <div className="global-container">
-          {!(showAdPopup || offersOpen) && (
+          {!showAdPopup && (
             <Header
               menuToggleOpen={menuToggleOpen}
               setMenuToggleOpen={setMenuToggleOpen}
@@ -446,7 +451,7 @@ export const GuidePage = () => {
                       </div>
                     ),
                   },
-                {
+                cabinet?.offers?.[0].isBookingOpen && {
                   title: 'Контакты',
                   body: (
                     <div style={{ marginBottom: px(20) }} className="relative w-full">
@@ -741,6 +746,7 @@ export const GuidePage = () => {
                           )}
                           {cabinet?.contact?.telegramLink && (
                             <a
+                              id="contacts"
                               href={cabinet?.contact?.telegramLink}
                               target="_blank"
                               rel="noreferrer"
