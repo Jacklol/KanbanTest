@@ -15,9 +15,20 @@ export const Dropdown = ({
   onPointerDown,
   style,
   placeholder = '',
+  open,
+  setOpen,
 }) => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const isOpen = open === undefined ? internalOpen : open;
   const [selectedValue, setSelectedValue] = useState(defaultValue);
+
+  const onOpenChange = openValue => {
+    if (setOpen) {
+      setOpen(openValue);
+    } else {
+      setInternalOpen(openValue);
+    }
+  };
 
   const selectedItem = useMemo(
     () => items?.find(i => i?.value === selectedValue),
@@ -46,7 +57,7 @@ export const Dropdown = ({
         className={`${
           light ? 'border-[#ffffff80]' : 'border-black'
         } flex flex-row items-center justify-between border-[1px] border-solid border-opacity-30`}
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => onOpenChange(!isOpen)}
         aria-hidden
         style={{
           height: px(60),
@@ -92,7 +103,7 @@ export const Dropdown = ({
               onClick={() => {
                 setSelectedValue(item?.value);
                 if (onChange) onChange(item?.value);
-                setIsOpen(false);
+                onOpenChange(false);
               }}
               style={{
                 height: px(DROPDOWN_ITEM_HEIGHT),

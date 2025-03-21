@@ -245,6 +245,7 @@ export const ReservationPages = () => {
   const [pickerValueStart, setPickerValueStart] = useState(DefaultDate);
   const [pickerValueEnd, setPickerValueEnd] = useState(DefaultDate);
   const [dataPickerId, setDataPickerId] = useState(1);
+  const [activeDropdown, setActiveDropdown] = useState(null);
 
   const isUserOwnerObject = object ? object?.createdById === user?.id : activeType;
 
@@ -335,7 +336,6 @@ export const ReservationPages = () => {
   const formattedReservations = useMemo(() => {
     const dataSource =
       groupedByPinReservations || (isUserOwnerObject ? objectReservations?.data : reservations);
-    console.log('dataSource', dataSource);
 
     const filtered = filterReservations(
       dataSource,
@@ -346,7 +346,6 @@ export const ReservationPages = () => {
     );
 
     const sorted = sortReservations(filtered, sortSelectedValue);
-    console.log('sorted', sorted);
 
     return mapReservations(sorted);
   }, [
@@ -379,13 +378,10 @@ export const ReservationPages = () => {
     }
   }, [calendarData]);
 
-  console.log(pickerValueStart, pickerValueEnd);
-
   const renderCalendar = useCallback(
     horizontal => (
       <Calendar
         autoScrollToToday
-        multiple={reservationStatus !== ReservationStatusForMenu.CURRENT}
         noSeleclionArc
         monthsBackward={
           [
@@ -415,8 +411,6 @@ export const ReservationPages = () => {
     ),
     [calendarData, reservationStatus],
   );
-
-  console.log('reservationStatus', reservationStatus);
 
   return (
     <main style={{ background: 'none', borderTopWidth: px(1), borderTopColor: COLORS.white }}>
@@ -594,6 +588,11 @@ export const ReservationPages = () => {
               <div style={{ marginBottom: px(-9) }}>
                 <Dropdown
                   onPointerDown={e => e.stopPropagation()}
+                  open={activeDropdown === 'locations'}
+                  setOpen={value => {
+                    if (value) setActiveDropdown('locations');
+                    else setActiveDropdown(null);
+                  }}
                   light
                   items={locationsForDropdown?.map(({ name: label, id: value }) => ({
                     label,
@@ -609,6 +608,11 @@ export const ReservationPages = () => {
               <Dropdown
                 light
                 onPointerDown={e => e.stopPropagation()}
+                open={activeDropdown === 'status'}
+                setOpen={value => {
+                  if (value) setActiveDropdown('status');
+                  else setActiveDropdown(null);
+                }}
                 items={Object.values(ReservationStatusForMenu)
                   .filter(status => status !== ReservationStatus.REJECTED)
                   ?.map(value => ({
@@ -769,25 +773,11 @@ export const ReservationPages = () => {
           start: pickerValueStart,
           end: pickerValueEnd,
         }}
-        pickerValue={
-          dataPickerId === 0 || reservationStatus === ReservationStatusForMenu.PAST
-            ? pickerValueStart
-            : pickerValueEnd
-        }
-        setPickerValue={
-          dataPickerId === 0 || reservationStatus === ReservationStatusForMenu.PAST
-            ? setPickerValueStart
-            : setPickerValueEnd
-        }
+        pickerValue={dataPickerId === 0 ? pickerValueStart : pickerValueEnd}
+        setPickerValue={dataPickerId === 0 ? setPickerValueStart : setPickerValueEnd}
         buttonTitle="Применить"
         isDatePeriod
-        id={
-          reservationStatus === ReservationStatusForMenu.UPCOMING
-            ? 1
-            : reservationStatus === ReservationStatusForMenu.PAST
-              ? 0
-              : dataPickerId
-        }
+        id={dataPickerId}
         onSubmit={() => {
           const monthMap = {
             Январь: '1',
@@ -819,14 +809,7 @@ export const ReservationPages = () => {
           });
         }}
         onClick={(e, index) => {
-          if (
-            index !== dataPickerId &&
-            !(
-              reservationStatus === ReservationStatusForMenu.UPCOMING ||
-              reservationStatus === ReservationStatusForMenu.PAST
-            )
-          )
-            setDataPickerId(index);
+          setDataPickerId(index);
         }}
         isLine
       />

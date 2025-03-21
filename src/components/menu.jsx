@@ -11,15 +11,17 @@ import { useNavigate } from 'react-router';
 
 import { profileTypes } from '@/constants/Component';
 import { CircleButton } from '@/new-architecture/shared/circle-button';
+import { guideSelector } from '@/selectors/guide';
 
 export const Menu = ({ activeObjectId }) => {
   const navigate = useNavigate();
   const activeType = useSelector(authActiveType);
   const object = useSelector(eventObjectSelector);
+  const guide = useSelector(guideSelector);
 
-  const isBookingAvailable =
-    checkBookingAvailability(object) &&
-    ![profileTypes.COMPETITION, profileTypes.GUIDE].includes(activeType);
+  console.log('object', guide);
+
+  const isBookingAvailable = checkBookingAvailability(object);
 
   const isActiveId = useMemo(
     () => activeObjectId === 100_000_000 || activeObjectId === undefined,
@@ -329,6 +331,7 @@ export const Menu = ({ activeObjectId }) => {
             borderRadius: '50%',
             background: COLORS.blueVivid,
           }}
+          onClick={() => navigate('/news')}
           icon={
             isActiveId
               ? {
@@ -385,9 +388,15 @@ export const Menu = ({ activeObjectId }) => {
           >
             <CircleButton
               onClick={() => {
-                navigate(`/booking/${activeObjectId}`);
+                navigate(
+                  activeType === profileTypes.GUIDE
+                    ? '/guide-offers/edit'
+                    : activeType === profileTypes.COMPETITION
+                      ? `/competition/registration/${activeObjectId}`
+                      : `/booking/${activeObjectId}`,
+                );
               }}
-              disabled={!isBookingAvailable}
+              disabled={!isBookingAvailable && activeType !== profileTypes.GUIDE}
               style={{
                 height: px(50),
                 width: px(50),

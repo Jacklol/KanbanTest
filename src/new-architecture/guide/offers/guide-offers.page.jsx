@@ -735,8 +735,10 @@ export const GuideOffersPage = () => {
                     height={60}
                     borderRadius={0}
                     bgColor={offers[0]?.isBookingOpen ? '#0A84FE' : '#FF0A0A'}
-                    disabled={!offers?.isBookingOpen}
-                    onClick={() => {}}
+                    disabled={!offers[0]?.isBookingOpen}
+                    onClick={() => {
+                      navigate('/guide/428#contacts');
+                    }}
                   >
                     {offers[0]?.isBookingOpen ? 'Забронировать' : 'Бронирование недоступно'}
                   </Button>

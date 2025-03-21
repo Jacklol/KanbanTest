@@ -12,7 +12,11 @@ export const PrivacyPage = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const handleClose = () => {
-    navigate(-1);
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      navigate('/');
+    }
   };
 
   useEffect(() => {

@@ -29,8 +29,25 @@ export const RegistrationCardModal = ({
   const [rank, setRank] = useState(0);
 
   const navigateToFeedbackPage = () => navigate('/booking/feedback', { state: { profileId } });
-  console.log('profileId', profileId);
-  console.log('eventId', eventId);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      if (!isOpen || registrationCardData) return;
+      if (!eventId || !profileId) return;
+      setIsLoading(true);
+      try {
+        const result = await dispatch(getRegistrationCard({ profileId, eventId }));
+        if (result?.payload?.data) {
+          setRegistrationCardData(result.payload.data);
+        }
+      } catch (error) {
+        console.error('Error fetching registration card data:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchData();
+  }, [isOpen, profileId, eventId, registrationCardData]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -38,32 +55,6 @@ export const RegistrationCardModal = ({
     }
   }, [isOpen]);
 
-  useEffect(() => {
-    const fetchData = async () => {
-      if (!registrationCardData) {
-        try {
-          if (!eventId || !profileId) {
-            return;
-          }
-          setIsLoading(true);
-          const result = await dispatch(getRegistrationCard({ profileId, eventId }));
-          console.log('result?.payload?.data', result?.payload?.data);
-
-          if (result?.payload?.data) {
-            setRegistrationCardData(result?.payload?.data);
-            console.log('result?.payload?.data', result?.payload?.data);
-          }
-        } catch (error) {
-          console.error('Error fetching registration card data:', error);
-        } finally {
-          setIsLoading(false);
-        }
-      }
-    };
-    fetchData();
-  }, [profileId, eventId]);
-
-  console.log('registrationCardData', registrationCardData);
   useEffect(() => {
     if (isOpen) {
       document.documentElement.classList.add('lock');
