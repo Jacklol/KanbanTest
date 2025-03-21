@@ -331,14 +331,7 @@ export const Filter = () => {
     };
 
     const sectionGroupsIsOpenFiltered = selectedLocations?.allowanceSectionGroups.filter(
-      sectionGroup => {
-        console.log(sectionGroup);
-
-        console.log('!checkIsBlocked(sectionGroup)', !checkIsBlocked(sectionGroup));
-        console.log('checkIsOpen(sectionGroup)', checkIsOpen(sectionGroup));
-
-        return !checkIsBlocked(sectionGroup) && checkIsOpen(sectionGroup);
-      },
+      sectionGroup => !checkIsBlocked(sectionGroup) && checkIsOpen(sectionGroup),
     );
 
     const sectionsFromGroupsIsOpenFiltered = sectionGroupsIsOpenFiltered?.flatMap(
@@ -443,7 +436,6 @@ export const Filter = () => {
   }, [selectedTariff, activeFilters, isTarifSelected]);
 
   const iconActive = useCallback(icon => activeFilters.includes(icon.key), [activeFilters]);
-  console.log('icons');
 
   useEffect(() => {
     setIsCaughtValue(false);
@@ -690,7 +682,6 @@ export const Filter = () => {
                 type,
                 isActiveFormCoast,
               } = period ?? {};
-              console.log(selectedLocations);
 
               const getDisabled = () => {
                 if (selectedLocations?.type === LocationTypes.FISHING)

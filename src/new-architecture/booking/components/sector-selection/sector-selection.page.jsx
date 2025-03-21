@@ -11,6 +11,7 @@ import { Search } from '@components/search';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { areIntervalsOverlapping, differenceInDays, format } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
@@ -935,7 +936,7 @@ export const SectorSelection = () => {
   }, [haveTimeArrayOnSector]);
 
   const getReservationItem = array =>
-    array.map(item => {
+    array?.map(item => {
       const FORMAT_DATA = 'ddd MMM DD YYYY HH:mm:ss';
 
       return {
@@ -1041,6 +1042,20 @@ export const SectorSelection = () => {
       return false;
     });
 
+    const reservationsWithTimezone = filteredData?.map(reservation => {
+      const { startDate, endDate } = reservation;
+      if (startDate && endDate) {
+        const timeZone = locationSelected?.timeZone || 'Europe/Moscow';
+        const parsedStartDate = toZonedTime(startDate, timeZone).toString();
+        const parsedEndDate = toZonedTime(endDate, timeZone).toString();
+        return {
+          ...reservation,
+          startDate: parsedStartDate,
+          endDate: parsedEndDate,
+        };
+      }
+    });
+
     // eslint-disable-next-line no-restricted-syntax
 
     const sectors = multySelectSectors?.length ? multySelectSectors : [selectedSector];
@@ -1049,7 +1064,7 @@ export const SectorSelection = () => {
     sectors.forEach(sector => {
       const { sectionAllowance } = sector || {};
       if (sectionAllowance?.isOpen) {
-        filteredData?.push(
+        reservationsWithTimezone?.push(
           {
             id: sector?.id,
             startDate: moment().subtract(1, 'day').toISOString(),
@@ -1065,7 +1080,7 @@ export const SectorSelection = () => {
         );
       }
       if (sectionAllowance?.isBlocked) {
-        filteredData?.push({
+        reservationsWithTimezone?.push({
           id: sector?.id,
           startDate: sectionAllowance?.blockStart,
           endDate: sectionAllowance?.blockEnd,
@@ -1087,8 +1102,12 @@ export const SectorSelection = () => {
       return getReservationItem(filteredDataForSportAndPause);
     }
 
-    if (data && (selectedSector?.id || multySelectSectors?.length > 0) && filteredData.length > 0) {
-      return getReservationItem(filteredData);
+    if (
+      data &&
+      (selectedSector?.id || multySelectSectors?.length > 0) &&
+      reservationsWithTimezone.length > 0
+    ) {
+      return getReservationItem(reservationsWithTimezone);
     }
 
     return [];
