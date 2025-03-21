@@ -53,7 +53,7 @@ export const UserAccount = () => {
         <div
           style={{
             paddingTop: px(60),
-            minHeight: '100dvh',
+            minHeight: px(677),
           }}
         >
           <Header fixed profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />
