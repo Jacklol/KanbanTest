@@ -149,8 +149,6 @@ export const DatePicker = ({
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  console.log('id', id);
-
   return (
     <Modal
       isOpen={show}

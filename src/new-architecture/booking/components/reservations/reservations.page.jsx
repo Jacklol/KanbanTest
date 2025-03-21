@@ -336,7 +336,6 @@ export const ReservationPages = () => {
   const formattedReservations = useMemo(() => {
     const dataSource =
       groupedByPinReservations || (isUserOwnerObject ? objectReservations?.data : reservations);
-    console.log('dataSource', dataSource);
 
     const filtered = filterReservations(
       dataSource,
@@ -347,7 +346,6 @@ export const ReservationPages = () => {
     );
 
     const sorted = sortReservations(filtered, sortSelectedValue);
-    console.log('sorted', sorted);
 
     return mapReservations(sorted);
   }, [
@@ -379,8 +377,6 @@ export const ReservationPages = () => {
       setPickerValueEnd(DefaultDate);
     }
   }, [calendarData]);
-
-  console.log(pickerValueStart, pickerValueEnd);
 
   const renderCalendar = useCallback(
     horizontal => (
@@ -415,8 +411,6 @@ export const ReservationPages = () => {
     ),
     [calendarData, reservationStatus],
   );
-
-  console.log('reservationStatus', reservationStatus);
 
   return (
     <main style={{ background: 'none', borderTopWidth: px(1), borderTopColor: COLORS.white }}>
