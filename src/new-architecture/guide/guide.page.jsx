@@ -448,7 +448,7 @@ export const GuidePage = () => {
                       </div>
                     ),
                   },
-                cabinet?.offers?.[0].isBookingOpen && {
+                cabinet?.offers?.[0]?.isBookingOpen && {
                   title: 'Контакты',
                   body: (
                     <div
