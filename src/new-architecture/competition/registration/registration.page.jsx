@@ -40,18 +40,11 @@ export const CompetitionRegistrationPage = () => {
   );
 
   const timeZoneOffset = new Date().getTimezoneOffset();
-  console.log('timeZoneOffset', timeZoneOffset);
 
   const isRegistrationEnded = isAfter(
     addMinutes(new Date(), timeZoneOffset).toISOString(),
     currentCompetition?.registrationStart,
   );
-
-  console.log('Date', addMinutes(new Date().toISOString(), timeZoneOffset).toISOString());
-  console.log('registrationStart', currentCompetition?.registrationStart);
-
-  console.log('isRegistrationEnded', isRegistrationEnded);
-  console.log('currentCompetition?.isRegistrationOpen', currentCompetition?.isRegistrationOpen);
 
   const days =
     competitions &&
