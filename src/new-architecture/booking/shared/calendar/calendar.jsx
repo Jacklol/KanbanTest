@@ -85,6 +85,9 @@ export const Calendar = ({
   const [startDate, setStartDate] = useState();
   const [endDate, setEndDate] = useState();
 
+  // console.log('events', events);
+  // console.log('sas', disableReservedDates);
+
   useEffect(() => {
     if (value?.startDate) setStartDate(noTime(value?.startDate));
     if (value?.endDate) setEndDate(noTime(value?.endDate));
@@ -330,36 +333,10 @@ export const Calendar = ({
   );
 
   // неправильно, отсортировать по секторам
-  const {
-    data: { reservations },
-  } = useBooking();
-
-  const isBookingDisabledBecauseDayType = date => {
-    // eslint-disable-next-line no-restricted-syntax
-    if (Array.isArray(reservations)) {
-      // eslint-disable-next-line no-restricted-syntax
-      for (const reservation of reservations) {
-        if (reservation?.priceRate?.type === PeriodType.TWHOUR) {
-          const { startDate: reservationStartDate } = reservation;
-          if (reservationStartDate) {
-            const currentStartDate = setHours(reservationStartDate, 0);
-            const isDateReserved = isWithinInterval(date, {
-              start: currentStartDate,
-              end: reservation.endDate,
-            });
-            if (isDateReserved) return isDateReserved;
-          }
-        }
-      }
-    }
-    return false;
-  };
-
   const isDayDisabled = useCallback(
     ({ events: dayEvents, nextDayEvents, date }) =>
       disableReservedDates &&
       ((differenceInDays(date, today) < 0 && disablePreviousDates) ||
-        isBookingDisabledBecauseDayType(date) ||
         (isNextDay ? [...dayEvents, ...nextDayEvents] : dayEvents).some(event => {
           if (ownerView && event.canOwnerBook) {
             return false;
