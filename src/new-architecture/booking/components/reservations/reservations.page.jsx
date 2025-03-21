@@ -386,7 +386,6 @@ export const ReservationPages = () => {
     horizontal => (
       <Calendar
         autoScrollToToday
-        multiple={reservationStatus !== ReservationStatusForMenu.CURRENT}
         noSeleclionArc
         monthsBackward={
           [
