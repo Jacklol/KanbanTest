@@ -53,7 +53,7 @@ export const UserAccount = () => {
         <div
           style={{
             paddingTop: px(60),
-            minHeight: px(677),
+            minHeight: px(632),
             height: '100dvh',
           }}
         >
