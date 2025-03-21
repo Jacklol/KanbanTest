@@ -36,7 +36,7 @@ export const Menu = ({ activeObjectId }) => {
         position: 'relative',
         zIndex: 5,
         minWidth: px(320),
-        minHeight: px(677),
+        minHeight: px(632),
       }}
     >
       <button
