@@ -245,6 +245,7 @@ export const ReservationPages = () => {
   const [pickerValueStart, setPickerValueStart] = useState(DefaultDate);
   const [pickerValueEnd, setPickerValueEnd] = useState(DefaultDate);
   const [dataPickerId, setDataPickerId] = useState(1);
+  const [activeDropdown, setActiveDropdown] = useState(null);
 
   const isUserOwnerObject = object ? object?.createdById === user?.id : activeType;
 
@@ -594,6 +595,11 @@ export const ReservationPages = () => {
               <div style={{ marginBottom: px(-9) }}>
                 <Dropdown
                   onPointerDown={e => e.stopPropagation()}
+                  open={activeDropdown === 'locations'}
+                  setOpen={value => {
+                    if (value) setActiveDropdown('locations');
+                    else setActiveDropdown(null);
+                  }}
                   light
                   items={locationsForDropdown?.map(({ name: label, id: value }) => ({
                     label,
@@ -609,6 +615,11 @@ export const ReservationPages = () => {
               <Dropdown
                 light
                 onPointerDown={e => e.stopPropagation()}
+                open={activeDropdown === 'status'}
+                setOpen={value => {
+                  if (value) setActiveDropdown('status');
+                  else setActiveDropdown(null);
+                }}
                 items={Object.values(ReservationStatusForMenu)
                   .filter(status => status !== ReservationStatus.REJECTED)
                   ?.map(value => ({
