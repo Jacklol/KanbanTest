@@ -52,8 +52,8 @@ export const UserAccount = () => {
       >
         <div
           style={{
-            paddingTop: px(60),
-            minHeight: px(632),
+            marginTop: px(60),
+            minHeight: px(677),
             height: '100dvh',
           }}
         >
