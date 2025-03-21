@@ -664,7 +664,7 @@ export const ReservationPages = () => {
       )}
 
       {reservationStatus !== ReservationStatusForMenu.CURRENT && (
-        <ScrollButtonsContainer>
+        <ScrollButtonsContainer style={{ bottom: px(60) }}>
           <CircleButton
             icon={{
               type: TypesIcon.CALENDAR,
@@ -740,7 +740,7 @@ export const ReservationPages = () => {
             {renderCalendar(false)}
           </div>
 
-          <ScrollButtonsContainer>
+          <ScrollButtonsContainer style={{ bottom: px(60) }}>
             <CircleButton
               icon={{
                 type: TypesIcon.CONFITM_SREEN_SMALL_FOR_BUTTON,
