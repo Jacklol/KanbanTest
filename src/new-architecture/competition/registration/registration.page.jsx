@@ -47,10 +47,11 @@ export const CompetitionRegistrationPage = () => {
     currentCompetition?.registrationStart,
   );
 
-  console.log('start', addMinutes(new Date().toISOString(), timeZoneOffset).toISOString());
-  console.log('end', currentCompetition?.registrationStart);
+  console.log('Date', addMinutes(new Date().toISOString(), timeZoneOffset).toISOString());
+  console.log('registrationStart', currentCompetition?.registrationStart);
 
   console.log('isRegistrationEnded', isRegistrationEnded);
+  console.log('currentCompetition?.isRegistrationOpen', currentCompetition?.isRegistrationOpen);
 
   const days =
     competitions &&
@@ -78,6 +79,8 @@ export const CompetitionRegistrationPage = () => {
     setIsLoading(true);
     dispatch(getCompetitionEvent({ id })).then(() => setIsLoading(false));
   }, []);
+  console.log('isRef', isRegistrationEnded);
+  console.log('isRef', isRegistrationEnded);
 
   return (
     <>
@@ -1101,15 +1104,15 @@ export const CompetitionRegistrationPage = () => {
                   })
                 }
               >
-                {currentCompetition?.isRegistrationOpen &&
-                  isRegistrationEnded &&
-                  'Регистрация завершена'}
-                {!isRegistrationEnded &&
-                  currentCompetition?.isRegistrationOpen &&
-                  'Зарегистрироваться'}
-                {!isRegistrationEnded &&
-                  !currentCompetition?.isRegistrationOpen &&
-                  'Регистрация недоступна'}
+                {(() => {
+                  if (currentCompetition?.isRegistrationOpen && isRegistrationEnded) {
+                    return 'Регистрация завершена';
+                  }
+                  if (!isRegistrationEnded && currentCompetition?.isRegistrationOpen) {
+                    return 'Зарегистрироваться';
+                  }
+                  return 'Регистрация недоступна';
+                })()}
               </Button>
             </div>
           </div>
