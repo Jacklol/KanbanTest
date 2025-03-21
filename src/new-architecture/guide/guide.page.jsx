@@ -97,12 +97,8 @@ export const GuidePage = () => {
     navigate(`/guide/offers/${id}`);
   };
 
+  const contactsRef = useRef(null);
   const [activeTab, setActiveTab] = useState('');
-  useEffect(() => {
-    if (window.location.hash === '#contacts') {
-      setActiveTab('Контакты');
-    }
-  }, []);
 
   const directions = [
     { id: 1, imageSrc: map1, label: 'Apple Maps', link: '...' },
@@ -266,6 +262,7 @@ export const GuidePage = () => {
             </div>
 
             <Tabs
+              defaultTab={window.location.hash === '#contacts' ? 'Контакты' : undefined}
               setActiveTab={setActiveTab}
               tabsArray={[
                 {
@@ -451,10 +448,14 @@ export const GuidePage = () => {
                       </div>
                     ),
                   },
-                cabinet?.offers?.[0].isBookingOpen && {
+                cabinet?.offers?.[0]?.isBookingOpen && {
                   title: 'Контакты',
                   body: (
-                    <div style={{ marginBottom: px(20) }} className="relative w-full">
+                    <div
+                      style={{ marginBottom: px(20) }}
+                      ref={contactsRef}
+                      className="relative w-full"
+                    >
                       <p
                         style={{
                           marginBottom: px(9),

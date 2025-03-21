@@ -25,7 +25,6 @@ import {
 import { CheckboxFieldGroup } from '../../../../shared/checkbox-field-group';
 import { capitalizeFirstLetter } from '../../../../utils';
 import { useCompetition } from '../../../hooks';
-import { fromZonedTime, toZonedTime } from 'date-fns-tz';
 
 export const InformationForm = ({ information: defaultInformation, onClose }) => {
   const dispatch = useDispatch();
@@ -57,14 +56,12 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
   const [fall, setFall] = useState(rules ? rules[6] : '');
   const [start, setStart] = useState(periodStart);
   const [end, setEnd] = useState(periodEnd);
-  const defaultRegistrationStart = addHours(
-    addHours(registrationStart, Number(registrationStartTimezone)),
-    3,
-  );
-
-  console.log('defaultRegistrationStart', defaultRegistrationStart.toISOString());
+  const defaultRegistrationStart = registrationStart
+    ? addHours(addHours(registrationStart, Number(registrationStartTimezone)), 3)
+    : addMinutes(new Date().toISOString(), -new Date().getTimezoneOffset());
 
   const [startReg, setStartReg] = useState(defaultRegistrationStart.toISOString());
+
   const [enabled, setEnabled] = useState(false);
   const [showTimeZone, setShowTimeZone] = useState(false);
 
