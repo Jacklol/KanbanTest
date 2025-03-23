@@ -18,8 +18,6 @@ export const UserAccount = () => {
   const { showSearch, setShowSearch } = useContext(StateContext);
   const dispatch = useDispatch();
 
-  const containerRef = useRef(null);
-
   const profile = useSelector(profileSelector);
   const activeObjectId = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
@@ -41,26 +39,26 @@ export const UserAccount = () => {
     }
   }, [profile?.id]);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     window.scrollTo(0, 0);
-    if (containerRef.current) {
-      containerRef.current.scrollTop = 0;
-    }
   }, []);
 
   return (
     <div className="global-container">
-      <main>
-        <div className="bg-[white]">
+      <main
+        style={{
+          backgroundImage: `url(/menu.png)`,
+        }}
+      >
+        <div
+          style={{
+            marginTop: px(60),
+            minHeight: px(677),
+            height: '100dvh',
+          }}
+        >
           <Header fixed profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />
-          <div
-            ref={containerRef}
-            style={{
-              marginTop: px(60),
-            }}
-          >
-            <Menu activeObjectId={activeObjectId} data={data} />
-          </div>
+          <Menu activeObjectId={activeObjectId} data={data} />
         </div>
       </main>
     </div>

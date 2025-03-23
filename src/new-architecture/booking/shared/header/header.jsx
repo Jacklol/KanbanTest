@@ -91,8 +91,8 @@ export const Header = ({
         ) : logoUrl ? (
           <button
             type="button"
-            className="shadow-md"
             style={{
+              boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.16)',
               width: px(45),
               height: px(45),
               borderRadius: px(15),
