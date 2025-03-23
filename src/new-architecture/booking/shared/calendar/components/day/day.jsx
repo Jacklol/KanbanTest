@@ -12,6 +12,8 @@ const getDegrees = time => {
   return ((hours * 60 + minutes) / 720) * 360;
 };
 
+const blurColor = new Set([18, 19, 20, 21, 22, 23, 24, 1, 2, 3, 4, 5]);
+
 const Arc = ({ color, length, dashOffset }) => (
   <circle
     r="16"
@@ -39,14 +41,21 @@ const TimeArc = ({ start, end, defaultColor = '#39CA1C', overtimeColor = '#0A84F
   const startAngle = getDegrees(start);
   const endAngle = getDegrees(end);
 
+  const getNightColor = hour => {
+    if (blurColor.has(hour)) return overtimeColor;
+    return defaultColor;
+  };
+
+  const hours = start?.hours || end?.hours;
+
   const arcs = useMemo(() => {
     if (startAngle === null || endAngle === null) {
       return [
         {
           length: startAngle === null && endAngle === null ? 360 : 90,
-          firstPoint: startAngle === null ? null : startAngle > 360 ? overtimeColor : defaultColor,
-          secondPoint: endAngle === null ? null : endAngle > 360 ? overtimeColor : defaultColor,
-          color: (startAngle ?? endAngle) > 360 ? overtimeColor : defaultColor,
+          firstPoint: startAngle === null ? null : getNightColor(hours),
+          secondPoint: endAngle === null ? null : getNightColor(hours),
+          color: getNightColor(hours),
         },
       ];
     }

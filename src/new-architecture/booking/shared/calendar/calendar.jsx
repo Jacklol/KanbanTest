@@ -85,9 +85,6 @@ export const Calendar = ({
   const [startDate, setStartDate] = useState();
   const [endDate, setEndDate] = useState();
 
-  // console.log('events', events);
-  // console.log('sas', disableReservedDates);
-
   useEffect(() => {
     if (value?.startDate) setStartDate(noTime(value?.startDate));
     if (value?.endDate) setEndDate(noTime(value?.endDate));

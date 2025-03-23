@@ -123,6 +123,11 @@ export const SectorSelection = () => {
 
   const [isObjectSearch, setIsObjectSearch] = useState(true);
   const [sortShow, setSortShow] = useState(false);
+  const [saleData, setSaleData] = useState({
+    objectPromotion: null,
+    helperPromotion: null,
+    tariffPromotion: null,
+  });
   const [sortSelectedValue, setSortSelectedValue] = useState(SORT_TYPES.DEFAULT);
   const [calendarData, setCalendarData] = useState({ startDate: null, endDate: null });
   const [isHorisontalSectorView, setIsHorisontalSectorView] = useState(true);
@@ -459,12 +464,17 @@ export const SectorSelection = () => {
             const { withNormValue, withoutNormValue, caughtValue, helpValue, cost } =
               parseTariffPrices(selectedPriceData);
 
+            const { sale: objectSale, isPromotion: isObjectPromotion } = getPromotionOrDiscount(
+              objectPromotion,
+              objectDiscount,
+            );
+            setSaleData(prevState => ({ ...prevState, objectPromotion: isObjectPromotion }));
             const costWithSale = calculateResultTariffPrice(
               cost,
               counterDaysValue,
               objectWeekendCharge,
               countWeekendIntervals,
-              getPromotionOrDiscount(objectPromotion, objectDiscount),
+              objectSale,
             );
 
             let resultTariffPrice = 0;
@@ -485,6 +495,10 @@ export const SectorSelection = () => {
                 calendarData,
                 weekendDays,
               );
+              setSaleData(prevState => ({
+                ...prevState,
+                tariffPromotion: customTariffConfig.isPromotion,
+              }));
               resultTariffPrice = calculateResultTariffPrice(
                 tariffPrice,
                 counterDaysValue,
@@ -494,42 +508,62 @@ export const SectorSelection = () => {
               );
             }
 
+            const { sale: tariffSale, isPromotion } = getPromotionOrDiscount(
+              caughtPromotion,
+              caughtDiscount,
+            );
+            setSaleData(prevState => ({ ...prevState, tariffPromotion: isPromotion }));
             if (selectedTariff?.isCaughtValue) {
               resultTariffPrice = calculateResultTariffPrice(
                 caughtValue,
                 counterDaysValue,
                 ratesWeekendCharge,
                 countWeekendIntervals,
-                getPromotionOrDiscount(caughtPromotion, caughtDiscount),
+                tariffSale,
               );
             }
 
             if (selectedTariff?.withoutNorm) {
+              const { sale: tariffSale, isPromotion } = getPromotionOrDiscount(
+                withoutNormPromotion,
+                withoutNormDiscount,
+              );
+              setSaleData(prevState => ({ ...prevState, tariffPromotion: isPromotion }));
               resultTariffPrice = calculateResultTariffPrice(
                 withoutNormValue,
                 counterDaysValue,
                 ratesWeekendCharge,
                 countWeekendIntervals,
-                getPromotionOrDiscount(withoutNormPromotion, withoutNormDiscount),
+                tariffSale,
               );
             }
 
             if (selectedTariff?.withNorm) {
+              const { sale: tariffSale, isPromotion } = getPromotionOrDiscount(
+                withNormPromotion,
+                withNormDiscount,
+              );
+              setSaleData(prevState => ({ ...prevState, tariffPromotion: isPromotion }));
               resultTariffPrice = calculateResultTariffPrice(
                 withNormValue,
                 counterDaysValue,
                 ratesWeekendCharge,
                 countWeekendIntervals,
-                getPromotionOrDiscount(withNormPromotion, withNormDiscount),
+                tariffSale,
               );
             }
 
+            const { sale: helperSale, isHelperPromotion } = getPromotionOrDiscount(
+              helpersPromotion,
+              helpersDiscount,
+            );
+            setSaleData(prevState => ({ ...prevState, helperPromotion: isHelperPromotion }));
             const helperCostWithSale = calculateResultTariffPrice(
               helpValue,
               counterDaysValue,
               ratesWeekendCharge,
               countWeekendIntervals,
-              getPromotionOrDiscount(helpersPromotion, helpersDiscount),
+              helperSale,
             );
 
             const countHelper = filterData?.counterHelpers ?? 0;
@@ -709,10 +743,11 @@ export const SectorSelection = () => {
                       weekendDays,
                       true,
                     );
-                    const hourSale = getPromotionOrDiscount(
+                    const { sale: hourSale, isHourPromotion } = getPromotionOrDiscount(
                       objectPromotionForCurrentHour,
                       objectDiscountForCurrentHour,
                     );
+                    setSaleData(prevState => ({ ...prevState, tariffPromotion: isHourPromotion }));
                     const hourPromotion = objectPromotionForCurrentHour?.daysInPromotion
                       ? (objectPromotionForCurrentHour.promotion * 100).toString()
                       : null;
@@ -1042,7 +1077,7 @@ export const SectorSelection = () => {
       return false;
     });
 
-    const reservationsWithTimezone = filteredData?.map(reservation => {
+    let reservationsWithTimezone = filteredData?.map(reservation => {
       const { startDate, endDate } = reservation;
       if (startDate && endDate) {
         const timeZone = locationSelected?.timeZone || 'Europe/Moscow';
@@ -1055,6 +1090,16 @@ export const SectorSelection = () => {
         };
       }
     });
+
+    const { custumTarifData, isCaughtValue, withNorm, withoutNorm } =
+      filterData?.configTariff || {};
+    const isNotFishing = !(custumTarifData || isCaughtValue || withNorm || withoutNorm);
+
+    if (isNotFishing && pageType === LocationTypes.SERVICE) {
+      reservationsWithTimezone = reservationsWithTimezone.filter(
+        reservation => reservation.sections[0].type === LocationTypes.SERVICE,
+      );
+    }
 
     // eslint-disable-next-line no-restricted-syntax
 
@@ -1111,7 +1156,15 @@ export const SectorSelection = () => {
     }
 
     return [];
-  }, [objectReservations, selectedSector, multySelectSectors, isUserOwnerObject, navigate]);
+  }, [
+    objectReservations,
+    selectedSector,
+    multySelectSectors,
+    isUserOwnerObject,
+    navigate,
+    filterData?.configTariff,
+    pageType,
+  ]);
 
   const reservationsOnSelectedDate = useMemo(() => {
     const calendarDataStartMinimumTime = moment(calendarData.startDate).set({
@@ -1127,7 +1180,6 @@ export const SectorSelection = () => {
       seconds: 59,
       millisecond: 999,
     });
-
     return reservations.filter(
       reservation =>
         moment(reservation.startDate).isBetween(
@@ -1135,7 +1187,7 @@ export const SectorSelection = () => {
           calendarDataEndMaximumTime,
           undefined,
           '[]',
-        ) &&
+        ) ||
         moment(reservation.endDate).isBetween(
           calendarDataStartMinimumTime,
           calendarDataEndMaximumTime,
@@ -1156,23 +1208,25 @@ export const SectorSelection = () => {
     const sectorTimeStart = Number(item?.time?.start.slice(0, 2)) || 0;
     const sectorTimeEnd = Number(item?.time?.end.slice(0, 2)) || 0;
 
+    const { startDate, endDate } = calendarData;
+    const selectedCalendarPeriod = {
+      start: moment(startDate).set('hours', sectorTimeStart).toDate(),
+      end: moment(endDate).set('hours', sectorTimeEnd).set('minutes', '00').toDate(),
+    };
+
+    const timeZone = locationSelected?.timeZone || 'Europe/Moscow';
     const isTimeAlreadyReserved =
       filterData?.seletedTariff.type === PeriodType.HOUR &&
-      calendarData.startDate !== null &&
-      calendarData.endDate !== null &&
+      startDate !== null &&
+      endDate !== null &&
       (item?.time?.id || item?.time?.id === 0) &&
       reservationsOnSelectedDate.some(reservation => {
-        const reservationStartTime = Number(moment(reservation.startDate).format('HH'));
-        const reservationEndTime = Number(moment(reservation.endDate).format('HH'));
-        if (sectorTimeStart >= reservationStartTime && sectorTimeEnd <= reservationEndTime)
-          return true;
-        const hourIntervalBeforeReservation = Math.abs(reservationStartTime - sectorTimeStart);
-        const hourIntervalAfterReservation = Math.abs(reservationEndTime - sectorTimeEnd);
-
-        const isHourIntervalPassed =
-          hourIntervalBeforeReservation > 1 && hourIntervalAfterReservation > 1;
-
-        return !isHourIntervalPassed;
+        const reservationStartTime = toZonedTime(reservation.startDate, timeZone);
+        const reservationEndTime = toZonedTime(reservation.endDate, timeZone);
+        return areIntervalsOverlapping(
+          { start: reservationStartTime, end: reservationEndTime },
+          selectedCalendarPeriod,
+        );
       });
 
     return (
@@ -1712,6 +1766,7 @@ export const SectorSelection = () => {
       isCaught: isCaughtValue ?? false,
       isWithoutNorm: withoutNorm ?? false,
       isWithNorm: withNorm ?? false,
+      saleData,
       optionIds: custumTarifData?.checkeCustomRateId ? [custumTarifData?.checkeCustomRateId] : [],
     };
 
