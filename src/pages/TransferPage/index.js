@@ -92,8 +92,11 @@ export const TransferPage = () => {
     setIsValid(rezult?.payload?.status === 200);
   };
 
+  console.log('profileEvent', profileEvent);
+  console.log('selectedOption', selectedOption);
+
   const handleSubmit = () => {
-    if (profileEvent.map(item => item.name).includes(selectedOption))
+    if (profileEvent.map(item => item.id).includes(selectedOption))
       dispatch(
         transferEvent({ toId: +value, eventId, transferStartsAt: toISO8601(startDate, time) }),
       );
