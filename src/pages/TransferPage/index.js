@@ -5,7 +5,6 @@ import { transferGuide } from '@actions/guide';
 import { getProfile, getProfileById } from '@actions/profile';
 import { Button, CustomAlert, DatePicker, Main } from '@components';
 import { Checkbox } from '@components/checkbox';
-import { Icon } from '@components/Icon';
 import { StyledInput } from '@components/styled-input';
 import { Switch } from '@components/switch';
 import {
@@ -93,6 +92,8 @@ export const TransferPage = () => {
   };
 
   console.log('profileEvent', profileEvent);
+  console.log('competitions', competitions);
+  console.log('guides', guides);
   console.log('selectedOption', selectedOption);
 
   const handleSubmit = () => {
@@ -100,7 +101,7 @@ export const TransferPage = () => {
       dispatch(
         transferEvent({ toId: +value, eventId, transferStartsAt: toISO8601(startDate, time) }),
       );
-    if (competitions.map(item => item.name).includes(selectedOption))
+    if (competitions.map(item => item.id).includes(selectedOption))
       dispatch(
         transferCompetition({
           toId: +value,
@@ -108,7 +109,7 @@ export const TransferPage = () => {
           transferStartsAt: toISO8601(startDate, time),
         }),
       );
-    if (guides.map(item => item.name).includes(selectedOption))
+    if (guides.map(item => item.id).includes(selectedOption))
       dispatch(
         transferGuide({
           toId: +value,
