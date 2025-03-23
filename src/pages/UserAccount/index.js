@@ -47,6 +47,9 @@ export const UserAccount = () => {
     <div className="global-container">
       <main
         style={{
+          backgroundSize: 'cover',
+          backgroundRepeat: 'no-repeat',
+          backgroundPosition: 'center',
           backgroundImage: `url(/menu.png)`,
         }}
       >
