@@ -267,8 +267,10 @@ export const DatePicker = ({
                   lineHeight: px(26),
                 }}
                 className={`flex border-[1px] border-solid ${
-                  id === index ? 'border-[2px] border-[#0A84FE] border-opacity-100' : 'border-black'
-                } w-full items-center justify-center border-opacity-30 font-normal`}
+                  id === index
+                    ? 'border-[2px] border-[#0A84FE] border-opacity-100'
+                    : 'border-black border-opacity-30'
+                } w-full items-center justify-center  font-normal`}
                 onClick={() => {
                   onClick(pickerValue, index);
                 }}
