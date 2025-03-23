@@ -34,8 +34,10 @@ const getTotalPrice = (
 };
 
 const getPromotionOrDiscount = (promotion, discount) => {
-  if (!promotion?.promotion) return discount;
-  return promotion;
+  if (!promotion?.promotion) {
+    return { sale: discount, isPromotion: false };
+  }
+  return { sale: promotion, isPromotion: true };
 };
 
 const getWeekendIntervals = (startDate, endDate, weekendDays) => {
@@ -206,6 +208,7 @@ const getCustomTariffDiscountAndPromotion = (
 
   let tariffSaleData = {
     promotion: 0,
+    isPromotion: null,
     daysInPromotion: 0,
   };
 
@@ -227,6 +230,7 @@ const getCustomTariffDiscountAndPromotion = (
       );
       tariffSaleData = {
         promotion: discount,
+        isPromotion: false,
         daysInPromotion: tariffDaysInPromotion,
       };
     }
@@ -250,6 +254,7 @@ const getCustomTariffDiscountAndPromotion = (
       );
       tariffSaleData = {
         promotion,
+        isPromotion: true,
         daysInPromotion: tariffDaysInPromotion,
       };
     }

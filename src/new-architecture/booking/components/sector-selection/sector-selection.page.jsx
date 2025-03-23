@@ -123,6 +123,11 @@ export const SectorSelection = () => {
 
   const [isObjectSearch, setIsObjectSearch] = useState(true);
   const [sortShow, setSortShow] = useState(false);
+  const [saleData, setSaleData] = useState({
+    objectPromotion: null,
+    helperPromotion: null,
+    tariffPromotion: null,
+  });
   const [sortSelectedValue, setSortSelectedValue] = useState(SORT_TYPES.DEFAULT);
   const [calendarData, setCalendarData] = useState({ startDate: null, endDate: null });
   const [isHorisontalSectorView, setIsHorisontalSectorView] = useState(true);
@@ -459,12 +464,17 @@ export const SectorSelection = () => {
             const { withNormValue, withoutNormValue, caughtValue, helpValue, cost } =
               parseTariffPrices(selectedPriceData);
 
+            const { sale: objectSale, isObjectPromotion } = getPromotionOrDiscount(
+              objectPromotion,
+              objectDiscount,
+            );
+            setSaleData(prevState => ({ ...prevState, objectPromotion: isObjectPromotion }));
             const costWithSale = calculateResultTariffPrice(
               cost,
               counterDaysValue,
               objectWeekendCharge,
               countWeekendIntervals,
-              getPromotionOrDiscount(objectPromotion, objectDiscount),
+              objectSale,
             );
 
             let resultTariffPrice = 0;
@@ -485,6 +495,10 @@ export const SectorSelection = () => {
                 calendarData,
                 weekendDays,
               );
+              setSaleData(prevState => ({
+                ...prevState,
+                tariffPromotion: customTariffConfig.isPromotion,
+              }));
               resultTariffPrice = calculateResultTariffPrice(
                 tariffPrice,
                 counterDaysValue,
@@ -494,42 +508,62 @@ export const SectorSelection = () => {
               );
             }
 
+            const { sale: tariffSale, isPromotion } = getPromotionOrDiscount(
+              caughtPromotion,
+              caughtDiscount,
+            );
+            setSaleData(prevState => ({ ...prevState, tariffPromotion: isPromotion }));
             if (selectedTariff?.isCaughtValue) {
               resultTariffPrice = calculateResultTariffPrice(
                 caughtValue,
                 counterDaysValue,
                 ratesWeekendCharge,
                 countWeekendIntervals,
-                getPromotionOrDiscount(caughtPromotion, caughtDiscount),
+                tariffSale,
               );
             }
 
             if (selectedTariff?.withoutNorm) {
+              const { sale: tariffSale, isPromotion } = getPromotionOrDiscount(
+                withoutNormPromotion,
+                withoutNormDiscount,
+              );
+              setSaleData(prevState => ({ ...prevState, tariffPromotion: isPromotion }));
               resultTariffPrice = calculateResultTariffPrice(
                 withoutNormValue,
                 counterDaysValue,
                 ratesWeekendCharge,
                 countWeekendIntervals,
-                getPromotionOrDiscount(withoutNormPromotion, withoutNormDiscount),
+                tariffSale,
               );
             }
 
             if (selectedTariff?.withNorm) {
+              const { sale: tariffSale, isPromotion } = getPromotionOrDiscount(
+                withNormPromotion,
+                withNormDiscount,
+              );
+              setSaleData(prevState => ({ ...prevState, tariffPromotion: isPromotion }));
               resultTariffPrice = calculateResultTariffPrice(
                 withNormValue,
                 counterDaysValue,
                 ratesWeekendCharge,
                 countWeekendIntervals,
-                getPromotionOrDiscount(withNormPromotion, withNormDiscount),
+                tariffSale,
               );
             }
 
+            const { sale: helperSale, isHelperPromotion } = getPromotionOrDiscount(
+              helpersPromotion,
+              helpersDiscount,
+            );
+            setSaleData(prevState => ({ ...prevState, helperPromotion: isHelperPromotion }));
             const helperCostWithSale = calculateResultTariffPrice(
               helpValue,
               counterDaysValue,
               ratesWeekendCharge,
               countWeekendIntervals,
-              getPromotionOrDiscount(helpersPromotion, helpersDiscount),
+              helperSale,
             );
 
             const countHelper = filterData?.counterHelpers ?? 0;
@@ -709,10 +743,11 @@ export const SectorSelection = () => {
                       weekendDays,
                       true,
                     );
-                    const hourSale = getPromotionOrDiscount(
+                    const { sale: hourSale, isHourPromotion } = getPromotionOrDiscount(
                       objectPromotionForCurrentHour,
                       objectDiscountForCurrentHour,
                     );
+                    setSaleData(prevState => ({ ...prevState, tariffPromotion: isHourPromotion }));
                     const hourPromotion = objectPromotionForCurrentHour?.daysInPromotion
                       ? (objectPromotionForCurrentHour.promotion * 100).toString()
                       : null;
@@ -1712,6 +1747,7 @@ export const SectorSelection = () => {
       isCaught: isCaughtValue ?? false,
       isWithoutNorm: withoutNorm ?? false,
       isWithNorm: withNorm ?? false,
+      saleData,
       optionIds: custumTarifData?.checkeCustomRateId ? [custumTarifData?.checkeCustomRateId] : [],
     };
 
