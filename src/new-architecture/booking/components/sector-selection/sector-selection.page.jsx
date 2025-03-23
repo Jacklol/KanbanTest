@@ -469,7 +469,6 @@ export const SectorSelection = () => {
               objectDiscount,
             );
             setSaleData(prevState => ({ ...prevState, objectPromotion: isObjectPromotion }));
-            console.log('saleData', saleData);
             const costWithSale = calculateResultTariffPrice(
               cost,
               counterDaysValue,
@@ -500,7 +499,6 @@ export const SectorSelection = () => {
                 ...prevState,
                 tariffPromotion: customTariffConfig.isPromotion,
               }));
-              console.log('saleData', saleData);
               resultTariffPrice = calculateResultTariffPrice(
                 tariffPrice,
                 counterDaysValue,
@@ -1079,7 +1077,7 @@ export const SectorSelection = () => {
       return false;
     });
 
-    const reservationsWithTimezone = filteredData?.map(reservation => {
+    let reservationsWithTimezone = filteredData?.map(reservation => {
       const { startDate, endDate } = reservation;
       if (startDate && endDate) {
         const timeZone = locationSelected?.timeZone || 'Europe/Moscow';
@@ -1092,6 +1090,16 @@ export const SectorSelection = () => {
         };
       }
     });
+
+    const { custumTarifData, isCaughtValue, withNorm, withoutNorm } =
+      filterData?.configTariff || {};
+    const isNotFishing = !(custumTarifData || isCaughtValue || withNorm || withoutNorm);
+
+    if (isNotFishing && pageType === LocationTypes.SERVICE) {
+      reservationsWithTimezone = reservationsWithTimezone.filter(
+        reservation => reservation.sections[0].type === LocationTypes.SERVICE,
+      );
+    }
 
     // eslint-disable-next-line no-restricted-syntax
 
@@ -1148,7 +1156,15 @@ export const SectorSelection = () => {
     }
 
     return [];
-  }, [objectReservations, selectedSector, multySelectSectors, isUserOwnerObject, navigate]);
+  }, [
+    objectReservations,
+    selectedSector,
+    multySelectSectors,
+    isUserOwnerObject,
+    navigate,
+    filterData?.configTariff,
+    pageType,
+  ]);
 
   const reservationsOnSelectedDate = useMemo(() => {
     const calendarDataStartMinimumTime = moment(calendarData.startDate).set({
@@ -1164,7 +1180,6 @@ export const SectorSelection = () => {
       seconds: 59,
       millisecond: 999,
     });
-
     return reservations.filter(
       reservation =>
         moment(reservation.startDate).isBetween(
@@ -1172,7 +1187,7 @@ export const SectorSelection = () => {
           calendarDataEndMaximumTime,
           undefined,
           '[]',
-        ) &&
+        ) ||
         moment(reservation.endDate).isBetween(
           calendarDataStartMinimumTime,
           calendarDataEndMaximumTime,
@@ -1193,23 +1208,25 @@ export const SectorSelection = () => {
     const sectorTimeStart = Number(item?.time?.start.slice(0, 2)) || 0;
     const sectorTimeEnd = Number(item?.time?.end.slice(0, 2)) || 0;
 
+    const { startDate, endDate } = calendarData;
+    const selectedCalendarPeriod = {
+      start: moment(startDate).set('hours', sectorTimeStart).toDate(),
+      end: moment(endDate).set('hours', sectorTimeEnd).set('minutes', '00').toDate(),
+    };
+
+    const timeZone = locationSelected?.timeZone || 'Europe/Moscow';
     const isTimeAlreadyReserved =
       filterData?.seletedTariff.type === PeriodType.HOUR &&
-      calendarData.startDate !== null &&
-      calendarData.endDate !== null &&
+      startDate !== null &&
+      endDate !== null &&
       (item?.time?.id || item?.time?.id === 0) &&
       reservationsOnSelectedDate.some(reservation => {
-        const reservationStartTime = Number(moment(reservation.startDate).format('HH'));
-        const reservationEndTime = Number(moment(reservation.endDate).format('HH'));
-        if (sectorTimeStart >= reservationStartTime && sectorTimeEnd <= reservationEndTime)
-          return true;
-        const hourIntervalBeforeReservation = Math.abs(reservationStartTime - sectorTimeStart);
-        const hourIntervalAfterReservation = Math.abs(reservationEndTime - sectorTimeEnd);
-
-        const isHourIntervalPassed =
-          hourIntervalBeforeReservation > 1 && hourIntervalAfterReservation > 1;
-
-        return !isHourIntervalPassed;
+        const reservationStartTime = toZonedTime(reservation.startDate, timeZone);
+        const reservationEndTime = toZonedTime(reservation.endDate, timeZone);
+        return areIntervalsOverlapping(
+          { start: reservationStartTime, end: reservationEndTime },
+          selectedCalendarPeriod,
+        );
       });
 
     return (
