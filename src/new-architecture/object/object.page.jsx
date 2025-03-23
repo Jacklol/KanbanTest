@@ -212,7 +212,12 @@ export const ObjectPage = () => {
         {loading && <LoaderComponent />}
         {!loading && (
           <main>
-            <div className="global-container">
+            <div
+              className="global-container"
+              style={{
+                paddingBottom: px(40),
+              }}
+            >
               {showAdPopup === false && offersModalEventType === null ? (
                 <Header
                   menuToggleOpen={menuToggleOpen}
@@ -959,7 +964,6 @@ export const ObjectPage = () => {
                           <div
                             className="flex flex-col"
                             style={{
-                              paddingBottom: px(80),
                               paddingTop: px(19),
                               paddingLeft: px(15),
                               gap: px(18),
@@ -968,212 +972,6 @@ export const ObjectPage = () => {
                             <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                               ID кабинета: {id}
                             </p>
-                            {object?.EventContact?.mainPhone && (
-                              <div>
-                                <p
-                                  className="opacity-50"
-                                  style={{
-                                    fontSize: px(20),
-                                    lineHeight: px(26),
-                                    fontWeight: 400,
-                                  }}
-                                >
-                                  <span className="inline-block" style={{ width: px(118) }}>
-                                    Телефон 1
-                                  </span>
-                                  {object?.EventContact?.mainPhoneStartTime &&
-                                    object?.EventContact?.mainPhoneEndTime && (
-                                      <span className="inline-block">{`${
-                                        object?.EventContact?.mainPhoneStartTime === 'Время.'
-                                          ? ''
-                                          : object?.EventContact?.mainPhoneStartTime
-                                      } ${
-                                        object?.EventContact?.mainPhoneStartTime === 'Время.' ||
-                                        object?.EventContact?.mainPhoneEndTime === 'Период'
-                                          ? ''
-                                          : '-'
-                                      } ${
-                                        object?.EventContact?.mainPhoneEndTime === 'Период'
-                                          ? ''
-                                          : object?.EventContact?.mainPhoneEndTime
-                                      }`}</span>
-                                    )}
-                                </p>
-                                <p
-                                  style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}
-                                >
-                                  {object?.EventContact?.mainPhone}
-                                </p>
-                              </div>
-                            )}
-
-                            {object?.EventContact?.secondaryPhone && (
-                              <div>
-                                <p
-                                  className="opacity-50"
-                                  style={{
-                                    fontSize: px(20),
-                                    lineHeight: px(26),
-                                    fontWeight: 400,
-                                  }}
-                                >
-                                  <span className="inline-block" style={{ width: px(118) }}>
-                                    Телефон 2
-                                  </span>
-                                  {object?.EventContact?.secondaryPhoneStartTime &&
-                                    object?.EventContact?.secondaryPhoneEndTime && (
-                                      <span className="inline-block">{`${
-                                        object?.EventContact?.secondaryPhoneStartTime === 'Время.'
-                                          ? ''
-                                          : object?.EventContact?.secondaryPhoneStartTime
-                                      } ${
-                                        object?.EventContact?.secondaryPhoneStartTime ===
-                                          'Время.' ||
-                                        object?.EventContact?.secondaryPhoneEndTime === 'Период'
-                                          ? ''
-                                          : '-'
-                                      } ${
-                                        object?.EventContact?.secondaryPhoneEndTime === 'Период'
-                                          ? ''
-                                          : object?.EventContact?.secondaryPhoneEndTime
-                                      }`}</span>
-                                    )}
-                                </p>
-                                <p
-                                  style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}
-                                >
-                                  {object?.EventContact?.secondaryPhone}
-                                </p>
-                              </div>
-                            )}
-
-                            {object?.EventContact?.email && (
-                              <div>
-                                <p
-                                  className="opacity-50"
-                                  style={{
-                                    fontSize: px(20),
-                                    lineHeight: px(26),
-                                    fontWeight: 400,
-                                  }}
-                                >
-                                  Почта электронная
-                                </p>
-                                <p
-                                  style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}
-                                >
-                                  {object?.EventContact?.email}
-                                </p>
-                              </div>
-                            )}
-
-                            {object?.EventContact?.websiteLink && (
-                              <div>
-                                <p
-                                  className="opacity-50"
-                                  style={{
-                                    fontSize: px(20),
-                                    lineHeight: px(26),
-                                    fontWeight: 400,
-                                  }}
-                                >
-                                  Web-страница сайта
-                                </p>
-                                <a
-                                  href={object?.EventContact?.websiteLink}
-                                  className="line-clamp-1 text-ellipsis break-words"
-                                  style={{
-                                    width: px(290),
-                                    fontSize: px(20),
-                                    lineHeight: px(26),
-                                    fontWeight: 400,
-                                    color: '#0A84FE',
-                                  }}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                >
-                                  {object?.EventContact?.websiteLink}
-                                </a>
-                              </div>
-                            )}
-
-                            {object?.EventContact?.socialPageLink && (
-                              <div>
-                                <p
-                                  className="opacity-50"
-                                  style={{
-                                    fontSize: px(20),
-                                    lineHeight: px(26),
-                                    fontWeight: 400,
-                                  }}
-                                >
-                                  Страница в соц. сети
-                                </p>
-                                <a
-                                  href={object?.EventContact?.socialPageLink}
-                                  className="line-clamp-1 text-ellipsis break-words"
-                                  style={{
-                                    width: px(290),
-                                    fontSize: px(20),
-                                    lineHeight: px(26),
-                                    fontWeight: 400,
-                                    color: '#0A84FE',
-                                  }}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                >
-                                  {object?.EventContact?.socialPageLink}
-                                </a>
-                              </div>
-                            )}
-
-                            <div
-                              className="flex justify-center"
-                              style={{ gap: px(46), width: px(290), paddingTop: px(10) }}
-                            >
-                              {object?.EventContact?.whatsAppLink && (
-                                <a
-                                  href={object?.EventContact?.whatsAppLink}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                >
-                                  <Icon
-                                    width={px(50)}
-                                    height={px(50)}
-                                    viewBox="0 0 50 50"
-                                    type={TypesIcon.WHATSUP}
-                                  />
-                                </a>
-                              )}
-                              {object?.EventContact?.telegramLink && (
-                                <a
-                                  href={object?.EventContact?.telegramLink}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                >
-                                  <Icon
-                                    width={px(51)}
-                                    height={px(51)}
-                                    viewBox="0 0 51 51"
-                                    type={TypesIcon.TELEGRAM}
-                                  />
-                                </a>
-                              )}
-                              {object?.EventContact?.viberLink && (
-                                <a
-                                  href={object?.EventContact?.viberLink}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                >
-                                  <Icon
-                                    width={px(50)}
-                                    height={px(54)}
-                                    viewBox="0 0 28.814 31.106"
-                                    type={TypesIcon.VIBERSMALL}
-                                  />
-                                </a>
-                              )}
-                            </div>
                           </div>
                         </div>
                       ),

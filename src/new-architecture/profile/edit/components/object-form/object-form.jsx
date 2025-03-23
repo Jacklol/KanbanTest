@@ -734,6 +734,40 @@ export const ObjectForm = ({ object }) => {
               placeholderOpacity
               bluePlaceholder
             />
+            <StyledInput
+              isBorder
+              id={13}
+              country={fields?.contacts?.country || 'Россия'}
+              value={fields?.contacts?.socialPageLink}
+              onChange={e =>
+                setFields({
+                  ...fields,
+                  contacts: { ...fields.contacts, socialPageLink: e.target.value },
+                })
+              }
+              title="Страница в соц. сети"
+              textOpacity={50}
+              placeholder="Прикрепить"
+              placeholderOpacity
+              bluePlaceholder
+            />
+            <StyledInput
+              isBorder
+              id={14}
+              country={fields?.contacts?.country || 'Россия'}
+              value={fields?.contacts?.websiteLink}
+              onChange={e =>
+                setFields({
+                  ...fields,
+                  contacts: { ...fields.contacts, websiteLink: e.target.value },
+                })
+              }
+              title="Web-страница сайта"
+              textOpacity={50}
+              placeholder="Прикрепить"
+              placeholderOpacity
+              bluePlaceholder
+            />
 
             <StyledInput
               id={15}
