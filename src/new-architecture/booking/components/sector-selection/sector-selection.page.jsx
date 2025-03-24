@@ -1091,13 +1091,20 @@ export const SectorSelection = () => {
       }
     });
 
-    const { custumTarifData, isCaughtValue, withNorm, withoutNorm } =
-      filterData?.configTariff || {};
-    const isNotFishing = !(custumTarifData || isCaughtValue || withNorm || withoutNorm);
+    const currentPageType = selectedSections?.[0].type;
 
-    if (isNotFishing && pageType === LocationTypes.SERVICE) {
+    if (currentPageType === LocationTypes.SERVICE) {
       reservationsWithTimezone = reservationsWithTimezone.filter(
         reservation => reservation.sections[0].type === LocationTypes.SERVICE,
+      );
+    } else if (
+      currentPageType === LocationTypes.FISHING ||
+      currentPageType === LocationTypes.REST
+    ) {
+      reservationsWithTimezone = reservationsWithTimezone.filter(
+        reservation =>
+          reservation.sections[0].type === LocationTypes.FISHING ||
+          reservation.sections[0].type === LocationTypes.REST,
       );
     }
 
@@ -1162,8 +1169,7 @@ export const SectorSelection = () => {
     multySelectSectors,
     isUserOwnerObject,
     navigate,
-    filterData?.configTariff,
-    pageType,
+    selectedSections,
   ]);
 
   const reservationsOnSelectedDate = useMemo(() => {
