@@ -804,10 +804,10 @@ export const ObjectPage = () => {
                             <div className="absolute" style={{ top: px(307), left: px(135) }}>
                               <CircleButton
                                 icon={{
-                                  type: TypesIcon.RUSTATS,
-                                  width: px(18),
-                                  viewBox: '0 0 18 43',
-                                  height: px(43),
+                                  type: TypesIcon.RUB,
+                                  viewBox: '0 0 24 24',
+                                  width: px(24),
+                                  height: px(24),
                                 }}
                                 className="font-normal text-[#0A84FE]"
                               />
