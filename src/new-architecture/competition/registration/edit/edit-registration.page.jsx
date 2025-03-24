@@ -6,7 +6,13 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
-import { addHours, format } from 'date-fns';
+import {
+  addHours,
+  differenceInDays,
+  differenceInHours,
+  differenceInMinutes,
+  format,
+} from 'date-fns';
 import { getTimezoneOffset, toZonedTime } from 'date-fns-tz';
 import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
@@ -48,32 +54,25 @@ export const CompetitionRegistrationEditPage = () => {
   } = useCompetition();
 
   const currentCompetition = competitions?.[activeIndex];
+
   const registrationStart = toZonedTime(
     currentCompetition?.registrationStart ?? new Date(),
     'Europe/Moscow',
   );
 
-  const days =
-    competitions &&
-    Math.floor((new Date(currentCompetition?.periodStart) - Date.now() - 10_800_000) / 86_400_000);
+  const start = toZonedTime(currentCompetition?.periodStart ?? new Date(), 'Europe/Moscow');
+  const end = toZonedTime(currentCompetition?.periodEnd ?? new Date(), 'Europe/Moscow');
 
-  const hours =
-    competitions &&
-    Math.floor(
-      (new Date(currentCompetition?.periodStart) - Date.now() - 86_400_000 * days - 10_800_000) /
-        3_600_000,
-    );
+  const nowAdjusted = toZonedTime(new Date(), 'Europe/Moscow');
 
-  const minutes =
-    competitions &&
-    Math.floor(
-      (new Date(currentCompetition?.periodStart) -
-        Date.now() -
-        86_400_000 * days -
-        3_600_000 * hours -
-        10_800_000) /
-        60_000,
-    );
+  const rawDays = competitions ? differenceInDays(start, nowAdjusted) : 0;
+  const rawTotalHours = competitions ? differenceInHours(start, nowAdjusted) : 0;
+  const rawTotalMinutes = competitions ? differenceInMinutes(start, nowAdjusted) : 0;
+
+  const days = Math.max(0, rawDays);
+  const hours = Math.max(0, rawTotalHours - days * 24);
+  const minutes = Math.max(0, rawTotalMinutes - (days * 24 * 60 + hours * 60));
+  const year = competitions ? format(start, 'yyyy') : '0000';
 
   return (
     <>
@@ -137,7 +136,7 @@ export const CompetitionRegistrationEditPage = () => {
                         lineHeight: px(43),
                       }}
                     >
-                      {(competitions && currentCompetition?.periodStart?.slice(0, 4)) || '0000'}
+                      {year}
                     </span>
                     <span
                       style={{
@@ -151,12 +150,7 @@ export const CompetitionRegistrationEditPage = () => {
                         textAlign: 'center',
                       }}
                     >
-                      {(Math.floor(
-                        (new Date(currentCompetition?.periodStart) - Date.now() - 10_800_000) /
-                          86_400_000,
-                      ) > 0 &&
-                        days) ||
-                        '000'}
+                      {days || '000'}
                     </span>
                     <span
                       style={{
@@ -170,9 +164,7 @@ export const CompetitionRegistrationEditPage = () => {
                         textAlign: 'center',
                       }}
                     >
-                      {(new Date(currentCompetition?.periodStart) > Date.now() + 10_800_000 &&
-                        hours) ||
-                        '00'}
+                      {hours || '00'}
                     </span>
                     <span
                       style={{
@@ -186,9 +178,7 @@ export const CompetitionRegistrationEditPage = () => {
                         textAlign: 'center',
                       }}
                     >
-                      {(new Date(currentCompetition?.periodStart) > Date.now() + 10_800_000 &&
-                        minutes) ||
-                        '00'}
+                      {minutes || '00'}
                     </span>
                   </div>
                 </SwiperSlide>
@@ -307,24 +297,12 @@ export const CompetitionRegistrationEditPage = () => {
                               className="font-normal text-black"
                             >
                               {el?.id === 1
-                                ? currentCompetition?.periodStart?.slice(11, 16)
+                                ? format(start, 'HH:mm')
                                 : el?.id === 3
-                                  ? currentCompetition?.periodEnd?.slice(11, 16)
+                                  ? format(end, 'HH:mm')
                                   : el?.id === 2
-                                    ? `${currentCompetition?.periodStart?.slice(
-                                        8,
-                                        10,
-                                      )}.${currentCompetition?.periodStart?.slice(
-                                        5,
-                                        7,
-                                      )}.${currentCompetition?.periodStart?.slice(2, 4)}`
-                                    : `${currentCompetition?.periodEnd?.slice(
-                                        8,
-                                        10,
-                                      )}.${currentCompetition?.periodEnd?.slice(
-                                        5,
-                                        7,
-                                      )}.${currentCompetition?.periodEnd?.slice(2, 4)}`}
+                                    ? format(start, 'dd.MM.yy')
+                                    : format(end, 'dd.MM.yy')}
                             </p>
                             <hr
                               className="text-black opacity-30"

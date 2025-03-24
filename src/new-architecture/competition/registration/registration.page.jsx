@@ -6,6 +6,14 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
+import {
+  addMinutes,
+  differenceInDays,
+  differenceInHours,
+  differenceInMinutes,
+  format,
+  isAfter,
+} from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -22,11 +30,10 @@ import { blockTheAccountPageTimeData } from '../../../constants/Component';
 import { px } from '../../../constants/Px';
 import { competitionEventsSelector } from '../../../selectors/competition';
 import { BackButton, Button } from '../../shared';
-import { addMinutes, format, isAfter } from 'date-fns';
 
 export const CompetitionRegistrationPage = () => {
-  const [hide, setHide] = useState(false); // expand data
-  const [activeIndex, setActiveIndex] = useState(0); // choosen reg
+  const [hide, setHide] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
   const navigate = useNavigate();
   const { id } = useParams();
   const [isLoading, setIsLoading] = useState(false);
@@ -39,6 +46,9 @@ export const CompetitionRegistrationPage = () => {
     'Europe/Moscow',
   );
 
+  const start = toZonedTime(currentCompetition?.periodStart ?? new Date(), 'Europe/Moscow');
+  const end = toZonedTime(currentCompetition?.periodEnd ?? new Date(), 'Europe/Moscow');
+
   const timeZoneOffset = new Date().getTimezoneOffset();
 
   const isRegistrationEnded = isAfter(
@@ -46,34 +56,21 @@ export const CompetitionRegistrationPage = () => {
     currentCompetition?.registrationStart,
   );
 
-  const days =
-    competitions &&
-    Math.floor((new Date(currentCompetition?.periodStart) - Date.now() - 10_800_000) / 86_400_000);
+  const nowAdjusted = toZonedTime(new Date(), 'Europe/Moscow');
 
-  const hours =
-    competitions &&
-    Math.floor(
-      (new Date(currentCompetition?.periodStart) - Date.now() - 86_400_000 * days - 10_800_000) /
-        3_600_000,
-    );
+  const rawDays = competitions ? differenceInDays(start, nowAdjusted) : 0;
+  const rawTotalHours = competitions ? differenceInHours(start, nowAdjusted) : 0;
+  const rawTotalMinutes = competitions ? differenceInMinutes(start, nowAdjusted) : 0;
 
-  const minutes =
-    competitions &&
-    Math.floor(
-      (new Date(currentCompetition?.periodStart) -
-        Date.now() -
-        86_400_000 * days -
-        3_600_000 * hours -
-        10_800_000) /
-        60_000,
-    );
+  const days = Math.max(0, rawDays);
+  const hours = Math.max(0, rawTotalHours - days * 24);
+  const minutes = Math.max(0, rawTotalMinutes - (days * 24 * 60 + hours * 60));
+  const year = competitions ? format(start, 'yyyy') : '0000';
 
   useEffect(() => {
     setIsLoading(true);
     dispatch(getCompetitionEvent({ id })).then(() => setIsLoading(false));
   }, []);
-  console.log('isRef', isRegistrationEnded);
-  console.log('isRef', isRegistrationEnded);
 
   return (
     <>
@@ -129,7 +126,7 @@ export const CompetitionRegistrationPage = () => {
                         lineHeight: px(43),
                       }}
                     >
-                      {competitions && currentCompetition?.periodStart?.slice(0, 4)}
+                      {year}
                     </span>
                     <span
                       style={{
@@ -143,16 +140,7 @@ export const CompetitionRegistrationPage = () => {
                         textAlign: 'center',
                       }}
                     >
-                      {(competitions &&
-                        Math.floor(
-                          (new Date(currentCompetition?.periodStart) - Date.now() - 10_800_000) /
-                            86_400_000,
-                        ) > 0 &&
-                        Math.floor(
-                          (new Date(currentCompetition?.periodStart) - Date.now() - 10_800_000) /
-                            86_400_000,
-                        )) ||
-                        '000'}
+                      {days || '000'}
                     </span>
                     <span
                       style={{
@@ -166,10 +154,7 @@ export const CompetitionRegistrationPage = () => {
                         textAlign: 'center',
                       }}
                     >
-                      {(competitions &&
-                        new Date(currentCompetition?.periodStart) > Date.now() + 10_800_000 &&
-                        hours) ||
-                        '00'}
+                      {hours || '00'}
                     </span>
                     <span
                       style={{
@@ -183,9 +168,7 @@ export const CompetitionRegistrationPage = () => {
                         textAlign: 'center',
                       }}
                     >
-                      {(new Date(currentCompetition?.periodStart) > Date.now() + 10_800_000 &&
-                        minutes) ||
-                        '00'}
+                      {minutes || '00'}
                     </span>
                   </div>
                 </SwiperSlide>
@@ -206,28 +189,6 @@ export const CompetitionRegistrationPage = () => {
                 Место проведения
               </p>
               {competitions && <TruncatedComponent text={currentCompetition?.placeDescription} />}
-              {/* {competitions && (
-              <TruncatedText
-                data={{
-                  textBefore:
-                    currentCompetition?.placeDescription &&
-                    `${currentCompetition?.placeDescription
-                      ?.replace('\n', '&#10;')
-                      ?.slice(0, 75)}`,
-                  textAfter: currentCompetition?.placeDescription.replace('\n', '&#10;'),
-                  lines: 3,
-                  textLength: 75,
-                }}
-                className="break-words"
-                style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  fontWeight: 400,
-                  whiteSpace: 'pre-wrap',
-                  overflowWrap: 'break-word',
-                }}
-              />
-            )} */}
             </div>
 
             <div style={{ marginBottom: px(10) }}>
@@ -282,24 +243,12 @@ export const CompetitionRegistrationPage = () => {
                               className="font-normal text-black"
                             >
                               {el?.id === 1
-                                ? currentCompetition?.periodStart?.slice(11, 16)
+                                ? format(start, 'HH:mm')
                                 : el?.id === 3
-                                  ? currentCompetition?.periodEnd?.slice(11, 16)
+                                  ? format(end, 'HH:mm')
                                   : el?.id === 2
-                                    ? `${currentCompetition?.periodStart?.slice(
-                                        8,
-                                        10,
-                                      )}.${currentCompetition?.periodStart?.slice(
-                                        5,
-                                        7,
-                                      )}.${currentCompetition?.periodStart?.slice(2, 4)}`
-                                    : `${currentCompetition?.periodEnd?.slice(
-                                        8,
-                                        10,
-                                      )}.${currentCompetition?.periodEnd?.slice(
-                                        5,
-                                        7,
-                                      )}.${currentCompetition?.periodEnd?.slice(2, 4)}`}
+                                    ? format(start, 'dd.MM.yy')
+                                    : format(end, 'dd.MM.yy')}
                             </p>
                             <hr
                               className="text-black opacity-30"
@@ -318,26 +267,6 @@ export const CompetitionRegistrationPage = () => {
             <div style={{ marginBottom: px(10) }}>
               <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Организаторы</p>
               {competitions && <TruncatedComponent text={currentCompetition?.sponsors} />}
-              {/* {competitions && (
-              <TruncatedText
-                data={{
-                  textBefore:
-                    currentCompetition?.sponsors &&
-                    `${currentCompetition?.sponsors?.replace('\n', '&#10;')?.slice(0, 75)}`,
-                  textAfter: currentCompetition?.sponsors.replace('\n', '&#10;'),
-                  lines: 3,
-                  textLength: 75,
-                }}
-                className="break-words"
-                style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  fontWeight: 400,
-                  whiteSpace: 'pre-wrap',
-                  overflowWrap: 'break-word',
-                }}
-              />
-            )} */}
             </div>
 
             <div className="flex items-center justify-between" style={{ marginBottom: px(10) }}>

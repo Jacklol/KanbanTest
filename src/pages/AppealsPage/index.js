@@ -33,10 +33,10 @@ export const AppealsPage = () => {
   }
 
   return (
-    <Main lineHeight={32} title="Обращения" light>
+    <Main lineHeight={32} paddingTop={29} title="Обращения" light>
       <div
         style={{
-          paddingTop: px(19),
+          paddingTop: px(20),
         }}
       >
         <div

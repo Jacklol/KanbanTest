@@ -25,6 +25,7 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
   const [receivedProfileId, setReceivedProfileId] = useState([]);
   const [showCardTypeView, setShowCardTypeView] = useState(false);
   const [showProfileClubCardsView, setShowProfileClubCardsView] = useState(false);
+  const [isValidCardId, setIsValidCardId] = useState(true);
   const dispatch = useDispatch();
   const [isValid, setIsValid] = useState(true);
 
@@ -53,20 +54,12 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
   };
 
   const onClickButtonGetCardHolder = async () => {
-    try {
-      if (searchNumberCardValue === '') {
-        setShowAlert(true);
-      } else {
-        const response = await getCardHolder({ holderId: searchNumberCardValue });
-        if (response && response.data) {
-          setReceivedCardHolder(response.data);
-          setShowCardTypeView(true);
-        } else {
-          setNotFoundAlert(true);
-        }
-      }
-    } catch (error) {
-      console.error('Error fetching card holder:', error);
+    if (searchNumberCardValue === '') {
+      setShowAlert(true);
+    } else if (isValidCardId) {
+      setShowCardTypeView(isValidCardId);
+    } else {
+      setNotFoundAlert(true);
     }
   };
 
@@ -83,8 +76,26 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
     [dispatch],
   );
 
+  const debouncedGetCardHolder = useCallback(
+    debounce(async id => {
+      const response = await getCardHolder({ holderId: id });
+
+      if (response?.data) {
+        setIsValidCardId(true);
+        setReceivedCardHolder(response.data);
+      } else {
+        setIsValidCardId(false);
+      }
+    }, 300),
+    [dispatch],
+  );
+
   const inputHandler = e => {
-    if (!profileId) {
+    if (profileId) {
+      const idValue = e.target.value.replaceAll(/\D/g, '');
+      debouncedGetCardHolder(idValue);
+      setSearchNumberCardValue(idValue);
+    } else {
       const idValue = e.target.value.replaceAll(/\D/g, '');
       setSearchProfileIdValue(idValue);
       debouncedGetProfile(idValue);
@@ -130,23 +141,13 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
             }}
             className="flex flex-col"
           >
-            {/* <StyledInput
-              placeholder={profileId ? 'Номер карты' : 'Номер телефона'}
-              onChange={e => {
-                if (profileId) {
-                  setSearchNumberCardValue(e.target.value);
-                } else {
-                  setSearchPhoneNumberValue(e.target.value);
-                  setSearchProfileIdValue('');
-                }
-              }}
-              value={profileId ? searchNumberCardValue : searchPhoneNumberValue}
-            /> */}
             {profileId ? (
               <StyledInput
                 placeholder="Номер карты"
-                onChange={e => setSearchNumberCardValue(e.target.value.replaceAll(/\D/g, ''))}
+                error={!isValidCardId}
+                onChange={inputHandler}
                 value={searchNumberCardValue}
+                isBorder
               />
             ) : (
               <PhoneInput
@@ -163,9 +164,7 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
               disabled={profileId}
               textOpacity={profileId ? '#000000' : '#ffffff'}
               placeholder={profileId || 'ID кабинета'}
-              onChange={e => {
-                inputHandler(e);
-              }}
+              onChange={inputHandler}
               value={
                 searchProfileIdValue || profileId
                   ? `ID: ${profileId ?? searchProfileIdValue}`

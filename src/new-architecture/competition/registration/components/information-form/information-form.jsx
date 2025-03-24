@@ -54,15 +54,25 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
   const [rank, setRank] = useState(rules ? rules[4] : '');
   const [rule, setRule] = useState(rules ? rules[5] : '');
   const [fall, setFall] = useState(rules ? rules[6] : '');
-  const [start, setStart] = useState(periodStart);
-  const [end, setEnd] = useState(periodEnd);
-  const defaultRegistrationStart = registrationStart
-    ? addHours(addHours(registrationStart, Number(registrationStartTimezone)), 3)
-    : addMinutes(new Date().toISOString(), -new Date().getTimezoneOffset());
 
-  const [startReg, setStartReg] = useState(defaultRegistrationStart.toISOString());
+  const getDefaultDate = date =>
+    date
+      ? addHours(addHours(date, Number(registrationStartTimezone)), 3)
+      : addMinutes(new Date().toISOString(), -new Date().getTimezoneOffset());
 
-  const [enabled, setEnabled] = useState(false);
+  const onDateChange = (date, set) => {
+    const timezoneStr = registrationStartTimezone || '0';
+    const timezoneNumber = Number(timezoneStr);
+
+    const newDate = addHours(date, -timezoneNumber - 3);
+
+    set(newDate.toISOString());
+  };
+
+  const [start, setStart] = useState(getDefaultDate(periodStart).toISOString());
+  const [end, setEnd] = useState(getDefaultDate(periodEnd).toISOString());
+  const [startReg, setStartReg] = useState(getDefaultDate(registrationStart).toISOString());
+
   const [showTimeZone, setShowTimeZone] = useState(false);
 
   const [dataForRequest, setDataForRequest] = useState({
@@ -105,8 +115,6 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
   }, [start]);
 
   useEffect(() => {
-    console.log('startReg', startReg);
-
     setFields({ registrationStart: startReg });
   }, [startReg]);
 
@@ -115,25 +123,6 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
       setDataForRequest({ ...defaultInformation });
     }
   }, [defaultInformation]);
-
-  useEffect(() => {
-    if (
-      dataForRequest.placeDescription === '' &&
-      dataForRequest.sponsors === '' &&
-      dataForRequest.perticipantsNumber === '' &&
-      dataForRequest.prizePool === '' &&
-      dataForRequest.contributionsAmount === '' &&
-      dataForRequest.participantsList === '' &&
-      dataForRequest.registrationProcedure === '' &&
-      dataForRequest.participationPayment === '' &&
-      dataForRequest.regulations === '' &&
-      dataForRequest.program === '' &&
-      JSON.stringify([calendar, common, registration, result, rank, rule, fall]) ===
-        JSON.stringify(['', '', '', '', '', '', ''])
-    )
-      setEnabled(false);
-    else setEnabled(true);
-  }, [dataForRequest, calendar, common, registration, result, rank, rule, fall]);
 
   return (
     <>
@@ -179,7 +168,12 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
           >
             Период проведения
           </p>
-          <PeriodSetter start={start} end={end} onChangeStart={setStart} onChangeEnd={setEnd} />
+          <PeriodSetter
+            start={start}
+            end={end}
+            onChangeStart={value => onDateChange(value, setStart)}
+            onChangeEnd={value => onDateChange(value, setEnd)}
+          />
         </div>
 
         <Textarea
@@ -226,17 +220,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
         <div className="flex justify-between">
           <PeriodSetter
             start={startReg}
-            onChangeStart={value => {
-              console.log('value', value);
-
-              const timezoneStr =
-                dataForRequest?.registrationStartTimezone ?? registrationStartTimezone ?? '0';
-              const timezoneNumber = Number(timezoneStr);
-
-              const start = addHours(value, -timezoneNumber - 3);
-
-              setStartReg(start.toISOString());
-            }}
+            onChangeStart={value => onDateChange(value, setStartReg)}
           />
           <div style={{ marginBottom: px(19) }}>
             <div

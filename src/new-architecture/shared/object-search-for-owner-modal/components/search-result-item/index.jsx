@@ -1,7 +1,6 @@
 import React from 'react';
 
 import { objectSearchForOwnerResultItemStyles } from '../../styles';
-import { px } from '@utils/px';
 
 const ObjectOwnerSearchResultItem = ({ Icon, title = '', subtitle = '', onClick }) => (
   <button type="button" style={objectSearchForOwnerResultItemStyles.root} onClick={onClick}>

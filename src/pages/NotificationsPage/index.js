@@ -46,7 +46,6 @@ export const NotificationsPage = () => {
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [showFilter, setShowFilter] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  console.log('data', data);
 
   useEffect(() => {
     if (id === 1) {
