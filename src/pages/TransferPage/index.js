@@ -91,11 +91,6 @@ export const TransferPage = () => {
     setIsValid(rezult?.payload?.status === 200);
   };
 
-  console.log('profileEvent', profileEvent);
-  console.log('competitions', competitions);
-  console.log('guides', guides);
-  console.log('selectedOption', selectedOption);
-
   const handleSubmit = () => {
     if (profileEvent.map(item => item.id).includes(selectedOption))
       dispatch(

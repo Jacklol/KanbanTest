@@ -42,6 +42,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
 
   const handleClose = () => {
     navigate(-1);
+    setTimeout(() => window.scrollTo(0, 0), 50);
   };
 
   const handleKeyPress = event => {
