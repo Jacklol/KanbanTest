@@ -7,6 +7,8 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
+import { PlaceTypes } from '@/new-architecture/booking/constants/types';
+
 import { useDebounce } from '../../hooks';
 import { CircleButton } from '../circle-button';
 import { Icon } from '../icon';
@@ -173,15 +175,31 @@ export const ObjectSearchForOwnerModal = ({
           />
         ))}
         {searchResult.reservations.map(reservation => {
-          const { location, name, number } = reservation.section?.[0]?.section ?? {};
-          console.log('reservation.section?.[0]?.section', reservation.section?.[0]?.section);
-          console.log('reservation', reservation);
+          const { location, name, number, place, objects, services } =
+            reservation.section?.[0]?.section ?? {};
+          const sectorConditions = [
+            ...(place?.map(item => item.name) || []),
+            ...(objects || []),
+            ...(services || []),
+          ];
+
+          const sectorTypes = sectorConditions.reduce(
+            (acc, curr) =>
+              acc +
+              (PlaceTypes[curr]?.length > 0
+                ? `${acc.length > 0 ? ', ' : ''}${PlaceTypes[curr]}`
+                : ''),
+            '',
+          );
 
           return (
             <ObjectOwnerSearchResultItem
               key={reservation.id}
               title={`№: ${reservation.id}`}
-              subtitle={`${location.name?.toUpperCase()} ${name} ${number}`.trim()}
+              subtitle={
+                `${location.name?.toUpperCase()} ${number}${sectorTypes?.length > 0 ? ',' : ''} ${sectorTypes}` ??
+                '-'
+              }
               Icon={
                 <Icon
                   type={TypesIcon.BOOKING_CHEARE_BLACK}
