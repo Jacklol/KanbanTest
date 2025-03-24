@@ -10,13 +10,12 @@ export const PrivacyPage = () => {
   const [data, setData] = useState();
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const { pathname } = location;
   const handleClose = () => {
-    if (window.history.length > 1) {
-      window.history.back();
-    } else {
-      navigate('/');
-    }
+    const { state } = location;
+    const previousPath = state?.from || '/';
+    navigate(previousPath);
   };
 
   useEffect(() => {
