@@ -6,7 +6,7 @@ import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { format, subHours } from 'date-fns';
 import { ru } from 'date-fns/locale';
-import { toZonedTime } from 'date-fns-tz';
+import { format as formatWithTz, toZonedTime } from 'date-fns-tz';
 import React, { useEffect, useMemo, useState } from 'react';
 import QRCode from 'react-qr-code';
 import { useDispatch } from 'react-redux';
@@ -71,10 +71,13 @@ export const BookableObject = () => {
         : null;
 
   const dataBookable = useMemo(() => {
-    const getFormatedTime = date => format(subHours(date, 3), TIME_FORMAT);
+    const getFormatedTime = (date, tz) => formatWithTz(date, TIME_FORMAT, { timeZone: tz });
 
-    const getFormattedDate = date => {
-      const [day, dayNum, month] = format(date, 'EEEEEE dd MMM', { locale: ru }).split(' ');
+    const getFormattedDate = (date, tz) => {
+      const [day, dayNum, month] = formatWithTz(date, 'EEEEEE dd MMM', {
+        locale: ru,
+        timeZone: tz,
+      }).split(' ');
       return `${day.charAt(0).toUpperCase()}${day.slice(1)}, ${dayNum} ${month}`;
     };
     let reservation;
@@ -146,19 +149,21 @@ export const BookableObject = () => {
       address,
       locationName: sections[0]?.location?.name ?? '-',
       sectorName: {
-        title: 'Сектор',
-        value: `${sections[0].number}${sectorTypes?.length > 0 ? ',' : ''} ${sectorTypes}` ?? '-',
+        title: sections?.[0].type === 'SERVICE' ? '' : 'Сектор',
+        value:
+          `${sections?.[0].type === 'SERVICE' ? '' : sections[0].number}${sectorTypes?.length > 0 && sections?.[0].type !== 'SERVICE' ? ',' : ''} ${sectorTypes}` ??
+          '-',
         color: COLORS.greenStronglime,
       },
       dateStart: {
         title: 'РЕГИСТРАЦИЯ ЗАЕЗДА',
-        value: getFormattedDate(startDate) ?? '-',
-        timeValue: getFormatedTime(startDate) ?? '-',
+        value: getFormattedDate(startDate, timeZone) ?? '-',
+        timeValue: getFormatedTime(startDate, timeZone) ?? '-',
       },
       dateEnd: {
         title: 'РЕГИСТРАЦИЯ ОТЪЕЗДА',
-        value: getFormattedDate(endDate) ?? '-',
-        timeValue: getFormatedTime(endDate) ?? '-',
+        value: getFormattedDate(endDate, timeZone) ?? '-',
+        timeValue: getFormatedTime(endDate, timeZone) ?? '-',
       },
       type: {
         title: 'КАТЕГОРИЯ',

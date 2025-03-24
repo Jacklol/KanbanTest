@@ -2,6 +2,7 @@ import path from 'node:path';
 
 import react from '@vitejs/plugin-react';
 import { defineConfig, transformWithEsbuild } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
 import svgr from 'vite-plugin-svgr';
 
 const date = Date.now().toString();
@@ -14,7 +15,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        assetFileNames: `assets/[name]-` + date + `.[ext]`,
+        assetFileNames: `assets/[name]-${date}.[ext]`,
       },
     },
   },
@@ -22,7 +23,8 @@ export default defineConfig({
     enable: false,
   },
   server: {
-    port: 3003,
+    port: 3000,
+    host: true,
   },
   plugins: [
     {
@@ -41,6 +43,9 @@ export default defineConfig({
       },
     }),
     svgr(),
+    VitePWA({
+      registerType: 'autoUpdate',
+    }),
   ],
   optimizeDeps: {
     force: true,
