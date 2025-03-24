@@ -45,6 +45,9 @@ export default defineConfig({
     svgr(),
     VitePWA({
       registerType: 'autoUpdate',
+      workbox: {
+        maximumFileSizeToCacheInBytes: 20 * 1024 * 1024, // 20MB
+      },
     }),
   ],
   optimizeDeps: {

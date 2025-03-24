@@ -1094,14 +1094,14 @@ export const SectorSelection = () => {
     const currentPageType = selectedSections?.[0].type;
 
     if (currentPageType === LocationTypes.SERVICE) {
-      reservationsWithTimezone = reservationsWithTimezone.filter(
+      reservationsWithTimezone = reservationsWithTimezone?.filter(
         reservation => reservation.sections[0].type === LocationTypes.SERVICE,
       );
     } else if (
       currentPageType === LocationTypes.FISHING ||
       currentPageType === LocationTypes.REST
     ) {
-      reservationsWithTimezone = reservationsWithTimezone.filter(
+      reservationsWithTimezone = reservationsWithTimezone?.filter(
         reservation =>
           reservation.sections[0].type === LocationTypes.FISHING ||
           reservation.sections[0].type === LocationTypes.REST,
