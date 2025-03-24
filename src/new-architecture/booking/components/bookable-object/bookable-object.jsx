@@ -149,8 +149,10 @@ export const BookableObject = () => {
       address,
       locationName: sections[0]?.location?.name ?? '-',
       sectorName: {
-        title: 'Сектор',
-        value: `${sections[0].number}${sectorTypes?.length > 0 ? ',' : ''} ${sectorTypes}` ?? '-',
+        title: sections?.[0].type === 'SERVICE' ? '' : 'Сектор',
+        value:
+          `${sections?.[0].type === 'SERVICE' ? '' : sections[0].number}${sectorTypes?.length > 0 && sections?.[0].type !== 'SERVICE' ? ',' : ''} ${sectorTypes}` ??
+          '-',
         color: COLORS.greenStronglime,
       },
       dateStart: {
@@ -222,8 +224,6 @@ export const BookableObject = () => {
     // eslint-disable-next-line consistent-return
     return data;
   }, [previewObjectData, reservationFromId, object, ticketId]);
-
-  console.log('dataBookable', dataBookable);
 
   const currentSector = useMemo(() => {
     if (ticketId?.length > 0 && reservationFromId !== null && reservationFromId !== undefined) {
