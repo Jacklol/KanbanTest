@@ -1,24 +1,24 @@
 import { searchByObject } from '@api/search';
+import RegistrationCardModal from '@components/registration-card-modal';
 import { px } from '@constants/Px';
+import { eventObjectSelector } from '@selectors/get-event';
 import TypesIcon from '@types/TypesIcon';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { useDebounce } from '../../hooks';
 import { CircleButton } from '../circle-button';
 import { Icon } from '../icon';
 import { ClubCardViewModal, Modal } from '../modal';
-import RegistrationCardModal from '@components/registration-card-modal';
 import { ScrollButtonsContainer } from '../scroll-buttons-container';
 import SearchInput from '../search-input';
+import BannerContainer from './banner-container';
 import OwnerObjectSearchOnboarding from './components/search-oboarding';
 import OwnerObjectSearchPlaceholder from './components/search-placeholder';
 import ObjectOwnerSearchResultItem from './components/search-result-item';
-import { objectSearchForOwnerModalStyles } from './styles';
-import BannerContainer from './banner-container';
 import UserSearchResultItem from './components/user-search-result-item';
-import { useSelector } from 'react-redux';
-import { eventObjectSelector } from '@selectors/get-event';
+import { objectSearchForOwnerModalStyles } from './styles';
 
 const INITIAL_SEARCH_RESULT = {
   users: [],
@@ -172,22 +172,28 @@ export const ObjectSearchForOwnerModal = ({
             }}
           />
         ))}
-        {searchResult.reservations.map(reservation => (
-          <ObjectOwnerSearchResultItem
-            key={reservation.id}
-            title={`№: ${reservation.id}`}
-            subtitle={`${reservation.user?.surname || ''} ${reservation.user?.name}`.trim()}
-            Icon={
-              <Icon
-                type={TypesIcon.BOOKING_CHEARE_BLACK}
-                viewBox="0 0 29.008 31.983"
-                width={px(24.13)}
-                height={px(26.85)}
-              />
-            }
-            onClick={() => onClickReservation(reservation.id)}
-          />
-        ))}
+        {searchResult.reservations.map(reservation => {
+          const { location, name, number } = reservation.section?.[0]?.section ?? {};
+          console.log('reservation.section?.[0]?.section', reservation.section?.[0]?.section);
+          console.log('reservation', reservation);
+
+          return (
+            <ObjectOwnerSearchResultItem
+              key={reservation.id}
+              title={`№: ${reservation.id}`}
+              subtitle={`${location.name?.toUpperCase()} ${name} ${number}`.trim()}
+              Icon={
+                <Icon
+                  type={TypesIcon.BOOKING_CHEARE_BLACK}
+                  viewBox="0 0 29.008 31.983"
+                  width={px(24.13)}
+                  height={px(26.85)}
+                />
+              }
+              onClick={() => onClickReservation(reservation.id)}
+            />
+          );
+        })}
         {searchResult.clubCards.map(clubCard => (
           <ObjectOwnerSearchResultItem
             key={clubCard.id}
