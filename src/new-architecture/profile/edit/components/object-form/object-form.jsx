@@ -666,7 +666,7 @@ export const ObjectForm = ({ object }) => {
               error={!linksValid?.whatsapp}
               textOpacity={50}
               title="Ссылка на чат в WhatsApp"
-              placeholder="Например: https://api.whatsapp.com/send?phone=0000000"
+              placeholder="https://api.whatsapp.com/send?phone=0000000"
               placeholderOpacity
             />
             <StyledInput
@@ -690,7 +690,7 @@ export const ObjectForm = ({ object }) => {
               error={!linksValid?.telegram}
               title="Ссылка на чат в Telegram"
               textOpacity={50}
-              placeholder="Например: https://t.me/username"
+              placeholder="https://t.me/username"
               placeholderOpacity
             />
             <StyledInput
