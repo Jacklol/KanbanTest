@@ -20,6 +20,7 @@ import { Link } from 'react-router-dom';
 // eslint-disable-next-line import/no-unresolved
 import { Swiper, SwiperSlide } from 'swiper/react';
 
+import { rotateArrayOnStepFurther } from '@/new-architecture/booking/components/sector-selection/helpers/arrayRotate';
 import {
   calculateResultTariffPrice,
   getCustomTariffDiscountAndPromotion,
@@ -1899,8 +1900,28 @@ export const SectorSelection = () => {
       controller.jumpToDate(new Date());
     }
   };
+
   const isTimeSelectedIfHourTariff =
     filterData?.seletedTariff.type === PeriodType.HOUR ? multySelectSectorsTime.length : true;
+
+  const disabledDays = useMemo(() => {
+    const allowanceSectionGroups = selectedSector?.sectionAllowance;
+    if (allowanceSectionGroups) {
+      const disabledDays = [];
+      const { weekends, workdays } = allowanceSectionGroups;
+      if (weekends && workdays) {
+        const formattedWeekends = rotateArrayOnStepFurther(weekends);
+        const formattedWorkdays = rotateArrayOnStepFurther(workdays);
+        for (const [index, weekend] of formattedWeekends.entries()) {
+          if (!weekend && !formattedWorkdays?.[index]) {
+            disabledDays.push(index);
+          }
+        }
+        return disabledDays.length > 0 ? disabledDays : null;
+      }
+    }
+    return null;
+  }, [selectedSector]);
 
   return (
     <main>
@@ -2084,6 +2105,7 @@ export const SectorSelection = () => {
                   onChange={value => calendarOnchangeHandler(value)}
                   events={reservations}
                   showCalendar={isShowCalendar && !showCalendarModal}
+                  disabledDays={disabledDays}
                 >
                   {isShowSectors && (
                     <div>
