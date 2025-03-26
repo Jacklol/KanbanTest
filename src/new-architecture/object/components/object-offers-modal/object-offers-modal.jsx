@@ -513,10 +513,10 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
       >
         <div
           style={{
+            background: 'linear-gradient(90deg, #0A272B, #141742)',
             overflowY: 'auto',
             height: '100%',
             paddingBottom: px(80),
-            backgroundColor: '#000000',
           }}
         >
           <div
@@ -532,15 +532,6 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
             />
             {eyeOpen && (
               <div className="relative">
-                <img
-                  src={offersBackground}
-                  alt="offers-background"
-                  className="z-1 absolute left-0 top-0 w-full max-w-[768px]"
-                  style={{
-                    maxHeight: eyeOpen ? px(422) : px(65),
-                    maxWidth: px(768),
-                  }}
-                />
                 <div
                   className="z-2 relative w-full"
                   style={{ paddingTop: px(10), paddingBottom: px(15) }}
