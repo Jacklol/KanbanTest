@@ -509,12 +509,12 @@ export const SectorSelection = () => {
               );
             }
 
-            const { sale: tariffSale, isPromotion } = getPromotionOrDiscount(
-              caughtPromotion,
-              caughtDiscount,
-            );
-            setSaleData(prevState => ({ ...prevState, tariffPromotion: isPromotion }));
             if (selectedTariff?.isCaughtValue) {
+              const { sale: tariffSale, isPromotion } = getPromotionOrDiscount(
+                caughtPromotion,
+                caughtDiscount,
+              );
+              setSaleData(prevState => ({ ...prevState, tariffPromotion: isPromotion }));
               resultTariffPrice = calculateResultTariffPrice(
                 caughtValue,
                 counterDaysValue,

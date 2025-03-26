@@ -340,9 +340,11 @@ export const Calendar = ({
       (disableReservedDates &&
         ((differenceInDays(date, today) < 0 && disablePreviousDates) ||
           (isNextDay ? [...dayEvents, ...nextDayEvents] : dayEvents).some(event => {
+            /*
             if (ownerView && event.canOwnerBook) {
               return false;
             }
+            */
 
             const selectedInterval = {
               start: new Date(
