@@ -50,6 +50,7 @@ import { ClubCardsModal } from './components/club-cards-modal/club-cards-modal';
 import { GetDirectionsModal } from './components/get-directions-modal';
 import { ObjectOffersModal } from './components/object-offers-modal';
 import { useObject } from './hooks';
+import OffersComponent from './OffersComponent';
 
 export const ObjectPage = () => {
   const navigate = useNavigate();
@@ -407,146 +408,13 @@ export const ObjectPage = () => {
                     {
                       title: 'Предложения',
                       body: (
-                        <div
-                          className="container"
-                          style={{
-                            minHeight:
-                              activeTab === 'Предложения' ? `calc(100dvh - ${px(60)})` : '0',
-                          }}
-                        >
-                          <p
-                            style={{
-                              marginBottom: px(9),
-                              fontSize: px(32),
-                              lineHeight: px(43),
-                            }}
-                          >
-                            Предложения
-                          </p>
-                          <div
-                            className="grid grid-cols-2"
-                            style={{ gap: px(8), marginBottom: px(22) }}
-                          >
-                            <div
-                              aria-hidden
-                              onClick={() => {
-                                if (
-                                  locations
-                                    ?.filter(loc => loc.type === LocationTypes.FISHING)
-                                    ?.some(loc => loc?.sections?.length > 0)
-                                ) {
-                                  openOffersModal(LocationTypes.FISHING);
-                                }
-                              }}
-                              className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.filter(loc => loc.type === LocationTypes.FISHING)?.some(loc => loc?.sections?.length > 0) ? '' : ' opacity-50'}`}
-                              style={{ height: px(192), width: px(141), borderRadius: px(15) }}
-                            >
-                              <div style={{ width: px(141), height: px(110) }}>
-                                {object?.EventAttachment &&
-                                object?.EventAttachment?.find(
-                                  item => item.type === attachmentTypes.GAME,
-                                )?.imageUrl ? (
-                                  <img
-                                    src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
-                                      object?.EventAttachment?.find(
-                                        item => item.type === attachmentTypes.GAME,
-                                      )?.imageUrl
-                                    }`}
-                                    alt="Рыбалка"
-                                    className="h-full w-full object-cover"
-                                    style={{ height: px(110) }}
-                                  />
-                                ) : (
-                                  <div />
-                                )}
-                              </div>
-                              <p
-                                className="text-center font-normal"
-                                style={{ paddingTop: px(20), fontSize: px(15), lineHeight: px(20) }}
-                              >
-                                Рыбалка
-                              </p>
-                            </div>
-                            <div
-                              aria-hidden
-                              onClick={() => {
-                                if (
-                                  locations?.find(loc => loc.type === LocationTypes.REST)?.sections
-                                    ?.length > 0
-                                ) {
-                                  openOffersModal(LocationTypes.REST);
-                                }
-                              }}
-                              className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.find(loc => loc.type === LocationTypes.FISHING)?.sections?.length === 0 ? ' opacity-50' : ''}`}
-                              style={{ height: px(192), width: px(141), borderRadius: px(15) }}
-                            >
-                              <div style={{ width: px(141), height: px(110) }}>
-                                {object?.EventAttachment &&
-                                object?.EventAttachment?.find(
-                                  item => item.type === attachmentTypes.RECREATION,
-                                )?.imageUrl ? (
-                                  <img
-                                    src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
-                                      object?.EventAttachment?.find(
-                                        item => item.type === attachmentTypes.RECREATION,
-                                      )?.imageUrl
-                                    }`}
-                                    alt="Игра"
-                                    className="h-full w-full object-cover"
-                                    style={{ height: px(110) }}
-                                  />
-                                ) : (
-                                  <div />
-                                )}
-                              </div>
-                              <p
-                                className="text-center font-normal"
-                                style={{ paddingTop: px(20), fontSize: px(15), lineHeight: px(20) }}
-                              >
-                                Отдых
-                              </p>
-                            </div>
-                            <div
-                              aria-hidden
-                              onClick={() => {
-                                if (
-                                  locations?.find(loc => loc.type === LocationTypes.SERVICE)
-                                    ?.sections?.length > 0
-                                ) {
-                                  openOffersModal(LocationTypes.SERVICE);
-                                }
-                              }}
-                              className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.find(loc => loc.type === LocationTypes.SERVICE)?.sections?.length === 0 ? ' opacity-50' : ''}`}
-                              style={{ height: px(192), width: px(141), borderRadius: px(15) }}
-                            >
-                              <div style={{ width: px(141), height: px(110) }}>
-                                {object?.EventAttachment &&
-                                object?.EventAttachment?.find(
-                                  item => item.type === attachmentTypes.SERVICE,
-                                ) ? (
-                                  <img
-                                    src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
-                                      object?.EventAttachment?.find(
-                                        item => item.type === attachmentTypes.SERVICE,
-                                      )?.imageUrl
-                                    }`}
-                                    alt="Игра"
-                                    className="h-full w-full object-cover"
-                                    style={{ height: px(110) }}
-                                  />
-                                ) : (
-                                  <div />
-                                )}
-                              </div>
-                              <p
-                                className="text-center font-normal"
-                                style={{ paddingTop: px(20), fontSize: px(15), lineHeight: px(20) }}
-                              >
-                                Услуги
-                              </p>
-                            </div>
-                          </div>
-                        </div>
+                        <OffersComponent
+                          activeTab={activeTab}
+                          locations={locations}
+                          openOffersModal={openOffersModal}
+                          object={object}
+                          attachmentTypes={attachmentTypes}
+                        />
                       ),
                     },
                     object?.EventAttachment &&

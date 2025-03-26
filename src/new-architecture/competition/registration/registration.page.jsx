@@ -51,7 +51,7 @@ export const CompetitionRegistrationPage = () => {
 
   const timeZoneOffset = new Date().getTimezoneOffset();
 
-  const isRegistrationEnded = isAfter(
+  const isRegistrationStarted = isAfter(
     addMinutes(new Date(), timeZoneOffset).toISOString(),
     currentCompetition?.registrationStart,
   );
@@ -1010,16 +1010,13 @@ export const CompetitionRegistrationPage = () => {
                 style={{
                   width: '100%',
                   marginBottom: px(60),
-                  background:
-                    isRegistrationEnded || !currentCompetition?.isRegistrationOpen
-                      ? '#FF0A0A'
-                      : '#0A84FE',
+                  background: currentCompetition?.isRegistrationOpen ? '#0A84FE' : '#FF0A0A',
                 }}
                 fontSize={20}
                 lineHeight={26}
                 height={60}
                 borderRadius={0}
-                disabled={isRegistrationEnded || !currentCompetition?.isRegistrationOpen}
+                disabled={!currentCompetition?.isRegistrationOpen}
                 onClick={() =>
                   navigate('/competition/registration/team', {
                     state: { id, competitionId: currentCompetition?.id },
@@ -1027,13 +1024,13 @@ export const CompetitionRegistrationPage = () => {
                 }
               >
                 {(() => {
-                  if (currentCompetition?.isRegistrationOpen && isRegistrationEnded) {
+                  if (!currentCompetition?.isRegistrationOpen && isRegistrationStarted) {
                     return 'Регистрация завершена';
                   }
-                  if (!isRegistrationEnded && currentCompetition?.isRegistrationOpen) {
-                    return 'Зарегистрироваться';
+                  if (!isRegistrationStarted && !currentCompetition?.isRegistrationOpen) {
+                    return 'Регистрация не началась';
                   }
-                  return 'Регистрация недоступна';
+                  return 'Зарегистрироваться';
                 })()}
               </Button>
             </div>
