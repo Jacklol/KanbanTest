@@ -558,7 +558,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     <div
                       aria-hidden
                       className="text-[#707070]"
-                      style={{ marginTop: px(6) }}
+                      style={{ marginTop: px(6), visibility: 'hidden' }}
                       onClick={() => {
                         setShowSortModal(true);
                       }}
