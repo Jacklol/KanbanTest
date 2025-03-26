@@ -225,6 +225,8 @@ export const BookableObject = () => {
     return data;
   }, [previewObjectData, reservationFromId, object, ticketId]);
 
+  console.log('previewObjectData', previewObjectData);
+
   const currentSector = useMemo(() => {
     if (ticketId?.length > 0 && reservationFromId !== null && reservationFromId !== undefined) {
       const section = reservationFromId?.sections?.[0];
@@ -271,6 +273,9 @@ export const BookableObject = () => {
     selectedLocationId,
     dataBookable?.priceRate,
   ]);
+
+  console.log('currentSector', currentSector);
+  console.log('reservation', reservationFromId);
 
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
 
@@ -1079,6 +1084,7 @@ export const BookableObject = () => {
         )}
         {Number.isInteger(currentSector?.id) === true ? (
           <BookingCharacteristics
+            reservation={reservationFromId ?? previewObjectData}
             photos={currentSector?.photos}
             schemas={currentSector?.schemas}
             locationType={dataBookable?.locationType}

@@ -1486,14 +1486,14 @@ export const objectDescriptionPageInputs = [
   {
     id: 9,
     title: 'Ссылка на чат в WhatsApp',
-    placeholder: 'Например: https://api.whatsapp.com/send?phone=0000000',
+    placeholder: 'https://api.whatsapp.com/send?phone=0000000',
     bluePlaceholder: false,
     objKey: 'whatsApp',
   },
   {
     id: 10,
     title: 'Ссылка на чат в Telegram',
-    placeholder: 'Например: https://t.me/username',
+    placeholder: 'https://t.me/username',
     bluePlaceholder: false,
     objKey: 'telegram',
   },

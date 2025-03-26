@@ -42,12 +42,15 @@ const BookingCharacteristics = ({
   schemas = [],
   locationType = null,
   characteristics = {},
+  reservation,
 }) => {
   const [showCharacteristics, setShowCharacteristics] = useState(true);
 
   const toggleShowCharacteristics = () => {
     setShowCharacteristics(prev => !prev);
   };
+
+  console.log('reservationreservationreservation', reservation);
 
   const landscapeItems = useMemo(
     () => landscape.filter(item => characteristics?.landscape?.includes(item?.value)),
@@ -187,53 +190,64 @@ const BookingCharacteristics = ({
   );
 
   const tariffItems = useMemo(() => {
-    const priceRate = characteristics?.priceRate;
+    if (!reservation) return [];
 
-    if (typeof priceRate !== 'object') {
-      return [];
-    }
-
+    const { priceRate, isCaught, isHelp, isWithoutNorm, isWithNorm, customRates } = reservation;
     const rates = [];
 
-    if (priceRate?.isCaught === true) {
-      rates.push({ value: PriceRateTypes.IS_CAUGHT, label: PriceRatesLocalization.IS_CAUGHT });
-    }
-    if (priceRate?.isHelp === true) {
-      rates.push({ value: PriceRateTypes.IS_HELP, label: PriceRatesLocalization.IS_HELP });
-    }
-    if (priceRate?.isWithoutNorm === true) {
+    console.log('priceRate', priceRate);
+
+    if (isCaught)
       rates.push({
-        value: PriceRateTypes.IS_WITHOUT_NORM,
+        value: priceRate.caughtValue,
+        label: PriceRatesLocalization.IS_CAUGHT,
+        checkBox: false,
+      });
+
+    if (isHelp)
+      rates.push({
+        value: priceRate.helpValue,
+        label: PriceRatesLocalization.IS_HELP,
+        checkBox: false,
+      });
+
+    if (isWithoutNorm)
+      rates.push({
+        value: priceRate.withoutNormValue,
         label: PriceRatesLocalization.IS_WITHOUT_NORM,
+        checkBox: false,
       });
-    }
-    if (priceRate?.withNormValue === true) {
+
+    if (isWithNorm)
       rates.push({
-        value: PriceRateTypes.IS_WITH_NORM,
+        value: priceRate.withNormValue,
         label: PriceRatesLocalization.IS_WITH_NORM,
+        checkBox: false,
       });
-    }
 
     // eslint-disable-next-line unicorn/no-array-for-each
-    priceRate?.customRates?.forEach(rate => {
+    customRates?.forEach(rate => {
       if (rate.checked) {
-        rates.push({ value: rate?.customRateId, label: rate?.name });
+        rates.push({ value: rate?.value, label: rate?.name, checkBox: false });
       }
     });
 
-    if (priceRate?.cost?.length > 0 && priceRate?.cost !== '0') {
-      rates.push({ label: PriceRatesLocalization.COST, value: priceRate?.cost, checkBox: false });
-    }
+    if (priceRate.cost && priceRate.cost !== '0')
+      rates.push({
+        label: PriceRatesLocalization.COST,
+        value: priceRate.cost,
+        checkBox: false,
+      });
 
-    if (priceRate?.deposit?.length > 0 && priceRate?.deposit !== '0') {
+    if (priceRate.deposit && priceRate.deposit !== '0') {
       rates.push({
         label: PriceRatesLocalization.DEPOSIT,
-        value: priceRate?.deposit,
+        value: priceRate.deposit,
         checkBox: false,
       });
     }
 
-    if (priceRate?.damagePenalty?.length > 0 && priceRate?.damagePenalty !== '0') {
+    if (priceRate?.damagePenalty && priceRate?.damagePenalty !== '0') {
       rates.push({
         label: PenaltiesLocalization.DAMAGE_PENALTY,
         value: priceRate?.damagePenalty,
@@ -242,7 +256,7 @@ const BookingCharacteristics = ({
       });
     }
 
-    if (priceRate?.checkoutPenalty?.length > 0 && priceRate?.checkoutPenalty !== '0') {
+    if (priceRate?.checkoutPenalty && priceRate?.checkoutPenalty !== '0') {
       rates.push({
         label: PenaltiesLocalization.CHECKOUT_PENALTY,
         value: priceRate.checkoutPenalty,
@@ -251,7 +265,7 @@ const BookingCharacteristics = ({
       });
     }
 
-    if (priceRate?.objectCheckoutPenalty?.length > 0 && priceRate?.objectCheckoutPenalty !== '0') {
+    if (priceRate?.objectCheckoutPenalty && priceRate?.objectCheckoutPenalty !== '0') {
       rates.push({
         label: PenaltiesLocalization.OBJECT_CHECKOUT_PENALTY,
         value: priceRate?.objectCheckoutPenalty,

@@ -139,7 +139,9 @@ export const TransferPage = () => {
       title={`Перевод\nкабинета`}
       light
       lineHeight={32}
-      marginTop={px(10)}
+      paddingTop={69}
+      paddingBottom
+      fixed
       titleClassName="pt-[7px] pr-[30px] pb-[4px]"
     >
       <DatePicker

@@ -618,7 +618,7 @@ export const ProfileForm = ({ profile }) => {
             >
               <StyledInput
                 title="WhatsUp"
-                placeholder="Например: https://api.whatsapp.com/send?phone=0000000"
+                placeholder="https://api.whatsapp.com/send?phone=0000000"
                 value={fields?.socials?.whatsupLink}
                 onChange={e => {
                   const { value } = e.target;
@@ -640,7 +640,7 @@ export const ProfileForm = ({ profile }) => {
               />
               <StyledInput
                 title="Telegram"
-                placeholder="Например: https://t.me/username"
+                placeholder="https://t.me/username"
                 value={fields?.socials?.telegramLink}
                 onChange={e => {
                   const { value } = e.target;
@@ -662,7 +662,7 @@ export const ProfileForm = ({ profile }) => {
               />
               <StyledInput
                 title="Viber"
-                placeholder="Например: https://www.viber.com/viber://chat?number=+0000000"
+                placeholder="https://www.viber.com/viber://chat?number=+0000000"
                 value={fields?.socials?.viberLink}
                 onChange={e => {
                   const { value } = e.target;
