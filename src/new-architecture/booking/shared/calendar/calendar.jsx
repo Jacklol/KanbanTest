@@ -12,6 +12,7 @@ import {
   differenceInDays,
   endOfMonth,
   endOfWeek,
+  getDay,
   getDaysInMonth,
   isEqual,
   isWithinInterval,
@@ -77,6 +78,7 @@ export const Calendar = ({
   disablePreviousDates = true, // Блокировка выбора прошедших дат
   disableReservedDates = true, // Блокировка дат, занятых в бронировании
   noSeleclionArc,
+  disabledDays, // Дни недели, заблокированные для выбор (потому что их нет ни в выходных ни в рабочих днях) Первый элемент в массиве - воскресенье
 }) => {
   const wrapperRef = useRef(null);
   const [monthsSwiper, setMonthsSwiper] = useState(null);
@@ -329,38 +331,41 @@ export const Calendar = ({
     [multiple, isNextDay, startDate, endDate],
   );
 
+  const isDayDisabledBecauseNotAllowed = date => !!disabledDays?.includes(getDay(date));
+
   // неправильно, отсортировать по секторам
   const isDayDisabled = useCallback(
     ({ events: dayEvents, nextDayEvents, date }) =>
-      disableReservedDates &&
-      ((differenceInDays(date, today) < 0 && disablePreviousDates) ||
-        (isNextDay ? [...dayEvents, ...nextDayEvents] : dayEvents).some(event => {
-          if (ownerView && event.canOwnerBook) {
-            return false;
-          }
+      isDayDisabledBecauseNotAllowed(date) ||
+      (disableReservedDates &&
+        ((differenceInDays(date, today) < 0 && disablePreviousDates) ||
+          (isNextDay ? [...dayEvents, ...nextDayEvents] : dayEvents).some(event => {
+            if (ownerView && event.canOwnerBook) {
+              return false;
+            }
 
-          const selectedInterval = {
-            start: new Date(
-              date.getFullYear(),
-              date.getMonth(),
-              date.getDate(),
-              startHours,
-              startMinutes,
-            ),
-            end: addDays(
-              new Date(date.getFullYear(), date.getMonth(), date.getDate(), endHours, endMinutes),
-              isNextDay ? 1 : 0,
-            ),
-          };
+            const selectedInterval = {
+              start: new Date(
+                date.getFullYear(),
+                date.getMonth(),
+                date.getDate(),
+                startHours,
+                startMinutes,
+              ),
+              end: addDays(
+                new Date(date.getFullYear(), date.getMonth(), date.getDate(), endHours, endMinutes),
+                isNextDay ? 1 : 0,
+              ),
+            };
 
-          const eventInterval = {
-            start: event.canBookFirstDay ? event.startDate : noTime(event.startDate),
-            end: event.canBookLastDay ? event.endDate : noTime(addDays(event.endDate, 1)),
-          };
+            const eventInterval = {
+              start: event.canBookFirstDay ? event.startDate : noTime(event.startDate),
+              end: event.canBookLastDay ? event.endDate : noTime(addDays(event.endDate, 1)),
+            };
 
-          return areIntervalsOverlapping(selectedInterval, eventInterval);
-        })),
-    [startHours, endHours, startMinutes, endMinutes, ownerView],
+            return areIntervalsOverlapping(selectedInterval, eventInterval);
+          }))),
+    [startHours, endHours, startMinutes, endMinutes, ownerView, disabledDays],
   );
 
   useDidMountEffect(() => {
