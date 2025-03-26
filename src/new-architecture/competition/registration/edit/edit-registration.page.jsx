@@ -41,12 +41,13 @@ import { InformationForm } from '../components/information-form/information-form
 export const CompetitionRegistrationEditPage = () => {
   const [showInformationForm, setShowInformationForm] = useState(false); // form for edit
   const [hide, setHide] = useState(false); // expand data
-  const [activeIndex, setActiveIndex] = useState(0); // choosen reg
+  const [activeIndex, setActiveIndex] = useState(0); // chosen reg
   const [information, setInformation] = useState();
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState(false);
   const [load, isLoad] = useState(false);
+  const [swiperInstance, setSwiperInstance] = useState(null);
 
   const {
     data: { competitions },
@@ -73,6 +74,18 @@ export const CompetitionRegistrationEditPage = () => {
   const hours = Math.max(0, rawTotalHours - days * 24);
   const minutes = Math.max(0, rawTotalMinutes - (days * 24 * 60 + hours * 60));
   const year = competitions ? format(start, 'yyyy') : '0000';
+
+  const handleCloseInformationForm = () => {
+    setShowInformationForm(false);
+    window.scrollTo(0, 0);
+    if (information && competitions) {
+      const index = competitions.findIndex(comp => comp.id === information.id);
+      if (index >= 0 && swiperInstance) {
+        swiperInstance.slideTo(index);
+        setActiveIndex(index);
+      }
+    }
+  };
 
   return (
     <>
@@ -106,6 +119,7 @@ export const CompetitionRegistrationEditPage = () => {
               </p>
             </div>
             <Swiper
+              onSwiper={setSwiperInstance}
               className="home_page-heroadd"
               slidesPerView={1.1852}
               spaceBetween={10}
@@ -223,10 +237,7 @@ export const CompetitionRegistrationEditPage = () => {
         )}
 
         {showInformationForm && (
-          <InformationForm
-            information={information}
-            onClose={() => setShowInformationForm(false)}
-          />
+          <InformationForm information={information} onClose={handleCloseInformationForm} />
         )}
 
         {!showInformationForm && competitions?.length > 0 && (
