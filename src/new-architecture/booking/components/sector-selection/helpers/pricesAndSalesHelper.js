@@ -228,9 +228,11 @@ const getCustomTariffDiscountAndPromotion = (
         timeZone,
         weekendDays,
       );
+      const isDiscountExist =
+        tariffDaysInPromotion && Object.keys(tariffDaysInPromotion).length > 0 && discount;
       tariffSaleData = {
         promotion: discount,
-        isPromotion: false,
+        isPromotion: isDiscountExist ? false : null,
         daysInPromotion: tariffDaysInPromotion,
       };
     }
@@ -252,9 +254,11 @@ const getCustomTariffDiscountAndPromotion = (
         timeZone,
         weekendDays,
       );
+      const isPromotionExist =
+        tariffDaysInPromotion && Object.keys(tariffDaysInPromotion).length > 0 && promotion;
       tariffSaleData = {
         promotion,
-        isPromotion: true,
+        isPromotion: isPromotionExist ? true : null,
         daysInPromotion: tariffDaysInPromotion,
       };
     }
