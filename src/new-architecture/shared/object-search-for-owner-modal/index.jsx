@@ -196,13 +196,10 @@ export const ObjectSearchForOwnerModal = ({
             <ObjectOwnerSearchResultItem
               key={reservation.id}
               title={`№: ${reservation.id}`}
-              subtitle={
-                `${location.name?.toUpperCase()} ${number}${sectorTypes?.length > 0 ? ',' : ''} ${sectorTypes}` ??
-                '-'
-              }
+              subtitle={` ${sectorTypes}` ?? '-'}
               Icon={
                 <Icon
-                  type={TypesIcon.BOOKING_CHEARE_BLACK}
+                  type={TypesIcon.BOOKING_CHEARE_BLACK_FAT}
                   viewBox="0 0 29.008 31.983"
                   width={px(24.13)}
                   height={px(26.85)}

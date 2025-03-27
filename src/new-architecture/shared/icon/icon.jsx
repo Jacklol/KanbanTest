@@ -48,6 +48,7 @@ import boatIcon from './icons/boat-icon.svg?react';
 import booking from './icons/booking.svg?react';
 import bookingCheare from './icons/booking-cheare.svg?react';
 import bookingCheareBlack from './icons/booking-cheare-black.svg?react';
+import bookingCheareBlackFat from './icons/booking-cheare-black-fat.svg?react';
 import bookingCheareRotate from './icons/booking-cheare-rotate.svg?react';
 import bookingCheareRotateBlack from './icons/booking-cheare-rotate-black.svg?react';
 import bookingCheareWtMan from './icons/booking-cheare-wt-man.svg?react';
@@ -709,6 +710,7 @@ const sprite = {
   [TypesIcon.CIRCLE_ICON_CURSIVE_BUTTON]: circleIconCursiveButton,
   [TypesIcon.LIST_FOR_BOOKING]: listForBooking,
   [TypesIcon.BOOKING_CHEARE_WT_TEXT]: bookingCheareWtText,
+  [TypesIcon.BOOKING_CHEARE_BLACK_FAT]: bookingCheareBlackFat,
   [TypesIcon.BOOKING_CHEARE_WT_TEXT_BLACK]: bookingCheareWtTextBlack,
   [TypesIcon.BOOKING_CHEARE]: bookingCheare,
   [TypesIcon.BOOKING_CHEARE_WT_MAN]: bookingCheareWtMan,

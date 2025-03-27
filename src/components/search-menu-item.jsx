@@ -25,6 +25,9 @@ export const SearchMenuItem = ({
     }
   };
 
+  console.log('selectedPreferences.svgUrl', selectedPreferences);
+  console.log('selectedPreferences', selectedPreferences);
+
   return (
     <div aria-hidden className="search-menu-item" onClick={handleSearchMenuItemClick}>
       {title ? (
