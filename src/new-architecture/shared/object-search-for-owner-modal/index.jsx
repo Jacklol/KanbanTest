@@ -199,12 +199,16 @@ export const ObjectSearchForOwnerModal = ({
                 : ''),
             '',
           );
+          console.log('reservation', reservation);
 
           return (
             <ObjectOwnerSearchResultItem
               key={reservation.id}
               title={`№: ${reservation.id}`}
-              subtitle={` ${sectorTypes}` ?? '-'}
+              subtitle={
+                `${reservation.section?.[0]?.section.type === 'SERVICE' ? '' : 'Сектор'} ${reservation.section?.[0]?.section.type === 'SERVICE' ? '' : reservation.section?.[0]?.section.number}${sectorTypes?.length > 0 && reservation.section?.[0]?.section.type !== 'SERVICE' ? ',' : ''} ${sectorTypes}` ??
+                '-'
+              }
               Icon={
                 <Icon
                   type={TypesIcon.BOOKING_CHEARE_BLACK_FAT}
