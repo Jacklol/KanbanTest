@@ -5,6 +5,7 @@ import SunIcon from '../../../../shared/icon/icons/sun-moon.svg';
 import { px } from '../../../../utils';
 import { SubscriptionCooperationTitle } from '../subscription-cooperation-title';
 import { SubscriptionPeriod } from '../subscription-period';
+import { LogoIcon } from '@/new-architecture/icons';
 
 export const SubscriptionMoneyCooperation = props => {
   const { fields, setFields, subscription, onClick } = props;
@@ -90,9 +91,9 @@ export const SubscriptionMoneyCooperation = props => {
           >
             <div
               className="w-fit overflow-hidden"
-              style={{ borderRadius: px(15), width: px(30), height: px(30), marginBottom: px(10) }}
+              style={{ borderRadius: px(15), backgroundColor: 'white', marginBottom: px(10) }}
             >
-              <img src="favicon.ico" alt="" style={{ width: px(30), height: px(30) }} />
+              <LogoIcon style={{ width: px(30), height: px(30), padding: px(5) }} />
             </div>
             <p
               className={`${
