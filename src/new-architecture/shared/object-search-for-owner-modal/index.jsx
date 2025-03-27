@@ -169,6 +169,14 @@ export const ObjectSearchForOwnerModal = ({
             avatarUrl={user?.avatar?.url}
             firstName={user.name}
             lastName={user.surname}
+            Icon={
+              <Icon
+                type={TypesIcon.HUMAN}
+                viewBox="0 0 29.008 31.983"
+                width={px(24.13)}
+                height={px(26.85)}
+              />
+            }
             onClick={() => {
               onClickUser(user.id);
             }}
