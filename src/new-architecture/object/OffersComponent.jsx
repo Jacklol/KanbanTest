@@ -1,4 +1,6 @@
 /* eslint-disable react/no-array-index-key */
+import { isWithinInterval } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
 import React from 'react';
 
 import { px } from '../utils';
@@ -13,9 +15,38 @@ const OfferTile = ({
   object,
   openOffersModal,
 }) => {
+  const zonedToday = toZonedTime(new Date(), object.timeZone);
+
+  const checkIsBlocked = sectionGroup => {
+    const zonedStart = toZonedTime(sectionGroup.blockStart, object.timeZone);
+    const zonedEnd = toZonedTime(sectionGroup.blockEnd, object.timeZone);
+
+    return (
+      sectionGroup.isBlocked && isWithinInterval(zonedToday, { start: zonedStart, end: zonedEnd })
+    );
+  };
+
+  const checkIsOpen = sectionGroup => {
+    const zonedStart = toZonedTime(sectionGroup.openStart, object.timeZone);
+    const zonedEnd = toZonedTime(sectionGroup.openEnd, object.timeZone);
+
+    return (
+      sectionGroup.isOpen && isWithinInterval(zonedToday, { start: zonedStart, end: zonedEnd })
+    );
+  };
   const isAvailable = locations
     ?.filter(loc => loc.type === locationType)
-    ?.some(loc => loc?.sections?.length > 0);
+    ?.some(
+      loc =>
+        loc?.sections?.length > 0 &&
+        loc.sections.some(section => {
+          const sectionGroup = section.accessGroup;
+          const isBlocked = checkIsBlocked(sectionGroup);
+          const isOpen = checkIsOpen(sectionGroup);
+
+          return !isBlocked && isOpen;
+        }),
+    );
   const attachment = object?.EventAttachment?.find(item => item.type === attachmentType);
   return (
     <div
