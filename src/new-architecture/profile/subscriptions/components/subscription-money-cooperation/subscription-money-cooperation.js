@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 
+import { LogoIcon } from '@/new-architecture/icons';
+
 import { CheckboxFieldGroup } from '../../../../shared/checkbox-field-group';
-import SunIcon from '../../../../shared/icon/icons/sun-moon.svg';
 import { px } from '../../../../utils';
 import { SubscriptionCooperationTitle } from '../subscription-cooperation-title';
 import { SubscriptionPeriod } from '../subscription-period';
-import { LogoIcon } from '@/new-architecture/icons';
 
 export const SubscriptionMoneyCooperation = props => {
   const { fields, setFields, subscription, onClick } = props;
