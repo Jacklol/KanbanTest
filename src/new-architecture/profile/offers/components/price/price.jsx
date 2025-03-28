@@ -439,6 +439,7 @@ export const Price = ({ locationCategory }) => {
 
         <div className="container" style={{ marginBottom: px(20) }}>
           <Dropdown
+            visibleItemsCount={2}
             key={selectedLocationId}
             items={locations?.map(({ name: label, id: value }) => ({ label, value }))}
             value={selectedLocation?.id}
