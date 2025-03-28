@@ -10,6 +10,7 @@ export const ReservationList = ({ reservations, onReservationClick, horizontal }
       marginRight: horizontal ? px(-15) : 0,
       paddingLeft: horizontal ? px(15) : 0,
       paddingRight: horizontal ? px(15) : 0,
+      paddingBottom: px(60),
       display: 'flex',
       flexDirection: horizontal ? 'row' : 'column',
       gap: horizontal ? px(10) : 0,
