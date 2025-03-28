@@ -169,6 +169,14 @@ export const ObjectSearchForOwnerModal = ({
             avatarUrl={user?.avatar?.url}
             firstName={user.name}
             lastName={user.surname}
+            Icon={
+              <Icon
+                type={TypesIcon.HUMAN}
+                viewBox="0 0 29.008 31.983"
+                width={px(24.13)}
+                height={px(26.85)}
+              />
+            }
             onClick={() => {
               onClickUser(user.id);
             }}
@@ -191,18 +199,19 @@ export const ObjectSearchForOwnerModal = ({
                 : ''),
             '',
           );
+          console.log('reservation', reservation);
 
           return (
             <ObjectOwnerSearchResultItem
               key={reservation.id}
               title={`№: ${reservation.id}`}
               subtitle={
-                `${location.name?.toUpperCase()} ${number}${sectorTypes?.length > 0 ? ',' : ''} ${sectorTypes}` ??
+                `${reservation.section?.[0]?.section.type === 'SERVICE' ? '' : 'Сектор'} ${reservation.section?.[0]?.section.type === 'SERVICE' ? '' : reservation.section?.[0]?.section.number}${sectorTypes?.length > 0 && reservation.section?.[0]?.section.type !== 'SERVICE' ? ',' : ''} ${sectorTypes}` ??
                 '-'
               }
               Icon={
                 <Icon
-                  type={TypesIcon.BOOKING_CHEARE_BLACK}
+                  type={TypesIcon.BOOKING_CHEARE_BLACK_FAT}
                   viewBox="0 0 29.008 31.983"
                   width={px(24.13)}
                   height={px(26.85)}

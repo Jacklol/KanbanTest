@@ -47,7 +47,8 @@ export const History = () => {
                 lineHeight: px(26),
               }}
             >
-              {item?.device === 'mobile' ? 'Мобильная версия' : 'ПК версия'}
+              Вход в {item?.cabinetId} кабинет:
+              <br />
             </p>
             <div className="flex flex-row">
               <p
@@ -59,9 +60,10 @@ export const History = () => {
                 }}
                 className="font-normal "
               >
-                {`${getFormatDate(item?.createdAt)} `}
+                {item?.device === 'mobile' ? 'Мобильная версия' : 'ПК версия'}
               </p>
             </div>
+
             <div
               style={{
                 fontSize: px(15),

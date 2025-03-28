@@ -761,7 +761,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         },
                         { label: 'Мостик', value: 'bridge' },
                         { label: 'Понтон', value: 'pontoon' },
-                        { label: 'Английский', value: 'english' },
+                        { label: 'Английский берег', value: 'english' },
                         { label: 'Дикий берег', value: 'wild' },
                       ].filter(item =>
                         currentSector.place.find(place => place.name === item.value),
