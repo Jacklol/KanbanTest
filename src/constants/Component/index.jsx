@@ -1685,7 +1685,7 @@ export const filterPlaceData = [
       { id: 1, label: 'FREE ZONE', value: 'free', withNumber: true },
       { id: 2, label: 'Мостик', value: 'bridge' },
       { id: 3, label: 'Понтон', value: 'pontoon' },
-      { id: 4, label: 'Английский', value: 'english' },
+      { id: 4, label: 'Английский берег', value: 'english' },
       { id: 5, label: 'Дикий берег', value: 'wild' },
     ],
     value: 1,

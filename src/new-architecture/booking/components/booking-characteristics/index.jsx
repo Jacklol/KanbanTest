@@ -50,8 +50,6 @@ const BookingCharacteristics = ({
     setShowCharacteristics(prev => !prev);
   };
 
-  console.log('reservationreservationreservation', reservation);
-
   const landscapeItems = useMemo(
     () => landscape.filter(item => characteristics?.landscape?.includes(item?.value)),
     [characteristics?.landscape],

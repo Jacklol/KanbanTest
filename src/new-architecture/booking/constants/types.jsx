@@ -221,7 +221,7 @@ const lurePlace = 'прикормка';
 export const PlaceTypes = {
   bridge: 'мостик',
   pontoon: 'пантон',
-  english: 'английский',
+  english: 'английский берег',
   wild: 'дикий берег',
   free: 'FREE ZONE',
   winterFromIce: 'зимняя со льда',
