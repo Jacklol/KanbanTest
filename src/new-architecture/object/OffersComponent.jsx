@@ -18,20 +18,20 @@ const OfferTile = ({
   const zonedToday = toZonedTime(new Date(), object.timeZone);
 
   const checkIsBlocked = sectionGroup => {
-    const zonedStart = toZonedTime(sectionGroup.blockStart, object.timeZone);
-    const zonedEnd = toZonedTime(sectionGroup.blockEnd, object.timeZone);
+    const zonedStart = toZonedTime(sectionGroup?.blockStart, object.timeZone);
+    const zonedEnd = toZonedTime(sectionGroup?.blockEnd, object.timeZone);
 
     return (
-      sectionGroup.isBlocked && isWithinInterval(zonedToday, { start: zonedStart, end: zonedEnd })
+      sectionGroup?.isBlocked && isWithinInterval(zonedToday, { start: zonedStart, end: zonedEnd })
     );
   };
 
   const checkIsOpen = sectionGroup => {
-    const zonedStart = toZonedTime(sectionGroup.openStart, object.timeZone);
-    const zonedEnd = toZonedTime(sectionGroup.openEnd, object.timeZone);
+    const zonedStart = toZonedTime(sectionGroup?.openStart, object.timeZone);
+    const zonedEnd = toZonedTime(sectionGroup?.openEnd, object.timeZone);
 
     return (
-      sectionGroup.isOpen && isWithinInterval(zonedToday, { start: zonedStart, end: zonedEnd })
+      sectionGroup?.isOpen && isWithinInterval(zonedToday, { start: zonedStart, end: zonedEnd })
     );
   };
   const isAvailable = locations
@@ -40,7 +40,7 @@ const OfferTile = ({
       loc =>
         loc?.sections?.length > 0 &&
         loc.sections.some(section => {
-          const sectionGroup = section.accessGroup;
+          const sectionGroup = section?.accessGroup;
           const isBlocked = checkIsBlocked(sectionGroup);
           const isOpen = checkIsOpen(sectionGroup);
 
