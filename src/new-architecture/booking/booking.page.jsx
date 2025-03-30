@@ -1,5 +1,7 @@
 /* eslint-disable unicorn/prefer-ternary */
 import { LoaderComponent } from '@components';
+import { isWithinInterval } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
@@ -16,8 +18,6 @@ import {
 import { useBooking } from './hooks';
 import { BlueBackground } from './shared/blue-background/blue-background';
 import { Header } from './shared/header';
-import { toZonedTime } from 'date-fns-tz';
-import { isWithinInterval } from 'date-fns';
 
 export const BookingPage = () => {
   const navigate = useNavigate();
@@ -71,10 +71,6 @@ export const BookingPage = () => {
 
   const buttonIsDisabled = useCallback(
     (el, locationsFound) => {
-      if (isUserOwnerObject && el.type === LocationTypes.SERVICE) {
-        return true;
-      }
-
       if (el.type === LocationTypes.PAUSE || el.type === LocationTypes.SPORT) {
         return false;
       }

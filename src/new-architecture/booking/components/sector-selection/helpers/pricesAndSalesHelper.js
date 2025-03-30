@@ -24,7 +24,7 @@ const getTotalPrice = (
   locationSelectedType,
 ) => {
   if (isServiceOrRestSelected(locationSelectedType)) {
-    return costWithSale * counterGuestsValue + Math.round(helperCostWithSale) * countHelper;
+    return costWithSale + Math.round(helperCostWithSale) * countHelper;
   }
   return (
     resultTariffPrice * counterGuestsValue +
