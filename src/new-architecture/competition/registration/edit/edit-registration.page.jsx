@@ -90,7 +90,6 @@ export const CompetitionRegistrationEditPage = () => {
     }
   };
 
-
   return (
     <>
       {isLoading && <LoaderComponent />}

@@ -49,7 +49,10 @@ export const History = () => {
               }}
             >
               Вход в{' '}
-              <Link to={`/object/${item?.cabinetId}`} className="text-[#0A84FE]">
+              <Link
+                to={item.cabinetType ? `/${item.cabinetType}/${item?.cabinetId}` : '/profile'}
+                className="text-[#0A84FE]"
+              >
                 {item?.cabinetId}
               </Link>{' '}
               кабинет:

@@ -109,7 +109,19 @@ export const SelectProfile = () => {
   const onClickButtonEnter = () => {
     dispatch(addActiveObjectId({ id: active }));
     const device = /mobi|android/i.test(navigator.userAgent) ? 'mobile' : 'web';
-    registerUserVisit({ cabinetId: active, device });
+
+    const activeCabinetType =
+      cabinetType === profileTypes.OBJECT ||
+      cabinetType === profileTypes.COMPETITION ||
+      cabinetType === profileTypes.GUIDE
+        ? cabinetType
+        : null;
+
+    registerUserVisit({
+      cabinetId: active,
+      device,
+      cabinetType: activeCabinetType,
+    });
 
     if (cabinetType === profileTypes.OBJECT) dispatch(cancelDelete({ id: active }));
     if (cabinetType === profileTypes.COMPETITION) dispatch(cancelDeleteCabinet({ id: active }));
