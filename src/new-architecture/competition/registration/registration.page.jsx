@@ -1,3 +1,4 @@
+/* eslint-disable react/no-array-index-key */
 /* eslint-disable sonarjs/no-duplicate-string */
 /* eslint-disable import/no-unresolved */
 /* eslint-disable react/jsx-no-useless-fragment */
@@ -6,14 +7,7 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
-import {
-  addMinutes,
-  differenceInDays,
-  differenceInHours,
-  differenceInMinutes,
-  format,
-  isAfter,
-} from 'date-fns';
+import { differenceInDays, differenceInHours, differenceInMinutes, format } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -39,7 +33,10 @@ export const CompetitionRegistrationPage = () => {
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
   const competitions = useSelector(competitionEventsSelector);
-  const currentCompetition = competitions?.[activeIndex];
+  const sortedCompetitions = (competitions?.length === 0 ? [{}] : [...(competitions || [])])?.sort(
+    (a, b) => a.periodStart.localeCompare(b.periodStart),
+  );
+  const currentCompetition = sortedCompetitions?.[activeIndex];
 
   const registrationStart = toZonedTime(
     currentCompetition?.registrationStart ?? new Date(),
@@ -49,23 +46,22 @@ export const CompetitionRegistrationPage = () => {
   const start = toZonedTime(currentCompetition?.periodStart ?? new Date(), 'Europe/Moscow');
   const end = toZonedTime(currentCompetition?.periodEnd ?? new Date(), 'Europe/Moscow');
 
-  const timeZoneOffset = new Date().getTimezoneOffset();
+  const calculatePeriod = competition => {
+    const start = toZonedTime(competition?.periodStart ?? new Date(), 'Europe/Moscow');
 
-  const isRegistrationStarted = isAfter(
-    addMinutes(new Date(), timeZoneOffset).toISOString(),
-    currentCompetition?.registrationStart,
-  );
+    const nowAdjusted = toZonedTime(new Date(), 'Europe/Moscow');
 
-  const nowAdjusted = toZonedTime(new Date(), 'Europe/Moscow');
+    const rawDays = competitions ? differenceInDays(start, nowAdjusted) : 0;
+    const rawTotalHours = competitions ? differenceInHours(start, nowAdjusted) : 0;
+    const rawTotalMinutes = competitions ? differenceInMinutes(start, nowAdjusted) : 0;
 
-  const rawDays = competitions ? differenceInDays(start, nowAdjusted) : 0;
-  const rawTotalHours = competitions ? differenceInHours(start, nowAdjusted) : 0;
-  const rawTotalMinutes = competitions ? differenceInMinutes(start, nowAdjusted) : 0;
+    const days = Math.max(0, rawDays);
+    const hours = Math.max(0, rawTotalHours - days * 24);
+    const minutes = Math.max(0, rawTotalMinutes - (days * 24 * 60 + hours * 60));
+    const year = competitions ? format(start, 'yyyy') : '0000';
 
-  const days = Math.max(0, rawDays);
-  const hours = Math.max(0, rawTotalHours - days * 24);
-  const minutes = Math.max(0, rawTotalMinutes - (days * 24 * 60 + hours * 60));
-  const year = competitions ? format(start, 'yyyy') : '0000';
+    return { days, hours, minutes, year };
+  };
 
   useEffect(() => {
     setIsLoading(true);
@@ -107,72 +103,74 @@ export const CompetitionRegistrationPage = () => {
               pagination={{ clickable: true }}
               style={{ height: px(218) }}
             >
-              {(competitions?.length === 0 ? [{}] : competitions)?.map((item, index) => (
-                // eslint-disable-next-line react/no-array-index-key
-                <SwiperSlide key={index}>
-                  <div className="relative" style={{ width: px(270), height: px(218) }}>
-                    <img
-                      src={competition}
-                      alt="card"
-                      style={{ width: px(270), height: px(218), objectFit: 'cover' }}
-                    />
-                    <span
-                      style={{
-                        position: 'absolute',
-                        top: px(105),
-                        left: px(30),
-                        color: 'white',
-                        fontSize: px(32),
-                        lineHeight: px(43),
-                      }}
-                    >
-                      {year}
-                    </span>
-                    <span
-                      style={{
-                        position: 'absolute',
-                        top: px(167),
-                        left: px(12),
-                        color: 'white',
-                        fontSize: px(20),
-                        lineHeight: px(26),
-                        minWidth: px(33),
-                        textAlign: 'center',
-                      }}
-                    >
-                      {days || '000'}
-                    </span>
-                    <span
-                      style={{
-                        position: 'absolute',
-                        top: px(167),
-                        left: px(53),
-                        color: 'white',
-                        fontSize: px(20),
-                        lineHeight: px(26),
-                        minWidth: px(22),
-                        textAlign: 'center',
-                      }}
-                    >
-                      {hours || '00'}
-                    </span>
-                    <span
-                      style={{
-                        position: 'absolute',
-                        top: px(167),
-                        left: px(90),
-                        color: 'white',
-                        fontSize: px(20),
-                        lineHeight: px(26),
-                        minWidth: px(22),
-                        textAlign: 'center',
-                      }}
-                    >
-                      {minutes || '00'}
-                    </span>
-                  </div>
-                </SwiperSlide>
-              ))}
+              {sortedCompetitions?.map((item, index) => {
+                const { minutes, hours, days, year } = calculatePeriod(item);
+                return (
+                  <SwiperSlide key={index}>
+                    <div className="relative" style={{ width: px(270), height: px(218) }}>
+                      <img
+                        src={competition}
+                        alt="card"
+                        style={{ width: px(270), height: px(218), objectFit: 'cover' }}
+                      />
+                      <span
+                        style={{
+                          position: 'absolute',
+                          top: px(105),
+                          left: px(30),
+                          color: 'white',
+                          fontSize: px(32),
+                          lineHeight: px(43),
+                        }}
+                      >
+                        {year}
+                      </span>
+                      <span
+                        style={{
+                          position: 'absolute',
+                          top: px(167),
+                          left: px(12),
+                          color: 'white',
+                          fontSize: px(20),
+                          lineHeight: px(26),
+                          minWidth: px(33),
+                          textAlign: 'center',
+                        }}
+                      >
+                        {days || '000'}
+                      </span>
+                      <span
+                        style={{
+                          position: 'absolute',
+                          top: px(167),
+                          left: px(53),
+                          color: 'white',
+                          fontSize: px(20),
+                          lineHeight: px(26),
+                          minWidth: px(22),
+                          textAlign: 'center',
+                        }}
+                      >
+                        {hours || '00'}
+                      </span>
+                      <span
+                        style={{
+                          position: 'absolute',
+                          top: px(167),
+                          left: px(90),
+                          color: 'white',
+                          fontSize: px(20),
+                          lineHeight: px(26),
+                          minWidth: px(22),
+                          textAlign: 'center',
+                        }}
+                      >
+                        {minutes || '00'}
+                      </span>
+                    </div>
+                  </SwiperSlide>
+                );
+              })}
             </Swiper>
           </div>
 
@@ -761,28 +759,6 @@ export const CompetitionRegistrationPage = () => {
                           1. Календарь
                         </p>
                         {competitions && <TruncatedComponent text={currentCompetition?.rules[0]} />}
-                        {/* {competitions && (
-                        <TruncatedText
-                          data={{
-                            textBefore:
-                              currentCompetition?.rules[0] &&
-                              `${currentCompetition?.rules[0]
-                                ?.replace('\n', '&#10;')
-                                ?.slice(0, 75)}`,
-                            textAfter: currentCompetition?.rules[0].replace('\n', '&#10;'),
-                            lines: 3,
-                            textLength: 75,
-                          }}
-                          className="break-words"
-                          style={{
-                            fontSize: px(15),
-                            lineHeight: px(20),
-                            fontWeight: 400,
-                            whiteSpace: 'pre-wrap',
-                            overflowWrap: 'break-word',
-                          }}
-                        />
-                      )} */}
                       </div>
 
                       <div>
@@ -797,28 +773,6 @@ export const CompetitionRegistrationPage = () => {
                           2. Основные положения
                         </p>
                         {competitions && <TruncatedComponent text={currentCompetition?.rules[1]} />}
-                        {/* {competitions && (
-                        <TruncatedText
-                          data={{
-                            textBefore:
-                              currentCompetition?.rules[1] &&
-                              `${currentCompetition?.rules[1]
-                                ?.replace('\n', '&#10;')
-                                ?.slice(0, 75)}`,
-                            textAfter: currentCompetition?.rules[1].replace('\n', '&#10;'),
-                            lines: 3,
-                            textLength: 75,
-                          }}
-                          className="break-words"
-                          style={{
-                            fontSize: px(15),
-                            lineHeight: px(20),
-                            fontWeight: 400,
-                            whiteSpace: 'pre-wrap',
-                            overflowWrap: 'break-word',
-                          }}
-                        />
-                      )} */}
                       </div>
 
                       <div>
@@ -833,28 +787,6 @@ export const CompetitionRegistrationPage = () => {
                           3. Регистрация. Взносы
                         </p>
                         {competitions && <TruncatedComponent text={currentCompetition?.rules[2]} />}
-                        {/* {competitions && (
-                        <TruncatedText
-                          data={{
-                            textBefore:
-                              currentCompetition?.rules[2] &&
-                              `${currentCompetition?.rules[2]
-                                ?.replace('\n', '&#10;')
-                                ?.slice(0, 75)}`,
-                            textAfter: currentCompetition?.rules[2].replace('\n', '&#10;'),
-                            lines: 3,
-                            textLength: 75,
-                          }}
-                          className="break-words"
-                          style={{
-                            fontSize: px(15),
-                            lineHeight: px(20),
-                            fontWeight: 400,
-                            whiteSpace: 'pre-wrap',
-                            overflowWrap: 'break-word',
-                          }}
-                        />
-                      )} */}
                       </div>
 
                       <div>
@@ -869,28 +801,6 @@ export const CompetitionRegistrationPage = () => {
                           4. Результаты
                         </p>
                         {competitions && <TruncatedComponent text={currentCompetition?.rules[3]} />}
-                        {/* {competitions && (
-                        <TruncatedText
-                          data={{
-                            textBefore:
-                              currentCompetition?.rules[3] &&
-                              `${currentCompetition?.rules[3]
-                                ?.replace('\n', '&#10;')
-                                ?.slice(0, 75)}`,
-                            textAfter: currentCompetition?.rules[3].replace('\n', '&#10;'),
-                            lines: 3,
-                            textLength: 75,
-                          }}
-                          className="break-words"
-                          style={{
-                            fontSize: px(15),
-                            lineHeight: px(20),
-                            fontWeight: 400,
-                            whiteSpace: 'pre-wrap',
-                            overflowWrap: 'break-word',
-                          }}
-                        />
-                      )} */}
                       </div>
 
                       <div>
@@ -905,28 +815,6 @@ export const CompetitionRegistrationPage = () => {
                           5. Рейтинг команд
                         </p>
                         {competitions && <TruncatedComponent text={currentCompetition?.rules[4]} />}
-                        {/* {competitions && (
-                        <TruncatedText
-                          data={{
-                            textBefore:
-                              currentCompetition?.rules[4] &&
-                              `${currentCompetition?.rules[4]
-                                ?.replace('\n', '&#10;')
-                                ?.slice(0, 75)}`,
-                            textAfter: currentCompetition?.rules[4].replace('\n', '&#10;'),
-                            lines: 3,
-                            textLength: 75,
-                          }}
-                          className="break-words"
-                          style={{
-                            fontSize: px(15),
-                            lineHeight: px(20),
-                            fontWeight: 400,
-                            whiteSpace: 'pre-wrap',
-                            overflowWrap: 'break-word',
-                          }}
-                        />
-                      )} */}
                       </div>
 
                       <div>
@@ -941,28 +829,6 @@ export const CompetitionRegistrationPage = () => {
                           6. Основные правила
                         </p>
                         {competitions && <TruncatedComponent text={currentCompetition?.rules[5]} />}
-                        {/* {competitions && (
-                        <TruncatedText
-                          data={{
-                            textBefore:
-                              currentCompetition?.rules[5] &&
-                              `${currentCompetition?.rules[5]
-                                ?.replace('\n', '&#10;')
-                                ?.slice(0, 75)}`,
-                            textAfter: currentCompetition?.rules[5].replace('\n', '&#10;'),
-                            lines: 3,
-                            textLength: 75,
-                          }}
-                          className="break-words"
-                          style={{
-                            fontSize: px(15),
-                            lineHeight: px(20),
-                            fontWeight: 400,
-                            whiteSpace: 'pre-wrap',
-                            overflowWrap: 'break-word',
-                          }}
-                        />
-                      )} */}
                       </div>
 
                       <div>
@@ -977,28 +843,6 @@ export const CompetitionRegistrationPage = () => {
                           7. Нарушения правил
                         </p>
                         {competitions && <TruncatedComponent text={currentCompetition?.rules[6]} />}
-                        {/* {competitions && (
-                        <TruncatedText
-                          data={{
-                            textBefore:
-                              currentCompetition?.rules[6] &&
-                              `${currentCompetition?.rules[6]
-                                ?.replace('\n', '&#10;')
-                                ?.slice(0, 75)}`,
-                            textAfter: currentCompetition?.rules[6].replace('\n', '&#10;'),
-                            lines: 3,
-                            textLength: 75,
-                          }}
-                          className="break-words"
-                          style={{
-                            fontSize: px(15),
-                            lineHeight: px(20),
-                            fontWeight: 400,
-                            whiteSpace: 'pre-wrap',
-                            overflowWrap: 'break-word',
-                          }}
-                        />
-                      )} */}
                       </div>
                     </div>
                   ),
@@ -1024,12 +868,11 @@ export const CompetitionRegistrationPage = () => {
                 }
               >
                 {(() => {
-                  if (!currentCompetition?.isRegistrationOpen && isRegistrationStarted) {
-                    return 'Регистрация завершена';
-                  }
-                  if (!isRegistrationStarted && !currentCompetition?.isRegistrationOpen) {
+                  if (currentCompetition?.isRegistrationOpen === null)
                     return 'Регистрация не началась';
-                  }
+
+                  if (!currentCompetition?.isRegistrationOpen) return 'Регистрация завершена';
+
                   return 'Зарегистрироваться';
                 })()}
               </Button>
