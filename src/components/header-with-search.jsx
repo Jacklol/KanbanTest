@@ -19,7 +19,7 @@ import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 
-export const HeaderWithSearch = ({ setSearchReq }) => {
+export const HeaderWithSearch = ({ setSearchReq, style }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const activeType = useSelector(authActiveType);
@@ -85,7 +85,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
   const unreadNotificationsCount = useNotificationCount(trigger);
 
   return (
-    <header className="header">
+    <header className="header" style={style}>
       <nav className="header__navbar navbar">
         <div className="flex items-center">
           <div onClick={handleClose} onKeyDown={handleClose} className="cursor-pointer">

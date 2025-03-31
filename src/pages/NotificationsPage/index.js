@@ -170,6 +170,9 @@ export const NotificationsPage = () => {
       <div className="global-container">
         {!menuToggleOpen && <Banner />}
         <HeaderWithSearch
+          style={{
+            position: 'sticky',
+          }}
           menuToggleOpen={menuToggleOpen}
           setMenuToggleOpen={setMenuToggleOpen}
           showFilter={showFilter}

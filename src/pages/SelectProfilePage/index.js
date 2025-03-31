@@ -19,10 +19,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link, useLocation } from 'react-router-dom';
 
-import { cabinetStatusTypes } from '@/new-architecture/constants/types';
 import { registerUserVisit } from '@/api/auth';
-
-const ACTIVE_ID = 100_000_000;
+import { cabinetStatusTypes } from '@/new-architecture/constants/types';
 
 export const SelectProfile = () => {
   const dispatch = useDispatch();
@@ -61,6 +59,10 @@ export const SelectProfile = () => {
   function onClickButtonClose() {
     setShowAlert(false);
   }
+  console.log('profile', profile);
+  console.log('activeId', activeId);
+
+  const ACTIVE_ID = profile?.id;
 
   const PROFILE = events
     ? [{ id: ACTIVE_ID, name: profile?.name, iconName: '' }]
@@ -101,6 +103,8 @@ export const SelectProfile = () => {
     }
     navigate('/');
   };
+
+  console.log('profile', PROFILE);
 
   const onClickButtonEnter = () => {
     dispatch(addActiveObjectId({ id: active }));
