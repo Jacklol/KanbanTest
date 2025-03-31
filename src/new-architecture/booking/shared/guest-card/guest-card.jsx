@@ -305,25 +305,18 @@ export const GuestCard = ({ reserve, guest }) => {
                           target="_blank"
                           rel="noreferrer"
                         >
-                          <Icon
-                            viewBox="0 0 30 30"
-                            width={px(30)}
-                            height={px(30)}
-                            type={TypesIcon.TELEGRAM}
-                          />
+                          <div style={{ width: px(30), height: px(30) }}>
+                            <Icon
+                              viewBox="0 0 50 50"
+                              width="100%"
+                              height="100%"
+                              type={TypesIcon.TELEGRAM}
+                            />
+                          </div>
                         </a>
                       </div>
                     )}
-                  <div>
-                    <a href={guest?.profile_social.telegramLink} target="_blank" rel="noreferrer">
-                      <Icon
-                        viewBox="0 0 30 30"
-                        width={px(30)}
-                        height={px(30)}
-                        type={TypesIcon.TELEGRAM}
-                      />
-                    </a>
-                  </div>
+
                   {guest?.profile_social?.whatsupLink &&
                     guest?.profile_social?.whatsupLinkVisible && (
                       <div>

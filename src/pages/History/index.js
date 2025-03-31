@@ -1,12 +1,13 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { Link } from 'react-router-dom';
 
 import RegistrationCardModal from '@/components/registration-card-modal';
 
 import { getVisit } from '../../actions/visit/thunks';
 import { Main } from '../../components';
-import { addLeadingZeros, getFormatDate } from '../../constants/Function';
+import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { visitSelector } from '../../selectors/visit';
 
@@ -47,7 +48,14 @@ export const History = () => {
                 lineHeight: px(26),
               }}
             >
-              Вход в {item?.cabinetId} кабинет:
+              Вход в{' '}
+              <Link
+                to={item.cabinetType ? `/${item.cabinetType}/${item?.cabinetId}` : '/profile'}
+                className="text-[#0A84FE]"
+              >
+                {item?.cabinetId}
+              </Link>{' '}
+              кабинет:
               <br />
             </p>
             <div className="flex flex-row">
@@ -74,37 +82,30 @@ export const History = () => {
             >
               {item?.deviceInfo}
             </div>
-            <p className="font-normal">
-              <div
-                style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  marginTop: px(-1),
-                }}
+            <p
+              className="font-normal"
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'max-content max-content',
+                columnGap: px(8),
+                fontSize: px(15),
+                lineHeight: px(20),
+              }}
+            >
+              <span>ID Владельца:</span>
+              <span
+                onClick={() => setActiveRegistrationCardUser(item?.ownerId)}
+                className="text-[#0A84FE]"
               >
-                ID Владельца: &nbsp;
-                <span
-                  onClick={() => setActiveRegistrationCardUser(item?.ownerId)}
-                  className="text-[#0A84FE]"
-                >
-                  {addLeadingZeros(item?.ownerId)}
-                </span>
-              </div>
-              <div
-                style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  marginTop: px(-1),
-                }}
+                {addLeadingZeros(item?.ownerId)}
+              </span>
+              <span>ID Посетителя: </span>
+              <span
+                onClick={() => setActiveRegistrationCardUser(item?.visitorId)}
+                className="text-[#0A84FE]"
               >
-                ID Посетителя: &nbsp;
-                <span
-                  onClick={() => setActiveRegistrationCardUser(item?.visitorId)}
-                  className="text-[#0A84FE]"
-                >
-                  {addLeadingZeros(item?.visitorId)}
-                </span>
-              </div>
+                {addLeadingZeros(item?.visitorId)}
+              </span>
             </p>
           </div>
         ))}
