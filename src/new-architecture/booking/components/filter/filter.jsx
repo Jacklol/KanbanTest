@@ -7,7 +7,7 @@ import {
 } from '@helpers/booking/promotions';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { isAfter, isBefore, isWithinInterval } from 'date-fns';
+import { isWithinInterval } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment/moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';

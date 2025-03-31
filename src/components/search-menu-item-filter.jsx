@@ -908,7 +908,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                     { label: 'ЗИМНЯЯ СО ЛЬДА', value: 'winterFromIce' },
                     { label: 'Мостик', value: 'bridge' },
                     { label: 'Понтон', value: 'pontoon' },
-                    { label: 'Английский', value: 'english' },
+                    { label: 'Английский берег', value: 'english' },
                     { label: 'Дикий берег', value: 'wild' },
                   ]}
                   value={filterTotalOptionsFishing.place}

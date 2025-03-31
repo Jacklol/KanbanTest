@@ -207,6 +207,11 @@ export const PromotionPeriod = ({
     4: { setter: handlePickerValue, value: formattedEndDate },
   };
 
+  const now = new Date();
+  const nowYear = now.getFullYear();
+  const nowMonth = now.getMonth() + 1;
+  const nowDay = now.getDate();
+
   const startYearNum = Number(currentStart.year);
   const endYearNum = Number(currentEnd.year);
   const startMonthNum = Number(getMonthBack(currentStart.month));
@@ -216,34 +221,79 @@ export const PromotionPeriod = ({
 
   const availableYears =
     id === 2
-      ? selectionsDate.year.filter(year => Number(year) <= endYearNum)
+      ? selectionsDate.year.filter(year => {
+          const y = Number(year);
+          return y <= endYearNum && y >= nowYear;
+        })
       : id === 4
-        ? selectionsDate.year.filter(year => Number(year) >= startYearNum)
-        : selectionsDate.year;
+        ? selectionsDate.year.filter(year => {
+            const y = Number(year);
+            return y >= startYearNum && y >= nowYear;
+          })
+        : selectionsDate.year.filter(year => Number(year) >= nowYear);
 
   const availableMonths =
     id === 2
       ? startYearNum === endYearNum
-        ? selectionsDate.month.filter(month => Number(getMonthBack(month)) <= endMonthNum)
-        : selectionsDate.month
+        ? selectionsDate.month.filter(month => {
+            const m = Number(getMonthBack(month));
+            return m <= endMonthNum && (startYearNum > nowYear || m >= nowMonth);
+          })
+        : selectionsDate.month.filter(month => {
+            const m = Number(getMonthBack(month));
+            return startYearNum > nowYear || m >= nowMonth;
+          })
       : id === 4
         ? startYearNum === endYearNum
-          ? selectionsDate.month.filter(month => Number(getMonthBack(month)) >= startMonthNum)
-          : selectionsDate.month
-        : selectionsDate.month;
+          ? selectionsDate.month.filter(month => {
+              const m = Number(getMonthBack(month));
+              return m >= startMonthNum && (startYearNum > nowYear || m >= nowMonth);
+            })
+          : selectionsDate.month.filter(month => {
+              const m = Number(getMonthBack(month));
+              return endYearNum > nowYear || m >= nowMonth;
+            })
+        : selectionsDate.month.filter(month => {
+            const m = Number(getMonthBack(month));
+            return nowYear < endYearNum || m >= nowMonth;
+          });
 
   const availableDays =
     id === 2
       ? startYearNum === endYearNum && startMonthNum === endMonthNum
-        ? selectionsDate.day.filter(day => Number(day) <= endDayNum)
-        : selectionsDate.day.filter(
-            day => Number(day) <= getDaysInMonth(startYearNum, startMonthNum),
-          )
+        ? selectionsDate.day.filter(day => {
+            const d = Number(day);
+            return (
+              d <= endDayNum && (startYearNum > nowYear || startMonthNum > nowMonth || d >= nowDay)
+            );
+          })
+        : selectionsDate.day.filter(day => {
+            const d = Number(day);
+            return (
+              (startYearNum > nowYear || startMonthNum > nowMonth || d >= nowDay) &&
+              d <= getDaysInMonth(startYearNum, startMonthNum)
+            );
+          })
       : id === 4
         ? startYearNum === endYearNum && startMonthNum === endMonthNum
-          ? selectionsDate.day.filter(day => Number(day) >= startDayNum)
-          : selectionsDate.day.filter(day => Number(day) <= getDaysInMonth(endYearNum, endMonthNum))
-        : selectionsDate.day;
+          ? selectionsDate.day.filter(day => {
+              const d = Number(day);
+              return (
+                d >= startDayNum &&
+                (startYearNum > nowYear || startMonthNum > nowMonth || d >= nowDay)
+              );
+            })
+          : selectionsDate.day.filter(day => {
+              const d = Number(day);
+              return (
+                (endYearNum > nowYear || endMonthNum > nowMonth || d >= nowDay) &&
+                d <= getDaysInMonth(endYearNum, endMonthNum)
+              );
+            })
+        : selectionsDate.day.filter(day => {
+            const d = Number(day);
+            return d >= nowDay;
+          });
 
   return (
     <>

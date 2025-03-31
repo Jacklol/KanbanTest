@@ -41,12 +41,13 @@ export const SearchInputResults = ({
 
   const [competition, setCompetition] = useState();
 
-  const renderResultItem = objectResult => {
+  const renderResultItem = (objectResult, type) => {
     if (objectResult) {
       return objectResult
         .filter(result => !result.deletedAt)
         .map(searchInputResult => (
           <SearchInputResultsItem
+            type={type}
             sport={sport}
             key={searchInputResult.id}
             svg={searchInputResult.svg}
@@ -84,12 +85,12 @@ export const SearchInputResults = ({
     <div className="search-input-results-container-overflow">
       <div className={`search-input-results-container ${noResultsFound() ?? 'no-items'}`}>
         {type ? (
-          renderResultItem(searchInputResults?.[type])
+          renderResultItem(searchInputResults?.[type], type)
         ) : (
           <>
-            {renderResultItem(searchInputResults?.events)}
-            {renderResultItem(searchInputResults?.guides)}
-            {renderResultItem(searchInputResults?.competitions)}
+            {renderResultItem(searchInputResults?.events, 'events')}
+            {renderResultItem(searchInputResults?.guides, 'guides')}
+            {renderResultItem(searchInputResults?.competitions, 'competitions')}
             {sport && renderResultItem(searchInputResults)}
           </>
         )}

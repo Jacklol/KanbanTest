@@ -20,6 +20,7 @@ import { useNavigate } from 'react-router';
 import { Link, useLocation } from 'react-router-dom';
 
 import { cabinetStatusTypes } from '@/new-architecture/constants/types';
+import { registerUserVisit } from '@/api/auth';
 
 const ACTIVE_ID = 100_000_000;
 
@@ -100,8 +101,12 @@ export const SelectProfile = () => {
     }
     navigate('/');
   };
+
   const onClickButtonEnter = () => {
     dispatch(addActiveObjectId({ id: active }));
+    const device = /mobi|android/i.test(navigator.userAgent) ? 'mobile' : 'web';
+    registerUserVisit({ cabinetId: active, device });
+
     if (cabinetType === profileTypes.OBJECT) dispatch(cancelDelete({ id: active }));
     if (cabinetType === profileTypes.COMPETITION) dispatch(cancelDeleteCabinet({ id: active }));
     if (cabinetType === profileTypes.GUIDE) dispatch(cancelDeleteGuideCabinet({ id: active }));

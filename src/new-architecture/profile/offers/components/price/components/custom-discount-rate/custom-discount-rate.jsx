@@ -97,7 +97,7 @@ export const CustomDiscountRate = ({ customRate, index, setCurrentDiscountGroup 
         onClose={() => setShow(false)}
         data={{ vl: interestData.interest }}
         onChange={({ vl }) => handleChangeValue(vl)}
-        value={customRates?.[index]?.value}
+        value={{ vl: customRates?.[index]?.value || '0%' }}
         button
         isLine
       />

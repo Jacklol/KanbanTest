@@ -104,7 +104,7 @@ export const CustomPromotionRate = ({ customRate, index, setCurrentPromotionGrou
           vl: interestData.interest,
         }}
         onChange={({ vl }) => handleChangeValue(vl)}
-        value={currentPromotionGroup.customRates[index]?.value}
+        value={{ vl: currentPromotionGroup.customRates[index]?.value || '0%' }}
         button
         isLine
       />
