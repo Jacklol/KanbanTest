@@ -45,7 +45,7 @@ const CLIENT_SORT_TYPES = {
 };
 
 const OWNER_SORT_TYPES = {
-  FISHING: { label: 'Только игра', value: 'fishing' },
+  FISHING: { label: 'Только рыбалка', value: 'fishing' },
   REST: { label: 'Только отдых', value: 'rest' },
   SERVICE: { label: 'Только услуги', value: 'service' },
 };
@@ -519,7 +519,7 @@ export const ReservationPages = () => {
 
       {sortShow && (
         <DraggableModal
-          style={{ overflowY: 'auto' }}
+          style={{ overflow: 'auto' }}
           isShowClosePopupLine={false}
           onClose={() => setSortShow(false)}
           isLine={false}

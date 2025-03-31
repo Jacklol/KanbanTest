@@ -162,8 +162,6 @@ export const NotificationsPage = () => {
     dispatch(getNotification()).then(() => setIsLoading(false));
   }, []);
 
-  console.log('data', data);
-
   return (
     <>
       {isLoading && <LoaderComponent />}

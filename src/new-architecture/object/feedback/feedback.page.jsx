@@ -104,6 +104,7 @@ export const FeedbackPage = () => {
     <>
       {isLoading === true ? <LoaderComponent /> : null}
       <Main
+        style={{ marginTop: px(60) }}
         banner
         feedback
         title="Оценка"
@@ -112,6 +113,7 @@ export const FeedbackPage = () => {
         light
         withUserId={state?.eventId || object?.id}
         paddingBottom={60}
+        fixed
       >
         {!(
           activeType === profileTypes.OBJECT || activeType === profileTypes.ADMINISTERED_OBJECT
