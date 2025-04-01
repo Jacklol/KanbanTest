@@ -216,7 +216,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
               to={`${auth ? '/select-profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
             >
               {auth &&
-              (id && id !== 100_000_000 && activeType !== profileTypes.ADMINISTERED_PROFILE
+              (id && id !== profile?.id && activeType !== profileTypes.ADMINISTERED_PROFILE
                 ? logo
                 : profile?.id) ? (
                 <div
@@ -224,7 +224,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
                   className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
                 >
                   {(
-                    id && id !== 100_000_000 && activeType !== profileTypes.ADMINISTERED_PROFILE
+                    id && id !== profile?.id && activeType !== profileTypes.ADMINISTERED_PROFILE
                       ? logo
                       : profile?.avatar?.url
                   ) ? (
