@@ -6,14 +6,8 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
-import {
-  addHours,
-  differenceInDays,
-  differenceInHours,
-  differenceInMinutes,
-  format,
-} from 'date-fns';
-import { getTimezoneOffset, toZonedTime } from 'date-fns-tz';
+import { differenceInDays, differenceInHours, differenceInMinutes, format } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
 import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -39,9 +33,9 @@ import { useCompetition } from '../../hooks';
 import { InformationForm } from '../components/information-form/information-form';
 
 export const CompetitionRegistrationEditPage = () => {
-  const [showInformationForm, setShowInformationForm] = useState(false); // form for edit
-  const [hide, setHide] = useState(false); // expand data
-  const [activeIndex, setActiveIndex] = useState(0); // chosen reg
+  const [showInformationForm, setShowInformationForm] = useState(false);
+  const [hide, setHide] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [information, setInformation] = useState();
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -54,7 +48,10 @@ export const CompetitionRegistrationEditPage = () => {
     updateFunction: updateCompetition,
   } = useCompetition();
 
-  const currentCompetition = competitions?.[activeIndex];
+  const sortedCompetitions = (competitions?.length === 0 ? [{}] : [...(competitions || [])])?.sort(
+    (a, b) => a.periodStart.localeCompare(b.periodStart),
+  );
+  const currentCompetition = sortedCompetitions?.[activeIndex];
 
   const registrationStart = toZonedTime(
     currentCompetition?.registrationStart ?? new Date(),
@@ -64,16 +61,22 @@ export const CompetitionRegistrationEditPage = () => {
   const start = toZonedTime(currentCompetition?.periodStart ?? new Date(), 'Europe/Moscow');
   const end = toZonedTime(currentCompetition?.periodEnd ?? new Date(), 'Europe/Moscow');
 
-  const nowAdjusted = toZonedTime(new Date(), 'Europe/Moscow');
+  const calculatePeriod = competition => {
+    const start = toZonedTime(competition?.periodStart ?? new Date(), 'Europe/Moscow');
 
-  const rawDays = competitions ? differenceInDays(start, nowAdjusted) : 0;
-  const rawTotalHours = competitions ? differenceInHours(start, nowAdjusted) : 0;
-  const rawTotalMinutes = competitions ? differenceInMinutes(start, nowAdjusted) : 0;
+    const nowAdjusted = toZonedTime(new Date(), 'Europe/Moscow');
 
-  const days = Math.max(0, rawDays);
-  const hours = Math.max(0, rawTotalHours - days * 24);
-  const minutes = Math.max(0, rawTotalMinutes - (days * 24 * 60 + hours * 60));
-  const year = competitions ? format(start, 'yyyy') : '0000';
+    const rawDays = competitions ? differenceInDays(start, nowAdjusted) : 0;
+    const rawTotalHours = competitions ? differenceInHours(start, nowAdjusted) : 0;
+    const rawTotalMinutes = competitions ? differenceInMinutes(start, nowAdjusted) : 0;
+
+    const days = Math.max(0, rawDays);
+    const hours = Math.max(0, rawTotalHours - days * 24);
+    const minutes = Math.max(0, rawTotalMinutes - (days * 24 * 60 + hours * 60));
+    const year = competitions ? format(start, 'yyyy') : '0000';
+
+    return { days, hours, minutes, year };
+  };
 
   const handleCloseInformationForm = () => {
     setShowInformationForm(false);
@@ -131,72 +134,75 @@ export const CompetitionRegistrationEditPage = () => {
               pagination={{ clickable: true }}
               style={{ height: px(218) }}
             >
-              {(competitions?.length === 0 ? [{}] : competitions)?.map((item, index) => (
-                // eslint-disable-next-line react/no-array-index-key
-                <SwiperSlide key={index}>
-                  <div className="relative" style={{ width: px(270), height: px(218) }}>
-                    <img
-                      src={competition}
-                      alt="card"
-                      style={{ width: px(270), height: px(218), objectFit: 'cover' }}
-                    />
-                    <span
-                      style={{
-                        position: 'absolute',
-                        top: px(105),
-                        left: px(30),
-                        color: 'white',
-                        fontSize: px(32),
-                        lineHeight: px(43),
-                      }}
-                    >
-                      {year}
-                    </span>
-                    <span
-                      style={{
-                        position: 'absolute',
-                        top: px(167),
-                        left: px(12),
-                        color: 'white',
-                        fontSize: px(20),
-                        lineHeight: px(26),
-                        minWidth: px(33),
-                        textAlign: 'center',
-                      }}
-                    >
-                      {days || '000'}
-                    </span>
-                    <span
-                      style={{
-                        position: 'absolute',
-                        top: px(167),
-                        left: px(53),
-                        color: 'white',
-                        fontSize: px(20),
-                        lineHeight: px(26),
-                        minWidth: px(23),
-                        textAlign: 'center',
-                      }}
-                    >
-                      {hours || '00'}
-                    </span>
-                    <span
-                      style={{
-                        position: 'absolute',
-                        top: px(167),
-                        left: px(90),
-                        color: 'white',
-                        fontSize: px(20),
-                        lineHeight: px(26),
-                        minWidth: px(23),
-                        textAlign: 'center',
-                      }}
-                    >
-                      {minutes || '00'}
-                    </span>
-                  </div>
-                </SwiperSlide>
-              ))}
+              {sortedCompetitions?.map((item, index) => {
+                const { days, hours, minutes, year } = calculatePeriod(item);
+                return (
+                  // eslint-disable-next-line react/no-array-index-key
+                  <SwiperSlide key={index}>
+                    <div className="relative" style={{ width: px(270), height: px(218) }}>
+                      <img
+                        src={competition}
+                        alt="card"
+                        style={{ width: px(270), height: px(218), objectFit: 'cover' }}
+                      />
+                      <span
+                        style={{
+                          position: 'absolute',
+                          top: px(105),
+                          left: px(30),
+                          color: 'white',
+                          fontSize: px(32),
+                          lineHeight: px(43),
+                        }}
+                      >
+                        {year}
+                      </span>
+                      <span
+                        style={{
+                          position: 'absolute',
+                          top: px(167),
+                          left: px(12),
+                          color: 'white',
+                          fontSize: px(20),
+                          lineHeight: px(26),
+                          minWidth: px(33),
+                          textAlign: 'center',
+                        }}
+                      >
+                        {days || '000'}
+                      </span>
+                      <span
+                        style={{
+                          position: 'absolute',
+                          top: px(167),
+                          left: px(53),
+                          color: 'white',
+                          fontSize: px(20),
+                          lineHeight: px(26),
+                          minWidth: px(23),
+                          textAlign: 'center',
+                        }}
+                      >
+                        {hours || '00'}
+                      </span>
+                      <span
+                        style={{
+                          position: 'absolute',
+                          top: px(167),
+                          left: px(90),
+                          color: 'white',
+                          fontSize: px(20),
+                          lineHeight: px(26),
+                          minWidth: px(23),
+                          textAlign: 'center',
+                        }}
+                      >
+                        {minutes || '00'}
+                      </span>
+                    </div>
+                  </SwiperSlide>
+                );
+              })}
             </Swiper>
           </div>
         )}

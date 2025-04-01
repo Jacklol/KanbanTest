@@ -274,11 +274,14 @@ export const DiscountInfo = ({ locationType, setDiscount, priceInfo }) => {
                         <div
                           aria-hidden
                           onClick={() => {
-                            if (item.id === 1) setCurrentDiscountGroup({ isCaught: !isCaught });
-                            if (item.id === 2) setCurrentDiscountGroup({ isHelp: !isHelp });
-                            if (item.id === 3)
+                            if (item.id === 1 && caughtValue !== '0%' && caughtValue)
+                              setCurrentDiscountGroup({ isCaught: !isCaught });
+                            if (item.id === 2 && helpValue !== '0%' && helpValue)
+                              setCurrentDiscountGroup({ isHelp: !isHelp });
+                            if (item.id === 3 && withoutNormValue !== '0%' && withoutNormValue)
                               setCurrentDiscountGroup({ isWithoutNorm: !isWithoutNorm });
-                            if (item.id === 4) setCurrentDiscountGroup({ isWithNorm: !isWithNorm });
+                            if (item.id === 4 && withNormValue !== '0%' && withNormValue)
+                              setCurrentDiscountGroup({ isWithNorm: !isWithNorm });
                           }}
                           className={`cursor-pointer ${currentDiscountGroup?.[item.checkedValue] ? 'bg-[#0a84fe]' : 'border-[1px] border-solid border-[#000] bg-white'}`}
                           style={{ width: px(17), height: px(17) }}

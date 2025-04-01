@@ -11,57 +11,34 @@ import { PromotionInfo } from '../promotion-info';
 export const calculatePriceWithDiscount = (currentDiscountGroup, cost, priceInfo) => {
   const promo = [];
 
-  const calculateDiscount = (
-    priceValue,
-    isActive,
-    discountRate,
-    baseCostValue,
-    costDiscountRate,
-  ) => {
-    const value = +priceValue;
+  const calculateDiscount = (priceValue, isActive, discountRate, objectPrice) => {
+    if (!isActive) return 0;
 
-    const costValue =
-      baseCostValue !== '0' && baseCostValue
-        ? +baseCostValue *
-          (costDiscountRate && costDiscountRate !== '0%'
-            ? (100 - +costDiscountRate.slice(0, -1)) / 100
-            : 1)
-        : 0;
+    const value = +priceValue;
     const discountedValue =
       isActive && discountRate && discountRate !== '0%'
         ? value * ((100 - +discountRate.slice(0, -1)) / 100)
         : value;
 
-    return discountedValue + costValue;
+    return discountedValue + objectPrice;
   };
 
-  // Поймал - отпусти
+  const baseObjectPrice = +priceInfo.cost;
+  const objectDiscount = cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1;
+
+  const objectPrice = baseObjectPrice * objectDiscount;
+
   if (priceInfo?.isCaught && priceInfo?.caughtValue && priceInfo.caughtValue !== '0') {
     promo.push(
       calculateDiscount(
         priceInfo.caughtValue,
         currentDiscountGroup.isCaught,
         currentDiscountGroup.caughtValue,
-        priceInfo.cost,
-        cost,
+        objectPrice,
       ),
     );
   }
 
-  // // Помощник
-  // if (priceInfo?.isHelp && priceInfo?.helpValue && priceInfo.helpValue !== '0') {
-  //   promo.push(
-  //     calculateDiscount(
-  //       priceInfo.helpValue,
-  //       currentDiscountGroup.isHelp,
-  //       currentDiscountGroup.helpValue,
-  //       priceInfo.cost,
-  //       cost,
-  //     ),
-  //   );
-  // }
-
-  // Без нормы
   if (
     priceInfo?.isWithoutNorm &&
     priceInfo?.withoutNormValue &&
@@ -72,26 +49,22 @@ export const calculatePriceWithDiscount = (currentDiscountGroup, cost, priceInfo
         priceInfo.withoutNormValue,
         currentDiscountGroup.isWithoutNorm,
         currentDiscountGroup.withoutNormValue,
-        priceInfo.cost,
-        cost,
+        objectPrice,
       ),
     );
   }
 
-  // С нормой
   if (priceInfo?.isWithNorm && priceInfo?.withNormValue && priceInfo.withNormValue !== '0') {
     promo.push(
       calculateDiscount(
         priceInfo.withNormValue,
         currentDiscountGroup.isWithNorm,
         currentDiscountGroup.withNormValue,
-        priceInfo.cost,
-        cost,
+        objectPrice,
       ),
     );
   }
 
-  // Custom rates
   if (currentDiscountGroup.customRates && priceInfo?.customRates) {
     currentDiscountGroup.customRates.forEach(cr => {
       const customRateItem = priceInfo.customRates.find(item => item.name === cr.name);
@@ -101,137 +74,76 @@ export const calculatePriceWithDiscount = (currentDiscountGroup, cost, priceInfo
         customRateItem.value &&
         customRateItem.value !== '0'
       ) {
-        promo.push(
-          calculateDiscount(customRateItem.value, cr.checked, cr.value, priceInfo.cost, cost),
-        );
+        promo.push(calculateDiscount(customRateItem.value, cr.checked, cr.value, objectPrice));
       }
     });
   }
 
-  const customRatesValues = (priceInfo?.customRates || []).map(cr =>
-    Number(cr.checked && Number(cr.value)),
-  );
-
-  if (
-    priceInfo?.cost &&
-    priceInfo.cost !== '0' &&
-    !priceInfo?.isCaught &&
-    !priceInfo?.isHelp &&
-    !priceInfo?.isWithNorm &&
-    !priceInfo?.isWithoutNorm &&
-    customRatesValues.every(value => value === 0)
-  ) {
-    const baseCost = +priceInfo.cost;
-    const costFactor = cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1;
-    promo.push(baseCost * costFactor);
-  }
-
-  return promo.length > 0 ? Math.min(...promo) : 0;
-};
-
-export const calculatePriceWithPromotion = (
-  currentPromotionGroup,
-  promotionPercentage,
-  priceInfo,
-) => {
-  const promo = [];
-
-  const getCostContribution = () => {
-    if (priceInfo?.cost && priceInfo.cost !== '0') {
-      return (
-        +priceInfo.cost *
-        (promotionPercentage && promotionPercentage !== '0%'
-          ? (100 - +promotionPercentage.slice(0, -1)) / 100
-          : 1)
-      );
+  if (cost !== '0%' && objectPrice) {
+    const rates = [];
+    if (
+      priceInfo?.isCaught &&
+      priceInfo.caughtValue &&
+      priceInfo.caughtValue !== '0' &&
+      !currentDiscountGroup?.isCaught
+    ) {
+      rates.push(priceInfo.caughtValue);
     }
-    return 0;
-  };
+    if (
+      priceInfo?.isHelp &&
+      priceInfo.helpValue &&
+      priceInfo.helpValue !== '0' &&
+      !currentDiscountGroup?.isHelp
+    ) {
+      rates.push(priceInfo.helpValue);
+    }
+    if (
+      priceInfo?.isWithoutNorm &&
+      priceInfo.withoutNormValue &&
+      priceInfo.withoutNormValue !== '0' &&
+      !currentDiscountGroup?.isWithoutNorm
+    ) {
+      rates.push(priceInfo.withoutNormValue);
+    }
+    if (
+      priceInfo?.isWithNorm &&
+      priceInfo.withNormValue &&
+      priceInfo.withNormValue !== '0' &&
+      !currentDiscountGroup?.isWithNorm
+    ) {
+      rates.push(priceInfo.withNormValue);
+    }
 
-  const computeValue = (value, activeFlag, discountValue) => {
-    const base = +value;
-    const costContribution = getCostContribution();
-    return activeFlag && discountValue && discountValue !== '0%'
-      ? base * ((100 - +discountValue.slice(0, -1)) / 100) + costContribution
-      : base + costContribution;
-  };
+    if (currentDiscountGroup.customRates && priceInfo?.customRates) {
+      priceInfo.customRates.forEach(customRate => {
+        const discountCustomRate = currentDiscountGroup.customRates.find(
+          cr => cr.name === customRate.name,
+        );
 
-  if (priceInfo?.isCaught && priceInfo.caughtValue && priceInfo.caughtValue !== '0') {
-    promo.push(
-      computeValue(
-        priceInfo.caughtValue,
-        currentPromotionGroup.isCaught,
-        currentPromotionGroup.caughtValue,
-      ),
-    );
+        if (
+          customRate &&
+          customRate?.checked &&
+          customRate?.value &&
+          customRate?.value !== '0' &&
+          !discountCustomRate?.checked
+        ) {
+          rates.push(+customRate.value);
+        }
+      });
+    }
+
+    if (rates.length > 0) {
+      const minRate = Math.min(...rates);
+      promo.push(objectPrice + minRate);
+    }
   }
 
-  // if (priceInfo?.isHelp && priceInfo.helpValue && priceInfo.helpValue !== '0') {
-  //   promo.push(
-  //     computeValue(
-  //       priceInfo.helpValue,
-  //       currentPromotionGroup.isHelp,
-  //       currentPromotionGroup.helpValue,
-  //     ),
-  //   );
-  // }
+  const filteredPromo = promo.filter(value => value > 0);
 
-  if (
-    priceInfo?.isWithoutNorm &&
-    priceInfo.withoutNormValue &&
-    priceInfo.withoutNormValue !== '0'
-  ) {
-    promo.push(
-      computeValue(
-        priceInfo.withoutNormValue,
-        currentPromotionGroup.isWithoutNorm,
-        currentPromotionGroup.withoutNormValue,
-      ),
-    );
-  }
-
-  if (priceInfo?.isWithNorm && priceInfo.withNormValue && priceInfo.withNormValue !== '0') {
-    promo.push(
-      computeValue(
-        priceInfo.withNormValue,
-        currentPromotionGroup.isWithNorm,
-        currentPromotionGroup.withNormValue,
-      ),
-    );
-  }
-
-  if (currentPromotionGroup?.customRates) {
-    currentPromotionGroup.customRates.forEach(cr => {
-      const priceCustomRate = priceInfo?.customRates?.find(item => item.name === cr.name);
-      if (priceCustomRate?.checked && priceCustomRate.value && priceCustomRate.value !== '0') {
-        promo.push(computeValue(priceCustomRate.value, cr.checked, cr.value));
-      }
-    });
-  }
-
-  const customRatesValues = (currentPromotionGroup?.customRates || []).map(cr => {
-    if (cr.checked) return Number(cr.value);
-  });
-
-  if (
-    priceInfo?.cost &&
-    priceInfo.cost !== '0' &&
-    !priceInfo?.isCaught &&
-    !priceInfo?.isHelp &&
-    !priceInfo?.isWithNorm &&
-    !priceInfo?.isWithoutNorm &&
-    customRatesValues.every(value => value === 0)
-  ) {
-    const baseCost = +priceInfo.cost;
-    promo.push(
-      promotionPercentage && promotionPercentage !== '0%'
-        ? baseCost * ((100 - +promotionPercentage.slice(0, -1)) / 100)
-        : baseCost,
-    );
-  }
-
-  return promo.length > 0 ? Math.min(...promo) : 0;
+  return filteredPromo.length > 0 ? Math.min(...filteredPromo) : 0;
 };
+
+export const calculatePriceWithPromotion = calculatePriceWithDiscount;
 
 export const PriceRate = ({
   priceInfo,

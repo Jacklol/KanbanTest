@@ -216,6 +216,9 @@ export const PromotionInfo = ({ locationType, setPromotion, priceInfo }) => {
     },
   ];
 
+  console.log('caughtValue', caughtValue);
+  
+
   return (
     <>
       <div style={{ marginBottom: px(20) }}>

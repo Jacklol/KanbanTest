@@ -746,19 +746,12 @@ export const GuidePage = () => {
                             </a>
                           )}
                           {cabinet?.contact?.telegramLink && (
-                            <a
-                              id="contacts"
-                              href={cabinet?.contact?.telegramLink}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              <Icon
-                                width={px(51)}
-                                height={px(51)}
-                                viewBox="0 0 51 51"
-                                type={TypesIcon.TELEGRAM}
-                              />
-                            </a>
+                            <Icon
+                              width={px(51)}
+                              height={px(51)}
+                              viewBox="0 0 51 51"
+                              type={TypesIcon.TELEGRAM}
+                            />
                           )}
                           {cabinet?.contact?.viberLink && (
                             <a href={cabinet?.contact?.viberLink} target="_blank" rel="noreferrer">
