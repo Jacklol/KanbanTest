@@ -10,8 +10,7 @@ import { Checkbox } from '@components/checkbox';
 import { Search } from '@components/search';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { areIntervalsOverlapping, differenceInDays, format, isAfter, set } from 'date-fns';
-import { toZonedTime } from 'date-fns-tz';
+import { areIntervalsOverlapping, differenceInDays, format } from 'date-fns';
 import moment from 'moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
@@ -30,6 +29,12 @@ import {
   parsePromotionsAndDiscounts,
   parseTariffPrices,
 } from '@/new-architecture/booking/components/sector-selection/helpers/pricesAndSalesHelper';
+import {
+  addGapForHourTariff,
+  addReservationIfTodayTariffEnded,
+  parseReservationsForCorrectTimezone,
+  parseReservationsForIntersectionWithService,
+} from '@/new-architecture/booking/components/sector-selection/helpers/reservations';
 import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
 import iconModeHelper from '@/new-architecture/booking/shared/icon-mode/icon-mode-helper';
 import { placeTypes } from '@/new-architecture/constants/types';
@@ -660,13 +665,17 @@ export const SectorSelection = () => {
                 const selectedHour = allRatesHour?.find(
                   item => item.groupId === selectedSector?.priceId,
                 );
-
                 if (selectedSector) {
                   sectors = [];
                   const splitInterval = (start, end, step) => {
                     const result = [];
                     const startMoment = moment(start, FORMAT_TIME);
                     const endMoment = moment(end, FORMAT_TIME);
+                    if (start === end) {
+                      const startMomentHours = startMoment.get('hours');
+                      const previousHour = startMomentHours === 0 ? 23 : startMomentHours - 1;
+                      endMoment.set('hours', previousHour).set('minutes', 59);
+                    }
 
                     const selectedDate = calendarData.startDate
                       ? moment(calendarData.startDate).startOf('day')
@@ -1057,42 +1066,11 @@ export const SectorSelection = () => {
       };
     });
 
-  const addReservationIfTodayTariffEnded = currentReservations => {
-    const todayInObjectTime = toZonedTime(new Date(), timeZone);
-    const selectedSection = locationSelected?.prices.find(
-      item => item.id === selectedSector?.priceId,
-    );
-    const { periodStart, periodEnd } =
-      selectedSection?.rates?.find(item => item.type === filterData?.seletedTariff?.type) || {};
-    if (periodStart && periodEnd) {
-      const tariffEndPeriod = set(todayInObjectTime, {
-        hours: periodEnd.slice(0, 2),
-        minutes: periodEnd.slice(-2),
-        seconds: '00',
-      });
-      if (isAfter(todayInObjectTime, tariffEndPeriod)) {
-        const tariffStartPeriod = set(todayInObjectTime, {
-          hours: periodStart.slice(0, 2),
-          minutes: periodStart.slice(-2),
-          seconds: '00',
-        });
-
-        const reservationForToday = {
-          id: selectedSector?.id,
-          startDate: tariffStartPeriod.toISOString(),
-          endDate: tariffEndPeriod.toISOString(),
-          type: ReservetionsTypes.DEFAULT,
-        };
-        const newReservations = [...currentReservations];
-        newReservations.push(reservationForToday);
-        return newReservations;
-      }
-    }
-    return currentReservations;
-  };
-
   const reservations = useMemo(() => {
     const { data } = objectReservations ?? {};
+
+    const selectedTariff = filterData?.seletedTariff?.type;
+    const currentPageType = selectedSections?.[0].type;
 
     const filteredData = data?.filter(item => {
       if (
@@ -1111,44 +1089,26 @@ export const SectorSelection = () => {
       return false;
     });
 
-    let reservationsWithTimezone = filteredData?.map(reservation => {
-      const { startDate, endDate } = reservation;
-      if (startDate && endDate) {
-        const parsedStartDate = toZonedTime(startDate, timeZone).toString();
-        const parsedEndDate = toZonedTime(endDate, timeZone).toString();
-        return {
-          ...reservation,
-          startDate: parsedStartDate,
-          endDate: parsedEndDate,
-        };
-      }
-    });
-
-    const currentPageType = selectedSections?.[0].type;
-
-    if (currentPageType === LocationTypes.SERVICE) {
-      reservationsWithTimezone = reservationsWithTimezone?.filter(
-        reservation => reservation.sections[0].type === LocationTypes.SERVICE,
-      );
-    } else if (
-      currentPageType === LocationTypes.FISHING ||
-      currentPageType === LocationTypes.REST
-    ) {
-      reservationsWithTimezone = reservationsWithTimezone?.filter(
-        reservation =>
-          reservation.sections[0].type === LocationTypes.FISHING ||
-          reservation.sections[0].type === LocationTypes.REST,
-      );
-    }
-
-    reservationsWithTimezone = addReservationIfTodayTariffEnded(reservationsWithTimezone);
+    let currentReservations = parseReservationsForCorrectTimezone(filteredData, timeZone);
+    currentReservations = parseReservationsForIntersectionWithService(
+      currentReservations,
+      currentPageType,
+    );
+    currentReservations = addReservationIfTodayTariffEnded(
+      currentReservations,
+      selectedTariff,
+      locationSelected,
+      selectedSector,
+      timeZone,
+    );
+    currentReservations = addGapForHourTariff(currentReservations, selectedTariff);
 
     const sectors = multySelectSectors?.length ? multySelectSectors : [selectedSector];
     // eslint-disable-next-line unicorn/no-array-for-each
     sectors.forEach(sector => {
       const { sectionAllowance } = sector || {};
       if (sectionAllowance?.isOpen) {
-        reservationsWithTimezone?.push(
+        currentReservations?.push(
           {
             id: sector?.id,
             startDate: moment().subtract(1, 'day').toISOString(),
@@ -1164,7 +1124,7 @@ export const SectorSelection = () => {
         );
       }
       if (sectionAllowance?.isBlocked) {
-        reservationsWithTimezone?.push({
+        currentReservations?.push({
           id: sector?.id,
           startDate: sectionAllowance?.blockStart,
           endDate: sectionAllowance?.blockEnd,
@@ -1189,9 +1149,9 @@ export const SectorSelection = () => {
     if (
       data &&
       (selectedSector?.id || multySelectSectors?.length > 0) &&
-      reservationsWithTimezone.length > 0
+      currentReservations.length > 0
     ) {
-      return getReservationItem(reservationsWithTimezone);
+      return getReservationItem(currentReservations);
     }
 
     return [];
@@ -1259,14 +1219,12 @@ export const SectorSelection = () => {
       startDate !== null &&
       endDate !== null &&
       (item?.time?.id || item?.time?.id === 0) &&
-      reservationsOnSelectedDate.some(reservation => {
-        const reservationStartTime = toZonedTime(reservation.startDate, timeZone);
-        const reservationEndTime = toZonedTime(reservation.endDate, timeZone);
-        return areIntervalsOverlapping(
-          { start: reservationStartTime, end: reservationEndTime },
+      reservationsOnSelectedDate.some(reservation =>
+        areIntervalsOverlapping(
+          { start: reservation.startDate, end: reservation.endDate },
           selectedCalendarPeriod,
-        );
-      });
+        ),
+      );
 
     return (
       <Sector
@@ -1939,17 +1897,17 @@ export const SectorSelection = () => {
   const disabledDays = useMemo(() => {
     const allowanceSectionGroups = selectedSector?.sectionAllowance;
     if (allowanceSectionGroups) {
-      const disabledDays = [];
+      const newDisabledDays = [];
       const { weekends, workdays } = allowanceSectionGroups;
       if (weekends && workdays) {
         const formattedWeekends = rotateArrayOnStepFurther(weekends);
         const formattedWorkdays = rotateArrayOnStepFurther(workdays);
         for (const [index, weekend] of formattedWeekends.entries()) {
           if (!weekend && !formattedWorkdays?.[index]) {
-            disabledDays.push(index);
+            newDisabledDays.push(index);
           }
         }
-        return disabledDays.length > 0 ? disabledDays : null;
+        return newDisabledDays.length > 0 ? newDisabledDays : null;
       }
     }
     return null;

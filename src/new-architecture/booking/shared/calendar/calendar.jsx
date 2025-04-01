@@ -376,7 +376,6 @@ export const Calendar = ({
             start: event.canBookFirstDay ? event.startDate : noTime(event.startDate),
             end: event.canBookLastDay ? event.endDate : noTime(addDays(event.endDate, 1)),
           };
-
           return areIntervalsOverlapping(selectedInterval, eventInterval);
         });
       }
