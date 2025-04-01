@@ -666,9 +666,9 @@ export const ObjectForm = ({ object }) => {
               error={!linksValid?.whatsapp}
               textOpacity={50}
               title="Ссылка на чат в WhatsApp"
-              placeholder="https://api.whatsapp.com/send?phone=0000000"
+              placeholder="https://api.whatsapp.com/send?phone=70000000000"
               placeholderOpacity
-              className="placeholder:text-[10px]"
+              className="placeholder:text-[9px]"
             />
             <StyledInput
               isBorder
@@ -693,7 +693,7 @@ export const ObjectForm = ({ object }) => {
               textOpacity={50}
               placeholder="https://t.me/username"
               placeholderOpacity
-              className="placeholder:text-[10px]"
+              className="placeholder:text-[9px]"
             />
             <StyledInput
               isBorder
@@ -716,9 +716,9 @@ export const ObjectForm = ({ object }) => {
               error={!linksValid?.viber}
               title="Ссылка на чат в Viber"
               textOpacity={50}
-              placeholder="https://www.viber.com/viber://chat?number=+0000000"
+              placeholder="https://www.viber.com/viber://chat?number=+70000000000"
               placeholderOpacity
-              className="placeholder:text-[10px]"
+              className="placeholder:text-[9px]"
             />
             <StyledInput
               isBorder
