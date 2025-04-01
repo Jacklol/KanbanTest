@@ -10,7 +10,7 @@ import { Checkbox } from '@components/checkbox';
 import { Search } from '@components/search';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { areIntervalsOverlapping, differenceInDays, format } from 'date-fns';
+import { areIntervalsOverlapping, differenceInDays, format, isAfter, set } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -230,6 +230,8 @@ export const SectorSelection = () => {
     [selectedLocationId, locations],
   );
 
+  const timeZone = useMemo(() => locationSelected?.timeZone, [locationSelected]) || 'Europe/Moscow';
+
   const allRates = useMemo(
     () => locationSelected?.prices?.flatMap(({ rates }) => rates),
     [locationSelected],
@@ -341,7 +343,6 @@ export const SectorSelection = () => {
             const selectedPriceData = locationSelected?.prices
               .find(item => item.id === section.priceId)
               ?.rates?.find(item => item.type === filterData?.seletedTariff?.type);
-
             const sectionFormated = mapSectorToFields(section, locations, selectedLocationId);
 
             /**
@@ -420,8 +421,6 @@ export const SectorSelection = () => {
             const sectionDiscount = discountArray?.find(
               item => item.type === filterData?.seletedTariff?.type,
             );
-
-            const timeZone = locationSelected?.timeZone || 'Europe/Moscow';
 
             const selectedTariff = filterData?.configTariff;
 
@@ -1058,6 +1057,40 @@ export const SectorSelection = () => {
       };
     });
 
+  const addReservationIfTodayTariffEnded = currentReservations => {
+    const todayInObjectTime = toZonedTime(new Date(), timeZone);
+    const selectedSection = locationSelected?.prices.find(
+      item => item.id === selectedSector?.priceId,
+    );
+    const { periodStart, periodEnd } =
+      selectedSection?.rates?.find(item => item.type === filterData?.seletedTariff?.type) || {};
+    if (periodStart && periodEnd) {
+      const tariffEndPeriod = set(todayInObjectTime, {
+        hours: periodEnd.slice(0, 2),
+        minutes: periodEnd.slice(-2),
+        seconds: '00',
+      });
+      if (isAfter(todayInObjectTime, tariffEndPeriod)) {
+        const tariffStartPeriod = set(todayInObjectTime, {
+          hours: periodStart.slice(0, 2),
+          minutes: periodStart.slice(-2),
+          seconds: '00',
+        });
+
+        const reservationForToday = {
+          id: selectedSector?.id,
+          startDate: tariffStartPeriod.toISOString(),
+          endDate: tariffEndPeriod.toISOString(),
+          type: ReservetionsTypes.DEFAULT,
+        };
+        const newReservations = [...currentReservations];
+        newReservations.push(reservationForToday);
+        return newReservations;
+      }
+    }
+    return currentReservations;
+  };
+
   const reservations = useMemo(() => {
     const { data } = objectReservations ?? {};
 
@@ -1081,7 +1114,6 @@ export const SectorSelection = () => {
     let reservationsWithTimezone = filteredData?.map(reservation => {
       const { startDate, endDate } = reservation;
       if (startDate && endDate) {
-        const timeZone = locationSelected?.timeZone || 'Europe/Moscow';
         const parsedStartDate = toZonedTime(startDate, timeZone).toString();
         const parsedEndDate = toZonedTime(endDate, timeZone).toString();
         return {
@@ -1109,10 +1141,9 @@ export const SectorSelection = () => {
       );
     }
 
-    // eslint-disable-next-line no-restricted-syntax
+    reservationsWithTimezone = addReservationIfTodayTariffEnded(reservationsWithTimezone);
 
     const sectors = multySelectSectors?.length ? multySelectSectors : [selectedSector];
-
     // eslint-disable-next-line unicorn/no-array-for-each
     sectors.forEach(sector => {
       const { sectionAllowance } = sector || {};
@@ -1171,6 +1202,8 @@ export const SectorSelection = () => {
     isUserOwnerObject,
     navigate,
     selectedSections,
+    filterData?.seletedTariff?.type,
+    locationSelected,
   ]);
 
   const reservationsOnSelectedDate = useMemo(() => {
@@ -1221,7 +1254,6 @@ export const SectorSelection = () => {
       end: moment(endDate).set('hours', sectorTimeEnd).set('minutes', '00').toDate(),
     };
 
-    const timeZone = locationSelected?.timeZone || 'Europe/Moscow';
     const isTimeAlreadyReserved =
       filterData?.seletedTariff.type === PeriodType.HOUR &&
       startDate !== null &&
@@ -2106,6 +2138,7 @@ export const SectorSelection = () => {
                   events={reservations}
                   showCalendar={isShowCalendar && !showCalendarModal}
                   disabledDays={disabledDays}
+                  timeZone={timeZone}
                 >
                   {isShowSectors && (
                     <div>
