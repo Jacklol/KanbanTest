@@ -421,6 +421,7 @@ export const Access = ({ locationCategory }) => {
 
         <div className="container" style={{ marginBottom: px(22) }}>
           <Dropdown
+            visibleItemsCount={2}
             key={selectedLocationId}
             items={locations?.map(({ name: label, id: value }) => ({ label, value }))}
             // eslint-disable-next-line unicorn/consistent-destructuring
