@@ -161,7 +161,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
       onClick={onClick}
       onKeyDown={onClick}
     >
-      {promotion !== 0 && (
+      {sector.promotion !== 0 && (
         <div style={{ left: px(-5), top: px(-5) }} className="absolute">
           <svg
             xmlns="http://www.w3.org/2000/svg"
