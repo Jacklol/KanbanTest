@@ -7,9 +7,10 @@ import { parseMarkdown, px } from '../../new-architecture/utils';
 export const TermsAndConditionsPage = () => {
   const [data, setData] = useState();
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation();
   const handleClose = () => {
-    navigate(-1);
+    const previousPath = state?.from || '/';
+    navigate(previousPath);
   };
 
   useEffect(() => {
