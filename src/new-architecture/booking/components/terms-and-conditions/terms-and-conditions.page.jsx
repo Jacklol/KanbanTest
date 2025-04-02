@@ -7,7 +7,6 @@ import { Header } from '../../shared/header';
 
 export const TermsAndConditions = () => {
   const location = useLocation();
-  const { pathname } = location;
   const navigate = useNavigate();
   const {
     data: { object },
@@ -18,10 +17,6 @@ export const TermsAndConditions = () => {
     const previousPath = state?.from || '/';
     navigate(previousPath);
   };
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
 
   return (
     <main>
