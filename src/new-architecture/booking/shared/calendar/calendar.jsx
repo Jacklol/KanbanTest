@@ -8,11 +8,9 @@ import {
   addHours,
   addMinutes,
   addMonths,
-  areIntervalsOverlapping,
   differenceInDays,
   endOfMonth,
   endOfWeek,
-  getDay,
   getDaysInMonth,
   isEqual,
   isWithinInterval,
@@ -25,13 +23,10 @@ import { toZonedTime } from 'date-fns-tz';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { PeriodType } from '@/new-architecture/booking/constants/types';
-import { useBooking } from '@/new-architecture/booking/hooks';
-
 import { useDidMountEffect } from '../../../hooks';
 import { numberPx, px } from '../../../utils';
 import { Day } from './components';
-import { noTime } from './utils';
+import { isDayDisabledBecauseNotAllowed, isDayDisabledBecauseReservation, noTime } from './utils';
 
 const WEEKDAYS = [
   'Понедельник',
@@ -80,6 +75,7 @@ export const Calendar = ({
   noSeleclionArc,
   disabledDays, // Дни недели, заблокированные для выбор (потому что их нет ни в выходных ни в рабочих днях) Первый элемент в массиве - воскресенье
   timeZone, // Таймзона обьекта
+  selectedTariffType, // Выбранный тариф
 }) => {
   const wrapperRef = useRef(null);
   const [monthsSwiper, setMonthsSwiper] = useState(null);
@@ -342,42 +338,23 @@ export const Calendar = ({
     [multiple, isNextDay, startDate, endDate],
   );
 
-  const isDayDisabledBecauseNotAllowed = date => !!disabledDays?.includes(getDay(date));
-
   // неправильно, отсортировать по секторам
   const isDayDisabled = useCallback(
     ({ events: dayEvents, nextDayEvents, date }) => {
-      if (isDayDisabledBecauseNotAllowed(date)) return true;
+      if (isDayDisabledBecauseNotAllowed(date, disabledDays)) return true;
       if (disableReservedDates) {
         if (differenceInDays(date, today) < 0 && disablePreviousDates) return true;
         const currentEvents = isNextDay ? [...dayEvents, ...nextDayEvents] : dayEvents;
-        return currentEvents.some(event => {
-          /*
-          if (ownerView && event.canOwnerBook) {
-            return false;
-          }
-          */
-
-          const selectedInterval = {
-            start: new Date(
-              date.getFullYear(),
-              date.getMonth(),
-              date.getDate(),
-              startHours,
-              startMinutes,
-            ),
-            end: addDays(
-              new Date(date.getFullYear(), date.getMonth(), date.getDate(), endHours, endMinutes),
-              isNextDay ? 1 : 0,
-            ),
-          };
-
-          const eventInterval = {
-            start: event.canBookFirstDay ? event.startDate : noTime(event.startDate),
-            end: event.canBookLastDay ? event.endDate : noTime(addDays(event.endDate, 1)),
-          };
-          return areIntervalsOverlapping(selectedInterval, eventInterval);
-        });
+        return isDayDisabledBecauseReservation(
+          date,
+          currentEvents,
+          isNextDay,
+          startHours,
+          startMinutes,
+          endHours,
+          endMinutes,
+          selectedTariffType,
+        );
       }
       return false;
     },
