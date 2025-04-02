@@ -5,7 +5,7 @@ import { ru } from 'date-fns/locale';
 import { toZonedTime } from 'date-fns-tz';
 import React from 'react';
 
-export const ReservationListBlockItem = ({ reservation, onClick }) => {
+export const ReservationListBlockItem = ({ reservation, onClick, style }) => {
   const { startDate, endDate, avatar, name, sector, timeZone } = reservation;
 
   const ISOToZonedTime = date => (timeZone ? toZonedTime(date, timeZone) : new Date(date));
@@ -21,6 +21,7 @@ export const ReservationListBlockItem = ({ reservation, onClick }) => {
         padding: `${px(16)} ${px(7)} ${px(11)} ${px(7)}`,
         border: `${px(1)} solid #444444`,
         borderRadius: px(12),
+        ...style,
       }}
       onClick={() => (typeof onClick === 'function' ? onClick(reservation) : null)}
     >
