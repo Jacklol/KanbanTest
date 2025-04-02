@@ -9,7 +9,7 @@ const NotificationTypeReservation = ({ item }) => {
 
   return (
     <div className="flex w-full flex-col items-start justify-start" style={{ gap: px(20) }}>
-      <p style={{ textTransform: 'uppercase' }}>{title}</p>
+      {title && <p style={{ textTransform: 'uppercase' }}>{title}</p>}
       {message && <p>{message}</p>}
       <div className="flex w-full flex-col items-start justify-start">
         <p className="w-full break-words">

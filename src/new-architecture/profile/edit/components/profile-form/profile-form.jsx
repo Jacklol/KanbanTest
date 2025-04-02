@@ -618,7 +618,7 @@ export const ProfileForm = ({ profile }) => {
             >
               <StyledInput
                 title="WhatsApp"
-                placeholder="https://api.whatsapp.com/send?phone=0000000"
+                placeholder="https://api.whatsapp.com/send?phone=70000000000"
                 value={fields?.socials?.whatsupLink}
                 onChange={e => {
                   const { value } = e.target;
@@ -637,7 +637,7 @@ export const ProfileForm = ({ profile }) => {
                 error={!linksValid?.whatsapp}
                 textOpacity={50}
                 placeholderOpacity={50}
-                className="placeholder:text-[10px]"
+                className="placeholder:text-[9px]"
               />
               <StyledInput
                 title="Telegram"
@@ -660,11 +660,11 @@ export const ProfileForm = ({ profile }) => {
                 isMarginBottom
                 textOpacity={50}
                 placeholderOpacity={50}
-                className="placeholder:text-[10px]"
+                className="placeholder:text-[9px]"
               />
               <StyledInput
                 title="Viber"
-                placeholder="https://www.viber.com/viber://chat?number=+0000000"
+                placeholder="https://www.viber.com/viber://chat?number=+70000000000"
                 value={fields?.socials?.viberLink}
                 onChange={e => {
                   const { value } = e.target;
@@ -683,7 +683,7 @@ export const ProfileForm = ({ profile }) => {
                 error={!linksValid?.viber}
                 textOpacity={50}
                 placeholderOpacity={50}
-                className="placeholder:text-[10px]"
+                className="placeholder:text-[9px]"
               />
             </div>
             <div

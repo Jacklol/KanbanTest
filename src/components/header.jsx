@@ -63,7 +63,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
 
   const golfButtonNavigate =
-    id === 100_000_000 || id === undefined || activeType === profileTypes.ADMINISTERED_PROFILE
+    id === profile?.id || id === undefined || activeType === profileTypes.ADMINISTERED_PROFILE
       ? '/'
       : activeType === profileTypes.OBJECT || activeType === profileTypes.ADMINISTERED_OBJECT
         ? `/object/${id}`
@@ -236,7 +236,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
                         borderRadius: px(40),
                       }}
                       src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
-                        id && id !== 100_000_000 && activeType !== profileTypes.ADMINISTERED_PROFILE
+                        id && id !== profile?.id && activeType !== profileTypes.ADMINISTERED_PROFILE
                           ? logo
                           : profile?.avatar?.url
                       }`}

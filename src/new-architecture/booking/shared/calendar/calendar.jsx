@@ -16,12 +16,12 @@ import {
   getDaysInMonth,
   isEqual,
   isWithinInterval,
-  setHours,
   startOfMonth,
   startOfWeek,
   subDays,
   subMonths,
 } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
@@ -79,6 +79,7 @@ export const Calendar = ({
   disableReservedDates = true, // Блокировка дат, занятых в бронировании
   noSeleclionArc,
   disabledDays, // Дни недели, заблокированные для выбор (потому что их нет ни в выходных ни в рабочих днях) Первый элемент в массиве - воскресенье
+  timeZone, // Таймзона обьекта
 }) => {
   const wrapperRef = useRef(null);
   const [monthsSwiper, setMonthsSwiper] = useState(null);
@@ -99,7 +100,11 @@ export const Calendar = ({
     value?.endDate?.getFullYear?.(),
   ]);
 
-  const today = useMemo(() => noTime(new Date()), []);
+  const todayInClientTimezone = new Date();
+  const today = useMemo(
+    () => noTime(timeZone ? toZonedTime(todayInClientTimezone, timeZone) : todayInClientTimezone),
+    [todayInClientTimezone],
+  );
 
   const [startHours, startMinutes, endHours, endMinutes] = useMemo(
     () => [
@@ -136,7 +141,7 @@ export const Calendar = ({
   const months = useMemo(
     () =>
       Array.from({ length: monthsUpForward + monthsBackward }).map((_, index) => {
-        const startingDate = subMonths(today, monthsBackward);
+        const startingDate = subMonths(todayInClientTimezone, monthsBackward);
         const currentMonth = startingDate.getMonth();
         const monthNumber = (index + currentMonth) % MONTHS.length;
         const year = Number.parseInt(
@@ -178,12 +183,18 @@ export const Calendar = ({
           days,
         };
       }),
-    [today, JSON.stringify(events)],
+    [todayInClientTimezone, JSON.stringify(events)],
   );
 
   const monthsByWeeks = useMemo(() => {
-    const startingDate = addDays(startOfWeek(startOfMonth(subMonths(today, monthsBackward))), 1);
-    const endingDate = addDays(endOfWeek(endOfMonth(addMonths(today, monthsUpForward))), 1);
+    const startingDate = addDays(
+      startOfWeek(startOfMonth(subMonths(todayInClientTimezone, monthsBackward))),
+      1,
+    );
+    const endingDate = addDays(
+      endOfWeek(endOfMonth(addMonths(todayInClientTimezone, monthsUpForward))),
+      1,
+    );
 
     const days = Array.from(
       { length: differenceInDays(endingDate, startingDate) + 1 },
@@ -236,7 +247,7 @@ export const Calendar = ({
       month.weeks.push(c);
       return a;
     }, []);
-  }, [today, JSON.stringify(events)]);
+  }, [todayInClientTimezone, JSON.stringify(events)]);
 
   const jumpToDate = useCallback(
     (date, smooth = true) => {
@@ -335,39 +346,42 @@ export const Calendar = ({
 
   // неправильно, отсортировать по секторам
   const isDayDisabled = useCallback(
-    ({ events: dayEvents, nextDayEvents, date }) =>
-      isDayDisabledBecauseNotAllowed(date) ||
-      (disableReservedDates &&
-        ((differenceInDays(date, today) < 0 && disablePreviousDates) ||
-          (isNextDay ? [...dayEvents, ...nextDayEvents] : dayEvents).some(event => {
-            /*
-            if (ownerView && event.canOwnerBook) {
-              return false;
-            }
-            */
+    ({ events: dayEvents, nextDayEvents, date }) => {
+      if (isDayDisabledBecauseNotAllowed(date)) return true;
+      if (disableReservedDates) {
+        if (differenceInDays(date, today) < 0 && disablePreviousDates) return true;
+        const currentEvents = isNextDay ? [...dayEvents, ...nextDayEvents] : dayEvents;
+        return currentEvents.some(event => {
+          /*
+          if (ownerView && event.canOwnerBook) {
+            return false;
+          }
+          */
 
-            const selectedInterval = {
-              start: new Date(
-                date.getFullYear(),
-                date.getMonth(),
-                date.getDate(),
-                startHours,
-                startMinutes,
-              ),
-              end: addDays(
-                new Date(date.getFullYear(), date.getMonth(), date.getDate(), endHours, endMinutes),
-                isNextDay ? 1 : 0,
-              ),
-            };
+          const selectedInterval = {
+            start: new Date(
+              date.getFullYear(),
+              date.getMonth(),
+              date.getDate(),
+              startHours,
+              startMinutes,
+            ),
+            end: addDays(
+              new Date(date.getFullYear(), date.getMonth(), date.getDate(), endHours, endMinutes),
+              isNextDay ? 1 : 0,
+            ),
+          };
 
-            const eventInterval = {
-              start: event.canBookFirstDay ? event.startDate : noTime(event.startDate),
-              end: event.canBookLastDay ? event.endDate : noTime(addDays(event.endDate, 1)),
-            };
-
-            return areIntervalsOverlapping(selectedInterval, eventInterval);
-          }))),
-    [startHours, endHours, startMinutes, endMinutes, ownerView, disabledDays],
+          const eventInterval = {
+            start: event.canBookFirstDay ? event.startDate : noTime(event.startDate),
+            end: event.canBookLastDay ? event.endDate : noTime(addDays(event.endDate, 1)),
+          };
+          return areIntervalsOverlapping(selectedInterval, eventInterval);
+        });
+      }
+      return false;
+    },
+    [startHours, endHours, startMinutes, endMinutes, ownerView, disabledDays, today],
   );
 
   useDidMountEffect(() => {
@@ -403,9 +417,9 @@ export const Calendar = ({
 
   useEffect(() => {
     if (autoScrollToToday) {
-      jumpToDate(today, false);
+      jumpToDate(todayInClientTimezone, false);
     }
-  }, [today, jumpToDate]);
+  }, [todayInClientTimezone, jumpToDate]);
 
   useEffect(
     () =>
