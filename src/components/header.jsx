@@ -73,6 +73,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
           : `/guide/${id}`;
 
   const handleOpen = () => {
+    if (pathname === '/user-account') window.scrollTo(0, 0);
     if (
       activeType !== profileTypes.ADMINISTERED_OBJECT &&
       activeType !== profileTypes.COMPETITION &&
@@ -285,7 +286,6 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
           show={showSearch}
           onClose={() => {
             setShowSearch(false);
-            if (pathname === '/user-account') window.scrollTo(0, 0);
           }}
         >
           <Search

@@ -444,6 +444,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
   const handleNavigate = () => {
     navigate(-1);
     setSelectedItem();
+    window.scrollTo(0, 0);
   };
 
   const handleClear = () => {
