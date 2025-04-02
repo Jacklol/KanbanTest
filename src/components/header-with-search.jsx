@@ -40,12 +40,8 @@ export const HeaderWithSearch = ({ setSearchReq, style }) => {
     setSearch(false);
   };
 
-  const location = useLocation();
-
   const handleClose = () => {
-    const { state } = location;
-    const previousPath = state?.from || '/';
-    navigate(previousPath);
+    navigate(-1);
   };
 
   const handleKeyPress = event => {
