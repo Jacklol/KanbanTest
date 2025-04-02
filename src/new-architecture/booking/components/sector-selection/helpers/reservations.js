@@ -1,4 +1,4 @@
-import { getHours, isAfter, set } from 'date-fns';
+import { addDays, addYears, getHours, isAfter, set, subDays } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 
 import {
@@ -8,7 +8,7 @@ import {
 } from '@/new-architecture/booking/constants/types';
 
 const addReservationIfTodayTariffEnded = (
-  currentReservations,
+  reservations,
   selectedTariff,
   locationSelected,
   selectedSector,
@@ -39,16 +39,16 @@ const addReservationIfTodayTariffEnded = (
         endDate: tariffEndPeriod.toISOString(),
         type: ReservetionsTypes.DEFAULT,
       };
-      const newReservations = [...currentReservations];
+      const newReservations = [...reservations];
       newReservations.push(reservationForToday);
       return newReservations;
     }
   }
-  return currentReservations;
+  return reservations;
 };
 
-const parseReservationsForCorrectTimezone = (currentReservations, timeZone) =>
-  currentReservations?.map(reservation => {
+const parseReservationsForCorrectTimezone = (reservations, timeZone) =>
+  reservations?.map(reservation => {
     const { startDate, endDate } = reservation;
     if (startDate && endDate) {
       const parsedStartDate = toZonedTime(startDate, timeZone).toString();
@@ -59,16 +59,17 @@ const parseReservationsForCorrectTimezone = (currentReservations, timeZone) =>
         endDate: parsedEndDate,
       };
     }
+    return reservation;
   });
 
-const parseReservationsForIntersectionWithService = (currentReservations, currentPageType) => {
+const parseReservationsForIntersectionWithService = (reservations, currentPageType) => {
   if (currentPageType === LocationTypes.SERVICE) {
-    return currentReservations?.filter(
+    return reservations?.filter(
       reservation => reservation.sections[0].type === LocationTypes.SERVICE,
     );
   }
   if (currentPageType === LocationTypes.FISHING || currentPageType === LocationTypes.REST) {
-    return currentReservations?.filter(
+    return reservations?.filter(
       reservation =>
         reservation.sections[0].type === LocationTypes.FISHING ||
         reservation.sections[0].type === LocationTypes.REST,
@@ -76,10 +77,10 @@ const parseReservationsForIntersectionWithService = (currentReservations, curren
   }
 };
 
-const addGapForHourTariff = (currentReservations, currentTariff) => {
+const addGapForHourTariff = (reservations, currentTariff) => {
   const gap = 1;
   if (currentTariff === PeriodType.HOUR) {
-    return currentReservations?.map(reservation => {
+    return reservations?.map(reservation => {
       if (reservation?.priceRate?.type === PeriodType.HOUR) {
         const { startDate, endDate } = reservation;
         const startHour = getHours(startDate);
@@ -97,11 +98,52 @@ const addGapForHourTariff = (currentReservations, currentTariff) => {
       return reservation;
     });
   }
-  return currentReservations;
+  return reservations;
+};
+
+const addReservationForSectorOpeningAndClosingAndBlock = (reservations = [], sectors, timeZone) => {
+  const newReservations = [...reservations];
+  const todayInObjectTime = toZonedTime(new Date(), timeZone);
+  for (const sector of sectors) {
+    const { sectionAllowance } = sector || {};
+    const parsedOpenStart = toZonedTime(sectionAllowance?.openStart, timeZone);
+    const parsedOpenEnd = toZonedTime(sectionAllowance?.openEnd, timeZone);
+    const parsedBlockStart = toZonedTime(sectionAllowance?.blockStart, timeZone);
+    const parsedBlockEnd = toZonedTime(sectionAllowance?.blockEnd, timeZone);
+    if (sectionAllowance?.isOpen) {
+      newReservations?.push(
+        {
+          id: sector?.id,
+          startDate: subDays(todayInObjectTime, 1).toString(),
+          endDate: subDays(parsedOpenStart, 1).toString(),
+          type: ReservetionsTypes.DEFAULT,
+          isObjectAvailabilityReservation: true,
+        },
+        {
+          id: sector?.id,
+          startDate: addDays(parsedOpenEnd, 1).toString(),
+          endDate: addYears(todayInObjectTime, 3).toString(),
+          type: ReservetionsTypes.DEFAULT,
+          isObjectAvailabilityReservation: true,
+        },
+      );
+    }
+    if (sectionAllowance?.isBlocked) {
+      newReservations?.push({
+        id: sector?.id,
+        startDate: parsedBlockStart.toString(),
+        endDate: parsedBlockEnd.toString(),
+        type: ReservetionsTypes.DEFAULT,
+        isObjectAvailabilityReservation: true,
+      });
+    }
+  }
+  return newReservations;
 };
 
 export {
   addGapForHourTariff,
+  addReservationForSectorOpeningAndClosingAndBlock,
   addReservationIfTodayTariffEnded,
   parseReservationsForCorrectTimezone,
   parseReservationsForIntersectionWithService,

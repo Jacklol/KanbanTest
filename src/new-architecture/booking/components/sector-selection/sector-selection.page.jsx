@@ -31,6 +31,7 @@ import {
 } from '@/new-architecture/booking/components/sector-selection/helpers/pricesAndSalesHelper';
 import {
   addGapForHourTariff,
+  addReservationForSectorOpeningAndClosingAndBlock,
   addReservationIfTodayTariffEnded,
   parseReservationsForCorrectTimezone,
   parseReservationsForIntersectionWithService,
@@ -124,6 +125,8 @@ export const SectorSelection = () => {
       pauseSportPageType,
     },
   } = useBooking();
+
+  const selectedTariffType = filterData?.seletedTariff?.type;
 
   const pageType = filterData?.pageType || null;
 
@@ -985,6 +988,9 @@ export const SectorSelection = () => {
 
       return {
         id: item?.id,
+        ...(item?.isObjectAvailabilityReservation && {
+          isObjectAvailabilityReservation: item?.isObjectAvailabilityReservation,
+        }),
         // slice (0, -1) is converting date to GMT+0
         startDate: new Date(moment(item.startDate?.slice(0, -1)).format(FORMAT_DATA)),
         endDate: new Date(moment(item.endDate?.slice(0, -1)).format(FORMAT_DATA)),
@@ -1069,7 +1075,6 @@ export const SectorSelection = () => {
   const reservations = useMemo(() => {
     const { data } = objectReservations ?? {};
 
-    const selectedTariff = filterData?.seletedTariff?.type;
     const currentPageType = selectedSections?.[0].type;
 
     const filteredData = data?.filter(item => {
@@ -1096,42 +1101,19 @@ export const SectorSelection = () => {
     );
     currentReservations = addReservationIfTodayTariffEnded(
       currentReservations,
-      selectedTariff,
+      selectedTariffType,
       locationSelected,
       selectedSector,
       timeZone,
     );
-    currentReservations = addGapForHourTariff(currentReservations, selectedTariff);
+    currentReservations = addGapForHourTariff(currentReservations, selectedTariffType);
 
     const sectors = multySelectSectors?.length ? multySelectSectors : [selectedSector];
-    // eslint-disable-next-line unicorn/no-array-for-each
-    sectors.forEach(sector => {
-      const { sectionAllowance } = sector || {};
-      if (sectionAllowance?.isOpen) {
-        currentReservations?.push(
-          {
-            id: sector?.id,
-            startDate: moment().subtract(1, 'day').toISOString(),
-            endDate: moment(sectionAllowance?.openStart).subtract(1, 'day').toISOString(),
-            type: ReservetionsTypes.DEFAULT,
-          },
-          {
-            id: sector?.id,
-            startDate: moment(sectionAllowance?.openEnd).add(1, 'day').toISOString(),
-            endDate: moment().add(3, 'years').toISOString(),
-            type: ReservetionsTypes.DEFAULT,
-          },
-        );
-      }
-      if (sectionAllowance?.isBlocked) {
-        currentReservations?.push({
-          id: sector?.id,
-          startDate: sectionAllowance?.blockStart,
-          endDate: sectionAllowance?.blockEnd,
-          type: ReservetionsTypes.DEFAULT,
-        });
-      }
-    });
+    currentReservations = addReservationForSectorOpeningAndClosingAndBlock(
+      currentReservations,
+      sectors,
+      timeZone,
+    );
 
     const filteredDataForSportAndPause = data?.filter(
       item => item.type !== ReservetionsTypes.DEFAULT,
@@ -2097,6 +2079,7 @@ export const SectorSelection = () => {
                   showCalendar={isShowCalendar && !showCalendarModal}
                   disabledDays={disabledDays}
                   timeZone={timeZone}
+                  selectedTariffType={selectedTariffType}
                 >
                   {isShowSectors && (
                     <div>
@@ -2191,6 +2174,7 @@ export const SectorSelection = () => {
                       onController={setController}
                       onChange={value => calendarOnchangeHandler(value)}
                       events={reservations}
+                      selectedTariffType={selectedTariffType}
                     />
                   )}
 
@@ -2528,6 +2512,7 @@ export const SectorSelection = () => {
                 calendarOnchangeHandler(value);
               }}
               events={reservations}
+              selectedTariffType={selectedTariffType}
             />
           </div>
           <ScrollButtonsContainer>
