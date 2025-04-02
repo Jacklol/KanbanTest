@@ -41,7 +41,7 @@ export const HeaderWithSearch = ({ setSearchReq, style }) => {
   };
 
   const handleClose = () => {
-    navigate(-1);
+    navigate(-1, {});
   };
 
   const handleKeyPress = event => {
