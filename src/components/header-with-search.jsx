@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
 import { getCompetitionCabinet } from '../actions/competition';
@@ -40,9 +40,12 @@ export const HeaderWithSearch = ({ setSearchReq, style }) => {
     setSearch(false);
   };
 
+  const location = useLocation();
+
   const handleClose = () => {
-    navigate(-1);
-    setTimeout(() => window.scrollTo(0, 0), 50);
+    const { state } = location;
+    const previousPath = state?.from || '/';
+    navigate(previousPath);
   };
 
   const handleKeyPress = event => {

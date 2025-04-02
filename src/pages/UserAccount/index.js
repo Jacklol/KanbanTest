@@ -1,5 +1,6 @@
 import React, { useContext, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useLocation } from 'react-router';
 
 import { getProfile } from '../../actions/profile';
 import { Header, Menu } from '../../components';
@@ -16,6 +17,9 @@ import { profileSelector } from '../../selectors/profile';
 
 export const UserAccount = () => {
   const { showSearch, setShowSearch } = useContext(StateContext);
+  const location = useLocation();
+
+  const { pathname } = location;
   const dispatch = useDispatch();
 
   const profile = useSelector(profileSelector);
@@ -41,7 +45,7 @@ export const UserAccount = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, []);
+  }, [pathname]);
 
   return (
     <div className="global-container">
