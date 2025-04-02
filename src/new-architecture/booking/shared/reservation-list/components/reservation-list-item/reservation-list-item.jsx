@@ -6,7 +6,7 @@ import React from 'react';
 
 import { ReservationPin } from '../../../clock/components';
 
-export const ReservationListItem = ({ reservation, onClick }) => {
+export const ReservationListItem = ({ reservation, onClick, style }) => {
   const { startDate, endDate, avatar, name, location, sector, id, surname, timeZone } = reservation;
 
   const ISOToZonedTime = date => (timeZone ? toZonedTime(date, timeZone) : new Date(date));
@@ -19,6 +19,7 @@ export const ReservationListItem = ({ reservation, onClick }) => {
       style={{
         marginTop: px(18),
         width: px(290),
+        ...style,
       }}
     >
       <div

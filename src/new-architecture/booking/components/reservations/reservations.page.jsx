@@ -479,6 +479,7 @@ export const ReservationPages = () => {
             </button>
           </div>
         </div>
+
         {!showCalendarModal && renderCalendar(true)}
         {!isLoading && formattedReservations?.length === 0 && (
           <p

@@ -11,13 +11,11 @@ import { useNavigate } from 'react-router';
 
 import { profileTypes } from '@/constants/Component';
 import { CircleButton } from '@/new-architecture/shared/circle-button';
-import { guideSelector } from '@/selectors/guide';
 
 export const Menu = ({ activeObjectId }) => {
   const navigate = useNavigate();
   const activeType = useSelector(authActiveType);
   const object = useSelector(eventObjectSelector);
-  const guide = useSelector(guideSelector);
 
   const isBookingAvailable = checkBookingAvailability(object);
 
