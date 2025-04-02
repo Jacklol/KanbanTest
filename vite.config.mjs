@@ -7,7 +7,6 @@ import svgr from 'vite-plugin-svgr';
 
 const date = Date.now().toString();
 
-// https://vitejs.dev/config/
 export default defineConfig({
   root: './',
   base: './',
@@ -18,9 +17,6 @@ export default defineConfig({
         assetFileNames: `assets/[name]-${date}.[ext]`,
       },
     },
-  },
-  eslint: {
-    enable: false,
   },
   server: {
     port: 3000,
@@ -45,8 +41,44 @@ export default defineConfig({
     svgr(),
     VitePWA({
       registerType: 'autoUpdate',
+      manifest: {
+        name: 'dev.booking.fishing',
+        short_name: 'dev.booking.fishing',
+        icons: [
+          { src: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
+          { src: '/android-chrome-512x512.png', sizes: '512x512', type: 'image/png' },
+        ],
+        theme_color: '#ffffff',
+        background_color: '#ffffff',
+        display: 'standalone',
+      },
       workbox: {
-        maximumFileSizeToCacheInBytes: 20 * 1024 * 1024, // 20MB
+        cleanupOutdatedCaches: true,
+        maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
+        runtimeCaching: [
+          {
+            urlPattern: /.*\.(png|jpg|jpeg|svg|gif|webp)$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'images-cache',
+              expiration: {
+                maxEntries: 100,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+            },
+          },
+          {
+            urlPattern: /.*\.(css|js)$/,
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'static-resources',
+              expiration: {
+                maxEntries: 50,
+                maxAgeSeconds: 60 * 60 * 24 * 7,
+              },
+            },
+          },
+        ],
       },
     }),
   ],
