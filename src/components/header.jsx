@@ -190,7 +190,13 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
           )}
           {auth && (
             <li className="navbar__item navbar-item">
-              <Link className="navbar-item__link notifications" to="/notifications">
+              <Link
+                onClick={() => {
+                  if (pathname === '/user-account') window.scrollTo(0, 0);
+                }}
+                className="navbar-item__link notifications"
+                to="/notifications"
+              >
                 {unreadNotificationsCount >= 10 ? (
                   <span className="">{unreadNotificationsCount}</span>
                 ) : unreadNotificationsCount > 0 ? (
