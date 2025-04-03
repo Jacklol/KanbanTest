@@ -93,6 +93,7 @@ export const SectorModal = ({
           }}
         >
           <Dropdown
+            visibleItemsCount={2}
             items={locations?.map(({ name: label, id: value }) => ({ label, value }))}
             value={selectedLocation?.id}
             onChange={id => {
