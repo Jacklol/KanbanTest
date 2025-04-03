@@ -339,7 +339,7 @@ export const ReservationPages = () => {
 
   const formattedReservations = useMemo(() => {
     const dataSource = isUserOwnerObject ? objectReservations?.data : reservations;
-    const isGroupedByPinReservations = groupedByPinReservations.length > 0;
+    const isGroupedByPinReservations = groupedByPinReservations?.length > 0;
     if (isGroupedByPinReservations) {
       return mapReservations(groupedByPinReservations);
     }
