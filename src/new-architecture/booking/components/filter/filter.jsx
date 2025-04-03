@@ -941,7 +941,7 @@ export const Filter = () => {
                 </div>
                 <div className="flex flex-row">
                   <Link
-                    to={`/booking/${object?.id}/description`}
+                    to={`/booking/${object?.id}/terms-and-conditions`}
                     className="flex items-center justify-center font-light"
                     type="button"
                     style={{
@@ -992,7 +992,7 @@ export const Filter = () => {
                 </div>
                 <div className="flex flex-row">
                   <Link
-                    to={`/booking/${object?.id}/description`}
+                    to={`/booking/${object?.id}/terms-and-conditions`}
                     className="flex items-center justify-center font-light"
                     type="button"
                     style={{
@@ -1043,7 +1043,7 @@ export const Filter = () => {
                 </div>
                 <div className="flex flex-row">
                   <Link
-                    to={`/booking/${object?.id}/description`}
+                    to={`/booking/${object?.id}/terms-and-conditions`}
                     className="flex items-center justify-center font-light"
                     type="button"
                     style={{
@@ -1096,7 +1096,7 @@ export const Filter = () => {
                   </div>
                   <div className="flex flex-row">
                     <Link
-                      to={`/booking/${object?.id}/description`}
+                      to={`/booking/${object?.id}/terms-and-conditions`}
                       className="flex items-center justify-center font-light"
                       type="button"
                       style={{

@@ -14,9 +14,7 @@ export const TermsAndConditions = () => {
   } = useBooking();
 
   const handleClose = () => {
-    const { state } = location;
-    const previousPath = state?.from || '/';
-    navigate(previousPath);
+    navigate(-1);
   };
 
   useEffect(() => {
