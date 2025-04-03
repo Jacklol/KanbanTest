@@ -135,7 +135,7 @@ export const Day = ({
     <div
       className="relative flex items-center justify-center"
       onClick={() => {
-        if (!disabled && onClick) {
+        if (onClick && (!disabled || selected)) {
           onClick(date);
         }
       }}

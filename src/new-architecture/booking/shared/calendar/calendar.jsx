@@ -26,7 +26,13 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { useDidMountEffect } from '../../../hooks';
 import { numberPx, px } from '../../../utils';
 import { Day } from './components';
-import { isDayDisabledBecauseNotAllowed, isDayDisabledBecauseReservation, noTime } from './utils';
+import {
+  getHoursOrMinutesFromTime,
+  isDateSelected,
+  isDayDisabledBecauseNotAllowed,
+  isDayDisabledBecauseReservation,
+  noTime,
+} from './utils';
 
 const WEEKDAYS = [
   'Понедельник',
@@ -103,10 +109,7 @@ export const Calendar = ({
   );
 
   const [startHours, startMinutes, endHours, endMinutes] = useMemo(
-    () => [
-      ...(startTime?.split?.(':')?.map?.(Number) || []),
-      ...(endTime?.split?.(':')?.map?.(Number) || []),
-    ],
+    () => [...getHoursOrMinutesFromTime(startTime), ...getHoursOrMinutesFromTime(endTime)],
     [startTime, endTime],
   );
 
@@ -284,8 +287,7 @@ export const Calendar = ({
       const noTimeDate = noTime(date);
       const noTimeStartDate = noTime(startDate);
       const noTimeEndDate = noTime(endDate);
-
-      if (isDisableSelection) {
+      if (isDisableSelection && !isDateSelected(date, startDate, endDate, multiple, isNextDay)) {
         return;
       }
 
@@ -497,22 +499,13 @@ export const Calendar = ({
                             noSeleclionArc={noSeleclionArc}
                             key={`date-${day.date.getDate()}-${monthNumber}-${year}`}
                             disabled={isDayDisabled(day)}
-                            selected={
-                              isWithinInterval(day.date, {
-                                start: startDate,
-                                end: endDate,
-                              })
-                                ? multiple || isNextDay
-                                  ? isEqual(startDate, endDate)
-                                    ? true
-                                    : isEqual(day.date, startDate)
-                                      ? 'start'
-                                      : isEqual(day.date, endDate)
-                                        ? 'end'
-                                        : 'middle'
-                                  : true
-                                : false
-                            }
+                            selected={isDateSelected(
+                              day.date,
+                              startDate,
+                              endDate,
+                              multiple,
+                              isNextDay,
+                            )}
                             onClick={() => handleSelectDate(day.date)}
                             noSelectionColor={isNextDay && isEqual(day.date, endDate)}
                             time={time}

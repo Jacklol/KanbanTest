@@ -1,8 +1,17 @@
-import { addDays, areIntervalsOverlapping, getDay } from 'date-fns';
+import {
+  addDays,
+  areIntervalsOverlapping,
+  getDay,
+  isEqual,
+  isValid,
+  isWithinInterval,
+} from 'date-fns';
 
 import { PeriodType } from '@/new-architecture/booking/constants/types';
 
 const noTime = date => new Date(date?.getFullYear?.(), date?.getMonth?.(), date?.getDate?.());
+
+const getHoursOrMinutesFromTime = time => time?.split?.(':')?.map?.(Number) || [];
 
 const isDayDisabledBecauseNotAllowed = (date, disabledDays) =>
   !!disabledDays?.includes(getDay(date));
@@ -68,21 +77,41 @@ const isDayDisabledBecauseReservation = (
   endMinutes,
   selectedTariffType,
 ) => {
-  if (selectedTariffType === PeriodType.HOUR) {
-    return isDayDisabledForHourTariff(date, currentEvents, isNextDay);
+  if (isValid(date)) {
+    if (selectedTariffType === PeriodType.HOUR) {
+      return isDayDisabledForHourTariff(date, currentEvents, isNextDay);
+    }
+    return isDayDisabledForAnyTariffExceptHour(
+      date,
+      currentEvents,
+      isNextDay,
+      startHours,
+      startMinutes,
+      endHours,
+      endMinutes,
+    );
   }
-  return isDayDisabledForAnyTariffExceptHour(
-    date,
-    currentEvents,
-    isNextDay,
-    startHours,
-    startMinutes,
-    endHours,
-    endMinutes,
-  );
+  return true;
+};
+
+const isDateSelected = (date, start, end, multiple, isNextDay) => {
+  const isDateInSelectedInterval = isWithinInterval(date, {
+    start,
+    end,
+  });
+  if (isDateInSelectedInterval) {
+    if (!(multiple || isNextDay)) return true;
+    if (isEqual(start, end)) return true;
+    if (isEqual(date, start)) return 'start';
+    if (isEqual(date, end)) return 'end';
+    return 'middle';
+  }
+  return false;
 };
 
 export {
+  getHoursOrMinutesFromTime,
+  isDateSelected,
   isDayDisabledBecauseNotAllowed,
   isDayDisabledBecauseReservation,
   isDayDisabledForAnyTariffExceptHour,

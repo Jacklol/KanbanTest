@@ -37,6 +37,10 @@ import {
   parseReservationsForIntersectionWithService,
 } from '@/new-architecture/booking/components/sector-selection/helpers/reservations';
 import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
+import {
+  getHoursOrMinutesFromTime,
+  isDayDisabledBecauseReservation,
+} from '@/new-architecture/booking/shared/calendar/utils';
 import iconModeHelper from '@/new-architecture/booking/shared/icon-mode/icon-mode-helper';
 import { placeTypes } from '@/new-architecture/constants/types';
 
@@ -1895,6 +1899,32 @@ export const SectorSelection = () => {
     return null;
   }, [selectedSector]);
 
+  const isSelectedDayDisabled = useMemo(() => {
+    const [startHours, startMinutes, endHours, endMinutes] = [
+      ...getHoursOrMinutesFromTime(startTime),
+      ...getHoursOrMinutesFromTime(endTime),
+    ];
+
+    const isNextDay = startHours * 60 + startMinutes >= endHours * 60 + endMinutes;
+
+    return isDayDisabledBecauseReservation(
+      calendarData.startDate,
+      reservations,
+      isNextDay,
+      startHours,
+      startMinutes,
+      endHours,
+      endMinutes,
+      selectedTariffType,
+    );
+  }, [startTime, endTime, calendarData.startDate, reservations, selectedTariffType]);
+
+  const isDayBookable =
+    selectedSector?.id &&
+    !isPagePauseOrSport &&
+    isTimeSelectedIfHourTariff &&
+    !isSelectedDayDisabled;
+
   return (
     <main>
       {showCalendarModal ? null : (
@@ -2251,23 +2281,20 @@ export const SectorSelection = () => {
                 }}
               />
             )}
-            {selectedSector?.id &&
-              calendarData?.startDate &&
-              !isPagePauseOrSport &&
-              isTimeSelectedIfHourTariff && (
-                <CircleButton
-                  icon={{
-                    type: TypesIcon.INFOCURSIVE,
-                    viewBox: '0 0 17 25',
-                    width: px(17),
-                    height: px(25),
-                  }}
-                  onClick={() => {
-                    setBooking({ competitionData: false });
-                    setDataPreview();
-                  }}
-                />
-              )}
+            {isDayBookable && (
+              <CircleButton
+                icon={{
+                  type: TypesIcon.INFOCURSIVE,
+                  viewBox: '0 0 17 25',
+                  width: px(17),
+                  height: px(25),
+                }}
+                onClick={() => {
+                  setBooking({ competitionData: false });
+                  setDataPreview();
+                }}
+              />
+            )}
             {isPagePauseOrSport && filteredSectors.length > 3 && (
               <CircleButton
                 onClick={handleSelectAll}
