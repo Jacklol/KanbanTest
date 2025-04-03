@@ -16,9 +16,9 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
-// eslint-disable-next-line import/no-unresolved
-import { Swiper, SwiperSlide } from 'swiper/react';
 
+import DateSearchCalendar from '@/new-architecture/booking/components/sector-selection/components/calendars/dateSearch/DateSearchCalendar';
+import ObjectSearchCalendar from '@/new-architecture/booking/components/sector-selection/components/calendars/objectSearch/ObjectSearchCalendar';
 import { rotateArrayOnStepFurther } from '@/new-architecture/booking/components/sector-selection/helpers/arrayRotate';
 import {
   calculateResultTariffPrice,
@@ -69,7 +69,6 @@ import {
 import { BoatIcon } from '../../../profile/offers/components/fishing-menu/components/sector/icons/boat';
 import { mapSectorToFields } from '../../../profile/offers/helpers/sector.helpers';
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
-import { CalendarSearchHint } from '../../../shared/calendar-search-hint/calendar-search-hint';
 import { DraggableModal, Modal } from '../../../shared/modal';
 import {
   IconsType,
@@ -80,7 +79,6 @@ import {
 } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Calendar } from '../../shared/calendar';
-import { CalendarWrapper } from '../../shared/calendar-wrapper';
 import { Header } from '../../shared/header';
 import { IconInMenu } from '../../shared/icon-in-menu';
 import { Sector } from '../sector';
@@ -2088,167 +2086,45 @@ export const SectorSelection = () => {
                 </button>
               </div>
               {isObjectSearch ? (
-                <CalendarWrapper
-                  monthsBackward={0}
-                  monthsUpForward={24}
+                <ObjectSearchCalendar
+                  selectedTariffType={selectedTariffType}
                   startTime={startTime}
                   endTime={endTime}
-                  multiple={
-                    filterData?.seletedTariff?.type === PeriodType.TWHOUR ||
-                    filterData?.seletedTariff?.type === PeriodType.NIGHT
-                  }
-                  value={calendarData}
-                  ownerView={
-                    filterData?.seletedTariff?.type === PeriodType.TWHOUR
-                      ? false
-                      : isUserOwnerObject
-                  }
-                  onController={setController}
-                  onChange={value => calendarOnchangeHandler(value)}
-                  events={reservations}
-                  showCalendar={isShowCalendar && !showCalendarModal}
+                  calendarData={calendarData}
+                  setController={setController}
+                  calendarOnchangeHandler={calendarOnchangeHandler}
+                  reservations={reservations}
+                  isShowCalendar={isShowCalendar}
+                  showCalendarModal={showCalendarModal}
                   disabledDays={disabledDays}
                   timeZone={timeZone}
-                  selectedTariffType={selectedTariffType}
-                >
-                  {isShowSectors && (
-                    <div>
-                      {isHorisontalSectorView ? (
-                        <div
-                          style={{
-                            order: isObjectSearch ? 0 : 1,
-                          }}
-                        >
-                          <Swiper spaceBetween={3} slidesPerView={3}>
-                            {filteredSectors?.map(item => (
-                              <SwiperSlide
-                                style={{ paddingLeft: px(0) }}
-                                key={
-                                  selectedSector &&
-                                  filterData?.seletedTariff.type === PeriodType.HOUR
-                                    ? item?.time?.id
-                                    : item?.id
-                                }
-                              >
-                                <div
-                                  style={{
-                                    height: px(90),
-                                  }}
-                                >
-                                  {renderSector(item)}
-                                </div>
-                              </SwiperSlide>
-                            ))}
-                          </Swiper>
-                        </div>
-                      ) : (
-                        <div
-                          className="grid grid-cols-3"
-                          style={{
-                            order: isObjectSearch ? 0 : 1,
-                            paddingTop:
-                              filterData?.seletedTariff?.type === PeriodType.HOUR ? px(25) : px(5),
-                            columnGap: px(3),
-                            rowGap:
-                              filterData?.seletedTariff?.type === PeriodType.HOUR ? px(20) : 0,
-                          }}
-                        >
-                          {filteredSectors.map(item => (
-                            <div
-                              key={
-                                selectedSector && filterData?.seletedTariff.type === PeriodType.HOUR
-                                  ? item?.time?.id
-                                  : item?.id
-                              }
-                              style={{
-                                height: px(90),
-                              }}
-                            >
-                              {renderSector(item)}
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                      <CalendarSearchHint
-                        show={
-                          Number.isInteger(selectedSector?.id) === false &&
-                          multySelectSectors?.length === 0 &&
-                          isHorisontalSectorView
-                        }
-                        title="Поиск по объекту"
-                        description="Чтобы загрузить свободные даты, выберите нажатием нужный объект"
-                      />
-                    </div>
-                  )}
-                </CalendarWrapper>
+                  isShowSectors={isShowSectors}
+                  isHorisontalSectorView={isHorisontalSectorView}
+                  filteredSectors={filteredSectors}
+                  multySelectSectors={multySelectSectors}
+                  selectedSector={selectedSector}
+                  renderSector={renderSector}
+                />
               ) : (
-                <>
-                  {isShowCalendar && !showCalendarModal && (
-                    <Calendar
-                      autoScrollToToday
-                      monthsBackward={0}
-                      monthsUpForward={24}
-                      startTime={startTime}
-                      endTime={endTime}
-                      multiple={
-                        filterData?.seletedTariff?.type === PeriodType.TWHOUR ||
-                        filterData?.seletedTariff?.type === PeriodType.NIGHT
-                      }
-                      value={calendarData}
-                      horizontal
-                      ownerView={
-                        filterData?.seletedTariff?.type === PeriodType.TWHOUR
-                          ? false
-                          : isUserOwnerObject
-                      }
-                      onController={setController}
-                      onChange={value => calendarOnchangeHandler(value)}
-                      events={reservations}
-                      selectedTariffType={selectedTariffType}
-                    />
-                  )}
-
-                  {isShowSectors && (
-                    <div
-                      className="overflow-y-auto"
-                      style={{
-                        height: `calc(100% - ${px(164)})`,
-                      }}
-                    >
-                      <div
-                        className="grid grid-cols-3"
-                        style={{
-                          marginTop: px(26),
-                          order: isObjectSearch ? 0 : 1,
-                          paddingBottom: px(15),
-                        }}
-                      >
-                        {filteredSectors.map(item => (
-                          <div
-                            key={
-                              selectedSector && filterData?.seletedTariff.type === PeriodType.HOUR
-                                ? item?.time?.id
-                                : item?.id
-                            }
-                            style={{
-                              height: px(90),
-                            }}
-                          >
-                            {renderSector(item)}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                  <CalendarSearchHint
-                    show={!calendarData?.startDate}
-                    title="Поиск по дате"
-                    description="Чтобы загрузить объекты, выберите нажатием нужные даты, прокручивая влево -
-                        вправо, календарную сетку. Параметры заезда и выезда отобразятся на
-                        календаре если выделить объект нажатием. Синим цветом отображается итоговая
-                        сумма"
-                  />
-                </>
+                <DateSearchCalendar
+                  selectedTariffType={selectedTariffType}
+                  startTime={startTime}
+                  endTime={endTime}
+                  calendarData={calendarData}
+                  setController={setController}
+                  calendarOnchangeHandler={calendarOnchangeHandler}
+                  reservations={reservations}
+                  isShowCalendar={isShowCalendar}
+                  showCalendarModal={showCalendarModal}
+                  disabledDays={disabledDays}
+                  timeZone={timeZone}
+                  isShowSectors={isShowSectors}
+                  isHorisontalSectorView={isHorisontalSectorView}
+                  filteredSectors={filteredSectors}
+                  multySelectSectors={multySelectSectors}
+                  selectedSector={selectedSector}
+                  renderSector={renderSector}
+                />
               )}
             </div>
           </div>

@@ -61,7 +61,6 @@ const MONTHS = [
 
 export const Calendar = ({
   events = [], // Список событий (мероприятий, бронирований)
-  ownerView, // Включает режим владельца (если владелец может бронировать дни, забронированные пользователями)
   multiple: allowMultipleSelection, // Разрешает выбор диапазона дат
   horizontal, // Горизонтальная ориентация календаря
   startTime, // Время начала доступности бронирования
@@ -360,7 +359,7 @@ export const Calendar = ({
       }
       return false;
     },
-    [startHours, endHours, startMinutes, endMinutes, ownerView, disabledDays, today],
+    [startHours, endHours, startMinutes, endMinutes, disabledDays, today],
   );
 
   useDidMountEffect(() => {
@@ -392,7 +391,7 @@ export const Calendar = ({
     // In case of any problems with calendar, firstly revert next line
     // to wat it was:
     // [ownerView, isNextDay, multiple]) (previous version of effect dependencies)
-  }, [ownerView, multiple]);
+  }, [multiple]);
 
   useEffect(() => {
     if (autoScrollToToday) {
