@@ -5,11 +5,26 @@ import { toZonedTime } from 'date-fns-tz';
 import React from 'react';
 
 import { ReservationPin } from '../../../clock/components';
+import { PlaceTypes } from '@/new-architecture/booking/constants/types';
 
 export const ReservationListItem = ({ reservation, onClick, style }) => {
   const { startDate, endDate, avatar, name, location, sector, id, surname, timeZone } = reservation;
 
   const ISOToZonedTime = date => (timeZone ? toZonedTime(date, timeZone) : new Date(date));
+  const sectorConditions = [
+    ...(sector.place?.map(item => item.name) || []),
+    ...(sector.objects || []),
+    ...(sector.services || []),
+  ];
+
+  console.log('sectorConditions', sectorConditions);
+
+  const sectorTypes = sectorConditions.reduce(
+    (acc, curr) =>
+      acc +
+      (PlaceTypes[curr]?.length > 0 ? `${acc.length > 0 ? ', ' : ''}${PlaceTypes[curr]}` : ''),
+    '',
+  );
 
   const zonedStartDate = ISOToZonedTime(startDate);
   const zonedEndDate = ISOToZonedTime(endDate);
@@ -118,7 +133,9 @@ export const ReservationListItem = ({ reservation, onClick, style }) => {
                 lineHeight: px(15),
               }}
             >
-              {sector?.number && `Сектор ${sector.number}`}
+              {sector.location.type === 'SERVICE'
+                ? sectorTypes.charAt(0).toUpperCase() + sectorTypes.slice(1)
+                : `Сектор ${sector.number}`}
               {sector?.type && `${sector?.number ? ', ' : ''} ${sector.type}`}
             </div>
             {sector?.id && (

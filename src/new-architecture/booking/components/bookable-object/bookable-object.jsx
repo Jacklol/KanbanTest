@@ -151,7 +151,7 @@ export const BookableObject = () => {
       sectorName: {
         title: sections?.[0].type === 'SERVICE' ? '' : 'Сектор',
         value:
-          `${sections?.[0].type === 'SERVICE' ? '' : sections[0].number}${sectorTypes?.length > 0 && sections?.[0].type !== 'SERVICE' ? ',' : ''} ${sectorTypes}` ??
+          `${sections?.[0].type === 'SERVICE' ? '' : sections[0].number}${sectorTypes?.length > 0 && sections?.[0].type !== 'SERVICE' ? ',' : ''} ${sections?.[0].type === 'SERVICE' ? sectorTypes.charAt(0).toUpperCase() + sectorTypes.slice(1) : sectorTypes}` ??
           '-',
         color: COLORS.greenStronglime,
       },
