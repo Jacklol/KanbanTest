@@ -254,6 +254,7 @@ export const ReservationPages = () => {
 
   const navigate = useNavigate();
   const today = useMemo(() => new Date(), []);
+
   const isLoading = !groupedByPinReservations && !reservations && !objectReservations?.data;
 
   const onClickChair = useCallback(() => {
@@ -337,9 +338,11 @@ export const ReservationPages = () => {
   }, [locations]);
 
   const formattedReservations = useMemo(() => {
-    const dataSource =
-      groupedByPinReservations || (isUserOwnerObject ? objectReservations?.data : reservations);
-
+    const dataSource = isUserOwnerObject ? objectReservations?.data : reservations;
+    const isGroupedByPinReservations = groupedByPinReservations.length > 0;
+    if (isGroupedByPinReservations) {
+      return mapReservations(groupedByPinReservations);
+    }
     const filtered = filterReservations(
       dataSource,
       reservationStatus,
