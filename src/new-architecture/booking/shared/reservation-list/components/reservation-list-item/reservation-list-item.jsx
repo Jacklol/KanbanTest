@@ -4,8 +4,9 @@ import { ru } from 'date-fns/locale';
 import { toZonedTime } from 'date-fns-tz';
 import React from 'react';
 
-import { ReservationPin } from '../../../clock/components';
 import { PlaceTypes } from '@/new-architecture/booking/constants/types';
+
+import { ReservationPin } from '../../../clock/components';
 
 export const ReservationListItem = ({ reservation, onClick, style }) => {
   const { startDate, endDate, avatar, name, location, sector, id, surname, timeZone } = reservation;
@@ -16,8 +17,6 @@ export const ReservationListItem = ({ reservation, onClick, style }) => {
     ...(sector.objects || []),
     ...(sector.services || []),
   ];
-
-  console.log('sectorConditions', sectorConditions);
 
   const sectorTypes = sectorConditions.reduce(
     (acc, curr) =>
