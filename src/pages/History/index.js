@@ -10,6 +10,7 @@ import { Main } from '../../components';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { visitSelector } from '../../selectors/visit';
+import { format } from 'date-fns-tz';
 
 export const History = () => {
   const dispatch = useDispatch();
@@ -58,19 +59,28 @@ export const History = () => {
               кабинет:
               <br />
             </p>
-            <div className="flex flex-row">
-              <p
-                style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  marginRight: px(9),
-                  marginTop: px(-1),
-                }}
-                className="font-normal "
-              >
-                {item?.device === 'mobile' ? 'Мобильная версия' : 'ПК версия'}
-              </p>
-            </div>
+            <p
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+                marginRight: px(9),
+                marginTop: px(-1),
+              }}
+              className="font-normal "
+            >
+              {format(item?.createdAt, 'dd.MM.yyy HH.mm')}
+            </p>
+            <p
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+                marginRight: px(9),
+                marginTop: px(-1),
+              }}
+              className="font-normal "
+            >
+              {item?.device === 'mobile' ? 'Мобильная версия' : 'ПК версия'}
+            </p>
 
             <div
               style={{
