@@ -208,8 +208,8 @@ export const Menu = ({ activeObjectId }) => {
       <CircleButton
         onClick={() => {
           if (isActiveId) navigate('/favourites');
+          else navigate('/scanner');
         }}
-        disabled={!isActiveId}
         style={{
           position: 'absolute',
           top: px(56),

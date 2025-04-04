@@ -70,6 +70,7 @@ import { Test } from './Test';
 import { TransferPage } from './TransferPage';
 import { UserAccount } from './UserAccount';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
+import ScannerPage from './ScannerPage';
 
 export const Router = () => (
   <StateProvider>
@@ -348,6 +349,14 @@ export const Router = () => (
         element={
           <RootRouter>
             <FavouritesPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.scanner}
+        element={
+          <RootRouter>
+            <ScannerPage />
           </RootRouter>
         }
       />

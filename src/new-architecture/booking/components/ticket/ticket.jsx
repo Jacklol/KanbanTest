@@ -8,7 +8,7 @@ import { useNavigate } from 'react-router';
 import { useParams, useSearchParams } from 'react-router-dom';
 
 import { LogoIcon } from '../../../icons';
-import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
+import { CircleButton, Icon } from '../../../shared';
 import { DraggableModal } from '../../../shared/modal';
 import { ReservationStatus } from '../../constants/types';
 import { useBooking } from '../../hooks';
