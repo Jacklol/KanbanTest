@@ -941,7 +941,7 @@ export const Filter = () => {
                 </div>
                 <div className="flex flex-row">
                   <Link
-                    to={`/booking/${object?.id}/description`}
+                    to={`/booking/${object?.id}/terms-and-conditions`}
                     className="flex items-center justify-center font-light"
                     type="button"
                     style={{
@@ -992,7 +992,7 @@ export const Filter = () => {
                 </div>
                 <div className="flex flex-row">
                   <Link
-                    to={`/booking/${object?.id}/description`}
+                    to={`/booking/${object?.id}/terms-and-conditions`}
                     className="flex items-center justify-center font-light"
                     type="button"
                     style={{
@@ -1043,7 +1043,7 @@ export const Filter = () => {
                 </div>
                 <div className="flex flex-row">
                   <Link
-                    to={`/booking/${object?.id}/description`}
+                    to={`/booking/${object?.id}/terms-and-conditions`}
                     className="flex items-center justify-center font-light"
                     type="button"
                     style={{
@@ -1096,7 +1096,7 @@ export const Filter = () => {
                   </div>
                   <div className="flex flex-row">
                     <Link
-                      to={`/booking/${object?.id}/description`}
+                      to={`/booking/${object?.id}/terms-and-conditions`}
                       className="flex items-center justify-center font-light"
                       type="button"
                       style={{
@@ -1118,15 +1118,15 @@ export const Filter = () => {
                       <Switch
                         toggle={item.customRateId === custumTarifData.checkeCustomRateId}
                         setToggle={() => {
-                          setCustumTarifData(prevState => {
-                            const nextSwitchState =
-                              prevState?.item?.name === item?.name ? !prevState.checked : true;
-                            return {
-                              item,
-                              checked: nextSwitchState,
-                              checkeCustomRateId: item.customRateId,
-                            };
-                          });
+                          setCustumTarifData(prevState =>
+                            prevState.checked
+                              ? false
+                              : {
+                                  item,
+                                  checked: true,
+                                  checkeCustomRateId: item.customRateId,
+                                },
+                          );
                           setIsCaughtValue(false);
                           setWithNorm(false);
                           setWithoutNorm(false);

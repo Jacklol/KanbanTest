@@ -90,6 +90,7 @@ export const OffersEditPage = () => {
                   items={locations?.map(({ name: label, id: value }) => ({ label, value }))}
                   // eslint-disable-next-line unicorn/consistent-destructuring
                   value={selectedLocation.id}
+                  visibleItemsCount={2}
                   onChange={id =>
                     setProfile({ selectedLocationId: locations?.find(i => i?.id === id)?.id })
                   }

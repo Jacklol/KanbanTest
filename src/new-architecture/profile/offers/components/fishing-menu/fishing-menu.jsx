@@ -69,6 +69,7 @@ export const FishingMenu = () => {
             }}
           >
             <Dropdown
+              visibleItemsCount={2}
               items={locations?.map(({ name: label, id: value }) => ({ label, value }))}
               // eslint-disable-next-line unicorn/consistent-destructuring
               value={selectedLocation?.id}
