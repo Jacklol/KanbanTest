@@ -1,4 +1,5 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
+import { format } from 'date-fns-tz';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
@@ -10,7 +11,6 @@ import { Main } from '../../components';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { visitSelector } from '../../selectors/visit';
-import { format } from 'date-fns-tz';
 
 export const History = () => {
   const dispatch = useDispatch();
