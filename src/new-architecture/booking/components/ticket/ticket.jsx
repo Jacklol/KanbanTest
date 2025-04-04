@@ -246,7 +246,7 @@ export const Tiket = () => {
                   }}
                 >
                   <QRCode
-                    value={`${import.meta.env.VITE_REACT_APP_STATIC_URL}/booking/${objectId}/ticket/${ticketId}`}
+                    value={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${objectId}/ticket/${ticketId}`}
                   />
                 </div>
               )}
@@ -264,7 +264,7 @@ export const Tiket = () => {
                   height: px(50),
                 }}
                 onClick={() => {
-                  navigate(`/booking/${objectId}/bookable-object/ticket/${ticketId}`);
+                  navigate(`/booking/${objectId}/ticket/${ticketId}`);
                 }}
               />
             )}
