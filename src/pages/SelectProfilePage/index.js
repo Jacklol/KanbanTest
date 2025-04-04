@@ -62,7 +62,7 @@ export const SelectProfile = () => {
   console.log('profile', profile);
   console.log('activeId', activeId);
 
-  const ACTIVE_ID = profile?.id;
+  const ACTIVE_ID = 100_000_000;
 
   const PROFILE = events
     ? [{ id: ACTIVE_ID, name: profile?.name, iconName: '' }]
@@ -118,7 +118,7 @@ export const SelectProfile = () => {
         : null;
 
     registerUserVisit({
-      cabinetId: active,
+      cabinetId: active === ACTIVE_ID ? profile?.id : active,
       device,
       cabinetType: activeCabinetType,
     });

@@ -1,4 +1,5 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
+import { format } from 'date-fns-tz';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
@@ -58,19 +59,28 @@ export const History = () => {
               кабинет:
               <br />
             </p>
-            <div className="flex flex-row">
-              <p
-                style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  marginRight: px(9),
-                  marginTop: px(-1),
-                }}
-                className="font-normal "
-              >
-                {item?.device === 'mobile' ? 'Мобильная версия' : 'ПК версия'}
-              </p>
-            </div>
+            <p
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+                marginRight: px(9),
+                marginTop: px(-1),
+              }}
+              className="font-normal "
+            >
+              {format(item?.createdAt, 'dd.MM.yyy HH.mm')}
+            </p>
+            <p
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+                marginRight: px(9),
+                marginTop: px(-1),
+              }}
+              className="font-normal "
+            >
+              {item?.device === 'mobile' ? 'Мобильная версия' : 'ПК версия'}
+            </p>
 
             <div
               style={{

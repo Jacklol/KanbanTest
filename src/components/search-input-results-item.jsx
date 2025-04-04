@@ -25,12 +25,11 @@ export const SearchInputResultsItem = ({
           return;
         }
 
-        console.log('object', object);
-
         if (!sport) {
           if (type === 'events') navigate(`/object/${object?.id}`);
           if (type === 'competitions') navigate(`/competition/${object?.id}`);
           if (type === 'guides') navigate(`/guide/${object?.id}`);
+          if (type === 'reservations') navigate(`/guide/${object?.id}`);
           setShowSearch(false);
         }
       }}

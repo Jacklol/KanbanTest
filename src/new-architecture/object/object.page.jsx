@@ -153,7 +153,9 @@ export const ObjectPage = () => {
       }
 
       getObjectBlock({ id: object?.id }).then(responceBlock => {
-        if (responceBlock.data) {
+        console.log('responceBlock', responceBlock);
+
+        if (!responceBlock.data.isBlocked) {
           if (locationId) {
             navigate(`/booking/${object?.id}/filter`, { state: { locationId } });
           } else {
@@ -161,7 +163,7 @@ export const ObjectPage = () => {
           }
         }
 
-        if (!responceBlock.data) {
+        if (responceBlock.data.isBlocked) {
           setIsCantReservModal(!isCantReservModal);
         }
       });

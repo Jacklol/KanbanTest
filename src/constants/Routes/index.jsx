@@ -70,4 +70,5 @@ export const routes = {
   rssNews: '/rss-news',
   ofUse: '/of-use',
   rssProducts: '/rss-products',
+  scanner: '/scanner',
 };
