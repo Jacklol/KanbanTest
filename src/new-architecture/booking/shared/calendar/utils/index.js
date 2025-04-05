@@ -7,6 +7,7 @@ import {
   isWithinInterval,
 } from 'date-fns';
 
+import { isObjectAvailabilityReservation } from '@/new-architecture/booking/components/sector-selection/helpers/reservations';
 import { PeriodType } from '@/new-architecture/booking/constants/types';
 
 const noTime = date => new Date(date?.getFullYear?.(), date?.getMonth?.(), date?.getDate?.());
@@ -49,7 +50,7 @@ const isDayDisabledForAnyTariffExceptHour = (
 
 const isDayDisabledForHourTariff = (date, currentEvents, isNextDay) =>
   currentEvents.some(event => {
-    if (event?.isObjectAvailabilityReservation) {
+    if (isObjectAvailabilityReservation(event.subType)) {
       const selectedInterval = {
         start: new Date(date.getFullYear(), date.getMonth(), date.getDate(), 0, 0),
         end: addDays(

@@ -1,0 +1,54 @@
+import moment from 'moment';
+
+import {
+  addGapForHourTariff,
+  addReservationForSectorOpeningAndClosingAndBlock,
+  addReservationIfTodayTariffEnded,
+  parseReservationsForCorrectTimezone,
+  parseReservationsForIntersectionWithService,
+} from '@/new-architecture/booking/components/sector-selection/helpers/reservations';
+import { ReservationStatus } from '@/new-architecture/booking/constants/types';
+
+const getReservationsForSector = (
+  reservations,
+  sector,
+  locationSelected,
+  currentPageType,
+  selectedTariffType,
+  timeZone,
+) => {
+  const filteredData = reservations?.filter(item => {
+    if (
+      item.status === ReservationStatus.CONFIRMED ||
+      (item.status === ReservationStatus.PENDING &&
+        moment(Date.now()).diff(item?.createdAt) / 1000 / 60 <= 15)
+    ) {
+      return item?.sections?.some(section => section?.number === sector?.number);
+    }
+    return false;
+  });
+
+  let currentReservations = parseReservationsForCorrectTimezone(filteredData, timeZone);
+  currentReservations = parseReservationsForIntersectionWithService(
+    currentReservations,
+    currentPageType,
+  );
+  currentReservations = addReservationIfTodayTariffEnded(
+    currentReservations,
+    selectedTariffType,
+    locationSelected,
+    sector,
+    timeZone,
+  );
+  currentReservations = addGapForHourTariff(currentReservations, selectedTariffType);
+
+  currentReservations = addReservationForSectorOpeningAndClosingAndBlock(
+    currentReservations,
+    sector,
+    timeZone,
+  );
+
+  return currentReservations;
+};
+
+export { getReservationsForSector };
