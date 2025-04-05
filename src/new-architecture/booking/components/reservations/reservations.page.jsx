@@ -17,7 +17,7 @@ import {
 } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import {
@@ -233,7 +233,10 @@ export const ReservationPages = () => {
     },
   } = useBooking();
 
-  const [calendarData, setCalendarData] = useState({ startDate: null, endDate: null });
+  const [calendarData, setCalendarData] = useState({
+    startDate: reservationStatus === 'CURRENT' ? new Date() : null,
+    endDate: reservationStatus === 'CURRENT' ? new Date() : null,
+  });
   const [controller, setController] = useState(null);
   const [sortShow, setSortShow] = useState(false);
   const [isListReservationHorisontal, setIsListReservationHorisontal] = useState(false);
@@ -251,6 +254,7 @@ export const ReservationPages = () => {
 
   const navigate = useNavigate();
   const today = useMemo(() => new Date(), []);
+
   const isLoading = !groupedByPinReservations && !reservations && !objectReservations?.data;
 
   const onClickChair = useCallback(() => {
@@ -313,7 +317,7 @@ export const ReservationPages = () => {
     }
   };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (reservationStatus) {
       localStorage.setItem('reservation_status', reservationStatus);
     } else {
@@ -334,9 +338,11 @@ export const ReservationPages = () => {
   }, [locations]);
 
   const formattedReservations = useMemo(() => {
-    const dataSource =
-      groupedByPinReservations || (isUserOwnerObject ? objectReservations?.data : reservations);
-
+    const dataSource = isUserOwnerObject ? objectReservations?.data : reservations;
+    const isGroupedByPinReservations = groupedByPinReservations?.length > 0;
+    if (isGroupedByPinReservations) {
+      return mapReservations(groupedByPinReservations);
+    }
     const filtered = filterReservations(
       dataSource,
       reservationStatus,

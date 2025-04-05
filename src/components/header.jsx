@@ -63,7 +63,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
 
   const golfButtonNavigate =
-    id === profile?.id || id === undefined || activeType === profileTypes.ADMINISTERED_PROFILE
+    id === 100_000_000 || id === undefined || activeType === profileTypes.ADMINISTERED_PROFILE
       ? '/'
       : activeType === profileTypes.OBJECT || activeType === profileTypes.ADMINISTERED_OBJECT
         ? `/object/${id}`
@@ -223,7 +223,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
               to={`${auth ? '/select-profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
             >
               {auth &&
-              (id && id !== profile?.id && activeType !== profileTypes.ADMINISTERED_PROFILE
+              (id && id !== 100_000_000 && activeType !== profileTypes.ADMINISTERED_PROFILE
                 ? logo
                 : profile?.id) ? (
                 <div
@@ -231,7 +231,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
                   className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
                 >
                   {(
-                    id && id !== profile?.id && activeType !== profileTypes.ADMINISTERED_PROFILE
+                    id && id !== 100_000_000 && activeType !== profileTypes.ADMINISTERED_PROFILE
                       ? logo
                       : profile?.avatar?.url
                   ) ? (
@@ -243,7 +243,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
                         borderRadius: px(40),
                       }}
                       src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
-                        id && id !== profile?.id && activeType !== profileTypes.ADMINISTERED_PROFILE
+                        id && id !== 100_000_000 && activeType !== profileTypes.ADMINISTERED_PROFILE
                           ? logo
                           : profile?.avatar?.url
                       }`}

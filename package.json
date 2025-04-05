@@ -38,6 +38,7 @@
     "react-mobile-picker": "^1.0.0",
     "react-phone-input-2": "^2.15.1",
     "react-qr-code": "^2.0.14",
+    "react-qr-reader": "^3.0.0-beta-1",
     "react-redux": "^8.1.2",
     "react-router": "^6.15.0",
     "react-router-dom": "^6.15.0",

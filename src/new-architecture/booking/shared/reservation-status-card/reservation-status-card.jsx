@@ -204,14 +204,9 @@ export const ReservationStatusCard = ({ reserve }) => {
               </div>
             )}
             {object?.EventContact?.telegramLink && (
-              <div>
+              <div style={{ width: px(30), height: px(30) }}>
                 <a href={object?.EventContact?.telegramLink} target="_blank" rel="noreferrer">
-                  <Icon
-                    viewBox="0 0 30 30"
-                    width={px(30)}
-                    height={px(30)}
-                    type={TypesIcon.TELEGRAM}
-                  />
+                  <Icon viewBox="0 0 50 50" width="100%" height="100%" type={TypesIcon.TELEGRAM} />
                 </a>
               </div>
             )}

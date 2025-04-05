@@ -6,7 +6,7 @@ import { ReservationListBlockItem, ReservationListItem } from './components';
 export const ReservationList = ({ reservations, onReservationClick, horizontal }) => (
   <div
     style={{
-      height: `calc(100vh - ${px(207.3)})`,
+      height: `calc(100vh - ${px(226)})`,
       marginTop: horizontal ? 0 : px(18),
       marginLeft: horizontal ? px(-15) : 0,
       marginRight: horizontal ? px(-15) : 0,

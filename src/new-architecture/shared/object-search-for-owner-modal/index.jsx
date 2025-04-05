@@ -199,7 +199,6 @@ export const ObjectSearchForOwnerModal = ({
                 : ''),
             '',
           );
-          console.log('reservation', reservation);
 
           return (
             <ObjectOwnerSearchResultItem
