@@ -49,6 +49,12 @@ export const ReservetionsTypes = {
   DEFAULT: 'DEFAULT',
 };
 
+export const ReservationsSubTypes = {
+  BLOCK: 'block',
+  START: 'start',
+  END: 'end',
+};
+
 export const LocationTypes = {
   FISHING: 'FISHING',
   REST: 'REST',

@@ -339,7 +339,6 @@ export const Calendar = ({
     [multiple, isNextDay, startDate, endDate],
   );
 
-  // неправильно, отсортировать по секторам
   const isDayDisabled = useCallback(
     ({ events: dayEvents, nextDayEvents, date }) => {
       if (isDayDisabledBecauseNotAllowed(date, disabledDays)) return true;
