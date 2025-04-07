@@ -151,7 +151,7 @@ function filterReservations(
         isFound = isFound && sections?.[0]?.locationId === dropdownValue;
       }
 
-      if (calendarStartDate && calendarEndDate) {
+      if (calendarStartDate && calendarEndDate && reservationStatus !== 'CURRENT') {
         isFound =
           isFound &&
           areIntervalsOverlapping(
@@ -338,11 +338,9 @@ export const ReservationPages = () => {
   }, [locations]);
 
   const formattedReservations = useMemo(() => {
-    const dataSource = isUserOwnerObject ? objectReservations?.data : reservations;
-    const isGroupedByPinReservations = groupedByPinReservations?.length > 0;
-    if (isGroupedByPinReservations) {
-      return mapReservations(groupedByPinReservations);
-    }
+    const dataSource =
+      groupedByPinReservations || (isUserOwnerObject ? objectReservations?.data : reservations);
+
     const filtered = filterReservations(
       dataSource,
       reservationStatus,

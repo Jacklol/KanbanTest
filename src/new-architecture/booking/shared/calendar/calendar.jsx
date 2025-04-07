@@ -250,25 +250,26 @@ export const Calendar = ({
   const jumpToDate = useCallback(
     (date, smooth = true) => {
       if (horizontal) {
-        if (monthsSwiper) {
-          const activeMonthIndex = monthsByWeeks.findIndex(month =>
-            month.weeks.some(week => week.some(day => isEqual(day.date, noTime(date)))),
-          );
-          if (activeMonthIndex === -1) return;
+        if (!monthsSwiper || !weeksSwipersArray || weeksSwipersArray.length === 0) return;
 
-          const activeWeekIndex = monthsByWeeks[activeMonthIndex].weeks.findIndex(week =>
-            week.some(day => isEqual(day.date, noTime(date))),
-          );
+        const activeMonthIndex = monthsByWeeks.findIndex(month =>
+          month.weeks.some(week => week.some(day => isEqual(day.date, noTime(date)))),
+        );
+        if (activeMonthIndex === -1) return;
 
-          monthsSwiper.slideTo?.(activeMonthIndex);
+        const activeWeekIndex = monthsByWeeks[activeMonthIndex].weeks.findIndex(week =>
+          week.some(day => isEqual(day.date, noTime(date))),
+        );
 
-          if (weeksSwipersArray?.length) {
-            weeksSwipersArray[activeMonthIndex].slideTo?.(activeWeekIndex);
-            if (onWeekChange) {
-              onWeekChange(monthsByWeeks[activeMonthIndex].weeks[activeWeekIndex]);
-            }
-          }
+        if (monthsSwiper && monthsSwiper.slideTo) {
+          monthsSwiper.slideTo(activeMonthIndex, smooth ? undefined : 0);
         }
+
+        if (weeksSwipersArray[activeMonthIndex]?.slideTo) {
+          weeksSwipersArray[activeMonthIndex].slideTo(activeWeekIndex, smooth ? undefined : 0);
+        }
+
+        onWeekChange?.(monthsByWeeks[activeMonthIndex].weeks[activeWeekIndex]);
       } else {
         const foundMonth = months.find(m => m.days.some(d => isEqual(d.date, noTime(date))));
         if (!foundMonth) return;
@@ -393,7 +394,7 @@ export const Calendar = ({
   }, [multiple]);
 
   useEffect(() => {
-    if (autoScrollToToday) {
+    if (autoScrollToToday && !startDate && !endDate) {
       jumpToDate(todayInClientTimezone, false);
     }
   }, [todayInClientTimezone, jumpToDate]);

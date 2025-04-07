@@ -4,7 +4,7 @@ import { COLORS } from '@colors';
 import { CustomAlert, LoaderComponent } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { format, subHours } from 'date-fns';
+import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
 import { format as formatWithTz, toZonedTime } from 'date-fns-tz';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -1107,7 +1107,9 @@ export const BookableObject = () => {
           <CircleButton
             icon={bookIcon}
             onClick={() => {
-              dispatch(setObjectReservation(dataForReservation))
+              dispatch(
+                setObjectReservation({ ...dataForReservation, id: previewObjectDataState?.id }),
+              )
                 .then(response => {
                   const {
                     payload: {
