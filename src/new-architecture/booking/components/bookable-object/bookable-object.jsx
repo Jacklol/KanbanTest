@@ -70,6 +70,8 @@ export const BookableObject = () => {
         ? previewObjectDataLocation
         : null;
 
+  console.log('previewObjectDataState', previewObjectDataState);
+
   const dataBookable = useMemo(() => {
     const getFormatedTime = (date, tz) => formatWithTz(date, TIME_FORMAT, { timeZone: tz });
 
