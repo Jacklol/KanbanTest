@@ -139,7 +139,6 @@ function filterReservations(
   return (
     reservationsData?.filter(item => {
       let isFound = filterByReservationStatus(item, reservationStatus, today);
-      console.log('isFound', isFound);
 
       const { startDate, endDate, timeZone, sections, id } = item;
 
@@ -339,11 +338,9 @@ export const ReservationPages = () => {
   }, [locations]);
 
   const formattedReservations = useMemo(() => {
-    const dataSource = isUserOwnerObject ? objectReservations?.data : reservations;
-    const isGroupedByPinReservations = groupedByPinReservations?.length > 0;
-    if (isGroupedByPinReservations) {
-      return mapReservations(groupedByPinReservations);
-    }
+    const dataSource =
+      groupedByPinReservations || (isUserOwnerObject ? objectReservations?.data : reservations);
+
     const filtered = filterReservations(
       dataSource,
       reservationStatus,
