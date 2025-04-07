@@ -1107,7 +1107,9 @@ export const BookableObject = () => {
           <CircleButton
             icon={bookIcon}
             onClick={() => {
-              dispatch(setObjectReservation({ dataForReservation, id: previewObjectDataState?.id }))
+              dispatch(
+                setObjectReservation({ ...dataForReservation, id: previewObjectDataState?.id }),
+              )
                 .then(response => {
                   const {
                     payload: {
