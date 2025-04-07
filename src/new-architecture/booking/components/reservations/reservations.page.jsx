@@ -139,6 +139,7 @@ function filterReservations(
   return (
     reservationsData?.filter(item => {
       let isFound = filterByReservationStatus(item, reservationStatus, today);
+      console.log('isFound', isFound);
 
       const { startDate, endDate, timeZone, sections, id } = item;
 
@@ -151,7 +152,7 @@ function filterReservations(
         isFound = isFound && sections?.[0]?.locationId === dropdownValue;
       }
 
-      if (calendarStartDate && calendarEndDate) {
+      if (calendarStartDate && calendarEndDate && reservationStatus !== 'CURRENT') {
         isFound =
           isFound &&
           areIntervalsOverlapping(
