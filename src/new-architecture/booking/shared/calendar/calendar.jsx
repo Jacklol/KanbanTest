@@ -393,7 +393,7 @@ export const Calendar = ({
   }, [multiple]);
 
   useEffect(() => {
-    if (autoScrollToToday) {
+    if (autoScrollToToday && !startDate && !endDate) {
       jumpToDate(todayInClientTimezone, false);
     }
   }, [todayInClientTimezone, jumpToDate]);
