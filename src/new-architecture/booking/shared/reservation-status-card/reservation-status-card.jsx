@@ -278,9 +278,9 @@ export const ReservationStatusCard = ({ reserve }) => {
           opacity: 0.5,
         }}
       >
-        <span>{hoursUntil}</span>
+        <span>{String(hoursUntil).padStart(2, '0')}</span>
         <span style={{ fontSize: px(6), lineHeight: px(13), color: '#05FCDD' }}>ч.</span>
-        <span>{minutesUntil}</span>
+        <span>{String(minutesUntil).padStart(2, '0')}</span>
         <span style={{ fontSize: px(6), lineHeight: px(13), fontWeight: 400, color: '#05FCDD' }}>
           мин.
         </span>
@@ -307,7 +307,7 @@ export const ReservationStatusCard = ({ reserve }) => {
           color: '#FF0A0A',
         }}
       >
-        <span>{hoursUntil - 120 > 0 ? hoursUntil - 120 : '00'}</span>
+        <span>{hoursUntil - 120 > 0 ? String(hoursUntil - 120).padStart(2, '0') : '00'}</span>
         <span
           style={{
             fontSize: px(6),
@@ -318,7 +318,7 @@ export const ReservationStatusCard = ({ reserve }) => {
         >
           ч.
         </span>
-        <span>{hoursUntil - 120 > 0 ? minutesUntil : '00'}</span>
+        <span>{hoursUntil - 120 > 0 ? String(minutesUntil).padStart(2, '0') : '00'}</span>
         <span
           style={{
             fontSize: px(6),
@@ -400,7 +400,7 @@ export const ReservationStatusCard = ({ reserve }) => {
           opacity: delayTime ? 1 : 0.3,
         }}
       >
-        <span>{Math.floor(delayTime / 60)}</span>
+        <span>{String(Math.floor(delayTime / 60)).padStart(2, '0')}</span>
         <span
           style={{
             fontSize: px(6),
