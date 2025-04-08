@@ -46,6 +46,12 @@ const getObjectAvailabilityAndDefaultReservations = reservations => {
 };
 
 const formatDate = date => format(date, 'dd-MM-yyyy');
+const removeTimeFromDate = date =>
+  set(date, {
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  });
 
 const getReservationForAllSectorsBlockOpeningAndEnding = (
   objectAvailabilityReservations,
@@ -92,4 +98,5 @@ export {
   getIsSectorAvailableInCurrentInterval,
   getObjectAvailabilityAndDefaultReservations,
   getReservationForAllSectorsBlockOpeningAndEnding,
+  removeTimeFromDate,
 };

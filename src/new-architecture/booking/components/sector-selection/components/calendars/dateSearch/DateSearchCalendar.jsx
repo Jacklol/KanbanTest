@@ -7,6 +7,7 @@ import {
   getIsSectorAvailableInCurrentInterval,
   getObjectAvailabilityAndDefaultReservations,
   getReservationForAllSectorsBlockOpeningAndEnding,
+  removeTimeFromDate,
 } from '@/new-architecture/booking/components/sector-selection/components/calendars/dateSearch/helpers';
 import { getReservationsForSector } from '@/new-architecture/booking/components/sector-selection/helpers/getReservationsForSector';
 import { isObjectAvailabilityReservation } from '@/new-architecture/booking/components/sector-selection/helpers/reservations';
@@ -51,6 +52,7 @@ const DateSearchCalendar = ({
 
   const availableSectorsForSelectedDate = useMemo(() => {
     const { startDate: start, endDate: end } = calendarData;
+    if (!start || !end) return [];
     const datesInInterval = eachDayOfInterval({ start, end });
     return sectors.filter(sector => {
       const isSectorAvailable = getIsSectorAvailableInCurrentInterval(sector, datesInInterval);
@@ -64,37 +66,51 @@ const DateSearchCalendar = ({
         selectedTariffType,
         timeZone,
       );
-      console.log('sector', sector, sectorReservations);
+      const { periodStart, periodEnd } = getSectorTariffPeriod(
+        locationSelected,
+        sector,
+        selectedTariffType,
+      );
       for (const reservation of sectorReservations) {
-        const { startDate: reservationStart, endDate: reservationEnd } = reservation;
-        const selectedStartDateInObjectTime = toZonedTime(start, timeZone);
-        const selectedEndDateInObjectTime = toZonedTime(end, timeZone);
-        const { periodStart, periodEnd } = getSectorTariffPeriod(
-          locationSelected,
-          sector,
-          selectedTariffType,
-        );
-        const dateInSectorStartTariffPeriod = set(selectedStartDateInObjectTime, {
-          hours: periodStart.slice(0, 2),
-          minutes: periodStart.slice(-2),
-          seconds: 0,
-        });
-        const dateInSectorEndTariffPeriod = set(selectedEndDateInObjectTime, {
-          hours: periodEnd.slice(0, 2),
-          minutes: periodEnd.slice(-2),
-          seconds: 0,
-        });
-        const parsedReservationStart =
-          reservation?.subType === ReservationsSubTypes.END
-            ? subDays(reservationStart, 1)
-            : reservationStart;
-        if (
-          areIntervalsOverlapping(
+        const { startDate: reservationStart, endDate: reservationEnd, subType } = reservation;
+        if (isObjectAvailabilityReservation(subType)) {
+          const formattedStart = removeTimeFromDate(start);
+          const formattedEnd = removeTimeFromDate(end);
+          const formattedReservationStart = removeTimeFromDate(reservationStart);
+          const formattedReservationEnd = removeTimeFromDate(reservationEnd);
+          const dateNotAvailableBecauseAvailability = areIntervalsOverlapping(
+            { start: formattedStart, end: formattedEnd },
+            { start: formattedReservationStart, end: formattedReservationEnd },
+            { inclusive: true },
+          );
+          if (dateNotAvailableBecauseAvailability) {
+            return false;
+          }
+        } else {
+          const selectedStartDateInObjectTime = toZonedTime(start, timeZone);
+          const selectedEndDateInObjectTime = toZonedTime(end, timeZone);
+          const dateInSectorStartTariffPeriod = set(selectedStartDateInObjectTime, {
+            hours: periodStart.slice(0, 2),
+            minutes: periodStart.slice(-2),
+            seconds: 0,
+          });
+          const dateInSectorEndTariffPeriod = set(selectedEndDateInObjectTime, {
+            hours: periodEnd.slice(0, 2),
+            minutes: periodEnd.slice(-2),
+            seconds: 0,
+          });
+
+          const parsedReservationStart =
+            reservation?.subType === ReservationsSubTypes.END
+              ? subDays(reservationStart, 1)
+              : reservationStart;
+          const isReservationForCurrentIntervalExist = areIntervalsOverlapping(
             { start: dateInSectorStartTariffPeriod, end: dateInSectorEndTariffPeriod },
             { start: parsedReservationStart, end: reservationEnd },
-          )
-        ) {
-          return false;
+          );
+          if (isReservationForCurrentIntervalExist) {
+            return false;
+          }
         }
       }
       return true;
