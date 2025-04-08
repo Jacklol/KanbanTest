@@ -14,18 +14,20 @@ import { Modals } from './components/modals';
 
 export const App = () => {
   const persistor = persistStore(store);
-  const {
-    needRefresh: [needRefresh],
-    updateServiceWorker,
-  } = useRegisterSW();
-
-  useEffect(() => {
-    console.log('needRefresh', needRefresh);
-
-    if (needRefresh) {
-      updateServiceWorker(true);
-    }
-  }, [needRefresh]);
+  const { updateServiceWorker } = useRegisterSW({
+    onRegisteredSW(swUrl, registration) {
+      registration?.addEventListener('updatefound', () => {
+        const newWorker = registration.installing;
+        newWorker?.addEventListener('statechange', () => {
+          if (newWorker.state === 'activated') {
+            navigator.serviceWorker.controller?.postMessage({
+              type: 'FORCE_RELOAD',
+            });
+          }
+        });
+      });
+    },
+  });
 
   return (
     <Provider store={store}>
