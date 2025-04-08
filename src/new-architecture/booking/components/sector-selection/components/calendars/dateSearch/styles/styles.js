@@ -1,15 +1,18 @@
 import { px } from '@utils';
 
-export default {
+export const styles = {
   sectorsContainer: {
     height: `calc(100% - ${px(164)})`,
+    scrollbarWidth: 'none',
   },
   sectorsInnerContainer: {
     order: 1,
     marginTop: px(26),
     paddingBottom: px(15),
+    rowGap: px(9),
+    columnGap: px(10),
   },
   sectorContainer: {
-    height: px(90),
+    height: '100%',
   },
 };

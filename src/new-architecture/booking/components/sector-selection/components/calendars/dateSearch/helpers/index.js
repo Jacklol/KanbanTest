@@ -1,4 +1,4 @@
-import { addDays, addYears, format, getDay, isAfter, isBefore, isSameDay } from 'date-fns';
+import { addDays, addYears, format, getDay, isAfter, isSameDay, set, subDays } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import { intersection } from 'lodash/array';
 
@@ -63,17 +63,22 @@ const getReservationForAllSectorsBlockOpeningAndEnding = (
       blockReservationForCurrentSector &&
       isSameDay(blockReservationForCurrentSector.endDate, currentSectorEndDate)
     ) {
-      currentSectorEndDate = blockReservationForCurrentSector.startDate;
+      currentSectorEndDate = addDays(blockReservationForCurrentSector.startDate, 1);
     }
     if (isAfter(currentSectorEndDate, allSectorEndDate)) {
       allSectorEndDate = currentSectorEndDate;
     }
   }
+  allSectorEndDate = set(allSectorEndDate, {
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  });
   const todayInObjectTime = toZonedTime(new Date(), timeZone);
   return [
     {
       id: endSectorsReservations[0].id,
-      startDate: allSectorEndDate.toString(),
+      startDate: subDays(allSectorEndDate, 1).toString(),
       endDate: addYears(todayInObjectTime, 3).toString(),
       type: ReservetionsTypes.DEFAULT,
       subType: ReservationsSubTypes.END,

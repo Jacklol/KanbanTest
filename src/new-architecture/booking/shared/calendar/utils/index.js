@@ -8,7 +8,7 @@ import {
 } from 'date-fns';
 
 import { isObjectAvailabilityReservation } from '@/new-architecture/booking/components/sector-selection/helpers/reservations';
-import { PeriodType } from '@/new-architecture/booking/constants/types';
+import { PeriodType, ReservationsSubTypes } from '@/new-architecture/booking/constants/types';
 
 const noTime = date => new Date(date?.getFullYear?.(), date?.getMonth?.(), date?.getDate?.());
 
@@ -45,11 +45,29 @@ const isDayDisabledForAnyTariffExceptHour = (
       start: event.canBookFirstDay ? event.startDate : noTime(event.startDate),
       end: event.canBookLastDay ? event.endDate : noTime(addDays(event.endDate, 1)),
     };
+    /*    console.log(
+      'sas',
+      eventInterval,
+      selectedInterval,
+      areIntervalsOverlapping(selectedInterval, eventInterval),
+    ); */
     return areIntervalsOverlapping(selectedInterval, eventInterval);
   });
 
-const isDayDisabledForHourTariff = (date, currentEvents, isNextDay) =>
+const isDayDisabledForHourTariff = (
+  date,
+  currentEvents,
+  isNextDay,
+  startHours,
+  startMinutes,
+  endHours,
+  endMinutes,
+) =>
   currentEvents.some(event => {
+    const eventInterval = {
+      start: event.canBookFirstDay ? event.startDate : noTime(event.startDate),
+      end: event.canBookLastDay ? event.endDate : noTime(addDays(event.endDate, 1)),
+    };
     if (isObjectAvailabilityReservation(event.subType)) {
       const selectedInterval = {
         start: new Date(date.getFullYear(), date.getMonth(), date.getDate(), 0, 0),
@@ -59,9 +77,21 @@ const isDayDisabledForHourTariff = (date, currentEvents, isNextDay) =>
         ),
       };
 
-      const eventInterval = {
-        start: event.canBookFirstDay ? event.startDate : noTime(event.startDate),
-        end: event.canBookLastDay ? event.endDate : noTime(addDays(event.endDate, 1)),
+      return areIntervalsOverlapping(selectedInterval, eventInterval);
+    }
+    if (event.subType === ReservationsSubTypes.HOUR && startHours && endHours) {
+      const selectedInterval = {
+        start: new Date(
+          date.getFullYear(),
+          date.getMonth(),
+          date.getDate(),
+          startHours,
+          startMinutes,
+        ),
+        end: addDays(
+          new Date(date.getFullYear(), date.getMonth(), date.getDate(), endHours, endMinutes),
+          isNextDay ? 1 : 0,
+        ),
       };
       return areIntervalsOverlapping(selectedInterval, eventInterval);
     }
@@ -80,7 +110,15 @@ const isDayDisabledBecauseReservation = (
 ) => {
   if (isValid(date)) {
     if (selectedTariffType === PeriodType.HOUR) {
-      return isDayDisabledForHourTariff(date, currentEvents, isNextDay);
+      return isDayDisabledForHourTariff(
+        date,
+        currentEvents,
+        isNextDay,
+        startHours,
+        startMinutes,
+        endHours,
+        endMinutes,
+      );
     }
     return isDayDisabledForAnyTariffExceptHour(
       date,

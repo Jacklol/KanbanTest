@@ -99,6 +99,7 @@ const addGapForHourTariff = (reservations, currentTariff) => {
           ...reservation,
           startDate: newStartDate.toString(),
           endDate: newEndDate.toString(),
+          subType: ReservationsSubTypes.HOUR,
         };
       }
       return reservation;
