@@ -900,8 +900,8 @@ export const SectorSelection = () => {
 
       return {
         id: item?.id,
-        ...(item?.reservationSubType && {
-          reservationSubType: item?.reservationSubType,
+        ...(item?.subType && {
+          subType: item?.subType,
         }),
         // slice (0, -1) is converting date to GMT+0
         startDate: new Date(moment(item.startDate?.slice(0, -1)).format(FORMAT_DATA)),
@@ -991,7 +991,6 @@ export const SectorSelection = () => {
     if (!selectedSector?.id && filteredDataForSportAndPause?.length > 0) {
       return getReservationItem(filteredDataForSportAndPause);
     }
-
     const allReservations =
       multySelectSectors?.length > 0
         ? multySelectSectors.map(currentSector =>
@@ -1092,7 +1091,6 @@ export const SectorSelection = () => {
           selectedCalendarPeriod,
         ),
       );
-
     return (
       <Sector
         isBookingStyle

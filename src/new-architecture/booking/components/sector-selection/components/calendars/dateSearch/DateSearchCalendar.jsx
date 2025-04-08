@@ -43,7 +43,6 @@ const DateSearchCalendar = ({
   const isTWHourTariff = selectedTariffType === PeriodType.TWHOUR;
   const isNightTariff = selectedTariffType === PeriodType.NIGHT;
   const oneSectorSelectedAtFilters = sectors.length === 1;
-
   const getSectorId = sector => (selectedSector && isHourTariff ? sector.time?.id : sector?.id);
 
   const isShowSectors = calendarData.endDate !== null && calendarData.startDate !== null;
@@ -124,6 +123,8 @@ const DateSearchCalendar = ({
     return { periodStart: '00:00', periodEnd: '00:00' };
   }, [sectors, locationSelected, selectedTariffType]);
 
+  const isSelectedHourTariffSector = isHourTariff && !!sectors[0]?.time;
+
   const intersectedReservationsForAllSectors = useMemo(() => {
     const reservationsForAllSectors = sectors.flatMap(sector =>
       getReservationsForSector(
@@ -135,18 +136,35 @@ const DateSearchCalendar = ({
         timeZone,
       ),
     );
+    if (isSelectedHourTariffSector) {
+      const res = getReservationsForSector(
+        reservations,
+        sectors[0],
+        locationSelected,
+        currentPageType,
+        selectedTariffType,
+        timeZone,
+      );
+      return getFormattedReservation(res);
+    }
     if (oneSectorSelectedAtFilters) return getFormattedReservation(reservationsForAllSectors);
     const { objectAvailabilityReservations, defaultReservations } =
       getObjectAvailabilityAndDefaultReservations(reservationsForAllSectors);
-
     return getFormattedReservation(
       getReservationForAllSectorsBlockOpeningAndEnding(objectAvailabilityReservations, timeZone),
     );
-  }, [sectors, selectedTariffType, currentPageType, locationSelected, timeZone, reservations]);
+  }, [
+    sectors,
+    selectedTariffType,
+    currentPageType,
+    locationSelected,
+    timeZone,
+    reservations,
+    isSelectedHourTariffSector,
+  ]);
 
   const tariffPeriodStart = startTime || periodStartForOneSector;
   const tariffPeriodEnd = endTime || periodEndForOneSector;
-
   return (
     <>
       {!showCalendarModal && (
