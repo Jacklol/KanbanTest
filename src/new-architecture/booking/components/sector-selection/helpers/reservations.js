@@ -99,6 +99,7 @@ const addGapForHourTariff = (reservations, currentTariff) => {
           ...reservation,
           startDate: newStartDate.toString(),
           endDate: newEndDate.toString(),
+          subType: ReservationsSubTypes.HOUR,
         };
       }
       return reservation;
@@ -128,7 +129,7 @@ const addReservationForSectorOpeningAndClosingAndBlock = (reservations = [], sec
       {
         id: sector?.id,
         sectorNumber: sector.number,
-        startDate: addDays(parsedOpenEnd, 1).toString(),
+        startDate: parsedOpenEnd.toString(),
         endDate: addYears(todayInObjectTime, 3).toString(),
         type: ReservetionsTypes.DEFAULT,
         subType: ReservationsSubTypes.END,

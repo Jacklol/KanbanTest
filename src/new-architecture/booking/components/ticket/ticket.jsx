@@ -264,7 +264,7 @@ export const Tiket = () => {
                   height: px(50),
                 }}
                 onClick={() => {
-                  navigate(`/booking/${objectId}/ticket/${ticketId}`);
+                  navigate(`/booking/${objectId}/bookable-object/ticket/${ticketId}`);
                 }}
               />
             )}

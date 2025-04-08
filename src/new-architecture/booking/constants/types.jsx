@@ -53,6 +53,7 @@ export const ReservationsSubTypes = {
   BLOCK: 'block',
   START: 'start',
   END: 'end',
+  HOUR: 'hour',
 };
 
 export const LocationTypes = {
