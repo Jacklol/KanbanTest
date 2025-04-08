@@ -36,6 +36,7 @@ const ScannerPage = () => {
         delay={300}
         onResult={handleResult}
         style={{ width: '100%' }}
+        constraints={{ facingMode: 'environment' }}
       />
     </div>
   );
