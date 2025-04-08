@@ -8,6 +8,7 @@ import { ToastContainer } from 'react-toastify';
 import { persistStore } from 'redux-persist';
 import { PersistGate } from 'redux-persist/integration/react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
+
 import { Cookie } from './components';
 import { Modals } from './components/modals';
 
@@ -19,6 +20,8 @@ export const App = () => {
   } = useRegisterSW();
 
   useEffect(() => {
+    console.log('needRefresh', needRefresh);
+
     if (needRefresh) {
       updateServiceWorker(true);
     }
