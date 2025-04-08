@@ -582,8 +582,11 @@ export const SectorSelection = () => {
                   sectors = [];
                   const splitInterval = (start, end, step) => {
                     const result = [];
-                    const startMoment = moment(start, FORMAT_TIME);
-                    const endMoment = moment(end, FORMAT_TIME);
+                    let startMoment = moment(start, FORMAT_TIME);
+                    let endMoment = moment(end, FORMAT_TIME);
+                    if (startMoment.isAfter(endMoment)) {
+                      [startMoment, endMoment] = [endMoment, startMoment];
+                    }
                     if (start === end) {
                       const startMomentHours = startMoment.get('hours');
                       const previousHour = startMomentHours === 0 ? 23 : startMomentHours - 1;
@@ -627,7 +630,6 @@ export const SectorSelection = () => {
                     selectedHour?.periodEnd,
                     1,
                   );
-
                   // eslint-disable-next-line no-restricted-syntax
                   for (const [id, item] of hoursArray.entries()) {
                     const { start, end } = item;

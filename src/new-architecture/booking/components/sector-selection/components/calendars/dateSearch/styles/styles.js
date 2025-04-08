@@ -1,6 +1,6 @@
 import { px } from '@utils';
 
-export default {
+export const styles = {
   sectorsContainer: {
     height: `calc(100% - ${px(164)})`,
   },
