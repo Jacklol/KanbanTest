@@ -14,7 +14,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        assetFileNames: `assets/[name]-${date}.[ext]`,
+        assetFileNames: `assets/[name]-[hash].[ext]`,
       },
     },
   },
@@ -53,29 +53,25 @@ export default defineConfig({
         display: 'standalone',
       },
       workbox: {
+        skipWaiting: true,
+        clientsClaim: true,
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
         runtimeCaching: [
           {
-            urlPattern: /.*\.(png|jpg|jpeg|svg|gif|webp)$/,
-            handler: 'CacheFirst',
+            urlPattern: /\/index\.html|\/manifest\.webmanifest/,
+            handler: 'NetworkFirst',
             options: {
-              cacheName: 'images-cache',
-              expiration: {
-                maxEntries: 100,
-                maxAgeSeconds: 60 * 60 * 24 * 30,
-              },
+              cacheName: 'html-cache',
+              expiration: { maxEntries: 10 },
             },
           },
           {
-            urlPattern: /.*\.(css|js)$/,
+            urlPattern: /\.(png|jpe?g|webp|gif|svg)/,
             handler: 'StaleWhileRevalidate',
             options: {
-              cacheName: 'static-resources',
-              expiration: {
-                maxEntries: 50,
-                maxAgeSeconds: 60 * 60 * 24 * 7,
-              },
+              cacheName: 'images-cache',
+              expiration: { maxEntries: 100 },
             },
           },
         ],
