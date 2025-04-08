@@ -1,9 +1,11 @@
 import React from 'react';
 import { QrReader } from 'react-qr-reader';
+import { useNavigate } from 'react-router';
 
 import { BackButton } from '@/new-architecture/shared';
 
 const ScannerPage = () => {
+  const navigate = useNavigate();
   const handleResult = (result, error) => {
     if (result) {
       const url = result?.text;
@@ -23,13 +25,17 @@ const ScannerPage = () => {
 
   return (
     <div>
-      <BackButton />
+      <BackButton
+        onClick={() => {
+          window.scrollTo(0, 0);
+          navigate('/user-account');
+        }}
+      />
       <QrReader
         containerStyle={{ height: '100vh', width: '100vw' }}
         delay={300}
         onResult={handleResult}
         style={{ width: '100%' }}
-        constraints={{ facingMode: 'user' }}
       />
     </div>
   );
