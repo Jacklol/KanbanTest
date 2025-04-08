@@ -45,6 +45,12 @@ const isDayDisabledForAnyTariffExceptHour = (
       start: event.canBookFirstDay ? event.startDate : noTime(event.startDate),
       end: event.canBookLastDay ? event.endDate : noTime(addDays(event.endDate, 1)),
     };
+    /*    console.log(
+      'sas',
+      eventInterval,
+      selectedInterval,
+      areIntervalsOverlapping(selectedInterval, eventInterval),
+    ); */
     return areIntervalsOverlapping(selectedInterval, eventInterval);
   });
 

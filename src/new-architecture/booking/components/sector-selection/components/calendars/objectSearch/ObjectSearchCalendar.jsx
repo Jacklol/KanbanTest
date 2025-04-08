@@ -7,7 +7,7 @@ import { CalendarWrapper } from '@/new-architecture/booking/shared/calendar-wrap
 import { CalendarSearchHint } from '@/new-architecture/shared/calendar-search-hint';
 
 import text from './constants/ru.json';
-import styles from './styles/styles';
+import { styles } from './styles/styles';
 
 const ObjectSearchCalendar = ({
   selectedTariffType,

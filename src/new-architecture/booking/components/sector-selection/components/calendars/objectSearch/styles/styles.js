@@ -1,6 +1,6 @@
 import { px } from '@utils';
 
-export default {
+export const styles = {
   horizontalView: {
     sectorsContainer: {
       order: 0,
