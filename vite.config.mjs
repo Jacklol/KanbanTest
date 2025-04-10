@@ -5,8 +5,6 @@ import { defineConfig, transformWithEsbuild } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import svgr from 'vite-plugin-svgr';
 
-const date = Date.now().toString();
-
 export default defineConfig({
   root: './',
   base: './',
@@ -14,7 +12,9 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        assetFileNames: `assets/[name]-[hash].[ext]`,
+        entryFileNames: '[name].[hash].js',
+        chunkFileNames: '[name].[hash].js',
+        assetFileNames: '[name].[hash].[ext]',
       },
     },
   },
@@ -42,39 +42,40 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'dev.booking.fishing',
-        short_name: 'dev.booking.fishing',
+        name: 'booking.fishing',
+        short_name: 'booking.fishing',
         icons: [
           { src: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
           { src: '/android-chrome-512x512.png', sizes: '512x512', type: 'image/png' },
+        ],
+        screenshots: [
+          {
+            src: '/mobile.png',
+            sizes: '756x1626',
+            type: 'image/png',
+            form_factor: 'narrow',
+          },
+          {
+            src: '/desktop.png',
+            sizes: '3420x1962',
+            type: 'image/png',
+            form_factor: 'wide',
+          },
         ],
         theme_color: '#ffffff',
         background_color: '#ffffff',
         display: 'standalone',
       },
+      devOptions: {
+        enabled: true,
+      },
       workbox: {
-        skipWaiting: true,
-        clientsClaim: true,
         cleanupOutdatedCaches: true,
+        clientsClaim: true,
+        skipWaiting: true,
+        sourcemap: true,
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
-        runtimeCaching: [
-          {
-            urlPattern: /\/index\.html|\/manifest\.webmanifest/,
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'html-cache',
-              expiration: { maxEntries: 10 },
-            },
-          },
-          {
-            urlPattern: /\.(png|jpe?g|webp|gif|svg)/,
-            handler: 'StaleWhileRevalidate',
-            options: {
-              cacheName: 'images-cache',
-              expiration: { maxEntries: 100 },
-            },
-          },
-        ],
+        globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2}'],
       },
     }),
   ],
