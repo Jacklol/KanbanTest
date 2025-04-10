@@ -66,14 +66,10 @@ export default defineConfig({
         background_color: '#ffffff',
         display: 'standalone',
       },
-      devOptions: {
-        enabled: true,
-      },
       workbox: {
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,
-        sourcemap: true,
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
         globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2}'],
       },
