@@ -84,6 +84,7 @@ const DateSearchCalendar = ({
             return false;
           }
         } else {
+          if (isHourTariff) return true;
           const selectedStartDateInObjectTime = toZonedTime(start, timeZone);
           const selectedEndDateInObjectTime = toZonedTime(end, timeZone);
           const { startHours, startMinutes, endHours, endMinutes } = getStartTimeAndEndTimeParsed(
@@ -161,8 +162,8 @@ const DateSearchCalendar = ({
 
   const firstSector = startAndEndTariffPeriodsForSectors[0];
 
-  const tariffPeriodStart = startTime || firstSector.periodStart;
-  const tariffPeriodEnd = endTime || firstSector.periodEnd;
+  const tariffPeriodStart = startTime || (!isHourTariff && firstSector.periodStart);
+  const tariffPeriodEnd = endTime || (!isHourTariff && firstSector.periodEnd);
 
   return (
     <>
