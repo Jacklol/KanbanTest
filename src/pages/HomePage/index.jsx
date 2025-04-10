@@ -236,7 +236,7 @@ export const HomePage = () => {
         {!isLoading && (
           <div className="global-container">
             {!menuToggleOpen && <Banner />}
-            Работает?
+            108
             <Header
               menuToggleOpen={menuToggleOpen}
               setMenuToggleOpen={setMenuToggleOpen}
