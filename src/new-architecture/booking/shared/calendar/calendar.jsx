@@ -23,6 +23,8 @@ import { toZonedTime } from 'date-fns-tz';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
+import { PeriodType } from '@/new-architecture/booking/constants/types';
+
 import { useDidMountEffect } from '../../../hooks';
 import { numberPx, px } from '../../../utils';
 import { Day } from './components';
@@ -77,6 +79,8 @@ export const Calendar = ({
   isDisableSelection = false, // Запрет выбора дат
   disablePreviousDates = true, // Блокировка выбора прошедших дат
   disableReservedDates = true, // Блокировка дат, занятых в бронировании
+  isDateSearch = false, // Календарь поиска по дате
+  startAndEndTariffPeriodsForSectors, // Старт и конец тарифа для всех выюранных в фильтре секторов (нужно только для календаря поиска по дате)
   noSeleclionArc,
   disabledDays, // Дни недели, заблокированные для выбор (потому что их нет ни в выходных ни в рабочих днях) Первый элемент в массиве - воскресенье
   timeZone, // Таймзона обьекта
@@ -340,6 +344,8 @@ export const Calendar = ({
     [multiple, isNextDay, startDate, endDate],
   );
 
+  const isHourTariff = selectedTariffType === PeriodType.HOUR;
+
   const isDayDisabled = useCallback(
     ({ events: dayEvents, nextDayEvents, date }) => {
       if (isDayDisabledBecauseNotAllowed(date, disabledDays)) return true;
@@ -350,11 +356,11 @@ export const Calendar = ({
           date,
           currentEvents,
           isNextDay,
-          startHours,
-          startMinutes,
-          endHours,
-          endMinutes,
-          selectedTariffType,
+          startTime,
+          endTime,
+          isHourTariff,
+          startAndEndTariffPeriodsForSectors,
+          isDateSearch,
         );
       }
       return false;
