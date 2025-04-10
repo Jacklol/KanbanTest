@@ -1,4 +1,14 @@
-import { addYears, format, getDay, isAfter, isBefore, set } from 'date-fns';
+import {
+  addDays,
+  addYears,
+  format,
+  getDay,
+  isAfter,
+  isBefore,
+  isSameDay,
+  min,
+  set,
+} from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import { intersection } from 'lodash/array';
 
@@ -56,30 +66,29 @@ const removeTimeFromDate = date =>
 const getReservationForAllSectorsBlockOpeningAndEnding = (
   objectAvailabilityReservations,
   timeZone,
+  isHourTariff,
 ) => {
   const endSectorsReservations = objectAvailabilityReservations[ReservationsSubTypes.END];
   const blockSectorsReservations = objectAvailabilityReservations[ReservationsSubTypes.BLOCK];
-  let allSectorEndDate = endSectorsReservations[0].startDate;
-  for (const endSectorReservation of endSectorsReservations) {
-    let currentSectorEndDate = endSectorReservation.startDate;
+  const allSectorsEndDate = endSectorsReservations.map(endSectorReservation => {
+    const currentSectorEndDate = endSectorReservation.startDate;
     const blockReservationForCurrentSector = blockSectorsReservations.find(
       blockReservation => blockReservation.sectorNumber === endSectorReservation.sectorNumber,
     );
     if (blockReservationForCurrentSector) {
       const { startDate: blockStart, endDate: blockEnd } = blockReservationForCurrentSector;
-      if (isBefore(blockStart, currentSectorEndDate) && isAfter(blockEnd, currentSectorEndDate)) {
-        currentSectorEndDate = blockStart;
+      if (
+        (isBefore(blockStart, currentSectorEndDate) && isAfter(blockEnd, currentSectorEndDate)) ||
+        isSameDay(blockEnd, currentSectorEndDate)
+      ) {
+        return blockStart;
       }
     }
-    if (isAfter(currentSectorEndDate, allSectorEndDate)) {
-      allSectorEndDate = currentSectorEndDate;
-    }
-  }
-  allSectorEndDate = set(allSectorEndDate, {
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
+    return currentSectorEndDate;
   });
+  let allSectorEndDate = min(allSectorsEndDate);
+  if (isHourTariff) allSectorEndDate = addDays(allSectorEndDate, 1);
+  allSectorEndDate = removeTimeFromDate(allSectorEndDate);
   const todayInObjectTime = toZonedTime(new Date(), timeZone);
   return [
     {
