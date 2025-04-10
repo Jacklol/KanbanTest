@@ -7,23 +7,7 @@ import { registerSW } from 'virtual:pwa-register';
 
 import { App } from './app';
 
-registerSW({
-  onRegistered(registration) {
-    if (registration) {
-      setInterval(
-        () => {
-          registration.update();
-        },
-        60 * 60 * 1000,
-      );
-    }
-  },
-  immediate: true,
-});
+registerSW({ immediate: true });
 
 const root = ReactDOM.createRoot(document.querySelector('#root'));
-root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-);
+root.render(<App />);
