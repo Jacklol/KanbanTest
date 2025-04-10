@@ -52,6 +52,7 @@ const isDayDisabledForAnyTariffExceptHourInDateSearch = (
   startAndEndTariffPeriodsForSectors,
   isHourTariff,
 ) =>
+  Array.isArray(startAndEndTariffPeriodsForSectors) &&
   startAndEndTariffPeriodsForSectors?.every(({ periodStart, periodEnd, sector }) => {
     const selectedInterval = getIntervalForDate(date, isNextDay, periodStart, periodEnd);
     const eventsForCurrentSector = currentEvents.filter(event => event.sector === sector);

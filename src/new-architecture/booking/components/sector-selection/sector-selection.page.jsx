@@ -17,6 +17,7 @@ import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
+import CalendarModal from '@/new-architecture/booking/components/sector-selection/components/calendars/calendarModal/CalendarModal';
 import DateSearchCalendar from '@/new-architecture/booking/components/sector-selection/components/calendars/dateSearch/DateSearchCalendar';
 import ObjectSearchCalendar from '@/new-architecture/booking/components/sector-selection/components/calendars/objectSearch/ObjectSearchCalendar';
 import {
@@ -70,7 +71,6 @@ import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
 import { DraggableModal, Modal } from '../../../shared/modal';
 import { IconsType, LocationTypes, PeriodType, ReservetionsTypes } from '../../constants/types';
 import { useBooking } from '../../hooks';
-import { Calendar } from '../../shared/calendar';
 import { Header } from '../../shared/header';
 import { IconInMenu } from '../../shared/icon-in-menu';
 import { Sector } from '../sector';
@@ -1983,6 +1983,7 @@ export const SectorSelection = () => {
                   timeZone={timeZone}
                   sectors={filteredSectors}
                   selectedSector={selectedSector}
+                  setSelectedSector={setSelectedSector}
                   renderSector={renderSector}
                   locationSelected={locationSelected}
                   currentPageType={currentPageType}
@@ -2202,113 +2203,23 @@ export const SectorSelection = () => {
           buttonRightText="Ок"
         />
       )}
-      {showCalendarModal && (
-        <DraggableModal
-          isShowClosePopupLine={false}
-          onClose={() => {
-            setShowCalendarModal(false);
-          }}
-          isLine={false}
-        >
-          <ClosePopupLine
-            style={{
-              paddingTop: px(10),
-              paddingBottom: px(0),
-              height: px(0),
-            }}
-          />
-          <Header
-            backHandler={() => {
-              setShowCalendarModal(false);
-            }}
-            headerTitleText="Календарь"
-            topMargin={0}
-            showHeaderTitle
-            showLeftBackButton
-            showCrossButton={false}
-            rightChildElement={
-              <button
-                type="button"
-                onClick={() => {
-                  if (calendarData?.startDate) {
-                    controller?.jumpToDate(new Date(calendarData.startDate));
-                    return;
-                  }
-
-                  controller?.jumpToDate(new Date());
-                }}
-                style={{
-                  marginRight: px(-9),
-                }}
-              >
-                <Icon
-                  style={{
-                    opacity: '50%',
-                  }}
-                  type={TypesIcon.CALENDAR_202_NEXT}
-                  width={px(45)}
-                  height={px(45)}
-                  viewBox="0 0 45 45"
-                />
-              </button>
-            }
-          />
-          <BlueBackground />
-          <div
-            style={{
-              paddingBottom: px(15),
-              paddingTop: px(22),
-            }}
-          >
-            <Calendar
-              monthsBackward={0}
-              monthsUpForward={24}
-              startTime={startTime}
-              endTime={endTime}
-              multiple={
-                filterData?.seletedTariff?.type === PeriodType.TWHOUR ||
-                filterData?.seletedTariff?.type === PeriodType.NIGHT
-              }
-              value={calendarData}
-              ownerView={
-                filterData?.seletedTariff?.type === PeriodType.TWHOUR ? false : isUserOwnerObject
-              }
-              onController={setController}
-              onChange={value => {
-                calendarOnchangeHandler(value);
-              }}
-              events={reservations}
-              selectedTariffType={selectedTariffType}
-            />
-          </div>
-          <ScrollButtonsContainer>
-            <CircleButton
-              icon={{
-                type: TypesIcon.CONFITM_SREEN_SMALL_FOR_BUTTON,
-                viewBox: '0 0 19.59 24.18',
-                width: px(19.59),
-                height: px(24.18),
-              }}
-              onClick={() => {
-                setShowCalendarModal(!showCalendarModal);
-              }}
-            />
-            {calendarData?.startDate !== null && calendarData?.endDate !== null ? (
-              <CircleButton
-                icon={{
-                  type: TypesIcon.ROUNDEDRETURN,
-                  viewBox: '1 0 27.45 25.16',
-                  width: px(27.45),
-                  height: px(25.16),
-                }}
-                onClick={() => {
-                  controller?.clear();
-                }}
-              />
-            ) : null}
-          </ScrollButtonsContainer>
-        </DraggableModal>
-      )}
+      <CalendarModal
+        showCalendarModal={showCalendarModal}
+        setShowCalendarModal={setShowCalendarModal}
+        calendarData={calendarData}
+        controller={controller}
+        startTime={startTime}
+        endTime={endTime}
+        setController={setController}
+        calendarOnchangeHandler={calendarOnchangeHandler}
+        selectedTariffType={selectedTariffType}
+        sectors={filteredSectors}
+        reservations={allSectorsReservations}
+        locationSelected={locationSelected}
+        currentPageType={currentPageType}
+        timeZone={timeZone}
+        getReservationItem={getReservationItem}
+      />
       {sortShow === true ? (
         <DraggableModal
           isShowClosePopupLine={false}

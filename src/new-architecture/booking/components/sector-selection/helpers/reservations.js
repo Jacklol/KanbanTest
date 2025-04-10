@@ -120,7 +120,7 @@ const addReservationForSectorOpeningAndClosingAndBlock = (reservations = [], sec
     newReservations?.push(
       {
         id: sector?.id,
-        sectorNumber: sector.number,
+        sector: sector.number,
         startDate: subDays(todayInObjectTime, 1).toString(),
         endDate: subDays(parsedOpenStart, 1).toString(),
         type: ReservetionsTypes.DEFAULT,
@@ -128,7 +128,7 @@ const addReservationForSectorOpeningAndClosingAndBlock = (reservations = [], sec
       },
       {
         id: sector?.id,
-        sectorNumber: sector.number,
+        sector: sector.number,
         startDate: parsedOpenEnd.toString(),
         endDate: addYears(todayInObjectTime, 3).toString(),
         type: ReservetionsTypes.DEFAULT,
@@ -139,7 +139,7 @@ const addReservationForSectorOpeningAndClosingAndBlock = (reservations = [], sec
   if (sectionAllowance?.isBlocked) {
     newReservations?.push({
       id: sector?.id,
-      sectorNumber: sector.number,
+      sector: sector.number,
       startDate: parsedBlockStart.toString(),
       endDate: parsedBlockEnd.toString(),
       type: ReservetionsTypes.DEFAULT,
@@ -149,10 +149,16 @@ const addReservationForSectorOpeningAndClosingAndBlock = (reservations = [], sec
   return newReservations;
 };
 
+const getSectorTariffPeriod = (location, sector, selectedTariffType) =>
+  location?.prices
+    ?.find(price => price?.id === sector?.priceId)
+    ?.rates.find(rate => rate?.type === selectedTariffType) || {};
+
 export {
   addGapForHourTariff,
   addReservationForSectorOpeningAndClosingAndBlock,
   addReservationIfTodayTariffEnded,
+  getSectorTariffPeriod,
   isObjectAvailabilityReservation,
   parseReservationsForCorrectTimezone,
   parseReservationsForIntersectionWithService,
