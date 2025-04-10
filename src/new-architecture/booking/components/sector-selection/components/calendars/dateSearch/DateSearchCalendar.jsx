@@ -37,6 +37,7 @@ const DateSearchCalendar = ({
   currentPageType,
   locationSelected,
   getReservationItem,
+  presettedDate,
 }) => {
   const isHourTariff = selectedTariffType === PeriodType.HOUR;
   const isTWHourTariff = selectedTariffType === PeriodType.TWHOUR;
@@ -185,6 +186,7 @@ const DateSearchCalendar = ({
           timeZone={timeZone}
           disabledDays={daysWhenAllSectorsDisabledForDayOfWeek}
           selectedTariffType={selectedTariffType}
+          presettedDate={presettedDate}
         />
       )}
       {isShowSectors && (

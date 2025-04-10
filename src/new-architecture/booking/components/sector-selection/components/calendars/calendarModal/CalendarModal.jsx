@@ -29,6 +29,7 @@ const CalendarModal = ({
   currentPageType,
   timeZone,
   getReservationItem,
+  setPresettedDate,
 }) => {
   const isTWHourTariff = selectedTariffType === PeriodType.TWHOUR;
   const isNightTariff = selectedTariffType === PeriodType.NIGHT;
@@ -150,6 +151,9 @@ const CalendarModal = ({
           }}
           onClick={() => {
             setShowCalendarModal(!showCalendarModal);
+            if (calendarData?.startDate) {
+              setPresettedDate(calendarData.startDate);
+            }
           }}
         />
         {calendarData?.startDate !== null && calendarData?.endDate !== null ? (

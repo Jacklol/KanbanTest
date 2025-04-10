@@ -1791,6 +1791,12 @@ export const SectorSelection = () => {
     isTimeSelectedIfHourTariff &&
     !isSelectedDayDisabled;
 
+  const [presettedDate, setPresettedDate] = useState(null);
+
+  useEffect(() => {
+    setPresettedDate(null);
+  }, [isObjectSearch]);
+
   return (
     <main>
       {showCalendarModal ? null : (
@@ -1988,6 +1994,7 @@ export const SectorSelection = () => {
                   locationSelected={locationSelected}
                   currentPageType={currentPageType}
                   getReservationItem={getReservationItem}
+                  presettedDate={presettedDate}
                 />
               )}
             </div>
@@ -2219,6 +2226,8 @@ export const SectorSelection = () => {
         currentPageType={currentPageType}
         timeZone={timeZone}
         getReservationItem={getReservationItem}
+        presettedDate={presettedDate}
+        setPresettedDate={setPresettedDate}
       />
       {sortShow === true ? (
         <DraggableModal

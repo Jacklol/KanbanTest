@@ -85,6 +85,7 @@ export const Calendar = ({
   disabledDays, // Дни недели, заблокированные для выбор (потому что их нет ни в выходных ни в рабочих днях) Первый элемент в массиве - воскресенье
   timeZone, // Таймзона обьекта
   selectedTariffType, // Выбранный тариф
+  presettedDate, // Дата, к которой нужно заскроллиться (для поиска по дате)
 }) => {
   const wrapperRef = useRef(null);
   const [monthsSwiper, setMonthsSwiper] = useState(null);
@@ -105,7 +106,7 @@ export const Calendar = ({
     value?.endDate?.getFullYear?.(),
   ]);
 
-  const todayInClientTimezone = new Date();
+  const todayInClientTimezone = useMemo(() => new Date(), []);
   const today = useMemo(
     () => noTime(timeZone ? toZonedTime(todayInClientTimezone, timeZone) : todayInClientTimezone),
     [todayInClientTimezone],
@@ -266,11 +267,13 @@ export const Calendar = ({
         );
 
         if (monthsSwiper && monthsSwiper.slideTo) {
-          monthsSwiper.slideTo(activeMonthIndex, smooth ? undefined : 0);
+          monthsSwiper.slideTo(activeMonthIndex, 0);
         }
 
-        if (weeksSwipersArray[activeMonthIndex]?.slideTo) {
-          weeksSwipersArray[activeMonthIndex].slideTo(activeWeekIndex, smooth ? undefined : 0);
+        const activeSwiperSlides = weeksSwipersArray.filter(swiper => !swiper?.destroyed);
+
+        if (activeSwiperSlides[activeMonthIndex]?.slideTo) {
+          activeSwiperSlides[activeMonthIndex].slideTo(activeWeekIndex, 0);
         }
 
         onWeekChange?.(monthsByWeeks[activeMonthIndex].weeks[activeWeekIndex]);
@@ -283,7 +286,7 @@ export const Calendar = ({
           ?.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant' });
       }
     },
-    [horizontal, monthsByWeeks, monthsSwiper, weeksSwipersArray, onWeekChange, months],
+    [horizontal, weeksSwipersArray],
   );
 
   const handleSelectDate = useCallback(
@@ -391,8 +394,8 @@ export const Calendar = ({
   ]);
 
   useDidMountEffect(() => {
-    setStartDate(null);
-    setEndDate(null);
+    // setStartDate(null);
+    // setEndDate(null);
     // IMPORTANT: changed in order to fix bug EFNG-1122
     // In case of any problems with calendar, firstly revert next line
     // to wat it was:
@@ -404,6 +407,12 @@ export const Calendar = ({
       jumpToDate(todayInClientTimezone, false);
     }
   }, [todayInClientTimezone, jumpToDate]);
+
+  useEffect(() => {
+    if (presettedDate) {
+      jumpToDate(presettedDate, false);
+    }
+  }, [presettedDate, jumpToDate]);
 
   useEffect(
     () =>
