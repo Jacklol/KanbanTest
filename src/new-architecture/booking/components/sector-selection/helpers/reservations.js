@@ -38,9 +38,9 @@ const addReservationIfTodayTariffEnded = (
         minutes: periodStart.slice(-2),
         seconds: '00',
       });
-
       const reservationForToday = {
         id: selectedSector?.id,
+        sector: selectedSector.number,
         startDate: tariffStartPeriod.toString(),
         endDate: tariffEndPeriod.toString(),
         type: ReservetionsTypes.DEFAULT,

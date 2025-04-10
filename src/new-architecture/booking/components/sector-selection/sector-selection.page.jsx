@@ -903,6 +903,12 @@ export const SectorSelection = () => {
         ...(item?.subType && {
           subType: item?.subType,
         }),
+        ...(item?.sections?.length && {
+          sector: item?.sections?.[0].number,
+        }),
+        ...(item?.sector && {
+          sector: item?.sector,
+        }),
         // slice (0, -1) is converting date to GMT+0
         startDate: new Date(moment(item.startDate?.slice(0, -1)).format(FORMAT_DATA)),
         endDate: new Date(moment(item.endDate?.slice(0, -1)).format(FORMAT_DATA)),

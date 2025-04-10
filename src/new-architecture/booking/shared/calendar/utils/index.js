@@ -5,10 +5,11 @@ import {
   isEqual,
   isValid,
   isWithinInterval,
+  set,
 } from 'date-fns';
 
 import { isObjectAvailabilityReservation } from '@/new-architecture/booking/components/sector-selection/helpers/reservations';
-import { PeriodType, ReservationsSubTypes } from '@/new-architecture/booking/constants/types';
+import { ReservationsSubTypes } from '@/new-architecture/booking/constants/types';
 
 const noTime = date => new Date(date?.getFullYear?.(), date?.getMonth?.(), date?.getDate?.());
 
@@ -17,82 +18,83 @@ const getHoursOrMinutesFromTime = time => time?.split?.(':')?.map?.(Number) || [
 const isDayDisabledBecauseNotAllowed = (date, disabledDays) =>
   !!disabledDays?.includes(getDay(date));
 
+export const getStartTimeAndEndTimeParsed = (periodStart, periodEnd) => ({
+  startHours: periodStart.slice(0, 2),
+  startMinutes: periodStart.slice(-2),
+  endHours: periodEnd.slice(0, 2),
+  endMinutes: periodEnd.slice(-2),
+});
+
+const getIntervalForDate = (date, isNextDay, periodStart, periodEnd) => {
+  const { startHours, startMinutes, endHours, endMinutes } = getStartTimeAndEndTimeParsed(
+    periodStart,
+    periodEnd,
+  );
+  return {
+    start: set(date, {
+      hours: startHours,
+      minutes: startMinutes,
+    }),
+    end: addDays(
+      set(date, {
+        hours: endHours,
+        minutes: endMinutes,
+      }),
+      isNextDay ? 1 : 0,
+    ),
+  };
+};
+
+const isDayDisabledForAnyTariffExceptHourInDateSearch = (
+  date,
+  currentEvents,
+  isNextDay,
+  startAndEndTariffPeriodsForSectors,
+  isHourTariff,
+) =>
+  startAndEndTariffPeriodsForSectors?.every(({ periodStart, periodEnd, sector }) => {
+    const selectedInterval = getIntervalForDate(date, isNextDay, periodStart, periodEnd);
+    const eventsForCurrentSector = currentEvents.filter(event => event.sector === sector);
+    return eventsForCurrentSector.some(
+      ({ canBookFirstDay, canBookLastDay, startDate, endDate }) => {
+        const eventInterval = {
+          start: canBookFirstDay ? startDate : noTime(startDate),
+          end: canBookLastDay ? endDate : noTime(addDays(endDate, 1)),
+        };
+        return areIntervalsOverlapping(selectedInterval, eventInterval, { inclusive: false });
+      },
+    );
+  });
+
 const isDayDisabledForAnyTariffExceptHour = (
   date,
   currentEvents,
   isNextDay,
-  startHours,
-  startMinutes,
-  endHours,
-  endMinutes,
-) =>
-  currentEvents.some(event => {
-    const selectedInterval = {
-      start: new Date(
-        date.getFullYear(),
-        date.getMonth(),
-        date.getDate(),
-        startHours,
-        startMinutes,
-      ),
-      end: addDays(
-        new Date(date.getFullYear(), date.getMonth(), date.getDate(), endHours, endMinutes),
-        isNextDay ? 1 : 0,
-      ),
-    };
-
+  periodStart,
+  periodEnd,
+) => {
+  const selectedInterval = getIntervalForDate(date, isNextDay, periodStart, periodEnd);
+  return currentEvents.some(({ canBookFirstDay, canBookLastDay, startDate, endDate }) => {
     const eventInterval = {
-      start: event.canBookFirstDay ? event.startDate : noTime(event.startDate),
-      end: event.canBookLastDay ? event.endDate : noTime(addDays(event.endDate, 1)),
+      start: canBookFirstDay ? startDate : noTime(startDate),
+      end: canBookLastDay ? endDate : noTime(addDays(endDate, 1)),
     };
-    /*    console.log(
-      'sas',
-      eventInterval,
-      selectedInterval,
-      areIntervalsOverlapping(selectedInterval, eventInterval),
-    ); */
     return areIntervalsOverlapping(selectedInterval, eventInterval);
   });
+};
 
-const isDayDisabledForHourTariff = (
-  date,
-  currentEvents,
-  isNextDay,
-  startHours,
-  startMinutes,
-  endHours,
-  endMinutes,
-) =>
-  currentEvents.some(event => {
+const isDayDisabledForHourTariff = (date, currentEvents, isNextDay, periodStart, periodEnd) =>
+  currentEvents.some(({ canBookFirstDay, canBookLastDay, startDate, endDate, subType }) => {
     const eventInterval = {
-      start: event.canBookFirstDay ? event.startDate : noTime(event.startDate),
-      end: event.canBookLastDay ? event.endDate : noTime(addDays(event.endDate, 1)),
+      start: canBookFirstDay ? startDate : noTime(startDate),
+      end: canBookLastDay ? endDate : noTime(addDays(endDate, 1)),
     };
-    if (isObjectAvailabilityReservation(event.subType)) {
-      const selectedInterval = {
-        start: new Date(date.getFullYear(), date.getMonth(), date.getDate(), 0, 0),
-        end: addDays(
-          new Date(date.getFullYear(), date.getMonth(), date.getDate(), 0, 0),
-          isNextDay ? 1 : 0,
-        ),
-      };
-
+    if (isObjectAvailabilityReservation(subType)) {
+      const selectedInterval = getIntervalForDate(date, isNextDay, '00:00', '00:00');
       return areIntervalsOverlapping(selectedInterval, eventInterval);
     }
-    if (event.subType === ReservationsSubTypes.HOUR && startHours && endHours) {
-      const selectedInterval = {
-        start: new Date(
-          date.getFullYear(),
-          date.getMonth(),
-          date.getDate(),
-          startHours,
-          startMinutes,
-        ),
-        end: addDays(
-          new Date(date.getFullYear(), date.getMonth(), date.getDate(), endHours, endMinutes),
-          isNextDay ? 1 : 0,
-        ),
-      };
+    if (subType === ReservationsSubTypes.HOUR && periodStart && periodEnd) {
+      const selectedInterval = getIntervalForDate(date, isNextDay, periodStart, periodEnd);
       return areIntervalsOverlapping(selectedInterval, eventInterval);
     }
     return false;
@@ -102,32 +104,31 @@ const isDayDisabledBecauseReservation = (
   date,
   currentEvents,
   isNextDay,
-  startHours,
-  startMinutes,
-  endHours,
-  endMinutes,
-  selectedTariffType,
+  periodStart,
+  periodEnd,
+  isHourTariff,
+  startAndEndTariffPeriodsForSectors,
+  isDateSearch,
 ) => {
   if (isValid(date)) {
-    if (selectedTariffType === PeriodType.HOUR) {
-      return isDayDisabledForHourTariff(
+    if (isDateSearch) {
+      return isDayDisabledForAnyTariffExceptHourInDateSearch(
         date,
         currentEvents,
         isNextDay,
-        startHours,
-        startMinutes,
-        endHours,
-        endMinutes,
+        startAndEndTariffPeriodsForSectors,
+        isHourTariff,
       );
+    }
+    if (isHourTariff) {
+      return isDayDisabledForHourTariff(date, currentEvents, isNextDay, periodStart, periodEnd);
     }
     return isDayDisabledForAnyTariffExceptHour(
       date,
       currentEvents,
       isNextDay,
-      startHours,
-      startMinutes,
-      endHours,
-      endMinutes,
+      periodStart,
+      periodEnd,
     );
   }
   return true;
