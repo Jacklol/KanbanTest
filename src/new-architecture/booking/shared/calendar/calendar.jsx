@@ -106,6 +106,9 @@ export const Calendar = ({
     value?.endDate?.getFullYear?.(),
   ]);
 
+  const isNightTariff = selectedTariffType === PeriodType.NIGHT;
+  const isHourTariff = selectedTariffType === PeriodType.HOUR;
+
   const todayInClientTimezone = useMemo(() => new Date(), []);
   const today = useMemo(
     () => noTime(timeZone ? toZonedTime(todayInClientTimezone, timeZone) : todayInClientTimezone),
@@ -298,12 +301,14 @@ export const Calendar = ({
         return;
       }
 
-      if (multiple) {
+      if (multiple || isNightTariff) {
         if (!startDate && !endDate) {
           setStartDate(noTimeDate);
           if (isNextDay) {
             setEndDate(addDays(noTimeDate, 1));
-          } else setEndDate(noTimeDate);
+          } else {
+            setEndDate(noTimeDate);
+          }
           return;
         }
 
@@ -319,8 +324,15 @@ export const Calendar = ({
           return;
         }
 
-        if (isEqual(noTimeDate, noTimeStartDate)) setStartDate(addDays(startDate, 1));
+        if (isEqual(noTimeDate, noTimeStartDate)) {
+          setStartDate(addDays(startDate, 1));
+        }
         if (isEqual(noTimeDate, noTimeEndDate)) {
+          if (isNightTariff) {
+            setStartDate(endDate);
+            setEndDate(addDays(endDate, 1));
+            return;
+          }
           if (isNextDay) setEndDate(addDays(endDate, 1));
           else setEndDate(subDays(endDate, 1));
         }
@@ -330,10 +342,20 @@ export const Calendar = ({
         }
 
         if (differenceInDays(noTimeDate, noTimeEndDate) === 1) {
+          if (isNightTariff) {
+            setStartDate(noTimeDate);
+            setEndDate(addDays(noTimeDate, 1));
+            return;
+          }
           setEndDate(noTimeDate);
         }
 
         if (differenceInDays(noTimeDate, noTimeStartDate) === -1) {
+          if (isNightTariff) {
+            setStartDate(subDays(startDate, 1));
+            setEndDate(startDate);
+            return;
+          }
           setStartDate(noTimeDate);
         }
       } else {
@@ -346,8 +368,6 @@ export const Calendar = ({
     },
     [multiple, isNextDay, startDate, endDate],
   );
-
-  const isHourTariff = selectedTariffType === PeriodType.HOUR;
 
   const isDayDisabled = useCallback(
     ({ events: dayEvents, nextDayEvents, date }) => {
@@ -433,9 +453,14 @@ export const Calendar = ({
         className="grid grid-cols-7"
         style={{
           gap: px(1.6),
-          position: horizontal ? 'absolute' : 'static',
+          position: horizontal ? 'absolute' : 'sticky',
           left: 0,
-          top: px(23),
+          zIndex: 1,
+          backgroundImage: `linear-gradient(to right, black, #13125E)`,
+          backgroundRepeat: 'no-repeat',
+          backgroundSize: '100% 100%',
+          padding: `${px(26)} 0 ${px(16)}`,
+          top: 0,
           width: '100%',
         }}
       >
@@ -462,6 +487,7 @@ export const Calendar = ({
           overflowY: disableScroll ? 'hidden' : horizontal ? 'unset' : 'auto',
           overflowX: 'visible',
         }}
+        className="calendar-wrapper"
         ref={wrapperRef}
       >
         {horizontal ? (
@@ -542,7 +568,6 @@ export const Calendar = ({
                   color: '#fff',
                   opacity: 0.5,
                   fontWeight: 400,
-                  marginTop: px(16),
                   marginBottom: px(18),
                   fontSize: px(20),
                   marginLeft: px(5),
@@ -574,7 +599,7 @@ export const Calendar = ({
                               start: startDate,
                               end: endDate,
                             })
-                              ? multiple || isNextDay
+                              ? multiple || isNightTariff || isNextDay
                                 ? isEqual(startDate, endDate)
                                   ? true
                                   : isEqual(day.date, startDate)

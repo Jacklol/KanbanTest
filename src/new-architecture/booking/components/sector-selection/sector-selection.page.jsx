@@ -106,6 +106,7 @@ export const SectorSelection = () => {
   });
   const [sortSelectedValue, setSortSelectedValue] = useState(SORT_TYPES.DEFAULT);
   const [calendarData, setCalendarData] = useState({ startDate: null, endDate: null });
+  const [presettedDate, setPresettedDate] = useState(null);
   const [isHorisontalSectorView, setIsHorisontalSectorView] = useState(true);
   const [selectedSector, setSelectedSector] = useState(null);
   const [multySelectSectors, setMultySelectSectors] = useState([]);
@@ -124,12 +125,21 @@ export const SectorSelection = () => {
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const [penaltyModalOptions, setPenaltyModalOptions] = useState({ show: false, title: '' });
-  const [isCantReservModal, setIsCantReservModal] = useState(false);
+  const [isCantReserveModal, setIsCantReserveModal] = useState({ isOpen: false, text: '' });
+
   const containerScrolableRef = useRef(null);
+
+  const [sectorsSwiper, setSectorsSwiper] = useState(null);
+  const objectSearchCalendarWrapperRef = useRef(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  const toggleIsCantReserveModal = (
+    isOpen = !isCantReserveModal.isOpen,
+    text = 'Вы не можете бронировать объекты и услуги на этом водоеме',
+  ) => setIsCantReserveModal({ isOpen, text });
 
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
 
@@ -1450,19 +1460,41 @@ export const SectorSelection = () => {
     [selectedSector, multySelectSectors],
   );
 
+  const scrollCalendarToTop = calendarRef => {
+    if (isObjectSearch) {
+      calendarRef.current.scrollTo(0, 0);
+      const calendarWrapper =
+        objectSearchCalendarWrapperRef.current.querySelector('.calendar-wrapper');
+      objectSearchCalendarWrapperRef.current.scrollTo(0, 0);
+      calendarWrapper?.scrollTo(0, 0);
+    }
+  };
+
+  const jumpToSelectedSector = useCallback(() => {
+    if (sectorsSwiper?.slideTo) {
+      sectorsSwiper.slideTo(sectorsSwiper.clickedIndex, 0);
+      scrollCalendarToTop(objectSearchCalendarWrapperRef);
+    }
+  }, [sectorsSwiper]);
+
   const onClickHandlerRightElement = () => {
-    if (multySelectSectors.length > 0) {
-      window.location.href = `#${multySelectSectors[0]?.id}`;
-      return;
-    }
+    if (isHorisontalSectorView) {
+      jumpToSelectedSector();
+    } else {
+      scrollCalendarToTop(objectSearchCalendarWrapperRef);
+      if (multySelectSectors.length > 0) {
+        window.location.href = `#${multySelectSectors[0]?.id}`;
+        return;
+      }
 
-    if (multySelectSectorsTime.length > 0) {
-      window.location.href = `#${multySelectSectorsTime[0]?.id}`;
-      return;
-    }
+      if (multySelectSectorsTime.length > 0) {
+        window.location.href = `#${multySelectSectorsTime[0]?.id}`;
+        return;
+      }
 
-    if (selectedSector?.id) {
-      window.location.href = `#${selectedSector?.id}`;
+      if (selectedSector?.id) {
+        window.location.href = `#${selectedSector?.id}`;
+      }
     }
   };
 
@@ -1610,6 +1642,7 @@ export const SectorSelection = () => {
   }, [
     selectedSector,
     iconMode,
+    isHorisontalSectorView,
     JSON.stringify(multySelectSectors),
     JSON.stringify(multySelectSectorsTime),
   ]);
@@ -1671,7 +1704,12 @@ export const SectorSelection = () => {
           }
 
           if (response?.payload?.statusCode === 403) {
-            setIsCantReservModal(!isCantReservModal);
+            toggleIsCantReserveModal();
+            return;
+          }
+
+          if (response?.payload?.status !== 201) {
+            toggleIsCantReserveModal(undefined, 'Произошла ошибка бронирования');
             return;
           }
 
@@ -1791,11 +1829,16 @@ export const SectorSelection = () => {
     isTimeSelectedIfHourTariff &&
     !isSelectedDayDisabled;
 
-  const [presettedDate, setPresettedDate] = useState(null);
-
   useEffect(() => {
     setPresettedDate(null);
   }, [isObjectSearch]);
+
+  useEffect(() => {
+    if (sectorsSwiper?.slideTo) {
+      sectorsSwiper.slideTo(0, 0);
+      scrollCalendarToTop(objectSearchCalendarWrapperRef);
+    }
+  }, [sortSelectedValue]);
 
   return (
     <main>
@@ -1975,6 +2018,8 @@ export const SectorSelection = () => {
                   multySelectSectors={multySelectSectors}
                   selectedSector={selectedSector}
                   renderSector={renderSector}
+                  setSectorsSwiper={setSectorsSwiper}
+                  calendarWrapperRef={objectSearchCalendarWrapperRef}
                 />
               ) : (
                 <DateSearchCalendar
@@ -1995,6 +2040,7 @@ export const SectorSelection = () => {
                   currentPageType={currentPageType}
                   getReservationItem={getReservationItem}
                   presettedDate={presettedDate}
+                  setSectorsSwiper={setSectorsSwiper}
                 />
               )}
             </div>
@@ -2197,16 +2243,12 @@ export const SectorSelection = () => {
           }
         />
       )}
-      {isCantReservModal && (
+      {isCantReserveModal.isOpen && (
         <CustomAlert
           single
-          onClickButtonSubmit={() => {
-            setIsCantReservModal(!isCantReservModal);
-          }}
-          onClickButtonClose={() => {
-            setIsCantReservModal(!isCantReservModal);
-          }}
-          title="Вы не можете бронировать объекты и услуги на этом водоеме"
+          onClickButtonSubmit={() => toggleIsCantReserveModal()}
+          onClickButtonClose={() => toggleIsCantReserveModal()}
+          title={isCantReserveModal.text}
           buttonRightText="Ок"
         />
       )}

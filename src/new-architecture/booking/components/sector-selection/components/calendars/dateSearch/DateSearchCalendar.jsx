@@ -41,7 +41,6 @@ const DateSearchCalendar = ({
 }) => {
   const isHourTariff = selectedTariffType === PeriodType.HOUR;
   const isTWHourTariff = selectedTariffType === PeriodType.TWHOUR;
-  const isNightTariff = selectedTariffType === PeriodType.NIGHT;
   const getSectorId = sector => (selectedSector && isHourTariff ? sector.time?.id : sector?.id);
 
   const isShowSectors = calendarData.endDate !== null && calendarData.startDate !== null;
@@ -178,7 +177,7 @@ const DateSearchCalendar = ({
           startAndEndTariffPeriodsForSectors={startAndEndTariffPeriodsForSectors}
           startTime={tariffPeriodStart}
           endTime={tariffPeriodEnd}
-          multiple={isTWHourTariff || isNightTariff}
+          multiple={isTWHourTariff}
           value={calendarData}
           onController={setController}
           onChange={value => calendarOnchangeHandler(value)}
