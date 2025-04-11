@@ -178,7 +178,7 @@ const DateSearchCalendar = ({
           startAndEndTariffPeriodsForSectors={startAndEndTariffPeriodsForSectors}
           startTime={tariffPeriodStart}
           endTime={tariffPeriodEnd}
-          multiple={isTWHourTariff || isNightTariff}
+          multiple={isTWHourTariff}
           value={calendarData}
           onController={setController}
           onChange={value => calendarOnchangeHandler(value)}

@@ -47,7 +47,7 @@ const ObjectSearchCalendar = ({
       monthsUpForward={24}
       startTime={startTime}
       endTime={endTime}
-      multiple={isTWHourTariff || isNightTariff}
+      multiple={isTWHourTariff}
       value={calendarData}
       onController={setController}
       onChange={value => calendarOnchangeHandler(value)}

@@ -130,7 +130,7 @@ const CalendarModal = ({
           startTime={tariffPeriodStart}
           endTime={tariffPeriodEnd}
           startAndEndTariffPeriodsForSectors={startAndEndTariffPeriodsForSectors}
-          multiple={isTWHourTariff || isNightTariff}
+          multiple={isTWHourTariff}
           value={calendarData}
           onController={setController}
           onChange={value => {
