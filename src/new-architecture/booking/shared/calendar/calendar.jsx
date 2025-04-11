@@ -453,9 +453,14 @@ export const Calendar = ({
         className="grid grid-cols-7"
         style={{
           gap: px(1.6),
-          position: horizontal ? 'absolute' : 'static',
+          position: horizontal ? 'absolute' : 'sticky',
           left: 0,
-          top: px(23),
+          zIndex: 1,
+          backgroundImage: `linear-gradient(to right, black, #13125E)`,
+          backgroundRepeat: 'no-repeat',
+          backgroundSize: '100% 100%',
+          padding: `${px(26)} 0 ${px(16)}`,
+          top: 0,
           width: '100%',
         }}
       >
@@ -482,6 +487,7 @@ export const Calendar = ({
           overflowY: disableScroll ? 'hidden' : horizontal ? 'unset' : 'auto',
           overflowX: 'visible',
         }}
+        className="calendar-wrapper"
         ref={wrapperRef}
       >
         {horizontal ? (
@@ -562,7 +568,6 @@ export const Calendar = ({
                   color: '#fff',
                   opacity: 0.5,
                   fontWeight: 400,
-                  marginTop: px(16),
                   marginBottom: px(18),
                   fontSize: px(20),
                   marginLeft: px(5),

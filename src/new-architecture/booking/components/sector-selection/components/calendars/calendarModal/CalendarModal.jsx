@@ -32,7 +32,6 @@ const CalendarModal = ({
   setPresettedDate,
 }) => {
   const isTWHourTariff = selectedTariffType === PeriodType.TWHOUR;
-  const isNightTariff = selectedTariffType === PeriodType.NIGHT;
 
   const getFormattedReservation = rawReservations => getReservationItem(rawReservations);
 
