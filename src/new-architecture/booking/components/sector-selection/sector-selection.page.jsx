@@ -17,6 +17,8 @@ import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
+import { isSectorSingleSelected } from '@/new-architecture/booking/components/filter/helpers';
+import { fetchFreezoneAvailableDates } from '@/new-architecture/booking/components/sector-selection/api/fetchFreezoneAvailableDates';
 import CalendarModal from '@/new-architecture/booking/components/sector-selection/components/calendars/calendarModal/CalendarModal';
 import DateSearchCalendar from '@/new-architecture/booking/components/sector-selection/components/calendars/dateSearch/DateSearchCalendar';
 import ObjectSearchCalendar from '@/new-architecture/booking/components/sector-selection/components/calendars/objectSearch/ObjectSearchCalendar';
@@ -131,6 +133,25 @@ export const SectorSelection = () => {
 
   const [sectorsSwiper, setSectorsSwiper] = useState(null);
   const objectSearchCalendarWrapperRef = useRef(null);
+
+  useEffect(() => {
+    const fetchAvailableDates = async () => {
+      const response = await fetchFreezoneAvailableDates(
+        selectedSector.id,
+        filterData.counterGuests,
+        selectedTariffType,
+      );
+      console.log('res', response, selectedSector.id, filterData.counterGuests, selectedTariffType);
+    };
+    if (
+      isSectorSingleSelected(filterData?.activeFilters?.[0]) &&
+      selectedSector?.id &&
+      filterData?.counterGuests
+    ) {
+      console.log('freee', selectedSector.id, filterData.counterGuests, selectedTariffType);
+      fetchAvailableDates();
+    }
+  }, [filterData, selectedSector, selectedTariffType]);
 
   useEffect(() => {
     window.scrollTo(0, 0);

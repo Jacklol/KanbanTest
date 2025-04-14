@@ -162,8 +162,8 @@ const DateSearchCalendar = ({
 
   const firstSector = startAndEndTariffPeriodsForSectors[0];
 
-  const tariffPeriodStart = startTime || (!isHourTariff && firstSector.periodStart);
-  const tariffPeriodEnd = endTime || (!isHourTariff && firstSector.periodEnd);
+  const tariffPeriodStart = startTime || (!isHourTariff && firstSector?.periodStart);
+  const tariffPeriodEnd = endTime || (!isHourTariff && firstSector?.periodEnd);
 
   return (
     <>

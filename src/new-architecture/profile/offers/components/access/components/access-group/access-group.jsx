@@ -39,6 +39,11 @@ export const AccessGroup = ({ data, sectors, type }) => {
     }
   }, [hide]);
 
+  const isFreeZone = sectors[0]?.place[0]?.name === 'free' || sectors[0]?.place[1]?.name === 'free';
+  const isIce =
+    sectors[0]?.place[0]?.name === 'winterFromIce' ||
+    sectors[0]?.place[1]?.name === 'winterFromIce';
+
   return (
     <section className="container">
       <div>
@@ -103,7 +108,7 @@ export const AccessGroup = ({ data, sectors, type }) => {
         {allowanceGroup.id === data.id && hide && (
           <AccessSettings
             type={type}
-            free={sectors[0]?.place[0]?.name === 'free' || sectors[0]?.place[1]?.name === 'free'}
+            free={isFreeZone || isIce}
             chosenNumber={
               allowanceGroup?.placeNumber ||
               sectors[0]?.place[0]?.number ||
