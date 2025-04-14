@@ -131,8 +131,8 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
 
   const minPrepayment = useMemo(() => {
     if (object?.subscriptions?.length === 0) return null;
-    return (
-      (object?.subscriptions?.[0]?.cooperationType === 'PREMIUM'
+    return `${
+      object?.subscriptions?.[0]?.cooperationType === 'PREMIUM'
         ? subscriptions?.find(subs => subs?.type === 'OBJECT_SUB')?.premiumStatus +
           (object?.subscriptions?.[0]?.feeType === 'CHECKING'
             ? subscriptions?.find(subs => subs?.type === 'OBJECT_SUB')?.checkingAccountFee
@@ -140,8 +140,8 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
         : subscriptions?.find(subs => subs?.type === 'OBJECT_SUB')?.defaultStatus +
           (object?.subscriptions?.[0]?.feeType === 'CHECKING'
             ? subscriptions?.find(subs => subs?.type === 'OBJECT_SUB')?.checkingAccountFee
-            : subscriptions?.find(subs => subs?.type === 'OBJECT_SUB')?.individualAccountFee)) + '%'
-    );
+            : subscriptions?.find(subs => subs?.type === 'OBJECT_SUB')?.individualAccountFee)
+    }%`;
   }, [JSON.stringify(subscriptions), JSON.stringify(object)]);
 
   useEffect(() => {
@@ -543,8 +543,8 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
             style={{ fontSize: px(15), lineHeight: px(20), marginBottom: px(19) }}
             className="font-normal"
           >
-            Установите допуск к бронированию мест на FREE ZONE. Увеличивайте или уменьшайте их
-            относительно продаж
+            Установите допуск к бронированию мест на FREE ZONE и ICE ZONE. Увеличивайте или
+            уменьшайте их относительно продаж
           </p>
           <div
             className="flex justify-between"
