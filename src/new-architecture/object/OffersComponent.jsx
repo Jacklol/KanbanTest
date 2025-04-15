@@ -18,8 +18,6 @@ const OfferTile = ({
   const zonedToday = toZonedTime(new Date(), object.timeZone);
 
   const checkIsBlocked = sectionGroup => {
-    console.log('sectionGroup', sectionGroup);
-
     const zonedStart = toZonedTime(sectionGroup?.blockStart, object.timeZone);
     const zonedEnd = toZonedTime(sectionGroup?.blockEnd, object.timeZone);
 

@@ -1121,7 +1121,7 @@ export const BookableObject = () => {
 
                   if (data) {
                     if (!isUserOwnerObject) {
-                      window.location.href = data?.paymentLink;
+                      window.location.replace(data?.paymentLink);
                     }
 
                     if (isUserOwnerObject) {

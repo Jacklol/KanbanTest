@@ -279,12 +279,26 @@ export const ImageLoaderModal = ({
           className="flex items-center justify-center"
         >
           <CircleButton
-            onClick={() =>
-              getCroppedImg(currentItem?.image, currentItem?.croppedAreaPixels).then(image =>
-                setCurrentItem({ savedImage: { src: URL.createObjectURL(image) } }),
-              )
-            }
-            disabled={currentItem?.savedImage || !currentItem?.image}
+            onClick={() => {
+              Promise.all(
+                items.map(item => {
+                  if (item.image && !item.savedImage) {
+                    return getCroppedImg(item.image, item.croppedAreaPixels).then(imageBlob => ({
+                      key: item.key,
+                      savedImage: { src: URL.createObjectURL(imageBlob) }
+                    }));
+                  }
+                  return Promise.resolve(null);
+                })
+              ).then(results => {
+                const newItems = items.map(item => {
+                  const result = results.find(res => res && res.key === item.key);
+                  return result ? { ...item, savedImage: result.savedImage } : item;
+                });
+                setItems(newItems);
+              });
+            }}
+            disabled={!items || !items.some(item => item.image && !item.savedImage)}
             icon={{
               type: TypesIcon.CONFIRM,
               viewBox: '0 0 19.59 24.806',
