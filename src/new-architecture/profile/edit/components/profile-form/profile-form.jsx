@@ -17,7 +17,7 @@ import { Link } from 'react-router-dom';
 import { BackButton, DynamicImageSlider, Icon, InputWithMask } from '../../../../shared';
 import { useProfile } from '../../../hooks';
 import { mapProfileToFields } from './helpers/profile.helpers';
-import { updateProfile } from './services/profile.service';
+import { handlePassportDetails, updateProfile } from './services/profile.service';
 
 export const ProfileForm = ({ profile }) => {
   const [fields, setFields] = useState();
@@ -55,26 +55,28 @@ export const ProfileForm = ({ profile }) => {
     }
   };
 
+  const saveFields = async data => {
+    await updateProfile(dispatch, data, profile?.id);
+    await updateProfileFunction();
+    await administeredObjectGetProfile();
+  };
+
   const navigateBack = async () => {
     if (!isLoading) {
-      setIsLoading(true);
-      await updateProfile(
-        dispatch,
-        {
-          ...fields,
-          socials: {
-            ...fields.socials,
-            viberLink: linksValid.viber ? fields.socials.viberLink : '',
-            whatsupLink: linksValid.whatsapp ? fields.socials.whatsupLink : '',
-            telegramLink: linksValid.telegram ? fields.socials.telegramLink : '',
-          },
+      const data = {
+        ...fields,
+        socials: {
+          ...fields.socials,
+          viberLink: linksValid.viber ? fields.socials.viberLink : '',
+          whatsupLink: linksValid.whatsapp ? fields.socials.whatsupLink : '',
+          telegramLink: linksValid.telegram ? fields.socials.telegramLink : '',
         },
-        profile?.id,
-      );
-      await updateProfileFunction();
-      await administeredObjectGetProfile();
-      await setIsLoading(false);
-      await navigateBackRools();
+      };
+
+      setIsLoading(true);
+      await saveFields(data);
+      setIsLoading(false);
+      navigateBackRools();
     }
   };
 
@@ -334,12 +336,13 @@ export const ProfileForm = ({ profile }) => {
                   src: fields?.passportDetails?.image,
                 },
               ]}
-              onChange={files =>
-                setFields({
+              onEditModalClose={files => {
+                const data = {
                   ...fields,
                   passportDetails: { ...fields?.passportDetails, image: files?.[0]?.src },
-                })
-              }
+                };
+                handlePassportDetails(data, setFields);
+              }}
             />
           </div>
 

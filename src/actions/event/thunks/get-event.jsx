@@ -1,5 +1,6 @@
-import { createAsyncThunk } from '@reduxjs/toolkit';
 import { getIsBookingAvailable } from '@api/booking/is-available';
+import { createAsyncThunk } from '@reduxjs/toolkit';
+
 import * as authApi from '../../../api/event';
 import { createRequest } from '../../../helpers/api/createRequest';
 

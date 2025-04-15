@@ -1,7 +1,7 @@
 import { request } from '@/helpers/api/request';
 
-export const addDeparture = async ({data, id}) => {
-  const response = await request({
+export const addDeparture = async ({ data, id }) =>
+  request({
     url: `departure/${id}`,
     headers: {
       'Content-Type': 'multipart/form-data;',
@@ -9,6 +9,3 @@ export const addDeparture = async ({data, id}) => {
     method: 'PUT',
     data,
   });
-
-  return response;
-};

@@ -1,7 +1,7 @@
 import { request } from '@/helpers/api/request';
 
-export const addAttachment = async (data) => {
-  const response = await request({
+export const addAttachment = async data =>
+  request({
     url: `event-attachment`,
     headers: {
       'Content-Type': 'multipart/form-data;',
@@ -9,6 +9,3 @@ export const addAttachment = async (data) => {
     method: 'POST',
     data,
   });
-
-  return response;
-};
