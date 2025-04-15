@@ -108,7 +108,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     setData: setObject,
   } = useObject();
   const { sections: sectors, allowanceSectionGroups } = selectedLocation || [];
-  const zonedToday = toZonedTime(new Date(), selectedLocation.timeZone);
+  const zonedToday = toZonedTime(new Date(), selectedLocation?.timeZone);
 
   const checkIsOpen = sectionGroup => {
     const zonedStart = toZonedTime(sectionGroup.openStart, selectedLocation.timeZone);
@@ -190,7 +190,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     setObject({ selectedLocation: locationsSelector[0] });
   }, [show]);
 
-  const filteredSectors = sectors.filter(sector => {
+  const filteredSectors = sectors?.filter(sector => {
     if (selectedLocation?.allowanceSectionGroups.length > 0) {
       const allowance = selectedLocation.allowanceSectionGroups.find(
         allowanceGroup => sector.sectionAllowanceGroupId === allowanceGroup.id,
