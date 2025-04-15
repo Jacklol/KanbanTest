@@ -1,16 +1,17 @@
-import { addDays, areIntervalsOverlapping, eachDayOfInterval, set, subDays } from 'date-fns';
+import { addDays, areIntervalsOverlapping, eachDayOfInterval, set } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 
 import {
   getDaysWhenAllSectorsDisabledForDayOfWeek,
   getIsSectorAvailableInCurrentInterval,
-  getObjectAvailabilityAndDefaultReservations,
-  getReservationForAllSectorsBlockOpeningAndEnding,
   removeTimeFromDate,
 } from '@/new-architecture/booking/components/sector-selection/components/calendars/dateSearch/helpers';
 import { getReservationsForSector } from '@/new-architecture/booking/components/sector-selection/helpers/getReservationsForSector';
-import { isObjectAvailabilityReservation } from '@/new-architecture/booking/components/sector-selection/helpers/reservations';
+import {
+  getSectorTariffPeriod,
+  isObjectAvailabilityReservation,
+} from '@/new-architecture/booking/components/sector-selection/helpers/reservations';
 import { PeriodType } from '@/new-architecture/booking/constants/types';
 import { Calendar } from '@/new-architecture/booking/shared/calendar';
 import { getStartTimeAndEndTimeParsed } from '@/new-architecture/booking/shared/calendar/utils';
@@ -18,11 +19,6 @@ import { CalendarSearchHint } from '@/new-architecture/shared/calendar-search-hi
 
 import text from './constants/ru.json';
 import { styles } from './styles/styles';
-
-const getSectorTariffPeriod = (location, sector, selectedTariffType) =>
-  location?.prices
-    ?.find(price => price?.id === sector?.priceId)
-    ?.rates.find(rate => rate?.type === selectedTariffType) || {};
 
 const DateSearchCalendar = ({
   selectedTariffType,
@@ -36,15 +32,15 @@ const DateSearchCalendar = ({
   timeZone,
   sectors,
   selectedSector,
+  setSelectedSector,
   renderSector,
   currentPageType,
   locationSelected,
   getReservationItem,
+  presettedDate,
 }) => {
   const isHourTariff = selectedTariffType === PeriodType.HOUR;
   const isTWHourTariff = selectedTariffType === PeriodType.TWHOUR;
-  const isNightTariff = selectedTariffType === PeriodType.NIGHT;
-  const oneSectorSelectedAtFilters = sectors.length === 1;
   const getSectorId = sector => (selectedSector && isHourTariff ? sector.time?.id : sector?.id);
 
   const isShowSectors = calendarData.endDate !== null && calendarData.startDate !== null;
@@ -88,6 +84,7 @@ const DateSearchCalendar = ({
             return false;
           }
         } else {
+          if (isHourTariff) return true;
           const selectedStartDateInObjectTime = toZonedTime(start, timeZone);
           const selectedEndDateInObjectTime = toZonedTime(end, timeZone);
           const { startHours, startMinutes, endHours, endMinutes } = getStartTimeAndEndTimeParsed(
@@ -125,6 +122,15 @@ const DateSearchCalendar = ({
     reservations,
   ]);
 
+  useEffect(() => {
+    if (
+      selectedSector &&
+      !availableSectorsForSelectedDate.find(sector => sector.number === selectedSector.number)
+    ) {
+      setSelectedSector(null);
+    }
+  }, [availableSectorsForSelectedDate, selectedSector]);
+
   const getFormattedReservation = rawReservations => getReservationItem(rawReservations);
 
   const startAndEndTariffPeriodsForSectors = useMemo(
@@ -140,7 +146,6 @@ const DateSearchCalendar = ({
     [sectors, locationSelected, selectedTariffType],
   );
 
-  const isSelectedHourTariffSector = isHourTariff && !!sectors[0]?.time;
   const intersectedReservationsForAllSectors = useMemo(() => {
     const reservationsForAllSectors = sectors.flatMap(sector =>
       getReservationsForSector(
@@ -152,33 +157,13 @@ const DateSearchCalendar = ({
         timeZone,
       ),
     );
-    if (oneSectorSelectedAtFilters && !isHourTariff)
-      return getFormattedReservation(reservationsForAllSectors);
-    const { objectAvailabilityReservations, defaultReservations } =
-      getObjectAvailabilityAndDefaultReservations(reservationsForAllSectors);
-    const formattedDefaultReservations = getFormattedReservation(defaultReservations);
-    const formattedObjectAvailabilityReservations = getFormattedReservation(
-      getReservationForAllSectorsBlockOpeningAndEnding(
-        objectAvailabilityReservations,
-        timeZone,
-        isHourTariff,
-      ),
-    );
-    return [...formattedDefaultReservations, ...formattedObjectAvailabilityReservations];
-  }, [
-    sectors,
-    selectedTariffType,
-    currentPageType,
-    locationSelected,
-    timeZone,
-    reservations,
-    isSelectedHourTariffSector,
-  ]);
+    return getFormattedReservation(reservationsForAllSectors);
+  }, [sectors, selectedTariffType, currentPageType, locationSelected, timeZone, reservations]);
 
   const firstSector = startAndEndTariffPeriodsForSectors[0];
 
-  const tariffPeriodStart = startTime || firstSector.periodStart;
-  const tariffPeriodEnd = endTime || firstSector.periodEnd;
+  const tariffPeriodStart = startTime || (!isHourTariff && firstSector?.periodStart);
+  const tariffPeriodEnd = endTime || (!isHourTariff && firstSector?.periodEnd);
 
   return (
     <>
@@ -192,7 +177,7 @@ const DateSearchCalendar = ({
           startAndEndTariffPeriodsForSectors={startAndEndTariffPeriodsForSectors}
           startTime={tariffPeriodStart}
           endTime={tariffPeriodEnd}
-          multiple={isTWHourTariff || isNightTariff}
+          multiple={isTWHourTariff}
           value={calendarData}
           onController={setController}
           onChange={value => calendarOnchangeHandler(value)}
@@ -200,6 +185,7 @@ const DateSearchCalendar = ({
           timeZone={timeZone}
           disabledDays={daysWhenAllSectorsDisabledForDayOfWeek}
           selectedTariffType={selectedTariffType}
+          presettedDate={presettedDate}
         />
       )}
       {isShowSectors && (

@@ -17,6 +17,9 @@ import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
+import { isSectorSingleSelected } from '@/new-architecture/booking/components/filter/helpers';
+import { fetchFreezoneAvailableDates } from '@/new-architecture/booking/components/sector-selection/api/fetchFreezoneAvailableDates';
+import CalendarModal from '@/new-architecture/booking/components/sector-selection/components/calendars/calendarModal/CalendarModal';
 import DateSearchCalendar from '@/new-architecture/booking/components/sector-selection/components/calendars/dateSearch/DateSearchCalendar';
 import ObjectSearchCalendar from '@/new-architecture/booking/components/sector-selection/components/calendars/objectSearch/ObjectSearchCalendar';
 import {
@@ -70,7 +73,6 @@ import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
 import { DraggableModal, Modal } from '../../../shared/modal';
 import { IconsType, LocationTypes, PeriodType, ReservetionsTypes } from '../../constants/types';
 import { useBooking } from '../../hooks';
-import { Calendar } from '../../shared/calendar';
 import { Header } from '../../shared/header';
 import { IconInMenu } from '../../shared/icon-in-menu';
 import { Sector } from '../sector';
@@ -106,6 +108,7 @@ export const SectorSelection = () => {
   });
   const [sortSelectedValue, setSortSelectedValue] = useState(SORT_TYPES.DEFAULT);
   const [calendarData, setCalendarData] = useState({ startDate: null, endDate: null });
+  const [presettedDate, setPresettedDate] = useState(null);
   const [isHorisontalSectorView, setIsHorisontalSectorView] = useState(true);
   const [selectedSector, setSelectedSector] = useState(null);
   const [multySelectSectors, setMultySelectSectors] = useState([]);
@@ -124,12 +127,40 @@ export const SectorSelection = () => {
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const [penaltyModalOptions, setPenaltyModalOptions] = useState({ show: false, title: '' });
-  const [isCantReservModal, setIsCantReservModal] = useState(false);
+  const [isCantReserveModal, setIsCantReserveModal] = useState({ isOpen: false, text: '' });
+
   const containerScrolableRef = useRef(null);
+
+  const [sectorsSwiper, setSectorsSwiper] = useState(null);
+  const objectSearchCalendarWrapperRef = useRef(null);
+
+  useEffect(() => {
+    const fetchAvailableDates = async () => {
+      const response = await fetchFreezoneAvailableDates(
+        selectedSector.id,
+        filterData.counterGuests,
+        selectedTariffType,
+      );
+      console.log('res', response, selectedSector.id, filterData.counterGuests, selectedTariffType);
+    };
+    if (
+      isSectorSingleSelected(filterData?.activeFilters?.[0]) &&
+      selectedSector?.id &&
+      filterData?.counterGuests
+    ) {
+      console.log('freee', selectedSector.id, filterData.counterGuests, selectedTariffType);
+      fetchAvailableDates();
+    }
+  }, [filterData, selectedSector, selectedTariffType]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  const toggleIsCantReserveModal = (
+    isOpen = !isCantReserveModal.isOpen,
+    text = 'Вы не можете бронировать объекты и услуги на этом водоеме',
+  ) => setIsCantReserveModal({ isOpen, text });
 
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
 
@@ -1450,19 +1481,41 @@ export const SectorSelection = () => {
     [selectedSector, multySelectSectors],
   );
 
+  const scrollCalendarToTop = calendarRef => {
+    if (isObjectSearch) {
+      calendarRef.current.scrollTo(0, 0);
+      const calendarWrapper =
+        objectSearchCalendarWrapperRef.current.querySelector('.calendar-wrapper');
+      objectSearchCalendarWrapperRef.current.scrollTo(0, 0);
+      calendarWrapper?.scrollTo(0, 0);
+    }
+  };
+
+  const jumpToSelectedSector = useCallback(() => {
+    if (sectorsSwiper?.slideTo) {
+      sectorsSwiper.slideTo(sectorsSwiper.clickedIndex, 0);
+      scrollCalendarToTop(objectSearchCalendarWrapperRef);
+    }
+  }, [sectorsSwiper]);
+
   const onClickHandlerRightElement = () => {
-    if (multySelectSectors.length > 0) {
-      window.location.href = `#${multySelectSectors[0]?.id}`;
-      return;
-    }
+    if (isHorisontalSectorView) {
+      jumpToSelectedSector();
+    } else {
+      scrollCalendarToTop(objectSearchCalendarWrapperRef);
+      if (multySelectSectors.length > 0) {
+        window.location.href = `#${multySelectSectors[0]?.id}`;
+        return;
+      }
 
-    if (multySelectSectorsTime.length > 0) {
-      window.location.href = `#${multySelectSectorsTime[0]?.id}`;
-      return;
-    }
+      if (multySelectSectorsTime.length > 0) {
+        window.location.href = `#${multySelectSectorsTime[0]?.id}`;
+        return;
+      }
 
-    if (selectedSector?.id) {
-      window.location.href = `#${selectedSector?.id}`;
+      if (selectedSector?.id) {
+        window.location.href = `#${selectedSector?.id}`;
+      }
     }
   };
 
@@ -1610,6 +1663,7 @@ export const SectorSelection = () => {
   }, [
     selectedSector,
     iconMode,
+    isHorisontalSectorView,
     JSON.stringify(multySelectSectors),
     JSON.stringify(multySelectSectorsTime),
   ]);
@@ -1671,7 +1725,12 @@ export const SectorSelection = () => {
           }
 
           if (response?.payload?.statusCode === 403) {
-            setIsCantReservModal(!isCantReservModal);
+            toggleIsCantReserveModal();
+            return;
+          }
+
+          if (response?.payload?.status !== 201) {
+            toggleIsCantReserveModal(undefined, 'Произошла ошибка бронирования');
             return;
           }
 
@@ -1790,6 +1849,17 @@ export const SectorSelection = () => {
     !isPagePauseOrSport &&
     isTimeSelectedIfHourTariff &&
     !isSelectedDayDisabled;
+
+  useEffect(() => {
+    setPresettedDate(null);
+  }, [isObjectSearch]);
+
+  useEffect(() => {
+    if (sectorsSwiper?.slideTo) {
+      sectorsSwiper.slideTo(0, 0);
+      scrollCalendarToTop(objectSearchCalendarWrapperRef);
+    }
+  }, [sortSelectedValue]);
 
   return (
     <main>
@@ -1969,6 +2039,8 @@ export const SectorSelection = () => {
                   multySelectSectors={multySelectSectors}
                   selectedSector={selectedSector}
                   renderSector={renderSector}
+                  setSectorsSwiper={setSectorsSwiper}
+                  calendarWrapperRef={objectSearchCalendarWrapperRef}
                 />
               ) : (
                 <DateSearchCalendar
@@ -1983,10 +2055,13 @@ export const SectorSelection = () => {
                   timeZone={timeZone}
                   sectors={filteredSectors}
                   selectedSector={selectedSector}
+                  setSelectedSector={setSelectedSector}
                   renderSector={renderSector}
                   locationSelected={locationSelected}
                   currentPageType={currentPageType}
                   getReservationItem={getReservationItem}
+                  presettedDate={presettedDate}
+                  setSectorsSwiper={setSectorsSwiper}
                 />
               )}
             </div>
@@ -2189,126 +2264,34 @@ export const SectorSelection = () => {
           }
         />
       )}
-      {isCantReservModal && (
+      {isCantReserveModal.isOpen && (
         <CustomAlert
           single
-          onClickButtonSubmit={() => {
-            setIsCantReservModal(!isCantReservModal);
-          }}
-          onClickButtonClose={() => {
-            setIsCantReservModal(!isCantReservModal);
-          }}
-          title="Вы не можете бронировать объекты и услуги на этом водоеме"
+          onClickButtonSubmit={() => toggleIsCantReserveModal()}
+          onClickButtonClose={() => toggleIsCantReserveModal()}
+          title={isCantReserveModal.text}
           buttonRightText="Ок"
         />
       )}
-      {showCalendarModal && (
-        <DraggableModal
-          isShowClosePopupLine={false}
-          onClose={() => {
-            setShowCalendarModal(false);
-          }}
-          isLine={false}
-        >
-          <ClosePopupLine
-            style={{
-              paddingTop: px(10),
-              paddingBottom: px(0),
-              height: px(0),
-            }}
-          />
-          <Header
-            backHandler={() => {
-              setShowCalendarModal(false);
-            }}
-            headerTitleText="Календарь"
-            topMargin={0}
-            showHeaderTitle
-            showLeftBackButton
-            showCrossButton={false}
-            rightChildElement={
-              <button
-                type="button"
-                onClick={() => {
-                  if (calendarData?.startDate) {
-                    controller?.jumpToDate(new Date(calendarData.startDate));
-                    return;
-                  }
-
-                  controller?.jumpToDate(new Date());
-                }}
-                style={{
-                  marginRight: px(-9),
-                }}
-              >
-                <Icon
-                  style={{
-                    opacity: '50%',
-                  }}
-                  type={TypesIcon.CALENDAR_202_NEXT}
-                  width={px(45)}
-                  height={px(45)}
-                  viewBox="0 0 45 45"
-                />
-              </button>
-            }
-          />
-          <BlueBackground />
-          <div
-            style={{
-              paddingBottom: px(15),
-              paddingTop: px(22),
-            }}
-          >
-            <Calendar
-              monthsBackward={0}
-              monthsUpForward={24}
-              startTime={startTime}
-              endTime={endTime}
-              multiple={
-                filterData?.seletedTariff?.type === PeriodType.TWHOUR ||
-                filterData?.seletedTariff?.type === PeriodType.NIGHT
-              }
-              value={calendarData}
-              ownerView={
-                filterData?.seletedTariff?.type === PeriodType.TWHOUR ? false : isUserOwnerObject
-              }
-              onController={setController}
-              onChange={value => {
-                calendarOnchangeHandler(value);
-              }}
-              events={reservations}
-              selectedTariffType={selectedTariffType}
-            />
-          </div>
-          <ScrollButtonsContainer>
-            <CircleButton
-              icon={{
-                type: TypesIcon.CONFITM_SREEN_SMALL_FOR_BUTTON,
-                viewBox: '0 0 19.59 24.18',
-                width: px(19.59),
-                height: px(24.18),
-              }}
-              onClick={() => {
-                setShowCalendarModal(!showCalendarModal);
-              }}
-            />
-            {calendarData?.startDate !== null && calendarData?.endDate !== null ? (
-              <CircleButton
-                icon={{
-                  type: TypesIcon.ROUNDEDRETURN,
-                  viewBox: '1 0 27.45 25.16',
-                  width: px(27.45),
-                  height: px(25.16),
-                }}
-                onClick={() => {
-                  controller?.clear();
-                }}
-              />
-            ) : null}
-          </ScrollButtonsContainer>
-        </DraggableModal>
-      )}
+      <CalendarModal
+        showCalendarModal={showCalendarModal}
+        setShowCalendarModal={setShowCalendarModal}
+        calendarData={calendarData}
+        controller={controller}
+        startTime={startTime}
+        endTime={endTime}
+        setController={setController}
+        calendarOnchangeHandler={calendarOnchangeHandler}
+        selectedTariffType={selectedTariffType}
+        sectors={filteredSectors}
+        reservations={allSectorsReservations}
+        locationSelected={locationSelected}
+        currentPageType={currentPageType}
+        timeZone={timeZone}
+        getReservationItem={getReservationItem}
+        presettedDate={presettedDate}
+        setPresettedDate={setPresettedDate}
+      />
       {sortShow === true ? (
         <DraggableModal
           isShowClosePopupLine={false}

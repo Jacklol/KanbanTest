@@ -15,6 +15,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
+import { isSectorSingleSelected } from '@/new-architecture/booking/components/filter/helpers';
 import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
 import { IconModeHelper } from '@/new-architecture/booking/shared/icon-mode';
 import { mapSectorToFields } from '@/new-architecture/profile/offers/helpers/sector.helpers';
@@ -72,6 +73,7 @@ export const Filter = () => {
 
   const [linkedIcons, setLinkedIcons] = useState([]);
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
+
   const resetAllCheckboxeds = () => {
     setIsCaughtValue(false);
     setWithNorm(false);
@@ -396,6 +398,7 @@ export const Filter = () => {
       .map(item => ({
         key: item.key,
         iconJsx: IconsType[item.key].icon,
+        singleSelection: isSectorSingleSelected(item.key),
         active:
           isActiveElementType(IconsType[item.key]) &&
           isActive(
@@ -625,6 +628,13 @@ export const Filter = () => {
                     disabled={!icon?.active && !selectedTariff?.id}
                     onClick={() => {
                       const changedActiveFilters = [...activeFilters];
+
+                      if (activeFilters.find(sector => isSectorSingleSelected(sector))) {
+                        changedActiveFilters.pop();
+                      }
+                      if (icon.singleSelection) {
+                        return setActiveFilters([icon?.key]);
+                      }
 
                       if (icon?.active && selectedTariff?.id) {
                         if (selectedLocations?.type === LocationTypes.REST) {

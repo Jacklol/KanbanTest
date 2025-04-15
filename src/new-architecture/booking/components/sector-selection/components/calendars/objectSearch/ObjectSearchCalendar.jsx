@@ -24,10 +24,11 @@ const ObjectSearchCalendar = ({
   multySelectSectors,
   selectedSector,
   renderSector,
+  setSectorsSwiper,
+  calendarWrapperRef,
 }) => {
   const isHourTariff = selectedTariffType === PeriodType.HOUR;
   const isTWHourTariff = selectedTariffType === PeriodType.TWHOUR;
-  const isNightTariff = selectedTariffType === PeriodType.NIGHT;
 
   const getSectorId = sector => (selectedSector && isHourTariff ? sector?.time?.id : sector?.id);
 
@@ -41,13 +42,15 @@ const ObjectSearchCalendar = ({
 
   const sectorDisabledDaysOfWeek = getSectorDisabledDaysOfWeek(selectedSector);
 
+  const onSwiper = swiper => setSectorsSwiper(swiper);
+
   return (
     <CalendarWrapper
       monthsBackward={0}
       monthsUpForward={24}
       startTime={startTime}
       endTime={endTime}
-      multiple={isTWHourTariff || isNightTariff}
+      multiple={isTWHourTariff}
       value={calendarData}
       onController={setController}
       onChange={value => calendarOnchangeHandler(value)}
@@ -56,11 +59,12 @@ const ObjectSearchCalendar = ({
       disabledDays={sectorDisabledDaysOfWeek}
       timeZone={timeZone}
       selectedTariffType={selectedTariffType}
+      calendarWrapperRef={calendarWrapperRef}
     >
       <div>
         {isHorisontalSectorView ? (
           <div style={styles.horizontalView.sectorsContainer}>
-            <Swiper spaceBetween={3} slidesPerView={3}>
+            <Swiper spaceBetween={3} slidesPerView={3} onSwiper={onSwiper}>
               {sectors?.map(item => (
                 <SwiperSlide style={styles.horizontalView.swiper} key={getSectorId(item)}>
                   <div style={styles.horizontalView.sectorContainer}>{renderSector(item)}</div>
