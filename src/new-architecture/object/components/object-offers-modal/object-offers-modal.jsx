@@ -51,6 +51,8 @@ import {
   typesOfFish,
   typesOfFishingDestinations,
 } from './types';
+import { toZonedTime } from 'date-fns-tz';
+import { isWithinInterval } from 'date-fns';
 
 const { FISHING, REST, SERVICE } = LocationTypes;
 
@@ -63,7 +65,6 @@ const countPrice = (price, eventType) => {
   };
 
   addToPriceArray(price.caughtValue, price.cost);
-  addToPriceArray(price.helpValue, price.cost);
   addToPriceArray(price.withNormValue, price.cost);
   addToPriceArray(price.withoutNormValue, price.cost);
 
@@ -106,11 +107,32 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     data: { locations, object, selectedLocation },
     setData: setObject,
   } = useObject();
-  const { sections: sectors } = selectedLocation || [];
+  const { sections: sectors, allowanceSectionGroups } = selectedLocation || [];
+  const zonedToday = toZonedTime(new Date(), selectedLocation.timeZone);
+
+  const checkIsOpen = sectionGroup => {
+    const zonedStart = toZonedTime(sectionGroup.openStart, selectedLocation.timeZone);
+    const zonedEnd = toZonedTime(sectionGroup.openEnd, selectedLocation.timeZone);
+
+    return (
+      sectionGroup.isOpen && isWithinInterval(zonedToday, { start: zonedStart, end: zonedEnd })
+    );
+  };
+
+  const checkIsBlocked = sectionGroup => {
+    const zonedStart = toZonedTime(sectionGroup.blockStart, selectedLocation.timeZone);
+    const zonedEnd = toZonedTime(sectionGroup.blockEnd, selectedLocation.timeZone);
+
+    return (
+      sectionGroup.isBlocked && isWithinInterval(zonedToday, { start: zonedStart, end: zonedEnd })
+    );
+  };
+
   const locationsSelector = useMemo(
     () => locations?.filter(location => location?.type === eventType),
     [locations, eventType],
   );
+
   const profile = useSelector(profileSelector);
   const isUserOwnerObject = useMemo(
     () => object?.createdById === profile?.id,
@@ -168,7 +190,17 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     setObject({ selectedLocation: locationsSelector[0] });
   }, [show]);
 
-  const sortedSectors = useMemo(() => sectors?.sort(sortOption?.cb), [sectors, sortOption]);
+  const filteredSectors = sectors.filter(sector => {
+    if (selectedLocation?.allowanceSectionGroups.length > 0) {
+      const allowance = selectedLocation.allowanceSectionGroups.find(
+        allowanceGroup => sector.sectionAllowanceGroupId === allowanceGroup.id,
+      );
+
+      return allowance === undefined ? false : !checkIsBlocked(allowance) && checkIsOpen(allowance);
+    }
+    return true;
+  });
+  const sortedSectors = useMemo(() => filteredSectors?.sort(sortOption?.cb), [sectors, sortOption]);
 
   useEffect(() => {
     const promotionArr = locationsSelector?.[0]?.promotions?.find(
