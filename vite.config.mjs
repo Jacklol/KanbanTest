@@ -66,9 +66,9 @@ export default defineConfig({
         background_color: '#ffffff',
         display: 'standalone',
       },
-      devOptions: {
-        enabled: true,
-      },
+      // devOptions: {
+      //   enabled: true,
+      // },
       workbox: {
         cleanupOutdatedCaches: true,
         clientsClaim: true,
