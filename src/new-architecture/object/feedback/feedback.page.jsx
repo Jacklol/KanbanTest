@@ -285,7 +285,7 @@ export const FeedbackPage = () => {
                                 style={{
                                   gap: px(17),
                                   marginBottom: px(8),
-                                  marginTop: px(index === 1 ? 18 : 10),
+                                  marginTop: px(index === 1 ? 18 : 20),
                                 }}
                               >
                                 <div
