@@ -4,8 +4,11 @@ import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import React, { useMemo } from 'react';
 import QRCode from 'react-qr-code';
+import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { useParams, useSearchParams } from 'react-router-dom';
+
+import { authActiveIdSelector } from '@/selectors/auth';
 
 import { LogoIcon } from '../../../icons';
 import { CircleButton, Icon } from '../../../shared';
@@ -18,8 +21,14 @@ export const Tiket = () => {
     data: { object, user, reservationFromId },
   } = useBooking();
 
+  const activeId = useSelector(authActiveIdSelector);
+
+  const isCurrentObjectReservation =
+    activeId === reservationFromId?.sections?.[0]?.location.eventId;
+
   const { id: objectId, ticketId } = useParams();
   const [searchParams] = useSearchParams();
+  const scanner = searchParams.get('scanner');
   const withHistoryBackNavigation = searchParams.get('withHistoryBackNavigation') === 'true';
   const navigate = useNavigate();
 
@@ -38,6 +47,19 @@ export const Tiket = () => {
       }
     }
   };
+
+  const scannerConfirmStatus =
+    isCurrentObjectReservation &&
+    (reservationFromId?.status === ReservationStatus.CONFIRMED ||
+      reservationFromId?.status === ReservationStatus.START);
+
+  const defaultConfirmStatus =
+    reservationFromId?.status === ReservationStatus.CONFIRMED ||
+    reservationFromId?.status === ReservationStatus.START;
+
+  const confirmStatus = scanner ? scannerConfirmStatus : defaultConfirmStatus;
+
+  const rejectStatus = scanner ? !scannerConfirmStatus : !defaultConfirmStatus;
 
   return (
     <main>
@@ -187,8 +209,7 @@ export const Tiket = () => {
             <div className="flex justify-center">
               {isUserOwnerObject === true && (
                 <div>
-                  {(reservationFromId?.status === ReservationStatus.CONFIRMED ||
-                    reservationFromId?.status === ReservationStatus.START) && (
+                  {confirmStatus && (
                     <div
                       className="flex items-center justify-center shadow-md"
                       style={{
@@ -205,34 +226,33 @@ export const Tiket = () => {
                       />
                     </div>
                   )}
-                  {reservationFromId?.status === ReservationStatus.REJECTED ||
-                    (reservationFromId?.status === ReservationStatus.CANCELLED && (
-                      <div
-                        className="flex flex-col items-center justify-center shadow-md"
+                  {rejectStatus && (
+                    <div
+                      className="flex flex-col items-center justify-center shadow-md"
+                      style={{
+                        width: px(130),
+                        height: px(130),
+                        borderRadius: px(15),
+                      }}
+                    >
+                      <Icon
+                        style={{ marginBottom: px(24) }}
+                        viewBox="0 0 41 41"
+                        width={px(41)}
+                        height={px(41)}
+                        type={TypesIcon.REDCLOSEMIN}
+                      />
+                      <p
+                        className="text-center font-normal"
                         style={{
-                          width: px(130),
-                          height: px(130),
-                          borderRadius: px(15),
+                          fontSize: px(15),
+                          lineHeight: px(18),
                         }}
                       >
-                        <Icon
-                          style={{ marginBottom: px(24) }}
-                          viewBox="0 0 41 41"
-                          width={px(41)}
-                          height={px(41)}
-                          type={TypesIcon.REDCLOSEMIN}
-                        />
-                        <p
-                          className="text-center font-normal"
-                          style={{
-                            fontSize: px(15),
-                            lineHeight: px(18),
-                          }}
-                        >
-                          ОТМЕНА ИЛИ ОТКАЗ В ЗАЕЗДЕ
-                        </p>
-                      </div>
-                    ))}
+                        ОТМЕНА ИЛИ ОТКАЗ В ЗАЕЗДЕ
+                      </p>
+                    </div>
+                  )}
                 </div>
               )}
               {!isUserOwnerObject && reservationFromId?.user?.id === user?.id && (
