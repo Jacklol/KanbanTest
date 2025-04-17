@@ -130,7 +130,6 @@ export const ReservationStatusCard = ({ reserve }) => {
         <div>
           <p
             style={{
-              marginTop: px(22),
               marginBottom: px(10),
               fontSize: px(10),
               lineHeight: px(14),
@@ -154,7 +153,7 @@ export const ReservationStatusCard = ({ reserve }) => {
                 width: px(21),
                 height: px(28),
               }}
-              style={{ margin: '0 auto' }}
+              style={{ margin: '0 auto', height: px(60), width: px(60) }}
               className={isGuestBlocked ? '!bg-[#F81902]' : 'text-[#0A84FE]'}
             />
           </div>
