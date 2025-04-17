@@ -100,7 +100,7 @@ export const ReservationStatusCard = ({ reserve }) => {
       <p
         style={{
           marginTop: px(24),
-          marginBottom: px(30),
+          marginBottom: px(27),
           fontSize: px(10),
           lineHeight: px(14),
           color: '#ffffff',
@@ -173,7 +173,7 @@ export const ReservationStatusCard = ({ reserve }) => {
           >
             АКЦИИ И НОВОСТИ
           </p>
-          <div style={{ marginBottom: px(26) }} className="flex justify-center">
+          <div style={{ marginBottom: px(21) }} className="flex justify-center">
             <Icon
               viewBox="0 0 19.901 22.643"
               width={px(34, 17)}
@@ -182,6 +182,18 @@ export const ReservationStatusCard = ({ reserve }) => {
               fill="#39ca1c"
             />
           </div>
+          <p
+            style={{
+              marginBottom: px(11),
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: '#ffffff',
+              opacity: 0.5,
+              textAlign: 'center',
+            }}
+          >
+            КОНТАКТЫ
+          </p>
           <div
             className="flex flex-wrap content-between justify-between"
             style={{

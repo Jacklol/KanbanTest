@@ -424,7 +424,7 @@ export const GuestCard = ({ reserve, guest }) => {
         <>
           <p
             style={{
-              marginTop: px(21),
+              marginTop: px(44),
               marginBottom: px(10),
               fontSize: px(10),
               lineHeight: px(14),
@@ -446,7 +446,7 @@ export const GuestCard = ({ reserve, guest }) => {
           </div>
           <p
             style={{
-              marginTop: px(21),
+              marginTop: px(19),
               marginBottom: px(10),
               fontSize: px(10),
               lineHeight: px(14),
@@ -473,7 +473,7 @@ export const GuestCard = ({ reserve, guest }) => {
           </div>
           <p
             style={{
-              marginTop: px(21),
+              marginTop: px(18),
               marginBottom: px(10),
               fontSize: px(10),
               lineHeight: px(14),
