@@ -230,7 +230,7 @@ export const ReservationPage = () => {
             </div>
           </div>
 
-          <div style={{ marginBottom: px(28) }}>
+          <div style={{ marginBottom: px(29) }}>
             {zonedEndDate ? (
               <Clock
                 circle

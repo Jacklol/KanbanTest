@@ -511,9 +511,10 @@ export const ReservationStatusCard = ({ reserve }) => {
                 lineHeight: px(27),
                 color: '#ffffff',
                 opacity: 0.5,
+                fontWeight: 400,
               }}
             >
-              <span>{reserve.refundAmountPersentahe ?? 0}</span>
+              <span>{reserve.refundAmountPersentahe.replace('%', '') ?? 0}</span>
               <span
                 style={{ fontSize: px(6), lineHeight: px(19), fontWeight: 400, color: '#05FCDD' }}
               >
@@ -540,7 +541,8 @@ export const ReservationStatusCard = ({ reserve }) => {
             marginBottom: px(15),
             fontSize: px(20),
             lineHeight: px(27),
-            color: '#ffffff',
+            color: '#FF0A0A',
+            fontWeight: 400,
             opacity: 0.5,
           }}
         >
