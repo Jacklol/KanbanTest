@@ -86,6 +86,7 @@ export const Calendar = ({
   timeZone, // Таймзона обьекта
   selectedTariffType, // Выбранный тариф
   presettedDate, // Дата, к которой нужно заскроллиться (для поиска по дате)
+  isOnlyMonthInTitle,
 }) => {
   const wrapperRef = useRef(null);
   const [monthsSwiper, setMonthsSwiper] = useState(null);
@@ -459,7 +460,7 @@ export const Calendar = ({
           backgroundImage: `linear-gradient(to right, black, #13125E)`,
           backgroundRepeat: 'no-repeat',
           backgroundSize: '100% 100%',
-          padding: `${px(26)} 0 ${px(16)}`,
+          padding: `${px(19)} 0 ${px(16)}`,
           top: 0,
           width: '100%',
         }}
@@ -520,7 +521,8 @@ export const Calendar = ({
                   }}
                   id={`month-${monthNumber}-${year}`}
                 >
-                  {monthName}&nbsp;{year}
+                  {isOnlyMonthInTitle ? monthName.slice(0, 3) : monthName}&nbsp;
+                  {!isOnlyMonthInTitle && year}
                 </p>
                 <Swiper
                   onSwiper={swiper => setWeeksSwipersArray(prev => [...prev, swiper])}
