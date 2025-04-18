@@ -463,8 +463,9 @@ export const BookableObject = () => {
           width: px(320),
           height: '100%',
           backgroundImage: `url(${bgGreen})`,
+          backgroundColor: 'black',
           backgroundRepeat: 'no-repeat',
-          backgroundPosition: `center ${px(66)}`,
+          backgroundPosition: `center ${px(60)}`,
           backgroundSize: '100%',
           zIndex: -1,
         }}
@@ -472,7 +473,7 @@ export const BookableObject = () => {
       <div style={{ position: 'fixed', top: 0, width: px(320), zIndex: 20 }}>
         <Header
           topMargin={0}
-          paddingBottom={11}
+          paddingBottom={5}
           topPadding={10}
           showLeftBackButton={false}
           showHeaderTitle
@@ -494,7 +495,7 @@ export const BookableObject = () => {
             width: px(50),
             height: px(50),
             paddingRight: px(11),
-            marginBottom: px(14),
+            marginBottom: px(13),
           }}
         >
           <Icon
@@ -510,7 +511,7 @@ export const BookableObject = () => {
             color: 'white',
             fontSize: px(20),
             lineHeight: px(20),
-            marginBottom: px(7),
+            marginBottom: px(9),
           }}
         >
           {dataBookable?.name}
@@ -521,8 +522,8 @@ export const BookableObject = () => {
             color: 'white',
             maxWidth: px(282),
             fontSize: px(10),
-            lineHeight: px(11),
-            marginBottom: px(14),
+            lineHeight: px(12),
+            marginBottom: px(15),
           }}
         >
           {dataBookable?.address}
@@ -532,7 +533,7 @@ export const BookableObject = () => {
           style={{
             color: 'white',
             fontSize: px(15),
-            lineHeight: px(18),
+            lineHeight: px(15),
             marginBottom: px(10),
           }}
         >
@@ -552,7 +553,7 @@ export const BookableObject = () => {
         <div
           className="flex w-full flex-row justify-between"
           style={{
-            marginBottom: px(11),
+            marginBottom: px(12),
           }}
         >
           <div className="flex flex-col">
@@ -561,7 +562,8 @@ export const BookableObject = () => {
               style={{
                 color: 'white',
                 fontSize: px(10),
-                lineHeight: px(12),
+                lineHeight: px(10),
+                marginBottom: px(5),
               }}
             >
               {dataBookable?.dateStart?.title}
@@ -577,7 +579,8 @@ export const BookableObject = () => {
                 style={{
                   fontSize: px(15),
                   color: 'white',
-                  lineHeight: px(18),
+                  height: px(15),
+                  lineHeight: px(15),
                 }}
               >
                 {dataBookable?.dateStart?.value}
@@ -585,8 +588,9 @@ export const BookableObject = () => {
               <p
                 className="font-light opacity-50"
                 style={{
-                  lineHeight: px(21),
+                  lineHeight: px(10),
                   fontSize: px(10),
+                  marginBottom: px(5),
                   color: 'white',
                 }}
               >
@@ -596,7 +600,8 @@ export const BookableObject = () => {
                 className="font-light"
                 style={{
                   fontSize: px(15),
-                  lineHeight: px(18),
+                  lineHeight: px(15),
+
                   color: 'white',
                 }}
               >
@@ -610,7 +615,8 @@ export const BookableObject = () => {
               style={{
                 color: 'white',
                 fontSize: px(10),
-                lineHeight: px(12),
+                lineHeight: px(10),
+                marginBottom: px(5),
               }}
             >
               {dataBookable?.dateEnd?.title}
@@ -625,8 +631,10 @@ export const BookableObject = () => {
                 className="font-light"
                 style={{
                   fontSize: px(15),
+                  marginBottom: px(13),
                   color: 'white',
-                  lineHeight: px(18),
+                  height: px(15),
+                  lineHeight: px(15),
                 }}
               >
                 {dataBookable?.dateEnd?.value}
@@ -634,7 +642,9 @@ export const BookableObject = () => {
               <p
                 className="font-light opacity-50"
                 style={{
-                  lineHeight: px(21),
+                  lineHeight: px(10),
+
+                  marginBottom: px(5),
                   fontSize: px(10),
                   color: 'white',
                 }}
@@ -645,7 +655,9 @@ export const BookableObject = () => {
                 className="font-light"
                 style={{
                   fontSize: px(15),
-                  lineHeight: px(18),
+                  marginBottom: px(13),
+                  lineHeight: px(15),
+                  height: px(15),
                   color: 'white',
                 }}
               >
@@ -663,18 +675,14 @@ export const BookableObject = () => {
         >
           <div className="flex flex-col" style={{ flex: 1 }}>
             {[dataBookable?.type, dataBookable?.coast, dataBookable?.economy].map(el => (
-              <div
-                key={el?.title ?? Math.random()}
-                style={{
-                  marginBottom: px(13),
-                }}
-              >
+              <div key={el?.title ?? Math.random()}>
                 <h4
                   className="font-light opacity-50"
                   style={{
                     color: 'white',
                     fontSize: px(10),
-                    lineHeight: px(12),
+                    lineHeight: px(10),
+                    marginBottom: px(5),
                   }}
                 >
                   {el?.title}
@@ -683,7 +691,8 @@ export const BookableObject = () => {
                   className="font-light"
                   style={{
                     fontSize: px(15),
-                    lineHeight: px(18),
+                    marginBottom: px(13),
+                    lineHeight: px(15),
                     color: el?.color,
                   }}
                 >
@@ -711,23 +720,19 @@ export const BookableObject = () => {
           <div
             className="flex flex-col"
             style={{
-              marginTop: px(45),
+              marginTop: px(43),
               flex: 1,
             }}
           >
             {[dataBookable?.rateType, dataBookable?.saleType].map(el => (
-              <div
-                key={el?.title ?? Math.random()}
-                style={{
-                  marginBottom: px(13),
-                }}
-              >
+              <div key={el?.title ?? Math.random()}>
                 <h4
                   className="text-right font-light opacity-50"
                   style={{
                     color: 'white',
                     fontSize: px(10),
-                    lineHeight: px(12),
+                    marginBottom: px(5),
+                    lineHeight: px(10),
                   }}
                 >
                   {el?.title}
@@ -736,7 +741,8 @@ export const BookableObject = () => {
                   className="text-right font-light"
                   style={{
                     fontSize: px(15),
-                    lineHeight: px(18),
+                    marginBottom: px(13),
+                    lineHeight: px(15),
                     color: el?.color,
                   }}
                 >
@@ -746,19 +752,15 @@ export const BookableObject = () => {
             ))}
           </div>
         </div>
-        <div
-          className="flex w-full flex-row justify-between"
-          style={{
-            marginBottom: px(13),
-          }}
-        >
+        <div className="flex w-full flex-row justify-between">
           <div className="flex flex-col">
             <h4
               className=" opacity-50"
               style={{
                 color: 'white',
                 fontSize: px(10),
-                lineHeight: px(12),
+                lineHeight: px(10),
+                marginBottom: px(5),
               }}
             >
               {dataBookable?.paymentForReservation?.title}
@@ -767,7 +769,8 @@ export const BookableObject = () => {
               className="font-light"
               style={{
                 fontSize: px(15),
-                lineHeight: px(18),
+                lineHeight: px(15),
+                marginBottom: px(13),
                 color: '#39CA1C',
               }}
             >
@@ -780,7 +783,8 @@ export const BookableObject = () => {
               style={{
                 color: 'white',
                 fontSize: px(10),
-                lineHeight: px(12),
+                lineHeight: px(10),
+                marginBottom: px(5),
               }}
             >
               {dataBookable?.prepayment?.title}
@@ -789,7 +793,8 @@ export const BookableObject = () => {
               className="text-right font-light"
               style={{
                 fontSize: px(15),
-                lineHeight: px(18),
+                marginBottom: px(13),
+                lineHeight: px(15),
                 color: 'white',
               }}
             >
@@ -797,19 +802,15 @@ export const BookableObject = () => {
             </p>
           </div>
         </div>
-        <div
-          className="flex w-full flex-row justify-between"
-          style={{
-            marginBottom: px(13),
-          }}
-        >
+        <div className="flex w-full flex-row justify-between">
           <div className="flex flex-col">
             <h4
               className=" opacity-50"
               style={{
                 color: 'white',
                 fontSize: px(10),
-                lineHeight: px(12),
+                lineHeight: px(10),
+                marginBottom: px(5),
               }}
             >
               {dataBookable?.paymentAfterCheckIn?.title}
@@ -818,7 +819,8 @@ export const BookableObject = () => {
               className="font-light"
               style={{
                 fontSize: px(15),
-                lineHeight: px(18),
+                lineHeight: px(15),
+                marginBottom: px(13),
                 color: 'white',
               }}
             >
@@ -831,7 +833,8 @@ export const BookableObject = () => {
               style={{
                 color: 'white',
                 fontSize: px(10),
-                lineHeight: px(12),
+                marginBottom: px(5),
+                lineHeight: px(10),
               }}
             >
               {dataBookable?.surcharge?.title}
@@ -840,7 +843,8 @@ export const BookableObject = () => {
               className="text-right font-light"
               style={{
                 fontSize: px(15),
-                lineHeight: px(18),
+                marginBottom: px(13),
+                lineHeight: px(15),
                 color: 'white',
               }}
             >
@@ -858,18 +862,14 @@ export const BookableObject = () => {
             dataBookable?.paymentType,
             dataBookable?.checkNumber,
           ].map(el => (
-            <div
-              key={el?.label ?? Math.random()}
-              style={{
-                marginBottom: px(13),
-              }}
-            >
+            <div key={el?.label ?? Math.random()}>
               <h4
                 className="opacity-50"
                 style={{
                   color: 'white',
                   fontSize: px(10),
-                  lineHeight: px(12),
+                  marginBottom: px(5),
+                  lineHeight: px(10),
                 }}
               >
                 {el?.title}
@@ -878,7 +878,8 @@ export const BookableObject = () => {
                 className="font-light"
                 style={{
                   fontSize: px(15),
-                  lineHeight: px(18),
+                  marginBottom: px(13),
+                  lineHeight: px(15),
                   color: 'white',
                 }}
               >
@@ -892,6 +893,7 @@ export const BookableObject = () => {
             className="font-normal"
             style={{
               fontSize: px(10),
+              lineHeight: px(10),
               marginBottom: px(5),
               color: '#FF0A0A',
             }}
@@ -903,6 +905,7 @@ export const BookableObject = () => {
             style={{
               color: 'white',
               fontSize: px(15),
+
               lineHeight: px(18),
             }}
           >
@@ -916,7 +919,7 @@ export const BookableObject = () => {
               style={{
                 color: '#0A84FE',
                 fontSize: px(15),
-                lineHeight: px(18),
+                lineHeight: px(15),
               }}
               to={`/booking/${object?.id}/terms-and-conditions`}
             >
@@ -955,18 +958,14 @@ export const BookableObject = () => {
             </h3>
 
             <div>
-              <div
-                className="flex flex-col"
-                style={{
-                  marginBottom: px(13),
-                }}
-              >
+              <div className="flex flex-col">
                 <h4
                   className="text-left font-light opacity-50"
                   style={{
                     color: 'white',
                     fontSize: px(10),
-                    lineHeight: px(12),
+                    marginBottom: px(5),
+                    lineHeight: px(10),
                   }}
                 >
                   {dataPaymentBack.ticketNumber.title}
@@ -975,25 +974,21 @@ export const BookableObject = () => {
                   className="font-light"
                   style={{
                     fontSize: px(15),
-                    lineHeight: px(18),
+                    lineHeight: px(15),
                     color: 'white',
                   }}
                 >
                   {dataPaymentBack.ticketNumber.value}
                 </p>
               </div>
-              <div
-                className="flex flex-col"
-                style={{
-                  marginBottom: px(13),
-                }}
-              >
+              <div className="flex flex-col">
                 <h4
                   className="font-light opacity-50"
                   style={{
                     color: 'white',
                     fontSize: px(10),
-                    lineHeight: px(12),
+                    lineHeight: px(10),
+                    marginBottom: px(5),
                   }}
                 >
                   {dataPaymentBack?.dateCancel?.title}
@@ -1009,7 +1004,7 @@ export const BookableObject = () => {
                     style={{
                       fontSize: px(15),
                       color: 'white',
-                      lineHeight: px(18),
+                      lineHeight: px(15),
                     }}
                   >
                     {dataPaymentBack?.dateCancel?.valueDate}
@@ -1017,7 +1012,8 @@ export const BookableObject = () => {
                   <p
                     className="font-light opacity-50"
                     style={{
-                      lineHeight: px(21),
+                      lineHeight: px(10),
+                      marginBottom: px(5),
                       fontSize: px(10),
                       color: 'white',
                     }}
@@ -1028,7 +1024,8 @@ export const BookableObject = () => {
                     className="font-light"
                     style={{
                       fontSize: px(15),
-                      lineHeight: px(18),
+                      marginBottom: px(13),
+                      lineHeight: px(15),
                       color: 'white',
                     }}
                   >
@@ -1052,18 +1049,14 @@ export const BookableObject = () => {
                   dataPaymentBack.paymentType,
                   dataPaymentBack.checkNumber,
                 ].map(el => (
-                  <div
-                    key={el?.label ?? Math.random()}
-                    style={{
-                      marginBottom: px(13),
-                    }}
-                  >
+                  <div key={el?.label ?? Math.random()}>
                     <h4
                       className="opacity-50"
                       style={{
                         color: 'white',
                         fontSize: px(10),
-                        lineHeight: px(12),
+                        lineHeight: px(10),
+                        marginBottom: px(5),
                       }}
                     >
                       {el?.title}
@@ -1072,7 +1065,7 @@ export const BookableObject = () => {
                       className="font-light"
                       style={{
                         fontSize: px(15),
-                        lineHeight: px(18),
+                        lineHeight: px(15),
                         color: 'white',
                       }}
                     >
