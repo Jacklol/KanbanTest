@@ -18,7 +18,7 @@ export const ReservationListBlockItem = ({ reservation, onClick, style }) => {
         height: px(207),
         width: px(110),
         minWidth: px(110),
-        padding: `${px(16)} ${px(7)} ${px(11)} ${px(7)}`,
+        padding: `${px(16)} ${px(7)} ${px(9)} ${px(7)}`,
         border: `${px(1)} solid #444444`,
         borderRadius: px(12),
         ...style,
@@ -29,7 +29,7 @@ export const ReservationListBlockItem = ({ reservation, onClick, style }) => {
         <div
           className=" flex w-full justify-between"
           style={{
-            gap: px(20),
+            gap: px(23),
           }}
         >
           {typeof sector?.icon === 'function' ? sector?.icon?.() : sector?.icon}
@@ -51,7 +51,7 @@ export const ReservationListBlockItem = ({ reservation, onClick, style }) => {
           style={{
             fontSize: px(15),
             marginLeft: px(16),
-            marginTop: px(5),
+            marginTop: px(6),
             marginBottom: px(13),
           }}
         >
@@ -107,7 +107,7 @@ export const ReservationListBlockItem = ({ reservation, onClick, style }) => {
           </div>
         )}
       </div>
-      {Number.isInteger(sector?.id) ? (
+      {Number.isInteger(sector?.id) && (
         <span
           style={{
             fontSize: px(15),
@@ -117,7 +117,7 @@ export const ReservationListBlockItem = ({ reservation, onClick, style }) => {
         >
           {sector.id}
         </span>
-      ) : null}
+      )}
     </button>
   );
 };
