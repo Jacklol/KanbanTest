@@ -506,6 +506,7 @@ export const Filter = () => {
           className="flex justify-center"
           style={{
             paddingTop: px(29),
+            paddingBottom: px(8),
           }}
         >
           <div className="flex justify-center">
@@ -597,6 +598,7 @@ export const Filter = () => {
               label,
               value,
             }))}
+            opacity={50}
             value={selectedLocationId}
             onChange={value => {
               setBooking({ selectedLocationId: value });
@@ -615,14 +617,12 @@ export const Filter = () => {
               <div key={icon?.key ?? Math.random()}>
                 <SwiperSlide key={icon?.key ?? Math.random()}>
                   <button
-                    className="flex items-center justify-center"
+                    className={`flex items-center justify-center   ${iconActive(icon) ? 'border-[#0A84FE]' : 'border-[#444444] '} ${!icon?.active && 'border-opacity-30'}  `}
                     style={{
-                      opacity: icon?.active && selectedTariff?.id ? '100%' : '30%',
                       width: px(42),
                       height: px(43),
                       borderRadius: px(10),
                       borderWidth: px(1),
-                      borderColor: iconActive(icon) ? '#0A84FE' : '#444444',
                     }}
                     type="button"
                     disabled={!icon?.active && !selectedTariff?.id}
@@ -668,7 +668,13 @@ export const Filter = () => {
                       }
                     }}
                   >
-                    {icon.iconJsx}
+                    <div
+                      style={{
+                        opacity: icon?.active && selectedTariff?.id ? '100%' : '50%',
+                      }}
+                    >
+                      {icon.iconJsx}
+                    </div>
                   </button>
                 </SwiperSlide>
               </div>
