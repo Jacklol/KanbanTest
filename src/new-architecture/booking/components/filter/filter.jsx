@@ -681,7 +681,7 @@ export const Filter = () => {
             ))}
           </Swiper>
         </div>
-        <div style={{ marginBottom: px(29) }}>
+        <div style={{ marginBottom: px(23) }}>
           <div
             className="flex items-center justify-center"
             style={{ gap: px(10), height: px(150) }}
@@ -856,6 +856,7 @@ export const Filter = () => {
               <div
                 className="flex flex-row justify-between"
                 style={{
+                  marginTop: px(11),
                   marginBottom: px(22),
                 }}
               >
@@ -935,164 +936,13 @@ export const Filter = () => {
                 </div>
               </div>
             )}
-
-            {selectedLocations.type === LocationTypes.FISHING && selectedTariff?.isCaught && (
-              <div
-                className="flex flex-row justify-between"
-                style={{
-                  marginBottom: px(11),
-                }}
-              >
-                <div className="flex items-center">
-                  <p
-                    className="font-normal opacity-50"
-                    style={{
-                      color: 'white',
-                      fontSize: px(15),
-                      lineHeight: px(18),
-                    }}
-                  >
-                    Поймал - отпусти
-                  </p>
-                </div>
-                <div className="flex flex-row">
-                  <Link
-                    to={`/booking/${object?.id}/terms-and-conditions`}
-                    className="flex items-center justify-center font-light"
-                    type="button"
-                    style={{
-                      color: 'white',
-                      fontSize: px(32),
-                      width: px(50),
-                      height: px(50),
-                      marginRight: px(27),
-                    }}
-                  >
-                    <Icon
-                      type={TypesIcon.EYEOPEN}
-                      viewBox="0 0 26.47 16.87"
-                      width={px(26.47)}
-                      height={px(16.87)}
-                    />
-                  </Link>
-                  <div className="flex items-center justify-center">
-                    <Switch
-                      toggle={isCaughtValue}
-                      setToggle={() => {
-                        resetAllCheckboxeds();
-                        setIsCaughtValue(!isCaughtValue);
-                      }}
-                    />
-                  </div>
-                </div>
-              </div>
-            )}
-            {selectedLocations.type === LocationTypes.FISHING && selectedTariff.isWithoutNorm && (
-              <div
-                className="flex flex-row justify-between"
-                style={{
-                  marginBottom: px(11),
-                }}
-              >
-                <div className="flex items-center">
-                  <p
-                    className="font-normal opacity-50"
-                    style={{
-                      color: 'white',
-                      fontSize: px(15),
-                      lineHeight: px(18),
-                    }}
-                  >
-                    Без нормы вылова
-                  </p>
-                </div>
-                <div className="flex flex-row">
-                  <Link
-                    to={`/booking/${object?.id}/terms-and-conditions`}
-                    className="flex items-center justify-center font-light"
-                    type="button"
-                    style={{
-                      color: 'white',
-                      fontSize: px(32),
-                      width: px(50),
-                      height: px(50),
-                      marginRight: px(27),
-                    }}
-                  >
-                    <Icon
-                      type={TypesIcon.EYEOPEN}
-                      viewBox="0 0 26.47 16.87"
-                      width={px(26.47)}
-                      height={px(16.87)}
-                    />
-                  </Link>
-                  <div className="flex items-center justify-center">
-                    <Switch
-                      toggle={withoutNorm}
-                      setToggle={() => {
-                        resetAllCheckboxeds();
-                        setWithoutNorm(!withoutNorm);
-                      }}
-                    />
-                  </div>
-                </div>
-              </div>
-            )}
-            {selectedLocations.type === LocationTypes.FISHING && selectedTariff?.isWithNorm && (
-              <div
-                className="flex flex-row justify-between"
-                style={{
-                  marginBottom: px(11),
-                }}
-              >
-                <div className="flex items-center">
-                  <p
-                    className="font-normal opacity-50"
-                    style={{
-                      color: 'white',
-                      fontSize: px(15),
-                      lineHeight: px(18),
-                    }}
-                  >
-                    С нормой вылова
-                  </p>
-                </div>
-                <div className="flex flex-row">
-                  <Link
-                    to={`/booking/${object?.id}/terms-and-conditions`}
-                    className="flex items-center justify-center font-light"
-                    type="button"
-                    style={{
-                      color: 'white',
-                      fontSize: px(32),
-                      width: px(50),
-                      height: px(50),
-                      marginRight: px(27),
-                    }}
-                  >
-                    <Icon
-                      type={TypesIcon.EYEOPEN}
-                      viewBox="0 0 26.47 16.87"
-                      width={px(26.47)}
-                      height={px(16.87)}
-                    />
-                  </Link>
-                  <div className="flex items-center justify-center">
-                    <Switch
-                      toggle={withNorm}
-                      setToggle={() => {
-                        resetAllCheckboxeds();
-                        setWithNorm(!withNorm);
-                      }}
-                    />
-                  </div>
-                </div>
-              </div>
-            )}
-            {selectedLocations.type === LocationTypes.FISHING &&
-              selectedTariff?.customRates.map(item => (
+            <div
+              style={{
+                paddingTop: px(10),
+              }}
+            >
+              {selectedLocations.type === LocationTypes.FISHING && selectedTariff?.isCaught && (
                 <div
-                  key={item.name}
                   className="flex flex-row justify-between"
                   style={{
                     marginBottom: px(11),
@@ -1107,7 +957,7 @@ export const Filter = () => {
                         lineHeight: px(18),
                       }}
                     >
-                      {item?.name}
+                      Поймал - отпусти
                     </p>
                   </div>
                   <div className="flex flex-row">
@@ -1132,26 +982,182 @@ export const Filter = () => {
                     </Link>
                     <div className="flex items-center justify-center">
                       <Switch
-                        toggle={item.customRateId === custumTarifData.checkeCustomRateId}
+                        toggle={isCaughtValue}
                         setToggle={() => {
-                          setCustumTarifData(prevState =>
-                            prevState.checked
-                              ? false
-                              : {
-                                  item,
-                                  checked: true,
-                                  checkeCustomRateId: item.customRateId,
-                                },
-                          );
-                          setIsCaughtValue(false);
-                          setWithNorm(false);
-                          setWithoutNorm(false);
+                          resetAllCheckboxeds();
+                          setIsCaughtValue(!isCaughtValue);
                         }}
                       />
                     </div>
                   </div>
                 </div>
-              ))}
+              )}
+              {selectedLocations.type === LocationTypes.FISHING && selectedTariff.isWithoutNorm && (
+                <div
+                  className="flex flex-row justify-between"
+                  style={{
+                    marginBottom: px(11),
+                  }}
+                >
+                  <div className="flex items-center">
+                    <p
+                      className="font-normal opacity-50"
+                      style={{
+                        color: 'white',
+                        fontSize: px(15),
+                        lineHeight: px(18),
+                      }}
+                    >
+                      Без нормы вылова
+                    </p>
+                  </div>
+                  <div className="flex flex-row">
+                    <Link
+                      to={`/booking/${object?.id}/terms-and-conditions`}
+                      className="flex items-center justify-center font-light"
+                      type="button"
+                      style={{
+                        color: 'white',
+                        fontSize: px(32),
+                        width: px(50),
+                        height: px(50),
+                        marginRight: px(27),
+                      }}
+                    >
+                      <Icon
+                        type={TypesIcon.EYEOPEN}
+                        viewBox="0 0 26.47 16.87"
+                        width={px(26.47)}
+                        height={px(16.87)}
+                      />
+                    </Link>
+                    <div className="flex items-center justify-center">
+                      <Switch
+                        toggle={withoutNorm}
+                        setToggle={() => {
+                          resetAllCheckboxeds();
+                          setWithoutNorm(!withoutNorm);
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+              {selectedLocations.type === LocationTypes.FISHING && selectedTariff?.isWithNorm && (
+                <div
+                  className="flex flex-row justify-between"
+                  style={{
+                    marginBottom: px(11),
+                  }}
+                >
+                  <div className="flex items-center">
+                    <p
+                      className="font-normal opacity-50"
+                      style={{
+                        color: 'white',
+                        fontSize: px(15),
+                        lineHeight: px(18),
+                      }}
+                    >
+                      С нормой вылова
+                    </p>
+                  </div>
+                  <div className="flex flex-row">
+                    <Link
+                      to={`/booking/${object?.id}/terms-and-conditions`}
+                      className="flex items-center justify-center font-light"
+                      type="button"
+                      style={{
+                        color: 'white',
+                        fontSize: px(32),
+                        width: px(50),
+                        height: px(50),
+                        marginRight: px(27),
+                      }}
+                    >
+                      <Icon
+                        type={TypesIcon.EYEOPEN}
+                        viewBox="0 0 26.47 16.87"
+                        width={px(26.47)}
+                        height={px(16.87)}
+                      />
+                    </Link>
+                    <div className="flex items-center justify-center">
+                      <Switch
+                        toggle={withNorm}
+                        setToggle={() => {
+                          resetAllCheckboxeds();
+                          setWithNorm(!withNorm);
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+              {selectedLocations.type === LocationTypes.FISHING &&
+                selectedTariff?.customRates.map(item => (
+                  <div
+                    key={item.name}
+                    className="flex flex-row justify-between"
+                    style={{
+                      marginBottom: px(11),
+                    }}
+                  >
+                    <div className="flex items-center">
+                      <p
+                        className="font-normal opacity-50"
+                        style={{
+                          color: 'white',
+                          fontSize: px(15),
+                          lineHeight: px(18),
+                        }}
+                      >
+                        {item?.name}
+                      </p>
+                    </div>
+                    <div className="flex flex-row">
+                      <Link
+                        to={`/booking/${object?.id}/terms-and-conditions`}
+                        className="flex items-center justify-center font-light"
+                        type="button"
+                        style={{
+                          color: 'white',
+                          fontSize: px(32),
+                          width: px(50),
+                          height: px(50),
+                          marginRight: px(27),
+                        }}
+                      >
+                        <Icon
+                          type={TypesIcon.EYEOPEN}
+                          viewBox="0 0 26.47 16.87"
+                          width={px(26.47)}
+                          height={px(16.87)}
+                        />
+                      </Link>
+                      <div className="flex items-center justify-center">
+                        <Switch
+                          toggle={item.customRateId === custumTarifData.checkeCustomRateId}
+                          setToggle={() => {
+                            setCustumTarifData(prevState =>
+                              prevState.checked
+                                ? false
+                                : {
+                                    item,
+                                    checked: true,
+                                    checkeCustomRateId: item.customRateId,
+                                  },
+                            );
+                            setIsCaughtValue(false);
+                            setWithNorm(false);
+                            setWithoutNorm(false);
+                          }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+            </div>
             <div style={{ backgroundColor: 'black', marginTop: px(21) }}>
               <button
                 disabled={!buttonIsActive}
