@@ -248,7 +248,7 @@ export const CurrentReservations = () => {
                 type="button"
                 style={{
                   position: 'relative',
-                  zIndex: 20000,
+                  zIndex: 20_000,
                 }}
                 onClick={() => {
                   moveToReservationsPage();
