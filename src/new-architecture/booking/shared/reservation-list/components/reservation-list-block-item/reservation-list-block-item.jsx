@@ -6,7 +6,7 @@ import { toZonedTime } from 'date-fns-tz';
 import React from 'react';
 
 export const ReservationListBlockItem = ({ reservation, onClick, style }) => {
-  const { startDate, endDate, avatar, name, sector, timeZone } = reservation;
+  const { startDate, endDate, avatar, name, sector, timeZone, id } = reservation;
 
   const ISOToZonedTime = date => (timeZone ? toZonedTime(date, timeZone) : new Date(date));
 
@@ -107,7 +107,7 @@ export const ReservationListBlockItem = ({ reservation, onClick, style }) => {
           </div>
         )}
       </div>
-      {Number.isInteger(sector?.id) && (
+      {Number.isInteger(id) && (
         <span
           style={{
             fontSize: px(15),
@@ -115,7 +115,7 @@ export const ReservationListBlockItem = ({ reservation, onClick, style }) => {
           }}
           className="self-center font-light leading-none text-white opacity-50"
         >
-          {sector.id}
+          {id}
         </span>
       )}
     </button>
