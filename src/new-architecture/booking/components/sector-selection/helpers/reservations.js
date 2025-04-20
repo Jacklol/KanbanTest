@@ -154,10 +154,26 @@ const getSectorTariffPeriod = (location, sector, selectedTariffType) =>
     ?.find(price => price?.id === sector?.priceId)
     ?.rates.find(rate => rate?.type === selectedTariffType) || {};
 
+const filterReservationsForFreezoneOrIce = (
+  currentReservations,
+  selectedTariffType,
+  isFreeZoneOrIsIce,
+) => {
+  if (isFreeZoneOrIsIce) {
+    return currentReservations.filter(currentReservation => {
+      const currentReservationType = currentReservation?.priceRate?.type;
+      if (!currentReservationType) return currentReservation;
+      return !(currentReservationType === selectedTariffType);
+    });
+  }
+  return currentReservations;
+};
+
 export {
   addGapForHourTariff,
   addReservationForSectorOpeningAndClosingAndBlock,
   addReservationIfTodayTariffEnded,
+  filterReservationsForFreezoneOrIce,
   getSectorTariffPeriod,
   isObjectAvailabilityReservation,
   parseReservationsForCorrectTimezone,

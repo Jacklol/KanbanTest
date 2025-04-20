@@ -17,8 +17,10 @@ import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
-import { isSectorSingleSelected } from '@/new-architecture/booking/components/filter/helpers';
-import { fetchFreezoneAvailableDates } from '@/new-architecture/booking/components/sector-selection/api/fetchFreezoneAvailableDates';
+import {
+  fetchFreezoneReservedDates,
+  fetchFreezoneReservedIntersectedDates,
+} from '@/new-architecture/booking/components/sector-selection/api/fetchFreezoneAvailableDates';
 import CalendarModal from '@/new-architecture/booking/components/sector-selection/components/calendars/calendarModal/CalendarModal';
 import DateSearchCalendar from '@/new-architecture/booking/components/sector-selection/components/calendars/dateSearch/DateSearchCalendar';
 import ObjectSearchCalendar from '@/new-architecture/booking/components/sector-selection/components/calendars/objectSearch/ObjectSearchCalendar';
@@ -28,6 +30,7 @@ import {
   SORT_TYPES,
 } from '@/new-architecture/booking/components/sector-selection/constants';
 import { getReservationsForSector } from '@/new-architecture/booking/components/sector-selection/helpers/getReservationsForSector';
+import { getIsFreeZoneOrIsIce } from '@/new-architecture/booking/components/sector-selection/helpers/isFreezoneOrIsIce';
 import {
   calculateResultTariffPrice,
   getCustomTariffDiscountAndPromotion,
@@ -133,25 +136,6 @@ export const SectorSelection = () => {
 
   const [sectorsSwiper, setSectorsSwiper] = useState(null);
   const objectSearchCalendarWrapperRef = useRef(null);
-
-  useEffect(() => {
-    const fetchAvailableDates = async () => {
-      const response = await fetchFreezoneAvailableDates(
-        selectedSector.id,
-        filterData.counterGuests,
-        selectedTariffType,
-      );
-      console.log('res', response, selectedSector.id, filterData.counterGuests, selectedTariffType);
-    };
-    if (
-      isSectorSingleSelected(filterData?.activeFilters?.[0]) &&
-      selectedSector?.id &&
-      filterData?.counterGuests
-    ) {
-      console.log('freee', selectedSector.id, filterData.counterGuests, selectedTariffType);
-      fetchAvailableDates();
-    }
-  }, [filterData, selectedSector, selectedTariffType]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -853,6 +837,8 @@ export const SectorSelection = () => {
     locations,
   ]);
 
+  const isFreeZoneOrIsIce = getIsFreeZoneOrIsIce(filteredSectors[0]);
+
   const haveTimeArrayOnSector = useMemo(
     () => filteredSectors?.flatMap(({ time }) => time)[0] === undefined,
     [filteredSectors],
@@ -1033,6 +1019,16 @@ export const SectorSelection = () => {
     const allReservations =
       multySelectSectors?.length > 0
         ? multySelectSectors.map(currentSector =>
+            allReservations.push(
+              getReservationsForSector(
+                allSectorsReservations,
+                currentSector,
+                locationSelected,
+                currentPageType,
+                selectedTariffType,
+                timeZone,
+                isFreeZoneOrIsIce,
+              ),
             getReservationsForSector(
               allSectorsReservations,
               currentSector,
@@ -1050,6 +1046,7 @@ export const SectorSelection = () => {
               currentPageType,
               selectedTariffType,
               timeZone,
+              isFreeZoneOrIsIce,
             ),
           ];
     const flattedReservations = allReservations.flat();
@@ -1067,6 +1064,7 @@ export const SectorSelection = () => {
     locationSelected,
     selectedTariffType,
     timeZone,
+    isFreeZoneOrIsIce,
   ]);
 
   const reservationsOnSelectedDate = useMemo(() => {
@@ -1856,6 +1854,30 @@ export const SectorSelection = () => {
     }
   }, [sortSelectedValue]);
 
+  useEffect(() => {
+    const fetchReservedDates = async () => {
+      const response = await fetchFreezoneReservedDates(selectedSector.id, selectedTariffType);
+    };
+    if (isFreeZoneOrIsIce && selectedSector?.id && isObjectSearch) {
+      fetchReservedDates();
+    }
+  }, [selectedSector, selectedTariffType, isFreeZoneOrIsIce, isObjectSearch]);
+
+  useEffect(() => {
+    const sectorType = filteredSectors?.[0]?.place?.[0];
+    const fetchIntersectedReservedDates = async () => {
+      const response = await fetchFreezoneReservedIntersectedDates(
+        selectedLocationId,
+        selectedTariffType,
+        sectorType,
+      );
+    };
+    if (isFreeZoneOrIsIce && selectedSector?.id && !isObjectSearch && sectorType) {
+      console.log('freee', sectorType);
+      fetchIntersectedReservedDates();
+    }
+  }, [selectedLocationId, selectedTariffType, isFreeZoneOrIsIce, isObjectSearch, filteredSectors]);
+
   return (
     <main>
       {showCalendarModal ? null : (
@@ -2060,6 +2082,7 @@ export const SectorSelection = () => {
                     getReservationItem={getReservationItem}
                     presettedDate={presettedDate}
                     setSectorsSwiper={setSectorsSwiper}
+                    isFreeZoneOrIsIce={isFreeZoneOrIsIce}
                   />
                 )}
               </div>

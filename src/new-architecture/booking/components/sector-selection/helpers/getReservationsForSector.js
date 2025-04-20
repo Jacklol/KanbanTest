@@ -4,6 +4,7 @@ import {
   addGapForHourTariff,
   addReservationForSectorOpeningAndClosingAndBlock,
   addReservationIfTodayTariffEnded,
+  filterReservationsForFreezoneOrIce,
   parseReservationsForCorrectTimezone,
   parseReservationsForIntersectionWithService,
 } from '@/new-architecture/booking/components/sector-selection/helpers/reservations';
@@ -16,6 +17,7 @@ const getReservationsForSector = (
   currentPageType,
   selectedTariffType,
   timeZone,
+  isFreeZoneOrIsIce,
 ) => {
   const filteredData = reservations?.filter(item => {
     if (
@@ -46,6 +48,12 @@ const getReservationsForSector = (
     currentReservations,
     sector,
     timeZone,
+  );
+
+  currentReservations = filterReservationsForFreezoneOrIce(
+    currentReservations,
+    selectedTariffType,
+    isFreeZoneOrIsIce,
   );
 
   return currentReservations;

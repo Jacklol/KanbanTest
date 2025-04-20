@@ -46,6 +46,10 @@ const ObjectSearchCalendar = ({
 
   const onSwiper = swiper => setSectorsSwiper(swiper);
 
+  console.log('sector', selectedSector);
+
+  console.log('res', reservations);
+
   return (
     <CalendarWrapper
       monthsBackward={0}
