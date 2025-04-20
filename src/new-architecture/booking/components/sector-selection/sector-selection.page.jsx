@@ -1070,33 +1070,28 @@ export const SectorSelection = () => {
   ]);
 
   const reservationsOnSelectedDate = useMemo(() => {
-    const calendarDataStartMinimumTime = moment(calendarData.startDate).set({
-      hours: 0,
-      minutes: 0,
-      seconds: 0,
-      milliseconds: 0,
-    });
+    const calendarDataStartMinimumTime = moment(calendarData.startDate)
+      .set({
+        hours: 0,
+        minutes: 0,
+        seconds: 0,
+        milliseconds: 0,
+      })
+      .toDate();
 
-    const calendarDataEndMaximumTime = moment(calendarData.endDate).set({
-      hours: 23,
-      minutes: 59,
-      seconds: 59,
-      millisecond: 999,
-    });
-    return reservations.filter(
-      reservation =>
-        moment(reservation.startDate).isBetween(
-          calendarDataStartMinimumTime,
-          calendarDataEndMaximumTime,
-          undefined,
-          '[]',
-        ) ||
-        moment(reservation.endDate).isBetween(
-          calendarDataStartMinimumTime,
-          calendarDataEndMaximumTime,
-          undefined,
-          '[]',
-        ),
+    const calendarDataEndMaximumTime = moment(calendarData.endDate)
+      .set({
+        hours: 23,
+        minutes: 59,
+        seconds: 59,
+        millisecond: 999,
+      })
+      .toDate();
+    return reservations.filter(reservation =>
+      areIntervalsOverlapping(
+        { start: calendarDataStartMinimumTime, end: calendarDataEndMaximumTime },
+        { start: reservation.startDate, end: reservation.endDate },
+      ),
     );
   }, [reservations, calendarData]);
 
@@ -2028,6 +2023,8 @@ export const SectorSelection = () => {
                   selectedTariffType={selectedTariffType}
                   startTime={startTime}
                   endTime={endTime}
+                  startTimeForHourTariff={currentTariff?.periodStart}
+                  endTimeForHourTariff={currentTariff?.periodEnd}
                   calendarData={calendarData}
                   setController={setController}
                   calendarOnchangeHandler={calendarOnchangeHandler}
