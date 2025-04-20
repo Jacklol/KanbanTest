@@ -703,7 +703,7 @@ export const BookableObject = () => {
           >
             {ticketId && (
               <QRCode
-                value={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${object?.id}/ticket/${ticketId}`}
+                value={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${object?.id}/ticket/${ticketId}?scanner=true`}
               />
             )}
           </div>
