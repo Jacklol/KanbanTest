@@ -86,6 +86,8 @@ export const Calendar = ({
   timeZone, // Таймзона обьекта
   selectedTariffType, // Выбранный тариф
   presettedDate, // Дата, к которой нужно заскроллиться (для поиска по дате)
+  startTimeForHourTariff,
+  endTimeForHourTariff,
 }) => {
   const wrapperRef = useRef(null);
   const [monthsSwiper, setMonthsSwiper] = useState(null);
@@ -384,6 +386,8 @@ export const Calendar = ({
           isHourTariff,
           startAndEndTariffPeriodsForSectors,
           isDateSearch,
+          startTimeForHourTariff,
+          endTimeForHourTariff,
         );
       }
       return false;
@@ -538,6 +542,7 @@ export const Calendar = ({
                           <Day
                             noSeleclionArc={noSeleclionArc}
                             key={`date-${day.date.getDate()}-${monthNumber}-${year}`}
+                            innerKey={`inner-date-${day.date.getDate()}-${monthNumber}-${year}`}
                             disabled={isDayDisabled(day)}
                             selected={isDateSelected(
                               day.date,
@@ -592,6 +597,7 @@ export const Calendar = ({
                       ) : (
                         <Day
                           key={`${dayNumber}-${monthNumber}-${year}`}
+                          innerKey={`inner-${dayNumber}-${monthNumber}-${year}`}
                           disabled={isDayDisabled(day)}
                           noSeleclionArc={noSeleclionArc}
                           selected={
