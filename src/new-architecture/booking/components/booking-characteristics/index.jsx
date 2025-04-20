@@ -509,7 +509,13 @@ const BookingCharacteristics = ({
               {refundItems?.length > 0 ? (
                 <FieldGroupView
                   title="Возврат денег"
-                  options={{ subtitle: 'при бронировании. Период', noHide: true }}
+                  options={{
+                    subtitle: 'при бронировании. Период',
+                    noHide: true,
+                    paddingTop: px(21),
+                    gap: 15,
+                    checkBoxMarginTop: px(4),
+                  }}
                   items={refundItems}
                   scrollDisable
                 />
@@ -517,7 +523,7 @@ const BookingCharacteristics = ({
               {discountItems?.length > 0 ? (
                 <FieldGroupView
                   title="Скидки при бронировании"
-                  options={{ fontLabel: 20, noHide: true }}
+                  options={{ fontLabel: 20, noHide: true, paddingTop: px(20) }}
                   items={discountItems}
                   scrollDisable
                 />
@@ -527,9 +533,9 @@ const BookingCharacteristics = ({
                   <p
                     className="container text-white"
                     style={{
-                      marginBottom: px(1),
+                      marginTop: px(10),
                       fontSize: px(32),
-                      lineHeight: px(43),
+                      lineHeight: px(32),
                       paddingLeft: 0,
                     }}
                   >
@@ -540,8 +546,8 @@ const BookingCharacteristics = ({
                     style={{
                       padding: 0,
                       fontSize: px(15),
-                      lineHeight: px(20),
-                      fontWeight: 'lighter',
+                      lineHeight: px(18),
+                      fontWeight: 400,
                     }}
                   >
                     {characteristics?.objectDescription}

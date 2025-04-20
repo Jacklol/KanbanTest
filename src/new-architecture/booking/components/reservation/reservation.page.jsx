@@ -133,7 +133,7 @@ export const ReservationPage = () => {
         : 0
       : CheckoutTime[checkoutTimeLimit];
 
-  const benefitCheckoutMinutes = sections?.[0]?.section_allowance.isPrefDeparture
+  const benefitCheckoutMinutes = sections?.[0]?.section_allowance?.isPrefDeparture
     ? CheckoutTime[sections?.[0]?.section_allowance.prefDeparture]
     : 0;
 

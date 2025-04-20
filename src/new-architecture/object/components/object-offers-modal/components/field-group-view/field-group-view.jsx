@@ -12,7 +12,14 @@ export const FieldGroupView = ({
   title,
   radio,
   separatorForRadio = true,
-  options: { subtitle = '', fontLabel = 20, noHide = false } = {},
+  options: {
+    subtitle = '',
+    fontLabel = 20,
+    noHide = false,
+    gap = px(24),
+    paddingTop = px(15),
+    checkBoxMarginTop,
+  } = {},
   scrollDisable = false,
 }) => {
   const [show, setShow] = useState(false);
@@ -87,11 +94,12 @@ export const FieldGroupView = ({
         )}
       </div>
       {show && (
-        <div className="search-menu-filter-block-bottom">
+        <div className="search-menu-filter-block-bottom" style={{ gap, paddingTop }}>
           {items.map(option => (
             <FieldView
               {...option}
               checked
+              checkBoxMarginTop={checkBoxMarginTop}
               data={{
                 value: option?.value,
                 number: option?.number,
