@@ -1028,18 +1028,18 @@ export const SectorSelection = () => {
     if (!selectedSector?.id && filteredDataForSportAndPause?.length > 0) {
       return getReservationItem(filteredDataForSportAndPause);
     }
+
+    // !!DANILA CHECK IT
     const allReservations =
       multySelectSectors?.length > 0
         ? multySelectSectors.map(currentSector =>
-            allReservations.push(
-              getReservationsForSector(
-                allSectorsReservations,
-                currentSector,
-                locationSelected,
-                currentPageType,
-                selectedTariffType,
-                timeZone,
-              ),
+            getReservationsForSector(
+              allSectorsReservations,
+              currentSector,
+              locationSelected,
+              currentPageType,
+              selectedTariffType,
+              timeZone,
             ),
           )
         : [

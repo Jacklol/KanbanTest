@@ -171,7 +171,7 @@ export const PauseSportPage = () => {
       <Header showLeftBackButton={false} showLeftIconElement={false} borderBottomWidth={0} />
       <div
         style={{
-          paddingTop: px(33),
+          paddingTop: px(25),
           paddingBottom: px(60),
         }}
       >
@@ -203,18 +203,18 @@ export const PauseSportPage = () => {
           <p style={{ fontSize: px(32), lineHeight: px(32), fontWeight: 300 }}>
             {pauseSportPageType === LocationTypes.PAUSE ? 'Закрыть' : 'Открыть'}
           </p>
-          <p style={{ marginBottom: px(2), fontSize: px(32), lineHeight: px(32), fontWeight: 300 }}>
+          <p style={{ marginBottom: px(3), fontSize: px(32), lineHeight: px(32), fontWeight: 300 }}>
             для проведения
           </p>
           <p
-            style={{ marginBottom: px(33), fontSize: px(15), lineHeight: px(16), fontWeight: 400 }}
+            style={{ marginBottom: px(30), fontSize: px(15), lineHeight: px(18), fontWeight: 400 }}
           >
             {pauseSportPageType === LocationTypes.PAUSE
               ? 'Меняйте период, в зависимости от необходимости, задач и условий:'
               : 'Меняйте период, в зависимости от задач, условий, погоды и сезона:'}
           </p>
           <div>
-            <div className="flex items-center justify-between" style={{ marginBottom: px(15) }}>
+            <div className="flex items-center justify-between" style={{ marginBottom: px(17) }}>
               <div>
                 <p
                   style={{ fontSize: px(20), lineHeight: px(20), marginBottom: px(4) }}
@@ -300,7 +300,7 @@ export const PauseSportPage = () => {
               show={showPicker}
               setShow={setShowPicker}
               id={pickerId}
-              paddingBottom={13}
+              paddingBottom={18}
             />
             <div
               className="flex items-center justify-between"
@@ -348,7 +348,7 @@ export const PauseSportPage = () => {
             {pauseSportPageType === LocationTypes.SPORT && (
               <div style={{ marginBottom: px(10) }}>
                 <Dropdown
-                  style={{ marginTop: px(-19) }}
+                  style={{ marginTop: px(-16) }}
                   items={items}
                   // eslint-disable-next-line unicorn/consistent-destructuring
                   value={fields?.competitionId || null}
