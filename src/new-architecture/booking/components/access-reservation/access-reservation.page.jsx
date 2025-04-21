@@ -182,7 +182,7 @@ export const AccessReservation = () => {
         style={{
           paddingRight: px(15),
           paddingLeft: px(15),
-          marginTop: px(33),
+          marginTop: px(26),
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap' }}>
@@ -236,7 +236,7 @@ export const AccessReservation = () => {
                   fontSize: px(15),
                   lineHeight: px(18),
                   fontWeight: 400,
-                  marginBottom: px(29),
+                  marginBottom: px(24),
                 }}
               >
                 на спортивных водоемах и прудах с тарифом «поймал - отпусти»
@@ -245,10 +245,17 @@ export const AccessReservation = () => {
           </div>
         </div>
         <div>
-          <h4 style={{ marginBottom: px(14), fontSize: px(20), fontWeight: 400 }}>
+          <h4 style={{ marginBottom: px(13), fontSize: px(20), fontWeight: 400 }}>
             Важные правила:
           </h4>
-          <div style={{ marginBottom: px(27) }}>
+          <div
+            style={{
+              marginBottom: px(27),
+              marginLeft: px(-15),
+              paddingLeft: px(15),
+              marginRight: px(-15),
+            }}
+          >
             <div style={{ display: 'flex', alignItems: 'center' }}>
               <div
                 style={{
@@ -264,7 +271,7 @@ export const AccessReservation = () => {
                   style={{ objectFit: 'cover', width: px(10), height: px(10) }}
                 />
               </div>
-              <p style={{ width: px(267), fontSize: px(15), fontWeight: 400, lineHeight: px(18) }}>
+              <p style={{ width: px(270), fontSize: px(15), fontWeight: 400, lineHeight: px(18) }}>
                 Заполнить в Личном кабинете свою
                 {isUserOwnerObject === false ? (
                   <Link
@@ -295,7 +302,7 @@ export const AccessReservation = () => {
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
-                  marginBottom: px(25),
+                  marginBottom: px(23),
                 }}
               >
                 <span
@@ -320,7 +327,14 @@ export const AccessReservation = () => {
             </div>
           ))}
           {isAllRulesComplies ? (
-            <p style={{ fontSize: px(15), marginBottom: px(29) }}>
+            <p
+              style={{
+                fontSize: px(15),
+                lineHeight: px(18),
+                marginTop: px(-2),
+                marginBottom: px(29),
+              }}
+            >
               * Красным шрифтом отмечены разделы которые необходимо заполнить, чтобы бронирование
               стало доступным
             </p>
@@ -331,7 +345,7 @@ export const AccessReservation = () => {
             {IMPORTANT_RULES_ARRAY.map(rule => (
               <div
                 key={rule.label}
-                style={{ display: 'flex', alignItems: 'center', marginBottom: px(33) }}
+                style={{ display: 'flex', alignItems: 'center', marginBottom: px(28) }}
               >
                 <div
                   style={{
@@ -356,7 +370,9 @@ export const AccessReservation = () => {
             ))}
           </div>
         ) : null}
-        <div style={{ display: 'flex', alignItems: 'center', marginBottom: px(24) }}>
+        <div
+          style={{ display: 'flex', alignItems: 'center', marginBottom: px(24), marginTop: px(-5) }}
+        >
           <Checkbox scrollDisable checked={inputValue} onChange={setInputValue} />
           <Link
             style={{
