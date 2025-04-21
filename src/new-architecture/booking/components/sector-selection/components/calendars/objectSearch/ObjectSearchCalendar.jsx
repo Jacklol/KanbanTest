@@ -64,6 +64,8 @@ const ObjectSearchCalendar = ({
       calendarWrapperRef={calendarWrapperRef}
       startTimeForHourTariff={startTimeForHourTariff}
       endTimeForHourTariff={endTimeForHourTariff}
+      weekendDaysPaddingTop={24}
+      weekendDaysPaddingBottom={11}
     >
       <div>
         {isHorisontalSectorView ? (

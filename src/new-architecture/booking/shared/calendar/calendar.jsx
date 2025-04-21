@@ -89,6 +89,8 @@ export const Calendar = ({
   isOnlyMonthInTitle,
   startTimeForHourTariff,
   endTimeForHourTariff,
+  weekendDaysPaddingTop,
+  weekendDaysPaddingBottom,
 }) => {
   const wrapperRef = useRef(null);
   const [monthsSwiper, setMonthsSwiper] = useState(null);
@@ -452,6 +454,12 @@ export const Calendar = ({
     [onController, monthsSwiper, weeksSwipersArray],
   );
 
+  console.log(
+    'px(isOnlyMonthInTitle ? 19 : weekendDaysPaddingTop ?? 21)',
+    isOnlyMonthInTitle ? 19 : weekendDaysPaddingTop ?? 21,
+    weekendDaysPaddingTop,
+  );
+
   return (
     <div style={{ position: 'relative' }}>
       <div
@@ -464,7 +472,7 @@ export const Calendar = ({
           backgroundImage: `linear-gradient(to right, black, #13125E)`,
           backgroundRepeat: 'no-repeat',
           backgroundSize: '100% 100%',
-          padding: `${px(isOnlyMonthInTitle ? 19 : 21)} 0 ${px(16)}`,
+          padding: `${px(isOnlyMonthInTitle ? 19 : weekendDaysPaddingTop ?? 21)} 0 ${px(weekendDaysPaddingBottom ?? 16)}`,
           top: 0,
           width: '100%',
         }}
@@ -568,14 +576,15 @@ export const Calendar = ({
             ))}
           </Swiper>
         ) : (
-          months.map(({ number: monthNumber, name: monthName, year, days, prefix }) => (
+          months.map(({ number: monthNumber, name: monthName, year, days, prefix }, index) => (
             <>
               <p
                 style={{
                   color: '#fff',
                   opacity: 0.5,
                   fontWeight: 400,
-                  marginBottom: px(18),
+                  marginBottom: px(index === 0 ? 12 : 8),
+                  marginTop: index === 0 ? 0 : px(4),
                   fontSize: px(20),
                   marginLeft: px(5),
                   scrollMarginTop: px(10),
