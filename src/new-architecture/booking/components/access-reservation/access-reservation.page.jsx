@@ -186,7 +186,13 @@ export const AccessReservation = () => {
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap' }}>
-          <div style={{ width: px(190), height: px(64), marginBottom: px(6) }}>
+          <div
+            style={{
+              width: px(190),
+              height: px(64),
+              marginBottom: px(filterData?.configTariff?.isCaughtValue ? 6 : 14),
+            }}
+          >
             {filterData?.configTariff?.isCaughtValue ? (
               <h1 style={{ fontSize: px(32), textAlign: 'left', fontWeight: 300 }}>
                 Принципы ловли рыбы
@@ -195,11 +201,19 @@ export const AccessReservation = () => {
               <div
                 className="flex-column justify-centers flex"
                 style={{
-                  paddingTop: px(10),
                   marginBottom: px(27),
                 }}
               >
-                <h1 style={{ fontSize: px(32), textAlign: 'left', fontWeight: 300 }}>Я бронирую</h1>
+                <h1
+                  style={{
+                    fontSize: px(32),
+                    textAlign: 'left',
+                    fontWeight: 300,
+                    marginBottom: px(6),
+                  }}
+                >
+                  Я бронирую
+                </h1>
                 <p
                   style={{
                     fontSize: px(15),
@@ -212,7 +226,7 @@ export const AccessReservation = () => {
               </div>
             )}
           </div>
-          <div className="flex items-center justify-center">
+          <div className="flex justify-center">
             <div
               style={{
                 width: px(50),
@@ -250,7 +264,7 @@ export const AccessReservation = () => {
           </h4>
           <div
             style={{
-              marginBottom: px(27),
+              marginBottom: px(filterData?.configTariff?.isCaughtValue ? 27 : 29),
               marginLeft: px(-15),
               paddingLeft: px(15),
               marginRight: px(-15),
@@ -271,7 +285,14 @@ export const AccessReservation = () => {
                   style={{ objectFit: 'cover', width: px(10), height: px(10) }}
                 />
               </div>
-              <p style={{ width: px(270), fontSize: px(15), fontWeight: 400, lineHeight: px(18) }}>
+              <p
+                style={{
+                  width: px(filterData?.configTariff?.isCaughtValue ? 270 : 261),
+                  fontSize: px(15),
+                  fontWeight: 400,
+                  lineHeight: px(18),
+                }}
+              >
                 Заполнить в Личном кабинете свою
                 {isUserOwnerObject === false ? (
                   <Link
@@ -331,7 +352,7 @@ export const AccessReservation = () => {
               style={{
                 fontSize: px(15),
                 lineHeight: px(18),
-                marginTop: px(-2),
+                marginTop: px(filterData?.configTariff?.isCaughtValue ? -2 : 0),
                 marginBottom: px(29),
               }}
             >
