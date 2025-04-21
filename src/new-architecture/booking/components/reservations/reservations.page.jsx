@@ -609,7 +609,7 @@ export const ReservationPages = () => {
               </div>
             )}
 
-            <div style={{ marginBottom: px(33) }}>
+            <div style={{ marginBottom: px(25) }}>
               <Dropdown
                 light
                 onPointerDown={e => e.stopPropagation()}
@@ -645,7 +645,8 @@ export const ReservationPages = () => {
                     style={{
                       color: COLORS.white,
                       fontSize: px(20),
-                      opacity: sortSelectedValue.value === item.value ? '100%' : '50%',
+                      opacity: '50%',
+                      fontWeight: 400,
                     }}
                   >
                     {item.label}
