@@ -464,7 +464,7 @@ export const Calendar = ({
           backgroundImage: `linear-gradient(to right, black, #13125E)`,
           backgroundRepeat: 'no-repeat',
           backgroundSize: '100% 100%',
-          padding: `${px(isOnlyMonthInTitle ? 19 : 23)} 0 ${px(16)}`,
+          padding: `${px(isOnlyMonthInTitle ? 19 : 21)} 0 ${px(16)}`,
           top: 0,
           width: '100%',
         }}

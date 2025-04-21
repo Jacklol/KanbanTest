@@ -2070,7 +2070,7 @@ export const SectorSelection = () => {
             {!isObjectSearch && (
               <CircleButton
                 icon={{
-                  type: TypesIcon.CALENDAR,
+                  type: TypesIcon.CALENDARGRID,
                   viewBox: '0 0 26.09 27.72',
                   width: px(26.09),
                   height: px(27.72),

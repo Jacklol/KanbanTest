@@ -22,6 +22,7 @@ import { CalendarSearchHint } from '@/new-architecture/shared/calendar-search-hi
 
 import text from './constants/ru.json';
 import { styles } from './styles/styles';
+import { px } from '@/new-architecture/utils';
 
 const DateSearchCalendar = ({
   selectedTariffType,
@@ -173,7 +174,7 @@ const DateSearchCalendar = ({
   const tariffPeriodEnd = endTime || (!isHourTariff && firstSector?.periodEnd);
 
   return (
-    <>
+    <div style={{ paddingTop: px(2) }}>
       {!showCalendarModal && (
         <Calendar
           autoScrollToToday
@@ -210,9 +211,9 @@ const DateSearchCalendar = ({
         show={!calendarData?.startDate}
         title={text.hint.title}
         description={text.hint.description}
-        paddingTop={29}
+        paddingTop={27}
       />
-    </>
+    </div>
   );
 };
 
