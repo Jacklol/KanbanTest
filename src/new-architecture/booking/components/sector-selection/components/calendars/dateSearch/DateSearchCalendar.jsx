@@ -19,10 +19,10 @@ import {
   isAllDayDisabledForHourTariff,
 } from '@/new-architecture/booking/shared/calendar/utils';
 import { CalendarSearchHint } from '@/new-architecture/shared/calendar-search-hint';
+import { px } from '@/new-architecture/utils';
 
 import text from './constants/ru.json';
 import { styles } from './styles/styles';
-import { px } from '@/new-architecture/utils';
 
 const DateSearchCalendar = ({
   selectedTariffType,
