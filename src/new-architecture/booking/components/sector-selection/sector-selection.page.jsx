@@ -1854,9 +1854,19 @@ export const SectorSelection = () => {
     }
   }, [sortSelectedValue]);
 
+  const [freezoneAndIceReservations, setFreezoneAndIceReservations] = useState([]);
+
+  console.log('sas', freezoneAndIceReservations);
+
   useEffect(() => {
     const fetchReservedDates = async () => {
       const response = await fetchFreezoneReservedDates(selectedSector.id, selectedTariffType);
+      const newFreezoneAndIceReservations = response.dates;
+      setFreezoneAndIceReservations(
+        getReservationItem(
+          newFreezoneAndIceReservations.map(item => ({ ...item, lastDay: true, firstDay: true })),
+        ),
+      );
     };
     if (isFreeZoneOrIsIce && selectedSector?.id && isObjectSearch) {
       fetchReservedDates();
@@ -1872,7 +1882,7 @@ export const SectorSelection = () => {
         sectorType,
       );
     };
-    if (isFreeZoneOrIsIce && selectedSector?.id && !isObjectSearch && sectorType) {
+    if (isFreeZoneOrIsIce && !isObjectSearch && sectorType) {
       console.log('freee', sectorType);
       fetchIntersectedReservedDates();
     }
@@ -2061,6 +2071,7 @@ export const SectorSelection = () => {
                     renderSector={renderSector}
                     setSectorsSwiper={setSectorsSwiper}
                     calendarWrapperRef={objectSearchCalendarWrapperRef}
+                    freezoneAndIceReservations={freezoneAndIceReservations}
                   />
                 ) : (
                   <DateSearchCalendar
