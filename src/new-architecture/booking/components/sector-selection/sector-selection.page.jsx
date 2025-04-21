@@ -2300,6 +2300,7 @@ export const SectorSelection = () => {
           isLine={false}
         >
           <Header
+            topPadding={10}
             topMargin={0}
             showCrossButton
             showHeaderTitle
