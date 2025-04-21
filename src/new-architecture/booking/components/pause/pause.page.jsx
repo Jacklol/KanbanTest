@@ -325,7 +325,10 @@ export const PauseSportPage = () => {
               </div>
             </div>
 
-            <div className="flex items-center justify-between" style={{ marginBottom: px(23) }}>
+            <div
+              className="flex items-center justify-between"
+              style={{ marginBottom: px(pauseSportPageType === LocationTypes.SPORT ? 23 : 26) }}
+            >
               <div>
                 <p
                   style={{ fontSize: px(20), lineHeight: px(20), marginBottom: px(4) }}
