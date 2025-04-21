@@ -1070,33 +1070,28 @@ export const SectorSelection = () => {
   ]);
 
   const reservationsOnSelectedDate = useMemo(() => {
-    const calendarDataStartMinimumTime = moment(calendarData.startDate).set({
-      hours: 0,
-      minutes: 0,
-      seconds: 0,
-      milliseconds: 0,
-    });
+    const calendarDataStartMinimumTime = moment(calendarData.startDate)
+      .set({
+        hours: 0,
+        minutes: 0,
+        seconds: 0,
+        milliseconds: 0,
+      })
+      .toDate();
 
-    const calendarDataEndMaximumTime = moment(calendarData.endDate).set({
-      hours: 23,
-      minutes: 59,
-      seconds: 59,
-      millisecond: 999,
-    });
-    return reservations.filter(
-      reservation =>
-        moment(reservation.startDate).isBetween(
-          calendarDataStartMinimumTime,
-          calendarDataEndMaximumTime,
-          undefined,
-          '[]',
-        ) ||
-        moment(reservation.endDate).isBetween(
-          calendarDataStartMinimumTime,
-          calendarDataEndMaximumTime,
-          undefined,
-          '[]',
-        ),
+    const calendarDataEndMaximumTime = moment(calendarData.endDate)
+      .set({
+        hours: 23,
+        minutes: 59,
+        seconds: 59,
+        millisecond: 999,
+      })
+      .toDate();
+    return reservations.filter(reservation =>
+      areIntervalsOverlapping(
+        { start: calendarDataStartMinimumTime, end: calendarDataEndMaximumTime },
+        { start: reservation.startDate, end: reservation.endDate },
+      ),
     );
   }, [reservations, calendarData]);
 
@@ -1902,7 +1897,7 @@ export const SectorSelection = () => {
                 maxHeight: `calc(100% - ${px(60)})`,
               }}
             >
-              <div style={{ marginBottom: px(28) }} className="flex justify-between">
+              <div style={{ paddingBottom: px(5) }} className="flex justify-between">
                 <button
                   className="flex items-center justify-center"
                   type="button"
@@ -2023,47 +2018,51 @@ export const SectorSelection = () => {
                   />
                 </button>
               </div>
-              {isObjectSearch ? (
-                <ObjectSearchCalendar
-                  selectedTariffType={selectedTariffType}
-                  startTime={startTime}
-                  endTime={endTime}
-                  calendarData={calendarData}
-                  setController={setController}
-                  calendarOnchangeHandler={calendarOnchangeHandler}
-                  reservations={reservations}
-                  showCalendarModal={showCalendarModal}
-                  timeZone={timeZone}
-                  isHorisontalSectorView={isHorisontalSectorView}
-                  sectors={filteredSectors}
-                  multySelectSectors={multySelectSectors}
-                  selectedSector={selectedSector}
-                  renderSector={renderSector}
-                  setSectorsSwiper={setSectorsSwiper}
-                  calendarWrapperRef={objectSearchCalendarWrapperRef}
-                />
-              ) : (
-                <DateSearchCalendar
-                  selectedTariffType={selectedTariffType}
-                  startTime={startTime}
-                  endTime={endTime}
-                  calendarData={calendarData}
-                  setController={setController}
-                  calendarOnchangeHandler={calendarOnchangeHandler}
-                  reservations={allSectorsReservations}
-                  showCalendarModal={showCalendarModal}
-                  timeZone={timeZone}
-                  sectors={filteredSectors}
-                  selectedSector={selectedSector}
-                  setSelectedSector={setSelectedSector}
-                  renderSector={renderSector}
-                  locationSelected={locationSelected}
-                  currentPageType={currentPageType}
-                  getReservationItem={getReservationItem}
-                  presettedDate={presettedDate}
-                  setSectorsSwiper={setSectorsSwiper}
-                />
-              )}
+              <div style={{ height: 'calc(100vh - 120px)', overflow: 'scroll', paddingTop: px(9) }}>
+                {isObjectSearch ? (
+                  <ObjectSearchCalendar
+                    selectedTariffType={selectedTariffType}
+                    startTime={startTime}
+                    endTime={endTime}
+                    startTimeForHourTariff={currentTariff?.periodStart}
+                    endTimeForHourTariff={currentTariff?.periodEnd}
+                    calendarData={calendarData}
+                    setController={setController}
+                    calendarOnchangeHandler={calendarOnchangeHandler}
+                    reservations={reservations}
+                    showCalendarModal={showCalendarModal}
+                    timeZone={timeZone}
+                    isHorisontalSectorView={isHorisontalSectorView}
+                    sectors={filteredSectors}
+                    multySelectSectors={multySelectSectors}
+                    selectedSector={selectedSector}
+                    renderSector={renderSector}
+                    setSectorsSwiper={setSectorsSwiper}
+                    calendarWrapperRef={objectSearchCalendarWrapperRef}
+                  />
+                ) : (
+                  <DateSearchCalendar
+                    selectedTariffType={selectedTariffType}
+                    startTime={startTime}
+                    endTime={endTime}
+                    calendarData={calendarData}
+                    setController={setController}
+                    calendarOnchangeHandler={calendarOnchangeHandler}
+                    reservations={allSectorsReservations}
+                    showCalendarModal={showCalendarModal}
+                    timeZone={timeZone}
+                    sectors={filteredSectors}
+                    selectedSector={selectedSector}
+                    setSelectedSector={setSelectedSector}
+                    renderSector={renderSector}
+                    locationSelected={locationSelected}
+                    currentPageType={currentPageType}
+                    getReservationItem={getReservationItem}
+                    presettedDate={presettedDate}
+                    setSectorsSwiper={setSectorsSwiper}
+                  />
+                )}
+              </div>
             </div>
           </div>
           {/* <img alt="bg" src={bgBlue} className="fixed -z-10 h-[101%] w-full" /> */}

@@ -33,6 +33,7 @@ export const CalendarWrapper = ({ children, showCalendar, calendarWrapperRef, ..
       className="no-scrollbar overflow-y-auto overscroll-none"
       style={{
         height: wrapperHeight,
+        ...props.style,
       }}
     >
       <div aria-hidden>{children}</div>

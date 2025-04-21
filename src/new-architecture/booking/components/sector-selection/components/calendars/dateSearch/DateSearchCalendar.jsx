@@ -14,7 +14,10 @@ import {
 } from '@/new-architecture/booking/components/sector-selection/helpers/reservations';
 import { PeriodType } from '@/new-architecture/booking/constants/types';
 import { Calendar } from '@/new-architecture/booking/shared/calendar';
-import { getStartTimeAndEndTimeParsed } from '@/new-architecture/booking/shared/calendar/utils';
+import {
+  getStartTimeAndEndTimeParsed,
+  isAllDayDisabledForHourTariff,
+} from '@/new-architecture/booking/shared/calendar/utils';
 import { CalendarSearchHint } from '@/new-architecture/shared/calendar-search-hint';
 
 import text from './constants/ru.json';
@@ -69,6 +72,7 @@ const DateSearchCalendar = ({
       );
       for (const reservation of sectorReservations) {
         const { startDate: reservationStart, endDate: reservationEnd, subType } = reservation;
+        const eventInterval = { start: reservationStart, end: reservationEnd };
         if (isObjectAvailabilityReservation(subType)) {
           const formattedStart = removeTimeFromDate(start);
           const formattedEnd = removeTimeFromDate(end);
@@ -83,8 +87,11 @@ const DateSearchCalendar = ({
           if (dateNotAvailableBecauseAvailability) {
             return false;
           }
+        } else if (isHourTariff) {
+          if (isAllDayDisabledForHourTariff(start, eventInterval, periodStart, periodEnd)) {
+            return false;
+          }
         } else {
-          if (isHourTariff) return true;
           const selectedStartDateInObjectTime = toZonedTime(start, timeZone);
           const selectedEndDateInObjectTime = toZonedTime(end, timeZone);
           const { startHours, startMinutes, endHours, endMinutes } = getStartTimeAndEndTimeParsed(
@@ -103,7 +110,7 @@ const DateSearchCalendar = ({
           });
           const isReservationForCurrentIntervalExist = areIntervalsOverlapping(
             { start: dateInSectorStartTariffPeriod, end: dateInSectorEndTariffPeriod },
-            { start: reservationStart, end: reservationEnd },
+            eventInterval,
           );
           if (isReservationForCurrentIntervalExist) {
             return false;
@@ -203,6 +210,7 @@ const DateSearchCalendar = ({
         show={!calendarData?.startDate}
         title={text.hint.title}
         description={text.hint.description}
+        paddingTop={29}
       />
     </>
   );

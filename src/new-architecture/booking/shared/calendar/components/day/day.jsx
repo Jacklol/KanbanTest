@@ -125,6 +125,7 @@ export const Day = ({
   noSeleclionArc,
   noSelectionColor,
   time,
+  innerKey,
   ...props
 }) => {
   const { startHours, endHours, startMinutes, endMinutes } = time || {};
@@ -152,7 +153,7 @@ export const Day = ({
       }}
       {...props}
     >
-      {events.map(event => {
+      {events.map((event, index) => {
         const {
           id,
           startDate,
@@ -172,7 +173,7 @@ export const Day = ({
         ) {
           return (
             <div
-              key={id}
+              key={innerKey + startDate.getTime() + endDate.getTime() + index}
               className="absolute flex items-center justify-center rounded-full"
               aria-hidden
               onClick={e => {
@@ -198,7 +199,7 @@ export const Day = ({
         )
           return (
             <TimeArc
-              key={id}
+              key={innerKey + startDate.getTime() + endDate.getTime() + index}
               start={
                 isEqual(date, noTime(endDate))
                   ? null
@@ -222,7 +223,7 @@ export const Day = ({
 
         return (
           <div
-            key={id}
+            key={innerKey + startDate.getTime() + endDate.getTime() + index}
             className="absolute bottom-0 rounded-full"
             style={{
               width: px(6),

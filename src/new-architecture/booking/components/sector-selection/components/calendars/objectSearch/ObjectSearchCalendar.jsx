@@ -26,6 +26,8 @@ const ObjectSearchCalendar = ({
   renderSector,
   setSectorsSwiper,
   calendarWrapperRef,
+  startTimeForHourTariff,
+  endTimeForHourTariff,
 }) => {
   const isHourTariff = selectedTariffType === PeriodType.HOUR;
   const isTWHourTariff = selectedTariffType === PeriodType.TWHOUR;
@@ -60,6 +62,8 @@ const ObjectSearchCalendar = ({
       timeZone={timeZone}
       selectedTariffType={selectedTariffType}
       calendarWrapperRef={calendarWrapperRef}
+      startTimeForHourTariff={startTimeForHourTariff}
+      endTimeForHourTariff={endTimeForHourTariff}
     >
       <div>
         {isHorisontalSectorView ? (
@@ -88,6 +92,7 @@ const ObjectSearchCalendar = ({
           show={isHintAvailable}
           title={text.hint.title}
           description={text.hint.description}
+          paddingTop={27}
         />
       </div>
     </CalendarWrapper>
