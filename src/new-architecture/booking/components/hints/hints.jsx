@@ -4,10 +4,11 @@ import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import React from 'react';
 
+import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
+
 import { Icon } from '../../../shared';
 import { IconsTypes, SectorTypes, Tariffs } from '../../constants/types';
 import { Header } from '../../shared/header';
-import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
 
 export const Hints = () => (
   <main style={{ background: 'none' }}>
@@ -136,7 +137,8 @@ export const Hints = () => (
             style={{
               fontSize: px(15),
               lineHeight: px(20),
-              color: COLORS.veryDarkGray,
+              color: COLORS.white,
+              opacity: 0.5,
               fontWeight: 400,
             }}
           >
@@ -228,7 +230,7 @@ export const Hints = () => (
               className="flex justify-between "
             >
               <div className="flex items-end">
-                <Icon type={TypesIcon.SHORE} width={px(31)} height={px(29)} viewBox="0 0 31 29" />
+                <Icon type={TypesIcon.CANOPY} width={px(31)} height={px(29)} viewBox="0 0 31 29" />
               </div>
 
               <p
@@ -239,7 +241,7 @@ export const Hints = () => (
                 }}
                 className="font-normal text-[#FFFFFF] opacity-50"
               >
-                {18}
+                {45}
               </p>
             </div>
             <div className="relative">
@@ -261,10 +263,11 @@ export const Hints = () => (
                 bottom: px(9),
                 fontSize: px(20),
                 lineHeight: px(26),
+                color: '#FF0000',
               }}
               className="absolute w-full text-center font-normal text-[#0A84FE]"
             >
-              12470
+              9976
             </p>
           </div>
 
@@ -272,7 +275,8 @@ export const Hints = () => (
             style={{
               fontSize: px(15),
               lineHeight: px(20),
-              color: COLORS.veryDarkGray,
+              color: COLORS.white,
+              opacity: 0.5,
               fontWeight: 400,
             }}
           >
@@ -354,6 +358,7 @@ export const Hints = () => (
                 lineHeight: px(27),
                 color: COLORS.white,
                 opacity: '50%',
+                fontWeight: 400,
               }}
             >
               5
@@ -380,6 +385,7 @@ export const Hints = () => (
                 fontSize: px(20),
                 lineHeight: px(27),
                 color: COLORS.white,
+                fontWeight: 400,
               }}
             >
               6
@@ -644,12 +650,21 @@ export const Hints = () => (
         style={{
           padding: `${px(0)} ${px(14)} ${px(0)} ${px(15)}`,
           gridTemplateColumns: `${px(120)} ${px(88)} ${px(83)}`,
-          rowGap: px(20),
+          rowGap: px(21),
           marginBottom: px(19),
         }}
       >
         {IconsTypes.map(icon => (
-          <div key={icon.id} style={{ height: px(101) }}>
+          <div
+            key={icon.id}
+            style={{
+              height: px(98),
+              display: 'grid',
+              gridAutoFlow: 'row',
+              gridAutoRows: 'max-content',
+              gap: px(3),
+            }}
+          >
             <div
               className={`flex items-center justify-center ${icon.id === 32 ? 'bg-[#39CA1C]' : 'bg-white'}`}
               style={{ height: px(50), width: px(50), borderRadius: px(25), marginBottom: px(9) }}
@@ -660,7 +675,7 @@ export const Hints = () => (
               <p
                 style={{
                   fontSize: px(10),
-                  lineHeight: px(14),
+                  lineHeight: px(10),
                   color: COLORS.white,
                 }}
                 key={row}

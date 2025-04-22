@@ -5,6 +5,8 @@ import checkBookingAvailability from '@helpers/booking/checkBookingAvailability'
 import { profileSelector } from '@selectors/profile';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
+import { isWithinInterval } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -51,8 +53,6 @@ import {
   typesOfFish,
   typesOfFishingDestinations,
 } from './types';
-import { toZonedTime } from 'date-fns-tz';
-import { isWithinInterval } from 'date-fns';
 
 const { FISHING, REST, SERVICE } = LocationTypes;
 
