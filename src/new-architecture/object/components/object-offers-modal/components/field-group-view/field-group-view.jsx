@@ -19,6 +19,7 @@ export const FieldGroupView = ({
     gap = px(24),
     paddingTop = px(15),
     checkBoxMarginTop,
+    titleMarginTop,
   } = {},
   scrollDisable = false,
 }) => {
@@ -72,7 +73,9 @@ export const FieldGroupView = ({
     <div className="search-menu-filter-block">
       <div className="search-menu-filter-block-top">
         <div className="flex flex-col items-start justify-start">
-          <h4 className="view">{title}</h4>
+          <h4 className="view" style={{ marginTop: titleMarginTop }}>
+            {title}
+          </h4>
           {subtitle && (
             <p
               style={{ fontSize: px(15), lineHeight: px(20), color: '#ffffff80', fontWeight: 400 }}

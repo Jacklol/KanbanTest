@@ -647,7 +647,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
               )}
               <div
                 className="z-2 relative flex w-full items-center justify-center"
-                style={{ paddingTop: px(5), paddingBottom: px(10) }}
+                style={{ paddingTop: px(9), paddingBottom: px(27) }}
               >
                 {renderEyeIcon()}
               </div>
@@ -727,11 +727,11 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                 </div>
               )}
               {eventType !== SERVICE && currentSector?.schemas?.length > 0 && (
-                <div style={{ paddingTop: px(20) }}>
+                <div style={{ paddingTop: px(22) }}>
                   <p
                     className="container text-white"
                     style={{
-                      marginBottom: px(9),
+                      marginBottom: px(8),
                       fontSize: px(32),
                       lineHeight: px(43),
                     }}
@@ -753,7 +753,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   </div>
                 </div>
               )}
-              <div style={{ paddingTop: px(20) }}>
+              <div style={{ paddingTop: px(22) }}>
                 <p
                   className="container text-white"
                   style={{
@@ -764,18 +764,28 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                 >
                   Характеристики
                 </p>
-                <div className="container flex flex-col" style={{ gap: px(40) }}>
+                <div className="container flex flex-col" style={{ gap: px(45) }}>
                   {currentSector?.number && (
                     <FieldGroupView
                       title="Сектор"
+                      options={{
+                        paddingTop: px(20),
+                      }}
                       items={[
-                        { label: 'Номер', pickerValue: currentSector?.number, checkBox: false },
+                        {
+                          label: 'Номер',
+                          pickerValue: currentSector?.number,
+                          checkBox: false,
+                        },
                       ]}
                     />
                   )}
                   {currentSector?.place.length > 0 && (
                     <FieldGroupView
                       title="Место"
+                      options={{
+                        paddingTop: px(20),
+                      }}
                       items={[
                         {
                           label: 'FREE ZONE',
@@ -803,6 +813,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   {currentSector?.landscape?.length > 0 && (
                     <FieldGroupView
                       title="Ландшафт"
+                      options={{
+                        paddingTop: px(20),
+                      }}
                       items={landscape.filter(item =>
                         currentSector?.landscape?.includes(item?.value),
                       )}
@@ -810,6 +823,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   )}
                   {eventType === FISHING && currentSector?.conditions?.length > 0 && (
                     <FieldGroupView
+                      options={{
+                        paddingTop: px(20),
+                      }}
                       title="Условия на месте"
                       items={conditionsSector.filter(item =>
                         currentSector?.conditions?.includes(item?.value),
@@ -818,6 +834,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   )}
                   {currentSector?.objects?.length > 0 && (
                     <FieldGroupView
+                      options={{
+                        paddingTop: px(20),
+                      }}
                       title={`${
                         eventType === FISHING
                           ? 'Объект на берегу'
@@ -841,6 +860,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   {currentSector?.objectType &&
                     Object?.values(currentSector?.objectType).includes('true') && (
                       <FieldGroupView
+                        options={{
+                          paddingTop: px(20),
+                        }}
                         title="Тип объекта"
                         items={
                           eventType === FISHING
@@ -878,6 +900,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   {eventType === FISHING && currentSector?.conveniences?.length > 0 ? (
                     <FieldGroupView
                       title="Удобства в объекте"
+                      options={{
+                        paddingTop: px(20),
+                      }}
                       items={[
                         { label: 'С проживанием', value: 'accommodation' },
                         { label: 'Отдых с детьми', value: 'children' },
@@ -912,6 +937,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     />
                   ) : eventType === REST && currentSector?.conveniences?.length > 0 ? (
                     <FieldGroupView
+                      options={{
+                        paddingTop: px(20),
+                      }}
                       title="Удобства в объекте"
                       items={[
                         { id: 1, label: 'С проживанием', value: 'accommodation' },
@@ -952,6 +980,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   {eventType === FISHING && currentSector?.fishingType && (
                     <FieldGroupView
                       radio
+                      options={{
+                        paddingTop: px(20),
+                      }}
                       title="Рыбалка"
                       items={fishingTypes.filter(
                         item => currentSector?.fishingType === item?.value,
@@ -961,6 +992,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   {eventType === FISHING && currentSector?.discipline?.length > 0 && (
                     <FieldGroupView
                       title="Дисциплина"
+                      options={{
+                        paddingTop: px(20),
+                      }}
                       items={disciplines.filter(item =>
                         currentSector?.discipline?.includes(item?.value),
                       )}
@@ -968,6 +1002,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   )}
                   {eventType === FISHING && currentSector?.direction?.length > 0 && (
                     <FieldGroupView
+                      options={{
+                        paddingTop: px(20),
+                      }}
                       title="Направление"
                       items={typesOfFishingDestinations.filter(item =>
                         currentSector?.direction?.includes(item?.value),
@@ -976,6 +1013,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   )}
                   {eventType === FISHING && currentSector?.additionalConditions?.length > 0 && (
                     <FieldGroupView
+                      options={{
+                        paddingTop: px(20),
+                      }}
                       title="Доп. условия"
                       items={additionalConditionsForFishing.filter(item =>
                         currentSector?.additionalConditions?.includes(item?.value),
@@ -985,6 +1025,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   {eventType === FISHING && currentSector?.fishType?.length > 0 && (
                     <FieldGroupView
                       title="Виды рыб"
+                      options={{
+                        paddingTop: px(20),
+                      }}
                       items={typesOfFish.filter(item =>
                         currentSector?.fishType?.includes(item?.value),
                       )}
@@ -994,6 +1037,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   {eventType === REST && currentSector?.aquazone?.length > 0 && (
                     <FieldGroupView
                       title="Аквазона"
+                      options={{
+                        paddingTop: px(20),
+                      }}
                       items={typesOfAquaZones.filter(item =>
                         currentSector?.aquazone?.includes(item?.value),
                       )}
@@ -1002,6 +1048,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   {eventType === REST && currentSector?.forRest?.length > 0 && (
                     <FieldGroupView
                       title="Для отдыха"
+                      options={{
+                        paddingTop: px(20),
+                      }}
                       items={recreationalServices.filter(item =>
                         currentSector?.forRest?.includes(item?.value),
                       )}
@@ -1010,6 +1059,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   {eventType === SERVICE && currentSector?.services?.length > 0 && (
                     <FieldGroupView
                       title="Услуги"
+                      options={{
+                        paddingTop: px(20),
+                      }}
                       items={services.filter(item =>
                         currentSector?.services?.includes(item?.value),
                       )}
@@ -1017,7 +1069,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   )}
                   {eventType === 'SERVICE' && (
                     <FieldGroupView
-                      options={{ fontLabel: 15 }}
+                      options={{ fontLabel: 15, paddingTop: px(20) }}
                       title="Наценки на услуги"
                       items={tariffExtraPrices.map(item => ({
                         label: item.name,
@@ -1028,7 +1080,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   )}
                   {eventType === 'FISHING' && (
                     <FieldGroupView
-                      options={{ fontLabel: 15 }}
+                      options={{ fontLabel: 15, paddingTop: px(20) }}
                       title="Тариф для 1-го гостя"
                       items={tariffPrices.map(item => ({
                         label: item.name,
@@ -1039,6 +1091,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   )}
                   {currentSector?.accessGroup?.payment.length > 0 && (
                     <FieldGroupView
+                      options={{ paddingTop: px(20) }}
                       title="Оплата при заезде"
                       items={paymentTypes.filter(item =>
                         currentSector?.accessGroup?.payment.includes(item?.value),
@@ -1047,7 +1100,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   )}
                   {currentSector?.accessGroup?.prepayment && (
                     <FieldGroupView
-                      options={{ fontLabel: 15 }}
+                      options={{ fontLabel: 15, paddingTop: px(20) }}
                       title="Предоплата"
                       items={[
                         {
@@ -1063,6 +1116,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       title="Возврат денег"
                       options={{
                         fontLabel: 15,
+                        paddingTop: px(20),
+                        gap: px(15),
+                        checkBoxMarginTop: px(6),
                         subtitle: 'При бронировании. Период',
                         noHide: true,
                       }}
@@ -1072,7 +1128,12 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   {currentSector?.accessGroup?.discounts?.length > 0 ? (
                     <FieldGroupView
                       title="Скидки при бронировании"
-                      options={{ fontLabel: 20, noHide: true }}
+                      options={{
+                        fontLabel: 20,
+                        noHide: true,
+                        titleMarginTop: px(-9),
+                        paddingTop: px(20),
+                      }}
                       items={discounts.filter(item =>
                         currentSector?.accessGroup?.discounts?.includes(item?.value),
                       )}
@@ -1090,18 +1151,22 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                 </div>
               </div>
               {currentSector?.description?.length > 0 ? (
-                <div style={{ paddingTop: px(20) }}>
+                <div style={{ paddingTop: px(45) }}>
                   <p
                     className="container text-[#ffffff]"
                     style={{
-                      marginBottom: px(9),
                       fontSize: px(32),
-                      lineHeight: px(43),
+                      lineHeight: px(37),
                     }}
                   >
                     Описание
                   </p>
-                  <p className="container w-full break-words text-[#ffffff]">
+                  <p
+                    className="container w-full break-words text-[#ffffff]"
+                    style={{
+                      fontSize: px(15),
+                    }}
+                  >
                     {currentSector?.description}
                   </p>
                 </div>
