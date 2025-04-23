@@ -214,7 +214,10 @@ export const BookableObject = () => {
         title: 'ВЛАДЕЛЕЦ БИЛЕТА',
         value: `${userObjectData?.name?.toUpperCase()} ${userObjectData?.surname?.toUpperCase()}`,
       },
-      cabinetId: { title: 'ID КАБИНЕТА ВЛАДЕЛЕЦ БИЛЕТА', value: object?.createdById ?? '-' },
+      cabinetId: {
+        title: 'ID КАБИНЕТА ВЛАДЕЛЬЦА БИЛЕТА',
+        value: userObjectData?.id ?? '-',
+      },
       people: { title: 'ГОСТЕЙ', value: people ?? '-' },
       paymentDate: {
         title: 'ВРЕМЯ ОПЛАТЫ',
