@@ -166,10 +166,11 @@ export const Tiket = () => {
               }}
             >
               <div
-                className="flex items-center justify-center shadow-md"
+                className="flex items-center justify-center "
                 style={{
                   width: px(45),
                   height: px(45),
+                  boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.16)',
                   borderRadius: px(15),
                 }}
               >
@@ -214,8 +215,9 @@ export const Tiket = () => {
                 <div>
                   {confirmStatus && (
                     <div
-                      className="flex items-center justify-center shadow-md"
+                      className="flex items-center justify-center "
                       style={{
+                        boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.16)',
                         width: px(130),
                         height: px(130),
                         borderRadius: px(15),
@@ -231,8 +233,9 @@ export const Tiket = () => {
                   )}
                   {rejectStatus && (
                     <div
-                      className="flex flex-col items-center justify-center shadow-md"
+                      className="flex flex-col items-center justify-center"
                       style={{
+                        boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.16)',
                         width: px(130),
                         height: px(130),
                         borderRadius: px(15),
@@ -264,8 +267,9 @@ export const Tiket = () => {
                 <div
                   className="flex items-center justify-center"
                   style={{
-                    width: px(118),
-                    height: px(118),
+                    marginTop: px(6),
+                    width: px(114),
+                    height: px(114),
                     padding: px(5),
                     backgroundColor: ticketId ? 'white' : 'none',
                   }}

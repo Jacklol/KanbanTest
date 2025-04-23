@@ -693,7 +693,10 @@ export const CompetitionPage = () => {
                           </div>
                         )}
 
-                        <div className="flex justify-center" style={{ gap: px(46) }}>
+                        <div
+                          className="flex justify-center"
+                          style={{ gap: px(46), marginTop: px(9) }}
+                        >
                           {cabinet?.contacts?.whatsAppLink && (
                             <a
                               href={cabinet?.contacts?.whatsAppLink}

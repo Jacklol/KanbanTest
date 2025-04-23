@@ -64,6 +64,8 @@ const ObjectSearchCalendar = ({
       calendarWrapperRef={calendarWrapperRef}
       startTimeForHourTariff={startTimeForHourTariff}
       endTimeForHourTariff={endTimeForHourTariff}
+      weekendDaysPaddingTop={24}
+      weekendDaysPaddingBottom={11}
     >
       <div>
         {isHorisontalSectorView ? (
@@ -92,6 +94,7 @@ const ObjectSearchCalendar = ({
           show={isHintAvailable}
           title={text.hint.title}
           description={text.hint.description}
+          paddingTop={27}
         />
       </div>
     </CalendarWrapper>

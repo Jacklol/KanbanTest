@@ -4,7 +4,7 @@ import React, { useMemo } from 'react';
 import { px } from '../../../../../utils';
 
 const RADIUS = 143.5;
-const DISTANCE = 0.75;
+const DISTANCE = 0.78;
 
 const COLORS = {
   delayed: '#FF0000',

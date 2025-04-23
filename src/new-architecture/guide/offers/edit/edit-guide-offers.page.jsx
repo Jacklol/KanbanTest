@@ -60,10 +60,24 @@ export const GuideOffersEditPage = () => {
               }}
             >
               <div>
-                <p style={{ fontSize: px(32), lineHeight: px(43), textAlign: 'center' }}>
+                <p
+                  style={{
+                    fontSize: px(32),
+                    lineHeight: px(43),
+                    marginBottom: px(1),
+                    textAlign: 'center',
+                  }}
+                >
                   Предложения
                 </p>
-                <p style={{ fontSize: px(15), lineHeight: px(20), textAlign: 'center' }}>
+                <p
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                    textAlign: 'center',
+                    fontWeight: 400,
+                  }}
+                >
                   {offers?.length === 0
                     ? 'Добавьте предложение'
                     : 'Бронируйте и наслаждайтесь рыбалкой'}
@@ -117,11 +131,17 @@ export const GuideOffersEditPage = () => {
           {!showInformationForm && offers?.length > 0 && (
             <>
               <div className="container w-full">
-                <div style={{ marginBottom: px(10) }}>
+                <div style={{ marginBottom: px(25) }}>
                   <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                     Место проведения
                   </p>
-                  <TruncatedComponent text={offers[0]?.location} />
+                  <TruncatedComponent
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                    text={offers[0]?.location}
+                  />
                 </div>
               </div>
               <YMaps className="w-full" style={{ height: px(290) }}>
@@ -190,7 +210,7 @@ export const GuideOffersEditPage = () => {
                                 style={{
                                   fontSize: px(15),
                                   lineHeight: px(20),
-                                  paddingBottom: px(20),
+                                  paddingBottom: px(14),
                                   fontWeight: 400,
                                 }}
                                 className="font-normal  opacity-50"
@@ -239,11 +259,17 @@ export const GuideOffersEditPage = () => {
                   </div>
                 </div>
 
-                <div style={{ marginBottom: px(10) }}>
+                <div style={{ marginBottom: px(11) }}>
                   <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                     Организаторы
                   </p>
-                  <TruncatedComponent text={offers[0]?.organizers} />
+                  <TruncatedComponent
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                    text={offers[0]?.organizers}
+                  />
                 </div>
 
                 <div className="flex items-center justify-between" style={{ marginBottom: px(10) }}>
@@ -501,25 +527,43 @@ export const GuideOffersEditPage = () => {
                   </>
                 )}
 
-                <div style={{ marginBottom: px(10) }}>
+                <div style={{ marginBottom: px(17) }}>
                   <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                     Количество участников
                   </p>
-                  <TruncatedComponent text={offers[0]?.participantsNumber} />
+                  <TruncatedComponent
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                    text={offers[0]?.participantsNumber}
+                  />
                 </div>
 
                 <div style={{ marginBottom: px(10) }}>
                   <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                     Знание языков
                   </p>
-                  <TruncatedComponent text={offers[0]?.languageKnowledge} />
+                  <TruncatedComponent
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                    text={offers[0]?.languageKnowledge}
+                  />
                 </div>
 
-                <div style={{ marginBottom: px(10) }}>
+                <div style={{ marginBottom: px(17) }}>
                   <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                     Спортивные достижения
                   </p>
-                  <TruncatedComponent text={offers[0]?.sportsAchivments} />
+                  <TruncatedComponent
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                    text={offers[0]?.sportsAchivments}
+                  />
                 </div>
 
                 <div>
@@ -553,25 +597,49 @@ export const GuideOffersEditPage = () => {
                   </div>
                 </div>
 
-                <div style={{ marginBottom: px(10) }}>
-                  <TruncatedComponent text={offers[0]?.prices} />
+                <div style={{ marginBottom: px(17) }}>
+                  <TruncatedComponent
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                    text={offers[0]?.prices}
+                  />
                 </div>
 
                 <div style={{ marginBottom: px(10) }}>
                   <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Обучение</p>
-                  <TruncatedComponent text={offers[0]?.teaching} />
+                  <TruncatedComponent
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                    text={offers[0]?.teaching}
+                  />
                 </div>
 
-                <div style={{ marginBottom: px(10) }}>
+                <div style={{ marginBottom: px(12) }}>
                   <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Лодка</p>
-                  <TruncatedComponent text={offers[0]?.boat} />
+                  <TruncatedComponent
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                    text={offers[0]?.boat}
+                  />
                 </div>
 
-                <div style={{ marginBottom: px(10) }}>
+                <div style={{ marginBottom: px(15) }}>
                   <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                     Оборудование
                   </p>
-                  <TruncatedComponent text={offers[0]?.equipment} />
+                  <TruncatedComponent
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                    text={offers[0]?.equipment}
+                  />
                 </div>
 
                 <div
@@ -581,7 +649,13 @@ export const GuideOffersEditPage = () => {
                   <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                     Размещение
                   </p>
-                  <TruncatedComponent text={offers[0]?.accomodation} />
+                  <TruncatedComponent
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                    text={offers[0]?.accomodation}
+                  />
                 </div>
 
                 <CardInformation

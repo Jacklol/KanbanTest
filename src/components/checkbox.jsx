@@ -16,6 +16,7 @@ export const Checkbox = ({
   margin,
   labelDisabled,
   scrollDisable = false,
+  containerStyle,
   ...props
 }) => {
   const { pathname } = useLocation();
@@ -27,7 +28,7 @@ export const Checkbox = ({
   }, [pathname, scrollDisable]);
 
   return (
-    <div className="flex items-center justify-start">
+    <div style={containerStyle} className="flex items-center justify-start">
       <label className={`checkbox-label relative ${className || ''}`}>
         <input
           {...props}

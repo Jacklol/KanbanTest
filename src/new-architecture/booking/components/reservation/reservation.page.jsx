@@ -133,7 +133,7 @@ export const ReservationPage = () => {
         : 0
       : CheckoutTime[checkoutTimeLimit];
 
-  const benefitCheckoutMinutes = sections?.[0]?.section_allowance.isPrefDeparture
+  const benefitCheckoutMinutes = sections?.[0]?.section_allowance?.isPrefDeparture
     ? CheckoutTime[sections?.[0]?.section_allowance.prefDeparture]
     : 0;
 
@@ -230,7 +230,7 @@ export const ReservationPage = () => {
             </div>
           </div>
 
-          <div style={{ marginBottom: px(28) }}>
+          <div style={{ marginBottom: px(29) }}>
             {zonedEndDate ? (
               <Clock
                 circle

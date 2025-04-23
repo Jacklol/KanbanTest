@@ -372,6 +372,8 @@ export const Clock = React.memo(
       ];
     }, [reservation, reservationTime, hourOvertimePayment]);
 
+    console.log('overtimePayment', overtimePayment);
+
     const showDate = useMemo(
       () =>
         status === ReservationStatus.CANCELLED ||
@@ -520,7 +522,7 @@ export const Clock = React.memo(
                       opacity: overtimePayment ? 1 : 0.5,
                     }}
                   >
-                    {reservation?.penaltyPaymentDate ? 0 : overtimePayment}
+                    {reservation?.penaltyPaymentDate ? 0 : overtimePayment ?? 0}
                   </span>
                   &nbsp;
                   <span
@@ -674,7 +676,7 @@ export const Clock = React.memo(
                       opacity: reservationOvertime % 60 > 0 ? 1 : 0.5,
                     }}
                   >
-                    {reservationOvertime % 60}
+                    {String(reservationOvertime % 60).padStart(2, '0')}
                   </span>
                   &nbsp;
                   <span

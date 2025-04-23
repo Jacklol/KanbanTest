@@ -60,7 +60,7 @@ export const ReservationListItem = ({ reservation, onClick, style }) => {
         >
           <ReservationPin image={avatar} text={name?.[0]} notAbsolute />
         </div>
-        <div className="flex flex-col justify-between">
+        <div className="flex flex-col justify-between" style={{ marginLeft: px(1) }}>
           {name && (
             <p
               style={{
@@ -88,7 +88,7 @@ export const ReservationListItem = ({ reservation, onClick, style }) => {
       <div
         style={{
           borderLeft: `${px(1.5)} solid white`,
-          padding: `${px(5)} 0 ${px(5)} ${px(15)}`,
+          padding: `${px(4)} 0 ${px(5)} ${px(14)}`,
           marginLeft: px(62),
           marginTop: px(8),
           marginBottom: px(8),
@@ -110,7 +110,7 @@ export const ReservationListItem = ({ reservation, onClick, style }) => {
               height: px(43),
               minHeight: px(43),
               minWidth: px(43),
-              borderRadius: px(8),
+              borderRadius: px(10),
               border: `${px(1)} solid #444444`,
             }}
             className="flex items-center justify-center group-active:!border-[#0A84FE]"
