@@ -146,11 +146,6 @@ export const BookableObject = () => {
 
     const address = [country, district, region, street, town].filter(Boolean).join(', ');
 
-    console.log(
-      'allowanceSectionGroup?.discounts?',
-      allowanceSectionGroup?.discounts?.includes('card') ? clubCard?.name ?? '-' : '-',
-    );
-
     data = {
       name: object?.name ?? '-',
       address,
@@ -467,20 +462,6 @@ export const BookableObject = () => {
     <LoaderComponent />
   ) : (
     <main style={{ background: 'none' }}>
-      <div
-        style={{
-          position: 'fixed',
-          top: 0,
-          width: px(320),
-          height: '100%',
-          backgroundImage: `url(${bgGreen})`,
-          backgroundColor: 'black',
-          backgroundRepeat: 'no-repeat',
-          backgroundPosition: `center ${px(60)}`,
-          backgroundSize: '100%',
-          zIndex: -1,
-        }}
-      />
       <div style={{ position: 'fixed', top: 0, width: px(320), zIndex: 20 }}>
         <Header
           topMargin={0}
@@ -494,6 +475,12 @@ export const BookableObject = () => {
       <div
         className="flex flex-col items-center"
         style={{
+          backgroundImage: `url(${bgGreen})`,
+          backgroundRepeat: 'no-repeat',
+          backgroundPosition: `center ${px(60)}`,
+          backgroundColor: '#051218',
+          backgroundSize: '100%',
+          zIndex: 10,
           paddingTop: px(80),
           paddingRight: px(15),
           paddingLeft: px(15),
