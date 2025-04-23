@@ -5,6 +5,8 @@ import checkBookingAvailability from '@helpers/booking/checkBookingAvailability'
 import { profileSelector } from '@selectors/profile';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
+import { isWithinInterval } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -51,8 +53,6 @@ import {
   typesOfFish,
   typesOfFishingDestinations,
 } from './types';
-import { toZonedTime } from 'date-fns-tz';
-import { isWithinInterval } from 'date-fns';
 
 const { FISHING, REST, SERVICE } = LocationTypes;
 
@@ -325,9 +325,12 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
 
   const tariffCards = useMemo(() => {
     let returnedArray = [];
-    const enteredArray = locationsSelector?.[0]?.prices?.find(
+    const enteredArray = selectedLocation?.prices?.find(
       item => item.id === currentSector?.priceId,
     )?.rates;
+    console.log('locationsSelector?.[0]?.prices?', selectedLocation);
+    console.log('currentSector', currentSector);
+    console.log('enteredArray', enteredArray);
 
     if (enteredArray) {
       returnedArray = ['DAY', 'TWHOUR', eventType === FISHING ? 'NIGHT' : 'HOUR'].map(type =>
@@ -340,7 +343,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
 
   const tariffPrices = useMemo(() => {
     const returnedObject = [];
-    const enteredArray = locationsSelector?.[0]?.prices?.find(
+    const enteredArray = selectedLocation?.prices?.find(
       item => item.id === currentSector?.priceId,
     )?.rates;
 
