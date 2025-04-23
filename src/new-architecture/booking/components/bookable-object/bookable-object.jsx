@@ -60,6 +60,8 @@ export const BookableObject = () => {
     ),
   );
 
+  console.log('selectedLocation', selectedLocation);
+
   const previewObjectDataLocation =
     locationState?.previewObjectData === undefined ? null : locationState?.previewObjectData;
 
@@ -69,8 +71,6 @@ export const BookableObject = () => {
       : previewObjectDataLocation !== null && previewObjectDataLocation !== undefined
         ? previewObjectDataLocation
         : null;
-
-  console.log('previewObjectDataState', previewObjectDataState);
 
   const dataBookable = useMemo(() => {
     const getFormatedTime = (date, tz) => formatWithTz(date, TIME_FORMAT, { timeZone: tz });
@@ -145,6 +145,11 @@ export const BookableObject = () => {
     const { country, district, region, street, town } = object?.EventContact || {};
 
     const address = [country, district, region, street, town].filter(Boolean).join(', ');
+
+    console.log(
+      'allowanceSectionGroup?.discounts?',
+      allowanceSectionGroup?.discounts?.includes('card') ? clubCard?.name ?? '-' : '-',
+    );
 
     data = {
       name: object?.name ?? '-',
@@ -225,9 +230,15 @@ export const BookableObject = () => {
 
     // eslint-disable-next-line consistent-return
     return data;
-  }, [previewObjectData, reservationFromId, object, ticketId]);
-
-  console.log('previewObjectData', previewObjectData);
+  }, [
+    ticketId,
+    previewObjectData,
+    reservationFromId,
+    object?.EventContact,
+    object?.name,
+    object?.createdById,
+    allowanceSectionGroup?.discounts,
+  ]);
 
   const currentSector = useMemo(() => {
     if (ticketId?.length > 0 && reservationFromId !== null && reservationFromId !== undefined) {
@@ -275,9 +286,6 @@ export const BookableObject = () => {
     selectedLocationId,
     dataBookable?.priceRate,
   ]);
-
-  console.log('currentSector', currentSector);
-  console.log('reservation', reservationFromId);
 
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
 
