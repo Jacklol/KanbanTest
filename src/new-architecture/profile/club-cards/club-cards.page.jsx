@@ -73,6 +73,7 @@ export const ClubCardsPage = () => {
         setCards(response.data || []);
         setDisabledButtonDelete(false);
       }
+      window.scrollTo(0, 0);
     } catch (error) {
       console.error('Error deleting card:', error);
     } finally {
