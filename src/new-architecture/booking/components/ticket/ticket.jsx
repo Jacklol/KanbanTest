@@ -22,6 +22,7 @@ export const Tiket = () => {
   } = useBooking();
 
   const activeId = useSelector(authActiveIdSelector);
+  console.log('reservationFromId', reservationFromId?.status);
 
   const isCurrentObjectReservation =
     activeId === reservationFromId?.sections?.[0]?.location.eventId;
@@ -60,6 +61,8 @@ export const Tiket = () => {
   const confirmStatus = scanner ? scannerConfirmStatus : defaultConfirmStatus;
 
   const rejectStatus = scanner ? !scannerConfirmStatus : !defaultConfirmStatus;
+
+  const isAnotherObject = scanner && !isCurrentObjectReservation;
 
   return (
     <main>
@@ -207,7 +210,7 @@ export const Tiket = () => {
               <Banner style={{ padding: `${px(10)} 0`, height: 'max-content' }} />
             </div>
             <div className="flex justify-center">
-              {isUserOwnerObject === true && (
+              {(isUserOwnerObject || scanner) && reservationFromId?.status && (
                 <div>
                   {confirmStatus && (
                     <div
@@ -249,7 +252,9 @@ export const Tiket = () => {
                           lineHeight: px(18),
                         }}
                       >
-                        ОТМЕНА ИЛИ ОТКАЗ В ЗАЕЗДЕ
+                        {isAnotherObject
+                          ? 'Билет принадлежит другому объекту размещения'
+                          : 'ОТМЕНА ИЛИ ОТКАЗ В ЗАЕЗДЕ'}
                       </p>
                     </div>
                   )}
@@ -283,6 +288,7 @@ export const Tiket = () => {
                   width: px(16),
                   height: px(50),
                 }}
+                disabled={isAnotherObject}
                 onClick={() => {
                   navigate(`/booking/${objectId}/bookable-object/ticket/${ticketId}`);
                 }}
@@ -297,6 +303,7 @@ export const Tiket = () => {
                     width: px(16),
                     height: px(50),
                   }}
+                  disabled={isAnotherObject}
                   onClick={() => {
                     navigate(`/booking/${objectId}/bookable-object/ticket/${ticketId}`);
                   }}
