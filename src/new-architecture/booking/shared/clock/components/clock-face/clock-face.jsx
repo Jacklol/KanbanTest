@@ -24,6 +24,7 @@ export const ClockFace = () => (
       style={{
         bottom: px(-3),
         fontSize: px(20),
+        zIndex: 2,
       }}
     >
       6

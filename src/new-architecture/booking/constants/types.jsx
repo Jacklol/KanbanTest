@@ -17,6 +17,7 @@ import {
   IceIcon,
 } from '../../profile/offers/components/fishing-menu/components/sector/icons';
 import { Icon } from '../../shared';
+import ShoreWithPlusIcon from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/shore-with-plus';
 
 export const ReservationStatus = {
   PENDING: 'PENDING', // Unpaid reservations are not displayed
@@ -590,21 +591,12 @@ export const SectorTypes = [
   },
   {
     id: 6,
-    icon: (
-      <FreeZoneIcon
-        style={{
-          height: px(31),
-          width: px(26),
-          color: '#FFFFFF',
-        }}
-        viewBox="0 0 39 47"
-      />
-    ),
+    icon: <FreeZoneIcon />,
     title: ['Лови где', 'свободно'],
   },
   {
     id: 7,
-    icon: <Icon type={TypesIcon.SHORE} width={px(31)} height={px(29)} viewBox="0 0 31 29" />,
+    icon: <ShoreWithPlusIcon />,
     title: ['ВЫБОР ПО', 'ОБЪЕКТУ', 'Несколько', 'объектов'],
   },
   {
@@ -742,7 +734,8 @@ export const Tariffs = [
         style={{
           fontSize: px(15),
           lineHeight: px(20),
-          color: '#707070',
+          color: 'white',
+          opacity: 0.5,
           fontWeight: 400,
           width: px(160),
           paddingLeft: px(10),

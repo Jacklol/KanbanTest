@@ -7,7 +7,7 @@ export const styles = {
   },
   sectorsInnerContainer: {
     order: 1,
-    marginTop: px(26),
+    marginTop: px(21),
     paddingBottom: px(15),
     rowGap: px(9),
     columnGap: px(10),

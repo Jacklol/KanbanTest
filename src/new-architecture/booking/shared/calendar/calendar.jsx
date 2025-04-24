@@ -85,6 +85,12 @@ export const Calendar = ({
   disabledDays, // Дни недели, заблокированные для выбор (потому что их нет ни в выходных ни в рабочих днях) Первый элемент в массиве - воскресенье
   timeZone, // Таймзона обьекта
   selectedTariffType, // Выбранный тариф
+  presettedDate, // Дата, к которой нужно заскроллиться (для поиска по дате)
+  isOnlyMonthInTitle,
+  startTimeForHourTariff,
+  endTimeForHourTariff,
+  weekendDaysPaddingTop,
+  weekendDaysPaddingBottom,
 }) => {
   const wrapperRef = useRef(null);
   const [monthsSwiper, setMonthsSwiper] = useState(null);
@@ -105,7 +111,10 @@ export const Calendar = ({
     value?.endDate?.getFullYear?.(),
   ]);
 
-  const todayInClientTimezone = new Date();
+  const isNightTariff = selectedTariffType === PeriodType.NIGHT;
+  const isHourTariff = selectedTariffType === PeriodType.HOUR;
+
+  const todayInClientTimezone = useMemo(() => new Date(), []);
   const today = useMemo(
     () => noTime(timeZone ? toZonedTime(todayInClientTimezone, timeZone) : todayInClientTimezone),
     [todayInClientTimezone],
@@ -266,11 +275,13 @@ export const Calendar = ({
         );
 
         if (monthsSwiper && monthsSwiper.slideTo) {
-          monthsSwiper.slideTo(activeMonthIndex, smooth ? undefined : 0);
+          monthsSwiper.slideTo(activeMonthIndex, 0);
         }
 
-        if (weeksSwipersArray[activeMonthIndex]?.slideTo) {
-          weeksSwipersArray[activeMonthIndex].slideTo(activeWeekIndex, smooth ? undefined : 0);
+        const activeSwiperSlides = weeksSwipersArray.filter(swiper => !swiper?.destroyed);
+
+        if (activeSwiperSlides[activeMonthIndex]?.slideTo) {
+          activeSwiperSlides[activeMonthIndex].slideTo(activeWeekIndex, 0);
         }
 
         onWeekChange?.(monthsByWeeks[activeMonthIndex].weeks[activeWeekIndex]);
@@ -283,7 +294,7 @@ export const Calendar = ({
           ?.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant' });
       }
     },
-    [horizontal, monthsByWeeks, monthsSwiper, weeksSwipersArray, onWeekChange, months],
+    [horizontal, weeksSwipersArray],
   );
 
   const handleSelectDate = useCallback(
@@ -295,12 +306,14 @@ export const Calendar = ({
         return;
       }
 
-      if (multiple) {
+      if (multiple || isNightTariff) {
         if (!startDate && !endDate) {
           setStartDate(noTimeDate);
           if (isNextDay) {
             setEndDate(addDays(noTimeDate, 1));
-          } else setEndDate(noTimeDate);
+          } else {
+            setEndDate(noTimeDate);
+          }
           return;
         }
 
@@ -316,8 +329,15 @@ export const Calendar = ({
           return;
         }
 
-        if (isEqual(noTimeDate, noTimeStartDate)) setStartDate(addDays(startDate, 1));
+        if (isEqual(noTimeDate, noTimeStartDate)) {
+          setStartDate(addDays(startDate, 1));
+        }
         if (isEqual(noTimeDate, noTimeEndDate)) {
+          if (isNightTariff) {
+            setStartDate(endDate);
+            setEndDate(addDays(endDate, 1));
+            return;
+          }
           if (isNextDay) setEndDate(addDays(endDate, 1));
           else setEndDate(subDays(endDate, 1));
         }
@@ -327,10 +347,20 @@ export const Calendar = ({
         }
 
         if (differenceInDays(noTimeDate, noTimeEndDate) === 1) {
+          if (isNightTariff) {
+            setStartDate(noTimeDate);
+            setEndDate(addDays(noTimeDate, 1));
+            return;
+          }
           setEndDate(noTimeDate);
         }
 
         if (differenceInDays(noTimeDate, noTimeStartDate) === -1) {
+          if (isNightTariff) {
+            setStartDate(subDays(startDate, 1));
+            setEndDate(startDate);
+            return;
+          }
           setStartDate(noTimeDate);
         }
       } else {
@@ -343,8 +373,6 @@ export const Calendar = ({
     },
     [multiple, isNextDay, startDate, endDate],
   );
-
-  const isHourTariff = selectedTariffType === PeriodType.HOUR;
 
   const isDayDisabled = useCallback(
     ({ events: dayEvents, nextDayEvents, date }) => {
@@ -361,6 +389,8 @@ export const Calendar = ({
           isHourTariff,
           startAndEndTariffPeriodsForSectors,
           isDateSearch,
+          startTimeForHourTariff,
+          endTimeForHourTariff,
         );
       }
       return false;
@@ -391,8 +421,8 @@ export const Calendar = ({
   ]);
 
   useDidMountEffect(() => {
-    setStartDate(null);
-    setEndDate(null);
+    // setStartDate(null);
+    // setEndDate(null);
     // IMPORTANT: changed in order to fix bug EFNG-1122
     // In case of any problems with calendar, firstly revert next line
     // to wat it was:
@@ -404,6 +434,12 @@ export const Calendar = ({
       jumpToDate(todayInClientTimezone, false);
     }
   }, [todayInClientTimezone, jumpToDate]);
+
+  useEffect(() => {
+    if (presettedDate) {
+      jumpToDate(presettedDate, false);
+    }
+  }, [presettedDate, jumpToDate]);
 
   useEffect(
     () =>
@@ -418,15 +454,26 @@ export const Calendar = ({
     [onController, monthsSwiper, weeksSwipersArray],
   );
 
+  console.log(
+    'px(isOnlyMonthInTitle ? 19 : weekendDaysPaddingTop ?? 21)',
+    isOnlyMonthInTitle ? 19 : weekendDaysPaddingTop ?? 21,
+    weekendDaysPaddingTop,
+  );
+
   return (
     <div style={{ position: 'relative' }}>
       <div
         className="grid grid-cols-7"
         style={{
           gap: px(1.6),
-          position: horizontal ? 'absolute' : 'static',
+          position: horizontal ? 'absolute' : 'sticky',
           left: 0,
-          top: px(23),
+          zIndex: 1,
+          backgroundImage: `linear-gradient(to right, black, #13125E)`,
+          backgroundRepeat: 'no-repeat',
+          backgroundSize: '100% 100%',
+          padding: `${px(isOnlyMonthInTitle ? 19 : weekendDaysPaddingTop ?? 21)} 0 ${px(weekendDaysPaddingBottom ?? 16)}`,
+          top: 0,
           width: '100%',
         }}
       >
@@ -453,6 +500,7 @@ export const Calendar = ({
           overflowY: disableScroll ? 'hidden' : horizontal ? 'unset' : 'auto',
           overflowX: 'visible',
         }}
+        className="calendar-wrapper"
         ref={wrapperRef}
       >
         {horizontal ? (
@@ -485,7 +533,8 @@ export const Calendar = ({
                   }}
                   id={`month-${monthNumber}-${year}`}
                 >
-                  {monthName}&nbsp;{year}
+                  {isOnlyMonthInTitle ? monthName.slice(0, 3) : monthName}&nbsp;
+                  {!isOnlyMonthInTitle && year}
                 </p>
                 <Swiper
                   onSwiper={swiper => setWeeksSwipersArray(prev => [...prev, swiper])}
@@ -503,6 +552,7 @@ export const Calendar = ({
                           <Day
                             noSeleclionArc={noSeleclionArc}
                             key={`date-${day.date.getDate()}-${monthNumber}-${year}`}
+                            innerKey={`inner-date-${day.date.getDate()}-${monthNumber}-${year}`}
                             disabled={isDayDisabled(day)}
                             selected={isDateSelected(
                               day.date,
@@ -526,15 +576,15 @@ export const Calendar = ({
             ))}
           </Swiper>
         ) : (
-          months.map(({ number: monthNumber, name: monthName, year, days, prefix }) => (
+          months.map(({ number: monthNumber, name: monthName, year, days, prefix }, index) => (
             <>
               <p
                 style={{
                   color: '#fff',
                   opacity: 0.5,
                   fontWeight: 400,
-                  marginTop: px(16),
-                  marginBottom: px(18),
+                  marginBottom: px(index === 0 ? 12 : 8),
+                  marginTop: index === 0 ? 0 : px(4),
                   fontSize: px(20),
                   marginLeft: px(5),
                   scrollMarginTop: px(10),
@@ -558,6 +608,7 @@ export const Calendar = ({
                       ) : (
                         <Day
                           key={`${dayNumber}-${monthNumber}-${year}`}
+                          innerKey={`inner-${dayNumber}-${monthNumber}-${year}`}
                           disabled={isDayDisabled(day)}
                           noSeleclionArc={noSeleclionArc}
                           selected={
@@ -565,7 +616,7 @@ export const Calendar = ({
                               start: startDate,
                               end: endDate,
                             })
-                              ? multiple || isNextDay
+                              ? multiple || isNightTariff || isNextDay
                                 ? isEqual(startDate, endDate)
                                   ? true
                                   : isEqual(day.date, startDate)

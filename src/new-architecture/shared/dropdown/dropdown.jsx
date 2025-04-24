@@ -16,6 +16,7 @@ export const Dropdown = ({
   visibleItemsCount = 4,
   style,
   placeholder = '',
+  opacity,
   open,
   setOpen,
 }) => {
@@ -57,7 +58,7 @@ export const Dropdown = ({
       <div
         className={`${
           light ? 'border-[#ffffff80]' : 'border-black'
-        } flex flex-row items-center justify-between border-[1px] border-solid border-opacity-30`}
+        } flex flex-row items-center justify-between border-[1px] border-solid border-opacity-${opacity ?? 30}`}
         onClick={() => onOpenChange(!isOpen)}
         aria-hidden
         style={{

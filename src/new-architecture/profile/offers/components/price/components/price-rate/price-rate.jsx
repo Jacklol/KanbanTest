@@ -23,8 +23,9 @@ export const calculatePriceWithDiscount = (currentDiscountGroup, cost, priceInfo
     return discountedValue + objectPrice;
   };
 
-  const baseObjectPrice = +priceInfo.cost;
-  const objectDiscount = cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1;
+  const baseObjectPrice = +(priceInfo?.cost || 0);
+  const objectDiscount =
+    cost && typeof cost === 'string' && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1;
 
   const objectPrice = baseObjectPrice * objectDiscount;
 
@@ -79,7 +80,7 @@ export const calculatePriceWithDiscount = (currentDiscountGroup, cost, priceInfo
     });
   }
 
-  if (cost !== '0%' && objectPrice) {
+  if (cost !== '0%' && cost !== null && objectPrice) {
     const rates = [];
     if (
       priceInfo?.isCaught &&
@@ -88,14 +89,6 @@ export const calculatePriceWithDiscount = (currentDiscountGroup, cost, priceInfo
       !currentDiscountGroup?.isCaught
     ) {
       rates.push(priceInfo.caughtValue);
-    }
-    if (
-      priceInfo?.isHelp &&
-      priceInfo.helpValue &&
-      priceInfo.helpValue !== '0' &&
-      !currentDiscountGroup?.isHelp
-    ) {
-      rates.push(priceInfo.helpValue);
     }
     if (
       priceInfo?.isWithoutNorm &&
@@ -178,82 +171,6 @@ export const PriceRate = ({
     setTimeout(() => {
       refDiv.current.scrollIntoView();
     }, 0);
-  };
-
-  const computeAdjustedPrice = (val, cost, specificRate, overallRate) => {
-    const specificMultiplier =
-      specificRate && specificRate !== '0 %' ? (100 - +specificRate.slice(0, -1)) / 100 : 1;
-    const costMultiplier =
-      cost !== '0' && cost
-        ? overallRate && overallRate !== '0 %'
-          ? (100 - +overallRate.slice(0, -1)) / 100
-          : 1
-        : 0;
-    return +val * specificMultiplier + (cost !== '0' && cost ? +cost * costMultiplier : 0);
-  };
-
-  const processCustomRates = (priceRates, infoRates, overallRate, cost) => {
-    const results = [];
-    if (infoRates) {
-      infoRates.forEach(cr => {
-        const priceCr = priceRates?.find(item => item.name === cr.name);
-        if (priceCr && priceCr.checked && priceCr.value !== '0' && priceCr.value) {
-          const multiplier =
-            cr.checked && cr.value && cr.value !== '0 %' ? (100 - +cr.value.slice(0, -1)) / 100 : 1;
-          const costMultiplier =
-            cost !== '0' && cost
-              ? overallRate && overallRate !== '0 %'
-                ? (100 - +overallRate.slice(0, -1)) / 100
-                : 1
-              : 0;
-          results.push(
-            +priceCr.value * multiplier + (cost !== '0' && cost ? +cost * costMultiplier : 0),
-          );
-        }
-      });
-    }
-    return results;
-  };
-
-  const computeAdjustment = info => {
-    const results = [];
-    const categories = [
-      { flag: 'isCaught', value: 'caughtValue', infoKey: 'caughtValue' },
-      { flag: 'isHelp', value: 'helpValue', infoKey: 'helpValue' },
-      { flag: 'isWithoutNorm', value: 'withoutNormValue', infoKey: 'withoutNormValue' },
-      { flag: 'isWithNorm', value: 'withNormValue', infoKey: 'withNormValue' },
-    ];
-    categories.forEach(cat => {
-      if (priceInfo?.[cat.flag] && priceInfo?.[cat.value] !== '0' && priceInfo?.[cat.value]) {
-        const specificRate =
-          info?.[cat.infoKey] && info[cat.infoKey] !== '0 %' ? info[cat.infoKey] : undefined;
-        results.push(
-          computeAdjustedPrice(priceInfo[cat.value], priceInfo?.cost, specificRate, info?.cost),
-        );
-      }
-    });
-    results.push(
-      ...processCustomRates(priceInfo?.customRates, info?.customRates, info?.cost, priceInfo?.cost),
-    );
-    if (
-      priceInfo?.cost !== '0' &&
-      priceInfo?.cost &&
-      !priceInfo?.isCaught &&
-      !priceInfo?.isHelp &&
-      !priceInfo?.isWithNorm &&
-      !priceInfo?.isWithoutNorm &&
-      Math.min(
-        ...(priceInfo?.customRates?.map(cr => Number(cr.checked && Number(cr.value))) || [
-          Number.POSITIVE_INFINITY,
-        ]),
-      ) === 0
-    ) {
-      results.push(
-        +priceInfo.cost *
-          (info?.cost && info.cost !== '0 %' ? (100 - +info.cost.slice(0, -1)) / 100 : 1),
-      );
-    }
-    return results;
   };
 
   const computePriceValue = () => {

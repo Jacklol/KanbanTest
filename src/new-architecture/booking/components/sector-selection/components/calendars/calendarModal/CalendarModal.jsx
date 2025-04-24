@@ -1,0 +1,176 @@
+import { ClosePopupLine } from '@assets/svgs/close-popup-line';
+import { TypesIcon } from '@types/TypesIcon';
+import { px } from '@utils';
+import React, { useMemo } from 'react';
+
+import { getDaysWhenAllSectorsDisabledForDayOfWeek } from '@/new-architecture/booking/components/sector-selection/components/calendars/dateSearch/helpers';
+import { getReservationsForSector } from '@/new-architecture/booking/components/sector-selection/helpers/getReservationsForSector';
+import { getSectorTariffPeriod } from '@/new-architecture/booking/components/sector-selection/helpers/reservations';
+import { PeriodType } from '@/new-architecture/booking/constants/types';
+import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
+import { Calendar } from '@/new-architecture/booking/shared/calendar';
+import { Header } from '@/new-architecture/booking/shared/header';
+import { CircleButton, Icon, ScrollButtonsContainer } from '@/new-architecture/shared';
+import { DraggableModal } from '@/new-architecture/shared/modal';
+
+const CalendarModal = ({
+  showCalendarModal,
+  setShowCalendarModal,
+  calendarData,
+  controller,
+  startTime,
+  endTime,
+  setController,
+  calendarOnchangeHandler,
+  selectedTariffType,
+  sectors,
+  reservations,
+  locationSelected,
+  currentPageType,
+  timeZone,
+  getReservationItem,
+  setPresettedDate,
+}) => {
+  const isTWHourTariff = selectedTariffType === PeriodType.TWHOUR;
+
+  const getFormattedReservation = rawReservations => getReservationItem(rawReservations);
+
+  const intersectedReservationsForAllSectors = useMemo(() => {
+    const reservationsForAllSectors = sectors.flatMap(sector =>
+      getReservationsForSector(
+        reservations,
+        sector,
+        locationSelected,
+        currentPageType,
+        selectedTariffType,
+        timeZone,
+      ),
+    );
+    return getFormattedReservation(reservationsForAllSectors);
+  }, [sectors, selectedTariffType, currentPageType, locationSelected, timeZone, reservations]);
+
+  const startAndEndTariffPeriodsForSectors = useMemo(
+    () =>
+      sectors.map(sector => {
+        const { periodStart, periodEnd } = getSectorTariffPeriod(
+          locationSelected,
+          sector,
+          selectedTariffType,
+        );
+        return { periodStart, periodEnd, sector: sector.number };
+      }),
+    [sectors, locationSelected, selectedTariffType],
+  );
+
+  if (!showCalendarModal) return null;
+
+  const closeCalendarModal = () => setShowCalendarModal(false);
+
+  const daysWhenAllSectorsDisabledForDayOfWeek = getDaysWhenAllSectorsDisabledForDayOfWeek(sectors);
+
+  const firstSector = startAndEndTariffPeriodsForSectors[0];
+  const tariffPeriodStart = startTime || firstSector.periodStart;
+  const tariffPeriodEnd = endTime || firstSector.periodEnd;
+
+  return (
+    <DraggableModal onClose={closeCalendarModal} isShowClosePopupLine={false} isLine={false}>
+      <ClosePopupLine
+        style={{
+          paddingTop: px(10),
+          paddingBottom: px(0),
+          height: px(0),
+        }}
+      />
+      <Header
+        backHandler={closeCalendarModal}
+        headerTitleText="Календарь"
+        topMargin={0}
+        showHeaderTitle
+        showLeftBackButton
+        showCrossButton={false}
+        rightChildElement={
+          <button
+            type="button"
+            onClick={() => {
+              if (calendarData?.startDate) {
+                controller?.jumpToDate(new Date(calendarData.startDate));
+                return;
+              }
+
+              controller?.jumpToDate(new Date());
+            }}
+            style={{
+              marginRight: px(-9),
+            }}
+          >
+            <Icon
+              style={{
+                opacity: '50%',
+              }}
+              type={TypesIcon.CALENDAR_202_NEXT}
+              width={px(45)}
+              height={px(45)}
+              viewBox="0 0 45 45"
+            />
+          </button>
+        }
+      />
+      <BlueBackground />
+      <div
+        style={{
+          paddingBottom: px(15),
+          paddingTop: px(22),
+        }}
+      >
+        <Calendar
+          isDateSearch
+          monthsBackward={0}
+          monthsUpForward={24}
+          startTime={tariffPeriodStart}
+          endTime={tariffPeriodEnd}
+          startAndEndTariffPeriodsForSectors={startAndEndTariffPeriodsForSectors}
+          multiple={isTWHourTariff}
+          value={calendarData}
+          onController={setController}
+          onChange={value => {
+            calendarOnchangeHandler(value);
+          }}
+          disabledDays={daysWhenAllSectorsDisabledForDayOfWeek}
+          events={intersectedReservationsForAllSectors}
+          selectedTariffType={selectedTariffType}
+        />
+      </div>
+      <ScrollButtonsContainer>
+        <CircleButton
+          icon={{
+            type: TypesIcon.CONFITM_SREEN_SMALL_FOR_BUTTON,
+            viewBox: '0 0 19.59 24.18',
+            width: px(19.59),
+            height: px(24.18),
+          }}
+          onClick={() => {
+            setShowCalendarModal(!showCalendarModal);
+            if (calendarData?.startDate) {
+              setPresettedDate(calendarData.startDate);
+            }
+          }}
+        />
+        {calendarData?.startDate !== null && calendarData?.endDate !== null ? (
+          <CircleButton
+            icon={{
+              type: TypesIcon.ROUNDEDRETURN,
+              viewBox: '1 0 27.45 25.16',
+              width: px(27.45),
+              height: px(25.16),
+            }}
+            onClick={() => {
+              controller?.clear();
+            }}
+          />
+        ) : null}
+      </ScrollButtonsContainer>
+    </DraggableModal>
+  );
+};
+
+export default CalendarModal;

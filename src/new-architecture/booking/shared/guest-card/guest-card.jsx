@@ -77,6 +77,9 @@ export const GuestCard = ({ reserve, guest }) => {
     return count;
   }, [registrationCardData]);
 
+  const isRejected = reserve?.status === ReservationStatus.REJECTED;
+  const isCancelled = reserve?.status === ReservationStatus.CANCELLED;
+
   const showMainCard =
     activeType ||
     [
@@ -203,7 +206,7 @@ export const GuestCard = ({ reserve, guest }) => {
                 onClick={() => setRegistrationModalOpen(true)}
                 className="text-[#FFFFFF] hover:text-[#0a84fe]"
                 style={{
-                  marginBottom: px(43),
+                  marginBottom: px(isRejected || isCancelled ? 22 : 43),
                   fontSize: px(15),
                   lineHeight: px(15),
                   fontWeight: 400,
@@ -424,7 +427,7 @@ export const GuestCard = ({ reserve, guest }) => {
         <>
           <p
             style={{
-              marginTop: px(21),
+              marginTop: px(44),
               marginBottom: px(10),
               fontSize: px(10),
               lineHeight: px(14),
@@ -446,7 +449,7 @@ export const GuestCard = ({ reserve, guest }) => {
           </div>
           <p
             style={{
-              marginTop: px(21),
+              marginTop: px(19),
               marginBottom: px(10),
               fontSize: px(10),
               lineHeight: px(14),
@@ -473,7 +476,7 @@ export const GuestCard = ({ reserve, guest }) => {
           </div>
           <p
             style={{
-              marginTop: px(21),
+              marginTop: px(18),
               marginBottom: px(10),
               fontSize: px(10),
               lineHeight: px(14),

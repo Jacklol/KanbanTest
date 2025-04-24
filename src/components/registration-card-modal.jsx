@@ -113,18 +113,20 @@ export const RegistrationCardModal = ({
           <div
             className="flex-column flex outline-white"
             style={{
-              paddingBottom: px(20),
+              paddingBottom: px(15),
             }}
           >
             <div
               className="flex flex-col items-center justify-center"
-              style={{ paddingBottom: px(25) }}
+              style={{ paddingBottom: px(20) }}
             >
               <p
                 className="... w-full truncate text-center font-light"
                 style={{
                   fontSize: px(32),
-                  lineHeight: px(43),
+                  lineHeight: px(32),
+                  marginTop: px(8),
+                  marginBottom: px(4),
                 }}
               >
                 {registrationCardInformation?.name}
@@ -155,8 +157,8 @@ export const RegistrationCardModal = ({
               <div
                 className="flex items-center justify-center font-normal text-[#39CA1C]"
                 style={{
-                  marginTop: px(25),
-                  marginBottom: px(25),
+                  marginTop: px(29),
+                  marginBottom: px(31),
                   fontSize: px(20),
                   lineHeight: px(26),
                   gap: px(10),
@@ -264,7 +266,10 @@ export const RegistrationCardModal = ({
                     )}
                   </div>
                   <div className="flex flex-col">
-                    <h4 className="font-[400]" style={{ lineHeight: px(26) }}>
+                    <h4
+                      className="font-[400]"
+                      style={{ lineHeight: px(20), marginTop: px(3), marginBottom: px(1) }}
+                    >
                       Клубные карты
                     </h4>
                     {registrationCardInformation?.clubCards?.length > 0
@@ -279,8 +284,12 @@ export const RegistrationCardModal = ({
                               setActiveClubCard(item);
                             }}
                           >
-                            <p className="font-normal text-[#0A84FE]">{item?.id}</p>
-                            <p className="font-normal text-[#0A84FE]">{item?.card?.name}</p>
+                            <p style={{ fontSize: px(15) }} className="font-normal text-[#0A84FE]">
+                              {item?.id}
+                            </p>
+                            <p style={{ fontSize: px(15) }} className="font-normal text-[#0A84FE]">
+                              {item?.card?.name}
+                            </p>
                           </button>
                         ))
                       : ''}

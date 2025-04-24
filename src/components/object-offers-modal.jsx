@@ -29,6 +29,7 @@ export const ObjectOffersModal = ({
     ...filterObjectData,
     ...fishingFilterData,
   ]);
+
   return (
     <div
       style={{
