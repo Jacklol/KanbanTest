@@ -51,10 +51,6 @@ async function handleAttachments(defaultObject, fields, setFields) {
     }
   }
 
-  console.log('newAtt', newAttachments);
-  console.log('oldAtt', oldAttachments);
-  console.log('updateAtt', attachmentsToUpdate);
-
   for (const oldAtt of oldAttachments) {
     const key = oldAtt.type === 'GALLERY' ? oldAtt.id : oldAtt.type;
     const existsInNew = newAttachments.some(newAtt =>

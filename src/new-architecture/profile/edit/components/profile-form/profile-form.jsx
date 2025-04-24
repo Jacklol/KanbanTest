@@ -17,7 +17,13 @@ import { Link } from 'react-router-dom';
 import { BackButton, DynamicImageSlider, Icon, InputWithMask } from '../../../../shared';
 import { useProfile } from '../../../hooks';
 import { mapProfileToFields } from './helpers/profile.helpers';
-import { handlePassportDetails, updateProfile } from './services/profile.service';
+import { handleDeparturePhotos } from './services/handleDeparturePhotos';
+import { handleDocumentsImage } from './services/handleDocumentsImage';
+import {
+  handleAchievementData,
+  handlePassportDetails,
+  updateProfile,
+} from './services/profile.service';
 
 export const ProfileForm = ({ profile }) => {
   const [fields, setFields] = useState();
@@ -55,10 +61,12 @@ export const ProfileForm = ({ profile }) => {
     }
   };
 
+  console.log('fields', fields);
+
   const saveFields = async data => {
     await updateProfile(dispatch, data, profile?.id);
-    await updateProfileFunction();
-    await administeredObjectGetProfile();
+    // await updateProfileFunction();
+    // await administeredObjectGetProfile();
   };
 
   const navigateBack = async () => {
@@ -334,6 +342,7 @@ export const ProfileForm = ({ profile }) => {
                 {
                   key: 'passport',
                   src: fields?.passportDetails?.image,
+                  imageId: fields?.passportDetails?.imageId,
                 },
               ]}
               onEditModalClose={files => {
@@ -341,7 +350,7 @@ export const ProfileForm = ({ profile }) => {
                   ...fields,
                   passportDetails: { ...fields?.passportDetails, image: files?.[0]?.src },
                 };
-                handlePassportDetails(data, setFields);
+                handlePassportDetails(fields, data, setFields, profile.id);
               }}
             />
           </div>
@@ -388,8 +397,19 @@ export const ProfileForm = ({ profile }) => {
           >
             <DynamicImageSlider
               buttonAddDisabled={fields?.documents.length >= 4}
-              items={fields?.documents?.map?.(({ src, first }) => ({ src, first: !!first }))}
-              onChange={files => setFields({ ...fields, documents: files })}
+              items={fields?.documents?.map?.(({ src, first, id }) => ({
+                src,
+                first: !!first,
+                id,
+              }))}
+              // onChange={files => setFields({ ...fields, documents: files })}
+              onEditModalClose={files => {
+                const data = {
+                  ...fields,
+                  documents: files,
+                };
+                handleDocumentsImage(fields, data, setFields, profile.id);
+              }}
             />
           </div>
           <div
@@ -458,8 +478,19 @@ export const ProfileForm = ({ profile }) => {
           >
             <DynamicImageSlider
               buttonAddDisabled={fields?.departures.length >= 4}
-              items={fields?.departures?.map?.(({ src, first }) => ({ src, first: !!first }))}
-              onChange={files => setFields({ ...fields, departures: files })}
+              items={fields?.departures?.map?.(({ src, first, id }) => ({
+                src,
+                first: !!first,
+                id,
+              }))}
+              onEditModalClose={files =>
+                handleDeparturePhotos(
+                  fields,
+                  { ...fields, departures: files },
+                  setFields,
+                  profile.id,
+                )
+              }
             />
           </div>
           <SettingProfileTitles
@@ -572,11 +603,13 @@ export const ProfileForm = ({ profile }) => {
                   src: fields?.sportAchivments?.image,
                 },
               ]}
-              onChange={files =>
-                setFields({
-                  ...fields,
-                  sportAchivments: { ...fields?.sportAchivments, image: files?.[0]?.src },
-                })
+              onEditModalClose={files =>
+                handleAchievementData(
+                  fields,
+                  { ...fields, sportAchivments: { ...fields?.sportAchivments, image: files } },
+                  setFields,
+                  profile.id,
+                )
               }
             />
           </div>

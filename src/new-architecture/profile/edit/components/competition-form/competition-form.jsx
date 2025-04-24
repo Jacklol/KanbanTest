@@ -20,9 +20,9 @@ import {
 import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { getInitialFields, mapCompetitionToFields } from './helpers/competition.helpers';
-import { updateCompetition } from './services/competition.service';
+import { handleAttachments, updateCompetition } from './services/competition.service';
 
-const getSrc = (fields, key) => fields?.attachments?.find?.(att => att?.key === key)?.src;
+const getAttachment = (fields, key) => fields?.attachments?.find?.(att => att?.key === key);
 
 export const CompetitionForm = ({ competition }) => {
   const [fields, setFields] = useState();
@@ -63,6 +63,7 @@ export const CompetitionForm = ({ competition }) => {
   }, [fields, competition]);
 
   const { updateFunction: updateProfileFunction } = useProfile();
+  console.log('fields');
 
   const navigate = useNavigate();
 
@@ -99,6 +100,10 @@ export const CompetitionForm = ({ competition }) => {
 
   const setSecondaryPhoneEndTime = value =>
     setFields({ ...fields, contacts: { ...fields.contacts, secondaryPhoneEndTime: value?.hour } });
+
+  const updateAttachments = async data => {
+    await handleAttachments(competition, data, setFields);
+  };
 
   return (
     <>
@@ -241,7 +246,8 @@ export const CompetitionForm = ({ competition }) => {
                 {
                   label: 'Логотип',
                   key: 'logo',
-                  src: getSrc(fields, 'logo'),
+                  src: getAttachment(fields, 'logo')?.src,
+                  id: getAttachment(fields, 'logo')?.id,
                   crop: {
                     width: 130,
                     height: 130,
@@ -253,7 +259,8 @@ export const CompetitionForm = ({ competition }) => {
                 {
                   label: 'Открытка',
                   key: 'postcard',
-                  src: getSrc(fields, 'postcard'),
+                  src: getAttachment(fields, 'postcard')?.src,
+                  id: getAttachment(fields, 'postcard')?.id,
                   crop: {
                     width: 141,
                     height: 110,
@@ -262,14 +269,15 @@ export const CompetitionForm = ({ competition }) => {
                 {
                   label: 'Обложка',
                   key: 'banner',
-                  src: getSrc(fields, 'banner'),
+                  src: getAttachment(fields, 'banner')?.src,
+                  id: getAttachment(fields, 'banner')?.id,
                   crop: {
                     width: 320,
                     height: 183,
                   },
                 },
               ]}
-              onChange={files => setFields({ ...fields, attachments: files })}
+              onEditModalClose={files => updateAttachments({ ...fields, attachments: files })}
             />
           </div>
 
