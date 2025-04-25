@@ -1,7 +1,6 @@
 /* eslint-disable sonarjs/no-nested-template-literals */
 import { format } from 'date-fns';
-import { format as formatWithTz, toZonedTime } from 'date-fns-tz';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 
 import {
   blockTheAccountPageTimeData,
@@ -85,11 +84,6 @@ export const AccessSettingsTime = ({
     return entry ? entry[0] : '';
   };
 
-  const {
-    data: { allowanceGroup, object },
-    setData: setProfile,
-  } = useProfile();
-
   const initialStartDate = start || new Date(currentYear, currentMonth, currentDay);
 
   const initialEndDate = end || new Date(currentYear, currentMonth, currentDay);
@@ -146,13 +140,8 @@ export const AccessSettingsTime = ({
     const monthIdx = getMonthBack(month);
     const dayPadded = day.toString().padStart(2, '0');
     const monthPadded = monthIdx.toString().padStart(2, '0');
-    const isoString = `${year}-${monthPadded}-${dayPadded}T${timeObj.hour}:00Z`;
-    // if (!block) {
-    //   console.log('isoString', formatWithTz(isoString, 'yyyy-MM-dd HH:mm:00', timeZone));
-    // }
 
-    // return isoString;
-    return isoString;
+    return `${year}-${monthPadded}-${dayPadded}T${timeObj.hour}:00Z`;
   };
 
   const handleSubmit = () => {
