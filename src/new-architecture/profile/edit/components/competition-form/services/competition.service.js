@@ -11,66 +11,15 @@ import {
 } from '../../../../../../api/competition';
 import { urlToBlob } from '../../../../../utils/blob';
 
-// export const removeAttachments = async (cabinetId, type) => {
-//   const {
-//     data: { attachments },
-//   } = await getCompetitionCabinet({ id: cabinetId });
-
-//   const filtered = attachments?.filter?.(({ type: t }) => t === type);
-
-//   if (filtered?.length) {
-//     await Promise.all(filtered?.map(({ id }) => deleteCompetitionAttachment({ id })));
-//   }
-// };
-
-// const clearAllAttachments = async competitionId => {
-//   const types = ['LOGO', 'POSTCARD', 'BANNER', 'GALLERY'];
-//   await Promise.all(types.map(type => removeAttachments(competitionId, type)));
-// };
-
-// const uploadGalleryAttachments = async (competitionId, gallery) => {
-//   if (!gallery?.length) return;
-//   await Promise.all(
-//     gallery.map(async (image, index) => {
-//       if (image?.src) {
-//         const formData = new FormData();
-//         formData.append('file', await urlToBlob(image.src, index));
-//         formData.append('cabinetId', competitionId);
-//         formData.append('type', 'GALLERY');
-//         await addCompetitionAttachment(formData);
-//       }
-//     }),
-//   );
-// };
-
-// const uploadAttachments = async (competitionId, attachments) => {
-//   if (!attachments?.length) return;
-//   await Promise.all(
-//     attachments.map(async image => {
-//       if (image?.src) {
-//         const formData = new FormData();
-//         formData.append('file', await urlToBlob(image.src));
-//         formData.append('cabinetId', competitionId);
-//         formData.append('type', image.key?.toUpperCase());
-//         await addCompetitionAttachment(formData);
-//       }
-//     }),
-//   );
-// };
-
-export async function handleAttachments(defaultObject, fields, setFields) {
-  const {
-    data: { attachments: oldAttachments = [] },
-  } = await getCompetitionCabinet({ id: defaultObject?.id });
-
-  const newAttachments =
-    [
-      ...(fields?.attachments || []),
-      ...(fields.gallery.map(att => ({ ...att, type: 'GALLERY', id: att.id })) || []),
-    ] || [];
-
-  console.log('newAttachments', newAttachments);
-  console.log('oldAttachments', oldAttachments);
+export async function handleAttachments(oldFields, fields, setFields, id) {
+  const oldAttachments = [
+    ...(oldFields?.attachments || []),
+    ...(oldFields?.gallery?.map(att => ({ ...att, type: 'GALLERY', id: att.id })) || []),
+  ];
+  const newAttachments = [
+    ...(fields?.attachments || []),
+    ...(fields?.gallery?.map(att => ({ ...att, type: 'GALLERY', id: att.id })) || []),
+  ].filter(att => att?.src);
 
   const oldMap = new Map();
   oldAttachments.forEach(a => {
@@ -84,34 +33,16 @@ export async function handleAttachments(defaultObject, fields, setFields) {
   for (const newAtt of newAttachments) {
     const currentOldAtt = oldMap.get(newAtt.id);
 
-    if (!newAtt.src && currentOldAtt?.url) {
-      attachmentsToDelete.push(currentOldAtt);
-    }
-    if (newAtt.src && !currentOldAtt?.url) {
-      if (newAtt.src && newAtt.src.startsWith('blob:') && !currentOldAtt?.url) {
-        attachmentsToAdd.push(newAtt);
-      }
-      if (
-        newAtt.src &&
-        newAtt.src.startsWith('blob:') &&
-        currentOldAtt?.url?.startsWith('/uploads/')
-      ) {
-        attachmentsToUpdate.push({ ...newAtt, id: currentOldAtt.id });
-      }
+    if (newAtt.src && newAtt.src.startsWith('blob:') && !currentOldAtt?.src) {
+      attachmentsToAdd.push(newAtt);
+    } else if (newAtt.src && newAtt.src.startsWith('blob:') && currentOldAtt?.src !== newAtt.src) {
+      attachmentsToUpdate.push({ ...newAtt, id: currentOldAtt.id });
     }
   }
 
-  console.log('attachmentsToDelete', attachmentsToDelete);
-  console.log('oldMap', oldMap);
-
   for (const oldAtt of oldAttachments) {
-    const key = oldAtt.type === 'GALLERY' ? oldAtt.id : oldAtt.type;
-    const existsInNew = newAttachments.some(newAtt =>
-      newAtt.type === 'GALLERY'
-        ? newAtt.id === key
-        : newAtt.key && newAtt.key.toUpperCase() === key,
-    );
-    if (!existsInNew && !attachmentsToDelete.some(att => att.id === oldAtt.id)) {
+    const existsInNew = newAttachments.some(newAtt => newAtt?.id === oldAtt?.id);
+    if (!existsInNew && !attachmentsToDelete.some(att => att?.id === oldAtt?.id)) {
       attachmentsToDelete.push(oldAtt);
     }
   }
@@ -139,14 +70,13 @@ export async function handleAttachments(defaultObject, fields, setFields) {
       try {
         const formData = new FormData();
         formData.append('file', await urlToBlob(image.src));
-        formData.append('cabinetId', defaultObject?.id);
+        formData.append('cabinetId', id);
         formData.append('type', image?.type || image.key.toUpperCase());
         const { data } = await addCompetitionAttachment(formData);
+
         const newImage = {
-          src: data.url,
+          ...image,
           id: data.id,
-          key: data.type,
-          first: data.priority === 1 || data.type === 'logo',
         };
         if (image.type === 'GALLERY')
           setFields(prev => ({
@@ -170,18 +100,13 @@ export async function handleAttachments(defaultObject, fields, setFields) {
         const formData = new FormData();
 
         formData.append('file', await urlToBlob(image.src));
-        formData.append('cabinetId', defaultObject?.id);
-        formData.append(
-          'type',
-          typeof image?.key === 'number' ? 'GALLERY' : image.key.toUpperCase(),
-        );
+        formData.append('cabinetId', id);
+        formData.append('type', image?.type === 'GALLERY' ? 'GALLERY' : image.key.toUpperCase());
 
         const { data } = await updateCompetitionAttachment({ id: image.id, data: formData });
         const newImage = {
-          src: data.url,
+          ...image,
           id: data.id,
-          key: data.type,
-          first: data.priority === 1 || data.type === 'logo',
         };
         if (image.type === 'GALLERY') {
           setFields(prev => ({
@@ -237,14 +162,14 @@ const updateCabinetAndContacts = async (competitionId, fields, contactId) => {
   ]);
 };
 
-export const updateCompetition = async (dispatch, competition, fields) => {
+export const updateCompetition = async (competition, fields) => {
   try {
     const { id: competitionId, contacts } = competition;
     // await clearAllAttachments(competitionId);
     // await uploadGalleryAttachments(competitionId, fields.gallery);
     // await uploadAttachments(competitionId, fields.attachments);
     await updateCabinetAndContacts(competitionId, fields, contacts.id);
-    await dispatch(getCompetitionCabinet({ id: competitionId }));
+    // await dispatch(getCompetitionCabinet({ id: competitionId }));
   } catch (error) {
     console.error(error);
   }

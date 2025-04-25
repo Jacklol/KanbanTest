@@ -63,7 +63,7 @@ export const CompetitionForm = ({ competition }) => {
   }, [fields, competition]);
 
   const { updateFunction: updateProfileFunction } = useProfile();
-  console.log('fields');
+  console.log('fields', fields);
 
   const navigate = useNavigate();
 
@@ -102,7 +102,7 @@ export const CompetitionForm = ({ competition }) => {
     setFields({ ...fields, contacts: { ...fields.contacts, secondaryPhoneEndTime: value?.hour } });
 
   const updateAttachments = async data => {
-    await handleAttachments(competition, data, setFields);
+    await handleAttachments(fields, data, setFields, competition?.id);
   };
 
   return (
@@ -146,7 +146,7 @@ export const CompetitionForm = ({ competition }) => {
           onClick={async () => {
             if (!isLoading) {
               setIsLoading(true);
-              await updateCompetition(dispatch, competition, {
+              await updateCompetition(competition, {
                 ...fields,
                 contacts: {
                   ...fields.contacts,
@@ -305,8 +305,8 @@ export const CompetitionForm = ({ competition }) => {
             }}
           >
             <DynamicImageSlider
-              items={fields?.gallery?.map(({ src, first }) => ({ src, first: !!first }))}
-              onChange={files => setFields({ ...fields, gallery: files })}
+              items={fields?.gallery?.map(({ src, first, id }) => ({ src, first: !!first, id }))}
+              onEditModalClose={files => updateAttachments({ ...fields, gallery: files })}
             />
           </div>
 

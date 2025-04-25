@@ -1,96 +1,172 @@
-/* import { addCompetitionAttachment } from '../../../../../../actions/competition'; */
-/* import { getGuideCabinet } from '../../../../../../actions/guide/thunks'; */
+/* eslint-disable unicorn/no-array-for-each */
+/* eslint-disable no-await-in-loop */
+/* eslint-disable no-restricted-syntax */
 import {
   addGuideAttachment,
   deleteGuideAttachment,
-  getGuideCabinet,
+  updateGuideAttachment,
   updateGuideCabinet,
   updateGuidesContacts,
 } from '../../../../../../api/guide';
 import { urlToBlob } from '../../../../../utils/blob';
-// TODO
-export const removeAttachments = async (eventId, type) => {
-  const {
-    data: { attachments },
-  } = await getGuideCabinet({ id: eventId });
 
-  const filtered = attachments?.filter?.(({ type: t }) => t === type);
+export async function handleAttachments(oldFields, fields, setFields, id) {
+  const oldAttachments = [
+    ...(oldFields?.attachments || []),
+    ...(oldFields?.gallery?.map(att => ({ ...att, type: 'GALLERY', id: att.id })) || []),
+  ];
+  const newAttachments = [
+    ...(fields?.attachments || []),
+    ...(fields?.gallery?.map(att => ({ ...att, type: 'GALLERY', id: att.id })) || []),
+  ].filter(att => att?.src);
 
-  if (filtered?.length) {
-    await Promise.all(filtered?.map(({ id }) => deleteGuideAttachment({ id })));
+  const oldMap = new Map();
+  oldAttachments.forEach(a => {
+    oldMap.set(a.id, a);
+  });
+
+  const attachmentsToAdd = [];
+  const attachmentsToUpdate = [];
+  const attachmentsToDelete = [];
+
+  for (const newAtt of newAttachments) {
+    const currentOldAtt = oldMap.get(newAtt.id);
+
+    if (newAtt.src && newAtt.src.startsWith('blob:') && !currentOldAtt?.src) {
+      attachmentsToAdd.push(newAtt);
+    } else if (newAtt.src && newAtt.src.startsWith('blob:') && currentOldAtt?.src !== newAtt.src) {
+      attachmentsToUpdate.push({ ...newAtt, id: currentOldAtt.id });
+    }
   }
-};
 
-export const updateGuide = async (dispatch, guide, fields) => {
+  for (const oldAtt of oldAttachments) {
+    const existsInNew = newAttachments.some(newAtt => newAtt?.id === oldAtt?.id);
+    if (!existsInNew && !attachmentsToDelete.some(att => att?.id === oldAtt?.id)) {
+      attachmentsToDelete.push(oldAtt);
+    }
+  }
+
+  for (const { id, type } of attachmentsToDelete) {
+    try {
+      await deleteGuideAttachment({ id });
+      if (type === 'GALLERY')
+        setFields(prev => ({
+          ...prev,
+          gallery: prev.gallery.filter(att => att.id !== id),
+        }));
+      else
+        setFields(prev => ({
+          ...prev,
+          attachments: prev.attachments.filter(att => att.id !== id),
+        }));
+    } catch (error) {
+      console.error(`Ошибка при удалении прикрепления ${id}:`, error);
+    }
+  }
+
+  for (const image of attachmentsToAdd) {
+    if (image?.src) {
+      try {
+        const formData = new FormData();
+        formData.append('file', await urlToBlob(image.src));
+        formData.append('cabinetId', id);
+        formData.append('type', image?.type || image.key.toUpperCase());
+        const { data } = await addGuideAttachment(formData);
+
+        const newImage = {
+          ...image,
+          id: data.id,
+        };
+        if (image.type === 'GALLERY')
+          setFields(prev => ({
+            ...prev,
+            gallery: [...prev.gallery, newImage],
+          }));
+        else
+          setFields(prev => ({
+            ...prev,
+            attachments: [...prev.attachments, newImage],
+          }));
+      } catch (error) {
+        console.error('Ошибка при добавлении прикрепления:', error);
+      }
+    }
+  }
+
+  for (const image of attachmentsToUpdate) {
+    if (image?.src) {
+      try {
+        const formData = new FormData();
+
+        formData.append('file', await urlToBlob(image.src));
+        formData.append('cabinetId', id);
+        formData.append('type', image?.type === 'GALLERY' ? 'GALLERY' : image.key.toUpperCase());
+
+        const { data } = await updateGuideAttachment({ id: image.id, data: formData });
+        const newImage = {
+          ...image,
+          id: data.id,
+        };
+        if (image.type === 'GALLERY') {
+          setFields(prev => ({
+            ...prev,
+            gallery: prev.gallery.map(item => (item.id === image.id ? newImage : item)),
+          }));
+        } else {
+          setFields(prev => ({
+            ...prev,
+            attachments: prev.attachments.map(item => (item.id === image.id ? newImage : item)),
+          }));
+        }
+      } catch (error) {
+        console.error(`Ошибка при обновлении прикрепления ${image.id}:`, error);
+      }
+    }
+  }
+}
+
+export async function updateGuideCabinetService(guideId, fields) {
+  return updateGuideCabinet({
+    data: {
+      name: fields?.name,
+      description: fields?.description,
+    },
+    id: guideId,
+  });
+}
+
+export async function updateGuideContactsService(contactId, contactFields) {
+  return updateGuidesContacts({
+    id: contactId,
+    contactsData: {
+      country: contactFields?.country,
+      region: contactFields?.region,
+      district: contactFields?.district,
+      street: contactFields?.street,
+      town: contactFields?.town,
+      mainPhone: contactFields?.mainPhone,
+      mainPhoneStartTime: contactFields?.mainPhoneStartTime,
+      mainPhoneEndTime: contactFields?.mainPhoneEndTime,
+      secondaryPhone: contactFields?.secondaryPhone,
+      secondaryPhoneStartTime: contactFields?.secondaryPhoneStartTime,
+      secondaryPhoneEndTime: contactFields?.secondaryPhoneEndTime,
+      email: contactFields?.email,
+      whatsAppLink: contactFields?.whatsAppLink,
+      telegramLink: contactFields?.telegramLink,
+      viberLink: contactFields?.viberLink,
+      socialPageLink: contactFields?.socialPageLink,
+      websiteLink: contactFields?.websiteLink,
+      secondaryWebsiteLink: contactFields?.secondaryWebsiteLink,
+      coordinates: contactFields?.coordinates?.split(',')?.map(i => i.trim()),
+    },
+  });
+}
+
+export const updateGuide = async (guide, fields) => {
   try {
-    await Promise.all(
-      ['LOGO', 'POSTCARD', 'BANNER', 'GALLERY'].map(type => removeAttachments(guide?.id, type)),
-    );
-
-    if (fields?.gallery?.length) {
-      await Promise.all(
-        fields?.gallery?.map(async (image, index) => {
-          if (image?.src) {
-            const formData = new FormData();
-            formData.append('file', await urlToBlob(image?.src, index));
-            formData.append('cabinetId', guide?.id);
-            formData.append('type', 'GALLERY');
-            await addGuideAttachment(formData);
-          }
-        }),
-      );
-    }
-
-    if (fields?.attachments?.length) {
-      await Promise.all(
-        fields?.attachments.map(async image => {
-          if (image?.src) {
-            const formData = new FormData();
-            formData.append('file', await urlToBlob(image?.src));
-            formData.append('cabinetId', guide?.id);
-            formData.append('type', image?.key?.toUpperCase());
-            await addGuideAttachment(formData);
-          }
-        }),
-      );
-    }
-
-    await Promise.all([
-      updateGuideCabinet({
-        data: {
-          name: fields?.name,
-          description: fields?.description,
-        },
-        id: guide?.id,
-      }),
-      updateGuidesContacts({
-        id: guide?.contact?.id,
-        contactsData: {
-          country: fields?.contact?.country,
-          region: fields?.contact?.region,
-          district: fields?.contact?.district,
-          street: fields?.contact?.street,
-          town: fields?.contact?.town,
-          mainPhone: fields?.contact?.mainPhone,
-          mainPhoneStartTime: fields?.contact?.mainPhoneStartTime,
-          mainPhoneEndTime: fields?.contact?.mainPhoneEndTime,
-          secondaryPhone: fields?.contact?.secondaryPhone,
-          secondaryPhoneStartTime: fields?.contact?.secondaryPhoneStartTime,
-          secondaryPhoneEndTime: fields?.contact?.secondaryPhoneEndTime,
-          email: fields?.contact?.email,
-          whatsAppLink: fields?.contact?.whatsAppLink,
-          telegramLink: fields?.contact?.telegramLink,
-          viberLink: fields?.contact?.viberLink,
-          socialPageLink: fields?.contact?.socialPageLink,
-          websiteLink: fields?.contact?.websiteLink,
-          secondaryWebsiteLink: fields?.contact?.secondaryWebsiteLink,
-          coordinates: fields?.contact?.coordinates?.split(',')?.map(i => i?.trim?.()),
-        },
-      }),
-    ]);
-
-    await dispatch(getGuideCabinet({ id: guide?.id }));
-  } catch {
-    console.error('error');
+    await updateGuideCabinetService(guide?.id, fields);
+    await updateGuideContactsService(guide?.contact?.id, fields.contact);
+  } catch (error) {
+    console.error(error);
   }
 };
