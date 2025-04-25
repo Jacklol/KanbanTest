@@ -7,22 +7,12 @@ import { Picker } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
 
-export const AccessSettingsPeriod = ({ pauseType }) => {
+export const AccessSettingsPeriod = ({ pauseType, updateAllowance }) => {
   const [show, setShow] = useState(false);
 
   const {
     data: { allowanceGroup },
-    setData: setProfile,
   } = useProfile();
-
-  const setAllownaceGroup = payload => {
-    setProfile({
-      allowanceGroup: {
-        ...allowanceGroup,
-        ...payload,
-      },
-    });
-  };
 
   const { prefDeparture, isPrefDeparture, isPause, pause } = allowanceGroup || {};
 
@@ -56,8 +46,8 @@ export const AccessSettingsPeriod = ({ pauseType }) => {
             toggle={pauseType ? isPause : isPrefDeparture}
             setToggle={
               pauseType
-                ? isPause => setAllownaceGroup({ isPause })
-                : isPrefDeparture => setAllownaceGroup({ isPrefDeparture })
+                ? isPause => updateAllowance({ isPause })
+                : isPrefDeparture => updateAllowance({ isPrefDeparture })
             }
           />
         </div>
@@ -125,7 +115,7 @@ export const AccessSettingsPeriod = ({ pauseType }) => {
             data={{
               prefDeparture: period.period,
             }}
-            onChange={({ prefDeparture }) => setAllownaceGroup({ prefDeparture })}
+            onChange={({ prefDeparture }) => updateAllowance({ prefDeparture })}
             value={{
               prefDeparture,
             }}
@@ -197,7 +187,7 @@ export const AccessSettingsPeriod = ({ pauseType }) => {
             data={{
               pause: period.period,
             }}
-            onChange={({ pause }) => setAllownaceGroup({ pause })}
+            onChange={({ pause }) => updateAllowance({ pause })}
             value={{
               pause,
             }}
