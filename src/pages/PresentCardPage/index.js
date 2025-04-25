@@ -120,7 +120,9 @@ export const PresentCardPage = () => {
         ? date.getFullYear() + 1
         : card?.activeDate === '2 года'
           ? date.getFullYear() + 2
-          : date.getFullYear(),
+          : card?.activeDate === '5 лет'
+            ? date.getFullYear() + 5
+            : date.getFullYear(),
     [card],
   );
   const [values, setValues] = useState({

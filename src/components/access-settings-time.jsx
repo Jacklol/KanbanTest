@@ -9,7 +9,6 @@ import {
   timeDate,
 } from '../constants/Component';
 import { px } from '../constants/Px';
-import { useProfile } from '../new-architecture/profile/hooks';
 import { DatePicker } from './date-picker';
 import { Switch } from './switch';
 
