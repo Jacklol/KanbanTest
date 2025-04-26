@@ -219,6 +219,12 @@ function mapReservations(data) {
 }
 
 export const ReservationPages = () => {
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, []);
   const {
     setData: setBooking,
     data: {
