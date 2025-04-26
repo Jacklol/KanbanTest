@@ -2322,6 +2322,7 @@ export const SectorSelection = () => {
         getReservationItem={getReservationItem}
         presettedDate={presettedDate}
         setPresettedDate={setPresettedDate}
+        freezoneAndIceReservations={freezoneAndIceReservations}
       />
       {sortShow === true ? (
         <DraggableModal
