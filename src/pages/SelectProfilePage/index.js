@@ -59,8 +59,6 @@ export const SelectProfile = () => {
   function onClickButtonClose() {
     setShowAlert(false);
   }
-  console.log('profile', profile);
-  console.log('activeId', activeId);
 
   const ACTIVE_ID = 100_000_000;
 
@@ -104,8 +102,6 @@ export const SelectProfile = () => {
     navigate('/');
   };
 
-  console.log('profile', PROFILE);
-
   const onClickButtonEnter = () => {
     dispatch(addActiveObjectId({ id: active }));
     const device = /mobi|android/i.test(navigator.userAgent) ? 'mobile' : 'web';
@@ -142,18 +138,30 @@ export const SelectProfile = () => {
 
   useEffect(() => {
     setIsLoading(true);
-    if (profile?.id) {
-      if (activeId && activeId !== ACTIVE_ID && activeType === profileTypes.ADMINISTERED_PROFILE)
-        dispatch(getProfileById({ id: activeId }));
-      Promise.all([
-        dispatch(getEvents({ profileId: profile?.id })),
-        dispatch(getCompetitionCabinetByProfile({ id: profile?.id })),
-        dispatch(getGuideCabinetByProfile({ id: profile?.id })),
-      ]).finally(() => setIsLoading(false));
-    } else {
-      dispatch(getProfile());
-      setIsLoading(false);
-    }
+    const fetchData = async () => {
+      try {
+        if (profile?.id) {
+          if (
+            activeId &&
+            activeId !== ACTIVE_ID &&
+            activeType === profileTypes.ADMINISTERED_PROFILE
+          )
+            await dispatch(getProfileById({ id: activeId }));
+          dispatch(getEvents({ profileId: profile?.id }));
+          dispatch(getCompetitionCabinetByProfile({ id: profile?.id }));
+          dispatch(getGuideCabinetByProfile({ id: profile?.id }));
+        } else {
+          await dispatch(getProfile());
+        }
+      } catch {
+        dispatch(logout());
+        navigate('/');
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchData();
   }, [profile?.id, dispatch]);
 
   return (
