@@ -88,7 +88,14 @@ export const CompetitionRegistrationPage = () => {
               <p style={{ fontSize: px(32), lineHeight: px(43), textAlign: 'center' }}>
                 Регистрация
               </p>
-              <p style={{ fontSize: px(15), lineHeight: px(20), textAlign: 'center' }}>
+              <p
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  fontWeight: 400,
+                  textAlign: 'center',
+                }}
+              >
                 Мастерство. Достижения. Слава
               </p>
             </div>
@@ -113,60 +120,131 @@ export const CompetitionRegistrationPage = () => {
                         alt="card"
                         style={{ width: px(270), height: px(218), objectFit: 'cover' }}
                       />
-                      <span
+                      <div
                         style={{
-                          position: 'absolute',
-                          top: px(105),
-                          left: px(30),
-                          color: 'white',
-                          fontSize: px(32),
-                          lineHeight: px(43),
-                        }}
-                      >
-                        {year}
-                      </span>
-                      <span
-                        style={{
-                          position: 'absolute',
-                          top: px(167),
-                          left: px(12),
-                          color: 'white',
-                          fontSize: px(20),
-                          lineHeight: px(26),
-                          minWidth: px(33),
                           textAlign: 'center',
-                        }}
-                      >
-                        {days || '000'}
-                      </span>
-                      <span
-                        style={{
                           position: 'absolute',
-                          top: px(167),
-                          left: px(53),
-                          color: 'white',
-                          fontSize: px(20),
-                          lineHeight: px(26),
-                          minWidth: px(22),
-                          textAlign: 'center',
+                          bottom: px(14),
+                          left: px(10),
+                          display: 'grid',
+                          gridTemplateRows: 'max-content max-content max-content',
+                          justifyContent: 'center',
                         }}
                       >
-                        {hours || '00'}
-                      </span>
-                      <span
-                        style={{
-                          position: 'absolute',
-                          top: px(167),
-                          left: px(90),
-                          color: 'white',
-                          fontSize: px(20),
-                          lineHeight: px(26),
-                          minWidth: px(22),
-                          textAlign: 'center',
-                        }}
-                      >
-                        {minutes || '00'}
-                      </span>
+                        <span
+                          style={{
+                            color: 'white',
+                            fontSize: px(32),
+                            lineHeight: px(43),
+                            fontWeight: 300,
+                            marginBottom: px(8),
+                          }}
+                        >
+                          {year}
+                        </span>
+                        <span
+                          style={{
+                            font: px(10),
+                            color: 'white',
+                            opacity: 0.5,
+                            fontWeight: 300,
+                          }}
+                        >
+                          ДО НАЧАЛА ОСТАЛОСЬ
+                        </span>
+                        <div
+                          style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'max-content max-content max-content',
+                            gap: px(10),
+                          }}
+                        >
+                          <div
+                            style={{
+                              display: 'grid',
+                              gridTemplateRows: 'max-content max-content max-content',
+                            }}
+                          >
+                            <span
+                              style={{
+                                color: 'white',
+                                fontSize: px(20),
+                                lineHeight: px(26),
+                                minWidth: px(33),
+                                textAlign: 'center',
+                              }}
+                            >
+                              {days || '000'}
+                            </span>
+                            <div
+                              style={{
+                                font: px(10),
+                                color: 'white',
+                                opacity: 0.5,
+                                fontWeight: 300,
+                              }}
+                            >
+                              дней
+                            </div>
+                          </div>
+                          <div
+                            style={{
+                              display: 'grid',
+                              gridTemplateRows: 'max-content max-content max-content',
+                            }}
+                          >
+                            <span
+                              style={{
+                                color: 'white',
+                                fontSize: px(20),
+                                lineHeight: px(26),
+                                minWidth: px(23),
+                                textAlign: 'center',
+                              }}
+                            >
+                              {hours || '00'}
+                            </span>
+                            <div
+                              style={{
+                                font: px(10),
+                                color: 'white',
+                                opacity: 0.5,
+                                fontWeight: 300,
+                              }}
+                            >
+                              часов
+                            </div>
+                          </div>
+                          <div
+                            style={{
+                              display: 'grid',
+                              gridTemplateRows: 'max-content max-content max-content',
+                            }}
+                          >
+                            <span
+                              style={{
+                                color: 'white',
+                                fontSize: px(20),
+                                lineHeight: px(26),
+                                minWidth: px(23),
+                                textAlign: 'center',
+                              }}
+                            >
+                              {minutes || '00'}
+                            </span>
+                            <div
+                              style={{
+                                font: px(10),
+                                color: 'white',
+                                opacity: 0.5,
+                                fontWeight: 300,
+                              }}
+                            >
+                              минут
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </SwiperSlide>
                 );
@@ -182,11 +260,19 @@ export const CompetitionRegistrationPage = () => {
               </p>
             </div>
 
-            <div style={{ marginBottom: px(10) }}>
+            <div style={{ marginBottom: px(16) }}>
               <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                 Место проведения
               </p>
-              {competitions && <TruncatedComponent text={currentCompetition?.placeDescription} />}
+              {competitions && (
+                <TruncatedComponent
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(18),
+                  }}
+                  text={currentCompetition?.placeDescription}
+                />
+              )}
             </div>
 
             <div style={{ marginBottom: px(10) }}>
@@ -225,7 +311,7 @@ export const CompetitionRegistrationPage = () => {
                               style={{
                                 fontSize: px(15),
                                 lineHeight: px(20),
-                                paddingBottom: px(20),
+                                paddingBottom: px(14),
                                 fontWeight: 400,
                               }}
                               className="font-normal  opacity-50"
@@ -262,9 +348,17 @@ export const CompetitionRegistrationPage = () => {
               </div>
             </div>
 
-            <div style={{ marginBottom: px(10) }}>
+            <div style={{ marginBottom: px(13) }}>
               <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Организаторы</p>
-              {competitions && <TruncatedComponent text={currentCompetition?.sponsors} />}
+              {competitions && (
+                <TruncatedComponent
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(18),
+                  }}
+                  text={currentCompetition?.sponsors}
+                />
+              )}
             </div>
 
             <div className="flex items-center justify-between" style={{ marginBottom: px(10) }}>
@@ -495,33 +589,19 @@ export const CompetitionRegistrationPage = () => {
               </>
             )}
 
-            <div style={{ marginBottom: px(10) }}>
+            <div style={{ marginBottom: px(14) }}>
               <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                 Количество участников
               </p>
-              {competitions && <TruncatedComponent text={currentCompetition?.perticipantsNumber} />}
-              {/* {competitions && (
-              <TruncatedText
-                data={{
-                  textBefore:
-                    currentCompetition?.perticipantsNumber &&
-                    `${currentCompetition?.perticipantsNumber
-                      ?.replace('\n', '&#10;')
-                      ?.slice(0, 75)}`,
-                  textAfter: currentCompetition?.perticipantsNumber.replace('\n', '&#10;'),
-                  lines: 3,
-                  textLength: 75,
-                }}
-                className="break-words"
-                style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  fontWeight: 400,
-                  whiteSpace: 'pre-wrap',
-                  overflowWrap: 'break-word',
-                }}
-              />
-            )} */}
+              {competitions && (
+                <TruncatedComponent
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(18),
+                  }}
+                  text={currentCompetition?.perticipantsNumber}
+                />
+              )}
             </div>
 
             <div style={{ marginBottom: px(10) }}>
@@ -538,33 +618,29 @@ export const CompetitionRegistrationPage = () => {
               </p>
             </div>
 
-            <div style={{ marginBottom: px(10) }}>
+            <div style={{ marginBottom: px(17) }}>
               <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Призовой фонд</p>
-              {competitions && <TruncatedComponent text={currentCompetition?.prizePool} />}
-              {/* <TruncatedText
-                data={{
-                  textBefore:
-                    currentCompetition?.prizePool &&
-                    `${currentCompetition?.prizePool?.replace('\n', '&#10;')?.slice(0, 75)}`,
-                  textAfter: currentCompetition?.prizePool.replace('\n', '&#10;'),
-                  lines: 3,
-                  textLength: 75,
-                }}
-                className="break-words"
-                style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  fontWeight: 400,
-                  whiteSpace: 'pre-wrap',
-                  overflowWrap: 'break-word',
-                }}
-              /> */}
+              {competitions && (
+                <TruncatedComponent
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(18),
+                  }}
+                  text={currentCompetition?.prizePool}
+                />
+              )}
             </div>
 
-            <div style={{ paddingBottom: px(20) }}>
+            <div style={{ paddingBottom: px(28) }}>
               <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Сумма взносов</p>
               {competitions && (
-                <TruncatedComponent text={currentCompetition?.contributionsAmount} />
+                <TruncatedComponent
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(18),
+                  }}
+                  text={currentCompetition?.contributionsAmount}
+                />
               )}
             </div>
           </div>
@@ -758,7 +834,15 @@ export const CompetitionRegistrationPage = () => {
                         >
                           1. Календарь
                         </p>
-                        {competitions && <TruncatedComponent text={currentCompetition?.rules[0]} />}
+                        {competitions && (
+                          <TruncatedComponent
+                            style={{
+                              fontSize: px(15),
+                              lineHeight: px(18),
+                            }}
+                            text={currentCompetition?.rules[0]}
+                          />
+                        )}
                       </div>
 
                       <div>
@@ -772,7 +856,15 @@ export const CompetitionRegistrationPage = () => {
                         >
                           2. Основные положения
                         </p>
-                        {competitions && <TruncatedComponent text={currentCompetition?.rules[1]} />}
+                        {competitions && (
+                          <TruncatedComponent
+                            style={{
+                              fontSize: px(15),
+                              lineHeight: px(18),
+                            }}
+                            text={currentCompetition?.rules[1]}
+                          />
+                        )}
                       </div>
 
                       <div>
@@ -786,7 +878,15 @@ export const CompetitionRegistrationPage = () => {
                         >
                           3. Регистрация. Взносы
                         </p>
-                        {competitions && <TruncatedComponent text={currentCompetition?.rules[2]} />}
+                        {competitions && (
+                          <TruncatedComponent
+                            style={{
+                              fontSize: px(15),
+                              lineHeight: px(18),
+                            }}
+                            text={currentCompetition?.rules[2]}
+                          />
+                        )}
                       </div>
 
                       <div>
@@ -800,7 +900,15 @@ export const CompetitionRegistrationPage = () => {
                         >
                           4. Результаты
                         </p>
-                        {competitions && <TruncatedComponent text={currentCompetition?.rules[3]} />}
+                        {competitions && (
+                          <TruncatedComponent
+                            style={{
+                              fontSize: px(15),
+                              lineHeight: px(18),
+                            }}
+                            text={currentCompetition?.rules[3]}
+                          />
+                        )}
                       </div>
 
                       <div>
@@ -814,7 +922,15 @@ export const CompetitionRegistrationPage = () => {
                         >
                           5. Рейтинг команд
                         </p>
-                        {competitions && <TruncatedComponent text={currentCompetition?.rules[4]} />}
+                        {competitions && (
+                          <TruncatedComponent
+                            style={{
+                              fontSize: px(15),
+                              lineHeight: px(18),
+                            }}
+                            text={currentCompetition?.rules[4]}
+                          />
+                        )}
                       </div>
 
                       <div>
@@ -828,7 +944,15 @@ export const CompetitionRegistrationPage = () => {
                         >
                           6. Основные правила
                         </p>
-                        {competitions && <TruncatedComponent text={currentCompetition?.rules[5]} />}
+                        {competitions && (
+                          <TruncatedComponent
+                            style={{
+                              fontSize: px(15),
+                              lineHeight: px(18),
+                            }}
+                            text={currentCompetition?.rules[5]}
+                          />
+                        )}
                       </div>
 
                       <div>
@@ -842,7 +966,15 @@ export const CompetitionRegistrationPage = () => {
                         >
                           7. Нарушения правил
                         </p>
-                        {competitions && <TruncatedComponent text={currentCompetition?.rules[6]} />}
+                        {competitions && (
+                          <TruncatedComponent
+                            style={{
+                              fontSize: px(15),
+                              lineHeight: px(18),
+                            }}
+                            text={currentCompetition?.rules[6]}
+                          />
+                        )}
                       </div>
                     </div>
                   ),

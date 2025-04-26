@@ -100,7 +100,7 @@ export const ReservationStatusCard = ({ reserve }) => {
       <p
         style={{
           marginTop: px(24),
-          marginBottom: px(30),
+          marginBottom: px(27),
           fontSize: px(10),
           lineHeight: px(14),
           color: '#ffffff',
@@ -130,7 +130,6 @@ export const ReservationStatusCard = ({ reserve }) => {
         <div>
           <p
             style={{
-              marginTop: px(22),
               marginBottom: px(10),
               fontSize: px(10),
               lineHeight: px(14),
@@ -154,7 +153,7 @@ export const ReservationStatusCard = ({ reserve }) => {
                 width: px(21),
                 height: px(28),
               }}
-              style={{ margin: '0 auto' }}
+              style={{ margin: '0 auto', height: px(60), width: px(60) }}
               className={isGuestBlocked ? '!bg-[#F81902]' : 'text-[#0A84FE]'}
             />
           </div>
@@ -173,7 +172,7 @@ export const ReservationStatusCard = ({ reserve }) => {
           >
             АКЦИИ И НОВОСТИ
           </p>
-          <div style={{ marginBottom: px(26) }} className="flex justify-center">
+          <div style={{ marginBottom: px(21) }} className="flex justify-center">
             <Icon
               viewBox="0 0 19.901 22.643"
               width={px(34, 17)}
@@ -182,6 +181,18 @@ export const ReservationStatusCard = ({ reserve }) => {
               fill="#39ca1c"
             />
           </div>
+          <p
+            style={{
+              marginBottom: px(11),
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: '#ffffff',
+              opacity: 0.5,
+              textAlign: 'center',
+            }}
+          >
+            КОНТАКТЫ
+          </p>
           <div
             className="flex flex-wrap content-between justify-between"
             style={{
@@ -500,9 +511,10 @@ export const ReservationStatusCard = ({ reserve }) => {
                 lineHeight: px(27),
                 color: '#ffffff',
                 opacity: 0.5,
+                fontWeight: 400,
               }}
             >
-              <span>{reserve.refundAmountPersentahe ?? 0}</span>
+              <span>{reserve.refundAmountPersentahe.replace('%', '') ?? 0}</span>
               <span
                 style={{ fontSize: px(6), lineHeight: px(19), fontWeight: 400, color: '#05FCDD' }}
               >
@@ -529,7 +541,8 @@ export const ReservationStatusCard = ({ reserve }) => {
             marginBottom: px(15),
             fontSize: px(20),
             lineHeight: px(27),
-            color: '#ffffff',
+            color: '#FF0A0A',
+            fontWeight: 400,
             opacity: 0.5,
           }}
         >

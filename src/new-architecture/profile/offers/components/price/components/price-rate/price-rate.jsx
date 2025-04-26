@@ -23,8 +23,9 @@ export const calculatePriceWithDiscount = (currentDiscountGroup, cost, priceInfo
     return discountedValue + objectPrice;
   };
 
-  const baseObjectPrice = +priceInfo.cost;
-  const objectDiscount = cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1;
+  const baseObjectPrice = +(priceInfo?.cost || 0);
+  const objectDiscount =
+    cost && typeof cost === 'string' && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1;
 
   const objectPrice = baseObjectPrice * objectDiscount;
 

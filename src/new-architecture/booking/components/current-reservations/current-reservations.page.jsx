@@ -215,6 +215,8 @@ export const CurrentReservations = () => {
           <ClosePopupLine
             stroke="#FFF"
             style={{
+              position: 'fixed',
+              top: 0,
               paddingTop: px(10),
               paddingBottom: px(10),
               height: px(0),
@@ -226,7 +228,12 @@ export const CurrentReservations = () => {
         <div style={{ height: '100dvh', overflowY: 'scroll' }}>
           <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
             <div
-              style={{ paddingTop: px(14), marginBottom: px(14) }}
+              style={{
+                marginBottom: px(14),
+                marginTop: px(13),
+                zIndex: 20_000,
+                position: 'relative',
+              }}
               className="flex justify-between"
             >
               <button type="button" onClick={onClickChair}>
@@ -239,6 +246,10 @@ export const CurrentReservations = () => {
               </button>
               <button
                 type="button"
+                style={{
+                  position: 'relative',
+                  zIndex: 20_000,
+                }}
                 onClick={() => {
                   moveToReservationsPage();
                 }}
@@ -269,6 +280,7 @@ export const CurrentReservations = () => {
               ownerView
               onController={setController}
               horizontal
+              isOnlyMonthInTitle
             />
           </div>
           <section style={{ marginTop: px(18) }} className="home__ad home__ad--2">

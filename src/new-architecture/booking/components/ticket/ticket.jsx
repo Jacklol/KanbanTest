@@ -22,6 +22,7 @@ export const Tiket = () => {
   } = useBooking();
 
   const activeId = useSelector(authActiveIdSelector);
+  console.log('reservationFromId', reservationFromId?.status);
 
   const isCurrentObjectReservation =
     activeId === reservationFromId?.sections?.[0]?.location.eventId;
@@ -60,6 +61,8 @@ export const Tiket = () => {
   const confirmStatus = scanner ? scannerConfirmStatus : defaultConfirmStatus;
 
   const rejectStatus = scanner ? !scannerConfirmStatus : !defaultConfirmStatus;
+
+  const isAnotherObject = scanner && !isCurrentObjectReservation;
 
   return (
     <main>
@@ -163,10 +166,11 @@ export const Tiket = () => {
               }}
             >
               <div
-                className="flex items-center justify-center shadow-md"
+                className="flex items-center justify-center "
                 style={{
                   width: px(45),
                   height: px(45),
+                  boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.16)',
                   borderRadius: px(15),
                 }}
               >
@@ -207,12 +211,13 @@ export const Tiket = () => {
               <Banner style={{ padding: `${px(10)} 0`, height: 'max-content' }} />
             </div>
             <div className="flex justify-center">
-              {isUserOwnerObject === true && (
+              {(isUserOwnerObject || scanner) && reservationFromId?.status && (
                 <div>
                   {confirmStatus && (
                     <div
-                      className="flex items-center justify-center shadow-md"
+                      className="flex items-center justify-center "
                       style={{
+                        boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.16)',
                         width: px(130),
                         height: px(130),
                         borderRadius: px(15),
@@ -228,8 +233,9 @@ export const Tiket = () => {
                   )}
                   {rejectStatus && (
                     <div
-                      className="flex flex-col items-center justify-center shadow-md"
+                      className="flex flex-col items-center justify-center"
                       style={{
+                        boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.16)',
                         width: px(130),
                         height: px(130),
                         borderRadius: px(15),
@@ -249,7 +255,9 @@ export const Tiket = () => {
                           lineHeight: px(18),
                         }}
                       >
-                        ОТМЕНА ИЛИ ОТКАЗ В ЗАЕЗДЕ
+                        {isAnotherObject
+                          ? 'Билет принадлежит другому объекту размещения'
+                          : 'ОТМЕНА ИЛИ ОТКАЗ В ЗАЕЗДЕ'}
                       </p>
                     </div>
                   )}
@@ -259,8 +267,9 @@ export const Tiket = () => {
                 <div
                   className="flex items-center justify-center"
                   style={{
-                    width: px(118),
-                    height: px(118),
+                    marginTop: px(6),
+                    width: px(114),
+                    height: px(114),
                     padding: px(5),
                     backgroundColor: ticketId ? 'white' : 'none',
                   }}
@@ -283,6 +292,7 @@ export const Tiket = () => {
                   width: px(16),
                   height: px(50),
                 }}
+                disabled={isAnotherObject}
                 onClick={() => {
                   navigate(`/booking/${objectId}/bookable-object/ticket/${ticketId}`);
                 }}
@@ -297,6 +307,7 @@ export const Tiket = () => {
                     width: px(16),
                     height: px(50),
                   }}
+                  disabled={isAnotherObject}
                   onClick={() => {
                     navigate(`/booking/${objectId}/bookable-object/ticket/${ticketId}`);
                   }}

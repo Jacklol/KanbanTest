@@ -12,6 +12,7 @@ import { px } from '../../../../../../utils';
 // eslint-disable-next-line import/no-cycle
 import { useProfile } from '../../../../../hooks';
 import { AccessSettingsPeriod } from '../access-settings-period';
+import { toZonedTime } from 'date-fns-tz';
 
 export const AccessSettings = ({ type, free, number, chosenNumber }) => {
   const dispatch = useDispatch();
@@ -56,14 +57,16 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
     setData: setProfile,
   } = useProfile();
 
-  const setAllownaceGroup = payload => {
-    setProfile({
-      allowanceGroup: {
-        ...allowanceGroup,
-        ...payload,
-      },
-    });
-  };
+  const { timeZone } = object || {};
+
+  // const setAllownaceGroup = payload => {
+  //   setProfile({
+  //     allowanceGroup: {
+  //       ...allowanceGroup,
+  //       ...payload,
+  //     },
+  //   });
+  // };
 
   const {
     payment,
@@ -89,41 +92,59 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
     placeNumber,
   } = allowanceGroup || {};
 
-  useEffect(() => {
-    if (allowanceGroup)
-      dispatch(
-        updateGroup({
-          data: {
-            payment,
-            booking,
-            discounts,
-            weekends,
-            workdays,
-            refund0: refund0 || '24',
-            refund50: refund50 || '24',
-            refund75: refund75 || '72',
-            refund100: refund100 || '120',
-            isOpen,
-            openStart,
-            openEnd,
-            isBlocked,
-            isPause,
-            pause,
-            prepayment,
-            blockStart,
-            blockEnd,
-            isPrefDeparture,
-            prefDeparture: prefDeparture || '1 час',
-            placeNumber,
-          },
-          id: allowanceGroup.id,
-        }),
-      );
-  }, [JSON.stringify(allowanceGroup)]);
+  const ISOToZonedTime = d => (timeZone && d ? toZonedTime(d, timeZone) : new Date(d));
+
+  const zonedStart = ISOToZonedTime(openStart);
+  const zonedEnd = ISOToZonedTime(openEnd);
+  const zonedBlockStart = ISOToZonedTime(blockStart);
+  const zonedBlockEnd = ISOToZonedTime(blockEnd);
+
+  const updateAllowanse = payload => {
+    console.log('payload', payload);
+
+    // const data = {
+    //   ...allowanceGroup,
+    //   ...payload,
+    //   payment: payload.payment,
+    //   booking,
+    //   discounts,
+    //   weekends,
+    //   workdays,
+    //   refund0: refund0 || '24',
+    //   refund50: refund50 || '24',
+    //   refund75: refund75 || '72',
+    //   refund100: refund100 || '120',
+    //   isOpen,
+    //   openStart: zonedStart,
+    //   openEnd: zonedEnd,
+    //   isBlocked,
+    //   isPause,
+    //   pause,
+    //   prepayment,
+    //   blockStart: zonedBlockStart,
+    //   blockEnd: zonedBlockEnd,
+    //   isPrefDeparture,
+    //   prefDeparture: prefDeparture || '1 час',
+    //   placeNumber,
+    // };
+
+    dispatch(
+      updateGroup({
+        data: payload,
+        id: allowanceGroup.id,
+      }),
+    );
+    setProfile({
+      allowanceGroup: {
+        ...allowanceGroup,
+        ...payload,
+      },
+    });
+  };
 
   useEffect(() => {
     if (weekends.length === 0)
-      setAllownaceGroup({
+      updateAllowanse({
         weekends: [false, false, false, false, false, false, false],
         workdays: [false, false, false, false, false, false, false],
       });
@@ -146,7 +167,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
 
   useEffect(() => {
     if (!prepayment || prepayment < minPrepayment)
-      setAllownaceGroup({
+      updateAllowanse({
         prepayment: minPrepayment,
       });
   }, []);
@@ -200,7 +221,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
                     workdays[index] = !workdays[index];
                     weekends[index] = false;
                   }
-                  setAllownaceGroup({ workdays, weekends });
+                  updateAllowanse({ workdays, weekends });
                 }}
                 margin="0"
               />
@@ -246,7 +267,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
                     weekends[index] = !weekends[index];
                     workdays[index] = false;
                   }
-                  setAllownaceGroup({ workdays, weekends });
+                  updateAllowanse({ workdays, weekends });
                 }}
                 margin="0"
               />
@@ -269,7 +290,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
             { label: 'Наличные', value: 'cash' },
           ]}
           value={payment}
-          onChange={payment => setAllownaceGroup({ payment })}
+          onChange={payment => updateAllowanse({ payment })}
         />
       </div>
 
@@ -302,7 +323,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
             data={{
               prepayment: interestData.interest.slice(interestData.interest.indexOf(minPrepayment)),
             }}
-            onChange={({ prepayment }) => setAllownaceGroup({ prepayment })}
+            onChange={({ prepayment }) => updateAllowanse({ prepayment })}
             value={{
               prepayment,
             }}
@@ -366,7 +387,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
             data={{
               refund50: hoursNumber.hoursNumber,
             }}
-            onChange={({ refund50 }) => setAllownaceGroup({ refund50 })}
+            onChange={({ refund50 }) => updateAllowanse({ refund50 })}
             value={{
               refund50,
             }}
@@ -395,7 +416,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
             data={{
               refund0: hoursNumber.hoursNumber,
             }}
-            onChange={({ refund0 }) => setAllownaceGroup({ refund0 })}
+            onChange={({ refund0 }) => updateAllowanse({ refund0 })}
             value={{
               refund0,
             }}
@@ -437,7 +458,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
               { label: 'Купоны', value: 'ticket' },
             ]}
             value={discounts}
-            onChange={discounts => setAllownaceGroup({ discounts })}
+            onChange={discounts => updateAllowanse({ discounts })}
           />
         </div>
       ) : (
@@ -456,7 +477,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
                   { label: 'Подарочные сертификаты', value: 'cert' },
                 ]}
                 value={discounts}
-                onChange={discounts => setAllownaceGroup({ discounts })}
+                onChange={discounts => updateAllowanse({ discounts })}
               />
             </div>
 
@@ -511,7 +532,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
             { label: 'Книжка спортсмена', value: 'book' },
           ]}
           value={booking}
-          onChange={booking => setAllownaceGroup({ booking })}
+          onChange={booking => updateAllowanse({ booking })}
         />
       </div>
 
@@ -520,8 +541,9 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
         subTitle="Меняйте период в зависимости от задач, условий, погоды и сезона:"
         description="Открыть"
         checked={isOpen}
-        start={openStart}
-        end={openEnd}
+        start={zonedStart}
+        end={zonedEnd}
+        updateAllowanse={updateAllowanse}
       />
 
       <AccessSettingsTime
@@ -529,12 +551,13 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
         subTitle="Вы можете временно заблокировать просмотр и бронирование, в связи с возникшими обстоятельствами"
         description="Заблокировать"
         checked={isBlocked}
-        start={blockStart}
-        end={blockEnd}
+        start={zonedBlockStart}
+        end={zonedBlockEnd}
+        updateAllowanse={updateAllowanse}
         block
       />
 
-      <AccessSettingsPeriod />
+      <AccessSettingsPeriod updateAllowance={updateAllowanse} />
 
       {free && +number !== 0 && (
         <div style={{ marginBottom: px(19) }}>
@@ -560,7 +583,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
             value={placeNum}
             snapRange={0}
             onChange={preferredDistance => {
-              setAllownaceGroup({ placeNumber: preferredDistance });
+              updateAllowanse({ placeNumber: preferredDistance });
               setPlaceNum(preferredDistance);
             }}
           />

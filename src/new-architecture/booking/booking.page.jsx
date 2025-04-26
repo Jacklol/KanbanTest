@@ -275,6 +275,8 @@ export const BookingPage = () => {
         navigate(`/booking/${object?.id}/filter`);
       };
 
+      const isButtonDisabled = buttonIsDisabled(el, locationsFound);
+
       return (
         <button
           // eslint-disable-next-line jsx-a11y/mouse-events-have-key-events
@@ -283,7 +285,7 @@ export const BookingPage = () => {
             el.selected = false;
           }}
           key={el.name}
-          disabled={buttonIsDisabled(el, locationsFound)}
+          disabled={isButtonDisabled}
           onClick={() => {
             // allHandle();
             if (el.type === LocationTypes.FISHING && isUserOwnerObject) {
@@ -316,7 +318,7 @@ export const BookingPage = () => {
             }
           }}
           className={
-            buttonIsDisabled(el, locationsFound)
+            isButtonDisabled
               ? 'border-[#444444]'
               : `border-[#444444] 
               ${el.type === LocationTypes.PAUSE ? 'hover:border-[#FAFA06]' : 'hover:border-[#0A84FE]'} 
@@ -331,19 +333,29 @@ export const BookingPage = () => {
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            opacity: buttonIsDisabled(el, locationsFound) ? '50%' : '100%',
+            opacity: isButtonDisabled ? '30%' : '100%',
           }}
         >
           <div
             style={{
               marginTop: px(20),
-              marginBottom: px(15),
+              marginBottom: px(13),
               height: px(43),
+              opacity: isButtonDisabled ? 1 : 0.5,
             }}
           >
             {el.icon}
           </div>
-          <div style={{ height: px(71) }}>
+          <div
+            style={{
+              height: px(71),
+              display: 'grid',
+              gridAutoFlow: 'row',
+              gridAutoRows: px(10),
+              gap: px(3),
+              marginBottom: px(2),
+            }}
+          >
             {el.offers.map(item => (
               <p
                 key={item}
@@ -401,7 +413,7 @@ export const BookingPage = () => {
         <div
           className="flex"
           style={{
-            paddingTop: px(89),
+            paddingTop: px(87),
             paddingRight: px(46),
             paddingLeft: px(42),
           }}
@@ -423,7 +435,7 @@ export const BookingPage = () => {
               lineHeight: px(32),
               color: 'white',
               opacity: '50%',
-              paddingBottom: px(1),
+              paddingBottom: px(3),
             }}
           >
             Предложения
@@ -442,6 +454,7 @@ export const BookingPage = () => {
           >
             <Dropdown
               light
+              opacity={50}
               items={locations?.map(({ name: label, id: value }) => ({
                 label,
                 value,

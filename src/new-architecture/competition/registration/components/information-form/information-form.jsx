@@ -57,11 +57,24 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
 
   const getDefaultDate = date =>
     date
-      ? addHours(addHours(date, Number(registrationStartTimezone)), 3)
+      ? addHours(
+          addHours(
+            date,
+            Number(
+              registrationStartTimezone === '-' || !registrationStartTimezone
+                ? '0'
+                : registrationStartTimezone,
+            ),
+          ),
+          3,
+        )
       : addMinutes(new Date().toISOString(), -new Date().getTimezoneOffset());
 
   const onDateChange = (date, set) => {
-    const timezoneStr = registrationStartTimezone || '0';
+    const timezoneStr =
+      registrationStartTimezone === '-' || !registrationStartTimezone
+        ? '0'
+        : registrationStartTimezone;
     const timezoneNumber = Number(timezoneStr);
 
     const newDate = addHours(date, -timezoneNumber - 3);

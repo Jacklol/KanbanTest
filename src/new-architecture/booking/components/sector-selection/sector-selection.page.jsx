@@ -1028,18 +1028,18 @@ export const SectorSelection = () => {
     if (!selectedSector?.id && filteredDataForSportAndPause?.length > 0) {
       return getReservationItem(filteredDataForSportAndPause);
     }
+
+    // !!DANILA CHECK IT
     const allReservations =
       multySelectSectors?.length > 0
         ? multySelectSectors.map(currentSector =>
-            allReservations.push(
-              getReservationsForSector(
-                allSectorsReservations,
-                currentSector,
-                locationSelected,
-                currentPageType,
-                selectedTariffType,
-                timeZone,
-              ),
+            getReservationsForSector(
+              allSectorsReservations,
+              currentSector,
+              locationSelected,
+              currentPageType,
+              selectedTariffType,
+              timeZone,
             ),
           )
         : [
@@ -1897,7 +1897,7 @@ export const SectorSelection = () => {
                 maxHeight: `calc(100% - ${px(60)})`,
               }}
             >
-              <div style={{ marginBottom: px(28) }} className="flex justify-between">
+              <div style={{ paddingBottom: px(5) }} className="flex justify-between">
                 <button
                   className="flex items-center justify-center"
                   type="button"
@@ -2018,49 +2018,51 @@ export const SectorSelection = () => {
                   />
                 </button>
               </div>
-              {isObjectSearch ? (
-                <ObjectSearchCalendar
-                  selectedTariffType={selectedTariffType}
-                  startTime={startTime}
-                  endTime={endTime}
-                  startTimeForHourTariff={currentTariff?.periodStart}
-                  endTimeForHourTariff={currentTariff?.periodEnd}
-                  calendarData={calendarData}
-                  setController={setController}
-                  calendarOnchangeHandler={calendarOnchangeHandler}
-                  reservations={reservations}
-                  showCalendarModal={showCalendarModal}
-                  timeZone={timeZone}
-                  isHorisontalSectorView={isHorisontalSectorView}
-                  sectors={filteredSectors}
-                  multySelectSectors={multySelectSectors}
-                  selectedSector={selectedSector}
-                  renderSector={renderSector}
-                  setSectorsSwiper={setSectorsSwiper}
-                  calendarWrapperRef={objectSearchCalendarWrapperRef}
-                />
-              ) : (
-                <DateSearchCalendar
-                  selectedTariffType={selectedTariffType}
-                  startTime={startTime}
-                  endTime={endTime}
-                  calendarData={calendarData}
-                  setController={setController}
-                  calendarOnchangeHandler={calendarOnchangeHandler}
-                  reservations={allSectorsReservations}
-                  showCalendarModal={showCalendarModal}
-                  timeZone={timeZone}
-                  sectors={filteredSectors}
-                  selectedSector={selectedSector}
-                  setSelectedSector={setSelectedSector}
-                  renderSector={renderSector}
-                  locationSelected={locationSelected}
-                  currentPageType={currentPageType}
-                  getReservationItem={getReservationItem}
-                  presettedDate={presettedDate}
-                  setSectorsSwiper={setSectorsSwiper}
-                />
-              )}
+              <div style={{ height: 'calc(100vh - 120px)', overflow: 'scroll', paddingTop: px(9) }}>
+                {isObjectSearch ? (
+                  <ObjectSearchCalendar
+                    selectedTariffType={selectedTariffType}
+                    startTime={startTime}
+                    endTime={endTime}
+                    startTimeForHourTariff={currentTariff?.periodStart}
+                    endTimeForHourTariff={currentTariff?.periodEnd}
+                    calendarData={calendarData}
+                    setController={setController}
+                    calendarOnchangeHandler={calendarOnchangeHandler}
+                    reservations={reservations}
+                    showCalendarModal={showCalendarModal}
+                    timeZone={timeZone}
+                    isHorisontalSectorView={isHorisontalSectorView}
+                    sectors={filteredSectors}
+                    multySelectSectors={multySelectSectors}
+                    selectedSector={selectedSector}
+                    renderSector={renderSector}
+                    setSectorsSwiper={setSectorsSwiper}
+                    calendarWrapperRef={objectSearchCalendarWrapperRef}
+                  />
+                ) : (
+                  <DateSearchCalendar
+                    selectedTariffType={selectedTariffType}
+                    startTime={startTime}
+                    endTime={endTime}
+                    calendarData={calendarData}
+                    setController={setController}
+                    calendarOnchangeHandler={calendarOnchangeHandler}
+                    reservations={allSectorsReservations}
+                    showCalendarModal={showCalendarModal}
+                    timeZone={timeZone}
+                    sectors={filteredSectors}
+                    selectedSector={selectedSector}
+                    setSelectedSector={setSelectedSector}
+                    renderSector={renderSector}
+                    locationSelected={locationSelected}
+                    currentPageType={currentPageType}
+                    getReservationItem={getReservationItem}
+                    presettedDate={presettedDate}
+                    setSectorsSwiper={setSectorsSwiper}
+                  />
+                )}
+              </div>
             </div>
           </div>
           {/* <img alt="bg" src={bgBlue} className="fixed -z-10 h-[101%] w-full" /> */}
@@ -2068,7 +2070,7 @@ export const SectorSelection = () => {
             {!isObjectSearch && (
               <CircleButton
                 icon={{
-                  type: TypesIcon.CALENDAR,
+                  type: TypesIcon.CALENDARGRID,
                   viewBox: '0 0 26.09 27.72',
                   width: px(26.09),
                   height: px(27.72),
@@ -2298,6 +2300,7 @@ export const SectorSelection = () => {
           isLine={false}
         >
           <Header
+            topPadding={10}
             topMargin={0}
             showCrossButton
             showHeaderTitle

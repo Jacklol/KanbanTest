@@ -492,7 +492,7 @@ export const ReservationPages = () => {
               opacity: 0.5,
               fontSize: px(15),
               color: COLORS.white,
-              marginTop: px(22),
+              marginTop: px(29),
               marginBottom: px(17),
             }}
           >
@@ -501,7 +501,7 @@ export const ReservationPages = () => {
         )}
         {formattedReservations?.length <= 0 && (
           <section
-            style={{ marginTop: px(125), marginRight: px(-15), marginLeft: px(-15) }}
+            style={{ marginTop: px(121), marginRight: px(-15), marginLeft: px(-15) }}
             className="home__ad home__ad--2"
           >
             <div className="container">
@@ -609,7 +609,7 @@ export const ReservationPages = () => {
               </div>
             )}
 
-            <div style={{ marginBottom: px(33) }}>
+            <div style={{ marginBottom: px(25) }}>
               <Dropdown
                 light
                 onPointerDown={e => e.stopPropagation()}
@@ -645,7 +645,8 @@ export const ReservationPages = () => {
                     style={{
                       color: COLORS.white,
                       fontSize: px(20),
-                      opacity: sortSelectedValue.value === item.value ? '100%' : '50%',
+                      opacity: '50%',
+                      fontWeight: 400,
                     }}
                   >
                     {item.label}
