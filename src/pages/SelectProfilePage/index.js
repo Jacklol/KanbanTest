@@ -207,7 +207,7 @@ export const SelectProfile = () => {
                       ? 'border-[2px] border-solid border-[#04B810]'
                       : activeId === undefined && index === 0
                         ? 'border-[2px] border-solid border-[#04B810]'
-                        : 'border-[2px] border-solid border-[#000000] border-opacity-30'
+                        : 'border-[1px] border-solid border-[#000000] border-opacity-30'
                 }`}
               >
                 {item?.iconName && (
