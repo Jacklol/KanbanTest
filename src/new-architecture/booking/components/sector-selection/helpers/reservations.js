@@ -154,10 +154,50 @@ const getSectorTariffPeriod = (location, sector, selectedTariffType) =>
     ?.find(price => price?.id === sector?.priceId)
     ?.rates.find(rate => rate?.type === selectedTariffType) || {};
 
+const filterReservationsForFreezoneOrIce = (
+  currentReservations,
+  selectedTariffType,
+  isFreeZoneOrIsIce,
+) => {
+  if (isFreeZoneOrIsIce) {
+    return currentReservations.filter(currentReservation => {
+      const currentReservationType = currentReservation?.priceRate?.type;
+      if (!currentReservationType) return currentReservation;
+      return !(currentReservationType === selectedTariffType);
+    });
+  }
+  return currentReservations;
+};
+
+const addReservationForFreezoneOrIce = (
+  currentReservations,
+  freezoneAndIceReservations,
+  sector,
+) => {
+  const freezoneAndIceReservationsForCurrentSector =
+    freezoneAndIceReservations?.find(reservations => reservations.sectionId === sector.id)?.dates ||
+    [];
+  return [...currentReservations, ...freezoneAndIceReservationsForCurrentSector];
+};
+
+const addIntersectedReservationForFreezoneOrIce = (
+  currentReservations,
+  freezoneAndIceReservations,
+) => {
+  const freezoneAndIceIntersectedReservations = freezoneAndIceReservations.map(reservation => ({
+    ...reservation,
+    intersected: true,
+  }));
+  return [...currentReservations, ...freezoneAndIceIntersectedReservations];
+};
+
 export {
   addGapForHourTariff,
+  addIntersectedReservationForFreezoneOrIce,
+  addReservationForFreezoneOrIce,
   addReservationForSectorOpeningAndClosingAndBlock,
   addReservationIfTodayTariffEnded,
+  filterReservationsForFreezoneOrIce,
   getSectorTariffPeriod,
   isObjectAvailabilityReservation,
   parseReservationsForCorrectTimezone,
