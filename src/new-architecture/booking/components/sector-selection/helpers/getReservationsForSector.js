@@ -2,6 +2,8 @@ import moment from 'moment';
 
 import {
   addGapForHourTariff,
+  addIntersectedReservationForFreezoneOrIce,
+  addReservationForFreezoneOrIce,
   addReservationForSectorOpeningAndClosingAndBlock,
   addReservationIfTodayTariffEnded,
   filterReservationsForFreezoneOrIce,
@@ -18,6 +20,8 @@ const getReservationsForSector = (
   selectedTariffType,
   timeZone,
   isFreeZoneOrIsIce,
+  freezoneAndIceReservations,
+  intersected,
 ) => {
   const filteredData = reservations?.filter(item => {
     if (
@@ -50,12 +54,25 @@ const getReservationsForSector = (
     timeZone,
   );
 
-  currentReservations = filterReservationsForFreezoneOrIce(
-    currentReservations,
-    selectedTariffType,
-    isFreeZoneOrIsIce,
-  );
+  if (isFreeZoneOrIsIce) {
+    currentReservations = filterReservationsForFreezoneOrIce(
+      currentReservations,
+      selectedTariffType,
+      isFreeZoneOrIsIce,
+    );
+    currentReservations = addReservationForFreezoneOrIce(
+      currentReservations,
+      freezoneAndIceReservations,
+      sector,
+    );
 
+    if (intersected) {
+      currentReservations = addIntersectedReservationForFreezoneOrIce(
+        currentReservations,
+        freezoneAndIceReservations,
+      );
+    }
+  }
   return currentReservations;
 };
 

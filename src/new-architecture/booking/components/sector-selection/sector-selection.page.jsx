@@ -926,6 +926,9 @@ export const SectorSelection = () => {
         ...(item?.sector && {
           sector: item?.sector,
         }),
+        ...(item?.intersected && {
+          intersected: item?.intersected,
+        }),
         // slice (0, -1) is converting date to GMT+0
         startDate: new Date(moment(item.startDate?.slice(0, -1)).format(FORMAT_DATA)),
         endDate: new Date(moment(item.endDate?.slice(0, -1)).format(FORMAT_DATA)),
@@ -1856,8 +1859,6 @@ export const SectorSelection = () => {
 
   const [freezoneAndIceReservations, setFreezoneAndIceReservations] = useState([]);
 
-  console.log('sas', freezoneAndIceReservations);
-
   useEffect(() => {
     const fetchReservedDates = async () => {
       const response = await fetchFreezoneReservedDates(selectedSector.id, selectedTariffType);
@@ -1881,12 +1882,18 @@ export const SectorSelection = () => {
         selectedTariffType,
         sectorType,
       );
+      setFreezoneAndIceReservations(response);
     };
     if (isFreeZoneOrIsIce && !isObjectSearch && sectorType) {
-      console.log('freee', sectorType);
       fetchIntersectedReservedDates();
     }
-  }, [selectedLocationId, selectedTariffType, isFreeZoneOrIsIce, isObjectSearch, filteredSectors]);
+  }, [
+    selectedLocationId,
+    selectedTariffType,
+    isFreeZoneOrIsIce,
+    isObjectSearch,
+    filteredSectors.length,
+  ]);
 
   return (
     <main>
@@ -2093,7 +2100,7 @@ export const SectorSelection = () => {
                     getReservationItem={getReservationItem}
                     presettedDate={presettedDate}
                     setSectorsSwiper={setSectorsSwiper}
-                    isFreeZoneOrIsIce={isFreeZoneOrIsIce}
+                    freezoneAndIceReservations={freezoneAndIceReservations}
                   />
                 )}
               </div>

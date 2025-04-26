@@ -169,8 +169,32 @@ const filterReservationsForFreezoneOrIce = (
   return currentReservations;
 };
 
+const addReservationForFreezoneOrIce = (
+  currentReservations,
+  freezoneAndIceReservations,
+  sector,
+) => {
+  const freezoneAndIceReservationsForCurrentSector =
+    freezoneAndIceReservations?.find(reservations => reservations.sectionId === sector.id)?.dates ||
+    [];
+  return [...currentReservations, ...freezoneAndIceReservationsForCurrentSector];
+};
+
+const addIntersectedReservationForFreezoneOrIce = (
+  currentReservations,
+  freezoneAndIceReservations,
+) => {
+  const freezoneAndIceIntersectedReservations = freezoneAndIceReservations.map(reservation => ({
+    ...reservation,
+    intersected: true,
+  }));
+  return [...currentReservations, ...freezoneAndIceIntersectedReservations];
+};
+
 export {
   addGapForHourTariff,
+  addIntersectedReservationForFreezoneOrIce,
+  addReservationForFreezoneOrIce,
   addReservationForSectorOpeningAndClosingAndBlock,
   addReservationIfTodayTariffEnded,
   filterReservationsForFreezoneOrIce,

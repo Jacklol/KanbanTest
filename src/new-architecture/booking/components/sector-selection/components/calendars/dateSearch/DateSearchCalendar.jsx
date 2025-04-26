@@ -42,10 +42,11 @@ const DateSearchCalendar = ({
   locationSelected,
   getReservationItem,
   presettedDate,
-  isFreeZoneOrIsIce,
+  freezoneAndIceReservations,
 }) => {
   const isHourTariff = selectedTariffType === PeriodType.HOUR;
   const isTWHourTariff = selectedTariffType === PeriodType.TWHOUR;
+  const isFreeZoneOrIsIce = freezoneAndIceReservations?.sectorsReservations?.length > 0;
   const getSectorId = sector => (selectedSector && isHourTariff ? sector.time?.id : sector?.id);
 
   const isShowSectors = calendarData.endDate !== null && calendarData.startDate !== null;
@@ -67,6 +68,7 @@ const DateSearchCalendar = ({
         selectedTariffType,
         timeZone,
         isFreeZoneOrIsIce,
+        freezoneAndIceReservations?.sectorsReservations,
       );
       const { periodStart, periodEnd } = getSectorTariffPeriod(
         locationSelected,
@@ -131,6 +133,7 @@ const DateSearchCalendar = ({
     timeZone,
     reservations,
     isFreeZoneOrIsIce,
+    freezoneAndIceReservations?.sectorsReservations,
   ]);
 
   useEffect(() => {
@@ -167,9 +170,10 @@ const DateSearchCalendar = ({
         selectedTariffType,
         timeZone,
         isFreeZoneOrIsIce,
+        freezoneAndIceReservations.intersectedSectorsReservation,
+        true,
       ),
     );
-    console.log('res', reservationsForAllSectors, isFreeZoneOrIsIce);
     return getFormattedReservation(reservationsForAllSectors);
   }, [
     sectors,
@@ -180,8 +184,6 @@ const DateSearchCalendar = ({
     reservations,
     isFreeZoneOrIsIce,
   ]);
-
-  console.log('sas', isFreeZoneOrIsIce);
 
   const firstSector = startAndEndTariffPeriodsForSectors[0];
 
