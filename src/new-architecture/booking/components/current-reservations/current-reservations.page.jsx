@@ -217,6 +217,7 @@ export const CurrentReservations = () => {
             style={{
               position: 'fixed',
               top: 0,
+              maxWidth: '768px',
               paddingTop: px(10),
               paddingBottom: px(10),
               height: px(0),
