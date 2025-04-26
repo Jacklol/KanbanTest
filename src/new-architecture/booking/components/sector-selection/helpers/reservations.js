@@ -1,4 +1,4 @@
-import { addDays, addYears, getHours, isAfter, set, subDays } from 'date-fns';
+import { addYears, getHours, isAfter, set, subDays } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 
 import {
@@ -7,6 +7,8 @@ import {
   ReservationsSubTypes,
   ReservetionsTypes,
 } from '@/new-architecture/booking/constants/types';
+
+const getHoursOrMinutesFromTime = time => time?.split?.(':')?.map?.(Number) || [];
 
 const isObjectAvailabilityReservation = reservationSubType =>
   reservationSubType === ReservationsSubTypes.BLOCK ||
@@ -32,6 +34,12 @@ const addReservationIfTodayTariffEnded = (
       minutes: periodEnd.slice(-2),
       seconds: '00',
     });
+    const [startHours, startMinutes, endHours, endMinutes] = [
+      ...getHoursOrMinutesFromTime(periodStart),
+      ...getHoursOrMinutesFromTime(periodEnd),
+    ];
+    const isNextDay = startHours * 60 + startMinutes >= endHours * 60 + endMinutes;
+    if (isNextDay) return reservations;
     if (isAfter(todayInObjectTime, tariffEndPeriod)) {
       const tariffStartPeriod = set(todayInObjectTime, {
         hours: periodStart.slice(0, 2),

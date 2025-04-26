@@ -1022,16 +1022,6 @@ export const SectorSelection = () => {
     const allReservations =
       multySelectSectors?.length > 0
         ? multySelectSectors.map(currentSector =>
-            allReservations.push(
-              getReservationsForSector(
-                allSectorsReservations,
-                currentSector,
-                locationSelected,
-                currentPageType,
-                selectedTariffType,
-                timeZone,
-                isFreeZoneOrIsIce,
-              ),
             getReservationsForSector(
               allSectorsReservations,
               currentSector,
@@ -1039,6 +1029,7 @@ export const SectorSelection = () => {
               currentPageType,
               selectedTariffType,
               timeZone,
+              isFreeZoneOrIsIce,
             ),
           )
         : [
