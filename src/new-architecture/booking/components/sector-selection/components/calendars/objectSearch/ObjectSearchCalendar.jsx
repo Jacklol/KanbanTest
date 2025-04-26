@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { getSectorDisabledDaysOfWeek } from '@/new-architecture/booking/components/sector-selection/helpers/getDisbledDaysOfWeek';
@@ -28,6 +28,7 @@ const ObjectSearchCalendar = ({
   calendarWrapperRef,
   startTimeForHourTariff,
   endTimeForHourTariff,
+  freezoneAndIceReservations,
 }) => {
   const isHourTariff = selectedTariffType === PeriodType.HOUR;
   const isTWHourTariff = selectedTariffType === PeriodType.TWHOUR;
@@ -46,6 +47,11 @@ const ObjectSearchCalendar = ({
 
   const onSwiper = swiper => setSectorsSwiper(swiper);
 
+  const events = useMemo(
+    () => (freezoneAndIceReservations?.length ? freezoneAndIceReservations : reservations),
+    [freezoneAndIceReservations, reservations],
+  );
+
   return (
     <CalendarWrapper
       monthsBackward={0}
@@ -56,7 +62,7 @@ const ObjectSearchCalendar = ({
       value={calendarData}
       onController={setController}
       onChange={value => calendarOnchangeHandler(value)}
-      events={reservations}
+      events={events}
       showCalendar={showCalendar}
       disabledDays={sectorDisabledDaysOfWeek}
       timeZone={timeZone}

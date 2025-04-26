@@ -2,8 +2,11 @@ import moment from 'moment';
 
 import {
   addGapForHourTariff,
+  addIntersectedReservationForFreezoneOrIce,
+  addReservationForFreezoneOrIce,
   addReservationForSectorOpeningAndClosingAndBlock,
   addReservationIfTodayTariffEnded,
+  filterReservationsForFreezoneOrIce,
   parseReservationsForCorrectTimezone,
   parseReservationsForIntersectionWithService,
 } from '@/new-architecture/booking/components/sector-selection/helpers/reservations';
@@ -16,6 +19,9 @@ const getReservationsForSector = (
   currentPageType,
   selectedTariffType,
   timeZone,
+  isFreeZoneOrIsIce,
+  freezoneAndIceReservations,
+  intersected,
 ) => {
   const filteredData = reservations?.filter(item => {
     if (
@@ -48,6 +54,25 @@ const getReservationsForSector = (
     timeZone,
   );
 
+  if (isFreeZoneOrIsIce) {
+    currentReservations = filterReservationsForFreezoneOrIce(
+      currentReservations,
+      selectedTariffType,
+      isFreeZoneOrIsIce,
+    );
+    currentReservations = addReservationForFreezoneOrIce(
+      currentReservations,
+      freezoneAndIceReservations,
+      sector,
+    );
+
+    if (intersected) {
+      currentReservations = addIntersectedReservationForFreezoneOrIce(
+        currentReservations,
+        freezoneAndIceReservations,
+      );
+    }
+  }
   return currentReservations;
 };
 

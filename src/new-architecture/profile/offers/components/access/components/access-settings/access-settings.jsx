@@ -345,7 +345,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
         </p>
         <div className="flex items-center justify-between" style={{ marginBottom: px(15) }}>
           <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-            100 % возврат минус 5% от аванса
+            100% возврат минус 5% от аванса
           </p>
           <p
             style={{ fontSize: px(20), lineHeight: px(20) }}
@@ -357,7 +357,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
 
         <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
           <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-            75 % возврат за (часов)
+            75% возврат за (часов)
           </p>
           <p
             style={{ fontSize: px(20), lineHeight: px(20) }}
@@ -369,7 +369,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
 
         <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
           <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-            50 % возврат за (часов)
+            50% возврат за (часов)
           </p>
           <p
             style={{ fontSize: px(20), lineHeight: px(20) }}
@@ -381,7 +381,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
           </p>
           <Picker
             singleItem
-            title="50 % возврат"
+            title="50% возврат"
             show={showFiftyPicker}
             onClose={() => setShowFiftyPicker(false)}
             data={{
@@ -398,7 +398,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
 
         <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
           <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-            0 % возврат за менее (часов)
+            0% возврат за менее (часов)
           </p>
           <p
             style={{ fontSize: px(20), lineHeight: px(20) }}
@@ -410,7 +410,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
           </p>
           <Picker
             singleItem
-            title="0 % возврат"
+            title="0% возврат"
             show={showZeroPicker}
             onClose={() => setShowZeroPicker(false)}
             data={{
@@ -427,7 +427,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
 
         <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
           <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-            100 % при отказе в заезде
+            100% при отказе в заезде
           </p>
           <div style={{ paddingRight: px(8) }}>
             <div

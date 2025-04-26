@@ -224,7 +224,7 @@ export const PresentCardPage = () => {
   return (
     <>
       {isLoading && <LoaderComponent />}
-      <Main title="Вручить карту" light center>
+      <Main title="Вручить карту" paddingTop={79} fixed light center>
         <p
           style={{
             fontSize: px(15),
