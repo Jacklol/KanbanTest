@@ -940,10 +940,11 @@ export const ObjectPage = () => {
                   options.show = !options.show;
                   setPenaltyModalOptions(options);
                 }}
-                children={penaltyModalOptions.children}
                 buttonLeftText="Нет"
                 buttonRightText="Оплатить"
-              />
+              >
+                {penaltyModalOptions.children}
+              </CustomAlert>
             )}
             {isCantReservModal && (
               <CustomAlert
