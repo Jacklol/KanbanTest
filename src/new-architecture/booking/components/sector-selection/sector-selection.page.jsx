@@ -1771,10 +1771,6 @@ export const SectorSelection = () => {
 
   // eslint-disable-next-line consistent-return
   const showIconPlus = useMemo(() => {
-    if (pageType === LocationTypes.SERVICE) {
-      return true;
-    }
-
     if (
       multySelectSectors?.length <= 0 &&
       filterData?.activeFilters?.length > 1 &&
