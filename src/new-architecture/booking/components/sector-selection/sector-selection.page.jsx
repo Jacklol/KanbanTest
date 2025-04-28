@@ -40,6 +40,7 @@ import {
   parsePromotionsAndDiscounts,
   parseTariffPrices,
 } from '@/new-architecture/booking/components/sector-selection/helpers/pricesAndSalesHelper';
+import { addReservationForSectorOpeningAndClosingAndBlock } from '@/new-architecture/booking/components/sector-selection/helpers/reservations';
 import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
 import {
   getHoursOrMinutesFromTime,
@@ -1850,16 +1851,31 @@ export const SectorSelection = () => {
     const fetchReservedDates = async () => {
       const response = await fetchFreezoneReservedDates(selectedSector.id, selectedTariffType);
       const newFreezoneAndIceReservations = response.dates;
-      setFreezoneAndIceReservations(
-        getReservationItem(
-          newFreezoneAndIceReservations.map(item => ({ ...item, lastDay: true, firstDay: true })),
-        ),
+      let parsedFreezoneAndIceReservations = getReservationItem(
+        newFreezoneAndIceReservations.map(item => ({ ...item, lastDay: true, firstDay: true })),
       );
+      const reservationsForOpeningCloseAndBlock = getReservationItem(
+        addReservationForSectorOpeningAndClosingAndBlock([], selectedSector, timeZone),
+      );
+      parsedFreezoneAndIceReservations = [
+        ...parsedFreezoneAndIceReservations,
+        ...reservationsForOpeningCloseAndBlock,
+      ];
+      setFreezoneAndIceReservations(parsedFreezoneAndIceReservations);
     };
     if (isFreeZoneOrIsIce && selectedSector?.id && isObjectSearch) {
       fetchReservedDates();
     }
-  }, [selectedSector, selectedTariffType, isFreeZoneOrIsIce, isObjectSearch]);
+  }, [
+    selectedSector,
+    selectedTariffType,
+    isFreeZoneOrIsIce,
+    isObjectSearch,
+    allSectorsReservations,
+    locationSelected,
+    currentPageType,
+    timeZone,
+  ]);
 
   useEffect(() => {
     const sectorType = filteredSectors?.[0]?.place?.[0];
