@@ -122,6 +122,13 @@ export const SectorSelection = () => {
     INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER,
   );
 
+  const isPauseSportPageType =
+    pauseSportPageType === LocationTypes.PAUSE || pauseSportPageType === LocationTypes.SPORT;
+
+  useEffect(() => {
+    if (isPauseSportPageType) setIsObjectSearch(false);
+  }, [isPauseSportPageType]);
+
   const [showButtonSportPauseForClient, setShowButtonSportPauseForClient] = useState(null);
 
   const [controller, setController] = useState(null);
@@ -1904,7 +1911,9 @@ export const SectorSelection = () => {
         <DraggableModal
           isShowClosePopupLine={false}
           onClose={() => {
-            navigate(`/booking/${object?.id}/filter`);
+            navigate(
+              isPauseSportPageType ? `/booking/${object?.id}` : `/booking/${object?.id}/filter`,
+            );
           }}
         >
           <div className="flex h-full flex-col">
