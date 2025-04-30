@@ -30,8 +30,10 @@ const CalendarModal = ({
   timeZone,
   getReservationItem,
   setPresettedDate,
+  freezoneAndIceReservations,
 }) => {
   const isTWHourTariff = selectedTariffType === PeriodType.TWHOUR;
+  const isFreeZoneOrIsIce = freezoneAndIceReservations?.sectorsReservations?.length > 0;
 
   const getFormattedReservation = rawReservations => getReservationItem(rawReservations);
 
@@ -44,10 +46,21 @@ const CalendarModal = ({
         currentPageType,
         selectedTariffType,
         timeZone,
+        isFreeZoneOrIsIce,
+        freezoneAndIceReservations.intersectedSectorsReservation,
+        true,
       ),
     );
     return getFormattedReservation(reservationsForAllSectors);
-  }, [sectors, selectedTariffType, currentPageType, locationSelected, timeZone, reservations]);
+  }, [
+    sectors,
+    selectedTariffType,
+    currentPageType,
+    locationSelected,
+    timeZone,
+    reservations,
+    isFreeZoneOrIsIce,
+  ]);
 
   const startAndEndTariffPeriodsForSectors = useMemo(
     () =>
