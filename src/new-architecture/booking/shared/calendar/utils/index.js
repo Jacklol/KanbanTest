@@ -2,7 +2,6 @@ import {
   addDays,
   areIntervalsOverlapping,
   getDay,
-  isAfter,
   isEqual,
   isValid,
   isWithinInterval,
@@ -10,7 +9,6 @@ import {
 } from 'date-fns';
 
 import { isObjectAvailabilityReservation } from '@/new-architecture/booking/components/sector-selection/helpers/reservations';
-import { ReservationsSubTypes } from '@/new-architecture/booking/constants/types';
 
 const noTime = date => new Date(date?.getFullYear?.(), date?.getMonth?.(), date?.getDate?.());
 
@@ -20,10 +18,10 @@ const isDayDisabledBecauseNotAllowed = (date, disabledDays) =>
   !!disabledDays?.includes(getDay(date));
 
 export const getStartTimeAndEndTimeParsed = (periodStart, periodEnd) => ({
-  startHours: periodStart.slice(0, 2),
-  startMinutes: periodStart.slice(-2),
-  endHours: periodEnd.slice(0, 2),
-  endMinutes: periodEnd.slice(-2),
+  startHours: periodStart?.slice(0, 2) || '00',
+  startMinutes: periodStart?.slice(-2) || '00',
+  endHours: periodEnd?.slice(0, 2) || '00',
+  endMinutes: periodEnd?.slice(-2) || '00',
 });
 
 const getIntervalForDate = (date, isNextDay, periodStart, periodEnd) => {
@@ -152,14 +150,25 @@ const isDayDisabledForAnyTariffExceptHour = (
   periodEnd,
 ) => {
   const selectedInterval = getIntervalForDate(date, isNextDay, periodStart, periodEnd);
+
   return currentEvents.some(({ canBookFirstDay, canBookLastDay, startDate, endDate }) => {
     const eventInterval = {
       start: canBookFirstDay ? startDate : noTime(startDate),
       end: canBookLastDay ? endDate : noTime(addDays(endDate, 1)),
     };
+    if (currentEvents?.length !== 0) {
+      console.log('eventIntervalselectedInterval', eventInterval, selectedInterval);
+      console.log(
+        'areIntervalsOverlapping(selectedInterval, eventInterval)',
+        areIntervalsOverlapping(selectedInterval, eventInterval),
+      );
+    }
+
     return areIntervalsOverlapping(selectedInterval, eventInterval);
   });
 };
+
+const isDayDisabledForPauseOrSport = (date, currentEvents, isNextDay, periodStart, periodEnd) => {};
 
 const isDayDisabledBecauseReservation = (
   date,
@@ -185,6 +194,7 @@ const isDayDisabledBecauseReservation = (
           periodEnd,
         );
       }
+
       return isDayDisabledForAnyTariffExceptHourInDateSearch(
         date,
         currentEvents,
@@ -203,6 +213,7 @@ const isDayDisabledBecauseReservation = (
         endTimeForHourTariff,
       );
     }
+
     return isDayDisabledForAnyTariffExceptHour(
       date,
       currentEvents,

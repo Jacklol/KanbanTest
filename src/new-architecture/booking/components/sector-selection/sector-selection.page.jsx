@@ -1,3 +1,4 @@
+/* eslint-disable unicorn/no-array-for-each */
 /* eslint-disable no-plusplus */
 /* eslint-disable import/no-unresolved */
 // eslint-disable-next-line import/no-unresolved
@@ -100,6 +101,7 @@ export const SectorSelection = () => {
   const selectedTariffType = filterData?.seletedTariff?.type;
   const currentPageType = selectedSections?.[0].type;
   const { data: allSectorsReservations } = objectReservations ?? [];
+  console.log('allSectorsReservations', allSectorsReservations);
 
   const pageType = filterData?.pageType || null;
 
@@ -124,10 +126,6 @@ export const SectorSelection = () => {
 
   const isPauseSportPageType =
     pauseSportPageType === LocationTypes.PAUSE || pauseSportPageType === LocationTypes.SPORT;
-
-  useEffect(() => {
-    if (isPauseSportPageType) setIsObjectSearch(false);
-  }, [isPauseSportPageType]);
 
   const [showButtonSportPauseForClient, setShowButtonSportPauseForClient] = useState(null);
 
@@ -241,21 +239,21 @@ export const SectorSelection = () => {
     return sectorFound;
   };
 
-  const sectorHasFilerDataTarif = section => {
+  const sectorHasFilerDataTariff = section => {
     if (locationSelected?.type === LocationTypes.FISHING) {
       const isRateMatching = (rate, configValue, property) => rate?.[property] === configValue;
 
       const rate = section?.rates.find(item => item.type === filterData?.seletedTariff?.type);
 
-      if (filterData?.configTariff?.isCaughtValue === true) {
+      if (filterData?.configTariff?.isCaughtValue) {
         return isRateMatching(rate, filterData?.configTariff?.isCaughtValue, 'isCaught');
       }
 
-      if (filterData?.configTariff?.withNorm === true) {
+      if (filterData?.configTariff?.withNorm) {
         return isRateMatching(rate, filterData?.configTariff?.withNorm, 'isWithNorm');
       }
 
-      if (filterData?.configTariff?.withoutNorm === true) {
+      if (filterData?.configTariff?.withoutNorm) {
         return isRateMatching(rate, filterData?.configTariff?.withoutNorm, 'isWithoutNorm');
       }
 
@@ -290,6 +288,7 @@ export const SectorSelection = () => {
 
   const filteredSectors = useMemo(() => {
     let sectors = [];
+    console.log('filterData?.activeFilters', filterData?.activeFilters);
 
     if (filterData?.activeFilters) {
       /**
@@ -297,7 +296,6 @@ export const SectorSelection = () => {
        */
       // eslint-disable-next-line no-restricted-syntax
       for (const element of filterData.activeFilters) {
-        const { conditions, conditionsUnInclude } = IconsType[element];
         // eslint-disable-next-line no-restricted-syntax
         for (const section of selectedSections) {
           section.icon = IconsType[element]?.icon;
@@ -315,12 +313,12 @@ export const SectorSelection = () => {
 
           if (
             isSectorFound(section, element, sectorConditions) &&
-            sectorHasFilerDataTarif(section)
+            sectorHasFilerDataTariff(section)
           ) {
             const selectedPriceData = locationSelected?.prices
               .find(item => item.id === section.priceId)
               ?.rates?.find(item => item.type === filterData?.seletedTariff?.type);
-            const sectionFormated = mapSectorToFields(section, locations, selectedLocationId);
+            const sectionFormatted = mapSectorToFields(section, locations, selectedLocationId);
 
             /**
              * Weekend surcharge cost calculation
@@ -559,36 +557,36 @@ export const SectorSelection = () => {
                 locationSelected?.type,
               );
 
-              sectionFormated.price = Math.round(totalPrice);
-              sectionFormated.selectedRatesId = selectedPriceData?.id;
-              sectionFormated.priceId = section.priceId;
-              sectionFormated.checked = false;
+              sectionFormatted.price = Math.round(totalPrice);
+              sectionFormatted.selectedRatesId = selectedPriceData?.id;
+              sectionFormatted.priceId = section.priceId;
+              sectionFormatted.checked = false;
 
               /**
                * Allowance dependency:
                */
 
-              if (sectionFormated?.sectionAllowance?.isOpen) {
+              if (sectionFormatted?.sectionAllowance?.isOpen) {
                 const date = Date.now() + 10_800_000;
                 const dateNowFormated = new Date(date).toISOString();
 
                 if (
-                  dateNowFormated > sectionFormated?.sectionAllowance?.openStart &&
-                  dateNowFormated < sectionFormated?.sectionAllowance?.openEnd
+                  dateNowFormated > sectionFormatted?.sectionAllowance?.openStart &&
+                  dateNowFormated < sectionFormatted?.sectionAllowance?.openEnd
                 ) {
                   // eslint-disable-next-line unicorn/no-lonely-if
 
                   if (
-                    sectionFormated?.sectionAllowance?.isBlocked &&
-                    (dateNowFormated < sectionFormated?.sectionAllowance?.blockStart ||
-                      dateNowFormated > sectionFormated?.sectionAllowance?.blockEnd)
+                    sectionFormatted?.sectionAllowance?.isBlocked &&
+                    (dateNowFormated < sectionFormatted?.sectionAllowance?.blockStart ||
+                      dateNowFormated > sectionFormatted?.sectionAllowance?.blockEnd)
                   ) {
-                    sectors.push(sectionFormated);
+                    sectors.push(sectionFormatted);
                   }
 
                   // eslint-disable-next-line unicorn/no-lonely-if
-                  if (!sectionFormated?.sectionAllowance?.isBlocked) {
-                    sectors.push(sectionFormated);
+                  if (!sectionFormatted?.sectionAllowance?.isBlocked) {
+                    sectors.push(sectionFormatted);
                   }
                 }
               }
@@ -733,7 +731,16 @@ export const SectorSelection = () => {
           }
         }
       }
+    } else {
+      locations
+        ?.find(item => item.id === selectedLocationId)
+        ?.prices.flatMap(({ sections }) => sections)
+        .forEach(section => {
+          sectors.push(mapSectorToFields(section, locations, selectedLocationId));
+        });
     }
+
+    console.log('filteredSectors', sectors);
 
     /**
      * SORT:
@@ -1027,8 +1034,9 @@ export const SectorSelection = () => {
     }
 
     // !!DANILA CHECK IT
-    const allReservations =
-      multySelectSectors?.length > 0
+    const allReservations = isPagePauseOrSport
+      ? allSectorsReservations
+      : multySelectSectors?.length > 0
         ? multySelectSectors.map(currentSector =>
             getReservationsForSector(
               allSectorsReservations,
@@ -1051,6 +1059,9 @@ export const SectorSelection = () => {
               isFreeZoneOrIsIce,
             ),
           ];
+
+    console.log('allReservations', allReservations);
+
     const flattedReservations = allReservations.flat();
     if ((selectedSector?.id || multySelectSectors?.length > 0) && flattedReservations.length > 0) {
       return getReservationItem(flattedReservations);
@@ -1068,6 +1079,8 @@ export const SectorSelection = () => {
     timeZone,
     isFreeZoneOrIsIce,
   ]);
+
+  console.log('reservations', reservations);
 
   const reservationsOnSelectedDate = useMemo(() => {
     const calendarDataStartMinimumTime = moment(calendarData.startDate)
@@ -1664,12 +1677,8 @@ export const SectorSelection = () => {
   ]);
 
   const setDataPreview = () => {
-    const {
-      counterService,
-      counterGuests,
-      counterHelpers,
-      configTariff: { isCaughtValue, withNorm, withoutNorm, custumTarifData },
-    } = filterData ?? {};
+    const { counterService, counterGuests, counterHelpers, configTariff } = filterData ?? {};
+    const { isCaughtValue, withNorm, withoutNorm, custumTarifData } = configTariff || {};
     const data = {
       sectionId: selectedSector?.id,
       rateId: selectedRatesId,
@@ -1691,7 +1700,7 @@ export const SectorSelection = () => {
       dataForReservation: data,
     });
 
-    if (isPagePauseOrSport === false) {
+    if (!isPagePauseOrSport) {
       dispatch(setObjectReservationsPreview(data))
         .then(response => {
           if (response?.payload?.statusCode === 402) {
@@ -2211,7 +2220,7 @@ export const SectorSelection = () => {
                   fill: '#0D84FB',
                 }}
                 onClick={() => {
-                  if (isUserOwnerObject && pauseSportPageType) {
+                  if (isUserOwnerObject && isPagePauseOrSport) {
                     if (showButtonSportPauseForOwner.id === null) {
                       setDataPreview();
                       return;
