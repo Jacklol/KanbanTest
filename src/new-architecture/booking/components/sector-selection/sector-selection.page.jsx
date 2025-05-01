@@ -8,13 +8,15 @@ import { COLORS } from '@colors';
 import { CustomAlert } from '@components';
 import { Checkbox } from '@components/checkbox';
 import { Search } from '@components/search';
+import { authActiveType } from '@selectors/auth';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { areIntervalsOverlapping, differenceInDays, format } from 'date-fns';
+import { areIntervalsOverlapping, differenceInDays, format, formatISO } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { useDispatch } from 'react-redux';
-import { useLocation, useNavigate } from 'react-router';
+import { useDispatch, useSelector } from 'react-redux';
+import { useLocation, useMatch, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
 import {
@@ -41,6 +43,7 @@ import {
   parseTariffPrices,
 } from '@/new-architecture/booking/components/sector-selection/helpers/pricesAndSalesHelper';
 import { addReservationForSectorOpeningAndClosingAndBlock } from '@/new-architecture/booking/components/sector-selection/helpers/reservations';
+import { getBooking } from '@/new-architecture/booking/services/booking.service';
 import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
 import {
   getHoursOrMinutesFromTime,
@@ -95,6 +98,8 @@ export const SectorSelection = () => {
       user,
       pauseSportPageType,
     },
+    clearData: clearDataBooking,
+    setUpdateFunction: setUpdateBookingFunction,
   } = useBooking();
 
   const selectedTariffType = filterData?.seletedTariff?.type;
@@ -569,8 +574,7 @@ export const SectorSelection = () => {
                */
 
               if (sectionFormated?.sectionAllowance?.isOpen) {
-                const date = Date.now() + 10_800_000;
-                const dateNowFormated = new Date(date).toISOString();
+                const dateNowFormated = formatISO(toZonedTime(new Date(), timeZone));
 
                 if (
                   dateNowFormated > sectionFormated?.sectionAllowance?.openStart &&
@@ -1904,6 +1908,23 @@ export const SectorSelection = () => {
     isObjectSearch,
     filteredSectors.length,
   ]);
+
+  const match = useMatch(location.pathname.replace(/\/booking\/\d+/, '/booking/:id'));
+  const objectId = match?.params?.id;
+  const activeType = useSelector(authActiveType);
+
+  useEffect(() => {
+    const getData = () => {
+      setBooking({ loading: true });
+      getBooking({ objectId, activeType })
+        .then(setBooking)
+        .finally(() => setBooking({ loading: false }));
+    };
+
+    clearDataBooking();
+    setUpdateBookingFunction(() => getData);
+    getData();
+  }, []);
 
   return (
     <main>
