@@ -1,3 +1,4 @@
+/* eslint-disable unicorn/no-array-for-each */
 /* eslint-disable no-plusplus */
 /* eslint-disable import/no-unresolved */
 // eslint-disable-next-line import/no-unresolved
@@ -8,13 +9,15 @@ import { COLORS } from '@colors';
 import { CustomAlert } from '@components';
 import { Checkbox } from '@components/checkbox';
 import { Search } from '@components/search';
+import { authActiveType } from '@selectors/auth';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { areIntervalsOverlapping, differenceInDays, format } from 'date-fns';
+import { areIntervalsOverlapping, differenceInDays, format, formatISO } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { useDispatch } from 'react-redux';
-import { useLocation, useNavigate } from 'react-router';
+import { useDispatch, useSelector } from 'react-redux';
+import { useLocation, useMatch, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
 import {
@@ -41,6 +44,7 @@ import {
   parseTariffPrices,
 } from '@/new-architecture/booking/components/sector-selection/helpers/pricesAndSalesHelper';
 import { addReservationForSectorOpeningAndClosingAndBlock } from '@/new-architecture/booking/components/sector-selection/helpers/reservations';
+import { getBooking } from '@/new-architecture/booking/services/booking.service';
 import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
 import {
   getHoursOrMinutesFromTime,
@@ -95,11 +99,13 @@ export const SectorSelection = () => {
       user,
       pauseSportPageType,
     },
+    setUpdateFunction: setUpdateBookingFunction,
   } = useBooking();
 
   const selectedTariffType = filterData?.seletedTariff?.type;
   const currentPageType = selectedSections?.[0].type;
   const { data: allSectorsReservations } = objectReservations ?? [];
+  console.log('allSectorsReservations', allSectorsReservations);
 
   const pageType = filterData?.pageType || null;
 
@@ -121,6 +127,9 @@ export const SectorSelection = () => {
   const [showButtonSportPauseForOwner, setShowButtonSportPauseForOwner] = useState(
     INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER,
   );
+
+  const isPauseSportPageType =
+    pauseSportPageType === LocationTypes.PAUSE || pauseSportPageType === LocationTypes.SPORT;
 
   const [showButtonSportPauseForClient, setShowButtonSportPauseForClient] = useState(null);
 
@@ -234,21 +243,21 @@ export const SectorSelection = () => {
     return sectorFound;
   };
 
-  const sectorHasFilerDataTarif = section => {
+  const sectorHasFilerDataTariff = section => {
     if (locationSelected?.type === LocationTypes.FISHING) {
       const isRateMatching = (rate, configValue, property) => rate?.[property] === configValue;
 
       const rate = section?.rates.find(item => item.type === filterData?.seletedTariff?.type);
 
-      if (filterData?.configTariff?.isCaughtValue === true) {
+      if (filterData?.configTariff?.isCaughtValue) {
         return isRateMatching(rate, filterData?.configTariff?.isCaughtValue, 'isCaught');
       }
 
-      if (filterData?.configTariff?.withNorm === true) {
+      if (filterData?.configTariff?.withNorm) {
         return isRateMatching(rate, filterData?.configTariff?.withNorm, 'isWithNorm');
       }
 
-      if (filterData?.configTariff?.withoutNorm === true) {
+      if (filterData?.configTariff?.withoutNorm) {
         return isRateMatching(rate, filterData?.configTariff?.withoutNorm, 'isWithoutNorm');
       }
 
@@ -283,6 +292,7 @@ export const SectorSelection = () => {
 
   const filteredSectors = useMemo(() => {
     let sectors = [];
+    console.log('filterData?.activeFilters', filterData?.activeFilters);
 
     if (filterData?.activeFilters) {
       /**
@@ -290,7 +300,6 @@ export const SectorSelection = () => {
        */
       // eslint-disable-next-line no-restricted-syntax
       for (const element of filterData.activeFilters) {
-        const { conditions, conditionsUnInclude } = IconsType[element];
         // eslint-disable-next-line no-restricted-syntax
         for (const section of selectedSections) {
           section.icon = IconsType[element]?.icon;
@@ -308,12 +317,12 @@ export const SectorSelection = () => {
 
           if (
             isSectorFound(section, element, sectorConditions) &&
-            sectorHasFilerDataTarif(section)
+            sectorHasFilerDataTariff(section)
           ) {
             const selectedPriceData = locationSelected?.prices
               .find(item => item.id === section.priceId)
               ?.rates?.find(item => item.type === filterData?.seletedTariff?.type);
-            const sectionFormated = mapSectorToFields(section, locations, selectedLocationId);
+            const sectionFormatted = mapSectorToFields(section, locations, selectedLocationId);
 
             /**
              * Weekend surcharge cost calculation
@@ -552,36 +561,35 @@ export const SectorSelection = () => {
                 locationSelected?.type,
               );
 
-              sectionFormated.price = Math.round(totalPrice);
-              sectionFormated.selectedRatesId = selectedPriceData?.id;
-              sectionFormated.priceId = section.priceId;
-              sectionFormated.checked = false;
+              sectionFormatted.price = Math.round(totalPrice);
+              sectionFormatted.selectedRatesId = selectedPriceData?.id;
+              sectionFormatted.priceId = section.priceId;
+              sectionFormatted.checked = false;
 
               /**
                * Allowance dependency:
                */
 
-              if (sectionFormated?.sectionAllowance?.isOpen) {
-                const date = Date.now() + 10_800_000;
-                const dateNowFormated = new Date(date).toISOString();
+              if (sectionFormatted?.sectionAllowance?.isOpen) {
+                const dateNowFormated = formatISO(toZonedTime(new Date(), timeZone));
 
                 if (
-                  dateNowFormated > sectionFormated?.sectionAllowance?.openStart &&
-                  dateNowFormated < sectionFormated?.sectionAllowance?.openEnd
+                  dateNowFormated > sectionFormatted?.sectionAllowance?.openStart &&
+                  dateNowFormated < sectionFormatted?.sectionAllowance?.openEnd
                 ) {
                   // eslint-disable-next-line unicorn/no-lonely-if
 
                   if (
-                    sectionFormated?.sectionAllowance?.isBlocked &&
-                    (dateNowFormated < sectionFormated?.sectionAllowance?.blockStart ||
-                      dateNowFormated > sectionFormated?.sectionAllowance?.blockEnd)
+                    sectionFormatted?.sectionAllowance?.isBlocked &&
+                    (dateNowFormated < sectionFormatted?.sectionAllowance?.blockStart ||
+                      dateNowFormated > sectionFormatted?.sectionAllowance?.blockEnd)
                   ) {
-                    sectors.push(sectionFormated);
+                    sectors.push(sectionFormatted);
                   }
 
                   // eslint-disable-next-line unicorn/no-lonely-if
-                  if (!sectionFormated?.sectionAllowance?.isBlocked) {
-                    sectors.push(sectionFormated);
+                  if (!sectionFormatted?.sectionAllowance?.isBlocked) {
+                    sectors.push(sectionFormatted);
                   }
                 }
               }
@@ -726,7 +734,16 @@ export const SectorSelection = () => {
           }
         }
       }
+    } else {
+      locations
+        ?.find(item => item.id === selectedLocationId)
+        ?.prices.flatMap(({ sections }) => sections)
+        .forEach(section => {
+          sectors.push(mapSectorToFields(section, locations, selectedLocationId));
+        });
     }
+
+    console.log('filteredSectors', sectors);
 
     /**
      * SORT:
@@ -1020,8 +1037,9 @@ export const SectorSelection = () => {
     }
 
     // !!DANILA CHECK IT
-    const allReservations =
-      multySelectSectors?.length > 0
+    const allReservations = isPagePauseOrSport
+      ? allSectorsReservations
+      : multySelectSectors?.length > 0
         ? multySelectSectors.map(currentSector =>
             getReservationsForSector(
               allSectorsReservations,
@@ -1044,6 +1062,9 @@ export const SectorSelection = () => {
               isFreeZoneOrIsIce,
             ),
           ];
+
+    console.log('allReservations', allReservations);
+
     const flattedReservations = allReservations.flat();
     if ((selectedSector?.id || multySelectSectors?.length > 0) && flattedReservations.length > 0) {
       return getReservationItem(flattedReservations);
@@ -1061,6 +1082,8 @@ export const SectorSelection = () => {
     timeZone,
     isFreeZoneOrIsIce,
   ]);
+
+  console.log('reservations', reservations);
 
   const reservationsOnSelectedDate = useMemo(() => {
     const calendarDataStartMinimumTime = moment(calendarData.startDate)
@@ -1657,12 +1680,8 @@ export const SectorSelection = () => {
   ]);
 
   const setDataPreview = () => {
-    const {
-      counterService,
-      counterGuests,
-      counterHelpers,
-      configTariff: { isCaughtValue, withNorm, withoutNorm, custumTarifData },
-    } = filterData ?? {};
+    const { counterService, counterGuests, counterHelpers, configTariff } = filterData ?? {};
+    const { isCaughtValue, withNorm, withoutNorm, custumTarifData } = configTariff || {};
     const data = {
       sectionId: selectedSector?.id,
       rateId: selectedRatesId,
@@ -1684,7 +1703,7 @@ export const SectorSelection = () => {
       dataForReservation: data,
     });
 
-    if (isPagePauseOrSport === false) {
+    if (!isPagePauseOrSport) {
       dispatch(setObjectReservationsPreview(data))
         .then(response => {
           if (response?.payload?.statusCode === 402) {
@@ -1898,13 +1917,30 @@ export const SectorSelection = () => {
     filteredSectors.length,
   ]);
 
+  const match = useMatch(location.pathname.replace(/\/booking\/\d+/, '/booking/:id'));
+  const objectId = match?.params?.id;
+  const activeType = useSelector(authActiveType);
+
+  useEffect(() => {
+    const getData = () => {
+      setBooking({ loading: true });
+      getBooking({ objectId, activeType })
+        .then(setBooking)
+        .finally(() => setBooking({ loading: false }));
+    };
+    setUpdateBookingFunction(() => getData);
+    getData();
+  }, []);
+
   return (
     <main>
       {showCalendarModal ? null : (
         <DraggableModal
           isShowClosePopupLine={false}
           onClose={() => {
-            navigate(`/booking/${object?.id}/filter`);
+            navigate(
+              isPauseSportPageType ? `/booking/${object?.id}` : `/booking/${object?.id}/filter`,
+            );
           }}
         >
           <div className="flex h-full flex-col">
@@ -2202,7 +2238,7 @@ export const SectorSelection = () => {
                   fill: '#0D84FB',
                 }}
                 onClick={() => {
-                  if (isUserOwnerObject && pauseSportPageType) {
+                  if (isUserOwnerObject && isPagePauseOrSport) {
                     if (showButtonSportPauseForOwner.id === null) {
                       setDataPreview();
                       return;

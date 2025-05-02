@@ -257,14 +257,14 @@ export const BookingPage = () => {
         setBooking({
           pauseSportPageType: LocationTypes.PAUSE,
         });
-        navigate(`/booking/${object?.id}/filter`);
+        navigate(`/booking/${object?.id}/sector-selection`);
       };
 
       const sportHandler = () => {
         setBooking({
           pauseSportPageType: LocationTypes.SPORT,
         });
-        navigate(`/booking/${object?.id}/filter`);
+        navigate(`/booking/${object?.id}/sector-selection`);
       };
 
       // eslint-disable-next-line sonarjs/no-identical-functions
@@ -272,7 +272,7 @@ export const BookingPage = () => {
         setBooking({
           pauseSportPageType: LocationTypes.PAUSE,
         });
-        navigate(`/booking/${object?.id}/filter`);
+        navigate(`/booking/${object?.id}/sector-selection`);
       };
 
       const isButtonDisabled = buttonIsDisabled(el, locationsFound);

@@ -1,0 +1,73 @@
+.home__show-all-button {
+  width: px(156);
+  margin: 0 auto;
+  white-space: nowrap;
+}
+
+.home-page_main-title {
+  line-height: px(32);
+}
+.home-page_main-subtitle {
+  line-height: px(27);
+}
+
+.home__subscribe-button {
+  width: px(183);
+  margin: 0 auto;
+}
+.home__subscribe-button:hover {
+  background-color: #0a84fe;
+}
+.home__subscribe-button:disabled {
+  pointer-events: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.home_subscribe-link .checkbox-label-text {
+  color: #0a84fe;
+}
+
+.home__ad {
+  background: #e8f2ff;
+  padding: px(10) 0;
+}
+.home__ad--1 .home__ad__image {
+  height: px(65);
+}
+.home__ad--2 .home__ad__image {
+  height: px(130);
+}
+.home__ad--5 .home__ad {
+  height: px(408);
+}
+.home__ad-container-overflow {
+  width: 100%;
+  height: calc(100vh - px(20));
+  overflow-y: auto;
+  position: absolute;
+}
+.home__ad-container-overflow::-webkit-scrollbar {
+  width: px(3);
+}
+.home__ad-container-overflow::-webkit-scrollbar-track {
+  background: transparent;
+}
+.home__ad-container-overflow::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: px(2);
+}
+.home__ad-container-overflow::-webkit-scrollbar-thumb:hover {
+  background: transparent;
+}
+
+.home__ad-image {
+  width: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
+}/*# sourceMappingURL=home.css.map */

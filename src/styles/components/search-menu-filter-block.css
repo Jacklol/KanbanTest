@@ -1,0 +1,50 @@
+.search-menu-filter-block-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.search-menu-filter-block-top h4 {
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.5);
+  font-size: px(20);
+  line-height: px(26);
+}
+.search-menu-filter-block-top h4.view {
+  color: rgba(255, 255, 255, 0.5019607843);
+}
+.search-menu-filter-block-reset {
+  font-size: px(15);
+  line-height: px(20);
+  color: #0a84fe;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: 400;
+}
+.search-menu-filter-block-reset.disable {
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+}
+.search-menu-filter-block-show {
+  font-size: px(15);
+  line-height: px(20);
+  color: #0a84fe;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: 400;
+}
+.search-menu-filter-block-bottom {
+  padding-top: px(15);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: px(15);
+}
+.search-menu-filter-block-item h5 {
+  width: 100%;
+  margin: 0;
+  font-size: px(20);
+  line-height: px(26);
+  font-weight: 300;
+}/*# sourceMappingURL=search-menu-filter-block.css.map */

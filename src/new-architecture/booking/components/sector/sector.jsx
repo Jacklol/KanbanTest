@@ -64,6 +64,7 @@ export const Sector = ({
   const [promotion, setPromotion] = useState(0);
 
   useEffect(() => {
+    if (!filterData) return;
     if (filterData?.seletedTariff.type === PeriodType.HOUR) {
       const { hourPromotion } = sector;
       setPromotion(hourPromotion || 0);

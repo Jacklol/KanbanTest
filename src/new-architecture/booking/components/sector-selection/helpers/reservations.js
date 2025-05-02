@@ -160,7 +160,10 @@ const addReservationForSectorOpeningAndClosingAndBlock = (reservations = [], sec
 const getSectorTariffPeriod = (location, sector, selectedTariffType) =>
   location?.prices
     ?.find(price => price?.id === sector?.priceId)
-    ?.rates.find(rate => rate?.type === selectedTariffType) || {};
+    ?.rates.find(rate => rate?.type === selectedTariffType) || {
+    periodStart: '00:00',
+    periodEnd: '00:00',
+  };
 
 const filterReservationsForFreezoneOrIce = (
   currentReservations,

@@ -1,0 +1,8 @@
+.scroll-tabs::-webkit-scrollbar {
+  width: 0;
+}
+
+.scroll-tabs::-webkit-scrollbar-thumb {
+  display: none;
+  background-color: transparent;
+}/*# sourceMappingURL=scroll-tabs.css.map */

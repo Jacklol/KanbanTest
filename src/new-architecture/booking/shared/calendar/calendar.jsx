@@ -308,13 +308,6 @@ export const Calendar = ({
       ) {
         return;
       }
-      console.log(
-        'cliick',
-        isDateSelected(date, startDate, endDate, multiple, isNextDay),
-        date,
-        startDate,
-        endDate,
-      );
 
       if (multiple || isNightTariff) {
         if (!startDate && !endDate) {
@@ -386,10 +379,14 @@ export const Calendar = ({
 
   const isDayDisabled = useCallback(
     ({ events: dayEvents, nextDayEvents, date }) => {
-      if (isDayDisabledBecauseNotAllowed(date, disabledDays)) return true;
+      if (isDayDisabledBecauseNotAllowed(date, disabledDays)) {
+        return true;
+      }
       if (disableReservedDates) {
         if (differenceInDays(date, today) < 0 && disablePreviousDates) return true;
         const currentEvents = isNextDay ? [...dayEvents, ...nextDayEvents] : dayEvents;
+        if (currentEvents.length !== 0) console.log('currentEvents', currentEvents);
+
         return isDayDisabledBecauseReservation(
           date,
           currentEvents,
@@ -462,12 +459,6 @@ export const Calendar = ({
         },
       }),
     [onController, monthsSwiper, weeksSwipersArray],
-  );
-
-  console.log(
-    'px(isOnlyMonthInTitle ? 19 : weekendDaysPaddingTop ?? 21)',
-    isOnlyMonthInTitle ? 19 : weekendDaysPaddingTop ?? 21,
-    weekendDaysPaddingTop,
   );
 
   return (

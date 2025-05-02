@@ -1,0 +1,117 @@
+.input {
+  font-size: px(20);
+  line-height: px(25);
+  font-weight: 400;
+  color: #000;
+  height: px(40);
+  width: 100%;
+  border-radius: px(20);
+  border: none;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  padding: 0 px(15);
+  outline: none;
+}
+.input :focus {
+  outline: none;
+}
+.input.error {
+  border: 2px solid red !important;
+  outline: none;
+}
+.input ::-moz-placeholder {
+  color: #000000;
+  opacity: 0.5;
+}
+.input ::placeholder {
+  color: #000000;
+  opacity: 0.5;
+}
+
+.form-control {
+  font-size: px(25) !important;
+  line-height: px(33) !important;
+  font-weight: 400;
+  color: #000;
+  height: px(60) !important;
+  width: 100% !important;
+}
+
+.react-tel-input {
+  border-radius: 0;
+  height: px(60);
+  width: 100% !important;
+}
+
+.flag-dropdown {
+  padding-left: px(10) !important;
+}
+
+.reg input {
+  font-size: px(25);
+  line-height: px(33);
+  color: #000;
+  height: px(60);
+  width: 100%;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  border-radius: 0;
+  padding: px(17) px(18);
+  margin-bottom: px(10);
+  outline: none;
+}
+.reg textarea:focus,
+.reg input:focus {
+  outline: none;
+}
+.reg input::-moz-placeholder {
+  color: #000000;
+  opacity: 0.5;
+  font-size: px(20);
+  line-height: px(26);
+}
+.reg input::placeholder {
+  color: #000000;
+  opacity: 0.5;
+  font-size: px(20);
+  line-height: px(26);
+}
+
+.number input {
+  font-size: px(32);
+  line-height: px(43);
+  color: #000;
+  height: px(60);
+  width: 100%;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  border-radius: 0;
+  margin-bottom: px(10);
+  padding: px(8.5) px(18);
+  outline: none;
+}
+.number textarea:focus,
+.number input:focus {
+  outline: none;
+}
+.number input::-moz-placeholder {
+  color: #000000;
+  opacity: 0.5;
+  /* font-size: px(20);
+  line-height: px(26);
+  position: relative;
+  top: px(-5); */
+}
+.number input::placeholder {
+  color: #000000;
+  opacity: 0.5;
+  /* font-size: px(20);
+  line-height: px(26);
+  position: relative;
+  top: px(-5); */
+}
+.number input:-moz-placeholder-shown {
+  font-size: px(20);
+}
+.number input:placeholder-shown {
+  font-size: px(20);
+}/*# sourceMappingURL=input.css.map */

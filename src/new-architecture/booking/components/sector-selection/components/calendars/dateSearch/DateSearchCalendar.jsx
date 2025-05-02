@@ -1,3 +1,4 @@
+/* eslint-disable no-restricted-syntax */
 import { addDays, areIntervalsOverlapping, eachDayOfInterval, set } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import React, { useEffect, useMemo } from 'react';
@@ -189,6 +190,8 @@ const DateSearchCalendar = ({
 
   const tariffPeriodStart = startTime || (!isHourTariff && firstSector?.periodStart);
   const tariffPeriodEnd = endTime || (!isHourTariff && firstSector?.periodEnd);
+
+  console.log('startAndEndTariffPeriodsForSectors', startAndEndTariffPeriodsForSectors);
 
   return (
     <div style={{ paddingTop: px(2) }}>
