@@ -1,0 +1,156 @@
+.search-menu-item-preferences {
+  position: fixed;
+  top: 0;
+  left: calc(50% - px(160));
+  width: 100%;
+  max-width: 768px;
+  height: 100vh;
+  background-color: #fff;
+  z-index: 32;
+}
+.search-menu-item-preferences-overflow {
+  height: calc(100vh - px(15));
+  overflow-y: auto;
+}
+.search-menu-item-preferences-overflow::-webkit-scrollbar {
+  width: px(3);
+}
+.search-menu-item-preferences-overflow::-webkit-scrollbar-track {
+  background: transparent;
+}
+.search-menu-item-preferences-overflow::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: px(2);
+}
+.search-menu-item-preferences-overflow::-webkit-scrollbar-thumb:hover {
+  background: transparent;
+}
+.search-menu-item-preferences-container {
+  padding: px(79) px(15) px(0) px(15);
+}
+.search-menu-item-preferences-container > h2 {
+  font-size: px(32);
+  line-height: px(43);
+  padding-bottom: px(18);
+}
+.search-menu-item-preferences-inputs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: px(10);
+}
+.search-menu-item-preferences-select {
+  position: relative;
+  cursor: pointer;
+}
+.search-menu-item-preferences-select-container p {
+  font-size: px(20);
+  line-height: px(27);
+  color: rgba(0, 0, 0, 0.5);
+  font-weight: 400;
+}
+.search-menu-item-preferences-select-container h3 {
+  font-size: px(20);
+  line-height: px(27);
+  color: #000000;
+  font-weight: 400;
+}
+.search-menu-item-preferences-options-container {
+  width: 100%;
+  height: 100vh;
+  background-color: #fff;
+  z-index: 33;
+}
+.search-menu-item-preferences-options-container .select.search-menu-item-preferences-select {
+  width: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 px(15);
+  padding: px(20) 0;
+}
+.search-menu-item-preferences-options-overflow {
+  height: calc(100vh - px(87));
+  padding: px(0) px(15) px(15) px(15);
+  padding-bottom: px(20);
+  overflow-y: auto;
+}
+.search-menu-item-preferences-options-overflow::-webkit-scrollbar {
+  width: px(3);
+}
+.search-menu-item-preferences-options-overflow::-webkit-scrollbar-track {
+  background: transparent;
+}
+.search-menu-item-preferences-options-overflow::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: px(2);
+}
+.search-menu-item-preferences-options-overflow::-webkit-scrollbar-thumb:hover {
+  background: transparent;
+}
+.search-menu-item-preferences-options-overflow .search-menu-item-preferences-option-border .option.search-menu-item-preferences-option {
+  padding: 0;
+}
+.search-menu-item-preferences-option {
+  height: px(32);
+  font-size: px(20);
+  line-height: px(27);
+  padding: px(4) px(18);
+  transition: all 0.3s;
+}
+.search-menu-item-preferences-option:hover {
+  transition: all 0.3s;
+  background-color: rgba(0, 0, 0, 0.16);
+}
+.search-menu-item-preferences-option:last-child {
+  border-bottom: 0;
+}
+.search-menu-item-preferences-option-border {
+  cursor: pointer;
+  position: relative;
+  padding: px(20) 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border-bottom: px(1) solid rgba(0, 0, 0, 0.5);
+  height: px(70);
+}
+.search-menu-item-preferences-close {
+  position: absolute;
+  cursor: pointer;
+  top: px(19);
+  right: px(28);
+  width: px(17);
+  height: px(17);
+  background-color: #fff;
+}
+.search-menu-item-preferences-close svg {
+  width: px(17);
+  height: px(17);
+}
+.search-menu-item-preferences-closeHorizontal {
+  position: absolute;
+  cursor: pointer;
+  top: px(0);
+  right: px(0);
+  width: px(20);
+  height: px(20);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: transparent;
+  z-index: 100;
+}
+.search-menu-item-preferences-closeHorizontal svg {
+  width: px(9);
+  height: px(9);
+}
+.search-menu-item-preferences-closeHorizontal svg g g path {
+  fill: #fff;
+}
+
+.opened-options .search-menu-item-preferences-options-container .select.search-menu-item-preferences-select {
+  pointer-events: none;
+}/*# sourceMappingURL=search-menu-item-preferences.css.map */

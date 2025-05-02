@@ -1,0 +1,20 @@
+.rounded-return {
+  position: fixed;
+}
+.rounded-return div svg {
+  width: px(27.45);
+  height: px(25.16);
+}
+.rounded-return-container {
+  cursor: pointer;
+  position: fixed;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  max-width: 768px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 101;
+  bottom: calc(-100vh + px(50));
+}/*# sourceMappingURL=rounded-return.css.map */

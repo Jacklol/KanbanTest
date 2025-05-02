@@ -1,0 +1,68 @@
+.card {
+  background: #fff;
+  height: px(304);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  border-radius: px(10);
+  overflow: hidden;
+}
+.card__image {
+  height: px(110);
+  width: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
+  padding: -10px;
+}
+.card__image--full {
+  height: 100%;
+}
+.card__time {
+  font-weight: 400;
+  font-size: px(20);
+  color: #000;
+}
+.card__popup {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: px(58) px(-6) 0 px(-6);
+}
+.card__address-wrapper {
+  padding: px(14) px(13) px(8) px(8);
+}
+.card__address-title {
+  font-size: px(15);
+  line-height: px(15);
+  opacity: 1;
+  margin: 0;
+  font-weight: 400;
+}
+.card__address {
+  margin: 0;
+  font-size: px(15);
+  line-height: px(16);
+  opacity: 1;
+  font-weight: 300;
+}
+.card--outlined {
+  box-shadow: 0 0 0 2px #0A84FE;
+  height: px(306);
+}
+.card--outlined .card__address-wrapper {
+  padding: px(8);
+  padding-bottom: px(10);
+  padding-top: px(14);
+  height: 100%;
+}
+
+.events-cards-container {
+  overflow: hidden;
+}
+.events-cards-container.show-all {
+  height: 100%;
+  overflow: visible;
+  margin-bottom: 0;
+}/*# sourceMappingURL=card.css.map */

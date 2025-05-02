@@ -1,0 +1,220 @@
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.footer__content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #001635;
+}
+.footer__follow-us {
+  width: 100%;
+  background-color: #082341;
+  padding: px(23) px(45) px(20) px(45);
+}
+.footer__follow-us h2 {
+  color: #fff;
+  padding-bottom: px(20);
+}
+.footer__follow-us-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-height: px(24);
+}
+.footer__follow-us-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.footer__follow-us-links a svg.telegram-svg {
+  width: px(31.15);
+  height: px(24);
+}
+.footer__follow-us-links a svg.vkontakte-svg {
+  width: px(40.22);
+  height: px(22.97);
+}
+.footer__follow-us-links a svg.youtube-svg {
+  width: px(22.05);
+  height: px(23.99);
+}
+.footer__follow-us-links a svg path {
+  transition: all 0.3s;
+}
+.footer__follow-us-links a:hover svg path {
+  transition: all 0.3s;
+  fill: #087bef;
+}
+.footer__payment-methods {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0 px(15);
+  overflow: hidden;
+}
+.footer__payment-methods-protection {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: px(10);
+  padding-bottom: px(23.3);
+}
+.footer__payment-methods-protection p {
+  font-size: px(15);
+  line-height: px(20);
+  color: #e8f2ff;
+  margin-left: px(31);
+}
+.footer__payment-methods-protection .protection-svg {
+  width: px(16.99);
+  height: px(22.66);
+}
+.footer__payment-methods-images {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding-bottom: px(20);
+  border-bottom: px(1) solid #363d45;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  gap: px(15);
+  max-width: px(290);
+}
+.footer__payment-methods-images::-webkit-scrollbar {
+  width: px(1);
+  height: px(4);
+}
+.footer__payment-methods-images::-webkit-scrollbar-track {
+  background: transparent;
+}
+.footer__payment-methods-images::-webkit-scrollbar-thumb {
+  background: #363d45;
+  border-radius: px(2);
+}
+.footer__payment-methods-images::-webkit-scrollbar-thumb:hover {
+  background: #363d45;
+}
+.footer__payment-methods-images-img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: px(4);
+  min-width: px(87);
+  min-height: px(60);
+}
+.footer__payment-methods-images-img.jcb {
+  background-color: #fff;
+}
+.footer__payment-methods-images-img.jcb svg.jcb {
+  width: px(56.61);
+  height: px(45.69);
+}
+.footer__payment-methods-images-img.visa {
+  background-color: #2a2a6c;
+}
+.footer__payment-methods-images-img.visa svg.visa {
+  width: px(52.45);
+  height: px(16.84);
+}
+.footer__payment-methods-images-img.mastercard {
+  background-color: #f2f0ec;
+}
+.footer__payment-methods-images-img.mastercard svg.mastercard {
+  width: px(68.48);
+  height: px(48.53);
+}
+.footer__payment-methods-images-img.mir {
+  background-color: #fff;
+}
+.footer__payment-methods-images-img.mir svg.mir {
+  width: px(60);
+  height: px(60);
+}
+.footer__payment-methods-images-img.paypal {
+  background-color: #fff;
+}
+.footer__payment-methods-images-img.paypal svg.paypal {
+  width: px(60);
+  height: px(60);
+}
+.footer__payment-methods-images-img.paypal .paypal {
+  width: px(60);
+  height: px(60);
+}
+.footer__copyright {
+  width: 100%;
+  padding: px(14) px(15) px(20) px(15);
+}
+.footer__copyright p {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: px(15);
+  line-height: px(20);
+  color: #9b9b9b;
+}
+.footer__bottom-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: px(10) px(20);
+  padding: px(0) px(15);
+  padding-bottom: px(80);
+}
+.footer__bottom-links a {
+  font-size: px(15);
+  line-height: px(20);
+  color: #9b9b9b;
+  transition: all 0.3s;
+}
+.footer__bottom-links a.white {
+  color: #ffffff;
+}
+.footer__bottom-links a:hover {
+  transition: all 0.3s;
+  color: #ffffff;
+}
+.footer__bottom-links a:active {
+  transition: all 0.3s;
+  color: #ffffff;
+}
+
+.card-swiper .swiper-wrapper {
+  height: px(120);
+}
+
+.pagination .swiper-pagination-bullets {
+  position: absolute;
+  bottom: px(4) !important;
+  gap: px(5);
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  z-index: 2;
+}
+.pagination .swiper-pagination-bullets .swiper-pagination-bullet {
+  cursor: pointer;
+  margin: 0 !important;
+  width: px(6);
+  height: px(6);
+  border-radius: 100%;
+  background-color: #fff;
+  border: black solid px(1);
+  opacity: 1;
+  transition: all 0.3s;
+}
+.pagination .swiper-pagination-bullets .swiper-pagination-bullet-active {
+  transition: all 0.3s;
+  border: #39ca1c solid px(1);
+  background-color: #39ca1c;
+}/*# sourceMappingURL=footer.css.map */

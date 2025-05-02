@@ -1,0 +1,35 @@
+.privacy-page h1 {
+  font-size: px(32);
+  line-height: px(32);
+  text-align: left;
+  font-weight: 300;
+}
+.privacy-page h2 {
+  font-size: px(20);
+  line-height: px(26);
+  padding-top: px(40);
+  padding-bottom: px(10);
+  text-align: left;
+  font-weight: 400;
+}
+.privacy-page p {
+  font-size: px(15);
+  line-height: px(20);
+  text-align: left;
+  font-weight: 400;
+}
+.privacy-page li {
+  list-style: decimal;
+  list-style-position: inside;
+  font-size: px(15);
+  line-height: px(20);
+  text-align: left;
+  font-weight: 400;
+}
+.privacy-page a {
+  font-size: px(15);
+  line-height: px(20);
+  text-align: left;
+  font-weight: 400;
+  color: #0A84FE;
+}/*# sourceMappingURL=privacy.css.map */

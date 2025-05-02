@@ -1,0 +1,116 @@
+.header {
+  top: 0;
+  width: px(320);
+  height: px(60);
+  padding: px(10) px(15);
+  background-color: white;
+  display: flex;
+  align-items: center;
+  z-index: 100;
+}
+.header__input:focus {
+  outline: none !important;
+}
+
+.navbar {
+  height: 100%;
+  width: 100%;
+}
+.navbar__items {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.navbar__items.center {
+  justify-content: center;
+}
+.navbar__item-text {
+  font-size: px(20);
+  line-height: px(16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: px(70);
+  font-weight: 700;
+}
+
+.navbar-item {
+  width: px(40);
+  height: 100%;
+}
+.navbar-item.search {
+  width: px(18.36);
+  height: px(18.36);
+  padding: 0;
+}
+.navbar-item__link {
+  cursor: pointer;
+  line-height: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+.navbar-item__link.search {
+  width: px(18.36);
+  height: px(18.36);
+  padding-top: px(20);
+}
+.navbar-item__link.search:hover {
+  background-color: transparent;
+}
+.navbar-item__link.notifications {
+  position: relative;
+}
+.navbar-item__link.notifications span {
+  position: absolute;
+  height: px(23);
+  border-radius: px(20);
+  background-color: #ff0a0a;
+  border: px(1) solid #fff;
+  font-size: px(17);
+  line-height: px(23);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 0;
+  right: px(-12.5);
+  width: px(31);
+  height: px(23);
+}
+.navbar-item__link.notifications span.circle {
+  width: px(23.8);
+  height: px(23);
+  right: px(0);
+}
+.navbar-item__icon {
+  vertical-align: bottom;
+}
+.navbar-item__icon--search {
+  min-width: px(21.36);
+  min-height: px(21.36);
+}
+.navbar-item__icon--golf {
+  width: px(25.21);
+  height: px(30.25);
+}
+.navbar-item__icon--burger {
+  width: px(22);
+  height: px(18);
+}
+.navbar-item__icon--close {
+  width: px(17);
+  height: px(17);
+}
+.navbar-item__icon--bell {
+  width: px(19.9);
+}
+.navbar-item__icon--profile {
+  width: px(40);
+}/*# sourceMappingURL=header.css.map */
