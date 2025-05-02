@@ -916,6 +916,10 @@ export const SectorSelection = () => {
         // slice (0, -1) is converting date to GMT+0
         startDate: new Date(moment(item.startDate?.slice(0, -1)).format(FORMAT_DATA)),
         endDate: new Date(moment(item.endDate?.slice(0, -1)).format(FORMAT_DATA)),
+        isSportOrPausePage:
+          pauseSportPageType === LocationTypes.SPORT || pauseSportPageType === LocationTypes.PAUSE,
+        isSportOrPause:
+          item.type === ReservetionsTypes.PAUSE || item.type === ReservetionsTypes.SPORT,
         onClick: () => {
           if (!isUserOwnerObject) {
             if (item.type === ReservetionsTypes.PAUSE) {
@@ -924,7 +928,7 @@ export const SectorSelection = () => {
 
             if (item.type === ReservetionsTypes.SPORT && item?.competition?.id) {
               setShowButtonSportPauseForClient(item?.competition?.id);
-              if (!isUserOwnerObject) navigate(`/competition-preview/${item?.competition?.id}`);
+              navigate(`/competition-preview/${item?.competition?.id}`);
             }
           }
 
@@ -945,12 +949,14 @@ export const SectorSelection = () => {
               setShowButtonSportPauseForOwner({
                 type: ReservetionsTypes.SPORT,
                 id: item?.id,
-                startDate: new Date(moment(item.startDate)).format(FORMAT_DATA),
-                endDate: new Date(moment(item.endDate)).format(FORMAT_DATA),
+                startDate: new Date(moment(item.startDate).format(FORMAT_DATA)),
+                endDate: new Date(moment(item.endDate).format(FORMAT_DATA)),
                 firstDay: item.firstDay || false,
                 lastDay: item.lastDay || false,
                 competitionId: item?.competition?.id || null,
               });
+
+              navigate(`/competition-preview/${item?.competition?.id}`);
             }
           }
         },

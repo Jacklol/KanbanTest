@@ -139,7 +139,7 @@ export const Day = ({
   disabled,
   selected,
   onClick,
-  noSeleclionArc,
+  noSelectionArc,
   noSelectionColor,
   time,
   innerKey,
@@ -187,7 +187,7 @@ export const Day = ({
               aria-hidden
               onClick={e => {
                 e.stopPropagation();
-                if (event.onClick) event.onClick();
+                event?.onClick?.();
               }}
               style={{
                 backgroundColor: color,
@@ -243,7 +243,7 @@ export const Day = ({
         );
       })}
 
-      {selected && !noSeleclionArc && (
+      {selected && !noSelectionArc && (
         <TimeArc
           start={
             selected === 'start' || selected === true

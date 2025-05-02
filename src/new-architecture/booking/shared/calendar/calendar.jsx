@@ -81,7 +81,7 @@ export const Calendar = ({
   disableReservedDates = true, // Блокировка дат, занятых в бронировании
   isDateSearch = false, // Календарь поиска по дате
   startAndEndTariffPeriodsForSectors, // Старт и конец тарифа для всех выюранных в фильтре секторов (нужно только для календаря поиска по дате)
-  noSeleclionArc,
+  noSelectionArc,
   disabledDays, // Дни недели, заблокированные для выбор (потому что их нет ни в выходных ни в рабочих днях) Первый элемент в массиве - воскресенье
   timeZone, // Таймзона обьекта
   selectedTariffType, // Выбранный тариф
@@ -386,6 +386,13 @@ export const Calendar = ({
       if (isDayDisabledBecauseNotAllowed(date, disabledDays)) {
         return true;
       }
+      if (
+        dayEvents.length === 1 &&
+        dayEvents[0].isSportOrPause &&
+        dayEvents[0].isSportOrPausePage
+      ) {
+        return false;
+      }
       if (disableReservedDates) {
         if (differenceInDays(date, today) < 0 && disablePreviousDates) return true;
         const currentEvents = isNextDay ? [...dayEvents, ...nextDayEvents] : dayEvents;
@@ -589,7 +596,7 @@ export const Calendar = ({
                           const disabled = isDayDisabled(day);
                           return (
                             <Day
-                              noSeleclionArc={noSeleclionArc}
+                              noSelectionArc={noSelectionArc}
                               key={`date-${day.date.getDate()}-${monthNumber}-${year}`}
                               innerKey={`inner-date-${day.date.getDate()}-${monthNumber}-${year}`}
                               disabled={disabled}
@@ -636,10 +643,10 @@ export const Calendar = ({
               <div>
                 <div className="grid grid-cols-7" style={{ gap: px(1.6) }}>
                   {[...Array.from({ length: prefix }), ...days].map(
-                    ({ number: dayNumber, ...day } = {}, index) =>
+                    ({ number: dayNumber, ...day } = {}, idx) =>
                       dayNumber === undefined ? (
                         <span
-                          key={`prefix-${index}-${monthNumber}-${year}`}
+                          key={`prefix-${idx}-${monthNumber}-${year}`}
                           style={{
                             width: px(38),
                             height: px(38),

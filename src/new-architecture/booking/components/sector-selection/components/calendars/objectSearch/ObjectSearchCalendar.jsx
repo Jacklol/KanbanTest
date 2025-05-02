@@ -100,6 +100,7 @@ const ObjectSearchCalendar = ({
 
   return (
     <CalendarWrapper
+      noSelectionArc={isPagePauseOrSport}
       monthsBackward={0}
       monthsUpForward={24}
       startTime={startTime}
