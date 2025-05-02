@@ -99,7 +99,6 @@ export const SectorSelection = () => {
       user,
       pauseSportPageType,
     },
-    clearData: clearDataBooking,
     setUpdateFunction: setUpdateBookingFunction,
   } = useBooking();
 
@@ -1929,8 +1928,6 @@ export const SectorSelection = () => {
         .then(setBooking)
         .finally(() => setBooking({ loading: false }));
     };
-
-    clearDataBooking();
     setUpdateBookingFunction(() => getData);
     getData();
   }, []);

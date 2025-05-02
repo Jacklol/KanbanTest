@@ -147,7 +147,6 @@ const Stack = () => {
   useEffect(() => {
     if (onStack) {
       const getData = () => {
-        console.log('getData');
         setBooking({ loading: true });
         getBooking({ objectId, activeType, ticketId })
           .then(setBooking)
