@@ -168,8 +168,6 @@ const isDayDisabledForAnyTariffExceptHour = (
   });
 };
 
-const isDayDisabledForPauseOrSport = (date, currentEvents, isNextDay, periodStart, periodEnd) => {};
-
 const isDayDisabledBecauseReservation = (
   date,
   currentEvents,
