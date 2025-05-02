@@ -571,7 +571,7 @@ export const SectorSelection = () => {
                * Allowance dependency:
                */
 
-              if (sectionFormated?.sectionAllowance?.isOpen) {
+              if (sectionFormatted?.sectionAllowance?.isOpen) {
                 const dateNowFormated = formatISO(toZonedTime(new Date(), timeZone));
 
                 if (
