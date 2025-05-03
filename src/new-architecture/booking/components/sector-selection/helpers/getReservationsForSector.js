@@ -25,24 +25,15 @@ const getReservationsForSector = (
 ) => {
   const filteredData = reservations?.filter(item => {
     if (
+      item.status === ReservationStatus.START ||
       item.status === ReservationStatus.CONFIRMED ||
       (item.status === ReservationStatus.PENDING &&
         moment(Date.now()).diff(item?.createdAt) / 1000 / 60 <= 15)
     ) {
-      console.log(
-        'aaaa',
-        item,
-        item.status === ReservationStatus.CONFIRMED ||
-          (item.status === ReservationStatus.PENDING &&
-            moment(Date.now()).diff(item?.createdAt) / 1000 / 60 <= 15),
-        item?.sections?.some(section => section?.number === sector?.number),
-      );
       return item?.sections?.some(section => section?.number === sector?.number);
     }
     return false;
   });
-
-  console.log('filteredData', filteredData);
 
   let currentReservations = parseReservationsForCorrectTimezone(filteredData, timeZone);
   currentReservations = parseReservationsForIntersectionWithService(
