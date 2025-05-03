@@ -35,9 +35,12 @@ const ObjectSearchCalendar = ({
   currentPageType,
   isFreeZoneOrIsIce,
   setIsBookingDisabledBecauseReservation,
+  isPagePauseOrSport,
 }) => {
   const isHourTariff = selectedTariffType === PeriodType.HOUR;
   const isTWHourTariff = selectedTariffType === PeriodType.TWHOUR;
+  const isMultiple = isTWHourTariff || isPagePauseOrSport;
+  console.log('isMultiple', isMultiple);
 
   const getSectorId = sector => (selectedSector && isHourTariff ? sector?.time?.id : sector?.id);
 
@@ -101,7 +104,7 @@ const ObjectSearchCalendar = ({
       monthsUpForward={24}
       startTime={startTime}
       endTime={endTime}
-      multiple={isTWHourTariff}
+      multiple={isMultiple}
       value={calendarData}
       onController={setController}
       onChange={value => calendarOnchangeHandler(value)}
@@ -116,6 +119,7 @@ const ObjectSearchCalendar = ({
       endTimeForHourTariff={endTimeForHourTariff}
       weekendDaysPaddingTop={24}
       weekendDaysPaddingBottom={11}
+      isPagePauseOrSport={isPagePauseOrSport}
     >
       <div>
         {isHorisontalSectorView ? (

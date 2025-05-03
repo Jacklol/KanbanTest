@@ -253,7 +253,7 @@ export const SectorSelection = () => {
   const filteredSectors = useMemo(() => {
     let sectors = [];
 
-    if (filterData?.activeFilters) {
+    if (filterData?.activeFilters && !isPagePauseOrSport) {
       /**
        * Found for condition's
        */
@@ -815,6 +815,7 @@ export const SectorSelection = () => {
     selectedSector,
     object,
     locations,
+    isPagePauseOrSport,
   ]);
 
   const isFreeZoneOrIsIce = getIsFreeZoneOrIsIce(filteredSectors[0]);
@@ -994,41 +995,34 @@ export const SectorSelection = () => {
     });
 
   const reservations = useMemo(() => {
-    const filteredDataForSportAndPause = allSectorsReservations?.filter(
-      item => item.type !== ReservetionsTypes.DEFAULT,
-    );
-    if (!selectedSector?.id && filteredDataForSportAndPause?.length > 0) {
-      return getReservationItem(filteredDataForSportAndPause);
-    }
-
-    // !!DANILA CHECK IT
     const allReservations = isPagePauseOrSport
-      ? allSectorsReservations
-      : multySelectSectors?.length > 0
-        ? multySelectSectors.map(currentSector =>
-            getReservationsForSector(
-              allSectorsReservations,
-              currentSector,
-              locationSelected,
-              currentPageType,
-              selectedTariffType,
-              timeZone,
-              isFreeZoneOrIsIce,
-            ),
-          )
-        : [
-            getReservationsForSector(
-              allSectorsReservations,
-              selectedSector,
-              locationSelected,
-              currentPageType,
-              selectedTariffType,
-              timeZone,
-              isFreeZoneOrIsIce,
-            ),
-          ];
+      ? multySelectSectors.map(currentSector =>
+          getReservationsForSector(
+            allSectorsReservations,
+            currentSector,
+            locationSelected,
+            currentPageType,
+            selectedTariffType,
+            timeZone,
+            isFreeZoneOrIsIce,
+          ),
+        )
+      : [
+          getReservationsForSector(
+            allSectorsReservations,
+            selectedSector,
+            locationSelected,
+            currentPageType,
+            selectedTariffType,
+            timeZone,
+            isFreeZoneOrIsIce,
+          ),
+        ];
 
-    const flattedReservations = allReservations.flat();
+    const flattedReservations = allReservations.flat(Number.POSITIVE_INFINITY);
+
+    console.log('flattedReservations', flattedReservations);
+
     if ((selectedSector?.id || multySelectSectors?.length > 0) && flattedReservations.length > 0) {
       return getReservationItem(flattedReservations);
     }
@@ -1044,6 +1038,7 @@ export const SectorSelection = () => {
     selectedTariffType,
     timeZone,
     isFreeZoneOrIsIce,
+    isPagePauseOrSport,
   ]);
 
   const reservationsOnSelectedDate = useMemo(() => {
@@ -1224,6 +1219,10 @@ export const SectorSelection = () => {
     let start = null;
     let end = null;
 
+    if (isPagePauseOrSport) {
+      return ['00:00', '00:00'];
+    }
+
     if (
       currentTariff?.periodStart &&
       currentTariff?.periodEnd &&
@@ -1256,7 +1255,12 @@ export const SectorSelection = () => {
     }
 
     return [start, end];
-  }, [currentTariff?.periodEnd, currentTariff?.periodStart, multySelectSectorsTime]);
+  }, [
+    currentTariff?.periodEnd,
+    currentTariff?.periodStart,
+    multySelectSectorsTime,
+    isPagePauseOrSport,
+  ]);
 
   const resetSelectedData = () => {
     setSelectedSector(null);
@@ -2143,6 +2147,7 @@ export const SectorSelection = () => {
                     currentPageType={currentPageType}
                     isFreeZoneOrIsIce={isFreeZoneOrIsIce}
                     setIsBookingDisabledBecauseReservation={setIsBookingDisabledBecauseReservation}
+                    isPagePauseOrSport={isPagePauseOrSport}
                   />
                 ) : (
                   <DateSearchCalendar
@@ -2376,26 +2381,28 @@ export const SectorSelection = () => {
           buttonRightText="Ок"
         />
       )}
-      <CalendarModal
-        showCalendarModal={showCalendarModal}
-        setShowCalendarModal={setShowCalendarModal}
-        calendarData={calendarData}
-        controller={controller}
-        startTime={startTime}
-        endTime={endTime}
-        setController={setController}
-        calendarOnchangeHandler={calendarOnchangeHandler}
-        selectedTariffType={selectedTariffType}
-        sectors={filteredSectors}
-        reservations={allSectorsReservations}
-        locationSelected={locationSelected}
-        currentPageType={currentPageType}
-        timeZone={timeZone}
-        getReservationItem={getReservationItem}
-        presettedDate={presettedDate}
-        setPresettedDate={setPresettedDate}
-        freezoneAndIceReservations={freezoneAndIceReservations}
-      />
+      {showCalendarModal && (
+        <CalendarModal
+          showCalendarModal={showCalendarModal}
+          setShowCalendarModal={setShowCalendarModal}
+          calendarData={calendarData}
+          controller={controller}
+          startTime={startTime}
+          endTime={endTime}
+          setController={setController}
+          calendarOnchangeHandler={calendarOnchangeHandler}
+          selectedTariffType={selectedTariffType}
+          sectors={filteredSectors}
+          reservations={allSectorsReservations}
+          locationSelected={locationSelected}
+          currentPageType={currentPageType}
+          timeZone={timeZone}
+          getReservationItem={getReservationItem}
+          presettedDate={presettedDate}
+          setPresettedDate={setPresettedDate}
+          freezoneAndIceReservations={freezoneAndIceReservations}
+        />
+      )}
       {sortShow === true ? (
         <DraggableModal
           isShowClosePopupLine={false}

@@ -180,6 +180,9 @@ export const BookingPage = () => {
 
       const moveToFilter = () => {
         if (el.selected) {
+          setBooking({
+            pauseSportPageType: false,
+          });
           navigate(`/booking/${object?.id}/filter`);
         }
       };

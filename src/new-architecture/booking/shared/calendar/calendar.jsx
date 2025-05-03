@@ -92,6 +92,7 @@ export const Calendar = ({
   weekendDaysPaddingTop,
   weekendDaysPaddingBottom,
   isUserReservationsPage = false,
+  isPagePauseOrSport,
 }) => {
   const wrapperRef = useRef(null);
   const [monthsSwiper, setMonthsSwiper] = useState(null);
@@ -114,8 +115,8 @@ export const Calendar = ({
     value?.endDate?.getFullYear?.(),
   ]);
 
-  const isNightTariff = selectedTariffType === PeriodType.NIGHT;
-  const isHourTariff = selectedTariffType === PeriodType.HOUR;
+  const isNightTariff = isPagePauseOrSport ? false : selectedTariffType === PeriodType.NIGHT;
+  const isHourTariff = isPagePauseOrSport ? false : selectedTariffType === PeriodType.HOUR;
 
   const todayInClientTimezone = useMemo(() => new Date(), []);
   const today = useMemo(

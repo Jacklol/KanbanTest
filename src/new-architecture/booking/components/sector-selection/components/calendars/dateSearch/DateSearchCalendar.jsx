@@ -129,6 +129,8 @@ const DateSearchCalendar = ({
   const tariffPeriodStart = startTime || (!isHourTariff && firstSector?.periodStart);
   const tariffPeriodEnd = endTime || (!isHourTariff && firstSector?.periodEnd);
 
+  console.log('startAndEndTariffPeriodsForSectors', startAndEndTariffPeriodsForSectors);
+
   return (
     <div style={{ paddingTop: px(2) }}>
       {!showCalendarModal && (

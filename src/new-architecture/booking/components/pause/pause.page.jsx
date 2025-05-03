@@ -98,20 +98,22 @@ export const PauseSportPage = () => {
   }, [pauseSportPageType, dispatch]);
 
   useEffect(() => {
-    setFields({
-      sectionIds: multySelectSectors?.map(item => item?.id),
-      isClose: previewObjectData?.isClose || !!competitionData || false,
-      firstDay: previewObjectData?.firstDay || competitionData?.firstDay || false,
-      lastDay: previewObjectData?.lastDay || competitionData?.lastDay || false,
-      startDate: previewObjectData?.startDate
-        ? `${previewObjectData?.startDate.slice(0, 10)} ${previewObjectData?.startDate.slice(11, 19)}`
-        : `${competitionData?.startDate?.toString().slice(11, 15)}-${MonthAbbrTypes[competitionData?.startDate?.toString().slice(4, 7)]}-${competitionData?.startDate?.toString().slice(8, 10)} ${competitionData?.startDate?.toString().slice(16, 24)}`,
-      endDate: previewObjectData?.endDate
-        ? `${previewObjectData?.endDate.slice(0, 10)} ${previewObjectData?.endDate.slice(11, 19)}`
-        : `${competitionData?.endDate?.toString().slice(11, 15)}-${MonthAbbrTypes[competitionData?.endDate?.toString().slice(4, 7)]}-${competitionData?.endDate?.toString().slice(8, 10)} ${competitionData?.endDate?.toString().slice(16, 24)}`,
-      competitionId: competitionData?.competitionId || null,
-      id: competitionData?.id || null,
-    });
+    if (previewObjectData) {
+      setFields({
+        sectionIds: multySelectSectors?.map(item => item?.id),
+        isClose: previewObjectData?.isClose || !!competitionData || false,
+        firstDay: previewObjectData?.firstDay || competitionData?.firstDay || false,
+        lastDay: previewObjectData?.lastDay || competitionData?.lastDay || false,
+        startDate: previewObjectData?.startDate
+          ? `${previewObjectData?.startDate.slice(0, 10)} ${previewObjectData?.startDate.slice(11, 19)}`
+          : `${competitionData?.startDate?.toString().slice(11, 15)}-${MonthAbbrTypes[competitionData?.startDate?.toString().slice(4, 7)]}-${competitionData?.startDate?.toString().slice(8, 10)} ${competitionData?.startDate?.toString().slice(16, 24)}`,
+        endDate: previewObjectData?.endDate
+          ? `${previewObjectData?.endDate.slice(0, 10)} ${previewObjectData?.endDate.slice(11, 19)}`
+          : `${competitionData?.endDate?.toString().slice(11, 15)}-${MonthAbbrTypes[competitionData?.endDate?.toString().slice(4, 7)]}-${competitionData?.endDate?.toString().slice(8, 10)} ${competitionData?.endDate?.toString().slice(16, 24)}`,
+        competitionId: competitionData?.competitionId || null,
+        id: competitionData?.id || null,
+      });
+    }
   }, [pauseSportPageType, previewObjectData, competitionData, multySelectSectors]);
 
   // eslint-disable-next-line arrow-body-style
