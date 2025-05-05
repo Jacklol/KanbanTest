@@ -385,7 +385,6 @@ export const Calendar = ({
       if (disableReservedDates) {
         if (differenceInDays(date, today) < 0 && disablePreviousDates) return true;
         const currentEvents = isNextDay ? [...dayEvents, ...nextDayEvents] : dayEvents;
-        if (currentEvents.length !== 0) console.log('currentEvents', currentEvents);
 
         return isDayDisabledBecauseReservation(
           date,
@@ -460,6 +459,39 @@ export const Calendar = ({
       }),
     [onController, monthsSwiper, weeksSwipersArray],
   );
+
+  const getDayInObjectCalendar = (day, dayNumber, monthNumber, year) => {
+    const isCurrentDayDisabled = isDayDisabled(day);
+    return (
+      <Day
+        key={`${dayNumber}-${monthNumber}-${year}`}
+        innerKey={`inner-${dayNumber}-${monthNumber}-${year}`}
+        disabled={isCurrentDayDisabled}
+        noSeleclionArc={noSeleclionArc}
+        selected={
+          isWithinInterval(day.date, {
+            start: startDate,
+            end: endDate,
+          })
+            ? multiple || isNightTariff || isNextDay
+              ? isEqual(startDate, endDate)
+                ? true
+                : isEqual(day.date, startDate)
+                  ? 'start'
+                  : isEqual(day.date, endDate)
+                    ? 'end'
+                    : 'middle'
+              : true
+            : false
+        }
+        onClick={() => handleSelectDate(day.date, isCurrentDayDisabled)}
+        noSelectionColor={isNextDay && isEqual(day.date, endDate)}
+        time={time}
+        events={day.events}
+        date={day.date}
+      />
+    );
+  };
 
   return (
     <div style={{ position: 'relative' }}>
@@ -610,33 +642,7 @@ export const Calendar = ({
                           }}
                         />
                       ) : (
-                        <Day
-                          key={`${dayNumber}-${monthNumber}-${year}`}
-                          innerKey={`inner-${dayNumber}-${monthNumber}-${year}`}
-                          disabled={isDayDisabled(day)}
-                          noSeleclionArc={noSeleclionArc}
-                          selected={
-                            isWithinInterval(day.date, {
-                              start: startDate,
-                              end: endDate,
-                            })
-                              ? multiple || isNightTariff || isNextDay
-                                ? isEqual(startDate, endDate)
-                                  ? true
-                                  : isEqual(day.date, startDate)
-                                    ? 'start'
-                                    : isEqual(day.date, endDate)
-                                      ? 'end'
-                                      : 'middle'
-                                : true
-                              : false
-                          }
-                          onClick={() => handleSelectDate(day.date, isDayDisabled(day))}
-                          noSelectionColor={isNextDay && isEqual(day.date, endDate)}
-                          time={time}
-                          events={day.events}
-                          date={day.date}
-                        />
+                        getDayInObjectCalendar(day, dayNumber, monthNumber, year)
                       ),
                   )}
                 </div>
