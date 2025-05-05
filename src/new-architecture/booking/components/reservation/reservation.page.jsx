@@ -18,6 +18,7 @@ import { Clock } from '../../shared/clock/clock';
 import { GuestCard } from '../../shared/guest-card';
 import { ReservationStatusCard } from '../../shared/reservation-status-card/reservation-status-card';
 import ReservationFeatureList from '../reservation-feature-list/reservation-feature-list';
+import { errorMock } from './mock';
 
 export const ReservationPage = () => {
   const [showAlert, setShowAlert] = useState(false);
