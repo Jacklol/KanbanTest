@@ -274,7 +274,11 @@ export const ClubCardsModal = ({ show, onClose }) => {
             setOpenRequestClubCardModal(false);
           }}
           title="Запрос Клубной Карты"
-          data={{ cardId: clubCards?.[activeIndex]?.id, profileId: profile?.id }}
+          data={{
+            cardId: clubCards?.[activeIndex]?.id,
+            profileId: profile?.id,
+            activeDate: clubCards?.[activeIndex]?.activeDate,
+          }}
           setShowAlert={setShowAlert}
         />
       )}
