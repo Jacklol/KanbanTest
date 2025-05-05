@@ -1524,6 +1524,11 @@ export const SectorSelection = () => {
     }
   };
 
+  const changeSectorView = () => {
+    setIsHorisontalSectorView(prevIsHorisontalSectorView => !prevIsHorisontalSectorView);
+    setSortSelectedValue(SORT_TYPES.CONSISTENTLY.value);
+  };
+
   // eslint-disable-next-line consistent-return
   const renderHeaderRightIcon = useMemo(() => {
     const isMoreThen1AndLessThen9Sectors =
@@ -1722,6 +1727,14 @@ export const SectorSelection = () => {
             options.penalty = penalty;
 
             setPenaltyModalOptions(options);
+            return;
+          }
+
+          if (response?.payload?.statusCode === 400) {
+            toggleIsCantReserveModal(
+              undefined,
+              'Уже забронировано или зарезервировано. Попробуйте через 15 минут.',
+            );
             return;
           }
 
@@ -2169,9 +2182,7 @@ export const SectorSelection = () => {
                   width: px(28),
                   height: px(8),
                 }}
-                onClick={() => {
-                  setIsHorisontalSectorView(!isHorisontalSectorView);
-                }}
+                onClick={changeSectorView}
               />
             )}
             {isDayBookable && (
