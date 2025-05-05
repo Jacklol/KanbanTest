@@ -13,7 +13,7 @@ import { Icon } from '@/new-architecture/shared';
 import { DraggableModal } from '../../../shared/modal';
 import { BlueBackground } from '../../shared/blue-background/blue-background';
 
-export const BookingMenu = () => {
+export const BookingMenu = ({ isWhitePopupLine }) => {
   const navigate = useNavigate();
   const {
     setData: setBooking,
@@ -48,6 +48,7 @@ export const BookingMenu = () => {
         onClose={() => {
           navigate('/user-account');
         }}
+        isWhitePopupLine={isWhitePopupLine}
       >
         <div
           style={{

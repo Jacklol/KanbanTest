@@ -105,7 +105,6 @@ export const SectorSelection = () => {
   const selectedTariffType = filterData?.seletedTariff?.type;
   const currentPageType = selectedSections?.[0].type;
   const { data: allSectorsReservations } = objectReservations ?? [];
-  console.log('allSectorsReservations', allSectorsReservations);
 
   const pageType = filterData?.pageType || null;
 
@@ -123,6 +122,8 @@ export const SectorSelection = () => {
   const [selectedSector, setSelectedSector] = useState(null);
   const [multySelectSectors, setMultySelectSectors] = useState([]);
   const [multySelectSectorsTime, setMultySelectSectorsTime] = useState([]);
+  const [isBookingDisabledBecauseReservation, setIsBookingDisabledBecauseReservation] =
+    useState(false);
   const [showCalendarModal, setShowCalendarModal] = useState(false);
   const [showButtonSportPauseForOwner, setShowButtonSportPauseForOwner] = useState(
     INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER,
@@ -292,7 +293,6 @@ export const SectorSelection = () => {
 
   const filteredSectors = useMemo(() => {
     let sectors = [];
-    console.log('filterData?.activeFilters', filterData?.activeFilters);
 
     if (filterData?.activeFilters) {
       /**
@@ -743,8 +743,6 @@ export const SectorSelection = () => {
         });
     }
 
-    console.log('filteredSectors', sectors);
-
     /**
      * SORT:
      * id
@@ -1063,8 +1061,6 @@ export const SectorSelection = () => {
             ),
           ];
 
-    console.log('allReservations', allReservations);
-
     const flattedReservations = allReservations.flat();
     if ((selectedSector?.id || multySelectSectors?.length > 0) && flattedReservations.length > 0) {
       return getReservationItem(flattedReservations);
@@ -1082,8 +1078,6 @@ export const SectorSelection = () => {
     timeZone,
     isFreeZoneOrIsIce,
   ]);
-
-  console.log('reservations', reservations);
 
   const reservationsOnSelectedDate = useMemo(() => {
     const calendarDataStartMinimumTime = moment(calendarData.startDate)
@@ -1851,7 +1845,8 @@ export const SectorSelection = () => {
     selectedSector?.id &&
     !isPagePauseOrSport &&
     isTimeSelectedIfHourTariff &&
-    !isSelectedDayDisabled;
+    !isSelectedDayDisabled &&
+    !isBookingDisabledBecauseReservation;
 
   useEffect(() => {
     setPresettedDate(null);
@@ -2108,6 +2103,7 @@ export const SectorSelection = () => {
                     setController={setController}
                     calendarOnchangeHandler={calendarOnchangeHandler}
                     reservations={reservations}
+                    allSectorsReservations={allSectorsReservations}
                     showCalendarModal={showCalendarModal}
                     timeZone={timeZone}
                     isHorisontalSectorView={isHorisontalSectorView}
@@ -2118,6 +2114,10 @@ export const SectorSelection = () => {
                     setSectorsSwiper={setSectorsSwiper}
                     calendarWrapperRef={objectSearchCalendarWrapperRef}
                     freezoneAndIceReservations={freezoneAndIceReservations}
+                    locationSelected={locationSelected}
+                    currentPageType={currentPageType}
+                    isFreeZoneOrIsIce={isFreeZoneOrIsIce}
+                    setIsBookingDisabledBecauseReservation={setIsBookingDisabledBecauseReservation}
                   />
                 ) : (
                   <DateSearchCalendar
