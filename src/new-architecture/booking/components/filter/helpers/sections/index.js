@@ -18,6 +18,21 @@ const isSectionHasPriceOnSomeTariff = (sectionPrices, selectedTariffType) =>
 const isSectionHasPrice = (sectionPrices, selectedTariffType) =>
   sectionPrices.some(rate => rate.type === selectedTariffType && rate.cost > 0);
 
+const checkIsOpen = (sectionGroup, selectedLocations, zonedToday) => {
+  const zonedStart = toZonedTime(sectionGroup.openStart, selectedLocations.timeZone);
+  const zonedEnd = toZonedTime(sectionGroup.openEnd, selectedLocations.timeZone);
+  return sectionGroup.isOpen && isWithinInterval(zonedToday, { start: zonedStart, end: zonedEnd });
+};
+
+const checkIsBlocked = (sectionGroup, selectedLocations, zonedToday) => {
+  const zonedStart = toZonedTime(sectionGroup.blockStart, selectedLocations.timeZone);
+  const zonedEnd = toZonedTime(sectionGroup.blockEnd, selectedLocations.timeZone);
+
+  return (
+    sectionGroup.isBlocked && isWithinInterval(zonedToday, { start: zonedStart, end: zonedEnd })
+  );
+};
+
 const parseSectionsByPrice = (allSections, selectedLocations, selectedTariffType, locationType) =>
   allSections
     ?.map(section => {
@@ -38,6 +53,19 @@ const parseSectionsByPrice = (allSections, selectedLocations, selectedTariffType
       return null;
     })
     .filter(Boolean);
+
+const filterSectionsByAllowance = (allSections, selectedLocations) => {
+  const zonedToday = toZonedTime(new Date(), selectedLocations?.timeZone);
+  return allSections?.filter(section => {
+    const allowanceGroup = selectedLocations?.allowanceSectionGroups.find(allowanceSectionGroup =>
+      allowanceSectionGroup.sections.find(currentSection => currentSection.id === section.id),
+    );
+    return (
+      checkIsOpen(allowanceGroup, selectedLocations, zonedToday) &&
+      !checkIsBlocked(allowanceGroup, selectedLocations, zonedToday)
+    );
+  });
+};
 
 const isActiveElementType = (icon, iconFromPeriodArray) =>
   iconFromPeriodArray.find(item => item === icon.icon.props.type);
@@ -60,26 +88,10 @@ const conditionIconsShow = sections => {
 const checkAllowanceIsOpen = (icon, selectedLocations) => {
   const zonedToday = toZonedTime(new Date(), selectedLocations.timeZone);
 
-  const checkIsBlocked = sectionGroup => {
-    const zonedStart = toZonedTime(sectionGroup.blockStart, selectedLocations.timeZone);
-    const zonedEnd = toZonedTime(sectionGroup.blockEnd, selectedLocations.timeZone);
-
-    return (
-      sectionGroup.isBlocked && isWithinInterval(zonedToday, { start: zonedStart, end: zonedEnd })
-    );
-  };
-
-  const checkIsOpen = sectionGroup => {
-    const zonedStart = toZonedTime(sectionGroup.openStart, selectedLocations.timeZone);
-    const zonedEnd = toZonedTime(sectionGroup.openEnd, selectedLocations.timeZone);
-
-    return (
-      sectionGroup.isOpen && isWithinInterval(zonedToday, { start: zonedStart, end: zonedEnd })
-    );
-  };
-
   const sectionGroupsIsOpenFiltered = selectedLocations?.allowanceSectionGroups.filter(
-    sectionGroup => !checkIsBlocked(sectionGroup) && checkIsOpen(sectionGroup),
+    sectionGroup =>
+      !checkIsBlocked(sectionGroup, selectedLocations, zonedToday) &&
+      checkIsOpen(sectionGroup, selectedLocations, zonedToday),
   );
 
   const sectionsFromGroupsIsOpenFiltered = sectionGroupsIsOpenFiltered?.flatMap(
@@ -132,4 +144,9 @@ const getAvailableSections = (allSections, selectedLocations, iconFromPeriodArra
     }))
     .filter(icon => icon.visible === true);
 
-export { conditionIconsShow, getAvailableSections, parseSectionsByPrice };
+export {
+  conditionIconsShow,
+  filterSectionsByAllowance,
+  getAvailableSections,
+  parseSectionsByPrice,
+};

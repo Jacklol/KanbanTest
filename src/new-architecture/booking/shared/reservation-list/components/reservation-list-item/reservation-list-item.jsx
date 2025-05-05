@@ -66,7 +66,7 @@ export const ReservationListItem = ({ reservation, onClick, style }) => {
               style={{
                 fontSize: px(15),
                 lineHeight: px(15),
-                marginBottom: px(5),
+                marginBottom: location ? px(5) : 0,
                 display: '-webkit-box',
                 WebkitLineClamp: 1,
                 WebkitBoxOrient: 'vertical',

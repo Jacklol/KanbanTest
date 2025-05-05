@@ -34,24 +34,6 @@ const Arc = ({ startAngle, endAngle: inputEndAngle, color = '#39CA1C', startPoin
     endAngle += 360;
   }
   const totalAngle = endAngle - startAngle;
-  if (totalAngle >= 360) {
-    return (
-      <>
-        <circle stroke={color} strokeWidth="15" cx={x} cy={y} r={radius} fill="none" />
-        {startPoint && (
-          <Point
-            angle={startAngle}
-            color={color}
-            x={x}
-            y={y}
-            distance={0.88}
-            radius={radius}
-            innerRadius={6}
-          />
-        )}
-      </>
-    );
-  }
 
   const polarToCartesian = (centerX, centerY, r, angleInDegrees) => {
     const angleInRadians = ((angleInDegrees - 90) * Math.PI) / 180;
@@ -125,7 +107,6 @@ const TimeArc = ({ start, end, time = 0, gothicPeriod = 0, overtimePeriod = 0 })
     const anglePerMinute = 0.5;
     const rawStartMinutes = start.getHours() * 60 + start.getMinutes();
     const startMinutes = rawStartMinutes % 720;
-
     let diff = differenceInMinutes(end, start);
 
     if (diff < 0) diff += 24 * 60;
@@ -725,24 +706,15 @@ export const Clock = React.memo(
         </div>
         {reservation &&
         status !== ReservationStatus.CANCELLED &&
-        status !== ReservationStatus.REJECTED
-          ? (() => {
-              const dayStart = noTime(ISOToZonedTime(selectedDate, reservation?.timeZone));
-              const dayEnd = set(dayStart, { hours: 23, minutes: 59, seconds: 59 });
-              const arcStart =
-                zonedReservationStartDate < dayStart ? dayStart : zonedReservationStartDate;
-              const arcEnd = zonedReservationEndDate > dayEnd ? dayEnd : zonedReservationEndDate;
-              return (
-                <TimeArc
-                  start={arcStart}
-                  end={arcEnd}
-                  time={reservationTime}
-                  gothicPeriod={reservation.gothicPeriod}
-                  overtimePeriod={reservationOvertime}
-                />
-              );
-            })()
-          : null}
+        status !== ReservationStatus.REJECTED ? (
+          <TimeArc
+            start={zonedReservationStartDate}
+            end={zonedReservationEndDate}
+            time={reservationTime}
+            gothicPeriod={reservation.gothicPeriod}
+            overtimePeriod={reservationOvertime}
+          />
+        ) : null}
       </div>
     );
   },

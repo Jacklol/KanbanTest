@@ -21,6 +21,7 @@ import {
 } from '@/new-architecture/booking/components/filter/helpers';
 import {
   conditionIconsShow,
+  filterSectionsByAllowance,
   getAvailableSections,
   parseSectionsByPrice,
 } from '@/new-architecture/booking/components/filter/helpers/sections';
@@ -270,12 +271,13 @@ export const Filter = () => {
   const conditions = useMemo(() => conditionIconsShow(allSections), [allSections]);
 
   useEffect(() => {
-    const filteredSections = parseSectionsByPrice(
+    const filteredSectionsByParse = parseSectionsByPrice(
       allSections,
       selectedLocations,
       selectedTariffType,
       selectedLocationsType,
     );
+    const filteredSections = filterSectionsByAllowance(filteredSectionsByParse, selectedLocations);
 
     const iconFromPeriodArray = [];
     if (filteredSections?.length > 0) {

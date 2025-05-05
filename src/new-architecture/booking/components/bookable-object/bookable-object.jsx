@@ -945,6 +945,7 @@ export const BookableObject = () => {
               className="font-light opacity-50"
               style={{
                 fontSize: px(32),
+                marginBottom: px(5),
                 color: 'white',
               }}
             >
@@ -969,13 +970,19 @@ export const BookableObject = () => {
                   style={{
                     fontSize: px(15),
                     lineHeight: px(15),
+                    marginBottom: px(13),
                     color: 'white',
                   }}
                 >
                   {dataPaymentBack.ticketNumber.value}
                 </p>
               </div>
-              <div className="flex flex-col">
+              <div
+                className="flex flex-col"
+                style={{
+                  marginBottom: px(13),
+                }}
+              >
                 <h4
                   className="font-light opacity-50"
                   style={{
@@ -1061,6 +1068,7 @@ export const BookableObject = () => {
                         fontSize: px(15),
                         lineHeight: px(15),
                         color: 'white',
+                        marginBottom: px(13),
                       }}
                     >
                       {el?.value}
