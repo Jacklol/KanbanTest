@@ -85,6 +85,11 @@ import { Header } from '../../shared/header';
 import { IconInMenu } from '../../shared/icon-in-menu';
 import { Sector } from '../sector';
 
+const availableSortTypes = Object.values(SORT_TYPES).filter(
+  type => type.value !== SORT_TYPES.DEFAULT.value,
+);
+console.log('sa', availableSortTypes);
+
 export const SectorSelection = () => {
   const {
     setData: setBooking,
@@ -1534,17 +1539,17 @@ export const SectorSelection = () => {
 
   // eslint-disable-next-line consistent-return
   const renderHeaderRightIcon = useMemo(() => {
-    const isMoreThen1AndLessThen9Sectors =
-      (multySelectSectors?.length !== 0 && multySelectSectors?.length < 9) ||
-      (multySelectSectorsTime?.length !== 0 && multySelectSectorsTime?.length < 9);
+    const isMoreThen1AndLessThen10Sectors =
+      (multySelectSectors?.length !== 0 && multySelectSectors?.length < 10) ||
+      (multySelectSectorsTime?.length !== 0 && multySelectSectorsTime?.length < 10);
 
     const renderCounter = () => (
       <div
         className="absolute flex items-center justify-center"
         style={{
-          left: isMoreThen1AndLessThen9Sectors ? px(-19) : px(-27),
+          left: isMoreThen1AndLessThen10Sectors ? px(-19) : px(-27),
           top: px(2),
-          width: isMoreThen1AndLessThen9Sectors ? px(23) : px(31),
+          width: isMoreThen1AndLessThen10Sectors ? px(23) : px(31),
           height: px(23),
           borderWidth: px(2),
           borderColor: COLORS.white,
@@ -2435,7 +2440,7 @@ export const SectorSelection = () => {
                 paddingLeft: px(15),
               }}
             >
-              {Object.values(SORT_TYPES).map(item => (
+              {availableSortTypes.map(item => (
                 <div
                   key={item?.value}
                   className="flex flex-row items-center justify-between"
