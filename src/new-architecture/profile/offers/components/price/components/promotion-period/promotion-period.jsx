@@ -138,10 +138,12 @@ export const PromotionPeriod = ({
   const formattedEndDate = getFormattedDate(end, timeZone);
 
   const formattedStartTime = {
-    hour: start ? format(start, 'HH:mm', timeZone) : priceInfo.periodStart,
+    hour: start ? format(start, 'HH:mm', timeZone) : priceInfo.periodStart ?? '00:00',
   };
   const formattedEndTime = {
-    hour: end ? format(end ?? priceInfo.periodEnd, 'HH:mm', timeZone) : priceInfo.periodEnd,
+    hour: end
+      ? format(end ?? priceInfo.periodEnd, 'HH:mm', timeZone)
+      : priceInfo.periodEnd ?? '00:00',
   };
 
   const isHourRate = currentDiscountGroup.type === PeriodType.HOUR;

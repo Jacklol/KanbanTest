@@ -133,7 +133,11 @@ export const calculatePriceWithDiscount = (currentDiscountGroup, cost, priceInfo
 
   const filteredPromo = promo.filter(value => value > 0);
 
-  return filteredPromo.length > 0 ? Math.min(...filteredPromo) : 0;
+  if (promo.length === 0 && cost && cost !== '0%') {
+    filteredPromo.push(objectPrice);
+  }
+
+  return filteredPromo.length > 0 ? Math.min(...filteredPromo) : null;
 };
 
 export const calculatePriceWithPromotion = calculatePriceWithDiscount;
