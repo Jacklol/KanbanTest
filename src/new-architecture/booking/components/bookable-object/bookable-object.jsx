@@ -998,6 +998,7 @@ export const BookableObject = () => {
                 <div
                   className="flex flex-row"
                   style={{
+                    alignItems: 'flex-end',
                     height: px(15),
                   }}
                 >
@@ -1015,7 +1016,6 @@ export const BookableObject = () => {
                     className="font-light opacity-50"
                     style={{
                       lineHeight: px(10),
-                      marginBottom: px(5),
                       fontSize: px(10),
                       color: 'white',
                     }}
@@ -1026,7 +1026,6 @@ export const BookableObject = () => {
                     className="font-light"
                     style={{
                       fontSize: px(15),
-                      marginBottom: px(13),
                       lineHeight: px(15),
                       color: 'white',
                     }}
