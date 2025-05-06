@@ -412,6 +412,8 @@ export const Clock = React.memo(
       }
     }, [selectedToShow, pins, pinsIn, pinsOut]);
 
+    console.log('selectedPins', selectedPins);
+
     return (
       <div
         style={{
