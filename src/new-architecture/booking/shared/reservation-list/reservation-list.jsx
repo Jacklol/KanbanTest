@@ -17,7 +17,7 @@ export const ReservationList = ({ reservations, onReservationClick, horizontal }
     <div
       ref={containerRef}
       style={{
-        height: `calc(100vh - ${px(226)})`,
+        height: `calc(100dvh - ${px(226)})`,
         marginTop: px(horizontal ? 20 : 2),
         marginLeft: horizontal ? px(-15) : 0,
         marginRight: horizontal ? px(-15) : 0,
