@@ -66,7 +66,7 @@ export const CurrentReservations = () => {
     } else {
       navigate('/booking/reservations');
     }
-  }, [activeType, navigate, object?.id]);
+  }, [activeType, navigate, object?.id, setBooking]);
 
   const reservationStatus = storedReservationStatus ?? localStorage.getItem('reservation_status');
 
@@ -168,7 +168,7 @@ export const CurrentReservations = () => {
       const isDifficultPin = pin.reservations.length > 1;
 
       if (isDifficultPin) {
-        const groupedByPinReservations = reservationsFound.filter(reservation =>
+        const groupedByPinReservations = reservationsFound?.filter(reservation =>
           pin.reservations.some(pinReservation => pinReservation.id === reservation.id),
         );
 
@@ -252,6 +252,7 @@ export const CurrentReservations = () => {
                   zIndex: 20_000,
                 }}
                 onClick={() => {
+                  setBooking({ groupedByPinReservations: undefined });
                   moveToReservationsPage();
                 }}
               >
