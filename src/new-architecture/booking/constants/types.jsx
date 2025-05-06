@@ -18,6 +18,9 @@ import {
 } from '../../profile/offers/components/fishing-menu/components/sector/icons';
 import { Icon } from '../../shared';
 import ShoreWithPlusIcon from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/shore-with-plus';
+import RentalShipIcon from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rental-ship';
+import RentalBoatIcon from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rental-boat';
+import { LandingNetIcon } from '../components/sector/icons';
 
 export const ReservationStatus = {
   PENDING: 'PENDING', // Unpaid reservations are not displayed
@@ -678,14 +681,7 @@ export const SectorTypes = [
   },
   {
     id: 14,
-    icon: (
-      <Icon
-        type={TypesIcon.BOATICON}
-        width={px(37.23)}
-        height={px(30.19)}
-        viewBox="0 0 37.23 30.19"
-      />
-    ),
+    icon: <RentalShipIcon width={px(33.53)} height={px(20.42)} viewBox="0 0 33.53 14.42" />,
     title: ['Аренда', 'кораблика'],
   },
   {
@@ -702,14 +698,7 @@ export const SectorTypes = [
   },
   {
     id: 16,
-    icon: (
-      <Icon
-        type={TypesIcon.SHIPICON}
-        width={px(37.23)}
-        height={px(30.19)}
-        viewBox="0 0 37.23 30.19" /* overlay RENT styling */
-      />
-    ),
+    icon: <RentalBoatIcon width={px(37.23)} height={px(30.19)} viewBox="0 0 37.23 30.19" />,
     title: ['Прокат', 'лодки'],
   },
   {
@@ -739,26 +728,18 @@ export const SectorTypes = [
   {
     id: 19,
     icon: (
-      <BathIcon
-        style={{
-          height: px(33),
-          width: px(36),
-          color: '#FFFFFF',
-        }}
+      <Icon
+        type={TypesIcon.SPINNINGICON}
+        width={px(29.05)}
+        height={px(30.99)}
+        viewBox="0 0 29.05 30.99"
       />
     ),
     title: ['Аренда спиннинга'],
   },
   {
     id: 20,
-    icon: (
-      <Icon
-        type={TypesIcon.LANDINGNETICON}
-        width={px(31.95)}
-        height={px(24.73)}
-        viewBox="0 0 31.95 31.73"
-      />
-    ),
+    icon: <LandingNetIcon style={{ color: 'white', transform: 'rotate(-45deg)' }} />,
     title: ['Аренда подсака'],
   },
   {
@@ -778,9 +759,9 @@ export const SectorTypes = [
     icon: (
       <Icon
         type={TypesIcon.FLOATICON}
-        width={px(35.54)}
-        height={px(22.4)}
-        viewBox="0 0 35.54 22.4"
+        width={px(32.3)}
+        height={px(30.98)}
+        viewBox="0 0 32.3 30.98"
       />
     ),
     title: ['Аренда марк. поплавка'],
@@ -802,23 +783,16 @@ export const SectorTypes = [
     icon: (
       <Icon
         type={TypesIcon.GRILLICON}
-        width={px(35.54)}
-        height={px(22.4)}
-        viewBox="0 0 35.54 22.4"
+        width={px(32.3)}
+        height={px(30.98)}
+        viewBox="0 0 32.3 30.98"
       />
     ),
     title: ['Аренда мангала'],
   },
   {
     id: 25,
-    icon: (
-      <Icon
-        type={TypesIcon.LUREICON}
-        width={px(35.54)}
-        height={px(22.4)}
-        viewBox="0 0 35.54 22.4"
-      />
-    ),
+    icon: <Icon type={TypesIcon.LUREICON} width={px(27)} height={px(24)} viewBox="0 0 27 24" />,
     title: ['Прикормка'],
   },
 ];

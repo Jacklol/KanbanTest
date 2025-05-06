@@ -43,7 +43,7 @@ export const Hints = () => (
           padding: `${px(0)} ${px(15)} ${px(0)} ${px(15)}`,
           gridTemplateColumns: `${px(83)} ${px(83)} ${px(82)} ${px(42)}`,
           gridTemplateRows: `${px(125)} ${px(112)} ${px(92)}`,
-          marginBottom: px(19),
+          marginBottom: px(32),
         }}
       >
         {SectorTypes.map(item => (
