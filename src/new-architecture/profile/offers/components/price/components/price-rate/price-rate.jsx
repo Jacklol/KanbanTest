@@ -245,7 +245,7 @@ export const PriceRate = ({
   useEffect(() => {
     setPriceStart(priceStart || priceInfo?.periodStart);
     setPriceEnd(priceEnd || priceInfo?.periodEnd);
-  }, [checked]);
+  }, [checked, priceEnd, priceInfo?.periodEnd, priceInfo?.periodStart, priceStart]);
 
   return (
     <div>
