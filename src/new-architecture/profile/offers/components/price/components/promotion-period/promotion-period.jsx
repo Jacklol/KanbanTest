@@ -137,8 +137,14 @@ export const PromotionPeriod = ({
   const formattedStartDate = getFormattedDate(start, timeZone);
   const formattedEndDate = getFormattedDate(end, timeZone);
 
-  const formattedStartTime = { hour: start ? format(start, 'HH:mm', timeZone) : '00:00' };
-  const formattedEndTime = { hour: end ? format(end, 'HH:mm', timeZone) : '00:00' };
+  const formattedStartTime = {
+    hour: start ? format(start, 'HH:mm', timeZone) : priceInfo.periodStart ?? '00:00',
+  };
+  const formattedEndTime = {
+    hour: end
+      ? format(end ?? priceInfo.periodEnd, 'HH:mm', timeZone)
+      : priceInfo.periodEnd ?? '00:00',
+  };
 
   const isHourRate = currentDiscountGroup.type === PeriodType.HOUR;
   const isUsePeriodTime =
@@ -170,9 +176,10 @@ export const PromotionPeriod = ({
     if (isUsePeriodTime) {
       const formattedStart = formatPeriodDate(formattedStartDate, priceInfo.periodStart || '00:00');
       const formattedEnd = formatPeriodDate(formattedEndDate, priceInfo.periodEnd || '00:00');
+
       updateCurrentGroup(formattedStart, formattedEnd);
     }
-  }, [priceInfo.periodEnd, priceInfo.periodStart]);
+  }, []);
 
   const openPicker = value => {
     if ((value === 1 || value === 3) && currentDiscountGroup.type !== PeriodType.HOUR) return;

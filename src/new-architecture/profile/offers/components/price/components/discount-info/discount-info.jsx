@@ -17,7 +17,7 @@ import { CustomDiscountRate } from '../custom-discount-rate';
 import { calculatePriceWithDiscount } from '../price-rate/price-rate';
 import { PromotionPeriod } from '../promotion-period';
 
-export const DiscountInfo = ({ locationType, setDiscount, priceInfo }) => {
+export const DiscountInfo = ({ locationType, setDiscount, priceInfo, isOpen }) => {
   const [showHelp, setShowHelp] = useState(false);
   const [showWithNorm, setShowWithNorm] = useState(false);
   const [showCost, setShowcost] = useState(false);

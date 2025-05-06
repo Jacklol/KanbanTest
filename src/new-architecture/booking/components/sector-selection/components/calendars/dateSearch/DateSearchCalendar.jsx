@@ -32,6 +32,7 @@ const DateSearchCalendar = ({
   getReservationItem,
   presettedDate,
   freezoneAndIceReservations,
+  setIsBookingDisabledBecauseReservation,
 }) => {
   const isHourTariff = selectedTariffType === PeriodType.HOUR;
   const isTWHourTariff = selectedTariffType === PeriodType.TWHOUR;
@@ -70,11 +71,16 @@ const DateSearchCalendar = ({
   );
 
   useEffect(() => {
-    if (
-      selectedSector &&
-      !availableSectorsForSelectedDate.find(sector => sector.number === selectedSector.number)
-    ) {
-      setSelectedSector(null);
+    if (selectedSector) {
+      const isSelectedSectorBookable = availableSectorsForSelectedDate.find(
+        sector => sector.number === selectedSector.number,
+      );
+      if (isSelectedSectorBookable) {
+        setIsBookingDisabledBecauseReservation(false);
+      } else {
+        setSelectedSector(null);
+        setIsBookingDisabledBecauseReservation(true);
+      }
     }
   }, [availableSectorsForSelectedDate, selectedSector]);
 

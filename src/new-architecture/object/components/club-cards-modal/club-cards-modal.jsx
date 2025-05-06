@@ -26,10 +26,10 @@ export const ClubCardsModal = ({ show, onClose }) => {
   const [profileCards, setProfileCards] = useState([]);
 
   useEffect(() => {
-    if (!profile?.id) {
+    if (!profile?.id && auth) {
       dispatch(getProfile());
     }
-  }, [profile?.id]);
+  }, [auth, dispatch, profile?.id]);
 
   const getProfileCards = async () => {
     const cards = await getCardHolderCards();

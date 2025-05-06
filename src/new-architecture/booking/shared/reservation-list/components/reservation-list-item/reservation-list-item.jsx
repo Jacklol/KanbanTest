@@ -71,6 +71,7 @@ export const ReservationListItem = ({ reservation, onClick, style }) => {
                 WebkitLineClamp: 1,
                 WebkitBoxOrient: 'vertical',
                 overflow: 'hidden',
+                wordBreak: 'break-all',
                 textOverflow: 'ellipsis',
               }}
               className="font-light uppercase leading-none text-white"

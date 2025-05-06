@@ -113,17 +113,7 @@ function filterByReservationStatus(item, reservationStatus, today) {
   }
 
   if (reservationStatus === ReservationStatusForMenu.CURRENT) {
-    if (status !== ReservationStatus.START) {
-      return false;
-    }
-
-    const startOfToday = startOfDay(zonedToday);
-    const endOfToday = endOfDay(zonedToday);
-
-    return areIntervalsOverlapping(
-      { start: zonedStartDate, end: zonedStartDate },
-      { start: startOfToday, end: endOfToday },
-    );
+    return status === ReservationStatus.START;
   }
 
   return true;
