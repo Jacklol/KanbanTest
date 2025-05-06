@@ -42,7 +42,6 @@ const TimeArc = ({ start, end, defaultColor = '#39CA1C', overtimeColor = '#0A84F
   const endAngle = getDegrees(end);
 
   const getCurrentColor = (hours, minutes) => {
-    console.log('get', hours, minutes);
     if (hours === 18 && minutes !== 0) return overtimeColor;
     if (hours === 6 && minutes !== 0) return defaultColor;
     if (blueColor.has(hours)) return overtimeColor;
@@ -102,15 +101,6 @@ const TimeArc = ({ start, end, defaultColor = '#39CA1C', overtimeColor = '#0A84F
         },
       ];
 
-    console.log(
-      'there',
-      start,
-      end,
-      currentStartHours,
-      currentStartMinutes,
-      getCurrentColor(currentStartHours, currentStartMinutes),
-    );
-
     return [
       {
         length: difference,
@@ -123,7 +113,6 @@ const TimeArc = ({ start, end, defaultColor = '#39CA1C', overtimeColor = '#0A84F
 
   const firstPoint = arcs?.[0]?.firstPoint;
   const secondPoint = arcs?.[0]?.secondPoint ?? arcs?.[1]?.secondPoint;
-  console.log('sec', secondPoint);
 
   const dashOffset = `${360 - (startAngle ?? endAngle - 90)}`;
 
