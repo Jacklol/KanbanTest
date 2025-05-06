@@ -2156,6 +2156,7 @@ export const SectorSelection = () => {
                     presettedDate={presettedDate}
                     setSectorsSwiper={setSectorsSwiper}
                     freezoneAndIceReservations={freezoneAndIceReservations}
+                    setIsBookingDisabledBecauseReservation={setIsBookingDisabledBecauseReservation}
                   />
                 )}
               </div>
