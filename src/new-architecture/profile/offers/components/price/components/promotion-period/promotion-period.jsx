@@ -172,7 +172,13 @@ export const PromotionPeriod = ({
       const formattedEnd = formatPeriodDate(formattedEndDate, priceInfo.periodEnd || '00:00');
       updateCurrentGroup(formattedStart, formattedEnd);
     }
-  }, [priceInfo.periodEnd, priceInfo.periodStart]);
+  }, [
+    formattedEndDate,
+    formattedStartDate,
+    isUsePeriodTime,
+    priceInfo.periodEnd,
+    priceInfo.periodStart,
+  ]);
 
   const openPicker = value => {
     if ((value === 1 || value === 3) && currentDiscountGroup.type !== PeriodType.HOUR) return;
