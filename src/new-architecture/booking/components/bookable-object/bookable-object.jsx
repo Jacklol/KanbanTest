@@ -304,6 +304,7 @@ export const BookableObject = () => {
     refundAmountPersentahe,
     prePayCost,
     returnAmount,
+    retentionCost,
     paymentDate,
     timeZone,
   } = reservationFromId || {};
@@ -369,7 +370,7 @@ export const BookableObject = () => {
         title: '% УДЕРЖАНИЯ',
         value: retentionRate,
       },
-      retentionSumm: { title: 'СУММА УДЕРЖАНИЯ (₽)', value: prePayCost - returnAmount },
+      retentionSumm: { title: 'СУММА УДЕРЖАНИЯ (₽)', value: retentionCost ?? 0 },
       forPayment: { title: 'К ОПЛАТЕ (₽)', value: returnAmount },
       objectOwnerName: { title: 'ПЛАТЕЛЬЩИК', value: 'ООО РАБОТАЕМ' },
       userName: { title: 'ПОЛУЧАТЕЛЬ', value: `${bookedByUser?.name} ${bookedByUser?.surname}` },
