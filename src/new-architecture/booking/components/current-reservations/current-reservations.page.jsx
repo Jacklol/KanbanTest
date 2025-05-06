@@ -214,6 +214,7 @@ export const CurrentReservations = () => {
         <div style={{ position: 'relative' }}>
           <ClosePopupLine
             stroke="#FFF"
+            isWhite
             style={{
               position: 'fixed',
               top: 0,
