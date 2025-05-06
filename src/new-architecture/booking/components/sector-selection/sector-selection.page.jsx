@@ -1519,7 +1519,7 @@ export const SectorSelection = () => {
         sectorId = selectedSector?.id;
       }
       if (sectorId !== null) {
-        const selectedSectorElement = document.getElementById(`${sectorId}`);
+        const selectedSectorElement = document.getElementById(sectorId);
         selectedSectorElement?.scrollIntoView({
           block: 'start',
         });
