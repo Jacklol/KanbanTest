@@ -1508,18 +1508,21 @@ export const SectorSelection = () => {
       jumpToSelectedSector();
     } else {
       scrollCalendarToTop(objectSearchCalendarWrapperRef);
+      let sectorId = null;
       if (multySelectSectors.length > 0) {
-        window.location.href = `#${multySelectSectors[0]?.id}`;
-        return;
+        sectorId = multySelectSectors[0]?.id;
       }
-
       if (multySelectSectorsTime.length > 0) {
-        window.location.href = `#${multySelectSectorsTime[0]?.id}`;
-        return;
+        sectorId = multySelectSectorsTime[0]?.id;
       }
-
       if (selectedSector?.id) {
-        window.location.href = `#${selectedSector?.id}`;
+        sectorId = selectedSector?.id;
+      }
+      if (sectorId !== null) {
+        const selectedSectorElement = document.getElementById(`${sectorId}`);
+        selectedSectorElement?.scrollIntoView({
+          block: 'start',
+        });
       }
     }
   };
