@@ -56,6 +56,7 @@ export const Hints = () => (
                 height: px(43),
                 borderRadius: px(10),
                 marginBottom: px(9),
+                marginTop: item.id > 12 ? px(22) : 0,
               }}
             >
               {item.icon}
