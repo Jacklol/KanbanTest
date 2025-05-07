@@ -333,16 +333,13 @@ export const BookableObject = () => {
     if (status === ReservationStatus.REJECTED) {
       return 'ОТКАЗ';
     }
-    if (retentionRate === 5 || retentionRate === 100) {
+    if (retentionRate === 5) {
       return `120 ч.`;
     }
     if (retentionRate === 25) {
       return `72 ч.`;
     }
-    if (retentionRate === 50) {
-      return `24 ч.`;
-    }
-    if (retentionRate === 0) {
+    if (retentionRate === 50 || retentionRate === 0 || retentionRate === 100) {
       return `24 ч.`;
     }
     return '-';
