@@ -11,6 +11,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 
 import { isServiceOrRestSelected } from '@/new-architecture/booking/components/sector-selection/helpers/pricesAndSalesHelper';
 import { PeriodType } from '@/new-architecture/booking/constants/types';
+import { RentBoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-boat';
+import { RentDinghyIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-dinghy';
 
 import { INITIAL_STATE } from '../../constants';
 import { ObjectLocationTypes } from '../../shared/icon-mode/object-location.type';
@@ -345,8 +347,7 @@ export const Sector = ({
               }}
             />
           </div>
-        ) : sector?.services?.includes?.(ObjectLocationTypes.BOAT) ||
-          sector?.services?.includes?.(ObjectLocationTypes.MY_BOAT) ? (
+        ) : sector?.services?.includes?.(ObjectLocationTypes.MY_BOAT) ? (
           <div
             style={{
               paddingTop: px(8),
@@ -362,8 +363,23 @@ export const Sector = ({
               }}
             />
           </div>
-        ) : sector?.services?.includes?.(ObjectLocationTypes.DINGHY) ||
-          sector?.services?.includes?.(ObjectLocationTypes.MY_DINGHY) ? (
+        ) : sector?.services?.includes?.(ObjectLocationTypes.BOAT) ? (
+          <div
+            style={{
+              paddingTop: px(8),
+              paddingBottom: px(4),
+            }}
+            className="flex items-center justify-center"
+          >
+            <RentBoatIcon
+              style={{
+                width: px(53),
+                height: px(43),
+                color: getIconColor,
+              }}
+            />
+          </div>
+        ) : sector?.services?.includes?.(ObjectLocationTypes.MY_DINGHY) ? (
           <div
             style={{
               paddingTop: px(8),
@@ -372,6 +388,22 @@ export const Sector = ({
             className="flex items-center justify-center"
           >
             <BoatIcon
+              style={{
+                width: px(57),
+                height: px(25),
+                color: getIconColor,
+              }}
+            />
+          </div>
+        ) : sector?.services?.includes?.(ObjectLocationTypes.DINGHY) ? (
+          <div
+            style={{
+              paddingTop: px(8),
+              paddingBottom: px(4),
+            }}
+            className="flex items-center justify-center"
+          >
+            <RentDinghyIcon
               style={{
                 width: px(57),
                 height: px(25),

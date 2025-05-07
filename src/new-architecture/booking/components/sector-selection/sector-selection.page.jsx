@@ -52,6 +52,8 @@ import {
 } from '@/new-architecture/booking/shared/calendar/utils';
 import iconModeHelper from '@/new-architecture/booking/shared/icon-mode/icon-mode-helper';
 import { placeTypes } from '@/new-architecture/constants/types';
+import { RentBoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-boat';
+import { RentDinghyIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-dinghy';
 
 import {
   AlcoveIcon,
@@ -88,7 +90,6 @@ import { Sector } from '../sector';
 const availableSortTypes = Object.values(SORT_TYPES).filter(
   type => type.value !== SORT_TYPES.DEFAULT.value,
 );
-console.log('sa', availableSortTypes);
 
 export const SectorSelection = () => {
   const {
@@ -1332,7 +1333,7 @@ export const SectorSelection = () => {
             color: colorIcon,
           }}
         />
-      ) : sector?.services?.includes?.('boat') || sector?.services?.includes?.('myBoat') ? (
+      ) : sector?.services?.includes?.('myBoat') ? (
         <DinghyIcon
           style={{
             width: px(53),
@@ -1340,8 +1341,24 @@ export const SectorSelection = () => {
             color: colorIcon,
           }}
         />
-      ) : sector?.services?.includes?.('dinghy') || sector?.services?.includes?.('myDinghy') ? (
+      ) : sector?.services?.includes?.('boat') ? (
+        <RentBoatIcon
+          style={{
+            width: px(53),
+            height: px(43),
+            color: colorIcon,
+          }}
+        />
+      ) : sector?.services?.includes?.('myDinghy') ? (
         <BoatIcon
+          style={{
+            width: px(57),
+            height: px(25),
+            color: colorIcon,
+          }}
+        />
+      ) : sector?.services?.includes?.('dinghy') ? (
+        <RentDinghyIcon
           style={{
             width: px(57),
             height: px(25),
