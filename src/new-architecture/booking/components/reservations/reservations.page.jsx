@@ -320,10 +320,6 @@ export const ReservationPages = () => {
       setBooking({ reservationStatus: localStorage.getItem('reservation_status') });
       setStatusDropdownValue(localStorage.getItem('reservation_status'));
     }
-
-    return () => {
-      setBooking({ groupedByPinReservations: undefined });
-    };
   }, [reservationStatus, setBooking]);
 
   const locationsForDropdown = useMemo(() => {
