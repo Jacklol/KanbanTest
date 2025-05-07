@@ -229,6 +229,8 @@ export const ReservationPages = () => {
     },
   } = useBooking();
 
+  console.log('groupedByPinReservations', groupedByPinReservations);
+
   const [calendarData, setCalendarData] = useState({
     startDate: reservationStatus === 'CURRENT' ? new Date() : null,
     endDate: reservationStatus === 'CURRENT' ? new Date() : null,

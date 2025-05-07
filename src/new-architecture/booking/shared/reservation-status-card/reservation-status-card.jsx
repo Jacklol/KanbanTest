@@ -543,11 +543,18 @@ export const ReservationStatusCard = ({ reserve }) => {
             lineHeight: px(27),
             color: '#FF0A0A',
             fontWeight: 400,
-            opacity: 0.5,
           }}
         >
           <span>{reserve?.returnAmount ?? 0}</span>
-          <span style={{ fontSize: px(6), lineHeight: px(19), fontWeight: 400, color: '#05FCDD' }}>
+          <span
+            style={{
+              fontSize: px(6),
+              opacity: 0.5,
+              lineHeight: px(19),
+              fontWeight: 400,
+              color: '#05FCDD',
+            }}
+          >
             РУБ.
           </span>
         </p>

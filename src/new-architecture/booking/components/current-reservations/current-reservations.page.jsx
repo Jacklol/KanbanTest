@@ -163,6 +163,8 @@ export const CurrentReservations = () => {
     });
   }, [reservationsFound, today, reservationStatus]);
 
+  console.log('reservationsFound', reservationsFound);
+
   const handlePinClick = useCallback(
     pin => {
       const isDifficultPin = pin.reservations.length > 1;
@@ -171,6 +173,11 @@ export const CurrentReservations = () => {
         const groupedByPinReservations = reservationsFound?.filter(reservation =>
           pin.reservations.some(pinReservation => pinReservation.id === reservation.id),
         );
+        console.log('pin.reservations', pin.reservations);
+
+        console.log('reservationsFound in func', reservationsFound);
+
+        console.log('groupedByPinReservations', groupedByPinReservations);
 
         setBooking({
           reservationStatus: ReservationStatusForMenu.CURRENT,
@@ -191,7 +198,7 @@ export const CurrentReservations = () => {
         navigate(`/booking/${eventId}/reservation/${id}`);
       }
     },
-    [moveToReservationsPage, navigate, setBooking],
+    [moveToReservationsPage, navigate, reservationsFound, setBooking],
   );
 
   const onClickChair = () => {
