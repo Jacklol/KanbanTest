@@ -5,6 +5,10 @@ import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import React from 'react';
 
+import RentalBoatIcon from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rental-boat';
+import RentalShipIcon from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rental-ship';
+import ShoreWithPlusIcon from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/shore-with-plus';
+
 import {
   AlcoveIcon,
   AwningIcon,
@@ -17,9 +21,6 @@ import {
   IceIcon,
 } from '../../profile/offers/components/fishing-menu/components/sector/icons';
 import { Icon } from '../../shared';
-import ShoreWithPlusIcon from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/shore-with-plus';
-import RentalShipIcon from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rental-ship';
-import RentalBoatIcon from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rental-boat';
 import { LandingNetIcon } from '../components/sector/icons';
 
 export const ReservationStatus = {
@@ -385,7 +386,20 @@ export const IconsType = {
       />
     ),
     type: [LocationTypes.SERVICE],
-    conditions: ['boat', 'myBoat'],
+    conditions: ['myBoat'],
+    conditionsUnInclude: [],
+  },
+  RENTBOATICON: {
+    icon: (
+      <Icon
+        type={TypesIcon.RENTBOATICON}
+        width={px(37.23)}
+        height={px(30.19)}
+        viewBox="0 0 37.23 30.19"
+      />
+    ),
+    type: [LocationTypes.SERVICE],
+    conditions: ['boat'],
     conditionsUnInclude: [],
   },
   SHIPICON: {
@@ -398,7 +412,20 @@ export const IconsType = {
       />
     ),
     type: [LocationTypes.SERVICE],
-    conditions: ['dinghy', 'myDinghy'],
+    conditions: ['myDinghy'],
+    conditionsUnInclude: [],
+  },
+  RENTSHIPICON: {
+    icon: (
+      <Icon
+        type={TypesIcon.RENTSHIPICON}
+        width={px(37.23)}
+        height={px(30.19)}
+        viewBox="0 0 37.23 30.19"
+      />
+    ),
+    type: [LocationTypes.SERVICE],
+    conditions: ['dinghy'],
     conditionsUnInclude: [],
   },
   FISHMATICON: {

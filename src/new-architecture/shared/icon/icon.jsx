@@ -45,6 +45,7 @@ import bluePrice from './icons/blue-price.svg?react';
 import boat from './icons/boat.svg?react';
 import boatAvatar from './icons/boat-avatar.svg?react';
 import boatIcon from './icons/boat-icon.svg?react';
+import rentBoatIcon from './icons/rent-boat-icon.svg?react';
 import booking from './icons/booking.svg?react';
 import bookingCheare from './icons/booking-cheare.svg?react';
 import bookingCheareBlack from './icons/booking-cheare-black.svg?react';
@@ -255,6 +256,7 @@ import settingsBooking from './icons/settings-booking.svg?react';
 import seven from './icons/seven.svg?react';
 import sevenLite from './icons/seven-lite.svg?react';
 import shipIcon from './icons/ship-icon.svg?react';
+import rentShipIcon from './icons/rent-ship-icon.svg?react';
 import shore from './icons/shore.svg?react';
 import shoreLandscapeAvatar from './icons/shore_landscape_avatar.svg?react';
 import shoreWhite from './icons/shore-white.svg?react';
@@ -656,7 +658,9 @@ const sprite = {
   [TypesIcon.BATHICON]: bathIcon,
   [TypesIcon.HOTELICON]: hotelIcon,
   [TypesIcon.BOATICON]: boatIcon,
+  [TypesIcon.RENTBOATICON]: rentBoatIcon,
   [TypesIcon.SHIPICON]: shipIcon,
+  [TypesIcon.RENTSHIPICON]: rentShipIcon,
   [TypesIcon.FISHMATICON]: fishMatIcon,
   [TypesIcon.FISHINGRODICON]: fishingRodIcon,
   [TypesIcon.SPINNINGICON]: spinningIcon,
