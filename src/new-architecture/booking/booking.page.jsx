@@ -319,7 +319,7 @@ export const BookingPage = () => {
               sportHandler();
             }
           }}
-          className={`offerButton ${el.type === LocationTypes.PAUSE ? 'pause' : ''} ${el.type === LocationTypes.SPORT ? 'sport' : ''}`}
+          className={`offerButton ${isButtonDisabled ? 'isButtonDisabled' : ''} ${el.type === LocationTypes.PAUSE ? 'pause' : ''} ${el.type === LocationTypes.SPORT ? 'sport' : ''}`}
           type="button"
           style={{
             width: px(90),
