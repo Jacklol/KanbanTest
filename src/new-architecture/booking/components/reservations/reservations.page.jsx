@@ -193,7 +193,9 @@ function mapReservations(data) {
     const { id, startDate, endDate, user, sections, timeZone } = item ?? {};
     const { name, surname, avatar, country, town } = user || {};
     const sector = getSectorData(sections?.[0]);
-    sector.icon = <IconMode colorIcon={COLORS.white} sector={sector} />;
+    sector.icon = (
+      <IconMode iconHeight={28.63} width={30.3} colorIcon={COLORS.white} sector={sector} />
+    );
     return {
       id,
       startDate: new Date(startDate),
