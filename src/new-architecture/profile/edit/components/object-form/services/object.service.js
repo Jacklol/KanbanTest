@@ -1,152 +1,11 @@
+/* eslint-disable no-console */
+/* eslint-disable no-shadow */
 /* eslint-disable unicorn/no-array-for-each */
 /* eslint-disable no-await-in-loop */
 /* eslint-disable no-restricted-syntax */
 import { getEvent as getEventAction } from '../../../../../../actions/event';
-import {
-  addAttachment,
-  deleteAttachment,
-  updateAttachment,
-} from '../../../../../../api/attachment';
 import { updateContacts } from '../../../../../../api/contacts';
-import { getEvent, updateEvent } from '../../../../../../api/event';
-import { urlToBlob } from '../../../../../utils/blob';
-
-async function handleAttachments(defaultObject, fields, setFields) {
-  const {
-    data: { EventAttachment: oldAttachments },
-  } = await getEvent({ id: defaultObject?.id });
-
-  const newAttachments =
-    [
-      ...(fields?.attachments || []),
-      ...(fields.gallery.map(att => ({ ...att, type: 'GALLERY', id: att.id })) || []),
-    ] || [];
-
-  const oldMap = new Map();
-  oldAttachments.forEach(a => {
-    oldMap.set(a.type === 'GALLERY' ? a.id : a.type, a);
-  });
-
-  const attachmentsToAdd = [];
-  const attachmentsToUpdate = [];
-  const attachmentsToDelete = [];
-
-  for (const newAtt of newAttachments) {
-    const currentOldAtt = oldMap.get(newAtt.id);
-
-    if (!newAtt.src && currentOldAtt?.imageUrl) {
-      attachmentsToDelete.push(currentOldAtt);
-    }
-    if (newAtt.src && !currentOldAtt?.imageUrl) {
-      if (newAtt.src && newAtt.src.startsWith('blob:') && !currentOldAtt?.imageUrl) {
-        attachmentsToAdd.push(newAtt);
-      }
-      if (
-        newAtt.src &&
-        newAtt.src.startsWith('blob:') &&
-        currentOldAtt?.imageUrl?.startsWith('/uploads/')
-      ) {
-        attachmentsToUpdate.push({ ...newAtt, id: currentOldAtt.id });
-      }
-    }
-  }
-
-  for (const oldAtt of oldAttachments) {
-    const key = oldAtt.type === 'GALLERY' ? oldAtt.id : oldAtt.type;
-    const existsInNew = newAttachments.some(newAtt =>
-      newAtt.type === 'GALLERY'
-        ? newAtt.id === key
-        : newAtt.key && newAtt.key.toUpperCase() === key,
-    );
-    if (!existsInNew && !attachmentsToDelete.some(att => att.id === oldAtt.id)) {
-      attachmentsToDelete.push(oldAtt);
-    }
-  }
-
-  for (const { id, type } of attachmentsToDelete) {
-    try {
-      await deleteAttachment({ id });
-      if (type === 'GALLERY')
-        setFields(prev => ({
-          ...prev,
-          gallery: prev.gallery.filter(att => att.id !== id),
-        }));
-      else
-        setFields(prev => ({
-          ...prev,
-          attachments: prev.attachments.filter(att => att.id !== id),
-        }));
-    } catch (error) {
-      console.error(`Ошибка при удалении прикрепления ${id}:`, error);
-    }
-  }
-
-  for (const image of attachmentsToAdd) {
-    if (image?.src) {
-      try {
-        const formData = new FormData();
-        formData.append('file', await urlToBlob(image.src));
-        formData.append('eventId', defaultObject?.id);
-        formData.append('type', image?.type || image.key.toUpperCase());
-        const { data } = await addAttachment(formData);
-        const newImage = {
-          src: data.imageUrl,
-          id: data.id,
-          key: data.type,
-          first: data.priority === 1 || data.type === 'logo',
-        };
-        if (image.type === 'GALLERY')
-          setFields(prev => ({
-            ...prev,
-            gallery: [...prev.gallery, newImage],
-          }));
-        else
-          setFields(prev => ({
-            ...prev,
-            attachments: [...prev.attachments, newImage],
-          }));
-      } catch (error) {
-        console.error('Ошибка при добавлении прикрепления:', error);
-      }
-    }
-  }
-
-  for (const image of attachmentsToUpdate) {
-    if (image?.src) {
-      try {
-        const formData = new FormData();
-
-        formData.append('file', await urlToBlob(image.src));
-        formData.append('eventId', defaultObject?.id);
-        formData.append(
-          'type',
-          typeof image?.key === 'number' ? 'GALLERY' : image.key.toUpperCase(),
-        );
-
-        const { data } = await updateAttachment({ id: image.id, data: formData });
-        const newImage = {
-          src: data.imageUrl,
-          id: data.id,
-          key: data.type,
-          first: data.priority === 1 || data.type === 'logo',
-        };
-        if (image.type === 'GALLERY') {
-          setFields(prev => ({
-            ...prev,
-            gallery: prev.gallery.map(item => (item.id === image.id ? newImage : item)),
-          }));
-        } else {
-          setFields(prev => ({
-            ...prev,
-            attachments: prev.attachments.map(item => (item.id === image.id ? newImage : item)),
-          }));
-        }
-      } catch (error) {
-        console.error(`Ошибка при обновлении прикрепления ${image.id}:`, error);
-      }
-    }
-  }
-}
+import { updateEvent } from '../../../../../../api/event';
 
 async function updateEventData(object, fields) {
   try {
@@ -218,4 +77,4 @@ const updateProfile = async (dispatch, object, fields) => {
   }
 };
 
-export { handleAttachments, updateContactsData, updateEventData, updateProfile };
+export { updateContactsData, updateEventData, updateProfile };

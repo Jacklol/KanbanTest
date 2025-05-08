@@ -23,7 +23,9 @@ import {
 import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { getInitialFields, mapObjectToFields } from './helpers/object.helpers';
-import { handleAttachments, updateProfile } from './services/object.service';
+import { handleAttachmentsImages } from './services/handleAttachmentsImages';
+import { updateProfile } from './services/object.service';
+import { handleGalleryImages } from './services/handleGalleryImages';
 
 const PHONE_TIMES = {
   mainPhoneStartTime: 'mainPhoneStartTime',
@@ -136,8 +138,9 @@ export const ObjectForm = ({ object }) => {
     await updateProfileFunction();
   };
 
-  const updateAttachments = async data => {
-    await handleAttachments(profileObject, data, setFields);
+  const updateAttachments = async (data, type) => {
+    if (type === 'GALLERY') handleGalleryImages(fields, data, setFields, profileObject.id);
+    else await handleAttachmentsImages(fields, data, setFields, profileObject.id);
   };
 
   const navigateBack = async () => {
@@ -371,10 +374,13 @@ export const ObjectForm = ({ object }) => {
             <DynamicImageSlider
               items={fields?.gallery?.map(({ src, first, id }) => ({ src, first: !!first, id }))}
               onEditModalClose={files => {
-                updateAttachments({
-                  ...fields,
-                  gallery: files,
-                });
+                updateAttachments(
+                  {
+                    ...fields,
+                    gallery: files,
+                  },
+                  'GALLERY',
+                );
               }}
             />
           </div>
