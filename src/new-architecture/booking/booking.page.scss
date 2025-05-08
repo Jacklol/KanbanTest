@@ -1,0 +1,32 @@
+.offerButton {
+  border-color: #444444;
+
+  @media (hover: none) {
+    &:active {
+      border-color: #0A84FE;
+
+      &.pause {
+        border-color: #FAFA06;
+      }
+
+      &.sport {
+        border-color: #FE00FF;
+      }
+    }
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: #0A84FE;
+
+      &.pause {
+        border-color: #FAFA06;
+      }
+
+      &.sport {
+        border-color: #FE00FF;
+      }
+    }
+  }
+
+}

@@ -54,7 +54,7 @@ export const SearchInputResults = ({
               key={searchInputResult?.id}
               title={`№: ${searchInputResult?.id}`}
               subtitle={
-                `${searchInputResult?.section?.[0]?.section.type === 'SERVICE' ? '' : 'Сектор'} ${searchInputResult?.section?.[0]?.section.type === 'SERVICE' ? '' : searchInputResult?.section?.[0]?.section.number}${getSectorTypes(searchInputResult)?.length > 0 && searchInputResult?.section?.[0]?.section.type !== 'SERVICE' ? ',' : ''} ${getSectorTypes(searchInputResult)}` ??
+                `${searchInputResult?.section?.[0]?.section.type === 'SERVICE' ? '' : 'Сектор'} ${searchInputResult?.section?.[0]?.section.type === 'SERVICE' ? '' : searchInputResult?.section?.[0]?.section.number}${getSectorTypes(searchInputResult)?.length > 0 && searchInputResult?.section?.[0]?.section.type !== 'SERVICE' ? ',' : ''} ${searchInputResult?.section?.[0]?.section.type === 'SERVICE' ? (getSectorTypes(searchInputResult).charAt(0).toUpperCase() + getSectorTypes(searchInputResult).slice(1)) : getSectorTypes(searchInputResult)}` ??
                 '-'
               }
               style={{ paddingLeft: px(15), paddingRight: px(15) }}

@@ -1,4 +1,4 @@
-import { addDays, areIntervalsOverlapping, eachDayOfInterval, set } from 'date-fns';
+import { addDays, areIntervalsOverlapping, eachDayOfInterval, isSameDay, set } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 
 import {
@@ -72,6 +72,20 @@ const getAvailableSectorsForSelectedDate = (
       } else {
         const selectedStartDateInObjectTime = toZonedTime(start, timeZone);
         const selectedEndDateInObjectTime = toZonedTime(end, timeZone);
+        if (reservation?.isFreeZoneOrIsIce) {
+          const selectedStartDateWithoutTime = removeTimeFromDate(selectedStartDateInObjectTime);
+          const selectedEndDateWithoutTime = removeTimeFromDate(selectedEndDateInObjectTime);
+          const isReservationForCurrentIntervalExist =
+            areIntervalsOverlapping(
+              { start: selectedStartDateWithoutTime, end: selectedEndDateWithoutTime },
+              eventInterval,
+            ) ||
+            isSameDay(selectedStartDateWithoutTime, eventInterval.start) ||
+            isSameDay(selectedEndDateWithoutTime, eventInterval.start);
+          if (isReservationForCurrentIntervalExist) {
+            return false;
+          }
+        }
         const { startHours, startMinutes, endHours, endMinutes } = getStartTimeAndEndTimeParsed(
           periodStart,
           periodEnd,
