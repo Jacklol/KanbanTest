@@ -60,10 +60,12 @@ const filterSectionsByAllowance = (allSections, selectedLocations) => {
     const allowanceGroup = selectedLocations?.allowanceSectionGroups.find(allowanceSectionGroup =>
       allowanceSectionGroup.sections.find(currentSection => currentSection.id === section.id),
     );
-    return (
-      checkIsOpen(allowanceGroup, selectedLocations, zonedToday) &&
-      !checkIsBlocked(allowanceGroup, selectedLocations, zonedToday)
-    );
+    if (allowanceGroup) {
+      return (
+        checkIsOpen(allowanceGroup, selectedLocations, zonedToday) &&
+        !checkIsBlocked(allowanceGroup, selectedLocations, zonedToday)
+      );
+    }
   });
 };
 
