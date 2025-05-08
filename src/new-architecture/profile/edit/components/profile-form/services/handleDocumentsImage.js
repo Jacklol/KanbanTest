@@ -22,7 +22,7 @@ export const handleDocumentsImage = async (oldFields, fields, setFields, id) => 
   newDocumentsImages.forEach(newImage => {
     if (newImage.id && oldMap.has(newImage.id)) {
       const oldImage = oldMap.get(newImage.id);
-      if (newImage.src !== oldImage.src) {
+      if (newImage.src !== oldImage.src || (newImage.first !== oldImage.first && newImage.first)) {
         imagesToUpdate.push({ old: oldImage, new: newImage });
       }
     } else {
@@ -51,10 +51,11 @@ export const handleDocumentsImage = async (oldFields, fields, setFields, id) => 
 
   for (const { old, new: newImage } of imagesToUpdate) {
     try {
-      await updateDocument({ id: old.id });
       const formData = new FormData();
-      formData.append('files', await urlToBlob(newImage.src));
-      const response = await addDocument({ data: formData, id });
+      formData.append('profileId', id);
+      formData.append('priority', newImage.first ? 1 : 0);
+      if (old.src !== newImage.src) formData.append('file', await urlToBlob(newImage.src));
+      const response = await updateDocument({ data: formData, id: old.id });
       const newImagesArr = response.data?.images.map(img => ({
         id: img.id,
         src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${img.url}`,

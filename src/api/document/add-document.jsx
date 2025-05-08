@@ -6,6 +6,6 @@ export const addDocument = async ({ data, id }) =>
     headers: {
       'Content-Type': 'multipart/form-data;',
     },
-    method: 'PUT',
+    method: 'POST',
     data,
   });

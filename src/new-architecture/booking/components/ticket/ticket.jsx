@@ -22,7 +22,6 @@ export const Tiket = () => {
   } = useBooking();
 
   const activeId = useSelector(authActiveIdSelector);
-  console.log('reservationFromId', reservationFromId?.status);
 
   const isCurrentObjectReservation =
     activeId === reservationFromId?.sections?.[0]?.location.eventId;

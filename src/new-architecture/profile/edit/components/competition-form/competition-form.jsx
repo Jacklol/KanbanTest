@@ -63,7 +63,6 @@ export const CompetitionForm = ({ competition }) => {
   }, [fields, competition]);
 
   const { updateFunction: updateProfileFunction } = useProfile();
-  console.log('fields', fields);
 
   const navigate = useNavigate();
 

@@ -193,8 +193,6 @@ const BookingCharacteristics = ({
     const { priceRate, isCaught, isHelp, isWithoutNorm, isWithNorm, customRates } = reservation;
     const rates = [];
 
-    console.log('priceRate', priceRate);
-
     if (isCaught)
       rates.push({
         value: priceRate.caughtValue,

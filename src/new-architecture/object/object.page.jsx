@@ -153,8 +153,6 @@ export const ObjectPage = () => {
       }
 
       getObjectBlock({ id: object?.id }).then(responceBlock => {
-        console.log('responceBlock', responceBlock);
-
         if (!responceBlock.data.isBlocked) {
           if (locationId) {
             navigate(`/booking/${object?.id}/filter`, { state: { locationId } });

@@ -46,11 +46,6 @@ export const PriceSettings = ({ data, type, priceDiscountAction, firstSector }) 
     });
   };
 
-  console.log('currentPromotionGroup', currentPromotionGroup);
-  console.log('data', data);
-  console.log('firstSector', firstSector);
-  
-
   const handleChange = time => {
     setPriceRate(time);
     if (priceDiscountAction === 'price')

@@ -140,8 +140,6 @@ export const ObjectForm = ({ object }) => {
     await handleAttachments(profileObject, data, setFields);
   };
 
-  console.log('fields', fields);
-
   const navigateBack = async () => {
     if (!isLoading) {
       const data = {

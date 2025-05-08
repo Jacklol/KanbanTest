@@ -59,8 +59,6 @@ export const SelectProfile = () => {
   function onClickButtonClose() {
     setShowAlert(false);
   }
-  console.log('profile', profile);
-  console.log('activeId', activeId);
 
   const ACTIVE_ID = 100_000_000;
 
@@ -103,8 +101,6 @@ export const SelectProfile = () => {
     }
     navigate('/');
   };
-
-  console.log('profile', PROFILE);
 
   const onClickButtonEnter = () => {
     dispatch(addActiveObjectId({ id: active }));

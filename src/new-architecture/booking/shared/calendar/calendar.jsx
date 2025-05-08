@@ -454,12 +454,6 @@ export const Calendar = ({
     [onController, monthsSwiper, weeksSwipersArray],
   );
 
-  console.log(
-    'px(isOnlyMonthInTitle ? 19 : weekendDaysPaddingTop ?? 21)',
-    isOnlyMonthInTitle ? 19 : weekendDaysPaddingTop ?? 21,
-    weekendDaysPaddingTop,
-  );
-
   return (
     <div style={{ position: 'relative' }}>
       <div

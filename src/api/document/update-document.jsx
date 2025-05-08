@@ -6,6 +6,6 @@ export const updateDocument = async ({ data, id }) =>
     headers: {
       'Content-Type': 'multipart/form-data;',
     },
-    method: 'PATCH',
+    method: 'PUT',
     data,
   });

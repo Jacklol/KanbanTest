@@ -1,7 +1,6 @@
 /* eslint-disable unicorn/no-array-for-each */
 /* eslint-disable no-await-in-loop */
 /* eslint-disable no-restricted-syntax */
-import { getProfile } from '../../../../../../actions/profile';
 import { addAchievement as addAchievementApi } from '../../../../../../api/achievement';
 import { deleteImage } from '../../../../../../api/image';
 import {

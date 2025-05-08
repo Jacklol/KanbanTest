@@ -48,10 +48,12 @@ export const handleDeparturePhotos = async (oldFields, fields, setFields, id) =>
   }
   for (const { old, new: newImage } of imagesToUpdate) {
     try {
-      await updateDeparture({ id: old.id });
       const formData = new FormData();
-      formData.append('files', await urlToBlob(newImage.src));
-      const response = await addDeparture({ data: formData, id });
+      formData.append('priority', newImage.first ? 1 : 0);
+      formData.append('profileId', id);
+      if (old.src !== newImage.src) formData.append('file', await urlToBlob(newImage.src));
+
+      const response = await updateDeparture({ data: formData, id: old.id });
       const newImagesArr = response.data?.images.map(img => ({
         id: img.id,
         src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${img.url}`,

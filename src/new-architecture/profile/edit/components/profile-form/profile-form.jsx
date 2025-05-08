@@ -61,8 +61,6 @@ export const ProfileForm = ({ profile }) => {
     }
   };
 
-  console.log('fields', fields);
-
   const saveFields = async data => {
     await updateProfile(dispatch, data, profile?.id);
     // await updateProfileFunction();
@@ -402,7 +400,6 @@ export const ProfileForm = ({ profile }) => {
                 first: !!first,
                 id,
               }))}
-              // onChange={files => setFields({ ...fields, documents: files })}
               onEditModalClose={files => {
                 const data = {
                   ...fields,

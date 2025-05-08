@@ -372,8 +372,6 @@ export const Clock = React.memo(
       ];
     }, [reservation, reservationTime, hourOvertimePayment]);
 
-    console.log('overtimePayment', overtimePayment);
-
     const showDate = useMemo(
       () =>
         status === ReservationStatus.CANCELLED ||
