@@ -42,8 +42,8 @@ const TimeArc = ({ start, end, defaultColor = '#39CA1C', overtimeColor = '#0A84F
   const endAngle = getDegrees(end);
 
   const getCurrentColor = (hours, minutes) => {
-    if (hours === 18 && minutes !== 0) return overtimeColor;
-    if (hours === 6 && minutes !== 0) return defaultColor;
+    if (hours === 18) return overtimeColor;
+    if (hours === 6) return defaultColor;
     if (blueColor.has(hours)) return overtimeColor;
     return defaultColor;
   };
