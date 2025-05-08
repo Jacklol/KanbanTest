@@ -1,30 +1,33 @@
 .offerButton {
   border-color: #444444;
 
-  @media (hover: none) {
-    &:active {
-      border-color: #0A84FE;
 
-      &.pause {
-        border-color: #FAFA06;
-      }
+  &:not(.isButtonDisabled) {
+    @media (hover: none) {
+      &:active {
+        border-color: #0A84FE;
 
-      &.sport {
-        border-color: #FE00FF;
+        &.pause {
+          border-color: #FAFA06;
+        }
+
+        &.sport {
+          border-color: #FE00FF;
+        }
       }
     }
-  }
 
-  @media (hover: hover) {
-    &:hover {
-      border-color: #0A84FE;
+    @media (hover: hover) {
+      &:hover {
+        border-color: #0A84FE;
 
-      &.pause {
-        border-color: #FAFA06;
-      }
+        &.pause {
+          border-color: #FAFA06;
+        }
 
-      &.sport {
-        border-color: #FE00FF;
+        &.sport {
+          border-color: #FE00FF;
+        }
       }
     }
   }
