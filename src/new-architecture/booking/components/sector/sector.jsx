@@ -4,7 +4,7 @@
 import COLORS from '@colors';
 import { getTariffPromotion } from '@helpers/booking/promotions';
 import { px } from '@utils';
-import { areIntervalsOverlapping } from 'date-fns';
+import { areIntervalsOverlapping, isWithinInterval } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -95,19 +95,40 @@ export const Sector = ({
       const compareObjectPeriodEnd = moment(toZonedTime(objectperiodEnd, timeZone))
         .startOf('day')
         .toString();
-      const isPromotionActiveNow = areIntervalsOverlapping(
+      const promotionInterval = { start: comparePeriodStart, end: comparePeriodEnd };
+      let isPromotionActiveNow = areIntervalsOverlapping(
         {
           start: compareStartDate,
           end: compareEndDate || compareStartDate,
         },
-        { start: comparePeriodStart, end: comparePeriodEnd },
+        promotionInterval,
         { inclusive: true },
       );
-      const isObjectPromotionActiveNow = areIntervalsOverlapping(
+      const isStartOfSelectedPeriodInPromotion = isWithinInterval(startDate, promotionInterval);
+      const isEndOfSelectedPeriodIsEndOfPromotion = comparePeriodEnd === compareEndDate;
+      if (!isStartOfSelectedPeriodInPromotion && isEndOfSelectedPeriodIsEndOfPromotion) {
+        isPromotionActiveNow = false;
+      }
+      const objectPromotionInterval = {
+        start: compareObjectPeriodStart,
+        end: compareObjectPeriodEnd,
+      };
+      let isObjectPromotionActiveNow = areIntervalsOverlapping(
         { start: compareStartDate, end: compareEndDate || compareStartDate },
-        { start: compareObjectPeriodStart, end: compareObjectPeriodEnd },
+        objectPromotionInterval,
         { inclusive: true },
       );
+      const isStartOfSelectedPeriodInObjectPromotion = isWithinInterval(
+        startDate,
+        promotionInterval,
+      );
+      const isEndOfSelectedPeriodIsEndOfObjectPromotion = comparePeriodEnd === compareEndDate;
+      if (
+        !isStartOfSelectedPeriodInObjectPromotion &&
+        isEndOfSelectedPeriodIsEndOfObjectPromotion
+      ) {
+        isObjectPromotionActiveNow = false;
+      }
       let promo = 0;
       if (isDateSelected && isPromotionActiveNow) {
         const { isCaughtValue, withNorm, withoutNorm, custumTarifData } = configTariff;

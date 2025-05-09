@@ -57,6 +57,9 @@ export const Filter = () => {
   const [linkedIcons, setLinkedIcons] = useState([]);
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
   const selectedTariffType = selectedTariff?.type;
+  const customTariffs = selectedTariff?.customRates.filter(
+    tariff => +tariff.value && tariff.checked,
+  );
 
   const resetAllCheckboxeds = () => {
     setIsCaughtValue(false);
@@ -980,7 +983,7 @@ export const Filter = () => {
                 </div>
               )}
               {selectedLocationsType === LocationTypes.FISHING &&
-                selectedTariff?.customRates.map(item => (
+                customTariffs.map(item => (
                   <div
                     key={item.name}
                     className="flex flex-row justify-between"
