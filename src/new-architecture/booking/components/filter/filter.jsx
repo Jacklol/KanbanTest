@@ -57,7 +57,7 @@ export const Filter = () => {
   const [linkedIcons, setLinkedIcons] = useState([]);
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
   const selectedTariffType = selectedTariff?.type;
-  const customTariffs = selectedTariff?.customRates.filter(
+  const customTariffs = selectedTariff?.customRates?.filter(
     tariff => +tariff.value && tariff.checked,
   );
 

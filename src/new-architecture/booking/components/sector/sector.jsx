@@ -274,7 +274,7 @@ export const Sector = ({
       onKeyDown={onClick}
     >
       <div style={getStyleContainer} className="relative">
-        <div className="absolute" id={id} style={{ top: px(-60), scrollMargin: '-120px' }} />
+        <div className="absolute" id={id} style={{ top: px(-60) }} />
         {isPromotionExist && (
           <div
             style={{
