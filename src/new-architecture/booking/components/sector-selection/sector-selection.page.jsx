@@ -951,6 +951,9 @@ export const SectorSelection = () => {
         ...(item?.intersected && {
           intersected: item?.intersected,
         }),
+        ...(item?.isFreeZoneOrIsIce && {
+          isFreeZoneOrIsIce: item?.isFreeZoneOrIsIce,
+        }),
         // slice (0, -1) is converting date to GMT+0
         startDate: new Date(moment(item.startDate?.slice(0, -1)).format(FORMAT_DATA)),
         endDate: new Date(moment(item.endDate?.slice(0, -1)).format(FORMAT_DATA)),
@@ -1907,7 +1910,12 @@ export const SectorSelection = () => {
       const response = await fetchFreezoneReservedDates(selectedSector.id, selectedTariffType);
       const newFreezoneAndIceReservations = response.dates;
       let parsedFreezoneAndIceReservations = getReservationItem(
-        newFreezoneAndIceReservations.map(item => ({ ...item, lastDay: true, firstDay: true })),
+        newFreezoneAndIceReservations.map(item => ({
+          ...item,
+          lastDay: true,
+          firstDay: true,
+          isFreeZoneOrIsIce: true,
+        })),
       );
       const reservationsForOpeningCloseAndBlock = getReservationItem(
         addReservationForSectorOpeningAndClosingAndBlock([], selectedSector, timeZone),
