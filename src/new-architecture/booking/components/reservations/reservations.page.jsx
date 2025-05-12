@@ -360,6 +360,8 @@ export const ReservationPages = () => {
     sortSelectedValue,
   ]);
 
+  console.log('formattedReservations', formattedReservations);
+
   useEffect(() => {
     if (calendarData.startDate && calendarData.endDate) {
       setPickerValueStart({
@@ -510,11 +512,12 @@ export const ReservationPages = () => {
         <ReservationList
           reservations={formattedReservations}
           horizontal={isListReservationHorisontal}
-          onReservationClick={reservation =>
-            navigate(
-              `/booking/${reservation?.sector?.location?.eventId}/reservation/${reservation?.id}`,
-            )
-          }
+          onReservationClick={reservation => {
+            if (reservation.sector?.id)
+              navigate(
+                `/booking/${reservation?.sector?.location?.eventId}/reservation/${reservation?.id}`,
+              );
+          }}
         />
       </div>
 

@@ -138,12 +138,12 @@ export const ReservationListItem = ({ reservation, onClick, style }) => {
                 lineHeight: px(15),
               }}
             >
-              {sector.location.type === 'SERVICE'
+              {sector?.location?.type === 'SERVICE'
                 ? sectorTypes.charAt(0).toUpperCase() + sectorTypes.slice(1)
-                : `Сектор ${sector.number}`}
-              {sector?.type && `${sector?.number ? ', ' : ''} ${sector.type}`}
+                : `Сектор ${sector.number ?? 'неизвестен'}  `}
+              {sector?.type && `${sector?.number ? ', ' : ''} ${sector?.type}`}
             </div>
-            {sector?.id && (
+            {id && (
               <div
                 style={{
                   fontSize: px(15),
