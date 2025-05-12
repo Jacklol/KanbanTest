@@ -174,6 +174,8 @@ export const ReservationPage = () => {
     }
   })();
 
+  console.log('activeType', activeType);
+
   return (
     <>
       {loading ? <LoaderComponent /> : null}
@@ -278,14 +280,11 @@ export const ReservationPage = () => {
               lineHeight={26}
               borderRadius={0}
               onClick={() => {
-                if (
-                  !activeType ||
-                  (zonedEndDate &&
-                    zonedToday.getTime() - zonedEndDate.getTime() <
-                      CheckoutTime[sections[0].section_allowance.prefDeparture] * 60_000)
-                )
+                if (activeType) {
+                  setShowCloseBooking(true);
+                } else {
                   setShowAlert(true);
-                else setShowCloseBooking(true);
+                }
               }}
             >
               Закрыть Бронь
@@ -403,7 +402,6 @@ export const ReservationPage = () => {
                 paddingTop: px(5),
                 paddingBottom: px(22),
                 marginBottom: px(18),
-                borderBottom: '1px solid black',
               }}
             >
               Бронирование
