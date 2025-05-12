@@ -10,15 +10,16 @@ export const ClosePopupLine = ({
   stroke = COLORS.black,
   isWhite,
 }) => {
-  const colorStyle = isWhite
-    ? {
-        backgroundColor: 'white',
-        opacity: 0.5,
-      }
-    : {
-        backgroundColor: 'black',
-        opacity: 0.3,
-      };
+  const colorStyle =
+    isWhite || stroke === COLORS.white
+      ? {
+          backgroundColor: 'white',
+          opacity: 0.5,
+        }
+      : {
+          backgroundColor: 'black',
+          opacity: 0.3,
+        };
 
   return (
     <div
