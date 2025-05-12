@@ -1542,9 +1542,12 @@ export const SectorSelection = () => {
       }
       if (sectorId !== null) {
         const selectedSectorElement = document.getElementById(sectorId);
-        selectedSectorElement?.scrollIntoView({
-          block: 'start',
-        });
+        if (selectedSectorElement && objectSearchCalendarWrapperRef?.current) {
+          const { top } = selectedSectorElement.getBoundingClientRect();
+          objectSearchCalendarWrapperRef.current.scrollTo({
+            top: top - 180,
+          });
+        }
       }
     }
   };

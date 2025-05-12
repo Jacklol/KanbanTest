@@ -111,7 +111,7 @@ const getDaysInPromotionCountHelper = (
   const isEndOfSelectedPeriodInPromotion = isWithinInterval(endDate, promotionInterval);
   const isEndOfSelectedPeriodIsEndOfPromotion = parsedPromotionEndDate === endDate;
   const isStartOfSelectedPeriodIsEndOfPromotion = parsedPromotionEndDate === startDate;
-  console.log('debug start', {
+  /*  console.log('debug start', {
     promotionInterval,
     promotionStartDate,
     promotionEndDate,
@@ -122,7 +122,7 @@ const getDaysInPromotionCountHelper = (
     isEndOfSelectedPeriodIsEndOfPromotion,
     isStartOfSelectedPeriodIsEndOfPromotion,
     isPromotionExistInSelectedInterval,
-  });
+  }); */
   // Если выбранный период полностью входит в период акции (например выбанный период с 10 по 20, а акция с 1 по 31)
   if (isStartOfSelectedPeriodInPromotion && isEndOfSelectedPeriodInPromotion) {
     weekendDaysCount = getWeekendIntervals(startDate, endDate, weekendDays);
@@ -155,12 +155,12 @@ const getDaysInPromotionCountHelper = (
       ? 1
       : getOverlappingDaysInIntervals(promotionInterval, selectedCalendarInterval);
   const workDaysCount = allDaysCount - weekendDaysCount;
-  console.log('debug getDaysInPromotionCountHelper', {
+  /*  console.log('debug getDaysInPromotionCountHelper', {
     sas: {
       workDaysCount,
       weekendDaysCount,
     },
-  });
+  }); */
   return {
     workDaysCount,
     weekendDaysCount,
@@ -174,7 +174,6 @@ const getDaysInPromotionCount = (
   timeZone,
   weekendDays,
 ) => {
-  console.log('call');
   const { startDate, endDate } = calendarData;
   const { periodStart, periodEnd, objectPeriodStart, objectperiodEnd } = promotions;
   let compareStartDate = startDate;

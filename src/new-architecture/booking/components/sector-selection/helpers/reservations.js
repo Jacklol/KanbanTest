@@ -185,9 +185,12 @@ const addReservationForFreezoneOrIce = (
   freezoneAndIceReservations,
   sector,
 ) => {
-  const freezoneAndIceReservationsForCurrentSector =
+  let freezoneAndIceReservationsForCurrentSector =
     freezoneAndIceReservations?.find(reservations => reservations.sectionId === sector.id)?.dates ||
     [];
+  freezoneAndIceReservationsForCurrentSector = freezoneAndIceReservationsForCurrentSector.map(
+    reservation => ({ ...reservation, isFreeZoneOrIsIce: true }),
+  );
   return [...currentReservations, ...freezoneAndIceReservationsForCurrentSector];
 };
 
