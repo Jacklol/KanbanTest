@@ -239,7 +239,7 @@ export const PlaceTypes = {
   winterFromIce: 'зимняя со льда',
   bath: 'баня',
   cottage: 'коттедж',
-  safari: 'сафари',
+  safari: 'сафари - тент',
   trailer: 'вагончик',
   house: 'домик',
   ecoHouse: 'эко-домик',
