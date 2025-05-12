@@ -3,15 +3,9 @@ import React from 'react';
 
 import { px } from '@/new-architecture/utils';
 
-export const ClosePopupLine = ({
-  style = {},
-  onPointerDown,
-  onClick,
-  stroke = COLORS.black,
-  isWhite,
-}) => {
+export const ClosePopupLine = ({ style = {}, onPointerDown, onClick, stroke = COLORS.black }) => {
   const colorStyle =
-    isWhite || stroke === COLORS.white
+    stroke === COLORS.white
       ? {
           backgroundColor: 'white',
           opacity: 0.5,
