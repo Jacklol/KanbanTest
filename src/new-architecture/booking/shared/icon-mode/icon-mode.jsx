@@ -37,6 +37,7 @@ export const IconMode = ({ colorIcon, sector, iconWidth, iconHeight }) =>
         width: px(iconWidth ?? 26),
         color: colorIcon,
       }}
+      color={colorIcon}
     />
   ) : sector?.place?.includes?.(ObjectLocationTypes.WINTER_FROM_ICE) ? (
     <IceIcon

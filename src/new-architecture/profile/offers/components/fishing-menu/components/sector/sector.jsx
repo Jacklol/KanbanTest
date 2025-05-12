@@ -226,6 +226,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
         >
           <FreeZoneIcon
             style={{ height: px(47), width: px(39), color: active ? '#000000' : '#FFFFFF' }}
+            color={active ? '#000000' : '#FFFFFF'}
           />
         </div>
       ) : sector?.place?.includes?.('winterFromIce') ? (
