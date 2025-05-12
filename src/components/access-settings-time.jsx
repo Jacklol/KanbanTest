@@ -47,7 +47,7 @@ export const AccessSettingsTime = ({
   checked,
   start,
   end,
-  updateAllowanse,
+  updateAllowance,
   block,
 }) => {
   const [id, setId] = useState();
@@ -144,9 +144,9 @@ export const AccessSettingsTime = ({
     const endTS = composeDateTime(endDate, endTime);
 
     if (block) {
-      updateAllowanse({ blockStart: startTS, blockEnd: endTS });
+      updateAllowance({ blockStart: startTS, blockEnd: endTS });
     } else {
-      updateAllowanse({ openStart: startTS, openEnd: endTS });
+      updateAllowance({ openStart: startTS, openEnd: endTS });
     }
 
     setShow(false);
@@ -190,8 +190,8 @@ export const AccessSettingsTime = ({
               toggle={checked}
               setToggle={checked =>
                 block
-                  ? updateAllowanse({ isBlocked: checked })
-                  : updateAllowanse({ isOpen: checked })
+                  ? updateAllowance({ isBlocked: checked })
+                  : updateAllowance({ isOpen: checked })
               }
             />
           </div>
