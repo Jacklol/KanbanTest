@@ -365,13 +365,12 @@ export const Clock = React.memo(
         reservation?.objectCheckoutTimeLimit,
         appliedOvertimeMinutes,
       );
-      return [
-        Math.ceil(appliedOvertimeMinutes),
-        appliedOvertimeMinutes ? Math.ceil(hourOvertimePayment * (maxOvertimePayment / 60)) : 0,
-      ];
+      const overtime = Math.ceil(appliedOvertimeMinutes);
+      const penalty = appliedOvertimeMinutes
+        ? Math.ceil(hourOvertimePayment * (maxOvertimePayment / 60))
+        : 0;
+      return [overtime, penalty];
     }, [reservation, reservationTime, hourOvertimePayment]);
-
-    console.log('overtimePayment', overtimePayment);
 
     const showDate = useMemo(
       () =>
@@ -411,8 +410,6 @@ export const Clock = React.memo(
         }
       }
     }, [selectedToShow, pins, pinsIn, pinsOut]);
-
-    console.log('selectedPins', selectedPins);
 
     return (
       <div

@@ -295,7 +295,7 @@ export const Filter = () => {
       }
     }
 
-    const icons = getAvailableSections(
+    let icons = getAvailableSections(
       allSections,
       selectedLocations,
       iconFromPeriodArray,
@@ -315,6 +315,13 @@ export const Filter = () => {
       }
       return 0;
     });
+
+    if (selectedTariffType === PeriodType.TWHOUR) {
+      icons = icons.map(icon => {
+        if (isSectorSingleSelected(icon.key)) return { ...icon, active: false };
+        return icon;
+      });
+    }
 
     setIconsArray(icons);
   }, [selectedLocations, conditions, allSections, selectedTariffType, selectedLocationsType]);
@@ -520,7 +527,7 @@ export const Filter = () => {
                       if (activeFilters.find(sector => isSectorSingleSelected(sector))) {
                         changedActiveFilters.pop();
                       }
-                      if (icon.singleSelection) {
+                      if (icon?.active && icon.singleSelection) {
                         return setActiveFilters([icon?.key]);
                       }
 
@@ -588,6 +595,12 @@ export const Filter = () => {
               } = period ?? {};
 
               const getDisabled = () => {
+                if (
+                  period?.type === PeriodType.TWHOUR &&
+                  activeFilters.find(sector => isSectorSingleSelected(sector))
+                ) {
+                  return true;
+                }
                 if (selectedLocations?.type === LocationTypes.FISHING)
                   return !(
                     isCaught ||

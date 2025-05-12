@@ -7,7 +7,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { PlaceTypes } from '@/new-architecture/booking/constants/types';
+import { getReservationSubtitle } from '@/new-architecture/utils/get-sector-types';
 
 import { useDebounce } from '../../hooks';
 import { CircleButton } from '../circle-button';
@@ -182,44 +182,22 @@ export const ObjectSearchForOwnerModal = ({
             }}
           />
         ))}
-        {searchResult.reservations.map(reservation => {
-          const { location, name, number, place, objects, services } =
-            reservation.section?.[0]?.section ?? {};
-          const sectorConditions = [
-            ...(place?.map(item => item.name) || []),
-            ...(objects || []),
-            ...(services || []),
-          ];
-
-          const sectorTypes = sectorConditions.reduce(
-            (acc, curr) =>
-              acc +
-              (PlaceTypes[curr]?.length > 0
-                ? `${acc.length > 0 ? ', ' : ''}${PlaceTypes[curr]}`
-                : ''),
-            '',
-          );
-
-          return (
-            <ObjectOwnerSearchResultItem
-              key={reservation.id}
-              title={`№: ${reservation.id}`}
-              subtitle={
-                `${reservation.section?.[0]?.section.type === 'SERVICE' ? '' : 'Сектор'} ${reservation.section?.[0]?.section.type === 'SERVICE' ? '' : reservation.section?.[0]?.section.number}${sectorTypes?.length > 0 && reservation.section?.[0]?.section.type !== 'SERVICE' ? ',' : ''} ${sectorTypes}` ??
-                '-'
-              }
-              Icon={
-                <Icon
-                  type={TypesIcon.BOOKING_CHEARE_BLACK_FAT}
-                  viewBox="0 0 29.008 31.983"
-                  width={px(24.13)}
-                  height={px(26.85)}
-                />
-              }
-              onClick={() => onClickReservation(reservation.id)}
-            />
-          );
-        })}
+        {searchResult.reservations.map(reservation => (
+          <ObjectOwnerSearchResultItem
+            key={reservation.id}
+            title={`№: ${reservation.id}`}
+            subtitle={getReservationSubtitle(reservation) ?? '-'}
+            Icon={
+              <Icon
+                type={TypesIcon.BOOKING_CHEARE_BLACK_FAT}
+                viewBox="0 0 29.008 31.983"
+                width={px(24.13)}
+                height={px(26.85)}
+              />
+            }
+            onClick={() => onClickReservation(reservation.id)}
+          />
+        ))}
         {searchResult.clubCards.map(clubCard => (
           <ObjectOwnerSearchResultItem
             key={clubCard.id}

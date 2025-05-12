@@ -220,7 +220,7 @@ export const Sector = ({
       isBookingStyle
         ? {
             width: px(90),
-            height: isHourPeriodType ? px(110) : px(90),
+            height: px(90),
             borderRadius: px(15),
             borderWidth: px(1),
             borderColor: active ? COLORS.blueVivid : COLORS.darkGrayVery,

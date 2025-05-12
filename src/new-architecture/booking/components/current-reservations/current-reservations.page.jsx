@@ -163,8 +163,6 @@ export const CurrentReservations = () => {
     });
   }, [reservationsFound, today, reservationStatus]);
 
-  console.log('reservationsFound', reservationsFound);
-
   const handlePinClick = useCallback(
     pin => {
       const isDifficultPin = pin.reservations.length > 1;
@@ -173,11 +171,6 @@ export const CurrentReservations = () => {
         const groupedByPinReservations = reservationsFound?.filter(reservation =>
           pin.reservations.some(pinReservation => pinReservation.id === reservation.id),
         );
-        console.log('pin.reservations', pin.reservations);
-
-        console.log('reservationsFound in func', reservationsFound);
-
-        console.log('groupedByPinReservations', groupedByPinReservations);
 
         setBooking({
           reservationStatus: ReservationStatusForMenu.CURRENT,
@@ -220,8 +213,7 @@ export const CurrentReservations = () => {
       >
         <div style={{ position: 'relative' }}>
           <ClosePopupLine
-            stroke="#FFF"
-            isWhite
+            stroke={COLORS.white}
             style={{
               position: 'fixed',
               top: 0,
@@ -240,7 +232,7 @@ export const CurrentReservations = () => {
               style={{
                 marginBottom: px(14),
                 marginTop: px(13),
-                zIndex: 20_000,
+                zIndex: 49,
                 position: 'relative',
               }}
               className="flex justify-between"

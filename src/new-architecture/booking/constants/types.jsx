@@ -22,6 +22,7 @@ import {
 } from '../../profile/offers/components/fishing-menu/components/sector/icons';
 import { Icon } from '../../shared';
 import { LandingNetIcon } from '../components/sector/icons';
+import { colors } from '@/constants/Colors';
 
 export const ReservationStatus = {
   PENDING: 'PENDING', // Unpaid reservations are not displayed
@@ -239,7 +240,7 @@ export const PlaceTypes = {
   winterFromIce: 'зимняя со льда',
   bath: 'баня',
   cottage: 'коттедж',
-  safari: 'сафари',
+  safari: 'сафари - тент',
   trailer: 'вагончик',
   house: 'домик',
   ecoHouse: 'эко-домик',
@@ -621,7 +622,7 @@ export const SectorTypes = [
   },
   {
     id: 6,
-    icon: <FreeZoneIcon />,
+    icon: <FreeZoneIcon color={COLORS.white} />,
     title: ['Лови где', 'свободно'],
   },
   {

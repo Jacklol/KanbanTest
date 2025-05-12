@@ -47,7 +47,7 @@ export const AccessSettingsTime = ({
   checked,
   start,
   end,
-  updateAllowanse,
+  updateAllowance,
   block,
 }) => {
   const [id, setId] = useState();
@@ -74,8 +74,6 @@ export const AccessSettingsTime = ({
     12: 'Декабрь',
   };
 
-  // const getDay = day => day?.toString().padStart(2, '0');
-
   const getMonth = month => monthMap[month] || '';
 
   const getMonthBack = monthName => {
@@ -93,8 +91,6 @@ export const AccessSettingsTime = ({
     month: getMonth(format(initialStartDate, 'MM')),
     day: format(initialStartDate, 'd'),
   });
-
-  if (!block) console.log('startDate', startDate, time);
 
   const [endTime, setEndTime] = useState({ hour: format(initialEndDate, 'HH:mm') });
   const [endDate, setEndDate] = useState({
@@ -148,9 +144,9 @@ export const AccessSettingsTime = ({
     const endTS = composeDateTime(endDate, endTime);
 
     if (block) {
-      updateAllowanse({ blockStart: startTS, blockEnd: endTS });
+      updateAllowance({ blockStart: startTS, blockEnd: endTS });
     } else {
-      updateAllowanse({ openStart: startTS, openEnd: endTS });
+      updateAllowance({ openStart: startTS, openEnd: endTS });
     }
 
     setShow(false);
@@ -194,8 +190,8 @@ export const AccessSettingsTime = ({
               toggle={checked}
               setToggle={checked =>
                 block
-                  ? updateAllowanse({ isBlocked: checked })
-                  : updateAllowanse({ isOpen: checked })
+                  ? updateAllowance({ isBlocked: checked })
+                  : updateAllowance({ isOpen: checked })
               }
             />
           </div>

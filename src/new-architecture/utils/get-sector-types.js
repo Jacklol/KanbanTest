@@ -9,7 +9,7 @@ const PlaceTypes = {
   winterFromIce: 'зимняя со льда',
   bath: 'баня',
   cottage: 'коттедж',
-  safari: 'сафари',
+  safari: 'сафари - тент',
   trailer: 'вагончик',
   house: 'домик',
   ecoHouse: 'эко-домик',
@@ -51,4 +51,18 @@ export const getSectorTypes = reservation => {
       (PlaceTypes[curr]?.length > 0 ? `${acc.length > 0 ? ', ' : ''}${PlaceTypes[curr]}` : ''),
     '',
   );
+};
+
+export const getReservationSubtitle = searchInputResult => {
+  const section = searchInputResult?.section?.[0]?.section;
+  if (!section) return '-';
+  const sectorLabel = section.type === 'SERVICE' ? '' : 'Сектор';
+  const sectorNumber = section.type === 'SERVICE' ? '' : section.number;
+  const types = getSectorTypes(searchInputResult);
+
+  const typesFormatted =
+    types.length > 0 && section.type !== 'SERVICE'
+      ? `, ${types}`
+      : `${types.charAt(0).toUpperCase()}${types.slice(1)}`;
+  return `${sectorLabel} ${sectorNumber}${typesFormatted}`;
 };

@@ -1,5 +1,6 @@
 /* eslint-disable no-unsafe-optional-chaining */
 /* eslint-disable no-shadow */
+import { toZonedTime } from 'date-fns-tz';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
@@ -12,7 +13,6 @@ import { px } from '../../../../../../utils';
 // eslint-disable-next-line import/no-cycle
 import { useProfile } from '../../../../../hooks';
 import { AccessSettingsPeriod } from '../access-settings-period';
-import { toZonedTime } from 'date-fns-tz';
 
 export const AccessSettings = ({ type, free, number, chosenNumber }) => {
   const dispatch = useDispatch();
@@ -59,15 +59,6 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
 
   const { timeZone } = object || {};
 
-  // const setAllownaceGroup = payload => {
-  //   setProfile({
-  //     allowanceGroup: {
-  //       ...allowanceGroup,
-  //       ...payload,
-  //     },
-  //   });
-  // };
-
   const {
     payment,
     discounts,
@@ -76,58 +67,29 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
     weekends,
     refund0,
     refund50,
-    refund75,
-    refund100,
     openStart,
     openEnd,
     isOpen,
     isBlocked,
-    isPause,
-    pause,
     blockStart,
     blockEnd,
     prepayment,
-    isPrefDeparture,
-    prefDeparture,
-    placeNumber,
   } = allowanceGroup || {};
 
-  const ISOToZonedTime = d => (timeZone && d ? toZonedTime(d, timeZone) : new Date(d));
+  const ISOToZonedTime = d => {
+    if (!d) {
+      return timeZone ? toZonedTime(new Date(), timeZone) : new Date();
+    }
+    return timeZone ? toZonedTime(d, timeZone) : new Date(d);
+  };
 
   const zonedStart = ISOToZonedTime(openStart);
+
   const zonedEnd = ISOToZonedTime(openEnd);
   const zonedBlockStart = ISOToZonedTime(blockStart);
   const zonedBlockEnd = ISOToZonedTime(blockEnd);
 
-  const updateAllowanse = payload => {
-    console.log('payload', payload);
-
-    // const data = {
-    //   ...allowanceGroup,
-    //   ...payload,
-    //   payment: payload.payment,
-    //   booking,
-    //   discounts,
-    //   weekends,
-    //   workdays,
-    //   refund0: refund0 || '24',
-    //   refund50: refund50 || '24',
-    //   refund75: refund75 || '72',
-    //   refund100: refund100 || '120',
-    //   isOpen,
-    //   openStart: zonedStart,
-    //   openEnd: zonedEnd,
-    //   isBlocked,
-    //   isPause,
-    //   pause,
-    //   prepayment,
-    //   blockStart: zonedBlockStart,
-    //   blockEnd: zonedBlockEnd,
-    //   isPrefDeparture,
-    //   prefDeparture: prefDeparture || '1 час',
-    //   placeNumber,
-    // };
-
+  const updateAllowance = payload => {
     dispatch(
       updateGroup({
         data: payload,
@@ -144,7 +106,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
 
   useEffect(() => {
     if (weekends.length === 0)
-      updateAllowanse({
+      updateAllowance({
         weekends: [false, false, false, false, false, false, false],
         workdays: [false, false, false, false, false, false, false],
       });
@@ -167,7 +129,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
 
   useEffect(() => {
     if (!prepayment || prepayment < minPrepayment)
-      updateAllowanse({
+      updateAllowance({
         prepayment: minPrepayment,
       });
   }, []);
@@ -221,7 +183,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
                     workdays[index] = !workdays[index];
                     weekends[index] = false;
                   }
-                  updateAllowanse({ workdays, weekends });
+                  updateAllowance({ workdays, weekends });
                 }}
                 margin="0"
               />
@@ -267,7 +229,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
                     weekends[index] = !weekends[index];
                     workdays[index] = false;
                   }
-                  updateAllowanse({ workdays, weekends });
+                  updateAllowance({ workdays, weekends });
                 }}
                 margin="0"
               />
@@ -290,7 +252,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
             { label: 'Наличные', value: 'cash' },
           ]}
           value={payment}
-          onChange={payment => updateAllowanse({ payment })}
+          onChange={payment => updateAllowance({ payment })}
         />
       </div>
 
@@ -323,7 +285,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
             data={{
               prepayment: interestData.interest.slice(interestData.interest.indexOf(minPrepayment)),
             }}
-            onChange={({ prepayment }) => updateAllowanse({ prepayment })}
+            onChange={({ prepayment }) => updateAllowance({ prepayment })}
             value={{
               prepayment,
             }}
@@ -387,7 +349,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
             data={{
               refund50: hoursNumber.hoursNumber,
             }}
-            onChange={({ refund50 }) => updateAllowanse({ refund50 })}
+            onChange={({ refund50 }) => updateAllowance({ refund50 })}
             value={{
               refund50,
             }}
@@ -416,7 +378,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
             data={{
               refund0: hoursNumber.hoursNumber,
             }}
-            onChange={({ refund0 }) => updateAllowanse({ refund0 })}
+            onChange={({ refund0 }) => updateAllowance({ refund0 })}
             value={{
               refund0,
             }}
@@ -458,7 +420,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
               { label: 'Купоны', value: 'ticket' },
             ]}
             value={discounts}
-            onChange={discounts => updateAllowanse({ discounts })}
+            onChange={discounts => updateAllowance({ discounts })}
           />
         </div>
       ) : (
@@ -477,7 +439,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
                   { label: 'Подарочные сертификаты', value: 'cert' },
                 ]}
                 value={discounts}
-                onChange={discounts => updateAllowanse({ discounts })}
+                onChange={discounts => updateAllowance({ discounts })}
               />
             </div>
 
@@ -532,7 +494,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
             { label: 'Книжка спортсмена', value: 'book' },
           ]}
           value={booking}
-          onChange={booking => updateAllowanse({ booking })}
+          onChange={booking => updateAllowance({ booking })}
         />
       </div>
 
@@ -543,7 +505,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
         checked={isOpen}
         start={zonedStart}
         end={zonedEnd}
-        updateAllowanse={updateAllowanse}
+        updateAllowance={updateAllowance}
       />
 
       <AccessSettingsTime
@@ -553,11 +515,11 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
         checked={isBlocked}
         start={zonedBlockStart}
         end={zonedBlockEnd}
-        updateAllowanse={updateAllowanse}
+        updateAllowance={updateAllowance}
         block
       />
 
-      <AccessSettingsPeriod updateAllowance={updateAllowanse} />
+      <AccessSettingsPeriod updateAllowance={updateAllowance} />
 
       {free && +number !== 0 && (
         <div style={{ marginBottom: px(19) }}>
@@ -583,7 +545,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
             value={placeNum}
             snapRange={0}
             onChange={preferredDistance => {
-              updateAllowanse({ placeNumber: preferredDistance });
+              updateAllowance({ placeNumber: preferredDistance });
               setPlaceNum(preferredDistance);
             }}
           />
