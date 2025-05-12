@@ -251,8 +251,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
           style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
-          <RentDinghyIcon
-            style={{ width: px(53), height: px(43), color: active ? '#000000' : '#FFFFFF' }}
+          <RentBoatIcon
+            style={{ width: px(77), height: px(45), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
       ) : sector?.services?.includes?.('myDinghy') ? (
@@ -269,8 +269,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
           style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
-          <RentBoatIcon
-            style={{ width: px(77), height: px(45), color: active ? '#000000' : '#FFFFFF' }}
+          <RentDinghyIcon
+            style={{ width: px(53), height: px(43), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
       ) : sector?.services?.includes?.('fishMat') ? (

@@ -24,6 +24,8 @@ import {
   SpinningIcon,
 } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons';
 import { BoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/boat';
+import { RentBoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-boat';
+import { RentDinghyIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-dinghy';
 
 import { ObjectLocationTypes } from './object-location.type';
 
@@ -44,8 +46,15 @@ export const IconMode = ({ colorIcon, sector, iconWidth, iconHeight }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.services?.includes?.(ObjectLocationTypes.BOAT) ||
-    sector?.services?.includes?.(ObjectLocationTypes.MY_BOAT) ? (
+  ) : sector?.services?.includes?.(ObjectLocationTypes.BOAT) ? (
+    <RentBoatIcon
+      style={{
+        width: px(iconWidth ?? 53),
+        height: px(iconHeight ?? 43),
+        color: colorIcon,
+      }}
+    />
+  ) : sector?.services?.includes?.(ObjectLocationTypes.MY_BOAT) ? (
     <DinghyIcon
       style={{
         width: px(iconWidth ?? 53),
@@ -53,8 +62,15 @@ export const IconMode = ({ colorIcon, sector, iconWidth, iconHeight }) =>
         color: colorIcon,
       }}
     />
-  ) : sector?.services?.includes?.(ObjectLocationTypes.DINGHY) ||
-    sector?.services?.includes?.(ObjectLocationTypes.MY_DINGHY) ? (
+  ) : sector?.services?.includes?.(ObjectLocationTypes.DINGHY) ? (
+    <RentDinghyIcon
+      style={{
+        width: px(iconWidth ?? 53),
+        height: px(iconHeight ?? 43),
+        color: colorIcon,
+      }}
+    />
+  ) : sector?.services?.includes?.(ObjectLocationTypes.MY_DINGHY) ? (
     <BoatIcon
       style={{
         width: px(iconWidth ?? 57),
