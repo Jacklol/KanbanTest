@@ -74,8 +74,6 @@ export const AccessSettingsTime = ({
     12: 'Декабрь',
   };
 
-  // const getDay = day => day?.toString().padStart(2, '0');
-
   const getMonth = month => monthMap[month] || '';
 
   const getMonthBack = monthName => {
@@ -93,8 +91,6 @@ export const AccessSettingsTime = ({
     month: getMonth(format(initialStartDate, 'MM')),
     day: format(initialStartDate, 'd'),
   });
-
-  if (!block) console.log('startDate', startDate, time);
 
   const [endTime, setEndTime] = useState({ hour: format(initialEndDate, 'HH:mm') });
   const [endDate, setEndDate] = useState({

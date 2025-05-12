@@ -59,15 +59,6 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
 
   const { timeZone } = object || {};
 
-  // const setAllownaceGroup = payload => {
-  //   setProfile({
-  //     allowanceGroup: {
-  //       ...allowanceGroup,
-  //       ...payload,
-  //     },
-  //   });
-  // };
-
   const {
     payment,
     discounts,
@@ -76,57 +67,30 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
     weekends,
     refund0,
     refund50,
-    refund75,
-    refund100,
     openStart,
     openEnd,
     isOpen,
     isBlocked,
-    isPause,
-    pause,
     blockStart,
     blockEnd,
     prepayment,
-    isPrefDeparture,
-    prefDeparture,
-    placeNumber,
   } = allowanceGroup || {};
 
-  const ISOToZonedTime = d => (timeZone && d ? toZonedTime(d, timeZone) : new Date(d));
+  const ISOToZonedTime = d => {
+    if (!d) {
+      return timeZone ? toZonedTime(new Date(), timeZone) : new Date();
+    }
+    return timeZone ? toZonedTime(d, timeZone) : new Date(d);
+  };
 
   const zonedStart = ISOToZonedTime(openStart);
+
   const zonedEnd = ISOToZonedTime(openEnd);
   const zonedBlockStart = ISOToZonedTime(blockStart);
   const zonedBlockEnd = ISOToZonedTime(blockEnd);
 
   const updateAllowanse = payload => {
     console.log('payload', payload);
-
-    // const data = {
-    //   ...allowanceGroup,
-    //   ...payload,
-    //   payment: payload.payment,
-    //   booking,
-    //   discounts,
-    //   weekends,
-    //   workdays,
-    //   refund0: refund0 || '24',
-    //   refund50: refund50 || '24',
-    //   refund75: refund75 || '72',
-    //   refund100: refund100 || '120',
-    //   isOpen,
-    //   openStart: zonedStart,
-    //   openEnd: zonedEnd,
-    //   isBlocked,
-    //   isPause,
-    //   pause,
-    //   prepayment,
-    //   blockStart: zonedBlockStart,
-    //   blockEnd: zonedBlockEnd,
-    //   isPrefDeparture,
-    //   prefDeparture: prefDeparture || '1 час',
-    //   placeNumber,
-    // };
 
     dispatch(
       updateGroup({
