@@ -520,7 +520,7 @@ export const Filter = () => {
                       if (activeFilters.find(sector => isSectorSingleSelected(sector))) {
                         changedActiveFilters.pop();
                       }
-                      if (icon.singleSelection) {
+                      if (icon?.active && icon.singleSelection) {
                         return setActiveFilters([icon?.key]);
                       }
 
