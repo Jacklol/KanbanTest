@@ -113,8 +113,6 @@ export const CompetitionPage = () => {
       state: { blockMessage: cabinet?.blockMessage || '', endDate: cabinet?.blockEndsAt },
     });
 
-  console.log('cabinet', cabinet);
-
   if (cabinet && cabinet?.status === 'ACTIVE')
     return (
       <main>

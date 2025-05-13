@@ -88,8 +88,6 @@ export const RegistrationCardModal = ({
     }
   }, [profileId]);
 
-  console.log({ ...activeClubCard, profile: registrationCardInformation });
-
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Регистрационная карта">
       {isLoading && <LoaderComponent />}

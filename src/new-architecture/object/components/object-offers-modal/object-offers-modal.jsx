@@ -328,9 +328,6 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     const enteredArray = selectedLocation?.prices?.find(
       item => item.id === currentSector?.priceId,
     )?.rates;
-    console.log('locationsSelector?.[0]?.prices?', selectedLocation);
-    console.log('currentSector', currentSector);
-    console.log('enteredArray', enteredArray);
 
     if (enteredArray) {
       returnedArray = ['DAY', 'TWHOUR', eventType === FISHING ? 'NIGHT' : 'HOUR'].map(type =>

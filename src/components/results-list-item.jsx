@@ -2,7 +2,6 @@ import React from 'react';
 
 export const ResultsListItem = ({ resultsListItem }) => {
   let image = null;
-  console.log('resultsListItem', resultsListItem);
 
   switch (resultsListItem.eventType) {
     case 'guides_education': {

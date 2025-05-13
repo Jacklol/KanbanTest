@@ -70,6 +70,7 @@ export const ImageLoaderModal = ({
         savedImage: item?.image,
         image: undefined,
         key: item?.key || index,
+        id: item?.id,
       })),
     );
   }, [JSON.stringify(defaultItems)]);
@@ -131,8 +132,11 @@ export const ImageLoaderModal = ({
       title="Фото"
       show={show}
       onClose={() => {
-        if (onChange) onChange(Object.fromEntries(items.map(item => [item.key, item?.savedImage])));
-        if (onClose) onClose();
+        const onChangeValue = Object.fromEntries(
+          items.map(item => [item.key, { id: item.id, ...item?.savedImage }]),
+        );
+        onChange?.(onChangeValue);
+        onClose?.();
         setCurrentKey(defaultItems?.[0]?.key || 0);
       }}
       customHeader={ImageLoaderModalHeader}
@@ -285,11 +289,11 @@ export const ImageLoaderModal = ({
                   if (item.image && !item.savedImage) {
                     return getCroppedImg(item.image, item.croppedAreaPixels).then(imageBlob => ({
                       key: item.key,
-                      savedImage: { src: URL.createObjectURL(imageBlob) }
+                      savedImage: { src: URL.createObjectURL(imageBlob) },
                     }));
                   }
                   return Promise.resolve(null);
-                })
+                }),
               ).then(results => {
                 const newItems = items.map(item => {
                   const result = results.find(res => res && res.key === item.key);

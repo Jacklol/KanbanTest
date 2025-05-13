@@ -21,8 +21,11 @@ import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { getInitialFields, mapGuideToFields } from './helpers/guide.helpers';
 import { updateGuide } from './services/guide.service';
+import { handleAttachments } from './services/handleAttachments';
+import { handleGallery } from './services/handleGallery';
 
 const getSrc = (fields, key) => fields?.attachments?.find?.(att => att?.key === key)?.src;
+const getId = (fields, key) => fields?.attachments?.find?.(att => att?.key === key)?.id;
 
 export const GuideForm = ({ guide }) => {
   const [fields, setFields] = useState();
@@ -99,6 +102,11 @@ export const GuideForm = ({ guide }) => {
   const setSecondaryPhoneEndTime = value =>
     setFields({ ...fields, contact: { ...fields.contact, secondaryPhoneEndTime: value?.hour } });
 
+  const updateAttachments = async (data, isGallery) => {
+    if (isGallery) handleGallery(fields, data, setFields, guide?.id);
+    else await handleAttachments(fields, data, setFields, guide?.id);
+  };
+
   return (
     <>
       {isLoading && <LoaderComponent />}
@@ -140,7 +148,7 @@ export const GuideForm = ({ guide }) => {
           onClick={async () => {
             if (!isLoading) {
               setIsLoading(true);
-              await updateGuide(dispatch, guide, {
+              await updateGuide(guide, {
                 ...fields,
                 contact: {
                   ...fields.contact,
@@ -241,6 +249,7 @@ export const GuideForm = ({ guide }) => {
                   label: 'Логотип',
                   key: 'logo',
                   src: getSrc(fields, 'logo'),
+                  id: getId(fields, 'logo'),
                   crop: {
                     width: 130,
                     height: 130,
@@ -253,6 +262,7 @@ export const GuideForm = ({ guide }) => {
                   label: 'Открытка',
                   key: 'postcard',
                   src: getSrc(fields, 'postcard'),
+                  id: getId(fields, 'postcard'),
                   crop: {
                     width: 135,
                     height: 290,
@@ -262,13 +272,14 @@ export const GuideForm = ({ guide }) => {
                   label: 'Обложка',
                   key: 'banner',
                   src: getSrc(fields, 'banner'),
+                  id: getId(fields, 'banner'),
                   crop: {
                     width: 320,
                     height: 183,
                   },
                 },
               ]}
-              onChange={files => setFields({ ...fields, attachments: files })}
+              onEditModalClose={files => updateAttachments({ ...fields, attachments: files })}
             />
           </div>
 
@@ -296,8 +307,8 @@ export const GuideForm = ({ guide }) => {
             }}
           >
             <DynamicImageSlider
-              items={fields?.gallery?.map(({ src, first }) => ({ src, first: !!first }))}
-              onChange={files => setFields({ ...fields, gallery: files })}
+              items={fields?.gallery?.map(({ src, first, id }) => ({ src, first: !!first, id }))}
+              onEditModalClose={files => updateAttachments({ ...fields, gallery: files }, true)}
             />
           </div>
 

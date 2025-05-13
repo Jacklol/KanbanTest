@@ -22,8 +22,6 @@ export const PeriodSetter = ({ start, end, onChangeStart, onChangeEnd }) => {
   const currentMonth = date.getMonth();
   const currentDay = date.getDate();
 
-  console.log('start', start, end);
-
   const getMonth = month =>
     month === '01'
       ? 'Январь'

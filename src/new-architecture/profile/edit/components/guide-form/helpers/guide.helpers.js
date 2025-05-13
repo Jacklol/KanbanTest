@@ -9,18 +9,20 @@ export const mapGuideToFields = object => ({
   attachments:
     object?.attachments
       ?.filter?.(att => att?.type !== 'GALLERY' && att?.type !== 'SCHEMA')
-      ?.map(({ url, type: t }, index) => ({
+      ?.map(({ url, type: t, id }, index) => ({
         src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${url}`,
         first: index === 0,
         key: t?.toLowerCase(),
+        id,
       })) ?? INITIAL_GUIDE_FIELDS?.attachments,
   gallery:
     object?.attachments
       ?.filter?.(att => att?.type === 'GALLERY')
       ?.sort?.((a, b) => a.priority - b.priority)
-      ?.map(({ url }, index) => ({
+      ?.map(({ url, priority, id }) => ({
         src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${url}`,
-        first: index === 0,
+        first: priority === 1,
+        id,
       })) ?? INITIAL_GUIDE_FIELDS?.gallery,
   schemas:
     object?.attachments

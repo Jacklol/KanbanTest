@@ -17,7 +17,13 @@ import { Link } from 'react-router-dom';
 import { BackButton, DynamicImageSlider, Icon, InputWithMask } from '../../../../shared';
 import { useProfile } from '../../../hooks';
 import { mapProfileToFields } from './helpers/profile.helpers';
-import { updateProfile } from './services/profile.service';
+import { handleDeparturePhotos } from './services/handleDeparturePhotos';
+import { handleDocumentsImage } from './services/handleDocumentsImage';
+import {
+  handleAchievementData,
+  handlePassportDetails,
+  updateProfile,
+} from './services/profile.service';
 
 export const ProfileForm = ({ profile }) => {
   const [fields, setFields] = useState();
@@ -55,26 +61,30 @@ export const ProfileForm = ({ profile }) => {
     }
   };
 
+  const saveFields = async data => {
+    await updateProfile(dispatch, data, profile?.id);
+    // await updateProfileFunction();
+    // await administeredObjectGetProfile();
+  };
+
+  console.log('fields', fields);
+
   const navigateBack = async () => {
     if (!isLoading) {
-      setIsLoading(true);
-      await updateProfile(
-        dispatch,
-        {
-          ...fields,
-          socials: {
-            ...fields.socials,
-            viberLink: linksValid.viber ? fields.socials.viberLink : '',
-            whatsupLink: linksValid.whatsapp ? fields.socials.whatsupLink : '',
-            telegramLink: linksValid.telegram ? fields.socials.telegramLink : '',
-          },
+      const data = {
+        ...fields,
+        socials: {
+          ...fields.socials,
+          viberLink: linksValid.viber ? fields.socials.viberLink : '',
+          whatsupLink: linksValid.whatsapp ? fields.socials.whatsupLink : '',
+          telegramLink: linksValid.telegram ? fields.socials.telegramLink : '',
         },
-        profile?.id,
-      );
-      await updateProfileFunction();
-      await administeredObjectGetProfile();
-      await setIsLoading(false);
-      await navigateBackRools();
+      };
+
+      setIsLoading(true);
+      await saveFields(data);
+      setIsLoading(false);
+      navigateBackRools();
     }
   };
 
@@ -332,14 +342,16 @@ export const ProfileForm = ({ profile }) => {
                 {
                   key: 'passport',
                   src: fields?.passportDetails?.image,
+                  imageId: fields?.passportDetails?.imageId,
                 },
               ]}
-              onChange={files =>
-                setFields({
+              onEditModalClose={files => {
+                const data = {
                   ...fields,
                   passportDetails: { ...fields?.passportDetails, image: files?.[0]?.src },
-                })
-              }
+                };
+                handlePassportDetails(fields, data, setFields, profile.id);
+              }}
             />
           </div>
 
@@ -385,8 +397,18 @@ export const ProfileForm = ({ profile }) => {
           >
             <DynamicImageSlider
               buttonAddDisabled={fields?.documents.length >= 4}
-              items={fields?.documents?.map?.(({ src, first }) => ({ src, first: !!first }))}
-              onChange={files => setFields({ ...fields, documents: files })}
+              items={fields?.documents?.map?.(({ src, first, id }) => ({
+                src,
+                first: !!first,
+                id,
+              }))}
+              onEditModalClose={files => {
+                const data = {
+                  ...fields,
+                  documents: files,
+                };
+                handleDocumentsImage(fields, data, setFields, profile.id);
+              }}
             />
           </div>
           <div
@@ -455,8 +477,19 @@ export const ProfileForm = ({ profile }) => {
           >
             <DynamicImageSlider
               buttonAddDisabled={fields?.departures.length >= 4}
-              items={fields?.departures?.map?.(({ src, first }) => ({ src, first: !!first }))}
-              onChange={files => setFields({ ...fields, departures: files })}
+              items={fields?.departures?.map?.(({ src, first, id }) => ({
+                src,
+                first: !!first,
+                id,
+              }))}
+              onEditModalClose={files =>
+                handleDeparturePhotos(
+                  fields,
+                  { ...fields, departures: files },
+                  setFields,
+                  profile.id,
+                )
+              }
             />
           </div>
           <SettingProfileTitles
@@ -569,11 +602,13 @@ export const ProfileForm = ({ profile }) => {
                   src: fields?.sportAchivments?.image,
                 },
               ]}
-              onChange={files =>
-                setFields({
-                  ...fields,
-                  sportAchivments: { ...fields?.sportAchivments, image: files?.[0]?.src },
-                })
+              onEditModalClose={files =>
+                handleAchievementData(
+                  fields,
+                  { ...fields, sportAchivments: { ...fields?.sportAchivments, image: files } },
+                  setFields,
+                  profile.id,
+                )
               }
             />
           </div>

@@ -60,8 +60,6 @@ export const BookableObject = () => {
     ),
   );
 
-  console.log('selectedLocation', selectedLocation);
-
   const previewObjectDataLocation =
     locationState?.previewObjectData === undefined ? null : locationState?.previewObjectData;
 
