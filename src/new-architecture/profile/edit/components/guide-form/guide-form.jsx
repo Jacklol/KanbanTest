@@ -20,7 +20,9 @@ import {
 import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { getInitialFields, mapGuideToFields } from './helpers/guide.helpers';
-import { handleAttachments, updateGuide } from './services/guide.service';
+import { updateGuide } from './services/guide.service';
+import { handleAttachments } from './services/handleAttachments';
+import { handleGallery } from './services/handleGallery';
 
 const getSrc = (fields, key) => fields?.attachments?.find?.(att => att?.key === key)?.src;
 const getId = (fields, key) => fields?.attachments?.find?.(att => att?.key === key)?.id;
@@ -100,8 +102,9 @@ export const GuideForm = ({ guide }) => {
   const setSecondaryPhoneEndTime = value =>
     setFields({ ...fields, contact: { ...fields.contact, secondaryPhoneEndTime: value?.hour } });
 
-  const updateAttachments = async data => {
-    await handleAttachments(fields, data, setFields, guide?.id);
+  const updateAttachments = async (data, isGallery) => {
+    if (isGallery) handleGallery(fields, data, setFields, guide?.id);
+    else await handleAttachments(fields, data, setFields, guide?.id);
   };
 
   return (
@@ -305,7 +308,7 @@ export const GuideForm = ({ guide }) => {
           >
             <DynamicImageSlider
               items={fields?.gallery?.map(({ src, first, id }) => ({ src, first: !!first, id }))}
-              onEditModalClose={files => updateAttachments({ ...fields, gallery: files })}
+              onEditModalClose={files => updateAttachments({ ...fields, gallery: files }, true)}
             />
           </div>
 

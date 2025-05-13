@@ -17,9 +17,9 @@ export const mapObjectToFields = object => ({
   gallery:
     object?.EventAttachment?.filter?.(att => att?.type === 'GALLERY')
       ?.sort?.((a, b) => a.priority - b.priority)
-      ?.map(({ imageUrl, id }, index) => ({
+      ?.map(({ imageUrl, priority, id }, index) => ({
         src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${imageUrl}`,
-        first: index === 0,
+        first: priority === 1,
         id,
       })) ?? INITIAL_OBJECT_FIELDS?.gallery,
   schemas:

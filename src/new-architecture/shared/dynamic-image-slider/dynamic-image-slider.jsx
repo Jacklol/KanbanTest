@@ -44,7 +44,11 @@ export const DynamicImageSlider = ({
     setIsStatic(stat);
 
     setItems(
-      (stat ? defaultItems : defaultItems?.map((item, index) => ({ ...item, key: index }))) || [],
+      (stat
+        ? defaultItems
+        : [...(defaultItems ?? [])]
+            ?.sort((a, b) => Number(Boolean(b.first)) - Number(Boolean(a.first)))
+            ?.map((item, index) => ({ ...item, key: index }))) || [],
     );
   }, [JSON.stringify(defaultItems)]);
 

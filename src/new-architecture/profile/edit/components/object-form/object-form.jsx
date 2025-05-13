@@ -24,8 +24,8 @@ import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { getInitialFields, mapObjectToFields } from './helpers/object.helpers';
 import { handleAttachmentsImages } from './services/handleAttachmentsImages';
-import { updateProfile } from './services/object.service';
 import { handleGalleryImages } from './services/handleGalleryImages';
+import { updateProfile } from './services/object.service';
 
 const PHONE_TIMES = {
   mainPhoneStartTime: 'mainPhoneStartTime',

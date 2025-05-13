@@ -26,7 +26,6 @@ export async function handleAttachmentsImages(oldFields, fields, setFields, id) 
 
   for (const newAtt of newAttachments) {
     const currentOldAtt = oldMap.get(newAtt.key);
-    console.log('currentOldAtt', currentOldAtt);
 
     if (!newAtt.src && currentOldAtt?.src) attachmentsToDelete.push(currentOldAtt);
 
@@ -39,13 +38,6 @@ export async function handleAttachmentsImages(oldFields, fields, setFields, id) 
       attachmentsToUpdate.push({ new: { ...newAtt, id: currentOldAtt.id }, old: currentOldAtt });
     }
   }
-
-  console.log('oldAttachments', oldAttachments);
-  console.log('newAttachments', newAttachments);
-
-  console.log('attachmentsToAdd', attachmentsToAdd);
-  console.log('attachmentsToUpdate', attachmentsToUpdate);
-  console.log('attachmentsToDelete', attachmentsToDelete);
 
   for (const { id } of attachmentsToDelete) {
     try {

@@ -29,18 +29,18 @@ export const mapProfileToFields = profile => ({
     profile?.documents?.images
       ?.slice?.()
       ?.sort?.((a, b) => a.priority - b.priority)
-      ?.map(({ url, id }, index) => ({
+      ?.map(({ url, priority, id }) => ({
         src: url ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${url}` : undefined,
-        first: index === 0,
+        first: priority === 1,
         id,
       })) ?? INITIAL_PROFILE_FIELDS?.documents,
   departures:
     profile?.departure?.images
       ?.slice?.()
       ?.sort?.((a, b) => a.priority - b.priority)
-      ?.map(({ url, id }, index) => ({
+      ?.map(({ url, priority, id }) => ({
         src: url ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${url}` : undefined,
-        first: index === 0,
+        first: priority === 1,
         id,
       })) ?? INITIAL_PROFILE_FIELDS?.departures,
   recommends:

@@ -20,7 +20,7 @@ export const handleDeparturePhotos = async (oldFields, fields, setFields, id) =>
   newDeparturePhotos.forEach(newImage => {
     if (newImage.id && oldMap.has(newImage.id)) {
       const oldImage = oldMap.get(newImage.id);
-      if (newImage.src !== oldImage.src) {
+      if (newImage.src !== oldImage.src || (newImage.first !== oldImage.first && newImage.first)) {
         imagesToUpdate.push({ old: oldImage, new: newImage });
       }
     } else {
@@ -73,6 +73,7 @@ export const handleDeparturePhotos = async (oldFields, fields, setFields, id) =>
       try {
         const formData = new FormData();
         formData.append('files', await urlToBlob(image.src));
+        formData.append('priority', image.first ? 1 : 0);
         const response = await addDeparture({ data: formData, id });
 
         const newImagesArr = response.data?.images.map(img => ({

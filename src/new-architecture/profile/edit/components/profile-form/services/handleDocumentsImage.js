@@ -75,6 +75,7 @@ export const handleDocumentsImage = async (oldFields, fields, setFields, id) => 
       try {
         const formData = new FormData();
         formData.append('files', await urlToBlob(image.src));
+        formData.append('priority', image.first ? 1 : 0);
         const response = await addDocument({ data: formData, id });
 
         const newImagesArr = response.data?.images.map(img => ({

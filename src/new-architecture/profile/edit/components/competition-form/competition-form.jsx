@@ -20,7 +20,9 @@ import {
 import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { getInitialFields, mapCompetitionToFields } from './helpers/competition.helpers';
-import { handleAttachments, updateCompetition } from './services/competition.service';
+import { updateCompetition } from './services/competition.service';
+import { handleGallery } from './services/handleGallery';
+import { handleAttachments } from './services/handleAttachments';
 
 const getAttachment = (fields, key) => fields?.attachments?.find?.(att => att?.key === key);
 
@@ -100,8 +102,10 @@ export const CompetitionForm = ({ competition }) => {
   const setSecondaryPhoneEndTime = value =>
     setFields({ ...fields, contacts: { ...fields.contacts, secondaryPhoneEndTime: value?.hour } });
 
-  const updateAttachments = async data => {
-    await handleAttachments(fields, data, setFields, competition?.id);
+  const updateAttachments = async (data, isGallery) => {
+    await (isGallery
+      ? handleGallery(fields, data, setFields, competition?.id)
+      : handleAttachments(fields, data, setFields, competition?.id));
   };
 
   return (
@@ -305,7 +309,7 @@ export const CompetitionForm = ({ competition }) => {
           >
             <DynamicImageSlider
               items={fields?.gallery?.map(({ src, first, id }) => ({ src, first: !!first, id }))}
-              onEditModalClose={files => updateAttachments({ ...fields, gallery: files })}
+              onEditModalClose={files => updateAttachments({ ...fields, gallery: files }, true)}
             />
           </div>
 

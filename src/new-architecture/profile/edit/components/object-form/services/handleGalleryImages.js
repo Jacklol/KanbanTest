@@ -42,10 +42,6 @@ export async function handleGalleryImages(oldFields, fields, setFields, id) {
     }
   });
 
-  console.log('imagesToAdd', imagesToAdd);
-  console.log('imagesToUpdate', imagesToUpdate);
-  console.log('imagesToDelete', imagesToDelete);
-
   for (const { id } of imagesToDelete) {
     try {
       await deleteAttachment({ id });
@@ -73,12 +69,14 @@ export async function handleGalleryImages(oldFields, fields, setFields, id) {
           src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${data.imageUrl}`,
           id: data.id,
           key: data.type,
-          first: data.priority === 1 || data.type === 'logo',
+          first: data.priority === 1,
         };
 
         setFields(prev => ({
           ...prev,
-          gallery: prev.gallery.map(item => (item.id === newImage.id ? resImage : item)),
+          gallery: prev.gallery.map(item =>
+            item.id === newImage.id ? resImage : { ...item, first: resImage ? false : item.first },
+          ),
         }));
       } catch (error) {
         console.error(`Ошибка при обновлении прикрепления ${newImage.id}:`, error);
@@ -93,6 +91,7 @@ export async function handleGalleryImages(oldFields, fields, setFields, id) {
         formData.append('file', await urlToBlob(image.src));
         formData.append('eventId', id);
         formData.append('type', 'GALLERY');
+        formData.append('priority', image.first ? 1 : 0);
         const { data } = await addAttachment(formData);
         const newImage = {
           src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${data.imageUrl}`,

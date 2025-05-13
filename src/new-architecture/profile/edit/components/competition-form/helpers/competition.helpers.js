@@ -21,9 +21,9 @@ export const mapCompetitionToFields = object => ({
     object?.attachments
       ?.filter?.(att => att?.type === 'GALLERY')
       ?.sort?.((a, b) => a.priority - b.priority)
-      ?.map(({ url, id }, index) => ({
+      ?.map(({ url, priority, id }) => ({
         src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${url}`,
-        first: index === 0,
+        first: priority === 1,
         id,
       })) ?? INITIAL_COMPETITION_FIELDS?.gallery,
   schemas:
