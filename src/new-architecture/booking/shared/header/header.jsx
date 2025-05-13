@@ -40,6 +40,7 @@ export const Header = ({
       style={{
         maxHeight: px(66),
         width: '100%',
+        maxWidth: '768px',
         paddingTop: px(topPadding),
         marginTop: px(topMargin),
         paddingRight: px(28),

@@ -1,0 +1,104 @@
+.search-menu-item-filter-container {
+  position: fixed;
+  top: 0;
+  left: calc(50% - px(160));
+  background-color: #fff;
+  width: 100%;
+  max-width: 768px;
+  height: 100vh;
+}
+.search-menu-item-filter-close {
+  cursor: pointer;
+  width: 100%;
+  padding: px(15) px(20) px(15) px(20);
+  margin-top: px(10);
+}
+.search-menu-item-filter-close svg {
+  width: px(11.61);
+  height: px(19.76);
+}
+.search-menu-item-filter-overflow {
+  height: calc(100vh - px(65));
+  overflow-y: auto;
+}
+.search-menu-item-filter-overflow::-webkit-scrollbar {
+  width: px(3);
+}
+.search-menu-item-filter-overflow::-webkit-scrollbar-track {
+  background: transparent;
+}
+.search-menu-item-filter-overflow::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: px(2);
+}
+.search-menu-item-filter-overflow::-webkit-scrollbar-thumb:hover {
+  background: transparent;
+}
+.search-menu-item-filter-content {
+  display: flex;
+  flex-direction: column;
+  padding: 0 px(12) px(18) px(15);
+}
+.search-menu-item-filter-content > h2 {
+  opacity: 1;
+  font-weight: 400;
+  font-size: px(32);
+  line-height: px(32);
+  text-align: left;
+  word-wrap: inherit;
+  padding: px(20) 0 px(20) 0;
+}
+.search-menu-item-filter-content .button {
+  width: 100%;
+  border-radius: 0;
+  margin-top: px(40);
+  height: px(60);
+}
+.search-menu-item-filter-items {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.search-menu-item-filter-items > * {
+  margin-bottom: px(40);
+}
+.search-menu-item-filter-items > *:not(:first-child) {
+  margin-bottom: px(40);
+}
+.search-menu-item-filter-items :last-child {
+  margin-bottom: 0;
+}
+.search-menu-item-filter-horiz-slider {
+  padding: px(20) px(0) px(50) px(0);
+}
+.search-menu-item-filter-horiz-slider .search-menu-item-filter-horiz-slider-data {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding-bottom: px(20);
+}
+.search-menu-item-filter-horiz-slider .search-menu-item-filter-horiz-slider-data > div {
+  display: flex;
+  align-items: flex-end;
+}
+.search-menu-item-filter-horiz-slider .search-menu-item-filter-horiz-slider-data > div p {
+  font-weight: 400;
+  font-size: px(20);
+  line-height: px(26);
+}
+.search-menu-item-filter-horiz-slider .search-menu-item-filter-horiz-slider-data > div span {
+  font-weight: 400;
+  font-size: px(20);
+  line-height: px(26);
+  color: rgba(0, 0, 0, 0.5);
+  padding-left: px(5);
+}
+.search-menu-item-filter-games {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding-bottom: px(20);
+}/*# sourceMappingURL=search-menu-item-filter.css.map */

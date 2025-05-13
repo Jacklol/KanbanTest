@@ -1,0 +1,44 @@
+.search {
+  padding: px(0) px(15);
+}
+.search-input {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: px(40);
+  border: px(1) solid #000;
+  z-index: 30;
+  top: px(20);
+  width: px(290);
+  background-color: #fff;
+}
+.search-input > svg {
+  margin-left: px(15);
+  width: px(17.02);
+  height: px(17.02);
+}
+.search-input > svg g g g path {
+  fill: rgba(0, 0, 0, 0.5019607843);
+}
+.search-input > input {
+  position: absolute;
+  opacity: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  outline: 0;
+  border: 0;
+  padding: px(7) px(15) px(7) px(42);
+  font-size: px(20);
+  line-height: px(26);
+  color: #000000;
+}
+.search-input-container {
+  position: relative;
+  background-color: #fff;
+  height: px(40);
+}/*# sourceMappingURL=search-input.css.map */

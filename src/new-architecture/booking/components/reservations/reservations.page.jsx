@@ -1,3 +1,4 @@
+/* eslint-disable unicorn/no-array-for-each */
 import 'moment/locale/ru';
 
 import ad7Image from '@assets/images/ads/7.png';
@@ -7,14 +8,7 @@ import { Checkbox, DatePicker } from '@components';
 import { selectionsDate } from '@constants/Component';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import {
-  areIntervalsOverlapping,
-  endOfDay,
-  getDate,
-  getMonth,
-  getYear,
-  startOfDay,
-} from 'date-fns';
+import { areIntervalsOverlapping, getDate, getMonth, getYear } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
@@ -39,8 +33,8 @@ import { CircleButton, Dropdown, Icon, ScrollButtonsContainer } from '@/new-arch
 import { DraggableModal } from '@/new-architecture/shared/modal';
 
 const CLIENT_SORT_TYPES = {
-  TIME: { label: 'По времени', value: 'time' },
-  CONSISTENTLY: { label: 'Последовательно', value: 'consistently' },
+  TIME: { label: 'Сначала новые', value: 'time' },
+  CONSISTENTLY: { label: 'Сначала старые', value: 'consistently' },
   DISCOUNTS: { label: 'Сначала акции', value: 'discounts' },
 };
 
@@ -113,17 +107,7 @@ function filterByReservationStatus(item, reservationStatus, today) {
   }
 
   if (reservationStatus === ReservationStatusForMenu.CURRENT) {
-    if (status !== ReservationStatus.START) {
-      return false;
-    }
-
-    const startOfToday = startOfDay(zonedToday);
-    const endOfToday = endOfDay(zonedToday);
-
-    return areIntervalsOverlapping(
-      { start: zonedStartDate, end: zonedStartDate },
-      { start: startOfToday, end: endOfToday },
-    );
+    return status === ReservationStatus.START;
   }
 
   return true;
@@ -175,23 +159,82 @@ function sortReservations(data, sortSelectedValue) {
   if (!data) return [];
 
   if (sortSelectedValue.value === SORT_TYPES.FISHING.value)
-    return [...data].filter(value => value.sections?.[0]?.type === LocationTypes.FISHING);
+    return [...data]
+      .filter(value => value.sections?.[0]?.type === LocationTypes.FISHING)
+      .sort((a, b) => new Date(b.startDate) - new Date(a.startDate));
 
   if (sortSelectedValue.value === SORT_TYPES.REST.value)
-    return [...data].filter(value => value.sections?.[0]?.type === LocationTypes.REST);
+    return [...data]
+      .filter(value => value.sections?.[0]?.type === LocationTypes.REST)
+      .sort((a, b) => new Date(b.startDate) - new Date(a.startDate));
 
   if (sortSelectedValue.value === SORT_TYPES.SERVICE.value)
-    return [...data].filter(value => value.sections?.[0]?.type === LocationTypes.SERVICE);
+    return [...data]
+      .filter(value => value.sections?.[0]?.type === LocationTypes.SERVICE)
+      .sort((a, b) => new Date(b.startDate) - new Date(a.startDate));
 
   return [...data].sort((a, b) => {
     if (sortSelectedValue.value === SORT_TYPES.TIME.value) {
-      return new Date(a.startDate) - new Date(b.startDate);
+      return new Date(b.startDate) - new Date(a.startDate);
     }
     if (sortSelectedValue.value === SORT_TYPES.CONSISTENTLY.value) {
       return a.id - b.id;
     }
     if (sortSelectedValue.value === SORT_TYPES.DISCOUNTS.value) {
-      return (a.sections[0]?.discount || 0) - (b.sections[0]?.discount || 0);
+      const isPromotion = item => {
+        const rateType = item.sections[0]?.priceRate?.type;
+        const currentPromotionRates =
+          item.sections[0]?.priceRate?.section_promotion ??
+          item.sections[0]?.priceRate?.section_discount;
+        const currentPromotion = currentPromotionRates?.rates.find(rate => rateType === rate.type);
+        let currentTariff;
+        let currentTariffValue;
+        switch (true) {
+          case currentPromotion?.isCaught: {
+            currentTariff = 'isCaught';
+            currentTariffValue = 'caughtValue';
+            break;
+          }
+          case currentPromotion?.isHelp: {
+            currentTariff = 'isHelp';
+            currentTariffValue = 'helpValue';
+            break;
+          }
+          case currentPromotion?.isWithNorm: {
+            currentTariff = 'isWithNorm';
+            currentTariffValue = 'withNormValue';
+            break;
+          }
+          case currentPromotion?.isWithoutNorm: {
+            currentTariff = 'isWithoutNorm';
+            currentTariffValue = 'withoutNormValue';
+            break;
+          }
+          default: {
+            currentTariff = '';
+            currentTariffValue = '';
+          }
+        }
+        if (!currentPromotion) return false;
+
+        const costDiscount =
+          typeof currentPromotion.cost === 'string'
+            ? Number.parseFloat(currentPromotion.cost) / 100
+            : currentPromotion.cost || 0;
+
+        const tariffDiscount =
+          typeof currentPromotion.cost === 'string'
+            ? Number.parseFloat(currentPromotion[currentTariffValue]) / 100
+            : currentPromotion[currentTariffValue] || 0;
+
+        return !(!currentTariff || tariffDiscount === 0 || costDiscount === 0);
+      };
+
+      const promoA = isPromotion(a);
+      const promoB = isPromotion(b);
+      if (promoA && !promoB) return -1;
+      if (!promoA && promoB) return 1;
+      return new Date(b.startDate) - new Date(a.startDate);
     }
 
     return 0;
@@ -203,7 +246,9 @@ function mapReservations(data) {
     const { id, startDate, endDate, user, sections, timeZone } = item ?? {};
     const { name, surname, avatar, country, town } = user || {};
     const sector = getSectorData(sections?.[0]);
-    sector.icon = <IconMode colorIcon={COLORS.white} sector={sector} />;
+    sector.icon = (
+      <IconMode iconHeight={28.63} width={30.3} colorIcon={COLORS.white} sector={sector} />
+    );
     return {
       id,
       startDate: new Date(startDate),
@@ -219,6 +264,12 @@ function mapReservations(data) {
 }
 
 export const ReservationPages = () => {
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, []);
   const {
     setData: setBooking,
     data: {
@@ -232,6 +283,8 @@ export const ReservationPages = () => {
       groupedByPinReservations,
     },
   } = useBooking();
+
+  console.log('groupedByPinReservations', groupedByPinReservations);
 
   const [calendarData, setCalendarData] = useState({
     startDate: reservationStatus === 'CURRENT' ? new Date() : null,
@@ -324,10 +377,6 @@ export const ReservationPages = () => {
       setBooking({ reservationStatus: localStorage.getItem('reservation_status') });
       setStatusDropdownValue(localStorage.getItem('reservation_status'));
     }
-
-    return () => {
-      setBooking({ groupedByPinReservations: undefined });
-    };
   }, [reservationStatus, setBooking]);
 
   const locationsForDropdown = useMemo(() => {
@@ -349,7 +398,10 @@ export const ReservationPages = () => {
       today,
     );
 
+    console.log('filtered', filtered);
+
     const sorted = sortReservations(filtered, sortSelectedValue);
+    console.log('sorted', sorted);
 
     return mapReservations(sorted);
   }, [
@@ -514,11 +566,12 @@ export const ReservationPages = () => {
         <ReservationList
           reservations={formattedReservations}
           horizontal={isListReservationHorisontal}
-          onReservationClick={reservation =>
-            navigate(
-              `/booking/${reservation?.sector?.location?.eventId}/reservation/${reservation?.id}`,
-            )
-          }
+          onReservationClick={reservation => {
+            if (reservation.sector?.id)
+              navigate(
+                `/booking/${reservation?.sector?.location?.eventId}/reservation/${reservation?.id}`,
+              );
+          }}
         />
       </div>
 

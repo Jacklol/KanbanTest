@@ -1,4 +1,6 @@
 /* eslint-disable unicorn/prefer-ternary */
+import './booking.page.scss';
+
 import { LoaderComponent } from '@components';
 import { isWithinInterval } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
@@ -257,14 +259,14 @@ export const BookingPage = () => {
         setBooking({
           pauseSportPageType: LocationTypes.PAUSE,
         });
-        navigate(`/booking/${object?.id}/filter`);
+        navigate(`/booking/${object?.id}/sector-selection`);
       };
 
       const sportHandler = () => {
         setBooking({
           pauseSportPageType: LocationTypes.SPORT,
         });
-        navigate(`/booking/${object?.id}/filter`);
+        navigate(`/booking/${object?.id}/sector-selection`);
       };
 
       // eslint-disable-next-line sonarjs/no-identical-functions
@@ -272,7 +274,7 @@ export const BookingPage = () => {
         setBooking({
           pauseSportPageType: LocationTypes.PAUSE,
         });
-        navigate(`/booking/${object?.id}/filter`);
+        navigate(`/booking/${object?.id}/sector-selection`);
       };
 
       const isButtonDisabled = buttonIsDisabled(el, locationsFound);
@@ -317,13 +319,7 @@ export const BookingPage = () => {
               sportHandler();
             }
           }}
-          className={
-            isButtonDisabled
-              ? 'border-[#444444]'
-              : `border-[#444444] 
-              ${el.type === LocationTypes.PAUSE ? 'hover:border-[#FAFA06]' : 'hover:border-[#0A84FE]'} 
-              ${el.type === LocationTypes.SPORT ? 'hover:border-[#FE00FF]' : 'hover:border-[#0A84FE]'}`
-          }
+          className={`offerButton ${isButtonDisabled ? 'isButtonDisabled' : ''} ${el.type === LocationTypes.PAUSE ? 'pause' : ''} ${el.type === LocationTypes.SPORT ? 'sport' : ''}`}
           type="button"
           style={{
             width: px(90),

@@ -30,8 +30,10 @@ const CalendarModal = ({
   timeZone,
   getReservationItem,
   setPresettedDate,
+  freezoneAndIceReservations,
 }) => {
   const isTWHourTariff = selectedTariffType === PeriodType.TWHOUR;
+  const isFreeZoneOrIsIce = freezoneAndIceReservations?.sectorsReservations?.length > 0;
 
   const getFormattedReservation = rawReservations => getReservationItem(rawReservations);
 
@@ -44,10 +46,21 @@ const CalendarModal = ({
         currentPageType,
         selectedTariffType,
         timeZone,
+        isFreeZoneOrIsIce,
+        freezoneAndIceReservations.intersectedSectorsReservation,
+        true,
       ),
     );
     return getFormattedReservation(reservationsForAllSectors);
-  }, [sectors, selectedTariffType, currentPageType, locationSelected, timeZone, reservations]);
+  }, [
+    sectors,
+    selectedTariffType,
+    currentPageType,
+    locationSelected,
+    timeZone,
+    reservations,
+    isFreeZoneOrIsIce,
+  ]);
 
   const startAndEndTariffPeriodsForSectors = useMemo(
     () =>
@@ -71,6 +84,8 @@ const CalendarModal = ({
   const firstSector = startAndEndTariffPeriodsForSectors[0];
   const tariffPeriodStart = startTime || firstSector.periodStart;
   const tariffPeriodEnd = endTime || firstSector.periodEnd;
+
+  const isDateSelected = calendarData?.startDate !== null && calendarData?.endDate !== null;
 
   return (
     <DraggableModal onClose={closeCalendarModal} isShowClosePopupLine={false} isLine={false}>
@@ -141,32 +156,34 @@ const CalendarModal = ({
         />
       </div>
       <ScrollButtonsContainer>
-        <CircleButton
-          icon={{
-            type: TypesIcon.CONFITM_SREEN_SMALL_FOR_BUTTON,
-            viewBox: '0 0 19.59 24.18',
-            width: px(19.59),
-            height: px(24.18),
-          }}
-          onClick={() => {
-            setShowCalendarModal(!showCalendarModal);
-            if (calendarData?.startDate) {
-              setPresettedDate(calendarData.startDate);
-            }
-          }}
-        />
-        {calendarData?.startDate !== null && calendarData?.endDate !== null ? (
-          <CircleButton
-            icon={{
-              type: TypesIcon.ROUNDEDRETURN,
-              viewBox: '1 0 27.45 25.16',
-              width: px(27.45),
-              height: px(25.16),
-            }}
-            onClick={() => {
-              controller?.clear();
-            }}
-          />
+        {isDateSelected ? (
+          <>
+            <CircleButton
+              icon={{
+                type: TypesIcon.CONFITM_SREEN_SMALL_FOR_BUTTON,
+                viewBox: '0 0 19.59 24.18',
+                width: px(19.59),
+                height: px(24.18),
+              }}
+              onClick={() => {
+                setShowCalendarModal(!showCalendarModal);
+                if (calendarData?.startDate) {
+                  setPresettedDate(calendarData.startDate);
+                }
+              }}
+            />
+            <CircleButton
+              icon={{
+                type: TypesIcon.ROUNDEDRETURN,
+                viewBox: '1 0 27.45 25.16',
+                width: px(27.45),
+                height: px(25.16),
+              }}
+              onClick={() => {
+                controller?.clear();
+              }}
+            />
+          </>
         ) : null}
       </ScrollButtonsContainer>
     </DraggableModal>

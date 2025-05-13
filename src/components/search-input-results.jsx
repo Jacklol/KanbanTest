@@ -9,7 +9,7 @@ import { useNavigate } from 'react-router';
 import { CircleButton, Icon } from '@/new-architecture/shared';
 import ObjectOwnerSearchResultItem from '@/new-architecture/shared/object-search-for-owner-modal/components/search-result-item';
 import { ScrollButtonsContainer } from '@/new-architecture/shared/scroll-buttons-container/scroll-buttons-container';
-import { getSectorTypes } from '@/new-architecture/utils';
+import { getReservationSubtitle } from '@/new-architecture/utils/get-sector-types';
 
 import { TypesIcon } from '../types/TypesIcon';
 
@@ -53,10 +53,7 @@ export const SearchInputResults = ({
             <ObjectOwnerSearchResultItem
               key={searchInputResult?.id}
               title={`№: ${searchInputResult?.id}`}
-              subtitle={
-                `${searchInputResult?.section?.[0]?.section.type === 'SERVICE' ? '' : 'Сектор'} ${searchInputResult?.section?.[0]?.section.type === 'SERVICE' ? '' : searchInputResult?.section?.[0]?.section.number}${getSectorTypes(searchInputResult)?.length > 0 && searchInputResult?.section?.[0]?.section.type !== 'SERVICE' ? ',' : ''} ${getSectorTypes(searchInputResult)}` ??
-                '-'
-              }
+              subtitle={getReservationSubtitle(searchInputResult) ?? '-'}
               style={{ paddingLeft: px(15), paddingRight: px(15) }}
               Icon={
                 <Icon

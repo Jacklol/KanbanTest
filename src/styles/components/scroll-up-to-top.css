@@ -1,0 +1,56 @@
+.scroll-up-to-top-container {
+  cursor: pointer;
+  position: fixed;
+  right: px(15);
+  bottom: px(16);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - px(15));
+  height: px(1);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  z-index: 40;
+}
+.scroll-up-to-top-container.scroll-active {
+  visibility: visible;
+  opacity: 1;
+  transition: all 0.3s;
+}
+.scroll-up-to-top-container.scroll-no-active {
+  visibility: hidden;
+  opacity: 0;
+  transition: all 0.3s;
+}
+
+@media (min-width: 768px) {
+  .scroll-up-to-top-container {
+    position: fixed;
+    width: 100%;
+    max-width: 738px;
+    bottom: px(16);
+    right: px(15);
+    left: 50%;
+    transform: translateX(-50%);
+    height: px(1);
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+  }
+}
+.scroll-up-to-top-bg {
+  bottom: px(16);
+  right: px(15);
+  width: px(50);
+  height: px(50);
+  border-radius: 100%;
+  background-color: #fff;
+  border: px(1) solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.scroll-up-to-top-bg svg {
+  width: px(21);
+  height: px(14);
+}/*# sourceMappingURL=scroll-up-to-top.css.map */

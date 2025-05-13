@@ -1,4 +1,4 @@
-import { addDays, addYears, getHours, isAfter, set, subDays } from 'date-fns';
+import { addYears, getHours, isAfter, set, subDays } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 
 import {
@@ -7,6 +7,8 @@ import {
   ReservationsSubTypes,
   ReservetionsTypes,
 } from '@/new-architecture/booking/constants/types';
+
+const getHoursOrMinutesFromTime = time => time?.split?.(':')?.map?.(Number) || [];
 
 const isObjectAvailabilityReservation = reservationSubType =>
   reservationSubType === ReservationsSubTypes.BLOCK ||
@@ -32,6 +34,12 @@ const addReservationIfTodayTariffEnded = (
       minutes: periodEnd.slice(-2),
       seconds: '00',
     });
+    const [startHours, startMinutes, endHours, endMinutes] = [
+      ...getHoursOrMinutesFromTime(periodStart),
+      ...getHoursOrMinutesFromTime(periodEnd),
+    ];
+    const isNextDay = startHours * 60 + startMinutes >= endHours * 60 + endMinutes;
+    if (isNextDay) return reservations;
     if (isAfter(todayInObjectTime, tariffEndPeriod)) {
       const tariffStartPeriod = set(todayInObjectTime, {
         hours: periodStart.slice(0, 2),
@@ -152,12 +160,58 @@ const addReservationForSectorOpeningAndClosingAndBlock = (reservations = [], sec
 const getSectorTariffPeriod = (location, sector, selectedTariffType) =>
   location?.prices
     ?.find(price => price?.id === sector?.priceId)
-    ?.rates.find(rate => rate?.type === selectedTariffType) || {};
+    ?.rates.find(rate => rate?.type === selectedTariffType) || {
+    periodStart: '00:00',
+    periodEnd: '00:00',
+  };
+
+const filterReservationsForFreezoneOrIce = (
+  currentReservations,
+  selectedTariffType,
+  isFreeZoneOrIsIce,
+) => {
+  if (isFreeZoneOrIsIce) {
+    return currentReservations.filter(currentReservation => {
+      const currentReservationType = currentReservation?.priceRate?.type;
+      if (!currentReservationType) return currentReservation;
+      return !(currentReservationType === selectedTariffType);
+    });
+  }
+  return currentReservations;
+};
+
+const addReservationForFreezoneOrIce = (
+  currentReservations,
+  freezoneAndIceReservations,
+  sector,
+) => {
+  let freezoneAndIceReservationsForCurrentSector =
+    freezoneAndIceReservations?.find(reservations => reservations.sectionId === sector.id)?.dates ||
+    [];
+  freezoneAndIceReservationsForCurrentSector = freezoneAndIceReservationsForCurrentSector.map(
+    reservation => ({ ...reservation, isFreeZoneOrIsIce: true }),
+  );
+  return [...currentReservations, ...freezoneAndIceReservationsForCurrentSector];
+};
+
+const addIntersectedReservationForFreezoneOrIce = (
+  currentReservations,
+  freezoneAndIceReservations,
+) => {
+  const freezoneAndIceIntersectedReservations = freezoneAndIceReservations.map(reservation => ({
+    ...reservation,
+    intersected: true,
+  }));
+  return [...currentReservations, ...freezoneAndIceIntersectedReservations];
+};
 
 export {
   addGapForHourTariff,
+  addIntersectedReservationForFreezoneOrIce,
+  addReservationForFreezoneOrIce,
   addReservationForSectorOpeningAndClosingAndBlock,
   addReservationIfTodayTariffEnded,
+  filterReservationsForFreezoneOrIce,
   getSectorTariffPeriod,
   isObjectAvailabilityReservation,
   parseReservationsForCorrectTimezone,

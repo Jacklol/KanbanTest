@@ -1,0 +1,26 @@
+.search-menu-filter-block {
+  width: 100%;
+}
+.search-menu-filter-block-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.search-menu-filter-block-item .disabled {
+  cursor: default;
+}
+.search-menu-filter-block-checkbox .checkbox-custom {
+  margin-right: 0;
+  border-radius: 0;
+  min-width: px(17);
+  min-height: px(17);
+  background-color: transparent;
+}
+.search-menu-filter-block-checkbox .checkbox-input:checked + .checkbox-custom {
+  border: 0;
+}
+.search-menu-filter-block-checkbox .checkbox-input:checked + .checkbox-custom:after {
+  border-radius: 0;
+}/*# sourceMappingURL=search-menu-filter-block-item.css.map */

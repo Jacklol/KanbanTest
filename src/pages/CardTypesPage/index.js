@@ -315,6 +315,7 @@ export const CardsTypesPage = () => {
                   await dispatch(deleteCard({ cardId: sortedCards?.[activeIndex]?.id }));
                   await dispatch(getCards({ eventId: activeId }));
                   setShowAlertDeleteCard(false);
+                  window.scrollTo(0, 0);
                 }}
                 onClickButtonClose={() => setShowAlertDeleteCard(false)}
                 title="Подтвердить удаление клубной карты?"

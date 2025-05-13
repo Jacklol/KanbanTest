@@ -1,0 +1,102 @@
+.button {
+  padding: 0 px(15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.button__icon {
+  width: px(19.39);
+  height: px(12.93);
+  margin-right: px(10);
+}
+
+.rounded-button-container {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: px(50);
+  height: px(50);
+  border-radius: px(40);
+}
+.rounded-button-container.--shadow {
+  box-shadow: px(0) px(3) px(6) rgba(0, 0, 0, 0.5);
+}
+.rounded-button-container .return-button {
+  width: px(11.61);
+  height: px(19.76);
+}
+.rounded-button-container .map-btn-img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.rounded-button-container .settings-button {
+  width: px(20);
+  height: px(19);
+}
+.rounded-button-container .favorite {
+  width: px(27.5);
+  height: px(26.23);
+}
+.rounded-button-container .close {
+  width: px(17) !important;
+  height: px(17) !important;
+}
+
+.bottom_overlay-buttons {
+  gap: px(10);
+  position: fixed;
+  right: px(15);
+  bottom: px(16);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - px(15));
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 20;
+}
+.bottom_overlay-buttons.scroll-active {
+  opacity: 1;
+  visibility: visible;
+  transition: all 0.3s;
+}
+.bottom_overlay-buttons.scroll-no-active {
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+}
+
+.location-button {
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  transition: 0.3s;
+}
+
+.location-button:active {
+  border: 1px solid #0A84FE;
+  transition: 0.3s;
+}
+
+@media (min-width: 768px) {
+  .bottom_overlay-buttons {
+    position: fixed;
+    width: 100%;
+    max-width: 738px;
+    bottom: px(16);
+    right: px(15);
+    left: 50%;
+    transform: translateX(-50%);
+    height: px(1);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+}
+.scroll-active {
+  opacity: 1;
+  visibility: visible;
+  transition: all 0.3;
+}/*# sourceMappingURL=button.css.map */

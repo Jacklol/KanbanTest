@@ -1,0 +1,141 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
+* {
+  box-sizing: border-box;
+}
+
+*:disabled {
+  background: transparent;
+}
+
+html {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  min-height: 100dvh;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, var(--font-family-sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #fff;
+  overflow-x: hidden;
+  min-height: 100dvh;
+}
+
+main {
+  background: #fff;
+  width: 100vw;
+  max-width: 768px;
+}
+
+.global-container {
+  max-width: 768px;
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.scrollable-container {
+  max-height: 100dvh;
+  height: 100%;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.scrollable-container::-webkit-scrollbar {
+  display: none;
+}
+
+.lock {
+  overflow: hidden;
+}
+
+.form-response-output {
+  font-size: px(10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.swiper-zoom-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pagination-maps {
+  position: relative !important;
+  top: px(-60) !important;
+  align-items: center;
+}
+
+.loader {
+  width: px(50);
+  height: px(50);
+  border-radius: 50%;
+  border: px(4) solid rgba(255, 255, 255, 0.3);
+  border-right-color: rgba(255, 255, 255, 0.9);
+  position: relative;
+  animation: s4 1s infinite linear;
+}
+
+.loader-btn {
+  width: px(30);
+  height: px(30);
+  border-radius: 50%;
+  border: px(3) solid rgba(255, 255, 255, 0.3);
+  border-right-color: rgba(255, 255, 255, 0.9);
+  position: relative;
+  animation: s4 1s infinite linear;
+}
+
+.agreement > h1 {
+  font-size: px(32);
+  line-height: px(32);
+  font-weight: 300;
+  text-align: left;
+}
+
+.agreement > h2 {
+  margin-bottom: px(9);
+  font-size: px(20);
+  line-height: px(27);
+  font-weight: 400;
+  text-align: left;
+}
+
+.agreement > h3 {
+  margin-bottom: px(40);
+  font-size: px(15);
+  line-height: px(20);
+  font-weight: 400;
+  text-align: left;
+}
+
+.agreement > p,
+.agreement a {
+  margin-bottom: px(20);
+  font-size: px(15);
+  line-height: px(20);
+  font-weight: 400;
+  text-align: left;
+  color: #000000;
+}
+
+.agreement strong {
+  margin-bottom: px(20);
+  font-size: px(15);
+  line-height: px(20);
+  font-weight: 700;
+  text-align: left;
+  color: #000000;
+}
+
+@keyframes s4 {
+  100% {
+    transform: rotate(1turn);
+  }
+}/*# sourceMappingURL=globals.css.map */

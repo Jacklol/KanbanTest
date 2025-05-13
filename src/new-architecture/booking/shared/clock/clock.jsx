@@ -104,13 +104,12 @@ const TimeArc = ({ start, end, time = 0, gothicPeriod = 0, overtimePeriod = 0 })
     overtimeStartAngle,
     overtimeEndAngle,
   } = useMemo(() => {
-    const anglePerMinute = 0.5; // 360°/720 мин = 0.5° за минуту
+    const anglePerMinute = 0.5;
     const rawStartMinutes = start.getHours() * 60 + start.getMinutes();
-    const startMinutes = rawStartMinutes % 720; // приводим к 12-часовому формату
-
+    const startMinutes = rawStartMinutes % 720;
     let diff = differenceInMinutes(end, start);
 
-    if (diff < 0) diff += 24 * 60; // если конец раньше начала, считаем, что он на следующий день
+    if (diff < 0) diff += 24 * 60;
     const endMinutes = startMinutes + diff;
 
     const effectiveTimeMinutes = Math.min(startMinutes + time, endMinutes);
@@ -366,10 +365,11 @@ export const Clock = React.memo(
         reservation?.objectCheckoutTimeLimit,
         appliedOvertimeMinutes,
       );
-      return [
-        Math.ceil(appliedOvertimeMinutes),
-        appliedOvertimeMinutes ? Math.ceil(hourOvertimePayment * (maxOvertimePayment / 60)) : 0,
-      ];
+      const overtime = Math.ceil(appliedOvertimeMinutes);
+      const penalty = appliedOvertimeMinutes
+        ? Math.ceil(hourOvertimePayment * (maxOvertimePayment / 60))
+        : 0;
+      return [overtime, penalty];
     }, [reservation, reservationTime, hourOvertimePayment]);
 
     const showDate = useMemo(

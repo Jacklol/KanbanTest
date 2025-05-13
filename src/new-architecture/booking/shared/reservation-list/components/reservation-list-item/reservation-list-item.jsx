@@ -66,11 +66,12 @@ export const ReservationListItem = ({ reservation, onClick, style }) => {
               style={{
                 fontSize: px(15),
                 lineHeight: px(15),
-                marginBottom: px(5),
+                marginBottom: location ? px(5) : 0,
                 display: '-webkit-box',
                 WebkitLineClamp: 1,
                 WebkitBoxOrient: 'vertical',
                 overflow: 'hidden',
+                wordBreak: 'break-all',
                 textOverflow: 'ellipsis',
               }}
               className="font-light uppercase leading-none text-white"
@@ -137,12 +138,12 @@ export const ReservationListItem = ({ reservation, onClick, style }) => {
                 lineHeight: px(15),
               }}
             >
-              {sector.location.type === 'SERVICE'
+              {sector?.location?.type === 'SERVICE'
                 ? sectorTypes.charAt(0).toUpperCase() + sectorTypes.slice(1)
-                : `Сектор ${sector.number}`}
-              {sector?.type && `${sector?.number ? ', ' : ''} ${sector.type}`}
+                : `Сектор ${sector.number ?? 'неизвестен'}  `}
+              {sector?.type && `${sector?.number ? ', ' : ''} ${sector?.type}`}
             </div>
-            {sector?.id && (
+            {id && (
               <div
                 style={{
                   fontSize: px(15),

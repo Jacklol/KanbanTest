@@ -66,7 +66,7 @@ export const CurrentReservations = () => {
     } else {
       navigate('/booking/reservations');
     }
-  }, [activeType, navigate, object?.id]);
+  }, [activeType, navigate, object?.id, setBooking]);
 
   const reservationStatus = storedReservationStatus ?? localStorage.getItem('reservation_status');
 
@@ -168,7 +168,7 @@ export const CurrentReservations = () => {
       const isDifficultPin = pin.reservations.length > 1;
 
       if (isDifficultPin) {
-        const groupedByPinReservations = reservationsFound.filter(reservation =>
+        const groupedByPinReservations = reservationsFound?.filter(reservation =>
           pin.reservations.some(pinReservation => pinReservation.id === reservation.id),
         );
 
@@ -191,7 +191,7 @@ export const CurrentReservations = () => {
         navigate(`/booking/${eventId}/reservation/${id}`);
       }
     },
-    [moveToReservationsPage, navigate, setBooking],
+    [moveToReservationsPage, navigate, reservationsFound, setBooking],
   );
 
   const onClickChair = () => {
@@ -213,10 +213,11 @@ export const CurrentReservations = () => {
       >
         <div style={{ position: 'relative' }}>
           <ClosePopupLine
-            stroke="#FFF"
+            stroke={COLORS.white}
             style={{
               position: 'fixed',
               top: 0,
+              maxWidth: '768px',
               paddingTop: px(10),
               paddingBottom: px(10),
               height: px(0),
@@ -231,7 +232,7 @@ export const CurrentReservations = () => {
               style={{
                 marginBottom: px(14),
                 marginTop: px(13),
-                zIndex: 20_000,
+                zIndex: 49,
                 position: 'relative',
               }}
               className="flex justify-between"
@@ -251,6 +252,7 @@ export const CurrentReservations = () => {
                   zIndex: 20_000,
                 }}
                 onClick={() => {
+                  setBooking({ groupedByPinReservations: undefined });
                   moveToReservationsPage();
                 }}
               >

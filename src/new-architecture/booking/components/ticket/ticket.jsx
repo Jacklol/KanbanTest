@@ -286,10 +286,10 @@ export const Tiket = () => {
             {isUserOwnerObject && (
               <CircleButton
                 icon={{
-                  type: TypesIcon.INFO,
-                  viewBox: '0 0 16 50',
-                  width: px(16),
-                  height: px(50),
+                  type: TypesIcon.INFOCURSIVE,
+                  viewBox: '0 0 17 25',
+                  width: px(17),
+                  height: px(25),
                 }}
                 disabled={isAnotherObject}
                 onClick={() => {
@@ -301,10 +301,10 @@ export const Tiket = () => {
               <>
                 <CircleButton
                   icon={{
-                    type: TypesIcon.INFO,
-                    viewBox: '0 0 16 50',
-                    width: px(16),
-                    height: px(50),
+                    type: TypesIcon.INFOCURSIVE,
+                    viewBox: '0 0 17 25',
+                    width: px(17),
+                    height: px(25),
                   }}
                   disabled={isAnotherObject}
                   onClick={() => {

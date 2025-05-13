@@ -117,13 +117,9 @@ export const BookableObject = () => {
       prePayPercent,
     } = reservation ?? {};
 
-    const surcharge =
-      100 -
-      Number(
-        ((sections[0]?.section_allowance?.prepayment ?? '0').toString() || '0').replaceAll('%', ''),
-      );
+    const surcharge = prePayPercent ? 100 - prePayPercent : '-';
 
-    const surchargeValue = surcharge ? `${surcharge} %` : '-';
+    const surchargeValue = surcharge ? `${surcharge}%` : '-';
     const prepayment = prePayPercent ? `${prePayPercent}%` : '-';
     const people = guestsCount ? `${guestsCount} + ${helpersCount}` : '-';
 
@@ -306,6 +302,7 @@ export const BookableObject = () => {
     refundAmountPersentahe,
     prePayCost,
     returnAmount,
+    retentionCost,
     paymentDate,
     timeZone,
   } = reservationFromId || {};
@@ -334,16 +331,13 @@ export const BookableObject = () => {
     if (status === ReservationStatus.REJECTED) {
       return 'ОТКАЗ';
     }
-    if (retentionRate + 95 === 100) {
+    if (retentionRate === 5) {
       return `120 ч.`;
     }
     if (retentionRate === 25) {
       return `72 ч.`;
     }
-    if (retentionRate === 50) {
-      return `24 ч.`;
-    }
-    if (retentionRate === 0) {
+    if (retentionRate === 50 || retentionRate === 0 || retentionRate === 100) {
       return `24 ч.`;
     }
     return '-';
@@ -371,7 +365,7 @@ export const BookableObject = () => {
         title: '% УДЕРЖАНИЯ',
         value: retentionRate,
       },
-      retentionSumm: { title: 'СУММА УДЕРЖАНИЯ (₽)', value: prePayCost - returnAmount },
+      retentionSumm: { title: 'СУММА УДЕРЖАНИЯ (₽)', value: retentionCost ?? 0 },
       forPayment: { title: 'К ОПЛАТЕ (₽)', value: returnAmount },
       objectOwnerName: { title: 'ПЛАТЕЛЬЩИК', value: 'ООО РАБОТАЕМ' },
       userName: { title: 'ПОЛУЧАТЕЛЬ', value: `${bookedByUser?.name} ${bookedByUser?.surname}` },
@@ -947,6 +941,7 @@ export const BookableObject = () => {
               className="font-light opacity-50"
               style={{
                 fontSize: px(32),
+                marginBottom: px(5),
                 color: 'white',
               }}
             >
@@ -971,13 +966,19 @@ export const BookableObject = () => {
                   style={{
                     fontSize: px(15),
                     lineHeight: px(15),
+                    marginBottom: px(13),
                     color: 'white',
                   }}
                 >
                   {dataPaymentBack.ticketNumber.value}
                 </p>
               </div>
-              <div className="flex flex-col">
+              <div
+                className="flex flex-col"
+                style={{
+                  marginBottom: px(13),
+                }}
+              >
                 <h4
                   className="font-light opacity-50"
                   style={{
@@ -992,6 +993,7 @@ export const BookableObject = () => {
                 <div
                   className="flex flex-row"
                   style={{
+                    alignItems: 'flex-end',
                     height: px(15),
                   }}
                 >
@@ -1009,7 +1011,6 @@ export const BookableObject = () => {
                     className="font-light opacity-50"
                     style={{
                       lineHeight: px(10),
-                      marginBottom: px(5),
                       fontSize: px(10),
                       color: 'white',
                     }}
@@ -1020,7 +1021,6 @@ export const BookableObject = () => {
                     className="font-light"
                     style={{
                       fontSize: px(15),
-                      marginBottom: px(13),
                       lineHeight: px(15),
                       color: 'white',
                     }}
@@ -1063,6 +1063,7 @@ export const BookableObject = () => {
                         fontSize: px(15),
                         lineHeight: px(15),
                         color: 'white',
+                        marginBottom: px(13),
                       }}
                     >
                       {el?.value}

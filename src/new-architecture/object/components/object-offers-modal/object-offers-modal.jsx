@@ -58,15 +58,15 @@ const { FISHING, REST, SERVICE } = LocationTypes;
 
 const countPrice = (price, eventType) => {
   const priceArray = [];
-  const addToPriceArray = (value, cost) => {
-    if (value * 1) {
+  const addToPriceArray = (value, isValue, cost) => {
+    if (value * 1 && isValue) {
       priceArray.push(+value + (cost * 1 ? +cost : 0));
     }
   };
 
-  addToPriceArray(price.caughtValue, price.cost);
-  addToPriceArray(price.withNormValue, price.cost);
-  addToPriceArray(price.withoutNormValue, price.cost);
+  addToPriceArray(price.caughtValue, price.isCaught, price.cost);
+  addToPriceArray(price.withNormValue, price.isWithNorm, price.cost);
+  addToPriceArray(price.withoutNormValue, price.isWithoutNorm, price.cost);
 
   if (price.customRates) {
     // eslint-disable-next-line no-restricted-syntax
@@ -82,7 +82,7 @@ const countPrice = (price, eventType) => {
 
   const fishingPrice = priceArray.length > 0 ? Math.min(...priceArray) : 0;
   const cost = eventType === FISHING ? fishingPrice : price?.cost;
-  const disabled = cost === 0 || cost === '0' || !price?.periodStart;
+  const disabled = !cost || cost === 0 || cost === '0' || !price?.periodStart;
 
   return {
     id: price?.id,

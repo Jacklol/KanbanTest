@@ -4,6 +4,9 @@
 import COLORS from '@colors';
 import React, { useEffect, useMemo, useState } from 'react';
 
+import { RentBoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-boat';
+import { RentDinghyIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-dinghy';
+
 import { px } from '../../../../../../utils';
 import { INITIAL_STATE } from '../../../../../constants';
 import { useProfile } from '../../../../../hooks';
@@ -74,11 +77,11 @@ export const Sector = ({ sector, active, onClick, id }) => {
             candidates.push(parseRate(pr.cost));
           }
           if (pr.customRates) {
-            pr.customRates.forEach(cr => {
+            for (const cr of pr.customRates) {
               if (cr.checked && cr.value && cr.value !== '0 %') {
                 candidates.push(parseRate(cr.value));
               }
-            });
+            }
           }
 
           return Math.max(max, ...candidates, max);
@@ -223,6 +226,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
         >
           <FreeZoneIcon
             style={{ height: px(47), width: px(39), color: active ? '#000000' : '#FFFFFF' }}
+            color={active ? '#000000' : '#FFFFFF'}
           />
         </div>
       ) : sector?.place?.includes?.('winterFromIce') ? (
@@ -234,7 +238,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
             style={{ width: px(35), height: px(32), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
-      ) : sector?.services?.includes?.('boat') || sector?.services?.includes?.('myBoat') ? (
+      ) : sector?.services?.includes?.('myBoat') ? (
         <div
           style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
@@ -243,13 +247,31 @@ export const Sector = ({ sector, active, onClick, id }) => {
             style={{ width: px(53), height: px(43), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
-      ) : sector?.services?.includes?.('dinghy') || sector?.services?.includes?.('myDinghy') ? (
+      ) : sector?.services?.includes?.('boat') ? (
+        <div
+          style={{ paddingTop: px(8), paddingBottom: px(4) }}
+          className="flex items-center justify-center"
+        >
+          <RentBoatIcon
+            style={{ width: px(77), height: px(45), color: active ? '#000000' : '#FFFFFF' }}
+          />
+        </div>
+      ) : sector?.services?.includes?.('myDinghy') ? (
         <div
           style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
           <BoatIcon
             style={{ width: px(57), height: px(25), color: active ? '#000000' : '#FFFFFF' }}
+          />
+        </div>
+      ) : sector?.services?.includes?.('dinghy') ? (
+        <div
+          style={{ paddingTop: px(8), paddingBottom: px(4) }}
+          className="flex items-center justify-center"
+        >
+          <RentDinghyIcon
+            style={{ width: px(53), height: px(43), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
       ) : sector?.services?.includes?.('fishMat') ? (

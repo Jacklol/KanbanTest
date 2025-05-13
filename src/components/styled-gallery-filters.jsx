@@ -45,27 +45,25 @@ export const StyledGalleryFilters = ({
 
   // handle Change
   const handleImgChange = event => {
-    if (event?.target?.files[0]) {
-      if (event.target.files) {
-        const { files } = event.target;
-        // eslint-disable-next-line no-underscore-dangle
-        for (let index_ = 0; index_ < files.length; index_++) {
-          const file = files.item(index_);
+    if (event?.target?.files[0] && event.target.files) {
+      const { files } = event.target;
+      // eslint-disable-next-line no-underscore-dangle
+      for (let index_ = 0; index_ < files.length; index_++) {
+        const file = files.item(index_);
 
-          if (file) {
-            const reader = new FileReader();
+        if (file) {
+          const reader = new FileReader();
 
-            reader.addEventListener('load', event_ => {
-              setFilesSrc(previousState => ({
-                ...previousState,
-                [file.name]: String(event_.target?.result) || '',
-                url: String(event_.target?.result) || '',
-                file,
-              }));
-            });
+          reader.addEventListener('load', event_ => {
+            setFilesSrc(previousState => ({
+              ...previousState,
+              [file.name]: String(event_.target?.result) || '',
+              url: String(event_.target?.result) || '',
+              file,
+            }));
+          });
 
-            reader.readAsDataURL(file);
-          }
+          reader.readAsDataURL(file);
         }
       }
     }
@@ -210,10 +208,10 @@ export const StyledGalleryFilters = ({
         <CircleButton
           onClick={() => handleNavigate()}
           icon={{
-            type: TypesIcon.INFO,
-            viewBox: '0 0 17 50',
+            type: TypesIcon.INFOCURSIVE,
+            viewBox: '0 0 17 25',
             width: px(17),
-            height: px(50),
+            height: px(25),
           }}
         />
         <CircleButton

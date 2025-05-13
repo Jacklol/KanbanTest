@@ -41,10 +41,9 @@ const TimeArc = ({ start, end, defaultColor = '#39CA1C', overtimeColor = '#0A84F
   const startAngle = getDegrees(start);
   const endAngle = getDegrees(end);
 
-  const getNightColor = (hours, minutes) => {
-    // console.log('get', hours, minutes);
-    if (hours === 18 && minutes !== 0) return overtimeColor;
-    if (hours === 6 && minutes !== 0) return defaultColor;
+  const getCurrentColor = (hours, minutes) => {
+    if (hours === 18) return overtimeColor;
+    if (hours === 6) return defaultColor;
     if (blueColor.has(hours)) return overtimeColor;
     return defaultColor;
   };
@@ -54,14 +53,32 @@ const TimeArc = ({ start, end, defaultColor = '#39CA1C', overtimeColor = '#0A84F
   const hours = start?.hours || end?.hours;
   const minutes = start?.minutes || end?.minutes;
 
+  let currentStartHours = hours;
+  let currentStartMinutes = minutes;
+  let currentEndHours = hours;
+  let currentEndMinutes = minutes;
+  if (start?.hours && end?.hours) {
+    if (start.hours + 12 === end.hours) {
+      currentStartHours = end.hours;
+      currentStartMinutes = end.minutes;
+    } else {
+      currentStartHours = start.hours;
+      currentStartMinutes = start.minutes;
+    }
+    currentEndHours = end.hours;
+    currentEndMinutes = end.minutes;
+  }
+
   const arcs = useMemo(() => {
     if (startAngle === null || endAngle === null) {
       return [
         {
           length: startAngle === null && endAngle === null ? 360 : 90,
-          firstPoint: startAngle === null ? null : getNightColor(hours, minutes),
-          secondPoint: endAngle === null ? null : getNightColor(hours, minutes),
-          color: getNightColor(hours, minutes),
+          firstPoint:
+            startAngle === null ? null : getCurrentColor(currentStartHours, currentStartMinutes),
+          secondPoint:
+            endAngle === null ? null : getCurrentColor(currentEndHours, currentEndMinutes),
+          color: getCurrentColor(hours, minutes),
         },
       ];
     }
@@ -87,9 +104,9 @@ const TimeArc = ({ start, end, defaultColor = '#39CA1C', overtimeColor = '#0A84F
     return [
       {
         length: difference,
-        firstPoint: startAngle > 360 ? overtimeColor : defaultColor,
-        secondPoint: difference > 360 ? overtimeColor : defaultColor,
-        color: startAngle > 360 ? overtimeColor : defaultColor,
+        firstPoint: getCurrentColor(currentStartHours, currentStartMinutes),
+        secondPoint: getCurrentColor(currentEndHours, currentEndMinutes),
+        color: startAngle > 510 ? overtimeColor : defaultColor,
       },
     ];
   }, [startAngle, endAngle]);
@@ -154,16 +171,8 @@ export const Day = ({
       {...props}
     >
       {events.map((event, index) => {
-        const {
-          id,
-          startDate,
-          endDate,
-          color,
-          icon,
-          canBookFirstDay,
-          canBookLastDay,
-          iconOpacity,
-        } = event;
+        const { startDate, endDate, color, icon, canBookFirstDay, canBookLastDay, iconOpacity } =
+          event;
 
         if (
           (isEqual(noTime(startDate), noTime(endDate)) ||

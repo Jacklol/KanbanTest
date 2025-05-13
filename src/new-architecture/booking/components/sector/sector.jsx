@@ -4,13 +4,15 @@
 import COLORS from '@colors';
 import { getTariffPromotion } from '@helpers/booking/promotions';
 import { px } from '@utils';
-import { areIntervalsOverlapping } from 'date-fns';
+import { areIntervalsOverlapping, isWithinInterval } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment';
 import React, { useEffect, useMemo, useState } from 'react';
 
 import { isServiceOrRestSelected } from '@/new-architecture/booking/components/sector-selection/helpers/pricesAndSalesHelper';
 import { PeriodType } from '@/new-architecture/booking/constants/types';
+import { RentBoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-boat';
+import { RentDinghyIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-dinghy';
 
 import { INITIAL_STATE } from '../../constants';
 import { ObjectLocationTypes } from '../../shared/icon-mode/object-location.type';
@@ -48,6 +50,8 @@ const orderObject = unordered =>
       return obj;
     }, {});
 
+const getSectorHeight = (isHourTariff, height) => (isHourTariff ? px(29) : height);
+
 // eslint-disable-next-line sonarjs/cognitive-complexity
 export const Sector = ({
   sector,
@@ -62,9 +66,11 @@ export const Sector = ({
   filterData,
 }) => {
   const [promotion, setPromotion] = useState(0);
+  const isHourTariff = filterData?.seletedTariff.type === PeriodType.HOUR;
 
   useEffect(() => {
-    if (filterData?.seletedTariff.type === PeriodType.HOUR) {
+    if (!filterData) return;
+    if (isHourTariff) {
       const { hourPromotion } = sector;
       setPromotion(hourPromotion || 0);
     } else {
@@ -92,19 +98,40 @@ export const Sector = ({
       const compareObjectPeriodEnd = moment(toZonedTime(objectperiodEnd, timeZone))
         .startOf('day')
         .toString();
-      const isPromotionActiveNow = areIntervalsOverlapping(
+      const promotionInterval = { start: comparePeriodStart, end: comparePeriodEnd };
+      let isPromotionActiveNow = areIntervalsOverlapping(
         {
           start: compareStartDate,
           end: compareEndDate || compareStartDate,
         },
-        { start: comparePeriodStart, end: comparePeriodEnd },
+        promotionInterval,
         { inclusive: true },
       );
-      const isObjectPromotionActiveNow = areIntervalsOverlapping(
+      const isStartOfSelectedPeriodInPromotion = isWithinInterval(startDate, promotionInterval);
+      const isEndOfSelectedPeriodIsEndOfPromotion = comparePeriodEnd === compareEndDate;
+      if (!isStartOfSelectedPeriodInPromotion && isEndOfSelectedPeriodIsEndOfPromotion) {
+        isPromotionActiveNow = false;
+      }
+      const objectPromotionInterval = {
+        start: compareObjectPeriodStart,
+        end: compareObjectPeriodEnd,
+      };
+      let isObjectPromotionActiveNow = areIntervalsOverlapping(
         { start: compareStartDate, end: compareEndDate || compareStartDate },
-        { start: compareObjectPeriodStart, end: compareObjectPeriodEnd },
+        objectPromotionInterval,
         { inclusive: true },
       );
+      const isStartOfSelectedPeriodInObjectPromotion = isWithinInterval(
+        startDate,
+        promotionInterval,
+      );
+      const isEndOfSelectedPeriodIsEndOfObjectPromotion = comparePeriodEnd === compareEndDate;
+      if (
+        !isStartOfSelectedPeriodInObjectPromotion &&
+        isEndOfSelectedPeriodIsEndOfObjectPromotion
+      ) {
+        isObjectPromotionActiveNow = false;
+      }
       let promo = 0;
       if (isDateSelected && isPromotionActiveNow) {
         const { isCaughtValue, withNorm, withoutNorm, custumTarifData } = configTariff;
@@ -125,7 +152,7 @@ export const Sector = ({
       }
       setPromotion(promo);
     }
-  }, [JSON.stringify(locations), selectedLocationId, calendarData]);
+  }, [JSON.stringify(locations), selectedLocationId, calendarData, isHourTariff]);
 
   const isDefault = useMemo(
     () =>
@@ -196,7 +223,7 @@ export const Sector = ({
       isBookingStyle
         ? {
             width: px(90),
-            height: isHourPeriodType ? px(110) : px(90),
+            height: px(90),
             borderRadius: px(15),
             borderWidth: px(1),
             borderColor: active ? COLORS.blueVivid : COLORS.darkGrayVery,
@@ -240,6 +267,11 @@ export const Sector = ({
 
   const parsedPromotion = Number(promotion);
   const isPromotionExist = !Number.isNaN(promotion) && !!parsedPromotion;
+
+  const isResultHourCard = isHourTariff && sector?.time?.start;
+  const getSectorHeightInCurrentTariff = height =>
+    isResultHourCard ? getSectorHeight(true) : getSectorHeight(false, height);
+  const sectorPaddingTopInCurrentTariff = isResultHourCard ? px(4) : px(8);
 
   return (
     <button
@@ -315,7 +347,7 @@ export const Sector = ({
         {sector?.place?.includes?.(ObjectLocationTypes.FREE) ? (
           <div
             style={{
-              paddingTop: px(8),
+              paddingTop: sectorPaddingTopInCurrentTariff,
               paddingBottom: px(4),
             }}
             className="flex items-center justify-center"
@@ -331,7 +363,7 @@ export const Sector = ({
         ) : sector?.place?.includes?.(ObjectLocationTypes.WINTER_FROM_ICE) ? (
           <div
             style={{
-              paddingTop: px(8),
+              paddingTop: sectorPaddingTopInCurrentTariff,
               paddingBottom: px(4),
             }}
             className="flex items-center justify-center"
@@ -339,16 +371,15 @@ export const Sector = ({
             <IceIcon
               style={{
                 width: px(35),
-                height: px(32),
+                height: getSectorHeightInCurrentTariff(px(32)),
                 color: getIconColor,
               }}
             />
           </div>
-        ) : sector?.services?.includes?.(ObjectLocationTypes.BOAT) ||
-          sector?.services?.includes?.(ObjectLocationTypes.MY_BOAT) ? (
+        ) : sector?.services?.includes?.(ObjectLocationTypes.MY_BOAT) ? (
           <div
             style={{
-              paddingTop: px(8),
+              paddingTop: sectorPaddingTopInCurrentTariff,
               paddingBottom: px(4),
             }}
             className="flex items-center justify-center"
@@ -356,16 +387,31 @@ export const Sector = ({
             <DinghyIcon
               style={{
                 width: px(53),
-                height: px(43),
+                height: getSectorHeightInCurrentTariff(px(43)),
                 color: getIconColor,
               }}
             />
           </div>
-        ) : sector?.services?.includes?.(ObjectLocationTypes.DINGHY) ||
-          sector?.services?.includes?.(ObjectLocationTypes.MY_DINGHY) ? (
+        ) : sector?.services?.includes?.(ObjectLocationTypes.BOAT) ? (
           <div
             style={{
-              paddingTop: px(8),
+              paddingTop: sectorPaddingTopInCurrentTariff,
+              paddingBottom: px(4),
+            }}
+            className="flex items-center justify-center"
+          >
+            <RentBoatIcon
+              style={{
+                width: px(53),
+                height: getSectorHeightInCurrentTariff(px(43)),
+                color: getIconColor,
+              }}
+            />
+          </div>
+        ) : sector?.services?.includes?.(ObjectLocationTypes.MY_DINGHY) ? (
+          <div
+            style={{
+              paddingTop: sectorPaddingTopInCurrentTariff,
               paddingBottom: px(4),
             }}
             className="flex items-center justify-center"
@@ -373,7 +419,23 @@ export const Sector = ({
             <BoatIcon
               style={{
                 width: px(57),
-                height: px(25),
+                height: getSectorHeightInCurrentTariff(px(25)),
+                color: getIconColor,
+              }}
+            />
+          </div>
+        ) : sector?.services?.includes?.(ObjectLocationTypes.DINGHY) ? (
+          <div
+            style={{
+              paddingTop: sectorPaddingTopInCurrentTariff,
+              paddingBottom: px(4),
+            }}
+            className="flex items-center justify-center"
+          >
+            <RentDinghyIcon
+              style={{
+                width: px(57),
+                height: getSectorHeightInCurrentTariff(px(25)),
                 color: getIconColor,
               }}
             />
@@ -381,7 +443,7 @@ export const Sector = ({
         ) : sector?.services?.includes?.(ObjectLocationTypes.FISH_MAT) ? (
           <div
             style={{
-              paddingTop: px(8),
+              paddingTop: sectorPaddingTopInCurrentTariff,
               paddingBottom: px(4),
             }}
             className="flex items-center justify-center"
@@ -389,7 +451,7 @@ export const Sector = ({
             <FishMatIcon
               style={{
                 width: px(41),
-                height: px(27),
+                height: getSectorHeightInCurrentTariff(px(27)),
                 color: getIconColor,
               }}
             />
@@ -397,7 +459,7 @@ export const Sector = ({
         ) : sector?.services?.includes?.(ObjectLocationTypes.FISHING_ROD) ? (
           <div
             style={{
-              paddingTop: px(8),
+              paddingTop: sectorPaddingTopInCurrentTariff,
               paddingBottom: px(4),
             }}
             className="flex items-center justify-center"
@@ -405,7 +467,7 @@ export const Sector = ({
             <FishingRodIcon
               style={{
                 width: px(33),
-                height: px(41),
+                height: getSectorHeightInCurrentTariff(px(41)),
                 color: getIconColor,
               }}
             />
@@ -413,7 +475,7 @@ export const Sector = ({
         ) : sector?.services?.includes?.(ObjectLocationTypes.SPINNING) ? (
           <div
             style={{
-              paddingTop: px(8),
+              paddingTop: sectorPaddingTopInCurrentTariff,
               paddingBottom: px(4),
             }}
             className="flex items-center justify-center"
@@ -421,7 +483,7 @@ export const Sector = ({
             <SpinningIcon
               style={{
                 width: px(30),
-                height: px(31),
+                height: getSectorHeightInCurrentTariff(px(31)),
                 color: getIconColor,
               }}
             />
@@ -429,7 +491,7 @@ export const Sector = ({
         ) : sector?.services?.includes?.(ObjectLocationTypes.LANDING_NET) ? (
           <div
             style={{
-              paddingTop: px(8),
+              paddingTop: sectorPaddingTopInCurrentTariff,
               paddingBottom: px(4),
             }}
             className="flex items-center justify-center"
@@ -437,7 +499,7 @@ export const Sector = ({
             <LandingNetIcon
               style={{
                 width: px(47),
-                height: px(47),
+                height: getSectorHeightInCurrentTariff(px(47)),
                 color: getIconColor,
               }}
             />
@@ -445,7 +507,7 @@ export const Sector = ({
         ) : sector?.services?.includes?.(ObjectLocationTypes.CAGE) ? (
           <div
             style={{
-              paddingTop: px(8),
+              paddingTop: sectorPaddingTopInCurrentTariff,
               paddingBottom: px(4),
             }}
             className="flex items-center justify-center"
@@ -453,7 +515,7 @@ export const Sector = ({
             <CageIcon
               style={{
                 width: px(57),
-                height: px(36),
+                height: getSectorHeightInCurrentTariff(px(36)),
                 color: getIconColor,
               }}
             />
@@ -461,7 +523,7 @@ export const Sector = ({
         ) : sector?.services?.includes?.(ObjectLocationTypes.FLOAT) ? (
           <div
             style={{
-              paddingTop: px(8),
+              paddingTop: sectorPaddingTopInCurrentTariff,
               paddingBottom: px(4),
             }}
             className="flex items-center justify-center"
@@ -469,7 +531,7 @@ export const Sector = ({
             <FloatIcon
               style={{
                 width: px(39),
-                height: px(37),
+                height: getSectorHeightInCurrentTariff(px(37)),
                 color: getIconColor,
               }}
             />
@@ -477,7 +539,7 @@ export const Sector = ({
         ) : sector?.services?.includes?.(ObjectLocationTypes.INSTRUCTOR) ? (
           <div
             style={{
-              paddingTop: px(8),
+              paddingTop: sectorPaddingTopInCurrentTariff,
               paddingBottom: px(4),
             }}
             className="flex items-center justify-center"
@@ -485,7 +547,7 @@ export const Sector = ({
             <InstructorIcon
               style={{
                 width: px(54),
-                height: px(37),
+                height: getSectorHeightInCurrentTariff(px(37)),
                 color: getIconColor,
               }}
             />
@@ -493,7 +555,7 @@ export const Sector = ({
         ) : sector?.services?.includes?.(ObjectLocationTypes.GRILL) ? (
           <div
             style={{
-              paddingTop: px(8),
+              paddingTop: sectorPaddingTopInCurrentTariff,
               paddingBottom: px(4),
             }}
             className="flex items-center justify-center"
@@ -501,7 +563,7 @@ export const Sector = ({
             <GrillIcon
               style={{
                 width: px(31),
-                height: px(32),
+                height: getSectorHeightInCurrentTariff(px(32)),
                 color: getIconColor,
               }}
             />

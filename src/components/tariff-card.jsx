@@ -108,12 +108,12 @@ export const TariffCard = ({
           className={`${
             priceColor
               ? `text-[${priceColor}]`
-              : discount === 0
+              : discount === null
                 ? 'text-[#39CA1C]'
                 : 'text-[#FF0A0A]'
           } font-normal`}
         >
-          {(discount && price ? Math.ceil(Math.min(discount, price)) : price) || 0}
+          {discount === null ? price ?? 0 : Math.ceil(discount)}
         </p>
       )}
       {priceDiscountAction === 'action' && (
@@ -125,12 +125,12 @@ export const TariffCard = ({
           className={`${
             priceColor
               ? `text-[${priceColor}]`
-              : promotion === 0
+              : promotion === null
                 ? 'text-[#39CA1C]'
                 : 'text-[#FF0A0A]'
           } font-normal`}
         >
-          {(promotion && price ? Math.ceil(Math.min(promotion, price)) : price) || 0}
+          {promotion === null ? price ?? 0 : Math.ceil(promotion)}
         </p>
       )}
       {priceDiscountAction === 'price' && (

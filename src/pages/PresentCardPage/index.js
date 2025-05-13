@@ -120,7 +120,9 @@ export const PresentCardPage = () => {
         ? date.getFullYear() + 1
         : card?.activeDate === '2 года'
           ? date.getFullYear() + 2
-          : date.getFullYear(),
+          : card?.activeDate === '5 лет'
+            ? date.getFullYear() + 5
+            : date.getFullYear(),
     [card],
   );
   const [values, setValues] = useState({
@@ -222,7 +224,7 @@ export const PresentCardPage = () => {
   return (
     <>
       {isLoading && <LoaderComponent />}
-      <Main title="Вручить карту" light center>
+      <Main title="Вручить карту" paddingTop={79} fixed light center>
         <p
           style={{
             fontSize: px(15),

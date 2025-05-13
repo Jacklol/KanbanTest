@@ -1,5 +1,6 @@
 import {
   addDays,
+  areIntervalsOverlapping,
   eachDayOfInterval,
   getDay,
   getOverlappingDaysInIntervals,
@@ -80,8 +81,8 @@ const isSelectedSingleDay = (startDate, endDate) => {
 
 const parsePromotionEndDate = (endDate, selectedTariffType) => {
   let resultDate = endDate;
-  // Если выбранный тариф сутки, то если выбрана дата с 16 по 17, а акция\скидка заканчивается 16, то все равно необходимо применять акцию\скидку
-  if (selectedTariffType === PeriodType.TWHOUR) {
+  // Если выбранный тариф сутки\ночь, то если выбрана дата с 16 по 17, а акция\скидка заканчивается 16, то все равно необходимо применять акцию\скидку
+  if (selectedTariffType === PeriodType.TWHOUR || selectedTariffType === PeriodType.NIGHT) {
     resultDate = moment(endDate).add(1, 'day').toString();
   }
   return resultDate;
@@ -102,20 +103,27 @@ const getDaysInPromotionCountHelper = (
     end: parsedPromotionEndDate,
   };
   let weekendDaysCount = 0;
+  const isPromotionExistInSelectedInterval = areIntervalsOverlapping(
+    selectedCalendarInterval,
+    promotionInterval,
+  );
   const isStartOfSelectedPeriodInPromotion = isWithinInterval(startDate, promotionInterval);
   const isEndOfSelectedPeriodInPromotion = isWithinInterval(endDate, promotionInterval);
   const isEndOfSelectedPeriodIsEndOfPromotion = parsedPromotionEndDate === endDate;
   const isStartOfSelectedPeriodIsEndOfPromotion = parsedPromotionEndDate === startDate;
-  /*  console.log('debug getDaysInPromotionCountHelper', {
+  /*  console.log('debug start', {
     promotionInterval,
+    promotionStartDate,
+    promotionEndDate,
     selectedCalendarInterval,
     parsedPromotionEndDate,
     isStartOfSelectedPeriodInPromotion,
     isEndOfSelectedPeriodInPromotion,
     isEndOfSelectedPeriodIsEndOfPromotion,
     isStartOfSelectedPeriodIsEndOfPromotion,
+    isPromotionExistInSelectedInterval,
   }); */
-  // Если выбранный период полностью входит в период акции
+  // Если выбранный период полностью входит в период акции (например выбанный период с 10 по 20, а акция с 1 по 31)
   if (isStartOfSelectedPeriodInPromotion && isEndOfSelectedPeriodInPromotion) {
     weekendDaysCount = getWeekendIntervals(startDate, endDate, weekendDays);
   }
@@ -135,8 +143,11 @@ const getDaysInPromotionCountHelper = (
   ) {
     weekendDaysCount = getWeekendIntervals(promotionStartDate, endDate, weekendDays);
   }
-  // Если в выбранный период акции нет
-  else {
+  // Если акция заканчивается в середине выбранного периода (выбран период с 10 по 20, а акция идет с 14 по 18)
+  else if (isPromotionExistInSelectedInterval) {
+    weekendDaysCount = getWeekendIntervals(promotionStartDate, promotionEndDate, weekendDays);
+    // Если в выбранный период акции нет
+  } else {
     return null;
   }
   const allDaysCount =
@@ -144,6 +155,12 @@ const getDaysInPromotionCountHelper = (
       ? 1
       : getOverlappingDaysInIntervals(promotionInterval, selectedCalendarInterval);
   const workDaysCount = allDaysCount - weekendDaysCount;
+  /*  console.log('debug getDaysInPromotionCountHelper', {
+    sas: {
+      workDaysCount,
+      weekendDaysCount,
+    },
+  }); */
   return {
     workDaysCount,
     weekendDaysCount,

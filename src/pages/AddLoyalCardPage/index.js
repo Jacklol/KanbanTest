@@ -262,7 +262,11 @@ export const AddLoyalCardPage = () => {
               {
                 id: 4,
                 title: { label: 'Условия получения' },
-                value: values?.type === 'Бесплатная' ? '0' : values?.receiptConditions || '0',
+                value: (
+                  <span style={{ color: values.type === 'С оплатой' && Number(values.receiptConditions) <= 0 ? 'red' : 'inherit' }}>
+                    {values.type === 'Бесплатная' ? '0' : values.receiptConditions || '0'}
+                  </span>
+                ),
                 disabled: values?.type === 'Бесплатная',
                 onClick: () => {
                   setShowCardReceiptConditionsPicker(true);
@@ -503,7 +507,8 @@ export const AddLoyalCardPage = () => {
               values.applicationScope === '' ||
               values.agreement === '' ||
               values.useTerms === '' ||
-              disabledButtonCreate
+              disabledButtonCreate ||
+              (values.type === 'С оплатой' && Number(values.receiptConditions) <= 0)
             }
           >
             Создать

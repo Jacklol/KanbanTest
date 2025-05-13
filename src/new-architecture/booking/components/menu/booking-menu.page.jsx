@@ -64,23 +64,17 @@ export const BookingMenu = () => {
           }}
         >
           <div
-            className="relative flex justify-center opacity-50"
             style={{
-              top: px(10),
+              position: 'absolute',
+              height: px(4),
+              width: px(30),
+              top: px(8),
+              left: '50%',
+              transform: 'translateX(-50%)',
+              backgroundColor: 'white',
+              opacity: 0.5,
             }}
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="4" viewBox="0 0 30 4">
-              <line
-                id="Линия_141"
-                data-name="Линия 141"
-                x2="30"
-                transform="translate(0 2)"
-                fill="none"
-                stroke="white"
-                strokeWidth="4"
-              />
-            </svg>
-          </div>
+          />
           <div
             style={{
               paddingTop: px(14),

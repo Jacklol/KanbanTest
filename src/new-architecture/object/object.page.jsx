@@ -118,7 +118,7 @@ export const ObjectPage = () => {
     }
 
     getObjectPenalty({ id: object?.id }).then(responce => {
-      const { penalty, reservationId } = responce?.data ?? {};
+      const { penalty, reservationId, locationId: penaltyLocationId } = responce?.data ?? {};
 
       if (penalty && reservationId) {
         const options = { ...penaltyModalOptions };
@@ -140,7 +140,7 @@ export const ObjectPage = () => {
                 style={{
                   color: COLORS.blueVivid,
                 }}
-                to={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${object?.id}/reservation/${reservationId}`}
+                to={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${penaltyLocationId}/reservation/${reservationId}`}
                 target="_blank"
               >
                 {reservationId}
@@ -613,6 +613,7 @@ export const ObjectPage = () => {
                           {activeTab === 'Клубные карты' && (
                             <div className="absolute" style={{ top: px(307), left: px(135) }}>
                               <CircleButton
+                                disabled={!auth}
                                 onClick={() => {
                                   setShowClubCards(true);
                                 }}
@@ -938,10 +939,11 @@ export const ObjectPage = () => {
                   options.show = !options.show;
                   setPenaltyModalOptions(options);
                 }}
-                children={penaltyModalOptions.children}
                 buttonLeftText="Нет"
                 buttonRightText="Оплатить"
-              />
+              >
+                {penaltyModalOptions.children}
+              </CustomAlert>
             )}
             {isCantReservModal && (
               <CustomAlert

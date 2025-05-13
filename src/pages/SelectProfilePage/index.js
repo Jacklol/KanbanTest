@@ -138,18 +138,30 @@ export const SelectProfile = () => {
 
   useEffect(() => {
     setIsLoading(true);
-    if (profile?.id) {
-      if (activeId && activeId !== ACTIVE_ID && activeType === profileTypes.ADMINISTERED_PROFILE)
-        dispatch(getProfileById({ id: activeId }));
-      Promise.all([
-        dispatch(getEvents({ profileId: profile?.id })),
-        dispatch(getCompetitionCabinetByProfile({ id: profile?.id })),
-        dispatch(getGuideCabinetByProfile({ id: profile?.id })),
-      ]).finally(() => setIsLoading(false));
-    } else {
-      dispatch(getProfile());
-      setIsLoading(false);
-    }
+    const fetchData = async () => {
+      try {
+        if (profile?.id) {
+          if (
+            activeId &&
+            activeId !== ACTIVE_ID &&
+            activeType === profileTypes.ADMINISTERED_PROFILE
+          )
+            await dispatch(getProfileById({ id: activeId }));
+          dispatch(getEvents({ profileId: profile?.id }));
+          dispatch(getCompetitionCabinetByProfile({ id: profile?.id }));
+          dispatch(getGuideCabinetByProfile({ id: profile?.id }));
+        } else {
+          await dispatch(getProfile());
+        }
+      } catch {
+        dispatch(logout());
+        navigate('/');
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchData();
   }, [profile?.id, dispatch]);
 
   return (
@@ -195,7 +207,7 @@ export const SelectProfile = () => {
                       ? 'border-[2px] border-solid border-[#04B810]'
                       : activeId === undefined && index === 0
                         ? 'border-[2px] border-solid border-[#04B810]'
-                        : 'border-[2px] border-solid border-[#000000] border-opacity-30'
+                        : 'border-[1px] border-solid border-[#000000] border-opacity-30'
                 }`}
               >
                 {item?.iconName && (

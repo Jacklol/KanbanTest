@@ -227,10 +227,10 @@ export const StyledGalleryDocs = ({
         <CircleButton
           onClick={() => handleNavigate()}
           icon={{
-            type: TypesIcon.INFO,
-            viewBox: '0 0 17 50',
+            type: TypesIcon.INFOCURSIVE,
+            viewBox: '0 0 17 25',
             width: px(17),
-            height: px(50),
+            height: px(25),
           }}
         />
         <CircleButton

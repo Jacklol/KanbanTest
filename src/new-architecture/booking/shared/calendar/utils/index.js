@@ -3,13 +3,14 @@ import {
   areIntervalsOverlapping,
   getDay,
   isEqual,
+  isSameDay,
   isValid,
   isWithinInterval,
   set,
 } from 'date-fns';
 
+import { removeTimeFromDate } from '@/new-architecture/booking/components/sector-selection/components/calendars/dateSearch/helpers';
 import { isObjectAvailabilityReservation } from '@/new-architecture/booking/components/sector-selection/helpers/reservations';
-import { ReservationsSubTypes } from '@/new-architecture/booking/constants/types';
 
 const noTime = date => new Date(date?.getFullYear?.(), date?.getMonth?.(), date?.getDate?.());
 
@@ -19,10 +20,10 @@ const isDayDisabledBecauseNotAllowed = (date, disabledDays) =>
   !!disabledDays?.includes(getDay(date));
 
 export const getStartTimeAndEndTimeParsed = (periodStart, periodEnd) => ({
-  startHours: periodStart.slice(0, 2),
-  startMinutes: periodStart.slice(-2),
-  endHours: periodEnd.slice(0, 2),
-  endMinutes: periodEnd.slice(-2),
+  startHours: periodStart?.slice(0, 2) || '00',
+  startMinutes: periodStart?.slice(-2) || '00',
+  endHours: periodEnd?.slice(0, 2) || '00',
+  endMinutes: periodEnd?.slice(-2) || '00',
 });
 
 const getIntervalForDate = (date, isNextDay, periodStart, periodEnd) => {
@@ -58,6 +59,7 @@ const isAllDayDisabledForHourTariff = (
       startTimeForHourTariff,
       endTimeForHourTariff,
     );
+    console.log('there', selectedInterval, eventInterval);
     return (
       isWithinInterval(selectedInterval.start, eventInterval) &&
       isWithinInterval(selectedInterval.end, eventInterval)
@@ -129,7 +131,9 @@ const isDayDisabledForAnyTariffExceptHourInDateSearch = (
   Array.isArray(startAndEndTariffPeriodsForSectors) &&
   startAndEndTariffPeriodsForSectors?.every(({ periodStart, periodEnd, sector }) => {
     const selectedInterval = getIntervalForDate(date, isNextDay, periodStart, periodEnd);
-    const eventsForCurrentSector = currentEvents.filter(event => event.sector === sector);
+    const eventsForCurrentSector = currentEvents.filter(
+      event => event.sector === sector || event.intersected,
+    );
     return eventsForCurrentSector.some(
       ({ canBookFirstDay, canBookLastDay, startDate, endDate }) => {
         const eventInterval = {
@@ -149,13 +153,27 @@ const isDayDisabledForAnyTariffExceptHour = (
   periodEnd,
 ) => {
   const selectedInterval = getIntervalForDate(date, isNextDay, periodStart, periodEnd);
-  return currentEvents.some(({ canBookFirstDay, canBookLastDay, startDate, endDate }) => {
-    const eventInterval = {
-      start: canBookFirstDay ? startDate : noTime(startDate),
-      end: canBookLastDay ? endDate : noTime(addDays(endDate, 1)),
-    };
-    return areIntervalsOverlapping(selectedInterval, eventInterval);
-  });
+  return currentEvents.some(
+    ({ canBookFirstDay, canBookLastDay, startDate, endDate, isFreeZoneOrIsIce }) => {
+      const eventInterval = {
+        start: canBookFirstDay ? startDate : noTime(startDate),
+        end: canBookLastDay ? endDate : noTime(addDays(endDate, 1)),
+      };
+      if (isFreeZoneOrIsIce) {
+        const selectedStartDateWithoutTime = removeTimeFromDate(selectedInterval.start);
+        const selectedEndDateWithoutTime = removeTimeFromDate(selectedInterval.end);
+        return (
+          areIntervalsOverlapping(
+            { start: selectedStartDateWithoutTime, end: selectedEndDateWithoutTime },
+            eventInterval,
+          ) ||
+          isSameDay(selectedStartDateWithoutTime, eventInterval.start) ||
+          isSameDay(selectedEndDateWithoutTime, eventInterval.start)
+        );
+      }
+      return areIntervalsOverlapping(selectedInterval, eventInterval);
+    },
+  );
 };
 
 const isDayDisabledBecauseReservation = (
@@ -182,6 +200,7 @@ const isDayDisabledBecauseReservation = (
           periodEnd,
         );
       }
+
       return isDayDisabledForAnyTariffExceptHourInDateSearch(
         date,
         currentEvents,
@@ -200,6 +219,7 @@ const isDayDisabledBecauseReservation = (
         endTimeForHourTariff,
       );
     }
+
     return isDayDisabledForAnyTariffExceptHour(
       date,
       currentEvents,

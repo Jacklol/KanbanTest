@@ -5,19 +5,79 @@ import { authActiveType } from '@selectors/auth';
 import { eventObjectSelector } from '@selectors/get-event';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
+import { Link } from 'react-router-dom';
 
+import { getObjectBlock, getObjectPenalty, surchargeReservation } from '@/api/booking';
 import { profileTypes } from '@/constants/Component';
 import { CircleButton } from '@/new-architecture/shared/circle-button';
 
+import CustomAlert from './custom-alert';
+
 export const Menu = ({ activeObjectId }) => {
+  const [penaltyModalOptions, setPenaltyModalOptions] = useState(false);
+  const [isCantReservModal, setIsCantReservModal] = useState(false);
   const navigate = useNavigate();
   const activeType = useSelector(authActiveType);
   const object = useSelector(eventObjectSelector);
 
   const isBookingAvailable = checkBookingAvailability(object);
+
+  const openBooking = ({ locationId }) => {
+    getObjectPenalty({ id: object?.id }).then(responce => {
+      const { penalty, reservationId, locationId: penaltyLocationId } = responce?.data ?? {};
+
+      if (penalty && reservationId) {
+        const options = { ...penaltyModalOptions };
+        options.show = true;
+        options.ticketId = reservationId;
+        options.children = (
+          <div className="flex items-center justify-center">
+            <p
+              className="text-center font-normal"
+              style={{
+                width: px(256),
+                height: px(92),
+                fontSize: px(20),
+              }}
+            >
+              Бронирование недоступно. Имеется задолженность {penalty} рублей Бронь{' '}
+              <Link
+                className="font-normal"
+                style={{
+                  color: COLORS.blueVivid,
+                }}
+                to={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${penaltyLocationId}/reservation/${reservationId}`}
+                target="_blank"
+              >
+                {reservationId}
+              </Link>
+            </p>
+          </div>
+        );
+        setPenaltyModalOptions(options);
+        return;
+      }
+
+      getObjectBlock({ id: object?.id }).then(responceBlock => {
+        console.log('responceBlock', responceBlock);
+
+        if (!responceBlock.data.isBlocked) {
+          if (locationId) {
+            navigate(`/booking/${object?.id}/filter`, { state: { locationId } });
+          } else {
+            navigate(`/booking/${object?.id}`);
+          }
+        }
+
+        if (responceBlock.data.isBlocked) {
+          setIsCantReservModal(!isCantReservModal);
+        }
+      });
+    });
+  };
 
   const isActiveId = useMemo(
     () => activeObjectId === 100_000_000 || activeObjectId === undefined,
@@ -372,6 +432,11 @@ export const Menu = ({ activeObjectId }) => {
         >
           <CircleButton
             onClick={() => {
+              if (activeType === profileTypes.OBJECT) {
+                openBooking(activeObjectId);
+                return;
+              }
+
               navigate(
                 activeType === profileTypes.GUIDE
                   ? '/guide-offers/edit'
@@ -543,6 +608,43 @@ export const Menu = ({ activeObjectId }) => {
           opacity: 0.3,
         }}
       />
+      {penaltyModalOptions?.show && (
+        <CustomAlert
+          onClickButtonSubmit={() => {
+            const options = { ...penaltyModalOptions };
+            options.show = !options.show;
+            surchargeReservation(options.ticketId)
+              .then(response => {
+                if (response?.data?.data?.paymentLink)
+                  window.location.href = response?.data?.data?.paymentLink;
+              })
+              .catch(error => console.error(error));
+            setPenaltyModalOptions(options);
+          }}
+          onClickButtonClose={() => {
+            const options = { ...penaltyModalOptions };
+            options.show = !options.show;
+            setPenaltyModalOptions(options);
+          }}
+          buttonLeftText="Нет"
+          buttonRightText="Оплатить"
+        >
+          {penaltyModalOptions.children}
+        </CustomAlert>
+      )}
+      {isCantReservModal && (
+        <CustomAlert
+          single
+          onClickButtonSubmit={() => {
+            setIsCantReservModal(!isCantReservModal);
+          }}
+          onClickButtonClose={() => {
+            setIsCantReservModal(!isCantReservModal);
+          }}
+          title="Вы не можете бронировать объекты и услуги на этом водоеме"
+          buttonRightText="Ок"
+        />
+      )}
     </section>
   );
 };

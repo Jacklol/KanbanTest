@@ -1,5 +1,3 @@
-import { useMemo } from 'react';
-
 import { INITIAL_STATE } from '../../constants';
 
 export const arrayToObject = arr =>

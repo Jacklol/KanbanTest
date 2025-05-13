@@ -11,18 +11,20 @@ export const IconModeHelper = sector => {
     return TypesIcon.ICEICON;
   }
 
-  if (
-    sector?.services?.includes?.(ObjectLocationTypes.BOAT) ||
-    sector?.services?.includes?.(ObjectLocationTypes.MY_BOAT)
-  ) {
+  if (sector?.services?.includes?.(ObjectLocationTypes.MY_BOAT)) {
     return TypesIcon.BOATICON;
   }
 
-  if (
-    sector?.services?.includes?.(ObjectLocationTypes.DINGHY) ||
-    sector?.services?.includes?.(ObjectLocationTypes.MY_DINGHY)
-  ) {
+  if (sector?.services?.includes?.(ObjectLocationTypes.BOAT)) {
+    return TypesIcon.RENTBOATICON;
+  }
+
+  if (sector?.services?.includes?.(ObjectLocationTypes.MY_DINGHY)) {
     return TypesIcon.SHIPICON;
+  }
+
+  if (sector?.services?.includes?.(ObjectLocationTypes.DINGHY)) {
+    return TypesIcon.RENTSHIPICON;
   }
 
   if (sector?.services?.includes?.(ObjectLocationTypes.FISH_MAT)) {

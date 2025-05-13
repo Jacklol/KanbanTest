@@ -1,23 +1,12 @@
-import { addDays, areIntervalsOverlapping, eachDayOfInterval, set } from 'date-fns';
-import { toZonedTime } from 'date-fns-tz';
+/* eslint-disable no-restricted-syntax */
 import React, { useEffect, useMemo } from 'react';
 
-import {
-  getDaysWhenAllSectorsDisabledForDayOfWeek,
-  getIsSectorAvailableInCurrentInterval,
-  removeTimeFromDate,
-} from '@/new-architecture/booking/components/sector-selection/components/calendars/dateSearch/helpers';
+import { getDaysWhenAllSectorsDisabledForDayOfWeek } from '@/new-architecture/booking/components/sector-selection/components/calendars/dateSearch/helpers';
+import { getAvailableSectorsForSelectedDate } from '@/new-architecture/booking/components/sector-selection/helpers/getAvailableSectorsForCurrentDate';
 import { getReservationsForSector } from '@/new-architecture/booking/components/sector-selection/helpers/getReservationsForSector';
-import {
-  getSectorTariffPeriod,
-  isObjectAvailabilityReservation,
-} from '@/new-architecture/booking/components/sector-selection/helpers/reservations';
+import { getSectorTariffPeriod } from '@/new-architecture/booking/components/sector-selection/helpers/reservations';
 import { PeriodType } from '@/new-architecture/booking/constants/types';
 import { Calendar } from '@/new-architecture/booking/shared/calendar';
-import {
-  getStartTimeAndEndTimeParsed,
-  isAllDayDisabledForHourTariff,
-} from '@/new-architecture/booking/shared/calendar/utils';
 import { CalendarSearchHint } from '@/new-architecture/shared/calendar-search-hint';
 import { px } from '@/new-architecture/utils';
 
@@ -42,100 +31,56 @@ const DateSearchCalendar = ({
   locationSelected,
   getReservationItem,
   presettedDate,
+  freezoneAndIceReservations,
+  setIsBookingDisabledBecauseReservation,
 }) => {
   const isHourTariff = selectedTariffType === PeriodType.HOUR;
   const isTWHourTariff = selectedTariffType === PeriodType.TWHOUR;
+  const isFreeZoneOrIsIce = freezoneAndIceReservations?.sectorsReservations?.length > 0;
   const getSectorId = sector => (selectedSector && isHourTariff ? sector.time?.id : sector?.id);
 
   const isShowSectors = calendarData.endDate !== null && calendarData.startDate !== null;
 
   const daysWhenAllSectorsDisabledForDayOfWeek = getDaysWhenAllSectorsDisabledForDayOfWeek(sectors);
 
-  const availableSectorsForSelectedDate = useMemo(() => {
-    const { startDate: start, endDate: end } = calendarData;
-    if (!start || !end) return [];
-    const datesInInterval = eachDayOfInterval({ start, end });
-    return sectors.filter(sector => {
-      const isSectorAvailable = getIsSectorAvailableInCurrentInterval(sector, datesInInterval);
-      if (!isSectorAvailable) return false;
-      const sectorReservations = getReservationsForSector(
+  const availableSectorsForSelectedDate = useMemo(
+    () =>
+      getAvailableSectorsForSelectedDate(
+        calendarData,
+        sectors,
         reservations,
-        sector,
         locationSelected,
         currentPageType,
         selectedTariffType,
         timeZone,
-      );
-      const { periodStart, periodEnd } = getSectorTariffPeriod(
-        locationSelected,
-        sector,
-        selectedTariffType,
-      );
-      for (const reservation of sectorReservations) {
-        const { startDate: reservationStart, endDate: reservationEnd, subType } = reservation;
-        const eventInterval = { start: reservationStart, end: reservationEnd };
-        if (isObjectAvailabilityReservation(subType)) {
-          const formattedStart = removeTimeFromDate(start);
-          const formattedEnd = removeTimeFromDate(end);
-          let formattedReservationStart = removeTimeFromDate(reservationStart);
-          if (isHourTariff) formattedReservationStart = addDays(formattedReservationStart, 1);
-          const formattedReservationEnd = removeTimeFromDate(reservationEnd);
-          const dateNotAvailableBecauseAvailability = areIntervalsOverlapping(
-            { start: formattedStart, end: formattedEnd },
-            { start: formattedReservationStart, end: formattedReservationEnd },
-            { inclusive: true },
-          );
-          if (dateNotAvailableBecauseAvailability) {
-            return false;
-          }
-        } else if (isHourTariff) {
-          if (isAllDayDisabledForHourTariff(start, eventInterval, periodStart, periodEnd)) {
-            return false;
-          }
-        } else {
-          const selectedStartDateInObjectTime = toZonedTime(start, timeZone);
-          const selectedEndDateInObjectTime = toZonedTime(end, timeZone);
-          const { startHours, startMinutes, endHours, endMinutes } = getStartTimeAndEndTimeParsed(
-            periodStart,
-            periodEnd,
-          );
-          const dateInSectorStartTariffPeriod = set(selectedStartDateInObjectTime, {
-            hours: startHours,
-            minutes: startMinutes,
-            seconds: 0,
-          });
-          const dateInSectorEndTariffPeriod = set(selectedEndDateInObjectTime, {
-            hours: endHours,
-            minutes: endMinutes,
-            seconds: 0,
-          });
-          const isReservationForCurrentIntervalExist = areIntervalsOverlapping(
-            { start: dateInSectorStartTariffPeriod, end: dateInSectorEndTariffPeriod },
-            eventInterval,
-          );
-          if (isReservationForCurrentIntervalExist) {
-            return false;
-          }
-        }
-      }
-      return true;
-    });
-  }, [
-    calendarData,
-    sectors,
-    selectedTariffType,
-    currentPageType,
-    locationSelected,
-    timeZone,
-    reservations,
-  ]);
+        isFreeZoneOrIsIce,
+        freezoneAndIceReservations,
+        isHourTariff,
+      ),
+    [
+      calendarData,
+      sectors,
+      selectedTariffType,
+      currentPageType,
+      locationSelected,
+      timeZone,
+      reservations,
+      isFreeZoneOrIsIce,
+      freezoneAndIceReservations?.sectorsReservations,
+    ],
+  );
 
   useEffect(() => {
-    if (
-      selectedSector &&
-      !availableSectorsForSelectedDate.find(sector => sector.number === selectedSector.number)
-    ) {
-      setSelectedSector(null);
+    if (selectedSector) {
+      const isSelectedSectorBookable = availableSectorsForSelectedDate.find(
+        sector => sector.number === selectedSector.number,
+      );
+      if (isSelectedSectorBookable) {
+        setIsBookingDisabledBecauseReservation(false);
+      } else {
+        setSelectedSector(null);
+        setIsBookingDisabledBecauseReservation(true);
+      }
     }
   }, [availableSectorsForSelectedDate, selectedSector]);
 
@@ -163,10 +108,21 @@ const DateSearchCalendar = ({
         currentPageType,
         selectedTariffType,
         timeZone,
+        isFreeZoneOrIsIce,
+        freezoneAndIceReservations.intersectedSectorsReservation,
+        true,
       ),
     );
     return getFormattedReservation(reservationsForAllSectors);
-  }, [sectors, selectedTariffType, currentPageType, locationSelected, timeZone, reservations]);
+  }, [
+    sectors,
+    selectedTariffType,
+    currentPageType,
+    locationSelected,
+    timeZone,
+    reservations,
+    isFreeZoneOrIsIce,
+  ]);
 
   const firstSector = startAndEndTariffPeriodsForSectors[0];
 

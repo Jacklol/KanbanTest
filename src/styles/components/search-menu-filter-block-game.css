@@ -1,0 +1,70 @@
+.search-menu-filter-block-item {
+  position: relative;
+}
+.search-menu-filter-block-item label.checkbox-label.search-menu-filter-block-checkbox {
+  position: absolute;
+  right: px(8);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+.search-menu-filter-block-item h5 {
+  font-weight: 400;
+  position: relative;
+  z-index: 2;
+}
+.search-menu-filter-block-item.selected h5 {
+  color: #0a84fe;
+}
+.search-menu-filter-block-game {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.search-menu-filter-block-game-item {
+  cursor: pointer;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: px(1) solid rgba(0, 0, 0, 0.3);
+  padding: px(9) px(0);
+}
+.search-menu-filter-block-game-item.selected h5 {
+  color: #0a84fe;
+}
+.search-menu-filter-block-game-item .checkbox-label .checkbox-custom {
+  margin-right: 0;
+}
+.search-menu-filter-block-game-svg {
+  width: px(24.13);
+  height: px(26.85);
+}
+.search-menu-filter-block-game-svg svg {
+  min-width: px(24.13);
+  min-height: px(26.85);
+}
+.search-menu-filter-block-game-content {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.search-menu-filter-block-game-content > div:last-child {
+  padding-left: px(24);
+}
+.search-menu-filter-block-game-content > div:last-child h3 {
+  font-weight: 400;
+  font-size: px(20);
+  line-height: px(26);
+  color: rgba(0, 0, 0, 0.5);
+  font-weight: 400;
+}
+.search-menu-filter-block-game-content > div:last-child p {
+  font-weight: 400;
+  font-size: px(20);
+  line-height: px(26);
+  color: rgb(0, 0, 0);
+  font-weight: 400;
+}/*# sourceMappingURL=search-menu-filter-block-game.css.map */
