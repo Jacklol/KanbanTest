@@ -11,7 +11,7 @@ import { Checkbox } from '@components/checkbox';
 import { Search } from '@components/search';
 import { authActiveType } from '@selectors/auth';
 import { TypesIcon } from '@types/TypesIcon';
-import { px } from '@utils';
+import { numberPx, px } from '@utils';
 import { areIntervalsOverlapping, differenceInDays, format, formatISO } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment';
@@ -1548,7 +1548,7 @@ export const SectorSelection = () => {
         if (selectedSectorElement && objectSearchCalendarWrapperRef?.current) {
           const { top } = selectedSectorElement.getBoundingClientRect();
           objectSearchCalendarWrapperRef.current.scrollTo({
-            top: top - 180,
+            top: top - numberPx(70),
           });
         }
       }
