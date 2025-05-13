@@ -118,7 +118,7 @@ export const ObjectPage = () => {
     }
 
     getObjectPenalty({ id: object?.id }).then(responce => {
-      const { penalty, reservationId } = responce?.data ?? {};
+      const { penalty, reservationId, locationId: penaltyLocationId } = responce?.data ?? {};
 
       if (penalty && reservationId) {
         const options = { ...penaltyModalOptions };
@@ -140,7 +140,7 @@ export const ObjectPage = () => {
                 style={{
                   color: COLORS.blueVivid,
                 }}
-                to={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${object?.id}/reservation/${reservationId}`}
+                to={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${penaltyLocationId}/reservation/${reservationId}`}
                 target="_blank"
               >
                 {reservationId}

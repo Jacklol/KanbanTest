@@ -27,8 +27,6 @@ const tariffCardsDefault = [
 ];
 
 export const ObjectOffersTariffCards = ({ tariffCards, handler = () => {} }) => {
-  console.log('tariffCards', tariffCards);
-
   const filledTariffCards = useMemo(
     () => (tariffCards.length > 0 ? tariffCards : tariffCardsDefault),
     [tariffCards],

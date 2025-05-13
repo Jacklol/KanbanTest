@@ -82,7 +82,7 @@ const countPrice = (price, eventType) => {
 
   const fishingPrice = priceArray.length > 0 ? Math.min(...priceArray) : 0;
   const cost = eventType === FISHING ? fishingPrice : price?.cost;
-  const disabled = cost === 0 || cost === '0' || !price?.periodStart;
+  const disabled = !cost || cost === 0 || cost === '0' || !price?.periodStart;
 
   return {
     id: price?.id,
