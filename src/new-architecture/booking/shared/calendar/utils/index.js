@@ -152,7 +152,12 @@ const isDayDisabledForAnyTariffExceptHour = (
   periodStart,
   periodEnd,
 ) => {
-  const selectedInterval = getIntervalForDate(date, isNextDay, periodStart, periodEnd);
+  const selectedInterval = getIntervalForDate(
+    date,
+    isNextDay,
+    periodStart || '00:00',
+    periodEnd || '00:00',
+  );
   return currentEvents.some(
     ({ canBookFirstDay, canBookLastDay, startDate, endDate, isFreeZoneOrIsIce }) => {
       const eventInterval = {
@@ -198,7 +203,6 @@ const isDayDisabledBecauseReservation = (
           periodEnd,
         );
       }
-
       return isDayDisabledForAnyTariffExceptHourInDateSearch(
         date,
         currentEvents,

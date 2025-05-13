@@ -323,6 +323,7 @@ export const PauseSportPage = () => {
                 <Switch
                   toggle={fields?.firstDay || false}
                   setToggle={firstDay => setFields({ ...fields, firstDay })}
+                  disabled
                 />
               </div>
             </div>

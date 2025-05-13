@@ -818,7 +818,7 @@ export const SectorSelection = () => {
     isPagePauseOrSport,
   ]);
 
-  const isFreeZoneOrIsIce = getIsFreeZoneOrIsIce(filteredSectors[0]);
+  const isFreeZoneOrIsIce = getIsFreeZoneOrIsIce(filteredSectors[0]) && !isPagePauseOrSport;
 
   const haveTimeArrayOnSector = useMemo(
     () => filteredSectors?.flatMap(({ time }) => time)[0] === undefined,
