@@ -54,8 +54,7 @@ const getAvailableSectorsForSelectedDate = (
       if (isObjectAvailabilityReservation(subType)) {
         const formattedStart = removeTimeFromDate(start);
         const formattedEnd = removeTimeFromDate(end);
-        let formattedReservationStart = removeTimeFromDate(reservationStart);
-        if (isHourTariff) formattedReservationStart = addDays(formattedReservationStart, 1);
+        const formattedReservationStart = removeTimeFromDate(reservationStart);
         const formattedReservationEnd = removeTimeFromDate(reservationEnd);
         const dateNotAvailableBecauseAvailability = areIntervalsOverlapping(
           { start: formattedStart, end: formattedEnd },
