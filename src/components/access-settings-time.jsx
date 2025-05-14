@@ -54,7 +54,6 @@ export const AccessSettingsTime = ({
   const [show, setShow] = useState(false);
 
   const date = new Date();
-  // const hour = date?.getHours();
   const currentYear = date.getFullYear();
   const currentMonth = date.getMonth();
   const currentDay = date.getDate();
@@ -104,18 +103,9 @@ export const AccessSettingsTime = ({
     setShow(true);
   };
 
-  // derived props for DatePicker
   const isSingleItem = id === 1 || id === 3;
   const isDatePicker = id === 2 || id === 4;
-  const dataPicker = isDatePicker
-    ? {
-        ...selectionsDate,
-        day: selectionsDate.day.slice(
-          0,
-          1 + getDaysInMonth(startDate.year, selectionsDate.month.indexOf(startDate.month) + 1),
-        ),
-      }
-    : timeDate;
+
   const pickerValueMap = {
     1: time,
     2: startDate,
@@ -152,6 +142,104 @@ export const AccessSettingsTime = ({
     setShow(false);
   };
 
+  const now = new Date();
+  const nowYear = now.getFullYear();
+  const nowMonth = now.getMonth() + 1;
+  const nowDay = now.getDate();
+
+  const startYearNum = Number(startDate.year);
+  const endYearNum = Number(endDate.year);
+  const startMonthNum = Number(getMonthBack(startDate.month));
+  const endMonthNum = Number(getMonthBack(endDate.month));
+  const startDayNum = Number(startDate.day);
+  const endDayNum = Number(endDate.day);
+
+  const availableYears =
+    id === 2
+      ? selectionsDate.year.filter(year => {
+          const y = Number(year);
+          return y <= endYearNum && y >= nowYear;
+        })
+      : id === 4
+        ? selectionsDate.year.filter(year => {
+            const y = Number(year);
+            return y >= startYearNum && y >= nowYear;
+          })
+        : selectionsDate.year.filter(year => Number(year) >= nowYear);
+
+  const availableMonths =
+    id === 2
+      ? startYearNum === endYearNum
+        ? selectionsDate.month.filter(month => {
+            const m = Number(getMonthBack(month));
+            return m <= endMonthNum && (startYearNum > nowYear || m >= nowMonth);
+          })
+        : selectionsDate.month.filter(month => {
+            const m = Number(getMonthBack(month));
+            return startYearNum > nowYear || m >= nowMonth;
+          })
+      : id === 4
+        ? startYearNum === endYearNum
+          ? selectionsDate.month.filter(month => {
+              const m = Number(getMonthBack(month));
+              return m >= startMonthNum && (startYearNum > nowYear || m >= nowMonth);
+            })
+          : selectionsDate.month.filter(month => {
+              const m = Number(getMonthBack(month));
+              return endYearNum > nowYear || m >= nowMonth;
+            })
+        : selectionsDate.month.filter(month => {
+            const m = Number(getMonthBack(month));
+            return nowYear < endYearNum || m >= nowMonth;
+          });
+
+  const availableDays =
+    id === 2
+      ? startYearNum === endYearNum && startMonthNum === endMonthNum
+        ? selectionsDate.day.filter(day => {
+            const d = Number(day);
+            return (
+              d <= endDayNum && (startYearNum > nowYear || startMonthNum > nowMonth || d >= nowDay)
+            );
+          })
+        : selectionsDate.day.filter(day => {
+            const d = Number(day);
+            return (
+              (startYearNum > nowYear || startMonthNum > nowMonth || d >= nowDay) &&
+              d <= getDaysInMonth(startYearNum, startMonthNum)
+            );
+          })
+      : id === 4
+        ? startYearNum === endYearNum && startMonthNum === endMonthNum
+          ? selectionsDate.day.filter(day => {
+              const d = Number(day);
+              return (
+                d >= startDayNum &&
+                (startYearNum > nowYear || startMonthNum > nowMonth || d >= nowDay)
+              );
+            })
+          : selectionsDate.day.filter(day => {
+              const d = Number(day);
+              return (
+                (endYearNum > nowYear || endMonthNum > nowMonth || d >= nowDay) &&
+                d <= getDaysInMonth(endYearNum, endMonthNum)
+              );
+            })
+        : selectionsDate.day.filter(day => {
+            const d = Number(day);
+            return d >= nowDay;
+          });
+
+  console.log(
+    id === 2 || id === 4
+      ? {
+          month: availableMonths,
+          day: availableDays,
+          year: availableYears,
+        }
+      : timeDate,
+  );
+
   return (
     <>
       <DatePicker
@@ -159,9 +247,18 @@ export const AccessSettingsTime = ({
         singleItem={isSingleItem}
         title="Календарь"
         setShow={setShow}
+        isData
         show={show}
         isDate={isDatePicker}
-        data={dataPicker}
+        data={
+          id === 2 || id === 4
+            ? {
+                month: availableMonths,
+                day: availableDays,
+                year: availableYears,
+              }
+            : timeDate
+        }
         setPickerValue={setPickerValueProp}
         pickerValue={pickerValueProp}
         buttonTitle="Применить"

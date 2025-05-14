@@ -44,14 +44,17 @@ import {
   parseTariffPrices,
 } from '@/new-architecture/booking/components/sector-selection/helpers/pricesAndSalesHelper';
 import { addReservationForSectorOpeningAndClosingAndBlock } from '@/new-architecture/booking/components/sector-selection/helpers/reservations';
+import {
+  getSectorSelectedInFilter,
+  isSectorFound,
+  sectorHasFilterDataTariff,
+} from '@/new-architecture/booking/components/sector-selection/helpers/sectorHelper';
 import { getBooking } from '@/new-architecture/booking/services/booking.service';
 import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
 import {
   getHoursOrMinutesFromTime,
   isDayDisabledBecauseReservation,
 } from '@/new-architecture/booking/shared/calendar/utils';
-import iconModeHelper from '@/new-architecture/booking/shared/icon-mode/icon-mode-helper';
-import { placeTypes } from '@/new-architecture/constants/types';
 import { RentBoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-boat';
 import { RentDinghyIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-dinghy';
 
@@ -228,59 +231,6 @@ export const SectorSelection = () => {
     [allRates],
   );
 
-  const isSectorFound = (section, element, sectorConditions) => {
-    let sectorFound = false;
-
-    if (sectorConditions.length === 1 && element === IconsType.SHORE.icon.props.type) {
-      if (
-        sectorConditions.length === 1 &&
-        (sectorConditions[0] === placeTypes.BRIDGE ||
-          sectorConditions[0] === placeTypes.PONTOON ||
-          sectorConditions[0] === placeTypes.ENGLISH ||
-          sectorConditions[0] === placeTypes.WILD)
-      ) {
-        sectorFound = true;
-      }
-    } else {
-      const icon = iconModeHelper(mapSectorToFields(section, locations, selectedLocationId));
-
-      sectorFound = !!filterData?.activeFilters.find(activeItem => activeItem === icon);
-    }
-
-    return sectorFound;
-  };
-
-  const sectorHasFilerDataTariff = section => {
-    if (locationSelected?.type === LocationTypes.FISHING) {
-      const isRateMatching = (rate, configValue, property) => rate?.[property] === configValue;
-
-      const rate = section?.rates.find(item => item.type === filterData?.seletedTariff?.type);
-
-      if (filterData?.configTariff?.isCaughtValue) {
-        return isRateMatching(rate, filterData?.configTariff?.isCaughtValue, 'isCaught');
-      }
-
-      if (filterData?.configTariff?.withNorm) {
-        return isRateMatching(rate, filterData?.configTariff?.withNorm, 'isWithNorm');
-      }
-
-      if (filterData?.configTariff?.withoutNorm) {
-        return isRateMatching(rate, filterData?.configTariff?.withoutNorm, 'isWithoutNorm');
-      }
-
-      if (filterData?.configTariff?.custumTarifData instanceof Object) {
-        return (
-          section?.rates.find(item => item.type === filterData?.seletedTariff?.type)?.customRates
-            .length >
-            0 ===
-          filterData?.configTariff?.custumTarifData.checked
-        );
-      }
-    }
-
-    return true;
-  };
-
   const getCounterGuestsValue = () => {
     let counterGuestsValue = 1;
 
@@ -322,8 +272,15 @@ export const SectorSelection = () => {
           // eslint-disable-next-line consistent-return
 
           if (
-            isSectorFound(section, element, sectorConditions) &&
-            sectorHasFilerDataTariff(section)
+            isSectorFound(
+              section,
+              element,
+              sectorConditions,
+              locations,
+              selectedLocationId,
+              filterData,
+            ) &&
+            sectorHasFilterDataTariff(section, filterData, locationSelected)
           ) {
             const selectedPriceData = locationSelected?.prices
               .find(item => item.id === section.priceId)
@@ -578,7 +535,6 @@ export const SectorSelection = () => {
 
               if (sectionFormatted?.sectionAllowance?.isOpen) {
                 const dateNowFormated = formatISO(toZonedTime(new Date(), timeZone));
-
                 if (
                   dateNowFormated > sectionFormatted?.sectionAllowance?.openStart &&
                   dateNowFormated < sectionFormatted?.sectionAllowance?.openEnd
@@ -638,7 +594,6 @@ export const SectorSelection = () => {
 
                       if (isToday) {
                         const minutesUntilInterval = m.diff(currentTime, 'minutes');
-
                         if (minutesUntilInterval >= 60) {
                           result.push({
                             start: m.format(FORMAT_TIME),
@@ -1320,6 +1275,15 @@ export const SectorSelection = () => {
         sector = filteredSectors.find(item => item?.id === multySelectSectors?.[0]?.id);
       }
 
+      if (!sector && filterData.activeFilters && selectedTariffType === PeriodType.HOUR) {
+        sector = getSectorSelectedInFilter(
+          filterData,
+          selectedSections,
+          locations,
+          selectedLocationId,
+          locationSelected,
+        );
+      }
       return sector?.place?.includes?.('free') ? (
         <FreeZoneIcon
           style={{
@@ -1508,7 +1472,7 @@ export const SectorSelection = () => {
         />
       );
     },
-    [selectedSector, multySelectSectors],
+    [selectedSector, multySelectSectors, selectedTariffType],
   );
 
   const scrollCalendarToTop = calendarRef => {
@@ -1593,7 +1557,6 @@ export const SectorSelection = () => {
         </p>
       </div>
     );
-
     // WORKAROUND to show free zone icon with correct size in header with multiple select
     if (
       multySelectSectors?.length > 0

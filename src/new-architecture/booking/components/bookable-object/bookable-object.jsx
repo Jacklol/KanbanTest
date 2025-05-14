@@ -337,8 +337,11 @@ export const BookableObject = () => {
     if (retentionRate === 25) {
       return `72 ч.`;
     }
-    if (retentionRate === 50 || retentionRate === 0 || retentionRate === 100) {
+    if (retentionRate === 50 || retentionRate === 0) {
       return `24 ч.`;
+    }
+    if (retentionRate === 100) {
+      return `менее 24 ч.`;
     }
     return '-';
   };
