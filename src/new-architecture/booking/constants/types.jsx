@@ -22,7 +22,6 @@ import {
 } from '../../profile/offers/components/fishing-menu/components/sector/icons';
 import { Icon } from '../../shared';
 import { LandingNetIcon } from '../components/sector/icons';
-import { colors } from '@/constants/Colors';
 
 export const ReservationStatus = {
   PENDING: 'PENDING', // Unpaid reservations are not displayed
@@ -324,7 +323,14 @@ export const IconsType = {
     conditionsUnInclude: [],
   },
   FREEZONEICON: {
-    icon: <Icon type={TypesIcon.FREEZONEICON} width={px(29)} height={px(28)} viewBox="0 0 29 28" />,
+    icon: (
+      <Icon
+        type={TypesIcon.FREEZONEICON}
+        width={px(24)}
+        height={px(27)}
+        viewBox="0 0 24.834 27.109"
+      />
+    ),
     type: [LocationTypes.FISHING],
     conditions: ['free'],
     conditionsUnInclude: [],
@@ -334,7 +340,7 @@ export const IconsType = {
     icon: (
       <Icon
         type={TypesIcon.COTTAGEICON}
-        width={px(47.54)}
+        width={px(35)}
         height={px(26.71)}
         viewBox="0 0 47.54 26.71"
       />
@@ -353,12 +359,7 @@ export const IconsType = {
   },
   BATHICON: {
     icon: (
-      <Icon
-        type={TypesIcon.BATHICON}
-        width={px(35.94)}
-        height={px(32.92)}
-        viewBox="0 0 35.94 32.92"
-      />
+      <Icon type={TypesIcon.BATHICON} width={px(32)} height={px(29)} viewBox="0 0 35.94 32.92" />
     ),
     type: [LocationTypes.FISHING, LocationTypes.REST],
     conditions: ['bath'],
@@ -404,26 +405,14 @@ export const IconsType = {
     conditionsUnInclude: [],
   },
   SHIPICON: {
-    icon: (
-      <Icon
-        type={TypesIcon.SHIPICON}
-        width={px(37.23)}
-        height={px(30.19)}
-        viewBox="0 0 37.23 30.19"
-      />
-    ),
+    icon: <Icon type={TypesIcon.SHIPICON} width={px(34)} height={px(30.19)} viewBox="0 0 34 18" />,
     type: [LocationTypes.SERVICE],
     conditions: ['myDinghy'],
     conditionsUnInclude: [],
   },
   RENTSHIPICON: {
     icon: (
-      <Icon
-        type={TypesIcon.RENTSHIPICON}
-        width={px(37.23)}
-        height={px(30.19)}
-        viewBox="0 0 37.23 30.19"
-      />
+      <Icon type={TypesIcon.RENTSHIPICON} width={px(34)} height={px(30.19)} viewBox="0 0 34 18" />
     ),
     type: [LocationTypes.SERVICE],
     conditions: ['dinghy'],
@@ -540,14 +529,7 @@ export const IconsType = {
     conditionsUnInclude: [],
   },
   ICEICON: {
-    icon: (
-      <Icon
-        type={TypesIcon.ICEICON}
-        width={px(29.25)}
-        height={px(31.02)}
-        viewBox="0 0 29.25 31.02"
-      />
-    ),
+    icon: <Icon type={TypesIcon.ICEICON} width={px(35)} height={px(32)} viewBox="0 0 35 32" />,
     type: [LocationTypes.FISHING],
     conditions: ['winterFromIce'],
     conditionsUnInclude: [],
