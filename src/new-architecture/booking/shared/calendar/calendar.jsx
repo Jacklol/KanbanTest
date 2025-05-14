@@ -101,7 +101,9 @@ export const Calendar = ({
 
   useEffect(() => {
     if (value?.startDate) setStartDate(noTime(value?.startDate));
+    else setStartDate(null);
     if (value?.endDate) setEndDate(noTime(value?.endDate));
+    else setEndDate(null);
   }, [
     value?.startDate?.getDate?.(),
     value?.startDate?.getMonth?.(),
@@ -374,7 +376,7 @@ export const Calendar = ({
         // else setEndDate(noTimeDate);
       }
     },
-    [multiple, isNextDay, startDate, endDate],
+    [multiple, isNextDay, startDate, endDate, isDisableSelection],
   );
 
   const isDayDisabled = useCallback(

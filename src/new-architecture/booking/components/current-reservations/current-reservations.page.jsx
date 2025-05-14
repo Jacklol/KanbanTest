@@ -49,15 +49,8 @@ export const CurrentReservations = () => {
   const reservationsFound = isUserOwnerObject ? objectReservations?.data : reservations;
 
   useEffect(() => {
-    if (storedReservationStatus) {
-      localStorage.setItem('reservation_status', storedReservationStatus);
-    } else {
-      const storedStatus = localStorage.getItem('reservation_status');
-
-      if (storedStatus) {
-        setBooking({ reservationStatus: storedStatus });
-      }
-    }
+    localStorage.setItem('reservation_status', ReservationStatusForMenu.CURRENT);
+    setBooking({ reservationStatus: ReservationStatusForMenu.CURRENT });
   }, [storedReservationStatus, setBooking]);
 
   const moveToReservationsPage = useCallback(() => {
