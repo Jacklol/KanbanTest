@@ -71,6 +71,8 @@ export const DatePicker = ({
 
   const modifierData = isDate && !isData ? getData(pickerValue) : data;
 
+  console.log('modifierData', modifierData);
+
   if (withoutPreviousDates && modifierData) {
     const today = new Date();
     const monthMap = {
