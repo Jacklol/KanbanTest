@@ -43,7 +43,10 @@ import {
   parsePromotionsAndDiscounts,
   parseTariffPrices,
 } from '@/new-architecture/booking/components/sector-selection/helpers/pricesAndSalesHelper';
-import { addReservationForSectorOpeningAndClosingAndBlock } from '@/new-architecture/booking/components/sector-selection/helpers/reservations';
+import {
+  addReservationForSectorOpeningAndClosingAndBlock,
+  addReservationIfTodayTariffEnded,
+} from '@/new-architecture/booking/components/sector-selection/helpers/reservations';
 import {
   getSectorSelectedInFilter,
   isSectorFound,
@@ -1880,12 +1883,21 @@ export const SectorSelection = () => {
           isFreeZoneOrIsIce: true,
         })),
       );
-      const reservationsForOpeningCloseAndBlock = getReservationItem(
-        addReservationForSectorOpeningAndClosingAndBlock([], selectedSector, timeZone),
+      let otherReservations = addReservationForSectorOpeningAndClosingAndBlock(
+        [],
+        selectedSector,
+        timeZone,
+      );
+      otherReservations = addReservationIfTodayTariffEnded(
+        otherReservations,
+        selectedTariffType,
+        locationSelected,
+        selectedSector,
+        timeZone,
       );
       parsedFreezoneAndIceReservations = [
         ...parsedFreezoneAndIceReservations,
-        ...reservationsForOpeningCloseAndBlock,
+        ...getReservationItem(otherReservations),
       ];
       setFreezoneAndIceReservations(parsedFreezoneAndIceReservations);
     };
