@@ -287,9 +287,10 @@ export const ReservationPages = () => {
   console.log('groupedByPinReservations', groupedByPinReservations);
 
   const [calendarData, setCalendarData] = useState({
-    startDate: reservationStatus === 'CURRENT' ? new Date() : null,
-    endDate: reservationStatus === 'CURRENT' ? new Date() : null,
+    startDate: null,
+    endDate: null,
   });
+
   const [controller, setController] = useState(null);
   const [sortShow, setSortShow] = useState(false);
   const [isListReservationHorisontal, setIsListReservationHorisontal] = useState(false);
@@ -416,6 +417,8 @@ export const ReservationPages = () => {
     sortSelectedValue,
   ]);
 
+  console.log('calendarData', calendarData);
+
   useEffect(() => {
     if (calendarData.startDate && calendarData.endDate) {
       setPickerValueStart({
@@ -434,38 +437,35 @@ export const ReservationPages = () => {
     }
   }, [calendarData]);
 
-  const renderCalendar = useCallback(
-    horizontal => (
-      <Calendar
-        autoScrollToToday
-        noSeleclionArc
-        monthsBackward={
-          [
-            ReservationStatusForMenu.PAST,
-            ReservationStatusForMenu.CANCELLED,
-            ReservationStatusForMenu.REJECTED,
-          ].includes(reservationStatus)
-            ? 1
-            : 0
-        }
-        isDisableSelection={reservationStatus === ReservationStatusForMenu.CURRENT}
-        disableReservedDates={false}
-        monthsUpForward={24}
-        disablePreviousDates={false}
-        value={
-          reservationStatus === ReservationStatusForMenu.CURRENT
-            ? { startDate: today, endDate: today }
-            : calendarData
-        }
-        ownerView
-        onController={setController}
-        startTime={null}
-        endTime={null}
-        onChange={value => setCalendarData(value)}
-        horizontal={horizontal}
-      />
-    ),
-    [calendarData, reservationStatus],
+  const renderCalendar = horizontal => (
+    <Calendar
+      autoScrollToToday
+      noSeleclionArc
+      monthsBackward={
+        [
+          ReservationStatusForMenu.PAST,
+          ReservationStatusForMenu.CANCELLED,
+          ReservationStatusForMenu.REJECTED,
+        ].includes(reservationStatus)
+          ? 1
+          : 0
+      }
+      isDisableSelection={reservationStatus === ReservationStatusForMenu.CURRENT}
+      disableReservedDates={false}
+      monthsUpForward={24}
+      disablePreviousDates={false}
+      value={
+        reservationStatus === ReservationStatusForMenu.CURRENT
+          ? { startDate: null, endDate: null }
+          : calendarData
+      }
+      ownerView
+      onController={setController}
+      startTime={null}
+      endTime={null}
+      onChange={value => setCalendarData(value)}
+      horizontal={horizontal}
+    />
   );
 
   return (
@@ -679,7 +679,8 @@ export const ReservationPages = () => {
                   }))}
                 value={statusDropdownValue}
                 onChange={value => {
-                  setBooking({ reservationStatus: value });
+                  setCalendarData({ startDate: null, endDate: null });
+                  setBooking({ reservationStatus: value, groupedByPinReservations: undefined });
                   setStatusDropdownValue(value);
                 }}
               />
