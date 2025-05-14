@@ -29,21 +29,23 @@ const addReservationIfTodayTariffEnded = (
   const { periodStart, periodEnd } =
     selectedSection?.rates?.find(item => item.type === selectedTariff) || {};
   if (periodStart && periodEnd) {
-    const tariffEndPeriod = set(todayInObjectTime, {
-      hours: periodEnd.slice(0, 2),
-      minutes: periodEnd.slice(-2),
-      seconds: '00',
-    });
     const [startHours, startMinutes, endHours, endMinutes] = [
       ...getHoursOrMinutesFromTime(periodStart),
       ...getHoursOrMinutesFromTime(periodEnd),
     ];
+    let parsedEndHours = endHours;
+    if (selectedTariff === PeriodType.HOUR) parsedEndHours -= 2;
+    const tariffEndPeriod = set(todayInObjectTime, {
+      hours: parsedEndHours,
+      minutes: endMinutes,
+      seconds: '00',
+    });
     const isNextDay = startHours * 60 + startMinutes >= endHours * 60 + endMinutes;
     if (isNextDay) return reservations;
     if (isAfter(todayInObjectTime, tariffEndPeriod)) {
       const tariffStartPeriod = set(todayInObjectTime, {
-        hours: periodStart.slice(0, 2),
-        minutes: periodStart.slice(-2),
+        hours: startHours,
+        minutes: startMinutes,
         seconds: '00',
       });
       const reservationForToday = {

@@ -59,7 +59,6 @@ const isAllDayDisabledForHourTariff = (
       startTimeForHourTariff,
       endTimeForHourTariff,
     );
-    console.log('there', selectedInterval, eventInterval);
     return (
       isWithinInterval(selectedInterval.start, eventInterval) &&
       isWithinInterval(selectedInterval.end, eventInterval)
