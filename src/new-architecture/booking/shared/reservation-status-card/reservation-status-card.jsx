@@ -503,8 +503,11 @@ export const ReservationStatusCard = ({ reserve }) => {
               {NOTIFICATION_TEXT.BACK_SIZE}
             </p>
             <p
-              className="flex items-end justify-center"
               style={{
+                display: 'grid',
+                gridTemplateColumns: `${px(6)} max-content ${px(6)}`,
+                justifyContent: 'center',
+                alignItems: 'flex-end',
                 gap: px(6),
                 marginBottom: px(15),
                 fontSize: px(20),
@@ -514,6 +517,7 @@ export const ReservationStatusCard = ({ reserve }) => {
                 fontWeight: 400,
               }}
             >
+              <span></span>
               <span>{reserve.refundAmountPersentahe.replace('%', '') ?? 0}</span>
               <span
                 style={{ fontSize: px(6), lineHeight: px(19), fontWeight: 400, color: '#05FCDD' }}
@@ -535,8 +539,10 @@ export const ReservationStatusCard = ({ reserve }) => {
           СУММА К ВОЗВРАТУ
         </p>
         <p
-          className="flex items-end"
           style={{
+            display: 'grid',
+            gridTemplateColumns: `${px(6)} 1fr ${px(6)}`,
+            alignItems: 'flex-end',
             gap: px(6),
             marginBottom: px(15),
             fontSize: px(20),
@@ -545,6 +551,7 @@ export const ReservationStatusCard = ({ reserve }) => {
             fontWeight: 400,
           }}
         >
+          <span></span>
           <span>{reserve?.returnAmount ?? 0}</span>
           <span
             style={{

@@ -191,14 +191,24 @@ export const ReservationPage = () => {
           }}
         >
           <div
-            className="flex items-center justify-between"
-            style={{ marginTop: px(15.5), marginBottom: px(16), height: px(30) }}
+            style={{
+              marginTop: px(15.5),
+              marginBottom: px(16),
+              height: px(30),
+              display: 'grid',
+              gridTemplateColumns: '42px minmax(0,1fr) 42px',
+              alignItems: 'center',
+            }}
           >
-            <div>
+            <div
+              style={{
+                justifySelf: 'flex-start',
+              }}
+            >
               <Icon
                 viewBox="0 0 42 60"
                 type={headerIcon}
-                width={px(32)}
+                width={px(ReservationStatus.START ? 42 : 32)}
                 style={{
                   ...(status === ReservationStatus.COMPLETE
                     ? { transform: 'rotate(-156deg)' }
@@ -212,6 +222,8 @@ export const ReservationPage = () => {
             <p
               aria-hidden
               style={{
+                justifySelf: 'center',
+
                 fontSize: px(20),
                 lineHeight: px(27),
                 fontWeight: 400,
@@ -221,7 +233,11 @@ export const ReservationPage = () => {
             >
               {reservationFromId?.id}
             </p>
-            <div>
+            <div
+              style={{
+                justifySelf: 'flex-end',
+              }}
+            >
               <Icon
                 type={TypesIcon.LISTBOOKINGICON}
                 viewBox="0 0 30 30"
