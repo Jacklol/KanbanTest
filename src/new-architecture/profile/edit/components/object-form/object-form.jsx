@@ -1,7 +1,7 @@
 /* eslint-disable react/jsx-no-useless-fragment */
 /* eslint-disable no-shadow */
 import { throttle } from 'lodash';
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
@@ -23,6 +23,8 @@ import {
 import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { getInitialFields, mapObjectToFields } from './helpers/object.helpers';
+import { handleAttachmentsImages } from './services/handleAttachmentsImages';
+import { handleGalleryImages } from './services/handleGalleryImages';
 import { updateProfile } from './services/object.service';
 
 const PHONE_TIMES = {
@@ -41,6 +43,11 @@ export const ObjectForm = ({ object }) => {
   const dispatch = useDispatch();
   const [schemasIndex, setSchemasIndex] = useState(0);
   const activeType = useSelector(authActiveType);
+  const [linksValid, setLinksValid] = useState({
+    viber: true,
+    telegram: true,
+    whatsapp: true,
+  });
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
@@ -126,6 +133,34 @@ export const ObjectForm = ({ object }) => {
     }
   };
 
+  const updateFields = async data => {
+    await updateProfile(dispatch, object, data);
+    await updateProfileFunction();
+  };
+
+  const updateAttachments = async (data, type) => {
+    if (type === 'GALLERY') handleGalleryImages(fields, data, setFields, profileObject.id);
+    else await handleAttachmentsImages(fields, data, setFields, profileObject.id);
+  };
+
+  const navigateBack = async () => {
+    if (!isLoading) {
+      const data = {
+        ...fields,
+        contacts: {
+          ...fields.contacts,
+          viberLink: linksValid.viber ? fields.contacts.viberLink : '',
+          whatsAppLink: linksValid.whatsapp ? fields.contacts.whatsAppLink : '',
+          telegramLink: linksValid.telegram ? fields.contacts.telegramLink : '',
+        },
+      };
+      setIsLoading(true);
+      await updateFields(data);
+      setIsLoading(false);
+      navigate(`/user-object`);
+    }
+  };
+
   return (
     <>
       {isLoading && <LoaderComponent />}
@@ -152,17 +187,7 @@ export const ObjectForm = ({ object }) => {
         buttonTitle="Применить"
         isLine
       />
-      <BackButton
-        onClick={async () => {
-          if (!isLoading) {
-            setIsLoading(true);
-            await updateProfile(dispatch, object, fields);
-            await updateProfileFunction();
-            setIsLoading(false);
-            navigate(`/user-object`);
-          }
-        }}
-      />
+      <BackButton onClick={navigateBack} />
       <div
         style={{
           paddingBottom: px(80),
@@ -246,6 +271,7 @@ export const ObjectForm = ({ object }) => {
                   label: 'Логотип',
                   key: 'logo',
                   src: fields?.attachments?.find?.(att => att?.key === 'logo')?.src,
+                  id: fields?.attachments?.find?.(att => att?.key === 'logo')?.id,
                   crop: {
                     width: 130,
                     height: 130,
@@ -258,6 +284,7 @@ export const ObjectForm = ({ object }) => {
                   label: 'Открытка',
                   key: 'postcard',
                   src: fields?.attachments?.find?.(att => att?.key === 'postcard')?.src,
+                  id: fields?.attachments?.find?.(att => att?.key === 'postcard')?.id,
                   crop: {
                     width: 141,
                     height: 110,
@@ -267,6 +294,7 @@ export const ObjectForm = ({ object }) => {
                   label: 'Обложка',
                   key: 'banner',
                   src: fields?.attachments?.find?.(att => att?.key === 'banner')?.src,
+                  id: fields?.attachments?.find?.(att => att?.key === 'banner')?.id,
                   crop: {
                     width: 320,
                     height: 183,
@@ -276,6 +304,7 @@ export const ObjectForm = ({ object }) => {
                   label: 'Предложения. Рыбалка',
                   key: 'game',
                   src: fields?.attachments?.find?.(att => att?.key === 'game')?.src,
+                  id: fields?.attachments?.find?.(att => att?.key === 'game')?.id,
                   crop: {
                     width: 141,
                     height: 110,
@@ -288,6 +317,7 @@ export const ObjectForm = ({ object }) => {
                   label: 'Предложения. Отдых',
                   key: 'recreation',
                   src: fields?.attachments?.find?.(att => att?.key === 'recreation')?.src,
+                  id: fields?.attachments?.find?.(att => att?.key === 'recreation')?.id,
                   crop: {
                     width: 141,
                     height: 110,
@@ -300,6 +330,7 @@ export const ObjectForm = ({ object }) => {
                   label: 'Предложения. Услуги',
                   key: 'service',
                   src: fields?.attachments?.find?.(att => att?.key === 'service')?.src,
+                  id: fields?.attachments?.find?.(att => att?.key === 'service')?.id,
                   crop: {
                     width: 141,
                     height: 110,
@@ -309,7 +340,12 @@ export const ObjectForm = ({ object }) => {
                   },
                 },
               ]}
-              onChange={files => setFields({ ...fields, attachments: files })}
+              onEditModalClose={files => {
+                updateAttachments({
+                  ...fields,
+                  attachments: files,
+                });
+              }}
             />
           </div>
 
@@ -336,8 +372,16 @@ export const ObjectForm = ({ object }) => {
             }}
           >
             <DynamicImageSlider
-              items={fields?.gallery?.map(({ src, first }) => ({ src, first: !!first }))}
-              onChange={files => setFields({ ...fields, gallery: files })}
+              items={fields?.gallery?.map(({ src, first, id }) => ({ src, first: !!first, id }))}
+              onEditModalClose={files => {
+                updateAttachments(
+                  {
+                    ...fields,
+                    gallery: files,
+                  },
+                  'GALLERY',
+                );
+              }}
             />
           </div>
           <div className="relative">
@@ -637,51 +681,75 @@ export const ObjectForm = ({ object }) => {
               id={9}
               country={fields?.contacts?.country || 'Россия'}
               value={fields?.contacts?.whatsAppLink}
-              onChange={e =>
+              onChange={e => {
+                const { value } = e.target;
+                const pattern = /^https:\/\/api\.whatsapp\.com\/send\?phone=\d+$/;
+                if (!value || pattern.test(value)) {
+                  setLinksValid(prev => ({ ...prev, whatsapp: true }));
+                } else {
+                  setLinksValid(prev => ({ ...prev, whatsapp: false }));
+                }
                 setFields({
                   ...fields,
-                  contacts: { ...fields.contacts, whatsAppLink: e.target.value },
-                })
-              }
-              title="Ссылка на чат WhatsApp"
+                  contacts: { ...fields?.contacts, whatsAppLink: value },
+                });
+              }}
+              error={!linksValid?.whatsapp}
               textOpacity={50}
-              placeholder="Прикрепить"
+              title="Ссылка на чат в WhatsApp"
+              placeholder="https://api.whatsapp.com/send?phone=70000000000"
               placeholderOpacity
-              bluePlaceholder
+              className="placeholder:text-[9px]"
             />
             <StyledInput
               isBorder
               id={10}
               country={fields?.contacts?.country || 'Россия'}
               value={fields?.contacts?.telegramLink}
-              onChange={e =>
+              onChange={e => {
+                const { value } = e.target;
+                const pattern = /^https:\/\/t\.me\/\w+$/;
+                if (!value || pattern.test(value)) {
+                  setLinksValid(prev => ({ ...prev, telegram: true }));
+                } else {
+                  setLinksValid(prev => ({ ...prev, telegram: false }));
+                }
                 setFields({
                   ...fields,
-                  contacts: { ...fields.contacts, telegramLink: e.target.value },
-                })
-              }
+                  contacts: { ...fields?.contacts, telegramLink: value },
+                });
+              }}
+              error={!linksValid?.telegram}
               title="Ссылка на чат в Telegram"
               textOpacity={50}
-              placeholder="Прикрепить"
+              placeholder="https://t.me/username"
               placeholderOpacity
-              bluePlaceholder
+              className="placeholder:text-[9px]"
             />
             <StyledInput
               isBorder
               id={11}
               country={fields?.contacts?.country || 'Россия'}
               value={fields?.contacts?.viberLink}
-              onChange={e =>
+              onChange={e => {
+                const { value } = e.target;
+                const pattern = /^https:\/\/www\.viber\.com\/viber:\/\/chat\?number=\+\d+$/;
+                if (!value || pattern.test(value)) {
+                  setLinksValid(prev => ({ ...prev, viber: true }));
+                } else {
+                  setLinksValid(prev => ({ ...prev, viber: false }));
+                }
                 setFields({
                   ...fields,
-                  contacts: { ...fields.contacts, viberLink: e.target.value },
-                })
-              }
+                  contacts: { ...fields?.contacts, viberLink: value },
+                });
+              }}
+              error={!linksValid?.viber}
               title="Ссылка на чат в Viber"
               textOpacity={50}
-              placeholder="Прикрепить"
+              placeholder="https://www.viber.com/viber://chat?number=+70000000000"
               placeholderOpacity
-              bluePlaceholder
+              className="placeholder:text-[9px]"
             />
             <StyledInput
               isBorder
@@ -734,6 +802,7 @@ export const ObjectForm = ({ object }) => {
               placeholderOpacity
               bluePlaceholder
             />
+
             <StyledInput
               id={15}
               country={fields?.contacts?.country || 'Россия'}

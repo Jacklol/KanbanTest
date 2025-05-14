@@ -37,23 +37,24 @@ export const PriceSettings = ({ data, type, priceDiscountAction, firstSector }) 
       },
     });
 
-  const setCurrentDiscountGroup = fields =>
+  const setCurrentDiscountGroup = fields => {
     setProfile({
       currentDiscountGroup: {
         ...currentDiscountGroup,
         ...fields,
       },
     });
+  };
 
-  const handleChange = async time => {
-    await setPriceRate(time);
+  const handleChange = time => {
+    setPriceRate(time);
     if (priceDiscountAction === 'price')
-      await setCurrentPriceGroup({ ...data?.rates?.find(item => item.type === time) });
+      setCurrentPriceGroup({ ...data?.rates?.find(item => item.type === time) });
     if (priceDiscountAction === 'action')
-      await setCurrentPromotionGroup({ ...data?.rates?.find(item => item.type === time) });
+      setCurrentPromotionGroup({ ...data?.rates?.find(item => item.type === time) });
     if (priceDiscountAction === 'discount')
-      await setCurrentDiscountGroup({ ...data?.rates?.find(item => item.type === time) });
-    await updateProfile();
+      setCurrentDiscountGroup({ ...data?.rates?.find(item => item.type === time) });
+    updateProfile();
   };
 
   return (
@@ -72,7 +73,7 @@ export const PriceSettings = ({ data, type, priceDiscountAction, firstSector }) 
           promotionInfo={promotionGroup?.rates?.find(item => item.type === 'DAY')}
           type="ДЕНЬ"
           checked={priceRate === 'DAY'}
-          onChange={async () => {
+          onChange={() => {
             handleChange('DAY');
           }}
         />
@@ -92,7 +93,7 @@ export const PriceSettings = ({ data, type, priceDiscountAction, firstSector }) 
           promotionInfo={promotionGroup?.rates?.find(item => item.type === 'TWHOUR')}
           type="СУТКИ"
           checked={priceRate === 'TWHOUR'}
-          onChange={async () => {
+          onChange={() => {
             handleChange('TWHOUR');
           }}
         />

@@ -1,0 +1,243 @@
+@charset "UTF-8";
+.sliderNews__image {
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
+}
+
+.home_page-hero {
+  position: relative;
+  max-height: px(290);
+}
+.home_page-hero .swiper-wrapper .swiper-slide {
+  /* &-active {
+    border: red solid 3px;
+  } */
+}
+.home_page-hero .swiper-wrapper .swiper-slide .swiper-youtube {
+  overflow: hidden;
+  height: px(290);
+}
+.home_page-hero .swiper-wrapper .swiper-slide .swiper-youtube video {
+  -o-object-fit: cover;
+     object-fit: cover;
+  height: 100%;
+  width: 100%;
+}
+.home_page-hero .swiper-pagination-bullets {
+  position: absolute;
+  bottom: px(10) !important;
+  gap: px(5);
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  z-index: 2;
+}
+.home_page-hero .swiper-pagination-bullets .swiper-pagination-bullet {
+  cursor: pointer;
+  margin: 0 !important;
+  width: px(6);
+  height: px(6);
+  border-radius: 100%;
+  background-color: #fff;
+  opacity: 1;
+  transition: all 0.3s;
+}
+.home_page-hero .swiper-pagination-bullets .swiper-pagination-bullet-active {
+  transition: all 0.3s;
+  background-color: #39ca1c;
+}
+.home_page-hero-popup {
+  padding-bottom: px(0);
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 50%;
+  max-width: 768px;
+  transform: translateX(-50%);
+  background-color: #fff;
+  z-index: 100;
+}
+.home_page-hero-popup.horizontal .home_page-hero-popup-overflow .search-menu-item-preferences-close svg g g path {
+  fill: #fff;
+}
+.home_page-hero-popup .home_page-hero-popup-overflow .search-menu-item-preferences-close {
+  z-index: 10;
+  background-color: transparent;
+}
+.home_page-hero-popup-overflow {
+  width: 100%;
+  overflow-y: auto;
+  position: absolute;
+  margin-right: px(10);
+  background-color: transparent;
+}
+.home_page-hero-popup-overflow::-webkit-scrollbar {
+  width: px(0);
+  background: transparent;
+}
+.home_page-hero-popup-overflow::-webkit-scrollbar-track {
+  background: transparent;
+}
+.home_page-hero-popup-overflow::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: px(2);
+}
+.home_page-hero-popup-overflow::-webkit-scrollbar-thumb:hover {
+  background: transparent;
+}
+.home_page-hero-popup .close-popup-line {
+  cursor: pointer;
+  width: 100%;
+  height: min(3.125vw, 24px);
+  position: relative;
+  z-index: 32;
+  background-color: #fff;
+  padding-top: min(3.125vw, 24px);
+  padding-bottom: px(10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.home_page-hero-popup .close-popup-line svg {
+  position: absolute;
+  z-index: 32;
+  width: min(9.375vw, 72px);
+  height: min(1.25vw, 9.6px);
+  z-index: 32;
+  transform: translateX(-50%);
+}
+.home_page-hero-popup-content {
+  margin-top: px(80);
+  height: 100%;
+  background-color: transparent;
+}
+.home_page-hero-popup-content h3 {
+  font-weight: 400;
+  padding-bottom: px(24);
+}
+.home_page-hero-popup-content.horizontal {
+  margin-top: 0;
+  background-color: #000;
+}
+.home_page-hero-popup-content.horizontal .search-menu-item-preferences-close {
+  z-index: 121;
+}
+.home_page-hero-popup-content.horizontal .search-menu-item-preferences-close .icon {
+  margin: 20px;
+}
+.home_page-hero-popup-content.horizontal .swiper {
+  width: calc(100% - px(40));
+  height: 100%;
+  max-height: 100%;
+}
+.home_page-hero-popup-content.horizontal .swiper .swiper-wrapper .swiper-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.home_page-hero-popup-content.horizontal .swiper .swiper-wrapper .swiper-slide .slider__image {
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+@media (max-height: 526px) {
+  .home_page-hero-popup-content.horizontal .swiper .swiper-wrapper .swiper-slide .slider__image {
+    height: 100%;
+  }
+}
+.home_page-hero-popup-content.horizontal .swiper .swiper-wrapper .swiper-slide .slider__image_maps {
+  width: px(141);
+  height: px(215);
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+@media (max-height: 526px) {
+  .home_page-hero-popup-content.horizontal .swiper .swiper-wrapper .swiper-slide .slider__image_maps {
+    height: 100%;
+  }
+}
+.home_page-hero-popup-content.horizontal .swiper .swiper-wrapper .swiper-slide .swiper-youtube {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.home_page-hero-popup-content.horizontal .swiper .swiper-wrapper .swiper-slide .swiper-youtube video {
+  width: 100%;
+  max-width: px(280);
+  height: 100%;
+  max-height: px(253);
+}
+.home_page-hero-popup-content.horizontal .popup-arrow-prev {
+  position: absolute;
+  color: #fff;
+  width: px(15);
+  height: px(15);
+  left: px(2.5);
+}
+.home_page-hero-popup-content.horizontal .popup-arrow-prev::after {
+  content: "←";
+  font-size: px(10);
+  line-height: px(10);
+}
+.home_page-hero-popup-content.horizontal .popup-arrow-next {
+  position: absolute;
+  color: #fff;
+  width: px(15);
+  height: px(15);
+  right: px(2.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.home_page-hero-popup-content.horizontal .popup-arrow-next::after {
+  content: "→";
+  font-size: px(10);
+  line-height: px(10);
+}
+.home_page-hero-popup-content h3 {
+  font-size: px(32);
+  line-height: px(43);
+  font-weight: 300;
+  margin-bottom: px(23);
+  padding: 0 px(15);
+}
+.home_page-hero-popup-content img {
+  width: 100%;
+}
+
+.swiper-button-prev {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: px(25);
+  background-color: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  color: white;
+  height: 100%;
+}
+
+.swiper-button-next {
+  position: absolute;
+  top: 50%;
+  right: px(0);
+  transform: translateY(-50%);
+  z-index: 2;
+  width: px(25);
+  height: 100%;
+  background-color: transparent;
+  cursor: pointer;
+  color: white;
+}/*# sourceMappingURL=slider-news.css.map */

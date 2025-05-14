@@ -5,7 +5,7 @@
 /* eslint-disable no-shadow */
 /* eslint-disable unicorn/no-useless-spread */
 /* eslint-disable sonarjs/no-duplicate-string */
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { updatePromotion } from '../../../../../../../actions/section-promotion';
@@ -14,6 +14,7 @@ import { Picker } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
 import { CustomPromotionRate } from '../custom-promotion-rate';
+import { calculatePriceWithPromotion } from '../price-rate/price-rate';
 import { PromotionPeriod } from '../promotion-period';
 
 export const PromotionInfo = ({ locationType, setPromotion, priceInfo }) => {
@@ -29,6 +30,52 @@ export const PromotionInfo = ({ locationType, setPromotion, priceInfo }) => {
     setData: setProfile,
   } = useProfile();
 
+  const dispatchCurrentPromotionGroup = newPromotionGroup => {
+    const {
+      id,
+      type,
+      periodStart,
+      periodEnd,
+      isCaught,
+      caughtValue,
+      isWithoutNorm,
+      withoutNormValue,
+      isWithNorm,
+      withNormValue,
+      isHelp,
+      helpValue,
+      cost,
+      objectPeriodStart,
+      objectperiodEnd,
+      sectionGroupId,
+      customRates,
+    } = newPromotionGroup;
+    dispatch(
+      updatePromotion({
+        data: {
+          id,
+          type,
+          periodStart,
+          periodEnd,
+          isCaught,
+          caughtValue,
+          isWithoutNorm,
+          withoutNormValue,
+          isWithNorm,
+          withNormValue,
+          isHelp,
+          helpValue,
+          cost,
+          objectPeriodStart,
+          objectperiodEnd,
+          sectionGroupId,
+          customRates,
+        },
+        id: currentPromotionGroup.id,
+      }),
+    );
+  };
+
   const LocationCustomRates = useMemo(
     () =>
       locations?.find(location => location.id === selectedLocationId)?.customRates ||
@@ -36,16 +83,7 @@ export const PromotionInfo = ({ locationType, setPromotion, priceInfo }) => {
     [locations, selectedLocationId],
   );
 
-  const setCurrentPromotionGroup = fields =>
-    setProfile({
-      currentPromotionGroup: {
-        ...currentPromotionGroup,
-        ...fields,
-      },
-    });
-
   const {
-    id,
     type,
     periodStart,
     periodEnd,
@@ -60,14 +98,80 @@ export const PromotionInfo = ({ locationType, setPromotion, priceInfo }) => {
     cost,
     objectPeriodStart,
     objectperiodEnd,
-    sectionGroupId,
-    customRates,
   } = currentPromotionGroup || {};
 
   const currentCustomRates = useMemo(
     () => LocationCustomRates.filter(cr => cr.type === type),
     [LocationCustomRates, type],
   );
+
+  const setCurrentPromotionGroup = fields => {
+    let newCurrentPromotionGroup = {
+      ...currentPromotionGroup,
+      ...fields,
+    };
+
+    let updatedCustomRates = newCurrentPromotionGroup.customRates || [];
+
+    for (const currentCustomRate of currentCustomRates) {
+      if (!updatedCustomRates.some(customRate => customRate.name === currentCustomRate.name)) {
+        updatedCustomRates = [
+          ...updatedCustomRates,
+          {
+            customRateId: currentCustomRate.id,
+            name: currentCustomRate.name,
+            value: '0%',
+            checked: false,
+          },
+        ];
+      }
+    }
+
+    updatedCustomRates = updatedCustomRates.filter(customRate =>
+      currentCustomRates.some(currentCustomRate => currentCustomRate.name === customRate.name),
+    );
+
+    newCurrentPromotionGroup = {
+      ...newCurrentPromotionGroup,
+      customRates: updatedCustomRates,
+    };
+
+    dispatchCurrentPromotionGroup(newCurrentPromotionGroup);
+
+    setPromotion(
+      calculatePriceWithPromotion(
+        newCurrentPromotionGroup,
+        newCurrentPromotionGroup.cost,
+        priceInfo,
+      ),
+    );
+
+    setProfile({
+      locations: locations.map(location => {
+        if (location.id === selectedLocationId) {
+          return {
+            ...location,
+            promotions: location.promotions.map(promotion => {
+              if (promotion.id === newCurrentPromotionGroup.groupId) {
+                return {
+                  ...promotion,
+                  rates: promotion.rates.map(rate => {
+                    if (rate.id === currentPromotionGroup.id) {
+                      return newCurrentPromotionGroup;
+                    }
+                    return rate;
+                  }),
+                };
+              }
+              return promotion;
+            }),
+          };
+        }
+        return location;
+      }),
+      currentPromotionGroup: newCurrentPromotionGroup,
+    });
+  };
 
   const tariffForFirstGuest = [
     {
@@ -112,218 +216,6 @@ export const PromotionInfo = ({ locationType, setPromotion, priceInfo }) => {
     },
   ];
 
-  useEffect(() => {
-    if (currentPromotionGroup)
-      dispatch(
-        updatePromotion({
-          data: {
-            id,
-            type,
-            periodStart,
-            periodEnd,
-            isCaught,
-            caughtValue,
-            isWithoutNorm,
-            withoutNormValue,
-            isWithNorm,
-            withNormValue,
-            isHelp,
-            helpValue,
-            cost,
-            objectPeriodStart,
-            objectperiodEnd,
-            sectionGroupId,
-            customRates,
-          },
-          id: currentPromotionGroup.id,
-        }),
-      );
-  }, [currentPromotionGroup]);
-
-  useEffect(() => {
-    setProfile({
-      currentPromotionGroup: {
-        ...currentPromotionGroup,
-      },
-    });
-  }, []);
-
-  useEffect(() => {
-    // eslint-disable-next-line no-restricted-syntax
-    for (const currentCustomRate of currentCustomRates) {
-      if (
-        customRates.filter(customRate => customRate.name === currentCustomRate.name).length === 0
-      ) {
-        setCurrentPromotionGroup({
-          customRates: [
-            ...customRates,
-            {
-              customRateId: currentCustomRate.id,
-              name: currentCustomRate.name,
-              value: '0%',
-              checked: false,
-            },
-          ],
-        });
-      }
-    }
-    if (Array.isArray(customRates)) {
-      // eslint-disable-next-line no-restricted-syntax
-      for (const customRate of customRates) {
-        if (
-          currentCustomRates.filter(currentCustomRate => currentCustomRate.name === customRate.name)
-            .length === 0
-        ) {
-          const index = customRates.indexOf(customRate);
-          setCurrentPromotionGroup({
-            customRates: [...customRates.slice(0, index), ...customRates.slice(index + 1)],
-          });
-        }
-      }
-    }
-  }, [currentCustomRates, customRates]);
-
-  useEffect(() => {
-    if (setPromotion) {
-      const promo = [];
-      // поймал-отпусти
-      if (priceInfo?.isCaught && priceInfo?.caughtValue !== '0' && priceInfo?.caughtValue) {
-        if (isCaught && caughtValue && caughtValue !== '0%') {
-          promo.push(
-            +priceInfo.caughtValue * ((100 - +caughtValue.slice(0, -1)) / 100) +
-              (priceInfo?.cost !== '0' && priceInfo?.cost
-                ? +priceInfo?.cost * (cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1)
-                : 0),
-          );
-        } else {
-          promo.push(
-            +priceInfo.caughtValue +
-              (priceInfo?.cost !== '0' && priceInfo?.cost
-                ? +priceInfo?.cost * (cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1)
-                : 0),
-          );
-        }
-      }
-      // помощник
-      if (priceInfo?.isHelp && priceInfo?.helpValue !== '0' && priceInfo?.helpValue) {
-        if (isHelp && helpValue && helpValue !== '0%') {
-          promo.push(
-            +priceInfo.helpValue * ((100 - +helpValue.slice(0, -1)) / 100) +
-              (priceInfo?.cost !== '0' && priceInfo?.cost
-                ? +priceInfo?.cost * (cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1)
-                : 0),
-          );
-        } else {
-          promo.push(
-            +priceInfo.helpValue +
-              (priceInfo?.cost !== '0' && priceInfo?.cost
-                ? +priceInfo?.cost * (cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1)
-                : 0),
-          );
-        }
-      }
-      // без нормы
-      if (
-        priceInfo?.isWithoutNorm &&
-        priceInfo?.withoutNormValue !== '0' &&
-        priceInfo?.withoutNormValue
-      ) {
-        if (isWithoutNorm && withoutNormValue && withoutNormValue !== '0%') {
-          promo.push(
-            +priceInfo.withoutNormValue * ((100 - +withoutNormValue.slice(0, -1)) / 100) +
-              (priceInfo?.cost !== '0' && priceInfo?.cost
-                ? +priceInfo?.cost * (cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1)
-                : 0),
-          );
-        } else {
-          promo.push(
-            +priceInfo.withoutNormValue +
-              (priceInfo?.cost !== '0' && priceInfo?.cost
-                ? +priceInfo?.cost * (cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1)
-                : 0),
-          );
-        }
-      }
-      // с нормой
-      if (priceInfo?.isWithNorm && priceInfo?.withNormValue !== '0' && priceInfo?.withNormValue) {
-        if (isWithNorm && withNormValue && withNormValue !== '0%') {
-          promo.push(
-            +priceInfo.withNormValue * ((100 - +withNormValue.slice(0, -1)) / 100) +
-              (priceInfo?.cost !== '0' && priceInfo?.cost
-                ? +priceInfo?.cost * (cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1)
-                : 0),
-          );
-        } else {
-          promo.push(
-            +priceInfo.withNormValue +
-              (priceInfo?.cost !== '0' && priceInfo?.cost
-                ? +priceInfo?.cost * (cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1)
-                : 0),
-          );
-        }
-      }
-      // custom
-      if (customRates) {
-        for (const cr of customRates) {
-          if (
-            priceInfo?.customRates?.find(item => item.name === cr.name)?.checked &&
-            priceInfo?.customRates?.find(item => item.name === cr.name)?.value !== '0' &&
-            priceInfo?.customRates?.find(item => item.name === cr.name)?.value
-          ) {
-            if (cr.checked && cr.value && cr.value !== '0%') {
-              promo.push(
-                +priceInfo?.customRates?.find(item => item.name === cr.name)?.value *
-                  ((100 - +cr.value.slice(0, -1)) / 100) +
-                  (priceInfo?.cost !== '0' && priceInfo?.cost
-                    ? +priceInfo?.cost *
-                      (cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1)
-                    : 0),
-              );
-            } else {
-              promo.push(
-                +priceInfo?.customRates?.find(item => item.name === cr.name)?.value +
-                  (priceInfo?.cost !== '0' && priceInfo?.cost
-                    ? +priceInfo?.cost *
-                      (cost && cost !== '0%' ? (100 - +cost.slice(0, -1)) / 100 : 1)
-                    : 0),
-              );
-            }
-          }
-        }
-      }
-      if (
-        priceInfo?.cost !== '0' &&
-        priceInfo?.cost &&
-        !priceInfo?.isCaught &&
-        !priceInfo?.isHelp &&
-        !priceInfo?.isWithNorm &&
-        !priceInfo?.isWithoutNorm &&
-        // проверить
-        Math?.min(...priceInfo?.customRates.map(cr => Number(cr.checked && Number(cr.value)))) === 0
-      ) {
-        if (cost && cost !== '0%') {
-          promo.push(+priceInfo.cost * ((100 - +cost.slice(0, -1)) / 100));
-        } else {
-          promo.push(+priceInfo.cost);
-        }
-      }
-      if (promo?.length > 0) setPromotion(Math.min(...promo));
-      else setPromotion(0);
-    }
-  }, [
-    cost,
-    helpValue,
-    withoutNormValue,
-    withNormValue,
-    caughtValue,
-    isCaught,
-    isHelp,
-    isWithNorm,
-    isWithoutNorm,
-    JSON.stringify(customRates),
-    JSON.stringify(priceInfo),
-  ]);
-
   return (
     <>
       <div style={{ marginBottom: px(20) }}>
@@ -332,10 +224,15 @@ export const PromotionInfo = ({ locationType, setPromotion, priceInfo }) => {
             Период
           </p>
           <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-            Указать время работы
+            Указать время действия
           </p>
         </div>
-        <PromotionPeriod start={periodStart} end={periodEnd} />
+        <PromotionPeriod
+          dispatchFunction={dispatchCurrentPromotionGroup}
+          priceInfo={priceInfo}
+          start={periodStart}
+          end={periodEnd}
+        />
       </div>
       <div>
         {locationType === 'FISHING' && (
@@ -492,7 +389,9 @@ export const PromotionInfo = ({ locationType, setPromotion, priceInfo }) => {
                       data={{
                         helpValue: interestData.interest,
                       }}
-                      onChange={({ helpValue }) => setCurrentPromotionGroup({ helpValue })}
+                      onChange={({ helpValue }) => {
+                        setCurrentPromotionGroup({ helpValue });
+                      }}
                       value={helpValue || '0%'}
                       button
                       isLine
@@ -501,17 +400,28 @@ export const PromotionInfo = ({ locationType, setPromotion, priceInfo }) => {
                 </div>
               ))}
               {currentCustomRates?.map((item, index) => (
-                <CustomPromotionRate key={item.id} customRate={item} index={index} />
+                <CustomPromotionRate
+                  setCurrentPromotionGroup={setCurrentPromotionGroup}
+                  key={item.id}
+                  customRate={item}
+                  index={index}
+                />
               ))}
               <div style={{ paddingTop: px(26) }}>
                 <p style={{ fontSize: px(20), lineHeight: px(26) }} className="font-normal">
                   Период
                 </p>
                 <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-                  Указать время работы
+                  Указать время
                 </p>
               </div>
-              <PromotionPeriod start={objectPeriodStart} end={objectperiodEnd} object />
+              <PromotionPeriod
+                dispatchFunction={dispatchCurrentPromotionGroup}
+                priceInfo={priceInfo}
+                start={objectPeriodStart}
+                end={objectperiodEnd}
+                object
+              />
             </div>
           </>
         )}
@@ -570,7 +480,9 @@ export const PromotionInfo = ({ locationType, setPromotion, priceInfo }) => {
               data={{
                 cost: interestData.interest,
               }}
-              onChange={({ cost }) => setCurrentPromotionGroup({ cost })}
+              onChange={({ cost }) => {
+                setCurrentPromotionGroup({ cost });
+              }}
               value={cost || '0%'}
               button
               isLine

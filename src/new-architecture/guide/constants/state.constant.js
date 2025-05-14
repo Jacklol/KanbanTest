@@ -11,7 +11,7 @@ export const INITIAL_STATE = {
     regulations: '',
     program: '',
     tournamentType: [],
-    participantType: [],
+    participantsType: [],
     standings: [],
     discipline: [],
     direction: [],

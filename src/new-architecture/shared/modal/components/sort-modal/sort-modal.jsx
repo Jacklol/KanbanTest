@@ -27,7 +27,7 @@ export const SortModal = ({ options, closeButton, title, onChange, show, onClose
       {closeButton && show && (
         <div className="scrollable-container fixed top-[0] z-[101] h-full w-full max-w-[768px] bg-white">
           <div
-            className="absolute z-[22]"
+            className="fixed z-[22]"
             style={{ top: px(19), right: px(28) }}
             onClick={onClose}
             aria-hidden
@@ -37,10 +37,12 @@ export const SortModal = ({ options, closeButton, title, onChange, show, onClose
           <div
             className="relative text-center"
             style={{
+              zIndex: 21,
               paddingTop: px(22),
               paddingBottom: px(12),
-              borderBottom: '1px solid #B1B1B1',
-              marginBottom: px(19),
+              position: 'fixed',
+              width: '100%',
+              backgroundColor: 'white',
               fontSize: px(20),
               lineHeight: px(26),
             }}
@@ -49,7 +51,13 @@ export const SortModal = ({ options, closeButton, title, onChange, show, onClose
           </div>
           <div
             className="flex items-center justify-center"
-            style={{ fontSize: px(32), lineHeight: px(32), gap: px(10), paddingBottom: px(36) }}
+            style={{
+              fontSize: px(32),
+              lineHeight: px(32),
+              gap: px(10),
+              paddingBottom: px(36),
+              marginTop: px(79),
+            }}
           >
             <Icon type={TypesIcon.SORT} viewBox="0 0 25 25" width={px(25)} height={px(23.61)} />
             Сортировка
@@ -60,7 +68,7 @@ export const SortModal = ({ options, closeButton, title, onChange, show, onClose
               gap: px(39),
               paddingLeft: px(15),
               paddingRight: px(15),
-              paddingBottom: px(21),
+              paddingBottom: px(60),
             }}
           >
             {options?.map(item => (

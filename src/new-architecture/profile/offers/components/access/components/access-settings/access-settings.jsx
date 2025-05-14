@@ -1,5 +1,6 @@
 /* eslint-disable no-unsafe-optional-chaining */
 /* eslint-disable no-shadow */
+import { toZonedTime } from 'date-fns-tz';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
@@ -56,14 +57,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
     setData: setProfile,
   } = useProfile();
 
-  const setAllownaceGroup = payload => {
-    setProfile({
-      allowanceGroup: {
-        ...allowanceGroup,
-        ...payload,
-      },
-    });
-  };
+  const { timeZone } = object || {};
 
   const {
     payment,
@@ -73,57 +67,46 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
     weekends,
     refund0,
     refund50,
-    refund75,
-    refund100,
     openStart,
     openEnd,
     isOpen,
     isBlocked,
-    isPause,
-    pause,
     blockStart,
     blockEnd,
     prepayment,
-    isPrefDeparture,
-    prefDeparture,
-    placeNumber,
   } = allowanceGroup || {};
 
-  useEffect(() => {
-    if (allowanceGroup)
-      dispatch(
-        updateGroup({
-          data: {
-            payment,
-            booking,
-            discounts,
-            weekends,
-            workdays,
-            refund0: refund0 || '24',
-            refund50: refund50 || '48',
-            refund75: refund75 || '72',
-            refund100: refund100 || '120',
-            isOpen,
-            openStart,
-            openEnd,
-            isBlocked,
-            isPause,
-            pause,
-            prepayment,
-            blockStart,
-            blockEnd,
-            isPrefDeparture,
-            prefDeparture: prefDeparture || '1 час',
-            placeNumber,
-          },
-          id: allowanceGroup.id,
-        }),
-      );
-  }, [JSON.stringify(allowanceGroup)]);
+  const ISOToZonedTime = d => {
+    if (!d) {
+      return timeZone ? toZonedTime(new Date(), timeZone) : new Date();
+    }
+    return timeZone ? toZonedTime(d, timeZone) : new Date(d);
+  };
+
+  const zonedStart = ISOToZonedTime(openStart);
+
+  const zonedEnd = ISOToZonedTime(openEnd);
+  const zonedBlockStart = ISOToZonedTime(blockStart);
+  const zonedBlockEnd = ISOToZonedTime(blockEnd);
+
+  const updateAllowance = payload => {
+    dispatch(
+      updateGroup({
+        data: payload,
+        id: allowanceGroup.id,
+      }),
+    );
+    setProfile({
+      allowanceGroup: {
+        ...allowanceGroup,
+        ...payload,
+      },
+    });
+  };
 
   useEffect(() => {
     if (weekends.length === 0)
-      setAllownaceGroup({
+      updateAllowance({
         weekends: [false, false, false, false, false, false, false],
         workdays: [false, false, false, false, false, false, false],
       });
@@ -131,8 +114,8 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
 
   const minPrepayment = useMemo(() => {
     if (object?.subscriptions?.length === 0) return null;
-    return (
-      (object?.subscriptions?.[0]?.cooperationType === 'PREMIUM'
+    return `${
+      object?.subscriptions?.[0]?.cooperationType === 'PREMIUM'
         ? subscriptions?.find(subs => subs?.type === 'OBJECT_SUB')?.premiumStatus +
           (object?.subscriptions?.[0]?.feeType === 'CHECKING'
             ? subscriptions?.find(subs => subs?.type === 'OBJECT_SUB')?.checkingAccountFee
@@ -140,13 +123,13 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
         : subscriptions?.find(subs => subs?.type === 'OBJECT_SUB')?.defaultStatus +
           (object?.subscriptions?.[0]?.feeType === 'CHECKING'
             ? subscriptions?.find(subs => subs?.type === 'OBJECT_SUB')?.checkingAccountFee
-            : subscriptions?.find(subs => subs?.type === 'OBJECT_SUB')?.individualAccountFee)) + '%'
-    );
+            : subscriptions?.find(subs => subs?.type === 'OBJECT_SUB')?.individualAccountFee)
+    }%`;
   }, [JSON.stringify(subscriptions), JSON.stringify(object)]);
 
   useEffect(() => {
     if (!prepayment || prepayment < minPrepayment)
-      setAllownaceGroup({
+      updateAllowance({
         prepayment: minPrepayment,
       });
   }, []);
@@ -182,7 +165,15 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
       >
         {week.map((item, index) => (
           <div key={item.id} className="flex flex-col items-center" style={{ gap: px(20) }}>
-            <p style={{ fontSize: px(10), lineHeight: px(14) }}>{item.letter}</p>
+            <p
+              style={{
+                fontSize: px(15),
+                lineHeight: px(14),
+                fontWeight: index === 5 || index === 6 ? 500 : 300,
+              }}
+            >
+              {item.letter}
+            </p>
             <div>
               <Checkbox
                 checked={workdays[index] || false}
@@ -192,7 +183,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
                     workdays[index] = !workdays[index];
                     weekends[index] = false;
                   }
-                  setAllownaceGroup({ workdays, weekends });
+                  updateAllowance({ workdays, weekends });
                 }}
                 margin="0"
               />
@@ -220,7 +211,15 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
       >
         {week.map((item, index) => (
           <div key={item.id} className="flex flex-col items-center" style={{ gap: px(20) }}>
-            <p style={{ fontSize: px(10), lineHeight: px(14) }}>{item.letter}</p>
+            <p
+              style={{
+                fontSize: px(15),
+                lineHeight: px(14),
+                fontWeight: index === 5 || index === 6 ? 500 : 300,
+              }}
+            >
+              {item.letter}
+            </p>
             <div>
               <Checkbox
                 checked={weekends[index] || false}
@@ -230,7 +229,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
                     weekends[index] = !weekends[index];
                     workdays[index] = false;
                   }
-                  setAllownaceGroup({ workdays, weekends });
+                  updateAllowance({ workdays, weekends });
                 }}
                 margin="0"
               />
@@ -253,7 +252,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
             { label: 'Наличные', value: 'cash' },
           ]}
           value={payment}
-          onChange={payment => setAllownaceGroup({ payment })}
+          onChange={payment => updateAllowance({ payment })}
         />
       </div>
 
@@ -286,7 +285,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
             data={{
               prepayment: interestData.interest.slice(interestData.interest.indexOf(minPrepayment)),
             }}
-            onChange={({ prepayment }) => setAllownaceGroup({ prepayment })}
+            onChange={({ prepayment }) => updateAllowance({ prepayment })}
             value={{
               prepayment,
             }}
@@ -308,7 +307,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
         </p>
         <div className="flex items-center justify-between" style={{ marginBottom: px(15) }}>
           <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-            100 % возврат минус 5% от аванса
+            100% возврат минус 5% от аванса
           </p>
           <p
             style={{ fontSize: px(20), lineHeight: px(20) }}
@@ -320,7 +319,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
 
         <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
           <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-            75 % возврат за (часов)
+            75% возврат за (часов)
           </p>
           <p
             style={{ fontSize: px(20), lineHeight: px(20) }}
@@ -332,7 +331,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
 
         <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
           <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-            50 % возврат за (часов)
+            50% возврат за (часов)
           </p>
           <p
             style={{ fontSize: px(20), lineHeight: px(20) }}
@@ -340,17 +339,17 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
             onClick={() => setShowFiftyPicker(true)}
             aria-hidden
           >
-            {refund50 || '48'}
+            {refund50 || '24'}
           </p>
           <Picker
             singleItem
-            title="50 % возврат"
+            title="50% возврат"
             show={showFiftyPicker}
             onClose={() => setShowFiftyPicker(false)}
             data={{
               refund50: hoursNumber.hoursNumber,
             }}
-            onChange={({ refund50 }) => setAllownaceGroup({ refund50 })}
+            onChange={({ refund50 }) => updateAllowance({ refund50 })}
             value={{
               refund50,
             }}
@@ -361,7 +360,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
 
         <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
           <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-            0 % возврат за менее (часов)
+            0% возврат за менее (часов)
           </p>
           <p
             style={{ fontSize: px(20), lineHeight: px(20) }}
@@ -373,13 +372,13 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
           </p>
           <Picker
             singleItem
-            title="0 % возврат"
+            title="0% возврат"
             show={showZeroPicker}
             onClose={() => setShowZeroPicker(false)}
             data={{
               refund0: hoursNumber.hoursNumber,
             }}
-            onChange={({ refund0 }) => setAllownaceGroup({ refund0 })}
+            onChange={({ refund0 }) => updateAllowance({ refund0 })}
             value={{
               refund0,
             }}
@@ -390,7 +389,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
 
         <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
           <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-            100 % при отказе в заезде
+            100% при отказе в заезде
           </p>
           <div style={{ paddingRight: px(8) }}>
             <div
@@ -421,7 +420,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
               { label: 'Купоны', value: 'ticket' },
             ]}
             value={discounts}
-            onChange={discounts => setAllownaceGroup({ discounts })}
+            onChange={discounts => updateAllowance({ discounts })}
           />
         </div>
       ) : (
@@ -440,7 +439,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
                   { label: 'Подарочные сертификаты', value: 'cert' },
                 ]}
                 value={discounts}
-                onChange={discounts => setAllownaceGroup({ discounts })}
+                onChange={discounts => updateAllowance({ discounts })}
               />
             </div>
 
@@ -495,7 +494,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
             { label: 'Книжка спортсмена', value: 'book' },
           ]}
           value={booking}
-          onChange={booking => setAllownaceGroup({ booking })}
+          onChange={booking => updateAllowance({ booking })}
         />
       </div>
 
@@ -504,8 +503,9 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
         subTitle="Меняйте период в зависимости от задач, условий, погоды и сезона:"
         description="Открыть"
         checked={isOpen}
-        start={openStart}
-        end={openEnd}
+        start={zonedStart}
+        end={zonedEnd}
+        updateAllowance={updateAllowance}
       />
 
       <AccessSettingsTime
@@ -513,12 +513,13 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
         subTitle="Вы можете временно заблокировать просмотр и бронирование, в связи с возникшими обстоятельствами"
         description="Заблокировать"
         checked={isBlocked}
-        start={blockStart}
-        end={blockEnd}
+        start={zonedBlockStart}
+        end={zonedBlockEnd}
+        updateAllowance={updateAllowance}
         block
       />
 
-      <AccessSettingsPeriod />
+      <AccessSettingsPeriod updateAllowance={updateAllowance} />
 
       {free && +number !== 0 && (
         <div style={{ marginBottom: px(19) }}>
@@ -527,8 +528,8 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
             style={{ fontSize: px(15), lineHeight: px(20), marginBottom: px(19) }}
             className="font-normal"
           >
-            Установите допуск к бронированию мест на FREE ZONE. Увеличивайте или уменьшайте их
-            относительно продаж
+            Установите допуск к бронированию мест на FREE ZONE и ICE ZONE. Увеличивайте или
+            уменьшайте их относительно продаж
           </p>
           <div
             className="flex justify-between"
@@ -544,7 +545,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
             value={placeNum}
             snapRange={0}
             onChange={preferredDistance => {
-              setAllownaceGroup({ placeNumber: preferredDistance });
+              updateAllowance({ placeNumber: preferredDistance });
               setPlaceNum(preferredDistance);
             }}
           />

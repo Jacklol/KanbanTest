@@ -1,0 +1,51 @@
+.range-slider__track {
+  height: px(2);
+  position: relative;
+  margin: px(13.5) 0;
+  width: 100%;
+}
+.range-slider__track:before {
+  position: absolute;
+  display: block;
+  content: "";
+  left: px(8.5);
+  right: px(8.5);
+  top: 0;
+  bottom: 0;
+  background-color: #fc0303;
+}
+.range-slider__holder {
+  display: flex;
+  flex-flow: column wrap;
+  justify-content: center;
+  align-items: center;
+}
+.range-slider__knob {
+  width: px(17);
+  height: px(29);
+  border-radius: px(17);
+  background-color: #fc0303;
+  top: px(-13.5);
+  position: absolute;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.range-slider__knob:after {
+  display: block;
+  content: "";
+  position: absolute;
+  width: px(2);
+  height: px(12);
+  background-color: white;
+}
+.range-slider__knob--grey {
+  background-color: #707070;
+  opacity: 0.3;
+}
+.range-slider__mark {
+  width: px(2);
+  height: px(12);
+  background-color: #fc0303;
+}/*# sourceMappingURL=range-slider.css.map */

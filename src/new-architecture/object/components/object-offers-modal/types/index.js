@@ -33,6 +33,15 @@ export const landscape = [
   { label: LandscapeLocalization.LOWLAND, value: 'lowland' },
 ];
 
+export const shore = [
+  { label: 'FREE ZONE', value: 'free' },
+  { label: 'ЗИМНЯЯ СО ЛЬДА', value: 'winterFromIce' },
+  { label: 'Мостик', value: 'bridge' },
+  { label: 'Понтон', value: 'pontoon' },
+  { label: 'Английский берег', value: 'english' },
+  { label: 'Дикий берег', value: 'wild' },
+];
+
 export const conditionsSector = [
   { id: 1, label: FishingConditionsLocalization.PARKING, value: 'parking' },
   { id: 2, label: FishingConditionsLocalization.ELECTRICITY, value: 'electricity' },
@@ -43,12 +52,12 @@ export const conditionsSector = [
 ];
 
 export const sectorsLoacationFishing = [
-  { label: 'Навес, шатер, зонт,...', value: 'tent' },
+  { label: 'Навес, шатер, зонт, ...', value: 'tent' },
   { label: 'Беседка', value: 'alcove' },
   { label: 'Домик', value: 'house' },
   { label: 'Эко-Домик', value: 'ecoHouse' },
   { label: 'Вагончик', value: 'trailer' },
-  { label: 'Сафари - тент,лодж,...', value: 'safari' },
+  { label: 'Сафари - тент, лодж, ...', value: 'safari' },
   { label: 'Коттедж', value: 'cottage' },
   { label: 'Баня, сауна, ...', value: 'bath' },
 ];
@@ -59,8 +68,8 @@ export const sectorsLoacationRest = [
   { label: 'Домик', value: 'house' },
   { label: 'Эко - Домик', value: 'ecoHouse' },
   { label: 'Беседка', value: 'alcovObject' },
-  { label: 'Сафари - тент,лодж,...', value: 'safariTent' },
-  { label: 'Баня,сауна,...', value: 'bath' },
+  { label: 'Сафари - тент, лодж, ...', value: 'safariTent' },
+  { label: 'Баня, сауна, ...', value: 'bath' },
 ];
 
 export const disciplines = [

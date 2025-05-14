@@ -51,33 +51,28 @@ export const ClubCardsPage = () => {
     () => (cards ? cards.filter(card => card.deletedAt === null)?.sort(sortOption.cb) : []),
     [cards, sortOption, cardHolderId],
   );
+
   const sortedClubCardHolders = useMemo(() => {
-    /*     if (sortOption.id === 2) {
-      return sortedCards[activeIndex]?.ClubCardHolders?.sort(
-        sortOption.cb,
-      );
-    } */
-    if (sortOption.id === 5) {
-      return sortedCards[activeIndex]?.ClubCardHolders.filter(c => c?.blockedUntill !== null).sort(
-        sortOption.cb,
-      );
-    }
-    if (sortOption.id === 6) {
-      return sortedCards[activeIndex]?.ClubCardHolders.filter(c => c?.deletedAt !== null).sort(
-        sortOption.cb,
-      );
-    }
-    if (sortOption.id === 7) {
-      return sortedCards[activeIndex]?.ClubCardHolders.filter(c => c?.deletedAt !== null)
-        .filter(c => new Date(c?.openUntill) < new Date())
-        .sort(sortOption.cb);
-    }
-    return (
-      sortedCards[activeIndex]?.ClubCardHolders.filter(c => c.deletedAt === null)?.sort(
-        sortOption.cb,
-      ) ?? []
-    );
-  }, [cards, activeIndex, sortOption, cardHolderId]);
+    const holders = sortedCards[activeIndex]?.ClubCardHolders || [];
+
+    const filters = {
+      5: c => c.blockedUntill !== null,
+      6: c => c.deletedAt !== null,
+      7: c => c.deletedAt !== null && new Date(c.openUntill) < new Date(),
+      default: c => c.deletedAt === null,
+    };
+
+    const filterFn = filters[sortOption.id] || filters.default;
+
+    return holders
+      .filter(element => filterFn(element))
+      .sort(sortOption.cb)
+      .map(item => ({
+        ...item,
+        activeDate: sortedCards[activeIndex].activeDate,
+        eventId: sortedCards[activeIndex].eventId,
+      }));
+  }, [sortedCards, activeIndex, sortOption]);
 
   const slider = useMemo(
     () =>
@@ -94,6 +89,7 @@ export const ClubCardsPage = () => {
       })),
     [sortedCards, cardHolderId],
   );
+
   useEffect(() => {
     if (activeId) {
       dispatch(getCards({ eventId: activeId }));
@@ -131,7 +127,7 @@ export const ClubCardsPage = () => {
               <div
                 className="w-full"
                 style={{
-                  padding: `${px(16)} ${px(15)} ${px(0)} ${px(15)}`,
+                  paddingTop: px(16),
                 }}
               >
                 <FooterSlider
@@ -201,12 +197,13 @@ export const ClubCardsPage = () => {
                     <LoyaltyCard
                       key={item?.id}
                       data={{
+                        activeDate: item.activeDate,
                         location:
                           item?.profile?.town || ('' && item?.profile?.country) || ''
                             ? `${item?.profile?.town || ''}, ${item?.profile?.country || ''}`
                             : `${item?.profile?.town || ''}${item?.profile?.country || ''}`,
                         profileId: item?.profileId?.toString(),
-                        profileName: `${item?.profile?.name} ${item?.profile?.surname}` ,
+                        profileName: `${item?.profile?.name} ${item?.profile?.surname}`,
                         profileLogo: item?.profile?.avatar?.url,
                         createdAt: standartDate(item?.createdAt),
                         openUntill: standartDate(item?.openUntill),
@@ -215,7 +212,10 @@ export const ClubCardsPage = () => {
                       }}
                       type="Classic"
                       onChangeCardId={() => {
-                        setActiveCardView(sortedCards?.[activeIndex]);
+                        setActiveCardView({
+                          ...sortedCards?.[activeIndex],
+                          profileName: `${item?.profile?.name} ${item?.profile?.surname}`,
+                        });
                         setCardHolderId(item);
                         setShowCardTypeView(true);
                       }}
@@ -282,6 +282,7 @@ export const ClubCardsPage = () => {
           showCardTypeView={showCardTypeView}
           setShowCardTypeView={setShowCardTypeView}
           data={activeCardView}
+          event={event}
           cardHolderId={cardHolderId}
           setCardHolderId={setCardHolderId}
         />

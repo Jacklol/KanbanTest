@@ -2,6 +2,7 @@ import { ImgLogoHeader } from '@components/header-component/img-logo-header';
 import { isFunction } from 'lodash';
 import React from 'react';
 import { useNavigate } from 'react-router';
+
 import { attachmentTypes } from '@/new-architecture/constants/types';
 
 export const SearchInputResultsItem = ({
@@ -11,6 +12,7 @@ export const SearchInputResultsItem = ({
   setShowSearch,
   handler,
   sport,
+  type,
 }) => {
   const navigate = useNavigate();
 
@@ -18,16 +20,17 @@ export const SearchInputResultsItem = ({
     <div
       className="search-input-results-item-container"
       onClick={() => {
-        if (!sport) setShowSearch(false);
-
         if (isFunction(handler)) {
           handler(object.id);
           return;
         }
+
         if (!sport) {
-          if (object?.event_contacts) navigate(`/object/${object?.id}`);
-          if (object?.competition_cabinet_contacts) navigate(`/competition/${object?.id}`);
-          if (object?.guide_cabinet_contacts) navigate(`/guide/${object?.id}`);
+          if (type === 'events') navigate(`/object/${object?.id}`);
+          if (type === 'competitions') navigate(`/competition/${object?.id}`);
+          if (type === 'guides') navigate(`/guide/${object?.id}`);
+          if (type === 'reservations') navigate(`/guide/${object?.id}`);
+          setShowSearch(false);
         }
       }}
       aria-hidden

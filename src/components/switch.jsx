@@ -35,5 +35,3 @@ export const Switch = ({ className, toggle = false, setToggle, disabled = false 
     />
   </motion.div>
 );
-
-export default Switch;

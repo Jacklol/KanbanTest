@@ -24,6 +24,7 @@ import {
   LocationTypes,
   paymentTypes,
   recreationalServices,
+  shore,
   typesOfAquaZones,
   typesOfFish,
   typesOfFishingDestinations,
@@ -41,6 +42,7 @@ const BookingCharacteristics = ({
   schemas = [],
   locationType = null,
   characteristics = {},
+  reservation,
 }) => {
   const [showCharacteristics, setShowCharacteristics] = useState(true);
 
@@ -51,6 +53,11 @@ const BookingCharacteristics = ({
   const landscapeItems = useMemo(
     () => landscape.filter(item => characteristics?.landscape?.includes(item?.value)),
     [characteristics?.landscape],
+  );
+
+  const shoreItems = useMemo(
+    () => shore.filter(item => characteristics?.place?.includes(item?.value)),
+    [characteristics?.place],
   );
 
   const conditionsItems = useMemo(
@@ -181,53 +188,62 @@ const BookingCharacteristics = ({
   );
 
   const tariffItems = useMemo(() => {
-    const priceRate = characteristics?.priceRate;
+    if (!reservation) return [];
 
-    if (typeof priceRate !== 'object') {
-      return [];
-    }
-
+    const { priceRate, isCaught, isHelp, isWithoutNorm, isWithNorm, customRates } = reservation;
     const rates = [];
 
-    if (priceRate?.isCaught === true) {
-      rates.push({ value: PriceRateTypes.IS_CAUGHT, label: PriceRatesLocalization.IS_CAUGHT });
-    }
-    if (priceRate?.isHelp === true) {
-      rates.push({ value: PriceRateTypes.IS_HELP, label: PriceRatesLocalization.IS_HELP });
-    }
-    if (priceRate?.isWithoutNorm === true) {
+    if (isCaught)
       rates.push({
-        value: PriceRateTypes.IS_WITHOUT_NORM,
+        value: priceRate.caughtValue,
+        label: PriceRatesLocalization.IS_CAUGHT,
+        checkBox: false,
+      });
+
+    if (isHelp)
+      rates.push({
+        value: priceRate.helpValue,
+        label: PriceRatesLocalization.IS_HELP,
+        checkBox: false,
+      });
+
+    if (isWithoutNorm)
+      rates.push({
+        value: priceRate.withoutNormValue,
         label: PriceRatesLocalization.IS_WITHOUT_NORM,
+        checkBox: false,
       });
-    }
-    if (priceRate?.withNormValue === true) {
+
+    if (isWithNorm)
       rates.push({
-        value: PriceRateTypes.IS_WITH_NORM,
+        value: priceRate.withNormValue,
         label: PriceRatesLocalization.IS_WITH_NORM,
+        checkBox: false,
       });
-    }
 
     // eslint-disable-next-line unicorn/no-array-for-each
-    priceRate?.customRates?.forEach(rate => {
+    customRates?.forEach(rate => {
       if (rate.checked) {
-        rates.push({ value: rate?.customRateId, label: rate?.name });
+        rates.push({ value: rate?.value, label: rate?.name, checkBox: false });
       }
     });
 
-    if (priceRate?.cost?.length > 0 && priceRate?.cost !== '0') {
-      rates.push({ label: PriceRatesLocalization.COST, value: priceRate?.cost, checkBox: false });
-    }
+    if (priceRate.cost && priceRate.cost !== '0')
+      rates.push({
+        label: PriceRatesLocalization.COST,
+        value: priceRate.cost,
+        checkBox: false,
+      });
 
-    if (priceRate?.deposit?.length > 0 && priceRate?.deposit !== '0') {
+    if (priceRate.deposit && priceRate.deposit !== '0') {
       rates.push({
         label: PriceRatesLocalization.DEPOSIT,
-        value: priceRate?.deposit,
+        value: priceRate.deposit,
         checkBox: false,
       });
     }
 
-    if (priceRate?.damagePenalty?.length > 0 && priceRate?.damagePenalty !== '0') {
+    if (priceRate?.damagePenalty && priceRate?.damagePenalty !== '0') {
       rates.push({
         label: PenaltiesLocalization.DAMAGE_PENALTY,
         value: priceRate?.damagePenalty,
@@ -236,7 +252,7 @@ const BookingCharacteristics = ({
       });
     }
 
-    if (priceRate?.checkoutPenalty?.length > 0 && priceRate?.checkoutPenalty !== '0') {
+    if (priceRate?.checkoutPenalty && priceRate?.checkoutPenalty !== '0') {
       rates.push({
         label: PenaltiesLocalization.CHECKOUT_PENALTY,
         value: priceRate.checkoutPenalty,
@@ -245,7 +261,7 @@ const BookingCharacteristics = ({
       });
     }
 
-    if (priceRate?.objectCheckoutPenalty?.length > 0 && priceRate?.objectCheckoutPenalty !== '0') {
+    if (priceRate?.objectCheckoutPenalty && priceRate?.objectCheckoutPenalty !== '0') {
       rates.push({
         label: PenaltiesLocalization.OBJECT_CHECKOUT_PENALTY,
         value: priceRate?.objectCheckoutPenalty,
@@ -428,11 +444,14 @@ const BookingCharacteristics = ({
               Характеристики
             </p>
             <div className="container flex flex-col" style={{ gap: px(40), padding: 0 }}>
+              {shoreItems?.length > 0 ? (
+                <FieldGroupView title="Берег" items={shoreItems} scrollDisable />
+              ) : null}
               {landscapeItems?.length > 0 ? (
                 <FieldGroupView title="Ландшафт" items={landscapeItems} scrollDisable />
               ) : null}
               {conditionsItems?.length > 0 ? (
-                <FieldGroupView title="Условия на месте" items={landscapeItems} scrollDisable />
+                <FieldGroupView title="Условия на месте" items={conditionsItems} scrollDisable />
               ) : null}
               {objectTypeItems.length > 0 ? (
                 <FieldGroupView title="Тип объекта" items={objectTypeItems} scrollDisable />
@@ -488,7 +507,13 @@ const BookingCharacteristics = ({
               {refundItems?.length > 0 ? (
                 <FieldGroupView
                   title="Возврат денег"
-                  options={{ subtitle: 'при бронировании. Период', noHide: true }}
+                  options={{
+                    subtitle: 'при бронировании. Период',
+                    noHide: true,
+                    paddingTop: px(21),
+                    gap: 15,
+                    checkBoxMarginTop: px(4),
+                  }}
                   items={refundItems}
                   scrollDisable
                 />
@@ -496,7 +521,7 @@ const BookingCharacteristics = ({
               {discountItems?.length > 0 ? (
                 <FieldGroupView
                   title="Скидки при бронировании"
-                  options={{ fontLabel: 20, noHide: true }}
+                  options={{ fontLabel: 20, noHide: true, paddingTop: px(20) }}
                   items={discountItems}
                   scrollDisable
                 />
@@ -506,9 +531,9 @@ const BookingCharacteristics = ({
                   <p
                     className="container text-white"
                     style={{
-                      marginBottom: px(1),
+                      marginTop: px(10),
                       fontSize: px(32),
-                      lineHeight: px(43),
+                      lineHeight: px(32),
                       paddingLeft: 0,
                     }}
                   >
@@ -519,8 +544,8 @@ const BookingCharacteristics = ({
                     style={{
                       padding: 0,
                       fontSize: px(15),
-                      lineHeight: px(20),
-                      fontWeight: 'lighter',
+                      lineHeight: px(18),
+                      fontWeight: 400,
                     }}
                   >
                     {characteristics?.objectDescription}

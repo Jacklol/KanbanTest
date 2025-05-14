@@ -2,11 +2,9 @@ import path from 'node:path';
 
 import react from '@vitejs/plugin-react';
 import { defineConfig, transformWithEsbuild } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
 import svgr from 'vite-plugin-svgr';
 
-const date = Date.now().toString();
-
-// https://vitejs.dev/config/
 export default defineConfig({
   root: './',
   base: './',
@@ -14,15 +12,15 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        assetFileNames: `assets/[name]-` + date + `.[ext]`,
+        entryFileNames: '[name].[hash].js',
+        chunkFileNames: '[name].[hash].js',
+        assetFileNames: '[name].[hash].[ext]',
       },
     },
   },
-  eslint: {
-    enable: false,
-  },
   server: {
-    port: 3000,
+    port: 3003,
+    host: true,
   },
   plugins: [
     {
@@ -41,6 +39,44 @@ export default defineConfig({
       },
     }),
     svgr(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      manifest: {
+        name: 'booking.fishing',
+        short_name: 'booking.fishing',
+        icons: [
+          { src: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
+          { src: '/android-chrome-512x512.png', sizes: '512x512', type: 'image/png' },
+        ],
+        screenshots: [
+          {
+            src: '/mobile.png',
+            sizes: '756x1626',
+            type: 'image/png',
+            form_factor: 'narrow',
+          },
+          {
+            src: '/desktop.png',
+            sizes: '3420x1962',
+            type: 'image/png',
+            form_factor: 'wide',
+          },
+        ],
+        theme_color: '#ffffff',
+        background_color: '#ffffff',
+        display: 'standalone',
+      },
+      // devOptions: {
+      //   enabled: true,
+      // },
+      workbox: {
+        cleanupOutdatedCaches: true,
+        clientsClaim: true,
+        skipWaiting: true,
+        maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
+        globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2}'],
+      },
+    }),
   ],
   optimizeDeps: {
     force: true,

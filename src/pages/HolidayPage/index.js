@@ -48,31 +48,23 @@ export const HolidayPage = () => {
   };
 
   const renderEndTimeContent = () => {
-    if (!state?.endDate?.slice(11, 16)) return '';
+    if (!state?.endDate || !(state.endDate instanceof Date)) return '';
 
-    const formattedTime = `${state?.endDate?.slice(11, 16)}`;
-
-    const formattedData = `${formatDate({
-      day: `${new Date(state?.endDate)}`.slice(16, 21),
-      month: state?.endDate?.slice(5, 7),
-      year: state?.endDate?.slice(0, 4),
-    })}`;
+    const { endDate, prevPage } = state;
+    const hours = endDate.getHours().toString().padStart(2, '0');
+    const minutes = endDate.getMinutes().toString().padStart(2, '0');
+    const day = endDate.getDate().toString().padStart(2, '0');
+    const monthNum = (endDate.getMonth() + 1).toString().padStart(2, '0');
+    const year = endDate.getFullYear();
+    const formattedTime = `${hours}:${minutes}`;
 
     return (
       <div className="card__popup">
         <Icon viewBox="0 0 21 28" width={px(21)} height={px(28)} type={TypesIcon.OPENLOCK} />
         <p style={{ fontSize: px(20), lineHeight: px(26) }} className="font-normal opacity-50">
-          {state.prevPage
-            ? `${formattedTime} ${state?.endDate?.slice(8, 10)}.${state?.endDate?.slice(
-                5,
-                7,
-              )}.${state?.endDate?.slice(0, 4)}`
-            : `${`${new Date(state?.endDate)}`.slice(16, 21)} ${`${new Date(state?.endDate)}`.slice(
-                8,
-                10,
-              )}.${months[`${new Date(state?.endDate)}`.slice(4, 7)]}.${`${new Date(
-                state?.endDate,
-              )}`.slice(11, 15)}`}
+          {prevPage
+            ? `${formattedTime} ${day}.${monthNum}.${year}`
+            : `${formattedTime} ${day}.${months[endDate.toString().slice(4, 7)]}.${year}`}
         </p>
       </div>
     );

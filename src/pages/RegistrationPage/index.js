@@ -136,7 +136,7 @@ export const RegistrationPage = () => {
 
   return (
     <>
-      <Main light registration title="Регистрация" navigatePatch="/">
+      <Main paddingTop={79} fixed light registration title="Регистрация" navigatePatch="/">
         <form onSubmit={onSubmit}>
           {!isCode && (
             <div className="reg">

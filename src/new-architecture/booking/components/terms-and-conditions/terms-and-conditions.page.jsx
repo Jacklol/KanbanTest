@@ -1,15 +1,21 @@
-import React, { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
-
 import { px } from '@utils';
+import React, { useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
 
 export const TermsAndConditions = () => {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const { pathname } = location;
+  const navigate = useNavigate();
   const {
     data: { object },
   } = useBooking();
+
+  const handleClose = () => {
+    navigate(-1);
+  };
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -17,8 +23,20 @@ export const TermsAndConditions = () => {
 
   return (
     <main>
-      <Header />
-      <div style={{ paddingLeft: px(15), paddingRight: px(15) }}>
+      <Header
+        backHandler={handleClose}
+        style={{ position: 'fixed', top: 0 }}
+        topMargin={0}
+        topPadding={10}
+      />
+      <div
+        style={{
+          paddingLeft: px(15),
+          paddingRight: px(15),
+          paddingTop: px(60),
+          paddingBottom: px(60),
+        }}
+      >
         <h1
           className="font-light"
           style={{

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-export const ScrollButtonsContainer = ({ children }) => {
+export const ScrollButtonsContainer = ({ children, style }) => {
   const [scrollActive, setScrollActive] = useState(true);
   const prevScrollY = useRef(0);
   const scrollTimeoutRef = useRef(null);
@@ -33,6 +33,7 @@ export const ScrollButtonsContainer = ({ children }) => {
   return (
     <div
       className={`bottom_overlay-buttons ${scrollActive ? 'scroll-active' : 'scroll-no-active'}`}
+      style={style}
     >
       {children}
     </div>

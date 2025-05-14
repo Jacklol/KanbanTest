@@ -1,25 +1,29 @@
 import { COLORS } from '@colors';
 import React from 'react';
 
-export const ClosePopupLine = ({ style = {}, onPointerDown, onClick, stroke = COLORS.black }) => (
-  <div
-    style={style}
-    onPointerDown={onPointerDown}
-    className="close-popup-line"
-    onClick={onClick}
-    aria-hidden
-  >
-    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="4" viewBox="0 0 30 4">
-      <line
-        id="Линия_141"
-        data-name="Линия 141"
-        x2="30"
-        transform="translate(0 2)"
-        fill="none"
-        stroke={stroke}
-        strokeWidth="4"
-        opacity="0.298"
-      />
-    </svg>
-  </div>
-);
+import { px } from '@/new-architecture/utils';
+
+export const ClosePopupLine = ({ style = {}, onPointerDown, onClick, stroke = COLORS.black }) => {
+  const colorStyle =
+    stroke === COLORS.white
+      ? {
+          backgroundColor: 'white',
+          opacity: 0.5,
+        }
+      : {
+          backgroundColor: 'black',
+          opacity: 0.3,
+        };
+
+  return (
+    <div
+      style={style}
+      onPointerDown={onPointerDown}
+      className="close-popup-line"
+      onClick={onClick}
+      aria-hidden
+    >
+      <div style={{ height: px(4), width: px(30), ...colorStyle }} />
+    </div>
+  );
+};

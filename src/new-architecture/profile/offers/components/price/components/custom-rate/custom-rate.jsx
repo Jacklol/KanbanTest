@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { deleteCustomRates } from '../../../../../../../actions/location';
@@ -10,122 +10,96 @@ import { useProfile } from '../../../../../hooks';
 
 export const CustomRate = ({ customRate, index }) => {
   const dispatch = useDispatch();
-  const [show, setShow] = useState(false);
+  const [showPicker, setShowPicker] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+
   const {
     data: { locations, selectedLocationId, currentPriceGroup },
     setData: setProfile,
     updateFunction: updateProfile,
   } = useProfile();
 
-  const LocationCustomRates = useMemo(
+  const locationCustomRates = useMemo(
     () =>
       locations?.find(location => location.id === selectedLocationId)?.customRates ||
-      locations[0]?.customRates,
-    [locations, selectedLocationId, useProfile],
+      locations?.[0]?.customRates,
+    [locations, selectedLocationId],
   );
 
-  const setCurrentPriceGroup = fields =>
+  const { customRates } = currentPriceGroup || {};
+
+  const dispatchCurrentPriceGroup = priceGroup => {
+    const { periodStart, periodEnd, checkoutTimeLimit, cost, id } = priceGroup;
+    const data = {
+      ...priceGroup,
+      periodStart: periodStart || '00:00',
+      periodEnd: periodEnd || '00:00',
+      checkoutTimeLimit: checkoutTimeLimit || '1 час',
+      cost: cost === null ? '0' : cost,
+    };
+
+    dispatch(updatePrice({ data, id }));
+  };
+
+  const handleUpdateCurrentPriceGroup = updatedGroup => {
+    dispatchCurrentPriceGroup(updatedGroup);
+    const isNewCustomRate =
+      updatedGroup.customRates?.[index]?.value === 0 ||
+      updatedGroup.customRates?.[index]?.value === '';
     setProfile({
-      currentPriceGroup: {
-        ...currentPriceGroup,
-        ...fields,
-      },
+      currentPriceGroup: updatedGroup,
+      ...(isNewCustomRate && { newCustomRates: updatedGroup.customRates }),
     });
+  };
 
-  const {
-    caughtValue,
-    damagePenalty,
-    deposit,
-    helpValue,
-    isCaught,
-    isHelp,
-    isWithNorm,
-    isWithoutNorm,
-    withNormValue,
-    withoutNormValue,
-    id,
-    type,
-    periodStart,
-    periodEnd,
-    weekendExtraCharge,
-    checkoutPenalty,
-    checkoutTimeLimit,
-    cost,
-    objectCheckoutPenalty,
-    objectWeekendExtraCharge,
-    objectCheckoutTimeLimit,
-    sectionGroupId,
-    customRates,
-  } = currentPriceGroup || {};
+  const updateCustomRate = newFields => {
+    const currentRate = customRates?.[index] || {};
 
-  useEffect(() => {
-    if (customRates?.[index]?.value === 0 || customRates?.[index]?.value === '') {
-      setCurrentPriceGroup({
-        ...currentPriceGroup,
-        customRates: [
-          ...customRates.slice(0, index),
-          {
-            customRateId: customRate.id,
-            name: customRate.name,
-            value: customRates?.[index]?.value,
-            checked: false,
-          },
-          ...customRates.slice(index + 1),
-        ],
-      });
+    const updatedRate = {
+      customRateId: customRate.id,
+      name: customRate.name,
+      value: currentRate.value,
+      checked: currentRate.checked,
+      ...newFields,
+    };
+    const updatedCustomRates = [
+      ...customRates.slice(0, index),
+      updatedRate,
+      ...customRates.slice(index + 1),
+    ];
+    handleUpdateCurrentPriceGroup({ ...currentPriceGroup, customRates: updatedCustomRates });
+  };
+
+  const handleToggleCheck = () => {
+    const currentRate = customRates?.[index];
+    if (currentRate?.value !== 0 && currentRate?.value !== '') {
+      updateCustomRate({ checked: !currentRate.checked });
     }
-  }, [customRates?.[index]?.value]);
+  };
 
-  useEffect(() => {
-    if (currentPriceGroup)
-      dispatch(
-        updatePrice({
-          data: {
-            caughtValue,
-            damagePenalty,
-            deposit,
-            helpValue,
-            isCaught,
-            isHelp,
-            isWithNorm,
-            isWithoutNorm,
-            withNormValue,
-            withoutNormValue,
-            id,
-            type,
-            periodStart,
-            periodEnd,
-            weekendExtraCharge,
-            checkoutPenalty,
-            checkoutTimeLimit,
-            cost: cost === null ? '0' : cost,
-            objectCheckoutPenalty,
-            objectWeekendExtraCharge,
-            objectCheckoutTimeLimit,
-            sectionGroupId,
-            customRates,
-          },
-          id: currentPriceGroup.id,
-        }),
-      );
-    setTimeout(() => updateProfile(), 100);
-  }, [currentPriceGroup]);
+  const handleValueChange = value => {
+    updateCustomRate({ value: value ?? '0' });
+  };
 
-  useEffect(() => {
-    setProfile({
-      currentPriceGroup: {
-        ...currentPriceGroup,
-      },
-    });
-  }, []);
+  const handleDelete = async () => {
+    setIsLoading(true);
+    const ratesToDelete = locationCustomRates.filter(item => item.name === customRate.name);
+    await Promise.all(ratesToDelete.map(item => dispatch(deleteCustomRates({ id: item.id }))));
+    const updatedCustomRates = currentPriceGroup.customRates.filter((_, i) => i !== index);
+    console.log('updatedCustomRates', updatedCustomRates);
+
+    handleUpdateCurrentPriceGroup({ ...currentPriceGroup, customRates: updatedCustomRates });
+    await updateProfile();
+    setIsLoading(false);
+    setShowAlert(false);
+  };
 
   return (
     <>
       {isLoading && <LoaderComponent />}
       <div className="flex">
-        <div className="flex w-full  items-center justify-between ">
+        <div className="flex w-full items-center justify-between">
           <div
             style={{
               width: px(169),
@@ -146,35 +120,20 @@ export const CustomRate = ({ customRate, index }) => {
           >
             <div
               aria-hidden
-              onClick={() => {
-                if (customRates?.[index]?.value !== 0 && customRates?.[index]?.value !== '')
-                  setCurrentPriceGroup({
-                    ...currentPriceGroup,
-                    customRates: [
-                      ...customRates.slice(0, index),
-                      {
-                        customRateId: customRate.id,
-                        name: customRate.name,
-                        value: customRates?.[index]?.value,
-                        checked: !customRates?.[index]?.checked,
-                      },
-                      ...customRates.slice(index + 1),
-                    ],
-                  });
-              }}
-              className={`cursor-pointer ${customRates?.[index]?.checked ? 'bg-[#0a84fe]' : 'border-[1px] border-solid border-[#000] bg-white'}`}
+              onClick={handleToggleCheck}
+              className={`cursor-pointer ${
+                customRates?.[index]?.checked
+                  ? 'bg-[#0a84fe]'
+                  : 'border-[1px] border-solid border-[#000] bg-white'
+              }`}
               style={{
                 width: px(17),
                 height: px(17),
               }}
             />
             <div
-              onClick={() => {
-                setShow(true);
-              }}
-              onKeyDown={() => {
-                setShow(true);
-              }}
+              onClick={() => setShowPicker(true)}
+              onKeyDown={() => setShowPicker(true)}
               style={{
                 fontSize: px(20),
                 lineHeight: px(26),
@@ -189,38 +148,17 @@ export const CustomRate = ({ customRate, index }) => {
         <PickerInput
           singleItem
           title="Стоимость. Цена"
-          show={show}
-          onClose={() => setShow(false)}
-          onClick={vl =>
-            setCurrentPriceGroup({
-              ...currentPriceGroup,
-              customRates: [
-                ...customRates.slice(0, index),
-                {
-                  customRateId: customRate.id,
-                  name: customRate.name,
-                  value: vl,
-                  checked: customRates?.[index]?.checked,
-                },
-                ...customRates.slice(index + 1),
-              ],
-            })
-          }
-          value={currentPriceGroup.customRates[index]?.value}
+          show={showPicker}
+          onClose={() => setShowPicker(false)}
+          onClick={handleValueChange}
+          value={customRates?.[index]?.value ?? '0'}
           button
           isLine
         />
       </div>
       {showAlert && (
         <CustomAlert
-          onClickButtonSubmit={() => {
-            LocationCustomRates.filter(item => item.name === customRate.name).map(async item => {
-              setIsLoading(true);
-              await dispatch(deleteCustomRates({ id: item.id }));
-              await updateProfile();
-              setIsLoading(false);
-            });
-          }}
+          onClickButtonSubmit={handleDelete}
           onClickButtonClose={() => setShowAlert(false)}
           title={`Удалить тариф ${customRate.name}?`}
           buttonLeftText="Отмена"

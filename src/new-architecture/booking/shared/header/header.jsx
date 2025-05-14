@@ -20,6 +20,7 @@ export const Header = ({
   showLeftIconElement = true,
   topMargin = 10,
   topPadding = 0,
+  paddingBottom = 5,
   className = '',
   style,
 }) => {
@@ -37,12 +38,13 @@ export const Header = ({
     <div
       className={`flex flex-row content-center items-center justify-between ${className}`}
       style={{
-        maxHeight: px(60),
+        maxHeight: px(66),
         width: '100%',
+        maxWidth: '768px',
         paddingTop: px(topPadding),
         marginTop: px(topMargin),
         paddingRight: px(28),
-        paddingBottom: px(5),
+        paddingBottom: px(paddingBottom),
         paddingLeft: px(15),
         borderColor: COLORS.veryDarkGray,
         backgroundColor: COLORS.white,
@@ -64,21 +66,14 @@ export const Header = ({
             height: px(45),
             display: 'flex',
             justifyContent: 'left',
-            alignItems: 'center',
           }}
         >
-          <div
-            style={{
-              marginTop: px(-12),
-            }}
-          >
+          <div style={{ paddingTop: px(10) }}>
             <Icon
               type={TypesIcon.COLORBACK}
-              width={px(15)}
-              height={px(22)}
-              viewBox="0 0 16 16"
-              color="#0A84FE"
-              fill="#0A84FE"
+              viewBox="0 0 11.6 19.76"
+              width={px(11.6)}
+              height={px(19.76)}
             />
           </div>
         </button>
@@ -97,8 +92,8 @@ export const Header = ({
         ) : logoUrl ? (
           <button
             type="button"
-            className="shadow-md"
             style={{
+              boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.16)',
               width: px(45),
               height: px(45),
               borderRadius: px(15),
@@ -142,6 +137,7 @@ export const Header = ({
           <h4
             style={{
               fontSize: px(20),
+              lineHeight: px(26),
             }}
           >
             {headerTitleText || 'Бронирование'}
@@ -162,15 +158,12 @@ export const Header = ({
           }}
           style={{
             display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            width: px(17),
-            height: px(17),
+            height: px(45),
           }}
         >
           <div
             style={{
-              marginTop: px(-7),
+              marginTop: px(10),
             }}
           >
             <Icon type={TypesIcon.CROSS} width={px(17)} height={px(17)} viewBox="0 0 17 17" />

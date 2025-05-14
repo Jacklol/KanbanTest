@@ -1,4 +1,5 @@
-/* eslint-disable no-unsafe-optional-chaining */
+import { format } from 'date-fns';
+import { ru } from 'date-fns/locale';
 import React, { useEffect, useState } from 'react';
 import Picker from 'react-mobile-picker';
 import { useLocation } from 'react-router';
@@ -9,11 +10,30 @@ import { numberPx, px } from '../constants/Px';
 import { Button } from './button';
 import { Modal } from './portals';
 
+const formatDate = dateObj => {
+  if (!dateObj || !dateObj.day || !dateObj.month || !dateObj.year) return '';
+  const monthMap = {
+    январь: 0,
+    февраль: 1,
+    март: 2,
+    апрель: 3,
+    май: 4,
+    июнь: 5,
+    июль: 6,
+    август: 7,
+    сентябрь: 8,
+    октябрь: 9,
+    ноябрь: 10,
+    декабрь: 11,
+  };
+  const monthIndex = monthMap[dateObj.month.toLowerCase()];
+  const dateInstance = new Date(Number(dateObj.year), monthIndex, Number(dateObj.day));
+  return format(dateInstance, 'dd MMM yyyy', { locale: ru });
+};
+
 export const DatePicker = ({
   show,
   setShow,
-  pickerValue,
-  setPickerValue,
   data,
   isDate,
   title,
@@ -30,10 +50,69 @@ export const DatePicker = ({
   setDataPickerId,
   isLine,
   period,
+  pickerValue: value,
+  setPickerValue: onChange,
+  onSubmit,
+  defaultValue = {},
+  isData,
+  withoutPreviousDates,
 }) => {
   const { pathname } = useLocation();
+  const [internalValue, setInternalValue] = useState(defaultValue);
+  const pickerValue = value ?? internalValue ?? defaultValue;
+  const handlePickerChange = newValue => {
+    if (!value) setInternalValue(newValue);
+    if (onChange) onChange(newValue);
+  };
 
-  const modifierData = isDate ? getData(pickerValue) : data;
+  useEffect(() => {
+    if (!internalValue) setInternalValue(defaultValue);
+  }, [defaultValue, internalValue]);
+
+  const modifierData = isDate && !isData ? getData(pickerValue) : data;
+
+  console.log('modifierData', modifierData);
+
+  if (withoutPreviousDates && modifierData) {
+    const today = new Date();
+    const monthMap = {
+      Январь: 0,
+      Февраль: 1,
+      Март: 2,
+      Апрель: 3,
+      Май: 4,
+      Июнь: 5,
+      Июль: 6,
+      Август: 7,
+      Сентябрь: 8,
+      Октябрь: 9,
+      Ноябрь: 10,
+      Декабрь: 11,
+    };
+    const selectedYear =
+      pickerValue && pickerValue.year ? Number(pickerValue.year) : today.getFullYear();
+
+    if (modifierData.year) {
+      modifierData.year = modifierData.year.filter(y => Number(y) >= today.getFullYear());
+    }
+
+    if (modifierData.month && selectedYear === today.getFullYear()) {
+      modifierData.month = modifierData.month.filter(m => monthMap[m] >= today.getMonth());
+    }
+
+    if (modifierData.day) {
+      const selectedMonthName =
+        pickerValue && pickerValue.month
+          ? pickerValue.month
+          : modifierData.month && modifierData.month[0];
+      const selectedMonthIndex =
+        monthMap[selectedMonthName] === undefined ? today.getMonth() : monthMap[selectedMonthName];
+      if (selectedYear === today.getFullYear() && selectedMonthIndex === today.getMonth()) {
+        modifierData.day = modifierData.day.filter(d => Number(d) >= today.getDate());
+      }
+    }
+  }
+
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const [type, setType] = useState('');
 
@@ -47,10 +126,13 @@ export const DatePicker = ({
 
   const handleClick = () => {
     if (isDatePeriod) {
-      id === 1 && saveEmptyFile(type);
-      onClick(pickerValue, true);
-
-      id === 1 && setShow(false);
+      // if (id === 1) saveEmptyFile(type);
+      if (onSubmit) {
+        onSubmit(pickerValue, true);
+      } else if (onClick) {
+        onClick(pickerValue, true);
+      }
+      setShow(false);
     } else if (isDocumentType && pickerValue?.statistic === 'Выбрать период') {
       setType(pickerValue?.documentType);
       setDataPickerId(prev => prev + 1);
@@ -58,6 +140,9 @@ export const DatePicker = ({
       saveEmptyFile(pickerValue?.documentType);
       setShow(false);
     } else {
+      if (onSubmit) {
+        onSubmit(pickerValue);
+      }
       setShow(false);
     }
   };
@@ -65,14 +150,15 @@ export const DatePicker = ({
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
   return (
     <Modal
       isOpen={show}
       title={title}
       isLine={isLine}
       onClose={() => {
-        // eslint-disable-next-line no-unused-expressions
-        isCloseWithParams ? closeWithParams() : setShow(false);
+        if (isCloseWithParams) closeWithParams(pickerValue);
+        else setShow(false);
       }}
     >
       <div
@@ -88,7 +174,7 @@ export const DatePicker = ({
           itemHeight={numberPx(43)}
           height={numberPx(216)}
           value={pickerValue}
-          onChange={setPickerValue}
+          onChange={handlePickerChange}
         >
           {Object?.keys(modifierData)?.map((name, index) => (
             <Picker.Column
@@ -174,7 +260,7 @@ export const DatePicker = ({
             }}
             className="flex"
           >
-            {Array?.from({ length: 2 }, (_, index) => (
+            {Array.from({ length: 2 }, (_, index) => (
               <div
                 aria-hidden
                 style={{
@@ -183,26 +269,19 @@ export const DatePicker = ({
                   lineHeight: px(26),
                 }}
                 className={`flex border-[1px] border-solid ${
-                  id === index ? 'border-[#0A84FE]' : 'border-black'
-                } w-full items-center justify-center border-opacity-30 font-normal`}
+                  id === index
+                    ? 'border-[2px] border-[#0A84FE] border-opacity-100'
+                    : 'border-black border-opacity-30'
+                } w-full items-center justify-center  font-normal`}
                 onClick={() => {
-                  onClick(pickerValue);
+                  onClick(pickerValue, index);
                 }}
                 key={index}
               >
-                {index === id
-                  ? `${
-                      +pickerValue?.day < 10 ? `0${pickerValue?.day}` : pickerValue?.day
-                    } ${pickerValue?.month?.slice(0, 3)?.toLowerCase()} ${pickerValue?.year}`
-                  : index === 0
-                    ? `${
-                        +date?.start?.day < 10 ? `0${date?.start?.day}` : date?.start?.day
-                      } ${date?.start?.month?.slice(0, 3)?.toLowerCase()} ${date?.start?.year}`
-                    : ` ${
-                        +date?.end?.day < 10
-                          ? date?.end?.day && `0${date?.end?.day}`
-                          : date?.end?.day
-                      } ${date?.end?.month?.slice(0, 3)?.toLowerCase()} ${date?.end?.year}`}
+                {/* {index === id
+                  ? formatDate(pickerValue)
+                  : */}
+                {index === 0 ? formatDate(date?.start) : formatDate(date?.end)}
               </div>
             ))}
           </div>
@@ -214,9 +293,7 @@ export const DatePicker = ({
             marginTop={isDatePeriod || isDocumentType ? 10 : 63}
             height={60}
             borderRadius={0}
-            onClick={() => {
-              handleClick();
-            }}
+            onClick={handleClick}
           >
             Применить
           </Button>

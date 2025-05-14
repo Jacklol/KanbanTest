@@ -1,4 +1,4 @@
-import React, { Fragment, useRef, useState } from 'react';
+import React, { Fragment, useRef, useState, useEffect } from 'react';
 
 import { px } from '../constants/Px';
 import { numberPx } from '../new-architecture/utils';
@@ -17,9 +17,15 @@ const scrollToTab = (ref, number) => {
 
 const SCROLL_HEIGHT = 71;
 
-export const Tabs = ({ tabsArray, setActiveTab }) => {
-  const [tab, setTab] = useState(tabsArray[0].title);
+export const Tabs = ({ tabsArray, setActiveTab, defaultTab }) => {
+  const [tab, setTab] = useState(defaultTab ?? tabsArray[0].title);
   const ref = useRef();
+
+  useEffect(() => {
+    if (defaultTab) {
+      scrollToTab(ref, SCROLL_HEIGHT);
+    }
+  }, [defaultTab]);
 
   const handleTabClick = tabsItem => {
     if (tabsItem.onClick) {

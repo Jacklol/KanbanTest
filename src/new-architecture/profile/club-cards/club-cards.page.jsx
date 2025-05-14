@@ -40,6 +40,7 @@ export const ClubCardsPage = () => {
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
   const profile = useSelector(profileSelector);
+
   useEffect(() => {
     if (!profile?.id) {
       setIsLoading(true);
@@ -72,6 +73,7 @@ export const ClubCardsPage = () => {
         setCards(response.data || []);
         setDisabledButtonDelete(false);
       }
+      window.scrollTo(0, 0);
     } catch (error) {
       console.error('Error deleting card:', error);
     } finally {
@@ -115,6 +117,7 @@ export const ClubCardsPage = () => {
       setOpenDropdownIds([...openDropdownIds, id]);
     }
   };
+
   const slider = useMemo(
     () =>
       sortedCards
@@ -123,6 +126,7 @@ export const ClubCardsPage = () => {
           data: {
             bgImg: card?.card?.image?.url,
             ownerName: card?.profile?.name,
+            ownerSurname: card?.profile?.surname,
             cardType: card?.card?.name,
             cardDiscount: card?.card?.cardDiscount,
             displayLogo: card?.card?.displayLogo,
@@ -191,6 +195,7 @@ export const ClubCardsPage = () => {
                             data={{
                               bgImg: item?.data?.bgImg,
                               ownerName: item?.data?.ownerName,
+                              ownerSurname: item?.data?.ownerSurname,
                               cardType: item?.data?.cardType,
                               percent: item?.data?.cardDiscount,
                               openUntill: item?.data?.openUntill,

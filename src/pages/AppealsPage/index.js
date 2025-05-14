@@ -1,3 +1,5 @@
+/* eslint-disable react/no-array-index-key */
+/* eslint-disable jsx-a11y/click-events-have-key-events */
 import { Checkbox, Main } from '@components';
 import { Icon } from '@components/Icon';
 import { appealsPage } from '@constants/Component';
@@ -31,10 +33,10 @@ export const AppealsPage = () => {
   }
 
   return (
-    <Main title="Обращения" light>
+    <Main lineHeight={32} paddingTop={29} title="Обращения" light>
       <div
         style={{
-          paddingTop: px(19),
+          paddingTop: px(20),
         }}
       >
         <div
@@ -71,9 +73,9 @@ export const AppealsPage = () => {
       </div>
       {isOpen &&
         appealsPage?.map(
-          item =>
+          (item, index) =>
             item?.id !== 1 && (
-              <div>
+              <div key={`item-${index}`}>
                 <div
                   className=" flex flex-row justify-start  border-[1px] border-t-[0px] border-solid border-black border-opacity-30"
                   onClick={() => select(item?.id)}
@@ -101,7 +103,7 @@ export const AppealsPage = () => {
         <div
           className="flex flex-col gap-[10px]"
           style={{
-            paddingTop: px(10),
+            paddingTop: px(12),
           }}
         >
           <div className="flex gap-[16.4px]">

@@ -1,6 +1,10 @@
+import { purchaseOfAClubCard } from '@api/card-holder/purchase-of-a-club-card';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { SwiperSlide } from 'swiper/react';
+
+import { getCardHolderCards } from '@/api/card-holder';
+import { authSelector } from '@/selectors/auth';
 
 import { getProfile } from '../../../../api/profile';
 import { CustomAlert, FooterSlider, LoyalCard, TruncatedText } from '../../../../components';
@@ -10,7 +14,6 @@ import { BackButton, CardInformation, CircleButton, ScrollButtonsContainer } fro
 import { format2DigitDate, px } from '../../../utils';
 import { useObject } from '../../hooks';
 import { RequestClubCardModal } from '../request-club-card-modal/request-club-card-modal';
-import { purchaseOfAClubCard } from '@api/card-holder/purchase-of-a-club-card';
 
 export const ClubCardsModal = ({ show, onClose }) => {
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
@@ -19,12 +22,27 @@ export const ClubCardsModal = ({ show, onClose }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const dispatch = useDispatch();
   const profile = useSelector(profileSelector);
+  const auth = useSelector(authSelector);
+  const [profileCards, setProfileCards] = useState([]);
 
   useEffect(() => {
-    if (!profile?.id) {
+    if (!profile?.id && auth) {
       dispatch(getProfile());
     }
-  }, [profile?.id]);
+  }, [auth, dispatch, profile?.id]);
+
+  const getProfileCards = async () => {
+    const cards = await getCardHolderCards();
+    setProfileCards(cards.data ?? []);
+  };
+
+  useEffect(() => {
+    if (auth) {
+      // eslint-disable-next-line no-void
+      void getProfileCards();
+    }
+  }, [auth]);
+
   const {
     data: { object },
   } = useObject();
@@ -32,6 +50,8 @@ export const ClubCardsModal = ({ show, onClose }) => {
     () => object?.ClubCards?.filter(clubCard => !clubCard?.deletedAt),
     [object],
   );
+
+  const currentCard = clubCards?.[activeIndex];
 
   const handleComponentClick = id => {
     if (openDropdownIds.includes(id)) {
@@ -60,8 +80,10 @@ export const ClubCardsModal = ({ show, onClose }) => {
           bgImg: card?.image?.url,
           cardNumber: card?.id,
           ownerName: 'ИМЯ ВЛАДЕЛЬЦА',
+          ownerSurname: card?.surname,
           cardType: card?.name,
           cardDiscount: card?.cardDiscount,
+
           displayLogo: card?.displayLogo,
           logoSrc: object?.EventAttachment?.filter(attachment => attachment.type === 'LOGO')[0]
             ?.imageUrl,
@@ -73,8 +95,8 @@ export const ClubCardsModal = ({ show, onClose }) => {
   );
 
   const rubButtonHandler = () => {
-    if (clubCards?.[activeIndex]?.id !== undefined) {
-      const cartId = clubCards?.[activeIndex]?.id;
+    if (currentCard?.id !== undefined) {
+      const cartId = currentCard?.id;
       purchaseOfAClubCard(cartId)
         .then(res => {
           const { paymentLink } = res.data.data;
@@ -83,6 +105,8 @@ export const ClubCardsModal = ({ show, onClose }) => {
         .catch(error => console.error(error));
     }
   };
+
+  const isDisabledCurrentCard = profileCards.some(card => card.cardId === currentCard?.id);
 
   return (
     <>
@@ -140,6 +164,7 @@ export const ClubCardsModal = ({ show, onClose }) => {
                               bgImg: item?.data?.bgImg,
                               cardNumber: item?.data?.cardNumber,
                               ownerName: item?.data?.ownerName,
+                              ownerSurname: item?.data.ownerSurname,
                               cardType: item?.data?.cardType,
                               percent: item?.data?.cardDiscount,
                               openUntill: item?.data?.openUntill,
@@ -160,23 +185,23 @@ export const ClubCardsModal = ({ show, onClose }) => {
                         {
                           id: 1,
                           title: { label: 'Имя карты' },
-                          value: clubCards?.[activeIndex]?.name,
+                          value: currentCard?.name,
                         },
                         {
                           id: 2,
                           title: { label: 'Статус карты' },
-                          value: `${clubCards?.[activeIndex]?.cardDiscount || 0}%`,
+                          value: `${currentCard?.cardDiscount || 0}%`,
                           color: '#FA0202',
                         },
                         {
                           id: 3,
                           title: { label: 'Срок действия' },
-                          value: `${clubCards?.[activeIndex]?.activeDate || ''}`,
+                          value: `${currentCard?.activeDate || ''}`,
                         },
-                        clubCards?.[activeIndex]?.cardPaymentType !== 'FREE' && {
+                        currentCard?.cardPaymentType !== 'FREE' && {
                           id: 4,
                           title: { label: 'Условия получения' },
-                          value: clubCards?.[activeIndex]?.receiptConditions,
+                          value: currentCard?.receiptConditions,
                         },
                       ]}
                     />
@@ -187,26 +212,26 @@ export const ClubCardsModal = ({ show, onClose }) => {
                         {
                           id: 1,
                           title: { label: 'Общая информация' },
-                          text: clubCards?.[activeIndex]?.generalInformation,
-                          disabled: clubCards?.[activeIndex]?.generalInformation === '',
+                          text: currentCard?.generalInformation,
+                          disabled: currentCard?.generalInformation === '',
                         },
                         {
                           id: 2,
                           title: { label: 'Где применяется' },
-                          text: clubCards?.[activeIndex]?.applicationScope,
-                          disabled: clubCards?.[activeIndex]?.applicationScope === '',
+                          text: currentCard?.applicationScope,
+                          disabled: currentCard?.applicationScope === '',
                         },
                         {
                           id: 3,
                           title: { label: 'Соглашение' },
-                          text: clubCards?.[activeIndex]?.agreement,
-                          disabled: clubCards?.[activeIndex]?.agreement === '',
+                          text: currentCard?.agreement,
+                          disabled: currentCard?.agreement === '',
                         },
                         {
                           id: 4,
                           title: { label: 'Регламент использования' },
-                          text: clubCards?.[activeIndex]?.useTerms,
-                          disabled: clubCards?.[activeIndex]?.useTerms === '',
+                          text: currentCard?.useTerms,
+                          disabled: currentCard?.useTerms === '',
                         },
                       ]}
                       dropDown
@@ -230,12 +255,13 @@ export const ClubCardsModal = ({ show, onClose }) => {
                   </p>
                 </div>
               )}
-              {clubCards?.[activeIndex]?.cardPaymentType === 'FREE' && (
+              {currentCard?.cardPaymentType === 'FREE' && (
                 <ScrollButtonsContainer>
                   <CircleButton
                     onClick={() => {
                       setOpenRequestClubCardModal(true);
                     }}
+                    disabled={isDisabledCurrentCard}
                     icon={{
                       type: TypesIcon.HAND,
                       viewBox: '0 0 19 26',
@@ -246,10 +272,11 @@ export const ClubCardsModal = ({ show, onClose }) => {
                   />
                 </ScrollButtonsContainer>
               )}
-              {clubCards?.[activeIndex]?.cardPaymentType === 'PAID' && (
+              {currentCard?.cardPaymentType === 'PAID' && (
                 <ScrollButtonsContainer>
                   <CircleButton
                     onClick={rubButtonHandler}
+                    disabled={isDisabledCurrentCard}
                     icon={{
                       type: TypesIcon.RUB,
                       viewBox: '0 0 24 24',
@@ -271,7 +298,11 @@ export const ClubCardsModal = ({ show, onClose }) => {
             setOpenRequestClubCardModal(false);
           }}
           title="Запрос Клубной Карты"
-          data={{ cardId: clubCards?.[activeIndex]?.id, profileId: profile?.id }}
+          data={{
+            cardId: currentCard?.id,
+            profileId: profile?.id,
+            activeDate: currentCard?.activeDate,
+          }}
           setShowAlert={setShowAlert}
         />
       )}

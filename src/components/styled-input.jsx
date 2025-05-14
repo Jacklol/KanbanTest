@@ -41,6 +41,8 @@ export const StyledInput = ({
   center,
   withoutPaddingLeft,
   readOnly,
+  style,
+  className,
 }) => {
   const [isFocus, setIsFocus] = useState(false);
   const onFocus = () => setIsFocus(true);
@@ -74,6 +76,7 @@ export const StyledInput = ({
         marginBottom: isBigMarginBottom ? px(23) : isMarginBottom ? px(10) : null,
         paddingBottom: center && 0,
         paddingTop: center && 0,
+        ...style,
       }}
       onClick={navigate}
     >
@@ -130,7 +133,7 @@ export const StyledInput = ({
           }
           className={`font-normal outline-none focus:outline-none  ${
             placeholderOpacity ? `placeholder:opacity-50` : 'placeholder:opacity-30'
-          } min-w-full  placeholder:text-black disabled:text-black disabled:opacity-100`}
+          } min-w-full  placeholder:text-black disabled:text-black disabled:opacity-100 ${className}`}
           style={{
             lineHeight: `${px(26)}`,
             fontSize: `${px(20)}`,
@@ -200,7 +203,7 @@ export const StyledInput = ({
           }}
           className={`outline-none ${
             cursorPointer || readOnly ? 'cursor-pointer' : ''
-          } font-normal !text-black focus:outline-none  ${
+          } font-normal !text-black focus:outline-none  ${className}  ${
             bluePlaceholder
               ? ''
               : placeholderOpacity
@@ -237,7 +240,7 @@ export const StyledInput = ({
           }}
           className={`!text-black outline-none ${
             cursorPointer || readOnly ? 'cursor-pointer' : ''
-          } font-normal focus:outline-none  ${
+          } font-normal focus:outline-none  ${className}  ${
             bluePlaceholder
               ? ''
               : placeholderOpacity

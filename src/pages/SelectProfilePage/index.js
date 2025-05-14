@@ -19,9 +19,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link, useLocation } from 'react-router-dom';
 
+import { registerUserVisit } from '@/api/auth';
 import { cabinetStatusTypes } from '@/new-architecture/constants/types';
-
-const ACTIVE_ID = 100_000_000;
 
 export const SelectProfile = () => {
   const dispatch = useDispatch();
@@ -61,6 +60,8 @@ export const SelectProfile = () => {
     setShowAlert(false);
   }
 
+  const ACTIVE_ID = 100_000_000;
+
   const PROFILE = events
     ? [{ id: ACTIVE_ID, name: profile?.name, iconName: '' }]
         ?.concat(
@@ -79,6 +80,7 @@ export const SelectProfile = () => {
         )
         ?.concat(
           profile?.competitionAdmim
+            ?.filter?.(item => item.eventAdminStatus === cabinetStatusTypes.ACTIVE)
             ?.filter(item => !competitions?.map(ev => ev.id).includes(item.cabinetId))
             ?.map(admin => ({ ...admin?.cabinet, type: profileTypes.ADMINISTERED_COMPETITION })),
         )
@@ -99,8 +101,24 @@ export const SelectProfile = () => {
     }
     navigate('/');
   };
+
   const onClickButtonEnter = () => {
     dispatch(addActiveObjectId({ id: active }));
+    const device = /mobi|android/i.test(navigator.userAgent) ? 'mobile' : 'web';
+
+    const activeCabinetType =
+      cabinetType === profileTypes.OBJECT ||
+      cabinetType === profileTypes.COMPETITION ||
+      cabinetType === profileTypes.GUIDE
+        ? cabinetType
+        : null;
+
+    registerUserVisit({
+      cabinetId: active === ACTIVE_ID ? profile?.id : active,
+      device,
+      cabinetType: activeCabinetType,
+    });
+
     if (cabinetType === profileTypes.OBJECT) dispatch(cancelDelete({ id: active }));
     if (cabinetType === profileTypes.COMPETITION) dispatch(cancelDeleteCabinet({ id: active }));
     if (cabinetType === profileTypes.GUIDE) dispatch(cancelDeleteGuideCabinet({ id: active }));
@@ -120,18 +138,30 @@ export const SelectProfile = () => {
 
   useEffect(() => {
     setIsLoading(true);
-    if (profile?.id) {
-      if (activeId && activeId !== ACTIVE_ID && activeType === profileTypes.ADMINISTERED_PROFILE)
-        dispatch(getProfileById({ id: activeId }));
-      Promise.all([
-        dispatch(getEvents({ profileId: profile?.id })),
-        dispatch(getCompetitionCabinetByProfile({ id: profile?.id })),
-        dispatch(getGuideCabinetByProfile({ id: profile?.id })),
-      ]).finally(() => setIsLoading(false));
-    } else {
-      dispatch(getProfile());
-      setIsLoading(false);
-    }
+    const fetchData = async () => {
+      try {
+        if (profile?.id) {
+          if (
+            activeId &&
+            activeId !== ACTIVE_ID &&
+            activeType === profileTypes.ADMINISTERED_PROFILE
+          )
+            await dispatch(getProfileById({ id: activeId }));
+          dispatch(getEvents({ profileId: profile?.id }));
+          dispatch(getCompetitionCabinetByProfile({ id: profile?.id }));
+          dispatch(getGuideCabinetByProfile({ id: profile?.id }));
+        } else {
+          await dispatch(getProfile());
+        }
+      } catch {
+        dispatch(logout());
+        navigate('/');
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchData();
   }, [profile?.id, dispatch]);
 
   return (
@@ -177,7 +207,7 @@ export const SelectProfile = () => {
                       ? 'border-[2px] border-solid border-[#04B810]'
                       : activeId === undefined && index === 0
                         ? 'border-[2px] border-solid border-[#04B810]'
-                        : 'border-[2px] border-solid border-[#000000] border-opacity-30'
+                        : 'border-[1px] border-solid border-[#000000] border-opacity-30'
                 }`}
               >
                 {item?.iconName && (

@@ -29,7 +29,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import { LogoIcon } from '@/new-architecture/icons';
 import { Modal } from '@/new-architecture/shared';
-import ObjectSearchForOwnerModal from '@/new-architecture/shared/object-search-for-owner-modal';
+import { ObjectSearchForOwnerModal } from '@/new-architecture/shared/object-search-for-owner-modal';
 
 export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, fixed }) => {
   const dispatch = useDispatch();
@@ -73,6 +73,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
           : `/guide/${id}`;
 
   const handleOpen = () => {
+    if (pathname === '/user-account') window.scrollTo(0, 0);
     if (
       activeType !== profileTypes.ADMINISTERED_OBJECT &&
       activeType !== profileTypes.COMPETITION &&
@@ -138,7 +139,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
 
           {!auth && (
             <Link className="text-black" to="/">
-              <p className="navbar__item-text whitespace-nowrap">booking.fishing</p>
+              <p className="navbar__item-text notranslate whitespace-nowrap">booking.fishing</p>
             </Link>
           )}
           {auth && (
@@ -190,7 +191,13 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
           )}
           {auth && (
             <li className="navbar__item navbar-item">
-              <Link className="navbar-item__link notifications" to="/notifications">
+              <Link
+                onClick={() => {
+                  if (pathname === '/user-account') window.scrollTo(0, 0);
+                }}
+                className="navbar-item__link notifications"
+                to="/notifications"
+              >
                 {unreadNotificationsCount >= 10 ? (
                   <span className="">{unreadNotificationsCount}</span>
                 ) : unreadNotificationsCount > 0 ? (

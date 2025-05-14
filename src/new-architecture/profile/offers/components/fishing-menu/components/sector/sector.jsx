@@ -1,8 +1,11 @@
 /* eslint-disable unicorn/no-lonely-if */
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable no-param-reassign */
-import React, { useEffect, useMemo, useState } from 'react';
 import COLORS from '@colors';
+import React, { useEffect, useMemo, useState } from 'react';
+
+import { RentBoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-boat';
+import { RentDinghyIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-dinghy';
 
 import { px } from '../../../../../../utils';
 import { INITIAL_STATE } from '../../../../../constants';
@@ -41,7 +44,6 @@ const orderObject = unordered =>
       return obj;
     }, {});
 
-// eslint-disable-next-line sonarjs/cognitive-complexity
 export const Sector = ({ sector, active, onClick, id }) => {
   const [promotion, setPromotion] = useState(0);
   const {
@@ -49,51 +51,45 @@ export const Sector = ({ sector, active, onClick, id }) => {
   } = useProfile();
 
   useEffect(() => {
-    const promotionArr = locations
-      ?.find(item => item.id === selectedLocationId)
-      ?.promotions?.find(item => item.sections.find(i => i.id === id))?.rates;
-    let promo = 0;
-    if (promotionArr) {
-      for (const pr of promotionArr) {
-        if (pr.isCaught && pr.caughtValue && pr.caughtValue !== '0 %') {
-          if (+pr.caughtValue.slice(0, -1) > promo) {
-            promo = pr.caughtValue.slice(0, -1);
-          }
-        }
-        if (pr.isWithNorm && pr.withNormValue && pr.withNormValue !== '0 %') {
-          if (+pr.withNormValue.slice(0, -1) > promo) {
-            promo = pr.withNormValue.slice(0, -1);
-          }
-        }
-        if (pr.isWithoutNorm && pr.withoutNormValue && pr.withoutNormValue !== '0 %') {
-          if (+pr.withoutNormValue.slice(0, -1) > promo) {
-            promo = pr.withoutNormValue.slice(0, -1);
-          }
-        }
-        if (pr.isHelp && pr.helpValue && pr.helpValue !== '0 %') {
-          if (+pr.helpValue.slice(0, -1) > promo) {
-            promo = pr.helpValue.slice(0, -1);
-          }
-        }
-        if (pr.cost && pr.cost !== '0 %') {
-          if (+pr.cost.slice(0, -1) > promo) {
-            promo = pr.cost.slice(0, -1);
-          }
-        }
-        if (pr.customRates) {
-          for (const cr of pr.customRates) {
-            if (cr.checked && cr?.value !== '0 %')
-              if (+cr.value.slice(0, -1) > promo) {
-                promo = cr?.value.slice(0, -1);
-              }
-            // priceArray.push(+cr.value + (cost !== '0' && cost ? +cost : 0));
-          }
-        }
-      }
-    }
+    const currentLocation = locations?.find(item => item.id === selectedLocationId);
+    const promotionRates = currentLocation?.promotions?.find(promo =>
+      promo.sections.some(section => section.id === id),
+    )?.rates;
 
-    setPromotion(promo);
-  }, [JSON.stringify(locations), selectedLocationId]);
+    const parseRate = value => Number.parseFloat(value.slice(0, -1)) || 0;
+
+    const promoValue = promotionRates
+      ? promotionRates.reduce((max, pr) => {
+          const candidates = [];
+          if (pr.isCaught && pr.caughtValue && pr.caughtValue !== '0 %') {
+            candidates.push(parseRate(pr.caughtValue));
+          }
+          if (pr.isWithNorm && pr.withNormValue && pr.withNormValue !== '0 %') {
+            candidates.push(parseRate(pr.withNormValue));
+          }
+          if (pr.isWithoutNorm && pr.withoutNormValue && pr.withoutNormValue !== '0 %') {
+            candidates.push(parseRate(pr.withoutNormValue));
+          }
+          if (pr.isHelp && pr.helpValue && pr.helpValue !== '0 %') {
+            candidates.push(parseRate(pr.helpValue));
+          }
+          if (pr.cost && pr.cost !== '0 %') {
+            candidates.push(parseRate(pr.cost));
+          }
+          if (pr.customRates) {
+            for (const cr of pr.customRates) {
+              if (cr.checked && cr.value && cr.value !== '0 %') {
+                candidates.push(parseRate(cr.value));
+              }
+            }
+          }
+
+          return Math.max(max, ...candidates, max);
+        }, 0)
+      : 0;
+
+    setPromotion(promoValue);
+  }, [locations, selectedLocationId, id]);
 
   const isDefault = useMemo(
     () =>
@@ -107,28 +103,19 @@ export const Sector = ({ sector, active, onClick, id }) => {
     [JSON.stringify(sector)],
   );
 
-  /**
-   *
-   * @returns JSX.Element
-   */
-
   const getTspanPromotion = () => {
-    if (promotion <= 9 && promotion <= 99) {
-      return (
-        <tspan x="3" y="0">
-          {promotion}
-        </tspan>
-      );
-    }
-
-    if (promotion > 99) {
+    if (promotion > 99)
       return (
         <tspan x="-1" y="0">
           {promotion}
         </tspan>
       );
-    }
-
+    if (promotion <= 9)
+      return (
+        <tspan x="3" y="0">
+          {promotion}
+        </tspan>
+      );
     return (
       <tspan x="0" y="0">
         {promotion}
@@ -136,27 +123,19 @@ export const Sector = ({ sector, active, onClick, id }) => {
     );
   };
 
-  /**
-   *
-   * @returns JSX.Element
-   */
   const getTspanInterest = () => {
-    if (promotion <= 9 && promotion <= 99) {
-      return (
-        <tspan x="-3" y="0">
-          %
-        </tspan>
-      );
-    }
-
-    if (promotion > 99) {
+    if (promotion > 99)
       return (
         <tspan x="1" y="0">
           %
         </tspan>
       );
-    }
-
+    if (promotion <= 9)
+      return (
+        <tspan x="-3" y="0">
+          %
+        </tspan>
+      );
     return (
       <tspan x="0" y="0">
         %
@@ -185,14 +164,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
       onClick={onClick}
       onKeyDown={onClick}
     >
-      {promotion !== 0 && (
-        <div
-          style={{
-            left: px(-5),
-            top: px(-5),
-          }}
-          className="absolute "
-        >
+      {sector.promotion !== 0 && (
+        <div style={{ left: px(-5), top: px(-5) }} className="absolute">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width={px(21.622)}
@@ -248,194 +221,129 @@ export const Sector = ({ sector, active, onClick, id }) => {
       )}
       {sector?.place?.includes?.('free') ? (
         <div
-          style={{
-            paddingTop: px(8),
-            paddingBottom: px(4),
-          }}
+          style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
           <FreeZoneIcon
-            style={{
-              height: px(47),
-              width: px(39),
-              color: active ? '#000000' : '#FFFFFF',
-            }}
+            style={{ height: px(47), width: px(39), color: active ? '#000000' : '#FFFFFF' }}
+            color={active ? '#000000' : '#FFFFFF'}
           />
         </div>
       ) : sector?.place?.includes?.('winterFromIce') ? (
         <div
-          style={{
-            paddingTop: px(8),
-            paddingBottom: px(4),
-          }}
+          style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
           <IceIcon
-            style={{
-              width: px(35),
-              height: px(32),
-              color: active ? '#000000' : '#FFFFFF',
-            }}
+            style={{ width: px(35), height: px(32), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
-      ) : sector?.services?.includes?.('boat') || sector?.services?.includes?.('myBoat') ? (
+      ) : sector?.services?.includes?.('myBoat') ? (
         <div
-          style={{
-            paddingTop: px(8),
-            paddingBottom: px(4),
-          }}
+          style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
           <DinghyIcon
-            style={{
-              width: px(53),
-              height: px(43),
-              color: active ? '#000000' : '#FFFFFF',
-            }}
+            style={{ width: px(53), height: px(43), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
-      ) : sector?.services?.includes?.('dinghy') || sector?.services?.includes?.('myDinghy') ? (
+      ) : sector?.services?.includes?.('boat') ? (
         <div
-          style={{
-            paddingTop: px(8),
-            paddingBottom: px(4),
-          }}
+          style={{ paddingTop: px(8), paddingBottom: px(4) }}
+          className="flex items-center justify-center"
+        >
+          <RentBoatIcon
+            style={{ width: px(77), height: px(45), color: active ? '#000000' : '#FFFFFF' }}
+          />
+        </div>
+      ) : sector?.services?.includes?.('myDinghy') ? (
+        <div
+          style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
           <BoatIcon
-            style={{
-              width: px(57),
-              height: px(25),
-              color: active ? '#000000' : '#FFFFFF',
-            }}
+            style={{ width: px(57), height: px(25), color: active ? '#000000' : '#FFFFFF' }}
+          />
+        </div>
+      ) : sector?.services?.includes?.('dinghy') ? (
+        <div
+          style={{ paddingTop: px(8), paddingBottom: px(4) }}
+          className="flex items-center justify-center"
+        >
+          <RentDinghyIcon
+            style={{ width: px(53), height: px(43), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
       ) : sector?.services?.includes?.('fishMat') ? (
         <div
-          style={{
-            paddingTop: px(8),
-            paddingBottom: px(4),
-          }}
+          style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
           <FishMatIcon
-            style={{
-              width: px(41),
-              height: px(27),
-              color: active ? '#000000' : '#FFFFFF',
-            }}
+            style={{ width: px(41), height: px(27), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
       ) : sector?.services?.includes?.('fishingRod') ? (
         <div
-          style={{
-            paddingTop: px(8),
-            paddingBottom: px(4),
-          }}
+          style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
           <FishingRodIcon
-            style={{
-              width: px(33),
-              height: px(41),
-              color: active ? '#000000' : '#FFFFFF',
-            }}
+            style={{ width: px(33), height: px(41), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
       ) : sector?.services?.includes?.('spinning') ? (
         <div
-          style={{
-            paddingTop: px(8),
-            paddingBottom: px(4),
-          }}
+          style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
           <SpinningIcon
-            style={{
-              width: px(30),
-              height: px(31),
-              color: active ? '#000000' : '#FFFFFF',
-            }}
+            style={{ width: px(30), height: px(31), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
       ) : sector?.services?.includes?.('landingNet') ? (
         <div
-          style={{
-            paddingTop: px(8),
-            paddingBottom: px(4),
-          }}
+          style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
           <LandingNetIcon
-            style={{
-              width: px(47),
-              height: px(47),
-              color: active ? '#000000' : '#FFFFFF',
-            }}
+            style={{ width: px(47), height: px(47), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
       ) : sector?.services?.includes?.('cage') ? (
         <div
-          style={{
-            paddingTop: px(8),
-            paddingBottom: px(4),
-          }}
+          style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
           <CageIcon
-            style={{
-              width: px(57),
-              height: px(36),
-              color: active ? '#000000' : '#FFFFFF',
-            }}
+            style={{ width: px(57), height: px(36), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
       ) : sector?.services?.includes?.('float') ? (
         <div
-          style={{
-            paddingTop: px(8),
-            paddingBottom: px(4),
-          }}
+          style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
           <FloatIcon
-            style={{
-              width: px(39),
-              height: px(37),
-              color: active ? '#000000' : '#FFFFFF',
-            }}
+            style={{ width: px(39), height: px(37), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
       ) : sector?.services?.includes?.('instructor') ? (
         <div
-          style={{
-            paddingTop: px(8),
-            paddingBottom: px(4),
-          }}
+          style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
           <InstructorIcon
-            style={{
-              width: px(54),
-              height: px(37),
-              color: active ? '#000000' : '#FFFFFF',
-            }}
+            style={{ width: px(54), height: px(37), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
       ) : sector?.services?.includes?.('grill') ? (
         <div
-          style={{
-            paddingTop: px(8),
-            paddingBottom: px(4),
-          }}
+          style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
           <GrillIcon
-            style={{
-              width: px(31),
-              height: px(32),
-              color: active ? '#000000' : '#FFFFFF',
-            }}
+            style={{ width: px(31), height: px(32), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
       ) : (
@@ -451,53 +359,29 @@ export const Sector = ({ sector, active, onClick, id }) => {
             <div className="flex items-end">
               {sector?.watersideObject?.includes?.('cottage') ? (
                 <CottageIcon
-                  style={{
-                    width: px(40),
-                    height: px(27),
-                    color: active ? '#000000' : '#FFFFFF',
-                  }}
+                  style={{ width: px(40), height: px(27), color: active ? '#000000' : '#FFFFFF' }}
                 />
               ) : sector?.watersideObject?.includes?.('bath') ? (
                 <BathIcon
-                  style={{
-                    height: px(33),
-                    width: px(36),
-                    color: active ? '#000000' : '#FFFFFF',
-                  }}
+                  style={{ height: px(33), width: px(36), color: active ? '#000000' : '#FFFFFF' }}
                 />
               ) : sector?.watersideObject?.includes?.('safari') ? (
                 <AwningIcon
-                  style={{
-                    width: px(33),
-                    height: px(28),
-                    color: active ? '#000000' : '#FFFFFF',
-                  }}
+                  style={{ width: px(33), height: px(28), color: active ? '#000000' : '#FFFFFF' }}
                 />
               ) : sector?.watersideObject?.includes?.('house') ||
                 sector?.watersideObject?.includes?.('ecoHouse') ||
                 sector?.watersideObject?.includes?.('trailer') ? (
                 <HouseIcon
-                  style={{
-                    height: px(31),
-                    width: px(27),
-                    color: active ? '#000000' : '#FFFFFF',
-                  }}
+                  style={{ height: px(31), width: px(27), color: active ? '#000000' : '#FFFFFF' }}
                 />
               ) : sector?.watersideObject?.includes?.('alcove') ? (
                 <AlcoveIcon
-                  style={{
-                    height: px(27),
-                    width: px(35),
-                    color: active ? '#000000' : '#FFFFFF',
-                  }}
+                  style={{ height: px(27), width: px(35), color: active ? '#000000' : '#FFFFFF' }}
                 />
               ) : sector?.watersideObject?.includes?.('tent') ? (
                 <CanopyIcon
-                  style={{
-                    height: px(27),
-                    width: px(35),
-                    color: active ? '#000000' : '#FFFFFF',
-                  }}
+                  style={{ height: px(27), width: px(35), color: active ? '#000000' : '#FFFFFF' }}
                 />
               ) : sector?.watersideObject?.includes?.('hotel') ? (
                 <HotelIcon
@@ -509,11 +393,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
                 />
               ) : sector?.services?.find?.(i => i?.startsWith?.('lure')) ? (
                 <LureIcon
-                  style={{
-                    width: px(27),
-                    height: px(24),
-                    color: active ? '#000000' : '#FFFFFF',
-                  }}
+                  style={{ width: px(27), height: px(24), color: active ? '#000000' : '#FFFFFF' }}
                 />
               ) : isDefault ||
                 (sector?.number === '' &&
@@ -523,15 +403,10 @@ export const Sector = ({ sector, active, onClick, id }) => {
                 <div />
               ) : (
                 <ShoreIcon
-                  style={{
-                    width: px(31),
-                    height: px(29),
-                    color: active ? '#000000' : '#FFFFFF',
-                  }}
+                  style={{ width: px(31), height: px(29), color: active ? '#000000' : '#FFFFFF' }}
                 />
               )}
             </div>
-
             <p
               style={{
                 fontSize: px(
@@ -551,22 +426,10 @@ export const Sector = ({ sector, active, onClick, id }) => {
             {sector?.direction?.includes('winter') && (
               <div className="absolute top-1/2 w-full -translate-y-1/2 text-[#FFFFFF]">
                 <div style={{ marginLeft: px(4) }}>
-                  <SnowFlakeIcon
-                    style={{
-                      width: px(14),
-                      height: px(14),
-                      color: '#FFFFFF',
-                    }}
-                  />
+                  <SnowFlakeIcon style={{ width: px(14), height: px(14), color: '#FFFFFF' }} />
                 </div>
                 <div className="absolute top-1/2 -translate-y-1/2" style={{ right: px(-6) }}>
-                  <IceText
-                    style={{
-                      width: px(24),
-                      height: px(14),
-                      color: '#FFFFFF',
-                    }}
-                  />
+                  <IceText style={{ width: px(24), height: px(14), color: '#FFFFFF' }} />
                 </div>
               </div>
             )}
@@ -575,13 +438,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
               locations?.find(location => location.id === selectedLocationId)?.name !==
                 'Услуги' && (
                 <p
-                  style={{
-                    fontSize: px(15),
-                    lineHeight: px(20),
-                  }}
-                  className={`${
-                    active ? 'text-[#000000]' : 'text-[#FFFFFF]'
-                  } text-center font-normal opacity-50`}
+                  style={{ fontSize: px(15), lineHeight: px(20) }}
+                  className={`${active ? 'text-[#000000]' : 'text-[#FFFFFF]'} text-center font-normal opacity-50`}
                 >
                   сектор
                 </p>
@@ -589,14 +447,13 @@ export const Sector = ({ sector, active, onClick, id }) => {
           </div>
         </>
       )}
-
       {sector?.price && (
         <p
           style={{
             bottom: px(9),
             fontSize: px(20),
             lineHeight: px(26),
-            color: sector?.discount ? COLORS.red : COLORS.blueVivid,
+            color: sector?.discount || sector.promotion ? COLORS.red : COLORS.blueVivid,
           }}
           className="absolute w-full text-center font-normal"
         >

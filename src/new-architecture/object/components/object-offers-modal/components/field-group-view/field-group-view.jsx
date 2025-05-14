@@ -12,7 +12,15 @@ export const FieldGroupView = ({
   title,
   radio,
   separatorForRadio = true,
-  options: { subtitle = '', fontLabel = 20, noHide = false } = {},
+  options: {
+    subtitle = '',
+    fontLabel = 20,
+    noHide = false,
+    gap = px(24),
+    paddingTop = px(15),
+    checkBoxMarginTop,
+    titleMarginTop,
+  } = {},
   scrollDisable = false,
 }) => {
   const [show, setShow] = useState(false);
@@ -65,7 +73,9 @@ export const FieldGroupView = ({
     <div className="search-menu-filter-block">
       <div className="search-menu-filter-block-top">
         <div className="flex flex-col items-start justify-start">
-          <h4 className="view">{title}</h4>
+          <h4 className="view" style={{ marginTop: titleMarginTop }}>
+            {title}
+          </h4>
           {subtitle && (
             <p
               style={{ fontSize: px(15), lineHeight: px(20), color: '#ffffff80', fontWeight: 400 }}
@@ -87,11 +97,12 @@ export const FieldGroupView = ({
         )}
       </div>
       {show && (
-        <div className="search-menu-filter-block-bottom">
+        <div className="search-menu-filter-block-bottom" style={{ gap, paddingTop }}>
           {items.map(option => (
             <FieldView
               {...option}
               checked
+              checkBoxMarginTop={checkBoxMarginTop}
               data={{
                 value: option?.value,
                 number: option?.number,

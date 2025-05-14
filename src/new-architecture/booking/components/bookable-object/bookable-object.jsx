@@ -4,8 +4,9 @@ import { COLORS } from '@colors';
 import { CustomAlert, LoaderComponent } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { format, subHours } from 'date-fns';
-import ru from 'date-fns/locale/ru';
+import { format } from 'date-fns';
+import { ru } from 'date-fns/locale';
+import { format as formatWithTz, toZonedTime } from 'date-fns-tz';
 import React, { useEffect, useMemo, useState } from 'react';
 import QRCode from 'react-qr-code';
 import { useDispatch } from 'react-redux';
@@ -21,7 +22,6 @@ import { Header } from '../../shared/header';
 import BookingCharacteristics from '../booking-characteristics';
 
 const TIME_FORMAT = 'HH:mm';
-const DATE_FORMAT = 'EEE, dd MMM';
 
 export const BookableObject = () => {
   const { pathname, state: locationState } = useLocation();
@@ -47,6 +47,19 @@ export const BookableObject = () => {
     setData: setBooking,
   } = useBooking();
 
+  const ISOToZonedTime = (date, tz) => {
+    if (!date) return new Date();
+    return tz ? toZonedTime(date, tz) : new Date(date);
+  };
+
+  const selectedLocation = locations?.find(location => location.id === selectedLocationId);
+
+  const allowanceSectionGroup = selectedLocation?.allowanceSectionGroups.find(allowanceGroup =>
+    selectedLocation.sections.some(
+      section => section.sectionAllowanceGroupId === allowanceGroup.id,
+    ),
+  );
+
   const previewObjectDataLocation =
     locationState?.previewObjectData === undefined ? null : locationState?.previewObjectData;
 
@@ -58,19 +71,15 @@ export const BookableObject = () => {
         : null;
 
   const dataBookable = useMemo(() => {
-    const getFormatedTime = date => format(subHours(date, 3), TIME_FORMAT);
+    const getFormatedTime = (date, tz) => formatWithTz(date, TIME_FORMAT, { timeZone: tz });
 
-    const getFormatedDate = date => {
-      const formattedDate = format(new Date(date), DATE_FORMAT, {
+    const getFormattedDate = (date, tz) => {
+      const [day, dayNum, month] = formatWithTz(date, 'EEEEEE dd MMM', {
         locale: ru,
-      });
-      const parts = formattedDate.split(' ');
-      const firstWord = parts[0].slice(0, 2).charAt(0).toUpperCase() + parts[0].slice(1, 2);
-      const secondWord = parts[1];
-      const thirdWord = parts[2].replace('.', '').slice(0, 3);
-      return `${firstWord}, ${secondWord} ${thirdWord}`;
+        timeZone: tz,
+      }).split(' ');
+      return `${day.charAt(0).toUpperCase()}${day.slice(1)}, ${dayNum} ${month}`;
     };
-
     let reservation;
 
     if (ticketId && !previewObjectData && reservationFromId) {
@@ -102,17 +111,15 @@ export const BookableObject = () => {
       helpersCount,
       postPayCost,
       totalCost,
+      paymentDate,
+      timeZone,
       economy,
       prePayPercent,
     } = reservation ?? {};
 
-    const surcharge =
-      100 -
-      Number(
-        ((sections[0]?.section_allowance?.prepayment ?? '0').toString() || '0').replaceAll('%', ''),
-      );
+    const surcharge = prePayPercent ? 100 - prePayPercent : '-';
 
-    const surchargeValue = surcharge ? `${surcharge} %` : '-';
+    const surchargeValue = surcharge ? `${surcharge}%` : '-';
     const prepayment = prePayPercent ? `${prePayPercent}%` : '-';
     const people = guestsCount ? `${guestsCount} + ${helpersCount}` : '-';
 
@@ -129,28 +136,30 @@ export const BookableObject = () => {
       '',
     );
 
+    const { country, district, region, street, town } = object?.EventContact || {};
+
+    const address = [country, district, region, street, town].filter(Boolean).join(', ');
+
     data = {
       name: object?.name ?? '-',
-      address: `${object?.EventContact?.country},
-        ${object?.EventContact?.district},
-        ${object?.EventContact?.region},
-        ${object?.EventContact?.street},
-        ${object?.EventContact?.town}`,
+      address,
       locationName: sections[0]?.location?.name ?? '-',
       sectorName: {
-        title: 'Сектор',
-        value: `${sections[0].number}${sectorTypes?.length > 0 ? ',' : ''} ${sectorTypes}` ?? '-',
+        title: sections?.[0].type === 'SERVICE' ? '' : 'Сектор',
+        value:
+          `${sections?.[0].type === 'SERVICE' ? '' : sections[0].number}${sectorTypes?.length > 0 && sections?.[0].type !== 'SERVICE' ? ',' : ''} ${sections?.[0].type === 'SERVICE' ? sectorTypes.charAt(0).toUpperCase() + sectorTypes.slice(1) : sectorTypes}` ??
+          '-',
         color: COLORS.greenStronglime,
       },
       dateStart: {
         title: 'РЕГИСТРАЦИЯ ЗАЕЗДА',
-        value: getFormatedDate(startDate) ?? '-',
-        timeValue: getFormatedTime(startDate) ?? '-',
+        value: getFormattedDate(startDate, timeZone) ?? '-',
+        timeValue: getFormatedTime(startDate, timeZone) ?? '-',
       },
       dateEnd: {
         title: 'РЕГИСТРАЦИЯ ОТЪЕЗДА',
-        value: getFormatedDate(endDate) ?? '-',
-        timeValue: getFormatedTime(endDate) ?? '-',
+        value: getFormattedDate(endDate, timeZone) ?? '-',
+        timeValue: getFormatedTime(endDate, timeZone) ?? '-',
       },
       type: {
         title: 'КАТЕГОРИЯ',
@@ -172,7 +181,11 @@ export const BookableObject = () => {
         value: TarifsTypes[priceRate?.type] ?? '-',
         color: 'white',
       },
-      saleType: { title: 'СКИДКА', value: clubCard?.name ?? '-', color: 'white' },
+      saleType: {
+        title: 'СКИДКА',
+        value: allowanceSectionGroup?.discounts?.includes('card') ? clubCard?.name ?? '-' : '-',
+        color: 'white',
+      },
       prepayment: {
         title: 'ПРЕДОПЛАТА',
         value: prepayment ?? '-',
@@ -190,10 +203,15 @@ export const BookableObject = () => {
         title: 'ВЛАДЕЛЕЦ БИЛЕТА',
         value: `${userObjectData?.name?.toUpperCase()} ${userObjectData?.surname?.toUpperCase()}`,
       },
-      cabinetId: { title: 'ID КАБИНЕТА ВЛАДЕЛЕЦ БИЛЕТА', value: object?.createdById ?? '-' },
+      cabinetId: {
+        title: 'ID КАБИНЕТА ВЛАДЕЛЬЦА БИЛЕТА',
+        value: userObjectData?.id ?? '-',
+      },
       people: { title: 'ГОСТЕЙ', value: people ?? '-' },
-      // TODO: some data from server in ticketId
-      paymentDate: { title: 'ВРЕМЯ ОПЛАТЫ', value: '-' },
+      paymentDate: {
+        title: 'ВРЕМЯ ОПЛАТЫ',
+        value: format(ISOToZonedTime(paymentDate, timeZone), 'dd.MM.yyyy HH:mm'),
+      },
       paymentType: { title: 'СПОСОБ ОПЛАТЫ', value: 'Электронный платеж' },
       // TODO: some data from server in ticketId
       checkNumber: { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: '-' },
@@ -204,7 +222,15 @@ export const BookableObject = () => {
 
     // eslint-disable-next-line consistent-return
     return data;
-  }, [previewObjectData, reservationFromId, object, ticketId]);
+  }, [
+    ticketId,
+    previewObjectData,
+    reservationFromId,
+    object?.EventContact,
+    object?.name,
+    object?.createdById,
+    allowanceSectionGroup?.discounts,
+  ]);
 
   const currentSector = useMemo(() => {
     if (ticketId?.length > 0 && reservationFromId !== null && reservationFromId !== undefined) {
@@ -269,35 +295,102 @@ export const BookableObject = () => {
     }
   };
 
+  const {
+    id,
+    status,
+    user: bookedByUser,
+    refundAmountPersentahe,
+    prePayCost,
+    returnAmount,
+    retentionCost,
+    paymentDate,
+    timeZone,
+  } = reservationFromId || {};
+
+  const getFormattedDate = date => {
+    const [day, dayNum, month] = format(date, 'EEEEEE dd MMM', { locale: ru }).split(' ');
+    return `${day.charAt(0).toUpperCase()}${day.slice(1)}, ${dayNum} ${month}`;
+  };
+
+  const valueDate = reservationFromId?.cancellationDate
+    ? getFormattedDate(
+        ISOToZonedTime(reservationFromId?.cancellationDate, reservationFromId?.timeZone),
+      )
+    : '-';
+
+  const valueTime = reservationFromId?.cancellationDate
+    ? format(
+        ISOToZonedTime(reservationFromId?.cancellationDate, reservationFromId?.timeZone),
+        'HH:mm',
+      )
+    : '-';
+
+  const retentionRate = 100 - (refundAmountPersentahe?.replaceAll('%', '') ?? 0);
+
+  const getRetentionRariff = () => {
+    if (status === ReservationStatus.REJECTED) {
+      return 'ОТКАЗ';
+    }
+    if (retentionRate === 5) {
+      return `120 ч.`;
+    }
+    if (retentionRate === 25) {
+      return `72 ч.`;
+    }
+    if (retentionRate === 50 || retentionRate === 0) {
+      return `24 ч.`;
+    }
+    if (retentionRate === 100) {
+      return `менее 24 ч.`;
+    }
+    return '-';
+  };
+
   const dataPaymentBack = useMemo(
     // TODO: send Data Form server about payment back
     () => ({
-      isPaymentBack: false,
       generalTitle: 'Возврат прихода',
-      ticketNumber: { title: 'НОМЕР БРОНИ / E-ticket', value: '0000768' },
+      ticketNumber: { title: 'НОМЕР БРОНИ / E-ticket', value: id },
       dateCancel: {
         title: 'РЕГИСТРАЦИЯ ОТМЕНЫ ЗАЕЗДА',
-        valueDate: 'Чт, 08 авг',
-        valueTime: '19:23',
+        valueDate,
+        valueTime,
       },
-      cancellationReason: { title: 'ПРИЧИНА ОТМЕНЫ', value: 'ОТКАЗ / ОТМЕНА' },
+      cancellationReason: {
+        title: 'ПРИЧИНА ОТМЕНЫ',
+        value: status === ReservationStatus.REJECTED ? 'ОТКАЗ' : 'ОТМЕНА',
+      },
       retentionRariff: {
         title: 'ТАРИФ УДЕРЖАНИЕ',
-        value: 'День в День / 48 ч. / 7 сут. / Стандарт -',
+        value: getRetentionRariff(),
       },
-      retentionRate: { title: '% УДЕРЖАНИЯ', value: '100 / 50 / 20 / 3' },
-      retentionSumm: { title: 'СУММА УДЕРЖАНИЯ (₽)', value: '1000' },
-      forPayment: { title: 'К ОПЛАТЕ (₽)', value: '2500' },
+      retentionRate: {
+        title: '% УДЕРЖАНИЯ',
+        value: retentionRate,
+      },
+      retentionSumm: { title: 'СУММА УДЕРЖАНИЯ (₽)', value: retentionCost ?? 0 },
+      forPayment: { title: 'К ОПЛАТЕ (₽)', value: returnAmount },
       objectOwnerName: { title: 'ПЛАТЕЛЬЩИК', value: 'ООО РАБОТАЕМ' },
-      userName: { title: 'ПОЛУЧАТЕЛЬ', value: 'ИЛЬЯ МУРОМЕЦ' },
-      cabinetId: { title: 'ID КАБИНЕТА ПОЛУЧАТЕЛЯ', value: '7579086' },
+      userName: { title: 'ПОЛУЧАТЕЛЬ', value: `${bookedByUser?.name} ${bookedByUser?.surname}` },
+      cabinetId: { title: 'ID КАБИНЕТА ПОЛУЧАТЕЛЯ', value: bookedByUser?.id },
       cartNumber: { title: '№ КАРТЫ', value: '-' },
       accountNumber: { title: '№ СЧЕТА', value: '-' },
-      paymentDate: { title: '№ СЧЕТА', value: '08.08.2022 20:12' },
+      paymentDate: { title: 'Время оплаты', value: '-' },
       paymentType: { title: 'СПОСОБ ОПЛАТЫ', value: 'Электронный платеж' },
-      checkNumber: { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: '1324333189' },
+      checkNumber: { title: 'ФИСКАЛЬНЫЙ ПРИЗНАК ДОКУМЕНТА', value: '-' },
     }),
-    [],
+    [
+      bookedByUser?.id,
+      bookedByUser?.name,
+      bookedByUser?.surname,
+      id,
+      prePayCost,
+      retentionRate,
+      returnAmount,
+      status,
+      valueDate,
+      valueTime,
+    ],
   );
 
   const bookIcon = useMemo(
@@ -364,26 +457,26 @@ export const BookableObject = () => {
     <LoaderComponent />
   ) : (
     <main style={{ background: 'none' }}>
-      <div
-        style={{
-          position: 'fixed',
-          top: 0,
-          width: px(320),
-          height: '100%',
-          backgroundImage: `url(${bgGreen})`,
-          backgroundRepeat: 'no-repeat',
-          backgroundSize: '100%',
-          zIndex: -1,
-        }}
-      />
       <div style={{ position: 'fixed', top: 0, width: px(320), zIndex: 20 }}>
-        <Header topMargin={0} topPadding={10} showLeftBackButton={false} showHeaderTitle />
+        <Header
+          topMargin={0}
+          paddingBottom={5}
+          topPadding={10}
+          showLeftBackButton={false}
+          showHeaderTitle
+        />
       </div>
 
       <div
         className="flex flex-col items-center"
         style={{
-          paddingTop: px(74),
+          backgroundImage: `url(${bgGreen})`,
+          backgroundRepeat: 'no-repeat',
+          backgroundPosition: `center ${px(60)}`,
+          backgroundColor: '#051218',
+          backgroundSize: '100%',
+          zIndex: 10,
+          paddingTop: px(80),
           paddingRight: px(15),
           paddingLeft: px(15),
         }}
@@ -395,7 +488,7 @@ export const BookableObject = () => {
             width: px(50),
             height: px(50),
             paddingRight: px(11),
-            marginBottom: px(6),
+            marginBottom: px(13),
           }}
         >
           <Icon
@@ -406,10 +499,12 @@ export const BookableObject = () => {
           />
         </button>
         <h3
-          className="font-light"
+          className="font-light "
           style={{
             color: 'white',
             fontSize: px(20),
+            lineHeight: px(20),
+            marginBottom: px(9),
           }}
         >
           {dataBookable?.name}
@@ -421,7 +516,7 @@ export const BookableObject = () => {
             maxWidth: px(282),
             fontSize: px(10),
             lineHeight: px(12),
-            marginBottom: px(14),
+            marginBottom: px(15),
           }}
         >
           {dataBookable?.address}
@@ -431,8 +526,8 @@ export const BookableObject = () => {
           style={{
             color: 'white',
             fontSize: px(15),
-            lineHeight: px(18),
-            marginBottom: px(2),
+            lineHeight: px(15),
+            marginBottom: px(10),
           }}
         >
           {dataBookable?.locationName?.toUpperCase()}
@@ -442,7 +537,8 @@ export const BookableObject = () => {
           style={{
             color: '#39CA1C',
             fontSize: px(15),
-            marginBottom: px(10),
+            lineHeight: px(15),
+            marginBottom: px(13),
           }}
         >
           {`${dataBookable?.sectorName?.title} ${dataBookable?.sectorName?.value}`}
@@ -450,7 +546,7 @@ export const BookableObject = () => {
         <div
           className="flex w-full flex-row justify-between"
           style={{
-            marginBottom: px(11),
+            marginBottom: px(12),
           }}
         >
           <div className="flex flex-col">
@@ -460,6 +556,7 @@ export const BookableObject = () => {
                 color: 'white',
                 fontSize: px(10),
                 lineHeight: px(10),
+                marginBottom: px(5),
               }}
             >
               {dataBookable?.dateStart?.title}
@@ -475,7 +572,8 @@ export const BookableObject = () => {
                 style={{
                   fontSize: px(15),
                   color: 'white',
-                  lineHeight: px(18),
+                  height: px(15),
+                  lineHeight: px(15),
                 }}
               >
                 {dataBookable?.dateStart?.value}
@@ -483,8 +581,9 @@ export const BookableObject = () => {
               <p
                 className="font-light opacity-50"
                 style={{
-                  lineHeight: px(21),
+                  lineHeight: px(10),
                   fontSize: px(10),
+                  marginBottom: px(5),
                   color: 'white',
                 }}
               >
@@ -494,7 +593,8 @@ export const BookableObject = () => {
                 className="font-light"
                 style={{
                   fontSize: px(15),
-                  lineHeight: px(18),
+                  lineHeight: px(15),
+
                   color: 'white',
                 }}
               >
@@ -508,7 +608,8 @@ export const BookableObject = () => {
               style={{
                 color: 'white',
                 fontSize: px(10),
-                lineHeight: px(12),
+                lineHeight: px(10),
+                marginBottom: px(5),
               }}
             >
               {dataBookable?.dateEnd?.title}
@@ -523,8 +624,10 @@ export const BookableObject = () => {
                 className="font-light"
                 style={{
                   fontSize: px(15),
+                  marginBottom: px(13),
                   color: 'white',
-                  lineHeight: px(18),
+                  height: px(15),
+                  lineHeight: px(15),
                 }}
               >
                 {dataBookable?.dateEnd?.value}
@@ -532,7 +635,9 @@ export const BookableObject = () => {
               <p
                 className="font-light opacity-50"
                 style={{
-                  lineHeight: px(21),
+                  lineHeight: px(10),
+
+                  marginBottom: px(5),
                   fontSize: px(10),
                   color: 'white',
                 }}
@@ -543,7 +648,9 @@ export const BookableObject = () => {
                 className="font-light"
                 style={{
                   fontSize: px(15),
-                  lineHeight: px(18),
+                  marginBottom: px(13),
+                  lineHeight: px(15),
+                  height: px(15),
                   color: 'white',
                 }}
               >
@@ -561,18 +668,14 @@ export const BookableObject = () => {
         >
           <div className="flex flex-col" style={{ flex: 1 }}>
             {[dataBookable?.type, dataBookable?.coast, dataBookable?.economy].map(el => (
-              <div
-                key={el?.title ?? Math.random()}
-                style={{
-                  marginBottom: px(13),
-                }}
-              >
+              <div key={el?.title ?? Math.random()}>
                 <h4
                   className="font-light opacity-50"
                   style={{
                     color: 'white',
                     fontSize: px(10),
-                    lineHeight: px(12),
+                    lineHeight: px(10),
+                    marginBottom: px(5),
                   }}
                 >
                   {el?.title}
@@ -581,7 +684,8 @@ export const BookableObject = () => {
                   className="font-light"
                   style={{
                     fontSize: px(15),
-                    lineHeight: px(18),
+                    marginBottom: px(13),
+                    lineHeight: px(15),
                     color: el?.color,
                   }}
                 >
@@ -601,7 +705,7 @@ export const BookableObject = () => {
           >
             {ticketId && (
               <QRCode
-                value={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${object?.id}/ticket/${ticketId}`}
+                value={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${object?.id}/ticket/${ticketId}?scanner=true`}
               />
             )}
           </div>
@@ -609,23 +713,19 @@ export const BookableObject = () => {
           <div
             className="flex flex-col"
             style={{
-              marginTop: px(45),
+              marginTop: px(43),
               flex: 1,
             }}
           >
             {[dataBookable?.rateType, dataBookable?.saleType].map(el => (
-              <div
-                key={el?.title ?? Math.random()}
-                style={{
-                  marginBottom: px(13),
-                }}
-              >
+              <div key={el?.title ?? Math.random()}>
                 <h4
                   className="text-right font-light opacity-50"
                   style={{
                     color: 'white',
                     fontSize: px(10),
-                    lineHeight: px(12),
+                    marginBottom: px(5),
+                    lineHeight: px(10),
                   }}
                 >
                   {el?.title}
@@ -634,7 +734,8 @@ export const BookableObject = () => {
                   className="text-right font-light"
                   style={{
                     fontSize: px(15),
-                    lineHeight: px(18),
+                    marginBottom: px(13),
+                    lineHeight: px(15),
                     color: el?.color,
                   }}
                 >
@@ -644,19 +745,15 @@ export const BookableObject = () => {
             ))}
           </div>
         </div>
-        <div
-          className="flex w-full flex-row justify-between"
-          style={{
-            marginBottom: px(13),
-          }}
-        >
+        <div className="flex w-full flex-row justify-between">
           <div className="flex flex-col">
             <h4
               className=" opacity-50"
               style={{
                 color: 'white',
                 fontSize: px(10),
-                lineHeight: px(12),
+                lineHeight: px(10),
+                marginBottom: px(5),
               }}
             >
               {dataBookable?.paymentForReservation?.title}
@@ -665,7 +762,8 @@ export const BookableObject = () => {
               className="font-light"
               style={{
                 fontSize: px(15),
-                lineHeight: px(18),
+                lineHeight: px(15),
+                marginBottom: px(13),
                 color: '#39CA1C',
               }}
             >
@@ -678,7 +776,8 @@ export const BookableObject = () => {
               style={{
                 color: 'white',
                 fontSize: px(10),
-                lineHeight: px(12),
+                lineHeight: px(10),
+                marginBottom: px(5),
               }}
             >
               {dataBookable?.prepayment?.title}
@@ -687,7 +786,8 @@ export const BookableObject = () => {
               className="text-right font-light"
               style={{
                 fontSize: px(15),
-                lineHeight: px(18),
+                marginBottom: px(13),
+                lineHeight: px(15),
                 color: 'white',
               }}
             >
@@ -695,19 +795,15 @@ export const BookableObject = () => {
             </p>
           </div>
         </div>
-        <div
-          className="flex w-full flex-row justify-between"
-          style={{
-            marginBottom: px(13),
-          }}
-        >
+        <div className="flex w-full flex-row justify-between">
           <div className="flex flex-col">
             <h4
               className=" opacity-50"
               style={{
                 color: 'white',
                 fontSize: px(10),
-                lineHeight: px(12),
+                lineHeight: px(10),
+                marginBottom: px(5),
               }}
             >
               {dataBookable?.paymentAfterCheckIn?.title}
@@ -716,7 +812,8 @@ export const BookableObject = () => {
               className="font-light"
               style={{
                 fontSize: px(15),
-                lineHeight: px(18),
+                lineHeight: px(15),
+                marginBottom: px(13),
                 color: 'white',
               }}
             >
@@ -729,7 +826,8 @@ export const BookableObject = () => {
               style={{
                 color: 'white',
                 fontSize: px(10),
-                lineHeight: px(12),
+                marginBottom: px(5),
+                lineHeight: px(10),
               }}
             >
               {dataBookable?.surcharge?.title}
@@ -738,7 +836,8 @@ export const BookableObject = () => {
               className="text-right font-light"
               style={{
                 fontSize: px(15),
-                lineHeight: px(18),
+                marginBottom: px(13),
+                lineHeight: px(15),
                 color: 'white',
               }}
             >
@@ -756,18 +855,14 @@ export const BookableObject = () => {
             dataBookable?.paymentType,
             dataBookable?.checkNumber,
           ].map(el => (
-            <div
-              key={el?.label ?? Math.random()}
-              style={{
-                marginBottom: px(13),
-              }}
-            >
+            <div key={el?.label ?? Math.random()}>
               <h4
                 className="opacity-50"
                 style={{
                   color: 'white',
                   fontSize: px(10),
-                  lineHeight: px(12),
+                  marginBottom: px(5),
+                  lineHeight: px(10),
                 }}
               >
                 {el?.title}
@@ -776,7 +871,8 @@ export const BookableObject = () => {
                 className="font-light"
                 style={{
                   fontSize: px(15),
-                  lineHeight: px(18),
+                  marginBottom: px(13),
+                  lineHeight: px(15),
                   color: 'white',
                 }}
               >
@@ -790,6 +886,7 @@ export const BookableObject = () => {
             className="font-normal"
             style={{
               fontSize: px(10),
+              lineHeight: px(10),
               marginBottom: px(5),
               color: '#FF0A0A',
             }}
@@ -801,6 +898,7 @@ export const BookableObject = () => {
             style={{
               color: 'white',
               fontSize: px(15),
+
               lineHeight: px(18),
             }}
           >
@@ -814,7 +912,7 @@ export const BookableObject = () => {
               style={{
                 color: '#0A84FE',
                 fontSize: px(15),
-                lineHeight: px(18),
+                lineHeight: px(15),
               }}
               to={`/booking/${object?.id}/terms-and-conditions`}
             >
@@ -830,7 +928,7 @@ export const BookableObject = () => {
                 fontSize: px(15),
                 lineHeight: px(18),
               }}
-              to={`/booking/${object?.id}/terms-and-conditions`}
+              to="/terms-and-conditions"
             >
               Условиям
             </Link>
@@ -839,12 +937,14 @@ export const BookableObject = () => {
           </p>
         </div>
 
-        {dataPaymentBack.isPaymentBack && (
-          <div className="flex w-full flex-col">
+        {(reservationFromId?.status === ReservationStatus.REJECTED ||
+          reservationFromId?.status === ReservationStatus.CANCELLED) && (
+          <div className="flex w-full flex-col" style={{ paddingTop: px(61) }}>
             <h3
               className="font-light opacity-50"
               style={{
                 fontSize: px(32),
+                marginBottom: px(5),
                 color: 'white',
               }}
             >
@@ -852,18 +952,14 @@ export const BookableObject = () => {
             </h3>
 
             <div>
-              <div
-                className="flex flex-col"
-                style={{
-                  marginBottom: px(13),
-                }}
-              >
+              <div className="flex flex-col">
                 <h4
                   className="text-left font-light opacity-50"
                   style={{
                     color: 'white',
                     fontSize: px(10),
-                    lineHeight: px(12),
+                    marginBottom: px(5),
+                    lineHeight: px(10),
                   }}
                 >
                   {dataPaymentBack.ticketNumber.title}
@@ -872,7 +968,8 @@ export const BookableObject = () => {
                   className="font-light"
                   style={{
                     fontSize: px(15),
-                    lineHeight: px(18),
+                    lineHeight: px(15),
+                    marginBottom: px(13),
                     color: 'white',
                   }}
                 >
@@ -890,7 +987,8 @@ export const BookableObject = () => {
                   style={{
                     color: 'white',
                     fontSize: px(10),
-                    lineHeight: px(12),
+                    lineHeight: px(10),
+                    marginBottom: px(5),
                   }}
                 >
                   {dataPaymentBack?.dateCancel?.title}
@@ -898,6 +996,7 @@ export const BookableObject = () => {
                 <div
                   className="flex flex-row"
                   style={{
+                    alignItems: 'flex-end',
                     height: px(15),
                   }}
                 >
@@ -906,7 +1005,7 @@ export const BookableObject = () => {
                     style={{
                       fontSize: px(15),
                       color: 'white',
-                      lineHeight: px(18),
+                      lineHeight: px(15),
                     }}
                   >
                     {dataPaymentBack?.dateCancel?.valueDate}
@@ -914,7 +1013,7 @@ export const BookableObject = () => {
                   <p
                     className="font-light opacity-50"
                     style={{
-                      lineHeight: px(21),
+                      lineHeight: px(10),
                       fontSize: px(10),
                       color: 'white',
                     }}
@@ -925,7 +1024,7 @@ export const BookableObject = () => {
                     className="font-light"
                     style={{
                       fontSize: px(15),
-                      lineHeight: px(18),
+                      lineHeight: px(15),
                       color: 'white',
                     }}
                   >
@@ -942,7 +1041,6 @@ export const BookableObject = () => {
                   dataPaymentBack.forPayment,
                   dataPaymentBack.objectOwnerName,
                   dataPaymentBack.userName,
-                  dataPaymentBack.userName,
                   dataPaymentBack.cabinetId,
                   dataPaymentBack.cartNumber,
                   dataPaymentBack.accountNumber,
@@ -950,18 +1048,14 @@ export const BookableObject = () => {
                   dataPaymentBack.paymentType,
                   dataPaymentBack.checkNumber,
                 ].map(el => (
-                  <div
-                    key={el?.label ?? Math.random()}
-                    style={{
-                      marginBottom: px(13),
-                    }}
-                  >
+                  <div key={el?.label ?? Math.random()}>
                     <h4
                       className="opacity-50"
                       style={{
                         color: 'white',
                         fontSize: px(10),
-                        lineHeight: px(12),
+                        lineHeight: px(10),
+                        marginBottom: px(5),
                       }}
                     >
                       {el?.title}
@@ -970,8 +1064,9 @@ export const BookableObject = () => {
                       className="font-light"
                       style={{
                         fontSize: px(15),
-                        lineHeight: px(18),
+                        lineHeight: px(15),
                         color: 'white',
+                        marginBottom: px(13),
                       }}
                     >
                       {el?.value}
@@ -984,6 +1079,7 @@ export const BookableObject = () => {
         )}
         {Number.isInteger(currentSector?.id) === true ? (
           <BookingCharacteristics
+            reservation={reservationFromId ?? previewObjectData}
             photos={currentSector?.photos}
             schemas={currentSector?.schemas}
             locationType={dataBookable?.locationType}
@@ -1006,7 +1102,9 @@ export const BookableObject = () => {
           <CircleButton
             icon={bookIcon}
             onClick={() => {
-              dispatch(setObjectReservation(dataForReservation))
+              dispatch(
+                setObjectReservation({ ...dataForReservation, id: previewObjectDataState?.id }),
+              )
                 .then(response => {
                   const {
                     payload: {
@@ -1016,7 +1114,7 @@ export const BookableObject = () => {
 
                   if (data) {
                     if (!isUserOwnerObject) {
-                      window.location.href = data?.paymentLink;
+                      window.location.replace(data?.paymentLink);
                     }
 
                     if (isUserOwnerObject) {

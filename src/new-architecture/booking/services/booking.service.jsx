@@ -2,6 +2,7 @@
 import { getObjectReservations, getReservationId, getReservations } from '@api/booking';
 import { getEvent } from '@api/event';
 import { getLocations } from '@api/location';
+
 import { getProfile } from '@/api/profile';
 
 export const getBooking = async ({ objectId, activeType, ticketId }) => {

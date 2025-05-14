@@ -4,6 +4,7 @@ import {
   NotificationTypeInvite,
   NotificationTypeInviteRequest,
   NotificationTypeInviteResponse,
+  NotificationTypeReservation,
 } from '@components/notification-type';
 import { NotificationSubscription } from '@components/notification-type/notification-subscription';
 import { NotificationTypeInviteResponseDirect } from '@components/notification-type/notification-type-invite-response-direct';
@@ -46,6 +47,94 @@ export const NotificationsPage = () => {
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [showFilter, setShowFilter] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const renderNotificationItem = item => {
+    switch (item?.notificationType) {
+      case notificationsTypes.INVITE_REQUEST: {
+        return (
+          <NotificationTypeInviteRequest
+            item={item}
+            states={{
+              setRegistrationCardModalOpen,
+              setRegistrationCardProfileId,
+              setRegistrationEventId,
+            }}
+          />
+        );
+      }
+      case notificationsTypes.INVITE: {
+        return <NotificationTypeInvite item={item} />;
+      }
+      case notificationsTypes.INVITE_RESPONSE: {
+        return <NotificationTypeInviteResponse item={item} />;
+      }
+      case notificationsTypes.INVITE_RESPONSE_DIRECT: {
+        return <NotificationTypeInviteResponseDirect item={item} />;
+      }
+      case notificationsTypes.RESERVATION_REJECTED: {
+        return <NotificationTypeReservation item={item} />;
+      }
+      case notificationsTypes.RESERVATION_TIMEOUT: {
+        return <NotificationTypeReservation item={item} />;
+      }
+
+      default: {
+        if (
+          item?.body.entityType === profileTypes.COMPETITION.toUpperCase() ||
+          item?.body.entityType === profileTypes.GUIDE.toUpperCase()
+        ) {
+          return <NotificationSubscription item={item} />;
+        }
+        return '';
+      }
+    }
+  };
+
+  const filterNotificationItem = (item, searchReq, itemDate) => {
+    const search = searchReq.toLowerCase();
+    const body = item?.body;
+
+    const isMessageMatch = body.message?.toLowerCase().includes(search);
+    const isNameMatch = body.name?.toLowerCase().includes(search);
+    const isCardNameMatch = body.cardName?.toLowerCase().includes(search);
+    const isCardStatusMatch = body.cardStatus && `${body.cardStatus}%`.includes(searchReq);
+    const isOpenUntillMatch =
+      body.openUntill && new Date(body.openUntill).toLocaleDateString().includes(searchReq);
+    const isHolderNameMatch = body.holderName?.toLowerCase().includes(search);
+    const isHolderProfileIdMatch =
+      body.holderProfileId && `${body.holderProfileId}`.includes(searchReq);
+    const isEventNameMatch = body.eventName?.toLowerCase().includes(search);
+    const isCardActiveDateMatch = body.cardActiveDate && body.cardActiveDate.includes(searchReq);
+    const isDiscountMatch = body.cardType === 'DISCOUNT' && search.includes('скидочная');
+    const isClubMatch = body.cardType === 'CLUB' && search.includes('клубная');
+    const isCardTypeRequestMatch =
+      body.cardType &&
+      (search.includes('запрос карты') ||
+        (body.cardType === 'DISCOUNT' && search.includes('скидочная')) ||
+        (body.cardType === 'CLUB' && search.includes('клубная')) ||
+        (search.includes('запрос') && (body.cardType === 'DISCOUNT' || body.cardType === 'CLUB')));
+    const isHolderPlasticMatch = body.holderPlastic === searchReq.replace('№', '');
+
+    const matchesSearch =
+      isMessageMatch ||
+      isNameMatch ||
+      isCardNameMatch ||
+      isCardStatusMatch ||
+      isOpenUntillMatch ||
+      isHolderNameMatch ||
+      isHolderProfileIdMatch ||
+      isEventNameMatch ||
+      isCardActiveDateMatch ||
+      isDiscountMatch ||
+      isClubMatch ||
+      isCardTypeRequestMatch ||
+      isHolderPlasticMatch;
+
+    const isDateMatch = getFormatDate(item?.createdAt, true).trim() === itemDate;
+    const isNotObject = body?.entityType !== profileTypes.OBJECT.toUpperCase();
+
+    return matchesSearch && isDateMatch && isNotObject;
+  };
+
   useEffect(() => {
     if (id === 1) {
       if (eventId === 0) {
@@ -79,6 +168,9 @@ export const NotificationsPage = () => {
       <div className="global-container">
         {!menuToggleOpen && <Banner />}
         <HeaderWithSearch
+          style={{
+            position: 'sticky',
+          }}
           menuToggleOpen={menuToggleOpen}
           setMenuToggleOpen={setMenuToggleOpen}
           showFilter={showFilter}
@@ -253,59 +345,7 @@ export const NotificationsPage = () => {
                         <DateContainer itemDate={itemDate} />
                         <div className="relative flex flex-col " style={{ gap: px(10) }}>
                           {data
-                            ?.filter(
-                              item =>
-                                item?.body.message
-                                  ?.toLowerCase()
-                                  .includes(searchReq.toLowerCase()) ||
-                                (item?.body.name &&
-                                  item?.body.name
-                                    .toLowerCase()
-                                    .includes(searchReq.toLowerCase())) ||
-                                (item?.body.cardName &&
-                                  item?.body.cardName
-                                    .toLowerCase()
-                                    .includes(searchReq.toLowerCase())) ||
-                                (item?.body.cardStatus &&
-                                  `${item?.body.cardStatus}%`.includes(searchReq)) ||
-                                (item?.body.openUntill &&
-                                  new Date(item?.body.openUntill)
-                                    .toLocaleDateString()
-                                    .includes(searchReq)) ||
-                                (item?.body.holderName &&
-                                  item?.body.holderName
-                                    .toLowerCase()
-                                    .includes(searchReq.toLowerCase())) ||
-                                (item?.body.holderProfileId &&
-                                  `${item?.body.holderProfileId}`.includes(searchReq)) ||
-                                (item?.body.eventName &&
-                                  item?.body.eventName
-                                    .toLowerCase()
-                                    .includes(searchReq.toLowerCase())) ||
-                                (item?.body.cardActiveDate &&
-                                  item?.body.cardActiveDate.includes(searchReq)) ||
-                                (item?.body.cardType &&
-                                  item?.body.cardType === 'DISCOUNT' &&
-                                  searchReq.toLowerCase().includes('скидочная')) ||
-                                (item?.body.cardType === 'CLUB' &&
-                                  searchReq.toLowerCase().includes('клубная')) ||
-                                (item?.body.cardType &&
-                                  (searchReq.toLowerCase().includes('запрос карты'.toLowerCase()) ||
-                                    (item?.body.cardType === 'DISCOUNT' &&
-                                      searchReq.toLowerCase().includes('скидочная')) ||
-                                    (item?.body.cardType === 'CLUB' &&
-                                      searchReq.toLowerCase().includes('клубная')) ||
-                                    (searchReq.toLowerCase().includes('запрос'.toLowerCase()) &&
-                                      (item?.body.cardType === 'DISCOUNT' ||
-                                        item?.body.cardType === 'CLUB')))) ||
-                                (item?.body.holderPlastic &&
-                                  item?.body.holderPlastic === searchReq.replace('№', '')),
-                            )
-                            ?.filter(
-                              item =>
-                                getFormatDate(item?.createdAt, true).trim() === itemDate &&
-                                item?.body?.entityType !== profileTypes.OBJECT.toUpperCase(),
-                            )
+                            ?.filter(item => filterNotificationItem(item, searchReq, itemDate))
                             .map(item => (
                               <div
                                 key={item?.id}
@@ -400,30 +440,7 @@ export const NotificationsPage = () => {
                                   }}
                                   className="flex  flex-1 flex-col bg-[#F7F9FC]"
                                 >
-                                  {item?.notificationType === notificationsTypes.INVITE_REQUEST ? (
-                                    <NotificationTypeInviteRequest
-                                      item={item}
-                                      states={{
-                                        setRegistrationCardModalOpen,
-                                        setRegistrationCardProfileId,
-                                        setRegistrationEventId,
-                                      }}
-                                    />
-                                  ) : item?.notificationType === notificationsTypes.INVITE ? (
-                                    <NotificationTypeInvite item={item} />
-                                  ) : item?.notificationType ===
-                                    notificationsTypes.INVITE_RESPONSE ? (
-                                    <NotificationTypeInviteResponse item={item} />
-                                  ) : item?.notificationType ===
-                                    notificationsTypes.INVITE_RESPONSE_DIRECT ? (
-                                    <NotificationTypeInviteResponseDirect item={item} />
-                                  ) : item?.body.entityType ===
-                                      profileTypes.COMPETITION.toUpperCase() ||
-                                    item?.body.entityType === profileTypes.GUIDE.toUpperCase() ? (
-                                    <NotificationSubscription item={item} />
-                                  ) : (
-                                    ''
-                                  )}
+                                  {renderNotificationItem(item)}
                                 </div>
                               </div>
                             ))}

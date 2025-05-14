@@ -4,13 +4,14 @@ import { useLocation } from 'react-router';
 
 import { acceptAdmins } from '../../../actions/profile-admin/thunks/accept-admins';
 import { px } from '../../../constants/Px';
+import { Popup } from '../../../new-architecture/shared';
 import { formatCreditCardNumber } from '../../../new-architecture/utils';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Icon } from '../../Icon';
-import { Popup } from '../../../new-architecture/shared';
 
 export const NotificationTypeInvite = ({ item }) => {
   const dispatch = useDispatch();
+
   const [showOkPopup, setShowOkPopup] = useState(false);
   const notificationMessage = useMemo(
     () => ({
@@ -38,6 +39,7 @@ export const NotificationTypeInvite = ({ item }) => {
       console.error('Произошла ошибка:', error.message);
     }
   };
+
   return (
     <div className="flex w-full flex-col items-start justify-start">
       <p className="w-full break-words">
@@ -47,7 +49,7 @@ export const NotificationTypeInvite = ({ item }) => {
         Для подтверждения нажмите на:
         <p
           aria-hidden
-          className="cursor-pointer text-[#0A84FE] underline"
+          className={item?.isAccepted ? 'text-black' : 'cursor-pointer text-[#0A84FE] underline'}
           onClick={() => {
             // handleAcceptInvite(item?.additionalLink);
             dispatch(acceptAdmins({ link: item?.additionalLink.slice(1) }));

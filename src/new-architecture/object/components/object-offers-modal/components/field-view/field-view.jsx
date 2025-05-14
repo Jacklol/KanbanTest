@@ -10,11 +10,13 @@ export const FieldView = ({
   checkBox = true,
   fontLabel,
   scrollDisable = false,
+  checkBoxMarginTop,
 }) => (
   <div className="search-menu-filter-block-item disabled">
     <h5
       className="text-[#ffffff]"
       style={{
+        lineHeight: px(15),
         fontSize:
           optionFontSize === undefined || optionFontSize === null ? px(fontLabel) : optionFontSize,
       }}
@@ -25,7 +27,7 @@ export const FieldView = ({
       (
         <p
           className="whitespace-nowrap font-normal text-[#ffffff]"
-          style={{ fontSize: px(20), lineHeight: px(26), color: valueColor }}
+          style={{ fontSize: px(20), lineHeight: px(20), color: valueColor }}
         >
           {value}
         </p>
@@ -34,6 +36,11 @@ export const FieldView = ({
       <Checkbox
         className={`search-menu-filter-block-checkbox ${checkBox === 'green' && 'green'}`}
         checked
+        containerStyle={{
+          margin: checkBoxMarginTop,
+          height: px(17),
+          width: px(17),
+        }}
         onChange={() => {}}
         scrollDisable={scrollDisable}
       />

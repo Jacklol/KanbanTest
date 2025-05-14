@@ -69,6 +69,14 @@ const createElementFromHTML = htmlString => {
 
 const generateIcon = (favouritesCards, EventContact, id, Location) => {
   const svg = createElementFromHTML(defaultMark);
+
+  const styleEl = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+  styleEl.textContent = `
+    @import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+    text, tspan { font-family: 'Roboto', sans-serif !important; }
+  `;
+  svg.insertBefore(styleEl, svg.firstChild);
+
   if (!favouritesCards?.some(item => item?.eventId === id)) {
     svg.querySelector('#fav')?.setAttribute('display', 'none');
   }
@@ -128,8 +136,12 @@ const generateIcon = (favouritesCards, EventContact, id, Location) => {
   svg.querySelector('#pn')?.setAttribute('x', `${promo > 9 ? (promo <= 99 ? '0' : '-1') : '3'}`);
   svg.querySelector('#pp')?.setAttribute('x', `${promo > 9 ? (promo <= 99 ? '0' : '1') : '-3'}`);
 
-  const svgString = new XMLSerializer().serializeToString(svg);
+  svg.querySelector('#pn')?.setAttribute('font-family', 'Roboto');
+  svg.querySelector('#percent')?.setAttribute('font-family', 'Roboto');
+  svg.querySelector('#_')?.setAttribute('font-family', 'Roboto');
+  svg.querySelector('#pp')?.setAttribute('font-family', 'Roboto');
 
+  const svgString = new XMLSerializer().serializeToString(svg);
   return `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(svgString)))}`;
 };
 
@@ -187,10 +199,6 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
       navigate('/login');
     }
   };
-
-  console.log(competitions);
-  console.log(guides);
-
 
   return (
     <div className="map-container">

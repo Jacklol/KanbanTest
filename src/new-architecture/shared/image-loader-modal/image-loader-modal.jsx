@@ -1,7 +1,5 @@
-/* eslint-disable unicorn/no-useless-fallback-in-spread */
-/* eslint-disable no-unsafe-optional-chaining */
-/* eslint-disable jsx-a11y/label-has-associated-control */
-/* eslint-disable unicorn/no-null */
+import { COLORS } from '@colors';
+import heic2any from 'heic2any';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import Cropper from 'react-easy-crop';
 import { useLocation, useNavigate } from 'react-router';
@@ -15,7 +13,6 @@ import { Popup } from '../popup';
 import { ImageLoaderModalHeader } from './components';
 import { getCroppedImg } from './helpers/image-cropper.helper';
 import emptyImage from './images/empty.png';
-import { COLORS } from '@colors';
 
 export const ImageLoaderModal = ({
   show,
@@ -73,6 +70,7 @@ export const ImageLoaderModal = ({
         savedImage: item?.image,
         image: undefined,
         key: item?.key || index,
+        id: item?.id,
       })),
     );
   }, [JSON.stringify(defaultItems)]);
@@ -88,8 +86,25 @@ export const ImageLoaderModal = ({
     const file = event?.target?.files[0];
 
     if (file) {
-      if (file.size > 5_242_880) setShowAlert(true);
-      else {
+      if (file.size > 5_242_880) {
+        setShowAlert(true);
+      } else if (file.type === 'image/heic' || file.name.toLowerCase().endsWith('.heic')) {
+        heic2any({
+          blob: file,
+          toType: 'image/jpeg',
+          quality: 0.8,
+        })
+          .then(convertedBlob => {
+            const reader = new FileReader();
+            reader.addEventListener('load', ({ target: { result: image } }) =>
+              setCurrentItem({ image, savedImage: undefined }),
+            );
+            reader.readAsDataURL(convertedBlob);
+          })
+          .catch(error => {
+            console.error('Error converting HEIC image:', error);
+          });
+      } else {
         const reader = new FileReader();
         reader.addEventListener('load', ({ target: { result: image } }) =>
           setCurrentItem({ image, savedImage: undefined }),
@@ -98,7 +113,6 @@ export const ImageLoaderModal = ({
       }
     }
 
-    // eslint-disable-next-line no-param-reassign
     event.target.value = '';
   };
 
@@ -118,8 +132,11 @@ export const ImageLoaderModal = ({
       title="Фото"
       show={show}
       onClose={() => {
-        if (onChange) onChange(Object.fromEntries(items.map(item => [item.key, item?.savedImage])));
-        if (onClose) onClose();
+        const onChangeValue = Object.fromEntries(
+          items.map(item => [item.key, { id: item.id, ...item?.savedImage }]),
+        );
+        onChange?.(onChangeValue);
+        onClose?.();
         setCurrentKey(defaultItems?.[0]?.key || 0);
       }}
       customHeader={ImageLoaderModalHeader}
@@ -266,12 +283,26 @@ export const ImageLoaderModal = ({
           className="flex items-center justify-center"
         >
           <CircleButton
-            onClick={() =>
-              getCroppedImg(currentItem?.image, currentItem?.croppedAreaPixels).then(image =>
-                setCurrentItem({ savedImage: { src: URL.createObjectURL(image) } }),
-              )
-            }
-            disabled={currentItem?.savedImage || !currentItem?.image}
+            onClick={() => {
+              Promise.all(
+                items.map(item => {
+                  if (item.image && !item.savedImage) {
+                    return getCroppedImg(item.image, item.croppedAreaPixels).then(imageBlob => ({
+                      key: item.key,
+                      savedImage: { src: URL.createObjectURL(imageBlob) },
+                    }));
+                  }
+                  return Promise.resolve(null);
+                }),
+              ).then(results => {
+                const newItems = items.map(item => {
+                  const result = results.find(res => res && res.key === item.key);
+                  return result ? { ...item, savedImage: result.savedImage } : item;
+                });
+                setItems(newItems);
+              });
+            }}
+            disabled={!items || !items.some(item => item.image && !item.savedImage)}
             icon={{
               type: TypesIcon.CONFIRM,
               viewBox: '0 0 19.59 24.806',

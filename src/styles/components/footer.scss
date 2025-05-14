@@ -11,6 +11,7 @@ footer {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    background-color: #001635;
   }
   &__follow-us {
     width: 100%;
@@ -61,7 +62,6 @@ footer {
     width: 100%;
     display: flex;
     flex-direction: column;
-    background-color: #001635;
     padding: 0 px(15);
     overflow: hidden;
     &-protection {
@@ -157,7 +157,6 @@ footer {
   }
   &__copyright {
     width: 100%;
-    background-color: #001635;
     padding: px(14) px(15) px(20) px(15);
     p {
       display: flex;
@@ -178,7 +177,6 @@ footer {
       gap: px(10) px(20);
       padding: px(0) px(15);
       padding-bottom: px(80);
-      background-color: #001635;
       a {
         font-size: px(15);
         line-height: px(20);
@@ -209,7 +207,7 @@ footer {
 .pagination {
   & .swiper-pagination-bullets {
     position: absolute;
-    bottom: px(10) !important;
+    bottom: px(4) !important;
     gap: px(5);
     display: flex;
     flex-direction: row;

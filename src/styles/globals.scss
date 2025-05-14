@@ -11,6 +11,7 @@ html {
   margin: 0;
   display: flex;
   justify-content: center;
+  min-height: 100dvh;
 }
 
 body {
@@ -20,6 +21,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   background: #fff;
   overflow-x: hidden;
+  min-height: 100dvh;
 }
 
 main {
@@ -112,7 +114,8 @@ main {
   text-align: left;
 }
 
-.agreement > p, .agreement a {
+.agreement > p,
+.agreement a {
   margin-bottom: px(20);
   font-size: px(15);
   line-height: px(20);
@@ -131,5 +134,7 @@ main {
 }
 
 @keyframes s4 {
-  100% {transform: rotate(1turn)}
+  100% {
+    transform: rotate(1turn);
+  }
 }

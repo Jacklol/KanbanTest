@@ -1,32 +1,31 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useLocation} from 'react-router';
+import { useLocation } from 'react-router';
 
-import { getObjectFeedback,getObjectFeedbackNoAuth } from '../../actions/event-review';
+import { getObjectFeedback, getObjectFeedbackNoAuth } from '../../actions/event-review';
 import { Button, FeedbackComponent } from '../../components';
 import FeedbackStar from '../../components/feedback-star';
 import { feedbackComponentCriterion } from '../../constants/Component';
 import { px } from '../../constants/Px';
-import { feedbackSelector,feedbackSelectorNoAuth } from '../../selectors/event-review';
+import { feedbackSelector, feedbackSelectorNoAuth } from '../../selectors/event-review';
 import { authSelector } from '../../selectors/auth';
 import ObjectFeedbackHeader from '../../new-architecture/object/components/object-feedback-header/object-feedback-header';
 
 export const ObjectFeedbackPage = () => {
-
   const { state } = useLocation();
   const auth = useSelector(authSelector);
   const { pathname } = useLocation();
   const dispatch = useDispatch();
 
   const [seeAllFeedback, setSeeAllFeedback] = useState(false);
-  const data = auth?useSelector(feedbackSelector): useSelector(feedbackSelectorNoAuth) ;
- 
+  const data = auth ? useSelector(feedbackSelector) : useSelector(feedbackSelectorNoAuth);
+
   useEffect(() => {
-    if(auth)
-   { dispatch(getObjectFeedback({ id: state }));}
-   else{
-    dispatch(getObjectFeedbackNoAuth({ id:state })
-    )}
+    if (auth) {
+      dispatch(getObjectFeedback({ id: state }));
+    } else {
+      dispatch(getObjectFeedbackNoAuth({ id: state }));
+    }
   }, []);
 
   useEffect(() => {
@@ -34,7 +33,7 @@ export const ObjectFeedbackPage = () => {
   }, [pathname]);
 
   const arr = [1, 2, 3, 4, 5];
-  
+
   return (
     <ObjectFeedbackHeader
       title="Отзывы"
@@ -70,30 +69,31 @@ export const ObjectFeedbackPage = () => {
           </div>
         ))}
       </div>
-      { (data && (data[0]?.negativeText || data[0]?.positiveText)) && <div style={{ marginTop: px(20) }}>
-        {seeAllFeedback
-          ? data?.map(item => {
-              if (item) return <FeedbackComponent data={item} countFeedback={data.length} />;
-            })
-          : data?.slice(0, 1)?.map(item => {
-              if (item) return <FeedbackComponent data={item} countFeedback={data.length} />;
-            })}
+      {data && (data[0]?.negativeText || data[0]?.positiveText) && (
+        <div style={{ marginTop: px(20) }}>
+          {seeAllFeedback
+            ? data?.map(item => {
+                if (item) return <FeedbackComponent data={item} countFeedback={data.length} />;
+              })
+            : data?.slice(0, 1)?.map(item => {
+                if (item) return <FeedbackComponent data={item} countFeedback={data.length} />;
+              })}
 
-        {data?.length > 1 && !seeAllFeedback && (
-          <Button
-            className="m-auto border-[1px] border-solid border-black "
-            marginTop={12}
-            fontSize={20}
-            lineHeight={26}
-            bgColor="transparent"
-            color="#000"
-            onClick={() => setSeeAllFeedback(true)}
-          >
-            Посмотреть все
-          </Button>
-        )}
-      </div>}
-      
+          {data?.length > 1 && !seeAllFeedback && (
+            <Button
+              className="m-auto border-[1px] border-solid border-black "
+              marginTop={12}
+              fontSize={20}
+              lineHeight={26}
+              bgColor="transparent"
+              color="#000"
+              onClick={() => setSeeAllFeedback(true)}
+            >
+              Посмотреть все
+            </Button>
+          )}
+        </div>
+      )}
     </ObjectFeedbackHeader>
   );
 };

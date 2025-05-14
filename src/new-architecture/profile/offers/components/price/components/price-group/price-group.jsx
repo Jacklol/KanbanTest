@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 // eslint-disable-next-line import/no-cycle
 import { px } from '../../../../../../utils';
@@ -18,7 +18,6 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
       selectedLocationId,
     },
     setData: setProfile,
-    updateFunction: updateProfile,
   } = useProfile();
 
   const setPriceGroup = fields =>
@@ -51,6 +50,7 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
       : setProfile({ selectedSector: item });
 
   const [hide, setHide] = useState(false);
+  const headerRef = useRef(null);
 
   useEffect(() => {
     if (priceGroup.id !== data.id) setHide(false);
@@ -63,6 +63,12 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
   useEffect(() => {
     if (discountGroup.id !== data.id) setHide(false);
   }, [discountGroup]);
+
+  useEffect(() => {
+    if (hide && headerRef.current) {
+      headerRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [hide]);
 
   return (
     <section className="container" style={{ marginBottom: px(20) }}>
@@ -90,7 +96,7 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
       </div>
 
       <div>
-        <div className="flex items-center justify-between">
+        <div ref={headerRef} className="flex items-center justify-between">
           <p style={{ fontSize: px(32), lineHeight: px(32) }}>
             {priceDiscountAction === 'price'
               ? 'Тарифы'
@@ -106,7 +112,6 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
                 onClick={async () => {
                   setHide(!hide);
                   setPriceGroup(data);
-                  updateProfile();
                 }}
                 style={{
                   fontSize: px(15),
@@ -125,7 +130,6 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
                 onClick={async () => {
                   setHide(!hide);
                   setPromotionGroup(data);
-                  updateProfile();
                 }}
                 style={{
                   fontSize: px(15),
@@ -144,7 +148,6 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
                 onClick={async () => {
                   setHide(!hide);
                   setDiscountGroup(data);
-                  updateProfile();
                 }}
                 style={{
                   fontSize: px(15),

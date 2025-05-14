@@ -4,6 +4,7 @@ const URL = 'reservation';
 const METHOD = 'POST';
 
 export const setObjectReservation = async ({
+  id,
   sectionId,
   rateId,
   startDate,
@@ -20,6 +21,7 @@ export const setObjectReservation = async ({
     url: URL,
     method: METHOD,
     data: {
+      id,
       sectionId,
       rateId,
       startDate,

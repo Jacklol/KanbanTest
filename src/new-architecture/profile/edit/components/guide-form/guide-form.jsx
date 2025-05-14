@@ -21,8 +21,11 @@ import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { getInitialFields, mapGuideToFields } from './helpers/guide.helpers';
 import { updateGuide } from './services/guide.service';
+import { handleAttachments } from './services/handleAttachments';
+import { handleGallery } from './services/handleGallery';
 
 const getSrc = (fields, key) => fields?.attachments?.find?.(att => att?.key === key)?.src;
+const getId = (fields, key) => fields?.attachments?.find?.(att => att?.key === key)?.id;
 
 export const GuideForm = ({ guide }) => {
   const [fields, setFields] = useState();
@@ -33,6 +36,11 @@ export const GuideForm = ({ guide }) => {
   const dispatch = useDispatch();
   const [schemasIndex, setSchemasIndex] = useState(0);
   const activeType = useSelector(authActiveType);
+  const [linksValid, setLinksValid] = useState({
+    viber: true,
+    telegram: true,
+    whatsapp: true,
+  });
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
@@ -94,6 +102,11 @@ export const GuideForm = ({ guide }) => {
   const setSecondaryPhoneEndTime = value =>
     setFields({ ...fields, contact: { ...fields.contact, secondaryPhoneEndTime: value?.hour } });
 
+  const updateAttachments = async (data, isGallery) => {
+    if (isGallery) handleGallery(fields, data, setFields, guide?.id);
+    else await handleAttachments(fields, data, setFields, guide?.id);
+  };
+
   return (
     <>
       {isLoading && <LoaderComponent />}
@@ -135,7 +148,15 @@ export const GuideForm = ({ guide }) => {
           onClick={async () => {
             if (!isLoading) {
               setIsLoading(true);
-              await updateGuide(dispatch, guide, fields);
+              await updateGuide(guide, {
+                ...fields,
+                contact: {
+                  ...fields.contact,
+                  viberLink: linksValid.viber ? fields.contact.viberLink : '',
+                  whatsAppLink: linksValid.whatsapp ? fields.contact.whatsAppLink : '',
+                  telegramLink: linksValid.telegram ? fields.contact.telegramLink : '',
+                },
+              });
               await updateProfileFunction();
               setIsLoading(false);
               navigate(`/user-guide`);
@@ -228,6 +249,7 @@ export const GuideForm = ({ guide }) => {
                   label: 'Логотип',
                   key: 'logo',
                   src: getSrc(fields, 'logo'),
+                  id: getId(fields, 'logo'),
                   crop: {
                     width: 130,
                     height: 130,
@@ -240,6 +262,7 @@ export const GuideForm = ({ guide }) => {
                   label: 'Открытка',
                   key: 'postcard',
                   src: getSrc(fields, 'postcard'),
+                  id: getId(fields, 'postcard'),
                   crop: {
                     width: 135,
                     height: 290,
@@ -249,13 +272,14 @@ export const GuideForm = ({ guide }) => {
                   label: 'Обложка',
                   key: 'banner',
                   src: getSrc(fields, 'banner'),
+                  id: getId(fields, 'banner'),
                   crop: {
                     width: 320,
                     height: 183,
                   },
                 },
               ]}
-              onChange={files => setFields({ ...fields, attachments: files })}
+              onEditModalClose={files => updateAttachments({ ...fields, attachments: files })}
             />
           </div>
 
@@ -283,8 +307,8 @@ export const GuideForm = ({ guide }) => {
             }}
           >
             <DynamicImageSlider
-              items={fields?.gallery?.map(({ src, first }) => ({ src, first: !!first }))}
-              onChange={files => setFields({ ...fields, gallery: files })}
+              items={fields?.gallery?.map(({ src, first, id }) => ({ src, first: !!first, id }))}
+              onEditModalClose={files => updateAttachments({ ...fields, gallery: files }, true)}
             />
           </div>
 
@@ -538,51 +562,75 @@ export const GuideForm = ({ guide }) => {
               id={9}
               country={fields?.contact?.country || 'Россия'}
               value={fields?.contact?.whatsAppLink}
-              onChange={e =>
+              onChange={e => {
+                const { value } = e.target;
+                const pattern = /^https:\/\/api\.whatsapp\.com\/send\?phone=\d+$/;
+                if (!value || pattern.test(value)) {
+                  setLinksValid(prev => ({ ...prev, whatsapp: true }));
+                } else {
+                  setLinksValid(prev => ({ ...prev, whatsapp: false }));
+                }
                 setFields({
                   ...fields,
-                  contact: { ...fields.contact, whatsAppLink: e.target.value },
-                })
-              }
-              title="Ссылка на чат WhatsApp"
+                  contact: { ...fields?.contact, whatsAppLink: value },
+                });
+              }}
+              error={!linksValid?.whatsapp}
               textOpacity={50}
-              placeholder="Прикрепить"
+              title="Ссылка на чат в WhatsApp"
+              placeholder="https://api.whatsapp.com/send?phone=70000000000"
               placeholderOpacity
-              bluePlaceholder
+              className="placeholder:text-[9px]"
             />
             <StyledInput
               isBorder
               id={10}
               country={fields?.contact?.country || 'Россия'}
               value={fields?.contact?.telegramLink}
-              onChange={e =>
+              onChange={e => {
+                const { value } = e.target;
+                const pattern = /^https:\/\/t\.me\/\w+$/;
+                if (!value || pattern.test(value)) {
+                  setLinksValid(prev => ({ ...prev, telegram: true }));
+                } else {
+                  setLinksValid(prev => ({ ...prev, telegram: false }));
+                }
                 setFields({
                   ...fields,
-                  contact: { ...fields.contact, telegramLink: e.target.value },
-                })
-              }
+                  contact: { ...fields?.contact, telegramLink: value },
+                });
+              }}
+              error={!linksValid?.telegram}
               title="Ссылка на чат в Telegram"
               textOpacity={50}
-              placeholder="Прикрепить"
+              placeholder="https://t.me/username"
               placeholderOpacity
-              bluePlaceholder
+              className="placeholder:text-[9px]"
             />
             <StyledInput
               isBorder
               id={11}
               country={fields?.contact?.country || 'Россия'}
               value={fields?.contact?.viberLink}
-              onChange={e =>
+              onChange={e => {
+                const { value } = e.target;
+                const pattern = /^https:\/\/www\.viber\.com\/viber:\/\/chat\?number=\+\d+$/;
+                if (!value || pattern.test(value)) {
+                  setLinksValid(prev => ({ ...prev, viber: true }));
+                } else {
+                  setLinksValid(prev => ({ ...prev, viber: false }));
+                }
                 setFields({
                   ...fields,
-                  contact: { ...fields.contact, viberLink: e.target.value },
-                })
-              }
+                  contact: { ...fields?.contact, viberLink: value },
+                });
+              }}
+              error={!linksValid?.viber}
               title="Ссылка на чат в Viber"
               textOpacity={50}
-              placeholder="Прикрепить"
+              placeholder="https://www.viber.com/viber://chat?number=+70000000000"
               placeholderOpacity
-              bluePlaceholder
+              className="placeholder:text-[9px]"
             />
             <StyledInput
               isBorder

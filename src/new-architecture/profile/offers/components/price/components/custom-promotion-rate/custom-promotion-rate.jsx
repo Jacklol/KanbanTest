@@ -1,102 +1,50 @@
-import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import React, { useState } from 'react';
 
-import { updatePromotion } from '../../../../../../../actions/section-promotion';
 import { interestData } from '../../../../../../../constants/Component/date-picker';
 import { Picker } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
 
-export const CustomPromotionRate = ({ customRate, index }) => {
-  const dispatch = useDispatch();
+export const CustomPromotionRate = ({ customRate, index, setCurrentPromotionGroup }) => {
   const [show, setShow] = useState(false);
 
   const {
     data: { currentPromotionGroup },
-    setData: setProfile,
   } = useProfile();
+  const { customRates = [] } = currentPromotionGroup || {};
 
-  const setCurrentPriceGroup = fields =>
-    setProfile({
-      currentPromotionGroup: {
-        ...currentPromotionGroup,
-        ...fields,
-      },
-    });
-
-  const {
-    id,
-    type,
-    periodStart,
-    periodEnd,
-    isCaught,
-    caughtValue,
-    isWithoutNorm,
-    withoutNormValue,
-    isWithNorm,
-    withNormValue,
-    isHelp,
-    helpValue,
-    cost,
-    objectPeriodStart,
-    objectperiodEnd,
-    sectionGroupId,
-    customRates,
-  } = currentPromotionGroup || {};
-
-  useLayoutEffect(() => {
-    if (customRates?.[index]?.value === '0%' || customRates?.[index]?.value === '') {
-      setCurrentPriceGroup({
-        ...currentPromotionGroup,
+  const handleToggle = () => {
+    const currentRate = customRates[index];
+    if (currentRate && currentRate.value !== '0%' && currentRate.value !== '') {
+      setCurrentPromotionGroup({
         customRates: [
           ...customRates.slice(0, index),
           {
             customRateId: customRate.id,
             name: customRate.name,
-            value: customRates?.[index]?.value,
-            checked: false,
+            value: currentRate.value,
+            checked: !currentRate.checked,
           },
           ...customRates.slice(index + 1),
         ],
       });
     }
-  }, [customRates?.[index]?.value, customRates?.[index]?.checked]);
+  };
 
-  useEffect(() => {
-    if (currentPromotionGroup)
-      dispatch(
-        updatePromotion({
-          data: {
-            id,
-            type,
-            periodStart,
-            periodEnd,
-            isCaught,
-            caughtValue,
-            isWithoutNorm,
-            withoutNormValue,
-            isWithNorm,
-            withNormValue,
-            isHelp,
-            helpValue,
-            cost,
-            objectPeriodStart,
-            objectperiodEnd,
-            sectionGroupId,
-            customRates,
-          },
-          id: currentPromotionGroup.id,
-        }),
-      );
-  }, [currentPromotionGroup]);
-
-  useEffect(() => {
-    setProfile({
-      currentPromotionGroup: {
-        ...currentPromotionGroup,
-      },
+  const handleChangeValue = vl => {
+    setCurrentPromotionGroup({
+      customRates: [
+        ...customRates.slice(0, index),
+        {
+          customRateId: customRate.id,
+          name: customRate.name,
+          value: vl,
+          checked: vl === '0%' || vl === '' ? false : customRates[index]?.checked || false,
+        },
+        ...customRates.slice(index + 1),
+      ],
     });
-  }, []);
+  };
 
   return (
     <div className="flex">
@@ -119,22 +67,7 @@ export const CustomPromotionRate = ({ customRate, index }) => {
         >
           <div
             aria-hidden
-            onClick={() => {
-              if (customRates?.[index]?.value !== 0 && customRates?.[index]?.value !== '')
-                setCurrentPriceGroup({
-                  ...currentPromotionGroup,
-                  customRates: [
-                    ...customRates.slice(0, index),
-                    {
-                      customRateId: customRate.id,
-                      name: customRate.name,
-                      value: customRates?.[index]?.value,
-                      checked: !customRates?.[index]?.checked,
-                    },
-                    ...customRates.slice(index + 1),
-                  ],
-                });
-            }}
+            onClick={handleToggle}
             className={`cursor-pointer ${customRates?.[index]?.checked ? 'bg-[#0a84fe]' : 'border-[1px] border-solid border-[#000] bg-white'}`}
             style={{
               width: px(17),
@@ -170,22 +103,8 @@ export const CustomPromotionRate = ({ customRate, index }) => {
         data={{
           vl: interestData.interest,
         }}
-        onChange={({ vl }) =>
-          setCurrentPriceGroup({
-            ...currentPromotionGroup,
-            customRates: [
-              ...customRates.slice(0, index),
-              {
-                customRateId: customRate.id,
-                name: customRate.name,
-                value: vl,
-                checked: customRates?.[index]?.checked,
-              },
-              ...customRates.slice(index + 1),
-            ],
-          })
-        }
-        value={currentPromotionGroup.customRates[index]?.value}
+        onChange={({ vl }) => handleChangeValue(vl)}
+        value={{ vl: currentPromotionGroup.customRates[index]?.value || '0%' }}
         button
         isLine
       />

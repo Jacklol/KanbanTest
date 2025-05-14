@@ -126,7 +126,7 @@ export const FishingFields = ({ error, type }) => {
 
             { label: 'Мостик', value: 'bridge' },
             { label: 'Понтон', value: 'pontoon' },
-            { label: 'Английский', value: 'english' },
+            { label: 'Английский берег', value: 'english' },
             { label: 'Дикий берег', value: 'wild' },
           ]}
           value={place}
@@ -183,14 +183,14 @@ export const FishingFields = ({ error, type }) => {
           multiple
           title="Объект на берегу"
           items={[
-            { label: 'Навес, шатер, зонт,...', value: 'tent' },
+            { label: 'Навес, шатер, зонт, ...', value: 'tent' },
             { label: 'Беседка', value: 'alcove' },
             { label: 'Домик', value: 'house' },
             { label: 'Эко-Домик', value: 'ecoHouse' },
             { label: 'Вагончик', value: 'trailer' },
-            { label: 'Сафари - тент,лодж,...', value: 'safari' },
+            { label: 'Сафари - тент, лодж, ...', value: 'safari' },
             { label: 'Коттедж', value: 'cottage' },
-            { label: 'Баня, сауна, …', value: 'bath' },
+            { label: 'Баня, сауна, ...', value: 'bath' },
           ]}
           value={watersideObject}
           onChange={watersideObject => setSectorFields({ watersideObject })}

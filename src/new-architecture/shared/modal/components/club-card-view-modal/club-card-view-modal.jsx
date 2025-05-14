@@ -13,6 +13,7 @@ import {
 } from '@constants/Component';
 import { formattedExpirationDate } from '@constants/Function';
 import { TypesIcon } from '@types/TypesIcon';
+import { addMinutes, format } from 'date-fns';
 import React, { useEffect, useMemo, useState } from 'react';
 import QRCode from 'react-qr-code';
 import { useDispatch } from 'react-redux';
@@ -24,6 +25,8 @@ import { BackButton } from '../../../back-button';
 import { Button } from '../../../button';
 import { CardInformation } from '../../../card-information';
 import { CircleButton } from '../../../circle-button';
+import { getClubCardData } from './get-club-card-data';
+import { getTimeOrDate } from './get-time-or-date';
 
 export const ClubCardViewModal = ({
   data,
@@ -32,6 +35,7 @@ export const ClubCardViewModal = ({
   onClose,
   setCards,
   removeDeleteButton,
+  event,
   cardHolderId,
   setCardHolderId,
 }) => {
@@ -48,69 +52,40 @@ export const ClubCardViewModal = ({
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
   const [disabledButtonDelete, setDisabledButtonDelete] = useState(false);
   const [disabledButtonBlock, setDisabledButtonBlock] = useState(false);
-  const [event, setEvent] = useState();
   const [showInfo, setShowInfo] = useState(false);
   const [toggle, setToggle] = useState(false);
-  const [time, setTime] = useState({
-    hour: event?.blockStartAt?.slice(11, 16) || `${new Date()?.getHours()}:00` || '1',
-  });
-  const [startDate, setStartDate] = useState({
-    day: event?.blockStartAt?.slice(8, 10) || `${new Date()?.getDate()}` || '1',
-    month:
-      event?.blockStartAt?.slice(5, 7) || selectionsDate?.month[new Date()?.getMonth()] || 'Январь',
-    year: event?.blockStartAt?.slice(0, 4) || `${new Date()?.getFullYear()}` || '2023',
-  });
-  const [endTime, setEndTime] = useState({
-    hour: event?.blockEndsAt?.slice(11, 16) || `${new Date()?.getHours()}:00` || '1',
-  });
-  const [endDate, setEndDate] = useState({
-    day: event?.blockEndsAt?.slice(8, 10) || `${new Date()?.getDate()}` || '1',
-    month:
-      event?.blockEndsAt?.slice(5, 7) || selectionsDate?.month[new Date()?.getMonth()] || 'Январь',
-    year: event?.blockEndsAt?.slice(0, 4) || `${new Date()?.getFullYear()}` || '2024',
-  });
+
+  const today = new Date();
+
+  const todayDateObject = {
+    day: format(today, 'dd'),
+    month: selectionsDate?.month[today.getMonth()],
+    year: today?.getFullYear(),
+  };
+
+  const todayTimeObject = {
+    hour: `${today?.getHours()}:00`,
+  };
+
+  const [time, setTime] = useState(todayTimeObject);
+  const [startDate, setStartDate] = useState(todayDateObject);
+  const [endTime, setEndTime] = useState(todayTimeObject);
+  const [endDate, setEndDate] = useState(todayDateObject);
+
   const [id, setId] = useState();
   const [show, setShow] = useState(false);
+
   const [showAlertBlockCard, setShowAlertBlockCard] = useState(false);
   const [showAlertDeleteCard, setShowAlertDeleteCard] = useState(false);
   const [registrationCardModalOpen, setRegistrationCardModalOpen] = useState(false);
+
   const openPicker = value => {
     setId(value);
     setShow(true);
   };
 
   const clubCardData = useMemo(
-    () => ({
-      holderId: cardHolderId && `ID: ${cardHolderId?.profileId || ''}`,
-      cardIdToShow: cardHolderId ? cardHolderId?.id : data?.id,
-      cardId: cardHolderId ? cardHolderId?.id : data?.id,
-      logoUrl: cardHolderId
-        ? data?.event?.EventAttachment?.find(attachment => attachment.type === attachmentTypes.LOGO)
-            ?.imageUrl
-        : data?.card?.event?.EventAttachment?.find(
-            attachment => attachment.type === attachmentTypes.LOGO,
-          )?.imageUrl || '',
-      cardDiscount: `${cardHolderId ? data?.cardDiscount : data?.card?.cardDiscount}%` || '',
-      profileName: cardHolderId ? cardHolderId?.profile?.name : data?.profile?.name || '',
-      openUntill: cardHolderId ? cardHolderId?.openUntill : data?.openUntill,
-      activeDate: cardHolderId ? cardHolderId?.activeDate : data?.card?.activeDate,
-      cardName: cardHolderId ? data?.name : data?.card?.name || '',
-      imageUrl: cardHolderId ? data?.image?.url : data?.card?.image?.url || '',
-      receiptConditions: data?.card?.receiptConditions,
-      cardPaymentType: data?.card?.cardPaymentType,
-      generalInformation: data?.card?.generalInformation,
-      agreement: data?.card?.agreement,
-      applicationScope: data?.card?.applicationScope,
-      useTerms: data?.card?.useTerms,
-      eventId: cardHolderId ? data?.eventId : data?.card?.eventId,
-      message: cardHolderId && cardHolderId?.message,
-      blockedUntill: cardHolderId ? cardHolderId?.blockedUntill : data?.card?.blockedUntill,
-      deletedAt: cardHolderId ? cardHolderId?.deletedAt : data?.card?.deletedAt,
-      status: cardHolderId ? cardHolderId?.status : data?.status,
-      contacts: cardHolderId
-        ? cardHolderId?.card?.event?.EventContact
-        : data?.card?.event?.EventContact,
-    }),
+    () => getClubCardData(cardHolderId, data, attachmentTypes),
     [cardHolderId, data],
   );
 
@@ -122,37 +97,47 @@ export const ClubCardViewModal = ({
     }
   };
 
+  const formatBlockedUntilDate = (endDate, endTime, selectionsDate) => {
+    if (!endDate || !endTime || !selectionsDate) return null;
+
+    const monthIndex = selectionsDate?.month?.indexOf(endDate?.month) + 1;
+    const formattedMonth = monthIndex > 9 ? monthIndex : `0${monthIndex}`;
+    const formattedDay = endDate?.day.length > 1 ? endDate?.day : `0${endDate?.day}`;
+    const formattedHour = endTime?.hour.length > 4 ? endTime?.hour : `0${endTime?.hour}`;
+    const zonedEndDate = `${endDate?.year}-${formattedMonth}-${formattedDay}T${formattedHour}:00.000Z`;
+    return addMinutes(zonedEndDate, today.getTimezoneOffset());
+  };
+
   const onClickButtonBlockClubCard = async holderId => {
     try {
       setDisabledButtonBlock(true);
+
+      const newStatus =
+        clubCardData?.status === cabinetStatusTypes.BLOCKED
+          ? cabinetStatusTypes.ACTIVE
+          : cabinetStatusTypes.BLOCKED;
+
+      const blockedUntill =
+        newStatus === cabinetStatusTypes.BLOCKED
+          ? formatBlockedUntilDate(endDate, endTime, selectionsDate)
+          : null;
+
       const jsonData = {
-        status:
-          clubCardData?.status === cabinetStatusTypes.BLOCKED
-            ? cabinetStatusTypes.ACTIVE
-            : cabinetStatusTypes.BLOCKED,
+        status: newStatus,
         openUntill: clubCardData?.openUntill,
-        blockedUntill:
-          clubCardData?.status === cabinetStatusTypes.BLOCKED
-            ? null
-            : `${endDate?.year}-${
-                selectionsDate?.month?.indexOf(endDate?.month) > 9
-                  ? selectionsDate?.month?.indexOf(endDate?.month) + 1
-                  : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
-              }-${endDate?.day.length > 1 ? endDate?.day : `0${endDate?.day}`}T${
-                endTime?.hour?.length > 4 ? endTime?.hour : `0${endTime?.hour}`
-              }:00.000Z`,
+        blockedUntill,
       };
 
       const { payload } = await dispatch(cardHolderBlock({ holderId, data: jsonData }));
+
       if (payload?.status === 200) {
-        setCardHolderId({
-          ...cardHolderId,
+        setCardHolderId(prev => ({
+          ...prev,
           status: payload?.data?.status,
           openUntill: payload?.data?.openUntill,
           blockedUntill: payload?.data?.blockedUntill,
-        });
+        }));
         setShowAlertBlockCard(false);
-        setDisabledButtonBlock(false);
       }
     } catch (error) {
       console.error('Error blocking card:', error);
@@ -188,7 +173,7 @@ export const ClubCardViewModal = ({
         }}
         data={{
           profileId: clubCardData?.holderId?.slice(4),
-          eventId: clubCardData?.eventId,
+          eventId: data?.eventId,
         }}
       />
       <div className="fixed top-0 z-[102] h-full w-full max-w-[768px] bg-white">
@@ -538,58 +523,19 @@ export const ClubCardViewModal = ({
                                                   : 'text-[#0A84FE]'
                                               }`}
                                               onClick={() => {
-                                                el?.id !== 1 && el?.id !== 2 && openPicker(el?.id);
+                                                if (el?.id !== 1 && el?.id !== 2) {
+                                                  openPicker(el?.id);
+                                                }
                                               }}
                                             >
-                                              {el?.id === 1
-                                                ? `${time?.hour}`
-                                                : el?.id === 3
-                                                  ? `${endTime?.hour}`
-                                                  : el?.id === 2
-                                                    ? `${
-                                                        +startDate?.day < 10 &&
-                                                        startDate?.day.length < 2
-                                                          ? `0${startDate?.day}`
-                                                          : startDate?.day
-                                                      }.${
-                                                        selectionsDate?.month?.indexOf(
-                                                          +startDate?.month,
-                                                        ) +
-                                                          1 <
-                                                        10
-                                                          ? startDate?.month.length === 2
-                                                            ? startDate?.month
-                                                            : `0${
-                                                                selectionsDate?.month?.indexOf(
-                                                                  startDate?.month,
-                                                                ) + 1
-                                                              }`
-                                                          : selectionsDate?.month?.indexOf(
-                                                              startDate?.month,
-                                                            ) + 1
-                                                      }.${String(startDate?.year)?.slice(2, 4)}`
-                                                    : `${
-                                                        +endDate?.day < 10 &&
-                                                        endDate?.day.length < 2
-                                                          ? `0${endDate?.day}`
-                                                          : endDate?.day
-                                                      }.${
-                                                        selectionsDate?.month?.indexOf(
-                                                          endDate?.month,
-                                                        ) +
-                                                          1 <
-                                                        10
-                                                          ? endDate?.month.length === 2
-                                                            ? endDate?.month
-                                                            : `0${
-                                                                selectionsDate?.month?.indexOf(
-                                                                  endDate?.month,
-                                                                ) + 1
-                                                              }`
-                                                          : selectionsDate?.month?.indexOf(
-                                                              endDate?.month,
-                                                            ) + 1
-                                                      }.${String(endDate?.year)?.slice(2, 4)}`}
+                                              {getTimeOrDate(
+                                                el,
+                                                time,
+                                                endTime,
+                                                startDate,
+                                                endDate,
+                                                selectionsDate,
+                                              )}
                                             </p>
                                             <hr
                                               className="text-black opacity-30"
@@ -630,7 +576,9 @@ export const ClubCardViewModal = ({
                       marginBottom={cardHolderId && 20}
                       bgColor="#0A84FE"
                       color="#ffffff"
-                      disabled={disabledButtonBlock && !toggle}
+                      disabled={
+                        disabledButtonBlock || (!toggle && clubCardData?.status !== 'BLOCKED')
+                      }
                     >
                       {clubCardData?.status === 'BLOCKED' ? 'Восстановить' : 'Заблокировать карту'}
                     </Button>

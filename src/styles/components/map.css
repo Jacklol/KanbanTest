@@ -1,0 +1,63 @@
+.map-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 110;
+  background-color: #fff;
+}
+.map-container .return-button-fixed {
+  gap: px(10);
+  position: fixed;
+  left: px(15);
+  top: px(5);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - px(15));
+  height: px(1);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  z-index: 20;
+}
+@media (min-width: 768px) {
+  .map-container .return-button-fixed {
+    position: fixed;
+    width: 100%;
+    max-width: 738px;
+    left: px(15);
+    top: px(5);
+    left: 50%;
+    transform: translateX(-50%);
+    height: px(1);
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-height: px(400)) {
+  .yandex-map-selected-card {
+    bottom: px(-230) !important;
+  }
+  .yandex-map-selected-card-overflow {
+    width: 100%;
+    height: calc(100vh - px(20));
+    overflow-y: auto;
+    position: absolute;
+  }
+  .yandex-map-selected-card-overflow::-webkit-scrollbar {
+    width: px(2);
+  }
+  .yandex-map-selected-card-overflow::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .yandex-map-selected-card-overflow::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: px(2);
+  }
+  .yandex-map-selected-card-overflow::-webkit-scrollbar-thumb:hover {
+    background: transparent;
+  }
+}/*# sourceMappingURL=map.css.map */

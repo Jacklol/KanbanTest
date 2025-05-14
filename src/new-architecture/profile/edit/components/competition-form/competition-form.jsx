@@ -21,8 +21,10 @@ import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { getInitialFields, mapCompetitionToFields } from './helpers/competition.helpers';
 import { updateCompetition } from './services/competition.service';
+import { handleGallery } from './services/handleGallery';
+import { handleAttachments } from './services/handleAttachments';
 
-const getSrc = (fields, key) => fields?.attachments?.find?.(att => att?.key === key)?.src;
+const getAttachment = (fields, key) => fields?.attachments?.find?.(att => att?.key === key);
 
 export const CompetitionForm = ({ competition }) => {
   const [fields, setFields] = useState();
@@ -34,6 +36,11 @@ export const CompetitionForm = ({ competition }) => {
   const [protocolsIndex, setProtocolsIndex] = useState(0);
   const [schemasIndex, setSchemasIndex] = useState(0);
   const activeType = useSelector(authActiveType);
+  const [linksValid, setLinksValid] = useState({
+    viber: true,
+    telegram: true,
+    whatsapp: true,
+  });
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
@@ -95,6 +102,12 @@ export const CompetitionForm = ({ competition }) => {
   const setSecondaryPhoneEndTime = value =>
     setFields({ ...fields, contacts: { ...fields.contacts, secondaryPhoneEndTime: value?.hour } });
 
+  const updateAttachments = async (data, isGallery) => {
+    await (isGallery
+      ? handleGallery(fields, data, setFields, competition?.id)
+      : handleAttachments(fields, data, setFields, competition?.id));
+  };
+
   return (
     <>
       {isLoading && <LoaderComponent />}
@@ -136,7 +149,15 @@ export const CompetitionForm = ({ competition }) => {
           onClick={async () => {
             if (!isLoading) {
               setIsLoading(true);
-              await updateCompetition(dispatch, competition, fields);
+              await updateCompetition(competition, {
+                ...fields,
+                contacts: {
+                  ...fields.contacts,
+                  viberLink: linksValid.viber ? fields.contacts.viberLink : '',
+                  whatsAppLink: linksValid.whatsapp ? fields.contacts.whatsAppLink : '',
+                  telegramLink: linksValid.telegram ? fields.contacts.telegramLink : '',
+                },
+              });
               await updateProfileFunction();
               setIsLoading(false);
               navigate(`/user-competition`);
@@ -228,7 +249,8 @@ export const CompetitionForm = ({ competition }) => {
                 {
                   label: 'Логотип',
                   key: 'logo',
-                  src: getSrc(fields, 'logo'),
+                  src: getAttachment(fields, 'logo')?.src,
+                  id: getAttachment(fields, 'logo')?.id,
                   crop: {
                     width: 130,
                     height: 130,
@@ -240,7 +262,8 @@ export const CompetitionForm = ({ competition }) => {
                 {
                   label: 'Открытка',
                   key: 'postcard',
-                  src: getSrc(fields, 'postcard'),
+                  src: getAttachment(fields, 'postcard')?.src,
+                  id: getAttachment(fields, 'postcard')?.id,
                   crop: {
                     width: 141,
                     height: 110,
@@ -249,14 +272,15 @@ export const CompetitionForm = ({ competition }) => {
                 {
                   label: 'Обложка',
                   key: 'banner',
-                  src: getSrc(fields, 'banner'),
+                  src: getAttachment(fields, 'banner')?.src,
+                  id: getAttachment(fields, 'banner')?.id,
                   crop: {
                     width: 320,
                     height: 183,
                   },
                 },
               ]}
-              onChange={files => setFields({ ...fields, attachments: files })}
+              onEditModalClose={files => updateAttachments({ ...fields, attachments: files })}
             />
           </div>
 
@@ -284,8 +308,8 @@ export const CompetitionForm = ({ competition }) => {
             }}
           >
             <DynamicImageSlider
-              items={fields?.gallery?.map(({ src, first }) => ({ src, first: !!first }))}
-              onChange={files => setFields({ ...fields, gallery: files })}
+              items={fields?.gallery?.map(({ src, first, id }) => ({ src, first: !!first, id }))}
+              onEditModalClose={files => updateAttachments({ ...fields, gallery: files }, true)}
             />
           </div>
 
@@ -594,51 +618,75 @@ export const CompetitionForm = ({ competition }) => {
               id={9}
               country={fields?.contacts?.country || 'Россия'}
               value={fields?.contacts?.whatsAppLink}
-              onChange={e =>
+              onChange={e => {
+                const { value } = e.target;
+                const pattern = /^https:\/\/api\.whatsapp\.com\/send\?phone=\d+$/;
+                if (!value || pattern.test(value)) {
+                  setLinksValid(prev => ({ ...prev, whatsapp: true }));
+                } else {
+                  setLinksValid(prev => ({ ...prev, whatsapp: false }));
+                }
                 setFields({
                   ...fields,
-                  contacts: { ...fields.contacts, whatsAppLink: e.target.value },
-                })
-              }
-              title="Ссылка на чат WhatsApp"
+                  contacts: { ...fields?.contacts, whatsAppLink: value },
+                });
+              }}
+              error={!linksValid?.whatsapp}
               textOpacity={50}
-              placeholder="Прикрепить"
+              title="Ссылка на чат в WhatsApp"
+              placeholder="https://api.whatsapp.com/send?phone=70000000000"
               placeholderOpacity
-              bluePlaceholder
+              className="placeholder:text-[9px]"
             />
             <StyledInput
               isBorder
               id={10}
               country={fields?.contacts?.country || 'Россия'}
               value={fields?.contacts?.telegramLink}
-              onChange={e =>
+              onChange={e => {
+                const { value } = e.target;
+                const pattern = /^https:\/\/t\.me\/\w+$/;
+                if (!value || pattern.test(value)) {
+                  setLinksValid(prev => ({ ...prev, telegram: true }));
+                } else {
+                  setLinksValid(prev => ({ ...prev, telegram: false }));
+                }
                 setFields({
                   ...fields,
-                  contacts: { ...fields.contacts, telegramLink: e.target.value },
-                })
-              }
+                  contacts: { ...fields?.contacts, telegramLink: value },
+                });
+              }}
+              error={!linksValid?.telegram}
               title="Ссылка на чат в Telegram"
               textOpacity={50}
-              placeholder="Прикрепить"
+              placeholder="https://t.me/username"
               placeholderOpacity
-              bluePlaceholder
+              className="placeholder:text-[9px]"
             />
             <StyledInput
               isBorder
               id={11}
               country={fields?.contacts?.country || 'Россия'}
               value={fields?.contacts?.viberLink}
-              onChange={e =>
+              onChange={e => {
+                const { value } = e.target;
+                const pattern = /^https:\/\/www\.viber\.com\/viber:\/\/chat\?number=\+\d+$/;
+                if (!value || pattern.test(value)) {
+                  setLinksValid(prev => ({ ...prev, viber: true }));
+                } else {
+                  setLinksValid(prev => ({ ...prev, viber: false }));
+                }
                 setFields({
                   ...fields,
-                  contacts: { ...fields.contacts, viberLink: e.target.value },
-                })
-              }
+                  contacts: { ...fields?.contacts, viberLink: value },
+                });
+              }}
+              error={!linksValid?.viber}
               title="Ссылка на чат в Viber"
               textOpacity={50}
-              placeholder="Прикрепить"
+              placeholder="https://www.viber.com/viber://chat?number=+70000000000"
               placeholderOpacity
-              bluePlaceholder
+              className="placeholder:text-[9px]"
             />
             <StyledInput
               isBorder

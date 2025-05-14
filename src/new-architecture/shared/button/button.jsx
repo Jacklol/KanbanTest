@@ -14,7 +14,7 @@ export const Button = ({
   bgColor,
   fontSize,
   lineHeight,
-  fontWeight,
+  fontWeight = 400,
   height,
   border,
   bgOpacityDisabled,

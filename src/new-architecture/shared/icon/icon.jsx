@@ -1,4 +1,9 @@
+/* eslint-disable import/no-unresolved */
+/* eslint-disable simple-import-sort/imports */
 import React from 'react'; // TODO: definitely refactor
+
+// !REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR
+// !delete svg files and use file with compressed svgs
 
 import { colors } from '../../../constants/Colors';
 import { TypesIcon } from '../../../types/TypesIcon';
@@ -40,8 +45,20 @@ import bluePrice from './icons/blue-price.svg?react';
 import boat from './icons/boat.svg?react';
 import boatAvatar from './icons/boat-avatar.svg?react';
 import boatIcon from './icons/boat-icon.svg?react';
+import rentBoatIcon from './icons/rent-boat-icon.svg?react';
 import booking from './icons/booking.svg?react';
+import bookingCheare from './icons/booking-cheare.svg?react';
+import bookingCheareBlack from './icons/booking-cheare-black.svg?react';
+import bookingCheareBlackFat from './icons/booking-cheare-black-fat.svg?react';
+import bookingCheareRotate from './icons/booking-cheare-rotate.svg?react';
+import bookingCheareRotateBlack from './icons/booking-cheare-rotate-black.svg?react';
+import bookingCheareWtMan from './icons/booking-cheare-wt-man.svg?react';
+import bookingCheareWtManBlack from './icons/booking-cheare-wt-man-black.svg?react';
+import bookingCheareWtText from './icons/booking-cheare-wt-text.svg?react';
+import bookingClock from './icons/booking-clock.svg?react';
 import bookingIcon from './icons/booking-icon.svg?react';
+import bookingPulse from './icons/booking-pulse.svg?react';
+import bookingPulseBlack from './icons/booking-pulse-black.svg?react';
 import building from './icons/building.svg?react';
 import burgerMenu from './icons/burger-menu.svg?react';
 import cageIcon from './icons/cage-icon.svg?react';
@@ -75,6 +92,7 @@ import chair from './icons/chair.svg?react';
 import changeKey from './icons/change-key.svg?react';
 import chat from './icons/chat.svg?react';
 import check from './icons/check.svg?react';
+import circleIconCursiveButton from './icons/circle-icon-cursive-button.svg?react';
 import circlePlus from './icons/circle-plus.svg?react';
 import circles from './icons/circles.svg?react';
 import classHand from './icons/class-hand.svg?react';
@@ -86,6 +104,7 @@ import colorBack from './icons/color-back.svg?react';
 import competition from './icons/competition.svg?react';
 import confirm from './icons/confirm.svg?react';
 import confirmGreen from './icons/confirm-green.svg?react';
+import confitmSreenSmallForButton from './icons/confitm-green-small-for-button.svg?react';
 import control from './icons/control.svg?react';
 import cottageIcon from './icons/cottage-icon.svg?react';
 import cross from './icons/cross.svg?react';
@@ -110,11 +129,14 @@ import eyeClose from './icons/eye-close.svg?react';
 import eyeIconBlue from './icons/eye-icon-blue.svg?react';
 import eyeOpen from './icons/eye-open.svg?react';
 import faceId from './icons/face-id.svg?react';
+import favicon from './icons/favicon.svg?react';
 import feedbackBooking from './icons/feedback-booking.svg?react';
 import feedbackStarBorder from './icons/feedback-star-border.svg?react';
 import feedbackStarFill from './icons/feedback-star-fill.svg?react';
+import feedbackStarGreen from './icons/feedback-star-green.svg?react';
 import filter from './icons/filter.svg?react';
 import finance from './icons/finance.svg?react';
+import finger from './icons/finger.svg?react';
 import first from './icons/first.svg?react';
 import fish from './icons/fish.svg?react';
 import fishMatIcon from './icons/fish-mat-icon.svg?react';
@@ -137,6 +159,8 @@ import hallOfGlory from './icons/hall-of-glory.svg?react';
 import hand from './icons/hand.svg?react';
 import headerBell from './icons/header-bell.svg?react';
 import home from './icons/home.svg?react';
+import horisontalWhite from './icons/horisontal-white.svg?react';
+import horisontalWhiteVertical from './icons/horisontal-white-vertical.svg?react';
 import horizontal from './icons/horizontal.svg?react';
 import hotelIcon from './icons/hotel-icon.svg?react';
 import hotelKey from './icons/hotel-key.svg?react';
@@ -146,6 +170,7 @@ import houseObject from './icons/house-object.svg?react';
 import Human from './icons/human.svg?react';
 import ice from './icons/ice.svg?react';
 import iceIcon from './icons/ice-icon.svg?react';
+import iconCursiveBookingSmall from './icons/icon-cursive-booking-small.svg?react';
 import info from './icons/info.svg?react';
 import infoCursive from './icons/info-cursive.svg?react';
 import infoCursiveWhite from './icons/infocursivewhite.svg?react';
@@ -159,6 +184,7 @@ import landingNetIcon from './icons/landing-net-icon.svg?react';
 import line from './icons/line.svg?react';
 import list from './icons/list.svg?react';
 import listBookingIcon from './icons/list-booking-icon.svg?react';
+import listForBooking from './icons/list-for-booking.svg?react';
 import littleFeedbackStarBorder from './icons/little-feedback-star-border.svg?react';
 import littleFeedbackStarFill from './icons/little-feedback-star-fill.svg?react';
 import lock from './icons/lock.svg?react';
@@ -185,6 +211,7 @@ import offerMenu from './icons/offer-menu.svg?react';
 import openLock from './icons/open-lock.svg?react';
 import openMail from './icons/open-mail.svg?react';
 import passport from './icons/passport.svg?react';
+import past from './icons/past.svg?react';
 import paypal from './icons/paypal.svg?react';
 import pensil from './icons/pensil.svg?react';
 import peoples from './icons/peoples.svg?react';
@@ -193,6 +220,7 @@ import personInCircle from './icons/person-in-circle.svg?react';
 import headerProfile from './icons/person-in-circle-header.svg?react';
 import personalInfo from './icons/personalInfo.svg?react';
 import phone from './icons/phone.svg?react';
+import phoneRed from './icons/phone-red.svg?react';
 import plus from './icons/plus.svg?react';
 import plusBig from './icons/plus-big.svg?react';
 import plusButton from './icons/plus-button.svg?react';
@@ -221,15 +249,17 @@ import sector from './icons/sector.svg?react';
 import security from './icons/security.svg?react';
 import send from './icons/send.svg?react';
 import sertificate from './icons/sertificate.svg?react';
+import serviceBooking from './icons/service-booking.svg?react';
 import settings from './icons/settings.svg?react';
 import settingsFilter from './icons/settings_filter.svg?react';
 import settingsBooking from './icons/settings-booking.svg?react';
 import seven from './icons/seven.svg?react';
 import sevenLite from './icons/seven-lite.svg?react';
 import shipIcon from './icons/ship-icon.svg?react';
+import rentShipIcon from './icons/rent-ship-icon.svg?react';
 import shore from './icons/shore.svg?react';
-import shoreWhite from './icons/shore-white.svg?react';
 import shoreLandscapeAvatar from './icons/shore_landscape_avatar.svg?react';
+import shoreWhite from './icons/shore-white.svg?react';
 import smallBasket from './icons/small-basket.svg?react';
 import something from './icons/something.svg?react';
 import sort from './icons/sort.svg?react';
@@ -264,27 +294,7 @@ import whiteLock from './icons/white-lock.svg?react';
 import whiteSearch from './icons/white-seach.svg?react';
 import withperson from './icons/withperson.svg?react';
 import youtube from './icons/youtube.svg?react';
-import finger from './icons/finger.svg?react';
-import phoneRed from './icons/phone-red.svg?react';
-import serviceBooking from './icons/service-booking.svg?react';
-import iconCursiveBookingSmall from './icons/icon-cursive-booking-small.svg?react';
-import circleIconCursiveButton from './icons/circle-icon-cursive-button.svg?react';
-import favicon from './icons/favicon.svg?react';
-import listForBooking from './icons/list-for-booking.svg?react';
-import bookingCheareWtText from './icons/booking-cheare-wt-text.svg?react';
-import bookingCheare from './icons/booking-cheare.svg?react';
-import bookingCheareWtMan from './icons/booking-cheare-wt-man.svg?react';
-import bookingPulse from './icons/booking-pulse.svg?react';
-import bookingCheareRotate from './icons/booking-cheare-rotate.svg?react';
-import horisontalWhite from './icons/horisontal-white.svg?react';
-import bookingClock from './icons/booking-clock.svg?react';
-import horisontalWhiteVertical from './icons/horisontal-white-vertical.svg?react';
-import bookingCheareBlack from './icons/booking-cheare-black.svg?react';
-import bookingCheareWtManBlack from './icons/booking-cheare-wt-man-black.svg?react';
-import bookingCheareRotateBlack from './icons/booking-cheare-rotate-black.svg?react';
-import bookingPulseBlack from './icons/booking-pulse-black.svg?react';
-import confitmSreenSmallForButton from './icons/confitm-green-small-for-button.svg?react';
-import feedbackStarGreen from './icons/feedback-star-green.svg?react';
+import bookingCheareWtTextBlack from './icons/booking-cheare-wt-text-black.svg?react';
 
 const sprite = {
   [TypesIcon.SHOREWHITE]: shoreWhite,
@@ -648,7 +658,9 @@ const sprite = {
   [TypesIcon.BATHICON]: bathIcon,
   [TypesIcon.HOTELICON]: hotelIcon,
   [TypesIcon.BOATICON]: boatIcon,
+  [TypesIcon.RENTBOATICON]: rentBoatIcon,
   [TypesIcon.SHIPICON]: shipIcon,
+  [TypesIcon.RENTSHIPICON]: rentShipIcon,
   [TypesIcon.FISHMATICON]: fishMatIcon,
   [TypesIcon.FISHINGRODICON]: fishingRodIcon,
   [TypesIcon.SPINNINGICON]: spinningIcon,
@@ -671,6 +683,7 @@ const sprite = {
   [TypesIcon.CANCELED]: canceled,
   [TypesIcon.CURRENT]: current,
   [TypesIcon.WITHPERSON]: withperson,
+  [TypesIcon.PAST]: past,
   [TypesIcon.CALENDARCHOISE]: calendarChoise,
   [TypesIcon.CALENDARONE]: calendarOne,
   [TypesIcon.CALENDARFIVE]: calendarFive,
@@ -701,6 +714,8 @@ const sprite = {
   [TypesIcon.CIRCLE_ICON_CURSIVE_BUTTON]: circleIconCursiveButton,
   [TypesIcon.LIST_FOR_BOOKING]: listForBooking,
   [TypesIcon.BOOKING_CHEARE_WT_TEXT]: bookingCheareWtText,
+  [TypesIcon.BOOKING_CHEARE_BLACK_FAT]: bookingCheareBlackFat,
+  [TypesIcon.BOOKING_CHEARE_WT_TEXT_BLACK]: bookingCheareWtTextBlack,
   [TypesIcon.BOOKING_CHEARE]: bookingCheare,
   [TypesIcon.BOOKING_CHEARE_WT_MAN]: bookingCheareWtMan,
   [TypesIcon.BOOKING_PULSE]: bookingPulse,

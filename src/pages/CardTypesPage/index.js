@@ -121,7 +121,7 @@ export const CardsTypesPage = () => {
                 <div
                   className="w-full"
                   style={{
-                    padding: `${px(16)} ${px(15)} ${px(0)} ${px(15)}`,
+                    paddingTop: px(16),
                   }}
                 >
                   <FooterSlider
@@ -315,6 +315,7 @@ export const CardsTypesPage = () => {
                   await dispatch(deleteCard({ cardId: sortedCards?.[activeIndex]?.id }));
                   await dispatch(getCards({ eventId: activeId }));
                   setShowAlertDeleteCard(false);
+                  window.scrollTo(0, 0);
                 }}
                 onClickButtonClose={() => setShowAlertDeleteCard(false)}
                 title="Подтвердить удаление клубной карты?"

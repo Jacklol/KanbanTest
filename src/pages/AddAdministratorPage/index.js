@@ -1,3 +1,4 @@
+import { debounce } from 'lodash';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -26,11 +27,11 @@ export const AddAdministratorPage = () => {
     setNameValue(e.target.value);
   };
 
-  const changeRoomHandler = async e => {
+  const changeRoomHandler = debounce(async e => {
     setRoomValue(e.target.value);
     const rezult = await dispatch(getProfileById({ id: e.target.value }));
     setIsValid(rezult?.payload?.status === 200);
-  };
+  }, 300);
 
   const addAdministrator = async () => {
     setIsLoading(true);
@@ -68,7 +69,6 @@ export const AddAdministratorPage = () => {
               numberType
               title="ID кабинета"
               onChange={e => changeRoomHandler(e)}
-              value={roomValue}
               placeholder="Введите ID кабинета Адм…"
               textOpacity={50}
               placeholderOpacity={50}

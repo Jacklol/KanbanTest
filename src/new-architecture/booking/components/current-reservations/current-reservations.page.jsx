@@ -3,9 +3,9 @@ import { ClosePopupLine } from '@assets/svgs/close-popup-line';
 import { COLORS } from '@colors';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { isArray } from 'lodash';
-import moment from 'moment/moment';
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { areIntervalsOverlapping, endOfDay, startOfDay } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import {
@@ -19,92 +19,63 @@ import { useBooking } from '@/new-architecture/booking/hooks';
 import { Calendar } from '@/new-architecture/booking/shared/calendar';
 import { Clock } from '@/new-architecture/booking/shared/clock';
 import { IconMode } from '@/new-architecture/booking/shared/icon-mode';
-import {
-  AlcoveIcon,
-  AwningIcon,
-  BathIcon,
-  CageIcon,
-  CanopyIcon,
-  CottageIcon,
-  DinghyIcon,
-  FishingRodIcon,
-  FishMatIcon,
-  FloatIcon,
-  FreeZoneIcon,
-  GrillIcon,
-  HotelIcon,
-  HouseIcon,
-  IceIcon,
-  InstructorIcon,
-  LandingNetIcon,
-  LureIcon,
-  ShoreIcon,
-  SpinningIcon,
-} from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons';
-import { BoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/boat';
 import { Icon } from '@/new-architecture/shared';
 
 import { DraggableModal } from '../../../shared/modal';
 import { BlueBackground } from '../../shared/blue-background/blue-background';
-import { OpportunityFeed } from '../../shared/opportunity-feed/opportunity-feed';
+import ReservationFeatureList from '../reservation-feature-list/reservation-feature-list';
 
 export const CurrentReservations = () => {
   const {
-    data: { activeType, object, user, reservationStatus, reservations, objectReservations },
+    data: {
+      activeType,
+      object,
+      user,
+      reservationStatus: storedReservationStatus,
+      reservations,
+      objectReservations,
+    },
     setData: setBooking,
   } = useBooking();
 
-  const [calendarData, setCalendarData] = useState({ startDate: null, endDate: null });
+  const ISOToZonedTime = (date, timeZone) =>
+    timeZone ? toZonedTime(date, timeZone) : new Date(date);
+
   const navigate = useNavigate();
+  const [controller, setController] = useState(null);
 
   const isUserOwnerObject = object ? object?.createdById === user?.id : activeType;
-  const [controller, setController] = useState(null);
-  const currentTime = new Date();
+  const today = useMemo(() => new Date(), []);
+  const reservationsFound = isUserOwnerObject ? objectReservations?.data : reservations;
 
-  useLayoutEffect(() => {
-    if (!reservationStatus) {
-      setBooking({
-        reservationStatus: localStorage.getItem('reservation_status'),
-      });
-    }
-  }, [reservationStatus]);
+  useEffect(() => {
+    localStorage.setItem('reservation_status', ReservationStatusForMenu.CURRENT);
+    setBooking({ reservationStatus: ReservationStatusForMenu.CURRENT });
+  }, [storedReservationStatus, setBooking]);
 
-  useLayoutEffect(() => {
-    if (reservationStatus) {
-      localStorage.setItem('reservation_status', reservationStatus);
-    }
-  }, [reservationStatus]);
-
-  useLayoutEffect(() => {
-    setTimeout(() => {
-      setCalendarData({
-        endDate: new Date(),
-        startDate: new Date(),
-      });
-    }, 1000);
-  }, []);
-
-  const moveToReservationsPage = () => {
+  const moveToReservationsPage = useCallback(() => {
     if (activeType) {
       navigate(`/booking/${object?.id}/reservations`);
-    }
-
-    if (!activeType) {
+    } else {
       navigate('/booking/reservations');
     }
-  };
+  }, [activeType, navigate, object?.id, setBooking]);
+
+  const reservationStatus = storedReservationStatus ?? localStorage.getItem('reservation_status');
 
   const formattedReservations = useMemo(() => {
-    // eslint-disable-next-line sonarjs/no-unused-collection
-
-    const reservationsFound = isUserOwnerObject ? objectReservations?.data : reservations;
-
     const filteredReservations = reservationsFound?.filter(item => {
       let isFound = false;
+
+      const { startDate, endDate, timeZone, status, type } = item;
+
+      const zonedToday = ISOToZonedTime(today, timeZone);
+      const zonedStartDate = ISOToZonedTime(startDate, timeZone);
+      const zonedEndDate = ISOToZonedTime(endDate, timeZone);
       if (
-        item?.status !== ReservationStatus.PENDING &&
-        item?.type !== ReservetionsTypes.PAUSE &&
-        item?.type !== ReservetionsTypes.SPORT
+        status !== ReservationStatus.PENDING &&
+        type !== ReservetionsTypes.PAUSE &&
+        type !== ReservetionsTypes.SPORT
       ) {
         isFound = true;
 
@@ -114,32 +85,27 @@ export const CurrentReservations = () => {
         ) {
           isFound =
             isFound &&
-            (item?.status === ReservationStatus.CANCELLED ||
-              item?.status === ReservationStatus.REJECTED);
+            (status === ReservationStatus.CANCELLED || status === ReservationStatus.REJECTED);
         }
 
         if (reservationStatus === ReservationStatusForMenu.PAST) {
-          isFound = isFound && item?.status === ReservationStatus.COMPLETE;
+          isFound = isFound && status === ReservationStatus.COMPLETE;
         }
 
         if (reservationStatus === ReservationStatusForMenu.UPCOMING) {
-          isFound = isFound && ReservationStatus.CONFIRMED && new Date(item.startDate) > new Date();
+          isFound = isFound && status === ReservationStatus.CONFIRMED && zonedEndDate > zonedToday;
         }
 
         if (reservationStatus === ReservationStatusForMenu.CURRENT) {
-          isFound =
-            isFound &&
-            (item?.status === ReservationStatus.START ||
-              (item?.status === ReservationStatus.CONFIRMED &&
-                new Date(item.startDate) < new Date() &&
-                new Date(item.endDate) > new Date()));
-        }
+          if (status !== ReservationStatus.START) return false;
 
-        if (calendarData?.startDate && calendarData?.endDate) {
-          isFound =
-            isFound &&
-            new Date(item.startDate) >= new Date(calendarData?.startDate) &&
-            new Date(item.startDate) <= new Date(calendarData.endDate);
+          const startOfZonedToday = startOfDay(zonedToday);
+          const endOfZonedToday = endOfDay(zonedToday);
+
+          return areIntervalsOverlapping(
+            { start: zonedStartDate, end: zonedEndDate },
+            { start: startOfZonedToday, end: endOfZonedToday },
+          );
         }
       }
       return isFound;
@@ -153,7 +119,10 @@ export const CurrentReservations = () => {
         user: { name, avatar, country, town },
         sections,
         penalty,
+        delay,
         priceRate,
+        checkoutDelayTime,
+        timeZone,
       } = item ?? {};
 
       const sector = {
@@ -168,43 +137,62 @@ export const CurrentReservations = () => {
 
       return {
         id,
-        startDate: new Date(moment(startDate.toString()).subtract(3, 'hours')),
-        endDate: new Date(moment(endDate.toString()).subtract(3, 'hours')),
+        startDate,
+        endDate,
         avatar: avatar?.url ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${avatar?.url}` : null,
         name,
+        delay,
         location: `${country} ${town}`,
         sector: sections[0],
         overtimePeriod:
           item?.status === ReservetionsTypes.COMPLETE
-            ? (penalty / priceRate.checkoutPenalty) * CheckoutTime[priceRate?.checkoutTimeLimit]
+            ? Number(checkoutDelayTime)
             : CheckoutTime[priceRate?.checkoutTimeLimit],
-        gothicPeriod: CheckoutTime[sections[0].section_allowance.prefDeparture],
+        gothicPeriod: sections?.[0]?.section_allowance.isPrefDeparture
+          ? CheckoutTime[sections?.[0]?.section_allowance.prefDeparture]
+          : 0,
+        timeZone,
       };
     });
-  }, [reservations, objectReservations, calendarData, isUserOwnerObject, reservationStatus]);
+  }, [reservationsFound, today, reservationStatus]);
 
-  const isToShowOpportunityFeed = formattedReservations?.length > 0 || isUserOwnerObject === true;
+  const handlePinClick = useCallback(
+    pin => {
+      const isDifficultPin = pin.reservations.length > 1;
 
-  const handlePinClick = useCallback(pin => {
-    const {
-      id,
-      sector: {
-        location: { eventId },
-      },
-    } = pin.reservations[0] ?? {};
+      if (isDifficultPin) {
+        const groupedByPinReservations = reservationsFound?.filter(reservation =>
+          pin.reservations.some(pinReservation => pinReservation.id === reservation.id),
+        );
 
-    navigate(`/booking/${eventId}/reservation/${id}`);
-  }, []);
+        setBooking({
+          reservationStatus: ReservationStatusForMenu.CURRENT,
+          groupedByPinReservations,
+        });
+        moveToReservationsPage();
+      } else {
+        const {
+          id,
+          sector: {
+            location: { eventId },
+          },
+        } = pin.reservations[0] ?? {};
+
+        setBooking({
+          reservationStatus: ReservationStatusForMenu.CURRENT,
+        });
+        navigate(`/booking/${eventId}/reservation/${id}`);
+      }
+    },
+    [moveToReservationsPage, navigate, reservationsFound, setBooking],
+  );
 
   const onClickChair = () => {
     if (object?.id !== undefined && object?.id !== null) {
       navigate(`/booking/${object?.id}/menu`);
       return;
     }
-
-    if (object?.id === undefined || object?.id === null) {
-      navigate(`/booking/menu`);
-    }
+    navigate(`/booking/menu`);
   };
 
   return (
@@ -216,14 +204,13 @@ export const CurrentReservations = () => {
           navigate('/user-account');
         }}
       >
-        <div
-          style={{
-            position: 'relative',
-          }}
-        >
+        <div style={{ position: 'relative' }}>
           <ClosePopupLine
-            stroke="#FFF"
+            stroke={COLORS.white}
             style={{
+              position: 'fixed',
+              top: 0,
+              maxWidth: '768px',
               paddingTop: px(10),
               paddingBottom: px(10),
               height: px(0),
@@ -232,22 +219,14 @@ export const CurrentReservations = () => {
           />
           <BlueBackground />
         </div>
-        <div
-          style={{
-            height: '100dvh',
-            overflowY: 'scroll',
-          }}
-        >
-          <div
-            style={{
-              paddingRight: px(15),
-              paddingLeft: px(15),
-            }}
-          >
+        <div style={{ height: '100dvh', overflowY: 'scroll' }}>
+          <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
             <div
               style={{
-                paddingTop: px(14),
                 marginBottom: px(14),
+                marginTop: px(13),
+                zIndex: 49,
+                position: 'relative',
               }}
               className="flex justify-between"
             >
@@ -261,7 +240,12 @@ export const CurrentReservations = () => {
               </button>
               <button
                 type="button"
+                style={{
+                  position: 'relative',
+                  zIndex: 20_000,
+                }}
                 onClick={() => {
+                  setBooking({ groupedByPinReservations: undefined });
                   moveToReservationsPage();
                 }}
               >
@@ -274,40 +258,35 @@ export const CurrentReservations = () => {
               </button>
             </div>
             <Clock
-              date={
-                calendarData?.startDate ? new Date(calendarData?.startDate.toString()) : currentTime
-              }
               single={false}
               hourOvertimePayment={700}
               reservations={formattedReservations}
               onPinClick={handlePinClick}
             />
             <Calendar
-              isStartMove
+              isDisableSelection
+              multiple={false}
+              autoScrollToToday
               monthsBackward={1}
               monthsUpForward={24}
-              isPreviousDates
-              value={calendarData}
+              disableReservedDates={false}
+              disablePreviousDates={false}
+              value={{ startDate: today, endDate: today }}
               ownerView
               onController={setController}
-              startTime={null}
-              endTime={null}
-              onChange={value => {
-                setCalendarData(value);
-              }}
               horizontal
-              multiple={false}
+              isOnlyMonthInTitle
             />
           </div>
-          <section className="home__ad home__ad--2">
-            <div className="container ">
+          <section style={{ marginTop: px(18) }} className="home__ad home__ad--2">
+            <div className="container">
               <Link to="/" target="_blank" className="pointer-events-none">
                 <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
               </Link>
             </div>
           </section>
 
-          {isUserOwnerObject === true ? <OpportunityFeed /> : null}
+          {isUserOwnerObject && <ReservationFeatureList />}
         </div>
       </DraggableModal>
     </main>

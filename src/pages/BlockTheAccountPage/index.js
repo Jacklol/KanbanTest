@@ -20,6 +20,7 @@ import { authActiveIdSelector, authActiveType } from '@selectors/auth';
 import { competitionSelector } from '@selectors/competition';
 import { eventObjectSelector } from '@selectors/get-event';
 import { guideSelector } from '@selectors/guide';
+import { format, fromZonedTime, toZonedTime } from 'date-fns-tz';
 import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -45,14 +46,6 @@ export const BlockTheAccountPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const date = new Date();
-  const tz = date.getTimezoneOffset();
-  const tzString = -tz / 60;
-  const tzForRequest = `${tzString > 0 ? '+' : '-'}${tzString < 10 ? '0' : ''}${tzString}:00`;
-  const hour = date?.getHours();
-  const currentYear = date.getFullYear();
-  const currentMonth = date.getMonth();
-  const currentDay = date.getDate();
 
   const activeId = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
@@ -63,33 +56,56 @@ export const BlockTheAccountPage = () => {
         ? guideSelector
         : eventObjectSelector,
   );
+
+  const { timeZone, blockStartAt, blockEndsAt } = event;
+
+  const date = toZonedTime(new Date(), timeZone);
+  const hour = date?.getHours();
+  const currentYear = date.getFullYear();
+  const currentMonth = date.getMonth();
+  const currentDay = date.getDate();
+
   const [value, setValue] = useState();
   const [show, setShow] = useState(false);
   const [isChecked, setIsChecked] = useState(event?.status === cabinetStatusTypes.BLOCKED);
   const [toggle, setToggle] = useState(event?.status === cabinetStatusTypes.BLOCKED);
   const [showAlert, setShowAlert] = useState(true);
   const [id, setId] = useState();
-  const [time, setTime] = useState({
-    hour: event?.blockStartAt ? `${new Date(event?.blockStartAt)}`.slice(16, 21) : `${hour}:00`,
-  });
-  const [startDate, setStartDate] = useState({
-    day: event?.blockStartAt ? `${new Date(event?.blockStartAt)}`.slice(8, 10) : `${currentDay}`,
-    month: event?.blockStartAt
-      ? months[`${new Date(event?.blockStartAt)}`.slice(4, 7)]
-      : selectionsDate?.month[currentMonth],
-    year: event?.blockStartAt ? `${new Date(event?.blockStartAt)}`.slice(13, 15) : `${currentYear}`,
+
+  const parseTime = dateStr => ({
+    hour: dateStr ? toZonedTime(dateStr, timeZone).toString().slice(16, 21) : `${hour}:00`,
   });
 
-  const [endTime, setEndTime] = useState({
-    hour: event?.blockEndsAt ? `${new Date(event?.blockEndsAt)}`.slice(16, 21) : `${hour}:00`,
-  });
-  const [endDate, setEndDate] = useState({
-    day: event?.blockEndsAt ? `${new Date(event?.blockEndsAt)}`.slice(8, 10) : `${currentDay}`,
-    month: event?.blockEndsAt
-      ? months[`${new Date(event?.blockEndsAt)}`.slice(4, 7)]
-      : selectionsDate?.month[currentMonth],
-    year: event?.blockEndsAt ? `${new Date(event?.blockEndsAt)}`.slice(13, 15) : `${currentYear}`,
-  });
+  const parseDate = dateStr => {
+    if (dateStr) {
+      const dateObj = toZonedTime(dateStr, timeZone);
+      return {
+        day: format(dateObj, 'dd'),
+        month: format(dateObj, 'MM'),
+        year: format(dateObj, 'yyyy'),
+      };
+    }
+    return {
+      day: `${currentDay}`,
+      month: selectionsDate?.month[currentMonth],
+      year: `${currentYear}`,
+    };
+  };
+
+  const buildISODate = (date, time) => {
+    const { year } = date;
+    const monthNum = selectionsDate.month.indexOf(date.month) + 1;
+    const month = monthNum >= 10 ? String(monthNum) : `0${monthNum}`;
+    const day = date.day.length > 1 ? date.day : `0${date.day}`;
+    const hour = time.hour.length < 5 ? `0${time.hour}` : time.hour;
+
+    return fromZonedTime(`${year}-${month}-${day}T${hour}:00.000`, timeZone);
+  };
+
+  const [time, setTime] = useState(parseTime(blockStartAt));
+  const [startDate, setStartDate] = useState(parseDate(blockStartAt));
+  const [endTime, setEndTime] = useState(parseTime(blockEndsAt));
+  const [endDate, setEndDate] = useState(parseDate(blockEndsAt));
 
   const changeHandler = e => {
     setValue(e.target.value);
@@ -108,87 +124,92 @@ export const BlockTheAccountPage = () => {
     setShowAlert(!showAlert);
   }, [toggle]);
 
+  const handleUnblock = async () => {
+    const data =
+      activeType === profileTypes.COMPETITION || activeType === profileTypes.GUIDE
+        ? {
+            eventId: activeId,
+            blockStartsAt: date.toISOString(),
+            blockEndsAt: date.toISOString(),
+            blockMessage: '',
+          }
+        : {
+            eventId: activeId,
+            blockStartsAt: blockStartAt,
+            blockEndsAt: date.toISOString(),
+            blockMessage: '',
+          };
+
+    // await тут все таки нужен))
+
+    if (activeType === profileTypes.COMPETITION) {
+      await dispatch(blockCompetitionCabinet({ data, id: activeId }));
+    } else if (activeType === 'guide') {
+      await dispatch(blockGuideCabinet({ data, id: activeId }));
+    } else {
+      await dispatch(blockEvent(data));
+    }
+
+    const route =
+      activeType === profileTypes.COMPETITION
+        ? '/user-competition'
+        : activeType === profileTypes.GUIDE
+          ? '/user-guide'
+          : '/user-object';
+    navigate(route);
+  };
+
+  const handleBlock = () => {
+    const requestData = {
+      eventId: activeId,
+      blockStartsAt: buildISODate(startDate, time),
+      blockEndsAt: buildISODate(endDate, endTime),
+      blockMessage: value,
+    };
+
+    if (activeType === profileTypes.COMPETITION) {
+      dispatch(blockCompetitionCabinet({ data: requestData, id: activeId }));
+    } else if (activeType === profileTypes.GUIDE) {
+      dispatch(blockGuideCabinet({ data: requestData, id: activeId }));
+    } else {
+      dispatch(blockEvent(requestData));
+    }
+
+    navigate('/holiday', {
+      state: {
+        endDate: buildISODate(endDate, endTime),
+        blockMessage: value,
+        prevPage: 'block',
+      },
+    });
+  };
+
   const onClickButtonSubmit = () => {
     if (event?.status === cabinetStatusTypes.BLOCKED) {
-      dispatch(
-        activeType === profileTypes.COMPETITION
-          ? blockCompetitionCabinet({
-              data: {
-                blockStartsAt: date.toISOString(),
-                blockEndsAt: date.toISOString(),
-                blockMessage: '',
-              },
-              id: activeId,
-            })
-          : activeType === 'guide'
-            ? blockGuideCabinet({
-                data: {
-                  blockStartsAt: date.toISOString(),
-                  blockEndsAt: date.toISOString(),
-                  blockMessage: '',
-                },
-                id: activeId,
-              })
-            : blockEvent({
-                eventId: activeId,
-                blockStartsAt: event?.blockStartAt,
-                blockEndsAt: date.toISOString(),
-                blockMessage: '',
-              }),
-      );
-      navigate(
-        activeType === profileTypes.COMPETITION
-          ? '/user-competition'
-          : activeType === profileTypes.GUIDE
-            ? '/user-guide'
-            : '/user-object',
-      );
+      handleUnblock();
     } else {
-      const requestData = {
-        eventId: activeId,
-        blockStartsAt: `${startDate?.year}-${
-          selectionsDate?.month?.indexOf(startDate?.month) > 9
-            ? selectionsDate?.month?.indexOf(startDate?.month) + 1
-            : `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
-        }-${startDate?.day?.length > 1 ? startDate?.day : `0${startDate?.day}`}T${
-          time?.hour.length < 5 ? `0${time?.hour}` : time?.hour
-        }:00.000${tzForRequest}`,
-        blockEndsAt: `${endDate?.year}-${
-          selectionsDate?.month?.indexOf(endDate?.month) > 9
-            ? selectionsDate?.month?.indexOf(endDate?.month) + 1
-            : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
-        }-${endDate?.day?.length > 1 ? endDate?.day : `0${endDate?.day}`}T${
-          endTime?.hour.length < 5 ? `0${endTime?.hour}` : endTime?.hour
-        }:00.000${tzForRequest}`,
-        blockMessage: value,
-      };
-      dispatch(
-        activeType === profileTypes.COMPETITION
-          ? blockCompetitionCabinet({
-              data: requestData,
-              id: activeId,
-            })
-          : activeType === profileTypes.GUIDE
-            ? blockGuideCabinet({
-                data: requestData,
-                id: activeId,
-              })
-            : blockEvent(requestData),
-      );
-      navigate('/holiday', {
-        state: {
-          endDate: `${endDate?.year}-${
-            selectionsDate?.month?.indexOf(endDate?.month) > 9
-              ? selectionsDate?.month?.indexOf(endDate?.month) + 1
-              : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
-          }-${endDate?.day?.length > 1 ? endDate?.day : `0${endDate?.day?.length}`}T${
-            endTime?.hour
-          }:00.000Z`,
-          blockMessage: value,
-          prevPage: 'block',
-        },
-      });
+      handleBlock();
     }
+  };
+
+  const formatDate = (date, monthsArray) => {
+    const day = String(date.day).padStart(2, '0');
+    let month;
+    if (date.month.length === 2) {
+      month = date.month;
+    } else {
+      const index = monthsArray.indexOf(date.month);
+      month = index >= 0 ? String(index + 1).padStart(2, '0') : date.month;
+    }
+    const year = String(date.year).length > 2 ? String(date.year).slice(-2) : date.year;
+    return `${day}.${month}.${year}`;
+  };
+
+  const getDisplayValue = (id, time, endTime, startDate, endDate, selectionsDate) => {
+    if (id === 1) return time.hour;
+    if (id === 3) return endTime.hour;
+    if (id === 2) return formatDate(startDate, selectionsDate.month);
+    return formatDate(endDate, selectionsDate.month);
   };
 
   useEffect(() => {
@@ -341,44 +362,11 @@ export const BlockTheAccountPage = () => {
                       }}
                       className="font-normal text-black"
                       onClick={() => {
+                        if (event?.status === cabinetStatusTypes.BLOCKED) return;
                         openPicker(el?.id);
                       }}
                     >
-                      {el?.id === 1
-                        ? `${time?.hour}`
-                        : el?.id === 3
-                          ? `${endTime?.hour}`
-                          : el?.id === 2
-                            ? `${
-                                +startDate?.day < 10 && startDate?.day?.length < 2
-                                  ? '0' + startDate?.day
-                                  : startDate?.day
-                              }.${
-                                selectionsDate?.month?.indexOf(+startDate?.month) + 1 < 10
-                                  ? startDate?.month?.length === 2
-                                    ? startDate?.month
-                                    : `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
-                                  : selectionsDate?.month?.indexOf(startDate?.month) + 1
-                              }.${
-                                String(startDate?.year).length > 2
-                                  ? String(startDate?.year)?.slice(2, 4)
-                                  : String(startDate?.year)
-                              }`
-                            : `${
-                                +endDate?.day < 10 && endDate?.day?.length < 2
-                                  ? '0' + endDate?.day
-                                  : endDate?.day
-                              }.${
-                                selectionsDate?.month?.indexOf(endDate?.month) + 1 < 10
-                                  ? endDate?.month?.length === 2
-                                    ? endDate?.month
-                                    : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
-                                  : selectionsDate?.month?.indexOf(endDate?.month) + 1
-                              }.${
-                                String(endDate?.year).length > 2
-                                  ? String(endDate?.year)?.slice(2, 4)
-                                  : String(endDate?.year)
-                              }`}
+                      {getDisplayValue(el?.id, time, endTime, startDate, endDate, selectionsDate)}
                     </p>
                     <hr
                       className="text-black opacity-30"

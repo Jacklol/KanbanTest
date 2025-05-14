@@ -16,10 +16,14 @@ import { Slider } from './slider';
 
 const rating = [1, 2, 3, 4, 5];
 
-export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, eventId } }) => {
+export const RegistrationCardModal = ({
+  isOpen,
+  onClose,
+  data: { profileId, eventId, defaultRegistrationCardData },
+}) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const [registrationCardData, setRegistrationCardData] = useState();
+  const [registrationCardData, setRegistrationCardData] = useState(defaultRegistrationCardData);
   const [activeClubCard, setActiveClubCard] = useState();
   const [isLoading, setIsLoading] = useState(false);
   const [rank, setRank] = useState(0);
@@ -28,14 +32,13 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
 
   useEffect(() => {
     const fetchData = async () => {
+      if (!isOpen || registrationCardData) return;
+      if (!eventId || !profileId) return;
+      setIsLoading(true);
       try {
-        if (Number.isInteger(profileId) === false || Number.isInteger(eventId) === false) {
-          return;
-        }
-        setIsLoading(true);
         const result = await dispatch(getRegistrationCard({ profileId, eventId }));
         if (result?.payload?.data) {
-          setRegistrationCardData(result?.payload?.data);
+          setRegistrationCardData(result.payload.data);
         }
       } catch (error) {
         console.error('Error fetching registration card data:', error);
@@ -44,7 +47,14 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
       }
     };
     fetchData();
-  }, [profileId, eventId]);
+  }, [isOpen, profileId, eventId, registrationCardData]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      setRegistrationCardData();
+    }
+  }, [isOpen]);
+
   useEffect(() => {
     if (isOpen) {
       document.documentElement.classList.add('lock');
@@ -101,18 +111,20 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
           <div
             className="flex-column flex outline-white"
             style={{
-              paddingBottom: px(20),
+              paddingBottom: px(15),
             }}
           >
             <div
               className="flex flex-col items-center justify-center"
-              style={{ paddingBottom: px(25) }}
+              style={{ paddingBottom: px(20) }}
             >
               <p
                 className="... w-full truncate text-center font-light"
                 style={{
                   fontSize: px(32),
-                  lineHeight: px(43),
+                  lineHeight: px(32),
+                  marginTop: px(8),
+                  marginBottom: px(4),
                 }}
               >
                 {registrationCardInformation?.name}
@@ -143,8 +155,8 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
               <div
                 className="flex items-center justify-center font-normal text-[#39CA1C]"
                 style={{
-                  marginTop: px(25),
-                  marginBottom: px(25),
+                  marginTop: px(29),
+                  marginBottom: px(31),
                   fontSize: px(20),
                   lineHeight: px(26),
                   gap: px(10),
@@ -252,7 +264,10 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                     )}
                   </div>
                   <div className="flex flex-col">
-                    <h4 className="font-[400]" style={{ lineHeight: px(26) }}>
+                    <h4
+                      className="font-[400]"
+                      style={{ lineHeight: px(20), marginTop: px(3), marginBottom: px(1) }}
+                    >
                       Клубные карты
                     </h4>
                     {registrationCardInformation?.clubCards?.length > 0
@@ -267,8 +282,12 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                               setActiveClubCard(item);
                             }}
                           >
-                            <p className="font-normal text-[#0A84FE]">{item?.id}</p>
-                            <p className="font-normal text-[#0A84FE]">{item?.card?.name}</p>
+                            <p style={{ fontSize: px(15) }} className="font-normal text-[#0A84FE]">
+                              {item?.id}
+                            </p>
+                            <p style={{ fontSize: px(15) }} className="font-normal text-[#0A84FE]">
+                              {item?.card?.name}
+                            </p>
                           </button>
                         ))
                       : ''}
@@ -285,8 +304,9 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
           <ClubCardViewModal
             showCardTypeView={showCardTypeView}
             setShowCardTypeView={setShowCardTypeView}
-            data={activeClubCard}
+            data={activeClubCard.card}
             removeDeleteButton
+            cardHolderId={{ ...activeClubCard, profile: registrationCardInformation }}
           />
         )}
       </>

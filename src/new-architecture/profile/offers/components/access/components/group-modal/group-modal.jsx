@@ -1,6 +1,6 @@
 /* eslint-disable no-lonely-if */
 /* eslint-disable no-unused-expressions */
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { createGroup } from '../../../../../../../actions/allow-group/thunks';
@@ -96,26 +96,35 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
   useEffect(() => {
     if (hideIfInAGroup && selectedAll) {
       let allId;
-      if (price === 'discount')
-        allId = locations
-          ?.filter(item => item.id === selectedLocationId)[0]
-          .sections?.filter(section => !section.promotionId && !section?.discountId)
-          ?.map(item => item.id);
-      else if (price === 'action')
-        allId = locations
-          ?.filter(item => item.id === selectedLocationId)[0]
-          .sections?.filter(section => !section.discountId && !section?.promotionId)
-          ?.map(item => item.id);
-      else if (price === 'price')
-        allId = locations
-          ?.filter(item => item.id === selectedLocationId)[0]
-          .sections?.filter(section => !section.priceId)
-          ?.map(item => item.id);
-      else
-        allId = locations
-          ?.filter(item => item.id === selectedLocationId)[0]
-          .sections.filter(section => !section?.sectionAllowanceGroupId)
-          ?.map(item => item.id);
+      switch (price) {
+        case 'discount': {
+          allId = locations
+            ?.filter(item => item.id === selectedLocationId)[0]
+            .sections?.filter(section => !section.promotionId && !section?.discountId)
+            ?.map(item => item.id);
+          break;
+        }
+        case 'action': {
+          allId = locations
+            ?.filter(item => item.id === selectedLocationId)[0]
+            .sections?.filter(section => !section.discountId && !section?.promotionId)
+            ?.map(item => item.id);
+          break;
+        }
+        case 'price': {
+          allId = locations
+            ?.filter(item => item.id === selectedLocationId)[0]
+            .sections?.filter(section => !section.priceId)
+            ?.map(item => item.id);
+          break;
+        }
+        default: {
+          allId = locations
+            ?.filter(item => item.id === selectedLocationId)[0]
+            .sections.filter(section => !section?.sectionAllowanceGroupId)
+            ?.map(item => item.id);
+        }
+      }
       setSelectedItems(allId);
       setSelectedAll(true);
     } else if (selectedAll) {

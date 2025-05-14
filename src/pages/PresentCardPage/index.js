@@ -1,11 +1,10 @@
 /* eslint-disable react/jsx-no-useless-fragment */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import Picker from 'react-mobile-picker';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
 import { findCard } from '../../actions/card';
-import { cardHolderAccept, cardHolderInvite } from '../../actions/card-holder/thunks';
+import { cardHolderAccept } from '../../actions/card-holder/thunks';
 import { getProfileById } from '../../actions/profile';
 import { getEvent } from '../../api/event';
 import {
@@ -121,7 +120,9 @@ export const PresentCardPage = () => {
         ? date.getFullYear() + 1
         : card?.activeDate === '2 года'
           ? date.getFullYear() + 2
-          : date.getFullYear() + 5,
+          : card?.activeDate === '5 лет'
+            ? date.getFullYear() + 5
+            : date.getFullYear(),
     [card],
   );
   const [values, setValues] = useState({
@@ -132,6 +133,7 @@ export const PresentCardPage = () => {
     month: selectionsDate?.month[currentMonth] || 'Январь',
     year: '',
   });
+
   useEffect(() => {
     setValues(prevValues => ({ ...prevValues, year: currentYear }));
   }, [card, currentYear]);
@@ -222,7 +224,7 @@ export const PresentCardPage = () => {
   return (
     <>
       {isLoading && <LoaderComponent />}
-      <Main title="Вручить карту" light center>
+      <Main title="Вручить карту" paddingTop={79} fixed light center>
         <p
           style={{
             fontSize: px(15),
@@ -245,6 +247,7 @@ export const PresentCardPage = () => {
             periodData?.year,
           )}
           setPickerValue={onChangeValue}
+          withoutPreviousDates
           pickerValue={values}
           buttonTitle="Применить"
         />

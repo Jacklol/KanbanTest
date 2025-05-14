@@ -46,7 +46,8 @@ export const PeriodDatepicker = ({
             <p
               style={{
                 fontSize: px(15),
-                lineHeight: px(20),
+                lineHeight: px(15),
+                marginBottom: px(5),
               }}
               className="font-normal  opacity-50"
             >
@@ -64,7 +65,7 @@ export const PeriodDatepicker = ({
                   <p
                     style={{
                       fontSize: px(15),
-                      lineHeight: px(20),
+                      lineHeight: px(15),
                       paddingBottom: px(paddingBottom),
                     }}
                     className="font-normal  opacity-50"
@@ -74,7 +75,7 @@ export const PeriodDatepicker = ({
                   <div
                     style={{
                       fontSize: px(20),
-                      lineHeight: px(26),
+                      lineHeight: px(20),
                     }}
                     className="font-normal text-black"
                     onClick={() => {
@@ -90,7 +91,6 @@ export const PeriodDatepicker = ({
                     className="text-black opacity-30"
                     style={{
                       marginTop: px(5),
-                      /* width: px(50), */
                     }}
                   />
                 </div>

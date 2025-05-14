@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 
 import { px } from '../constants/Px';
 import { useProfile } from '../new-architecture/profile/hooks';
@@ -29,14 +29,17 @@ export const SectorModal = ({
 
   const selectedLocation = useMemo(
     () => locations?.find(location => location.id === selectedLocationId) || locations[0],
-    [locations, selectedLocationId, useProfile],
+    [locations, selectedLocationId],
   );
 
   return (
     <div>
       {title && <ModalHeader title={title} />}
       {alternativeTitle && (
-        <div className="home-add-popup-container" style={{ position: 'relative', height: px(60) }}>
+        <div
+          className="home-add-popup-container"
+          style={{ position: 'fixed', height: px(60), top: 0, right: 0 }}
+        >
           <div className="home-add-popup-container-overflow" style={{ height: px(60) }}>
             <div className="home-add-popup-content">
               <p
@@ -59,12 +62,10 @@ export const SectorModal = ({
       <div
         style={{
           maxWidth: '768px',
-          paddingTop: px(10),
+          paddingTop: px(70),
           overflowY: 'auto',
           minHeight: px(568),
           margin: '0 auto',
-          /* height: '100vh', */
-          /* maxHeight: '-webkit-fill-available', */
         }}
       >
         {subTitle && (
@@ -92,8 +93,8 @@ export const SectorModal = ({
           }}
         >
           <Dropdown
+            visibleItemsCount={2}
             items={locations?.map(({ name: label, id: value }) => ({ label, value }))}
-            // eslint-disable-next-line unicorn/consistent-destructuring
             value={selectedLocation?.id}
             onChange={id => {
               setProfile({ selectedLocationId: locations?.find(i => i?.id === id)?.id });
@@ -113,13 +114,9 @@ export const SectorModal = ({
                 selectedLocationId={selectedLocationId}
                 key={item?.id}
                 sector={mapSectorToFields(item, locations, selectedLocationId)}
-                // sectorNumber={item?.sectorNumber}
-                // discount={item?.discount}
                 onClick={() => {
                   handleComponentClick(item?.id);
                 }}
-                // type={item}
-                // price={item?.price}
                 active={selectedItems?.includes(item?.id)}
               />
             ))}

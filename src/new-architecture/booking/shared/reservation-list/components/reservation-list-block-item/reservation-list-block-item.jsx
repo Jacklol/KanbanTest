@@ -2,10 +2,13 @@ import { COLORS } from '@colors';
 import { px } from '@utils';
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
+import { toZonedTime } from 'date-fns-tz';
 import React from 'react';
 
-export const ReservationListBlockItem = ({ reservation, onClick }) => {
-  const { startDate, endDate, avatar, name, sector } = reservation;
+export const ReservationListBlockItem = ({ reservation, onClick, style }) => {
+  const { startDate, endDate, avatar, name, sector, timeZone, id } = reservation;
+
+  const ISOToZonedTime = date => (timeZone ? toZonedTime(date, timeZone) : new Date(date));
 
   return (
     <button
@@ -15,9 +18,10 @@ export const ReservationListBlockItem = ({ reservation, onClick }) => {
         height: px(207),
         width: px(110),
         minWidth: px(110),
-        padding: `${px(16)} ${px(7)} ${px(11)} ${px(7)}`,
+        padding: `${px(16)} ${px(7)} ${px(9)} ${px(7)}`,
         border: `${px(1)} solid #444444`,
         borderRadius: px(12),
+        ...style,
       }}
       onClick={() => (typeof onClick === 'function' ? onClick(reservation) : null)}
     >
@@ -25,7 +29,7 @@ export const ReservationListBlockItem = ({ reservation, onClick }) => {
         <div
           className=" flex w-full justify-between"
           style={{
-            gap: px(20),
+            gap: px(23),
           }}
         >
           {typeof sector?.icon === 'function' ? sector?.icon?.() : sector?.icon}
@@ -47,13 +51,13 @@ export const ReservationListBlockItem = ({ reservation, onClick }) => {
           style={{
             fontSize: px(15),
             marginLeft: px(16),
-            marginTop: px(5),
+            marginTop: px(6),
             marginBottom: px(13),
           }}
         >
           сектор
         </span>
-        {startDate !== undefined && startDate !== null ? (
+        {startDate && (
           <span
             style={{
               fontSize: px(15),
@@ -61,21 +65,23 @@ export const ReservationListBlockItem = ({ reservation, onClick }) => {
             }}
             className="flex flex-col whitespace-nowrap text-left font-light leading-none text-white opacity-50"
           >
-            {format(startDate, 'HH:mm dd ')}
-            {format(startDate, 'LLLL', { locale: ru })?.slice(0, 3)?.toUpperCase?.()}
+            {format(ISOToZonedTime(startDate), 'HH:mm dd ')}
+            {format(ISOToZonedTime(startDate), 'LLLL', { locale: ru })
+              ?.slice(0, 3)
+              ?.toUpperCase?.()}
           </span>
-        ) : null}
-        {endDate !== undefined && endDate !== null ? (
+        )}
+        {endDate && (
           <span
             style={{
               fontSize: px(15),
             }}
             className="flex flex-col whitespace-nowrap text-left font-light leading-none text-white opacity-50"
           >
-            {format(endDate, 'HH:mm dd ')}
-            {format(endDate, 'LLLL', { locale: ru })?.slice(0, 3)?.toUpperCase?.()}
+            {format(ISOToZonedTime(endDate), 'HH:mm dd ')}
+            {format(ISOToZonedTime(endDate), 'LLLL', { locale: ru })?.slice(0, 3)?.toUpperCase?.()}
           </span>
-        ) : null}
+        )}
         {(avatar?.length > 0 || name?.length > 0) && (
           <div
             className="isolate flex h-full w-full items-center justify-center self-center overflow-hidden rounded-full bg-black"
@@ -101,7 +107,7 @@ export const ReservationListBlockItem = ({ reservation, onClick }) => {
           </div>
         )}
       </div>
-      {Number.isInteger(sector?.id) ? (
+      {Number.isInteger(id) && (
         <span
           style={{
             fontSize: px(15),
@@ -109,9 +115,9 @@ export const ReservationListBlockItem = ({ reservation, onClick }) => {
           }}
           className="self-center font-light leading-none text-white opacity-50"
         >
-          {sector.id}
+          {id}
         </span>
-      ) : null}
+      )}
     </button>
   );
 };

@@ -1,42 +1,41 @@
-import React from "react"
+import React from 'react';
 
 export const ResultsListItem = ({ resultsListItem }) => {
-    return (
-        <div className='results-list-item'>
-            <div className='results-list-item-left'>
-                {resultsListItem.eventType === "guides_education" && (
-                    <img
-                        src={`${import.meta.env.VITE_REACT_APP_SITE_URL}/guide.svg`}
-                        alt='Education'
-                    />
-                )}
+  let image = null;
 
-                {resultsListItem.eventType === "competition" && (
-                    <img
-                        src={`${import.meta.env.VITE_REACT_APP_SITE_URL}/tournament.svg`}
-                        alt='Tournaments'
-                    />
-                )}
+  switch (resultsListItem.eventType) {
+    case 'guides_education': {
+      image = <img src={`${import.meta.env.VITE_REACT_APP_SITE_URL}/guide.svg`} alt="Education" />;
+      break;
+    }
+    case 'competition': {
+      image = (
+        <img src={`${import.meta.env.VITE_REACT_APP_SITE_URL}/tournament.svg`} alt="Tournaments" />
+      );
+      break;
+    }
+    case 'game': {
+      image = <img src={`${import.meta.env.VITE_REACT_APP_SITE_URL}/games.svg`} alt="Games" />;
+      break;
+    }
+    case 'tour': {
+      image = <img src={`${import.meta.env.VITE_REACT_APP_SITE_URL}/tour-golf.svg`} alt="Games" />;
+      break;
+    }
+    default: {
+      return null;
+    }
+  }
 
-                {resultsListItem.eventType === "game" && (
-                    <img
-                        src={`${import.meta.env.VITE_REACT_APP_SITE_URL}/games.svg`}
-                        alt='Games'
-                    />
-                )}
-                {resultsListItem.eventType === "tour" && (
-                    <img
-                        src={`${import.meta.env.VITE_REACT_APP_SITE_URL}/tour-golf.svg`}
-                        alt='Games'
-                    />
-                )}
-            </div>
-            <div className='results-list-item-right'>
-                <h3>{resultsListItem.name}</h3>
-                <p>{`${resultsListItem.country}, ${resultsListItem.region}`}</p>
-            </div>
-        </div>
-    )
-}
+  return (
+    <div className="results-list-item">
+      <div className="results-list-item-left">{image}</div>
+      <div className="results-list-item-right">
+        <h3>{resultsListItem.name}</h3>
+        <p>{`${resultsListItem.country}, ${resultsListItem.region}`}</p>
+      </div>
+    </div>
+  );
+};
 
-export default ResultsListItem
+export default ResultsListItem;

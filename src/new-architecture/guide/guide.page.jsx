@@ -27,6 +27,7 @@ import BookingButton from '@/new-architecture/shared/booking-button';
 import {
   guideGallerySelector,
   guideNewsSelector,
+  guideOfferSelector,
   guideReviewSelector,
 } from '../../selectors/guide';
 import { GetDirectionsModal } from '../object/components/get-directions-modal';
@@ -96,7 +97,7 @@ export const GuidePage = () => {
     navigate(`/guide/offers/${id}`);
   };
 
-  const [offersOpen, setOffersOpen] = useState(false);
+  const contactsRef = useRef(null);
   const [activeTab, setActiveTab] = useState('');
 
   const directions = [
@@ -115,7 +116,7 @@ export const GuidePage = () => {
     return (
       <main>
         <div className="global-container">
-          {!(showAdPopup || offersOpen) && (
+          {!showAdPopup && (
             <Header
               menuToggleOpen={menuToggleOpen}
               setMenuToggleOpen={setMenuToggleOpen}
@@ -177,23 +178,22 @@ export const GuidePage = () => {
             >
               {cabinet?.name || ''}
             </p>
-            {cabinet?.contact?.country && (
-              <p
-                className="... overflow-hidden text-ellipsis whitespace-nowrap text-center"
-                style={{
-                  marginBottom: px(10),
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  paddingLeft: px(15),
-                  paddingRight: px(15),
-                  textAlign: 'center',
-                }}
-              >
-                <span>{cabinet?.contact?.country || ''}</span>
-                {cabinet?.contact?.country && cabinet?.contact?.district && <span> / </span>}
-                <span>{cabinet?.contact?.district || ''}</span>
-              </p>
-            )}
+            <p
+              className="... overflow-hidden text-ellipsis whitespace-nowrap text-center"
+              style={{
+                marginBottom: px(10),
+                fontSize: px(15),
+                lineHeight: px(20),
+                minHeight: px(20),
+                paddingLeft: px(15),
+                paddingRight: px(15),
+                textAlign: 'center',
+              }}
+            >
+              <span>{cabinet?.contact?.country || ''}</span>
+              {cabinet?.contact?.country && cabinet?.contact?.district && <span> / </span>}
+              <span>{cabinet?.contact?.district || ''}</span>
+            </p>
             <div
               className="flex items-center justify-center font-normal text-[#39CA1C]"
               style={{
@@ -262,6 +262,7 @@ export const GuidePage = () => {
             </div>
 
             <Tabs
+              defaultTab={window.location.hash === '#contacts' ? 'Контакты' : undefined}
               setActiveTab={setActiveTab}
               tabsArray={[
                 {
@@ -447,10 +448,14 @@ export const GuidePage = () => {
                       </div>
                     ),
                   },
-                {
+                cabinet?.offers?.[0]?.isBookingOpen && {
                   title: 'Контакты',
                   body: (
-                    <div style={{ marginBottom: px(20) }} className="relative w-full">
+                    <div
+                      style={{ marginBottom: px(20) }}
+                      ref={contactsRef}
+                      className="relative w-full"
+                    >
                       <p
                         style={{
                           marginBottom: px(9),
@@ -741,18 +746,12 @@ export const GuidePage = () => {
                             </a>
                           )}
                           {cabinet?.contact?.telegramLink && (
-                            <a
-                              href={cabinet?.contact?.telegramLink}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              <Icon
-                                width={px(51)}
-                                height={px(51)}
-                                viewBox="0 0 51 51"
-                                type={TypesIcon.TELEGRAM}
-                              />
-                            </a>
+                            <Icon
+                              width={px(51)}
+                              height={px(51)}
+                              viewBox="0 0 51 51"
+                              type={TypesIcon.TELEGRAM}
+                            />
                           )}
                           {cabinet?.contact?.viberLink && (
                             <a href={cabinet?.contact?.viberLink} target="_blank" rel="noreferrer">

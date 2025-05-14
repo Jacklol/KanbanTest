@@ -1,7 +1,8 @@
-/* eslint-disable sonarjs/no-nested-template-literals */
-/* eslint-disable no-unsafe-optional-chaining */
-/* eslint-disable no-shadow */
+import { isValid } from 'date-fns';
+import { format } from 'date-fns-tz';
 import React, { useEffect, useState } from 'react';
+
+import { PeriodType } from '@/new-architecture/booking/constants/types';
 
 import { DatePicker } from '../../../../../../../components';
 import {
@@ -13,265 +14,353 @@ import {
 import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
 
-export const PromotionPeriod = ({ start, end, discount, object }) => {
-  /* const [openToggle, setOpenToggle] = useState(false); */
+const monthNames = {
+  '01': 'Январь',
+  '02': 'Февраль',
+  '03': 'Март',
+  '04': 'Апрель',
+  '05': 'Май',
+  '06': 'Июнь',
+  '07': 'Июль',
+  '08': 'Август',
+  '09': 'Сентябрь',
+  10: 'Октябрь',
+  11: 'Ноябрь',
+  12: 'Декабрь',
+};
+
+const monthBack = {
+  Январь: '01',
+  Февраль: '02',
+  Март: '03',
+  Апрель: '04',
+  Май: '05',
+  Июнь: '06',
+  Июль: '07',
+  Август: '08',
+  Сентябрь: '09',
+  Октябрь: '10',
+  Ноябрь: '11',
+  Декабрь: '12',
+};
+
+const getMonth = month => monthNames[month] || '';
+const getMonthBack = month => monthBack[month] || '';
+const getDay = day => (day.length === 1 ? `0${day}` : day);
+
+const getFormattedDate = (date, timeZone) => {
+  const parsedDate = typeof date === 'string' ? new Date(date) : date;
+  const validDate = parsedDate && isValid(parsedDate) ? parsedDate : new Date();
+  return {
+    year: format(validDate, 'yyyy', timeZone),
+    month: getMonth(format(validDate, 'MM', timeZone)),
+    day: format(validDate, 'dd', timeZone),
+  };
+};
+
+const formatPeriodDate = (dateObject, time) =>
+  `${dateObject.year}-${getMonthBack(dateObject.month)}-${getDay(
+    dateObject.day,
+  )} ${time ?? '00'}:00`;
+
+export const PromotionPeriod = ({
+  start,
+  end,
+  priceInfo,
+  discount,
+  object,
+  timeZone,
+  dispatchFunction,
+}) => {
   const [id, setId] = useState();
   const [show, setShow] = useState(false);
-
-  const date = new Date();
-  const hour = date?.getHours();
-  const currentYear = date.getFullYear();
-  const currentMonth = date.getMonth();
-  const currentDay = date.getDate();
-
-  const getMonth = month =>
-    month === '01'
-      ? 'Январь'
-      : month === '02'
-        ? 'Февраль'
-        : month === '03'
-          ? 'Март'
-          : month === '04'
-            ? 'Апрель'
-            : month === '05'
-              ? 'Май'
-              : month === '06'
-                ? 'Июнь'
-                : month === '07'
-                  ? 'Июль'
-                  : month === '08'
-                    ? 'Август'
-                    : month === '09'
-                      ? 'Сентябрь'
-                      : month === '10'
-                        ? 'Октябрь'
-                        : month === '11'
-                          ? 'Ноябрь'
-                          : 'Декабрь';
-
-  const getDay = day => (day?.length === 1 ? `0${day}` : day);
-
-  const getMonthBack = month =>
-    month === 'Январь'
-      ? '01'
-      : month === 'Февраль'
-        ? '02'
-        : month === 'Март'
-          ? '03'
-          : month === 'Апрель'
-            ? '04'
-            : month === 'Май'
-              ? '05'
-              : month === 'Июнь'
-                ? '06'
-                : month === 'Июль'
-                  ? '07'
-                  : month === 'Август'
-                    ? '08'
-                    : month === 'Сентябрь'
-                      ? '09'
-                      : month === 'Октябрь'
-                        ? '10'
-                        : month === 'Ноябрь'
-                          ? '11'
-                          : '12';
+  const [currentStart, setCurrentStart] = useState(getFormattedDate(start, timeZone));
+  const [currentEnd, setCurrentEnd] = useState(getFormattedDate(end, timeZone));
 
   const {
-    data: { currentPromotionGroup, currentDiscountGroup },
+    data: { currentPromotionGroup, currentDiscountGroup, selectedLocationId, locations },
     setData: setProfile,
   } = useProfile();
 
   const setCurrentPromotionGroup = payload => {
-    setProfile({
-      currentPromotionGroup: {
-        ...currentPromotionGroup,
-        ...payload,
-      },
+    const rateType = currentPromotionGroup.type;
+    const newPromotionGroup = { ...currentPromotionGroup, ...payload };
+
+    const newLocations = locations.map(location => {
+      if (location.id === selectedLocationId) {
+        return {
+          ...location,
+          promotions: location.promotions.map(discount => ({
+            ...discount,
+            rates: discount.rates.map(rate => (rate.type === rateType ? newPromotionGroup : rate)),
+          })),
+        };
+      }
+      return location;
     });
+
+    dispatchFunction(newPromotionGroup);
+    setProfile({ locations: newLocations, currentPromotionGroup: newPromotionGroup });
+  };
+
+  const formatDate = ({ day, month, year } = {}) => {
+    if (!day || !month || !year) return '';
+    const formattedDay = day.length < 2 ? `0${day}` : day;
+    const monthIndex = selectionsDate.month.indexOf(month) + 1;
+    const formattedMonth = monthIndex < 10 ? `0${monthIndex}` : monthIndex;
+    const formattedYear = String(year).slice(2, 4);
+    return `${formattedDay}.${formattedMonth}.${formattedYear}`;
   };
 
   const setCurrentDiscountGroup = payload => {
-    setProfile({
-      currentDiscountGroup: {
-        ...currentDiscountGroup,
-        ...payload,
-      },
+    const rateType = currentDiscountGroup.type;
+    const newDiscountGroup = { ...currentDiscountGroup, ...payload };
+
+    dispatchFunction(newDiscountGroup);
+
+    const newLocations = locations.map(location => {
+      if (location.id === selectedLocationId) {
+        return {
+          ...location,
+          discounts: location.discounts.map(discount => ({
+            ...discount,
+            rates: discount.rates.map(rate => (rate.type === rateType ? newDiscountGroup : rate)),
+          })),
+        };
+      }
+      return location;
     });
+
+    setProfile({ locations: newLocations, currentDiscountGroup: newDiscountGroup });
   };
 
-  /* const { periodStart, periodEnd } = currentPromotionGroup || {}; */
+  const formattedStartDate = getFormattedDate(start, timeZone);
+  const formattedEndDate = getFormattedDate(end, timeZone);
 
-  const [time, setTime] = useState({ hour: start?.slice(11, 16) || `${hour}:00` });
-  const [startDate, setStartDate] = useState({
-    year: start?.slice(0, 4) || `${currentYear}`,
-    month:
-      (start && getMonth(start?.slice(5, 7))) || selectionsDate?.month[currentMonth] || 'Январь',
-    day: start?.slice(8, 10) || `${currentDay}` || '1',
-  });
+  const formattedStartTime = {
+    hour: start ? format(start, 'HH:mm', timeZone) : priceInfo.periodStart ?? '00:00',
+  };
+  const formattedEndTime = {
+    hour: end
+      ? format(end ?? priceInfo.periodEnd, 'HH:mm', timeZone)
+      : priceInfo.periodEnd ?? '00:00',
+  };
 
-  const [endTime, setEndTime] = useState({ hour: end?.slice(11, 16) || `${hour}:00` });
-  const [endDate, setEndDate] = useState({
-    year: end?.slice(0, 4) || `${currentYear}`,
-    month: (end && getMonth(end?.slice(5, 7))) || selectionsDate?.month[currentMonth] || 'Январь',
-    day: end?.slice(8, 10) || `${currentDay}` || '1',
-  });
+  const isHourRate = currentDiscountGroup.type === PeriodType.HOUR;
+  const isUsePeriodTime =
+    (formattedEndTime.hour !== priceInfo.periodEnd ||
+      formattedStartTime.hour !== priceInfo.periodStart) &&
+    !isHourRate;
+
+  const updateCurrentGroup = (formattedStart, formattedEnd) => {
+    if (discount) {
+      if (object) {
+        setCurrentDiscountGroup({
+          objectPeriodStart: formattedStart,
+          objectperiodEnd: formattedEnd,
+        });
+      } else {
+        setCurrentDiscountGroup({ periodStart: formattedStart, periodEnd: formattedEnd });
+      }
+    } else if (object) {
+      setCurrentPromotionGroup({
+        objectPeriodStart: formattedStart,
+        objectperiodEnd: formattedEnd,
+      });
+    } else {
+      setCurrentPromotionGroup({ periodStart: formattedStart, periodEnd: formattedEnd });
+    }
+  };
+
+  useEffect(() => {
+    if (isUsePeriodTime) {
+      const formattedStart = formatPeriodDate(formattedStartDate, priceInfo.periodStart || '00:00');
+      const formattedEnd = formatPeriodDate(formattedEndDate, priceInfo.periodEnd || '00:00');
+
+      updateCurrentGroup(formattedStart, formattedEnd);
+    }
+  }, []);
 
   const openPicker = value => {
+    if ((value === 1 || value === 3) && currentDiscountGroup.type !== PeriodType.HOUR) return;
     setId(value);
     setShow(true);
   };
 
-  useEffect(
-    () =>
-      discount
-        ? object
-          ? setCurrentDiscountGroup({
-              objectPeriodStart: `${startDate.year}-${getMonthBack(startDate.month)}-${getDay(
-                startDate.day,
-              )}T${time.hour}:00.085Z`,
-              objectperiodEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(
-                endDate.day,
-              )}T${endTime.hour}:00.085Z`,
+  const handlePickerValue = value => {
+    const isStartTime = id === 1;
+    const isEndTime = id === 3;
+    const timeStart = isHourRate
+      ? isStartTime
+        ? value.hour
+        : formattedStartTime.hour
+      : priceInfo.periodStart;
+    const timeEnd = isHourRate
+      ? isEndTime
+        ? value.hour
+        : formattedEndTime.hour
+      : priceInfo.periodEnd;
+    const startDate = id === 2 ? value : formattedStartDate;
+    const endDate = id === 4 ? value : formattedEndDate;
+    const formattedStart = formatPeriodDate(startDate, timeStart);
+    const formattedEnd = formatPeriodDate(endDate, timeEnd);
+    updateCurrentGroup(formattedStart, formattedEnd);
+  };
+
+  const pickerMapping = {
+    1: { setter: handlePickerValue, value: formattedStartTime },
+    2: { setter: handlePickerValue, value: formattedStartDate },
+    3: { setter: handlePickerValue, value: formattedEndTime },
+    4: { setter: handlePickerValue, value: formattedEndDate },
+  };
+
+  const now = new Date();
+  const nowYear = now.getFullYear();
+  const nowMonth = now.getMonth() + 1;
+  const nowDay = now.getDate();
+
+  const startYearNum = Number(currentStart.year);
+  const endYearNum = Number(currentEnd.year);
+  const startMonthNum = Number(getMonthBack(currentStart.month));
+  const endMonthNum = Number(getMonthBack(currentEnd.month));
+  const startDayNum = Number(currentStart.day);
+  const endDayNum = Number(currentEnd.day);
+
+  const availableYears =
+    id === 2
+      ? selectionsDate.year.filter(year => {
+          const y = Number(year);
+          return y <= endYearNum && y >= nowYear;
+        })
+      : id === 4
+        ? selectionsDate.year.filter(year => {
+            const y = Number(year);
+            return y >= startYearNum && y >= nowYear;
+          })
+        : selectionsDate.year.filter(year => Number(year) >= nowYear);
+
+  const availableMonths =
+    id === 2
+      ? startYearNum === endYearNum
+        ? selectionsDate.month.filter(month => {
+            const m = Number(getMonthBack(month));
+            return m <= endMonthNum && (startYearNum > nowYear || m >= nowMonth);
+          })
+        : selectionsDate.month.filter(month => {
+            const m = Number(getMonthBack(month));
+            return startYearNum > nowYear || m >= nowMonth;
+          })
+      : id === 4
+        ? startYearNum === endYearNum
+          ? selectionsDate.month.filter(month => {
+              const m = Number(getMonthBack(month));
+              return m >= startMonthNum && (startYearNum > nowYear || m >= nowMonth);
             })
-          : setCurrentDiscountGroup({
-              periodStart: `${startDate.year}-${getMonthBack(startDate.month)}-${getDay(
-                startDate.day,
-              )}T${time.hour}:00.085Z`,
-              periodEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(endDate.day)}T${
-                endTime.hour
-              }:00.085Z`,
+          : selectionsDate.month.filter(month => {
+              const m = Number(getMonthBack(month));
+              return endYearNum > nowYear || m >= nowMonth;
             })
-        : object
-          ? setCurrentPromotionGroup({
-              objectPeriodStart: `${startDate.year}-${getMonthBack(startDate.month)}-${getDay(
-                startDate.day,
-              )}T${time.hour}:00.085Z`,
-              objectperiodEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(
-                endDate.day,
-              )}T${endTime.hour}:00.085Z`,
+        : selectionsDate.month.filter(month => {
+            const m = Number(getMonthBack(month));
+            return nowYear < endYearNum || m >= nowMonth;
+          });
+
+  const availableDays =
+    id === 2
+      ? startYearNum === endYearNum && startMonthNum === endMonthNum
+        ? selectionsDate.day.filter(day => {
+            const d = Number(day);
+            return (
+              d <= endDayNum && (startYearNum > nowYear || startMonthNum > nowMonth || d >= nowDay)
+            );
+          })
+        : selectionsDate.day.filter(day => {
+            const d = Number(day);
+            return (
+              (startYearNum > nowYear || startMonthNum > nowMonth || d >= nowDay) &&
+              d <= getDaysInMonth(startYearNum, startMonthNum)
+            );
+          })
+      : id === 4
+        ? startYearNum === endYearNum && startMonthNum === endMonthNum
+          ? selectionsDate.day.filter(day => {
+              const d = Number(day);
+              return (
+                d >= startDayNum &&
+                (startYearNum > nowYear || startMonthNum > nowMonth || d >= nowDay)
+              );
             })
-          : setCurrentPromotionGroup({
-              periodStart: `${startDate.year}-${getMonthBack(startDate.month)}-${getDay(
-                startDate.day,
-              )}T${time.hour}:00.085Z`,
-              periodEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(endDate.day)}T${
-                endTime.hour
-              }:00.085Z`,
-            }),
-    [time, startDate, endTime, endDate],
-  );
+          : selectionsDate.day.filter(day => {
+              const d = Number(day);
+              return (
+                (endYearNum > nowYear || endMonthNum > nowMonth || d >= nowDay) &&
+                d <= getDaysInMonth(endYearNum, endMonthNum)
+              );
+            })
+        : selectionsDate.day.filter(day => {
+            const d = Number(day);
+            return d >= nowDay;
+          });
 
   return (
     <>
       <DatePicker
         isLine
+        isData
         singleItem={id === 1 || id === 3}
         title="Календарь"
         setShow={setShow}
         show={show}
-        // eslint-disable-next-line sonarjs/no-redundant-boolean
-        isDate={id === 2 || (id === 4 && true)}
+        isDate={id === 2 || id === 4}
         data={
           id === 2 || id === 4
             ? {
-                ...selectionsDate,
-                day: selectionsDate?.day?.slice(
-                  0,
-                  1 +
-                    getDaysInMonth(
-                      startDate?.year,
-                      selectionsDate?.month?.indexOf(startDate?.month) + 1,
-                    ),
-                ),
+                month: availableMonths,
+                day: availableDays,
+                year: availableYears,
               }
             : timeDate
         }
-        setPickerValue={
-          id === 1
-            ? setTime
-            : id === 2
-              ? setStartDate
-              : id === 3
-                ? setEndTime
-                : id === 4
-                  ? setEndDate
-                  : () => {}
-        }
-        pickerValue={
-          id === 1 ? time : id === 2 ? startDate : id === 3 ? endTime : id === 4 ? endDate : ''
-        }
+        onSubmit={handlePickerValue}
+        setPickerValue={value => {
+          if (id === 2) setCurrentStart(value);
+          if (id === 4) setCurrentEnd(value);
+        }}
+        defaultValue={pickerMapping[id]?.value || ''}
         buttonTitle="Применить"
       />
 
-      <div
-        style={{
-          gap: px(14),
-        }}
-        className="flex"
-      >
+      <div style={{ gap: px(14) }} className="flex">
         {blockTheAccountPageTimeData.map(item => (
-          <div key={item?.id} className="flex flex-col">
-            <p
-              style={{
-                fontSize: px(15),
-                lineHeight: px(20),
-              }}
-              className="font-normal opacity-50"
-            >
-              {item?.title}
+          <div key={item.id} className="flex flex-col">
+            <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal opacity-50">
+              {item.title}
             </p>
 
-            <div
-              style={{
-                gap: px(10),
-              }}
-              className="flex flex-row"
-            >
-              {item?.data?.map(el => (
-                <div key={el?.id}>
+            <div style={{ gap: px(10) }} className="flex flex-row">
+              {item.data.map(el => (
+                <div key={el.id}>
                   <p
-                    style={{
-                      fontSize: px(15),
-                      lineHeight: px(20),
-                      paddingBottom: px(20),
-                    }}
-                    className="font-normal  opacity-50"
+                    style={{ fontSize: px(15), lineHeight: px(20), paddingBottom: px(20) }}
+                    className="font-normal opacity-50"
                   >
-                    {el?.subTitle}
+                    {el.subTitle}
                   </p>
                   <p
-                    style={{
-                      fontSize: px(20),
-                      lineHeight: px(26),
-                    }}
+                    style={{ fontSize: px(20), lineHeight: px(26) }}
                     className="font-normal text-black"
-                    onClick={() => openPicker(el?.id)}
+                    onClick={() => openPicker(el.id)}
                     aria-hidden
                   >
-                    {el?.id === 1
-                      ? `${time?.hour}`
-                      : el?.id === 3
-                        ? `${endTime?.hour}`
-                        : el?.id === 2
-                          ? `${
-                              +startDate?.day.length < 2 ? `0${startDate?.day}` : startDate?.day
-                            }.${
-                              selectionsDate?.month?.indexOf(startDate?.month) + 1 < 10
-                                ? `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
-                                : selectionsDate?.month?.indexOf(startDate?.month) + 1
-                            }.${String(startDate?.year).slice(2, 4)}`
-                          : `${+endDate?.day.length < 2 ? `0${endDate?.day}` : endDate?.day}.${
-                              selectionsDate?.month?.indexOf(endDate?.month) + 1 < 10
-                                ? `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
-                                : selectionsDate?.month?.indexOf(endDate?.month) + 1
-                            }.${String(endDate?.year).slice(2, 4)}`}
+                    {el.id === 1
+                      ? formattedStartTime.hour
+                      : el.id === 3
+                        ? formattedEndTime.hour
+                        : el.id === 2
+                          ? formatDate(formattedStartDate)
+                          : formatDate(formattedEndDate)}
                   </p>
-                  <hr
-                    className="text-black opacity-30"
-                    style={{
-                      marginTop: px(5),
-                    }}
-                  />
+                  <hr className="text-black opacity-30" style={{ marginTop: px(5) }} />
                 </div>
               ))}
             </div>

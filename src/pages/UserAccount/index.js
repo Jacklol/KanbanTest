@@ -1,5 +1,6 @@
 import React, { useContext, useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useLocation } from 'react-router';
 
 import { getProfile } from '../../actions/profile';
 import { Header, Menu } from '../../components';
@@ -16,6 +17,9 @@ import { profileSelector } from '../../selectors/profile';
 
 export const UserAccount = () => {
   const { showSearch, setShowSearch } = useContext(StateContext);
+  const location = useLocation();
+
+  const { pathname } = location;
   const dispatch = useDispatch();
 
   const profile = useSelector(profileSelector);
@@ -41,20 +45,27 @@ export const UserAccount = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, []);
+  }, [pathname]);
 
   return (
     <div className="global-container">
-      <main>
-        <div className="bg-[white]">
+      <main
+        style={{
+          backgroundSize: 'cover',
+          backgroundRepeat: 'no-repeat',
+          backgroundPosition: 'center',
+          backgroundImage: `url(/menu.png)`,
+        }}
+      >
+        <div
+          style={{
+            marginTop: px(60),
+            minHeight: px(677),
+            height: '100dvh',
+          }}
+        >
           <Header fixed profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />
-          <div
-            style={{
-              marginTop: px(60),
-            }}
-          >
-            <Menu activeObjectId={activeObjectId} data={data} />
-          </div>
+          <Menu activeObjectId={activeObjectId} data={data} />
         </div>
       </main>
     </div>

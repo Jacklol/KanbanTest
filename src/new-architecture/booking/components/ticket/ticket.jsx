@@ -2,12 +2,16 @@ import { COLORS } from '@colors';
 import { Banner } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import React, { useLayoutEffect, useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import QRCode from 'react-qr-code';
-import { useMatch, useNavigate } from 'react-router';
+import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router';
+import { useParams, useSearchParams } from 'react-router-dom';
+
+import { authActiveIdSelector } from '@/selectors/auth';
 
 import { LogoIcon } from '../../../icons';
-import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
+import { CircleButton, Icon } from '../../../shared';
 import { DraggableModal } from '../../../shared/modal';
 import { ReservationStatus } from '../../constants/types';
 import { useBooking } from '../../hooks';
@@ -16,17 +20,19 @@ export const Tiket = () => {
   const {
     data: { object, user, reservationFromId },
   } = useBooking();
-  const [objectId, setObjectId] = useState(null);
-  const [ticketId, setTicketId] = useState(null);
+
+  const activeId = useSelector(authActiveIdSelector);
+
+  const isCurrentObjectReservation =
+    activeId === reservationFromId?.sections?.[0]?.location.eventId;
+
+  const { id: objectId, ticketId } = useParams();
+  const [searchParams] = useSearchParams();
+  const scanner = searchParams.get('scanner');
+  const withHistoryBackNavigation = searchParams.get('withHistoryBackNavigation') === 'true';
   const navigate = useNavigate();
-  const match = useMatch(`/booking/:id/ticket/:ticketId`);
 
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
-
-  useLayoutEffect(() => {
-    setObjectId(match.params.id);
-    setTicketId(match.params.ticketId);
-  }, [match]);
 
   const handleOnClickShare = async () => {
     if (navigator?.share) {
@@ -42,6 +48,21 @@ export const Tiket = () => {
     }
   };
 
+  const scannerConfirmStatus =
+    isCurrentObjectReservation &&
+    (reservationFromId?.status === ReservationStatus.CONFIRMED ||
+      reservationFromId?.status === ReservationStatus.START);
+
+  const defaultConfirmStatus =
+    reservationFromId?.status === ReservationStatus.CONFIRMED ||
+    reservationFromId?.status === ReservationStatus.START;
+
+  const confirmStatus = scanner ? scannerConfirmStatus : defaultConfirmStatus;
+
+  const rejectStatus = scanner ? !scannerConfirmStatus : !defaultConfirmStatus;
+
+  const isAnotherObject = scanner && !isCurrentObjectReservation;
+
   return (
     <main>
       <DraggableModal
@@ -49,7 +70,8 @@ export const Tiket = () => {
         popupLineStyle={{ backgroundImage: `linear-gradient(to right, black, #13125E)` }}
         isShowClosePopupLine
         onClose={() => {
-          navigate(`/object/${objectId}`);
+          if (withHistoryBackNavigation && window.history.length > 1) window.history.back();
+          else navigate(`/object/${objectId}`);
         }}
       >
         <div
@@ -65,53 +87,42 @@ export const Tiket = () => {
           <div
             className="flex flex-row justify-between"
             style={{
-              paddingTop: px(14),
-              paddingRight: px(15),
-              paddingLeft: px(15),
-              height: px(66),
-              marginBottom: px(29),
+              position: 'relative',
+              marginBottom: px(20),
+              marginTop: px(-20),
+              zIndex: 40,
             }}
           >
-            <button
-              className="opacity-50"
-              type="button"
-              onClick={() => {
-                // TODO: move to ???
-              }}
-            >
-              <Icon
-                type={TypesIcon.BOOKINGICON}
-                viewBox="0 0 29.01 33.31"
-                width={px(29.01)}
-                height={px(33.31)}
-              />
-            </button>
+            <Icon
+              style={{ marginTop: px(14) }}
+              type={TypesIcon.BOOKINGICON}
+              viewBox="0 0 29.01 33.31"
+              width={px(29.01)}
+              height={px(33.31)}
+            />
+
             <div className="flex items-end opacity-50">
               <h4
                 className="font-light"
                 style={{
                   color: 'white',
                   fontSize: px(32),
+                  lineHeight: px(32),
+                  marginTop: px(29),
                   zIndex: 1,
                 }}
               >
                 Билет
               </h4>
             </div>
-            <button
-              type="button"
-              className="opacity-50"
-              onClick={() => {
-                // TODO: move to ???
-              }}
-            >
-              <Icon
-                type={TypesIcon.LISTBOOKINGICON}
-                viewBox="0 0 30 30"
-                width={px(30)}
-                height={px(30)}
-              />
-            </button>
+
+            <Icon
+              style={{ marginTop: px(15) }}
+              type={TypesIcon.LISTBOOKINGICON}
+              viewBox="0 0 30 30"
+              width={px(30)}
+              height={px(30)}
+            />
           </div>
           <div
             style={{
@@ -154,10 +165,11 @@ export const Tiket = () => {
               }}
             >
               <div
-                className="flex items-center justify-center shadow-md"
+                className="flex items-center justify-center "
                 style={{
                   width: px(45),
                   height: px(45),
+                  boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.16)',
                   borderRadius: px(15),
                 }}
               >
@@ -171,7 +183,7 @@ export const Tiket = () => {
               </div>
               <div className="flex flex-col items-end">
                 <p
-                  className="font-light"
+                  className="font-normal"
                   style={{
                     fontSize: px(10),
                     lineHeight: px(12),
@@ -180,6 +192,7 @@ export const Tiket = () => {
                   НОМЕР БРОНИ
                 </p>
                 <p
+                  className="font-normal"
                   style={{
                     fontSize: px(20),
                     lineHeight: px(34),
@@ -194,15 +207,16 @@ export const Tiket = () => {
                 marginBottom: px(14),
               }}
             >
-              <Banner />
+              <Banner style={{ padding: `${px(10)} 0`, height: 'max-content' }} />
             </div>
             <div className="flex justify-center">
-              {isUserOwnerObject === true && (
+              {(isUserOwnerObject || scanner) && reservationFromId?.status && (
                 <div>
-                  {reservationFromId?.status === ReservationStatus.CONFIRMED && (
+                  {confirmStatus && (
                     <div
-                      className="flex items-center justify-center shadow-md"
+                      className="flex items-center justify-center "
                       style={{
+                        boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.16)',
                         width: px(130),
                         height: px(130),
                         borderRadius: px(15),
@@ -216,62 +230,68 @@ export const Tiket = () => {
                       />
                     </div>
                   )}
-                  {reservationFromId?.status === ReservationStatus.REJECTED ||
-                    (reservationFromId?.status === ReservationStatus.CANCELLED && (
-                      <div
-                        className="flex flex-col items-center justify-center shadow-md"
+                  {rejectStatus && (
+                    <div
+                      className="flex flex-col items-center justify-center"
+                      style={{
+                        boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.16)',
+                        width: px(130),
+                        height: px(130),
+                        borderRadius: px(15),
+                      }}
+                    >
+                      <Icon
+                        style={{ marginBottom: px(24) }}
+                        viewBox="0 0 41 41"
+                        width={px(41)}
+                        height={px(41)}
+                        type={TypesIcon.REDCLOSEMIN}
+                      />
+                      <p
+                        className="text-center font-normal"
                         style={{
-                          width: px(130),
-                          height: px(130),
-                          borderRadius: px(15),
+                          fontSize: px(15),
+                          lineHeight: px(18),
                         }}
                       >
-                        <Icon
-                          style={{ marginBottom: px(24) }}
-                          viewBox="0 0 41 41"
-                          width={px(41)}
-                          height={px(41)}
-                          type={TypesIcon.REDCLOSEMIN}
-                        />
-                        <p
-                          className="text-center font-normal"
-                          style={{
-                            fontSize: px(15),
-                            lineHeight: px(18),
-                          }}
-                        >
-                          ОТМЕНА ИЛИ ОТКАЗ В ЗАЕЗДЕ
-                        </p>
-                      </div>
-                    ))}
+                        {isAnotherObject
+                          ? 'Билет принадлежит другому объекту размещения'
+                          : 'ОТМЕНА ИЛИ ОТКАЗ В ЗАЕЗДЕ'}
+                      </p>
+                    </div>
+                  )}
                 </div>
               )}
-              {isUserOwnerObject === false && reservationFromId?.user?.id === user?.id ? (
+              {!isUserOwnerObject && reservationFromId?.user?.id === user?.id && (
                 <div
                   className="flex items-center justify-center"
                   style={{
-                    width: px(118),
-                    height: px(118),
+                    marginTop: px(6),
+                    width: px(114),
+                    height: px(114),
                     padding: px(5),
                     backgroundColor: ticketId ? 'white' : 'none',
                   }}
                 >
                   <QRCode
-                    value={`${import.meta.env.VITE_REACT_APP_STATIC_URL}/booking/${objectId}/ticket/${ticketId}`}
+                    value={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${objectId}/ticket/${ticketId}`}
                   />
                 </div>
-              ) : null}
+              )}
             </div>
           </div>
-          <ScrollButtonsContainer>
+          <div
+            style={{ marginTop: px(20), display: 'flex', justifyContent: 'center', gap: px(10) }}
+          >
             {isUserOwnerObject && (
               <CircleButton
                 icon={{
-                  type: TypesIcon.INFO,
-                  viewBox: '0 0 16 50',
-                  width: px(16),
-                  height: px(50),
+                  type: TypesIcon.INFOCURSIVE,
+                  viewBox: '0 0 17 25',
+                  width: px(17),
+                  height: px(25),
                 }}
+                disabled={isAnotherObject}
                 onClick={() => {
                   navigate(`/booking/${objectId}/bookable-object/ticket/${ticketId}`);
                 }}
@@ -281,11 +301,12 @@ export const Tiket = () => {
               <>
                 <CircleButton
                   icon={{
-                    type: TypesIcon.INFO,
-                    viewBox: '0 0 16 50',
-                    width: px(16),
-                    height: px(50),
+                    type: TypesIcon.INFOCURSIVE,
+                    viewBox: '0 0 17 25',
+                    width: px(17),
+                    height: px(25),
                   }}
+                  disabled={isAnotherObject}
                   onClick={() => {
                     navigate(`/booking/${objectId}/bookable-object/ticket/${ticketId}`);
                   }}
@@ -312,7 +333,7 @@ export const Tiket = () => {
                 />
               </>
             )}
-          </ScrollButtonsContainer>
+          </div>
         </div>
       </DraggableModal>
     </main>

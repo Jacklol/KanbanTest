@@ -13,6 +13,7 @@ export const setObjectReservationsPreview = async ({
   isCaught,
   isWithoutNorm,
   isWithNorm,
+  saleData,
   optionIds,
 }) => {
   // eslint-disable-next-line sonarjs/prefer-immediate-return
@@ -29,6 +30,7 @@ export const setObjectReservationsPreview = async ({
       isCaught,
       isWithoutNorm,
       isWithNorm,
+      saleData,
       optionIds,
     },
   });

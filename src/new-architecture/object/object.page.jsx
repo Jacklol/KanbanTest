@@ -5,7 +5,7 @@
 import { getObjectFeedbackNoAuth } from '@actions/event-review';
 import { getObjectFeedback } from '@actions/event-review/thunks/get-object-feedback';
 import { addFavourites, deleteFavourites, getFavourites } from '@actions/favourites';
-import { getObjectBlock, getObjectPenalty } from '@api/booking';
+import { getObjectBlock, getObjectPenalty, surchargeReservation } from '@api/booking';
 import map1 from '@assets/images/apples-maps.png';
 import glory from '@assets/images/glory.png';
 import map4 from '@assets/images/google-maps.png';
@@ -50,6 +50,7 @@ import { ClubCardsModal } from './components/club-cards-modal/club-cards-modal';
 import { GetDirectionsModal } from './components/get-directions-modal';
 import { ObjectOffersModal } from './components/object-offers-modal';
 import { useObject } from './hooks';
+import OffersComponent from './OffersComponent';
 
 export const ObjectPage = () => {
   const navigate = useNavigate();
@@ -117,10 +118,12 @@ export const ObjectPage = () => {
     }
 
     getObjectPenalty({ id: object?.id }).then(responce => {
-      const { penalty, reservationId } = responce?.data ?? {};
+      const { penalty, reservationId, locationId: penaltyLocationId } = responce?.data ?? {};
+
       if (penalty && reservationId) {
         const options = { ...penaltyModalOptions };
         options.show = true;
+        options.ticketId = reservationId;
         options.children = (
           <div className="flex items-center justify-center">
             <p
@@ -137,7 +140,7 @@ export const ObjectPage = () => {
                 style={{
                   color: COLORS.blueVivid,
                 }}
-                to={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${object?.id}/reservation/${reservationId}`}
+                to={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${penaltyLocationId}/reservation/${reservationId}`}
                 target="_blank"
               >
                 {reservationId}
@@ -150,7 +153,7 @@ export const ObjectPage = () => {
       }
 
       getObjectBlock({ id: object?.id }).then(responceBlock => {
-        if (responceBlock.data) {
+        if (!responceBlock.data.isBlocked) {
           if (locationId) {
             navigate(`/booking/${object?.id}/filter`, { state: { locationId } });
           } else {
@@ -158,7 +161,7 @@ export const ObjectPage = () => {
           }
         }
 
-        if (!responceBlock.data) {
+        if (responceBlock.data.isBlocked) {
           setIsCantReservModal(!isCantReservModal);
         }
       });
@@ -210,7 +213,12 @@ export const ObjectPage = () => {
         {loading && <LoaderComponent />}
         {!loading && (
           <main>
-            <div className="global-container">
+            <div
+              className="global-container"
+              style={{
+                paddingBottom: px(40),
+              }}
+            >
               {showAdPopup === false && offersModalEventType === null ? (
                 <Header
                   menuToggleOpen={menuToggleOpen}
@@ -283,25 +291,25 @@ export const ObjectPage = () => {
                     {object?.name || ''}
                   </p>
                 </div>
-                {(object?.EventContact?.country || object?.EventContact?.district) && (
-                  <p
-                    style={{
-                      marginBottom: px(10),
-                      gap: px(5),
-                      fontSize: px(15),
-                      lineHeight: px(20),
-                      paddingLeft: px(15),
-                      paddingRight: px(15),
-                    }}
-                    className="... overflow-hidden text-ellipsis whitespace-nowrap text-center"
-                  >
-                    <span>{object?.EventContact?.country || ''}</span>
-                    {object?.EventContact?.country && object?.EventContact?.district && (
-                      <span> / </span>
-                    )}
-                    <span>{object?.EventContact?.district || ''}</span>
-                  </p>
-                )}
+                <p
+                  style={{
+                    marginBottom: px(10),
+                    gap: px(5),
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                    minHeight: px(20),
+                    paddingLeft: px(15),
+                    paddingRight: px(15),
+                  }}
+                  className="... overflow-hidden text-ellipsis whitespace-nowrap text-center"
+                >
+                  <span>{object?.EventContact?.country || ''}</span>
+                  {object?.EventContact?.country && object?.EventContact?.district && (
+                    <span> / </span>
+                  )}
+                  <span>{object?.EventContact?.district || ''}</span>
+                </p>
+
                 <div
                   className="flex items-center justify-center font-normal text-[#39CA1C]"
                   style={{
@@ -400,146 +408,13 @@ export const ObjectPage = () => {
                     {
                       title: 'Предложения',
                       body: (
-                        <div
-                          className="container"
-                          style={{
-                            minHeight:
-                              activeTab === 'Предложения' ? `calc(100dvh - ${px(60)})` : '0',
-                          }}
-                        >
-                          <p
-                            style={{
-                              marginBottom: px(9),
-                              fontSize: px(32),
-                              lineHeight: px(43),
-                            }}
-                          >
-                            Предложения
-                          </p>
-                          <div
-                            className="grid grid-cols-2"
-                            style={{ gap: px(8), marginBottom: px(22) }}
-                          >
-                            <div
-                              aria-hidden
-                              onClick={() => {
-                                if (
-                                  locations
-                                    ?.filter(loc => loc.type === LocationTypes.FISHING)
-                                    ?.some(loc => loc?.sections?.length > 0)
-                                ) {
-                                  openOffersModal(LocationTypes.FISHING);
-                                }
-                              }}
-                              className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.filter(loc => loc.type === LocationTypes.FISHING)?.some(loc => loc?.sections?.length > 0) ? '' : ' opacity-50'}`}
-                              style={{ height: px(192), width: px(141), borderRadius: px(15) }}
-                            >
-                              <div style={{ width: px(141), height: px(110) }}>
-                                {object?.EventAttachment &&
-                                object?.EventAttachment?.find(
-                                  item => item.type === attachmentTypes.GAME,
-                                )?.imageUrl ? (
-                                  <img
-                                    src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
-                                      object?.EventAttachment?.find(
-                                        item => item.type === attachmentTypes.GAME,
-                                      )?.imageUrl
-                                    }`}
-                                    alt="Рыбалка"
-                                    className="h-full w-full object-cover"
-                                    style={{ height: px(110) }}
-                                  />
-                                ) : (
-                                  <div />
-                                )}
-                              </div>
-                              <p
-                                className="text-center font-normal"
-                                style={{ paddingTop: px(20), fontSize: px(15), lineHeight: px(20) }}
-                              >
-                                Рыбалка
-                              </p>
-                            </div>
-                            <div
-                              aria-hidden
-                              onClick={() => {
-                                if (
-                                  locations?.find(loc => loc.type === LocationTypes.REST)?.sections
-                                    ?.length > 0
-                                ) {
-                                  openOffersModal(LocationTypes.REST);
-                                }
-                              }}
-                              className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.find(loc => loc.type === LocationTypes.FISHING)?.sections?.length === 0 ? ' opacity-50' : ''}`}
-                              style={{ height: px(192), width: px(141), borderRadius: px(15) }}
-                            >
-                              <div style={{ width: px(141), height: px(110) }}>
-                                {object?.EventAttachment &&
-                                object?.EventAttachment?.find(
-                                  item => item.type === attachmentTypes.RECREATION,
-                                )?.imageUrl ? (
-                                  <img
-                                    src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
-                                      object?.EventAttachment?.find(
-                                        item => item.type === attachmentTypes.RECREATION,
-                                      )?.imageUrl
-                                    }`}
-                                    alt="Игра"
-                                    className="h-full w-full object-cover"
-                                    style={{ height: px(110) }}
-                                  />
-                                ) : (
-                                  <div />
-                                )}
-                              </div>
-                              <p
-                                className="text-center font-normal"
-                                style={{ paddingTop: px(20), fontSize: px(15), lineHeight: px(20) }}
-                              >
-                                Отдых
-                              </p>
-                            </div>
-                            <div
-                              aria-hidden
-                              onClick={() => {
-                                if (
-                                  locations?.find(loc => loc.type === LocationTypes.SERVICE)
-                                    ?.sections?.length > 0
-                                ) {
-                                  openOffersModal(LocationTypes.SERVICE);
-                                }
-                              }}
-                              className={`cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]${locations?.find(loc => loc.type === LocationTypes.SERVICE)?.sections?.length === 0 ? ' opacity-50' : ''}`}
-                              style={{ height: px(192), width: px(141), borderRadius: px(15) }}
-                            >
-                              <div style={{ width: px(141), height: px(110) }}>
-                                {object?.EventAttachment &&
-                                object?.EventAttachment?.find(
-                                  item => item.type === attachmentTypes.SERVICE,
-                                ) ? (
-                                  <img
-                                    src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
-                                      object?.EventAttachment?.find(
-                                        item => item.type === attachmentTypes.SERVICE,
-                                      )?.imageUrl
-                                    }`}
-                                    alt="Игра"
-                                    className="h-full w-full object-cover"
-                                    style={{ height: px(110) }}
-                                  />
-                                ) : (
-                                  <div />
-                                )}
-                              </div>
-                              <p
-                                className="text-center font-normal"
-                                style={{ paddingTop: px(20), fontSize: px(15), lineHeight: px(20) }}
-                              >
-                                Услуги
-                              </p>
-                            </div>
-                          </div>
-                        </div>
+                        <OffersComponent
+                          activeTab={activeTab}
+                          locations={locations}
+                          openOffersModal={openOffersModal}
+                          object={object}
+                          attachmentTypes={attachmentTypes}
+                        />
                       ),
                     },
                     object?.EventAttachment &&
@@ -738,6 +613,7 @@ export const ObjectPage = () => {
                           {activeTab === 'Клубные карты' && (
                             <div className="absolute" style={{ top: px(307), left: px(135) }}>
                               <CircleButton
+                                disabled={!auth}
                                 onClick={() => {
                                   setShowClubCards(true);
                                 }}
@@ -797,10 +673,10 @@ export const ObjectPage = () => {
                             <div className="absolute" style={{ top: px(307), left: px(135) }}>
                               <CircleButton
                                 icon={{
-                                  type: TypesIcon.RUSTATS,
-                                  width: px(18),
-                                  viewBox: '0 0 18 43',
-                                  height: px(43),
+                                  type: TypesIcon.RUB,
+                                  viewBox: '0 0 24 24',
+                                  width: px(24),
+                                  height: px(24),
                                 }}
                                 className="font-normal text-[#0A84FE]"
                               />
@@ -957,7 +833,6 @@ export const ObjectPage = () => {
                           <div
                             className="flex flex-col"
                             style={{
-                              paddingBottom: px(80),
                               paddingTop: px(19),
                               paddingLeft: px(15),
                               gap: px(18),
@@ -966,212 +841,6 @@ export const ObjectPage = () => {
                             <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                               ID кабинета: {id}
                             </p>
-                            {object?.EventContact?.mainPhone && (
-                              <div>
-                                <p
-                                  className="opacity-50"
-                                  style={{
-                                    fontSize: px(20),
-                                    lineHeight: px(26),
-                                    fontWeight: 400,
-                                  }}
-                                >
-                                  <span className="inline-block" style={{ width: px(118) }}>
-                                    Телефон 1
-                                  </span>
-                                  {object?.EventContact?.mainPhoneStartTime &&
-                                    object?.EventContact?.mainPhoneEndTime && (
-                                      <span className="inline-block">{`${
-                                        object?.EventContact?.mainPhoneStartTime === 'Время.'
-                                          ? ''
-                                          : object?.EventContact?.mainPhoneStartTime
-                                      } ${
-                                        object?.EventContact?.mainPhoneStartTime === 'Время.' ||
-                                        object?.EventContact?.mainPhoneEndTime === 'Период'
-                                          ? ''
-                                          : '-'
-                                      } ${
-                                        object?.EventContact?.mainPhoneEndTime === 'Период'
-                                          ? ''
-                                          : object?.EventContact?.mainPhoneEndTime
-                                      }`}</span>
-                                    )}
-                                </p>
-                                <p
-                                  style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}
-                                >
-                                  {object?.EventContact?.mainPhone}
-                                </p>
-                              </div>
-                            )}
-
-                            {object?.EventContact?.secondaryPhone && (
-                              <div>
-                                <p
-                                  className="opacity-50"
-                                  style={{
-                                    fontSize: px(20),
-                                    lineHeight: px(26),
-                                    fontWeight: 400,
-                                  }}
-                                >
-                                  <span className="inline-block" style={{ width: px(118) }}>
-                                    Телефон 2
-                                  </span>
-                                  {object?.EventContact?.secondaryPhoneStartTime &&
-                                    object?.EventContact?.secondaryPhoneEndTime && (
-                                      <span className="inline-block">{`${
-                                        object?.EventContact?.secondaryPhoneStartTime === 'Время.'
-                                          ? ''
-                                          : object?.EventContact?.secondaryPhoneStartTime
-                                      } ${
-                                        object?.EventContact?.secondaryPhoneStartTime ===
-                                          'Время.' ||
-                                        object?.EventContact?.secondaryPhoneEndTime === 'Период'
-                                          ? ''
-                                          : '-'
-                                      } ${
-                                        object?.EventContact?.secondaryPhoneEndTime === 'Период'
-                                          ? ''
-                                          : object?.EventContact?.secondaryPhoneEndTime
-                                      }`}</span>
-                                    )}
-                                </p>
-                                <p
-                                  style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}
-                                >
-                                  {object?.EventContact?.secondaryPhone}
-                                </p>
-                              </div>
-                            )}
-
-                            {object?.EventContact?.email && (
-                              <div>
-                                <p
-                                  className="opacity-50"
-                                  style={{
-                                    fontSize: px(20),
-                                    lineHeight: px(26),
-                                    fontWeight: 400,
-                                  }}
-                                >
-                                  Почта электронная
-                                </p>
-                                <p
-                                  style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}
-                                >
-                                  {object?.EventContact?.email}
-                                </p>
-                              </div>
-                            )}
-
-                            {object?.EventContact?.websiteLink && (
-                              <div>
-                                <p
-                                  className="opacity-50"
-                                  style={{
-                                    fontSize: px(20),
-                                    lineHeight: px(26),
-                                    fontWeight: 400,
-                                  }}
-                                >
-                                  Web-страница сайта
-                                </p>
-                                <a
-                                  href={object?.EventContact?.websiteLink}
-                                  className="line-clamp-1 text-ellipsis break-words"
-                                  style={{
-                                    width: px(290),
-                                    fontSize: px(20),
-                                    lineHeight: px(26),
-                                    fontWeight: 400,
-                                    color: '#0A84FE',
-                                  }}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                >
-                                  {object?.EventContact?.websiteLink}
-                                </a>
-                              </div>
-                            )}
-
-                            {object?.EventContact?.socialPageLink && (
-                              <div>
-                                <p
-                                  className="opacity-50"
-                                  style={{
-                                    fontSize: px(20),
-                                    lineHeight: px(26),
-                                    fontWeight: 400,
-                                  }}
-                                >
-                                  Страница в соц. сети
-                                </p>
-                                <a
-                                  href={object?.EventContact?.socialPageLink}
-                                  className="line-clamp-1 text-ellipsis break-words"
-                                  style={{
-                                    width: px(290),
-                                    fontSize: px(20),
-                                    lineHeight: px(26),
-                                    fontWeight: 400,
-                                    color: '#0A84FE',
-                                  }}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                >
-                                  {object?.EventContact?.socialPageLink}
-                                </a>
-                              </div>
-                            )}
-
-                            <div
-                              className="flex justify-center"
-                              style={{ gap: px(46), width: px(290), paddingTop: px(10) }}
-                            >
-                              {object?.EventContact?.whatsAppLink && (
-                                <a
-                                  href={object?.EventContact?.whatsAppLink}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                >
-                                  <Icon
-                                    width={px(50)}
-                                    height={px(50)}
-                                    viewBox="0 0 50 50"
-                                    type={TypesIcon.WHATSUP}
-                                  />
-                                </a>
-                              )}
-                              {object?.EventContact?.telegramLink && (
-                                <a
-                                  href={object?.EventContact?.telegramLink}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                >
-                                  <Icon
-                                    width={px(51)}
-                                    height={px(51)}
-                                    viewBox="0 0 51 51"
-                                    type={TypesIcon.TELEGRAM}
-                                  />
-                                </a>
-                              )}
-                              {object?.EventContact?.viberLink && (
-                                <a
-                                  href={object?.EventContact?.viberLink}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                >
-                                  <Icon
-                                    width={px(50)}
-                                    height={px(54)}
-                                    viewBox="0 0 28.814 31.106"
-                                    type={TypesIcon.VIBERSMALL}
-                                  />
-                                </a>
-                              )}
-                            </div>
                           </div>
                         </div>
                       ),
@@ -1257,6 +926,12 @@ export const ObjectPage = () => {
                 onClickButtonSubmit={() => {
                   const options = { ...penaltyModalOptions };
                   options.show = !options.show;
+                  surchargeReservation(options.ticketId)
+                    .then(response => {
+                      if (response?.data?.data?.paymentLink)
+                        window.location.href = response?.data?.data?.paymentLink;
+                    })
+                    .catch(error => console.error(error));
                   setPenaltyModalOptions(options);
                 }}
                 onClickButtonClose={() => {
@@ -1264,10 +939,11 @@ export const ObjectPage = () => {
                   options.show = !options.show;
                   setPenaltyModalOptions(options);
                 }}
-                children={penaltyModalOptions.children}
                 buttonLeftText="Нет"
                 buttonRightText="Оплатить"
-              />
+              >
+                {penaltyModalOptions.children}
+              </CustomAlert>
             )}
             {isCantReservModal && (
               <CustomAlert

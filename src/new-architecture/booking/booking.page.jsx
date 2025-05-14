@@ -1,5 +1,9 @@
 /* eslint-disable unicorn/prefer-ternary */
+import './booking.page.scss';
+
 import { LoaderComponent } from '@components';
+import { isWithinInterval } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
@@ -69,10 +73,6 @@ export const BookingPage = () => {
 
   const buttonIsDisabled = useCallback(
     (el, locationsFound) => {
-      if (isUserOwnerObject && el.type === LocationTypes.SERVICE) {
-        return true;
-      }
-
       if (el.type === LocationTypes.PAUSE || el.type === LocationTypes.SPORT) {
         return false;
       }
@@ -87,7 +87,31 @@ export const BookingPage = () => {
             allowanceGroup => section.sectionAllowanceGroupId === allowanceGroup.id,
           );
 
-          return allowance === undefined ? false : allowance.isOpen;
+          const zonedToday = toZonedTime(new Date(), locationsFound.timeZone);
+
+          const checkIsBlocked = sectionGroup => {
+            const zonedStart = toZonedTime(sectionGroup.blockStart, locationsFound.timeZone);
+            const zonedEnd = toZonedTime(sectionGroup.blockEnd, locationsFound.timeZone);
+
+            return (
+              sectionGroup.isBlocked &&
+              isWithinInterval(zonedToday, { start: zonedStart, end: zonedEnd })
+            );
+          };
+
+          const checkIsOpen = sectionGroup => {
+            const zonedStart = toZonedTime(sectionGroup.openStart, locationsFound.timeZone);
+            const zonedEnd = toZonedTime(sectionGroup.openEnd, locationsFound.timeZone);
+
+            return (
+              sectionGroup.isOpen &&
+              isWithinInterval(zonedToday, { start: zonedStart, end: zonedEnd })
+            );
+          };
+
+          return allowance === undefined
+            ? false
+            : !checkIsBlocked(allowance) && checkIsOpen(allowance);
         });
         if (!isAllowance) {
           return true;
@@ -235,14 +259,14 @@ export const BookingPage = () => {
         setBooking({
           pauseSportPageType: LocationTypes.PAUSE,
         });
-        navigate(`/booking/${object?.id}/filter`);
+        navigate(`/booking/${object?.id}/sector-selection`);
       };
 
       const sportHandler = () => {
         setBooking({
           pauseSportPageType: LocationTypes.SPORT,
         });
-        navigate(`/booking/${object?.id}/filter`);
+        navigate(`/booking/${object?.id}/sector-selection`);
       };
 
       // eslint-disable-next-line sonarjs/no-identical-functions
@@ -250,8 +274,10 @@ export const BookingPage = () => {
         setBooking({
           pauseSportPageType: LocationTypes.PAUSE,
         });
-        navigate(`/booking/${object?.id}/filter`);
+        navigate(`/booking/${object?.id}/sector-selection`);
       };
+
+      const isButtonDisabled = buttonIsDisabled(el, locationsFound);
 
       return (
         <button
@@ -261,7 +287,7 @@ export const BookingPage = () => {
             el.selected = false;
           }}
           key={el.name}
-          disabled={buttonIsDisabled(el, locationsFound)}
+          disabled={isButtonDisabled}
           onClick={() => {
             // allHandle();
             if (el.type === LocationTypes.FISHING && isUserOwnerObject) {
@@ -293,13 +319,7 @@ export const BookingPage = () => {
               sportHandler();
             }
           }}
-          className={
-            buttonIsDisabled(el, locationsFound)
-              ? 'border-[#444444]'
-              : `border-[#444444] 
-              ${el.type === LocationTypes.PAUSE ? 'hover:border-[#FAFA06]' : 'hover:border-[#0A84FE]'} 
-              ${el.type === LocationTypes.SPORT ? 'hover:border-[#FE00FF]' : 'hover:border-[#0A84FE]'}`
-          }
+          className={`offerButton ${isButtonDisabled ? 'isButtonDisabled' : ''} ${el.type === LocationTypes.PAUSE ? 'pause' : ''} ${el.type === LocationTypes.SPORT ? 'sport' : ''}`}
           type="button"
           style={{
             width: px(90),
@@ -309,19 +329,29 @@ export const BookingPage = () => {
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            opacity: buttonIsDisabled(el, locationsFound) ? '50%' : '100%',
+            opacity: isButtonDisabled ? '30%' : '100%',
           }}
         >
           <div
             style={{
               marginTop: px(20),
-              marginBottom: px(15),
+              marginBottom: px(13),
               height: px(43),
+              opacity: isButtonDisabled ? 1 : 0.5,
             }}
           >
             {el.icon}
           </div>
-          <div style={{ marginBottom: px(15) }}>
+          <div
+            style={{
+              height: px(71),
+              display: 'grid',
+              gridAutoFlow: 'row',
+              gridAutoRows: px(10),
+              gap: px(3),
+              marginBottom: px(2),
+            }}
+          >
             {el.offers.map(item => (
               <p
                 key={item}
@@ -336,7 +366,7 @@ export const BookingPage = () => {
               </p>
             ))}
           </div>
-          <h4 style={{ color: 'white', fontSize: px(15) }}>{el.name}</h4>
+          <h4 style={{ color: 'white', fontSize: px(15), fontWeight: 400 }}>{el.name}</h4>
         </button>
       );
     });
@@ -379,12 +409,12 @@ export const BookingPage = () => {
         <div
           className="flex"
           style={{
-            paddingTop: px(90),
+            paddingTop: px(87),
             paddingRight: px(46),
             paddingLeft: px(42),
           }}
         >
-          <div style={{ width: px(30) }}>
+          <div style={{ width: px(30), display: 'flex', alignItems: 'center' }}>
             <Icon
               style={{
                 opacity: '50%',
@@ -395,7 +425,17 @@ export const BookingPage = () => {
               viewBox="0 0 20 19"
             />
           </div>
-          <h4 style={{ fontSize: px(32), color: 'white', opacity: '50%' }}>Предложения</h4>
+          <h4
+            style={{
+              fontSize: px(32),
+              lineHeight: px(32),
+              color: 'white',
+              opacity: '50%',
+              paddingBottom: px(3),
+            }}
+          >
+            Предложения
+          </h4>
         </div>
         <div
           style={{
@@ -410,6 +450,7 @@ export const BookingPage = () => {
           >
             <Dropdown
               light
+              opacity={50}
               items={locations?.map(({ name: label, id: value }) => ({
                 label,
                 value,

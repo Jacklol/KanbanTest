@@ -1,106 +1,54 @@
-import React, { useEffect, useLayoutEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import React, { useState } from 'react';
 
-import { updateDiscount } from '../../../../../../../actions/section-discount/thunks/update-group';
 import { interestData } from '../../../../../../../constants/Component/date-picker';
 import { Picker } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
 
-export const CustomDiscountRate = ({ customRate, index }) => {
-  const dispatch = useDispatch();
+export const CustomDiscountRate = ({ customRate, index, setCurrentDiscountGroup }) => {
   const [show, setShow] = useState(false);
 
   const {
     data: { currentDiscountGroup },
-    setData: setProfile,
   } = useProfile();
+  const { customRates = [] } = currentDiscountGroup || {};
 
-  const setCurrentPriceGroup = fields =>
-    setProfile({
-      currentDiscountGroup: {
-        ...currentDiscountGroup,
-        ...fields,
-      },
-    });
-
-  const {
-    id,
-    type,
-    periodStart,
-    periodEnd,
-    isCaught,
-    caughtValue,
-    isWithoutNorm,
-    withoutNormValue,
-    isWithNorm,
-    withNormValue,
-    isHelp,
-    helpValue,
-    cost,
-    objectPeriodStart,
-    objectperiodEnd,
-    sectionGroupId,
-    customRates,
-  } = currentDiscountGroup || {};
-
-  useLayoutEffect(() => {
-    if (customRates?.[index]?.value === '0%' || customRates?.[index]?.value === '') {
-      setCurrentPriceGroup({
-        ...currentDiscountGroup,
+  const handleToggle = () => {
+    const currentRate = customRates[index];
+    if (currentRate && currentRate.value !== '0%' && currentRate.value !== '') {
+      setCurrentDiscountGroup({
         customRates: [
           ...customRates.slice(0, index),
           {
             customRateId: customRate.id,
             name: customRate.name,
-            value: customRates?.[index]?.value,
-            checked: false,
+            value: currentRate.value,
+            checked: !currentRate.checked,
           },
           ...customRates.slice(index + 1),
         ],
       });
     }
-  }, [customRates?.[index]?.value, customRates?.[index]?.checked]);
+  };
 
-  useEffect(() => {
-    if (currentDiscountGroup)
-      dispatch(
-        updateDiscount({
-          data: {
-            id,
-            type,
-            cost,
-            periodStart,
-            periodEnd,
-            isCaught,
-            caughtValue,
-            isWithoutNorm,
-            withoutNormValue,
-            isWithNorm,
-            withNormValue,
-            isHelp,
-            helpValue,
-            objectPeriodStart,
-            objectperiodEnd,
-            sectionGroupId,
-            customRates,
-          },
-          id: currentDiscountGroup.id,
-        }),
-      );
-  }, [currentDiscountGroup]);
-
-  useEffect(() => {
-    setProfile({
-      currentDiscountGroup: {
-        ...currentDiscountGroup,
-      },
+  const handleChangeValue = vl => {
+    setCurrentDiscountGroup({
+      customRates: [
+        ...customRates.slice(0, index),
+        {
+          customRateId: customRate.id,
+          name: customRate.name,
+          value: vl,
+          checked: vl === '0%' || vl === '' ? false : customRates[index]?.checked || false,
+        },
+        ...customRates.slice(index + 1),
+      ],
     });
-  }, []);
+  };
 
   return (
     <div className="flex">
-      <div className="flex w-full  items-center justify-between ">
+      <div className="flex w-full items-center justify-between">
         <div
           style={{
             width: px(169),
@@ -111,43 +59,23 @@ export const CustomDiscountRate = ({ customRate, index }) => {
         >
           {customRate?.name}
         </div>
-        <div
-          style={{
-            width: px(121),
-          }}
-          className="flex items-center justify-between"
-        >
+        <div style={{ width: px(121) }} className="flex items-center justify-between">
           <div
             aria-hidden
-            onClick={() => {
-              if (customRates?.[index]?.value !== 0 && customRates?.[index]?.value !== '')
-                setCurrentPriceGroup({
-                  ...currentDiscountGroup,
-                  customRates: [
-                    ...customRates.slice(0, index),
-                    {
-                      customRateId: customRate.id,
-                      name: customRate.name,
-                      value: customRates?.[index]?.value,
-                      checked: !customRates?.[index]?.checked,
-                    },
-                    ...customRates.slice(index + 1),
-                  ],
-                });
-            }}
-            className={`cursor-pointer ${customRates?.[index]?.checked ? 'bg-[#0a84fe]' : 'border-[1px] border-solid border-[#000] bg-white'}`}
+            onClick={handleToggle}
+            className={`cursor-pointer ${
+              customRates?.[index]?.checked
+                ? 'bg-[#0a84fe]'
+                : 'border-[1px] border-solid border-[#000] bg-white'
+            }`}
             style={{
               width: px(17),
               height: px(17),
             }}
           />
           <div
-            onClick={() => {
-              setShow(true);
-            }}
-            onKeyDown={() => {
-              setShow(true);
-            }}
+            onClick={() => setShow(true)}
+            onKeyDown={() => setShow(true)}
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -167,25 +95,9 @@ export const CustomDiscountRate = ({ customRate, index }) => {
         title="Скидка"
         show={show}
         onClose={() => setShow(false)}
-        data={{
-          vl: interestData.interest,
-        }}
-        onChange={({ vl }) =>
-          setCurrentPriceGroup({
-            ...currentDiscountGroup,
-            customRates: [
-              ...customRates.slice(0, index),
-              {
-                customRateId: customRate.id,
-                name: customRate.name,
-                value: vl,
-                checked: customRates?.[index]?.checked,
-              },
-              ...customRates.slice(index + 1),
-            ],
-          })
-        }
-        value={currentDiscountGroup.customRates[index]?.value}
+        data={{ vl: interestData.interest }}
+        onChange={({ vl }) => handleChangeValue(vl)}
+        value={{ vl: customRates?.[index]?.value || '0%' }}
         button
         isLine
       />

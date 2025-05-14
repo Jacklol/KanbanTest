@@ -2,13 +2,14 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { useDebounce } from '@/new-architecture/hooks';
+
 import { search, searchCompetition } from '../actions/search';
 import { searchCompetitionSelector, searchSelector } from '../selectors/search';
 import { ResultsList } from './results-list';
 import { SearchInput } from './search-input';
 import { SearchMenu } from './search-menu';
 import { StateContext } from './state-provider';
-import { useDebounce } from '@/new-architecture/hooks';
 
 export const Search = ({
   searchMenuOpen,

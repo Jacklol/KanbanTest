@@ -8,7 +8,6 @@ import {
   addHours,
   addMinutes,
   addMonths,
-  areIntervalsOverlapping,
   differenceInDays,
   endOfMonth,
   endOfWeek,
@@ -20,13 +19,22 @@ import {
   subDays,
   subMonths,
 } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
+
+import { PeriodType } from '@/new-architecture/booking/constants/types';
 
 import { useDidMountEffect } from '../../../hooks';
 import { numberPx, px } from '../../../utils';
 import { Day } from './components';
-import { noTime } from './utils';
+import {
+  getHoursOrMinutesFromTime,
+  isDateSelected,
+  isDayDisabledBecauseNotAllowed,
+  isDayDisabledBecauseReservation,
+  noTime,
+} from './utils';
 
 const WEEKDAYS = [
   'Понедельник',
@@ -54,22 +62,35 @@ const MONTHS = [
 ];
 
 export const Calendar = ({
-  events = [],
-  ownerView,
-  multiple: defaultMultiple,
-  horizontal,
-  startTime,
-  endTime,
-  onChange,
-  onWeekChange,
-  monthsUpForward = 24,
-  monthsBackward = 24,
-  onController,
-  value,
-  isPreviousDates = false,
-  offsetTop: wrapperOffsetTop = 0,
-  noScroll = false,
-  isStartMove = false,
+  events = [], // Список событий (мероприятий, бронирований)
+  multiple: allowMultipleSelection, // Разрешает выбор диапазона дат
+  horizontal, // Горизонтальная ориентация календаря
+  startTime, // Время начала доступности бронирования
+  endTime, // Время окончания доступности бронирования
+  onChange, // Колбэк при изменении выбранных дат
+  onWeekChange, // Колбэк при смене недели
+  monthsUpForward = 24, // Количество будущих месяцев, доступных для выбора
+  monthsBackward = 24, // Количество прошлых месяцев, доступных для выбора
+  onController, // Управление внешними методами (например, принудительный скролл к дате)
+  value, // Выбранные даты (начальная и конечная)
+  wrapperOffsetTop = 0, // Смещение для корректного скролла
+  disableScroll = false, // Отключение прокрутки
+  autoScrollToToday, // Автоматический переход к сегодняшнему дню при загрузке
+  isDisableSelection = false, // Запрет выбора дат
+  disablePreviousDates = true, // Блокировка выбора прошедших дат
+  disableReservedDates = true, // Блокировка дат, занятых в бронировании
+  isDateSearch = false, // Календарь поиска по дате
+  startAndEndTariffPeriodsForSectors, // Старт и конец тарифа для всех выюранных в фильтре секторов (нужно только для календаря поиска по дате)
+  noSeleclionArc,
+  disabledDays, // Дни недели, заблокированные для выбор (потому что их нет ни в выходных ни в рабочих днях) Первый элемент в массиве - воскресенье
+  timeZone, // Таймзона обьекта
+  selectedTariffType, // Выбранный тариф
+  presettedDate, // Дата, к которой нужно заскроллиться (для поиска по дате)
+  isOnlyMonthInTitle,
+  startTimeForHourTariff,
+  endTimeForHourTariff,
+  weekendDaysPaddingTop,
+  weekendDaysPaddingBottom,
 }) => {
   const wrapperRef = useRef(null);
   const [monthsSwiper, setMonthsSwiper] = useState(null);
@@ -80,7 +101,9 @@ export const Calendar = ({
 
   useEffect(() => {
     if (value?.startDate) setStartDate(noTime(value?.startDate));
+    else setStartDate(null);
     if (value?.endDate) setEndDate(noTime(value?.endDate));
+    else setEndDate(null);
   }, [
     value?.startDate?.getDate?.(),
     value?.startDate?.getMonth?.(),
@@ -90,13 +113,17 @@ export const Calendar = ({
     value?.endDate?.getFullYear?.(),
   ]);
 
-  const today = useMemo(() => noTime(new Date()), []);
+  const isNightTariff = selectedTariffType === PeriodType.NIGHT;
+  const isHourTariff = selectedTariffType === PeriodType.HOUR;
+
+  const todayInClientTimezone = useMemo(() => new Date(), []);
+  const today = useMemo(
+    () => noTime(timeZone ? toZonedTime(todayInClientTimezone, timeZone) : todayInClientTimezone),
+    [todayInClientTimezone],
+  );
 
   const [startHours, startMinutes, endHours, endMinutes] = useMemo(
-    () => [
-      ...(startTime?.split?.(':')?.map?.(Number) || []),
-      ...(endTime?.split?.(':')?.map?.(Number) || []),
-    ],
+    () => [...getHoursOrMinutesFromTime(startTime), ...getHoursOrMinutesFromTime(endTime)],
     [startTime, endTime],
   );
 
@@ -107,12 +134,14 @@ export const Calendar = ({
     endMinutes,
   };
 
+  // поменял знак с > на < чтобы в суточном тарифе был заезд одним днем а выезд другим, при нажатии на одну дату
+  // поменял знак с < на <= чтобы в суточном тарифе при одинаковом указанном времени заезда и выезда был заезд одним днем а выезд другим, при нажатии на одну дату
   const isNextDay = useMemo(
-    () => startHours * 60 + startMinutes > endHours * 60 + endMinutes,
+    () => startHours * 60 + startMinutes >= endHours * 60 + endMinutes,
     [startHours, startMinutes, endHours, endMinutes],
   );
 
-  const multiple = useMemo(() => defaultMultiple || ownerView, [defaultMultiple, ownerView]);
+  const multiple = useMemo(() => allowMultipleSelection, [allowMultipleSelection]);
 
   const wrapperHeight = useMemo(
     () =>
@@ -125,7 +154,7 @@ export const Calendar = ({
   const months = useMemo(
     () =>
       Array.from({ length: monthsUpForward + monthsBackward }).map((_, index) => {
-        const startingDate = subMonths(today, monthsBackward);
+        const startingDate = subMonths(todayInClientTimezone, monthsBackward);
         const currentMonth = startingDate.getMonth();
         const monthNumber = (index + currentMonth) % MONTHS.length;
         const year = Number.parseInt(
@@ -167,12 +196,18 @@ export const Calendar = ({
           days,
         };
       }),
-    [today, JSON.stringify(events)],
+    [todayInClientTimezone, JSON.stringify(events)],
   );
 
   const monthsByWeeks = useMemo(() => {
-    const startingDate = addDays(startOfWeek(startOfMonth(subMonths(today, monthsBackward))), 1);
-    const endingDate = addDays(endOfWeek(endOfMonth(addMonths(today, monthsUpForward))), 1);
+    const startingDate = addDays(
+      startOfWeek(startOfMonth(subMonths(todayInClientTimezone, monthsBackward))),
+      1,
+    );
+    const endingDate = addDays(
+      endOfWeek(endOfMonth(addMonths(todayInClientTimezone, monthsUpForward))),
+      1,
+    );
 
     const days = Array.from(
       { length: differenceInDays(endingDate, startingDate) + 1 },
@@ -225,48 +260,65 @@ export const Calendar = ({
       month.weeks.push(c);
       return a;
     }, []);
-  }, [today, JSON.stringify(events)]);
+  }, [todayInClientTimezone, JSON.stringify(events)]);
 
   const jumpToDate = useCallback(
     (date, smooth = true) => {
       if (horizontal) {
-        if (monthsSwiper) {
-          const activeMonthIndex = monthsByWeeks.findIndex(
-            month => month.number === date.getMonth() && month.year === date.getFullYear(),
-          );
-          const activeWeekIndex = monthsByWeeks[activeMonthIndex].weeks.findIndex(week =>
-            week.some(day => isEqual(day.date, noTime(date))),
-          );
+        if (!monthsSwiper || !weeksSwipersArray || weeksSwipersArray.length === 0) return;
 
-          if (monthsSwiper) {
-            monthsSwiper?.slideTo?.(activeMonthIndex);
-          }
-          if (weeksSwipersArray?.length) {
-            weeksSwipersArray?.[activeMonthIndex]?.slideTo?.(activeWeekIndex);
-            if (onWeekChange)
-              onWeekChange?.(monthsByWeeks[activeMonthIndex].weeks[activeWeekIndex]);
-          }
+        const activeMonthIndex = monthsByWeeks.findIndex(month =>
+          month.weeks.some(week => week.some(day => isEqual(day.date, noTime(date)))),
+        );
+        if (activeMonthIndex === -1) return;
+
+        const activeWeekIndex = monthsByWeeks[activeMonthIndex].weeks.findIndex(week =>
+          week.some(day => isEqual(day.date, noTime(date))),
+        );
+
+        if (monthsSwiper && monthsSwiper.slideTo) {
+          monthsSwiper.slideTo(activeMonthIndex, 0);
         }
+
+        const activeSwiperSlides = weeksSwipersArray.filter(swiper => !swiper?.destroyed);
+
+        if (activeSwiperSlides[activeMonthIndex]?.slideTo) {
+          activeSwiperSlides[activeMonthIndex].slideTo(activeWeekIndex, 0);
+        }
+
+        onWeekChange?.(monthsByWeeks[activeMonthIndex].weeks[activeWeekIndex]);
       } else {
+        const foundMonth = months.find(m => m.days.some(d => isEqual(d.date, noTime(date))));
+        if (!foundMonth) return;
+
         document
-          ?.querySelector?.(`#month-${date?.getMonth?.()}-${date?.getFullYear?.()}`)
-          ?.scrollIntoView?.({ behavior: smooth ? 'smooth' : 'instant' });
+          .querySelector(`#month-${foundMonth.number}-${foundMonth.year}`)
+          ?.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant' });
       }
     },
-    [horizontal, monthsByWeeks, monthsSwiper, weeksSwipersArray],
+    [horizontal, weeksSwipersArray],
   );
 
   const handleSelectDate = useCallback(
-    date => {
+    (date, disabled) => {
       const noTimeDate = noTime(date);
       const noTimeStartDate = noTime(startDate);
       const noTimeEndDate = noTime(endDate);
+      if (
+        (isDisableSelection && !isDateSelected(date, startDate, endDate, multiple, isNextDay)) ||
+        disabled
+      ) {
+        return;
+      }
 
-      if (multiple) {
+      if (multiple || isNightTariff) {
         if (!startDate && !endDate) {
           setStartDate(noTimeDate);
-          if (isNextDay) setEndDate(addDays(noTimeDate, 1));
-          else setEndDate(noTimeDate);
+          if (isNextDay) {
+            setEndDate(addDays(noTimeDate, 1));
+          } else {
+            setEndDate(noTimeDate);
+          }
           return;
         }
 
@@ -278,75 +330,91 @@ export const Calendar = ({
             setStartDate(null);
             setEndDate(null);
           }
+
           return;
         }
 
-        if (isEqual(noTimeDate, noTimeStartDate)) setStartDate(addDays(startDate, 1));
+        if (isEqual(noTimeDate, noTimeStartDate)) {
+          setStartDate(addDays(startDate, 1));
+        }
         if (isEqual(noTimeDate, noTimeEndDate)) {
+          if (isNightTariff) {
+            setStartDate(endDate);
+            setEndDate(addDays(endDate, 1));
+            return;
+          }
           if (isNextDay) setEndDate(addDays(endDate, 1));
           else setEndDate(subDays(endDate, 1));
         }
+
         if (isEqual(noTimeDate, subDays(noTimeEndDate, 1)) && isNextDay) {
           setEndDate(subDays(endDate, 1));
         }
 
         if (differenceInDays(noTimeDate, noTimeEndDate) === 1) {
+          if (isNightTariff) {
+            setStartDate(noTimeDate);
+            setEndDate(addDays(noTimeDate, 1));
+            return;
+          }
           setEndDate(noTimeDate);
         }
 
         if (differenceInDays(noTimeDate, noTimeStartDate) === -1) {
+          if (isNightTariff) {
+            setStartDate(subDays(startDate, 1));
+            setEndDate(startDate);
+            return;
+          }
           setStartDate(noTimeDate);
         }
       } else {
         setStartDate(noTimeDate);
-
-        if (isNextDay) setEndDate(addDays(noTimeDate, 1));
-        else setEndDate(noTimeDate);
+        setEndDate(noTimeDate);
+        // Закоментил и добавил верхнюю строчку чтобы в дневном тарифе выбиралось одно число а не как в суточном
+        // if (isNextDay) setEndDate(addDays(noTimeDate, 1));
+        // else setEndDate(noTimeDate);
       }
     },
-    [multiple, isNextDay, startDate, endDate],
+    [multiple, isNextDay, startDate, endDate, isDisableSelection],
   );
 
   const isDayDisabled = useCallback(
-    ({ events: dayEvents, nextDayEvents, date }) =>
-      (differenceInDays(date, today) < 0 && !isPreviousDates) ||
-      (isNextDay ? [...dayEvents, ...nextDayEvents] : dayEvents).some(event => {
-        if (ownerView && event.canOwnerBook) {
-          return false;
-        }
+    ({ events: dayEvents, nextDayEvents, date }) => {
+      if (isDayDisabledBecauseNotAllowed(date, disabledDays)) {
+        return true;
+      }
+      if (disableReservedDates) {
+        if (differenceInDays(date, today) < 0 && disablePreviousDates) return true;
+        const currentEvents = isNextDay ? [...dayEvents, ...nextDayEvents] : dayEvents;
 
-        const selectedInterval = {
-          start: new Date(
-            date.getFullYear(),
-            date.getMonth(),
-            date.getDate(),
-            startHours,
-            startMinutes,
-          ),
-          end: addDays(
-            new Date(date.getFullYear(), date.getMonth(), date.getDate(), endHours, endMinutes),
-            isNextDay ? 1 : 0,
-          ),
-        };
-
-        const eventInterval = {
-          start: event.canBookFirstDay ? event.startDate : noTime(event.startDate),
-          end: event.canBookLastDay ? event.endDate : noTime(addDays(event.endDate, 1)),
-        };
-
-        return areIntervalsOverlapping(selectedInterval, eventInterval);
-      }),
-    [startHours, endHours, startMinutes, endMinutes, ownerView],
+        return isDayDisabledBecauseReservation(
+          date,
+          currentEvents,
+          isNextDay,
+          startTime,
+          endTime,
+          isHourTariff,
+          startAndEndTariffPeriodsForSectors,
+          isDateSearch,
+          startTimeForHourTariff,
+          endTimeForHourTariff,
+        );
+      }
+      return false;
+    },
+    [startHours, endHours, startMinutes, endMinutes, disabledDays, today],
   );
 
   useDidMountEffect(() => {
-    if (onChange)
+    if (onChange && !isDisableSelection) {
       onChange({
         startDate: startDate
           ? addMinutes(addHours(startDate, startHours ?? 0), startMinutes ?? 0)
           : null,
         endDate: endDate ? addMinutes(addHours(endDate, endHours ?? 23), endMinutes ?? 59) : null,
       });
+    }
   }, [
     startDate?.getDate?.(),
     startDate?.getMonth?.(),
@@ -361,19 +429,25 @@ export const Calendar = ({
   ]);
 
   useDidMountEffect(() => {
-    setStartDate(null);
-    setEndDate(null);
+    // setStartDate(null);
+    // setEndDate(null);
     // IMPORTANT: changed in order to fix bug EFNG-1122
     // In case of any problems with calendar, firstly revert next line
     // to wat it was:
     // [ownerView, isNextDay, multiple]) (previous version of effect dependencies)
-  }, [ownerView, multiple]);
+  }, [multiple]);
 
   useEffect(() => {
-    if (isStartMove) {
-      jumpToDate(today, false);
+    if (autoScrollToToday && !startDate && !endDate) {
+      jumpToDate(todayInClientTimezone, false);
     }
-  }, [today, jumpToDate]);
+  }, [todayInClientTimezone, jumpToDate]);
+
+  useEffect(() => {
+    if (presettedDate) {
+      jumpToDate(presettedDate, false);
+    }
+  }, [presettedDate, jumpToDate]);
 
   useEffect(
     () =>
@@ -388,23 +462,66 @@ export const Calendar = ({
     [onController, monthsSwiper, weeksSwipersArray],
   );
 
+  const getDayInObjectCalendar = (day, dayNumber, monthNumber, year) => {
+    const isCurrentDayDisabled = isDayDisabled(day);
+    return (
+      <Day
+        key={`${dayNumber}-${monthNumber}-${year}`}
+        innerKey={`inner-${dayNumber}-${monthNumber}-${year}`}
+        disabled={isCurrentDayDisabled}
+        noSeleclionArc={noSeleclionArc}
+        selected={
+          isWithinInterval(day.date, {
+            start: startDate,
+            end: endDate,
+          })
+            ? multiple || isNightTariff || isNextDay
+              ? isEqual(startDate, endDate)
+                ? true
+                : isEqual(day.date, startDate)
+                  ? 'start'
+                  : isEqual(day.date, endDate)
+                    ? 'end'
+                    : 'middle'
+              : true
+            : false
+        }
+        onClick={() => handleSelectDate(day.date, isCurrentDayDisabled)}
+        noSelectionColor={isNextDay && isEqual(day.date, endDate)}
+        time={time}
+        events={day.events}
+        date={day.date}
+      />
+    );
+  };
+
   return (
-    <div>
+    <div style={{ position: 'relative' }}>
       <div
-        className="flex justify-between"
+        className="grid grid-cols-7"
         style={{
-          paddingLeft: px(8),
-          paddingRight: px(8),
+          gap: px(1.6),
+          position: horizontal ? 'absolute' : 'sticky',
+          left: 0,
+          zIndex: 1,
+          backgroundImage: `linear-gradient(to right, black, #13125E)`,
+          backgroundRepeat: 'no-repeat',
+          backgroundSize: '100% 100%',
+          padding: `${px(isOnlyMonthInTitle ? 19 : weekendDaysPaddingTop ?? 21)} 0 ${px(weekendDaysPaddingBottom ?? 16)}`,
+          top: 0,
+          width: '100%',
         }}
       >
         {WEEKDAYS.map((w, index) => (
           <span
             style={{
+              width: px(38),
+              textAlign: 'center',
               fontSize: px(10),
               fontWeight: 300,
               color: '#fff',
               opacity: index > 4 ? 0.5 : 1,
-              marginTop: horizontal ? px(30) : 0,
+              marginTop: 0,
             }}
             key={w ?? Math.random()}
           >
@@ -415,12 +532,10 @@ export const Calendar = ({
       <div
         style={{
           height: horizontal ? 'unset' : wrapperHeight,
-          paddingBottom: px(24),
-          overflowY: noScroll ? 'hidden' : horizontal ? 'unset' : 'auto',
+          overflowY: disableScroll ? 'hidden' : horizontal ? 'unset' : 'auto',
           overflowX: 'visible',
-          marginLeft: px(-5),
-          marginRight: px(-10),
         }}
+        className="calendar-wrapper"
         ref={wrapperRef}
       >
         {horizontal ? (
@@ -436,23 +551,25 @@ export const Calendar = ({
               if (onWeekChange && Math.abs(activeIndex - previousIndex) === 1)
                 onWeekChange?.(weeks[activeIndex > previousIndex ? 0 : weeks.length - 1]);
             }}
+            slidesPerView={1}
           >
-            {monthsByWeeks.map(({ number: monthNumber, name: monthName, year, weeks }, index) => (
+            {monthsByWeeks.map(({ number: monthNumber, name: monthName, year, weeks }) => (
               <SwiperSlide key={`${monthNumber}-${year}`}>
                 <p
                   style={{
                     color: '#fff',
                     opacity: 1,
                     fontWeight: 300,
-                    marginTop: px(-40),
-                    marginBottom: px(30),
+                    paddingBottom: px(38),
                     fontSize: px(10),
-                    marginLeft: px(5),
+                    lineHeight: px(10),
+                    marginLeft: px(16),
                     scrollMarginTop: px(10),
                   }}
                   id={`month-${monthNumber}-${year}`}
                 >
-                  {monthName}&nbsp;{year}
+                  {isOnlyMonthInTitle ? monthName.slice(0, 3) : monthName}&nbsp;
+                  {!isOnlyMonthInTitle && year}
                 </p>
                 <Swiper
                   onSwiper={swiper => setWeeksSwipersArray(prev => [...prev, swiper])}
@@ -466,34 +583,29 @@ export const Calendar = ({
                   {weeks.map(week => (
                     <SwiperSlide key={`week-${week[3].date.getDate()}-${monthNumber}-${year}`}>
                       <div className="grid grid-cols-7" style={{ gap: px(1.6) }}>
-                        {week.map((day = {}) => (
-                          <Day
-                            key={`date-${day.date.getDate()}-${monthNumber}-${year}`}
-                            disabled={isDayDisabled(day)}
-                            selected={
-                              isWithinInterval(day.date, {
-                                start: startDate,
-                                end: endDate,
-                              })
-                                ? multiple || isNextDay
-                                  ? isEqual(startDate, endDate)
-                                    ? true
-                                    : isEqual(day.date, startDate)
-                                      ? 'start'
-                                      : isEqual(day.date, endDate)
-                                        ? 'end'
-                                        : 'middle'
-                                  : true
-                                : false
-                            }
-                            onClick={() => handleSelectDate(day.date)}
-                            noSeleclionArc={ownerView}
-                            noSelectionColor={isNextDay && isEqual(day.date, endDate)}
-                            time={time}
-                            events={day.events}
-                            date={day.date}
-                          />
-                        ))}
+                        {week.map((day = {}) => {
+                          const disabled = isDayDisabled(day);
+                          return (
+                            <Day
+                              noSeleclionArc={noSeleclionArc}
+                              key={`date-${day.date.getDate()}-${monthNumber}-${year}`}
+                              innerKey={`inner-date-${day.date.getDate()}-${monthNumber}-${year}`}
+                              disabled={disabled}
+                              selected={isDateSelected(
+                                day.date,
+                                startDate,
+                                endDate,
+                                multiple,
+                                isNextDay,
+                              )}
+                              onClick={() => handleSelectDate(day.date, disabled)}
+                              noSelectionColor={isNextDay && isEqual(day.date, endDate)}
+                              time={time}
+                              events={day.events}
+                              date={day.date}
+                            />
+                          );
+                        })}
                       </div>
                     </SwiperSlide>
                   ))}
@@ -502,15 +614,15 @@ export const Calendar = ({
             ))}
           </Swiper>
         ) : (
-          months.map(({ number: monthNumber, name: monthName, year, days, prefix }) => (
+          months.map(({ number: monthNumber, name: monthName, year, days, prefix }, index) => (
             <>
               <p
                 style={{
                   color: '#fff',
                   opacity: 0.5,
                   fontWeight: 400,
-                  marginTop: px(16),
-                  marginBottom: px(18),
+                  marginBottom: px(index === 0 ? 12 : 8),
+                  marginTop: index === 0 ? 0 : px(4),
                   fontSize: px(20),
                   marginLeft: px(5),
                   scrollMarginTop: px(10),
@@ -532,32 +644,7 @@ export const Calendar = ({
                           }}
                         />
                       ) : (
-                        <Day
-                          key={`${dayNumber}-${monthNumber}-${year}`}
-                          disabled={isDayDisabled(day)}
-                          selected={
-                            isWithinInterval(day.date, {
-                              start: startDate,
-                              end: endDate,
-                            })
-                              ? multiple || isNextDay
-                                ? isEqual(startDate, endDate)
-                                  ? true
-                                  : isEqual(day.date, startDate)
-                                    ? 'start'
-                                    : isEqual(day.date, endDate)
-                                      ? 'end'
-                                      : 'middle'
-                                : true
-                              : false
-                          }
-                          onClick={() => handleSelectDate(day.date)}
-                          noSeleclionArc={ownerView}
-                          noSelectionColor={isNextDay && isEqual(day.date, endDate)}
-                          time={time}
-                          events={day.events}
-                          date={day.date}
-                        />
+                        getDayInObjectCalendar(day, dayNumber, monthNumber, year)
                       ),
                   )}
                 </div>

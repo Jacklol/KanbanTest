@@ -14,12 +14,10 @@ import {
 import { px } from '../../utils';
 
 export const PeriodSetter = ({ start, end, onChangeStart, onChangeEnd }) => {
-  /* const [openToggle, setOpenToggle] = useState(false); */
   const [id, setId] = useState();
   const [show, setShow] = useState(false);
-
   const date = new Date();
-  const hour = date?.getHours();
+  const hour = date.getHours();
   const currentYear = date.getFullYear();
   const currentMonth = date.getMonth();
   const currentDay = date.getDate();
@@ -49,7 +47,7 @@ export const PeriodSetter = ({ start, end, onChangeStart, onChangeEnd }) => {
                           ? 'Ноябрь'
                           : 'Декабрь';
 
-  const getDay = day => (day?.length === 1 ? `0${day}` : day);
+  const getDay = day => (day.length === 1 ? `0${day}` : day);
 
   const getMonthBack = month =>
     month === 'Январь'
@@ -76,18 +74,30 @@ export const PeriodSetter = ({ start, end, onChangeStart, onChangeEnd }) => {
                           ? '11'
                           : '12';
 
+  const formatISO = (dateObj, timeObj) => {
+    const formattedHour = timeObj.hour.length < 5 ? `0${timeObj.hour}` : timeObj.hour;
+    return `${dateObj.year}-${getMonthBack(dateObj.month)}-${getDay(dateObj.day)}T${formattedHour}:00.000Z`;
+  };
+
+  const formatDisplayDate = dateObj => {
+    const day = dateObj.day.length < 2 ? `0${dateObj.day}` : dateObj.day;
+    const monthIndex = selectionsDate.month.indexOf(dateObj.month) + 1;
+    const month = monthIndex < 10 ? `0${monthIndex}` : monthIndex;
+    const year = String(dateObj.year).slice(2, 4);
+    return `${day}.${month}.${year}`;
+  };
+
   const [time, setTime] = useState({ hour: start?.slice(11, 16) || `${hour}:00` });
   const [startDate, setStartDate] = useState({
     year: start?.slice(0, 4) || `${currentYear}`,
-    month:
-      (start && getMonth(start?.slice(5, 7))) || selectionsDate?.month[currentMonth] || 'Январь',
+    month: (start && getMonth(start.slice(5, 7))) || selectionsDate.month[currentMonth] || 'Январь',
     day: start?.slice(8, 10) || `${currentDay}`,
   });
 
   const [endTime, setEndTime] = useState({ hour: end?.slice(11, 16) || `${hour}:00` });
   const [endDate, setEndDate] = useState({
     year: end?.slice(0, 4) || `${currentYear}`,
-    month: (end && getMonth(end?.slice(5, 7))) || selectionsDate?.month[currentMonth] || 'Январь',
+    month: (end && getMonth(end.slice(5, 7))) || selectionsDate.month[currentMonth] || 'Январь',
     day: end?.slice(8, 10) || `${currentDay}`,
   });
 
@@ -97,21 +107,39 @@ export const PeriodSetter = ({ start, end, onChangeStart, onChangeEnd }) => {
   };
 
   useEffect(() => {
-    onChangeStart(
-      `${startDate?.year}-${getMonthBack(startDate?.month)}-${getDay(startDate?.day)}T${
-        time?.hour.length < 5 ? `0${time?.hour}` : time?.hour
-      }:00.000Z`,
-    );
+    onChangeStart(formatISO(startDate, time));
   }, [time, startDate]);
 
   useEffect(() => {
-    if (onChangeEnd)
-      onChangeEnd(
-        `${endDate?.year}-${getMonthBack(endDate?.month)}-${getDay(endDate?.day)}T${
-          endTime?.hour.length < 5 ? `0${endTime?.hour}` : endTime?.hour
-        }:00.000Z`,
-      );
+    if (onChangeEnd) {
+      onChangeEnd(formatISO(endDate, endTime));
+    }
   }, [endTime, endDate]);
+
+  const pickerData =
+    id === 2 || id === 4
+      ? {
+          ...selectionsDate,
+          day: selectionsDate.day.slice(
+            0,
+            1 + getDaysInMonth(startDate.year, selectionsDate.month.indexOf(startDate.month) + 1),
+          ),
+        }
+      : timeDate;
+
+  const pickerSetters = {
+    1: setTime,
+    2: setStartDate,
+    3: setEndTime,
+    4: setEndDate,
+  };
+
+  const pickerValues = {
+    1: time,
+    2: startDate,
+    3: endTime,
+    4: endDate,
+  };
 
   return (
     <>
@@ -121,111 +149,47 @@ export const PeriodSetter = ({ start, end, onChangeStart, onChangeEnd }) => {
         title="Календарь"
         setShow={setShow}
         show={show}
-        // eslint-disable-next-line sonarjs/no-redundant-boolean
-        isDate={id === 2 || (id === 4 && true)}
-        data={
-          id === 2 || id === 4
-            ? {
-                ...selectionsDate,
-                day: selectionsDate?.day?.slice(
-                  0,
-                  1 +
-                    getDaysInMonth(
-                      startDate?.year,
-                      selectionsDate?.month?.indexOf(startDate?.month) + 1,
-                    ),
-                ),
-              }
-            : timeDate
-        }
-        setPickerValue={
-          id === 1
-            ? setTime
-            : id === 2
-              ? setStartDate
-              : id === 3
-                ? setEndTime
-                : id === 4
-                  ? setEndDate
-                  : () => {}
-        }
-        pickerValue={
-          id === 1 ? time : id === 2 ? startDate : id === 3 ? endTime : id === 4 ? endDate : ''
-        }
+        isDate={id === 2 || id === 4}
+        data={pickerData}
+        setPickerValue={pickerSetters[id] || (() => {})}
+        pickerValue={pickerValues[id] || ''}
         buttonTitle="Применить"
       />
-
       <div style={{ marginBottom: px(19) }}>
-        <div
-          style={{
-            gap: px(14),
-          }}
-          className="flex"
-        >
+        <div style={{ gap: px(14) }} className="flex">
           {(end ? blockTheAccountPageTimeData : blockTheAccountPageTimeData.slice(0, 1)).map(
             item => (
-              <div key={item?.id} className="flex flex-col">
+              <div key={item.id} className="flex flex-col">
                 <p
-                  style={{
-                    fontSize: px(15),
-                    lineHeight: px(20),
-                  }}
+                  style={{ fontSize: px(15), lineHeight: px(20) }}
                   className="font-normal opacity-50"
                 >
-                  {item?.title}
+                  {item.title}
                 </p>
-
-                <div
-                  style={{
-                    gap: px(10),
-                  }}
-                  className="flex flex-row"
-                >
-                  {item?.data?.map(el => (
-                    <div key={el?.id}>
+                <div style={{ gap: px(10) }} className="flex flex-row">
+                  {item.data.map(el => (
+                    <div key={el.id}>
                       <p
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                          paddingBottom: px(13),
-                        }}
-                        className="font-normal  opacity-50"
+                        style={{ fontSize: px(15), lineHeight: px(20), paddingBottom: px(13) }}
+                        className="font-normal opacity-50"
                       >
-                        {el?.subTitle}
+                        {el.subTitle}
                       </p>
                       <p
-                        style={{
-                          fontSize: px(20),
-                          lineHeight: px(26),
-                        }}
+                        style={{ fontSize: px(20), lineHeight: px(26) }}
                         className="font-normal text-black"
-                        onClick={() => openPicker(el?.id)}
+                        onClick={() => openPicker(el.id)}
                         aria-hidden
                       >
-                        {el?.id === 1
-                          ? `${time?.hour}`
-                          : el?.id === 3
-                            ? `${endTime?.hour}`
-                            : el?.id === 2
-                              ? `${
-                                  +startDate?.day.length < 2 ? `0${startDate?.day}` : startDate?.day
-                                }.${
-                                  selectionsDate?.month?.indexOf(startDate?.month) + 1 < 10
-                                    ? `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
-                                    : selectionsDate?.month?.indexOf(startDate?.month) + 1
-                                }.${String(startDate?.year).slice(2, 4)}`
-                              : `${+endDate?.day.length < 2 ? `0${endDate?.day}` : endDate?.day}.${
-                                  selectionsDate?.month?.indexOf(endDate?.month) + 1 < 10
-                                    ? `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
-                                    : selectionsDate?.month?.indexOf(endDate?.month) + 1
-                                }.${String(endDate?.year).slice(2, 4)}`}
+                        {el.id === 1
+                          ? time.hour
+                          : el.id === 3
+                            ? endTime.hour
+                            : el.id === 2
+                              ? formatDisplayDate(startDate)
+                              : formatDisplayDate(endDate)}
                       </p>
-                      <hr
-                        className="text-black opacity-30"
-                        style={{
-                          marginTop: px(5),
-                        }}
-                      />
+                      <hr className="text-black opacity-30" style={{ marginTop: px(5) }} />
                     </div>
                   ))}
                 </div>

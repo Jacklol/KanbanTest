@@ -1,16 +1,16 @@
 import { Main } from '../../components';
 import { px } from '../../constants/Px';
-import Switch from '../../components/switch';
+import { Switch } from '../../components/switch';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 
 export const NotificationDevicesList = () => {
   const [toggle, setToggle] = useState(false);
   return (
-    <Main title='Список устройств '>
-      <div className='flex flex-column '>
+    <Main title="Список устройств ">
+      <div className="flex-column flex ">
         <p
-          className='font-normal'
+          className="font-normal"
           style={{
             fontSize: px(15),
             lineHeight: px(20),
@@ -20,15 +20,15 @@ export const NotificationDevicesList = () => {
           Уведомления о бронировании, платежах и других операций
         </p>
         <div>
-          <div className='flex flex-column '>
+          <div className="flex-column flex ">
             <div
-              className='flex flex-row items-center justify-between'
+              className="flex flex-row items-center justify-between"
               style={{
                 paddingBottom: px(36),
               }}
             >
               <h1
-                className='font-normal'
+                className="font-normal"
                 style={{
                   fontSize: px(20),
                   lineHeight: px(26),
@@ -39,7 +39,7 @@ export const NotificationDevicesList = () => {
               </h1>
               <Link to={'#'}>
                 <p
-                  className='text-[#0A84FE] font-normal'
+                  className="font-normal text-[#0A84FE]"
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
@@ -49,10 +49,10 @@ export const NotificationDevicesList = () => {
                 </p>
               </Link>
             </div>
-            <div className='flex flex-row  justify-between items-center'>
-              <div className='flex flex-column'>
+            <div className="flex flex-row  items-center justify-between">
+              <div className="flex-column flex">
                 <p
-                  className='font-normal'
+                  className="font-normal"
                   style={{
                     fontSize: px(20),
                     lineHeight: px(26),
@@ -61,7 +61,7 @@ export const NotificationDevicesList = () => {
                   Iphone
                 </p>
                 <p
-                  className='font-normal'
+                  className="font-normal"
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
@@ -70,10 +70,12 @@ export const NotificationDevicesList = () => {
                   Текущее
                 </p>
               </div>
-              <div style={{
-                width:px(51),
-                height:px(31)
-              }}>
+              <div
+                style={{
+                  width: px(51),
+                  height: px(31),
+                }}
+              >
                 <Switch toggle={toggle} setToggle={setToggle} />
               </div>
             </div>

@@ -8,17 +8,19 @@ export const mapObjectToFields = object => ({
   attachments:
     object?.EventAttachment?.filter?.(
       att => att?.type !== 'GALLERY' && att?.type !== 'SCHEMA',
-    )?.map(({ imageUrl, type: t }, index) => ({
+    )?.map(({ imageUrl, id, type: t }, index) => ({
       src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${imageUrl}`,
       first: index === 0,
       key: t?.toLowerCase(),
+      id,
     })) ?? INITIAL_OBJECT_FIELDS?.attachments,
   gallery:
     object?.EventAttachment?.filter?.(att => att?.type === 'GALLERY')
       ?.sort?.((a, b) => a.priority - b.priority)
-      ?.map(({ imageUrl }, index) => ({
+      ?.map(({ imageUrl, priority, id }, index) => ({
         src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${imageUrl}`,
-        first: index === 0,
+        first: priority === 1,
+        id,
       })) ?? INITIAL_OBJECT_FIELDS?.gallery,
   schemas:
     object?.EventAttachment?.filter?.(att => att?.type === 'SCHEMA')?.map(

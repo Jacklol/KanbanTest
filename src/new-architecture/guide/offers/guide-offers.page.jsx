@@ -47,7 +47,14 @@ export const GuideOffersPage = () => {
               <p style={{ fontSize: px(32), lineHeight: px(43), textAlign: 'center' }}>
                 Предложения
               </p>
-              <p style={{ fontSize: px(15), lineHeight: px(20), textAlign: 'center' }}>
+              <p
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  textAlign: 'center',
+                  fontWeight: 400,
+                }}
+              >
                 {offers?.length === 0
                   ? 'Добавьте предложение'
                   : 'Бронируйте и наслаждайтесь рыбалкой'}
@@ -58,11 +65,17 @@ export const GuideOffersPage = () => {
           {offers?.length > 0 && (
             <>
               <div className="container w-full">
-                <div style={{ marginBottom: px(10) }}>
+                <div style={{ marginBottom: px(27) }}>
                   <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                     Место проведения
                   </p>
-                  <TruncatedComponent text={offers[0]?.location} />
+                  <TruncatedComponent
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                    text={offers[0]?.location}
+                  />
                 </div>
               </div>
               <YMaps className="w-full" style={{ height: px(290) }}>
@@ -131,7 +144,7 @@ export const GuideOffersPage = () => {
                                 style={{
                                   fontSize: px(15),
                                   lineHeight: px(20),
-                                  paddingBottom: px(20),
+                                  paddingBottom: px(15),
                                   fontWeight: 400,
                                 }}
                                 className="font-normal  opacity-50"
@@ -180,11 +193,17 @@ export const GuideOffersPage = () => {
                   </div>
                 </div>
 
-                <div style={{ marginBottom: px(10) }}>
+                <div style={{ marginBottom: px(11) }}>
                   <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                     Организаторы
                   </p>
-                  <TruncatedComponent text={offers[0]?.organizers} />
+                  <TruncatedComponent
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                    text={offers[0]?.organizers}
+                  />
                   {/* <TruncatedText
                 data={{
                   textBefore:
@@ -460,79 +479,43 @@ export const GuideOffersPage = () => {
                   </>
                 )}
 
-                <div style={{ marginBottom: px(10) }}>
+                <div style={{ marginBottom: px(17) }}>
                   <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                     Количество участников
                   </p>
-                  <TruncatedComponent text={offers[0]?.participantsNumber} />
-                  {/* <TruncatedText
-                data={{
-                  textBefore:
-                    offers[0]?.participantsNumber &&
-                    `${offers[0]?.participantsNumber?.replace('\n', '&#10;')?.slice(0, 90)}`,
-                  textAfter: offers[0]?.participantsNumber.replace('\n', '&#10;'),
-                  lines: 3,
-                  textLength: 90,
-                }}
-                className="break-words"
-                style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  fontWeight: 400,
-                  whiteSpace: 'pre-wrap',
-                  overflowWrap: 'break-word',
-                }}
-              /> */}
+                  <TruncatedComponent
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                    text={offers[0]?.participantsNumber}
+                  />
                 </div>
 
                 <div style={{ marginBottom: px(10) }}>
                   <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                     Знание языков
                   </p>
-                  <TruncatedComponent text={offers[0]?.languageKnowledge} />
-                  {/* <TruncatedText
-                data={{
-                  textBefore:
-                    offers[0]?.languageKnowledge &&
-                    `${offers[0]?.languageKnowledge?.replace('\n', '&#10;')?.slice(0, 90)}`,
-                  textAfter: offers[0]?.languageKnowledge.replace('\n', '&#10;'),
-                  lines: 3,
-                  textLength: 90,
-                }}
-                className="break-words"
-                style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  fontWeight: 400,
-                  whiteSpace: 'pre-wrap',
-                  overflowWrap: 'break-word',
-                }}
-              /> */}
+                  <TruncatedComponent
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                    text={offers[0]?.languageKnowledge}
+                  />
                 </div>
 
-                <div style={{ marginBottom: px(10) }}>
+                <div style={{ marginBottom: px(17) }}>
                   <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                     Спортивные достижения
                   </p>
-                  <TruncatedComponent text={offers[0]?.sportsAchivments} />
-                  {/* <TruncatedText
-                data={{
-                  textBefore:
-                    offers[0]?.sportsAchivments &&
-                    `${offers[0]?.sportsAchivments?.replace('\n', '&#10;')?.slice(0, 90)}`,
-                  textAfter: offers[0]?.sportsAchivments.replace('\n', '&#10;'),
-                  lines: 3,
-                  textLength: 90,
-                }}
-                className="break-words"
-                style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  fontWeight: 400,
-                  whiteSpace: 'pre-wrap',
-                  overflowWrap: 'break-word',
-                }}
-              /> */}
+                  <TruncatedComponent
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                    text={offers[0]?.sportsAchivments}
+                  />
                 </div>
 
                 <div>
@@ -566,43 +549,49 @@ export const GuideOffersPage = () => {
                   </div>
                 </div>
 
-                <div style={{ marginBottom: px(10) }}>
-                  <TruncatedComponent text={offers[0]?.prices} />
+                <div style={{ marginBottom: px(17) }}>
+                  <TruncatedComponent
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                    text={offers[0]?.prices}
+                  />
                 </div>
 
                 <div style={{ marginBottom: px(10) }}>
                   <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Обучение</p>
-                  <TruncatedComponent text={offers[0]?.teaching} />
+                  <TruncatedComponent
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                    text={offers[0]?.teaching}
+                  />
                 </div>
 
-                <div style={{ marginBottom: px(10) }}>
+                <div style={{ marginBottom: px(12) }}>
                   <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Лодка</p>
-                  <TruncatedComponent text={offers[0]?.boat} />
+                  <TruncatedComponent
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                    text={offers[0]?.boat}
+                  />
                 </div>
 
-                <div style={{ marginBottom: px(10) }}>
+                <div style={{ marginBottom: px(12) }}>
                   <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                     Оборудование
                   </p>
-                  <TruncatedComponent text={offers[0]?.equipment} />
-                  {/* <TruncatedText
-                data={{
-                  textBefore:
-                    offers[0]?.equipment &&
-                    `${offers[0]?.equipment?.replace('\n', '&#10;')?.slice(0, 90)}`,
-                  textAfter: offers[0]?.equipment.replace('\n', '&#10;'),
-                  lines: 3,
-                  textLength: 90,
-                }}
-                className="break-words"
-                style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  fontWeight: 400,
-                  whiteSpace: 'pre-wrap',
-                  overflowWrap: 'break-word',
-                }}
-              /> */}
+                  <TruncatedComponent
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                    text={offers[0]?.equipment}
+                  />
                 </div>
 
                 <div
@@ -612,25 +601,13 @@ export const GuideOffersPage = () => {
                   <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                     Размещение
                   </p>
-                  <TruncatedComponent text={offers[0]?.accomodation} />
-                  {/* <TruncatedText
-                data={{
-                  textBefore:
-                    offers[0]?.accomodation &&
-                    `${offers[0]?.accomodation?.replace('\n', '&#10;')?.slice(0, 90)}`,
-                  textAfter: offers[0]?.accomodation.replace('\n', '&#10;'),
-                  lines: 3,
-                  textLength: 90,
-                }}
-                className="break-words"
-                style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  fontWeight: 400,
-                  whiteSpace: 'pre-wrap',
-                  overflowWrap: 'break-word',
-                }}
-              /> */}
+                  <TruncatedComponent
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(18),
+                    }}
+                    text={offers[0]?.accomodation}
+                  />
                 </div>
 
                 <CardInformation
@@ -735,8 +712,10 @@ export const GuideOffersPage = () => {
                     height={60}
                     borderRadius={0}
                     bgColor={offers[0]?.isBookingOpen ? '#0A84FE' : '#FF0A0A'}
-                    disabled={!offers?.isBookingOpen}
-                    onClick={() => {}}
+                    disabled={!offers[0]?.isBookingOpen}
+                    onClick={() => {
+                      navigate('/guide/428#contacts');
+                    }}
                   >
                     {offers[0]?.isBookingOpen ? 'Забронировать' : 'Бронирование недоступно'}
                   </Button>

@@ -12,7 +12,7 @@ export const RequestClubCardModal = ({
   onClose,
   setShowAlert,
   title,
-  data: { cardId: initialCardId, profileId: initialProfileId },
+  data: { cardId: initialCardId, profileId: initialProfileId, activeDate },
 }) => {
   const dispatch = useDispatch();
   const [selectedFiles, setSelectedFiles] = useState([]);
@@ -37,6 +37,7 @@ export const RequestClubCardModal = ({
       profileId: initialProfileId,
     }));
   }, [selectedFiles, initialCardId, initialProfileId]);
+  const date = new Date();
   const onClickButtonSubmit = async () => {
     try {
       setIsLoading(true);
@@ -45,7 +46,16 @@ export const RequestClubCardModal = ({
       formData.append('profileId', values?.profileId || '');
       formData.append('cardId', values?.cardId || '');
       formData.append('message', values?.message || '');
-      formData.append('openUntill', new Date().toISOString());
+      formData.append(
+        'openUntill',
+        activeDate === '1 год'
+          ? date.getFullYear() + 1
+          : activeDate === '2 года'
+            ? date.getFullYear() + 2
+            : activeDate === '5 лет'
+              ? date.getFullYear() + 5
+              : date.getFullYear(),
+      );
       formData.append('status', 'INVITED');
       formData.append('plasticNumber', values?.plasticCardId || '');
       // eslint-disable-next-line no-restricted-syntax

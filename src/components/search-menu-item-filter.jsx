@@ -109,7 +109,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
   // COMPETITION
   const getDefaultStateMapping = () => ({
     tournamentType: [],
-    participantType: [],
+    participantsType: [],
     standings: [],
     discipline: [],
     direction: [],
@@ -121,7 +121,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
   // GUIDE
   const getDefaultStateMappingGuide = () => ({
     tournamentType: [],
-    participantType: [],
+    participantsType: [],
     standings: [],
     discipline: [],
     direction: [],
@@ -214,7 +214,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
   useEffect(() => {
     if (
       filterTotalOptions?.tournamentType?.length > 0 ||
-      filterTotalOptions?.participantType?.length > 0 ||
+      filterTotalOptions?.participantsType?.length > 0 ||
       filterTotalOptions?.standings?.length > 0 ||
       filterTotalOptions?.discipline?.length > 0 ||
       filterTotalOptions?.direction?.length > 0 ||
@@ -226,7 +226,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
 
     if (
       filterTotalOptions?.tournamentType?.length > 0 ||
-      filterTotalOptions?.participantType?.length > 0 ||
+      filterTotalOptions?.participantsType?.length > 0 ||
       filterTotalOptions?.standings?.length > 0 ||
       filterTotalOptions?.discipline?.length > 0 ||
       filterTotalOptions?.direction?.length > 0 ||
@@ -444,6 +444,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
   const handleNavigate = () => {
     navigate(-1);
     setSelectedItem();
+    window.scrollTo(0, 0);
   };
 
   const handleClear = () => {
@@ -486,7 +487,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
       setFilterTotalOptions({
         ...filterTotalOptions,
         tournamentType: [],
-        participantType: [],
+        participantsType: [],
         standings: [],
         discipline: [],
         direction: [],
@@ -499,7 +500,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
       setFilterTotalOptions({
         ...filterTotalOptions,
         tournamentType: [],
-        participantType: [],
+        participantsType: [],
         standings: [],
         discipline: [],
         direction: [],
@@ -908,7 +909,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                     { label: 'ЗИМНЯЯ СО ЛЬДА', value: 'winterFromIce' },
                     { label: 'Мостик', value: 'bridge' },
                     { label: 'Понтон', value: 'pontoon' },
-                    { label: 'Английский', value: 'english' },
+                    { label: 'Английский берег', value: 'english' },
                     { label: 'Дикий берег', value: 'wild' },
                   ]}
                   value={filterTotalOptionsFishing.place}
@@ -980,14 +981,14 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                   multiple
                   title="Объект на берегу"
                   items={[
-                    { label: 'Навес, шатер, зонт,...', value: 'tent' },
+                    { label: 'Навес, шатер, зонт, ...', value: 'tent' },
                     { label: 'Беседка', value: 'alcove' },
                     { label: 'Домик', value: 'house' },
                     { label: 'Эко-Домик', value: 'ecoHouse' },
                     { label: 'Вагончик', value: 'trailer' },
-                    { label: 'Сафари - тент,лодж,...', value: 'safari' },
+                    { label: 'Сафари - тент, лодж, ...', value: 'safari' },
                     { label: 'Коттедж', value: 'cottage' },
-                    { label: 'Баня, сауна, …', value: 'bath' },
+                    { label: 'Баня, сауна, ...', value: 'bath' },
                   ]}
                   value={filterTotalOptionsFishing.objects}
                   onChange={objects =>
@@ -1262,8 +1263,8 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                     { label: 'Домик', value: 'house' },
                     { label: 'Эко - Домик', value: 'ecoHouse' },
                     { label: 'Беседка', value: 'alcove' },
-                    { label: 'Сафари - тент,лодж,...', value: 'tent' },
-                    { label: 'Баня,сауна,...', value: 'bath' },
+                    { label: 'Сафари - тент, лодж, ...', value: 'tent' },
+                    { label: 'Баня, сауна, ...', value: 'bath' },
                   ]}
                   value={filterTotalOptionsRest.objects}
                   onChange={objects =>

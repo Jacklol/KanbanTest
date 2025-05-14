@@ -72,7 +72,6 @@ export const ObjectOffersModalHeader = ({ title, onPointerDown }) => {
           </p>
           <div style={{ width: px(45), height: px(45) }} />
         </div>
-        <hr className="w-full text-[#000] opacity-30" />
       </div>
     </>
   );

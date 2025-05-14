@@ -1,13 +1,9 @@
-import { YandexMap } from "../../components";
+import { YandexMap } from '../../components';
 
-
-export const MapPage = () => {
-
-  return (
-    <div className="global-container">
-      <main>
-        <YandexMap isMapOpen={true} />
-      </main>
-    </div>
-  );
-};
+export const MapPage = () => (
+  <div className="global-container">
+    <main>
+      <YandexMap isMapOpen />
+    </main>
+  </div>
+);

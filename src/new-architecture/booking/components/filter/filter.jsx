@@ -1,18 +1,36 @@
 import { COLORS } from '@colors';
 import { Switch, TariffCard } from '@components';
+import { linkIconWithSector } from '@helpers/booking/linkIconWithSector';
+import {
+  getPromotionWithoutSelectedTariffAndSector,
+  getTariffPromotion,
+} from '@helpers/booking/promotions';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
+import { isWithinInterval } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
+import moment from 'moment/moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
+import {
+  getPromotionElement,
+  isSectorSingleSelected,
+} from '@/new-architecture/booking/components/filter/helpers';
+import {
+  conditionIconsShow,
+  filterSectionsByAllowance,
+  getAvailableSections,
+  parseSectionsByPrice,
+} from '@/new-architecture/booking/components/filter/helpers/sections';
 import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
 import { IconModeHelper } from '@/new-architecture/booking/shared/icon-mode';
 import { mapSectorToFields } from '@/new-architecture/profile/offers/helpers/sector.helpers';
 
 import { Dropdown, Icon } from '../../../shared';
-import { IconsType, LocationTypes, PeriodType, TarifPriceType } from '../../constants/types';
+import { LocationTypes, PeriodType, TarifPriceType } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
 
@@ -25,7 +43,7 @@ export const Filter = () => {
 
   const navigate = useNavigate();
   const [activeFilters, setActiveFilters] = useState([]);
-  const [seletedTariff, setSeletedTarif] = useState({});
+  const [selectedTariff, setSelectedTariff] = useState({});
   const [counterGuests, setCounterGuests] = useState(1);
   const [counterService, setCounterService] = useState(1);
   const [counterHelpers, setCounterHelpers] = useState(0);
@@ -35,7 +53,14 @@ export const Filter = () => {
   const [withoutNorm, setWithoutNorm] = useState(false);
   const [custumTarifData, setCustumTarifData] = useState(false);
   const [promotion, setPromotion] = useState(0);
+
+  const [linkedIcons, setLinkedIcons] = useState([]);
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
+  const selectedTariffType = selectedTariff?.type;
+  const customTariffs = selectedTariff?.customRates?.filter(
+    tariff => +tariff.value && tariff.checked,
+  );
+
   const resetAllCheckboxeds = () => {
     setIsCaughtValue(false);
     setWithNorm(false);
@@ -70,34 +95,72 @@ export const Filter = () => {
     [locations, selectedLocationId],
   );
 
+  const selectedLocationsType = selectedLocations?.type;
+
   const allRates = useMemo(
-    () => selectedLocations?.prices.flatMap(({ rates }) => rates),
+    () =>
+      selectedLocations?.prices.flatMap(location => {
+        const sectionsId = location.sections.map(section => section.id);
+        return location.rates.map(rate => ({ ...rate, sectionsId }));
+      }),
     [locations, selectedLocations],
   );
 
-  const getTspanPromotion = () => {
-    if (promotion <= 9 && promotion <= 99) {
-      return (
-        <tspan x="3" y="0">
-          {promotion}
-        </tspan>
-      );
-    }
-
-    if (promotion > 99) {
-      return (
-        <tspan x="-1" y="0">
-          {promotion}
-        </tspan>
-      );
-    }
-
-    return (
-      <tspan x="0" y="0">
-        {promotion}
-      </tspan>
+  const getPromotion = () => {
+    const promotionWithoutSelectedTariffAndSector = getPromotionWithoutSelectedTariffAndSector(
+      locations,
+      selectedTariff,
     );
+    if (promotionWithoutSelectedTariffAndSector) return promotionWithoutSelectedTariffAndSector;
+    const promotions = selectedLocations?.promotions.at(0)?.rates;
+    const promotionsForCurrentPeriodType = promotions?.find(
+      rate => rate.type === selectedTariff.type,
+    );
+    if (promotionsForCurrentPeriodType) {
+      const { timeZone } = selectedLocations || {};
+      const { periodStart, periodEnd, objectPeriodStart, objectperiodEnd } =
+        promotionsForCurrentPeriodType;
+      let today = new Date();
+      let comparePeriodStart = toZonedTime(periodStart, timeZone);
+      let comparePeriodEnd = toZonedTime(periodEnd, timeZone);
+      let compareObjectPeriodStart = toZonedTime(objectPeriodStart, timeZone);
+      let compareObjectPeriodEnd = toZonedTime(objectperiodEnd, timeZone);
+      if (filterData?.seletedTariff?.type !== PeriodType.HOUR) {
+        today = moment(today).startOf('day').toString();
+        comparePeriodStart = moment(comparePeriodStart).startOf('day').toString();
+        comparePeriodEnd = moment(comparePeriodEnd).startOf('day').toString();
+        compareObjectPeriodStart = moment(compareObjectPeriodStart).startOf('day').toString();
+        compareObjectPeriodEnd = moment(compareObjectPeriodEnd).startOf('day').toString();
+      }
+      const isPromotionActiveNow = isWithinInterval(
+        today,
+        { start: comparePeriodStart, end: comparePeriodEnd },
+        { inclusive: true },
+      );
+      const isObjectPromotionActiveNow = isWithinInterval(
+        today,
+        {
+          start: compareObjectPeriodStart,
+          end: compareObjectPeriodEnd,
+        },
+        { inclusive: true },
+      );
+      return getTariffPromotion(
+        promotionsForCurrentPeriodType,
+        isCaughtValue,
+        withNorm,
+        withoutNorm,
+        custumTarifData,
+        isPromotionActiveNow,
+        isObjectPromotionActiveNow,
+        counterHelpers,
+        locations,
+      );
+    }
+    return null;
   };
+
+  const promotionElement = useMemo(() => getPromotionElement(promotion), [promotion]);
 
   const getTspanInterest = () => {
     if (promotion <= 9 && promotion <= 99) {
@@ -135,28 +198,23 @@ export const Filter = () => {
         .flatMap(({ customRates }) => customRates)
         .filter(el => el.value !== 0 && el.checked === true);
 
-      // eslint-disable-next-line no-inner-declarations
       function unique(arr) {
         const result = [];
-        // eslint-disable-next-line no-restricted-syntax
         for (const str of arr) {
           if (!result.some(item => item.customRateId === str.customRateId)) {
             result.push(str);
           }
         }
-
         return result;
       }
 
       customRatesFound = unique(customRatesFound);
-      // eslint-disable-next-line consistent-return
+
       return {
         isCaught: filteredRates.flatMap(({ isCaught }) => isCaught).find(el => el === true),
         isHelp: filteredRates.flatMap(({ isHelp }) => isHelp).find(el => el === true),
         isWithNorm: filteredRates.flatMap(({ isWithNorm }) => isWithNorm).find(el => el === true),
-        isWithoutNorm: filteredRates
-          .flatMap(({ isWithoutNorm }) => isWithoutNorm)
-          .find(el => el === true),
+        isWithoutNorm: filteredRates.flatMap(({ isWithoutNorm }) => isWithoutNorm).find(Boolean),
         customRates: customRatesFound,
         type: periodType,
         priceType: TarifPriceType[periodType],
@@ -172,9 +230,7 @@ export const Filter = () => {
       minCostDayObject = getPeriod(PeriodType.DAY, 1);
       minCostTwhourObject = getPeriod(PeriodType.TWHOUR, 2);
       minCostNightObject = getPeriod(PeriodType.NIGHT, 3);
-    }
-
-    if (selectedLocations?.type !== LocationTypes.FISHING) {
+    } else {
       minCostDayObject = getPeriod(PeriodType.DAY, 1);
       minCostTwhourObject = getPeriod(PeriodType.TWHOUR, 2);
       minCostNightObject = getPeriod(PeriodType.HOUR, 3);
@@ -184,66 +240,19 @@ export const Filter = () => {
   }, [allRates]);
 
   useEffect(() => {
-    const promotionArr = locations
-      ?.find(item => item.id === selectedLocationId)
-      ?.promotions?.flatMap(({ rates }) => rates);
-
-    let promo = 0;
-    if (promotionArr) {
-      /**
-       * get MAX promo
-       */
-      // eslint-disable-next-line no-restricted-syntax
-      for (const pr of promotionArr) {
-        if (
-          pr.isCaught &&
-          pr.caughtValue &&
-          pr.caughtValue !== '0 %' &&
-          +pr.caughtValue.slice(0, -1) > promo
-        ) {
-          promo = pr.caughtValue.slice(0, -1);
-        }
-        if (
-          pr.isWithNorm &&
-          pr.withNormValue &&
-          pr.withNormValue !== '0 %' &&
-          +pr.withNormValue.slice(0, -1) > promo
-        ) {
-          promo = pr.withNormValue.slice(0, -1);
-        }
-        if (
-          pr.isWithoutNorm &&
-          pr.withoutNormValue &&
-          pr.withoutNormValue !== '0 %' &&
-          +pr.withoutNormValue.slice(0, -1) > promo
-        ) {
-          promo = pr.withoutNormValue.slice(0, -1);
-        }
-        if (
-          pr.isHelp &&
-          pr.helpValue &&
-          pr.helpValue !== '0 %' &&
-          +pr.helpValue.slice(0, -1) > promo
-        ) {
-          promo = pr.helpValue.slice(0, -1);
-        }
-        if (pr.cost && pr.cost !== '0 %' && +pr.cost.slice(0, -1) > promo) {
-          promo = pr.cost.slice(0, -1);
-        }
-        if (pr.customRates) {
-          // eslint-disable-next-line no-restricted-syntax
-          for (const cr of pr.customRates) {
-            if (cr.checked && cr?.value !== '0 %' && +cr.value.slice(0, -1) > promo) {
-              promo = cr?.value.slice(0, -1);
-            }
-            // priceArray.push(+cr.value + (cost !== '0' && cost ? +cost : 0));
-          }
-        }
-      }
-    }
-
-    setPromotion(promo);
-  }, [JSON.stringify(locations), selectedLocationId, periods]);
+    const currentPromotion = getPromotion();
+    setPromotion(currentPromotion);
+  }, [
+    JSON.stringify(locations),
+    selectedLocationId,
+    periods,
+    isCaughtValue,
+    counterHelpers,
+    withNorm,
+    withoutNorm,
+    selectedTariff,
+    custumTarifData,
+  ]);
 
   const allSections = useMemo(
     () => selectedLocations?.prices.flatMap(({ sections }) => sections),
@@ -251,160 +260,119 @@ export const Filter = () => {
   );
 
   useEffect(() => {
+    const filteredSections = parseSectionsByPrice(
+      allSections,
+      selectedLocations,
+      selectedTariffType,
+      selectedLocationsType,
+    );
     setBooking({
-      selectedSections: allSections,
+      selectedSections: filteredSections,
     });
   }, [allSections]);
 
-  const conditionIconsShow = sections => {
-    const allPlace = sections?.flatMap(({ place }) => place);
-    const allPlaceNames = allPlace?.flatMap(({ name }) => name);
-    const allServices = sections?.flatMap(({ services }) => services);
-    const allObjects = sections?.flatMap(({ objects }) => objects);
-    const allDirection = sections?.flatMap(({ direction }) => direction);
-
-    return [
-      ...(allObjects ?? []),
-      ...(allPlaceNames ?? []),
-      ...(allDirection ?? []),
-      ...(allServices ?? []),
-    ];
-  };
-
   const conditions = useMemo(() => conditionIconsShow(allSections), [allSections]);
 
-  const isFound = arrayConditions => {
-    if (conditions.length > 0) {
-      const foundConditions = arrayConditions.some(condition => conditions.includes(condition));
-
-      return !!foundConditions;
-    }
-
-    return false;
-  };
-
-  const isActive = (type, conditionsArray, includesConditionArray = []) => {
-    if (includesConditionArray.length <= 0) {
-      return isFound(conditionsArray);
-    }
-
-    if (includesConditionArray.length > 0) {
-      return isFound(conditionsArray) && !isFound(includesConditionArray);
-    }
-
-    return false;
-  };
-
-  const checkAllowanceIsOpen = icon => {
-    const sectionGroupsIsOpenFiltered = selectedLocations?.allowanceSectionGroups.filter(
-      sectionGroup => sectionGroup.isOpen === true,
+  useEffect(() => {
+    const filteredSectionsByParse = parseSectionsByPrice(
+      allSections,
+      selectedLocations,
+      selectedTariffType,
+      selectedLocationsType,
     );
-
-    const sectionsFromGroupsIsOpenFiltered = sectionGroupsIsOpenFiltered?.flatMap(
-      ({ sections }) => sections,
-    );
-
-    return (
-      !!icon?.conditions?.filter(condition =>
-        conditionIconsShow(sectionsFromGroupsIsOpenFiltered)?.includes(condition),
-      ).length > 0
-    );
-  };
-
-  const icons = useMemo(() => {
-    const isFoundElementType = type => !!allSections?.some(el => type.includes(el.type));
-    allSections?.map(section => {
-      // eslint-disable-next-line no-param-reassign
-      section.rates = selectedLocations?.prices?.find(
-        price => price?.id === section?.priceId,
-      ).rates;
-      return section;
-    });
-
-    // eslint-disable-next-line array-callback-return,consistent-return
-    const filteredSections = allSections?.filter(section => {
-      if (seletedTariff?.type) {
-        if (selectedLocations.type === LocationTypes.FISHING) {
-          return section.rates.some(
-            rate =>
-              (rate.isCaught ||
-                rate.isWithNorm ||
-                rate.isWithoutNorm ||
-                rate.isHelp ||
-                rate.customRates.find(customRate => customRate.checked)) &&
-              rate.type === seletedTariff?.type,
-          );
-        }
-
-        if (selectedLocations.type !== LocationTypes.FISHING) {
-          return section.rates.some(rate => rate.type === seletedTariff?.type && rate.cost > 0);
-        }
-      }
-    });
+    const filteredSections = filterSectionsByAllowance(filteredSectionsByParse, selectedLocations);
 
     const iconFromPeriodArray = [];
     if (filteredSections?.length > 0) {
-      // eslint-disable-next-line no-restricted-syntax
       for (const sector of filteredSections) {
         const sectorFormated = mapSectorToFields(sector, locations, selectedLocationId);
-        iconFromPeriodArray.push(IconModeHelper(sectorFormated));
+        const debugIcon = IconModeHelper(sectorFormated);
+        const newLinkedIcons = linkIconWithSector(sectorFormated);
+        if (!linkedIcons.find(icon => icon.icon === newLinkedIcons.icon)) {
+          setLinkedIcons(prevLinkedIcons => [...prevLinkedIcons, newLinkedIcons]);
+        }
+        iconFromPeriodArray.push(debugIcon);
       }
     }
 
-    const isActiveElementType = icon =>
-      iconFromPeriodArray.find(item => item === icon.icon.props.type);
+    let icons = getAvailableSections(
+      allSections,
+      selectedLocations,
+      iconFromPeriodArray,
+      conditions,
+    ).sort((a, b) => {
+      if (a.active && (a.label === 'winter_from_ice' || a.label === 'free_zone')) {
+        return -1;
+      }
+      if (a.active && (b.label === 'winter_from_ice' || b.label === 'free_zone')) {
+        return 1;
+      }
+      if (a.active && !b.active) {
+        return -1;
+      }
+      if (!a.active && b.active) {
+        return 1;
+      }
+      return 0;
+    });
 
-    /**
-     * Work around: for selecting icons by the selected period taking into account sectors
-     * END:
-     */
-
-    return Object.entries(IconsType)
-      .map(([key, value]) => ({ key, ...value }))
-      .map(item => ({
-        key: item.key,
-        iconJsx: IconsType[item.key].icon,
-        active:
-          isActiveElementType(IconsType[item.key]) &&
-          isActive(
-            IconsType[item.key].type,
-            IconsType[item.key].conditions,
-            IconsType[item.key].conditionsUnInclude,
-          ) &&
-          checkAllowanceIsOpen(IconsType[item.key]),
-        visible: isFoundElementType(IconsType[item.key].type),
-      }))
-      ?.filter(icon => icon.visible === true)
-      .sort((a, b) => {
-        if (a.active && (a.label === 'winter_from_ice' || a.label === 'free_zone')) {
-          return -1;
-        }
-        if (a.active && (b.label === 'winter_from_ice' || b.label === 'free_zone')) {
-          return 1;
-        }
-        if (a.active && !b.active) {
-          return -1;
-        }
-        if (!a.active && b.active) {
-          return 1;
-        }
-        return 0;
+    if (selectedTariffType === PeriodType.TWHOUR) {
+      icons = icons.map(icon => {
+        if (isSectorSingleSelected(icon.key)) return { ...icon, active: false };
+        return icon;
       });
-  }, [selectedLocations, conditions, allSections, seletedTariff]);
+    }
 
-  useEffect(() => {
     setIconsArray(icons);
-  }, [icons]);
+  }, [selectedLocations, conditions, allSections, selectedTariffType, selectedLocationsType]);
 
   const buttonIsActive = useMemo(() => {
     if (selectedLocations?.type === LocationTypes.FISHING) {
-      return seletedTariff?.id && activeFilters.length > 0 && isTarifSelected;
+      return selectedTariff?.id && activeFilters.length > 0 && isTarifSelected;
     }
-
     return activeFilters.length > 0;
-  }, [seletedTariff, activeFilters, isTarifSelected]);
+  }, [selectedTariff, activeFilters, isTarifSelected]);
 
   const iconActive = useCallback(icon => activeFilters.includes(icon.key), [activeFilters]);
+
+  useEffect(() => {
+    setIsCaughtValue(false);
+    setWithNorm(false);
+    setWithoutNorm(false);
+    setCustumTarifData(false);
+    if (activeFilters.length > 0) {
+      const filteredRates = allRates.filter(item => item.type === selectedTariffType);
+      const newTariff = {
+        isCaught: false,
+        isHelp: false,
+        isWithNorm: false,
+        isWithoutNorm: false,
+        customRates: [],
+      };
+      const tariffKeys = ['isCaught', 'isHelp', 'isWithNorm', 'isWithoutNorm'];
+      const tariffCostKeys = ['caughtValue', 'helpValue', 'withNormValue', 'withoutNormValue'];
+      if (linkedIcons.length > 0 && activeFilters?.length) {
+        for (const filter of activeFilters) {
+          const sectorId = linkedIcons.find(icon => icon.icon === filter)?.id;
+          if (sectorId) {
+            const tariff = filteredRates.find(rate => rate.sectionsId.includes(sectorId));
+            for (const [index, key] of tariffKeys.entries()) {
+              if (tariff[key] && tariffCostKeys[index]) newTariff[key] = true;
+            }
+            newTariff.customRates = [...newTariff.customRates, ...tariff.customRates];
+          }
+        }
+        newTariff.customRates = newTariff.customRates.filter(
+          (value, index, self) =>
+            index ===
+            self.findIndex(
+              t => t.place === value.place && t.customRateId === value.customRateId && value.value,
+            ),
+        );
+        setSelectedTariff(prevTariff => ({ ...prevTariff, ...newTariff }));
+      }
+    }
+  }, [activeFilters]);
 
   return (
     <main style={{ position: 'relative', background: 'none' }}>
@@ -433,6 +401,7 @@ export const Filter = () => {
           className="flex justify-center"
           style={{
             paddingTop: px(29),
+            paddingBottom: px(8),
           }}
         >
           <div className="flex justify-center">
@@ -456,11 +425,12 @@ export const Filter = () => {
             marginBottom: px(20),
           }}
         >
-          {promotion !== 0 && (
+          {promotionElement && (
             <div
               style={{
                 left: px(0),
                 top: px(15),
+                zIndex: 1,
               }}
               className="absolute "
             >
@@ -500,7 +470,7 @@ export const Filter = () => {
                       fontFamily="Helvetica-Bold, Helvetica"
                       fontWeight="700"
                     >
-                      {getTspanPromotion()}
+                      {promotionElement}
                     </text>
                     <text
                       id="_"
@@ -517,15 +487,13 @@ export const Filter = () => {
               </svg>
             </div>
           )}
-          {/*
-           * Location config:
-           */}
           <Dropdown
             light
             items={locations?.map(({ name: label, id: value }) => ({
               label,
               value,
             }))}
+            opacity={50}
             value={selectedLocationId}
             onChange={value => {
               setBooking({ selectedLocationId: value });
@@ -533,9 +501,6 @@ export const Filter = () => {
             }}
           />
         </div>
-        {/*
-         * Icon filter:s
-         */}
         <div
           style={{
             marginBottom: px(20),
@@ -547,37 +512,35 @@ export const Filter = () => {
               <div key={icon?.key ?? Math.random()}>
                 <SwiperSlide key={icon?.key ?? Math.random()}>
                   <button
-                    className="flex items-center justify-center"
+                    className={`flex items-center justify-center   ${iconActive(icon) ? 'border-[#0A84FE]' : 'border-[#444444] '} ${!icon?.active && 'border-opacity-30'}  `}
                     style={{
-                      opacity: icon?.active && seletedTariff?.id ? '100%' : '30%',
                       width: px(42),
                       height: px(43),
                       borderRadius: px(10),
                       borderWidth: px(1),
-                      borderColor: iconActive(icon) ? '#0A84FE' : '#444444',
                     }}
                     type="button"
-                    disabled={!icon?.active && !seletedTariff?.id}
+                    disabled={!icon?.active && !selectedTariff?.id}
                     onClick={() => {
                       const changedActiveFilters = [...activeFilters];
 
-                      if (icon?.active && seletedTariff?.id) {
-                        /**
-                         * Disable multy select
-                         */
+                      if (activeFilters.find(sector => isSectorSingleSelected(sector))) {
+                        changedActiveFilters.pop();
+                      }
+                      if (icon?.active && icon.singleSelection) {
+                        return setActiveFilters([icon?.key]);
+                      }
+
+                      if (icon?.active && selectedTariff?.id) {
                         if (selectedLocations?.type === LocationTypes.REST) {
                           if (changedActiveFilters.length > 0) {
                             changedActiveFilters.splice(activeFilters.indexOf(icon?.key), 1);
                           }
-
                           if (changedActiveFilters.length <= 0) {
                             changedActiveFilters.push(icon?.key);
                           }
                         }
 
-                        /**
-                         * Enable multy select
-                         */
                         if (
                           selectedLocations?.type === LocationTypes.FISHING ||
                           selectedLocations?.type === LocationTypes.SERVICE
@@ -591,7 +554,6 @@ export const Filter = () => {
                           if (indexFilter >= 0) {
                             changedActiveFilters.splice(activeFilters.indexOf(icon?.key), 1);
                           }
-
                           if (indexFilter < 0) {
                             changedActiveFilters.push(icon?.key);
                           }
@@ -601,17 +563,20 @@ export const Filter = () => {
                       }
                     }}
                   >
-                    {icon.iconJsx}
+                    <div
+                      style={{
+                        opacity: icon?.active && selectedTariff?.id ? '100%' : '50%',
+                      }}
+                    >
+                      {icon.iconJsx}
+                    </div>
                   </button>
                 </SwiperSlide>
               </div>
             ))}
           </Swiper>
         </div>
-        {/*
-         * Period config:
-         */}
-        <div style={{ marginBottom: px(36) }}>
+        <div style={{ marginBottom: px(23) }}>
           <div
             className="flex items-center justify-center"
             style={{ gap: px(10), height: px(150) }}
@@ -630,6 +595,12 @@ export const Filter = () => {
               } = period ?? {};
 
               const getDisabled = () => {
+                if (
+                  period?.type === PeriodType.TWHOUR &&
+                  activeFilters.find(sector => isSectorSingleSelected(sector))
+                ) {
+                  return true;
+                }
                 if (selectedLocations?.type === LocationTypes.FISHING)
                   return !(
                     isCaught ||
@@ -645,7 +616,6 @@ export const Filter = () => {
                 ) {
                   return isActiveFormCoast;
                 }
-
                 return false;
               };
 
@@ -660,13 +630,13 @@ export const Filter = () => {
                         pauseSportPageType === LocationTypes.PAUSE &&
                         type === PeriodType.HOUR;
                       if (!clickDisabled && !getDisabled()) {
-                        setSeletedTarif(period);
+                        setSelectedTariff(period);
                         resetAllCheckboxeds();
                         setActiveFilters([]);
                       }
                     }}
                     borderColor={
-                      seletedTariff?.id === period?.id ? COLORS.blueVivid : COLORS.darkGrayVery
+                      selectedTariff?.id === period?.id ? COLORS.blueVivid : COLORS.darkGrayVery
                     }
                     key={priceType}
                     price={0}
@@ -691,15 +661,12 @@ export const Filter = () => {
             })}
           </div>
         </div>
-        {/*
-         * Tarifs data config:
-         */}
         {activeFilters.length > 0 && (
           <div>
             <div
               className="flex flex-row justify-between"
               style={{
-                marginBottom: px(31),
+                marginBottom: px(22),
               }}
             >
               <div className="flex items-center">
@@ -717,11 +684,12 @@ export const Filter = () => {
 
               <div className="flex flex-row">
                 <button
-                  className="font-light"
+                  className="font-normal"
                   type="button"
                   style={{
                     color: 'white',
                     fontSize: px(50),
+                    marginRight: px(10),
                   }}
                   onClick={() => {
                     if (selectedLocations?.type === LocationTypes.SERVICE && counterService > 1) {
@@ -739,18 +707,14 @@ export const Filter = () => {
                     height={px(31)}
                   />
                 </button>
-                <div
-                  className="flex items-center justify-center"
-                  style={{
-                    width: px(31),
-                    height: px(31),
-                  }}
-                >
+                <div className="flex items-center justify-center">
                   <span
                     style={{
                       color: '#0A84FE',
                       fontSize: px(32),
                       lineHeight: px(38),
+                      minWidth: px(36),
+                      textAlign: 'center',
                     }}
                   >
                     {selectedLocations?.type === LocationTypes.SERVICE
@@ -764,6 +728,7 @@ export const Filter = () => {
                   style={{
                     color: 'white',
                     fontSize: px(32),
+                    marginLeft: px(10),
                   }}
                   onClick={() => {
                     if (selectedLocations?.type === LocationTypes.SERVICE) {
@@ -792,7 +757,8 @@ export const Filter = () => {
               <div
                 className="flex flex-row justify-between"
                 style={{
-                  marginBottom: px(31),
+                  marginTop: px(11),
+                  marginBottom: px(22),
                 }}
               >
                 <div className="flex items-center">
@@ -814,6 +780,7 @@ export const Filter = () => {
                     style={{
                       color: 'white',
                       fontSize: px(50),
+                      marginRight: px(10),
                     }}
                     onClick={() => {
                       if (counterHelpers > 0) {
@@ -831,7 +798,6 @@ export const Filter = () => {
                   <div
                     className="flex items-center justify-center"
                     style={{
-                      width: px(31),
                       height: px(31),
                     }}
                   >
@@ -840,6 +806,8 @@ export const Filter = () => {
                         color: '#0A84FE',
                         fontSize: px(32),
                         lineHeight: px(38),
+                        minWidth: px(36),
+                        textAlign: 'center',
                       }}
                     >
                       {counterHelpers}
@@ -851,6 +819,7 @@ export const Filter = () => {
                     style={{
                       color: 'white',
                       fontSize: px(32),
+                      marginLeft: px(10),
                     }}
                     onClick={() => {
                       if (counterHelpers < 2) {
@@ -868,164 +837,16 @@ export const Filter = () => {
                 </div>
               </div>
             )}
-
-            {selectedLocations.type === LocationTypes.FISHING && seletedTariff?.isCaught && (
-              <div
-                className="flex flex-row justify-between"
-                style={{
-                  marginBottom: px(31),
-                }}
-              >
-                <div className="flex items-center">
-                  <p
-                    className="font-normal opacity-50"
-                    style={{
-                      color: 'white',
-                      fontSize: px(15),
-                      lineHeight: px(18),
-                    }}
-                  >
-                    Поймал - отпусти
-                  </p>
-                </div>
-                <div className="flex flex-row">
-                  <Link
-                    to={`/booking/${object?.id}/description`}
-                    className="flex items-center justify-center font-light"
-                    type="button"
-                    style={{
-                      color: 'white',
-                      fontSize: px(32),
-                      width: px(50),
-                      height: px(50),
-                    }}
-                  >
-                    <Icon
-                      type={TypesIcon.EYEOPEN}
-                      viewBox="0 0 26.47 16.87"
-                      width={px(26.47)}
-                      height={px(16.87)}
-                    />
-                  </Link>
-                  <div className="flex items-center justify-center">
-                    <Switch
-                      toggle={isCaughtValue}
-                      setToggle={() => {
-                        resetAllCheckboxeds();
-                        setIsCaughtValue(!isCaughtValue);
-                      }}
-                    />
-                  </div>
-                </div>
-              </div>
-            )}
-            {selectedLocations.type === LocationTypes.FISHING && seletedTariff.isWithoutNorm && (
-              <div
-                className="flex flex-row justify-between"
-                style={{
-                  marginBottom: px(31),
-                }}
-              >
-                <div className="flex items-center">
-                  <p
-                    className="font-normal opacity-50"
-                    style={{
-                      color: 'white',
-                      fontSize: px(15),
-                      lineHeight: px(18),
-                    }}
-                  >
-                    Без нормы вылова
-                  </p>
-                </div>
-                <div className="flex flex-row">
-                  <Link
-                    to={`/booking/${object?.id}/description`}
-                    className="flex items-center justify-center font-light"
-                    type="button"
-                    style={{
-                      color: 'white',
-                      fontSize: px(32),
-                      width: px(50),
-                      height: px(50),
-                    }}
-                  >
-                    <Icon
-                      type={TypesIcon.EYEOPEN}
-                      viewBox="0 0 26.47 16.87"
-                      width={px(26.47)}
-                      height={px(16.87)}
-                    />
-                  </Link>
-                  <div className="flex items-center justify-center">
-                    <Switch
-                      toggle={withoutNorm}
-                      setToggle={() => {
-                        resetAllCheckboxeds();
-                        setWithoutNorm(!withoutNorm);
-                      }}
-                    />
-                  </div>
-                </div>
-              </div>
-            )}
-            {selectedLocations.type === LocationTypes.FISHING && seletedTariff?.isWithNorm && (
-              <div
-                className="flex flex-row justify-between"
-                style={{
-                  marginBottom: px(31),
-                }}
-              >
-                <div className="flex items-center">
-                  <p
-                    className="font-normal opacity-50"
-                    style={{
-                      color: 'white',
-                      fontSize: px(15),
-                      lineHeight: px(18),
-                    }}
-                  >
-                    С нормой вылова
-                  </p>
-                </div>
-                <div className="flex flex-row">
-                  <Link
-                    to={`/booking/${object?.id}/description`}
-                    className="flex items-center justify-center font-light"
-                    type="button"
-                    style={{
-                      color: 'white',
-                      fontSize: px(32),
-                      width: px(50),
-                      height: px(50),
-                    }}
-                  >
-                    <Icon
-                      type={TypesIcon.EYEOPEN}
-                      viewBox="0 0 26.47 16.87"
-                      width={px(26.47)}
-                      height={px(16.87)}
-                    />
-                  </Link>
-                  <div className="flex items-center justify-center">
-                    <Switch
-                      toggle={withNorm}
-                      setToggle={() => {
-                        resetAllCheckboxeds();
-                        setWithNorm(!withNorm);
-                      }}
-                    />
-                  </div>
-                </div>
-              </div>
-            )}
-            {selectedLocations.type === LocationTypes.FISHING &&
-              seletedTariff?.customRates.map(item => (
+            <div
+              style={{
+                paddingTop: px(10),
+              }}
+            >
+              {selectedLocationsType === LocationTypes.FISHING && selectedTariff?.isCaught && (
                 <div
-                  key={item.name}
                   className="flex flex-row justify-between"
                   style={{
-                    marginBottom: px(31),
+                    marginBottom: px(11),
                   }}
                 >
                   <div className="flex items-center">
@@ -1037,12 +858,12 @@ export const Filter = () => {
                         lineHeight: px(18),
                       }}
                     >
-                      {item?.name}
+                      Поймал - отпусти
                     </p>
                   </div>
                   <div className="flex flex-row">
                     <Link
-                      to={`/booking/${object?.id}/description`}
+                      to={`/booking/${object?.id}/terms-and-conditions`}
                       className="flex items-center justify-center font-light"
                       type="button"
                       style={{
@@ -1050,6 +871,7 @@ export const Filter = () => {
                         fontSize: px(32),
                         width: px(50),
                         height: px(50),
+                        marginRight: px(27),
                       }}
                     >
                       <Icon
@@ -1061,21 +883,183 @@ export const Filter = () => {
                     </Link>
                     <div className="flex items-center justify-center">
                       <Switch
-                        toggle={item.customRateId === custumTarifData.checkeCustomRateId}
+                        toggle={isCaughtValue}
                         setToggle={() => {
                           resetAllCheckboxeds();
-                          setCustumTarifData({
-                            item,
-                            checked: !custumTarifData.checked,
-                            checkeCustomRateId: item.customRateId,
-                          });
+                          setIsCaughtValue(!isCaughtValue);
                         }}
                       />
                     </div>
                   </div>
                 </div>
-              ))}
-            <div style={{ backgroundColor: 'black' }}>
+              )}
+              {selectedLocationsType === LocationTypes.FISHING && selectedTariff.isWithoutNorm && (
+                <div
+                  className="flex flex-row justify-between"
+                  style={{
+                    marginBottom: px(11),
+                  }}
+                >
+                  <div className="flex items-center">
+                    <p
+                      className="font-normal opacity-50"
+                      style={{
+                        color: 'white',
+                        fontSize: px(15),
+                        lineHeight: px(18),
+                      }}
+                    >
+                      Без нормы вылова
+                    </p>
+                  </div>
+                  <div className="flex flex-row">
+                    <Link
+                      to={`/booking/${object?.id}/terms-and-conditions`}
+                      className="flex items-center justify-center font-light"
+                      type="button"
+                      style={{
+                        color: 'white',
+                        fontSize: px(32),
+                        width: px(50),
+                        height: px(50),
+                        marginRight: px(27),
+                      }}
+                    >
+                      <Icon
+                        type={TypesIcon.EYEOPEN}
+                        viewBox="0 0 26.47 16.87"
+                        width={px(26.47)}
+                        height={px(16.87)}
+                      />
+                    </Link>
+                    <div className="flex items-center justify-center">
+                      <Switch
+                        toggle={withoutNorm}
+                        setToggle={() => {
+                          resetAllCheckboxeds();
+                          setWithoutNorm(!withoutNorm);
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+              {selectedLocationsType === LocationTypes.FISHING && selectedTariff?.isWithNorm && (
+                <div
+                  className="flex flex-row justify-between"
+                  style={{
+                    marginBottom: px(11),
+                  }}
+                >
+                  <div className="flex items-center">
+                    <p
+                      className="font-normal opacity-50"
+                      style={{
+                        color: 'white',
+                        fontSize: px(15),
+                        lineHeight: px(18),
+                      }}
+                    >
+                      С нормой вылова
+                    </p>
+                  </div>
+                  <div className="flex flex-row">
+                    <Link
+                      to={`/booking/${object?.id}/terms-and-conditions`}
+                      className="flex items-center justify-center font-light"
+                      type="button"
+                      style={{
+                        color: 'white',
+                        fontSize: px(32),
+                        width: px(50),
+                        height: px(50),
+                        marginRight: px(27),
+                      }}
+                    >
+                      <Icon
+                        type={TypesIcon.EYEOPEN}
+                        viewBox="0 0 26.47 16.87"
+                        width={px(26.47)}
+                        height={px(16.87)}
+                      />
+                    </Link>
+                    <div className="flex items-center justify-center">
+                      <Switch
+                        toggle={withNorm}
+                        setToggle={() => {
+                          resetAllCheckboxeds();
+                          setWithNorm(!withNorm);
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+              {selectedLocationsType === LocationTypes.FISHING &&
+                customTariffs.map(item => (
+                  <div
+                    key={item.name}
+                    className="flex flex-row justify-between"
+                    style={{
+                      marginBottom: px(11),
+                    }}
+                  >
+                    <div className="flex items-center">
+                      <p
+                        className="font-normal opacity-50"
+                        style={{
+                          color: 'white',
+                          fontSize: px(15),
+                          lineHeight: px(18),
+                        }}
+                      >
+                        {item?.name}
+                      </p>
+                    </div>
+                    <div className="flex flex-row">
+                      <Link
+                        to={`/booking/${object?.id}/terms-and-conditions`}
+                        className="flex items-center justify-center font-light"
+                        type="button"
+                        style={{
+                          color: 'white',
+                          fontSize: px(32),
+                          width: px(50),
+                          height: px(50),
+                          marginRight: px(27),
+                        }}
+                      >
+                        <Icon
+                          type={TypesIcon.EYEOPEN}
+                          viewBox="0 0 26.47 16.87"
+                          width={px(26.47)}
+                          height={px(16.87)}
+                        />
+                      </Link>
+                      <div className="flex items-center justify-center">
+                        <Switch
+                          toggle={item.customRateId === custumTarifData.checkeCustomRateId}
+                          setToggle={() => {
+                            setCustumTarifData(prevState =>
+                              prevState.checked
+                                ? false
+                                : {
+                                    item,
+                                    checked: true,
+                                    checkeCustomRateId: item.customRateId,
+                                  },
+                            );
+                            setIsCaughtValue(false);
+                            setWithNorm(false);
+                            setWithoutNorm(false);
+                          }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+            </div>
+            <div style={{ backgroundColor: 'black', marginTop: px(21) }}>
               <button
                 disabled={!buttonIsActive}
                 style={{
@@ -1084,6 +1068,7 @@ export const Filter = () => {
                   backgroundColor: '#0A84FE',
                   color: 'white',
                   fontSize: px(20),
+                  fontWeight: 400,
                   opacity: buttonIsActive ? '100%' : '50%',
                 }}
                 type="button"
@@ -1092,7 +1077,7 @@ export const Filter = () => {
                     filterData: {
                       ...filterData,
                       activeFilters,
-                      seletedTariff,
+                      seletedTariff: selectedTariff,
                       counterGuests,
                       counterHelpers,
                       counterService,
@@ -1116,4 +1101,5 @@ export const Filter = () => {
     </main>
   );
 };
+
 export default Filter;

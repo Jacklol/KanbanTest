@@ -8,6 +8,7 @@ export { loginEnd } from './login-end';
 export { loginStart } from './login-start';
 export { logout } from './logout';
 export { refresh } from './refresh';
+export { registerUserVisit } from './register-user-visit';
 export { signUp } from './sign-up';
 export { signUpCodeRefresh } from './sign-up-code-refresh';
 export { signupBiometric } from './signup-biometric';

@@ -15,6 +15,7 @@ export const LoyaltyCard = ({
     openUntill,
     cardNumber,
     cardName,
+    activeDate,
   },
   onChangeCardId,
 }) => (
@@ -77,6 +78,7 @@ export const LoyaltyCard = ({
       <div>
         <p
           style={{
+            textTransform: 'uppercase',
             width: px(203),
             height: px(20),
             fontSize: px(15),
@@ -88,6 +90,7 @@ export const LoyaltyCard = ({
         </p>
         <p
           style={{
+            opacity: 0.5,
             width: px(203),
             height: px(20),
             fontSize: px(15),
@@ -101,6 +104,7 @@ export const LoyaltyCard = ({
           style={{
             fontSize: px(15),
             lineHeight: px(20),
+            opacity: 0.5,
           }}
           className="font-light"
         >
@@ -134,7 +138,8 @@ export const LoyaltyCard = ({
       </div>
       <div
         style={{
-          marginTop: px(10),
+          paddingTop: px(9),
+          paddingBottom: px(2),
         }}
         className="flex flex-col justify-between"
       >
@@ -147,25 +152,31 @@ export const LoyaltyCard = ({
         >
           Срок действия
         </p>
-        <div>
-          <p
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-            }}
-            className="font-light"
-          >
-            {createdAt}
-          </p>
-          <p
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-            }}
-            className="font-light"
-          >
-            {openUntill}
-          </p>
+        <div className="font-light" style={{ opacity: 0.5, fontSize: px(15), lineHeight: px(20) }}>
+          {activeDate === 'Бессрочно' ? (
+            activeDate
+          ) : (
+            <>
+              <p
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                }}
+                className="font-light"
+              >
+                {createdAt}
+              </p>
+              <p
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                }}
+                className="font-light"
+              >
+                {openUntill}
+              </p>
+            </>
+          )}
         </div>
         <p
           style={{

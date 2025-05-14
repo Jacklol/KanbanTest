@@ -2,7 +2,7 @@
 export const filtersDataArray = [
   {
     id: 1,
-    title: `Рыбалка.\nОтдых.Услуги`,
+    title: `Рыбалка.\nОтдых.\nУслуги`,
     value: 'object',
     eventType: 'object',
     iconUrl: '/games.svg',
@@ -10,7 +10,7 @@ export const filtersDataArray = [
   },
   {
     id: 2,
-    title: 'Гиды.\nТуры.Обучение',
+    title: 'Гиды.\nТуры.\nОбучение',
     value: 'guide',
     eventType: 'guide',
     iconUrl: '/guide.svg',
@@ -38,7 +38,7 @@ export const filtersDataArray = [
       {
         title: 'Тип участников',
         type: 'checkbox',
-        value: 'participantType',
+        value: 'participantsType',
         options: [
           { value: 'Все желающие', label: 'Все желающие' },
           {
@@ -225,7 +225,7 @@ export const filtersDataArray = [
       {
         title: 'Тип участников',
         type: 'checkbox',
-        value: 'participantType',
+        value: 'participantsType',
         options: [
           { value: 'Все желающие', label: 'Все желающие' },
           {

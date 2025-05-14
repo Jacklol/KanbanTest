@@ -23,6 +23,7 @@ export const DynamicImageSlider = ({
   onChange,
   label,
   crop: defaultCrop,
+  onEditModalClose,
   onAdd,
   onEdit,
   onSwipe,
@@ -43,7 +44,11 @@ export const DynamicImageSlider = ({
     setIsStatic(stat);
 
     setItems(
-      (stat ? defaultItems : defaultItems?.map((item, index) => ({ ...item, key: index }))) || [],
+      (stat
+        ? defaultItems
+        : [...(defaultItems ?? [])]
+            ?.sort((a, b) => Number(Boolean(b.first)) - Number(Boolean(a.first)))
+            ?.map((item, index) => ({ ...item, key: index }))) || [],
     );
   }, [JSON.stringify(defaultItems)]);
 
@@ -65,6 +70,82 @@ export const DynamicImageSlider = ({
     setShowLoaderModal(true);
     setTimeout(() => slider?.slideTo?.(items?.length), 0);
   }, [imageLoaderController?.setCurrentKey, JSON.stringify(items), slider?.slides?.length]);
+
+  const handleItemAdd = item => {
+    if (item?.onAdd) {
+      item.onAdd();
+      return;
+    }
+    if (onAdd) {
+      onAdd();
+      return;
+    }
+    if (isStatic) {
+      if (item?.onEdit) {
+        item.onEdit();
+        return;
+      }
+      if (onEdit) {
+        onEdit();
+        return;
+      }
+      imageLoaderController?.setCurrentKey(item?.key);
+      setShowLoaderModal(true);
+      return;
+    }
+    handleAddImage();
+  };
+
+  const handleItemEdit = item => {
+    if (item?.onEdit) {
+      item.onEdit();
+      return;
+    }
+    if (onEdit) {
+      onEdit();
+      return;
+    }
+    imageLoaderController?.setCurrentKey(item?.key);
+    setShowLoaderModal(true);
+  };
+
+  const addIcon = {
+    type: TypesIcon.ADDPLUS,
+    viewBox: '0 0 26.95 26.95',
+    width: px(26.95),
+    height: px(26.95),
+    fill: COLORS.blueVivid,
+  };
+
+  const editIcon = {
+    type: TypesIcon.PENSIL,
+    viewBox: '0 0 18.51 23.873',
+    width: px(18.51),
+    height: px(23.873),
+    fill: COLORS.blueVivid,
+  };
+
+  const clearIcon = {
+    type: TypesIcon.ROUNDEDRETURN,
+    viewBox: '0 0 28.451 26.164',
+    width: px(28.451),
+    height: px(26.164),
+    fill: COLORS.blueVivid,
+  };
+
+  const renderButtons = item => (
+    <div className="relative flex" style={{ gap: px(10) }}>
+      {item?.src && (
+        <>
+          {(!isStatic || !item?.src) && (
+            <CircleButton onClick={() => handleItemAdd(item)} icon={addIcon} />
+          )}
+          <CircleButton onClick={() => handleItemEdit(item)} icon={editIcon} />
+          <CircleButton onClick={clearText} icon={clearIcon} />
+        </>
+      )}
+    </div>
+  );
 
   useEffect(() => {
     if (onController && slider)
@@ -136,143 +217,17 @@ export const DynamicImageSlider = ({
                       />
                     )}
                     {withText ? (
-                      <div className="relative flex" style={{ gap: px(10) }}>
-                        {item?.src && (
-                          <>
-                            {(!isStatic || !item?.src) && (
-                              <CircleButton
-                                onClick={() => {
-                                  if (item?.onAdd) {
-                                    item.onAdd();
-                                    return;
-                                  }
-
-                                  if (onAdd) {
-                                    onAdd();
-                                    return;
-                                  }
-
-                                  if (isStatic) {
-                                    if (item?.onEdit) {
-                                      item.onEdit();
-                                      return;
-                                    }
-                                    if (onEdit) {
-                                      onEdit();
-                                      return;
-                                    }
-                                    imageLoaderController?.setCurrentKey(item?.key);
-                                    setShowLoaderModal(true);
-                                    return;
-                                  }
-                                  handleAddImage();
-                                }}
-                                icon={{
-                                  type: TypesIcon.ADDPLUS,
-                                  viewBox: '0 0 26.95 26.95',
-                                  width: px(26.95),
-                                  height: px(26.95),
-                                  fill: COLORS.blueVivid,
-                                }}
-                              />
-                            )}
-                            {item?.src && (
-                              <CircleButton
-                                onClick={() => {
-                                  if (item?.onEdit) {
-                                    item.onEdit();
-                                    return;
-                                  }
-                                  if (onEdit) {
-                                    onEdit();
-                                    return;
-                                  }
-                                  imageLoaderController?.setCurrentKey(item?.key);
-                                  setShowLoaderModal(true);
-                                }}
-                                icon={{
-                                  type: TypesIcon.PENSIL,
-                                  viewBox: '0 0 18.51 23.873',
-                                  width: px(18.51),
-                                  height: px(23.873),
-                                  fill: COLORS.blueVivid,
-                                }}
-                              />
-                            )}
-                            <CircleButton
-                              onClick={clearText}
-                              icon={{
-                                type: TypesIcon.ROUNDEDRETURN,
-                                viewBox: '0 0 28.451 26.164',
-                                width: px(28.451),
-                                height: px(26.164),
-                                fill: COLORS.blueVivid,
-                              }}
-                            />
-                          </>
-                        )}
-                      </div>
+                      renderButtons(item)
                     ) : (
                       <div className="relative flex" style={{ gap: px(10) }}>
                         {item?.src && (
-                          <CircleButton
-                            onClick={() => {
-                              if (item?.onEdit) {
-                                item.onEdit();
-                                return;
-                              }
-                              if (onEdit) {
-                                onEdit();
-                                return;
-                              }
-                              imageLoaderController?.setCurrentKey(item?.key);
-                              setShowLoaderModal(true);
-                            }}
-                            icon={{
-                              type: TypesIcon.PENSIL,
-                              viewBox: '0 0 18.51 23.873',
-                              width: px(18.51),
-                              height: px(23.873),
-                              fill: COLORS.blueVivid,
-                            }}
-                          />
+                          <CircleButton onClick={() => handleItemEdit(item)} icon={editIcon} />
                         )}
                         {(!isStatic || !item?.src) && (
                           <CircleButton
                             disabled={buttonAddDisabled}
-                            onClick={() => {
-                              if (item?.onAdd) {
-                                item.onAdd();
-                                return;
-                              }
-
-                              if (onAdd) {
-                                onAdd();
-                                return;
-                              }
-
-                              if (isStatic) {
-                                if (item?.onEdit) {
-                                  item.onEdit();
-                                  return;
-                                }
-                                if (onEdit) {
-                                  onEdit();
-                                  return;
-                                }
-                                imageLoaderController?.setCurrentKey(item?.key);
-                                setShowLoaderModal(true);
-                                return;
-                              }
-                              handleAddImage();
-                            }}
-                            icon={{
-                              type: TypesIcon.ADDPLUS,
-                              viewBox: '0 0 26.95 26.95',
-                              width: px(26.95),
-                              height: px(26.95),
-                              fill: COLORS.blueVivid,
-                            }}
+                            onClick={() => handleItemAdd(item)}
+                            icon={addIcon}
                           />
                         )}
                       </div>
@@ -291,38 +246,11 @@ export const DynamicImageSlider = ({
               <div className="absolute flex" style={{ gap: px(10) }}>
                 {withText ? (
                   <>
-                    <CircleButton
-                      onClick={handleAddImage}
-                      icon={{
-                        type: TypesIcon.ADDPLUS,
-                        viewBox: '0 0 26.95 26.95',
-                        width: px(26.95),
-                        height: px(26.95),
-                        fill: COLORS.blueVivid,
-                      }}
-                    />
-                    <CircleButton
-                      onClick={clearText}
-                      icon={{
-                        type: TypesIcon.ROUNDEDRETURN,
-                        viewBox: '0 0 28.451 26.164',
-                        width: px(28.451),
-                        height: px(26.164),
-                        fill: COLORS.blueVivid,
-                      }}
-                    />
+                    <CircleButton onClick={handleAddImage} icon={addIcon} />
+                    <CircleButton onClick={clearText} icon={clearIcon} />
                   </>
                 ) : (
-                  <CircleButton
-                    onClick={handleAddImage}
-                    icon={{
-                      type: TypesIcon.ADDPLUS,
-                      viewBox: '0 0 26.95 26.95',
-                      width: px(26.95),
-                      height: px(26.95),
-                      fill: COLORS.blueVivid,
-                    }}
-                  />
+                  <CircleButton onClick={handleAddImage} icon={addIcon} />
                 )}
               </div>
             </div>
@@ -333,25 +261,29 @@ export const DynamicImageSlider = ({
         buttonAddDisabled={buttonAddDisabled}
         onController={setImageLoaderController}
         show={showLoaderModal}
-        onClose={() => setShowLoaderModal(false)}
+        onClose={() => {
+          setShowLoaderModal(false);
+        }}
         onChange={v => {
           const mergedItems = Object?.values?.(v)?.map?.((vitem, index) => {
             const vkey = Object?.keys?.(v)?.[index];
+            const original = items?.find?.(i => i?.key === vkey);
 
             return {
-              ...items?.find?.(i => i?.key === vkey),
+              ...original,
               src: vitem?.src,
               first: vitem?.first,
               key: vkey,
+              id: vitem?.id || original?.id,
             };
           });
 
-          const newItems = (
-            isStatic ? mergedItems : mergedItems?.filter(item => item?.src)
-          )?.sort?.((a, b) => Number(b.first) - Number(a.first));
-
+          const newItems = (isStatic ? mergedItems : mergedItems?.filter(item => item?.src))?.sort(
+            (a, b) => Number(b.first) - Number(a.first),
+          );
           setItems(newItems);
-          if (onChange) onChange(newItems);
+          onEditModalClose?.(newItems);
+          onChange?.(newItems);
         }}
         canBeFirst={!isStatic}
         items={items?.map((item, key) => ({
@@ -361,6 +293,7 @@ export const DynamicImageSlider = ({
             src: item?.src,
             first: item?.first,
           },
+          id: item?.id,
           crop: item?.crop ??
             defaultCrop ?? {
               width: 320,

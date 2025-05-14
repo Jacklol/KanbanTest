@@ -1,0 +1,61 @@
+.select {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  padding: px(4) px(18) px(4) px(18);
+  border: px(1) solid rgba(0, 0, 0, 0.3);
+  height: px(60);
+  overflow: hidden;
+}
+.select svg.arrow-down {
+  position: absolute;
+  top: 50%;
+  right: px(18);
+  transform: translateY(-50%);
+  width: px(8);
+  height: px(6);
+  transition: all 0.3s;
+}
+.select svg.arrow-down.open {
+  transform: rotate(180deg);
+  transition: all 0.3s;
+}
+.select .arrow-down {
+  position: absolute;
+  top: 50%;
+  right: px(18);
+  transform: translateY(-50%);
+  width: px(8);
+  height: px(6);
+  transition: all 0.3s;
+}
+.select .arrow-down.open {
+  transform: rotate(180deg);
+  transition: all 0.3s;
+}
+
+.start {
+  position: relative;
+  width: calc(100% - px(32));
+  margin: px(15) px(15) px(0) px(15);
+  display: flex;
+  align-items: flex-start;
+  padding: px(4) px(18) px(4) px(18);
+  border: px(1) solid rgba(0, 0, 0, 0.3);
+  height: px(60);
+  overflow: hidden;
+}
+.start svg.arrow-down {
+  position: absolute;
+  top: 50%;
+  right: px(18);
+  transform: translateY(-50%);
+  width: px(8);
+  height: px(6);
+  transition: all 0.3s;
+}
+.start svg.arrow-down.open {
+  transform: rotate(180deg);
+  transition: all 0.3s;
+}/*# sourceMappingURL=select.css.map */

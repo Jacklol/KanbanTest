@@ -12,6 +12,8 @@ const getDegrees = time => {
   return ((hours * 60 + minutes) / 720) * 360;
 };
 
+const blueColor = new Set([19, 20, 21, 22, 23, 24, 1, 2, 3, 4, 5, 6]);
+
 const Arc = ({ color, length, dashOffset }) => (
   <circle
     r="16"
@@ -39,14 +41,44 @@ const TimeArc = ({ start, end, defaultColor = '#39CA1C', overtimeColor = '#0A84F
   const startAngle = getDegrees(start);
   const endAngle = getDegrees(end);
 
+  const getCurrentColor = (hours, minutes) => {
+    if (hours === 18) return overtimeColor;
+    if (hours === 6) return defaultColor;
+    if (blueColor.has(hours)) return overtimeColor;
+    return defaultColor;
+  };
+
+  // console.log('start', start, end);
+
+  const hours = start?.hours || end?.hours;
+  const minutes = start?.minutes || end?.minutes;
+
+  let currentStartHours = hours;
+  let currentStartMinutes = minutes;
+  let currentEndHours = hours;
+  let currentEndMinutes = minutes;
+  if (start?.hours && end?.hours) {
+    if (start.hours + 12 === end.hours) {
+      currentStartHours = end.hours;
+      currentStartMinutes = end.minutes;
+    } else {
+      currentStartHours = start.hours;
+      currentStartMinutes = start.minutes;
+    }
+    currentEndHours = end.hours;
+    currentEndMinutes = end.minutes;
+  }
+
   const arcs = useMemo(() => {
     if (startAngle === null || endAngle === null) {
       return [
         {
           length: startAngle === null && endAngle === null ? 360 : 90,
-          firstPoint: startAngle === null ? null : startAngle > 360 ? overtimeColor : defaultColor,
-          secondPoint: endAngle === null ? null : endAngle > 360 ? overtimeColor : defaultColor,
-          color: (startAngle ?? endAngle) > 360 ? overtimeColor : defaultColor,
+          firstPoint:
+            startAngle === null ? null : getCurrentColor(currentStartHours, currentStartMinutes),
+          secondPoint:
+            endAngle === null ? null : getCurrentColor(currentEndHours, currentEndMinutes),
+          color: getCurrentColor(hours, minutes),
         },
       ];
     }
@@ -72,9 +104,9 @@ const TimeArc = ({ start, end, defaultColor = '#39CA1C', overtimeColor = '#0A84F
     return [
       {
         length: difference,
-        firstPoint: startAngle > 360 ? overtimeColor : defaultColor,
-        secondPoint: difference > 360 ? overtimeColor : defaultColor,
-        color: startAngle > 360 ? overtimeColor : defaultColor,
+        firstPoint: getCurrentColor(currentStartHours, currentStartMinutes),
+        secondPoint: getCurrentColor(currentEndHours, currentEndMinutes),
+        color: startAngle > 510 ? overtimeColor : defaultColor,
       },
     ];
   }, [startAngle, endAngle]);
@@ -110,6 +142,7 @@ export const Day = ({
   noSeleclionArc,
   noSelectionColor,
   time,
+  innerKey,
   ...props
 }) => {
   const { startHours, endHours, startMinutes, endMinutes } = time || {};
@@ -126,7 +159,7 @@ export const Day = ({
     <div
       className="relative flex items-center justify-center"
       onClick={() => {
-        if (!disabled && onClick) {
+        if (onClick && (!disabled || selected)) {
           onClick(date);
         }
       }}
@@ -137,17 +170,9 @@ export const Day = ({
       }}
       {...props}
     >
-      {events.map(event => {
-        const {
-          id,
-          startDate,
-          endDate,
-          color,
-          icon,
-          canBookFirstDay,
-          canBookLastDay,
-          iconOpacity,
-        } = event;
+      {events.map((event, index) => {
+        const { startDate, endDate, color, icon, canBookFirstDay, canBookLastDay, iconOpacity } =
+          event;
 
         if (
           (isEqual(noTime(startDate), noTime(endDate)) ||
@@ -157,7 +182,7 @@ export const Day = ({
         ) {
           return (
             <div
-              key={id}
+              key={innerKey + startDate.getTime() + endDate.getTime() + index}
               className="absolute flex items-center justify-center rounded-full"
               aria-hidden
               onClick={e => {
@@ -183,7 +208,7 @@ export const Day = ({
         )
           return (
             <TimeArc
-              key={id}
+              key={innerKey + startDate.getTime() + endDate.getTime() + index}
               start={
                 isEqual(date, noTime(endDate))
                   ? null
@@ -207,7 +232,7 @@ export const Day = ({
 
         return (
           <div
-            key={id}
+            key={innerKey + startDate.getTime() + endDate.getTime() + index}
             className="absolute bottom-0 rounded-full"
             style={{
               width: px(6),

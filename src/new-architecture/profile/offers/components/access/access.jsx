@@ -1,6 +1,6 @@
 /* eslint-disable no-shadow */
 /* eslint-disable sonarjs/no-duplicate-string */
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { changeAllowGroup } from '../../../../../actions/allow-group/thunks';
@@ -23,6 +23,8 @@ export const Access = ({ locationCategory }) => {
   const [id, setId] = useState();
   const [alert, setAlert] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const lastAccessGroupRef = useRef(null);
+  const prevGroupsLength = useRef(null);
   const {
     data: { locations, selectedLocationId, selectedSector },
     setData: setProfile,
@@ -74,6 +76,21 @@ export const Access = ({ locationCategory }) => {
 
     return () => document.documentElement.classList.remove('lock');
   }, []);
+
+  useEffect(() => {
+    let groupsArray = [];
+    groupsArray = selectedLocation?.allowanceSectionGroups || [];
+
+    if (prevGroupsLength.current === null) {
+      prevGroupsLength.current = groupsArray.length;
+      return;
+    }
+
+    if (groupsArray.length > prevGroupsLength.current && lastAccessGroupRef.current) {
+      lastAccessGroupRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    prevGroupsLength.current = groupsArray.length;
+  }, [selectedLocation]);
 
   return (
     <>
@@ -404,6 +421,7 @@ export const Access = ({ locationCategory }) => {
 
         <div className="container" style={{ marginBottom: px(22) }}>
           <Dropdown
+            visibleItemsCount={2}
             key={selectedLocationId}
             items={locations?.map(({ name: label, id: value }) => ({ label, value }))}
             // eslint-disable-next-line unicorn/consistent-destructuring
@@ -420,15 +438,16 @@ export const Access = ({ locationCategory }) => {
             ?.slice()
             .sort((a, b) => a.id - b.id)
             .filter(item => item.sections.length > 0)
-            .map(item => (
-              <AccessGroup
-                type={type}
-                key={item.id}
-                data={item}
-                sectors={selectedLocation.sections?.filter(
-                  it => it.sectionAllowanceGroupId === item.id,
-                )}
-              />
+            .map((item, index, arr) => (
+              <div key={item.id} ref={index === arr.length - 1 ? lastAccessGroupRef : null}>
+                <AccessGroup
+                  type={type}
+                  data={item}
+                  sectors={selectedLocation.sections?.filter(
+                    it => it.sectionAllowanceGroupId === item.id,
+                  )}
+                />
+              </div>
             ))}
         <div className="container" style={{ marginBottom: px(80) }}>
           <Button

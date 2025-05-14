@@ -3,6 +3,6 @@ export const PriceRatesLocalization = {
   IS_HELP: 'Помощник',
   IS_WITH_NORM: 'С нормой вылова',
   IS_WITHOUT_NORM: 'Без нормы вылова',
-  COST: 'Стоимость',
+  COST: 'Стоимость аренды',
   DEPOSIT: 'Стоимость залога',
 };

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 // eslint-disable-next-line import/no-cycle
 import { px } from '../../../../../../utils';
@@ -13,7 +13,7 @@ export const AccessGroup = ({ data, sectors, type }) => {
     setData: setProfile,
     updateFunction: updateProfile,
   } = useProfile();
-
+  const headerRef = useRef(null);
   const setAllownaceGroup = fields =>
     setProfile({
       allowanceGroup: {
@@ -32,6 +32,17 @@ export const AccessGroup = ({ data, sectors, type }) => {
   useEffect(() => {
     if (allowanceGroup.id !== data.id) setHide(false);
   }, [allowanceGroup]);
+
+  useEffect(() => {
+    if (hide && headerRef.current) {
+      headerRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [hide]);
+
+  const isFreeZone = sectors[0]?.place[0]?.name === 'free' || sectors[0]?.place[1]?.name === 'free';
+  const isIce =
+    sectors[0]?.place[0]?.name === 'winterFromIce' ||
+    sectors[0]?.place[1]?.name === 'winterFromIce';
 
   return (
     <section className="container">
@@ -59,7 +70,7 @@ export const AccessGroup = ({ data, sectors, type }) => {
         ))}
       </div>
       <div>
-        <div className="flex items-center justify-between">
+        <div ref={headerRef} className="flex items-center justify-between">
           <p style={{ fontSize: px(32), lineHeight: px(32) }}>Допуск</p>
           <div>
             <button
@@ -97,7 +108,7 @@ export const AccessGroup = ({ data, sectors, type }) => {
         {allowanceGroup.id === data.id && hide && (
           <AccessSettings
             type={type}
-            free={sectors[0]?.place[0]?.name === 'free' || sectors[0]?.place[1]?.name === 'free'}
+            free={isFreeZone || isIce}
             chosenNumber={
               allowanceGroup?.placeNumber ||
               sectors[0]?.place[0]?.number ||

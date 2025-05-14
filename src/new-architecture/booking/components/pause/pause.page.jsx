@@ -171,11 +171,11 @@ export const PauseSportPage = () => {
       <Header showLeftBackButton={false} showLeftIconElement={false} borderBottomWidth={0} />
       <div
         style={{
-          paddingTop: px(19),
+          paddingTop: px(25),
           paddingBottom: px(60),
         }}
       >
-        <div className="flex items-center" style={{ marginBottom: px(23), paddingLeft: px(34) }}>
+        <div className="flex items-center" style={{ marginBottom: px(29), paddingLeft: px(36) }}>
           <div style={{ marginRight: px(10) }}>
             {pauseSportPageType === LocationTypes.PAUSE ? (
               <Icon
@@ -195,7 +195,7 @@ export const PauseSportPage = () => {
               />
             )}
           </div>
-          <p style={{ fontSize: px(32), lineHeight: px(43), fontWeight: 300 }}>
+          <p style={{ fontSize: px(32), lineHeight: px(32), fontWeight: 300 }}>
             {pauseSportPageType === LocationTypes.PAUSE ? 'Профилактика' : 'Соревнования'}
           </p>
         </div>
@@ -203,23 +203,26 @@ export const PauseSportPage = () => {
           <p style={{ fontSize: px(32), lineHeight: px(32), fontWeight: 300 }}>
             {pauseSportPageType === LocationTypes.PAUSE ? 'Закрыть' : 'Открыть'}
           </p>
-          <p style={{ marginBottom: px(5), fontSize: px(32), lineHeight: px(32), fontWeight: 300 }}>
+          <p style={{ marginBottom: px(3), fontSize: px(32), lineHeight: px(32), fontWeight: 300 }}>
             для проведения
           </p>
           <p
-            style={{ marginBottom: px(19), fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}
+            style={{ marginBottom: px(30), fontSize: px(15), lineHeight: px(18), fontWeight: 400 }}
           >
             {pauseSportPageType === LocationTypes.PAUSE
               ? 'Меняйте период, в зависимости от необходимости, задач и условий:'
               : 'Меняйте период, в зависимости от задач, условий, погоды и сезона:'}
           </p>
           <div>
-            <div className="flex items-center justify-between" style={{ marginBottom: px(10) }}>
+            <div className="flex items-center justify-between" style={{ marginBottom: px(17) }}>
               <div>
-                <p style={{ fontSize: px(20), lineHeight: px(27) }} className="font-normal">
+                <p
+                  style={{ fontSize: px(20), lineHeight: px(20), marginBottom: px(4) }}
+                  className="font-normal"
+                >
                   {pauseSportPageType === LocationTypes.PAUSE ? 'Закрыть' : 'Открыть'}
                 </p>
-                <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
+                <p style={{ fontSize: px(15), lineHeight: px(15) }} className="font-normal">
                   Указать период
                 </p>
               </div>
@@ -297,17 +300,20 @@ export const PauseSportPage = () => {
               show={showPicker}
               setShow={setShowPicker}
               id={pickerId}
-              paddingBottom={13}
+              paddingBottom={18}
             />
             <div
               className="flex items-center justify-between"
-              style={{ marginTop: px(20), marginBottom: px(5) }}
+              style={{ marginTop: px(26), marginBottom: px(13) }}
             >
               <div>
-                <p style={{ fontSize: px(20), lineHeight: px(27) }} className="font-normal">
+                <p
+                  style={{ fontSize: px(20), lineHeight: px(20), marginBottom: px(4) }}
+                  className="font-normal"
+                >
                   1-й день
                 </p>
-                <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
+                <p style={{ fontSize: px(15), lineHeight: px(16) }} className="font-normal">
                   Предлагать для бронирования ночь и утро
                 </p>
               </div>
@@ -319,12 +325,18 @@ export const PauseSportPage = () => {
               </div>
             </div>
 
-            <div className="flex items-center justify-between" style={{ marginBottom: px(15) }}>
+            <div
+              className="flex items-center justify-between"
+              style={{ marginBottom: px(pauseSportPageType === LocationTypes.SPORT ? 23 : 26) }}
+            >
               <div>
-                <p style={{ fontSize: px(20), lineHeight: px(27) }} className="font-normal">
+                <p
+                  style={{ fontSize: px(20), lineHeight: px(20), marginBottom: px(4) }}
+                  className="font-normal"
+                >
                   Последний день
                 </p>
-                <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
+                <p style={{ fontSize: px(15), lineHeight: px(16) }} className="font-normal">
                   Предлагать для бронирования вечер и ночь
                 </p>
               </div>
@@ -339,6 +351,7 @@ export const PauseSportPage = () => {
             {pauseSportPageType === LocationTypes.SPORT && (
               <div style={{ marginBottom: px(10) }}>
                 <Dropdown
+                  style={{ marginTop: px(-16) }}
                   items={items}
                   // eslint-disable-next-line unicorn/consistent-destructuring
                   value={fields?.competitionId || null}
@@ -356,7 +369,7 @@ export const PauseSportPage = () => {
             disabled={submitButtonDisabled}
             style={{
               width: '100%',
-              marginBottom: px(20),
+              marginBottom: px(24),
             }}
             height={60}
             fontSize={20}
@@ -376,7 +389,7 @@ export const PauseSportPage = () => {
                 })
                 .catch(error => console.error(error));
             }}
-            style={{ fontSize: px(15), lineHeight: px(20), color: '#FF0A0A' }}
+            style={{ fontSize: px(15), lineHeight: px(15), color: '#FF0A0A' }}
             className="text-center font-normal"
           >
             {pauseSportPageType === LocationTypes.PAUSE

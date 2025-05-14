@@ -1,9 +1,13 @@
+/* eslint-disable no-console */
 import { cancelPenalty, completeReservation, surchargeReservation } from '@api/booking';
+import ad7Image from '@assets/images/ads/7.png';
 import { Checkbox, CustomAlert, Header, LoaderComponent } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
-import moment from 'moment';
+import { differenceInMinutes, isBefore } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
+import { Link } from 'react-router-dom';
 
 import { Button, Icon, Modal } from '../../../shared';
 import { px } from '../../../utils';
@@ -13,59 +17,97 @@ import { BlueBackground } from '../../shared/blue-background/blue-background';
 import { Clock } from '../../shared/clock/clock';
 import { GuestCard } from '../../shared/guest-card';
 import { ReservationStatusCard } from '../../shared/reservation-status-card/reservation-status-card';
+import ReservationFeatureList from '../reservation-feature-list/reservation-feature-list';
 
 export const ReservationPage = () => {
   const [showAlert, setShowAlert] = useState(false);
   const [showCloseBooking, setShowCloseBooking] = useState(false);
   const [isWithoutPenalty, setIsWithoutPenalty] = useState(true);
   const [showSearch, setShowSearch] = useState(false);
+  const [guest, setGuest] = useState();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const { id, ticketId } = useParams();
+
   const navigate = useNavigate();
   const {
     data: { reservationFromId, activeType, loading },
     updateFunction: updateBookingFunc,
+    setData: setBooking,
   } = useBooking();
 
-  const [guest, setGuest] = useState();
-  const [reserve, setReserve] = useState();
+  const {
+    completeDate,
+    isPenalty,
+    endDate,
+    startDate,
+    timeZone,
+    sections,
+    priceRate,
+    user,
+    status,
+    penalty,
+    checkoutDelayTime,
+    penaltyPaymentDate,
+    isCheckedIn,
+  } = reservationFromId || {};
 
-  const currentTime = new Date();
-  const startTime = useMemo(
-    () => new Date(moment(reserve?.startDate).subtract(3, 'hours')),
-    [reserve?.startDate],
-  );
-  const endTime = new Date(moment(reserve?.endDate).subtract(3, 'hours'));
+  const ISOToZonedTime = date => {
+    if (!date) return null;
+    return timeZone ? toZonedTime(date, timeZone) : new Date(date);
+  };
 
-  const hoursUntil = useMemo(
-    () => Math.floor((startTime - currentTime) / (1000 * 60 * 60)),
-    [startTime, currentTime],
-  );
+  const checkoutPenalty =
+    sections?.[0].type === 'FISHING'
+      ? priceRate?.checkoutPenalty ?? 0
+      : priceRate?.objectCheckoutPenalty ?? 0;
 
-  const computedGothicPeriod = useMemo(() => {
-    if (reservationFromId?.completeDate && !reservationFromId?.isPenalty) {
-      const date = new Date(
-        `${reservationFromId?.completeDate?.slice(0, 10)}T${reservationFromId?.completeDate?.slice(11)}.000000Z`,
-      );
+  const checkoutTimeLimit =
+    sections?.[0]?.type === 'FISHING'
+      ? priceRate?.checkoutTimeLimit ?? 0
+      : priceRate?.objectCheckoutTimeLimit ?? 0;
 
-      if (date - new Date(moment(reservationFromId?.endDate).subtract(3, 'hours')) < 0) return -1;
-      return Math.floor(
-        (date - new Date(moment(reservationFromId?.endDate).subtract(3, 'hours'))) / (1000 * 60),
-      );
+  const zonedToday = ISOToZonedTime(new Date());
+  const zonedStartDate = ISOToZonedTime(startDate);
+  const zonedEndDate = ISOToZonedTime(endDate);
+  const zonedCompleteDate = ISOToZonedTime(completeDate);
+
+  const checkoutDelayMinutes = useMemo(() => {
+    if (timeZone) {
+      if (completeDate) {
+        if (isBefore(zonedCompleteDate, zonedEndDate)) return -1;
+        return differenceInMinutes(zonedCompleteDate, zonedEndDate);
+      }
+      return differenceInMinutes(zonedToday, zonedEndDate);
     }
+
     return 0;
-  }, [JSON.stringify(reservationFromId)]);
+  }, [completeDate, timeZone, zonedCompleteDate, zonedEndDate, zonedToday]);
 
   const navigateToBookingMenu = () =>
     activeType ? navigate(`/booking/${id}/menu`) : navigate('/booking/menu');
 
-  const navigateToTicketPage = () => navigate(`/booking/${id}/bookable-object/ticket/${ticketId}`);
+  const navigateToTicketPage = () => {
+    if (status === ReservationStatus.CONFIRMED)
+      navigate(`/booking/${id}/ticket/${ticketId}?withHistoryBackNavigation=true`);
+    else navigate(`/booking/${id}/bookable-object/ticket/${ticketId}`);
+  };
 
-  const navigateToBookingReservations = () =>
-    activeType ? navigate(`/booking/${id}/reservations`) : navigate(`/booking/reservations`);
+  const navigateToBookingReservations = () => {
+    setBooking({
+      groupedByPinReservations: undefined,
+      reservations: undefined,
+      objectReservations: { data: undefined },
+    });
+    if (activeType) navigate(`/booking/${id}/reservations`);
+    else navigate(`/booking/reservations`);
+  };
 
   const surcharge = () => {
-    surchargeReservation(reserve?.id)
+    surchargeReservation(ticketId)
       .then(response => {
         if (response?.data?.data?.paymentLink)
           window.location.href = response?.data?.data?.paymentLink;
@@ -73,42 +115,115 @@ export const ReservationPage = () => {
       .catch(error => console.error(error));
   };
 
-  const endDate = useMemo(() => {
-    return reservationFromId?.status === ReservationStatus.COMPLETE &&
-      new Date(reservationFromId?.completeDate) <
-        new Date(moment(reservationFromId?.endDate).subtract(3, 'hours'))
-      ? new Date(reservationFromId?.completeDate)
-      : new Date(moment(reservationFromId?.endDate).subtract(3, 'hours'));
-  }, [reservationFromId?.completeDate, reservationFromId?.endDate, reservationFromId?.status]);
+  const actualEndDate = useMemo(() => {
+    if (status === ReservationStatus.COMPLETE && completeDate && isBefore(completeDate, endDate)) {
+      return completeDate;
+    }
+    return endDate;
+  }, [completeDate, status, endDate]);
 
   useEffect(() => {
-    setGuest(reservationFromId?.user);
-    setReserve(reservationFromId);
-  }, [JSON.stringify(reservationFromId)]);
+    setGuest(user);
+  }, [reservationFromId, user]);
+
+  const reservationOvertimePeriod =
+    status === ReservationStatus.COMPLETE
+      ? isPenalty
+        ? checkoutDelayTime
+        : 0
+      : CheckoutTime[checkoutTimeLimit];
+
+  const benefitCheckoutMinutes = sections?.[0]?.section_allowance?.isPrefDeparture
+    ? CheckoutTime[sections?.[0]?.section_allowance.prefDeparture]
+    : 0;
+
+  const reservationGothicPeriod = (() => {
+    if (
+      status === ReservationStatus.COMPLETE &&
+      zonedCompleteDate &&
+      isBefore(zonedCompleteDate, zonedEndDate)
+    )
+      return 0;
+    if (checkoutDelayMinutes > 0 && checkoutDelayMinutes <= benefitCheckoutMinutes) {
+      return checkoutDelayMinutes;
+    }
+    if (checkoutDelayMinutes <= 0) {
+      return 0;
+    }
+    return benefitCheckoutMinutes;
+  })();
+
+  const headerIcon = (() => {
+    switch (status) {
+      case ReservationStatus.REJECTED:
+      case ReservationStatus.CANCELLED: {
+        return TypesIcon.CANCELED;
+      }
+      case ReservationStatus.START: {
+        return TypesIcon.WITHPERSON;
+      }
+      case ReservationStatus.CONFIRMED: {
+        return TypesIcon.CURRENT;
+      }
+      case ReservationStatus.COMPLETE: {
+        return TypesIcon.CURRENT;
+      }
+      default: {
+        return TypesIcon.CURRENT;
+      }
+    }
+  })();
+
+  console.log('activeType', activeType);
 
   return (
     <>
-      {loading === true ? <LoaderComponent /> : null}
+      {loading ? <LoaderComponent /> : null}
       <Header showSearch={showSearch} setShowSearch={setShowSearch} fixed />
       <main style={{ paddingTop: px(60), background: 'none' }}>
         <BlueBackground />
-        <div className="" style={{ paddingRight: px(15), paddingLeft: px(15) }}>
+        <div
+          className=""
+          style={{
+            paddingRight: px(15),
+            paddingLeft: px(15),
+            paddingBottom: px(20),
+          }}
+        >
           <div
-            className="flex items-center justify-between"
-            style={{ paddingTop: px(15), paddingBottom: px(6.6) }}
+            style={{
+              marginTop: px(15.5),
+              marginBottom: px(16),
+              height: px(30),
+              display: 'grid',
+              gridTemplateColumns: '42px minmax(0,1fr) 42px',
+              alignItems: 'center',
+            }}
           >
-            <div style={{ opacity: 0.5 }}>
+            <div
+              style={{
+                justifySelf: 'flex-start',
+              }}
+            >
               <Icon
-                type={TypesIcon.CHAIR}
-                viewBox="0 0 25 27"
-                width={px(29.4)}
-                height={px(32.42)}
+                viewBox="0 0 42 60"
+                type={headerIcon}
+                width={px(ReservationStatus.START ? 42 : 32)}
+                style={{
+                  ...(status === ReservationStatus.COMPLETE
+                    ? { transform: 'rotate(-156deg)' }
+                    : {}),
+                  marginBottom: px(-10),
+                }}
+                height={px(42)}
                 onClick={navigateToBookingMenu}
               />
             </div>
             <p
               aria-hidden
               style={{
+                justifySelf: 'center',
+
                 fontSize: px(20),
                 lineHeight: px(27),
                 fontWeight: 400,
@@ -118,7 +233,11 @@ export const ReservationPage = () => {
             >
               {reservationFromId?.id}
             </p>
-            <div>
+            <div
+              style={{
+                justifySelf: 'flex-end',
+              }}
+            >
               <Icon
                 type={TypesIcon.LISTBOOKINGICON}
                 viewBox="0 0 30 30"
@@ -129,46 +248,26 @@ export const ReservationPage = () => {
             </div>
           </div>
 
-          <div style={{ marginBottom: px(28) }}>
-            {reservationFromId?.endDate ? (
+          <div style={{ marginBottom: px(29) }}>
+            {zonedEndDate ? (
               <Clock
                 circle
-                date={currentTime}
                 single
-                status={reservationFromId?.status}
-                hourOvertimePayment={reservationFromId?.priceRate?.checkoutPenalty}
-                endTime={moment(reservationFromId?.endDate).subtract(3, 'hours').toISOString()}
+                status={status}
+                hourOvertimePayment={checkoutPenalty}
+                zonedEndTime={zonedEndDate.toISOString()}
                 reservations={[
                   {
-                    penaltyPaymentDate: reservationFromId?.penaltyPaymentDate,
-                    overtimePeriod:
-                      reservationFromId?.status === ReservationStatus.COMPLETE
-                        ? reservationFromId.isPenalty
-                          ? (reservationFromId.penalty /
-                              reservationFromId.priceRate.checkoutPenalty) *
-                            CheckoutTime[reservationFromId?.priceRate?.checkoutTimeLimit]
-                          : 0
-                        : CheckoutTime[reservationFromId?.priceRate?.checkoutTimeLimit],
-                    gothicPeriod:
-                      computedGothicPeriod > 0 &&
-                      computedGothicPeriod <
-                        CheckoutTime[
-                          reservationFromId?.sections[0]?.section_allowance.prefDeparture
-                        ]
-                        ? computedGothicPeriod
-                        : computedGothicPeriod < 0
-                          ? 0
-                          : CheckoutTime[
-                              reservationFromId?.sections[0]?.section_allowance.prefDeparture
-                            ],
-                    endDate:
-                      moment(currentTime) < moment(reservationFromId?.endDate)
-                        ? currentTime
-                        : endDate,
-                    id: reservationFromId?.id,
-                    startDate: new Date(
-                      moment(reservationFromId?.startDate).subtract(3, 'hours').toISOString(),
-                    ),
+                    penaltyPaymentDate,
+                    overtimePeriod: reservationOvertimePeriod,
+                    gothicPeriod: reservationGothicPeriod,
+                    endDate: actualEndDate,
+                    id: ticketId,
+                    startDate,
+                    objectCheckoutTimeLimit: CheckoutTime[checkoutTimeLimit],
+                    timeZone,
+                    checkoutDelayTime,
+                    penalty,
                   },
                 ]}
               />
@@ -178,43 +277,44 @@ export const ReservationPage = () => {
               </div>
             )}
           </div>
-          <div className="flex justify-between" style={{ marginBottom: px(40) }}>
-            <ReservationStatusCard reserve={reserve} />
-            <GuestCard guest={guest} reserve={reserve} />
+          <div className="flex justify-between" style={{ marginBottom: px(29) }}>
+            <ReservationStatusCard reserve={reservationFromId} />
+            <GuestCard guest={guest} reserve={reservationFromId} />
           </div>
-          {((reserve?.status === ReservationStatus.CONFIRMED && hoursUntil < 0) ||
-            reserve?.status === ReservationStatus.START) && (
+          {((status === ReservationStatus.CONFIRMED &&
+            zonedStartDate &&
+            zonedToday > zonedStartDate) ||
+            status === ReservationStatus.START) && (
             <Button
               style={{
                 width: '100%',
                 marginBottom: px(20),
+                marginTop: px(-9),
               }}
               height={60}
               fontSize={20}
               lineHeight={26}
               borderRadius={0}
               onClick={() => {
-                if (
-                  !activeType ||
-                  currentTime - endTime <
-                    CheckoutTime[reservationFromId?.sections[0].section_allowance.prefDeparture] *
-                      60_000
-                )
+                if (activeType) {
+                  setShowCloseBooking(true);
+                } else {
                   setShowAlert(true);
-                else setShowCloseBooking(true);
+                }
               }}
             >
               Закрыть Бронь
             </Button>
           )}
-          {reserve?.status === ReservationStatus.COMPLETE &&
-            reserve?.penalty &&
+          {status === ReservationStatus.COMPLETE &&
+            penalty &&
             !activeType &&
-            !reserve?.penaltyPaymentDate && (
+            !penaltyPaymentDate && (
               <Button
                 style={{
                   width: '100%',
                   marginBottom: px(20),
+                  marginTop: px(-9),
                 }}
                 height={60}
                 fontSize={20}
@@ -225,10 +325,10 @@ export const ReservationPage = () => {
                 Доплатить
               </Button>
             )}
-          {reserve?.status === ReservationStatus.COMPLETE &&
-            reserve?.penalty &&
+          {status === ReservationStatus.COMPLETE &&
+            penalty &&
             activeType &&
-            !reserve?.penaltyPaymentDate && (
+            !penaltyPaymentDate && (
               <Button
                 style={{
                   width: '100%',
@@ -239,7 +339,7 @@ export const ReservationPage = () => {
                 lineHeight={26}
                 borderRadius={0}
                 onClick={() =>
-                  cancelPenalty(reserve?.id)
+                  cancelPenalty(ticketId)
                     .then(() => updateBookingFunc())
                     .catch(error => console.error(error))
                 }
@@ -274,16 +374,30 @@ export const ReservationPage = () => {
             </p>
           </div>
         </div>
+        <section
+          style={{
+            marginBottom: isCheckedIn ? px(20) : px(60),
+          }}
+          className="home__ad home__ad--2"
+        >
+          <div className="container">
+            <Link to="/" target="_blank" className="pointer-events-none">
+              <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
+            </Link>
+          </div>
+        </section>
+        {isCheckedIn && <ReservationFeatureList />}
+
         {showAlert && (
           <CustomAlert
             onClickButtonSubmit={() => {
               if (activeType) {
-                completeReservation(reserve?.id, { isWithoutPenalty })
+                completeReservation(ticketId, { isWithoutPenalty })
                   .then(() => updateBookingFunc())
                   .catch(error => console.error(error))
                   .finally(() => setShowAlert(false));
               } else {
-                completeReservation(reserve?.id)
+                completeReservation(ticketId)
                   .then(() => updateBookingFunc())
                   .catch(error => console.error(error))
                   .finally(() => setShowAlert(false));
@@ -304,7 +418,6 @@ export const ReservationPage = () => {
                 paddingTop: px(5),
                 paddingBottom: px(22),
                 marginBottom: px(18),
-                borderBottom: '1px solid black',
               }}
             >
               Бронирование
@@ -371,7 +484,6 @@ export const ReservationPage = () => {
                     за поздний выезд
                   </p>
                 </div>
-
                 <Checkbox
                   margin
                   checked={isWithoutPenalty}

@@ -74,6 +74,10 @@ export const Footer = () => {
     fetchReq();
   }, []);
 
+  const formattedCopyright = copyright
+    .split('©')
+    .map((part, index) => (index === 0 ? part : [<br key={index} />, `©${part}`]));
+
   return (
     <footer>
       <div className="footer__content">
@@ -154,14 +158,24 @@ export const Footer = () => {
         </div>
         <div className="footer__copyright">
           <p
-            style={{ width: px(169), marginLeft: 'auto', marginRight: 'auto', textAlign: 'center' }}
+            style={{
+              width: px(169),
+              marginLeft: 'auto',
+              marginRight: 'auto',
+              textAlign: 'center',
+            }}
           >
-            {copyright}
+            {formattedCopyright}
           </p>
         </div>
         <div className="footer__bottom-links w-full">
           {links?.map(({ title, link, content }) => (
-            <Link key={title} to={link} style={{ pointerEvents: !content && 'none' }}>
+            <Link
+              key={title}
+              to={link}
+              style={{ pointerEvents: !content && 'none' }}
+              className="notranslate"
+            >
               {title}
             </Link>
           ))}

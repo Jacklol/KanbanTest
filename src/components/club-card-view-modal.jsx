@@ -1,15 +1,13 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router';
+import React, { useEffect, useState } from 'react';
+import QRCode from 'react-qr-code';
 
 import { getCardHolderCards } from '../api/card-holder';
 import { restoreDeleteCardHolder } from '../api/card-holder/delete-card-holder';
-import qrCode from '../assets/images/qr-code.png';
 import { addLeadingZeros, formattedExpirationDate } from '../constants/Function';
 import { px } from '../constants/Px';
 import { BackButton, CardInformation, CircleButton } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
 import { Button } from './button';
-import QRCode from 'react-qr-code';
 
 export const ClubCardViewModal = ({
   data,

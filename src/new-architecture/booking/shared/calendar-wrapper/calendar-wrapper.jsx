@@ -1,59 +1,47 @@
 /* eslint-disable import/no-unresolved */
 /* eslint-disable react-hooks/exhaustive-deps */
-import { px } from '@constants/Px';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
 import { Calendar } from '../calendar/calendar';
 
-export const CalendarWrapper = ({ children, showCalendar, ...props }) => {
-  const wrapperRef = useRef(null);
+export const CalendarWrapper = ({ children, showCalendar, calendarWrapperRef, ...props }) => {
   const [noScroll, setNoScroll] = useState(true);
 
   const wrapperHeight = useMemo(
-    () => window.innerHeight - (wrapperRef?.current?.offsetTop || 0),
-    [wrapperRef?.current?.offsetTop],
+    () => window.innerHeight - (calendarWrapperRef?.current?.offsetTop || 0),
+    [calendarWrapperRef?.current?.offsetTop],
   );
 
   useEffect(() => {
     const scrollHandler = () => {
       setNoScroll(
-        wrapperRef.current.scrollTop <
-          wrapperRef.current.scrollHeight - wrapperRef.current.offsetHeight - 1,
+        calendarWrapperRef.current.scrollTop <
+          calendarWrapperRef.current.scrollHeight - calendarWrapperRef.current.offsetHeight - 1,
       );
     };
 
-    wrapperRef.current.addEventListener('scroll', scrollHandler);
+    calendarWrapperRef.current.addEventListener('scroll', scrollHandler);
   }, []);
 
   useEffect(() => {
-    wrapperRef.current.scrollTo(0, 0);
+    calendarWrapperRef.current.scrollTo(0, 0);
   }, [showCalendar]);
 
   return (
     <div
-      ref={wrapperRef}
+      ref={calendarWrapperRef}
       className="no-scrollbar overflow-y-auto overscroll-none"
       style={{
         height: wrapperHeight,
+        ...props.style,
       }}
     >
-      <div
-        style={{ marginBottom: px(10) }}
-        // onClick={() => setTimeout(() => wrapperRef.current.scrollTo(0, 0))}
-        aria-hidden
-      >
-        {children}
-      </div>
+      <div aria-hidden>{children}</div>
       {showCalendar && (
-        <div
-          style={{
-            paddingLeft: px(10),
-            paddingRight: px(10),
-          }}
-        >
+        <div>
           <Calendar
-            noScroll={noScroll}
-            offsetTop={wrapperRef?.current?.offsetTop || 0}
+            disableScroll={noScroll}
+            offsetTop={calendarWrapperRef?.current?.offsetTop || 0}
             {...props}
           />
         </div>

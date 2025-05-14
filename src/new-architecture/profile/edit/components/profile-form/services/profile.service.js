@@ -1,143 +1,164 @@
-import { getProfile } from '../../../../../../actions/profile';
+/* eslint-disable unicorn/no-array-for-each */
+/* eslint-disable no-await-in-loop */
+/* eslint-disable no-restricted-syntax */
 import { addAchievement as addAchievementApi } from '../../../../../../api/achievement';
-import { addDeparture as addDepartureApi } from '../../../../../../api/departure';
-import { addDocument as addDocumentApi } from '../../../../../../api/document';
 import { deleteImage } from '../../../../../../api/image';
 import {
-  getProfile as getProfileApi,
-  getProfileById as getProfileIdApi,
   profilePassport as profilePassportApi,
   profileSocials as profileSocualsApi,
   updateProfile as updateProfileApi,
 } from '../../../../../../api/profile';
-import {
-  addRecommendation as addRecommendationApi,
-  deleteRecommendation as deleteRecommendationApi,
-} from '../../../../../../api/recommendation';
+import { addRecommendation as addRecommendationApi } from '../../../../../../api/recommendation';
 import { urlToBlob } from '../../../../../utils/blob';
+
+const updatePassportData = async (id, passportDetails) => {
+  const passportData = new FormData();
+  passportData.append('passportNumber', passportDetails?.passportNumber);
+  passportData.append('issuedBy', passportDetails?.issuedBy);
+  passportData.append('divisionCode', passportDetails?.divisionCode);
+  passportData.append('issueDate', passportDetails?.issueDate);
+  // if (passportDetails?.image) {
+  //   passportData.append('file', await urlToBlob(passportDetails.image));
+  // }
+  await profilePassportApi({ data: passportData, id });
+};
+
+const updateAchievementData = async (id, sportAchivments) => {
+  const achievementData = new FormData();
+  achievementData.append('club', sportAchivments?.club);
+  achievementData.append('team', sportAchivments?.team);
+  // if (sportAchivments?.image) {
+  //   achievementData.append('file', await urlToBlob(sportAchivments.image));
+  // }
+  await addAchievementApi({ data: achievementData, id });
+};
+
+const updateRecommendations = async (id, recommends) => {
+  if (recommends?.[0]) {
+    await addRecommendationApi({
+      data: { recommendedId: Number.parseInt(recommends[0], 10) },
+      id,
+    });
+  }
+  if (recommends?.[1]) {
+    await addRecommendationApi({
+      data: { recommendedId: Number.parseInt(recommends[1], 10) },
+      id,
+    });
+  }
+};
+
+const updateProfileSocials = async (id, socials) => {
+  await profileSocualsApi({
+    whatsappLink: socials?.whatsupLink,
+    whatsappLinkVisible: socials?.whatsupLinkVisible,
+    telegramLink: socials?.telegramLink,
+    telegramLinkVisible: socials?.telegramLinkVisible,
+    viberLink: socials?.viberLink,
+    viberLinkVisible: socials?.viberLinkVisible,
+    id,
+  });
+};
+
+const updateProfileData = async (id, fields) => {
+  await updateProfileApi({
+    name: fields?.name,
+    surname: fields?.surname,
+    country: fields?.country,
+    town: fields?.town,
+    id,
+  });
+  await updateProfileApi({
+    phone: fields?.phone,
+    id,
+  });
+};
+
+const handleAchievementData = async (oldField, fields, setFields, id) => {
+  const { sportAchivments: oldSportAchivments } = oldField;
+  const { sportAchivments: newSportAchivments } = fields;
+
+  if (oldSportAchivments.image && !newSportAchivments.image) {
+    await deleteImage({ id: oldSportAchivments.imageId });
+    setFields(prev => ({
+      ...prev,
+      sportAchivments: {
+        ...prev.sportAchivments,
+        imageId: null,
+        image: null,
+      },
+    }));
+    return;
+  }
+  const achievementData = new FormData();
+
+  achievementData.append('club', newSportAchivments?.club);
+  achievementData.append('team', newSportAchivments?.team);
+  if (newSportAchivments?.image) {
+    achievementData.append('file', await urlToBlob(newSportAchivments.image));
+  }
+  const response = await addAchievementApi({ data: achievementData, id });
+
+  setFields(prev => ({
+    ...prev,
+    team: response.data?.team,
+    club: response.data?.club,
+    imageId: response.data?.image.id,
+    image: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${response.data?.image?.url}`,
+  }));
+};
+
+const handlePassportDetails = async (oldField, fields, setFields, id) => {
+  const { passportDetails: oldPassportDetails } = oldField;
+  const { passportDetails: newPassportDetails } = fields;
+
+  if (oldPassportDetails.image && !newPassportDetails.image) {
+    await deleteImage({ id: oldPassportDetails.imageId });
+    setFields(prev => ({
+      ...prev,
+      passportDetails: {
+        ...prev.passportDetails,
+        imageId: null,
+        image: null,
+      },
+    }));
+    return;
+  }
+  const passportData = new FormData();
+
+  passportData.append('passportNumber', newPassportDetails?.passportNumber);
+  passportData.append('issuedBy', newPassportDetails?.issuedBy);
+  passportData.append('divisionCode', newPassportDetails?.divisionCode);
+  passportData.append('issueDate', newPassportDetails?.issueDate);
+  if (newPassportDetails?.image) {
+    passportData.append('file', await urlToBlob(newPassportDetails.image));
+  }
+  const response = await profilePassportApi({ data: passportData, id });
+
+  setFields(prev => ({
+    ...prev,
+    passportDetails: {
+      ...prev.passportDetails,
+      passportNumber: response.data?.passportNumber,
+      issuedBy: response.data?.issuedBy,
+      divisionCode: response.data?.divisionCode,
+      issueDate: response.data?.issueDate,
+      imageId: response.data?.image.id,
+      image: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${response.data?.image?.url}`,
+    },
+  }));
+};
 
 export const updateProfile = async (dispatch, fields, id) => {
   try {
-    const { data: profile } = id ? await getProfileIdApi({ id }) : await getProfileApi();
-
-    // REMOVING IMAGES
-    if (profile?.passportDetails?.image?.id) {
-      await deleteImage({ id: profile?.passportDetails?.image?.id });
-    }
-
-    if (profile?.sportAchivments?.image?.id) {
-      await deleteImage({ id: profile?.sportAchivments?.image?.id });
-    }
-
-    if (profile?.departure?.id) {
-      if (profile?.departure?.images?.length) {
-        await Promise.all?.(
-          profile?.departure?.images?.map(image => deleteImage({ id: image?.id })),
-        );
-      }
-    }
-
-    if (profile?.documents?.id) {
-      if (profile?.documents?.images?.length) {
-        await Promise.all?.(
-          profile?.documents?.images?.map(image => deleteImage({ id: image?.id })),
-        );
-      }
-    }
-
-    // REMOVING OTHER STUFF
-    if (profile?.recommends?.length) {
-      await Promise.all(profile?.recommends?.map?.(rec => deleteRecommendationApi({ id: rec.id })));
-    }
-
-    // UPDATING DOCUMENTS AND DEPARTMENTS
-    if (fields?.documents?.length) {
-      const formData = new FormData();
-
-      await Promise.all(
-        fields?.documents?.map?.(async (file, index) =>
-          formData.append('files', await urlToBlob(file?.src, index)),
-        ),
-      );
-
-      await addDocumentApi({ data: formData, id: profile?.id });
-    }
-
-    if (fields?.departures?.length) {
-      const formData = new FormData();
-
-      await Promise.all(
-        fields?.departures?.map?.(async (file, index) =>
-          formData.append('files', await urlToBlob(file?.src, index)),
-        ),
-      );
-
-      await addDepartureApi({ data: formData, id: profile?.id });
-    }
-
-    // UPDATING PASSPORT DATA
-    const passportData = new FormData();
-    passportData.append('passportNumber', fields?.passportDetails?.passportNumber);
-    passportData.append('issuedBy', fields?.passportDetails?.issuedBy);
-    passportData.append('divisionCode', fields?.passportDetails?.divisionCode);
-    passportData.append('issueDate', fields?.passportDetails?.issueDate);
-    if (fields?.passportDetails?.image)
-      passportData.append('file', await urlToBlob(fields?.passportDetails?.image));
-    await profilePassportApi({ data: passportData, id: profile?.id });
-
-    // UPDATING ACHIEVEMENT DATA
-    const achivmentData = new FormData();
-    achivmentData.append('club', fields?.sportAchivments?.club);
-    achivmentData.append('team', fields?.sportAchivments?.team);
-    if (fields?.sportAchivments?.image)
-      achivmentData.append('file', await urlToBlob(fields?.sportAchivments?.image));
-    await addAchievementApi({ data: achivmentData, id: profile?.id });
-
-    // UPDATING RECCOMENDATIONS
-    if (fields?.recommends?.[0])
-      await addRecommendationApi({
-        data: {
-          recommendedId: Number.parseInt(fields?.recommends?.[0], 10),
-        },
-        id: id || profile?.id,
-      });
-
-    if (fields?.recommends?.[1])
-      await addRecommendationApi({
-        data: {
-          recommendedId: Number.parseInt(fields?.recommends?.[1], 10),
-        },
-        id: id || profile?.id,
-      });
-
-    // UPDATING PROFILE SOCIALS DATA
-    await profileSocualsApi({
-      whatsappLink: fields?.socials?.whatsupLink,
-      whatsappLinkVisible: fields?.socials?.whatsupLinkVisible,
-      telegramLink: fields?.socials?.telegramLink,
-      telegramLinkVisible: fields?.socials?.telegramLinkVisible,
-      viberLink: fields?.socials?.viberLink,
-      viberLinkVisible: fields?.socials?.viberLinkVisible,
-      id: profile?.id,
-    });
-
-    // UPDATING PROFILE DATA
-    await updateProfileApi({
-      name: fields?.name,
-      surname: fields?.surname,
-      country: fields?.country,
-      town: fields?.town,
-      id: profile?.id,
-    });
-
-    await updateProfileApi({
-      phone: fields?.phone,
-      id: profile?.id,
-    });
-
-    // GETTING THE NEW PROFILE OBJECT AND PUTTING IT IN REDUX
-    await dispatch(getProfile());
+    await updatePassportData(id, fields?.passportDetails);
+    await updateAchievementData(id, fields?.sportAchivments);
+    await updateRecommendations(id, fields?.recommends);
+    await updateProfileSocials(id, fields?.socials);
+    await updateProfileData(id, fields);
   } catch {
     console.error('error');
   }
 };
+
+export { handleAchievementData, handlePassportDetails };

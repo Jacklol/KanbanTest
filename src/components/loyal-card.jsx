@@ -12,6 +12,7 @@ export const LoyalCard = ({
     ownerName,
     cardType,
     percent,
+    ownerSurname,
     logo: { logoSrc, showLogo },
   },
 }) => (
@@ -25,9 +26,10 @@ export const LoyalCard = ({
       color,
       background: bgColor,
       backgroundImage: bgImg && `url(${import.meta.env.VITE_REACT_APP_STATIC_URL}${bgImg})`,
+      border: bgImg ? '' : '1px solid black',
     }}
   >
-    {showLogo && (
+    {showLogo && logoSrc && (
       <div className="absolute left-0 top-0 z-[2] flex h-full w-full items-center justify-center overflow-hidden">
         <div
           style={{
@@ -38,13 +40,11 @@ export const LoyalCard = ({
             overflow: 'hidden',
           }}
         >
-          {logoSrc && (
-            <img
-              className="h-full w-full object-cover"
-              src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${logoSrc}`}
-              alt="avatarImage"
-            />
-          )}
+          <img
+            className="h-full w-full object-cover"
+            src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${logoSrc}`}
+            alt="avatarImage"
+          />
         </div>
       </div>
     )}
@@ -57,40 +57,42 @@ export const LoyalCard = ({
     >
       {percent || 0}%
     </p>
-    <div className="flex flex-row justify-between">
-      <div className="w-full">
-        <p
-          className="... truncate font-light"
-          style={{
-            fontSize: px(8),
-            lineHeight: px(10),
-            color: bgImg ? '#fff' : '#000',
-            width: px(85),
-          }}
-        >
-          {ownerName}
-        </p>
+    <div style={{ display: 'grid', gridTemplateRows: 'max-content max-content', gap: px(7) }}>
+      <p
+        className="... truncate font-light"
+        style={{
+          textTransform: 'uppercase',
+          fontSize: px(8),
+          lineHeight: px(8),
+          color: bgImg ? '#fff' : '#000',
+          width: px(85),
+        }}
+      >
+        {ownerName} {ownerSurname}
+      </p>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) max-content' }}>
         <p
           className="font-light"
           style={{
             fontSize: px(8),
-            lineHeight: px(10),
+            lineHeight: px(8),
             color: bgImg ? '#fff' : '#000',
           }}
         >
           {personal ? openUntill : '00/00'}
         </p>
+        <p
+          className="shrink-0 self-end font-light"
+          style={{
+            fontSize: px(8),
+            lineHeight: px(8),
+            color: bgImg ? '#fff' : '#000',
+          }}
+        >
+          {cardType}
+        </p>
       </div>
-      <p
-        className="shrink-0 self-end font-light"
-        style={{
-          fontSize: px(8),
-          lineHeight: px(10),
-          color: bgImg ? '#fff' : '#000',
-        }}
-      >
-        {cardType}
-      </p>
     </div>
   </div>
 );

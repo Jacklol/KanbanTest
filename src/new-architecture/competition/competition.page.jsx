@@ -70,15 +70,12 @@ export const CompetitionPage = () => {
   };
 
   const openReg = () => {
-    if (auth === false) {
+    if (!auth) {
       navigate('/login');
       return;
     }
 
-    if (
-      cabinet?.competitionEvents?.length > 0 &&
-      cabinet?.competitionEvents?.some(item => item.isRegistrationOpen)
-    ) {
+    if (cabinet?.competitionEvents?.length > 0) {
       navigate(`/competition/registration/${id}`);
     }
   };
@@ -182,36 +179,27 @@ export const CompetitionPage = () => {
             >
               {cabinet?.name || ''}
             </p>
-            {cabinet?.contacts?.country && (
-              <p
-                className="... overflow-hidden text-ellipsis whitespace-nowrap text-center"
-                style={{
-                  marginBottom: px(10),
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  paddingLeft: px(15),
-                  paddingRight: px(15),
-                  textAlign: 'center',
-                }}
-              >
-                <span>{cabinet?.contacts?.country || ''}</span>
-                {cabinet?.contacts?.country && cabinet?.contacts?.district && <span> / </span>}
-                <span>{cabinet?.contacts?.district || ''}</span>
-              </p>
-            )}
+            <p
+              className="... overflow-hidden text-ellipsis whitespace-nowrap text-center"
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+                paddingLeft: px(15),
+                paddingRight: px(15),
+                textAlign: 'center',
+                minHeight: px(20),
+              }}
+            >
+              <span>{cabinet?.contacts?.country || ''}</span>
+              {cabinet?.contacts?.country && cabinet?.contacts?.district && <span> / </span>}
+              <span>{cabinet?.contacts?.district || ''}</span>
+            </p>
 
             <div
               className="flex items-center justify-center"
-              style={{ gap: px(10), marginBottom: px(20) }}
+              style={{ gap: px(10), marginBottom: px(20), marginTop: px(10) }}
             >
-              <BookingButton
-                onClick={openReg}
-                disabled={
-                  cabinet?.competitionEvents?.length === 0 ||
-                  (cabinet?.competitionEvents?.length > 0 &&
-                    cabinet?.competitionEvents?.some(item => item.isRegistrationOpen) === false)
-                }
-              >
+              <BookingButton onClick={openReg} disabled={cabinet?.competitionEvents?.length === 0}>
                 Участвовать
               </BookingButton>
               <div>
@@ -703,7 +691,10 @@ export const CompetitionPage = () => {
                           </div>
                         )}
 
-                        <div className="flex justify-center" style={{ gap: px(46) }}>
+                        <div
+                          className="flex justify-center"
+                          style={{ gap: px(46), marginTop: px(9) }}
+                        >
                           {cabinet?.contacts?.whatsAppLink && (
                             <a
                               href={cabinet?.contacts?.whatsAppLink}

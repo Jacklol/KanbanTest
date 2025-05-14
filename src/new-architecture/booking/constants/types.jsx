@@ -5,6 +5,10 @@ import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import React from 'react';
 
+import RentalBoatIcon from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rental-boat';
+import RentalShipIcon from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rental-ship';
+import ShoreWithPlusIcon from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/shore-with-plus';
+
 import {
   AlcoveIcon,
   AwningIcon,
@@ -17,6 +21,7 @@ import {
   IceIcon,
 } from '../../profile/offers/components/fishing-menu/components/sector/icons';
 import { Icon } from '../../shared';
+import { LandingNetIcon } from '../components/sector/icons';
 
 export const ReservationStatus = {
   PENDING: 'PENDING', // Unpaid reservations are not displayed
@@ -47,6 +52,13 @@ export const ReservetionsTypes = {
   SPORT: 'COMPETITION',
   PAUSE: 'PAUSE',
   DEFAULT: 'DEFAULT',
+};
+
+export const ReservationsSubTypes = {
+  BLOCK: 'block',
+  START: 'start',
+  END: 'end',
+  HOUR: 'hour',
 };
 
 export const LocationTypes = {
@@ -221,13 +233,13 @@ const lurePlace = 'прикормка';
 export const PlaceTypes = {
   bridge: 'мостик',
   pontoon: 'пантон',
-  english: 'английский',
+  english: 'английский берег',
   wild: 'дикий берег',
   free: 'FREE ZONE',
   winterFromIce: 'зимняя со льда',
   bath: 'баня',
   cottage: 'коттедж',
-  safari: 'сафари',
+  safari: 'сафари - тент',
   trailer: 'вагончик',
   house: 'домик',
   ecoHouse: 'эко-домик',
@@ -311,7 +323,14 @@ export const IconsType = {
     conditionsUnInclude: [],
   },
   FREEZONEICON: {
-    icon: <Icon type={TypesIcon.FREEZONEICON} width={px(29)} height={px(28)} viewBox="0 0 29 28" />,
+    icon: (
+      <Icon
+        type={TypesIcon.FREEZONEICON}
+        width={px(24)}
+        height={px(27)}
+        viewBox="0 0 24.834 27.109"
+      />
+    ),
     type: [LocationTypes.FISHING],
     conditions: ['free'],
     conditionsUnInclude: [],
@@ -321,7 +340,7 @@ export const IconsType = {
     icon: (
       <Icon
         type={TypesIcon.COTTAGEICON}
-        width={px(47.54)}
+        width={px(35)}
         height={px(26.71)}
         viewBox="0 0 47.54 26.71"
       />
@@ -340,12 +359,7 @@ export const IconsType = {
   },
   BATHICON: {
     icon: (
-      <Icon
-        type={TypesIcon.BATHICON}
-        width={px(35.94)}
-        height={px(32.92)}
-        viewBox="0 0 35.94 32.92"
-      />
+      <Icon type={TypesIcon.BATHICON} width={px(32)} height={px(29)} viewBox="0 0 35.94 32.92" />
     ),
     type: [LocationTypes.FISHING, LocationTypes.REST],
     conditions: ['bath'],
@@ -374,20 +388,34 @@ export const IconsType = {
       />
     ),
     type: [LocationTypes.SERVICE],
-    conditions: ['boat', 'myBoat'],
+    conditions: ['myBoat'],
     conditionsUnInclude: [],
   },
-  SHIPICON: {
+  RENTBOATICON: {
     icon: (
       <Icon
-        type={TypesIcon.SHIPICON}
+        type={TypesIcon.RENTBOATICON}
         width={px(37.23)}
         height={px(30.19)}
         viewBox="0 0 37.23 30.19"
       />
     ),
     type: [LocationTypes.SERVICE],
-    conditions: ['dinghy', 'myDinghy'],
+    conditions: ['boat'],
+    conditionsUnInclude: [],
+  },
+  SHIPICON: {
+    icon: <Icon type={TypesIcon.SHIPICON} width={px(34)} height={px(30.19)} viewBox="0 0 34 18" />,
+    type: [LocationTypes.SERVICE],
+    conditions: ['myDinghy'],
+    conditionsUnInclude: [],
+  },
+  RENTSHIPICON: {
+    icon: (
+      <Icon type={TypesIcon.RENTSHIPICON} width={px(34)} height={px(30.19)} viewBox="0 0 34 18" />
+    ),
+    type: [LocationTypes.SERVICE],
+    conditions: ['dinghy'],
     conditionsUnInclude: [],
   },
   FISHMATICON: {
@@ -501,14 +529,7 @@ export const IconsType = {
     conditionsUnInclude: [],
   },
   ICEICON: {
-    icon: (
-      <Icon
-        type={TypesIcon.ICEICON}
-        width={px(29.25)}
-        height={px(31.02)}
-        viewBox="0 0 29.25 31.02"
-      />
-    ),
+    icon: <Icon type={TypesIcon.ICEICON} width={px(35)} height={px(32)} viewBox="0 0 35 32" />,
     type: [LocationTypes.FISHING],
     conditions: ['winterFromIce'],
     conditionsUnInclude: [],
@@ -583,21 +604,12 @@ export const SectorTypes = [
   },
   {
     id: 6,
-    icon: (
-      <FreeZoneIcon
-        style={{
-          height: px(31),
-          width: px(26),
-          color: '#FFFFFF',
-        }}
-        viewBox="0 0 39 47"
-      />
-    ),
+    icon: <FreeZoneIcon color={COLORS.white} />,
     title: ['Лови где', 'свободно'],
   },
   {
     id: 7,
-    icon: <Icon type={TypesIcon.SHORE} width={px(31)} height={px(29)} viewBox="0 0 31 29" />,
+    icon: <ShoreWithPlusIcon />,
     title: ['ВЫБОР ПО', 'ОБЪЕКТУ', 'Несколько', 'объектов'],
   },
   {
@@ -664,6 +676,134 @@ export const SectorTypes = [
       />
     ),
     title: ['Зимняя', 'рыбалка', 'со льда'],
+  },
+  {
+    id: 13,
+    icon: (
+      <Icon
+        type={TypesIcon.SHIPICON}
+        width={px(33.53)}
+        height={px(14.42)}
+        viewBox="0 0 33.53 14.42"
+      />
+    ),
+    title: ['Со своим', 'корабликом'],
+  },
+  {
+    id: 14,
+    icon: <RentalShipIcon width={px(33.53)} height={px(20.42)} viewBox="0 0 33.53 14.42" />,
+    title: ['Аренда', 'кораблика'],
+  },
+  {
+    id: 15,
+    icon: (
+      <Icon
+        type={TypesIcon.BOATICON}
+        width={px(37.23)}
+        height={px(30.19)}
+        viewBox="0 0 37.23 30.19"
+      />
+    ),
+    title: ['Со своей', 'лодкой'],
+  },
+  {
+    id: 16,
+    icon: <RentalBoatIcon width={px(37.23)} height={px(30.19)} viewBox="0 0 37.23 30.19" />,
+    title: ['Прокат', 'лодки'],
+  },
+  {
+    id: 17,
+    icon: (
+      <Icon
+        type={TypesIcon.FISHMATICON}
+        width={px(27.95)}
+        height={px(18.49)}
+        viewBox="0 0 27.95 18.49"
+      />
+    ),
+    title: ['Аренда мата', 'для рыбы'],
+  },
+  {
+    id: 18,
+    icon: (
+      <Icon
+        type={TypesIcon.FISHINGRODICON}
+        width={px(33.72)}
+        height={px(23.67)}
+        viewBox="0 0 33.72 23.67"
+      />
+    ),
+    title: ['Аренда', 'удилища'],
+  },
+  {
+    id: 19,
+    icon: (
+      <Icon
+        type={TypesIcon.SPINNINGICON}
+        width={px(29.05)}
+        height={px(30.99)}
+        viewBox="0 0 29.05 30.99"
+      />
+    ),
+    title: ['Аренда спиннинга'],
+  },
+  {
+    id: 20,
+    icon: <LandingNetIcon style={{ color: 'white', transform: 'rotate(-45deg)' }} />,
+    title: ['Аренда подсака'],
+  },
+  {
+    id: 21,
+    icon: (
+      <Icon
+        type={TypesIcon.CAGEICON}
+        width={px(35.54)}
+        height={px(22.4)}
+        viewBox="0 0 35.54 22.4"
+      />
+    ),
+    title: ['Садок'],
+  },
+  {
+    id: 22,
+    icon: (
+      <Icon
+        type={TypesIcon.FLOATICON}
+        width={px(32.3)}
+        height={px(30.98)}
+        viewBox="0 0 32.3 30.98"
+      />
+    ),
+    title: ['Аренда марк. поплавка'],
+  },
+  {
+    id: 23,
+    icon: (
+      <Icon
+        type={TypesIcon.INSTRUCTORICON}
+        width={px(35.54)}
+        height={px(22.4)}
+        viewBox="0 0 35.54 22.4"
+      />
+    ),
+    title: ['Инструктор'],
+  },
+  {
+    id: 24,
+    icon: (
+      <Icon
+        type={TypesIcon.GRILLICON}
+        width={px(32.3)}
+        height={px(30.98)}
+        viewBox="0 0 32.3 30.98"
+      />
+    ),
+    title: ['Аренда мангала'],
+  },
+  {
+    id: 25,
+    icon: <Icon type={TypesIcon.LUREICON} width={px(27)} height={px(24)} viewBox="0 0 27 24" />,
+    title: ['Прикормка'],
   },
 ];
 
@@ -735,7 +875,8 @@ export const Tariffs = [
         style={{
           fontSize: px(15),
           lineHeight: px(20),
-          color: '#707070',
+          color: 'white',
+          opacity: 0.5,
           fontWeight: 400,
           width: px(160),
           paddingLeft: px(10),
@@ -778,7 +919,7 @@ export const IconsTypes = [
         viewBox="0 0 24 24"
       />
     ),
-    title: ['ОФОРМЛЕНИЮ', 'Переход к оплате', 'и бронированию'],
+    title: ['ОФОРМЛЕНИЕ', 'Переход к оплате', 'и бронированию'],
   },
   {
     id: 4,

@@ -2,8 +2,17 @@
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable no-param-reassign */
 import COLORS from '@colors';
+import { getTariffPromotion } from '@helpers/booking/promotions';
 import { px } from '@utils';
+import { areIntervalsOverlapping, isWithinInterval } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
+import moment from 'moment';
 import React, { useEffect, useMemo, useState } from 'react';
+
+import { isServiceOrRestSelected } from '@/new-architecture/booking/components/sector-selection/helpers/pricesAndSalesHelper';
+import { PeriodType } from '@/new-architecture/booking/constants/types';
+import { RentBoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-boat';
+import { RentDinghyIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-dinghy';
 
 import { INITIAL_STATE } from '../../constants';
 import { ObjectLocationTypes } from '../../shared/icon-mode/object-location.type';
@@ -41,6 +50,8 @@ const orderObject = unordered =>
       return obj;
     }, {});
 
+const getSectorHeight = (isHourTariff, height) => (isHourTariff ? px(29) : height);
+
 // eslint-disable-next-line sonarjs/cognitive-complexity
 export const Sector = ({
   sector,
@@ -49,56 +60,99 @@ export const Sector = ({
   id,
   locations,
   selectedLocationId,
+  calendarData,
   isBookingStyle = false,
   disabled,
+  filterData,
 }) => {
   const [promotion, setPromotion] = useState(0);
+  const isHourTariff = filterData?.seletedTariff.type === PeriodType.HOUR;
 
   useEffect(() => {
-    const promotionArr = locations
-      ?.find(item => item.id === selectedLocationId)
-      ?.promotions?.find(item => item.sections.find(i => i.id === id))?.rates;
-    let promo = 0;
-    if (promotionArr) {
-      for (const pr of promotionArr) {
-        if (pr.isCaught && pr.caughtValue && pr.caughtValue !== '0 %') {
-          if (+pr.caughtValue.slice(0, -1) > promo) {
-            promo = pr.caughtValue.slice(0, -1);
-          }
-        }
-        if (pr.isWithNorm && pr.withNormValue && pr.withNormValue !== '0 %') {
-          if (+pr.withNormValue.slice(0, -1) > promo) {
-            promo = pr.withNormValue.slice(0, -1);
-          }
-        }
-        if (pr.isWithoutNorm && pr.withoutNormValue && pr.withoutNormValue !== '0 %') {
-          if (+pr.withoutNormValue.slice(0, -1) > promo) {
-            promo = pr.withoutNormValue.slice(0, -1);
-          }
-        }
-        if (pr.isHelp && pr.helpValue && pr.helpValue !== '0 %') {
-          if (+pr.helpValue.slice(0, -1) > promo) {
-            promo = pr.helpValue.slice(0, -1);
-          }
-        }
-        if (pr.cost && pr.cost !== '0 %') {
-          if (+pr.cost.slice(0, -1) > promo) {
-            promo = pr.cost.slice(0, -1);
-          }
-        }
-        if (pr.customRates) {
-          for (const cr of pr.customRates) {
-            if (cr.checked && cr?.value !== '0 %')
-              if (+cr.value.slice(0, -1) > promo) {
-                promo = cr?.value.slice(0, -1);
-              }
-          }
+    if (!filterData) return;
+    if (isHourTariff) {
+      const { hourPromotion } = sector;
+      setPromotion(hourPromotion || 0);
+    } else {
+      const { startDate, endDate } = calendarData;
+      const { configTariff, seletedTariff, counterHelpers } = filterData;
+      const selectedRange = seletedTariff.type;
+      const isDateSelected = !!(startDate && endDate);
+      const selectedLocation = locations?.find(item => item.id === selectedLocationId);
+      const selectedSection = selectedLocation?.promotions?.find(item =>
+        item.sections.find(i => i.id === id),
+      );
+      const { timeZone } = selectedLocation;
+      const currentPromotion = selectedSection?.rates?.find(rate => rate.type === selectedRange);
+      const { periodStart, periodEnd, objectPeriodStart, objectperiodEnd, cost } =
+        currentPromotion || {};
+      const compareStartDate = moment(startDate).startOf('day').toString();
+      const compareEndDate = moment(endDate).startOf('day').toString();
+      const comparePeriodStart = moment(toZonedTime(periodStart, timeZone))
+        .startOf('day')
+        .toString();
+      const comparePeriodEnd = moment(toZonedTime(periodEnd, timeZone)).startOf('day').toString();
+      const compareObjectPeriodStart = moment(toZonedTime(objectPeriodStart, timeZone))
+        .startOf('day')
+        .toString();
+      const compareObjectPeriodEnd = moment(toZonedTime(objectperiodEnd, timeZone))
+        .startOf('day')
+        .toString();
+      const promotionInterval = { start: comparePeriodStart, end: comparePeriodEnd };
+      let isPromotionActiveNow = areIntervalsOverlapping(
+        {
+          start: compareStartDate,
+          end: compareEndDate || compareStartDate,
+        },
+        promotionInterval,
+        { inclusive: true },
+      );
+      const isStartOfSelectedPeriodInPromotion = isWithinInterval(startDate, promotionInterval);
+      const isEndOfSelectedPeriodIsEndOfPromotion = comparePeriodEnd === compareEndDate;
+      if (!isStartOfSelectedPeriodInPromotion && isEndOfSelectedPeriodIsEndOfPromotion) {
+        isPromotionActiveNow = false;
+      }
+      const objectPromotionInterval = {
+        start: compareObjectPeriodStart,
+        end: compareObjectPeriodEnd,
+      };
+      let isObjectPromotionActiveNow = areIntervalsOverlapping(
+        { start: compareStartDate, end: compareEndDate || compareStartDate },
+        objectPromotionInterval,
+        { inclusive: true },
+      );
+      const isStartOfSelectedPeriodInObjectPromotion = isWithinInterval(
+        startDate,
+        promotionInterval,
+      );
+      const isEndOfSelectedPeriodIsEndOfObjectPromotion = comparePeriodEnd === compareEndDate;
+      if (
+        !isStartOfSelectedPeriodInObjectPromotion &&
+        isEndOfSelectedPeriodIsEndOfObjectPromotion
+      ) {
+        isObjectPromotionActiveNow = false;
+      }
+      let promo = 0;
+      if (isDateSelected && isPromotionActiveNow) {
+        const { isCaughtValue, withNorm, withoutNorm, custumTarifData } = configTariff;
+        if (currentPromotion) {
+          promo =
+            getTariffPromotion(
+              currentPromotion,
+              isCaughtValue,
+              withNorm,
+              withoutNorm,
+              custumTarifData,
+              isPromotionActiveNow,
+              isObjectPromotionActiveNow,
+              counterHelpers,
+              isServiceOrRestSelected(selectedLocation.type),
+            ) || 0;
         }
       }
+      setPromotion(promo);
     }
-
-    setPromotion(promo);
-  }, [JSON.stringify(locations), selectedLocationId]);
+  }, [JSON.stringify(locations), selectedLocationId, calendarData, isHourTariff]);
 
   const isDefault = useMemo(
     () =>
@@ -113,27 +167,29 @@ export const Sector = ({
   );
 
   const getTspanPromotion = () => {
-    if (promotion <= 9 && promotion <= 99) {
+    if (Number(promotion)) {
+      if (promotion <= 9 && promotion <= 99) {
+        return (
+          <tspan x="3" y="0">
+            {promotion}
+          </tspan>
+        );
+      }
+
+      if (promotion > 99) {
+        return (
+          <tspan x="-1" y="0">
+            {promotion}
+          </tspan>
+        );
+      }
+
       return (
-        <tspan x="3" y="0">
+        <tspan x="0" y="0">
           {promotion}
         </tspan>
       );
     }
-
-    if (promotion > 99) {
-      return (
-        <tspan x="-1" y="0">
-          {promotion}
-        </tspan>
-      );
-    }
-
-    return (
-      <tspan x="0" y="0">
-        {promotion}
-      </tspan>
-    );
   };
 
   const getTspanInterest = () => {
@@ -159,6 +215,8 @@ export const Sector = ({
       </tspan>
     );
   };
+
+  const isHourPeriodType = !!(sector?.time?.start && sector?.time?.end);
 
   const getStyleContainer = useMemo(
     () =>
@@ -207,6 +265,14 @@ export const Sector = ({
     }
   }, [isBookingStyle, active]);
 
+  const parsedPromotion = Number(promotion);
+  const isPromotionExist = !Number.isNaN(promotion) && !!parsedPromotion;
+
+  const isResultHourCard = isHourTariff && sector?.time?.start;
+  const getSectorHeightInCurrentTariff = height =>
+    isResultHourCard ? getSectorHeight(true) : getSectorHeight(false, height);
+  const sectorPaddingTopInCurrentTariff = isResultHourCard ? px(4) : px(8);
+
   return (
     <button
       type="button"
@@ -217,7 +283,7 @@ export const Sector = ({
     >
       <div style={getStyleContainer} className="relative">
         <div className="absolute" id={id} style={{ top: px(-60) }} />
-        {promotion !== 0 && (
+        {isPromotionExist && (
           <div
             style={{
               left: px(-5),
@@ -281,7 +347,7 @@ export const Sector = ({
         {sector?.place?.includes?.(ObjectLocationTypes.FREE) ? (
           <div
             style={{
-              paddingTop: px(8),
+              paddingTop: sectorPaddingTopInCurrentTariff,
               paddingBottom: px(4),
             }}
             className="flex items-center justify-center"
@@ -297,7 +363,7 @@ export const Sector = ({
         ) : sector?.place?.includes?.(ObjectLocationTypes.WINTER_FROM_ICE) ? (
           <div
             style={{
-              paddingTop: px(8),
+              paddingTop: sectorPaddingTopInCurrentTariff,
               paddingBottom: px(4),
             }}
             className="flex items-center justify-center"
@@ -305,16 +371,15 @@ export const Sector = ({
             <IceIcon
               style={{
                 width: px(35),
-                height: px(32),
+                height: getSectorHeightInCurrentTariff(px(32)),
                 color: getIconColor,
               }}
             />
           </div>
-        ) : sector?.services?.includes?.(ObjectLocationTypes.BOAT) ||
-          sector?.services?.includes?.(ObjectLocationTypes.MY_BOAT) ? (
+        ) : sector?.services?.includes?.(ObjectLocationTypes.MY_BOAT) ? (
           <div
             style={{
-              paddingTop: px(8),
+              paddingTop: sectorPaddingTopInCurrentTariff,
               paddingBottom: px(4),
             }}
             className="flex items-center justify-center"
@@ -322,16 +387,31 @@ export const Sector = ({
             <DinghyIcon
               style={{
                 width: px(53),
-                height: px(43),
+                height: getSectorHeightInCurrentTariff(px(43)),
                 color: getIconColor,
               }}
             />
           </div>
-        ) : sector?.services?.includes?.(ObjectLocationTypes.DINGHY) ||
-          sector?.services?.includes?.(ObjectLocationTypes.MY_DINGHY) ? (
+        ) : sector?.services?.includes?.(ObjectLocationTypes.BOAT) ? (
           <div
             style={{
-              paddingTop: px(8),
+              paddingTop: sectorPaddingTopInCurrentTariff,
+              paddingBottom: px(4),
+            }}
+            className="flex items-center justify-center"
+          >
+            <RentBoatIcon
+              style={{
+                width: px(53),
+                height: getSectorHeightInCurrentTariff(px(43)),
+                color: getIconColor,
+              }}
+            />
+          </div>
+        ) : sector?.services?.includes?.(ObjectLocationTypes.MY_DINGHY) ? (
+          <div
+            style={{
+              paddingTop: sectorPaddingTopInCurrentTariff,
               paddingBottom: px(4),
             }}
             className="flex items-center justify-center"
@@ -339,7 +419,23 @@ export const Sector = ({
             <BoatIcon
               style={{
                 width: px(57),
-                height: px(25),
+                height: getSectorHeightInCurrentTariff(px(25)),
+                color: getIconColor,
+              }}
+            />
+          </div>
+        ) : sector?.services?.includes?.(ObjectLocationTypes.DINGHY) ? (
+          <div
+            style={{
+              paddingTop: sectorPaddingTopInCurrentTariff,
+              paddingBottom: px(4),
+            }}
+            className="flex items-center justify-center"
+          >
+            <RentDinghyIcon
+              style={{
+                width: px(57),
+                height: getSectorHeightInCurrentTariff(px(25)),
                 color: getIconColor,
               }}
             />
@@ -347,7 +443,7 @@ export const Sector = ({
         ) : sector?.services?.includes?.(ObjectLocationTypes.FISH_MAT) ? (
           <div
             style={{
-              paddingTop: px(8),
+              paddingTop: sectorPaddingTopInCurrentTariff,
               paddingBottom: px(4),
             }}
             className="flex items-center justify-center"
@@ -355,7 +451,7 @@ export const Sector = ({
             <FishMatIcon
               style={{
                 width: px(41),
-                height: px(27),
+                height: getSectorHeightInCurrentTariff(px(27)),
                 color: getIconColor,
               }}
             />
@@ -363,7 +459,7 @@ export const Sector = ({
         ) : sector?.services?.includes?.(ObjectLocationTypes.FISHING_ROD) ? (
           <div
             style={{
-              paddingTop: px(8),
+              paddingTop: sectorPaddingTopInCurrentTariff,
               paddingBottom: px(4),
             }}
             className="flex items-center justify-center"
@@ -371,7 +467,7 @@ export const Sector = ({
             <FishingRodIcon
               style={{
                 width: px(33),
-                height: px(41),
+                height: getSectorHeightInCurrentTariff(px(41)),
                 color: getIconColor,
               }}
             />
@@ -379,7 +475,7 @@ export const Sector = ({
         ) : sector?.services?.includes?.(ObjectLocationTypes.SPINNING) ? (
           <div
             style={{
-              paddingTop: px(8),
+              paddingTop: sectorPaddingTopInCurrentTariff,
               paddingBottom: px(4),
             }}
             className="flex items-center justify-center"
@@ -387,7 +483,7 @@ export const Sector = ({
             <SpinningIcon
               style={{
                 width: px(30),
-                height: px(31),
+                height: getSectorHeightInCurrentTariff(px(31)),
                 color: getIconColor,
               }}
             />
@@ -395,7 +491,7 @@ export const Sector = ({
         ) : sector?.services?.includes?.(ObjectLocationTypes.LANDING_NET) ? (
           <div
             style={{
-              paddingTop: px(8),
+              paddingTop: sectorPaddingTopInCurrentTariff,
               paddingBottom: px(4),
             }}
             className="flex items-center justify-center"
@@ -403,7 +499,7 @@ export const Sector = ({
             <LandingNetIcon
               style={{
                 width: px(47),
-                height: px(47),
+                height: getSectorHeightInCurrentTariff(px(47)),
                 color: getIconColor,
               }}
             />
@@ -411,7 +507,7 @@ export const Sector = ({
         ) : sector?.services?.includes?.(ObjectLocationTypes.CAGE) ? (
           <div
             style={{
-              paddingTop: px(8),
+              paddingTop: sectorPaddingTopInCurrentTariff,
               paddingBottom: px(4),
             }}
             className="flex items-center justify-center"
@@ -419,7 +515,7 @@ export const Sector = ({
             <CageIcon
               style={{
                 width: px(57),
-                height: px(36),
+                height: getSectorHeightInCurrentTariff(px(36)),
                 color: getIconColor,
               }}
             />
@@ -427,7 +523,7 @@ export const Sector = ({
         ) : sector?.services?.includes?.(ObjectLocationTypes.FLOAT) ? (
           <div
             style={{
-              paddingTop: px(8),
+              paddingTop: sectorPaddingTopInCurrentTariff,
               paddingBottom: px(4),
             }}
             className="flex items-center justify-center"
@@ -435,7 +531,7 @@ export const Sector = ({
             <FloatIcon
               style={{
                 width: px(39),
-                height: px(37),
+                height: getSectorHeightInCurrentTariff(px(37)),
                 color: getIconColor,
               }}
             />
@@ -443,7 +539,7 @@ export const Sector = ({
         ) : sector?.services?.includes?.(ObjectLocationTypes.INSTRUCTOR) ? (
           <div
             style={{
-              paddingTop: px(8),
+              paddingTop: sectorPaddingTopInCurrentTariff,
               paddingBottom: px(4),
             }}
             className="flex items-center justify-center"
@@ -451,7 +547,7 @@ export const Sector = ({
             <InstructorIcon
               style={{
                 width: px(54),
-                height: px(37),
+                height: getSectorHeightInCurrentTariff(px(37)),
                 color: getIconColor,
               }}
             />
@@ -459,7 +555,7 @@ export const Sector = ({
         ) : sector?.services?.includes?.(ObjectLocationTypes.GRILL) ? (
           <div
             style={{
-              paddingTop: px(8),
+              paddingTop: sectorPaddingTopInCurrentTariff,
               paddingBottom: px(4),
             }}
             className="flex items-center justify-center"
@@ -467,7 +563,7 @@ export const Sector = ({
             <GrillIcon
               style={{
                 width: px(31),
-                height: px(32),
+                height: getSectorHeightInCurrentTariff(px(32)),
                 color: getIconColor,
               }}
             />
@@ -627,7 +723,7 @@ export const Sector = ({
             </div>
           </>
         )}
-        {sector?.time?.start && sector?.time?.end && (
+        {isHourPeriodType && (
           <div
             className="flex justify-between"
             style={{
@@ -663,7 +759,7 @@ export const Sector = ({
               bottom: px(9),
               fontSize: px(20),
               lineHeight: px(26),
-              color: sector?.discount ? COLORS.red : COLORS.blueVivid,
+              color: isPromotionExist ? COLORS.red : COLORS.blueVivid,
             }}
             className="absolute w-full text-center font-normal"
           >

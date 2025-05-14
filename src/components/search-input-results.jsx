@@ -4,9 +4,12 @@ import { SearchInputResultsItem } from '@components/search-input-results-item';
 import { SearchInputResultsNoItem } from '@components/search-input-results-no-item';
 import { px } from '@constants/Px';
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router';
 
-import { CircleButton } from '@/new-architecture/shared';
+import { CircleButton, Icon } from '@/new-architecture/shared';
+import ObjectOwnerSearchResultItem from '@/new-architecture/shared/object-search-for-owner-modal/components/search-result-item';
 import { ScrollButtonsContainer } from '@/new-architecture/shared/scroll-buttons-container/scroll-buttons-container';
+import { getReservationSubtitle } from '@/new-architecture/utils/get-sector-types';
 
 import { TypesIcon } from '../types/TypesIcon';
 
@@ -38,30 +41,53 @@ export const SearchInputResults = ({
   const { events, competitions, guides } = searchInputResults ?? {};
   const noResultsFound = () =>
     events?.length <= 0 && competitions?.length <= 0 && guides?.length <= 0;
-
+  const navigate = useNavigate();
   const [competition, setCompetition] = useState();
 
-  const renderResultItem = objectResult => {
+  const renderResultItem = (objectResult, type) => {
     if (objectResult) {
       return objectResult
         .filter(result => !result.deletedAt)
-        .map(searchInputResult => (
-          <SearchInputResultsItem
-            sport={sport}
-            key={searchInputResult.id}
-            svg={searchInputResult.svg}
-            title={searchInputResult.name}
-            location={
-              searchInputResult.event_contacts?.[0] ||
-              searchInputResult.competition_cabinet_contacts?.[0] ||
-              searchInputResult.guide_cabinet_contacts?.[0]
-            }
-            object={searchInputResult}
-            eventTypeId={searchInputResult.eventTypeId}
-            setShowSearch={setShowSearch}
-            handler={sport ? setCompetition : handler}
-          />
-        ));
+        .map(searchInputResult =>
+          type === 'reservations' ? (
+            <ObjectOwnerSearchResultItem
+              key={searchInputResult?.id}
+              title={`№: ${searchInputResult?.id}`}
+              subtitle={getReservationSubtitle(searchInputResult) ?? '-'}
+              style={{ paddingLeft: px(15), paddingRight: px(15) }}
+              Icon={
+                <Icon
+                  type={TypesIcon.BOOKING_CHEARE_BLACK_FAT}
+                  viewBox="0 0 29.008 31.983"
+                  width={px(24.13)}
+                  height={px(26.85)}
+                />
+              }
+              onClick={() =>
+                navigate(
+                  `/booking/${searchInputResult?.section?.[0]?.section.location.eventId}/reservation/${searchInputResult?.id}`,
+                )
+              }
+            />
+          ) : (
+            <SearchInputResultsItem
+              type={type}
+              sport={sport}
+              key={searchInputResult.id}
+              svg={searchInputResult.svg}
+              title={searchInputResult.name}
+              location={
+                searchInputResult.event_contacts?.[0] ||
+                searchInputResult.competition_cabinet_contacts?.[0] ||
+                searchInputResult.guide_cabinet_contacts?.[0]
+              }
+              object={searchInputResult}
+              eventTypeId={searchInputResult.eventTypeId}
+              setShowSearch={setShowSearch}
+              handler={sport ? setCompetition : handler}
+            />
+          ),
+        );
     }
     return null;
   };
@@ -84,12 +110,13 @@ export const SearchInputResults = ({
     <div className="search-input-results-container-overflow">
       <div className={`search-input-results-container ${noResultsFound() ?? 'no-items'}`}>
         {type ? (
-          renderResultItem(searchInputResults?.[type])
+          renderResultItem(searchInputResults?.[type], type)
         ) : (
           <>
-            {renderResultItem(searchInputResults?.events)}
-            {renderResultItem(searchInputResults?.guides)}
-            {renderResultItem(searchInputResults?.competitions)}
+            {renderResultItem(searchInputResults?.events, 'events')}
+            {renderResultItem(searchInputResults?.guides, 'guides')}
+            {renderResultItem(searchInputResults?.competitions, 'competitions')}
+            {renderResultItem(searchInputResults?.reservations, 'reservations')}
             {sport && renderResultItem(searchInputResults)}
           </>
         )}

@@ -3,7 +3,8 @@
 /* eslint-disable no-unused-expressions */
 /* eslint-disable unicorn/no-array-callback-reference */
 /* eslint-disable no-restricted-syntax */
-import { addMinutes, differenceInMinutes, format, isEqual } from 'date-fns';
+import { addMinutes, differenceInMinutes, format, isEqual, set, startOfDay } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useDeepCompareMemo } from 'use-deep-compare';
 
@@ -14,15 +15,6 @@ import clockCircleImage from './assets/clock-circle.png';
 import clockCircleImageBlue from './assets/clock-crc.png';
 import { ClockFace, ReservationPin } from './components';
 
-const polarToCartesian = (centerX, centerY, radius, angleInDegrees) => {
-  const angleInRadians = ((angleInDegrees - 90) * Math.PI) / 180;
-
-  return {
-    x: centerX + radius * Math.cos(angleInRadians),
-    y: centerY + radius * Math.sin(angleInRadians),
-  };
-};
-
 const Point = ({ angle, color = '#39CA1C', distance = 1, radius, innerRadius = 7.5, x, y }) => (
   <circle
     r={innerRadius}
@@ -32,28 +24,62 @@ const Point = ({ angle, color = '#39CA1C', distance = 1, radius, innerRadius = 7
   />
 );
 
-const Arc = ({ startAngle, endAngle: defaultEndAngle, color = '#39CA1C', startPoint }) => {
+const Arc = ({ startAngle, endAngle: inputEndAngle, color = '#39CA1C', startPoint }) => {
   const x = 123;
   const y = 123;
   const radius = 115;
 
-  const endAngle = useMemo(
-    () => (startAngle > defaultEndAngle ? defaultEndAngle + 360 : defaultEndAngle),
-    [startAngle, defaultEndAngle],
-  );
+  let endAngle = inputEndAngle;
+  if (endAngle < startAngle) {
+    endAngle += 360;
+  }
+  const totalAngle = endAngle - startAngle;
 
-  const path = useMemo(() => {
-    const start = polarToCartesian(x, y, radius, endAngle);
-    const end = polarToCartesian(x, y, radius, startAngle);
+  const polarToCartesian = (centerX, centerY, r, angleInDegrees) => {
+    const angleInRadians = ((angleInDegrees - 90) * Math.PI) / 180;
+    return {
+      x: centerX + r * Math.cos(angleInRadians),
+      y: centerY + r * Math.sin(angleInRadians),
+    };
+  };
 
-    const largeArcFlag = endAngle - startAngle <= 180 ? '0' : '1';
+  const createArcPath = (from, to) => {
+    const startCoord = polarToCartesian(x, y, radius, to);
+    const endCoord = polarToCartesian(x, y, radius, from);
+    const sweepFlag = to - from <= 180 ? '0' : '1';
+    return `M ${startCoord.x} ${startCoord.y} A ${radius} ${radius} 0 ${sweepFlag} 0 ${endCoord.x} ${endCoord.y}`;
+  };
 
-    return ['M', start.x, start.y, 'A', radius, radius, 0, largeArcFlag, 0, end.x, end.y].join(' ');
-  }, [startAngle, endAngle, radius]);
-
+  if (totalAngle <= 360) {
+    const path = createArcPath(startAngle, endAngle);
+    return (
+      <>
+        <path stroke={color} strokeWidth="15" d={path} fill="none" />
+        {startPoint && (
+          <Point
+            angle={startAngle}
+            color={color}
+            x={x}
+            y={y}
+            distance={0.88}
+            radius={radius}
+            innerRadius={6}
+          />
+        )}
+      </>
+    );
+  }
+  const firstArcEnd = startAngle + 180;
+  const secondArcEnd = startAngle + 360;
+  const extraArcEnd = endAngle;
+  const path1 = createArcPath(startAngle, firstArcEnd);
+  const path2 = createArcPath(firstArcEnd, secondArcEnd);
+  const extraPath = createArcPath(secondArcEnd, extraArcEnd);
   return (
     <>
-      <path stroke={color} strokeWidth="15" d={path} fill="none" />
+      <path stroke={color} strokeWidth="15" d={path1} fill="none" />
+      <path stroke={color} strokeWidth="15" d={path2} fill="none" />
+      <path stroke={color} strokeWidth="15" d={extraPath} fill="none" />
       {startPoint && (
         <Point
           angle={startAngle}
@@ -69,36 +95,50 @@ const Arc = ({ startAngle, endAngle: defaultEndAngle, color = '#39CA1C', startPo
   );
 };
 
-const TimeArc = ({ start = 0, end = 0, time = 0, gothicPeriod = 0, overtimePeriod = 0 }) => {
-  const [timeStartAngle, timeEndAngle] = useMemo(
-    () => [(start / 2) % 360, (((start + time > end ? end : start + time) / 2) % 360) - 4],
-    [start, time, end],
-  );
+const TimeArc = ({ start, end, time = 0, gothicPeriod = 0, overtimePeriod = 0 }) => {
+  const {
+    timeStartAngle,
+    timeEndAngle,
+    gothicStartAngle,
+    gothicEndAngle,
+    overtimeStartAngle,
+    overtimeEndAngle,
+  } = useMemo(() => {
+    const anglePerMinute = 0.5;
+    const rawStartMinutes = start.getHours() * 60 + start.getMinutes();
+    const startMinutes = rawStartMinutes % 720;
+    let diff = differenceInMinutes(end, start);
 
-  const [gothicStartAngle, gothicEndAngle] = useMemo(
-    () => [
-      timeEndAngle,
-      (((start + time > end + gothicPeriod ? end + gothicPeriod : start + time) / 2) % 360) - 4,
-    ],
-    [timeEndAngle, start, time, end, gothicPeriod],
-  );
+    if (diff < 0) diff += 24 * 60;
+    const endMinutes = startMinutes + diff;
 
-  const [overtimeStartAngle, overtimeEndAngle] = useMemo(
-    () => [
-      gothicEndAngle,
-      (((start + time > end + gothicPeriod + overtimePeriod
-        ? end + gothicPeriod + overtimePeriod
-        : start + time) /
-        2) %
-        360) -
-        4,
-    ],
-    [gothicEndAngle, start, time, end, overtimePeriod],
-  );
+    const effectiveTimeMinutes = Math.min(startMinutes + time, endMinutes);
 
-  if (time <= 0) {
-    return null;
-  }
+    const tStart = startMinutes * anglePerMinute;
+    const tEnd = effectiveTimeMinutes * anglePerMinute;
+
+    const gothicEffectiveTimeMinutes = Math.min(startMinutes + time, endMinutes + gothicPeriod);
+    const gStart = tEnd;
+    const gEnd = gothicEffectiveTimeMinutes * anglePerMinute;
+
+    const overtimeEffectiveTimeMinutes = Math.min(
+      startMinutes + time,
+      endMinutes + gothicPeriod + overtimePeriod,
+    );
+    const oStart = gEnd;
+    const oEnd = overtimeEffectiveTimeMinutes * anglePerMinute;
+
+    return {
+      timeStartAngle: tStart,
+      timeEndAngle: tEnd,
+      gothicStartAngle: gStart,
+      gothicEndAngle: gEnd,
+      overtimeStartAngle: oStart,
+      overtimeEndAngle: oEnd,
+    };
+  }, [start, time, end, gothicPeriod, overtimePeriod]);
+
+  if (time <= 0 && gothicPeriod <= 0 && overtimePeriod <= 0) return null;
 
   return (
     <svg
@@ -106,30 +146,27 @@ const TimeArc = ({ start = 0, end = 0, time = 0, gothicPeriod = 0, overtimePerio
       viewBox="0 0 246 246"
       xmlns="http://www.w3.org/2000/svg"
       className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transform"
-      style={{
-        width: px(246),
-        height: px(246),
-      }}
+      style={{ width: px(246), height: px(246) }}
     >
-      {typeof timeStartAngle === 'number' && typeof timeEndAngle === 'number' ? (
+      {typeof timeStartAngle === 'number' && typeof timeEndAngle === 'number' && (
         <Arc startAngle={timeStartAngle} endAngle={timeEndAngle} color="#39CA1C" startPoint />
-      ) : null}
-      {typeof gothicStartAngle === 'number' && typeof gothicEndAngle === 'number' ? (
+      )}
+      {typeof gothicStartAngle === 'number' && typeof gothicEndAngle === 'number' && (
         <Arc startAngle={gothicStartAngle} endAngle={gothicEndAngle} color="#05FCDD" />
-      ) : null}
-      {typeof overtimeStartAngle === 'number' && typeof overtimeEndAngle === 'number' ? (
+      )}
+      {typeof overtimeStartAngle === 'number' && typeof overtimeEndAngle === 'number' && (
         <Arc startAngle={overtimeStartAngle} endAngle={overtimeEndAngle} color="#EA0A0A" />
-      ) : null}
+      )}
 
-      {typeof overtimeEndAngle === 'number' ? (
+      {typeof overtimeEndAngle === 'number' && (
         <Point angle={overtimeEndAngle} color="#EA0A0A" x={123} y={123} radius={115} />
-      ) : null}
-      {typeof gothicEndAngle === 'number' ? (
+      )}
+      {typeof gothicEndAngle === 'number' && (
         <Point angle={gothicEndAngle} color="#05FCDD" x={123} y={123} radius={115} />
-      ) : null}
-      {typeof timeEndAngle === 'number' ? (
+      )}
+      {typeof timeEndAngle === 'number' && (
         <Point angle={timeEndAngle} color="#39CA1C" x={123} y={123} radius={115} />
-      ) : null}
+      )}
     </svg>
   );
 };
@@ -141,31 +178,32 @@ export const Clock = React.memo(
     single,
     status,
     circle = false,
-    endTime,
+    zonedEndTime,
     hourOvertimePayment = 0,
-    ...props
+    date,
   }) => {
     const [selectedToShow, setSelectedToShow] = useState(null);
     const [reservationTime, setReservationTime] = useState(null);
 
-    const date = useMemo(
-      () => noTime(props?.date ?? new Date()),
-      [props?.date?.getFullYear?.(), props?.date?.getMonth?.(), props?.date?.getDate?.()],
-    );
+    const ISOToZonedTime = (d, tz) => (tz ? toZonedTime(d, tz) : new Date(d));
+
+    const today = new Date();
+    const selectedDate = date ?? today;
 
     const isReservationDelayed = reservation => {
-      const now = new Date();
+      const zonedToday = ISOToZonedTime(today, reservation.timeZone);
+      const zonedEndDate = ISOToZonedTime(reservation.endDate, reservation.timeZone);
+      const zonedSelectedDate = noTime(ISOToZonedTime(selectedDate, reservation.timeZone));
+
+      const totalEndDate = addMinutes(zonedEndDate, reservation?.gothicPeriod ?? 0);
 
       return (
         differenceInMinutes(
-          new Date(
-            date.getFullYear(),
-            date.getMonth(),
-            date.getDate(),
-            now.getHours(),
-            now.getMinutes(),
-          ),
-          addMinutes(reservation?.endDate, reservation?.gothicPeriod ?? 0),
+          set(zonedSelectedDate, {
+            hours: zonedToday.getHours(),
+            minutes: zonedToday.getMinutes(),
+          }),
+          totalEndDate,
         ) > 0
       );
     };
@@ -174,35 +212,72 @@ export const Clock = React.memo(
       if (single) return [[], [], []];
 
       const reservationsByTime = reservations.reduce((acc, reservation) => {
-        const startKey = format(reservation.startDate, 'hh:mm');
-        const endKey = format(reservation.endDate, 'hh:mm');
-        acc[startKey] = [...(acc[startKey] || []), reservation];
-        acc[endKey] = [...(acc[endKey] || []), reservation];
+        const { startDate, endDate, timeZone } = reservation;
+
+        const zonedStartDate = ISOToZonedTime(startDate, timeZone);
+        const zonedEndDate = ISOToZonedTime(endDate, timeZone);
+        const zonedSelectedDate = noTime(ISOToZonedTime(selectedDate, timeZone));
+        const zonedEndKey = format(zonedEndDate, 'HH:mm');
+        const zonedStartKey = format(zonedStartDate, 'HH:mm');
+
+        if (isEqual(startOfDay(zonedStartDate), startOfDay(zonedEndDate))) {
+          acc[zonedEndKey] = [...(acc[zonedEndKey] || []), reservation];
+          acc[zonedStartKey] = [...(acc[zonedStartKey] || []), reservation];
+        } else if (isEqual(zonedSelectedDate, startOfDay(zonedEndDate))) {
+          acc[zonedEndKey] = [...(acc[zonedEndKey] || []), reservation];
+        } else {
+          acc[zonedStartKey] = [...(acc[zonedStartKey] || []), reservation];
+        }
+
         return acc;
       }, {});
 
       return Object.entries(reservationsByTime).reduce(
-        (acc, [time, r]) => {
-          const timeReservationsIn = r.filter(
-            reservation =>
-              format(reservation.startDate, 'hh:mm') === time &&
-              isEqual(noTime(date), noTime(reservation.startDate)),
-          );
-          const timeReservationsOut = r.filter(
-            reservation =>
-              format(reservation.endDate, 'hh:mm') === time &&
-              isEqual(noTime(date), noTime(reservation.endDate)),
-          );
+        (acc, [time, reservs]) => {
+          const timeReservationsIn = reservs
+            .filter(reservation => {
+              const { startDate, endDate, timeZone } = reservation;
+              const zonedStartDate = ISOToZonedTime(startDate, timeZone);
+              const zonedEndDate = ISOToZonedTime(endDate, timeZone);
+              const zonedSelectedDate = noTime(ISOToZonedTime(selectedDate, timeZone));
+
+              return format(zonedStartDate, 'HH:mm') === time &&
+                isEqual(startOfDay(zonedStartDate), startOfDay(zonedEndDate))
+                ? isEqual(zonedSelectedDate, startOfDay(zonedStartDate)) &&
+                    isEqual(zonedSelectedDate, startOfDay(zonedEndDate))
+                : format(zonedStartDate, 'HH:mm') === time &&
+                    zonedSelectedDate >= noTime(zonedStartDate) &&
+                    zonedSelectedDate <= noTime(zonedEndDate);
+            })
+            .map(reserv => ({
+              ...reserv,
+              out: false,
+              delayed: !!reserv.delay,
+            }));
+
+          const timeReservationsOut = reservs
+            .filter(reservation => {
+              const zonedEndDate = ISOToZonedTime(reservation.endDate, reservation.timeZone);
+              const zonedSelectedDate = noTime(ISOToZonedTime(selectedDate, reservation.timeZone));
+
+              return (
+                format(zonedEndDate, 'HH:mm') === time &&
+                isEqual(zonedSelectedDate, noTime(zonedEndDate))
+              );
+            })
+            .map(reserv => ({
+              ...reserv,
+              out: true,
+              delayed: isReservationDelayed(reserv),
+            }));
 
           if (timeReservationsOut?.length) {
             acc[2].push({
               time,
               reservations: timeReservationsOut,
-              out: true,
               image: timeReservationsOut?.[0]?.avatar,
               text: timeReservationsOut?.[0]?.name?.[0]?.toUpperCase?.(),
               number: timeReservationsOut.length,
-              delayed: timeReservationsOut.some(reservation => isReservationDelayed(reservation)),
             });
           }
 
@@ -210,11 +285,9 @@ export const Clock = React.memo(
             acc[1].push({
               time,
               reservations: timeReservationsIn,
-              out: false,
               image: timeReservationsIn?.[0]?.avatar,
               text: timeReservationsIn?.[0]?.name?.[0]?.toUpperCase?.(),
               number: timeReservationsIn.length,
-              delayed: timeReservationsIn.some(reservation => !!reservation.delay),
             });
           }
 
@@ -224,22 +297,11 @@ export const Clock = React.memo(
             acc[0].push({
               time,
               reservations: timeReservations,
-              out:
-                timeReservations.length === 1 &&
-                format(timeReservations[0].endDate, 'hh:mm') === time,
               image: timeReservations?.[0]?.avatar,
               text: timeReservations?.[0]?.name?.[0]?.toUpperCase?.(),
               number: timeReservations.length,
-              delayed: timeReservations.some(reservation =>
-                timeReservations.length > 1
-                  ? !!reservation.delay || isReservationDelayed(reservation)
-                  : format(timeReservations[0].endDate, 'hh:mm') === time
-                    ? isReservationDelayed(timeReservations[0])
-                    : !!timeReservations[0].delay,
-              ),
             });
           }
-
           return acc;
         },
         [[], [], []],
@@ -261,65 +323,54 @@ export const Clock = React.memo(
       [reservations, single],
     );
 
-    const reservationStartDate = useMemo(
-      () => reservation?.startDate?.getHours() * 60 + reservation?.startDate?.getMinutes(),
-      [reservation?.startDate],
-    );
-
-    const reservationEndDate = useMemo(
-      () => reservation?.endDate?.getHours() * 60 + reservation?.endDate?.getMinutes(),
-      [reservation?.endDate],
-    );
+    const zonedReservationStartDate = ISOToZonedTime(reservation?.startDate, reservation?.timeZone);
+    const zonedReservationEndDate = ISOToZonedTime(reservation?.endDate, reservation?.timeZone);
 
     const handleSetReservationTime = useCallback(() => {
-      const now = new Date();
+      if (zonedReservationStartDate) {
+        const zonedToday = ISOToZonedTime(today, reservation?.timeZone);
 
-      const difference = differenceInMinutes(
-        new Date(
-          date.getFullYear(),
-          date.getMonth(),
-          date.getDate(),
-          now.getHours(),
-          now.getMinutes(),
-        ),
-        reservation?.startDate,
-      );
+        const diff = differenceInMinutes(zonedToday, zonedReservationStartDate);
 
-      setReservationTime(difference);
-    }, [date, reservation]);
+        setReservationTime(diff);
+      }
+    }, [zonedReservationStartDate, today, reservation?.timeZone]);
 
     useEffect(() => {
-      let intervalId;
+      if (!single) return;
 
-      if (single) {
-        handleSetReservationTime();
-        intervalId = setInterval(() => {
-          handleSetReservationTime();
-        }, 1000);
-      }
+      handleSetReservationTime();
+      const intervalId = setInterval(handleSetReservationTime, 60_000);
 
-      return () => clearInterval(intervalId);
-    }, [reservation]);
+      () => {
+        clearInterval(intervalId);
+      };
+    }, [single, handleSetReservationTime]);
 
     const [reservationOvertime, overtimePayment] = useMemo(() => {
-      if (!reservation) {
-        return [0, 0];
+      if (!reservation) return [0, 0];
+
+      if (ReservationStatus.COMPLETE === status) {
+        return [Number(reservation.checkoutDelayTime), reservation.penalty];
       }
 
-      const overtime = differenceInMinutes(
-        addMinutes(reservation.startDate, reservationTime),
-        addMinutes(reservation.endDate, reservation.gothicPeriod ?? 0),
+      const zonedCurrentStart = addMinutes(zonedReservationStartDate, reservationTime);
+
+      const zonedGothicEnd = addMinutes(zonedReservationEndDate, reservation.gothicPeriod ?? 0);
+      const overtimeMinutesDiff = differenceInMinutes(zonedCurrentStart, zonedGothicEnd);
+      const appliedOvertimeMinutes =
+        overtimeMinutesDiff > 0 ? Math.min(overtimeMinutesDiff, reservation.overtimePeriod) : 0;
+
+      const maxOvertimePayment = Math.min(
+        reservation?.objectCheckoutTimeLimit,
+        appliedOvertimeMinutes,
       );
-
-      const value =
-        overtime > 0
-          ? overtime > reservation.overtimePeriod
-            ? reservation.overtimePeriod
-            : overtime
-          : 0;
-
-      return [Math.ceil(value), value ? Math.ceil(hourOvertimePayment * (value / 60)) : 0];
-    }, [reservation, reservationTime]);
+      const overtime = Math.ceil(appliedOvertimeMinutes);
+      const penalty = appliedOvertimeMinutes
+        ? Math.ceil(hourOvertimePayment * (maxOvertimePayment / 60))
+        : 0;
+      return [overtime, penalty];
+    }, [reservation, reservationTime, hourOvertimePayment]);
 
     const showDate = useMemo(
       () =>
@@ -328,6 +379,37 @@ export const Clock = React.memo(
         (status === ReservationStatus.CONFIRMED && reservationTime < 0),
       [status, reservationTime],
     );
+
+    const filteredReservationsCount = useMemo(() => {
+      const list =
+        selectedToShow === 'in'
+          ? reservationsIn
+          : selectedToShow === 'out'
+            ? reservationsOut
+            : [...reservationsOut, ...reservationsIn];
+
+      return list.filter(listReservation => {
+        if (selectedToShow === 'in') return Boolean(listReservation.delay);
+        if (selectedToShow === 'out') return isReservationDelayed(listReservation);
+        return listReservation.out
+          ? isReservationDelayed(listReservation)
+          : Boolean(listReservation.delay);
+      }).length;
+    }, [selectedToShow, reservationsIn, reservationsOut, isReservationDelayed]);
+
+    const selectedPins = useMemo(() => {
+      switch (selectedToShow) {
+        case 'in': {
+          return pinsIn;
+        }
+        case 'out': {
+          return pinsOut;
+        }
+        default: {
+          return pins;
+        }
+      }
+    }, [selectedToShow, pins, pinsIn, pinsOut]);
 
     return (
       <div
@@ -338,7 +420,7 @@ export const Clock = React.memo(
         className="relative"
       >
         <ClockFace />
-        {single === false || showDate === true ? (
+        {(!single || showDate) && (
           <img
             className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transform"
             style={{
@@ -348,11 +430,11 @@ export const Clock = React.memo(
             src={circle === true ? clockCircleImageBlue : clockCircleImage}
             alt="clock-circle"
           />
-        ) : null}
-        {(selectedToShow === 'in' ? pinsIn : selectedToShow === 'out' ? pinsOut : pins).map(pin => (
-          <ReservationPin key={pin.time} {...pin} onClick={() => onPinClick && onPinClick(pin)} />
+        )}
+        {selectedPins.map(pin => (
+          <ReservationPin key={pin.time} {...pin} onClick={() => onPinClick?.(pin)} />
         ))}
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transform">
+        <div className="absolute left-1/2  -translate-x-1/2  transform" style={{ top: px(94) }}>
           <div
             className="flex"
             style={{
@@ -398,7 +480,7 @@ export const Clock = React.memo(
                     marginBottom: px(8),
                   }}
                 >
-                  {format(reservation.startDate, 'HH:mm')}
+                  {zonedReservationStartDate && format(zonedReservationStartDate, 'HH:mm')}
                 </span>
               )}
               {!single && (
@@ -438,7 +520,7 @@ export const Clock = React.memo(
                       opacity: overtimePayment ? 1 : 0.5,
                     }}
                   >
-                    {reservation?.penaltyPaymentDate ? 0 : overtimePayment}
+                    {reservation?.penaltyPaymentDate ? 0 : overtimePayment ?? 0}
                   </span>
                   &nbsp;
                   <span
@@ -455,7 +537,7 @@ export const Clock = React.memo(
               )}
               {single && showDate && (
                 <span
-                  className="text-right font-light uppercase leading-none text-[#05FCDD] opacity-50"
+                  className="text-right font-normal uppercase leading-none text-[#05FCDD] opacity-50"
                   style={{
                     fontSize: px(6),
                     letterSpacing: px(1.3),
@@ -473,7 +555,7 @@ export const Clock = React.memo(
                     fontWeight: 300,
                   }}
                 >
-                  {format(reservation?.startDate, 'dd.LL.yy')}
+                  {zonedReservationStartDate && format(zonedReservationStartDate, 'dd.LL.yy')}
                 </span>
               )}
             </div>
@@ -516,7 +598,8 @@ export const Clock = React.memo(
                     marginBottom: px(8),
                   }}
                 >
-                  {format(endTime || reservation.endDate, 'HH:mm')}
+                  {zonedReservationEndDate &&
+                    format(zonedEndTime ?? zonedReservationEndDate, 'HH:mm')}
                 </span>
               )}
               {!single && (
@@ -531,7 +614,7 @@ export const Clock = React.memo(
                 />
               )}
               <span
-                className="font-light uppercase leading-none text-[#05FCDD] opacity-50"
+                className="font-normal uppercase leading-none text-[#05FCDD] opacity-50"
                 style={{
                   fontSize: px(6),
                   letterSpacing: px(1.3),
@@ -555,20 +638,7 @@ export const Clock = React.memo(
                     opacity: selectedToShow === null ? 0.5 : 1,
                   }}
                 >
-                  {
-                    (selectedToShow === 'in'
-                      ? reservationsIn
-                      : selectedToShow === 'out'
-                        ? reservationsOut
-                        : reservations
-                    ).filter(r =>
-                      selectedToShow === 'in'
-                        ? !!r.delay
-                        : selectedToShow === 'out'
-                          ? isReservationDelayed(r)
-                          : !!r.delay || isReservationDelayed(r),
-                    ).length
-                  }
+                  {filteredReservationsCount}
                 </span>
               )}
               {reservation && !showDate && (
@@ -604,7 +674,7 @@ export const Clock = React.memo(
                       opacity: reservationOvertime % 60 > 0 ? 1 : 0.5,
                     }}
                   >
-                    {reservationOvertime % 60}
+                    {String(reservationOvertime % 60).padStart(2, '0')}
                   </span>
                   &nbsp;
                   <span
@@ -627,7 +697,7 @@ export const Clock = React.memo(
                     fontWeight: 300,
                   }}
                 >
-                  {format(reservation?.endDate, 'dd.LL.yy')}
+                  {zonedReservationEndDate && format(zonedReservationEndDate, 'dd.LL.yy')}
                 </span>
               )}
             </div>
@@ -637,12 +707,11 @@ export const Clock = React.memo(
         status !== ReservationStatus.CANCELLED &&
         status !== ReservationStatus.REJECTED ? (
           <TimeArc
-            start={reservationStartDate}
-            end={reservationEndDate}
+            start={zonedReservationStartDate}
+            end={zonedReservationEndDate}
             time={reservationTime}
             gothicPeriod={reservation.gothicPeriod}
-            overtime={reservationOvertime}
-            overtimePeriod={reservation.overtimePeriod}
+            overtimePeriod={reservationOvertime}
           />
         ) : null}
       </div>
