@@ -434,8 +434,8 @@ export const Sector = ({
           >
             <RentDinghyIcon
               style={{
-                width: px(57),
-                height: getSectorHeightInCurrentTariff(px(25)),
+                width: px(60),
+                height: getSectorHeightInCurrentTariff(px(29)),
                 color: getIconColor,
               }}
             />
