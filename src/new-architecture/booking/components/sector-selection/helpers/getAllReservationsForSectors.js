@@ -52,6 +52,7 @@ const getReservationsForSector = (
   currentReservations = addReservationForSectorOpeningAndClosingAndBlock(
     currentReservations,
     sector,
+    locationSelected,
     timeZone,
   );
 

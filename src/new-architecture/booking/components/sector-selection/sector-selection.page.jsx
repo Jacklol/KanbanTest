@@ -1886,6 +1886,7 @@ export const SectorSelection = () => {
       let otherReservations = addReservationForSectorOpeningAndClosingAndBlock(
         [],
         selectedSector,
+        locationSelected,
         timeZone,
       );
       otherReservations = addReservationIfTodayTariffEnded(
