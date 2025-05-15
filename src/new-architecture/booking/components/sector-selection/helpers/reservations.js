@@ -118,43 +118,54 @@ const addGapForHourTariff = (reservations, currentTariff) => {
   return reservations;
 };
 
-const addReservationForSectorOpeningAndClosingAndBlock = (reservations = [], sector, timeZone) => {
+const addReservationForSectorOpeningAndClosingAndBlock = (
+  reservations = [],
+  sector,
+  locationSelected,
+  timeZone,
+) => {
   const newReservations = [...reservations];
   const todayInObjectTime = toZonedTime(new Date(), timeZone);
-  const { sectionAllowance } = sector || {};
-  const parsedOpenStart = toZonedTime(sectionAllowance?.openStart, timeZone);
-  const parsedOpenEnd = toZonedTime(sectionAllowance?.openEnd, timeZone);
-  const parsedBlockStart = toZonedTime(sectionAllowance?.blockStart, timeZone);
-  const parsedBlockEnd = toZonedTime(sectionAllowance?.blockEnd, timeZone);
-  if (sectionAllowance?.isOpen) {
-    newReservations?.push(
-      {
+  const { sectionAllowance: rawSectionAllowance } = sector || {};
+  const sectionAllowanceId = rawSectionAllowance?.id;
+  const sectionAllowance = locationSelected?.allowanceSectionGroups.find(
+    allowanceGroup => sectionAllowanceId === allowanceGroup.id,
+  );
+  if (sectionAllowance) {
+    const parsedOpenStart = toZonedTime(sectionAllowance?.openStart, timeZone);
+    const parsedOpenEnd = toZonedTime(sectionAllowance?.openEnd, timeZone);
+    const parsedBlockStart = toZonedTime(sectionAllowance?.blockStart, timeZone);
+    const parsedBlockEnd = toZonedTime(sectionAllowance?.blockEnd, timeZone);
+    if (sectionAllowance?.isOpen) {
+      newReservations?.push(
+        {
+          id: sector?.id,
+          sector: sector.number,
+          startDate: subDays(todayInObjectTime, 1).toString(),
+          endDate: subDays(parsedOpenStart, 1).toString(),
+          type: ReservetionsTypes.DEFAULT,
+          subType: ReservationsSubTypes.START,
+        },
+        {
+          id: sector?.id,
+          sector: sector.number,
+          startDate: parsedOpenEnd.toString(),
+          endDate: addYears(todayInObjectTime, 3).toString(),
+          type: ReservetionsTypes.DEFAULT,
+          subType: ReservationsSubTypes.END,
+        },
+      );
+    }
+    if (sectionAllowance?.isBlocked) {
+      newReservations?.push({
         id: sector?.id,
         sector: sector.number,
-        startDate: subDays(todayInObjectTime, 1).toString(),
-        endDate: subDays(parsedOpenStart, 1).toString(),
+        startDate: parsedBlockStart.toString(),
+        endDate: parsedBlockEnd.toString(),
         type: ReservetionsTypes.DEFAULT,
-        subType: ReservationsSubTypes.START,
-      },
-      {
-        id: sector?.id,
-        sector: sector.number,
-        startDate: parsedOpenEnd.toString(),
-        endDate: addYears(todayInObjectTime, 3).toString(),
-        type: ReservetionsTypes.DEFAULT,
-        subType: ReservationsSubTypes.END,
-      },
-    );
-  }
-  if (sectionAllowance?.isBlocked) {
-    newReservations?.push({
-      id: sector?.id,
-      sector: sector.number,
-      startDate: parsedBlockStart.toString(),
-      endDate: parsedBlockEnd.toString(),
-      type: ReservetionsTypes.DEFAULT,
-      subType: ReservationsSubTypes.BLOCK,
-    });
+        subType: ReservationsSubTypes.BLOCK,
+      });
+    }
   }
   return newReservations;
 };
