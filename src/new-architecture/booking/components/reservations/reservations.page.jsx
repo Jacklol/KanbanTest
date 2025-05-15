@@ -465,6 +465,7 @@ export const ReservationPages = () => {
       endTime={null}
       onChange={value => setCalendarData(value)}
       horizontal={horizontal}
+      isUserReservationsPage
     />
   );
 

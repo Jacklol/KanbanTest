@@ -2,6 +2,7 @@ import {
   addDays,
   areIntervalsOverlapping,
   getDay,
+  isAfter,
   isEqual,
   isSameDay,
   isValid,
@@ -165,9 +166,7 @@ const isDayDisabledForAnyTariffExceptHour = (
           areIntervalsOverlapping(
             { start: selectedStartDateWithoutTime, end: selectedEndDateWithoutTime },
             eventInterval,
-          ) ||
-          isSameDay(selectedStartDateWithoutTime, eventInterval.start) ||
-          isSameDay(selectedEndDateWithoutTime, eventInterval.start)
+          ) || isSameDay(selectedStartDateWithoutTime, eventInterval.start)
         );
       }
       return areIntervalsOverlapping(selectedInterval, eventInterval);
