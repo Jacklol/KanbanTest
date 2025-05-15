@@ -91,6 +91,7 @@ export const Calendar = ({
   endTimeForHourTariff,
   weekendDaysPaddingTop,
   weekendDaysPaddingBottom,
+  isUserReservationsPage = false,
 }) => {
   const wrapperRef = useRef(null);
   const [monthsSwiper, setMonthsSwiper] = useState(null);
@@ -101,9 +102,9 @@ export const Calendar = ({
 
   useEffect(() => {
     if (value?.startDate) setStartDate(noTime(value?.startDate));
-    else setStartDate(null);
+    else if (isUserReservationsPage) setStartDate(null);
     if (value?.endDate) setEndDate(noTime(value?.endDate));
-    else setEndDate(null);
+    else if (isUserReservationsPage) setEndDate(null);
   }, [
     value?.startDate?.getDate?.(),
     value?.startDate?.getMonth?.(),
