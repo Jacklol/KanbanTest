@@ -21,6 +21,28 @@ export const ObjectOffersSectors = ({ sectors, setCurrentSector }) => {
     }
   };
 
+  const getSortKey = val => {
+    const match = val.match(/^([^\d]+)?(\d+)?(.*)?$/);
+    const prefix = match?.[1] || '';
+    const number = match?.[2] ? Number.parseInt(match[2], 10) : null;
+    const suffix = match?.[3] || '';
+    return { prefix, number, suffix };
+  };
+  const sortedSectors = [...(sectors ?? [])].sort((a, b) => {
+    const aKey = getSortKey(a.number);
+    const bKey = getSortKey(b.number);
+
+    if (aKey.prefix < bKey.prefix) return -1;
+    if (aKey.prefix > bKey.prefix) return 1;
+
+    if (aKey.number !== null && bKey.number !== null) {
+      if (aKey.number < bKey.number) return -1;
+      if (aKey.number > bKey.number) return 1;
+    }
+
+    return aKey.suffix.localeCompare(bKey.suffix);
+  });
+
   return (
     <div className="w-full" style={{ height: px(46) }}>
       <Swiper
@@ -30,7 +52,7 @@ export const ObjectOffersSectors = ({ sectors, setCurrentSector }) => {
         slidesPerView={5}
         centeredSlides
       >
-        {sectors?.map((sector, index) => (
+        {sortedSectors?.map((sector, index) => (
           <SwiperSlide key={sector.id}>
             {({ isActive }) => (
               <div
