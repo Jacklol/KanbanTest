@@ -12,6 +12,7 @@ export const RangeSlider = ({
   snapRange = 30,
   value: defaultValue = 10_000,
   onChange,
+  onSubmit,
   marks: defaultMarks = [],
   free,
 }) => {
@@ -68,7 +69,7 @@ export const RangeSlider = ({
             }}
             animate={controls}
             dragMomentum={false}
-            onDragEnd={(event, info) => {
+            onDrag={(event, info) => {
               const mapped = mapRange(info?.point?.x, 0, trackWidth, min, max);
               const newValue = Math.round(mapped < min ? min : mapped > max ? max : mapped);
               const returnedValue = free
@@ -79,7 +80,43 @@ export const RangeSlider = ({
                     ? 1000
                     : 10_000;
               setValue(returnedValue);
-              return onChange(returnedValue);
+              onChange?.(returnedValue);
+            }}
+            onDragEnd={(event, info) => {
+              const mapped = mapRange(info?.point?.x, 0, trackWidth, min, max);
+              const newValue = Math.round(mapped < min ? min : mapped > max ? max : mapped);
+
+              const closestMark = marks
+                ?.map(mark => ({
+                  delta: Math.abs(newValue - mark),
+                  point: mark,
+                }))
+                .reduce((prev, curr) => (prev?.delta < curr?.delta ? prev : curr));
+
+              if (closestMark?.delta < snapRange) {
+                const x = mapRange(closestMark.point, min, max, 0, trackWidth);
+                controls.start({ x });
+                const snappedValue = closestMark.point;
+                const returnedValue = free
+                  ? snappedValue
+                  : snappedValue < 8100
+                    ? Math.round(snappedValue / 8.535)
+                    : snappedValue < 9000
+                      ? 1000
+                      : 10_000;
+                setValue(returnedValue);
+                return onSubmit?.(returnedValue);
+              }
+
+              const returnedValue = free
+                ? newValue
+                : newValue < 8100
+                  ? Math.round(newValue / 8.535)
+                  : newValue < 9000
+                    ? 1000
+                    : 10_000;
+              setValue(returnedValue);
+              return onSubmit?.(returnedValue);
             }}
             dragConstraints={constraintsRef}
           />
