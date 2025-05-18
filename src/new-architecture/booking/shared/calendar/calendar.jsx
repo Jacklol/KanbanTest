@@ -473,12 +473,13 @@ export const Calendar = ({
 
   const getDayInObjectCalendar = (day, dayNumber, monthNumber, year) => {
     const isCurrentDayDisabled = isDayDisabled(day);
+    console.log('noSelectionArc111', noSelectionArc);
     return (
       <Day
         key={`${dayNumber}-${monthNumber}-${year}`}
         innerKey={`inner-${dayNumber}-${monthNumber}-${year}`}
         disabled={isCurrentDayDisabled}
-        noSeleclionArc={noSeleclionArc}
+        noSelectionArc={noSelectionArc}
         selected={
           isWithinInterval(day.date, {
             start: startDate,
@@ -596,7 +597,7 @@ export const Calendar = ({
                           const disabled = isDayDisabled(day);
                           return (
                             <Day
-                              noSelectionArc={noSelectionArc}
+                              noSelectionArc
                               key={`date-${day.date.getDate()}-${monthNumber}-${year}`}
                               innerKey={`inner-date-${day.date.getDate()}-${monthNumber}-${year}`}
                               disabled={disabled}

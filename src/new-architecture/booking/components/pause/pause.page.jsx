@@ -74,8 +74,12 @@ export const PauseSportPage = () => {
     if (fields?.id === null) {
       dispatch(
         pauseSportPageType === LocationTypes.PAUSE
-          ? setPause(requestData)
-          : setSport({ ...requestData, competitionId: fields?.competitionId }),
+          ? setPause({ ...requestData, type: LocationTypes.PAUSE })
+          : setSport({
+              ...requestData,
+              competitionId: fields?.competitionId,
+              type: LocationTypes.SPORT,
+            }),
       )
         .then(() => updateBookingFunc())
         .then(res => {

@@ -98,6 +98,8 @@ const ObjectSearchCalendar = ({
     freezoneAndIceReservations?.sectorsReservations,
   ]);
 
+  console.log('isPagePauseOrSport', isPagePauseOrSport);
+
   return (
     <CalendarWrapper
       noSelectionArc={isPagePauseOrSport}

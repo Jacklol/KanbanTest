@@ -1,6 +1,6 @@
 /* eslint-disable react/no-array-index-key */
 /* eslint-disable react-hooks/exhaustive-deps */
-import { differenceInDays, isEqual } from 'date-fns';
+import { addDays, differenceInDays, isAfter, isEqual } from 'date-fns';
 import React, { useMemo } from 'react';
 
 import { px } from '../../../../../utils';
@@ -171,8 +171,16 @@ export const Day = ({
       {...props}
     >
       {events.map((event, index) => {
-        const { startDate, endDate, color, icon, canBookFirstDay, canBookLastDay, iconOpacity } =
-          event;
+        const {
+          startDate,
+          endDate,
+          color,
+          competitionId,
+          icon,
+          canBookFirstDay,
+          canBookLastDay,
+          iconOpacity,
+        } = event;
 
         if (
           (isEqual(noTime(startDate), noTime(endDate)) ||
@@ -180,6 +188,28 @@ export const Day = ({
           !!color &&
           !!icon
         ) {
+          console.log('noSelectionArc', noSelectionArc, event, date, competitionId);
+          if (!competitionId) {
+            console.log('return');
+            return (
+              <div
+                aria-hidden
+                key={innerKey + startDate.getTime() + endDate.getTime() + index}
+                className="absolute rounded-full"
+                style={{
+                  width: px(6),
+                  height: px(6),
+                  bottom: px(1),
+                  zIndex: 10,
+                  backgroundColor: color,
+                }}
+                onClick={e => {
+                  e.stopPropagation();
+                  event?.onClick?.();
+                }}
+              />
+            );
+          }
           return (
             <div
               key={innerKey + startDate.getTime() + endDate.getTime() + index}
@@ -190,7 +220,7 @@ export const Day = ({
                 event?.onClick?.();
               }}
               style={{
-                backgroundColor: color,
+                backgroundColor: competitionId && color,
                 zIndex: 1,
                 width: px(30),
                 height: px(30),
@@ -202,9 +232,19 @@ export const Day = ({
           );
         }
 
+        if (!isAfter(date, addDays(new Date(), 3)))
+          console.log(
+            'date',
+            date,
+            startDate,
+            endDate,
+            isEqual(date, noTime(startDate)),
+            isEqual(date, noTime(endDate)),
+          );
+
         if (
-          (canBookFirstDay && isEqual(date, noTime(startDate))) ||
-          (canBookLastDay && isEqual(date, noTime(endDate)))
+          (!noSelectionArc && canBookFirstDay && isEqual(date, noTime(startDate))) ||
+          (!noSelectionArc && canBookLastDay && isEqual(date, noTime(endDate)))
         )
           return (
             <TimeArc

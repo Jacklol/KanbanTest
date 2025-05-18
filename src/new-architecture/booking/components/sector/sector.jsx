@@ -66,7 +66,7 @@ export const Sector = ({
   filterData,
 }) => {
   const [promotion, setPromotion] = useState(0);
-  const isHourTariff = filterData?.seletedTariff.type === PeriodType.HOUR;
+  const isHourTariff = filterData?.seletedTariff?.type === PeriodType.HOUR;
 
   useEffect(() => {
     if (!filterData) return;
@@ -76,7 +76,7 @@ export const Sector = ({
     } else {
       const { startDate, endDate } = calendarData;
       const { configTariff, seletedTariff, counterHelpers } = filterData;
-      const selectedRange = seletedTariff.type;
+      const selectedRange = seletedTariff?.type;
       const isDateSelected = !!(startDate && endDate);
       const selectedLocation = locations?.find(item => item.id === selectedLocationId);
       const selectedSection = selectedLocation?.promotions?.find(item =>
