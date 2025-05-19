@@ -277,6 +277,8 @@ export const ProfilePage = () => {
     return () => document.documentElement.classList.remove('lock');
   }, [showSearch]);
 
+  const isUserNotAllowedToCreateACabinet = profile?.id >= 7;
+
   const zeroId = addLeadingZeros(profile?.id);
   const number = (profile?.name?.length ?? 0) + (profile?.surname?.length ?? 0);
   return (
@@ -523,7 +525,8 @@ export const ProfilePage = () => {
                       className={`flex  
                   flex-row items-center border-opacity-30 ${
                     item.id === 3 ? 'border-b-0' : 'border-b-solid border-b-[2px] border-black'
-                  }`}
+                  } ${isUserNotAllowedToCreateACabinet && 'pointer-events-none opacity-30'}
+                  `}
                       onClick={
                         item.id === 1
                           ? () => navigate(`/registration-object`, { state: { type: 'object' } })

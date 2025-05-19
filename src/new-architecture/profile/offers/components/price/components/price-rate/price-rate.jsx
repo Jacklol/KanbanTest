@@ -151,6 +151,7 @@ export const PriceRate = ({
   locationType,
   priceDiscountAction,
   type,
+  disabled,
 }) => {
   const [checked, setChecked] = useState();
   const [promotion, setPromotion] = useState(0);
@@ -277,11 +278,13 @@ export const PriceRate = ({
             promotion={promotion}
             discount={discount}
             priceDiscountAction={priceDiscountAction}
+            disabled={disabled}
           />
         </div>
         <Checkbox
           margin
           checked={checked}
+          disabled={disabled}
           onChange={handleChange}
           style={{
             margin: '0px',

@@ -545,8 +545,10 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
             value={placeNum}
             snapRange={0}
             onChange={preferredDistance => {
-              updateAllowance({ placeNumber: preferredDistance });
               setPlaceNum(preferredDistance);
+            }}
+            onSubmit={preferredDistance => {
+              updateAllowance({ placeNumber: preferredDistance });
             }}
           />
         </div>
