@@ -39,7 +39,6 @@ const CalendarModal = ({
   const getFormattedReservation = rawReservations => getReservationItem(rawReservations);
 
   const intersectedReservationsForAllSectors = useMemo(() => {
-    console.log('intersectedReservationsForAllSectors');
     const reservationsForAllSectors = sectors.flatMap(sector =>
       getReservationsForSector(
         reservations,

@@ -6,7 +6,6 @@ import { Calendar } from '../calendar/calendar';
 
 export const CalendarWrapper = ({ children, showCalendar, calendarWrapperRef, ...props }) => {
   const [noScroll, setNoScroll] = useState(true);
-  console.log('props', props);
 
   const wrapperHeight = useMemo(
     () => window.innerHeight - (calendarWrapperRef?.current?.offsetTop || 0),

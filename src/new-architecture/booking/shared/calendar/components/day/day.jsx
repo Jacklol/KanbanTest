@@ -188,9 +188,7 @@ export const Day = ({
           !!color &&
           !!icon
         ) {
-          console.log('noSelectionArc', noSelectionArc, event, date, competitionId);
           if (!competitionId) {
-            console.log('return');
             return (
               <div
                 aria-hidden
@@ -232,16 +230,6 @@ export const Day = ({
           );
         }
 
-        if (!isAfter(date, addDays(new Date(), 3)))
-          console.log(
-            'date',
-            date,
-            startDate,
-            endDate,
-            isEqual(date, noTime(startDate)),
-            isEqual(date, noTime(endDate)),
-          );
-
         if (
           (!noSelectionArc && canBookFirstDay && isEqual(date, noTime(startDate))) ||
           (!noSelectionArc && canBookLastDay && isEqual(date, noTime(endDate)))
@@ -278,6 +266,7 @@ export const Day = ({
               width: px(6),
               height: px(6),
               backgroundColor: color,
+              zIndex: 10,
             }}
           />
         );

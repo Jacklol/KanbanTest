@@ -120,6 +120,8 @@ export const PauseSportPage = () => {
     }
   }, [pauseSportPageType, previewObjectData, competitionData, multySelectSectors]);
 
+  console.log('firlds', fields, competitionData);
+
   // eslint-disable-next-line arrow-body-style
   useEffect(() => {
     return () =>

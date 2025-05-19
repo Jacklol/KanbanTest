@@ -40,7 +40,6 @@ const ObjectSearchCalendar = ({
   const isHourTariff = selectedTariffType === PeriodType.HOUR;
   const isTWHourTariff = selectedTariffType === PeriodType.TWHOUR;
   const isMultiple = isTWHourTariff || isPagePauseOrSport;
-  console.log('isMultiple', isMultiple);
 
   const getSectorId = sector => (selectedSector && isHourTariff ? sector?.time?.id : sector?.id);
 
@@ -97,8 +96,6 @@ const ObjectSearchCalendar = ({
     isFreeZoneOrIsIce,
     freezoneAndIceReservations?.sectorsReservations,
   ]);
-
-  console.log('isPagePauseOrSport', isPagePauseOrSport);
 
   return (
     <CalendarWrapper

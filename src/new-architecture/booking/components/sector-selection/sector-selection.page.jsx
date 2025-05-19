@@ -13,7 +13,7 @@ import { competition } from '@reducers/competition';
 import { authActiveType } from '@selectors/auth';
 import { TypesIcon } from '@types/TypesIcon';
 import { numberPx, px } from '@utils';
-import { areIntervalsOverlapping, differenceInDays, format, formatISO } from 'date-fns';
+import { areIntervalsOverlapping, differenceInDays, format, formatISO, isEqual } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -58,6 +58,7 @@ import { BlueBackground } from '@/new-architecture/booking/shared/blue-backgroun
 import {
   getHoursOrMinutesFromTime,
   isDayDisabledBecauseReservation,
+  noTime,
 } from '@/new-architecture/booking/shared/calendar/utils';
 import { RentBoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-boat';
 import { RentDinghyIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-dinghy';
@@ -111,6 +112,7 @@ export const SectorSelection = () => {
       selectedRatesId,
       user,
       pauseSportPageType,
+      competitionData,
     },
     setUpdateFunction: setUpdateBookingFunction,
   } = useBooking();
@@ -957,6 +959,8 @@ export const SectorSelection = () => {
               });
             }
 
+            console.log('sas', item);
+
             if (item.type === ReservetionsTypes.SPORT) {
               setShowButtonSportPauseForOwner({
                 type: ReservetionsTypes.SPORT,
@@ -968,7 +972,7 @@ export const SectorSelection = () => {
                 competitionId: item?.competition?.id || null,
               });
 
-              navigate(`/competition-preview/${item?.competition?.id}`);
+              // navigate(`/competition-preview/${item?.competition?.id}`);
             }
           }
         },
@@ -1715,7 +1719,9 @@ export const SectorSelection = () => {
       isWithNorm: withNorm ?? false,
       saleData,
       optionIds: custumTarifData?.checkeCustomRateId ? [custumTarifData?.checkeCustomRateId] : [],
+      ...competitionData,
     };
+    console.log('data', data);
 
     setBooking({
       dataForReservation: data,
@@ -2291,6 +2297,8 @@ export const SectorSelection = () => {
                 }}
                 onClick={() => {
                   if (isUserOwnerObject && isPagePauseOrSport) {
+                    console.log('showButtonSportPauseForOwner', showButtonSportPauseForOwner);
+
                     if (showButtonSportPauseForOwner.id === null) {
                       setDataPreview();
                       return;

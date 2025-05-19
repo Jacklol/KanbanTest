@@ -8,6 +8,7 @@ import {
   addHours,
   addMinutes,
   addMonths,
+  areIntervalsOverlapping,
   differenceInDays,
   endOfMonth,
   endOfWeek,
@@ -24,6 +25,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { PeriodType } from '@/new-architecture/booking/constants/types';
+import { useBooking } from '@/new-architecture/booking/hooks';
 
 import { useDidMountEffect } from '../../../hooks';
 import { numberPx, px } from '../../../utils';
@@ -96,10 +98,13 @@ export const Calendar = ({
 }) => {
   const wrapperRef = useRef(null);
   const [monthsSwiper, setMonthsSwiper] = useState(null);
+  const [isPauseOrSportSelected, setIsPauseOrSportSelected] = useState(false);
   const [weeksSwipersArray, setWeeksSwipersArray] = useState([]);
 
   const [startDate, setStartDate] = useState();
   const [endDate, setEndDate] = useState();
+
+  const { setData: setBooking, data: bookingData } = useBooking();
 
   useEffect(() => {
     if (value?.startDate) setStartDate(noTime(value?.startDate));
@@ -302,7 +307,8 @@ export const Calendar = ({
   );
 
   const handleSelectDate = useCallback(
-    (date, disabled) => {
+    (date, disabled, dayEvents) => {
+      console.log('ev', dayEvents);
       const noTimeDate = noTime(date);
       const noTimeStartDate = noTime(startDate);
       const noTimeEndDate = noTime(endDate);
@@ -310,6 +316,46 @@ export const Calendar = ({
         (isDisableSelection && !isDateSelected(date, startDate, endDate, multiple, isNextDay)) ||
         disabled
       ) {
+        return;
+      }
+
+      const sportOrPause = dayEvents.find(
+        event => event?.isSportOrPausePage && event?.isSportOrPause,
+      );
+      const {
+        startDate: sportOrPauseStartDate,
+        endDate: sportOrPauseEndDate,
+        id: sportOrPauseId,
+        competitionId,
+      } = sportOrPause || {};
+
+      if (sportOrPauseStartDate && sportOrPauseEndDate) {
+        console.log('here');
+        const parsedSportOrPauseStartDate = noTime(new Date(sportOrPauseStartDate));
+        const parsedSportOrPauseEndDate = noTime(new Date(sportOrPauseEndDate));
+        console.log('sport', sportOrPause);
+        if (startDate && endDate && sportOrPauseId) {
+          const isCurrentSelectedDateIncludeEvent = areIntervalsOverlapping(
+            { start: noTimeStartDate, end: noTimeEndDate },
+            { start: parsedSportOrPauseStartDate, end: parsedSportOrPauseEndDate },
+          );
+          if (isCurrentSelectedDateIncludeEvent) {
+            setStartDate(null);
+            setEndDate(null);
+            setIsPauseOrSportSelected(false);
+          }
+        } else {
+          setStartDate(parsedSportOrPauseStartDate);
+          setEndDate(addDays(parsedSportOrPauseEndDate, 1));
+          setBooking({
+            ...bookingData,
+            competitionData: { ...bookingData.competitionData, id: sportOrPauseId, competitionId },
+          });
+          setIsPauseOrSportSelected(true);
+        }
+        return;
+      }
+      if (isPauseOrSportSelected) {
         return;
       }
 
@@ -473,7 +519,6 @@ export const Calendar = ({
 
   const getDayInObjectCalendar = (day, dayNumber, monthNumber, year) => {
     const isCurrentDayDisabled = isDayDisabled(day);
-    console.log('noSelectionArc111', noSelectionArc);
     return (
       <Day
         key={`${dayNumber}-${monthNumber}-${year}`}
@@ -496,7 +541,7 @@ export const Calendar = ({
               : true
             : false
         }
-        onClick={() => handleSelectDate(day.date, isCurrentDayDisabled)}
+        onClick={() => handleSelectDate(day.date, isCurrentDayDisabled, day.events)}
         noSelectionColor={isNextDay && isEqual(day.date, endDate)}
         time={time}
         events={day.events}
