@@ -343,6 +343,10 @@ export const Calendar = ({
             setStartDate(null);
             setEndDate(null);
             setIsPauseOrSportSelected(false);
+            setBooking({
+              ...bookingData,
+              competitionData: {},
+            });
           }
         } else {
           setStartDate(parsedSportOrPauseStartDate);

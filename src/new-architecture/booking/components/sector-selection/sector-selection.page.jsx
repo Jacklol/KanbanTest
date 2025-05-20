@@ -893,12 +893,14 @@ export const SectorSelection = () => {
   const showCompetitionSearchButton = useMemo(
     () =>
       isUserOwnerObject &&
+      calendarData?.startDate &&
+      calendarData?.endDate &&
       pauseSportPageType === LocationTypes.SPORT &&
-      showButtonSportPauseForOwner.id !== null &&
-      showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT &&
-      showButtonSportPauseForOwner.competitionId === null,
-    [isUserOwnerObject, pauseSportPageType, showButtonSportPauseForOwner],
+      competitionData?.id &&
+      !competitionData?.competitionId,
+    [isUserOwnerObject, pauseSportPageType, competitionData, calendarData],
   );
+  console.log('showButtonSportPauseForOwner', showCompetitionSearchButton, competitionData);
 
   useEffect(() => {
     setIsHorisontalSectorView(haveTimeArrayOnSector);

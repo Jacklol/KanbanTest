@@ -45,7 +45,8 @@ export const SearchInputResults = ({
   const [competition, setCompetition] = useState();
 
   const renderResultItem = (objectResult, type) => {
-    if (objectResult) {
+    console.log('objectResult', objectResult);
+    if (objectResult?.length && Array.isArray(objectResult)) {
       return objectResult
         .filter(result => !result.deletedAt)
         .map(searchInputResult =>
