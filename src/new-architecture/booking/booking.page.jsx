@@ -174,12 +174,13 @@ export const BookingPage = () => {
         if (!el.selected) {
           // eslint-disable-next-line no-param-reassign
           el.selected = true;
-          setBooking({ selectedLocationId: locationsFound?.id });
+          setBooking({ selectedLocationId: locationsFound?.id, pauseSportPageType: false });
         }
       };
 
       const moveToFilter = () => {
         if (el.selected) {
+          console.log('set false');
           setBooking({
             pauseSportPageType: false,
           });
@@ -259,6 +260,7 @@ export const BookingPage = () => {
       };
 
       const pauseFishingHandler = () => {
+        console.log('pauseFishingHandler');
         setBooking({
           pauseSportPageType: LocationTypes.PAUSE,
         });
@@ -266,6 +268,7 @@ export const BookingPage = () => {
       };
 
       const sportHandler = () => {
+        console.log('sportHandler');
         setBooking({
           pauseSportPageType: LocationTypes.SPORT,
         });
@@ -274,6 +277,7 @@ export const BookingPage = () => {
 
       // eslint-disable-next-line sonarjs/no-identical-functions
       const pauseRestHandler = () => {
+        console.log('pauseRestHandler');
         setBooking({
           pauseSportPageType: LocationTypes.PAUSE,
         });

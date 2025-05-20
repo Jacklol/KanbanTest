@@ -179,6 +179,8 @@ export const SectorSelection = () => {
     [pauseSportPageType],
   );
 
+  console.log('isPagePauseOrSport', isPagePauseOrSport, pauseSportPageType);
+
   const isActiveSector = useCallback(
     item => {
       if (!isPagePauseOrSport && filterData?.seletedTariff?.type !== PeriodType.HOUR) {
@@ -208,6 +210,8 @@ export const SectorSelection = () => {
     }
     if (pauseSportPageType) {
       localStorage.setItem('pauseSportPageType', JSON.stringify(pauseSportPageType));
+    } else {
+      localStorage.setItem('pauseSportPageType', JSON.stringify(''));
     }
   }, [filterData, selectedSections, selectedLocationId]);
 
@@ -222,6 +226,7 @@ export const SectorSelection = () => {
         pauseSportPageType: JSON.parse(localStorage.getItem('pauseSportPageType')),
       });
     } else if (!pauseSportPageType) {
+      console.log('get', JSON.parse(localStorage.getItem('pauseSportPageType')));
       setBooking({
         pauseSportPageType: JSON.parse(localStorage.getItem('pauseSportPageType')),
       });
@@ -935,7 +940,7 @@ export const SectorSelection = () => {
           competitionId: item?.competition?.id,
         }),
         onClick: () => {
-          if (!isUserOwnerObject) {
+          if (!(isUserOwnerObject && isPagePauseOrSport)) {
             if (item.type === ReservetionsTypes.PAUSE) {
               return;
             }
@@ -1721,8 +1726,6 @@ export const SectorSelection = () => {
       optionIds: custumTarifData?.checkeCustomRateId ? [custumTarifData?.checkeCustomRateId] : [],
       ...competitionData,
     };
-    console.log('data', data);
-
     setBooking({
       dataForReservation: data,
     });

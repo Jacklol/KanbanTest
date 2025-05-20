@@ -179,6 +179,7 @@ export const Day = ({
           icon,
           canBookFirstDay,
           canBookLastDay,
+          isSportOrPausePage,
           iconOpacity,
         } = event;
 
@@ -190,22 +191,47 @@ export const Day = ({
         ) {
           if (!competitionId) {
             return (
-              <div
-                aria-hidden
-                key={innerKey + startDate.getTime() + endDate.getTime() + index}
-                className="absolute rounded-full"
-                style={{
-                  width: px(6),
-                  height: px(6),
-                  bottom: px(1),
-                  zIndex: 10,
-                  backgroundColor: color,
-                }}
-                onClick={e => {
-                  e.stopPropagation();
-                  event?.onClick?.();
-                }}
-              />
+              <>
+                <div
+                  aria-hidden
+                  key={innerKey + startDate.getTime() + endDate.getTime() + index}
+                  className="absolute rounded-full"
+                  style={{
+                    width: px(6),
+                    height: px(6),
+                    bottom: px(1),
+                    zIndex: 10,
+                    backgroundColor: color,
+                  }}
+                  onClick={e => {
+                    e.stopPropagation();
+                    event?.onClick?.();
+                  }}
+                />
+                {!isSportOrPausePage && isEqual(date, noTime(endDate)) ? (
+                  <TimeArc
+                    key={innerKey + startDate.getTime() + endDate.getTime() + index}
+                    start={
+                      isEqual(date, noTime(endDate))
+                        ? null
+                        : {
+                            hours: startDate.getHours(),
+                            minutes: startDate.getMinutes(),
+                          }
+                    }
+                    end={
+                      isEqual(date, noTime(startDate))
+                        ? null
+                        : {
+                            hours: endDate.getHours(),
+                            minutes: endDate.getMinutes(),
+                          }
+                    }
+                    defaultColor={color}
+                    overtimeColor={color}
+                  />
+                ) : null}
+              </>
             );
           }
           return (
@@ -230,32 +256,56 @@ export const Day = ({
           );
         }
 
+        if (!isAfter(date, addDays(new Date(), 2))) {
+          console.log(
+            '11date111',
+            date,
+            'eventtr',
+            event,
+            'events',
+            events,
+            noSelectionArc,
+            noTime(endDate),
+          );
+        }
         if (
-          (!noSelectionArc && canBookFirstDay && isEqual(date, noTime(startDate))) ||
-          (!noSelectionArc && canBookLastDay && isEqual(date, noTime(endDate)))
+          (!noSelectionArc && isEqual(date, noTime(startDate))) ||
+          (!noSelectionArc && isEqual(date, noTime(endDate)))
         )
           return (
-            <TimeArc
-              key={innerKey + startDate.getTime() + endDate.getTime() + index}
-              start={
-                isEqual(date, noTime(endDate))
-                  ? null
-                  : {
-                      hours: startDate.getHours(),
-                      minutes: startDate.getMinutes(),
-                    }
-              }
-              end={
-                isEqual(date, noTime(startDate))
-                  ? null
-                  : {
-                      hours: endDate.getHours(),
-                      minutes: endDate.getMinutes(),
-                    }
-              }
-              defaultColor={color}
-              overtimeColor={color}
-            />
+            <>
+              <div
+                key={innerKey + startDate.getTime() + endDate.getTime() + index}
+                className="absolute bottom-0 rounded-full"
+                style={{
+                  width: px(6),
+                  height: px(6),
+                  backgroundColor: color,
+                  zIndex: 10,
+                }}
+              />
+              <TimeArc
+                key={innerKey + startDate.getTime() + endDate.getTime() + index}
+                start={
+                  isEqual(date, noTime(endDate))
+                    ? null
+                    : {
+                        hours: startDate.getHours(),
+                        minutes: startDate.getMinutes(),
+                      }
+                }
+                end={
+                  isEqual(date, noTime(startDate))
+                    ? null
+                    : {
+                        hours: endDate.getHours(),
+                        minutes: endDate.getMinutes(),
+                      }
+                }
+                defaultColor={color}
+                overtimeColor={color}
+              />
+            </>
           );
 
         return (
