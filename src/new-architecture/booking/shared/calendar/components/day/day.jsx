@@ -180,6 +180,7 @@ export const Day = ({
           canBookFirstDay,
           canBookLastDay,
           isSportOrPausePage,
+          isSportOrPause,
           iconOpacity,
         } = event;
 
@@ -269,7 +270,7 @@ export const Day = ({
           );
         }
         if (
-          (!noSelectionArc && isEqual(date, noTime(startDate))) ||
+          (!noSelectionArc && isEqual(date, noTime(startDate)) && !isSportOrPause) ||
           (!noSelectionArc && isEqual(date, noTime(endDate)))
         )
           return (
