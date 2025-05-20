@@ -53,6 +53,7 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
     setSectorFields(mapSectorToFields(defaultSector));
   }, [defaultSector]);
 
+  // WARNING THIS FUNCTION IN DEV MODE RESET ALL FIELDS
   useDidMountEffect(() => {
     setCreation(true);
     setSectorFields(INITIAL_STATE?.sectorFields);

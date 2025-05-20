@@ -8,7 +8,20 @@ import { urlToBlob } from '../../../utils/blob';
 import { mapFieldsToPayload } from '../helpers/sector.helpers';
 
 export const sectorRequest = async (fields, location, sectorId) => {
-  const formData = toFormData(await mapFieldsToPayload(fields, location));
+  const mappedFields = await mapFieldsToPayload(fields, location);
+
+  const newMappedFields = {};
+  for (const key of Object.keys(mappedFields)) {
+    const value = mappedFields[key];
+    // eslint-disable-next-line unicorn/prefer-ternary
+    if (key === 'objects' && Array.isArray(value) && value.length === 0) {
+      newMappedFields[key] = [''];
+    } else {
+      newMappedFields[key] = value;
+    }
+  }
+
+  const formData = toFormData(newMappedFields);
 
   const { schemas, photos } = fields;
 
