@@ -2530,7 +2530,7 @@ export const SectorSelection = () => {
       >
         <Search
           sport
-          reservation={showButtonSportPauseForOwner}
+          reservation={competitionData}
           searchMenuOpen={searchMenuOpen}
           setSearchMenuOpen={setSearchMenuOpen}
           setShowSearch={setShowSearch}

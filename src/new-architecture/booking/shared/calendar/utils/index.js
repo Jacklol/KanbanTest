@@ -159,7 +159,14 @@ const isDayDisabledForAnyTariffExceptHour = (
     periodEnd || '00:00',
   );
   return currentEvents.some(
-    ({ canBookFirstDay, canBookLastDay, startDate, endDate, isFreeZoneOrIsIce }) => {
+    ({
+      canBookFirstDay,
+      canBookLastDay,
+      startDate,
+      endDate,
+      isFreeZoneOrIsIce,
+      isSportOrPause,
+    }) => {
       const eventInterval = {
         start: canBookFirstDay ? startDate : noTime(startDate),
         end: canBookLastDay ? endDate : noTime(addDays(endDate, 1)),
@@ -174,6 +181,10 @@ const isDayDisabledForAnyTariffExceptHour = (
           ) || isSameDay(selectedStartDateWithoutTime, eventInterval.start)
         );
       }
+      if (!isAfter(date, addDays(new Date(), 3))) {
+        console.log('11date111', date, isSportOrPause, startDate, endDate);
+      }
+      if (isSportOrPause && (isSameDay(date, startDate) || isSameDay(date, endDate))) return true;
       return areIntervalsOverlapping(selectedInterval, eventInterval);
     },
   );

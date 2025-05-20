@@ -257,18 +257,6 @@ export const Day = ({
           );
         }
 
-        if (!isAfter(date, addDays(new Date(), 2))) {
-          console.log(
-            '11date111',
-            date,
-            'eventtr',
-            event,
-            'events',
-            events,
-            noSelectionArc,
-            noTime(endDate),
-          );
-        }
         if (
           (!noSelectionArc && isEqual(date, noTime(startDate)) && !isSportOrPause) ||
           (!noSelectionArc && isEqual(date, noTime(endDate)))

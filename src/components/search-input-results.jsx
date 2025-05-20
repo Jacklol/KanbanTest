@@ -45,7 +45,6 @@ export const SearchInputResults = ({
   const [competition, setCompetition] = useState();
 
   const renderResultItem = (objectResult, type) => {
-    console.log('objectResult', objectResult);
     if (objectResult?.length && Array.isArray(objectResult)) {
       return objectResult
         .filter(result => !result.deletedAt)
@@ -98,8 +97,6 @@ export const SearchInputResults = ({
       id: reservation?.id,
       data: {
         ...reservation,
-        startDate: `${reservation?.startDate?.toString().slice(11, 15)}-${MonthAbbrTypes[reservation?.startDate?.toString().slice(4, 7)]}-${reservation?.startDate?.toString().slice(8, 10)} ${reservation?.startDate?.toString().slice(16, 24)}`,
-        endDate: `${reservation?.endDate?.toString().slice(11, 15)}-${MonthAbbrTypes[reservation?.endDate?.toString().slice(4, 7)]}-${reservation?.endDate?.toString().slice(8, 10)} ${reservation?.endDate?.toString().slice(16, 24)}`,
         competitionId: competition,
       },
     };
