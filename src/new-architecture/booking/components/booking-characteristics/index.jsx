@@ -336,6 +336,10 @@ const BookingCharacteristics = ({
     [characteristics?.sectionAllowance?.discounts],
   );
 
+  console.log('characteristics', characteristics);
+
+  console.log('refundItems', refundItems);
+
   return (
     <div style={{ paddingBottom: px(80), width: '100%' }}>
       <div style={{ paddingTop: px(40), width: '100%' }}>
