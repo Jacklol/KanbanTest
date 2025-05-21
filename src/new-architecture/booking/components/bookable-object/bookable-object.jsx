@@ -114,6 +114,7 @@ export const BookableObject = () => {
       paymentDate,
       timeZone,
       economy,
+      discountAmount,
       prePayPercent,
     } = reservation ?? {};
 
@@ -183,7 +184,7 @@ export const BookableObject = () => {
       },
       saleType: {
         title: 'СКИДКА',
-        value: allowanceSectionGroup?.discounts?.includes('card') ? clubCard?.name ?? '-' : '-',
+        value: discountAmount === 0 ? '-' : `${discountAmount}%`,
         color: 'white',
       },
       prepayment: {

@@ -166,8 +166,6 @@ export const updateProfile = async (dispatch, fields, oldFields, id) => {
       await updateProfileSocials(id, fields?.socials);
     }
 
-    console.log('!isEqual(oldFields, fields)', !isEqual(oldFields, fields));
-
     if (!isEqual(oldFields, fields)) await updateProfileData(id, fields);
   } catch {
     console.error('error');
