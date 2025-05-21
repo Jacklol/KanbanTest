@@ -2,6 +2,8 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useMemo, useState } from 'react';
 
+import { px } from '@/new-architecture/utils';
+
 import { Calendar } from '../calendar/calendar';
 
 export const CalendarWrapper = ({ children, showCalendar, calendarWrapperRef, ...props }) => {
@@ -33,6 +35,7 @@ export const CalendarWrapper = ({ children, showCalendar, calendarWrapperRef, ..
       className="no-scrollbar overflow-y-auto overscroll-none"
       style={{
         height: wrapperHeight,
+        paddingBottom: showCalendar ? 0 : px(80),
         ...props.style,
       }}
     >
