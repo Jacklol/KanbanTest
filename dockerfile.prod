@@ -10,9 +10,6 @@ ENV PATH /app/node_modules/.bin:$PATH
 
 COPY . .
 
-RUN npm install -g svgo &&\
-    find /app/src/components/Icon/icons -name "*.svg" -exec svgo {} \; && \
-    find /app/src/new-architecture/shared/icon/icons -name "*.svg" -exec svgo {} \;
 
 ARG VITE_REACT_APP_STATIC_URL
 ARG VITE_REACT_APP_API_URL

@@ -25,6 +25,7 @@ export const Main = ({
   paddingTop,
   fixed,
   banner = false,
+  onNavigateBack,
   style,
   // eslint-disable-next-line sonarjs/cognitive-complexity
 }) => {
@@ -32,7 +33,8 @@ export const Main = ({
   const { pathname } = useLocation();
 
   const handleNavigateBack = () => {
-    navigete(navigatePatch || -1);
+    if (onNavigateBack) onNavigateBack();
+    else navigete(navigatePatch || -1);
     if (backSubmit) {
       backSubmit();
     }

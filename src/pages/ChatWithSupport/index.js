@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useLocation, useNavigate } from 'react-router';
 
 import { Button, Checkbox, Main } from '../../components';
 import { Icon } from '../../components/Icon';
@@ -7,6 +8,8 @@ import { TypesIcon } from '../../types/TypesIcon';
 
 export const ChatWithSupport = () => {
   const [selectedMessager, setSelectedMessager] = useState();
+  const { state } = useLocation();
+  const navigate = useNavigate();
 
   const handleMessagerSelect = messager => {
     setSelectedMessager(messager);
@@ -37,8 +40,20 @@ export const ChatWithSupport = () => {
       }
     }
   };
+
+  const handleClose = () => {
+    const previousPath = state?.from || '/';
+    navigate(previousPath);
+  };
+
   return (
-    <Main title="Служба техподдержки" light lineHeight={32} paddingTop={25}>
+    <Main
+      onNavigateBack={handleClose}
+      title="Служба техподдержки"
+      light
+      lineHeight={32}
+      paddingTop={25}
+    >
       <p
         className=" whitespace-pre-wrap font-normal"
         style={{ fontSize: px(15), lineHeight: px(20), paddingTop: px(5) }}
