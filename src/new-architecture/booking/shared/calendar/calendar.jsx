@@ -330,10 +330,8 @@ export const Calendar = ({
       } = sportOrPause || {};
 
       if (sportOrPauseStartDate && sportOrPauseEndDate) {
-        console.log('here');
         const parsedSportOrPauseStartDate = noTime(new Date(sportOrPauseStartDate));
         const parsedSportOrPauseEndDate = noTime(new Date(sportOrPauseEndDate));
-        console.log('sport', sportOrPause);
         if (startDate && endDate && sportOrPauseId) {
           const isCurrentSelectedDateIncludeEvent = areIntervalsOverlapping(
             { start: noTimeStartDate, end: noTimeEndDate },
@@ -667,7 +665,7 @@ export const Calendar = ({
                                 multiple,
                                 isNextDay,
                               )}
-                              onClick={() => handleSelectDate(day.date, disabled)}
+                              onClick={() => handleSelectDate(day.date, disabled, day.events)}
                               noSelectionColor={isNextDay && isEqual(day.date, endDate)}
                               time={time}
                               events={day.events}

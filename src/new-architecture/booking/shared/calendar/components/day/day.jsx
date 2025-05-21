@@ -3,6 +3,8 @@
 import { addDays, differenceInDays, isAfter, isEqual } from 'date-fns';
 import React, { useMemo } from 'react';
 
+import { ReservetionsTypes } from '@/new-architecture/booking/constants/types';
+
 import { px } from '../../../../../utils';
 import { noTime } from '../../utils';
 
@@ -182,22 +184,22 @@ export const Day = ({
           isSportOrPausePage,
           isSportOrPause,
           iconOpacity,
+          type,
         } = event;
-        /*
 
-        if (!isAfter(date, addDays(new Date(), 4))) {
+        if (type === ReservetionsTypes.PAUSE) {
           console.log(
-            'dateRender1',
+            'dateRender111',
             date,
             'eventtr',
             event,
+            color,
             'events',
             events,
             noSelectionArc,
             noTime(endDate),
           );
         }
-*/
 
         if (
           (isEqual(noTime(startDate), noTime(endDate)) ||
@@ -205,7 +207,7 @@ export const Day = ({
           !!color &&
           !!icon
         ) {
-          if (!competitionId) {
+          if (!competitionId && type !== ReservetionsTypes.PAUSE) {
             return (
               <>
                 {isSportOrPausePage && (
@@ -262,7 +264,7 @@ export const Day = ({
                 event?.onClick?.();
               }}
               style={{
-                backgroundColor: competitionId && color,
+                backgroundColor: color,
                 zIndex: 1,
                 width: px(30),
                 height: px(30),

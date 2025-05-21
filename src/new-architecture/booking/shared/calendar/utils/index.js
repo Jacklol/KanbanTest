@@ -127,6 +127,7 @@ const isDayDisabledForAnyTariffExceptHourInDateSearch = (
   currentEvents,
   isNextDay,
   startAndEndTariffPeriodsForSectors,
+  isNightTariff,
 ) =>
   Array.isArray(startAndEndTariffPeriodsForSectors) &&
   startAndEndTariffPeriodsForSectors?.every(({ periodStart, periodEnd, sector }) => {
@@ -135,11 +136,22 @@ const isDayDisabledForAnyTariffExceptHourInDateSearch = (
       event => event.sector === sector || event.intersected,
     );
     return eventsForCurrentSector.some(
-      ({ canBookFirstDay, canBookLastDay, startDate, endDate }) => {
+      ({ canBookFirstDay, canBookLastDay, startDate, endDate, isSportOrPause, lastDay }) => {
         const eventInterval = {
           start: canBookFirstDay ? startDate : noTime(startDate),
           end: canBookLastDay ? endDate : noTime(addDays(endDate, 1)),
         };
+        if (isSportOrPause) {
+          const isDateIsAStartOfSportOrPause = isSameDay(date, startDate);
+          const isDateIsAnEndOfSportOrPause = isSameDay(date, endDate);
+          const isDateIsAStartOrEndOfSportOrPause =
+            isDateIsAStartOfSportOrPause || isDateIsAnEndOfSportOrPause;
+          if (!isNightTariff && isDateIsAStartOrEndOfSportOrPause) return true;
+          if (isNightTariff && isDateIsAnEndOfSportOrPause && lastDay) {
+            return areIntervalsOverlapping(selectedInterval, eventInterval);
+          }
+          return true;
+        }
         return areIntervalsOverlapping(selectedInterval, eventInterval, { inclusive: false });
       },
     );
@@ -192,7 +204,7 @@ const isDayDisabledForAnyTariffExceptHour = (
         if (isNightTariff && isDateIsAnEndOfSportOrPause && lastDay) {
           return areIntervalsOverlapping(selectedInterval, eventInterval);
         }
-        return true;
+        return false;
       }
       return areIntervalsOverlapping(selectedInterval, eventInterval);
     },
@@ -229,6 +241,7 @@ const isDayDisabledBecauseReservation = (
         currentEvents,
         isNextDay,
         startAndEndTariffPeriodsForSectors,
+        isNightTariff,
       );
     }
     if (isHourTariff) {

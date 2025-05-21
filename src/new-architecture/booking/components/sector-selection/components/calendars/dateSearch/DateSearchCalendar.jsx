@@ -33,6 +33,7 @@ const DateSearchCalendar = ({
   presettedDate,
   freezoneAndIceReservations,
   setIsBookingDisabledBecauseReservation,
+  isPagePauseOrSport,
 }) => {
   const isHourTariff = selectedTariffType === PeriodType.HOUR;
   const isTWHourTariff = selectedTariffType === PeriodType.TWHOUR;
@@ -150,6 +151,8 @@ const DateSearchCalendar = ({
           disabledDays={daysWhenAllSectorsDisabledForDayOfWeek}
           selectedTariffType={selectedTariffType}
           presettedDate={presettedDate}
+          isPagePauseOrSport={isPagePauseOrSport}
+          noSelectionArc={isPagePauseOrSport}
         />
       )}
       {isShowSectors && (

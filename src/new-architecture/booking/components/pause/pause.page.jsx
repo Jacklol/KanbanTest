@@ -75,14 +75,6 @@ export const PauseSportPage = () => {
       return null;
     };
 
-    console.log(
-      'fields?.startDate',
-      fields?.startDate,
-      fields?.endDate,
-      'formatDate',
-      formatDate(fields?.startDate),
-    );
-
     requestData = {
       startDate: formatDate(fields?.startDate),
       endDate: formatDate(fields?.endDate),
@@ -142,14 +134,6 @@ export const PauseSportPage = () => {
         }),
         dateFormat,
       );
-      console.log(
-        'preview',
-        previewObjectData,
-        'competitions',
-        competitionData,
-        'parsedPreviewStartDate',
-        parsedPreviewEndDate,
-      );
       setFields({
         sectionIds: multySelectSectors?.map(item => item?.id),
         isClose: previewObjectData?.isClose || !!competitionData || false,
@@ -166,8 +150,6 @@ export const PauseSportPage = () => {
       });
     }
   }, [pauseSportPageType, previewObjectData, competitionData, multySelectSectors]);
-
-  console.log('firlds', fields, competitionData);
 
   // eslint-disable-next-line arrow-body-style
   useEffect(() => {
@@ -206,18 +188,6 @@ export const PauseSportPage = () => {
       day: fields?.endDate?.slice(8, 10),
     }),
     [fields?.endDate],
-  );
-
-  console.log(
-    'values,',
-    fields?.startDate,
-    fields?.startDate && parse(fields.startDate, 'yyyy-MM-dd HH:mm:ss', new Date()),
-    fields?.startDate &&
-      timeZone &&
-      format(
-        toZonedTime(parse(fields.startDate, 'yyyy-MM-dd HH:mm:ss', new Date()), timeZone),
-        'yyyy-MM-dd HH:mm:ss',
-      ),
   );
 
   const items = useMemo(() => {

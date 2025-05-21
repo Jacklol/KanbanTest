@@ -179,8 +179,6 @@ export const SectorSelection = () => {
     [pauseSportPageType],
   );
 
-  console.log('isPagePauseOrSport', isPagePauseOrSport, pauseSportPageType);
-
   const isActiveSector = useCallback(
     item => {
       if (!isPagePauseOrSport && filterData?.seletedTariff?.type !== PeriodType.HOUR) {
@@ -226,7 +224,6 @@ export const SectorSelection = () => {
         pauseSportPageType: JSON.parse(localStorage.getItem('pauseSportPageType')),
       });
     } else if (!pauseSportPageType) {
-      console.log('get', JSON.parse(localStorage.getItem('pauseSportPageType')));
       setBooking({
         pauseSportPageType: JSON.parse(localStorage.getItem('pauseSportPageType')),
       });
@@ -900,7 +897,6 @@ export const SectorSelection = () => {
       !competitionData?.competitionId,
     [isUserOwnerObject, pauseSportPageType, competitionData, calendarData],
   );
-  console.log('showButtonSportPauseForOwner', showCompetitionSearchButton, competitionData);
 
   useEffect(() => {
     setIsHorisontalSectorView(haveTimeArrayOnSector);
@@ -944,6 +940,9 @@ export const SectorSelection = () => {
         ...(item?.lastDay && {
           lastDay: item.lastDay,
         }),
+        ...(item?.type && {
+          type: item.type,
+        }),
         onClick: () => {
           if (!(isUserOwnerObject && isPagePauseOrSport)) {
             if (item.type === ReservetionsTypes.PAUSE) {
@@ -968,8 +967,6 @@ export const SectorSelection = () => {
                 competitionId: null,
               });
             }
-
-            console.log('sas', item);
 
             if (item.type === ReservetionsTypes.SPORT) {
               setShowButtonSportPauseForOwner({
@@ -1052,8 +1049,6 @@ export const SectorSelection = () => {
         ];
 
     const flattedReservations = allReservations.flat(Number.POSITIVE_INFINITY);
-
-    console.log('flattedReservations', flattedReservations);
 
     if ((selectedSector?.id || multySelectSectors?.length > 0) && flattedReservations.length > 0) {
       return getReservationItem(flattedReservations);
@@ -2208,6 +2203,7 @@ export const SectorSelection = () => {
                     setSectorsSwiper={setSectorsSwiper}
                     freezoneAndIceReservations={freezoneAndIceReservations}
                     setIsBookingDisabledBecauseReservation={setIsBookingDisabledBecauseReservation}
+                    isPagePauseOrSport={isPagePauseOrSport}
                   />
                 )}
               </div>
@@ -2305,8 +2301,6 @@ export const SectorSelection = () => {
                 }}
                 onClick={() => {
                   if (isUserOwnerObject && isPagePauseOrSport) {
-                    console.log('showButtonSportPauseForOwner', showButtonSportPauseForOwner);
-
                     if (showButtonSportPauseForOwner.id === null) {
                       setDataPreview();
                       return;
