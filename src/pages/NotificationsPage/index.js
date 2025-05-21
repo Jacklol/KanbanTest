@@ -165,22 +165,24 @@ export const NotificationsPage = () => {
   return (
     <>
       {isLoading && <LoaderComponent />}
+      {!menuToggleOpen && <Banner />}
+      <HeaderWithSearch
+        style={{
+          position: 'sticky',
+          top: 0,
+          zIndex: 100,
+        }}
+        menuToggleOpen={menuToggleOpen}
+        setMenuToggleOpen={setMenuToggleOpen}
+        showFilter={showFilter}
+        setShowFilter={setShowFilter}
+        showSearch={showSearch}
+        setShowSearch={setShowSearch}
+        showAdd={showAdd}
+        setShowAdd={setShowAdd}
+        setSearchReq={setSearchReq}
+      />
       <div className="global-container">
-        {!menuToggleOpen && <Banner />}
-        <HeaderWithSearch
-          style={{
-            position: 'sticky',
-          }}
-          menuToggleOpen={menuToggleOpen}
-          setMenuToggleOpen={setMenuToggleOpen}
-          showFilter={showFilter}
-          setShowFilter={setShowFilter}
-          showSearch={showSearch}
-          setShowSearch={setShowSearch}
-          showAdd={showAdd}
-          setShowAdd={setShowAdd}
-          setSearchReq={setSearchReq}
-        />
         <main
           style={{
             padding: `${px(11)} ${px(0)} ${px(60)} ${px(0)}`,
