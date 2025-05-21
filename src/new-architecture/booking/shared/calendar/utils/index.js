@@ -151,6 +151,7 @@ const isDayDisabledForAnyTariffExceptHour = (
   isNextDay,
   periodStart,
   periodEnd,
+  isNightTariff,
 ) => {
   const selectedInterval = getIntervalForDate(
     date,
@@ -166,6 +167,7 @@ const isDayDisabledForAnyTariffExceptHour = (
       endDate,
       isFreeZoneOrIsIce,
       isSportOrPause,
+      lastDay,
     }) => {
       const eventInterval = {
         start: canBookFirstDay ? startDate : noTime(startDate),
@@ -181,10 +183,17 @@ const isDayDisabledForAnyTariffExceptHour = (
           ) || isSameDay(selectedStartDateWithoutTime, eventInterval.start)
         );
       }
-      if (!isAfter(date, addDays(new Date(), 3))) {
-        console.log('11date111', date, isSportOrPause, startDate, endDate);
+      if (isSportOrPause) {
+        const isDateIsAStartOfSportOrPause = isSameDay(date, startDate);
+        const isDateIsAnEndOfSportOrPause = isSameDay(date, endDate);
+        const isDateIsAStartOrEndOfSportOrPause =
+          isDateIsAStartOfSportOrPause || isDateIsAnEndOfSportOrPause;
+        if (!isNightTariff && isDateIsAStartOrEndOfSportOrPause) return true;
+        if (isNightTariff && isDateIsAnEndOfSportOrPause && lastDay) {
+          return areIntervalsOverlapping(selectedInterval, eventInterval);
+        }
+        return true;
       }
-      if (isSportOrPause && (isSameDay(date, startDate) || isSameDay(date, endDate))) return true;
       return areIntervalsOverlapping(selectedInterval, eventInterval);
     },
   );
@@ -197,6 +206,7 @@ const isDayDisabledBecauseReservation = (
   periodStart,
   periodEnd,
   isHourTariff,
+  isNightTariff,
   startAndEndTariffPeriodsForSectors,
   isDateSearch,
   startTimeForHourTariff,
@@ -239,6 +249,7 @@ const isDayDisabledBecauseReservation = (
       isNextDay,
       periodStart,
       periodEnd,
+      isNightTariff,
     );
   }
   return true;

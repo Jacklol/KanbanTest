@@ -183,6 +183,21 @@ export const Day = ({
           isSportOrPause,
           iconOpacity,
         } = event;
+        /*
+
+        if (!isAfter(date, addDays(new Date(), 4))) {
+          console.log(
+            'dateRender1',
+            date,
+            'eventtr',
+            event,
+            'events',
+            events,
+            noSelectionArc,
+            noTime(endDate),
+          );
+        }
+*/
 
         if (
           (isEqual(noTime(startDate), noTime(endDate)) ||
@@ -193,22 +208,24 @@ export const Day = ({
           if (!competitionId) {
             return (
               <>
-                <div
-                  aria-hidden
-                  key={innerKey + startDate.getTime() + endDate.getTime() + index}
-                  className="absolute rounded-full"
-                  style={{
-                    width: px(6),
-                    height: px(6),
-                    bottom: px(1),
-                    zIndex: 10,
-                    backgroundColor: color,
-                  }}
-                  onClick={e => {
-                    e.stopPropagation();
-                    event?.onClick?.();
-                  }}
-                />
+                {isSportOrPausePage && (
+                  <div
+                    aria-hidden
+                    key={innerKey + startDate.getTime() + endDate.getTime() + index}
+                    className="absolute rounded-full"
+                    style={{
+                      width: px(6),
+                      height: px(6),
+                      bottom: px(1),
+                      zIndex: 10,
+                      backgroundColor: color,
+                    }}
+                    onClick={e => {
+                      e.stopPropagation();
+                      event?.onClick?.();
+                    }}
+                  />
+                )}
                 {!isSportOrPausePage && isEqual(date, noTime(endDate)) ? (
                   <TimeArc
                     key={innerKey + startDate.getTime() + endDate.getTime() + index}
@@ -256,7 +273,18 @@ export const Day = ({
             </div>
           );
         }
-
+        /*        if (!isAfter(date, addDays(new Date(), 4))) {
+          console.log(
+            'dateRender2',
+            date,
+            'eventr',
+            event,
+            'events',
+            events,
+            noSelectionArc,
+            noTime(endDate),
+          );
+        } */
         if (
           (!noSelectionArc && isEqual(date, noTime(startDate)) && !isSportOrPause) ||
           (!noSelectionArc && isEqual(date, noTime(endDate)))

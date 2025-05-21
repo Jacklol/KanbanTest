@@ -941,6 +941,9 @@ export const SectorSelection = () => {
         ...(item?.competition?.id && {
           competitionId: item?.competition?.id,
         }),
+        ...(item?.lastDay && {
+          lastDay: item.lastDay,
+        }),
         onClick: () => {
           if (!(isUserOwnerObject && isPagePauseOrSport)) {
             if (item.type === ReservetionsTypes.PAUSE) {

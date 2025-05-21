@@ -454,6 +454,7 @@ export const Calendar = ({
           startTime,
           endTime,
           isHourTariff,
+          isNightTariff,
           startAndEndTariffPeriodsForSectors,
           isDateSearch,
           startTimeForHourTariff,
@@ -462,7 +463,16 @@ export const Calendar = ({
       }
       return false;
     },
-    [startHours, endHours, startMinutes, endMinutes, disabledDays, today],
+    [
+      startHours,
+      endHours,
+      startMinutes,
+      endMinutes,
+      disabledDays,
+      today,
+      isNightTariff,
+      isHourTariff,
+    ],
   );
 
   useDidMountEffect(() => {
