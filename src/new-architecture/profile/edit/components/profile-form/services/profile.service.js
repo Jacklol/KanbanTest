@@ -1,6 +1,8 @@
 /* eslint-disable unicorn/no-array-for-each */
 /* eslint-disable no-await-in-loop */
 /* eslint-disable no-restricted-syntax */
+import isEqual from 'lodash/isEqual';
+
 import { addAchievement as addAchievementApi } from '../../../../../../api/achievement';
 import { deleteImage } from '../../../../../../api/image';
 import {
@@ -149,13 +151,24 @@ const handlePassportDetails = async (oldField, fields, setFields, id) => {
   }));
 };
 
-export const updateProfile = async (dispatch, fields, id) => {
+export const updateProfile = async (dispatch, fields, oldFields, id) => {
   try {
-    await updatePassportData(id, fields?.passportDetails);
-    await updateAchievementData(id, fields?.sportAchivments);
-    await updateRecommendations(id, fields?.recommends);
-    await updateProfileSocials(id, fields?.socials);
-    await updateProfileData(id, fields);
+    if (!isEqual(oldFields.passportDetails, fields.passportDetails)) {
+      await updatePassportData(id, fields?.passportDetails);
+    }
+    if (!isEqual(oldFields.sportAchivments, fields.sportAchivments)) {
+      await updateAchievementData(id, fields?.sportAchivments);
+    }
+    if (!isEqual(oldFields.recommends, fields.recommends)) {
+      await updateRecommendations(id, fields?.recommends);
+    }
+    if (!isEqual(oldFields.socials, fields.socials)) {
+      await updateProfileSocials(id, fields?.socials);
+    }
+
+    console.log('!isEqual(oldFields, fields)', !isEqual(oldFields, fields));
+
+    if (!isEqual(oldFields, fields)) await updateProfileData(id, fields);
   } catch {
     console.error('error');
   }

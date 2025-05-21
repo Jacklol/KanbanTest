@@ -27,6 +27,7 @@ import {
 
 export const ProfileForm = ({ profile }) => {
   const [fields, setFields] = useState();
+  const [oldFields, setOldFields] = useState();
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
   const activeType = useSelector(authActiveType);
@@ -40,7 +41,10 @@ export const ProfileForm = ({ profile }) => {
 
   const navigate = useNavigate();
 
-  useLayoutEffect(() => setFields(mapProfileToFields(profile)), [profile]);
+  useLayoutEffect(() => {
+    setFields(mapProfileToFields(profile));
+    setOldFields(mapProfileToFields(profile));
+  }, [profile]);
 
   const [rec1Error, setRec1Error] = useState(false);
   const [rec2Error, setRec2Error] = useState(false);
@@ -62,12 +66,10 @@ export const ProfileForm = ({ profile }) => {
   };
 
   const saveFields = async data => {
-    await updateProfile(dispatch, data, profile?.id);
+    await updateProfile(dispatch, data, oldFields, profile?.id);
     // await updateProfileFunction();
     // await administeredObjectGetProfile();
   };
-
-  console.log('fields', fields);
 
   const navigateBack = async () => {
     if (!isLoading) {
