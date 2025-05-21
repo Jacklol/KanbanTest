@@ -55,6 +55,7 @@ export const FavouritesPage = () => {
                 aria-hidden
                 className="search-menu-item-preferences-close"
                 onClick={() => {
+                  window.scrollTo(0, 0);
                   navigate('/user-account');
                 }}
               >

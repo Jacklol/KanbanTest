@@ -55,7 +55,7 @@ afterdeploy:
     entrypoint: [""]
   script:
     - >-
-      if kubectl rollout status deployment/px-client-dev --timeout=60s; then
+      if kubectl rollout status deployment/px-client-dev -n dev --timeout=60s; then
         echo "Deployment successful!";
       else
         echo "Deployment failed!" && exit 1;
