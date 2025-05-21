@@ -350,9 +350,7 @@ export const IconsType = {
     conditionsUnInclude: [],
   },
   AWNINGICON: {
-    icon: (
-      <Icon type={TypesIcon.AWNINGICON} width={px(31)} height={px(25.68)} viewBox="0 0 31 25.68" />
-    ),
+    icon: <Icon type={TypesIcon.AWNINGICON} width={px(31)} height={px(26)} viewBox="0 0 31 27" />,
     type: [LocationTypes.FISHING, LocationTypes.REST],
     conditions: ['safari'],
     conditionsUnInclude: [],

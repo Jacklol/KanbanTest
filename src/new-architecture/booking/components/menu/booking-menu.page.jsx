@@ -46,6 +46,7 @@ export const BookingMenu = () => {
         show
         isShowClosePopupLine={false}
         onClose={() => {
+          window.scrollTo(0, 0);
           navigate('/user-account');
         }}
       >

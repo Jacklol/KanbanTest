@@ -201,6 +201,7 @@ export const CurrentReservations = () => {
         show
         isShowClosePopupLine={false}
         onClose={() => {
+          window.scrollTo(0, 0);
           navigate('/user-account');
         }}
       >
