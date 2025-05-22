@@ -2,7 +2,6 @@ import {
   addDays,
   areIntervalsOverlapping,
   getDay,
-  isAfter,
   isEqual,
   isSameDay,
   isValid,

@@ -220,6 +220,9 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
           <li className="navbar__item navbar-item">
             <Link
               className="navbar-item__link"
+              onClick={() => {
+                window.scrollTo(0, 0);
+              }}
               to={`${auth ? '/select-profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
             >
               {auth &&
