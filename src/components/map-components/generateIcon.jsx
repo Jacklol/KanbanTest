@@ -59,8 +59,10 @@ export const generateIcon = (favouritesCards, id, Location) => {
   }
 
   // Gather all sections, prices, and promotions as flat arrays for readability
-  const allSections = Location?.flatMap(loc => loc?.sections || []);
   const allPrices = Location?.flatMap(loc => loc?.prices || []);
+
+  const allSections = allPrices?.flatMap(price => price.sections || []);
+
   const allPromotions = Location?.flatMap(loc => loc?.promotions || []);
 
   const isSport = allSections.some(item => item?.fishingType === 'sport');
