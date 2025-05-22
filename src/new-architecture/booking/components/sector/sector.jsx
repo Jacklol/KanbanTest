@@ -133,7 +133,7 @@ export const Sector = ({
         isObjectPromotionActiveNow = false;
       }
       let promo = 0;
-      if (isDateSelected && isPromotionActiveNow) {
+      if (isDateSelected && (isPromotionActiveNow || isObjectPromotionActiveNow)) {
         const { isCaughtValue, withNorm, withoutNorm, custumTarifData } = configTariff;
         if (currentPromotion) {
           promo =
