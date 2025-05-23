@@ -76,26 +76,39 @@ const isDayDisabledForHourTariff = (
   startTimeForHourTariff,
   endTimeForHourTariff,
 ) =>
-  currentEvents.some(({ canBookFirstDay, canBookLastDay, startDate, endDate, subType }) => {
-    const eventInterval = {
-      start: canBookFirstDay ? startDate : noTime(startDate),
-      end: canBookLastDay ? endDate : noTime(addDays(endDate, 1)),
-    };
-    if (isObjectAvailabilityReservation(subType)) {
-      const selectedInterval = getIntervalForDate(date, isNextDay, '00:00', '00:00');
-      return areIntervalsOverlapping(selectedInterval, eventInterval);
-    }
-    if (periodStart && periodEnd) {
-      const selectedInterval = getIntervalForDate(date, isNextDay, periodStart, periodEnd);
-      return areIntervalsOverlapping(selectedInterval, eventInterval);
-    }
-    return isAllDayDisabledForHourTariff(
-      date,
-      eventInterval,
-      startTimeForHourTariff,
-      endTimeForHourTariff,
-    );
-  });
+  currentEvents.some(
+    ({ canBookFirstDay, canBookLastDay, startDate, endDate, subType, isSportOrPause }) => {
+      const eventInterval = {
+        start: canBookFirstDay ? startDate : noTime(startDate),
+        end: canBookLastDay ? endDate : noTime(addDays(endDate, 1)),
+      };
+      let selectedInterval = null;
+      if (isObjectAvailabilityReservation(subType)) {
+        selectedInterval = getIntervalForDate(date, isNextDay, '00:00', '00:00');
+        return areIntervalsOverlapping(selectedInterval, eventInterval);
+      }
+      if (periodStart && periodEnd) {
+        selectedInterval = getIntervalForDate(date, isNextDay, periodStart, periodEnd);
+        return areIntervalsOverlapping(selectedInterval, eventInterval);
+      }
+      if (isSportOrPause) {
+        selectedInterval = getIntervalForDate(date, isNextDay, '00:00', '00:00');
+        const isDateIsAStartOfSportOrPause = isSameDay(date, startDate);
+        const isDateIsAnEndOfSportOrPause = isSameDay(date, endDate);
+        const isDateIsAStartOrEndOfSportOrPause =
+          isDateIsAStartOfSportOrPause || isDateIsAnEndOfSportOrPause;
+        if (isDateIsAStartOrEndOfSportOrPause) return true;
+        return areIntervalsOverlapping(selectedInterval, eventInterval);
+      }
+
+      return isAllDayDisabledForHourTariff(
+        date,
+        eventInterval,
+        startTimeForHourTariff,
+        endTimeForHourTariff,
+      );
+    },
+  );
 
 const isDayDisabledForHourTariffInDateSearch = (
   date,
@@ -126,6 +139,7 @@ const isDayDisabledForAnyTariffExceptHourInDateSearch = (
   currentEvents,
   isNextDay,
   startAndEndTariffPeriodsForSectors,
+  isNightTariff,
 ) =>
   Array.isArray(startAndEndTariffPeriodsForSectors) &&
   startAndEndTariffPeriodsForSectors?.every(({ periodStart, periodEnd, sector }) => {
@@ -134,11 +148,19 @@ const isDayDisabledForAnyTariffExceptHourInDateSearch = (
       event => event.sector === sector || event.intersected,
     );
     return eventsForCurrentSector.some(
-      ({ canBookFirstDay, canBookLastDay, startDate, endDate }) => {
+      ({ canBookFirstDay, canBookLastDay, startDate, endDate, isSportOrPause, lastDay }) => {
         const eventInterval = {
           start: canBookFirstDay ? startDate : noTime(startDate),
           end: canBookLastDay ? endDate : noTime(addDays(endDate, 1)),
         };
+        if (isSportOrPause) {
+          const isDateIsAStartOfSportOrPause = isSameDay(date, startDate);
+          const isDateIsAnEndOfSportOrPause = isSameDay(date, endDate);
+          const isDateIsAStartOrEndOfSportOrPause =
+            isDateIsAStartOfSportOrPause || isDateIsAnEndOfSportOrPause;
+          if (!isNightTariff && isDateIsAStartOrEndOfSportOrPause) return true;
+          return areIntervalsOverlapping(selectedInterval, eventInterval);
+        }
         return areIntervalsOverlapping(selectedInterval, eventInterval, { inclusive: false });
       },
     );
@@ -150,10 +172,24 @@ const isDayDisabledForAnyTariffExceptHour = (
   isNextDay,
   periodStart,
   periodEnd,
+  isNightTariff,
 ) => {
-  const selectedInterval = getIntervalForDate(date, isNextDay, periodStart, periodEnd);
+  const selectedInterval = getIntervalForDate(
+    date,
+    isNextDay,
+    periodStart || '00:00',
+    periodEnd || '00:00',
+  );
   return currentEvents.some(
-    ({ canBookFirstDay, canBookLastDay, startDate, endDate, isFreeZoneOrIsIce }) => {
+    ({
+      canBookFirstDay,
+      canBookLastDay,
+      startDate,
+      endDate,
+      isFreeZoneOrIsIce,
+      isSportOrPause,
+      lastDay,
+    }) => {
       const eventInterval = {
         start: canBookFirstDay ? startDate : noTime(startDate),
         end: canBookLastDay ? endDate : noTime(addDays(endDate, 1)),
@@ -168,6 +204,14 @@ const isDayDisabledForAnyTariffExceptHour = (
           ) || isSameDay(selectedStartDateWithoutTime, eventInterval.start)
         );
       }
+      if (isSportOrPause) {
+        const isDateIsAStartOfSportOrPause = isSameDay(date, startDate);
+        const isDateIsAnEndOfSportOrPause = isSameDay(date, endDate);
+        const isDateIsAStartOrEndOfSportOrPause =
+          isDateIsAStartOfSportOrPause || isDateIsAnEndOfSportOrPause;
+        if (!isNightTariff && isDateIsAStartOrEndOfSportOrPause) return true;
+        return areIntervalsOverlapping(selectedInterval, eventInterval);
+      }
       return areIntervalsOverlapping(selectedInterval, eventInterval);
     },
   );
@@ -180,6 +224,7 @@ const isDayDisabledBecauseReservation = (
   periodStart,
   periodEnd,
   isHourTariff,
+  isNightTariff,
   startAndEndTariffPeriodsForSectors,
   isDateSearch,
   startTimeForHourTariff,
@@ -197,12 +242,12 @@ const isDayDisabledBecauseReservation = (
           periodEnd,
         );
       }
-
       return isDayDisabledForAnyTariffExceptHourInDateSearch(
         date,
         currentEvents,
         isNextDay,
         startAndEndTariffPeriodsForSectors,
+        isNightTariff,
       );
     }
     if (isHourTariff) {
@@ -223,17 +268,19 @@ const isDayDisabledBecauseReservation = (
       isNextDay,
       periodStart,
       periodEnd,
+      isNightTariff,
     );
   }
   return true;
 };
 
-const isDateSelected = (date, start, end, multiple, isNextDay) => {
+const isDateSelected = (date, start, end, multiple, isNextDay, isPagePauseOrSport) => {
   const isDateInSelectedInterval = isWithinInterval(date, {
     start,
     end,
   });
   if (isDateInSelectedInterval) {
+    if (isPagePauseOrSport && isEqual(date, end) && !isEqual(start, end)) return false;
     if (!(multiple || isNextDay)) return true;
     if (isEqual(start, end)) return true;
     if (isEqual(date, start)) return 'start';

@@ -36,6 +36,7 @@ const getReservationsForSector = (
   });
 
   let currentReservations = parseReservationsForCorrectTimezone(filteredData, timeZone);
+
   currentReservations = parseReservationsForIntersectionWithService(
     currentReservations,
     currentPageType,

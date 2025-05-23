@@ -91,6 +91,7 @@ const parseReservationsForIntersectionWithService = (reservations, currentPageTy
         reservation.sections[0].type === LocationTypes.REST,
     );
   }
+  return reservations;
 };
 
 const addGapForHourTariff = (reservations, currentTariff) => {
