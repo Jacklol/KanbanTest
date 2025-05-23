@@ -894,7 +894,8 @@ export const SectorSelection = () => {
       calendarData?.endDate &&
       pauseSportPageType === LocationTypes.SPORT &&
       competitionData?.id &&
-      !competitionData?.competitionId,
+      !competitionData?.competitionId &&
+      competitionData?.type === ReservetionsTypes.SPORT,
     [isUserOwnerObject, pauseSportPageType, competitionData, calendarData],
   );
 

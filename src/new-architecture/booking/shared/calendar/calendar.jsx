@@ -13,6 +13,7 @@ import {
   endOfMonth,
   endOfWeek,
   getDaysInMonth,
+  isAfter,
   isEqual,
   isWithinInterval,
   startOfMonth,
@@ -308,7 +309,6 @@ export const Calendar = ({
 
   const handleSelectDate = useCallback(
     (date, disabled, dayEvents) => {
-      console.log('ev', dayEvents);
       const noTimeDate = noTime(date);
       const noTimeStartDate = noTime(startDate);
       const noTimeEndDate = noTime(endDate);
@@ -327,6 +327,7 @@ export const Calendar = ({
         endDate: sportOrPauseEndDate,
         id: sportOrPauseId,
         competitionId,
+        type,
       } = sportOrPause || {};
 
       if (sportOrPauseStartDate && sportOrPauseEndDate) {
@@ -351,7 +352,12 @@ export const Calendar = ({
           setEndDate(addDays(parsedSportOrPauseEndDate, 1));
           setBooking({
             ...bookingData,
-            competitionData: { ...bookingData.competitionData, id: sportOrPauseId, competitionId },
+            competitionData: {
+              ...bookingData.competitionData,
+              id: sportOrPauseId,
+              competitionId,
+              type,
+            },
           });
           setIsPauseOrSportSelected(true);
         }
@@ -529,31 +535,21 @@ export const Calendar = ({
     [onController, monthsSwiper, weeksSwipersArray],
   );
 
+  console.log('period', startTime, endTime);
+
   const getDayInObjectCalendar = (day, dayNumber, monthNumber, year) => {
     const isCurrentDayDisabled = isDayDisabled(day);
+    const onClick = () => handleSelectDate(day.date, isCurrentDayDisabled, day.events);
+
     return (
       <Day
         key={`${dayNumber}-${monthNumber}-${year}`}
         innerKey={`inner-${dayNumber}-${monthNumber}-${year}`}
         disabled={isCurrentDayDisabled}
         noSelectionArc={noSelectionArc}
-        selected={
-          isWithinInterval(day.date, {
-            start: startDate,
-            end: endDate,
-          })
-            ? multiple || isNightTariff || isNextDay
-              ? isEqual(startDate, endDate)
-                ? true
-                : isEqual(day.date, startDate)
-                  ? 'start'
-                  : isEqual(day.date, endDate)
-                    ? 'end'
-                    : 'middle'
-              : true
-            : false
-        }
-        onClick={() => handleSelectDate(day.date, isCurrentDayDisabled, day.events)}
+        selected={isDateSelected(day.date, startDate, endDate, multiple, isNextDay)}
+        onClick={onClick}
+        onIconClick={onClick}
         noSelectionColor={isNextDay && isEqual(day.date, endDate)}
         time={time}
         events={day.events}
@@ -651,10 +647,18 @@ export const Calendar = ({
                     <SwiperSlide key={`week-${week[3].date.getDate()}-${monthNumber}-${year}`}>
                       <div className="grid grid-cols-7" style={{ gap: px(1.6) }}>
                         {week.map((day = {}) => {
+                          /*                          if (!isAfter(day.date, addDays(new Date(), 3))) {
+                            console.log(
+                              'day',
+                              day,
+                              startDate,
+                              endDate,
+                              isDateSelected(day.date, startDate, endDate, multiple, isNextDay),
+                            );
+                          } */
                           const disabled = isDayDisabled(day);
                           return (
                             <Day
-                              noSelectionArc
                               key={`date-${day.date.getDate()}-${monthNumber}-${year}`}
                               innerKey={`inner-date-${day.date.getDate()}-${monthNumber}-${year}`}
                               disabled={disabled}
@@ -664,9 +668,13 @@ export const Calendar = ({
                                 endDate,
                                 multiple,
                                 isNextDay,
+                                isPagePauseOrSport,
                               )}
                               onClick={() => handleSelectDate(day.date, disabled, day.events)}
-                              noSelectionColor={isNextDay && isEqual(day.date, endDate)}
+                              noSelectionColor={
+                                isPagePauseOrSport ? false : isNextDay && isEqual(day.date, endDate)
+                              }
+                              noSelectionArc={noSelectionArc}
                               time={time}
                               events={day.events}
                               date={day.date}

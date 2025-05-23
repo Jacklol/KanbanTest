@@ -37,6 +37,7 @@ const DateSearchCalendar = ({
 }) => {
   const isHourTariff = selectedTariffType === PeriodType.HOUR;
   const isTWHourTariff = selectedTariffType === PeriodType.TWHOUR;
+  const isMultiple = isTWHourTariff || isPagePauseOrSport;
   const isFreeZoneOrIsIce = freezoneAndIceReservations?.sectorsReservations?.length > 0;
   const getSectorId = sector => (selectedSector && isHourTariff ? sector.time?.id : sector?.id);
 
@@ -57,6 +58,7 @@ const DateSearchCalendar = ({
         isFreeZoneOrIsIce,
         freezoneAndIceReservations,
         isHourTariff,
+        isPagePauseOrSport,
       ),
     [
       calendarData,
@@ -68,6 +70,7 @@ const DateSearchCalendar = ({
       reservations,
       isFreeZoneOrIsIce,
       freezoneAndIceReservations?.sectorsReservations,
+      isPagePauseOrSport,
     ],
   );
 
@@ -142,7 +145,7 @@ const DateSearchCalendar = ({
           startAndEndTariffPeriodsForSectors={startAndEndTariffPeriodsForSectors}
           startTime={tariffPeriodStart}
           endTime={tariffPeriodEnd}
-          multiple={isTWHourTariff}
+          multiple={isMultiple}
           value={calendarData}
           onController={setController}
           onChange={value => calendarOnchangeHandler(value)}

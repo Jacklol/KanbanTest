@@ -26,6 +26,7 @@ const getAvailableSectorsForSelectedDate = (
   isFreeZoneOrIsIce,
   freezoneAndIceReservations,
   isHourTariff,
+  isPagePauseOrSportё,
 ) => {
   const { startDate: start, endDate: end } = calendarData;
   if (!start || !end) return [];

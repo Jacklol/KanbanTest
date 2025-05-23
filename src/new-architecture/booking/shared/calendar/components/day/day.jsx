@@ -145,6 +145,7 @@ export const Day = ({
   noSelectionColor,
   time,
   innerKey,
+  onIconClick,
   ...props
 }) => {
   const { startHours, endHours, startMinutes, endMinutes } = time || {};
@@ -179,27 +180,11 @@ export const Day = ({
           color,
           competitionId,
           icon,
-          canBookFirstDay,
-          canBookLastDay,
           isSportOrPausePage,
           isSportOrPause,
           iconOpacity,
           type,
         } = event;
-
-        if (type === ReservetionsTypes.PAUSE) {
-          console.log(
-            'dateRender111',
-            date,
-            'eventtr',
-            event,
-            color,
-            'events',
-            events,
-            noSelectionArc,
-            noTime(endDate),
-          );
-        }
 
         if (
           (isEqual(noTime(startDate), noTime(endDate)) ||
@@ -225,6 +210,7 @@ export const Day = ({
                     onClick={e => {
                       e.stopPropagation();
                       event?.onClick?.();
+                      onIconClick?.();
                     }}
                   />
                 )}
@@ -262,6 +248,7 @@ export const Day = ({
               onClick={e => {
                 e.stopPropagation();
                 event?.onClick?.();
+                console.log('click');
               }}
               style={{
                 backgroundColor: color,
