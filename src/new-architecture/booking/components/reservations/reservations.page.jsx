@@ -284,8 +284,6 @@ export const ReservationPages = () => {
     },
   } = useBooking();
 
-  console.log('groupedByPinReservations', groupedByPinReservations);
-
   const [calendarData, setCalendarData] = useState({
     startDate: null,
     endDate: null,
@@ -399,10 +397,7 @@ export const ReservationPages = () => {
       today,
     );
 
-    console.log('filtered', filtered);
-
     const sorted = sortReservations(filtered, sortSelectedValue);
-    console.log('sorted', sorted);
 
     return mapReservations(sorted);
   }, [
@@ -416,8 +411,6 @@ export const ReservationPages = () => {
     today,
     sortSelectedValue,
   ]);
-
-  console.log('calendarData', calendarData);
 
   useEffect(() => {
     if (calendarData.startDate && calendarData.endDate) {

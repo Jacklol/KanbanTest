@@ -31,6 +31,7 @@ const CalendarModal = ({
   getReservationItem,
   setPresettedDate,
   freezoneAndIceReservations,
+  noSelectionArc,
 }) => {
   const isTWHourTariff = selectedTariffType === PeriodType.TWHOUR;
   const isFreeZoneOrIsIce = freezoneAndIceReservations?.sectorsReservations?.length > 0;
@@ -150,6 +151,7 @@ const CalendarModal = ({
           onChange={value => {
             calendarOnchangeHandler(value);
           }}
+          noSelectionArc={noSelectionArc}
           disabledDays={daysWhenAllSectorsDisabledForDayOfWeek}
           events={intersectedReservationsForAllSectors}
           selectedTariffType={selectedTariffType}
