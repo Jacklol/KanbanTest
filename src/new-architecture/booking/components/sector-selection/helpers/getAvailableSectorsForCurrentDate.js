@@ -1,4 +1,10 @@
-import { addDays, areIntervalsOverlapping, eachDayOfInterval, isSameDay, set } from 'date-fns';
+import {
+  areIntervalsOverlapping,
+  eachDayOfInterval,
+  isSameDay,
+  isWithinInterval,
+  set,
+} from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 
 import {
@@ -53,15 +59,37 @@ const getAvailableSectorsForSelectedDate = (
       const { startDate: reservationStart, endDate: reservationEnd, subType } = reservation;
       const eventInterval = { start: reservationStart, end: reservationEnd };
       if (isObjectAvailabilityReservation(subType)) {
-        const formattedStart = removeTimeFromDate(start);
-        const formattedEnd = removeTimeFromDate(end);
-        const formattedReservationStart = removeTimeFromDate(reservationStart);
-        const formattedReservationEnd = removeTimeFromDate(reservationEnd);
-        const dateNotAvailableBecauseAvailability = areIntervalsOverlapping(
-          { start: formattedStart, end: formattedEnd },
-          { start: formattedReservationStart, end: formattedReservationEnd },
-          { inclusive: true },
-        );
+        let dateNotAvailableBecauseAvailability = null;
+        if (isHourTariff) {
+          const { startHours, startMinutes, endHours, endMinutes } = getStartTimeAndEndTimeParsed(
+            periodStart,
+            periodEnd,
+          );
+          const formattedStart = set(start, {
+            hours: startHours,
+            minutes: startMinutes,
+            seconds: 0,
+          });
+          const formattedEnd = set(end, {
+            hours: endHours,
+            minutes: endMinutes,
+            seconds: 0,
+          });
+          const reservationInterval = { start: reservationStart, end: reservationEnd };
+          dateNotAvailableBecauseAvailability =
+            isWithinInterval(formattedStart, reservationInterval) &&
+            isWithinInterval(formattedEnd, reservationInterval);
+        } else {
+          const formattedStart = removeTimeFromDate(start);
+          const formattedEnd = removeTimeFromDate(end);
+          const formattedReservationStart = removeTimeFromDate(reservationStart);
+          const formattedReservationEnd = removeTimeFromDate(reservationEnd);
+          dateNotAvailableBecauseAvailability = areIntervalsOverlapping(
+            { start: formattedStart, end: formattedEnd },
+            { start: formattedReservationStart, end: formattedReservationEnd },
+            { inclusive: true },
+          );
+        }
         if (dateNotAvailableBecauseAvailability) {
           return false;
         }

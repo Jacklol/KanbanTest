@@ -161,21 +161,21 @@ function sortReservations(data, sortSelectedValue) {
   if (sortSelectedValue.value === SORT_TYPES.FISHING.value)
     return [...data]
       .filter(value => value.sections?.[0]?.type === LocationTypes.FISHING)
-      .sort((a, b) => new Date(b.startDate) - new Date(a.startDate));
+      .sort((a, b) => b.id - a.id);
 
   if (sortSelectedValue.value === SORT_TYPES.REST.value)
     return [...data]
       .filter(value => value.sections?.[0]?.type === LocationTypes.REST)
-      .sort((a, b) => new Date(b.startDate) - new Date(a.startDate));
+      .sort((a, b) => b.id - a.id);
 
   if (sortSelectedValue.value === SORT_TYPES.SERVICE.value)
     return [...data]
       .filter(value => value.sections?.[0]?.type === LocationTypes.SERVICE)
-      .sort((a, b) => new Date(b.startDate) - new Date(a.startDate));
+      .sort((a, b) => b.id - a.id);
 
   return [...data].sort((a, b) => {
     if (sortSelectedValue.value === SORT_TYPES.TIME.value) {
-      return new Date(b.startDate) - new Date(a.startDate);
+      return b.id - a.id;
     }
     if (sortSelectedValue.value === SORT_TYPES.CONSISTENTLY.value) {
       return a.id - b.id;
@@ -234,7 +234,7 @@ function sortReservations(data, sortSelectedValue) {
       const promoB = isPromotion(b);
       if (promoA && !promoB) return -1;
       if (!promoA && promoB) return 1;
-      return new Date(b.startDate) - new Date(a.startDate);
+      return b.id - a.id;
     }
 
     return 0;

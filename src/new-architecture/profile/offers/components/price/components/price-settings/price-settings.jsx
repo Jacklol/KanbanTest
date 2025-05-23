@@ -57,6 +57,12 @@ export const PriceSettings = ({ data, type, priceDiscountAction, firstSector }) 
     updateProfile();
   };
 
+  const isFreezoneOrIceSectorInGroup = data?.sections?.some(section => {
+    const isIce = section.place?.find(place => place?.name === 'winterFromIce');
+    const isFree = section.place?.find(place => place?.name === 'free');
+    return isIce || isFree;
+  });
+
   return (
     <div>
       {priceGroup && (
@@ -96,6 +102,7 @@ export const PriceSettings = ({ data, type, priceDiscountAction, firstSector }) 
           onChange={() => {
             handleChange('TWHOUR');
           }}
+          disabled={isFreezoneOrIceSectorInGroup}
         />
       )}
 
