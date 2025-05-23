@@ -46,7 +46,7 @@ export const SelectProfile = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, active]);
 
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
