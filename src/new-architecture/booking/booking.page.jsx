@@ -174,12 +174,15 @@ export const BookingPage = () => {
         if (!el.selected) {
           // eslint-disable-next-line no-param-reassign
           el.selected = true;
-          setBooking({ selectedLocationId: locationsFound?.id });
+          setBooking({ selectedLocationId: locationsFound?.id, pauseSportPageType: false });
         }
       };
 
       const moveToFilter = () => {
         if (el.selected) {
+          setBooking({
+            pauseSportPageType: false,
+          });
           navigate(`/booking/${object?.id}/filter`);
         }
       };
