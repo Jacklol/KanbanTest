@@ -44,13 +44,9 @@ export const PauseSportPage = () => {
     updateFunction: updateBookingFunc,
   } = useBooking();
 
-  const submitButtonDisabled = useMemo(
-    () => moment(fields?.startDate).isBefore(moment()) || !fields?.isClose,
-    [fields?.startDate, fields?.isClose],
-  );
-
   const openPicker = value => {
-    if (value === 1 || value === 3) {
+    console.log('value', value);
+    if ((value === 1 || value === 3) && !fields?.id) {
       setPickerId(value);
       setShowPicker(true);
     }
@@ -115,6 +111,8 @@ export const PauseSportPage = () => {
       }
     }
   };
+
+  console.log('fields?.id', fields?.id);
 
   useEffect(() => {
     if (pauseSportPageType === LocationTypes.SPORT) dispatch(getCompetitions());
@@ -404,7 +402,6 @@ export const PauseSportPage = () => {
             )}
           </div>
           <Button
-            disabled={submitButtonDisabled}
             style={{
               width: '100%',
               marginBottom: px(24),
