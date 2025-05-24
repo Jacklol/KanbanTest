@@ -56,7 +56,12 @@ const getAvailableSectorsForSelectedDate = (
       selectedTariffType,
     );
     for (const reservation of sectorReservations) {
-      const { startDate: reservationStart, endDate: reservationEnd, subType } = reservation;
+      const {
+        startDate: reservationStart,
+        endDate: reservationEnd,
+        subType,
+        isSportOrPause,
+      } = reservation;
       const eventInterval = { start: reservationStart, end: reservationEnd };
       if (isObjectAvailabilityReservation(subType)) {
         let dateNotAvailableBecauseAvailability = null;
@@ -114,6 +119,29 @@ const getAvailableSectorsForSelectedDate = (
             return false;
           }
         }
+        /* if (isSportOrPause) {
+          const selectedStartDateWithoutTime = removeTimeFromDate(selectedStartDateInObjectTime);
+          const selectedEndDateWithoutTime = removeTimeFromDate(selectedEndDateInObjectTime);
+          const selectedInterval = {
+            start: selectedStartDateWithoutTime,
+            end: selectedEndDateWithoutTime,
+          };
+          console.log(
+            'sel',
+            selectedInterval,
+            formattedReservationStart,
+            formattedReservationStart,
+          );
+          const isDateIsAStartOfSportOrPause = isSameDay(formattedStart, formattedReservationStart);
+          const isDateIsAnEndOfSportOrPause = isSameDay(formattedEnd, formattedReservationEnd);
+          const isDateIsAStartOrEndOfSportOrPause =
+            isDateIsAStartOfSportOrPause || isDateIsAnEndOfSportOrPause;
+          if (isDateIsAStartOrEndOfSportOrPause) dateNotAvailableBecauseAvailability = true;
+          dateNotAvailableBecauseAvailability = areIntervalsOverlapping(
+            selectedInterval,
+            eventInterval,
+          );
+        } */
         const { startHours, startMinutes, endHours, endMinutes } = getStartTimeAndEndTimeParsed(
           periodStart,
           periodEnd,
