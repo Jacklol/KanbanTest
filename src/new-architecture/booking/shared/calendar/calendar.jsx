@@ -535,12 +535,10 @@ export const Calendar = ({
     [onController, monthsSwiper, weeksSwipersArray],
   );
 
-  console.log('period', startTime, endTime);
-
   const getDayInObjectCalendar = (day, dayNumber, monthNumber, year) => {
     const isCurrentDayDisabled = isDayDisabled(day);
     const onClick = () => handleSelectDate(day.date, isCurrentDayDisabled, day.events);
-
+    const onIconClick = () => handleSelectDate(day.date, false, day.events);
     return (
       <Day
         key={`${dayNumber}-${monthNumber}-${year}`}
@@ -549,7 +547,7 @@ export const Calendar = ({
         noSelectionArc={noSelectionArc}
         selected={isDateSelected(day.date, startDate, endDate, multiple, isNextDay)}
         onClick={onClick}
-        onIconClick={onClick}
+        onIconClick={onIconClick}
         noSelectionColor={isNextDay && isEqual(day.date, endDate)}
         time={time}
         events={day.events}
