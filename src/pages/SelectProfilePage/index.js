@@ -43,12 +43,26 @@ export const SelectProfile = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+
     if (!isLoading) {
       requestAnimationFrame(() => {
-        window.scrollTo(0, 0);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+        }, 30);
       });
     }
   }, [isLoading]);
+
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      window.scrollTo(0, 0);
+    }, 100);
+
+    return () => clearTimeout(timeout);
+  }, [active]);
 
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
