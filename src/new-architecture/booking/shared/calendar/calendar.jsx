@@ -432,7 +432,7 @@ export const Calendar = ({
         // else setEndDate(noTimeDate);
       }
     },
-    [multiple, isNextDay, startDate, endDate, isDisableSelection],
+    [multiple, isNextDay, startDate, endDate, isDisableSelection, monthsByWeeks],
   );
 
   const isDayDisabled = useCallback(

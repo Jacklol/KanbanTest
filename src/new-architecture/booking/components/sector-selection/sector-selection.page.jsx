@@ -1987,7 +1987,7 @@ export const SectorSelection = () => {
     };
     setUpdateBookingFunction(() => getData);
     getData();
-  }, []);
+  }, [showSearch]);
 
   return (
     <main>
