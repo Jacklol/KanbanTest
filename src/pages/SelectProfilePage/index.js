@@ -142,6 +142,7 @@ export const SelectProfile = () => {
 
   useEffect(() => {
     setIsLoading(true);
+    window.scrollTo(0, 0);
     const fetchData = async () => {
       try {
         if (profile?.id) {
@@ -161,10 +162,11 @@ export const SelectProfile = () => {
         dispatch(logout());
         navigate('/');
       } finally {
+        window.scrollTo(0, 0);
+
         setIsLoading(false);
       }
     };
-
     fetchData();
   }, [profile?.id, dispatch]);
 
