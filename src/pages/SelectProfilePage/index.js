@@ -14,7 +14,7 @@ import { competitionsSelector } from '@selectors/competition';
 import { eventsSelector } from '@selectors/event';
 import { guidesSelector } from '@selectors/guide';
 import { profileSelector } from '@selectors/profile';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link, useLocation } from 'react-router-dom';
@@ -42,24 +42,14 @@ export const SelectProfile = () => {
 
   const navigate = useNavigate();
 
-  useEffect(() => {
-    if ('scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual';
-    }
-
-    if (!isLoading) {
-      requestAnimationFrame(() => {
-        setTimeout(() => {
-          window.scrollTo(0, 0);
-        }, 30);
-      });
-    }
-  }, [isLoading]);
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   useEffect(() => {
     const timeout = setTimeout(() => {
       window.scrollTo(0, 0);
-    }, 100);
+    }, 60 * 1000);
 
     return () => clearTimeout(timeout);
   }, [active]);
