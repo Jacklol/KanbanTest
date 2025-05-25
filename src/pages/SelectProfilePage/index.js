@@ -50,7 +50,7 @@ export const SelectProfile = () => {
     setTimeout(() => {
       window.scrollTo(0, 0);
     }, 60 * 1000);
-  }, [active]);
+  }, []);
 
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
