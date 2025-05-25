@@ -14,7 +14,7 @@ import { competitionsSelector } from '@selectors/competition';
 import { eventsSelector } from '@selectors/event';
 import { guidesSelector } from '@selectors/guide';
 import { profileSelector } from '@selectors/profile';
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link, useLocation } from 'react-router-dom';
@@ -39,18 +39,13 @@ export const SelectProfile = () => {
   const [showAlert, setShowAlert] = useState(false);
   const [cabinetType, setCabinetType] = useState();
   const [isLoading, setIsLoading] = useState(false);
+  const { pathname } = useLocation();
 
   const navigate = useNavigate();
 
-  useLayoutEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   useEffect(() => {
-    setTimeout(() => {
-      window.scrollTo(0, 0);
-    }, 60 * 1000);
-  }, []);
+    window.scrollTo({ top: -20, left: 0, behavior: 'auto' });
+  }, [pathname]);
 
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
@@ -162,7 +157,7 @@ export const SelectProfile = () => {
         dispatch(logout());
         navigate('/');
       } finally {
-        window.scrollTo(0, 0);
+        window.scrollTo({ top: -20, left: 0, behavior: 'auto' });
 
         setIsLoading(false);
       }
