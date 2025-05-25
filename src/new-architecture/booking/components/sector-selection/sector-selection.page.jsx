@@ -1875,11 +1875,10 @@ export const SectorSelection = () => {
       calendarData.startDate,
       reservations,
       isNextDay,
-      startHours,
-      startMinutes,
-      endHours,
-      endMinutes,
-      selectedTariffType,
+      startTime,
+      endTime,
+      selectedTariffType === PeriodType.HOUR,
+      selectedTariffType === PeriodType.NIGHT,
     );
   }, [startTime, endTime, calendarData.startDate, reservations, selectedTariffType]);
 
@@ -1987,7 +1986,7 @@ export const SectorSelection = () => {
     };
     setUpdateBookingFunction(() => getData);
     getData();
-  }, []);
+  }, [showSearch]);
 
   return (
     <main>
