@@ -45,7 +45,11 @@ export const SelectProfile = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const timeout = setTimeout(() => {
+      window.scrollTo(0, 0);
+    }, 50);
+
+    return () => clearTimeout(timeout);
   }, [pathname, active]);
 
   const toggleLockClass = () => {
