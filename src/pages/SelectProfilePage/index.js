@@ -14,7 +14,7 @@ import { competitionsSelector } from '@selectors/competition';
 import { eventsSelector } from '@selectors/event';
 import { guidesSelector } from '@selectors/guide';
 import { profileSelector } from '@selectors/profile';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link, useLocation } from 'react-router-dom';
@@ -42,13 +42,17 @@ export const SelectProfile = () => {
 
   const navigate = useNavigate();
 
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   useEffect(() => {
-    if (!isLoading) {
-      requestAnimationFrame(() => {
-        window.scrollTo(0, 0);
-      });
-    }
-  }, [isLoading]);
+    const timeout = setTimeout(() => {
+      window.scrollTo(0, 0);
+    }, 60 * 1000);
+
+    return () => clearTimeout(timeout);
+  }, [active]);
 
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
