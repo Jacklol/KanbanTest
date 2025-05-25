@@ -1,6 +1,6 @@
 /* eslint-disable react/no-array-index-key */
 /* eslint-disable react-hooks/exhaustive-deps */
-import { addDays, differenceInDays, isAfter, isEqual } from 'date-fns';
+import { addDays, areIntervalsOverlapping, differenceInDays, isAfter, isEqual } from 'date-fns';
 import React, { useMemo } from 'react';
 
 import { ReservetionsTypes } from '@/new-architecture/booking/constants/types';
@@ -248,7 +248,7 @@ export const Day = ({
               onClick={e => {
                 e.stopPropagation();
                 event?.onClick?.();
-                console.log('click');
+                onIconClick?.();
               }}
               style={{
                 backgroundColor: color,
