@@ -47,11 +47,9 @@ export const SelectProfile = () => {
   }, []);
 
   useEffect(() => {
-    const timeout = setTimeout(() => {
+    setTimeout(() => {
       window.scrollTo(0, 0);
     }, 60 * 1000);
-
-    return () => clearTimeout(timeout);
   }, [active]);
 
   const toggleLockClass = () => {
