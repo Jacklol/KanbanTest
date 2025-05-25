@@ -42,7 +42,6 @@ export const SelectProfile = () => {
 
   const navigate = useNavigate();
 
-
   useEffect(() => {
     if (!isLoading) {
       requestAnimationFrame(() => {

@@ -199,6 +199,7 @@ export const Slider = ({
                 alt={`slider-${index_}`}
                 onClick={() => openPopup(index_)}
                 aria-hidden
+                loading={index_ === 0 ? 'eager' : 'lazy'}
               />
             ) : null}
 
@@ -293,6 +294,7 @@ export const Slider = ({
                     borderRadius: px(15),
                   }}
                   alt={`slider-${index_}`}
+                  loading={index_ === 0 ? 'eager' : 'lazy'}
                 />
               </div>
             ) : null}
@@ -331,6 +333,7 @@ export const Slider = ({
                     borderRadius: px(0),
                   }}
                   alt={`slider-${index_}`}
+                  loading={index_ === 0 ? 'eager' : 'lazy'}
                 />
               </div>
             ) : null}
@@ -368,6 +371,7 @@ export const Slider = ({
                     height: px(183),
                   }}
                   alt={`slider-${index_}`}
+                  loading={index_ === 0 ? 'eager' : 'lazy'}
                 />
               </div>
             ) : null}
@@ -410,6 +414,7 @@ export const Slider = ({
                     borderTopRightRadius: px(15),
                   }}
                   alt={`slider-${index_}`}
+                  loading={index_ === 0 ? 'eager' : 'lazy'}
                 />
               </div>
             ) : null}
@@ -458,6 +463,7 @@ export const Slider = ({
                     height: px(290),
                   }}
                   alt={`slider-${index_}`}
+                  loading={index_ === 0 ? 'eager' : 'lazy'}
                 />
               </div>
             ) : null}
@@ -506,6 +512,7 @@ export const Slider = ({
                     height: px(290),
                   }}
                   alt={`slider-${index_}`}
+                  loading={index_ === 0 ? 'eager' : 'lazy'}
                 />
               </div>
             ) : null}
@@ -535,6 +542,7 @@ export const Slider = ({
                     height: px(216),
                   }}
                   alt={`slider-${index_}`}
+                  loading={index_ === 0 ? 'eager' : 'lazy'}
                 />
               </div>
             ) : null}
@@ -570,6 +578,7 @@ export const Slider = ({
                     borderRadius: px(15),
                   }}
                   alt={`slider-${index_}`}
+                  loading={index_ === 0 ? 'eager' : 'lazy'}
                 />
               </div>
             )}
