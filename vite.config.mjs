@@ -44,6 +44,7 @@ export default defineConfig({
       manifest: {
         name: 'booking.fishing',
         short_name: 'booking.fishing',
+        display: 'standalone',
         icons: [
           { src: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
           { src: '/android-chrome-512x512.png', sizes: '512x512', type: 'image/png' },
@@ -64,7 +65,6 @@ export default defineConfig({
         ],
         theme_color: '#ffffff',
         background_color: '#ffffff',
-        display: 'standalone',
       },
       // devOptions: {
       //   enabled: true,
