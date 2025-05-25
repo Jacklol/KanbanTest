@@ -42,15 +42,14 @@ export const SelectProfile = () => {
 
   const navigate = useNavigate();
 
-  const { pathname } = useLocation();
 
   useEffect(() => {
-    const timeout = setTimeout(() => {
-      window.scrollTo(0, 0);
-    }, 50);
-
-    return () => clearTimeout(timeout);
-  }, [pathname, active]);
+    if (!isLoading) {
+      requestAnimationFrame(() => {
+        window.scrollTo(0, 0);
+      });
+    }
+  }, [isLoading]);
 
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
