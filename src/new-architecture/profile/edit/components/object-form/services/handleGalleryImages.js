@@ -3,6 +3,8 @@
 /* eslint-disable unicorn/no-array-for-each */
 /* eslint-disable no-await-in-loop */
 /* eslint-disable no-restricted-syntax */
+import { nanoid } from '@reduxjs/toolkit';
+
 import { urlToBlob } from '@/new-architecture/utils/blob';
 
 import {
@@ -68,7 +70,8 @@ export async function handleGalleryImages(oldFields, fields, setFields, id) {
         const resImage = {
           src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${data.imageUrl}`,
           id: data.id,
-          key: data.type,
+          key: nanoid(),
+          type: data.type,
           first: data.priority === 1,
         };
 
@@ -96,7 +99,8 @@ export async function handleGalleryImages(oldFields, fields, setFields, id) {
         const newImage = {
           src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${data.imageUrl}`,
           id: data.id,
-          key: data.type.toLowerCase(),
+          key: nanoid(),
+          type: data.type.toLowerCase(),
           first: data.priority === 1,
         };
 
