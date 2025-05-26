@@ -63,28 +63,30 @@ const ObjectSearchCalendar = ({
   );
 
   useEffect(() => {
-    const selectedSectors = multySelectSectors?.length
-      ? multySelectSectors.map(sector => sector?.number)
-      : [selectedSector?.number];
-    if (selectedSectors.length > 0) {
-      const availableSectors = new Set(
-        getAvailableSectorsForSelectedDate(
-          calendarData,
-          sectors,
-          allSectorsReservations,
-          locationSelected,
-          currentPageType,
-          selectedTariffType,
-          timeZone,
-          isFreeZoneOrIsIce,
-          freezoneAndIceReservations,
-          isHourTariff,
-        ).map(sector => sector.number),
-      );
-      if (selectedSectors.every(sector => availableSectors.has(sector))) {
-        setIsBookingDisabledBecauseReservation(false);
-      } else {
-        setIsBookingDisabledBecauseReservation(true);
+    if (!isPagePauseOrSport) {
+      const selectedSectors = multySelectSectors?.length
+        ? multySelectSectors.map(sector => sector?.number)
+        : [selectedSector?.number];
+      if (selectedSectors.length > 0) {
+        const availableSectors = new Set(
+          getAvailableSectorsForSelectedDate(
+            calendarData,
+            sectors,
+            allSectorsReservations,
+            locationSelected,
+            currentPageType,
+            selectedTariffType,
+            timeZone,
+            isFreeZoneOrIsIce,
+            freezoneAndIceReservations,
+            isHourTariff,
+          ).map(sector => sector.number),
+        );
+        if (selectedSectors.every(sector => availableSectors.has(sector))) {
+          setIsBookingDisabledBecauseReservation(false);
+        } else {
+          setIsBookingDisabledBecauseReservation(true);
+        }
       }
     }
   }, [
@@ -97,6 +99,7 @@ const ObjectSearchCalendar = ({
     allSectorsReservations,
     isFreeZoneOrIsIce,
     freezoneAndIceReservations?.sectorsReservations,
+    isPagePauseOrSport,
   ]);
 
   return (

@@ -33,7 +33,10 @@ import {
   INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER,
   SORT_TYPES,
 } from '@/new-architecture/booking/components/sector-selection/constants';
-import { getReservationsForSector } from '@/new-architecture/booking/components/sector-selection/helpers/getReservationsForSector';
+import {
+  getReservationsForAllSelectedSectors,
+  getReservationsForSector,
+} from '@/new-architecture/booking/components/sector-selection/helpers/getReservationsForSector';
 import { getIsFreeZoneOrIsIce } from '@/new-architecture/booking/components/sector-selection/helpers/isFreezoneOrIsIce';
 import {
   calculateResultTariffPrice,
@@ -1026,33 +1029,26 @@ export const SectorSelection = () => {
 
   const reservations = useMemo(() => {
     const allReservations = isPagePauseOrSport
-      ? multySelectSectors.map(currentSector =>
-          getReservationsForSector(
-            allSectorsReservations,
-            currentSector,
-            locationSelected,
-            currentPageType,
-            selectedTariffType,
-            timeZone,
-            isFreeZoneOrIsIce,
-          ),
+      ? getReservationsForAllSelectedSectors(
+          allSectorsReservations,
+          multySelectSectors,
+          locationSelected,
+          currentPageType,
+          selectedTariffType,
+          timeZone,
         )
-      : [
-          getReservationsForSector(
-            allSectorsReservations,
-            selectedSector,
-            locationSelected,
-            currentPageType,
-            selectedTariffType,
-            timeZone,
-            isFreeZoneOrIsIce,
-          ),
-        ];
+      : getReservationsForSector(
+          allSectorsReservations,
+          selectedSector,
+          locationSelected,
+          currentPageType,
+          selectedTariffType,
+          timeZone,
+          isFreeZoneOrIsIce,
+        );
 
-    const flattedReservations = allReservations.flat(Number.POSITIVE_INFINITY);
-
-    if ((selectedSector?.id || multySelectSectors?.length > 0) && flattedReservations.length > 0) {
-      return getReservationItem(flattedReservations);
+    if ((selectedSector?.id || multySelectSectors?.length > 0) && allReservations.length > 0) {
+      return getReservationItem(allReservations);
     }
     return [];
   }, [
