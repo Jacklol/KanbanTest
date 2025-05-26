@@ -53,7 +53,9 @@ const ObjectSearchCalendar = ({
 
   const sectorDisabledDaysOfWeek = getSectorDisabledDaysOfWeek(selectedSector);
 
-  const onSwiper = swiper => setSectorsSwiper(swiper);
+  const onSwiper = swiper => {
+    setSectorsSwiper(swiper);
+  };
 
   const events = useMemo(
     () => (freezoneAndIceReservations?.length ? freezoneAndIceReservations : reservations),

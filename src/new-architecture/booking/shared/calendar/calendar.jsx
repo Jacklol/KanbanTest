@@ -96,6 +96,7 @@ export const Calendar = ({
   weekendDaysPaddingBottom,
   isUserReservationsPage = false,
   isPagePauseOrSport,
+  calendarWrapperRef,
 }) => {
   const wrapperRef = useRef(null);
   const [monthsSwiper, setMonthsSwiper] = useState(null);
@@ -425,6 +426,9 @@ export const Calendar = ({
           setStartDate(noTimeDate);
         }
       } else {
+        if (isHourTariff) {
+          calendarWrapperRef?.current?.scrollTo(0, 0);
+        }
         setStartDate(noTimeDate);
         setEndDate(noTimeDate);
         // Закоментил и добавил верхнюю строчку чтобы в дневном тарифе выбиралось одно число а не как в суточном
