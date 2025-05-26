@@ -1520,12 +1520,16 @@ export const SectorSelection = () => {
     }
   };
 
-  const jumpToSelectedSector = useCallback(() => {
+  const jumpToSelectedSector = () => {
     if (sectorsSwiper?.slideTo) {
-      sectorsSwiper.slideTo(sectorsSwiper.clickedIndex, 0);
+      const selectedSectorIndex =
+        sectorsSwiper.clickedIndex ||
+        filteredSectors?.findIndex(sector => sector?.number === selectedSector?.number) ||
+        0;
+      sectorsSwiper.slideTo(selectedSectorIndex, 0);
       scrollCalendarToTop(objectSearchCalendarWrapperRef);
     }
-  }, [sectorsSwiper]);
+  };
 
   const onClickHandlerRightElement = () => {
     if (isHorisontalSectorView) {
@@ -1705,6 +1709,7 @@ export const SectorSelection = () => {
     isHorisontalSectorView,
     JSON.stringify(multySelectSectors),
     JSON.stringify(multySelectSectorsTime),
+    sectorsSwiper,
   ]);
 
   const setDataPreview = () => {
@@ -1967,11 +1972,6 @@ export const SectorSelection = () => {
     isObjectSearch,
     filteredSectors.length,
   ]);
-
-  console.log(
-    'soreva',
-    allSectorsReservations?.filter(res => res.type !== ReservetionsTypes.DEFAULT),
-  );
 
   const match = useMatch(location.pathname.replace(/\/booking\/\d+/, '/booking/:id'));
   const objectId = match?.params?.id;
