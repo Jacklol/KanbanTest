@@ -49,8 +49,6 @@ export const ObjectForm = ({ object }) => {
     whatsapp: true,
   });
 
-  console.log('fields', fields);
-
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
 
