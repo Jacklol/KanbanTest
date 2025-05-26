@@ -33,6 +33,8 @@ export const ImageLoaderModal = ({
 
   const setCurrentItem = useCallback(
     payload => {
+      console.log('payload', payload);
+
       setItems(prevItems =>
         prevItems?.map(item =>
           item?.key === currentKey
@@ -55,6 +57,8 @@ export const ImageLoaderModal = ({
     [currentKey],
   );
 
+  console.log('items', items);
+
   useLayoutEffect(() => setCurrentKey(defaultItems?.[0]?.key || 0), []);
 
   useLayoutEffect(() => {
@@ -71,7 +75,7 @@ export const ImageLoaderModal = ({
         id: item?.id,
       })),
     );
-  }, [JSON.stringify(defaultItems)]);
+  }, [show]);
 
   useEffect(() => {
     if (onController) onController({ currentKey, currentItem, setCurrentKey });
@@ -111,7 +115,11 @@ export const ImageLoaderModal = ({
       }
     }
 
-    event.target.value = '';
+    if (event?.target) {
+      setTimeout(() => {
+        event.target.value = '';
+      }, 0);
+    }
   };
 
   const modalHeaderProps = useMemo(() => {
