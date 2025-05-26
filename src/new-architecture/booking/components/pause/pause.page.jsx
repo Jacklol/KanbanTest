@@ -7,7 +7,7 @@ import { PeriodDatepicker, Switch } from '@components';
 import { getDaysInMonth, selectionsDate, timeDate } from '@constants/Component';
 import { listOfCompetitionsSelector } from '@selectors/competition';
 import { px } from '@utils';
-import { format, parse, set, subDays } from 'date-fns';
+import { differenceInDays, format, parse, set, subDays } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -45,7 +45,6 @@ export const PauseSportPage = () => {
   } = useBooking();
 
   const openPicker = value => {
-    console.log('value', value);
     if ((value === 1 || value === 3) && !fields?.id) {
       setPickerId(value);
       setShowPicker(true);
@@ -200,6 +199,21 @@ export const PauseSportPage = () => {
     }
     return [];
   }, [competitions]);
+
+  const toggleLastDay = lastDay => {
+    const parsedStartDate = parse(fields?.startDate, dateFormat, new Date());
+    const parsedEndDate = parse(fields?.endDate, dateFormat, new Date());
+    if (parsedStartDate && parsedEndDate) {
+      const daysCount = differenceInDays(parsedStartDate, parsedEndDate);
+      if (lastDay) {
+        if (daysCount) {
+          setFields({ ...fields, lastDay });
+        }
+      } else {
+        setFields({ ...fields, lastDay });
+      }
+    }
+  };
 
   return (
     <main>
@@ -377,10 +391,7 @@ export const PauseSportPage = () => {
                 </p>
               </div>
               <div>
-                <Switch
-                  toggle={fields?.lastDay || false}
-                  setToggle={lastDay => setFields({ ...fields, lastDay })}
-                />
+                <Switch toggle={fields?.lastDay || false} setToggle={toggleLastDay} />
               </div>
             </div>
 
