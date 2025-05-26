@@ -217,10 +217,23 @@ export const PauseSportPage = () => {
 
   return (
     <main>
-      <Header showLeftBackButton={false} showLeftIconElement={false} borderBottomWidth={0} />
+      <Header
+        topMargin={0}
+        topPadding={10}
+        showCrossButton
+        showLeftBackButton={false}
+        showLeftIconElement={false}
+        borderBottomWidth={0}
+        style={{
+          position: 'fixed',
+          top: 0,
+          width: '100%',
+          zIndex: 100,
+        }}
+      />
       <div
         style={{
-          paddingTop: px(25),
+          paddingTop: px(85),
           paddingBottom: px(60),
         }}
       >
