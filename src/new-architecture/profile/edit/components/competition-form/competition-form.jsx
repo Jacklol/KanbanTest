@@ -21,8 +21,8 @@ import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { getInitialFields, mapCompetitionToFields } from './helpers/competition.helpers';
 import { updateCompetition } from './services/competition.service';
-import { handleGallery } from './services/handleGallery';
 import { handleAttachments } from './services/handleAttachments';
+import { handleGallery } from './services/handleGallery';
 
 const getAttachment = (fields, key) => fields?.attachments?.find?.(att => att?.key === key);
 
