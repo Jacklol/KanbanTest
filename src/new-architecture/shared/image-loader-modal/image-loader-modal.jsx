@@ -29,32 +29,30 @@ export const ImageLoaderModal = ({
   const [currentKey, setCurrentKey] = useState();
   const [showAlert, setShowAlert] = useState();
 
-  const currentItem = useMemo(
-    () => items?.find?.(i => i?.key === currentKey),
-    [JSON.stringify(items), currentKey],
-  );
+  const currentItem = items?.find?.(i => i?.key === currentKey);
 
   const setCurrentItem = useCallback(
     payload => {
-      setItems(
-        items?.map(item =>
+      setItems(prevItems =>
+        prevItems?.map(item =>
           item?.key === currentKey
             ? payload?.image
               ? {
-                  ...currentItem,
+                  ...item,
                   ...payload,
                   cropPos: { x: 0, y: 0 },
                   zoom: 1,
+                  croppedAreaPixels: undefined,
                 }
               : {
-                  ...currentItem,
+                  ...item,
                   ...payload,
                 }
             : item,
         ),
       );
     },
-    [JSON.stringify(currentItem)],
+    [currentKey],
   );
 
   useLayoutEffect(() => setCurrentKey(defaultItems?.[0]?.key || 0), []);
