@@ -32,12 +32,12 @@ export const ImageLoaderModal = ({
   const currentItem = items?.find?.(i => i?.key === currentKey);
 
   const setCurrentItem = useCallback(
-    payload => {
+    (payload, key = currentKey) => {
       console.log('payload', payload);
 
       setItems(prevItems =>
         prevItems?.map(item =>
-          item?.key === currentKey
+          item?.key === key
             ? payload?.image
               ? {
                   ...item,
@@ -131,7 +131,7 @@ export const ImageLoaderModal = ({
       onBack: prevItem ? () => setCurrentKey(prevItem?.key) : undefined,
       onNext: nextItem ? () => setCurrentKey(nextItem?.key) : undefined,
     };
-  }, [JSON.stringify(items), currentKey]);
+  }, [items, currentItem?.label, currentKey]);
 
   return (
     <Modal
@@ -183,9 +183,11 @@ export const ImageLoaderModal = ({
                     image={currentItem?.image || emptyImage}
                     crop={currentItem?.cropPos}
                     zoom={currentItem?.zoom}
-                    onCropChange={cropPos => setCurrentItem({ cropPos })}
-                    onZoomChange={zoom => setCurrentItem({ zoom })}
-                    onCropComplete={(_, croppedAreaPixels) => setCurrentItem({ croppedAreaPixels })}
+                    onCropChange={cropPos => setCurrentItem({ cropPos }, currentKey)}
+                    onZoomChange={zoom => setCurrentItem({ zoom }, currentKey)}
+                    onCropComplete={(_, croppedAreaPixels) =>
+                      setCurrentItem({ croppedAreaPixels }, currentKey)
+                    }
                     style={{
                       cropAreaStyle: {
                         boxShadow: 'none',
