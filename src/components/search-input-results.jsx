@@ -1,9 +1,10 @@
 import { updateReservation } from '@api/booking';
 import COLORS from '@colors';
 import { SearchInputResultsItem } from '@components/search-input-results-item';
+import SearchInputResultsItemSport from '@components/search-input-results-item-sport';
 import { SearchInputResultsNoItem } from '@components/search-input-results-no-item';
 import { px } from '@constants/Px';
-import React, { useState } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router';
 
 import { CircleButton, Icon } from '@/new-architecture/shared';
@@ -59,28 +60,41 @@ export const SearchInputResults = ({
     if (objectResult?.length && Array.isArray(objectResult)) {
       return objectResult
         .filter(result => !result.deletedAt)
-        .map(searchInputResult =>
-          type === 'reservations' ? (
-            <ObjectOwnerSearchResultItem
-              key={searchInputResult?.id}
-              title={`№: ${searchInputResult?.id}`}
-              subtitle={getReservationSubtitle(searchInputResult) ?? '-'}
-              style={{ paddingLeft: px(15), paddingRight: px(15) }}
-              Icon={
-                <Icon
-                  type={TypesIcon.BOOKING_CHEARE_BLACK_FAT}
-                  viewBox="0 0 29.008 31.983"
-                  width={px(24.13)}
-                  height={px(26.85)}
-                />
-              }
-              onClick={() =>
-                navigate(
-                  `/booking/${searchInputResult?.section?.[0]?.section.location.eventId}/reservation/${searchInputResult?.id}`,
-                )
-              }
-            />
-          ) : (
+        .map(searchInputResult => {
+          if (type === 'reservations') {
+            return (
+              <ObjectOwnerSearchResultItem
+                key={searchInputResult?.id}
+                title={`№: ${searchInputResult?.id}`}
+                subtitle={getReservationSubtitle(searchInputResult) ?? '-'}
+                style={{ paddingLeft: px(15), paddingRight: px(15) }}
+                Icon={
+                  <Icon
+                    type={TypesIcon.BOOKING_CHEARE_BLACK_FAT}
+                    viewBox="0 0 29.008 31.983"
+                    width={px(24.13)}
+                    height={px(26.85)}
+                  />
+                }
+                onClick={() =>
+                  navigate(
+                    `/booking/${searchInputResult?.section?.[0]?.section.location.eventId}/reservation/${searchInputResult?.id}`,
+                  )
+                }
+              />
+            );
+          }
+          if (sport) {
+            return (
+              <SearchInputResultsItemSport
+                key={searchInputResult.id}
+                title={searchInputResult.name}
+                object={searchInputResult}
+                handler={onSubmitCompetition}
+              />
+            );
+          }
+          return (
             <SearchInputResultsItem
               type={type}
               sport={sport}
@@ -95,10 +109,10 @@ export const SearchInputResults = ({
               object={searchInputResult}
               eventTypeId={searchInputResult.eventTypeId}
               setShowSearch={setShowSearch}
-              handler={sport ? onSubmitCompetition : handler}
+              handler={handler}
             />
-          ),
-        );
+          );
+        });
     }
     return null;
   };
