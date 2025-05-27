@@ -156,7 +156,19 @@ export const Day = ({
   );
 
   const today = useMemo(() => noTime(new Date()), []);
-  const isToday = useMemo(() => differenceInDays(date, today) === 0, [date, today]);
+
+  const competitionToday = events.find(
+    event =>
+      event.type === ReservetionsTypes.SPORT ||
+      (ReservetionsTypes.PAUSE &&
+        (isEqual(noTime(event.startDate), noTime(event.endDate)) ||
+          differenceInDays(today, noTime(event.startDate)) === 1)),
+  );
+
+  const isToday = useMemo(
+    () => differenceInDays(date, today) === 0 && !competitionToday,
+    [date, today, competitionToday],
+  );
 
   return (
     <div
@@ -188,7 +200,7 @@ export const Day = ({
 
         if (
           (isEqual(noTime(startDate), noTime(endDate)) ||
-            differenceInDays(date, noTime(startDate)) === 1) &&
+            differenceInDays(date, noTime(startDate)) === 0) &&
           !!color &&
           !!icon
         ) {

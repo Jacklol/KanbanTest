@@ -215,6 +215,8 @@ export const PauseSportPage = () => {
     }
   };
 
+  const submitButtonDisabled = useMemo(() => !fields?.isClose, [fields?.isClose]);
+
   return (
     <main>
       <Header
@@ -435,6 +437,7 @@ export const PauseSportPage = () => {
             lineHeight={26}
             borderRadius={0}
             onClick={onSubmit}
+            disabled={submitButtonDisabled}
           >
             Применить
           </Button>
