@@ -80,4 +80,47 @@ const getReservationsForSector = (
   return currentReservations;
 };
 
-export { getReservationsForSector };
+const getReservationsForAllSelectedSectors = (
+  reservations,
+  sectors,
+  locationSelected,
+  currentPageType,
+  selectedTariffType,
+  timeZone,
+) => {
+  const allSectorsNumbers = new Set(sectors.map(sector => sector.number));
+  const filteredData = reservations?.filter(item => {
+    if (
+      item.status === ReservationStatus.START ||
+      item.status === ReservationStatus.CONFIRMED ||
+      (item.status === ReservationStatus.PENDING &&
+        moment(Date.now()).diff(item?.createdAt) / 1000 / 60 <= 15)
+    ) {
+      return item?.sections?.some(section => allSectorsNumbers.has(section?.number));
+    }
+    return false;
+  });
+
+  let currentReservations = parseReservationsForCorrectTimezone(filteredData, timeZone);
+
+  for (const sector of sectors) {
+    currentReservations = addReservationIfTodayTariffEnded(
+      currentReservations,
+      selectedTariffType,
+      locationSelected,
+      sector,
+      timeZone,
+    );
+
+    currentReservations = addReservationForSectorOpeningAndClosingAndBlock(
+      currentReservations,
+      sector,
+      locationSelected,
+      timeZone,
+    );
+  }
+
+  return currentReservations;
+};
+
+export { getReservationsForAllSelectedSectors, getReservationsForSector };

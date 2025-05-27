@@ -337,7 +337,7 @@ export const Calendar = ({
         if (startDate && endDate && sportOrPauseId) {
           const isCurrentSelectedDateIncludeEvent = areIntervalsOverlapping(
             { start: noTimeStartDate, end: noTimeEndDate },
-            { start: parsedSportOrPauseStartDate, end: parsedSportOrPauseEndDate },
+            { start: parsedSportOrPauseStartDate, end: addDays(parsedSportOrPauseEndDate, 1) },
           );
           if (isCurrentSelectedDateIncludeEvent) {
             setStartDate(null);
