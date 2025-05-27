@@ -200,7 +200,7 @@ export const Day = ({
 
         if (
           (isEqual(noTime(startDate), noTime(endDate)) ||
-            differenceInDays(date, noTime(startDate)) === 1) &&
+            differenceInDays(date, noTime(startDate)) === 0) &&
           !!color &&
           !!icon
         ) {
