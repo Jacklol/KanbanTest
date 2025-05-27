@@ -51,7 +51,7 @@ export const ReservationListBlockItem = ({ reservation, onClick, style }) => {
           style={{
             fontSize: px(15),
             marginLeft: px(16),
-            marginTop: px(6),
+            marginTop: px(4),
             marginBottom: px(13),
           }}
         >
@@ -88,7 +88,7 @@ export const ReservationListBlockItem = ({ reservation, onClick, style }) => {
             style={{
               width: px(40),
               height: px(40),
-              marginTop: px(11),
+              marginTop: px(13),
               background: COLORS.white,
             }}
           >
