@@ -757,8 +757,8 @@ export const Filter = () => {
               <div
                 className="flex flex-row justify-between"
                 style={{
-                  marginTop: px(11),
-                  marginBottom: px(22),
+                  marginTop: px(28),
+                  marginBottom: px(16),
                 }}
               >
                 <div className="flex items-center">
