@@ -340,7 +340,12 @@ export const BookingPage = () => {
               marginTop: px(20),
               marginBottom: px(13),
               height: px(43),
-              opacity: isButtonDisabled ? 1 : 0.5,
+              opacity:
+                isButtonDisabled ||
+                LocationTypes.PAUSE === el.type ||
+                LocationTypes.SPORT === el.type
+                  ? 1
+                  : 0.5,
             }}
           >
             {el.icon}
