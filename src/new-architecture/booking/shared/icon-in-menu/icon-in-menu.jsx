@@ -14,6 +14,7 @@ export const IconInMenu = ({
   iconMode,
   activeFilters,
   locationSelected,
+  isPagePauseOrSport,
 }) => {
   if (locationSelected?.type === LocationTypes.SERVICE) {
     return (
@@ -36,7 +37,8 @@ export const IconInMenu = ({
   if (locationSelected?.type === LocationTypes.FISHING) {
     if (
       ((multySelectSectors?.length > 1 || activeFilters?.length > 1) && !selectedSector) ||
-      (multySelectSectors?.length > 1 && selectedSector)
+      (multySelectSectors?.length > 1 && selectedSector) ||
+      (isPagePauseOrSport && multySelectSectors.length === 0)
     ) {
       return (
         <Icon
