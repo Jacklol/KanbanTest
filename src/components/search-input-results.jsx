@@ -42,7 +42,18 @@ export const SearchInputResults = ({
   const noResultsFound = () =>
     events?.length <= 0 && competitions?.length <= 0 && guides?.length <= 0;
   const navigate = useNavigate();
-  const [competition, setCompetition] = useState();
+
+  const onSubmitCompetition = async competition => {
+    const data = {
+      id: reservation?.id,
+      data: {
+        ...reservation,
+        competitionId: competition,
+      },
+    };
+    const result = await updateReservation(data);
+    handler(result.data.data || {});
+  };
 
   const renderResultItem = (objectResult, type) => {
     if (objectResult?.length && Array.isArray(objectResult)) {
@@ -84,24 +95,12 @@ export const SearchInputResults = ({
               object={searchInputResult}
               eventTypeId={searchInputResult.eventTypeId}
               setShowSearch={setShowSearch}
-              handler={sport ? setCompetition : handler}
+              handler={sport ? onSubmitCompetition : handler}
             />
           ),
         );
     }
     return null;
-  };
-
-  const onSubmitCompetition = async () => {
-    const data = {
-      id: reservation?.id,
-      data: {
-        ...reservation,
-        competitionId: competition,
-      },
-    };
-    const result = await updateReservation(data);
-    handler(result.data.data || {});
   };
 
   return (
@@ -135,19 +134,6 @@ export const SearchInputResults = ({
             fill: COLORS.blueVivid,
           }}
         />
-        {competition && (
-          <CircleButton
-            onClick={onSubmitCompetition}
-            icon={{
-              type: TypesIcon.CONFIRM,
-              viewBox: '0 0 19.59 24.806',
-              width: px(19.59),
-              height: px(24.806),
-              className: `text-[#0a84fe]`,
-              fill: COLORS.blueVivid,
-            }}
-          />
-        )}
       </ScrollButtonsContainer>
     </div>
   );
