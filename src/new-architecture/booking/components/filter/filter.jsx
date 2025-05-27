@@ -527,7 +527,7 @@ export const Filter = () => {
                       if (activeFilters.find(sector => isSectorSingleSelected(sector))) {
                         changedActiveFilters.pop();
                       }
-                      if (icon?.active && icon.singleSelection) {
+                      if (icon?.active && selectedTariff?.id && icon.singleSelection) {
                         return setActiveFilters([icon?.key]);
                       }
 
