@@ -463,7 +463,7 @@ export const ReservationPages = () => {
   );
 
   return (
-    <main style={{ background: 'none', borderTopWidth: px(1), borderTopColor: COLORS.white }}>
+    <main style={{ background: 'none' }}>
       <BlueBackground />
       <Header
         topPadding={10}
