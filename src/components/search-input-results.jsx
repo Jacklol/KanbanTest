@@ -84,13 +84,15 @@ export const SearchInputResults = ({
               />
             );
           }
-          if (sport) {
+          if (sport || type === 'competitions') {
             return (
               <SearchInputResultsItemSport
                 key={searchInputResult.id}
                 title={searchInputResult.name}
                 object={searchInputResult}
-                handler={onSubmitCompetition}
+                handler={sport ? onSubmitCompetition : handler}
+                sport={sport}
+                setShowSearch={setShowSearch}
               />
             );
           }

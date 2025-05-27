@@ -2,16 +2,24 @@ import { px } from '@constants/Px';
 import TypesIcon from '@types/TypesIcon';
 import { isFunction } from 'lodash';
 import React from 'react';
+import { useNavigate } from 'react-router';
 
 import { Icon } from '@/new-architecture/shared';
 import ObjectOwnerSearchResultItem from '@/new-architecture/shared/object-search-for-owner-modal/components/search-result-item';
 
-export const SearchInputResultsItemSport = ({ title, object, handler }) => {
+export const SearchInputResultsItemSport = ({ title, object, handler, setShowSearch, sport }) => {
+  const navigate = useNavigate();
   const { id } = object || {};
 
   const handleClick = () => {
     if (isFunction(handler)) {
-      handler(id);
+      handler(object.id);
+      return;
+    }
+
+    if (!sport) {
+      navigate(`/competition/${object?.id}`);
+      setShowSearch(false);
     }
   };
 
