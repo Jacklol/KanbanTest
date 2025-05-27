@@ -314,6 +314,7 @@ export const ObjectPage = () => {
                   className="flex items-center justify-center font-normal text-[#39CA1C]"
                   style={{
                     marginBottom: px(20),
+                    paddingTop: px(10),
                     fontSize: px(20),
                     lineHeight: px(26),
                     gap: px(11),
@@ -321,7 +322,7 @@ export const ObjectPage = () => {
                   onClick={navigateToFeedbackPage}
                   aria-hidden
                 >
-                  <div className="flex flex-row" style={{ gap: px(4.7) }}>
+                  <div className="flex flex-row" style={{ gap: px(4.7), marginTop: px(-4) }}>
                     {[1, 2, 3, 4, 5].map(e => (
                       <Icon
                         key={e}
@@ -331,13 +332,25 @@ export const ObjectPage = () => {
                             : TypesIcon.LITTLEFEEDBACKSTARBORDER
                         }
                         width={px(15)}
-                        height={px(16)}
-                        viewBox="0 0 15 16"
+                        height={px(15)}
+                        viewBox="0 0 15 15"
                       />
                     ))}
                   </div>
-                  <p>{auth ? feedback?.length : feedbackNoAuth?.length}</p>
-                  <p>Отзывов</p>
+                  <p
+                    style={{
+                      fontWeight: 400,
+                    }}
+                  >
+                    {auth ? feedback?.length : feedbackNoAuth?.length}
+                  </p>
+                  <p
+                    style={{
+                      fontWeight: 400,
+                    }}
+                  >
+                    Отзывов
+                  </p>
                 </div>
                 <div
                   className="flex items-center justify-center"

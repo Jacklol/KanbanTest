@@ -368,7 +368,7 @@ export const PauseSportPage = () => {
             />
             <div
               className="flex items-center justify-between"
-              style={{ marginTop: px(26), marginBottom: px(13) }}
+              style={{ marginTop: px(26), marginBottom: px(11) }}
             >
               <div>
                 <p
@@ -377,7 +377,7 @@ export const PauseSportPage = () => {
                 >
                   1-й день
                 </p>
-                <p style={{ fontSize: px(15), lineHeight: px(16) }} className="font-normal">
+                <p style={{ fontSize: px(15), lineHeight: px(18) }} className="font-normal">
                   Предлагать для бронирования ночь и утро
                 </p>
               </div>
@@ -392,7 +392,7 @@ export const PauseSportPage = () => {
 
             <div
               className="flex items-center justify-between"
-              style={{ marginBottom: px(pauseSportPageType === LocationTypes.SPORT ? 23 : 26) }}
+              style={{ marginBottom: px(pauseSportPageType === LocationTypes.SPORT ? 17 : 21) }}
             >
               <div>
                 <p
@@ -401,7 +401,7 @@ export const PauseSportPage = () => {
                 >
                   Последний день
                 </p>
-                <p style={{ fontSize: px(15), lineHeight: px(16) }} className="font-normal">
+                <p style={{ fontSize: px(15), lineHeight: px(18) }} className="font-normal">
                   Предлагать для бронирования вечер и ночь
                 </p>
               </div>
