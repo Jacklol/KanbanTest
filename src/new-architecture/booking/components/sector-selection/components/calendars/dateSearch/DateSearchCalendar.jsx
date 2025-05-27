@@ -33,9 +33,11 @@ const DateSearchCalendar = ({
   presettedDate,
   freezoneAndIceReservations,
   setIsBookingDisabledBecauseReservation,
+  isPagePauseOrSport,
 }) => {
   const isHourTariff = selectedTariffType === PeriodType.HOUR;
   const isTWHourTariff = selectedTariffType === PeriodType.TWHOUR;
+  const isMultiple = isTWHourTariff || isPagePauseOrSport;
   const isFreeZoneOrIsIce = freezoneAndIceReservations?.sectorsReservations?.length > 0;
   const getSectorId = sector => (selectedSector && isHourTariff ? sector.time?.id : sector?.id);
 
@@ -56,6 +58,7 @@ const DateSearchCalendar = ({
         isFreeZoneOrIsIce,
         freezoneAndIceReservations,
         isHourTariff,
+        isPagePauseOrSport,
       ),
     [
       calendarData,
@@ -67,6 +70,7 @@ const DateSearchCalendar = ({
       reservations,
       isFreeZoneOrIsIce,
       freezoneAndIceReservations?.sectorsReservations,
+      isPagePauseOrSport,
     ],
   );
 
@@ -141,7 +145,7 @@ const DateSearchCalendar = ({
           startAndEndTariffPeriodsForSectors={startAndEndTariffPeriodsForSectors}
           startTime={tariffPeriodStart}
           endTime={tariffPeriodEnd}
-          multiple={isTWHourTariff}
+          multiple={isMultiple}
           value={calendarData}
           onController={setController}
           onChange={value => calendarOnchangeHandler(value)}
@@ -150,11 +154,16 @@ const DateSearchCalendar = ({
           disabledDays={daysWhenAllSectorsDisabledForDayOfWeek}
           selectedTariffType={selectedTariffType}
           presettedDate={presettedDate}
+          isPagePauseOrSport={isPagePauseOrSport}
+          noSelectionArc={isPagePauseOrSport}
         />
       )}
       {isShowSectors && (
         <div className="overflow-y-auto" style={styles.sectorsContainer}>
-          <div className="grid grid-cols-3" style={styles.sectorsInnerContainer}>
+          <div
+            className="grid grid-cols-3"
+            style={{ ...styles.sectorsInnerContainer, paddingBottom: px(80) }}
+          >
             {availableSectorsForSelectedDate.map(item => (
               <div key={getSectorId(item)} style={styles.sectorContainer}>
                 {renderSector(item)}

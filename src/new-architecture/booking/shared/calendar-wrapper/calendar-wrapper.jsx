@@ -45,6 +45,7 @@ export const CalendarWrapper = ({ children, showCalendar, calendarWrapperRef, ..
           <Calendar
             disableScroll={noScroll}
             offsetTop={calendarWrapperRef?.current?.offsetTop || 0}
+            calendarWrapperRef={calendarWrapperRef}
             {...props}
           />
         </div>

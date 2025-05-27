@@ -286,9 +286,9 @@ export const DynamicImageSlider = ({
           onChange?.(newItems);
         }}
         canBeFirst={!isStatic}
-        items={items?.map((item, key) => ({
+        items={items?.map((item, index) => ({
           label: item?.label ?? label ?? 'Фото',
-          key: item?.key ?? key,
+          key: item?.key ?? index,
           image: {
             src: item?.src,
             first: item?.first,

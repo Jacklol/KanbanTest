@@ -1,7 +1,9 @@
 /* eslint-disable react/no-array-index-key */
 /* eslint-disable react-hooks/exhaustive-deps */
-import { differenceInDays, isEqual } from 'date-fns';
+import { addDays, areIntervalsOverlapping, differenceInDays, isAfter, isEqual } from 'date-fns';
 import React, { useMemo } from 'react';
+
+import { ReservetionsTypes } from '@/new-architecture/booking/constants/types';
 
 import { px } from '../../../../../utils';
 import { noTime } from '../../utils';
@@ -139,10 +141,11 @@ export const Day = ({
   disabled,
   selected,
   onClick,
-  noSeleclionArc,
+  noSelectionArc,
   noSelectionColor,
   time,
   innerKey,
+  onIconClick,
   ...props
 }) => {
   const { startHours, endHours, startMinutes, endMinutes } = time || {};
@@ -171,8 +174,17 @@ export const Day = ({
       {...props}
     >
       {events.map((event, index) => {
-        const { startDate, endDate, color, icon, canBookFirstDay, canBookLastDay, iconOpacity } =
-          event;
+        const {
+          startDate,
+          endDate,
+          color,
+          competitionId,
+          icon,
+          isSportOrPausePage,
+          isSportOrPause,
+          iconOpacity,
+          type,
+        } = event;
 
         if (
           (isEqual(noTime(startDate), noTime(endDate)) ||
@@ -180,6 +192,54 @@ export const Day = ({
           !!color &&
           !!icon
         ) {
+          if (!competitionId && type !== ReservetionsTypes.PAUSE) {
+            return (
+              <>
+                {isSportOrPausePage && (
+                  <div
+                    aria-hidden
+                    key={innerKey + startDate.getTime() + endDate.getTime() + index}
+                    className="absolute rounded-full"
+                    style={{
+                      width: px(6),
+                      height: px(6),
+                      bottom: px(1),
+                      zIndex: 10,
+                      backgroundColor: color,
+                    }}
+                    onClick={e => {
+                      e.stopPropagation();
+                      event?.onClick?.();
+                      onIconClick?.();
+                    }}
+                  />
+                )}
+                {!isSportOrPausePage && isEqual(date, noTime(endDate)) ? (
+                  <TimeArc
+                    key={innerKey + startDate.getTime() + endDate.getTime() + index}
+                    start={
+                      isEqual(date, noTime(endDate))
+                        ? null
+                        : {
+                            hours: startDate.getHours(),
+                            minutes: startDate.getMinutes(),
+                          }
+                    }
+                    end={
+                      isEqual(date, noTime(startDate))
+                        ? null
+                        : {
+                            hours: endDate.getHours(),
+                            minutes: endDate.getMinutes(),
+                          }
+                    }
+                    defaultColor={color}
+                    overtimeColor={color}
+                  />
+                ) : null}
+              </>
+            );
+          }
           return (
             <div
               key={innerKey + startDate.getTime() + endDate.getTime() + index}
@@ -187,7 +247,8 @@ export const Day = ({
               aria-hidden
               onClick={e => {
                 e.stopPropagation();
-                if (event.onClick) event.onClick();
+                event?.onClick?.();
+                onIconClick?.();
               }}
               style={{
                 backgroundColor: color,
@@ -201,33 +262,56 @@ export const Day = ({
             </div>
           );
         }
-
+        /*        if (!isAfter(date, addDays(new Date(), 4))) {
+          console.log(
+            'dateRender2',
+            date,
+            'eventr',
+            event,
+            'events',
+            events,
+            noSelectionArc,
+            noTime(endDate),
+          );
+        } */
         if (
-          (canBookFirstDay && isEqual(date, noTime(startDate))) ||
-          (canBookLastDay && isEqual(date, noTime(endDate)))
+          (!noSelectionArc && isEqual(date, noTime(startDate)) && !isSportOrPause) ||
+          (!noSelectionArc && isEqual(date, noTime(endDate)))
         )
           return (
-            <TimeArc
-              key={innerKey + startDate.getTime() + endDate.getTime() + index}
-              start={
-                isEqual(date, noTime(endDate))
-                  ? null
-                  : {
-                      hours: startDate.getHours(),
-                      minutes: startDate.getMinutes(),
-                    }
-              }
-              end={
-                isEqual(date, noTime(startDate))
-                  ? null
-                  : {
-                      hours: endDate.getHours(),
-                      minutes: endDate.getMinutes(),
-                    }
-              }
-              defaultColor={color}
-              overtimeColor={color}
-            />
+            <>
+              <div
+                key={innerKey + startDate.getTime() + endDate.getTime() + index}
+                className="absolute bottom-0 rounded-full"
+                style={{
+                  width: px(6),
+                  height: px(6),
+                  backgroundColor: color,
+                  zIndex: 10,
+                }}
+              />
+              <TimeArc
+                key={innerKey + startDate.getTime() + endDate.getTime() + index}
+                start={
+                  isEqual(date, noTime(endDate))
+                    ? null
+                    : {
+                        hours: startDate.getHours(),
+                        minutes: startDate.getMinutes(),
+                      }
+                }
+                end={
+                  isEqual(date, noTime(startDate))
+                    ? null
+                    : {
+                        hours: endDate.getHours(),
+                        minutes: endDate.getMinutes(),
+                      }
+                }
+                defaultColor={color}
+                overtimeColor={color}
+              />
+            </>
           );
 
         return (
@@ -238,12 +322,13 @@ export const Day = ({
               width: px(6),
               height: px(6),
               backgroundColor: color,
+              zIndex: 10,
             }}
           />
         );
       })}
 
-      {selected && !noSeleclionArc && (
+      {selected && !noSelectionArc && (
         <TimeArc
           start={
             selected === 'start' || selected === true

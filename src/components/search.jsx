@@ -26,9 +26,11 @@ export const Search = ({
   const [resultsListItems, setResultsListItems] = useState([]);
   const dispatch = useDispatch();
   const searchedData = useSelector(sport ? searchCompetitionSelector : searchSelector);
+
   const clearSearchInput = () => {
     setSearchValue('');
   };
+
   useEffect(() => {
     if (sport) dispatch(searchCompetition(debouncedSearchValue));
     else dispatch(search(debouncedSearchValue));

@@ -165,7 +165,7 @@ export const NotificationsPage = () => {
   return (
     <>
       {isLoading && <LoaderComponent />}
-      {!menuToggleOpen && <Banner />}
+      {!menuToggleOpen && <Banner style={{ maxWidth: 768 }} />}
       <HeaderWithSearch
         style={{
           position: 'sticky',

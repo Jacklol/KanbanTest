@@ -364,7 +364,7 @@ export const HomePage = () => {
               <section className="home__ad home__ad--2">
                 <div className="container ">
                   <Link to="/" target="_blank" className="pointer-events-none">
-                    <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
+                    <img loading="lazy" src={ad7Image} className="home__ad-image" alt="home-ad-2" />
                   </Link>
                 </div>
               </section>
@@ -552,7 +552,12 @@ export const HomePage = () => {
                   <div className="home__ad home__ad--5">
                     <div className="container">
                       <Link to="/" target="_blank">
-                        <img src={ad5Image} className="home__ad-image" alt="home-ad-1" />
+                        <img
+                          loading="lazy"
+                          src={ad5Image}
+                          className="home__ad-image"
+                          alt="home-ad-1"
+                        />
                       </Link>
                     </div>
                   </div>

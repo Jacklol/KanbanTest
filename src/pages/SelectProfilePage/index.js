@@ -39,13 +39,12 @@ export const SelectProfile = () => {
   const [showAlert, setShowAlert] = useState(false);
   const [cabinetType, setCabinetType] = useState();
   const [isLoading, setIsLoading] = useState(false);
+  const { pathname } = useLocation();
 
   const navigate = useNavigate();
 
-  const { pathname } = useLocation();
-
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: -20, left: 0, behavior: 'auto' });
   }, [pathname]);
 
   const toggleLockClass = () => {
@@ -138,6 +137,7 @@ export const SelectProfile = () => {
 
   useEffect(() => {
     setIsLoading(true);
+    window.scrollTo(0, 0);
     const fetchData = async () => {
       try {
         if (profile?.id) {
@@ -157,10 +157,11 @@ export const SelectProfile = () => {
         dispatch(logout());
         navigate('/');
       } finally {
+        window.scrollTo({ top: -20, left: 0, behavior: 'auto' });
+
         setIsLoading(false);
       }
     };
-
     fetchData();
   }, [profile?.id, dispatch]);
 

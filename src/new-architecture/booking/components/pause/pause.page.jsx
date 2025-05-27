@@ -7,6 +7,8 @@ import { PeriodDatepicker, Switch } from '@components';
 import { getDaysInMonth, selectionsDate, timeDate } from '@constants/Component';
 import { listOfCompetitionsSelector } from '@selectors/competition';
 import { px } from '@utils';
+import { differenceInDays, format, parse, set, subDays } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -18,6 +20,8 @@ import { LocationTypes, MonthAbbrTypes, MonthTypes } from '../../constants/types
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
 
+const dateFormat = 'yyyy-MM-dd HH:mm:ss';
+
 export const PauseSportPage = () => {
   const [showPicker, setShowPicker] = useState(false);
   const [pickerId, setPickerId] = useState(1);
@@ -27,31 +31,41 @@ export const PauseSportPage = () => {
   const navigate = useNavigate();
 
   const {
-    data: { previewObjectData, pauseSportPageType, object, competitionData, multySelectSectors },
+    data: {
+      previewObjectData,
+      pauseSportPageType,
+      object,
+      competitionData,
+      multySelectSectors,
+      selectedLocationId,
+      locations,
+    },
     setData: setBooking,
     updateFunction: updateBookingFunc,
   } = useBooking();
 
-  const submitButtonDisabled = useMemo(
-    () => moment(fields?.startDate).isBefore(moment()) || !fields?.isClose,
-    [fields?.startDate, fields?.isClose],
-  );
-
   const openPicker = value => {
-    if (value === 1 || value === 3) {
+    if ((value === 1 || value === 3) && !fields?.id) {
       setPickerId(value);
       setShowPicker(true);
     }
   };
 
+  const locationSelected = useMemo(
+    () => locations?.find(item => item.id === selectedLocationId),
+    [selectedLocationId, locations],
+  );
+
+  const timeZone = useMemo(() => locationSelected?.timeZone, [locationSelected]) || 'Europe/Moscow';
+
   const onSubmit = async () => {
     let requestData = null;
 
     const formatDate = dateString => {
-      if (dateString !== null && dateString !== undefined) {
-        const ISOString = new Date(dateString).toISOString().slice(0, -1);
-
-        return moment(ISOString).format('YYYY-MM-DD HH:mm:ss');
+      if (dateString !== null && dateString !== undefined && timeZone) {
+        const parsedDate = parse(dateString, dateFormat, new Date());
+        const zonedDate = toZonedTime(parsedDate, timeZone);
+        return format(zonedDate, dateFormat);
       }
       return null;
     };
@@ -74,8 +88,12 @@ export const PauseSportPage = () => {
     if (fields?.id === null) {
       dispatch(
         pauseSportPageType === LocationTypes.PAUSE
-          ? setPause(requestData)
-          : setSport({ ...requestData, competitionId: fields?.competitionId }),
+          ? setPause({ ...requestData, type: LocationTypes.PAUSE })
+          : setSport({
+              ...requestData,
+              competitionId: fields?.competitionId,
+              type: LocationTypes.SPORT,
+            }),
       )
         .then(() => updateBookingFunc())
         .then(res => {
@@ -93,25 +111,41 @@ export const PauseSportPage = () => {
     }
   };
 
+  console.log('fields?.id', fields?.id);
+
   useEffect(() => {
     if (pauseSportPageType === LocationTypes.SPORT) dispatch(getCompetitions());
   }, [pauseSportPageType, dispatch]);
 
   useEffect(() => {
-    setFields({
-      sectionIds: multySelectSectors?.map(item => item?.id),
-      isClose: previewObjectData?.isClose || !!competitionData || false,
-      firstDay: previewObjectData?.firstDay || competitionData?.firstDay || false,
-      lastDay: previewObjectData?.lastDay || competitionData?.lastDay || false,
-      startDate: previewObjectData?.startDate
-        ? `${previewObjectData?.startDate.slice(0, 10)} ${previewObjectData?.startDate.slice(11, 19)}`
-        : `${competitionData?.startDate?.toString().slice(11, 15)}-${MonthAbbrTypes[competitionData?.startDate?.toString().slice(4, 7)]}-${competitionData?.startDate?.toString().slice(8, 10)} ${competitionData?.startDate?.toString().slice(16, 24)}`,
-      endDate: previewObjectData?.endDate
-        ? `${previewObjectData?.endDate.slice(0, 10)} ${previewObjectData?.endDate.slice(11, 19)}`
-        : `${competitionData?.endDate?.toString().slice(11, 15)}-${MonthAbbrTypes[competitionData?.endDate?.toString().slice(4, 7)]}-${competitionData?.endDate?.toString().slice(8, 10)} ${competitionData?.endDate?.toString().slice(16, 24)}`,
-      competitionId: competitionData?.competitionId || null,
-      id: competitionData?.id || null,
-    });
+    if (previewObjectData) {
+      const parsedPreviewEndDate = subDays(
+        parse(previewObjectData?.endDate, dateFormat, new Date()),
+        1,
+      );
+      const formattedEndDate = format(
+        set(parsedPreviewEndDate, {
+          hours: 23,
+          minutes: 59,
+          seconds: 59,
+        }),
+        dateFormat,
+      );
+      setFields({
+        sectionIds: multySelectSectors?.map(item => item?.id),
+        isClose: previewObjectData?.isClose || !!competitionData || false,
+        firstDay: previewObjectData?.firstDay || competitionData?.firstDay || false,
+        lastDay: previewObjectData?.lastDay || competitionData?.lastDay || false,
+        startDate: previewObjectData?.startDate
+          ? `${previewObjectData?.startDate.slice(0, 10)} ${previewObjectData?.startDate.slice(11, 19)}`
+          : `${competitionData?.startDate?.toString().slice(11, 15)}-${MonthAbbrTypes[competitionData?.startDate?.toString().slice(4, 7)]}-${competitionData?.startDate?.toString().slice(8, 10)} ${competitionData?.startDate?.toString().slice(16, 24)}`,
+        endDate: formattedEndDate
+          ? `${formattedEndDate.slice(0, 10)} ${formattedEndDate.slice(11, 19)}`
+          : `${competitionData?.endDate?.toString().slice(11, 15)}-${MonthAbbrTypes[competitionData?.endDate?.toString().slice(4, 7)]}-${competitionData?.endDate?.toString().slice(8, 10)} ${competitionData?.endDate?.toString().slice(16, 24)}`,
+        competitionId: competitionData?.competitionId || null,
+        id: competitionData?.id || null,
+      });
+    }
   }, [pauseSportPageType, previewObjectData, competitionData, multySelectSectors]);
 
   // eslint-disable-next-line arrow-body-style
@@ -166,12 +200,40 @@ export const PauseSportPage = () => {
     return [];
   }, [competitions]);
 
+  const toggleLastDay = lastDay => {
+    const parsedStartDate = parse(fields?.startDate, dateFormat, new Date());
+    const parsedEndDate = parse(fields?.endDate, dateFormat, new Date());
+    if (parsedStartDate && parsedEndDate) {
+      const daysCount = differenceInDays(parsedStartDate, parsedEndDate);
+      if (lastDay) {
+        if (daysCount) {
+          setFields({ ...fields, lastDay });
+        }
+      } else {
+        setFields({ ...fields, lastDay });
+      }
+    }
+  };
+
   return (
     <main>
-      <Header showLeftBackButton={false} showLeftIconElement={false} borderBottomWidth={0} />
+      <Header
+        topMargin={0}
+        topPadding={10}
+        showCrossButton
+        showLeftBackButton={false}
+        showLeftIconElement={false}
+        borderBottomWidth={0}
+        style={{
+          position: 'fixed',
+          top: 0,
+          width: '100%',
+          zIndex: 100,
+        }}
+      />
       <div
         style={{
-          paddingTop: px(25),
+          paddingTop: px(85),
           paddingBottom: px(60),
         }}
       >
@@ -321,6 +383,7 @@ export const PauseSportPage = () => {
                 <Switch
                   toggle={fields?.firstDay || false}
                   setToggle={firstDay => setFields({ ...fields, firstDay })}
+                  disabled
                 />
               </div>
             </div>
@@ -341,10 +404,7 @@ export const PauseSportPage = () => {
                 </p>
               </div>
               <div>
-                <Switch
-                  toggle={fields?.lastDay || false}
-                  setToggle={lastDay => setFields({ ...fields, lastDay })}
-                />
+                <Switch toggle={fields?.lastDay || false} setToggle={toggleLastDay} />
               </div>
             </div>
 
@@ -366,7 +426,6 @@ export const PauseSportPage = () => {
             )}
           </div>
           <Button
-            disabled={submitButtonDisabled}
             style={{
               width: '100%',
               marginBottom: px(24),

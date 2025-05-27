@@ -1,4 +1,10 @@
-import { addDays, areIntervalsOverlapping, eachDayOfInterval, isSameDay, set } from 'date-fns';
+import {
+  areIntervalsOverlapping,
+  eachDayOfInterval,
+  isSameDay,
+  isWithinInterval,
+  set,
+} from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 
 import {
@@ -26,6 +32,7 @@ const getAvailableSectorsForSelectedDate = (
   isFreeZoneOrIsIce,
   freezoneAndIceReservations,
   isHourTariff,
+  isPagePauseOrSportё,
 ) => {
   const { startDate: start, endDate: end } = calendarData;
   if (!start || !end) return [];
@@ -49,18 +56,45 @@ const getAvailableSectorsForSelectedDate = (
       selectedTariffType,
     );
     for (const reservation of sectorReservations) {
-      const { startDate: reservationStart, endDate: reservationEnd, subType } = reservation;
+      const {
+        startDate: reservationStart,
+        endDate: reservationEnd,
+        subType,
+        isSportOrPause,
+      } = reservation;
       const eventInterval = { start: reservationStart, end: reservationEnd };
       if (isObjectAvailabilityReservation(subType)) {
-        const formattedStart = removeTimeFromDate(start);
-        const formattedEnd = removeTimeFromDate(end);
-        const formattedReservationStart = removeTimeFromDate(reservationStart);
-        const formattedReservationEnd = removeTimeFromDate(reservationEnd);
-        const dateNotAvailableBecauseAvailability = areIntervalsOverlapping(
-          { start: formattedStart, end: formattedEnd },
-          { start: formattedReservationStart, end: formattedReservationEnd },
-          { inclusive: true },
-        );
+        let dateNotAvailableBecauseAvailability = null;
+        if (isHourTariff) {
+          const { startHours, startMinutes, endHours, endMinutes } = getStartTimeAndEndTimeParsed(
+            periodStart,
+            periodEnd,
+          );
+          const formattedStart = set(start, {
+            hours: startHours,
+            minutes: startMinutes,
+            seconds: 0,
+          });
+          const formattedEnd = set(end, {
+            hours: endHours,
+            minutes: endMinutes,
+            seconds: 0,
+          });
+          const reservationInterval = { start: reservationStart, end: reservationEnd };
+          dateNotAvailableBecauseAvailability =
+            isWithinInterval(formattedStart, reservationInterval) &&
+            isWithinInterval(formattedEnd, reservationInterval);
+        } else {
+          const formattedStart = removeTimeFromDate(start);
+          const formattedEnd = removeTimeFromDate(end);
+          const formattedReservationStart = removeTimeFromDate(reservationStart);
+          const formattedReservationEnd = removeTimeFromDate(reservationEnd);
+          dateNotAvailableBecauseAvailability = areIntervalsOverlapping(
+            { start: formattedStart, end: formattedEnd },
+            { start: formattedReservationStart, end: formattedReservationEnd },
+            { inclusive: true },
+          );
+        }
         if (dateNotAvailableBecauseAvailability) {
           return false;
         }
@@ -85,6 +119,29 @@ const getAvailableSectorsForSelectedDate = (
             return false;
           }
         }
+        /* if (isSportOrPause) {
+          const selectedStartDateWithoutTime = removeTimeFromDate(selectedStartDateInObjectTime);
+          const selectedEndDateWithoutTime = removeTimeFromDate(selectedEndDateInObjectTime);
+          const selectedInterval = {
+            start: selectedStartDateWithoutTime,
+            end: selectedEndDateWithoutTime,
+          };
+          console.log(
+            'sel',
+            selectedInterval,
+            formattedReservationStart,
+            formattedReservationStart,
+          );
+          const isDateIsAStartOfSportOrPause = isSameDay(formattedStart, formattedReservationStart);
+          const isDateIsAnEndOfSportOrPause = isSameDay(formattedEnd, formattedReservationEnd);
+          const isDateIsAStartOrEndOfSportOrPause =
+            isDateIsAStartOfSportOrPause || isDateIsAnEndOfSportOrPause;
+          if (isDateIsAStartOrEndOfSportOrPause) dateNotAvailableBecauseAvailability = true;
+          dateNotAvailableBecauseAvailability = areIntervalsOverlapping(
+            selectedInterval,
+            eventInterval,
+          );
+        } */
         const { startHours, startMinutes, endHours, endMinutes } = getStartTimeAndEndTimeParsed(
           periodStart,
           periodEnd,

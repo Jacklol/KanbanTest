@@ -35,9 +35,11 @@ const ObjectSearchCalendar = ({
   currentPageType,
   isFreeZoneOrIsIce,
   setIsBookingDisabledBecauseReservation,
+  isPagePauseOrSport,
 }) => {
   const isHourTariff = selectedTariffType === PeriodType.HOUR;
   const isTWHourTariff = selectedTariffType === PeriodType.TWHOUR;
+  const isMultiple = isTWHourTariff || isPagePauseOrSport;
 
   const getSectorId = sector => (selectedSector && isHourTariff ? sector?.time?.id : sector?.id);
 
@@ -51,7 +53,9 @@ const ObjectSearchCalendar = ({
 
   const sectorDisabledDaysOfWeek = getSectorDisabledDaysOfWeek(selectedSector);
 
-  const onSwiper = swiper => setSectorsSwiper(swiper);
+  const onSwiper = swiper => {
+    setSectorsSwiper(swiper);
+  };
 
   const events = useMemo(
     () => (freezoneAndIceReservations?.length ? freezoneAndIceReservations : reservations),
@@ -59,28 +63,30 @@ const ObjectSearchCalendar = ({
   );
 
   useEffect(() => {
-    const selectedSectors = multySelectSectors?.length
-      ? multySelectSectors.map(sector => sector?.number)
-      : [selectedSector?.number];
-    if (selectedSectors.length > 0) {
-      const availableSectors = new Set(
-        getAvailableSectorsForSelectedDate(
-          calendarData,
-          sectors,
-          allSectorsReservations,
-          locationSelected,
-          currentPageType,
-          selectedTariffType,
-          timeZone,
-          isFreeZoneOrIsIce,
-          freezoneAndIceReservations,
-          isHourTariff,
-        ).map(sector => sector.number),
-      );
-      if (selectedSectors.every(sector => availableSectors.has(sector))) {
-        setIsBookingDisabledBecauseReservation(false);
-      } else {
-        setIsBookingDisabledBecauseReservation(true);
+    if (!isPagePauseOrSport) {
+      const selectedSectors = multySelectSectors?.length
+        ? multySelectSectors.map(sector => sector?.number)
+        : [selectedSector?.number];
+      if (selectedSectors.length > 0) {
+        const availableSectors = new Set(
+          getAvailableSectorsForSelectedDate(
+            calendarData,
+            sectors,
+            allSectorsReservations,
+            locationSelected,
+            currentPageType,
+            selectedTariffType,
+            timeZone,
+            isFreeZoneOrIsIce,
+            freezoneAndIceReservations,
+            isHourTariff,
+          ).map(sector => sector.number),
+        );
+        if (selectedSectors.every(sector => availableSectors.has(sector))) {
+          setIsBookingDisabledBecauseReservation(false);
+        } else {
+          setIsBookingDisabledBecauseReservation(true);
+        }
       }
     }
   }, [
@@ -93,15 +99,17 @@ const ObjectSearchCalendar = ({
     allSectorsReservations,
     isFreeZoneOrIsIce,
     freezoneAndIceReservations?.sectorsReservations,
+    isPagePauseOrSport,
   ]);
 
   return (
     <CalendarWrapper
+      noSelectionArc={isPagePauseOrSport}
       monthsBackward={0}
       monthsUpForward={24}
       startTime={startTime}
       endTime={endTime}
-      multiple={isTWHourTariff}
+      multiple={isMultiple}
       value={calendarData}
       onController={setController}
       onChange={value => calendarOnchangeHandler(value)}
@@ -116,6 +124,7 @@ const ObjectSearchCalendar = ({
       endTimeForHourTariff={endTimeForHourTariff}
       weekendDaysPaddingTop={24}
       weekendDaysPaddingBottom={11}
+      isPagePauseOrSport={isPagePauseOrSport}
     >
       <div>
         {isHorisontalSectorView ? (
