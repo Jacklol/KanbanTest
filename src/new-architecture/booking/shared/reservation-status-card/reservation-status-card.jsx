@@ -253,13 +253,18 @@ export const ReservationStatusCard = ({ reserve }) => {
 
   const renderUpcomingSection = () => (
     <>
-      <div style={{ marginBottom: px(44), opacity: 0.3 }}>
+      <div style={{ marginBottom: px(43), opacity: 0.3 }}>
         <Icon viewBox="0 0 41 41" width={px(41)} height={px(41)} type={TypesIcon.REDCLOSEMIN} />
       </div>
       <p
         aria-hidden
         className="text-[#FFFFFF] hover:text-[#0A84FE]"
-        style={{ marginBottom: px(43), fontSize: px(15), lineHeight: px(15), fontWeight: 400 }}
+        style={{
+          marginBottom: px(44),
+          fontSize: px(15),
+          lineHeight: px(15),
+          fontWeight: 400,
+        }}
         onClick={() => {
           if (reserve?.status === ReservationStatus.CONFIRMED) setShowRejectAlert(true);
         }}
@@ -268,7 +273,7 @@ export const ReservationStatusCard = ({ reserve }) => {
       </p>
       <p
         style={{
-          marginBottom: px(12),
+          marginBottom: px(7),
           fontSize: px(10),
           lineHeight: px(10),
           color: '#ffffff',
@@ -281,7 +286,7 @@ export const ReservationStatusCard = ({ reserve }) => {
         className="flex items-end"
         style={{
           gap: px(6),
-          marginBottom: px(16),
+          marginBottom: px(21),
           fontSize: px(20),
           lineHeight: px(20),
           fontWeight: 400,
@@ -298,7 +303,7 @@ export const ReservationStatusCard = ({ reserve }) => {
       </p>
       <p
         style={{
-          marginBottom: px(12),
+          marginBottom: px(8),
           fontSize: px(10),
           lineHeight: px(10),
           color: '#ffffff',

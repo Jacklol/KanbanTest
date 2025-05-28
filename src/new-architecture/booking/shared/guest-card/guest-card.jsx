@@ -206,10 +206,11 @@ export const GuestCard = ({ reserve, guest }) => {
                 onClick={() => setRegistrationModalOpen(true)}
                 className="text-[#FFFFFF] hover:text-[#0a84fe]"
                 style={{
-                  marginBottom: px(isRejected || isCancelled ? 22 : 43),
+                  marginBottom: px(isRejected || isCancelled ? 22 : 42),
                   fontSize: px(15),
                   lineHeight: px(15),
                   fontWeight: 400,
+                  marginTop: isRejected || isCancelled ? 0 : px(-1),
                 }}
               >
                 КАРТА ГОСТЯ
