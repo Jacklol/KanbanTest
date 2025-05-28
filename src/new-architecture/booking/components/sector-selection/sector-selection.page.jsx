@@ -1840,6 +1840,10 @@ export const SectorSelection = () => {
       return true;
     }
 
+    if (isPagePauseOrSport && multySelectSectors.length === 0) {
+      return true;
+    }
+
     if (multySelectSectorsTime?.length > 1) {
       return false;
     }
@@ -2075,6 +2079,7 @@ export const SectorSelection = () => {
                     iconMode={iconMode}
                     selectedSector={selectedSector}
                     locationSelected={locationSelected}
+                    isPagePauseOrSport={isPagePauseOrSport}
                   />
                   {showIconPlus && (
                     <div

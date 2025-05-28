@@ -146,6 +146,7 @@ export const Day = ({
   time,
   innerKey,
   onIconClick,
+  isWithSportOrPause,
   ...props
 }) => {
   const { startHours, endHours, startMinutes, endMinutes } = time || {};
@@ -156,7 +157,21 @@ export const Day = ({
   );
 
   const today = useMemo(() => noTime(new Date()), []);
-  const isToday = useMemo(() => differenceInDays(date, today) === 0, [date, today]);
+
+  const competitionToday = isWithSportOrPause
+    ? events.find(
+        event =>
+          event.type === ReservetionsTypes.SPORT ||
+          (ReservetionsTypes.PAUSE &&
+            (isEqual(noTime(event.startDate), noTime(event.endDate)) ||
+              differenceInDays(today, noTime(event.startDate)) === 1)),
+      )
+    : false;
+
+  const isToday = useMemo(
+    () => differenceInDays(date, today) === 0 && !competitionToday,
+    [date, today, competitionToday],
+  );
 
   return (
     <div
@@ -168,53 +183,129 @@ export const Day = ({
       }}
       aria-hidden
       style={{
-        width: px(38),
-        height: px(38),
+        width: px(40),
+        height: px(40),
       }}
       {...props}
     >
-      {events.map((event, index) => {
-        const {
-          startDate,
-          endDate,
-          color,
-          competitionId,
-          icon,
-          isSportOrPausePage,
-          isSportOrPause,
-          iconOpacity,
-          type,
-        } = event;
+      {isWithSportOrPause
+        ? events.map((event, index) => {
+            const {
+              startDate,
+              endDate,
+              color,
+              competitionId,
+              icon,
+              isSportOrPausePage,
+              isSportOrPause,
+              iconOpacity,
+              type,
+            } = event;
 
-        if (
-          (isEqual(noTime(startDate), noTime(endDate)) ||
-            differenceInDays(date, noTime(startDate)) === 1) &&
-          !!color &&
-          !!icon
-        ) {
-          if (!competitionId && type !== ReservetionsTypes.PAUSE) {
-            return (
-              <>
-                {isSportOrPausePage && (
+            if (
+              (isEqual(noTime(startDate), noTime(endDate)) ||
+                differenceInDays(date, noTime(startDate)) === 0) &&
+              !!color &&
+              !!icon
+            ) {
+              if (!competitionId && type !== ReservetionsTypes.PAUSE) {
+                return (
+                  <>
+                    {isSportOrPausePage && (
+                      <div
+                        aria-hidden
+                        key={innerKey + startDate.getTime() + endDate.getTime() + index}
+                        className="absolute rounded-full"
+                        style={{
+                          width: px(6),
+                          height: px(6),
+                          bottom: px(1),
+                          zIndex: 10,
+                          backgroundColor: color,
+                        }}
+                        onClick={e => {
+                          e.stopPropagation();
+                          event?.onClick?.();
+                          onIconClick?.();
+                        }}
+                      />
+                    )}
+                    {!isSportOrPausePage && isEqual(date, noTime(endDate)) ? (
+                      <TimeArc
+                        key={innerKey + startDate.getTime() + endDate.getTime() + index}
+                        start={
+                          isEqual(date, noTime(endDate))
+                            ? null
+                            : {
+                                hours: startDate.getHours(),
+                                minutes: startDate.getMinutes(),
+                              }
+                        }
+                        end={
+                          isEqual(date, noTime(startDate))
+                            ? null
+                            : {
+                                hours: endDate.getHours(),
+                                minutes: endDate.getMinutes(),
+                              }
+                        }
+                        defaultColor={color}
+                        overtimeColor={color}
+                      />
+                    ) : null}
+                  </>
+                );
+              }
+              return (
+                <div
+                  key={innerKey + startDate.getTime() + endDate.getTime() + index}
+                  className="absolute flex items-center justify-center rounded-full"
+                  aria-hidden
+                  onClick={e => {
+                    e.stopPropagation();
+                    event?.onClick?.();
+                    onIconClick?.();
+                  }}
+                  style={{
+                    backgroundColor: color,
+                    zIndex: 1,
+                    width: px(30),
+                    height: px(30),
+                    opacity: iconOpacity ? 0.3 : 1,
+                  }}
+                >
+                  {icon?.()}
+                </div>
+              );
+            }
+            /*        if (!isAfter(date, addDays(new Date(), 4))) {
+          console.log(
+            'dateRender2',
+            date,
+            'eventr',
+            event,
+            'events',
+            events,
+            noSelectionArc,
+            noTime(endDate),
+          );
+        } */
+            if (
+              (!noSelectionArc && isEqual(date, noTime(startDate)) && !isSportOrPause) ||
+              (!noSelectionArc && isEqual(date, noTime(endDate)))
+            )
+              return (
+                <>
                   <div
-                    aria-hidden
                     key={innerKey + startDate.getTime() + endDate.getTime() + index}
-                    className="absolute rounded-full"
+                    className="absolute bottom-0 rounded-full"
                     style={{
                       width: px(6),
                       height: px(6),
-                      bottom: px(1),
-                      zIndex: 10,
                       backgroundColor: color,
-                    }}
-                    onClick={e => {
-                      e.stopPropagation();
-                      event?.onClick?.();
-                      onIconClick?.();
+                      zIndex: 10,
                     }}
                   />
-                )}
-                {!isSportOrPausePage && isEqual(date, noTime(endDate)) ? (
                   <TimeArc
                     key={innerKey + startDate.getTime() + endDate.getTime() + index}
                     start={
@@ -236,50 +327,10 @@ export const Day = ({
                     defaultColor={color}
                     overtimeColor={color}
                   />
-                ) : null}
-              </>
-            );
-          }
-          return (
-            <div
-              key={innerKey + startDate.getTime() + endDate.getTime() + index}
-              className="absolute flex items-center justify-center rounded-full"
-              aria-hidden
-              onClick={e => {
-                e.stopPropagation();
-                event?.onClick?.();
-                onIconClick?.();
-              }}
-              style={{
-                backgroundColor: color,
-                zIndex: 1,
-                width: px(30),
-                height: px(30),
-                opacity: iconOpacity ? 0.3 : 1,
-              }}
-            >
-              {icon?.()}
-            </div>
-          );
-        }
-        /*        if (!isAfter(date, addDays(new Date(), 4))) {
-          console.log(
-            'dateRender2',
-            date,
-            'eventr',
-            event,
-            'events',
-            events,
-            noSelectionArc,
-            noTime(endDate),
-          );
-        } */
-        if (
-          (!noSelectionArc && isEqual(date, noTime(startDate)) && !isSportOrPause) ||
-          (!noSelectionArc && isEqual(date, noTime(endDate)))
-        )
-          return (
-            <>
+                </>
+              );
+
+            return (
               <div
                 key={innerKey + startDate.getTime() + endDate.getTime() + index}
                 className="absolute bottom-0 rounded-full"
@@ -290,43 +341,9 @@ export const Day = ({
                   zIndex: 10,
                 }}
               />
-              <TimeArc
-                key={innerKey + startDate.getTime() + endDate.getTime() + index}
-                start={
-                  isEqual(date, noTime(endDate))
-                    ? null
-                    : {
-                        hours: startDate.getHours(),
-                        minutes: startDate.getMinutes(),
-                      }
-                }
-                end={
-                  isEqual(date, noTime(startDate))
-                    ? null
-                    : {
-                        hours: endDate.getHours(),
-                        minutes: endDate.getMinutes(),
-                      }
-                }
-                defaultColor={color}
-                overtimeColor={color}
-              />
-            </>
-          );
-
-        return (
-          <div
-            key={innerKey + startDate.getTime() + endDate.getTime() + index}
-            className="absolute bottom-0 rounded-full"
-            style={{
-              width: px(6),
-              height: px(6),
-              backgroundColor: color,
-              zIndex: 10,
-            }}
-          />
-        );
-      })}
+            );
+          })
+        : null}
 
       {selected && !noSelectionArc && (
         <TimeArc

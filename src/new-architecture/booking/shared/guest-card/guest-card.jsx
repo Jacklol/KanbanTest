@@ -206,10 +206,11 @@ export const GuestCard = ({ reserve, guest }) => {
                 onClick={() => setRegistrationModalOpen(true)}
                 className="text-[#FFFFFF] hover:text-[#0a84fe]"
                 style={{
-                  marginBottom: px(isRejected || isCancelled ? 22 : 43),
+                  marginBottom: px(isRejected || isCancelled ? 22 : 42),
                   fontSize: px(15),
                   lineHeight: px(15),
                   fontWeight: 400,
+                  marginTop: isRejected || isCancelled ? 0 : px(-1),
                 }}
               >
                 КАРТА ГОСТЯ
@@ -437,7 +438,7 @@ export const GuestCard = ({ reserve, guest }) => {
           >
             ИЗБРАННОЕ
           </p>
-          <div style={{ marginBottom: px(20) }}>
+          <div style={{ marginBottom: px(18) }}>
             <Icon
               onClick={handleFavouriteToggle}
               type={TypesIcon.FEEDBACKBOOKING}
@@ -476,7 +477,7 @@ export const GuestCard = ({ reserve, guest }) => {
           </div>
           <p
             style={{
-              marginTop: px(18),
+              marginTop: px(20),
               marginBottom: px(10),
               fontSize: px(10),
               lineHeight: px(14),

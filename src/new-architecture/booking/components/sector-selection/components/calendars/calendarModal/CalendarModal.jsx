@@ -100,7 +100,7 @@ const CalendarModal = ({
       <Header
         backHandler={closeCalendarModal}
         headerTitleText="Календарь"
-        topMargin={0}
+        topMargin={-3}
         showHeaderTitle
         showLeftBackButton
         showCrossButton={false}
@@ -117,6 +117,8 @@ const CalendarModal = ({
             }}
             style={{
               marginRight: px(-9),
+              position: 'relative',
+              zIndex: 1000,
             }}
           >
             <Icon

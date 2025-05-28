@@ -139,8 +139,6 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     [profile?.id, object?.createdById],
   );
 
-  console.log('currentSector?.accessGroup', currentSector?.accessGroup);
-
   const refundItems = useMemo(() => {
     const result = [];
     const { refund100, refund75, refund50, refund0 } = currentSector?.accessGroup || {};
@@ -191,8 +189,6 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
   useEffect(() => {
     setObject({ selectedLocation: locationsSelector[0] });
   }, [show]);
-
-  console.log('selectedLocation', selectedLocation);
 
   const filteredSectors = sectors?.filter(sector => {
     if (selectedLocation?.allowanceSectionGroups.length > 0) {

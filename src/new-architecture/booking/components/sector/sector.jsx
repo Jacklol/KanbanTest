@@ -758,7 +758,7 @@ export const Sector = ({
             style={{
               bottom: px(9),
               fontSize: px(20),
-              lineHeight: px(26),
+              lineHeight: px(20),
               color: isPromotionExist ? COLORS.red : COLORS.blueVivid,
             }}
             className="absolute w-full text-center font-normal"

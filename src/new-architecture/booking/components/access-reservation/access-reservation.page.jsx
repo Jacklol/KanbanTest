@@ -235,19 +235,20 @@ export const AccessReservation = () => {
                 width: px(50),
                 height: px(50),
                 borderRadius: '50%',
+                marginRight: px(8),
               }}
             >
               <Icon
                 type={TypesIcon.ERRORATTENTION}
                 viewBox="0 0 68 68"
-                width={px(59)}
-                height={px(59)}
+                width={px(68)}
+                height={px(68)}
               />
             </div>
           </div>
 
-          <div>
-            {filterData?.configTariff?.isCaughtValue ? (
+          {filterData?.configTariff?.isCaughtValue && (
+            <div>
               <p
                 style={{
                   fontSize: px(15),
@@ -258,8 +259,8 @@ export const AccessReservation = () => {
               >
                 на спортивных водоемах и прудах с тарифом «поймал - отпусти»
               </p>
-            ) : null}
-          </div>
+            </div>
+          )}
         </div>
         <div>
           <h4 style={{ marginBottom: px(13), fontSize: px(20), fontWeight: 400 }}>
@@ -297,7 +298,9 @@ export const AccessReservation = () => {
                 }}
               >
                 Заполнить в Личном кабинете свою
-                {isUserOwnerObject === false ? (
+                {isUserOwnerObject ? (
+                  ' Регистрационную карту'
+                ) : (
                   <Link
                     style={{
                       display: 'inline-block',
@@ -311,8 +314,6 @@ export const AccessReservation = () => {
                   >
                     Регистрационную карту
                   </Link>
-                ) : (
-                  ' Регистрационную карту'
                 )}
                 &nbsp;если у вас недостает необходимых данных. На этом водоеме и/или секторе
                 доступно бронирование при наличии:
@@ -327,6 +328,7 @@ export const AccessReservation = () => {
                   justifyContent: 'space-between',
                   alignItems: 'center',
                   marginBottom: px(23),
+                  paddingRight: px(8),
                 }}
               >
                 <span

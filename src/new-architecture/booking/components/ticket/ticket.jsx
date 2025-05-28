@@ -175,8 +175,8 @@ export const Tiket = () => {
               >
                 <LogoIcon
                   style={{
-                    width: px(28.95),
-                    height: px(32.35),
+                    width: px(33.95),
+                    height: px(37.35),
                     paddingLeft: px(5),
                   }}
                 />
@@ -216,7 +216,6 @@ export const Tiket = () => {
                     <div
                       className="flex items-center justify-center "
                       style={{
-                        boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.16)',
                         width: px(130),
                         height: px(130),
                         borderRadius: px(15),

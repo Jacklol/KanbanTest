@@ -1,8 +1,10 @@
+import sunImage from '@assets/images/tariffCard/sun.png';
 import React from 'react';
 
+import activeNightImage from '../assets/images/tariffCard/active-night.png';
+import activeSunImage from '../assets/images/tariffCard/active-sun.png';
+import nightImage from '../assets/images/tariffCard/night.png';
 import { px } from '../constants/Px';
-import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
 
 export const TariffCard = ({
   price,
@@ -45,17 +47,15 @@ export const TariffCard = ({
       }}
       className="flex items-center justify-center"
     >
-      <Icon
-        type={typeTime === 'НОЧЬ' ? TypesIcon.SUN : TypesIcon.ACTIVESUN}
-        width={px(30.624)}
-        height={px(29.889)}
-        viewBox="0 0 30.624 29.889"
+      <img
+        src={typeTime === 'НОЧЬ' ? sunImage : activeSunImage}
+        alt=""
+        style={{ width: px(30.624), height: px(29.889) }}
       />
-      <Icon
-        type={typeTime === 'ДЕНЬ' ? TypesIcon.NIGHT : TypesIcon.ACTIVENIGHT}
-        width={px(23.127)}
-        height={px(24.893)}
-        viewBox="0 0 23.127 24.893"
+      <img
+        src={typeTime === 'ДЕНЬ' ? nightImage : activeNightImage}
+        alt=""
+        style={{ width: px(23.127), height: px(24.893) }}
       />
     </div>
     <p
