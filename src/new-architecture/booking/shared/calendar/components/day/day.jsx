@@ -180,8 +180,8 @@ export const Day = ({
       }}
       aria-hidden
       style={{
-        width: px(38),
-        height: px(38),
+        width: px(40),
+        height: px(40),
       }}
       {...props}
     >

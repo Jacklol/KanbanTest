@@ -1,6 +1,8 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { createRequest } from '@/helpers/api/createRequest';
+
 import * as favouritesApi from '@/api/favourites';
+import { createRequest } from '@/helpers/api/createRequest';
+
 import { getFavourites } from './get-favourites';
 
 export const ADD_FAVOURITES = 'favourites/addFavourites';

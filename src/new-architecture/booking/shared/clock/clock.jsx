@@ -477,7 +477,7 @@ export const Clock = React.memo(
                   className="text-center font-normal leading-none text-[#05FCDD] opacity-50"
                   style={{
                     fontSize: px(32),
-                    marginBottom: px(8),
+                    marginBottom: px(showDate ? 8 : 9),
                   }}
                 >
                   {zonedReservationStartDate && format(zonedReservationStartDate, 'HH:mm')}
@@ -489,7 +489,6 @@ export const Clock = React.memo(
                   style={{
                     width: px(60),
                     height: px(2),
-                    marginBottom: px(21),
                     backgroundColor: selectedToShow === 'in' ? '#39CA1C' : 'transparent',
                   }}
                 />
@@ -500,7 +499,7 @@ export const Clock = React.memo(
                   style={{
                     fontSize: px(6),
                     letterSpacing: px(1.3),
-                    marginBottom: px(12),
+                    marginBottom: showDate ? px(12) : px(11),
                   }}
                 >
                   доплата
@@ -595,7 +594,7 @@ export const Clock = React.memo(
                   className="text-center font-normal leading-none text-[#05FCDD] opacity-50"
                   style={{
                     fontSize: px(32),
-                    marginBottom: px(8),
+                    marginBottom: px(showDate ? 8 : 9),
                   }}
                 >
                   {zonedReservationEndDate &&
@@ -618,7 +617,8 @@ export const Clock = React.memo(
                 style={{
                   fontSize: px(6),
                   letterSpacing: px(1.3),
-                  marginBottom: px(12),
+                  marginBottom: showDate ? px(12) : px(11),
+                  marginLeft: single ? px(1) : 0,
                   textAlign: single ? 'left' : 'center',
                 }}
               >
