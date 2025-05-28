@@ -20,7 +20,7 @@ export const CardInformation = ({ data, onChange, cardHolder, dropDown, handleCo
         <div
           style={{
             paddingTop: px(25),
-            paddingBottom: px(25),
+            paddingBottom: px(24),
             gap: dropDown && px(10),
           }}
           key={cardHolder ? el?.id : el?.drumId}
