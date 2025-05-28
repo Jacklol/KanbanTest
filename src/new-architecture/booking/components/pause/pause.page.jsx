@@ -111,8 +111,6 @@ export const PauseSportPage = () => {
     }
   };
 
-  console.log('fields?.id', fields?.id);
-
   useEffect(() => {
     if (pauseSportPageType === LocationTypes.SPORT) dispatch(getCompetitions());
   }, [pauseSportPageType, dispatch]);

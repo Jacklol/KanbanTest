@@ -2,6 +2,8 @@ import {
   addDays,
   areIntervalsOverlapping,
   getDay,
+  isAfter,
+  isBefore,
   isEqual,
   isSameDay,
   isValid,
@@ -154,12 +156,31 @@ const isDayDisabledForAnyTariffExceptHourInDateSearch = (
           end: canBookLastDay ? endDate : noTime(addDays(endDate, 1)),
         };
         if (isSportOrPause) {
-          const isDateIsAStartOfSportOrPause = isSameDay(date, startDate);
-          const isDateIsAnEndOfSportOrPause = isSameDay(date, endDate);
+          const noTimeEventInterval = { start: noTime(startDate), end: noTime(endDate) };
+          const isDateIsAStartOfSportOrPause = isSameDay(date, noTimeEventInterval.start);
+          const isDateIsAnEndOfSportOrPause = isSameDay(date, noTimeEventInterval.end);
           const isDateIsAStartOrEndOfSportOrPause =
             isDateIsAStartOfSportOrPause || isDateIsAnEndOfSportOrPause;
-          if (!isNightTariff && isDateIsAStartOrEndOfSportOrPause) return true;
-          return areIntervalsOverlapping(selectedInterval, eventInterval);
+          /* if (!isAfter(date, addDays(new Date(), 40)) && !isBefore(date, addDays(new Date(), 30))) {
+            console.log(
+              'dateeуe',
+              date,
+              isDateIsAStartOrEndOfSportOrPause,
+              isNightTariff,
+              selectedInterval,
+              eventInterval,
+              lastDay,
+              isWithinInterval(date, eventInterval),
+            );
+          } */
+          if (isSameDay(selectedInterval.end, eventInterval.start)) return true;
+          if (isNightTariff && isDateIsAnEndOfSportOrPause && lastDay) {
+            return areIntervalsOverlapping(selectedInterval, eventInterval);
+          }
+          if (!isDateIsAStartOrEndOfSportOrPause && !isWithinInterval(date, noTimeEventInterval)) {
+            return false;
+          }
+          return true;
         }
         return areIntervalsOverlapping(selectedInterval, eventInterval, { inclusive: false });
       },
@@ -205,12 +226,31 @@ const isDayDisabledForAnyTariffExceptHour = (
         );
       }
       if (isSportOrPause) {
-        const isDateIsAStartOfSportOrPause = isSameDay(date, startDate);
-        const isDateIsAnEndOfSportOrPause = isSameDay(date, endDate);
+        const noTimeEventInterval = { start: noTime(startDate), end: noTime(endDate) };
+        const isDateIsAStartOfSportOrPause = isSameDay(date, noTimeEventInterval.start);
+        const isDateIsAnEndOfSportOrPause = isSameDay(date, noTimeEventInterval.end);
         const isDateIsAStartOrEndOfSportOrPause =
           isDateIsAStartOfSportOrPause || isDateIsAnEndOfSportOrPause;
-        if (!isNightTariff && isDateIsAStartOrEndOfSportOrPause) return true;
-        return areIntervalsOverlapping(selectedInterval, eventInterval);
+        /* if (!isAfter(date, addDays(new Date(), 40)) && !isBefore(date, addDays(new Date(), 30))) {
+          console.log(
+            'dateeуe',
+            date,
+            isDateIsAStartOrEndOfSportOrPause,
+            isNightTariff,
+            selectedInterval,
+            eventInterval,
+            lastDay,
+            isWithinInterval(date, eventInterval),
+          );
+        } */
+        if (isSameDay(selectedInterval.end, eventInterval.start)) return true;
+        if (isNightTariff && isDateIsAnEndOfSportOrPause && lastDay) {
+          return areIntervalsOverlapping(selectedInterval, eventInterval);
+        }
+        if (!isDateIsAStartOrEndOfSportOrPause && !isWithinInterval(date, noTimeEventInterval)) {
+          return false;
+        }
+        return true;
       }
       return areIntervalsOverlapping(selectedInterval, eventInterval);
     },
