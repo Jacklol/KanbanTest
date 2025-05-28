@@ -168,7 +168,7 @@ export const AccessReservation = () => {
       })
         .then(cart => {
           if (cart?.data) {
-            setUserCartHolder(cart?.data);
+            setUserCartHolder(cart?.data.filter(item => item?.card?.status === 'ACTIVE'));
           }
         })
         .catch(error => console.error('error card:', error));
