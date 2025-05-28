@@ -10,11 +10,13 @@ import {
   addMonths,
   areIntervalsOverlapping,
   differenceInDays,
+  eachDayOfInterval,
   endOfMonth,
   endOfWeek,
   getDaysInMonth,
   isAfter,
   isEqual,
+  isSameDay,
   isWithinInterval,
   startOfMonth,
   startOfWeek,
@@ -25,7 +27,7 @@ import { toZonedTime } from 'date-fns-tz';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { PeriodType } from '@/new-architecture/booking/constants/types';
+import { PeriodType, ReservetionsTypes } from '@/new-architecture/booking/constants/types';
 import { useBooking } from '@/new-architecture/booking/hooks';
 
 import { useDidMountEffect } from '../../../hooks';
@@ -539,10 +541,25 @@ export const Calendar = ({
     [onController, monthsSwiper, weeksSwipersArray],
   );
 
+  const allDaysWithCompetition = useMemo(() => {
+    const competitionEvents = events.filter(event => event.isSportOrPause);
+    let result = [];
+    for (const { startDate: start, endDate: end } of competitionEvents) {
+      if (start && end) {
+        const daysInInterval = eachDayOfInterval({ start, end });
+        result = [...result, ...daysInInterval];
+      }
+    }
+    return result;
+  }, [events]);
+
+  const isDayWithSportOrPause = day => allDaysWithCompetition.find(date => isSameDay(date, day));
+
   const getDayInObjectCalendar = (day, dayNumber, monthNumber, year) => {
     const isCurrentDayDisabled = isDayDisabled(day);
     const onClick = () => handleSelectDate(day.date, isCurrentDayDisabled, day.events);
     const onIconClick = () => handleSelectDate(day.date, false, day.events);
+    const isWithSportOrPause = isDayWithSportOrPause(day.date);
     return (
       <Day
         key={`${dayNumber}-${monthNumber}-${year}`}
@@ -556,6 +573,7 @@ export const Calendar = ({
         time={time}
         events={day.events}
         date={day.date}
+        isWithSportOrPause={isWithSportOrPause}
       />
     );
   };
