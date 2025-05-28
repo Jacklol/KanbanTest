@@ -112,10 +112,11 @@ export const PreviewPage = () => {
                 )}
             </div>
           </div>
-          <div style={{ marginBottom: px(10) }}>
+          <div style={{ marginBottom: px(20) }}>
             <p
               style={{
                 fontSize: px(20),
+                marginTop: px(15),
                 lineHeight: px(26),
                 paddingLeft: px(15),
                 paddingRight: px(15),
@@ -129,7 +130,8 @@ export const PreviewPage = () => {
                 className="... overflow-hidden text-ellipsis whitespace-nowrap text-center"
                 style={{
                   fontSize: px(15),
-                  lineHeight: px(20),
+                  lineHeight: px(18),
+                  minHeight: px(18),
                   paddingLeft: px(15),
                   paddingRight: px(15),
                   textAlign: 'center',

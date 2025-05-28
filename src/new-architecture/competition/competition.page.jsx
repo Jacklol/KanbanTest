@@ -197,7 +197,7 @@ export const CompetitionPage = () => {
 
             <div
               className="flex items-center justify-center"
-              style={{ gap: px(10), marginBottom: px(20), marginTop: px(10) }}
+              style={{ gap: px(10), marginBottom: px(20), marginTop: px(20) }}
             >
               <BookingButton onClick={openReg} disabled={cabinet?.competitionEvents?.length === 0}>
                 Участвовать
