@@ -454,7 +454,7 @@ export const ReservationStatusCard = ({ reserve }) => {
         </div>
         <p
           style={{
-            marginBottom: px(19),
+            marginBottom: px(39),
             fontSize: px(15),
             lineHeight: px(20),
             fontWeight: 400,
@@ -514,7 +514,7 @@ export const ReservationStatusCard = ({ reserve }) => {
                 justifyContent: 'center',
                 alignItems: 'flex-end',
                 gap: px(6),
-                marginBottom: px(15),
+                marginBottom: px(19),
                 fontSize: px(20),
                 lineHeight: px(27),
                 color: '#ffffff',
@@ -534,7 +534,7 @@ export const ReservationStatusCard = ({ reserve }) => {
         )}
         <p
           style={{
-            marginBottom: px(4),
+            marginBottom: px(5),
             fontSize: px(10),
             lineHeight: px(14),
             color: '#FFFFFF',

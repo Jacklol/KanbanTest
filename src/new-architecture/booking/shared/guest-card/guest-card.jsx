@@ -438,7 +438,7 @@ export const GuestCard = ({ reserve, guest }) => {
           >
             ИЗБРАННОЕ
           </p>
-          <div style={{ marginBottom: px(20) }}>
+          <div style={{ marginBottom: px(18) }}>
             <Icon
               onClick={handleFavouriteToggle}
               type={TypesIcon.FEEDBACKBOOKING}
@@ -477,7 +477,7 @@ export const GuestCard = ({ reserve, guest }) => {
           </div>
           <p
             style={{
-              marginTop: px(18),
+              marginTop: px(20),
               marginBottom: px(10),
               fontSize: px(10),
               lineHeight: px(14),
