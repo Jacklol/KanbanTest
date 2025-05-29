@@ -677,6 +677,7 @@ export const Calendar = ({
                             );
                           } */
                           const disabled = isDayDisabled(day);
+                          const isWithSportOrPause = isDayWithSportOrPause(day.date);
                           return (
                             <Day
                               key={`date-${day.date.getDate()}-${monthNumber}-${year}`}
@@ -698,6 +699,7 @@ export const Calendar = ({
                               time={time}
                               events={day.events}
                               date={day.date}
+                              isWithSportOrPause={isWithSportOrPause}
                             />
                           );
                         })}
