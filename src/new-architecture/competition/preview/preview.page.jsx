@@ -91,7 +91,7 @@ export const PreviewPage = () => {
             <div
               className="overflow-hidden bg-white shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
               style={{
-                marginTop: px(36),
+                marginTop: px(32),
                 marginRight: 'auto',
                 marginLeft: 'auto',
                 height: px(130),
@@ -116,7 +116,7 @@ export const PreviewPage = () => {
             <p
               style={{
                 fontSize: px(20),
-                marginTop: px(15),
+                marginTop: px(9),
                 lineHeight: px(26),
                 paddingLeft: px(15),
                 paddingRight: px(15),
@@ -129,6 +129,8 @@ export const PreviewPage = () => {
               <p
                 className="... overflow-hidden text-ellipsis whitespace-nowrap text-center"
                 style={{
+                  marginTop: px(2),
+                  marginBottom: px(3),
                   fontSize: px(15),
                   lineHeight: px(18),
                   minHeight: px(18),
