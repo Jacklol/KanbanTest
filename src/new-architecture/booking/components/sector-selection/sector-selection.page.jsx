@@ -2101,6 +2101,11 @@ export const SectorSelection = () => {
                 <Link
                   className="flex items-center justify-center"
                   type="button"
+                  onClick={() => {
+                    setBooking({
+                      pauseSportPageType: false,
+                    });
+                  }}
                   to={`/booking/${object?.id}/filter`}
                   style={{
                     width: px(45),
