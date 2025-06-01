@@ -13,6 +13,7 @@ import {
   eachDayOfInterval,
   endOfMonth,
   endOfWeek,
+  format,
   getDaysInMonth,
   isAfter,
   isEqual,
@@ -65,6 +66,8 @@ const MONTHS = [
   'Ноябрь',
   'Декабрь',
 ];
+
+const dateFormat = 'yyyy-MM-dd HH:mm:ss';
 
 export const Calendar = ({
   events = [], // Список событий (мероприятий, бронирований)
@@ -331,6 +334,8 @@ export const Calendar = ({
         id: sportOrPauseId,
         competitionId,
         type,
+        lastDay,
+        firstDay,
       } = sportOrPause || {};
 
       if (sportOrPauseStartDate && sportOrPauseEndDate) {
@@ -360,6 +365,10 @@ export const Calendar = ({
               id: sportOrPauseId,
               competitionId,
               type,
+              lastDay,
+              firstDay,
+              startDate: format(sportOrPauseStartDate, dateFormat),
+              endDate: format(sportOrPauseEndDate, dateFormat),
             },
           });
           setIsPauseOrSportSelected(true);
