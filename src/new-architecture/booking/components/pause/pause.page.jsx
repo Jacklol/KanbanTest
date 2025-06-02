@@ -200,7 +200,7 @@ export const PauseSportPage = () => {
   const toggleLastDay = lastDay => {
     const parsedStartDate = parse(fields?.startDate, dateFormat, new Date());
     const parsedEndDate = parse(fields?.endDate, dateFormat, new Date());
-    if (parsedStartDate && parsedEndDate) {
+    if (parsedStartDate && parsedEndDate && !fields?.id) {
       const daysCount = differenceInDays(parsedStartDate, parsedEndDate);
       if (lastDay) {
         if (daysCount) {
@@ -209,6 +209,12 @@ export const PauseSportPage = () => {
       } else {
         setFields({ ...fields, lastDay });
       }
+    }
+  };
+
+  const toggleFirstDay = firstDay => {
+    if (!fields?.id) {
+      setFields({ ...fields, firstDay });
     }
   };
 
@@ -379,11 +385,7 @@ export const PauseSportPage = () => {
                 </p>
               </div>
               <div>
-                <Switch
-                  toggle={fields?.firstDay || false}
-                  setToggle={firstDay => setFields({ ...fields, firstDay })}
-                  disabled
-                />
+                <Switch toggle={fields?.firstDay || false} setToggle={toggleFirstDay} />
               </div>
             </div>
 
