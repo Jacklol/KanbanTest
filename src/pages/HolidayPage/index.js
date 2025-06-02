@@ -1,15 +1,14 @@
 /* eslint-disable sonarjs/no-nested-template-literals */
+import { format } from 'date-fns';
 import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 
 import { HomeAddPopup } from '../../components/home-add-popup';
 import { Icon } from '../../components/Icon';
-import { formatDate } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { TypesIcon } from '../../types/TypesIcon';
-import { months } from '../BlockTheAccountPage';
 
 export const HolidayPage = () => {
   const { pathname, state } = useLocation();
@@ -48,23 +47,16 @@ export const HolidayPage = () => {
   };
 
   const renderEndTimeContent = () => {
-    if (!state?.endDate || !(state.endDate instanceof Date)) return '';
+    if (!state?.endDate) return '';
 
-    const { endDate, prevPage } = state;
-    const hours = endDate.getHours().toString().padStart(2, '0');
-    const minutes = endDate.getMinutes().toString().padStart(2, '0');
-    const day = endDate.getDate().toString().padStart(2, '0');
-    const monthNum = (endDate.getMonth() + 1).toString().padStart(2, '0');
-    const year = endDate.getFullYear();
-    const formattedTime = `${hours}:${minutes}`;
+    const { endDate } = state;
 
+    const formattedDate = format(endDate, 'HH:mm dd.MM.yyyy');
     return (
       <div className="card__popup">
         <Icon viewBox="0 0 21 28" width={px(21)} height={px(28)} type={TypesIcon.OPENLOCK} />
         <p style={{ fontSize: px(20), lineHeight: px(26) }} className="font-normal opacity-50">
-          {prevPage
-            ? `${formattedTime} ${day}.${monthNum}.${year}`
-            : `${formattedTime} ${day}.${months[endDate.toString().slice(4, 7)]}.${year}`}
+          {formattedDate}
         </p>
       </div>
     );
