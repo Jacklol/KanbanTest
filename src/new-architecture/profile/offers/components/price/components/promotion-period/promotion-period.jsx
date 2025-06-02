@@ -265,38 +265,41 @@ export const PromotionPeriod = ({
             return nowYear < endYearNum || m >= nowMonth;
           });
 
+  const isStartDateValid = (y, m, d) => {
+    const start = new Date(`${y}-${m}-${d}`);
+    const end = new Date(`${endYearNum}-${String(endMonthNum).padStart(2, '0')}-${String(endDayNum).padStart(2, '0')}`);
+    return start <= end;
+  };
+
+  const isEndDateValid = (y, m, d) => {
+    const start = new Date(`${startYearNum}-${String(startMonthNum).padStart(2, '0')}-${String(startDayNum).padStart(2, '0')}`);
+    const end = new Date(`${y}-${m}-${d}`);
+    return end >= start;
+  };
+
   const availableDays =
     id === 2
-      ? startYearNum === endYearNum && startMonthNum === endMonthNum
+      ? selectionsDate.day.filter(day => {
+          const d = Number(day);
+          const m = String(startMonthNum).padStart(2, '0');
+          const y = startYearNum;
+          return (
+            d >= nowDay &&
+            d <= getDaysInMonth(y, startMonthNum) &&
+            isStartDateValid(y, m, String(d).padStart(2, '0'))
+          );
+        })
+      : id === 4
         ? selectionsDate.day.filter(day => {
             const d = Number(day);
+            const m = String(endMonthNum).padStart(2, '0');
+            const y = endYearNum;
             return (
-              d <= endDayNum && (startYearNum > nowYear || startMonthNum > nowMonth || d >= nowDay)
+              d >= nowDay &&
+              d <= getDaysInMonth(y, endMonthNum) &&
+              isEndDateValid(y, m, String(d).padStart(2, '0'))
             );
           })
-        : selectionsDate.day.filter(day => {
-            const d = Number(day);
-            return (
-              (startYearNum > nowYear || startMonthNum > nowMonth || d >= nowDay) &&
-              d <= getDaysInMonth(startYearNum, startMonthNum)
-            );
-          })
-      : id === 4
-        ? startYearNum === endYearNum && startMonthNum === endMonthNum
-          ? selectionsDate.day.filter(day => {
-              const d = Number(day);
-              return (
-                d >= startDayNum &&
-                (startYearNum > nowYear || startMonthNum > nowMonth || d >= nowDay)
-              );
-            })
-          : selectionsDate.day.filter(day => {
-              const d = Number(day);
-              return (
-                (endYearNum > nowYear || endMonthNum > nowMonth || d >= nowDay) &&
-                d <= getDaysInMonth(endYearNum, endMonthNum)
-              );
-            })
         : selectionsDate.day.filter(day => {
             const d = Number(day);
             return d >= nowDay;
