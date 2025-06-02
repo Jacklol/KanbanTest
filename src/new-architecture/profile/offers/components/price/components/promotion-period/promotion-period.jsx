@@ -284,7 +284,7 @@ export const PromotionPeriod = ({
           const m = String(startMonthNum).padStart(2, '0');
           const y = startYearNum;
           return (
-            d >= nowDay &&
+            (endYearNum === nowYear && endMonthNum === nowMonth ? d >= nowDay : true)  &&
             d <= getDaysInMonth(y, startMonthNum) &&
             isStartDateValid(y, m, String(d).padStart(2, '0'))
           );
@@ -295,7 +295,7 @@ export const PromotionPeriod = ({
             const m = String(endMonthNum).padStart(2, '0');
             const y = endYearNum;
             return (
-              d >= nowDay &&
+              (endYearNum === nowYear && endMonthNum === nowMonth ? d >= nowDay : true) &&
               d <= getDaysInMonth(y, endMonthNum) &&
               isEndDateValid(y, m, String(d).padStart(2, '0'))
             );
