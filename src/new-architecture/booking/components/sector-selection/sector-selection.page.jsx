@@ -122,7 +122,9 @@ export const SectorSelection = () => {
 
   const selectedTariffType = filterData?.seletedTariff?.type;
   const currentPageType = selectedSections?.[0].type;
-  const { data: allSectorsReservations } = objectReservations ?? [];
+  console.log('objectReservations', objectReservations);
+
+  const { data: allSectorsReservations } = objectReservations ?? {};
 
   const pageType = filterData?.pageType || null;
 
