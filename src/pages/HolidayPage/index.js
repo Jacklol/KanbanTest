@@ -15,15 +15,15 @@ export const HolidayPage = () => {
 
   const activeId = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
-  const linkToMenu =
-    state.link ||
-    (activeId === 100_000_000 || activeId === undefined
+  const linkToMenu = state.link
+    ? null
+    : activeId === 100_000_000 || activeId === undefined
       ? '/profile'
       : activeType === 'object' || activeType === 'administeredObject'
         ? '/user-object'
         : activeType === 'competition' || activeType === 'administeredCompetition'
           ? '/user-competition'
-          : '/user-guide');
+          : '/user-guide';
 
   useEffect(() => {
     window.scrollTo(0, 0);
