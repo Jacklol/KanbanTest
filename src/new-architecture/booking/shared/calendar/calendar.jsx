@@ -129,6 +129,7 @@ export const Calendar = ({
 
   const isNightTariff = isPagePauseOrSport ? false : selectedTariffType === PeriodType.NIGHT;
   const isHourTariff = isPagePauseOrSport ? false : selectedTariffType === PeriodType.HOUR;
+  const isTWHourTariff = isPagePauseOrSport ? false : selectedTariffType === PeriodType.TWHOUR;
 
   const todayInClientTimezone = useMemo(() => new Date(), []);
   const today = useMemo(
@@ -474,6 +475,7 @@ export const Calendar = ({
           endTime,
           isHourTariff,
           isNightTariff,
+          isTWHourTariff,
           startAndEndTariffPeriodsForSectors,
           isDateSearch,
           startTimeForHourTariff,

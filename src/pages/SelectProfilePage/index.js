@@ -168,19 +168,18 @@ export const SelectProfile = () => {
   return (
     <>
       {isLoading && <LoaderComponent />}
+      <Header
+        menuToggleOpen={menuToggleOpen}
+        setMenuToggleOpen={setMenuToggleOpen}
+        showFilter={showFilter}
+        setShowFilter={setShowFilter}
+        showSearch={showSearch}
+        setShowSearch={setShowSearch}
+        toggleLockClass={toggleLockClass}
+        showAdd={showAdd}
+        setShowAdd={setShowAdd}
+      />
       <div className="global-container ">
-        <Header
-          menuToggleOpen={menuToggleOpen}
-          setMenuToggleOpen={setMenuToggleOpen}
-          showFilter={showFilter}
-          setShowFilter={setShowFilter}
-          showSearch={showSearch}
-          setShowSearch={setShowSearch}
-          toggleLockClass={toggleLockClass}
-          showAdd={showAdd}
-          setShowAdd={setShowAdd}
-        />
-
         <main>
           <div
             style={{
