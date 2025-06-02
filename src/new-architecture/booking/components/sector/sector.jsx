@@ -107,7 +107,10 @@ export const Sector = ({
         promotionInterval,
         { inclusive: true },
       );
-      const isStartOfSelectedPeriodInPromotion = isWithinInterval(startDate, promotionInterval);
+      const isStartOfSelectedPeriodInPromotion = isWithinInterval(
+        compareStartDate,
+        promotionInterval,
+      );
       const isEndOfSelectedPeriodIsEndOfPromotion = comparePeriodEnd === compareEndDate;
       if (!isStartOfSelectedPeriodInPromotion && isEndOfSelectedPeriodIsEndOfPromotion) {
         isPromotionActiveNow = false;

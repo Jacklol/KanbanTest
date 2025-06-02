@@ -7,9 +7,8 @@ import { PeriodDatepicker, Switch } from '@components';
 import { getDaysInMonth, selectionsDate, timeDate } from '@constants/Component';
 import { listOfCompetitionsSelector } from '@selectors/competition';
 import { px } from '@utils';
-import { differenceInDays, format, parse, set, subDays } from 'date-fns';
+import { differenceInDays, format, getHours, getMinutes, parse, set, subDays } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
-import moment from 'moment';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -117,18 +116,18 @@ export const PauseSportPage = () => {
 
   useEffect(() => {
     if (previewObjectData) {
-      const parsedPreviewEndDate = subDays(
-        parse(previewObjectData?.endDate, dateFormat, new Date()),
-        1,
-      );
-      const formattedEndDate = format(
-        set(parsedPreviewEndDate, {
+      let parsedEndDate = parse(previewObjectData?.endDate, dateFormat, new Date());
+      const parsedEndDateHours = getHours(parsedEndDate);
+      const parsedEndDateMinutes = getMinutes(parsedEndDate);
+      if (parsedEndDateHours === 0 && parsedEndDateMinutes === 0) {
+        parsedEndDate = subDays(parsedEndDate, 1);
+        parsedEndDate = set(parsedEndDate, {
           hours: 23,
           minutes: 59,
           seconds: 59,
-        }),
-        dateFormat,
-      );
+        });
+      }
+      parsedEndDate = format(parsedEndDate, dateFormat);
       setFields({
         sectionIds: multySelectSectors?.map(item => item?.id),
         isClose: previewObjectData?.isClose || !!competitionData || false,
@@ -137,8 +136,8 @@ export const PauseSportPage = () => {
         startDate: previewObjectData?.startDate
           ? `${previewObjectData?.startDate.slice(0, 10)} ${previewObjectData?.startDate.slice(11, 19)}`
           : `${competitionData?.startDate?.toString().slice(11, 15)}-${MonthAbbrTypes[competitionData?.startDate?.toString().slice(4, 7)]}-${competitionData?.startDate?.toString().slice(8, 10)} ${competitionData?.startDate?.toString().slice(16, 24)}`,
-        endDate: formattedEndDate
-          ? `${formattedEndDate.slice(0, 10)} ${formattedEndDate.slice(11, 19)}`
+        endDate: parsedEndDate
+          ? `${parsedEndDate.slice(0, 10)} ${parsedEndDate.slice(11, 19)}`
           : `${competitionData?.endDate?.toString().slice(11, 15)}-${MonthAbbrTypes[competitionData?.endDate?.toString().slice(4, 7)]}-${competitionData?.endDate?.toString().slice(8, 10)} ${competitionData?.endDate?.toString().slice(16, 24)}`,
         competitionId: competitionData?.competitionId || null,
         id: competitionData?.id || null,
