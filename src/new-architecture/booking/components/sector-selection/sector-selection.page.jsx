@@ -122,7 +122,6 @@ export const SectorSelection = () => {
 
   const selectedTariffType = filterData?.seletedTariff?.type;
   const currentPageType = selectedSections?.[0].type;
-  console.log('objectReservations', objectReservations);
 
   const { data: allSectorsReservations } = objectReservations ?? {};
 
@@ -945,6 +944,9 @@ export const SectorSelection = () => {
         }),
         ...(item?.lastDay && {
           lastDay: item.lastDay,
+        }),
+        ...(item?.firstDay && {
+          firstDay: item.firstDay,
         }),
         ...(item?.type && {
           type: item.type,
