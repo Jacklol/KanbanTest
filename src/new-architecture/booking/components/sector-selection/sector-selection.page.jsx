@@ -2190,6 +2190,7 @@ export const SectorSelection = () => {
                     isFreeZoneOrIsIce={isFreeZoneOrIsIce}
                     setIsBookingDisabledBecauseReservation={setIsBookingDisabledBecauseReservation}
                     isPagePauseOrSport={isPagePauseOrSport}
+                    pauseSportPageType={pauseSportPageType}
                   />
                 ) : (
                   <DateSearchCalendar
@@ -2214,6 +2215,7 @@ export const SectorSelection = () => {
                     freezoneAndIceReservations={freezoneAndIceReservations}
                     setIsBookingDisabledBecauseReservation={setIsBookingDisabledBecauseReservation}
                     isPagePauseOrSport={isPagePauseOrSport}
+                    pauseSportPageType={pauseSportPageType}
                   />
                 )}
               </div>

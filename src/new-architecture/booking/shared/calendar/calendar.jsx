@@ -102,6 +102,7 @@ export const Calendar = ({
   isUserReservationsPage = false,
   isPagePauseOrSport,
   calendarWrapperRef,
+  pauseSportPageType,
 }) => {
   const wrapperRef = useRef(null);
   const [monthsSwiper, setMonthsSwiper] = useState(null);
@@ -327,7 +328,10 @@ export const Calendar = ({
       }
 
       const sportOrPause = dayEvents.find(
-        event => event?.isSportOrPausePage && event?.isSportOrPause,
+        event =>
+          pauseSportPageType &&
+          event?.isSportOrPausePage &&
+          event?.type === ReservetionsTypes[pauseSportPageType],
       );
       const {
         startDate: sportOrPauseStartDate,
@@ -338,6 +342,8 @@ export const Calendar = ({
         lastDay,
         firstDay,
       } = sportOrPause || {};
+
+      if (!sportOrPause && dayEvents.length > 0) return;
 
       if (sportOrPauseStartDate && sportOrPauseEndDate) {
         const parsedSportOrPauseStartDate = noTime(new Date(sportOrPauseStartDate));
@@ -448,7 +454,15 @@ export const Calendar = ({
         // else setEndDate(noTimeDate);
       }
     },
-    [multiple, isNextDay, startDate, endDate, isDisableSelection, monthsByWeeks],
+    [
+      multiple,
+      isNextDay,
+      startDate,
+      endDate,
+      isDisableSelection,
+      monthsByWeeks,
+      pauseSportPageType,
+    ],
   );
 
   const isDayDisabled = useCallback(
