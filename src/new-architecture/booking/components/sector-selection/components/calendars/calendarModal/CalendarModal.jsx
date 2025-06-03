@@ -4,6 +4,7 @@ import { px } from '@utils';
 import React, { useMemo } from 'react';
 
 import { getDaysWhenAllSectorsDisabledForDayOfWeek } from '@/new-architecture/booking/components/sector-selection/components/calendars/dateSearch/helpers';
+import { getAvailableSectorsForSelectedDate } from '@/new-architecture/booking/components/sector-selection/helpers/getAvailableSectorsForCurrentDate';
 import { getReservationsForSector } from '@/new-architecture/booking/components/sector-selection/helpers/getReservationsForSector';
 import { getSectorTariffPeriod } from '@/new-architecture/booking/components/sector-selection/helpers/reservations';
 import { PeriodType } from '@/new-architecture/booking/constants/types';
@@ -32,8 +33,10 @@ const CalendarModal = ({
   setPresettedDate,
   freezoneAndIceReservations,
   noSelectionArc,
+  isPagePauseOrSport,
 }) => {
   const isTWHourTariff = selectedTariffType === PeriodType.TWHOUR;
+  const isHourTariff = selectedTariffType === PeriodType.HOUR;
   const isFreeZoneOrIsIce = freezoneAndIceReservations?.sectorsReservations?.length > 0;
 
   const getFormattedReservation = rawReservations => getReservationItem(rawReservations);
@@ -76,6 +79,35 @@ const CalendarModal = ({
     [sectors, locationSelected, selectedTariffType],
   );
 
+  const availableSectorsForSelectedDate = useMemo(
+    () =>
+      getAvailableSectorsForSelectedDate(
+        calendarData,
+        sectors,
+        reservations,
+        locationSelected,
+        currentPageType,
+        selectedTariffType,
+        timeZone,
+        isFreeZoneOrIsIce,
+        freezoneAndIceReservations,
+        isHourTariff,
+        isPagePauseOrSport,
+      ),
+    [
+      calendarData,
+      sectors,
+      selectedTariffType,
+      currentPageType,
+      locationSelected,
+      timeZone,
+      reservations,
+      isFreeZoneOrIsIce,
+      freezoneAndIceReservations?.sectorsReservations,
+      isPagePauseOrSport,
+    ],
+  );
+
   if (!showCalendarModal) return null;
 
   const closeCalendarModal = () => setShowCalendarModal(false);
@@ -87,6 +119,7 @@ const CalendarModal = ({
   const tariffPeriodEnd = endTime || firstSector.periodEnd;
 
   const isDateSelected = calendarData?.startDate !== null && calendarData?.endDate !== null;
+  const showConfirmButton = isDateSelected && availableSectorsForSelectedDate.length > 0;
 
   return (
     <DraggableModal onClose={closeCalendarModal} isShowClosePopupLine={false} isLine={false}>
@@ -160,7 +193,7 @@ const CalendarModal = ({
         />
       </div>
       <ScrollButtonsContainer>
-        {isDateSelected ? (
+        {showConfirmButton ? (
           <>
             <CircleButton
               icon={{

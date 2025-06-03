@@ -97,7 +97,7 @@ const getDaysInPromotionCountHelper = (
   selectedTariffType,
 ) => {
   const selectedCalendarInterval = { start: startDate, end: endDate };
-  const parsedPromotionEndDate = parsePromotionEndDate(promotionEndDate, selectedTariffType);
+  const parsedPromotionEndDate = promotionEndDate;
   const promotionInterval = {
     start: promotionStartDate,
     end: parsedPromotionEndDate,
