@@ -162,16 +162,22 @@ const DateSearchCalendar = ({
       )}
       {isShowSectors && (
         <div className="overflow-y-auto" style={styles.sectorsContainer}>
-          <div
-            className="grid grid-cols-3"
-            style={{ ...styles.sectorsInnerContainer, paddingBottom: px(80) }}
-          >
-            {availableSectorsForSelectedDate.map(item => (
-              <div key={getSectorId(item)} style={styles.sectorContainer}>
-                {renderSector(item)}
-              </div>
-            ))}
-          </div>
+          {availableSectorsForSelectedDate?.length ? (
+            <div
+              className="grid grid-cols-3"
+              style={{ ...styles.sectorsInnerContainer, paddingBottom: px(80) }}
+            >
+              {availableSectorsForSelectedDate.map(item => (
+                <div key={getSectorId(item)} style={styles.sectorContainer}>
+                  {renderSector(item)}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="font-normal" style={styles.noSectorsContainer}>
+              {text.noSectors}
+            </p>
+          )}
         </div>
       )}
       <CalendarSearchHint
