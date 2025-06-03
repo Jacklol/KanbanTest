@@ -2446,6 +2446,7 @@ export const SectorSelection = () => {
           presettedDate={presettedDate}
           setPresettedDate={setPresettedDate}
           freezoneAndIceReservations={freezoneAndIceReservations}
+          isPagePauseOrSport={isPagePauseOrSport}
         />
       )}
       {sortShow === true ? (
