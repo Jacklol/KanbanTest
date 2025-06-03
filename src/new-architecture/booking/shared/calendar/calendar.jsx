@@ -343,7 +343,7 @@ export const Calendar = ({
         firstDay,
       } = sportOrPause || {};
 
-      if (!sportOrPause && dayEvents.length > 0) return;
+      if (isPagePauseOrSport && !sportOrPause && dayEvents.length > 0) return;
 
       if (sportOrPauseStartDate && sportOrPauseEndDate) {
         const parsedSportOrPauseStartDate = noTime(new Date(sportOrPauseStartDate));
