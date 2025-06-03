@@ -99,8 +99,9 @@ export const UserObjectPage = () => {
   return (
     <>
       {loading && <LoaderComponent />}
+      {!show && <Header setShowSearch={setShowSearch} showSearch={showSearch} />}
+
       <div>
-        {!show && <Header setShowSearch={setShowSearch} showSearch={showSearch} />}
         <Modal isOpen={show} onClose={handleClose}>
           <StyledAvatar index={1} data={object} />
         </Modal>

@@ -1,4 +1,3 @@
-import ad8Image from '@assets/images/ads/8.png';
 import ad9Image from '@assets/images/ads/9.png';
 import React, { useContext, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router';
@@ -11,12 +10,18 @@ import { Icon } from './Icon';
 import { StateContext } from './state-provider';
 
 export const HomeAddPopup = ({ children, search, path, book }) => {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const { pathname } = location;
   const navigate = useNavigate();
   const { setShowSearch } = useContext(StateContext);
 
   const handleNavigate = () => {
-    navigate(path || -1);
+    if (path) navigate(path || -1);
+    else {
+      const { state } = location;
+      const previousPath = state?.from || '/';
+      navigate(previousPath);
+    }
   };
 
   const handleNavigateSearch = () => {

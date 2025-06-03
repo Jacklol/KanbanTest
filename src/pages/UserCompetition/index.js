@@ -116,8 +116,8 @@ export const UserCompetitionPage = () => {
   return (
     <>
       {isLoading && <LoaderComponent />}
+      {!show && <Header setShowSearch={setShowSearch} showSearch={showSearch} />}
       <div>
-        {!show && <Header setShowSearch={setShowSearch} showSearch={showSearch} />}
         <div>
           <DraggableModal show={show} onClose={handleClose}>
             <StyledAvatar index={1} data={competition} />

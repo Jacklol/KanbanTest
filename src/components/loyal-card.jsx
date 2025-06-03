@@ -44,6 +44,8 @@ export const LoyalCard = ({
             className="h-full w-full object-cover"
             src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${logoSrc}`}
             alt="avatarImage"
+            loading="lazy"
+            decoding="async"
           />
         </div>
       </div>

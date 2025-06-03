@@ -284,10 +284,8 @@ export const ProfilePage = () => {
   return (
     <>
       {isLoading && <LoaderComponent />}
+      {!show && <Header profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />}
       <div>
-        {!show && (
-          <Header profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />
-        )}
         <Modal isOpen={show} onClose={handleClose}>
           <StyledAvatar index={0} />
         </Modal>

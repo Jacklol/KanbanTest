@@ -245,6 +245,9 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
                         height: px(40),
                         borderRadius: px(40),
                       }}
+                      loading="eager"
+                      decoding="async"
+                      fetchPriority="high"
                       src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
                         id && id !== 100_000_000 && activeType !== profileTypes.ADMINISTERED_PROFILE
                           ? logo
