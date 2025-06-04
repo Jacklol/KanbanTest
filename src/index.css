@@ -7502,7 +7502,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background: #fff;
-  overflow-x: hidden;
+  /* overflow-x: hidden; */
   min-height: 100dvh;
 }
 
