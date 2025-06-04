@@ -22,13 +22,17 @@ export const Modal = ({
   const modalRoot = document.querySelector('#modal');
 
   useEffect(() => {
-    if (!document.documentElement.classList.contains('lock')) {
-      if (show) {
-        document.documentElement.classList.add('lock');
-      } else {
-        document.documentElement.classList.remove('lock');
-      }
-      return () => document.documentElement.classList.remove('lock');
+    if (show) {
+      const { scrollY } = window;
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${scrollY}px`;
+      document.body.style.width = '100%';
+
+      return () => {
+        document.body.style.position = '';
+        document.body.style.top = '';
+        window.scrollTo(0, scrollY);
+      };
     }
   }, [show]);
 
