@@ -1531,8 +1531,8 @@ export const SectorSelection = () => {
     }
   };
 
-  const onClickHandlerRightElement = () => {
-    if (isHorisontalSectorView) {
+  const onClickHandlerRightElement = isCurrentHorisontalSectorView => {
+    if (isCurrentHorisontalSectorView ?? isHorisontalSectorView) {
       jumpToSelectedSector();
     } else {
       scrollCalendarToTop(objectSearchCalendarWrapperRef);
@@ -1557,6 +1557,10 @@ export const SectorSelection = () => {
       }
     }
   };
+
+  useEffect(() => {
+    onClickHandlerRightElement();
+  }, [isHorisontalSectorView, sectorsSwiper]);
 
   const changeSectorView = () => {
     setIsHorisontalSectorView(prevIsHorisontalSectorView => !prevIsHorisontalSectorView);
