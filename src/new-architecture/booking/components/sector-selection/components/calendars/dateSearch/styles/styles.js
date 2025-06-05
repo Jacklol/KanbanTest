@@ -1,3 +1,4 @@
+import COLORS from '@colors';
 import { px } from '@utils';
 
 export const styles = {
@@ -14,5 +15,15 @@ export const styles = {
   },
   sectorContainer: {
     height: '100%',
+  },
+  noSectorsContainer: {
+    lineHeight: px(18),
+    fontSize: px(15),
+    color: COLORS.white,
+    opacity: 0.4,
+    width: '100%',
+    marginTop: px(29),
+    marginBottom: px(17),
+    textAlign: 'center',
   },
 };

@@ -1531,8 +1531,8 @@ export const SectorSelection = () => {
     }
   };
 
-  const onClickHandlerRightElement = () => {
-    if (isHorisontalSectorView) {
+  const onClickHandlerRightElement = isCurrentHorisontalSectorView => {
+    if (isCurrentHorisontalSectorView ?? isHorisontalSectorView) {
       jumpToSelectedSector();
     } else {
       scrollCalendarToTop(objectSearchCalendarWrapperRef);
@@ -1557,6 +1557,10 @@ export const SectorSelection = () => {
       }
     }
   };
+
+  useEffect(() => {
+    onClickHandlerRightElement();
+  }, [isHorisontalSectorView, sectorsSwiper]);
 
   const changeSectorView = () => {
     setIsHorisontalSectorView(prevIsHorisontalSectorView => !prevIsHorisontalSectorView);
@@ -2190,6 +2194,7 @@ export const SectorSelection = () => {
                     isFreeZoneOrIsIce={isFreeZoneOrIsIce}
                     setIsBookingDisabledBecauseReservation={setIsBookingDisabledBecauseReservation}
                     isPagePauseOrSport={isPagePauseOrSport}
+                    pauseSportPageType={pauseSportPageType}
                   />
                 ) : (
                   <DateSearchCalendar
@@ -2214,6 +2219,7 @@ export const SectorSelection = () => {
                     freezoneAndIceReservations={freezoneAndIceReservations}
                     setIsBookingDisabledBecauseReservation={setIsBookingDisabledBecauseReservation}
                     isPagePauseOrSport={isPagePauseOrSport}
+                    pauseSportPageType={pauseSportPageType}
                   />
                 )}
               </div>
@@ -2444,6 +2450,7 @@ export const SectorSelection = () => {
           presettedDate={presettedDate}
           setPresettedDate={setPresettedDate}
           freezoneAndIceReservations={freezoneAndIceReservations}
+          isPagePauseOrSport={isPagePauseOrSport}
         />
       )}
       {sortShow === true ? (

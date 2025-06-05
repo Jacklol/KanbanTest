@@ -67,6 +67,7 @@ export const Sector = ({
 }) => {
   const [promotion, setPromotion] = useState(0);
   const isHourTariff = filterData?.seletedTariff?.type === PeriodType.HOUR;
+  const isDayTariff = filterData?.seletedTariff?.type === PeriodType.DAY;
 
   useEffect(() => {
     if (!filterData) return;
@@ -84,8 +85,7 @@ export const Sector = ({
       );
       const { timeZone } = selectedLocation;
       const currentPromotion = selectedSection?.rates?.find(rate => rate.type === selectedRange);
-      const { periodStart, periodEnd, objectPeriodStart, objectperiodEnd, cost } =
-        currentPromotion || {};
+      const { periodStart, periodEnd, objectPeriodStart, objectperiodEnd } = currentPromotion || {};
       const compareStartDate = moment(startDate).startOf('day').toString();
       const compareEndDate = moment(endDate).startOf('day').toString();
       const comparePeriodStart = moment(toZonedTime(periodStart, timeZone))
@@ -99,42 +99,23 @@ export const Sector = ({
         .startOf('day')
         .toString();
       const promotionInterval = { start: comparePeriodStart, end: comparePeriodEnd };
-      let isPromotionActiveNow = areIntervalsOverlapping(
+      const isPromotionActiveNow = areIntervalsOverlapping(
         {
           start: compareStartDate,
           end: compareEndDate || compareStartDate,
         },
         promotionInterval,
-        { inclusive: true },
+        { inclusive: isDayTariff },
       );
-      const isStartOfSelectedPeriodInPromotion = isWithinInterval(
-        compareStartDate,
-        promotionInterval,
-      );
-      const isEndOfSelectedPeriodIsEndOfPromotion = comparePeriodEnd === compareEndDate;
-      if (!isStartOfSelectedPeriodInPromotion && isEndOfSelectedPeriodIsEndOfPromotion) {
-        isPromotionActiveNow = false;
-      }
       const objectPromotionInterval = {
         start: compareObjectPeriodStart,
         end: compareObjectPeriodEnd,
       };
-      let isObjectPromotionActiveNow = areIntervalsOverlapping(
+      const isObjectPromotionActiveNow = areIntervalsOverlapping(
         { start: compareStartDate, end: compareEndDate || compareStartDate },
         objectPromotionInterval,
-        { inclusive: true },
+        { inclusive: isDayTariff },
       );
-      const isStartOfSelectedPeriodInObjectPromotion = isWithinInterval(
-        startDate,
-        promotionInterval,
-      );
-      const isEndOfSelectedPeriodIsEndOfObjectPromotion = comparePeriodEnd === compareEndDate;
-      if (
-        !isStartOfSelectedPeriodInObjectPromotion &&
-        isEndOfSelectedPeriodIsEndOfObjectPromotion
-      ) {
-        isObjectPromotionActiveNow = false;
-      }
       let promo = 0;
       if (isDateSelected && (isPromotionActiveNow || isObjectPromotionActiveNow)) {
         const { isCaughtValue, withNorm, withoutNorm, custumTarifData } = configTariff;
@@ -155,7 +136,7 @@ export const Sector = ({
       }
       setPromotion(promo);
     }
-  }, [JSON.stringify(locations), selectedLocationId, calendarData, isHourTariff]);
+  }, [JSON.stringify(locations), selectedLocationId, calendarData, isHourTariff, isDayTariff]);
 
   const isDefault = useMemo(
     () =>

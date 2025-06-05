@@ -36,6 +36,7 @@ const ObjectSearchCalendar = ({
   isFreeZoneOrIsIce,
   setIsBookingDisabledBecauseReservation,
   isPagePauseOrSport,
+  pauseSportPageType,
 }) => {
   const isHourTariff = selectedTariffType === PeriodType.HOUR;
   const isTWHourTariff = selectedTariffType === PeriodType.TWHOUR;
@@ -125,6 +126,7 @@ const ObjectSearchCalendar = ({
       weekendDaysPaddingTop={24}
       weekendDaysPaddingBottom={11}
       isPagePauseOrSport={isPagePauseOrSport}
+      pauseSportPageType={pauseSportPageType}
     >
       <div>
         {isHorisontalSectorView ? (
