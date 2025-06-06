@@ -454,6 +454,45 @@ export const BookableObject = () => {
     }
   }, []);
 
+  const handlePayment = () => {
+    if (isUserOwnerObject) {
+      const ownerPaymentLink = localStorage.getItem('ownerPaymentLink');
+      if (ownerPaymentLink) {
+        navigate(ownerPaymentLink);
+        return;
+      }
+    } else {
+      const paymentLink = localStorage.getItem('paymentLink');
+      if (paymentLink) {
+        window.location.replace(paymentLink);
+        return;
+      }
+    }
+
+    dispatch(setObjectReservation({ ...dataForReservation, id: previewObjectDataState?.id }))
+      .then(response => {
+        const {
+          payload: {
+            data: { data },
+          },
+        } = response ?? {};
+
+        if (data) {
+          if (!isUserOwnerObject) {
+            localStorage.setItem('paymentLink', data?.paymentLink);
+            window.location.replace(data?.paymentLink);
+          }
+
+          if (isUserOwnerObject) {
+            const ownerPaymentLink = `/booking/${object?.id}/ticket/${data?.id}`;
+            localStorage.setItem('ownerPaymentLink', ownerPaymentLink);
+            navigate(ownerPaymentLink);
+          }
+        }
+      })
+      .catch(error => console.error(error));
+  };
+
   return bookingLoading === true ? (
     <LoaderComponent />
   ) : (
@@ -1100,32 +1139,7 @@ export const BookableObject = () => {
             onClick={handleOnClickShare}
           />
         ) : (
-          <CircleButton
-            icon={bookIcon}
-            onClick={() => {
-              dispatch(
-                setObjectReservation({ ...dataForReservation, id: previewObjectDataState?.id }),
-              )
-                .then(response => {
-                  const {
-                    payload: {
-                      data: { data },
-                    },
-                  } = response ?? {};
-
-                  if (data) {
-                    if (!isUserOwnerObject) {
-                      window.location.replace(data?.paymentLink);
-                    }
-
-                    if (isUserOwnerObject) {
-                      navigate(`/booking/${object?.id}/ticket/${data?.id}`);
-                    }
-                  }
-                })
-                .catch(error => console.error(error));
-            }}
-          />
+          <CircleButton icon={bookIcon} onClick={handlePayment} />
         )}
       </ScrollButtonsContainer>
       {showTimerAlert && (
