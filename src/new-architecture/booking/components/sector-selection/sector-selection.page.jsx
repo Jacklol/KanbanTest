@@ -1739,6 +1739,8 @@ export const SectorSelection = () => {
     setBooking({
       dataForReservation: data,
     });
+    localStorage.setItem('ownerPaymentLink', '');
+    localStorage.setItem('paymentLink', '');
 
     if (!isPagePauseOrSport) {
       dispatch(setObjectReservationsPreview(data))
