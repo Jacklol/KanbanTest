@@ -217,8 +217,8 @@ export const SectorSelection = () => {
     }
   }, [filterData, selectedSections, selectedLocationId]);
 
-  const setCurrentBookingDataIfNotExist = () => {
-    if (!filterData && !selectedSections) {
+  const setCurrentBookingDataIfNotExist = forceUpdate => {
+    if (forceUpdate || (!filterData && !selectedSections)) {
       setBooking({
         filterData: JSON.parse(localStorage.getItem('filter_data')),
         selectedSections: JSON.parse(localStorage.getItem('selected_sections')),
@@ -239,7 +239,7 @@ export const SectorSelection = () => {
   }, [locations, filterData, selectedSections]);
 
   useEffect(() => {
-    const timeout = window.setTimeout(setCurrentBookingDataIfNotExist, 100);
+    const timeout = window.setTimeout(() => setCurrentBookingDataIfNotExist(true), 100);
     return () => window.clearTimeout(timeout);
   }, [locations, filterData, selectedSections]);
 
