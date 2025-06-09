@@ -273,7 +273,7 @@ export const SectorSelection = () => {
   const filteredSectors = useMemo(() => {
     let sectors = [];
 
-    window.alert(`sectorsFilter ${JSON.parse(filterData)}`);
+    window.alert(`sectorsFilter ${JSON.stringify(filterData)}`);
 
     if (filterData?.activeFilters && !isPagePauseOrSport) {
       /**
