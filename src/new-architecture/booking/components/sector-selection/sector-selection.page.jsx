@@ -830,7 +830,7 @@ export const SectorSelection = () => {
   }, [
     selectedSections,
     filterData,
-    filterData?.activeFilters,
+    selectedLocationId,
     sortSelectedValue,
     locationSelected,
     isObjectSearch,
@@ -839,6 +839,8 @@ export const SectorSelection = () => {
     object,
     locations,
     isPagePauseOrSport,
+    timeZone,
+    objectReservations,
   ]);
 
   window.alert(`allSectors: ${JSON.stringify(filteredSectors)}`);
