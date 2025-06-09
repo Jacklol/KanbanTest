@@ -273,9 +273,9 @@ export const SectorSelection = () => {
   const filteredSectors = useMemo(() => {
     let sectors = [];
 
-    window.alert(`sectorsFilter ${JSON.stringify(filterData)}`);
-
     if (filterData?.activeFilters && !isPagePauseOrSport) {
+      window.alert(`sectorsFilter ${JSON.stringify(filterData)}`);
+
       /**
        * Found for condition's
        */
@@ -784,6 +784,8 @@ export const SectorSelection = () => {
         return a.promotion - b.promotion;
       });
     }
+
+    window.alert(`sectors inside${JSON.stringify(sectors)}`);
 
     const preFilteredSectors = sectors.filter(el => el.price > 0);
 
