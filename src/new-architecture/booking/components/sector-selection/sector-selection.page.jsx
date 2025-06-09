@@ -217,8 +217,8 @@ export const SectorSelection = () => {
     }
   }, [filterData, selectedSections, selectedLocationId]);
 
-  const setCurrentBookingDataIfNotExist = forceUpdate => {
-    if (forceUpdate || (!filterData && !selectedSections)) {
+  useLayoutEffect(() => {
+    if (!filterData && !selectedSections) {
       setBooking({
         filterData: JSON.parse(localStorage.getItem('filter_data')),
         selectedSections: JSON.parse(localStorage.getItem('selected_sections')),
@@ -232,16 +232,7 @@ export const SectorSelection = () => {
         pauseSportPageType: JSON.parse(localStorage.getItem('pauseSportPageType')),
       });
     }
-  };
-
-  useLayoutEffect(() => {
-    setCurrentBookingDataIfNotExist();
-  }, [locations, filterData, selectedSections]);
-
-  useEffect(() => {
-    const timeout = window.setTimeout(() => setCurrentBookingDataIfNotExist(true), 100);
-    return () => window.clearTimeout(timeout);
-  }, [locations, filterData, selectedSections]);
+  }, [locations]);
 
   const locationSelected = useMemo(
     () => locations?.find(item => item.id === selectedLocationId),
