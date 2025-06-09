@@ -209,16 +209,16 @@ export const SectorSelection = () => {
       localStorage.setItem('selected_location_id', Number(selectedLocationId));
       localStorage.setItem('selected_sector', Number(selectedSector));
       localStorage.setItem('is_user_owner_object', Number(isUserOwnerObject));
-    }
-    if (pauseSportPageType) {
-      localStorage.setItem('pauseSportPageType', JSON.stringify(pauseSportPageType));
-    } else {
-      localStorage.setItem('pauseSportPageType', JSON.stringify(''));
+      if (pauseSportPageType) {
+        localStorage.setItem('pauseSportPageType', JSON.stringify(pauseSportPageType));
+      } else {
+        localStorage.setItem('pauseSportPageType', JSON.stringify(''));
+      }
     }
   }, [filterData, selectedSections, selectedLocationId]);
 
-  useLayoutEffect(() => {
-    if (!filterData && !selectedSections && !selectedLocationId) {
+  const setCurrentBookingDataIfNotExist = forceUpdate => {
+    if (forceUpdate || (!filterData && !selectedSections)) {
       setBooking({
         filterData: JSON.parse(localStorage.getItem('filter_data')),
         selectedSections: JSON.parse(localStorage.getItem('selected_sections')),
@@ -227,12 +227,21 @@ export const SectorSelection = () => {
         isUserOwnerObject: Number(localStorage.getItem('is_user_owner_object')),
         pauseSportPageType: JSON.parse(localStorage.getItem('pauseSportPageType')),
       });
-    } else if (!pauseSportPageType) {
+    } else {
       setBooking({
         pauseSportPageType: JSON.parse(localStorage.getItem('pauseSportPageType')),
       });
     }
-  }, [locations]);
+  };
+
+  useLayoutEffect(() => {
+    setCurrentBookingDataIfNotExist();
+  }, [locations, filterData, selectedSections]);
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => setCurrentBookingDataIfNotExist(true), 100);
+    return () => window.clearTimeout(timeout);
+  }, [locations, filterData, selectedSections]);
 
   const locationSelected = useMemo(
     () => locations?.find(item => item.id === selectedLocationId),
@@ -1531,8 +1540,8 @@ export const SectorSelection = () => {
     }
   };
 
-  const onClickHandlerRightElement = () => {
-    if (isHorisontalSectorView) {
+  const onClickHandlerRightElement = isCurrentHorisontalSectorView => {
+    if (isCurrentHorisontalSectorView ?? isHorisontalSectorView) {
       jumpToSelectedSector();
     } else {
       scrollCalendarToTop(objectSearchCalendarWrapperRef);
@@ -1557,6 +1566,10 @@ export const SectorSelection = () => {
       }
     }
   };
+
+  useEffect(() => {
+    onClickHandlerRightElement();
+  }, [isHorisontalSectorView, sectorsSwiper]);
 
   const changeSectorView = () => {
     setIsHorisontalSectorView(prevIsHorisontalSectorView => !prevIsHorisontalSectorView);
@@ -1735,6 +1748,8 @@ export const SectorSelection = () => {
     setBooking({
       dataForReservation: data,
     });
+    localStorage.setItem('ownerPaymentLink', '');
+    localStorage.setItem('paymentLink', '');
 
     if (!isPagePauseOrSport) {
       dispatch(setObjectReservationsPreview(data))

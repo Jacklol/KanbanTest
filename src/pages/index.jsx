@@ -103,11 +103,7 @@ export const Router = () => (
       />
       <Route
         path={routes.termsAndConditions}
-        element={
-          <RootRouter>
-            <TermsAndConditionsPage />
-          </RootRouter>
-        }
+        element={ <TermsAndConditionsPage /> }
       />
       <Route
         path={routes.rssNews}

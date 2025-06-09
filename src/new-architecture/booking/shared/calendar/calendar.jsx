@@ -432,7 +432,7 @@ export const Calendar = ({
             setEndDate(addDays(noTimeDate, 1));
             return;
           }
-          setEndDate(noTimeDate);
+          return;
         }
 
         if (differenceInDays(noTimeDate, noTimeStartDate) === -1) {
