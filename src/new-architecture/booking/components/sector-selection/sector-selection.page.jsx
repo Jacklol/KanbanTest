@@ -232,7 +232,7 @@ export const SectorSelection = () => {
         pauseSportPageType: JSON.parse(localStorage.getItem('pauseSportPageType')),
       });
     }
-  }, [locations, filterData, selectedSections]);
+  }, [locations]);
 
   const locationSelected = useMemo(
     () => locations?.find(item => item.id === selectedLocationId),
