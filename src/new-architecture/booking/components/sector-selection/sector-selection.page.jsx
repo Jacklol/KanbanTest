@@ -204,6 +204,7 @@ export const SectorSelection = () => {
 
   useLayoutEffect(() => {
     if (filterData && selectedSections && selectedLocationId) {
+      window.alert(`set filter data ${JSON.stringify(filterData)}`);
       localStorage.setItem('filter_data', JSON.stringify(filterData));
       localStorage.setItem('selected_sections', JSON.stringify(selectedSections));
       localStorage.setItem('selected_location_id', Number(selectedLocationId));
@@ -218,6 +219,7 @@ export const SectorSelection = () => {
   useLayoutEffect(() => {
     if (!filterData && !selectedSections) {
       const newFilterData = localStorage.getItem('filter_data');
+      window.alert(newFilterData);
       if (newFilterData) {
         setBooking({
           filterData: JSON.parse(newFilterData),
