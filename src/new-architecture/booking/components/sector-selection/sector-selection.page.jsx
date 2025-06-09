@@ -273,6 +273,8 @@ export const SectorSelection = () => {
   const filteredSectors = useMemo(() => {
     let sectors = [];
 
+    window.alert(`sectorsFilter ${JSON.parse(filterData)}`);
+
     if (filterData?.activeFilters && !isPagePauseOrSport) {
       /**
        * Found for condition's
@@ -828,6 +830,7 @@ export const SectorSelection = () => {
   }, [
     selectedSections,
     filterData,
+    filterData?.activeFilters,
     sortSelectedValue,
     locationSelected,
     isObjectSearch,
