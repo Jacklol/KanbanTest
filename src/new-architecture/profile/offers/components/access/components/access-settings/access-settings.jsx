@@ -404,8 +404,8 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
         </div>
       </div>
 
-      {type === 'FISHING' ? (
-        <div style={{ marginBottom: px(39) }}>
+      <div style={{ marginBottom: px(39) }}>
+        <div style={{ marginBottom: px(20) }}>
           <CheckboxFieldGroup
             multiple
             allownce
@@ -416,66 +416,43 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
                 value: 'card',
               },
               { label: 'Подарочные сертификаты', value: 'cert' },
-              { label: 'Промокоды', value: 'promo' },
-              { label: 'Купоны', value: 'ticket' },
             ]}
             value={discounts}
             onChange={discounts => updateAllowance({ discounts })}
           />
         </div>
-      ) : (
-        type === 'REST' && (
-          <div style={{ marginBottom: px(39) }}>
-            <div style={{ marginBottom: px(20) }}>
-              <CheckboxFieldGroup
-                multiple
-                allownce
-                title="Скидки при бронировании"
-                items={[
-                  {
-                    label: 'Клубные карты',
-                    value: 'card',
-                  },
-                  { label: 'Подарочные сертификаты', value: 'cert' },
-                ]}
-                value={discounts}
-                onChange={discounts => updateAllowance({ discounts })}
-              />
-            </div>
 
-            <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
-              <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-                Промокоды системы брони...
-              </p>
-              <div style={{ paddingRight: px(8) }}>
-                <div
-                  style={{
-                    width: px(17),
-                    height: px(17),
-                    backgroundColor: '#39CA24',
-                    cursor: 'pointer',
-                  }}
-                />
-              </div>
-            </div>
-            <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
-              <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-                Клубная карта системы брони...
-              </p>
-              <div style={{ paddingRight: px(8) }}>
-                <div
-                  style={{
-                    width: px(17),
-                    height: px(17),
-                    backgroundColor: '#39CA24',
-                    cursor: 'pointer',
-                  }}
-                />
-              </div>
-            </div>
+        <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
+          <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
+            Промокоды системы брони...
+          </p>
+          <div style={{ paddingRight: px(8) }}>
+            <div
+              style={{
+                width: px(17),
+                height: px(17),
+                backgroundColor: '#39CA24',
+                cursor: 'pointer',
+              }}
+            />
           </div>
-        )
-      )}
+        </div>
+        <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
+          <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
+            Клубная карта системы брони...
+          </p>
+          <div style={{ paddingRight: px(8) }}>
+            <div
+              style={{
+                width: px(17),
+                height: px(17),
+                backgroundColor: '#39CA24',
+                cursor: 'pointer',
+              }}
+            />
+          </div>
+        </div>
+      </div>
 
       <div style={{ marginBottom: px(53) }}>
         <CheckboxFieldGroup
