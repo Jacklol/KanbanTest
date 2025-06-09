@@ -209,16 +209,16 @@ export const SectorSelection = () => {
       localStorage.setItem('selected_location_id', Number(selectedLocationId));
       localStorage.setItem('selected_sector', Number(selectedSector));
       localStorage.setItem('is_user_owner_object', Number(isUserOwnerObject));
-      if (pauseSportPageType) {
-        localStorage.setItem('pauseSportPageType', JSON.stringify(pauseSportPageType));
-      } else {
-        localStorage.setItem('pauseSportPageType', JSON.stringify(''));
-      }
+    }
+    if (pauseSportPageType) {
+      localStorage.setItem('pauseSportPageType', JSON.stringify(pauseSportPageType));
+    } else {
+      localStorage.setItem('pauseSportPageType', JSON.stringify(''));
     }
   }, [filterData, selectedSections, selectedLocationId]);
 
   useLayoutEffect(() => {
-    if (!filterData && !selectedSections) {
+    if (!filterData && !selectedSections && !selectedLocationId) {
       setBooking({
         filterData: JSON.parse(localStorage.getItem('filter_data')),
         selectedSections: JSON.parse(localStorage.getItem('selected_sections')),
@@ -227,7 +227,7 @@ export const SectorSelection = () => {
         isUserOwnerObject: Number(localStorage.getItem('is_user_owner_object')),
         pauseSportPageType: JSON.parse(localStorage.getItem('pauseSportPageType')),
       });
-    } else {
+    } else if (!pauseSportPageType) {
       setBooking({
         pauseSportPageType: JSON.parse(localStorage.getItem('pauseSportPageType')),
       });
