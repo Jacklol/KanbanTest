@@ -216,6 +216,10 @@ export const SectorSelection = () => {
     }
   }, [filterData, selectedSections, selectedLocationId]);
 
+  window.alert(
+    `currentData: ${JSON.stringify(filterData?.activeFilters)}, sections: ${JSON.stringify(selectedSections)}`,
+  );
+
   useLayoutEffect(() => {
     if (!filterData && !selectedSections) {
       const newFilterData = localStorage.getItem('filter_data');
