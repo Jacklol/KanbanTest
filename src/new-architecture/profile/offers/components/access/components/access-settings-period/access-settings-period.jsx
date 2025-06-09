@@ -16,6 +16,12 @@ export const AccessSettingsPeriod = ({ pauseType, updateAllowance }) => {
 
   const { prefDeparture, isPrefDeparture, isPause, pause } = allowanceGroup || {};
 
+  const togglePrefDeparture = isPrefDeparture => {
+    if (isPrefDeparture && !prefDeparture)
+      updateAllowance({ isPrefDeparture, prefDeparture: '1 час' });
+    else updateAllowance({ isPrefDeparture });
+  };
+
   return (
     <div style={{ marginBottom: px(29) }}>
       <p style={{ fontSize: px(32), lineHeight: px(32) }}>
@@ -44,11 +50,7 @@ export const AccessSettingsPeriod = ({ pauseType, updateAllowance }) => {
         <div>
           <Switch // TODO
             toggle={pauseType ? isPause : isPrefDeparture}
-            setToggle={
-              pauseType
-                ? isPause => updateAllowance({ isPause })
-                : isPrefDeparture => updateAllowance({ isPrefDeparture })
-            }
+            setToggle={pauseType ? isPause => updateAllowance({ isPause }) : togglePrefDeparture}
           />
         </div>
       </div>

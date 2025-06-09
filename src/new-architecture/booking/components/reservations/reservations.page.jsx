@@ -32,21 +32,13 @@ import { ReservationList } from '@/new-architecture/booking/shared/reservation-l
 import { CircleButton, Dropdown, Icon, ScrollButtonsContainer } from '@/new-architecture/shared';
 import { DraggableModal } from '@/new-architecture/shared/modal';
 
-const CLIENT_SORT_TYPES = {
+const SORT_TYPES = {
   TIME: { label: 'Сначала новые', value: 'time' },
   CONSISTENTLY: { label: 'Сначала старые', value: 'consistently' },
   DISCOUNTS: { label: 'Сначала акции', value: 'discounts' },
-};
-
-const OWNER_SORT_TYPES = {
   FISHING: { label: 'Только рыбалка', value: 'fishing' },
   REST: { label: 'Только отдых', value: 'rest' },
   SERVICE: { label: 'Только услуги', value: 'service' },
-};
-
-const SORT_TYPES = {
-  ...CLIENT_SORT_TYPES,
-  ...OWNER_SORT_TYPES,
 };
 
 const DefaultDate = {
@@ -680,10 +672,7 @@ export const ReservationPages = () => {
               />
             </div>
             <div>
-              {Object.values({
-                ...CLIENT_SORT_TYPES,
-                ...(isUserOwnerObject ? OWNER_SORT_TYPES : {}),
-              }).map(item => (
+              {Object.values(SORT_TYPES).map(item => (
                 <div
                   key={item.value}
                   className="flex flex-row items-center justify-between"

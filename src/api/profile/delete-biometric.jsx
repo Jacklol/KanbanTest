@@ -1,12 +1,7 @@
 import { request } from '../../helpers/api/request';
 
-export const deleteBiometric = async data => {
-  // eslint-disable-next-line sonarjs/prefer-immediate-return
-  const response = await request({
-    url: `profile/biometric`,
+export const deleteBiometric = async () =>
+  request({
+    url: `profile/biometric/delete`,
     method: 'DELETE',
-    data,
   });
-
-  return response;
-};
