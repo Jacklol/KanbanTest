@@ -277,7 +277,15 @@ export const TarifsTypes = {
 export const IconsType = {
   SHORE: {
     icon: (
-      <Icon type={TypesIcon.SHORE} width={px(30.31)} height={px(28.63)} viewBox="0 0 30.31 28.63" />
+      <Icon
+        type={TypesIcon.SHORE}
+        style={{
+          opacity: 0.5,
+        }}
+        width={px(30.31)}
+        height={px(28.63)}
+        viewBox="0 0 30.31 28.63"
+      />
     ),
     type: [LocationTypes.FISHING],
     conditions: ['bridge', 'pontoon', 'english', 'wild'],
@@ -288,6 +296,9 @@ export const IconsType = {
       <Icon
         type={TypesIcon.CANOPY}
         width={px(34.01)}
+        style={{
+          opacity: 0.5,
+        }}
         height={px(26.71)}
         viewBox="0 0 34.01 26.71"
       />
@@ -302,6 +313,9 @@ export const IconsType = {
         type={TypesIcon.HOUSEOBJECT}
         width={px(26.6)}
         height={px(29.89)}
+        style={{
+          opacity: 0.5,
+        }}
         viewBox="0 0 26.6 29.89"
       />
     ),
@@ -313,6 +327,9 @@ export const IconsType = {
     icon: (
       <Icon
         type={TypesIcon.ALCOVE}
+        style={{
+          opacity: 0.5,
+        }}
         width={px(34.01)}
         height={px(26.69)}
         viewBox="0 0 34.01 26.69"
@@ -326,6 +343,9 @@ export const IconsType = {
     icon: (
       <Icon
         type={TypesIcon.FREEZONEICON}
+        style={{
+          opacity: 0.5,
+        }}
         width={px(24)}
         height={px(27)}
         viewBox="0 0 24.834 27.109"
@@ -340,6 +360,9 @@ export const IconsType = {
     icon: (
       <Icon
         type={TypesIcon.COTTAGEICON}
+        style={{
+          opacity: 0.5,
+        }}
         width={px(35)}
         height={px(26.71)}
         viewBox="0 0 47.54 26.71"
@@ -350,14 +373,32 @@ export const IconsType = {
     conditionsUnInclude: [],
   },
   AWNINGICON: {
-    icon: <Icon type={TypesIcon.AWNINGICON} width={px(31)} height={px(26)} viewBox="0 0 31 27" />,
+    icon: (
+      <Icon
+        style={{
+          opacity: 0.5,
+        }}
+        type={TypesIcon.AWNINGICON}
+        width={px(31)}
+        height={px(26)}
+        viewBox="0 0 31 27"
+      />
+    ),
     type: [LocationTypes.FISHING, LocationTypes.REST],
     conditions: ['safari'],
     conditionsUnInclude: [],
   },
   BATHICON: {
     icon: (
-      <Icon type={TypesIcon.BATHICON} width={px(32)} height={px(29)} viewBox="0 0 35.94 32.92" />
+      <Icon
+        type={TypesIcon.BATHICON}
+        style={{
+          opacity: 0.5,
+        }}
+        width={px(32)}
+        height={px(29)}
+        viewBox="0 0 35.94 32.92"
+      />
     ),
     type: [LocationTypes.FISHING, LocationTypes.REST],
     conditions: ['bath'],
@@ -366,6 +407,9 @@ export const IconsType = {
   HOTELICON: {
     icon: (
       <Icon
+        style={{
+          opacity: 0.5,
+        }}
         type={TypesIcon.HOTELICON}
         width={px(34.26)}
         height={px(29.45)}
@@ -379,6 +423,9 @@ export const IconsType = {
   BOATICON: {
     icon: (
       <Icon
+        style={{
+          opacity: 0.5,
+        }}
         type={TypesIcon.BOATICON}
         width={px(37.23)}
         height={px(30.19)}
@@ -392,6 +439,9 @@ export const IconsType = {
   RENTBOATICON: {
     icon: (
       <Icon
+        style={{
+          opacity: 0.5,
+        }}
         type={TypesIcon.RENTBOATICON}
         width={px(37.23)}
         height={px(30.19)}
@@ -403,14 +453,32 @@ export const IconsType = {
     conditionsUnInclude: [],
   },
   SHIPICON: {
-    icon: <Icon type={TypesIcon.SHIPICON} width={px(34)} height={px(30.19)} viewBox="0 0 34 18" />,
+    icon: (
+      <Icon
+        style={{
+          opacity: 0.5,
+        }}
+        type={TypesIcon.SHIPICON}
+        width={px(34)}
+        height={px(30.19)}
+        viewBox="0 0 34 18"
+      />
+    ),
     type: [LocationTypes.SERVICE],
     conditions: ['myDinghy'],
     conditionsUnInclude: [],
   },
   RENTSHIPICON: {
     icon: (
-      <Icon type={TypesIcon.RENTSHIPICON} width={px(34)} height={px(30.19)} viewBox="0 0 34 18" />
+      <Icon
+        style={{
+          opacity: 0.5,
+        }}
+        type={TypesIcon.RENTSHIPICON}
+        width={px(34)}
+        height={px(30.19)}
+        viewBox="0 0 34 18"
+      />
     ),
     type: [LocationTypes.SERVICE],
     conditions: ['dinghy'],
@@ -419,6 +487,9 @@ export const IconsType = {
   FISHMATICON: {
     icon: (
       <Icon
+        style={{
+          opacity: 0.5,
+        }}
         type={TypesIcon.FISHMATICON}
         width={px(27.95)}
         height={px(18.49)}
@@ -432,6 +503,9 @@ export const IconsType = {
   FISHINGRODICON: {
     icon: (
       <Icon
+        style={{
+          opacity: 0.5,
+        }}
         type={TypesIcon.FISHINGRODICON}
         width={px(33.72)}
         height={px(23.67)}
@@ -447,6 +521,9 @@ export const IconsType = {
       <Icon
         type={TypesIcon.SPINNINGICON}
         width={px(29.05)}
+        style={{
+          opacity: 0.5,
+        }}
         height={px(30.99)}
         viewBox="0 0 29.05 30.99"
       />
@@ -460,6 +537,9 @@ export const IconsType = {
       <Icon
         type={TypesIcon.LANDINGNETICON}
         width={px(31.95)}
+        style={{
+          opacity: 0.5,
+        }}
         height={px(24.73)}
         viewBox="5.7 2.8 31.95 24.73"
       />
@@ -473,6 +553,9 @@ export const IconsType = {
       <Icon
         type={TypesIcon.CAGEICON}
         width={px(35.54)}
+        style={{
+          opacity: 0.5,
+        }}
         height={px(22.4)}
         viewBox="0 0 35.54 22.4"
       />
@@ -486,6 +569,9 @@ export const IconsType = {
       <Icon
         type={TypesIcon.FLOATICON}
         width={px(32.3)}
+        style={{
+          opacity: 0.5,
+        }}
         height={px(30.98)}
         viewBox="0 0 32.3 30.98"
       />
@@ -499,6 +585,9 @@ export const IconsType = {
       <Icon
         type={TypesIcon.INSTRUCTORICON}
         width={px(34.07)}
+        style={{
+          opacity: 0.5,
+        }}
         height={px(23.53)}
         viewBox="0 0 34.07 23.53"
       />
@@ -512,6 +601,9 @@ export const IconsType = {
       <Icon
         type={TypesIcon.GRILLICON}
         width={px(30.31)}
+        style={{
+          opacity: 0.5,
+        }}
         height={px(31.8)}
         viewBox="0 0 30.31 31.8"
       />
@@ -521,13 +613,33 @@ export const IconsType = {
     conditionsUnInclude: [],
   },
   LUREICON: {
-    icon: <Icon type={TypesIcon.LUREICON} width={px(27)} height={px(24)} viewBox="0 0 27 24" />,
+    icon: (
+      <Icon
+        style={{
+          opacity: 0.5,
+        }}
+        type={TypesIcon.LUREICON}
+        width={px(27)}
+        height={px(24)}
+        viewBox="0 0 27 24"
+      />
+    ),
     type: [LocationTypes.SERVICE],
     conditions: ['lure1', 'lure2', 'lure3', 'lure4', 'lure5', 'lure6', 'lure7'],
     conditionsUnInclude: [],
   },
   ICEICON: {
-    icon: <Icon type={TypesIcon.ICEICON} width={px(35)} height={px(32)} viewBox="0 0 35 32" />,
+    icon: (
+      <Icon
+        style={{
+          opacity: 0.5,
+        }}
+        type={TypesIcon.ICEICON}
+        width={px(35)}
+        height={px(32)}
+        viewBox="0 0 35 32"
+      />
+    ),
     type: [LocationTypes.FISHING],
     conditions: ['winterFromIce'],
     conditionsUnInclude: [],
@@ -545,7 +657,15 @@ export const TarifPriceType = {
 export const SectorTypes = [
   {
     id: 1,
-    icon: <Icon type={TypesIcon.SHORE} width={px(31)} height={px(29)} viewBox="0 0 31 29" />,
+    icon: (
+      <Icon
+        type={TypesIcon.SHORE}
+        style={{ opacity: 0.5 }}
+        width={px(31)}
+        height={px(29)}
+        viewBox="0 0 31 29"
+      />
+    ),
     title: ['МОСТИК', 'ПАНТОН', 'БЕРЕГ', '...'],
   },
   {
@@ -615,6 +735,7 @@ export const SectorTypes = [
     icon: (
       <Icon
         type={TypesIcon.CALENDARSELECTED}
+        style={{ opacity: 0.5 }}
         viewBox="0 0 25 27.5"
         width={px(25)}
         height={px(27.5)}
@@ -680,6 +801,7 @@ export const SectorTypes = [
     icon: (
       <Icon
         type={TypesIcon.SHIPICON}
+        style={{ opacity: 0.5 }}
         width={px(33.53)}
         height={px(14.42)}
         viewBox="0 0 33.53 14.42"
@@ -697,6 +819,7 @@ export const SectorTypes = [
     icon: (
       <Icon
         type={TypesIcon.BOATICON}
+        style={{ opacity: 0.5 }}
         width={px(37.23)}
         height={px(30.19)}
         viewBox="0 0 37.23 30.19"
@@ -714,6 +837,7 @@ export const SectorTypes = [
     icon: (
       <Icon
         type={TypesIcon.FISHMATICON}
+        style={{ opacity: 0.5 }}
         width={px(27.95)}
         height={px(18.49)}
         viewBox="0 0 27.95 18.49"
@@ -726,6 +850,7 @@ export const SectorTypes = [
     icon: (
       <Icon
         type={TypesIcon.FISHINGRODICON}
+        style={{ opacity: 0.5 }}
         width={px(33.72)}
         height={px(23.67)}
         viewBox="0 0 33.72 23.67"
@@ -738,6 +863,7 @@ export const SectorTypes = [
     icon: (
       <Icon
         type={TypesIcon.SPINNINGICON}
+        style={{ opacity: 0.5 }}
         width={px(29.05)}
         height={px(30.99)}
         viewBox="0 0 29.05 30.99"
@@ -756,6 +882,7 @@ export const SectorTypes = [
       <Icon
         type={TypesIcon.CAGEICON}
         width={px(35.54)}
+        style={{ opacity: 0.5 }}
         height={px(22.4)}
         viewBox="0 0 35.54 22.4"
       />
@@ -768,6 +895,7 @@ export const SectorTypes = [
       <Icon
         type={TypesIcon.FLOATICON}
         width={px(32.3)}
+        style={{ opacity: 0.5 }}
         height={px(30.98)}
         viewBox="0 0 32.3 30.98"
       />
@@ -779,6 +907,7 @@ export const SectorTypes = [
     icon: (
       <Icon
         type={TypesIcon.INSTRUCTORICON}
+        style={{ opacity: 0.5 }}
         width={px(35.54)}
         height={px(22.4)}
         viewBox="0 0 35.54 22.4"
@@ -791,6 +920,7 @@ export const SectorTypes = [
     icon: (
       <Icon
         type={TypesIcon.GRILLICON}
+        style={{ opacity: 0.5 }}
         width={px(32.3)}
         height={px(30.98)}
         viewBox="0 0 32.3 30.98"
@@ -800,7 +930,15 @@ export const SectorTypes = [
   },
   {
     id: 25,
-    icon: <Icon type={TypesIcon.LUREICON} width={px(27)} height={px(24)} viewBox="0 0 27 24" />,
+    icon: (
+      <Icon
+        type={TypesIcon.LUREICON}
+        style={{ opacity: 0.5 }}
+        width={px(27)}
+        height={px(24)}
+        viewBox="0 0 27 24"
+      />
+    ),
     title: ['Прикормка'],
   },
 ];

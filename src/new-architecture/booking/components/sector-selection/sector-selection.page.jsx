@@ -2093,6 +2093,7 @@ export const SectorSelection = () => {
                   }}
                 >
                   <IconInMenu
+                    opacity={isObjectSearch ? 1 : 0.5}
                     multySelectSectors={multySelectSectors}
                     activeFilters={filterData?.activeFilters}
                     iconMode={iconMode}
