@@ -274,8 +274,6 @@ export const SectorSelection = () => {
     let sectors = [];
 
     if (filterData?.activeFilters && !isPagePauseOrSport) {
-      window.alert(`sectorsFilter ${JSON.stringify(selectedLocationId)}`);
-
       /**
        * Found for condition's
        */
@@ -842,6 +840,7 @@ export const SectorSelection = () => {
     selectedSector,
     object,
     locations,
+    locations?.length,
     isPagePauseOrSport,
     timeZone,
     objectReservations,

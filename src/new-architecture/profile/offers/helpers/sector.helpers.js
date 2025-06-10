@@ -13,6 +13,8 @@ export const objectToArray = obj =>
 export const mapSectorToFields = (sector, locations, selectedLocationId) => {
   const def = INITIAL_STATE?.sectorFields;
   const location = locations?.find(loc => loc.id === selectedLocationId);
+  window.alert(`map:${JSON.stringify(selectedLocationId)}${JSON.stringify(location)}`);
+  window.alert(`mapSec:${JSON.stringify(sector)}`);
 
   const parsePercentage = value => Number(value.slice(0, -1));
 
