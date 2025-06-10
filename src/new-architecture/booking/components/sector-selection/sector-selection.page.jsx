@@ -274,6 +274,9 @@ export const SectorSelection = () => {
     let sectors = [];
 
     if (filterData?.activeFilters && !isPagePauseOrSport) {
+      window.alert(
+        `selectedSections:${JSON.stringify(selectedSections)} ${JSON.stringify(locations)}`,
+      );
       /**
        * Found for condition's
        */
