@@ -274,9 +274,7 @@ export const SectorSelection = () => {
     let sectors = [];
 
     if (filterData?.activeFilters && !isPagePauseOrSport) {
-      window.alert(
-        `sectorsFilter ${JSON.stringify(selectedSections)} ${JSON.stringify(filterData?.activeFilters)} ${JSON.stringify(selectedLocationId)}`,
-      );
+      window.alert(`sectorsFilter ${JSON.stringify(selectedLocationId)}`);
 
       /**
        * Found for condition's
@@ -556,6 +554,8 @@ export const SectorSelection = () => {
               sectionFormatted.priceId = section.priceId;
               sectionFormatted.checked = false;
 
+              window.alert(`form:${JSON.stringify(sectionFormatted)}`);
+
               /**
                * Allowance dependency:
                */
@@ -786,6 +786,8 @@ export const SectorSelection = () => {
         return a.promotion - b.promotion;
       });
     }
+
+    window.alert(`sectors:${JSON.stringify(sectors)}`);
 
     const preFilteredSectors = sectors.filter(el => el.price > 0);
 
