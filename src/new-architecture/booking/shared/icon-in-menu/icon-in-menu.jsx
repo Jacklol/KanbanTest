@@ -76,7 +76,13 @@ export const IconInMenu = ({
     if (activeFilters?.length === 1 && !selectedSector) {
       const iconElement = IconsType[activeFilters[0]]?.icon;
       return iconElement
-        ? React.cloneElement(iconElement, { style: { ...iconElement.props.style, opacity } })
+        ? React.cloneElement(iconElement, {
+            style: {
+              ...iconElement.props.style,
+              opacity,
+              marginTop: activeFilters[0] === 'BATHICON' ? px(-5) : 0,
+            },
+          })
         : null;
     }
   }

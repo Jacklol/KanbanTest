@@ -468,7 +468,7 @@ export const GuestCard = ({ reserve, guest }) => {
               disabled
               icon={{
                 type: TypesIcon.RECORDS,
-                viewBox: '0 0 39.782 39.694',
+                viewBox: '0 0 45 39.694',
                 width: px(28.86),
                 height: px(28.8),
                 className: `[&_*]:!stroke-[${COLORS.blueVivid}]`,

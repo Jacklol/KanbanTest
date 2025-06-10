@@ -203,6 +203,7 @@ export const ReservationPage = () => {
             <div
               style={{
                 justifySelf: 'flex-start',
+                marginBottom: px(ReservationStatus.START ? -4 : 0),
               }}
             >
               <Icon

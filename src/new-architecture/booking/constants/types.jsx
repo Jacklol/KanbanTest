@@ -316,7 +316,7 @@ export const IconsType = {
         style={{
           opacity: 0.5,
         }}
-        viewBox="0 0 26.6 29.89"
+        viewBox="0 0 26.6 30.3"
       />
     ),
     type: [LocationTypes.FISHING, LocationTypes.REST],

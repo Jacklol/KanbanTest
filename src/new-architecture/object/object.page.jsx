@@ -314,7 +314,7 @@ export const ObjectPage = () => {
                   className="flex items-center justify-center font-normal text-[#39CA1C]"
                   style={{
                     marginBottom: px(20),
-                    paddingTop: px(10),
+                    paddingTop: px(2),
                     fontSize: px(20),
                     lineHeight: px(26),
                     gap: px(11),
