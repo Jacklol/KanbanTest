@@ -204,7 +204,7 @@ export const SectorSelection = () => {
 
   useLayoutEffect(() => {
     if (filterData && selectedSections && selectedLocationId) {
-      window.alert(`set filter data ${JSON.stringify(filterData)}`);
+      // window.alert(`set filter data ${JSON.stringify(filterData)}`);
       localStorage.setItem('filter_data', JSON.stringify(filterData));
       localStorage.setItem('selected_sections', JSON.stringify(selectedSections));
       localStorage.setItem('selected_location_id', Number(selectedLocationId));
@@ -219,7 +219,7 @@ export const SectorSelection = () => {
   useLayoutEffect(() => {
     if (!filterData && !selectedSections) {
       const newFilterData = localStorage.getItem('filter_data');
-      window.alert(newFilterData);
+      // window.alert(newFilterData);
       if (newFilterData) {
         setBooking({
           filterData: JSON.parse(newFilterData),
@@ -274,7 +274,9 @@ export const SectorSelection = () => {
     let sectors = [];
 
     if (filterData?.activeFilters && !isPagePauseOrSport) {
-      window.alert(`sectorsFilter ${JSON.stringify(filterData)}`);
+      window.alert(
+        `sectorsFilter ${JSON.stringify(selectedSections)} ${JSON.stringify(filterData?.activeFilters)} ${JSON.stringify(selectedLocationId)}`,
+      );
 
       /**
        * Found for condition's
@@ -785,8 +787,6 @@ export const SectorSelection = () => {
       });
     }
 
-    window.alert(`sectors inside${JSON.stringify(sectors)}`);
-
     const preFilteredSectors = sectors.filter(el => el.price > 0);
 
     if (filterData?.seletedTariff?.type === PeriodType.HOUR) return preFilteredSectors;
@@ -845,7 +845,7 @@ export const SectorSelection = () => {
     objectReservations,
   ]);
 
-  window.alert(`allSectors: ${JSON.stringify(filteredSectors)}`);
+  // window.alert(`allSectors: ${JSON.stringify(filteredSectors)}`);
 
   const isFreeZoneOrIsIce = getIsFreeZoneOrIsIce(filteredSectors[0]) && !isPagePauseOrSport;
 
