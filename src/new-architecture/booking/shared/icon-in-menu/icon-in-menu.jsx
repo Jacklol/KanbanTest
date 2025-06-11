@@ -17,23 +17,21 @@ export const IconInMenu = ({
   isPagePauseOrSport,
   opacity,
 }) => {
-  if (locationSelected?.type === LocationTypes.SERVICE) {
-    return (
-      <Icon
-        type={TypesIcon.SPINNINGICONFILLED}
-        viewBox="0 0 29.05 30.988"
-        width={px(30.31)}
-        height={px(28.63)}
-        style={{
-          color: COLORS.white,
-          opacity,
-        }}
-      />
-    );
-  }
+  console.log('activeFilters?.[0]', activeFilters?.[0]);
 
-  if (locationSelected?.type === LocationTypes.REST) {
-    return IconsType?.[activeFilters?.[0]]?.icon;
+  if (
+    locationSelected?.type === LocationTypes.REST ||
+    locationSelected?.type === LocationTypes.SERVICE
+  ) {
+    const iconElement = IconsType[activeFilters[0]]?.icon;
+    return iconElement
+      ? React.cloneElement(iconElement, {
+          style: {
+            ...iconElement.props.style,
+            opacity,
+          },
+        })
+      : null;
   }
 
   if (locationSelected?.type === LocationTypes.FISHING) {
