@@ -715,6 +715,7 @@ export const Filter = () => {
                       lineHeight: px(38),
                       minWidth: px(36),
                       textAlign: 'center',
+                      fontWeight: 400,
                     }}
                   >
                     {selectedLocations?.type === LocationTypes.SERVICE
@@ -808,6 +809,7 @@ export const Filter = () => {
                         lineHeight: px(38),
                         minWidth: px(36),
                         textAlign: 'center',
+                        fontWeight: 400,
                       }}
                     >
                       {counterHelpers}
@@ -876,7 +878,7 @@ export const Filter = () => {
                     >
                       <Icon
                         type={TypesIcon.EYEOPEN}
-                        viewBox="0 0 26.47 16.87"
+                        viewBox="0 0 26.47 17.7"
                         width={px(26.47)}
                         height={px(16.87)}
                       />
@@ -927,7 +929,7 @@ export const Filter = () => {
                     >
                       <Icon
                         type={TypesIcon.EYEOPEN}
-                        viewBox="0 0 26.47 16.87"
+                        viewBox="0 0 26.47 17.7"
                         width={px(26.47)}
                         height={px(16.87)}
                       />
@@ -978,7 +980,7 @@ export const Filter = () => {
                     >
                       <Icon
                         type={TypesIcon.EYEOPEN}
-                        viewBox="0 0 26.47 16.87"
+                        viewBox="0 0 26.47 17.7"
                         width={px(26.47)}
                         height={px(16.87)}
                       />
@@ -1031,7 +1033,7 @@ export const Filter = () => {
                       >
                         <Icon
                           type={TypesIcon.EYEOPEN}
-                          viewBox="0 0 26.47 16.87"
+                          viewBox="0 0 26.47 17.7"
                           width={px(26.47)}
                           height={px(16.87)}
                         />

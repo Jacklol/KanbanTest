@@ -1,9 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="31" height="31" viewBox="0 0 31 31">
   <g id="Сгруппировать_5923" data-name="Сгруппировать 5923" transform="translate(71 -340)">
-    <g id="Эллипс_2523" data-name="Эллипс 2523" transform="translate(-71 340)" fill="none" stroke="#000" stroke-width="1">
-      <circle cx="15.5" cy="15.5" r="15.5" stroke="none"/>
-      <circle cx="15.5" cy="15.5" r="15" fill="none"/>
-    </g>
     <path id="Контур_13689" data-name="Контур 13689" d="M.5,0H15.9s.5.224.5.5a.5.5,0,0,1-.5.5H.5a.5.5,0,0,1,0-1Z" transform="translate(-63.699 355)" fill="#fff"/>
   </g>
 </svg>
