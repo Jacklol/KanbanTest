@@ -1,23 +1,23 @@
 import React from 'react';
 
-export const ShoreIcon = props => (
+export const ShoreIcon = ({ opacity = '0.5', ...props }) => (
   <svg viewBox="0 0 30.31 28.63" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
     <g clipPath="url(#clip0_4031_1715)">
-      <g opacity="0.5">
+      <g opacity={opacity}>
         <path d="M15.3066 17.547V13.853H9.00264V17.547H15.3066Z" fill="currentColor" />
         <path
           d="M14.3066 14.777H10.0066V16.624H14.3066V14.777ZM15.3066 13.853V17.547H9.00664V13.853H15.3066Z"
           fill="currentColor"
         />
       </g>
-      <g opacity="0.5">
+      <g opacity={opacity}>
         <path d="M8.54883 17.547V13.853H-0.000171661V17.547H8.54883Z" fill="currentColor" />
         <path
           d="M7.54883 14.777H0.999828V16.624H7.54883V14.777ZM8.54883 13.853V17.547H-0.000171661V13.853H8.54883Z"
           fill="currentColor"
         />
       </g>
-      <g opacity="0.5">
+      <g opacity={opacity}>
         <path
           d="M18.3047 1C18.3047 0.447715 17.857 0 17.3047 0C16.7524 0 16.3047 0.447715 16.3047 1V3.618C16.3047 4.17028 16.7524 4.618 17.3047 4.618C17.857 4.618 18.3047 4.17028 18.3047 3.618V1Z"
           fill="currentColor"
@@ -27,7 +27,7 @@ export const ShoreIcon = props => (
           fill="currentColor"
         />
       </g>
-      <g opacity="0.5">
+      <g opacity={opacity}>
         <path
           d="M21.3047 1C21.3047 0.447715 20.857 0 20.3047 0C19.7524 0 19.3047 0.447715 19.3047 1V11.93C19.3047 12.4823 19.7524 12.93 20.3047 12.93C20.857 12.93 21.3047 12.4823 21.3047 11.93V1Z"
           fill="currentColor"
@@ -37,7 +37,7 @@ export const ShoreIcon = props => (
           fill="currentColor"
         />
       </g>
-      <g opacity="0.5">
+      <g opacity={opacity}>
         <path
           d="M27.3047 1C27.3047 0.447715 26.857 0 26.3047 0C25.7524 0 25.3047 0.447715 25.3047 1V7.312C25.3047 7.86428 25.7524 8.312 26.3047 8.312C26.857 8.312 27.3047 7.86428 27.3047 7.312V1Z"
           fill="currentColor"
@@ -47,7 +47,7 @@ export const ShoreIcon = props => (
           fill="currentColor"
         />
       </g>
-      <g opacity="0.5">
+      <g opacity={opacity}>
         <path
           d="M18.3047 6.54102C18.3047 5.98873 17.857 5.54102 17.3047 5.54102C16.7524 5.54102 16.3047 5.98873 16.3047 6.54102V12.853C16.3047 13.4053 16.7524 13.853 17.3047 13.853C17.857 13.853 18.3047 13.4053 18.3047 12.853V6.54102Z"
           fill="currentColor"
@@ -57,7 +57,7 @@ export const ShoreIcon = props => (
           fill="currentColor"
         />
       </g>
-      <g opacity="0.5">
+      <g opacity={opacity}>
         <path
           d="M24.3047 1C24.3047 0.447715 23.857 0 23.3047 0C22.7524 0 22.3047 0.447715 22.3047 1V10.083C22.3047 10.6353 22.7524 11.083 23.3047 11.083C23.857 11.083 24.3047 10.6353 24.3047 10.083V1Z"
           fill="currentColor"
@@ -67,7 +67,7 @@ export const ShoreIcon = props => (
           fill="currentColor"
         />
       </g>
-      <g opacity="0.5">
+      <g opacity={opacity}>
         <path
           d="M27.3047 10.235C27.3047 9.6827 26.857 9.23499 26.3047 9.23499C25.7524 9.23499 25.3047 9.6827 25.3047 10.235V15.623C25.3047 16.1753 25.7524 16.623 26.3047 16.623C26.857 16.623 27.3047 16.1753 27.3047 15.623V10.235Z"
           fill="currentColor"
@@ -77,7 +77,7 @@ export const ShoreIcon = props => (
           fill="currentColor"
         />
       </g>
-      <g opacity="0.5">
+      <g opacity={opacity}>
         <path
           d="M30.3047 1C30.3047 0.447715 29.857 0 29.3047 0C28.7524 0 28.3047 0.447715 28.3047 1V12.853C28.3047 13.4053 28.7524 13.853 29.3047 13.853C29.857 13.853 30.3047 13.4053 30.3047 12.853V1Z"
           fill="currentColor"
@@ -87,7 +87,7 @@ export const ShoreIcon = props => (
           fill="currentColor"
         />
       </g>
-      <g opacity="0.5">
+      <g opacity={opacity}>
         <path
           d="M18.3047 15.777C18.3047 15.2247 17.857 14.777 17.3047 14.777C16.7524 14.777 16.3047 15.2247 16.3047 15.777V18.395C16.3047 18.9473 16.7524 19.395 17.3047 19.395C17.857 19.395 18.3047 18.9473 18.3047 18.395V15.777Z"
           fill="currentColor"
@@ -97,7 +97,7 @@ export const ShoreIcon = props => (
           fill="currentColor"
         />
       </g>
-      <g opacity="0.5">
+      <g opacity={opacity}>
         <path
           d="M21.3047 14.853C21.3047 14.3007 20.857 13.853 20.3047 13.853C19.7524 13.853 19.3047 14.3007 19.3047 14.853V20.241C19.3047 20.7933 19.7524 21.241 20.3047 21.241C20.857 21.241 21.3047 20.7933 21.3047 20.241V14.853Z"
           fill="currentColor"
@@ -107,7 +107,7 @@ export const ShoreIcon = props => (
           fill="currentColor"
         />
       </g>
-      <g opacity="0.5">
+      <g opacity={opacity}>
         <path
           d="M27.3047 18.547C27.3047 17.9947 26.857 17.547 26.3047 17.547C25.7524 17.547 25.3047 17.9947 25.3047 18.547V20.241C25.3047 20.7933 25.7524 21.241 26.3047 21.241C26.857 21.241 27.3047 20.7933 27.3047 20.241V18.547Z"
           fill="currentColor"
@@ -117,7 +117,7 @@ export const ShoreIcon = props => (
           fill="currentColor"
         />
       </g>
-      <g opacity="0.5">
+      <g opacity={opacity}>
         <path
           d="M30.3047 15.777C30.3047 15.2247 29.857 14.777 29.3047 14.777C28.7524 14.777 28.3047 15.2247 28.3047 15.777V22.089C28.3047 22.6413 28.7524 23.089 29.3047 23.089C29.857 23.089 30.3047 22.6413 30.3047 22.089V15.777Z"
           fill="currentColor"
@@ -127,7 +127,7 @@ export const ShoreIcon = props => (
           fill="currentColor"
         />
       </g>
-      <g opacity="0.5">
+      <g opacity={opacity}>
         <path
           d="M18.3047 21.318C18.3047 20.7657 17.857 20.318 17.3047 20.318C16.7524 20.318 16.3047 20.7657 16.3047 21.318V27.63C16.3047 28.1823 16.7524 28.63 17.3047 28.63C17.857 28.63 18.3047 28.1823 18.3047 27.63V21.318Z"
           fill="currentColor"
@@ -137,7 +137,7 @@ export const ShoreIcon = props => (
           fill="currentColor"
         />
       </g>
-      <g opacity="0.5">
+      <g opacity={opacity}>
         <path
           d="M21.3047 23.165C21.3047 22.6128 20.857 22.165 20.3047 22.165C19.7524 22.165 19.3047 22.6128 19.3047 23.165V27.63C19.3047 28.1823 19.7524 28.63 20.3047 28.63C20.857 28.63 21.3047 28.1823 21.3047 27.63V23.165Z"
           fill="currentColor"
@@ -147,7 +147,7 @@ export const ShoreIcon = props => (
           fill="currentColor"
         />
       </g>
-      <g opacity="0.5">
+      <g opacity={opacity}>
         <path
           d="M24.3047 13.006C24.3047 12.4537 23.857 12.006 23.3047 12.006C22.7524 12.006 22.3047 12.4537 22.3047 13.006V27.63C22.3047 28.1823 22.7524 28.63 23.3047 28.63C23.857 28.63 24.3047 28.1823 24.3047 27.63V13.006Z"
           fill="currentColor"
@@ -157,7 +157,7 @@ export const ShoreIcon = props => (
           fill="currentColor"
         />
       </g>
-      <g opacity="0.5">
+      <g opacity={opacity}>
         <path
           d="M27.3047 23.165C27.3047 22.6128 26.857 22.165 26.3047 22.165C25.7524 22.165 25.3047 22.6128 25.3047 23.165V27.63C25.3047 28.1823 25.7524 28.63 26.3047 28.63C26.857 28.63 27.3047 28.1823 27.3047 27.63V23.165Z"
           fill="currentColor"
@@ -167,7 +167,7 @@ export const ShoreIcon = props => (
           fill="currentColor"
         />
       </g>
-      <g opacity="0.5">
+      <g opacity={opacity}>
         <path
           d="M30.3047 25.012C30.3047 24.4597 29.857 24.012 29.3047 24.012C28.7524 24.012 28.3047 24.4597 28.3047 25.012V27.63C28.3047 28.1822 28.7524 28.63 29.3047 28.63C29.857 28.63 30.3047 28.1822 30.3047 27.63V25.012Z"
           fill="currentColor"

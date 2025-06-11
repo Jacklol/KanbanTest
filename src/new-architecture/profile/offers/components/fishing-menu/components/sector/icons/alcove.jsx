@@ -1,9 +1,9 @@
 import React from 'react';
 
-export const AlcoveIcon = props => (
+export const AlcoveIcon = ({ opacity = '0.5', ...props }) => (
   <svg viewBox="0 0 34.01 26.69" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
     <g clipPath="url(#clip0_4031_1952)">
-      <g opacity="0.503">
+      <g opacity={opacity}>
         <path
           d="M27.2189 11.855H18.1729C17.5283 11.855 17.0059 12.3775 17.0059 13.022C17.0059 13.6665 17.5283 14.189 18.1729 14.189H27.2189C27.8634 14.189 28.3859 13.6665 28.3859 13.022C28.3859 12.3775 27.8634 11.855 27.2189 11.855Z"
           fill="currentColor"

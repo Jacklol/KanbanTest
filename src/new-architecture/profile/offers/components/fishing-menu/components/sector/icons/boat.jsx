@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const BoatIcon = props => (
+export const BoatIcon = ({ opacity = '0.5', ...props }) => (
   <svg viewBox="0 0 57 25" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
     <g clipPath="url(#clip0_4031_2152)">
       <path
@@ -15,7 +15,7 @@ export const BoatIcon = props => (
       <path d="M50.2174 11.316H48.4844V16.606H50.2174V11.316Z" fill="#757575" />
       <path d="M45.649 11.316H43.916V16.606H45.649V11.316Z" fill="#757575" />
       <path
-        opacity="0.5"
+        opacity={opacity}
         d="M26.6763 5.36603C31.3242 5.4235 35.9507 6.00723 40.4673 7.10603L41.8513 14.622L3.19727 13.349C3.19727 13.349 18.0143 5.26603 26.6763 5.36603Z"
         fill="#ECEFF1"
       />
@@ -64,11 +64,11 @@ export const BoatIcon = props => (
         />
       </g>
       <path
-        opacity="0.5"
+        opacity={opacity}
         d="M0.807774 11.7491C0.00777406 11.7011 -0.179226 11.9561 0.163774 12.5031C2.42992 16.715 6.2745 19.8557 10.8538 21.2361C20.7018 24.4721 49.2068 23.4841 49.2068 23.4841L51.8958 16.8271V14.1821L0.807774 11.7491Z"
         fill="black"
       />
-      <g opacity="0.5">
+      <g opacity={opacity}>
         <mask
           id="mask2_4031_2152"
           style={{

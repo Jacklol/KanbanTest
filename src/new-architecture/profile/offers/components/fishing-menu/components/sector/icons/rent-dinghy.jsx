@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const RentDinghyIcon = props => (
+export const RentDinghyIcon = ({ opacity = '0.5', ...props }) => (
   <svg
     id="Сгруппировать_6272"
     data-name="Сгруппировать 6272"
@@ -123,7 +123,7 @@ export const RentDinghyIcon = props => (
           d="M25.554,42a36.507,36.507,0,0,1,8.18,1.033l.821,4.457L11.63,46.733S20.417,41.941,25.554,42Z"
           transform="translate(-9.734 -38.817)"
           fill="#eceff1"
-          opacity="0.5"
+          opacity={opacity}
         />
         <g
           id="Сгруппировать_3650"
@@ -162,13 +162,13 @@ export const RentDinghyIcon = props => (
           data-name="Контур 13330"
           d="M4.857,56.47c-.473-.029-.586.123-.382.447a10.708,10.708,0,0,0,6.34,5.179c5.84,1.919,22.745,1.333,22.745,1.333l1.595-3.948V57.913Z"
           transform="translate(-4.378 -49.503)"
-          opacity="0.5"
+          opacity={opacity}
         />
         <g
           id="Сгруппировать_3655"
           data-name="Сгруппировать 3655"
           transform="translate(0 6.964)"
-          opacity="0.5"
+          opacity={opacity}
         >
           <g id="Сгруппировать_3654" data-name="Сгруппировать 3654" clipPath="url(#clip-path-3)">
             <path
@@ -228,7 +228,7 @@ export const RentDinghyIcon = props => (
               id="Личная_информация"
               data-name="Личная информация"
               transform="translate(2.966 1.681)"
-              opacity="0.5"
+              opacity={opacity}
             >
               <path
                 id="Контур_13603"

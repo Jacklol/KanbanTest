@@ -17,7 +17,18 @@ export const IconInMenu = ({
   isPagePauseOrSport,
   opacity,
 }) => {
-  console.log('activeFilters?.[0]', activeFilters?.[0]);
+  console.log(activeFilters[0], selectedSector);
+
+  if (
+    (selectedSector && locationSelected?.type === LocationTypes.SERVICE) ||
+    locationSelected?.type === LocationTypes.FISHING
+  ) {
+    return iconMode(COLORS.white, opacity, true);
+  }
+
+  if (locationSelected?.type === LocationTypes.SERVICE) {
+    return iconMode(COLORS.white, opacity, activeFilters[0]);
+  }
 
   if (
     locationSelected?.type === LocationTypes.REST ||
@@ -53,9 +64,6 @@ export const IconInMenu = ({
       );
     }
 
-    // WORKAROUND to show free zone icon with correct size in menu
-    // It is needed because iconMode is the same function for header & icon in menu
-
     if (
       selectedSector?.place?.includes('free') ||
       multySelectSectors?.some(el => el?.place?.includes('free'))
@@ -64,11 +72,6 @@ export const IconInMenu = ({
       return iconElement
         ? React.cloneElement(iconElement, { style: { ...iconElement.props.style, opacity } })
         : null;
-    }
-
-    if (selectedSector) {
-      // если iconMode — функция возвращающая JSX.Element, передаем цвет и стиль так:
-      return iconMode(COLORS.white, { style: { opacity } });
     }
 
     if (activeFilters?.length === 1 && !selectedSector) {
