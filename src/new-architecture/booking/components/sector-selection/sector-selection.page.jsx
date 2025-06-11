@@ -204,43 +204,37 @@ export const SectorSelection = () => {
 
   useLayoutEffect(() => {
     if (filterData && selectedSections && selectedLocationId) {
+      // window.alert(`set filter data ${JSON.stringify(filterData)}`);
       localStorage.setItem('filter_data', JSON.stringify(filterData));
       localStorage.setItem('selected_sections', JSON.stringify(selectedSections));
       localStorage.setItem('selected_location_id', Number(selectedLocationId));
       localStorage.setItem('selected_sector', Number(selectedSector));
       localStorage.setItem('is_user_owner_object', Number(isUserOwnerObject));
-      if (pauseSportPageType) {
-        localStorage.setItem('pauseSportPageType', JSON.stringify(pauseSportPageType));
-      } else {
-        localStorage.setItem('pauseSportPageType', JSON.stringify(''));
-      }
+    }
+    if (pauseSportPageType === false || isPagePauseOrSport) {
+      localStorage.setItem('pauseSportPageType', JSON.stringify(pauseSportPageType));
     }
   }, [filterData, selectedSections, selectedLocationId]);
 
-  const setCurrentBookingDataIfNotExist = forceUpdate => {
-    if (forceUpdate || (!filterData && !selectedSections)) {
-      setBooking({
-        filterData: JSON.parse(localStorage.getItem('filter_data')),
-        selectedSections: JSON.parse(localStorage.getItem('selected_sections')),
-        selectedLocationId: Number(localStorage.getItem('selected_location_id')),
-        selectedSector: Number(localStorage.getItem('selected_sector')),
-        isUserOwnerObject: Number(localStorage.getItem('is_user_owner_object')),
-        pauseSportPageType: JSON.parse(localStorage.getItem('pauseSportPageType')),
-      });
+  useLayoutEffect(() => {
+    if (!filterData && !selectedSections) {
+      const newFilterData = localStorage.getItem('filter_data');
+      // window.alert(newFilterData);
+      if (newFilterData) {
+        setBooking({
+          filterData: JSON.parse(newFilterData),
+          selectedSections: JSON.parse(localStorage.getItem('selected_sections')),
+          selectedLocationId: Number(localStorage.getItem('selected_location_id')),
+          selectedSector: Number(localStorage.getItem('selected_sector')),
+          isUserOwnerObject: Number(localStorage.getItem('is_user_owner_object')),
+          pauseSportPageType: JSON.parse(localStorage.getItem('pauseSportPageType')),
+        });
+      }
     } else {
       setBooking({
         pauseSportPageType: JSON.parse(localStorage.getItem('pauseSportPageType')),
       });
     }
-  };
-
-  useLayoutEffect(() => {
-    setCurrentBookingDataIfNotExist();
-  }, [locations, filterData, selectedSections]);
-
-  useEffect(() => {
-    const timeout = window.setTimeout(() => setCurrentBookingDataIfNotExist(true), 100);
-    return () => window.clearTimeout(timeout);
   }, [locations, filterData, selectedSections]);
 
   const locationSelected = useMemo(
@@ -280,6 +274,9 @@ export const SectorSelection = () => {
     let sectors = [];
 
     if (filterData?.activeFilters && !isPagePauseOrSport) {
+      window.alert(
+        `selectedSections:${JSON.stringify(selectedSections)} ${JSON.stringify(locations)}`,
+      );
       /**
        * Found for condition's
        */
@@ -558,6 +555,8 @@ export const SectorSelection = () => {
               sectionFormatted.priceId = section.priceId;
               sectionFormatted.checked = false;
 
+              window.alert(`form:${JSON.stringify(sectionFormatted)}`);
+
               /**
                * Allowance dependency:
                */
@@ -789,6 +788,8 @@ export const SectorSelection = () => {
       });
     }
 
+    window.alert(`sectors:${JSON.stringify(sectors)}`);
+
     const preFilteredSectors = sectors.filter(el => el.price > 0);
 
     if (filterData?.seletedTariff?.type === PeriodType.HOUR) return preFilteredSectors;
@@ -834,6 +835,7 @@ export const SectorSelection = () => {
   }, [
     selectedSections,
     filterData,
+    selectedLocationId,
     sortSelectedValue,
     locationSelected,
     isObjectSearch,
@@ -841,8 +843,13 @@ export const SectorSelection = () => {
     selectedSector,
     object,
     locations,
+    locations?.length,
     isPagePauseOrSport,
+    timeZone,
+    objectReservations,
   ]);
+
+  // window.alert(`allSectors: ${JSON.stringify(filteredSectors)}`);
 
   const isFreeZoneOrIsIce = getIsFreeZoneOrIsIce(filteredSectors[0]) && !isPagePauseOrSport;
 
