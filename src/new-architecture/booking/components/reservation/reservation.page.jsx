@@ -18,6 +18,7 @@ import { Clock } from '../../shared/clock/clock';
 import { GuestCard } from '../../shared/guest-card';
 import { ReservationStatusCard } from '../../shared/reservation-status-card/reservation-status-card';
 import ReservationFeatureList from '../reservation-feature-list/reservation-feature-list';
+import { reservationM } from './mock';
 
 export const ReservationPage = () => {
   const [showAlert, setShowAlert] = useState(false);
@@ -34,10 +35,12 @@ export const ReservationPage = () => {
 
   const navigate = useNavigate();
   const {
-    data: { reservationFromId, activeType, loading },
+    data: { activeType, loading },
     updateFunction: updateBookingFunc,
     setData: setBooking,
   } = useBooking();
+
+  const reservationFromId = reservationM;
 
   const {
     completeDate,

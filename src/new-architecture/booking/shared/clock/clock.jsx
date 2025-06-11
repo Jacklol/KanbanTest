@@ -71,15 +71,14 @@ const Arc = ({ startAngle, endAngle: inputEndAngle, color = '#39CA1C', startPoin
   }
   const firstArcEnd = startAngle + 180;
   const secondArcEnd = startAngle + 360;
+
   const extraArcEnd = endAngle;
   const path1 = createArcPath(startAngle, firstArcEnd);
   const path2 = createArcPath(firstArcEnd, secondArcEnd);
-  const extraPath = createArcPath(secondArcEnd, extraArcEnd);
   return (
     <>
       <path stroke={color} strokeWidth="15" d={path1} fill="none" />
       <path stroke={color} strokeWidth="15" d={path2} fill="none" />
-      <path stroke={color} strokeWidth="15" d={extraPath} fill="none" />
       {startPoint && (
         <Point
           angle={startAngle}
@@ -139,6 +138,16 @@ const TimeArc = ({ start, end, time = 0, gothicPeriod = 0, overtimePeriod = 0 })
   }, [start, time, end, gothicPeriod, overtimePeriod]);
 
   if (time <= 0 && gothicPeriod <= 0 && overtimePeriod <= 0) return null;
+
+  console.log(
+    'zaza',
+    timeStartAngle,
+    timeEndAngle,
+    gothicStartAngle,
+    gothicEndAngle,
+    overtimeStartAngle,
+    overtimeEndAngle,
+  );
 
   return (
     <svg
