@@ -17,8 +17,6 @@ export const IconInMenu = ({
   isPagePauseOrSport,
   opacity,
 }) => {
-  console.log(activeFilters[0], selectedSector);
-
   if (
     (selectedSector && locationSelected?.type === LocationTypes.SERVICE) ||
     locationSelected?.type === LocationTypes.FISHING
@@ -26,13 +24,14 @@ export const IconInMenu = ({
     return iconMode(COLORS.white, opacity, true);
   }
 
-  if (locationSelected?.type === LocationTypes.SERVICE) {
+  if (activeFilters && locationSelected?.type === LocationTypes.SERVICE) {
     return iconMode(COLORS.white, opacity, activeFilters[0]);
   }
 
   if (
-    locationSelected?.type === LocationTypes.REST ||
-    locationSelected?.type === LocationTypes.SERVICE
+    activeFilters &&
+    (locationSelected?.type === LocationTypes.REST ||
+      locationSelected?.type === LocationTypes.SERVICE)
   ) {
     const iconElement = IconsType[activeFilters[0]]?.icon;
     return iconElement
