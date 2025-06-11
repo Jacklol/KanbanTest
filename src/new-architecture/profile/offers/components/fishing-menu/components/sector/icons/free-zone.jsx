@@ -2,7 +2,7 @@ import React from 'react';
 
 import { px } from '@/new-architecture/utils';
 
-export const FreeZoneIcon = props => (
+export const FreeZoneIcon = ({ opacity = '0.5', ...props }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     xmlnsXlink="http://www.w3.org/1999/xlink"
@@ -36,7 +36,7 @@ export const FreeZoneIcon = props => (
         d="M1.528-.767H5.6V0H.42V-.7l3.9-5.635H.483v-.771H5.439v.688ZM12.153-3.325A4.4,4.4,0,0,1,11.8-1.5a2.663,2.663,0,0,1-1,1.189A2.741,2.741,0,0,1,9.3.1,2.717,2.717,0,0,1,7.813-.315,2.727,2.727,0,0,1,6.8-1.492a4.22,4.22,0,0,1-.369-1.77v-.513a4.346,4.346,0,0,1,.356-1.812A2.717,2.717,0,0,1,7.8-6.79a2.706,2.706,0,0,1,1.492-.417,2.756,2.756,0,0,1,1.506.413,2.658,2.658,0,0,1,1,1.2,4.419,4.419,0,0,1,.352,1.824Zm-.933-.459a3.188,3.188,0,0,0-.508-1.941A1.675,1.675,0,0,0,9.292-6.4a1.657,1.657,0,0,0-1.4.676,3.122,3.122,0,0,0-.525,1.877v.522A3.192,3.192,0,0,0,7.883-1.4,1.664,1.664,0,0,0,9.3-.7a1.657,1.657,0,0,0,1.406-.662,3.174,3.174,0,0,0,.513-1.9ZM19.023,0h-.942L14.5-5.479V0H13.56V-7.109H14.5l3.589,5.5v-5.5h.933Zm5.684-3.286H21.626v2.52h3.579V0H20.688V-7.109h4.468v.771h-3.53v2.285h3.081Z"
         transform="translate(204 271)"
         fill={props.color}
-        opacity="0.5"
+        opacity={opacity}
       />
       <path
         id="Контур_13662"
@@ -44,7 +44,7 @@ export const FreeZoneIcon = props => (
         d="M4.746-3.14H1.763V0H.825V-7.109h4.4v.771H1.763v2.432H4.746Zm5.034.264H8.11V0H7.168V-7.109H9.521a2.786,2.786,0,0,1,1.848.547,1.968,1.968,0,0,1,.647,1.592,1.914,1.914,0,0,1-.359,1.157,2.142,2.142,0,0,1-1,.737l1.67,3.018V0H11.323ZM8.11-3.643H9.55A1.627,1.627,0,0,0,10.661-4a1.221,1.221,0,0,0,.413-.967,1.285,1.285,0,0,0-.393-1.011,1.666,1.666,0,0,0-1.135-.356H8.11Zm10.058.356H15.087v2.52h3.579V0H14.15V-7.109h4.468v.771h-3.53v2.285h3.081Zm6.5,0H21.591v2.52H25.17V0H20.653V-7.109h4.468v.771h-3.53v2.285h3.081Z"
         transform="translate(204 261)"
         fill={props.color}
-        opacity="0.5"
+        opacity={opacity}
       />
       <g
         id="Прямоугольник_508"
@@ -53,7 +53,7 @@ export const FreeZoneIcon = props => (
         fill={props.color}
         stroke={props.color}
         strokeWidth="1"
-        opacity="0.5"
+        opacity={opacity}
       >
         <rect width="24.8" height="3" stroke="none" />
         <rect x="0.5" y="0.5" width="23.8" height="2" fill="none" />
@@ -65,7 +65,7 @@ export const FreeZoneIcon = props => (
         fill={props.color}
         stroke={props.color}
         strokeWidth="1"
-        opacity="0.5"
+        opacity={opacity}
       >
         <rect width="4" height="1" rx="0.5" stroke="none" />
         <rect x="0.5" y="0.5" width="3" fill="none" />
@@ -77,7 +77,7 @@ export const FreeZoneIcon = props => (
         fill={props.color}
         stroke={props.color}
         strokeWidth="1"
-        opacity="0.5"
+        opacity={opacity}
       >
         <rect id="fill" width="4" height="0.494" rx="0.247" stroke="none" />
         <path
@@ -93,7 +93,7 @@ export const FreeZoneIcon = props => (
         fill={props.color}
         stroke={props.color}
         strokeWidth="1"
-        opacity="0.5"
+        opacity={opacity}
       >
         <circle cx="0.5" cy="0.5" r="0.5" stroke="none" />
         <circle cx="0.5" cy="0.5" fill="none" />
@@ -105,7 +105,7 @@ export const FreeZoneIcon = props => (
         fill={props.color}
         stroke={props.color}
         strokeWidth="1"
-        opacity="0.5"
+        opacity={opacity}
       >
         <circle cx="0.5" cy="0.5" r="0.5" stroke="none" />
         <circle cx="0.5" cy="0.5" fill="none" />
@@ -117,7 +117,7 @@ export const FreeZoneIcon = props => (
         fill={props.color}
         stroke={props.color}
         strokeWidth="1"
-        opacity="0.5"
+        opacity={opacity}
       >
         <rect id="fill-2" width="13.28" height="0.245" rx="0.123" stroke="none" />
         <path
@@ -131,7 +131,7 @@ export const FreeZoneIcon = props => (
         data-name="Вычитание 1501"
         transform="translate(-415.136 -2389.491) rotate(-110)"
         fill={props.color}
-        opacity="0.5"
+        opacity={opacity}
       >
         <path
           d="M-2721.5-320a.5.5,0,0,1-.5-.5.535.535,0,0,1,0-.07.368.368,0,0,0,.365.31.371.371,0,0,0,.37-.371.368.368,0,0,0-.31-.365l.013,0,.056,0a.5.5,0,0,1,.5.5A.5.5,0,0,1-2721.5-320Z"
@@ -150,7 +150,7 @@ export const FreeZoneIcon = props => (
         fill={props.color}
         stroke={props.color}
         strokeWidth="1"
-        opacity="0.5"
+        opacity={opacity}
       >
         <rect id="fill-3" width="2.962" height="0.245" rx="0.123" stroke="none" />
         <path
@@ -166,7 +166,7 @@ export const FreeZoneIcon = props => (
         fill={props.color}
         stroke={props.color}
         strokeWidth="1"
-        opacity="0.5"
+        opacity={opacity}
       >
         <rect id="fill-4" width="2.962" height="0.245" rx="0.123" stroke="none" />
         <path

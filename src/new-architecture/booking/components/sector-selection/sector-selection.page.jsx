@@ -203,28 +203,42 @@ export const SectorSelection = () => {
   );
 
   useLayoutEffect(() => {
+    if (selectedLocationId) {
+      localStorage.setItem('selected_location_id', Number(selectedLocationId));
+    }
     if (filterData && selectedSections && selectedLocationId) {
+      // window.alert(`set filter data ${JSON.stringify(filterData)}`);
       localStorage.setItem('filter_data', JSON.stringify(filterData));
       localStorage.setItem('selected_sections', JSON.stringify(selectedSections));
-      localStorage.setItem('selected_location_id', Number(selectedLocationId));
       localStorage.setItem('selected_sector', Number(selectedSector));
       localStorage.setItem('is_user_owner_object', Number(isUserOwnerObject));
-      if (pauseSportPageType) {
-        localStorage.setItem('pauseSportPageType', JSON.stringify(pauseSportPageType));
-      } else {
-        localStorage.setItem('pauseSportPageType', JSON.stringify(''));
-      }
+    }
+    if (pauseSportPageType === false || isPagePauseOrSport) {
+      localStorage.setItem('pauseSportPageType', JSON.stringify(pauseSportPageType));
     }
   }, [filterData, selectedSections, selectedLocationId]);
 
-  const setCurrentBookingDataIfNotExist = forceUpdate => {
-    if (forceUpdate || (!filterData && !selectedSections)) {
+  useLayoutEffect(() => {
+    if (!filterData && !selectedSections) {
+      const newFilterData = localStorage.getItem('filter_data');
+      const newSelectedSections = localStorage.getItem('selected_sections');
+      const newSelectedLocationId = localStorage.getItem('selected_location_id');
+      // window.alert(newFilterData);
+      if (newFilterData && newSelectedSections) {
+        setBooking({
+          filterData: JSON.parse(newFilterData),
+          selectedSections: JSON.parse(newSelectedSections),
+          selectedLocationId: Number(newSelectedLocationId),
+          selectedSector: Number(localStorage.getItem('selected_sector')),
+          isUserOwnerObject: Number(localStorage.getItem('is_user_owner_object')),
+          pauseSportPageType: JSON.parse(localStorage.getItem('pauseSportPageType')),
+        });
+      } else if (newSelectedLocationId) {
+        setBooking({
+          selectedLocationId: Number(newSelectedLocationId),
+        });
+      }
       setBooking({
-        filterData: JSON.parse(localStorage.getItem('filter_data')),
-        selectedSections: JSON.parse(localStorage.getItem('selected_sections')),
-        selectedLocationId: Number(localStorage.getItem('selected_location_id')),
-        selectedSector: Number(localStorage.getItem('selected_sector')),
-        isUserOwnerObject: Number(localStorage.getItem('is_user_owner_object')),
         pauseSportPageType: JSON.parse(localStorage.getItem('pauseSportPageType')),
       });
     } else {
@@ -232,15 +246,6 @@ export const SectorSelection = () => {
         pauseSportPageType: JSON.parse(localStorage.getItem('pauseSportPageType')),
       });
     }
-  };
-
-  useLayoutEffect(() => {
-    setCurrentBookingDataIfNotExist();
-  }, [locations, filterData, selectedSections]);
-
-  useEffect(() => {
-    const timeout = window.setTimeout(() => setCurrentBookingDataIfNotExist(true), 100);
-    return () => window.clearTimeout(timeout);
   }, [locations, filterData, selectedSections]);
 
   const locationSelected = useMemo(
@@ -1308,8 +1313,10 @@ export const SectorSelection = () => {
   };
 
   const iconMode = useCallback(
-    colorIcon => {
+    (colorIcon, opacity, icon) => {
       let sector = null;
+
+      console.log(icon);
 
       if ([null, undefined].includes(selectedSector?.id) === false) {
         sector = filteredSectors.find(item => item?.id === selectedSector?.id);
@@ -1328,135 +1335,154 @@ export const SectorSelection = () => {
           locationSelected,
         );
       }
-      return sector?.place?.includes?.('free') ? (
+
+      return sector?.place?.includes?.('free') || TypesIcon.FREEZONEICON === icon ? (
         <FreeZoneIcon
           style={{
             height: px(47),
             width: px(39),
             color: colorIcon,
           }}
+          opacity={opacity}
         />
-      ) : sector?.place?.includes?.('winterFromIce') ? (
+      ) : sector?.place?.includes?.('winterFromIce') || TypesIcon.ICEICON === icon ? (
         <IceIcon
           style={{
             width: px(35),
             height: px(32),
             color: colorIcon,
           }}
+          opacity={opacity}
         />
-      ) : sector?.services?.includes?.('myBoat') ? (
+      ) : sector?.services?.includes?.('myBoat') || TypesIcon.BOATICON === icon ? (
         <DinghyIcon
           style={{
-            width: px(53),
-            height: px(43),
             color: colorIcon,
+            width: px(icon ? 40 : 53),
+            height: px(icon ? 30 : 43),
           }}
+          opacity={opacity}
         />
-      ) : sector?.services?.includes?.('boat') ? (
+      ) : sector?.services?.includes?.('boat') || TypesIcon.RENTBOATICON === icon ? (
         <RentBoatIcon
           style={{
+            width: px(icon ? 43 : 53),
+            height: px(icon ? 33 : 43),
+            color: colorIcon,
+          }}
+          opacity={opacity}
+        />
+      ) : sector?.services?.includes?.('myDinghy') || TypesIcon.SHIPICON === icon ? (
+        <BoatIcon
+          style={{
             width: px(53),
             height: px(43),
             color: colorIcon,
           }}
+          opacity={opacity}
         />
-      ) : sector?.services?.includes?.('myDinghy') ? (
-        <BoatIcon
-          style={{
-            width: px(57),
-            height: px(25),
-            color: colorIcon,
-          }}
-        />
-      ) : sector?.services?.includes?.('dinghy') ? (
+      ) : sector?.services?.includes?.('dinghy') || TypesIcon.RENTSHIPICON === icon ? (
         <RentDinghyIcon
           style={{
             width: px(57),
             height: px(25),
             color: colorIcon,
           }}
+          opacity={opacity}
         />
-      ) : sector?.services?.includes?.('fishMat') ? (
+      ) : sector?.services?.includes?.('fishMat') || icon === 'FISHMATICON' ? (
         <FishMatIcon
           style={{
-            width: px(41),
-            height: px(27),
+            width: px(icon ? 37 : 41),
+            height: px(icon ? 23 : 27),
             color: colorIcon,
           }}
+          opacity={opacity}
         />
-      ) : sector?.services?.includes?.('fishingRod') ? (
+      ) : sector?.services?.includes?.('fishingRod') || icon === 'FISHINGRODICON' ? (
         <FishingRodIcon
           style={{
-            width: px(33),
+            width: px(icon ? 23 : 33),
             height: px(41),
             color: colorIcon,
           }}
+          opacity={opacity}
         />
-      ) : sector?.services?.includes?.('spinning') ? (
+      ) : sector?.services?.includes?.('spinning') || icon === 'SPINNINGICON' ? (
         <SpinningIcon
           style={{
             width: px(30),
             height: px(31),
             color: colorIcon,
           }}
+          opacity={opacity}
         />
-      ) : sector?.services?.includes?.('landingNet') ? (
+      ) : sector?.services?.includes?.('landingNet') || icon === 'LANDINGNETICON' ? (
         <LandingNetIcon
           style={{
             width: px(47),
-            height: px(47),
+            height: px(icon ? 37 : 47),
             color: colorIcon,
+            marginBottom: icon ? px(-2) : 0,
           }}
+          opacity={opacity}
         />
-      ) : sector?.services?.includes?.('cage') ? (
+      ) : sector?.services?.includes?.('cage') || icon === 'CAGEICON' ? (
         <CageIcon
           style={{
             width: px(57),
             height: px(36),
             color: colorIcon,
           }}
+          opacity={opacity}
         />
-      ) : sector?.services?.includes?.('float') ? (
+      ) : sector?.services?.includes?.('float') || icon === 'FLOATICON' ? (
         <FloatIcon
           style={{
-            width: px(39),
-            height: px(37),
+            width: px(icon ? 29 : 39),
+            height: px(icon ? 27 : 37),
             color: colorIcon,
           }}
+          opacity={opacity}
         />
-      ) : sector?.services?.includes?.('instructor') ? (
+      ) : sector?.services?.includes?.('instructor') || icon === 'INSTRUCTORICON' ? (
         <InstructorIcon
           style={{
             width: px(54),
             height: px(37),
             color: colorIcon,
           }}
+          opacity={opacity}
         />
-      ) : sector?.services?.includes?.('grill') ? (
+      ) : sector?.services?.includes?.('grill') || icon === 'GRILLICON' ? (
         <GrillIcon
           style={{
             width: px(31),
             height: px(32),
             color: colorIcon,
           }}
+          opacity={opacity}
         />
-      ) : sector?.watersideObject?.includes?.('cottage') ? (
+      ) : sector?.watersideObject?.includes?.('cottage') || icon === 'COTTAGEICON' ? (
         <CottageIcon
           style={{
             width: px(40),
             height: px(27),
             color: colorIcon,
           }}
+          opacity={opacity}
         />
-      ) : sector?.watersideObject?.includes?.('bath') ? (
+      ) : sector?.watersideObject?.includes?.('bath') || icon === 'BATHICON' ? (
         <BathIcon
           style={{
-            height: px(33),
+            height: px(icon ? 27 : 33),
             width: px(36),
             color: colorIcon,
+            marginTop: px(icon ? -4 : 0),
           }}
+          opacity={opacity}
         />
-      ) : sector?.watersideObject?.includes?.('safari') ? (
+      ) : sector?.watersideObject?.includes?.('safari') || icon === 'AWNINGICON' ? (
         <AwningIcon
           style={{
             width: px(33),
@@ -1466,45 +1492,51 @@ export const SectorSelection = () => {
         />
       ) : sector?.watersideObject?.includes?.('house') ||
         sector?.watersideObject?.includes?.('ecoHouse') ||
-        sector?.watersideObject?.includes?.('trailer') ? (
+        sector?.watersideObject?.includes?.('trailer') ||
+        icon === 'HOUSEOBJECT' ? (
         <HouseIcon
           style={{
             height: px(31),
             width: px(27),
             color: colorIcon,
           }}
+          opacity={opacity}
         />
-      ) : sector?.watersideObject?.includes?.('alcove') ? (
+      ) : sector?.watersideObject?.includes?.('alcove') || icon === 'ALCOVE' ? (
         <AlcoveIcon
           style={{
             height: px(27),
             width: px(35),
             color: colorIcon,
           }}
+          opacity={opacity}
         />
-      ) : sector?.watersideObject?.includes?.('tent') ? (
+      ) : sector?.watersideObject?.includes?.('tent') || icon === 'CANOPY' ? (
         <CanopyIcon
           style={{
             height: px(27),
             width: px(35),
             color: colorIcon,
           }}
+          opacity={opacity}
         />
-      ) : sector?.watersideObject?.includes?.('hotel') ? (
+      ) : sector?.watersideObject?.includes?.('hotel') || icon === 'HOTELICON' ? (
         <HotelIcon
           style={{
             height: px(34.262),
             width: px(29.446),
             color: colorIcon,
           }}
+          opacity={opacity}
         />
-      ) : sector?.services?.find?.(i => i?.startsWith?.('lure')) ? (
+      ) : sector?.services?.find?.(i => i?.startsWith?.('lure')) || icon === 'LUREICON' ? (
         <LureIcon
           style={{
             width: px(27),
             height: px(24),
             color: colorIcon,
           }}
+          opacity={opacity}
         />
       ) : (
         <ShoreIcon
@@ -1513,6 +1545,7 @@ export const SectorSelection = () => {
             height: px(29),
             color: colorIcon,
           }}
+          opacity={opacity}
         />
       );
     },
