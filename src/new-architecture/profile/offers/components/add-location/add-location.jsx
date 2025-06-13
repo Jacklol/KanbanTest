@@ -21,10 +21,18 @@ const LocationButton = ({ item, onClick }) => (
       width: px(290),
       height: px(60),
       paddingLeft: px(18),
+      paddingRight: px(18),
       marginBottom: px(10),
       fontSize: px(20),
       fontWeight: 400,
       textAlign: 'left',
+      overflow: 'hidden',
+      display: '-webkit-box',
+      WebkitBoxOrient: 'vertical',
+      WebkitLineClamp: 1,
+      textOverflow: 'ellipsis',
+      whiteSpace: 'normal',
+      lineHeight: '1.2em',
     }}
   >
     {item.name}
