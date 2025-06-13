@@ -651,6 +651,7 @@ export const ReservationPages = () => {
             <div style={{ marginBottom: px(25) }}>
               <Dropdown
                 light
+                listStyle={{ zIndex: 2001 }}
                 onPointerDown={e => e.stopPropagation()}
                 open={activeDropdown === 'status'}
                 setOpen={value => {

@@ -19,6 +19,7 @@ export const Dropdown = ({
   opacity,
   open,
   setOpen,
+  listStyle,
 }) => {
   const [internalOpen, setInternalOpen] = useState(false);
   const isOpen = open === undefined ? internalOpen : open;
@@ -93,6 +94,7 @@ export const Dropdown = ({
             top: px(79),
             overflowY: 'auto',
             ...(light === true ? undefined : { background: COLORS.white }),
+            ...listStyle,
           }}
         >
           {filteredItems.map(item => (
