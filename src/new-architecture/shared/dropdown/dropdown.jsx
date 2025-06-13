@@ -119,6 +119,11 @@ export const Dropdown = ({
                 style={{
                   fontSize: px(20),
                   lineHeight: px(26),
+                  display: '-webkit-box',
+                  WebkitLineClamp: 1,
+                  WebkitBoxOrient: 'vertical',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
                 }}
                 className={`font-normal ${light ? 'text-[#ffffff80]' : 'text-black'}`}
               >
