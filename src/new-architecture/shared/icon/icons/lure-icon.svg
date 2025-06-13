@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="27" height="24" viewBox="0 0 27 24">
   <g id="Сгруппировать_4199" data-name="Сгруппировать 4199" transform="translate(344 -571)">
     <g id="Сгруппировать_4196" data-name="Сгруппировать 4196" transform="translate(-387 -819)">
-      <circle id="Эллипс_2915" data-name="Эллипс 2915" cx="3.5" cy="3.5" r="3.5" transform="translate(46 1395)" fill="#fff" opacity="0.5"/>
-      <circle id="Эллипс_2921" data-name="Эллипс 2921" cx="2.5" cy="2.5" r="2.5" transform="translate(52 1390)" fill="#fff" opacity="0.5"/>
-      <circle id="Эллипс_2916" data-name="Эллипс 2916" cx="2" cy="2" r="2" transform="translate(52 1403)" fill="#fff" opacity="0.5"/>
-      <circle id="Эллипс_2920" data-name="Эллипс 2920" cx="1.5" cy="1.5" r="1.5" transform="translate(67 1399)" fill="#fff" opacity="0.5"/>
-      <g id="Эллипс_2919" data-name="Эллипс 2919" transform="translate(43 1406)" fill="none" stroke="#fff" stroke-width="1" opacity="0.5">
+      <circle id="Эллипс_2915" data-name="Эллипс 2915" cx="3.5" cy="3.5" r="3.5" transform="translate(46 1395)" fill="#fff" />
+      <circle id="Эллипс_2921" data-name="Эллипс 2921" cx="2.5" cy="2.5" r="2.5" transform="translate(52 1390)" fill="#fff" />
+      <circle id="Эллипс_2916" data-name="Эллипс 2916" cx="2" cy="2" r="2" transform="translate(52 1403)" fill="#fff" />
+      <circle id="Эллипс_2920" data-name="Эллипс 2920" cx="1.5" cy="1.5" r="1.5" transform="translate(67 1399)" fill="#fff" />
+      <g id="Эллипс_2919" data-name="Эллипс 2919" transform="translate(43 1406)" fill="none" stroke="#fff" stroke-width="1" >
         <circle cx="4" cy="4" r="4" stroke="none"/>
         <circle cx="4" cy="4" r="3.5" fill="none"/>
       </g>
-      <circle id="Эллипс_2917" data-name="Эллипс 2917" cx="5" cy="5" r="5" transform="translate(58 1404)" fill="#fff" opacity="0.5"/>
-      <g id="Эллипс_2918" data-name="Эллипс 2918" transform="translate(56 1395)" fill="none" stroke="#fff" stroke-width="1" opacity="0.5">
+      <circle id="Эллипс_2917" data-name="Эллипс 2917" cx="5" cy="5" r="5" transform="translate(58 1404)" fill="#fff" />
+      <g id="Эллипс_2918" data-name="Эллипс 2918" transform="translate(56 1395)" fill="none" stroke="#fff" stroke-width="1" >
         <circle cx="3.5" cy="3.5" r="3.5" stroke="none"/>
         <circle cx="3.5" cy="3.5" r="3" fill="none"/>
       </g>

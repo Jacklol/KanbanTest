@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const RentBoatIcon = props => (
+export const RentBoatIcon = ({ opacity = '0.5', ...props }) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37.228 30.19" {...props}>
     <defs>
       <linearGradient
@@ -170,7 +170,7 @@ export const RentBoatIcon = props => (
           id="Сгруппировать_4222"
           data-name="Сгруппировать 4222"
           transform="translate(-15031.001 -10614.001)"
-          opacity="0.5"
+          opacity={opacity}
         >
           <path
             id="path3060"
@@ -235,7 +235,7 @@ export const RentBoatIcon = props => (
             transform="translate(-164.007 -80.142)"
             fill="url(#linear-gradient-3)"
           />
-          <g id="g3200" transform="translate(9.825 6.902)" opacity="0.5">
+          <g id="g3200" transform="translate(9.825 6.902)" opacity={opacity}>
             <path
               id="path3166"
               d="M-224.428,235.069a1.673,1.673,0,0,0-.236.02l8.519,12.464.029-.026c.761-.724.845-.918.723-1.634a4.934,4.934,0,0,0-.421-1.33c-.03-.039-.3-.549-.606-1.131-.026-.049-.053-.1-.079-.148l-4.953-7.249a4.887,4.887,0,0,0-2.609-.944,2.771,2.771,0,0,0-.366-.022Z"
@@ -280,7 +280,7 @@ export const RentBoatIcon = props => (
               d="M287.7,282.1a6.56,6.56,0,0,0-4.564,1.557c-.269.164-.585.213-.4.653-.122.5.6.473.815.828a6.909,6.909,0,0,0,4.952,1.145c.607.042.85-.468.885-1.005a5,5,0,0,0-.266-2.957,3.72,3.72,0,0,0-1.422-.221Z"
               transform="translate(-266.164 -281.76)"
               fill="#fff"
-              opacity="0.5"
+              opacity={opacity}
             />
             <path
               id="path3865"
@@ -338,7 +338,7 @@ export const RentBoatIcon = props => (
               d="M5.02,4.227A6.56,6.56,0,0,1,.455,2.67c-.269-.164-.585-.213-.4-.653-.122-.5.6-.472.815-.828A6.909,6.909,0,0,1,5.822.044c.607-.042.85.468.885,1.005a5,5,0,0,1-.266,2.957,3.72,3.72,0,0,1-1.422.221Z"
               transform="translate(16.516 0.258)"
               fill="#fff"
-              opacity="0.5"
+              opacity={opacity}
             />
             <path
               id="path4046"
@@ -464,7 +464,7 @@ export const RentBoatIcon = props => (
                   id="Личная_информация"
                   data-name="Личная информация"
                   transform="translate(3.55 1.775)"
-                  opacity="0.5"
+                  opacity={opacity}
                 >
                   <path
                     id="Контур_13603"

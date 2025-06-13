@@ -112,11 +112,28 @@ export const AccessSettingsTime = ({
     3: endTime,
     4: endDate,
   };
+  // Clamp day utility
+  const clampDay = (year, monthName, day) => {
+    const month = Number(getMonthBack(monthName));
+    const maxDays = getDaysInMonth(year, month);
+    return Math.min(Number(day), maxDays).toString();
+  };
+
   const setPickerValueMap = {
     1: setTime,
-    2: setStartDate,
+    2: value => {
+      setStartDate(prev => ({
+        ...value,
+        day: clampDay(Number(value.year), value.month, value.day),
+      }));
+    },
     3: setEndTime,
-    4: setEndDate,
+    4: value => {
+      setEndDate(prev => ({
+        ...value,
+        day: clampDay(Number(value.year), value.month, value.day),
+      }));
+    },
   };
   const pickerValueProp = pickerValueMap[id] || '';
   const setPickerValueProp = setPickerValueMap[id] || (() => {});

@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const HotelIcon = props => (
+export const HotelIcon = ({ opacity = '0.5', ...props }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="34.262"
@@ -12,7 +12,7 @@ export const HotelIcon = props => (
       id="Сгруппировать_2543"
       data-name="Сгруппировать 2543"
       transform="translate(-193.5 -269)"
-      opacity="0.5"
+      opacity={opacity}
     >
       <rect
         id="Прямоугольник_499"

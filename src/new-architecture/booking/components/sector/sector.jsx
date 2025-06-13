@@ -559,6 +559,7 @@ export const Sector = ({
                 height: px(35),
                 paddingRight: px(sector?.number?.length === 1 ? 15 : 5),
                 paddingLeft: px(5),
+                alignItems: 'flex-end',
               }}
               className="flex justify-between "
             >
@@ -652,9 +653,8 @@ export const Sector = ({
                     sector?.number?.length === 3 ? 20 : sector?.number?.length > 3 ? 15 : 32,
                   ),
                   lineHeight: px(
-                    sector?.number?.length === 3 ? 26 : sector?.number?.length > 3 ? 20 : 43,
+                    sector?.number?.length === 3 ? 15 : sector?.number?.length > 3 ? 12 : 23,
                   ),
-                  paddingTop: px(sector?.number?.length >= 3 ? 10 : 0),
 
                   color: getIconColor,
                 }}

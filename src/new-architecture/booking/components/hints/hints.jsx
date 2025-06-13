@@ -95,7 +95,13 @@ export const Hints = () => (
               className="flex justify-between "
             >
               <div className="flex items-end">
-                <Icon type={TypesIcon.SHORE} width={px(31)} height={px(29)} viewBox="0 0 31 29" />
+                <Icon
+                  style={{ opacity: 0.5 }}
+                  type={TypesIcon.SHORE}
+                  width={px(31)}
+                  height={px(29)}
+                  viewBox="0 0 31 29"
+                />
               </div>
               <p
                 style={{

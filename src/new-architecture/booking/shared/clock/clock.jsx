@@ -71,15 +71,14 @@ const Arc = ({ startAngle, endAngle: inputEndAngle, color = '#39CA1C', startPoin
   }
   const firstArcEnd = startAngle + 180;
   const secondArcEnd = startAngle + 360;
+
   const extraArcEnd = endAngle;
   const path1 = createArcPath(startAngle, firstArcEnd);
   const path2 = createArcPath(firstArcEnd, secondArcEnd);
-  const extraPath = createArcPath(secondArcEnd, extraArcEnd);
   return (
     <>
       <path stroke={color} strokeWidth="15" d={path1} fill="none" />
       <path stroke={color} strokeWidth="15" d={path2} fill="none" />
-      <path stroke={color} strokeWidth="15" d={extraPath} fill="none" />
       {startPoint && (
         <Point
           angle={startAngle}
@@ -139,6 +138,16 @@ const TimeArc = ({ start, end, time = 0, gothicPeriod = 0, overtimePeriod = 0 })
   }, [start, time, end, gothicPeriod, overtimePeriod]);
 
   if (time <= 0 && gothicPeriod <= 0 && overtimePeriod <= 0) return null;
+
+  console.log(
+    'zaza',
+    timeStartAngle,
+    timeEndAngle,
+    gothicStartAngle,
+    gothicEndAngle,
+    overtimeStartAngle,
+    overtimeEndAngle,
+  );
 
   return (
     <svg
@@ -499,6 +508,7 @@ export const Clock = React.memo(
                   style={{
                     fontSize: px(6),
                     letterSpacing: px(1.3),
+                    fontWeight: 400,
                     marginBottom: showDate ? px(12) : px(11),
                   }}
                 >
@@ -526,7 +536,7 @@ export const Clock = React.memo(
                     style={{
                       fontSize: px(6),
                       opacity: 0.5,
-                      fontWeight: 300,
+                      fontWeight: 400,
                       letterSpacing: px(1.3),
                     }}
                   >
@@ -541,6 +551,7 @@ export const Clock = React.memo(
                     fontSize: px(6),
                     letterSpacing: px(1.3),
                     marginBottom: px(12),
+                    fontWeight: 400,
                   }}
                 >
                   дата
@@ -620,6 +631,7 @@ export const Clock = React.memo(
                   marginBottom: showDate ? px(12) : px(11),
                   marginLeft: single ? px(1) : 0,
                   textAlign: single ? 'left' : 'center',
+                  fontWeight: 400,
                 }}
               >
                 {showDate ? 'дата' : 'с задержкой'}
@@ -661,7 +673,7 @@ export const Clock = React.memo(
                     style={{
                       fontSize: px(6),
                       opacity: 0.5,
-                      fontWeight: 300,
+                      fontWeight: 400,
                       letterSpacing: px(1.3),
                     }}
                   >
@@ -681,7 +693,7 @@ export const Clock = React.memo(
                     style={{
                       fontSize: px(6),
                       opacity: 0.5,
-                      fontWeight: 300,
+                      fontWeight: 400,
                       letterSpacing: px(1.3),
                     }}
                   >

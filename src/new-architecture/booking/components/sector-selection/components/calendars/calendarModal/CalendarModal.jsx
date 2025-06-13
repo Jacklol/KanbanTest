@@ -155,9 +155,6 @@ const CalendarModal = ({
             }}
           >
             <Icon
-              style={{
-                opacity: '50%',
-              }}
               type={TypesIcon.CALENDAR_202_NEXT}
               width={px(45)}
               height={px(45)}
@@ -170,7 +167,6 @@ const CalendarModal = ({
       <div
         style={{
           paddingBottom: px(15),
-          paddingTop: px(22),
         }}
       >
         <Calendar

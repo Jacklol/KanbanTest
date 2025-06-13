@@ -15,23 +15,33 @@ export const IconInMenu = ({
   activeFilters,
   locationSelected,
   isPagePauseOrSport,
+  opacity,
 }) => {
-  if (locationSelected?.type === LocationTypes.SERVICE) {
-    return (
-      <Icon
-        type={TypesIcon.SPINNINGICONFILLED}
-        viewBox="0 0 29.05 30.988"
-        width={px(30.31)}
-        height={px(28.63)}
-        style={{
-          color: COLORS.white,
-        }}
-      />
-    );
+  if (
+    (selectedSector && locationSelected?.type === LocationTypes.SERVICE) ||
+    locationSelected?.type === LocationTypes.FISHING
+  ) {
+    return iconMode(COLORS.white, opacity, true);
   }
 
-  if (locationSelected?.type === LocationTypes.REST) {
-    return IconsType?.[activeFilters?.[0]]?.icon;
+  if (activeFilters && locationSelected?.type === LocationTypes.SERVICE) {
+    return iconMode(COLORS.white, opacity, activeFilters[0]);
+  }
+
+  if (
+    activeFilters &&
+    (locationSelected?.type === LocationTypes.REST ||
+      locationSelected?.type === LocationTypes.SERVICE)
+  ) {
+    const iconElement = IconsType[activeFilters[0]]?.icon;
+    return iconElement
+      ? React.cloneElement(iconElement, {
+          style: {
+            ...iconElement.props.style,
+            opacity,
+          },
+        })
+      : null;
   }
 
   if (locationSelected?.type === LocationTypes.FISHING) {
@@ -42,6 +52,9 @@ export const IconInMenu = ({
     ) {
       return (
         <Icon
+          style={{
+            opacity,
+          }}
           type={TypesIcon.SHORE}
           viewBox="0 0 30.31 28.63"
           width={px(30.31)}
@@ -50,18 +63,28 @@ export const IconInMenu = ({
       );
     }
 
-    // WORKAROUND to show free zone icon with correct size in menu
-    // It is needed because iconMode is the same function for header & icon in menu
     if (
       selectedSector?.place?.includes('free') ||
       multySelectSectors?.some(el => el?.place?.includes('free'))
-    )
-      return IconsType.FREEZONEICON.icon;
+    ) {
+      const iconElement = IconsType.FREEZONEICON.icon;
+      return iconElement
+        ? React.cloneElement(iconElement, { style: { ...iconElement.props.style, opacity } })
+        : null;
+    }
 
-    if (selectedSector) return iconMode(COLORS.white);
-
-    if (activeFilters?.length === 1 && !selectedSector)
-      return IconsType?.[activeFilters?.[0]]?.icon;
+    if (activeFilters?.length === 1 && !selectedSector) {
+      const iconElement = IconsType[activeFilters[0]]?.icon;
+      return iconElement
+        ? React.cloneElement(iconElement, {
+            style: {
+              ...iconElement.props.style,
+              opacity,
+              marginTop: activeFilters[0] === 'BATHICON' ? px(-5) : 0,
+            },
+          })
+        : null;
+    }
   }
   return null;
 };

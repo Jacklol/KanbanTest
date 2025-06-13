@@ -1,9 +1,9 @@
 import React from 'react';
 
-export const CanopyIcon = props => (
+export const CanopyIcon = ({ opacity = '0.5', ...props }) => (
   <svg viewBox="0 0 34.01 26.71" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
     <g clipPath="url(#clip0_4031_1887)">
-      <g opacity="0.5">
+      <g opacity={opacity}>
         <path
           d="M21.5939 15.4651H12.5479C11.9033 15.4651 11.3809 15.9876 11.3809 16.6321C11.3809 17.2766 11.9033 17.7991 12.5479 17.7991H21.5939C22.2384 17.7991 22.7609 17.2766 22.7609 16.6321C22.7609 15.9876 22.2384 15.4651 21.5939 15.4651Z"
           fill="currentColor"
