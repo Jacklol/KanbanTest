@@ -184,7 +184,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
             placeholderOpacity
           />
         </div>
-        <div style={{ marginBottom: px(10) }}>
+        <div style={{ marginBottom: px(10), maxWidth:px(290) }}>
           <StyledInput
             isBorder
             id={2}

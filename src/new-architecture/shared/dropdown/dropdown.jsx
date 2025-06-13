@@ -19,6 +19,7 @@ export const Dropdown = ({
   opacity,
   open,
   setOpen,
+  listStyle,
 }) => {
   const [internalOpen, setInternalOpen] = useState(false);
   const isOpen = open === undefined ? internalOpen : open;
@@ -93,6 +94,7 @@ export const Dropdown = ({
             top: px(79),
             overflowY: 'auto',
             ...(light === true ? undefined : { background: COLORS.white }),
+            ...listStyle,
           }}
         >
           {filteredItems.map(item => (
@@ -117,6 +119,12 @@ export const Dropdown = ({
                 style={{
                   fontSize: px(20),
                   lineHeight: px(26),
+                  overflow: 'hidden',
+                  display: '-webkit-box',
+                  WebkitBoxOrient: 'vertical',
+                  WebkitLineClamp: 1,
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'normal',
                 }}
                 className={`font-normal ${light ? 'text-[#ffffff80]' : 'text-black'}`}
               >

@@ -72,7 +72,6 @@ const Arc = ({ startAngle, endAngle: inputEndAngle, color = '#39CA1C', startPoin
   const firstArcEnd = startAngle + 180;
   const secondArcEnd = startAngle + 360;
 
-  const extraArcEnd = endAngle;
   const path1 = createArcPath(startAngle, firstArcEnd);
   const path2 = createArcPath(firstArcEnd, secondArcEnd);
   return (

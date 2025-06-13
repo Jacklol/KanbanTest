@@ -27,7 +27,6 @@ import BookingButton from '@/new-architecture/shared/booking-button';
 import {
   guideGallerySelector,
   guideNewsSelector,
-  guideOfferSelector,
   guideReviewSelector,
 } from '../../selectors/guide';
 import { GetDirectionsModal } from '../object/components/get-directions-modal';
@@ -448,326 +447,331 @@ export const GuidePage = () => {
                       </div>
                     ),
                   },
-                cabinet?.offers?.[0]?.isBookingOpen && {
-                  title: 'Контакты',
-                  body: (
-                    <div
-                      style={{ marginBottom: px(20) }}
-                      ref={contactsRef}
-                      className="relative w-full"
-                    >
-                      <p
-                        style={{
-                          marginBottom: px(9),
-                          fontSize: px(32),
-                          lineHeight: px(43),
-                          paddingLeft: px(15),
-                        }}
+                cabinet?.offers?.[0]?.isBookingOpen &&
+                  auth && {
+                    title: 'Контакты',
+                    body: (
+                      <div
+                        style={{ marginBottom: px(20) }}
+                        ref={contactsRef}
+                        className="relative w-full"
                       >
-                        Контакты
-                      </p>
-                      {(cabinet?.contact?.country ||
-                        cabinet?.contact?.region ||
-                        cabinet?.contact?.district ||
-                        cabinet?.contact?.town ||
-                        cabinet?.contact?.street) && (
                         <p
                           style={{
-                            fontSize: px(20),
-                            lineHeight: px(26),
+                            marginBottom: px(9),
+                            fontSize: px(32),
+                            lineHeight: px(43),
                             paddingLeft: px(15),
-                            paddingRight: px(15),
-                            fontWeight: 400,
-                            marginBottom: px(19),
                           }}
-                          className="line-clamp-3"
                         >
-                          {`${cabinet?.contact?.country ? `${cabinet?.contact?.country}, ` : ''}${
-                            cabinet?.contact?.region ? `${cabinet?.contact?.region} регион, ` : ''
-                          }
+                          Контакты
+                        </p>
+                        {(cabinet?.contact?.country ||
+                          cabinet?.contact?.region ||
+                          cabinet?.contact?.district ||
+                          cabinet?.contact?.town ||
+                          cabinet?.contact?.street) && (
+                          <p
+                            style={{
+                              fontSize: px(20),
+                              lineHeight: px(26),
+                              paddingLeft: px(15),
+                              paddingRight: px(15),
+                              fontWeight: 400,
+                              marginBottom: px(19),
+                            }}
+                            className="line-clamp-3"
+                          >
+                            {`${cabinet?.contact?.country ? `${cabinet?.contact?.country}, ` : ''}${
+                              cabinet?.contact?.region ? `${cabinet?.contact?.region} регион, ` : ''
+                            }
                         ${cabinet?.contact?.district ? `${cabinet?.contact?.district}, ` : ''}
                         ${cabinet?.contact?.town ? `${cabinet?.contact?.town}, ` : ''}
                         ${cabinet?.contact?.street || ''}
                         `}
-                        </p>
-                      )}
-                      <p
-                        style={{
-                          fontSize: px(20),
-                          lineHeight: px(26),
-                          paddingLeft: px(19),
-                          fontWeight: 400,
-                          marginBottom: px(10),
-                        }}
-                      >
-                        Карта местности
-                      </p>
-                      <div className="relative">
-                        <div
-                          className="absolute flex"
-                          style={{ left: px(105), gap: px(10), top: px(116), zIndex: 5 }}
+                          </p>
+                        )}
+                        <p
+                          style={{
+                            fontSize: px(20),
+                            lineHeight: px(26),
+                            paddingLeft: px(19),
+                            fontWeight: 400,
+                            marginBottom: px(10),
+                          }}
                         >
-                          <CircleButton
-                            onClick={() => setShowAdPopup(true)}
-                            icon={{
-                              type: TypesIcon.DIRECTION,
-                              viewBox: '0 0 23.4 23.4',
-                              width: px(23.4),
-                              height: px(23.4),
-                              fill: '#0A84FE',
-                            }}
-                          />
-                          <CircleButton
-                            onClick={handleFavourites}
-                            icon={{
-                              type: TypesIcon.STAR,
-                              viewBox: '0 0 27.5 26.233',
-                              width: px(27.5),
-                              height: px(26.233),
-                              fill: favouritesCards?.some(item => item?.guideId === cabinet?.id)
-                                ? 'white'
-                                : '#0a84fe',
-                            }}
-                            className={`${
-                              favouritesCards?.some(item => item?.guideId === cabinet?.id)
-                                ? '!bg-[#39CA1C]'
-                                : ''
-                            }`}
-                          />
-                        </div>
-                      </div>
-                      <YMaps className="w-full" style={{ height: px(290) }}>
-                        <div style={{ height: px(290) }}>
-                          <Map
-                            style={{ height: px(290) }}
-                            defaultState={{
-                              center: [
-                                cabinet?.contact?.coordinates?.[0],
-                                cabinet?.contact?.coordinates?.[1],
-                              ],
-                              zoom: 8,
-                            }}
-                            behaviors={{ disable: ['drag'] }}
-                          />
-                        </div>
-                      </YMaps>
-                      <div
-                        className="flex flex-col"
-                        style={{
-                          paddingBottom: px(80),
-                          paddingTop: px(19),
-                          paddingLeft: px(15),
-                          gap: px(18),
-                        }}
-                      >
-                        <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
-                          ID кабинета: {id}
+                          Карта местности
                         </p>
-                        {cabinet?.contact?.mainPhone && (
-                          <div>
-                            <p
-                              className="opacity-50"
-                              style={{
-                                fontSize: px(20),
-                                lineHeight: px(26),
-                                fontWeight: 400,
+                        <div className="relative">
+                          <div
+                            className="absolute flex"
+                            style={{ left: px(105), gap: px(10), top: px(116), zIndex: 5 }}
+                          >
+                            <CircleButton
+                              onClick={() => setShowAdPopup(true)}
+                              icon={{
+                                type: TypesIcon.DIRECTION,
+                                viewBox: '0 0 23.4 23.4',
+                                width: px(23.4),
+                                height: px(23.4),
+                                fill: '#0A84FE',
                               }}
-                            >
-                              <span className="inline-block" style={{ width: px(118) }}>
-                                Телефон 1
-                              </span>
-                              {cabinet?.contact?.mainPhoneStartTime &&
-                                cabinet?.contact?.mainPhoneEndTime &&
-                                cabinet?.contact?.mainPhoneStartTime !== '-' &&
-                                cabinet?.contact?.mainPhoneEndTime !== '-' && (
-                                  <span className="inline-block">{`${
-                                    cabinet?.contact?.mainPhoneStartTime === 'Время.' ||
-                                    cabinet?.contact?.mainPhoneEndTime === 'Круглосуточно'
-                                      ? ''
-                                      : cabinet?.contact?.mainPhoneStartTime
-                                  } ${
-                                    cabinet?.contact?.mainPhoneStartTime === 'Время.' ||
-                                    cabinet?.contact?.mainPhoneEndTime === 'Период' ||
-                                    cabinet?.contact?.mainPhoneEndTime === 'Круглосуточно' ||
-                                    cabinet?.contact?.mainPhoneStartTime === 'Круглосуточно'
-                                      ? ''
-                                      : '-'
-                                  } ${
-                                    cabinet?.contact?.mainPhoneEndTime === 'Период' ||
-                                    cabinet?.contact?.mainPhoneStartTime === 'Круглосуточно'
-                                      ? ''
-                                      : cabinet?.contact?.mainPhoneEndTime
-                                  }`}</span>
-                                )}
-                            </p>
-                            <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
-                              {cabinet?.contact?.mainPhone}
-                            </p>
-                          </div>
-                        )}
-
-                        {cabinet?.contact?.secondaryPhone && (
-                          <div>
-                            <p
-                              className="opacity-50"
-                              style={{
-                                fontSize: px(20),
-                                lineHeight: px(26),
-                                fontWeight: 400,
-                              }}
-                            >
-                              <span className="inline-block" style={{ width: px(118) }}>
-                                Телефон 2
-                              </span>
-                              {cabinet?.contact?.secondaryPhoneStartTime &&
-                                cabinet?.contact?.secondaryPhoneEndTime &&
-                                cabinet?.contact?.secondaryPhoneStartTime !== '-' &&
-                                cabinet?.contact?.secondaryPhoneEndTime !== '-' && (
-                                  <span className="inline-block">{`${
-                                    cabinet?.contact?.secondaryPhoneStartTime === 'Время.' ||
-                                    cabinet?.contact?.secondaryPhoneEndTime === 'Круглосуточно'
-                                      ? ''
-                                      : cabinet?.contact?.secondaryPhoneStartTime
-                                  } ${
-                                    cabinet?.contact?.secondaryPhoneStartTime === 'Время.' ||
-                                    cabinet?.contact?.secondaryPhoneEndTime === 'Период' ||
-                                    cabinet?.contact?.secondaryPhoneEndTime === 'Круглосуточно' ||
-                                    cabinet?.contact?.secondaryPhoneStartTime === 'Круглосуточно'
-                                      ? ''
-                                      : '-'
-                                  } ${
-                                    cabinet?.contact?.secondaryPhoneEndTime === 'Период' ||
-                                    cabinet?.contact?.secondaryPhoneStartTime === 'Круглосуточно'
-                                      ? ''
-                                      : cabinet?.contact?.secondaryPhoneEndTime
-                                  }`}</span>
-                                )}
-                            </p>
-                            <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
-                              {cabinet?.contact?.secondaryPhone}
-                            </p>
-                          </div>
-                        )}
-
-                        {cabinet?.contact?.email && (
-                          <div>
-                            <p
-                              className="opacity-50"
-                              style={{
-                                fontSize: px(20),
-                                lineHeight: px(26),
-                                fontWeight: 400,
-                              }}
-                            >
-                              Почта электронная
-                            </p>
-                            <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
-                              {cabinet?.contact?.email}
-                            </p>
-                          </div>
-                        )}
-
-                        {cabinet?.contact?.websiteLink && (
-                          <div>
-                            <p
-                              className="opacity-50"
-                              style={{
-                                fontSize: px(20),
-                                lineHeight: px(26),
-                                fontWeight: 400,
-                              }}
-                            >
-                              Web-страница сайта
-                            </p>
-                            <a
-                              href={cabinet?.contact?.websiteLink}
-                              className="line-clamp-1 text-ellipsis break-words"
-                              style={{
-                                width: px(290),
-                                fontSize: px(20),
-                                lineHeight: px(26),
-                                fontWeight: 400,
-                                color: '#0A84FE',
-                              }}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              {cabinet?.contact?.websiteLink}
-                            </a>
-                          </div>
-                        )}
-
-                        {cabinet?.contact?.socialPageLink && (
-                          <div>
-                            <p
-                              className="opacity-50"
-                              style={{
-                                fontSize: px(20),
-                                lineHeight: px(26),
-                                fontWeight: 400,
-                              }}
-                            >
-                              Страница в соц. сети
-                            </p>
-                            <a
-                              href={cabinet?.contact?.socialPageLink}
-                              className="line-clamp-1 text-ellipsis break-words"
-                              style={{
-                                width: px(290),
-                                fontSize: px(20),
-                                lineHeight: px(26),
-                                fontWeight: 400,
-                                color: '#0A84FE',
-                              }}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              {cabinet?.contact?.socialPageLink}
-                            </a>
-                          </div>
-                        )}
-
-                        <div
-                          className="flex justify-center"
-                          style={{ gap: px(46), width: px(290), paddingTop: px(10) }}
-                        >
-                          {cabinet?.contact?.whatsAppLink && (
-                            <a
-                              href={cabinet?.contact?.whatsAppLink}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              <Icon
-                                width={px(50)}
-                                height={px(50)}
-                                viewBox="0 0 50 50"
-                                type={TypesIcon.WHATSUP}
-                              />
-                            </a>
-                          )}
-                          {cabinet?.contact?.telegramLink && (
-                            <Icon
-                              width={px(51)}
-                              height={px(51)}
-                              viewBox="0 0 51 51"
-                              type={TypesIcon.TELEGRAM}
                             />
+                            <CircleButton
+                              onClick={handleFavourites}
+                              icon={{
+                                type: TypesIcon.STAR,
+                                viewBox: '0 0 27.5 26.233',
+                                width: px(27.5),
+                                height: px(26.233),
+                                fill: favouritesCards?.some(item => item?.guideId === cabinet?.id)
+                                  ? 'white'
+                                  : '#0a84fe',
+                              }}
+                              className={`${
+                                favouritesCards?.some(item => item?.guideId === cabinet?.id)
+                                  ? '!bg-[#39CA1C]'
+                                  : ''
+                              }`}
+                            />
+                          </div>
+                        </div>
+                        <YMaps className="w-full" style={{ height: px(290) }}>
+                          <div style={{ height: px(290) }}>
+                            <Map
+                              style={{ height: px(290) }}
+                              defaultState={{
+                                center: [
+                                  cabinet?.contact?.coordinates?.[0],
+                                  cabinet?.contact?.coordinates?.[1],
+                                ],
+                                zoom: 8,
+                              }}
+                              behaviors={{ disable: ['drag'] }}
+                            />
+                          </div>
+                        </YMaps>
+                        <div
+                          className="flex flex-col"
+                          style={{
+                            paddingBottom: px(80),
+                            paddingTop: px(19),
+                            paddingLeft: px(15),
+                            gap: px(18),
+                          }}
+                        >
+                          <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
+                            ID кабинета: {id}
+                          </p>
+                          {cabinet?.contact?.mainPhone && (
+                            <div>
+                              <p
+                                className="opacity-50"
+                                style={{
+                                  fontSize: px(20),
+                                  lineHeight: px(26),
+                                  fontWeight: 400,
+                                }}
+                              >
+                                <span className="inline-block" style={{ width: px(118) }}>
+                                  Телефон 1
+                                </span>
+                                {cabinet?.contact?.mainPhoneStartTime &&
+                                  cabinet?.contact?.mainPhoneEndTime &&
+                                  cabinet?.contact?.mainPhoneStartTime !== '-' &&
+                                  cabinet?.contact?.mainPhoneEndTime !== '-' && (
+                                    <span className="inline-block">{`${
+                                      cabinet?.contact?.mainPhoneStartTime === 'Время.' ||
+                                      cabinet?.contact?.mainPhoneEndTime === 'Круглосуточно'
+                                        ? ''
+                                        : cabinet?.contact?.mainPhoneStartTime
+                                    } ${
+                                      cabinet?.contact?.mainPhoneStartTime === 'Время.' ||
+                                      cabinet?.contact?.mainPhoneEndTime === 'Период' ||
+                                      cabinet?.contact?.mainPhoneEndTime === 'Круглосуточно' ||
+                                      cabinet?.contact?.mainPhoneStartTime === 'Круглосуточно'
+                                        ? ''
+                                        : '-'
+                                    } ${
+                                      cabinet?.contact?.mainPhoneEndTime === 'Период' ||
+                                      cabinet?.contact?.mainPhoneStartTime === 'Круглосуточно'
+                                        ? ''
+                                        : cabinet?.contact?.mainPhoneEndTime
+                                    }`}</span>
+                                  )}
+                              </p>
+                              <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
+                                {cabinet?.contact?.mainPhone}
+                              </p>
+                            </div>
                           )}
-                          {cabinet?.contact?.viberLink && (
-                            <a href={cabinet?.contact?.viberLink} target="_blank" rel="noreferrer">
+
+                          {cabinet?.contact?.secondaryPhone && (
+                            <div>
+                              <p
+                                className="opacity-50"
+                                style={{
+                                  fontSize: px(20),
+                                  lineHeight: px(26),
+                                  fontWeight: 400,
+                                }}
+                              >
+                                <span className="inline-block" style={{ width: px(118) }}>
+                                  Телефон 2
+                                </span>
+                                {cabinet?.contact?.secondaryPhoneStartTime &&
+                                  cabinet?.contact?.secondaryPhoneEndTime &&
+                                  cabinet?.contact?.secondaryPhoneStartTime !== '-' &&
+                                  cabinet?.contact?.secondaryPhoneEndTime !== '-' && (
+                                    <span className="inline-block">{`${
+                                      cabinet?.contact?.secondaryPhoneStartTime === 'Время.' ||
+                                      cabinet?.contact?.secondaryPhoneEndTime === 'Круглосуточно'
+                                        ? ''
+                                        : cabinet?.contact?.secondaryPhoneStartTime
+                                    } ${
+                                      cabinet?.contact?.secondaryPhoneStartTime === 'Время.' ||
+                                      cabinet?.contact?.secondaryPhoneEndTime === 'Период' ||
+                                      cabinet?.contact?.secondaryPhoneEndTime === 'Круглосуточно' ||
+                                      cabinet?.contact?.secondaryPhoneStartTime === 'Круглосуточно'
+                                        ? ''
+                                        : '-'
+                                    } ${
+                                      cabinet?.contact?.secondaryPhoneEndTime === 'Период' ||
+                                      cabinet?.contact?.secondaryPhoneStartTime === 'Круглосуточно'
+                                        ? ''
+                                        : cabinet?.contact?.secondaryPhoneEndTime
+                                    }`}</span>
+                                  )}
+                              </p>
+                              <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
+                                {cabinet?.contact?.secondaryPhone}
+                              </p>
+                            </div>
+                          )}
+
+                          {cabinet?.contact?.email && (
+                            <div>
+                              <p
+                                className="opacity-50"
+                                style={{
+                                  fontSize: px(20),
+                                  lineHeight: px(26),
+                                  fontWeight: 400,
+                                }}
+                              >
+                                Почта электронная
+                              </p>
+                              <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
+                                {cabinet?.contact?.email}
+                              </p>
+                            </div>
+                          )}
+
+                          {cabinet?.contact?.websiteLink && (
+                            <div>
+                              <p
+                                className="opacity-50"
+                                style={{
+                                  fontSize: px(20),
+                                  lineHeight: px(26),
+                                  fontWeight: 400,
+                                }}
+                              >
+                                Web-страница сайта
+                              </p>
+                              <a
+                                href={cabinet?.contact?.websiteLink}
+                                className="line-clamp-1 text-ellipsis break-words"
+                                style={{
+                                  width: px(290),
+                                  fontSize: px(20),
+                                  lineHeight: px(26),
+                                  fontWeight: 400,
+                                  color: '#0A84FE',
+                                }}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                {cabinet?.contact?.websiteLink}
+                              </a>
+                            </div>
+                          )}
+
+                          {cabinet?.contact?.socialPageLink && (
+                            <div>
+                              <p
+                                className="opacity-50"
+                                style={{
+                                  fontSize: px(20),
+                                  lineHeight: px(26),
+                                  fontWeight: 400,
+                                }}
+                              >
+                                Страница в соц. сети
+                              </p>
+                              <a
+                                href={cabinet?.contact?.socialPageLink}
+                                className="line-clamp-1 text-ellipsis break-words"
+                                style={{
+                                  width: px(290),
+                                  fontSize: px(20),
+                                  lineHeight: px(26),
+                                  fontWeight: 400,
+                                  color: '#0A84FE',
+                                }}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                {cabinet?.contact?.socialPageLink}
+                              </a>
+                            </div>
+                          )}
+
+                          <div
+                            className="flex justify-center"
+                            style={{ gap: px(46), width: px(290), paddingTop: px(10) }}
+                          >
+                            {cabinet?.contact?.whatsAppLink && (
+                              <a
+                                href={cabinet?.contact?.whatsAppLink}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                <Icon
+                                  width={px(50)}
+                                  height={px(50)}
+                                  viewBox="0 0 50 50"
+                                  type={TypesIcon.WHATSUP}
+                                />
+                              </a>
+                            )}
+                            {cabinet?.contact?.telegramLink && (
                               <Icon
-                                width={px(50)}
-                                height={px(54)}
-                                viewBox="0 0 28.814 31.106"
-                                type={TypesIcon.VIBERSMALL}
+                                width={px(51)}
+                                height={px(51)}
+                                viewBox="0 0 51 51"
+                                type={TypesIcon.TELEGRAM}
                               />
-                            </a>
-                          )}
+                            )}
+                            {cabinet?.contact?.viberLink && (
+                              <a
+                                href={cabinet?.contact?.viberLink}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                <Icon
+                                  width={px(50)}
+                                  height={px(54)}
+                                  viewBox="0 0 28.814 31.106"
+                                  type={TypesIcon.VIBERSMALL}
+                                />
+                              </a>
+                            )}
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  ),
-                },
+                    ),
+                  },
               ]}
             />
           </main>
