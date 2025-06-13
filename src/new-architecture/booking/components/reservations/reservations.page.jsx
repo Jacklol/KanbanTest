@@ -651,6 +651,7 @@ export const ReservationPages = () => {
             <div style={{ marginBottom: px(25) }}>
               <Dropdown
                 light
+                listStyle={{ zIndex: 2001 }}
                 onPointerDown={e => e.stopPropagation()}
                 open={activeDropdown === 'status'}
                 setOpen={value => {
@@ -676,7 +677,7 @@ export const ReservationPages = () => {
                 <div
                   key={item.value}
                   className="flex flex-row items-center justify-between"
-                  style={{ marginBottom: px(39) }}
+                  style={{ marginBottom: px(39), position: 'relative', zIndex: 2000 }}
                 >
                   <span
                     style={{
