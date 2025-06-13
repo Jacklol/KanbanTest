@@ -676,7 +676,7 @@ export const ReservationPages = () => {
                 <div
                   key={item.value}
                   className="flex flex-row items-center justify-between"
-                  style={{ marginBottom: px(39) }}
+                  style={{ marginBottom: px(39), position: 'relative', zIndex: 2000 }}
                 >
                   <span
                     style={{
