@@ -631,6 +631,7 @@ export const ReservationPages = () => {
             {isUserOwnerObject && locations instanceof Object && (
               <div style={{ marginBottom: px(-9) }}>
                 <Dropdown
+                  listStyle={{ zIndex: 2001 }}
                   onPointerDown={e => e.stopPropagation()}
                   open={activeDropdown === 'locations'}
                   setOpen={value => {
