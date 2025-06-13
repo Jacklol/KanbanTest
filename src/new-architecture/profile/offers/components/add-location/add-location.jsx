@@ -32,7 +32,7 @@ const LocationButton = ({ item, onClick }) => (
       WebkitLineClamp: 1,
       textOverflow: 'ellipsis',
       whiteSpace: 'normal',
-      lineHeight: '1.2em',
+      lineHeight: px(20),
     }}
   >
     {item.name}
