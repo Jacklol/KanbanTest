@@ -233,21 +233,21 @@ export const HomePage = () => {
     return (
       <>
         {isLoading && <LoaderComponent />}
-        {!menuToggleOpen && <Banner />}
-        <Header
-          menuToggleOpen={menuToggleOpen}
-          setMenuToggleOpen={setMenuToggleOpen}
-          showFilter={showFilter}
-          setShowFilter={setShowFilter}
-          showSearch={showSearch}
-          setShowSearch={setShowSearch}
-          toggleLockClass={toggleLockClass}
-          showAdd={showAdd}
-          setShowAdd={setShowAdd}
-          profile={profile}
-        />
         {!isLoading && (
           <div className="global-container">
+            {!menuToggleOpen && <Banner />}
+            <Header
+              menuToggleOpen={menuToggleOpen}
+              setMenuToggleOpen={setMenuToggleOpen}
+              showFilter={showFilter}
+              setShowFilter={setShowFilter}
+              showSearch={showSearch}
+              setShowSearch={setShowSearch}
+              toggleLockClass={toggleLockClass}
+              showAdd={showAdd}
+              setShowAdd={setShowAdd}
+              profile={profile}
+            />
             <main>
               <div className="cursor-pointer">
                 <Slider images={sliderImages} setShowSearch={setShowSearch} loop={isDynamic} />
