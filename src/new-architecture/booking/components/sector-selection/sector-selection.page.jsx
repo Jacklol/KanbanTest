@@ -1326,7 +1326,7 @@ export const SectorSelection = () => {
         sector = filteredSectors.find(item => item?.id === multySelectSectors?.[0]?.id);
       }
 
-      if (!sector && filterData.activeFilters && selectedTariffType === PeriodType.HOUR) {
+      if (!sector && filterData?.activeFilters && selectedTariffType === PeriodType.HOUR) {
         sector = getSectorSelectedInFilter(
           filterData,
           selectedSections,
