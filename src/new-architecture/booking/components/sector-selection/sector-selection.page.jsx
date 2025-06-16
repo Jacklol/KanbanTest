@@ -1316,8 +1316,6 @@ export const SectorSelection = () => {
     (colorIcon, opacity, icon) => {
       let sector = null;
 
-      console.log(icon);
-
       if ([null, undefined].includes(selectedSector?.id) === false) {
         sector = filteredSectors.find(item => item?.id === selectedSector?.id);
       }
