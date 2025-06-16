@@ -166,6 +166,8 @@ const CalendarModal = ({
       <BlueBackground />
       <div
         style={{
+          paddingLeft: px(15),
+          paddingRight: px(15),
           paddingBottom: px(15),
         }}
       >
