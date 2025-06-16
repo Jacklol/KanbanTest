@@ -49,7 +49,7 @@ export const INITIAL_STATE = {
     prepayment: undefined,
     refund0: undefined,
     refund50: undefined,
-    refund75: '75 %',
+    refund75: undefined,
     refund100: undefined,
     weekends: [false, false, false, false, false, false, false],
     workdays: [false, false, false, false, false, false, false],

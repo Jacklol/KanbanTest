@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { useLocation, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 
 import { addLegalInformation } from '../../actions/mail/thunks';
 import { Button, CustomAlert, LoaderComponent } from '../../components';
@@ -16,12 +16,13 @@ import {
   ScrollButtonsContainer,
 } from '../../new-architecture/shared';
 import { TypesIcon } from '../../types/TypesIcon';
+import { DemandPage } from '../DemandPage';
 
 export const FinanceMainPage = () => {
   const [isLoading, setIsLoading] = useState(false);
+  const [isDemandOpen, setIsDemandOpen] = useState(false);
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { pathname } = useLocation();
   const [id, setId] = useState();
   const [selectedFiles, setSelectedFiles] = useState([]);
   const [fileUploadLimit, setFileUploadLimit] = useState(false);
@@ -182,7 +183,7 @@ export const FinanceMainPage = () => {
               <ScrollButtonsContainer>
                 <CircleButton
                   onClick={() => {
-                    navigate('/demand', { state: { prevPath: pathname } });
+                    setIsDemandOpen(true);
                   }}
                   icon={{
                     type: TypesIcon.INFOCURSIVE,
@@ -221,6 +222,7 @@ export const FinanceMainPage = () => {
           </div>
         </div>
       </div>
+      <DemandPage open={isDemandOpen} onClose={setIsDemandOpen} />
     </>
   );
 };

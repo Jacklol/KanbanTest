@@ -5,6 +5,8 @@ import Cropper from 'react-easy-crop';
 import { useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
+import { DemandPage } from '@/pages/DemandPage';
+
 import { styledGallery } from '../constants/Component';
 import getCroppedImg from '../constants/Images';
 import { numberPx, px } from '../constants/Px';
@@ -24,9 +26,8 @@ export const StyledGalleryFilters = ({
   setSave,
   closeModal,
 }) => {
-  const { handleClose, dragControls } = useContext(StateContext);
+  const { handleClose } = useContext(StateContext);
   const { pathname } = useLocation();
-  const navigate = useNavigate();
 
   const cropRef = useRef(null);
   const inputRef = useRef(null);
@@ -34,7 +35,6 @@ export const StyledGalleryFilters = ({
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const [croppedAreaPixels, setcroppedAreaPixels] = useState(null);
   const [disabled, setDisabled] = useState(false);
-  const [slideIndex, setslideIndex] = useState(index || 0);
   const [croppedImage, setCroppedImage] = useState(null);
 
   const [crop, setCrop] = useState({ x: 0, y: 0 });
@@ -91,8 +91,9 @@ export const StyledGalleryFilters = ({
     setDisabled(false);
   };
 
+  const [isDemandOpen, setIsDemandOpen] = useState(false);
   const handleNavigate = () => {
-    navigate('/demand', { state: { prevPath: pathname } });
+    setIsDemandOpen(true);
   };
 
   useEffect(() => {
@@ -265,6 +266,7 @@ export const StyledGalleryFilters = ({
           className="bg-[#39CA1C]"
         />
       </div>
+      <DemandPage onClose={() => setIsDemandOpen(false)} open={isDemandOpen} />
     </div>
   );
 };

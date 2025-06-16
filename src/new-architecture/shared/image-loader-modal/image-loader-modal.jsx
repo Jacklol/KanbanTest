@@ -2,7 +2,8 @@ import { COLORS } from '@colors';
 import heic2any from 'heic2any';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import Cropper from 'react-easy-crop';
-import { useLocation, useNavigate } from 'react-router';
+
+import { DemandPage } from '@/pages/DemandPage';
 
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Icon } from '../../shared/icon';
@@ -28,6 +29,7 @@ export const ImageLoaderModal = ({
   const [items, setItems] = useState();
   const [currentKey, setCurrentKey] = useState();
   const [showAlert, setShowAlert] = useState();
+  const [isDemandOpen, setIsDemandOpen] = useState(false);
 
   const currentItem = items?.find?.(i => i?.key === currentKey);
 
@@ -57,8 +59,6 @@ export const ImageLoaderModal = ({
     [currentKey],
   );
 
-  console.log('items', items);
-
   useLayoutEffect(() => setCurrentKey(defaultItems?.[0]?.key || 0), []);
 
   useLayoutEffect(() => {
@@ -80,9 +80,6 @@ export const ImageLoaderModal = ({
   useEffect(() => {
     if (onController) onController({ currentKey, currentItem, setCurrentKey });
   }, []);
-
-  const { pathname } = useLocation();
-  const navigate = useNavigate();
 
   const handleImgChange = event => {
     const file = event?.target?.files[0];
@@ -320,7 +317,10 @@ export const ImageLoaderModal = ({
           />
 
           <CircleButton
-            onClick={() => navigate('/demand', { state: { prevPath: pathname } })}
+            onClick={() => {
+              setIsDemandOpen(true);
+              // navigate('/demand', { state: { prevPath: pathname } });
+            }}
             icon={{
               type: TypesIcon.INFOCURSIVE,
               viewBox: '0 0 17 25',
@@ -407,6 +407,7 @@ export const ImageLoaderModal = ({
           }}
         />
       )}
+      <DemandPage open={isDemandOpen} onClose={() => setIsDemandOpen(false)} />
     </Modal>
   );
 };

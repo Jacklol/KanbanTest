@@ -13,10 +13,12 @@ import { CircleButton } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { StateContext } from './state-provider';
+import { DemandPage } from '@/pages/DemandPage';
 
 // Container
 export const StyledAvatar = ({ index, data }) => {
   const { handleClose, dragControls } = useContext(StateContext);
+  const [isDemandOpen, setIsDemandOpen] = useState(false);
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -142,10 +144,6 @@ export const StyledAvatar = ({ index, data }) => {
     setCrop({ x: 0, y: 0 });
     setFilesSrc();
     setDisabled(false);
-  };
-
-  const handleNavigate = () => {
-    navigate('/demand', { state: { prevPath: pathname } });
   };
 
   useEffect(() => {
@@ -289,7 +287,7 @@ export const StyledAvatar = ({ index, data }) => {
             }}
           />
           <CircleButton
-            onClick={() => handleNavigate()}
+            onClick={() => setIsDemandOpen(true)}
             icon={{
               type: TypesIcon.INFOCURSIVE,
               viewBox: '0 0 17 25',
@@ -328,7 +326,7 @@ export const StyledAvatar = ({ index, data }) => {
           </CircleButton>
           {slideIndex === 9 && (
             <CircleButton
-              onClick={() => handleNavigate()}
+              onClick={() => setIsDemandOpen(true)}
               icon={{
                 type: TypesIcon.FIRST,
                 viewBox: '0 0 8.734 22.859',
@@ -348,6 +346,12 @@ export const StyledAvatar = ({ index, data }) => {
               height: px(25.231),
             }}
             disabled={!filesSrc}
+          />
+          <DemandPage
+            open={isDemandOpen}
+            onClose={() => {
+              setIsDemandOpen(false);
+            }}
           />
         </div>
       </div>

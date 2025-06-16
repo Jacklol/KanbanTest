@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Main } from '../../components';
 import { px } from '../../constants/Px';
 
-export const DemandPage = () => {
+export const DemandPage = ({ onClose, open }) => {
   const { pathname, state } = useLocation();
   useEffect(() => {
     if (document.documentElement.classList.contains('lock')) {
@@ -20,16 +20,31 @@ export const DemandPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-  return (
-    <div className="">
-      <div className="w-full">
+  if (open)
+    return (
+      <div
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          zIndex: 100,
+          overflowY: 'auto',
+        }}
+      >
         <Main
           title="Требования"
           light
           registration
           isIconRegistretion
-          navigatePatch={`${state?.prevPath}`}
+          onNavigateBack={() => {
+            onClose?.();
+          }}
+          // navigatePatch={`${state?.prevPath}`}
           paddingBottom
+          fixed
+          paddingTop={79}
         >
           <div
             style={{
@@ -60,7 +75,7 @@ export const DemandPage = () => {
                   lineHeight: px(20),
                 }}
               >
-                {`Формат: jpg, jpeg, png\nРазмер: не более 5 МБ`}
+                {`Формат: jpg, jpeg, png, HEIC\nРазмер: не более 5 МБ`}
               </p>
             </div>
 
@@ -155,6 +170,5 @@ export const DemandPage = () => {
           </div>
         </Main>
       </div>
-    </div>
-  );
+    );
 };
