@@ -96,8 +96,9 @@ const handleAchievementData = async (oldField, fields, setFields, id) => {
 
   achievementData.append('club', newSportAchivments?.club);
   achievementData.append('team', newSportAchivments?.team);
-  if (newSportAchivments?.image) {
-    achievementData.append('file', await urlToBlob(newSportAchivments.image));
+
+  if (newSportAchivments?.image?.[0].src) {
+    achievementData.append('file', await urlToBlob(newSportAchivments?.image?.[0].src));
   }
   const response = await addAchievementApi({ data: achievementData, id });
 
