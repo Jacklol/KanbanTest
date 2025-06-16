@@ -2,7 +2,9 @@
 /* eslint-disable unicorn/no-null */
 import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import Cropper from 'react-easy-crop';
-import { useLocation, useNavigate } from 'react-router';
+import { useLocation } from 'react-router';
+
+import { DemandPage } from '@/pages/DemandPage';
 
 import { styledGallery } from '../constants/Component';
 import getCroppedImg from '../constants/Images';
@@ -25,7 +27,6 @@ export const StyledDocs = ({
 }) => {
   const { handleClose, dragControls } = useContext(StateContext);
   const { pathname } = useLocation();
-  const navigate = useNavigate();
 
   const cropRef = useRef(null);
   const inputRef = useRef(null);
@@ -43,27 +44,25 @@ export const StyledDocs = ({
 
   // handle Change
   const handleImgChange = event => {
-    if (event?.target?.files[0]) {
-      if (event.target.files) {
-        const { files } = event.target;
-        // eslint-disable-next-line no-underscore-dangle
-        for (let index_ = 0; index_ < files.length; index_++) {
-          const file = files.item(index_);
+    if (event?.target?.files[0] && event.target.files) {
+      const { files } = event.target;
+      // eslint-disable-next-line no-underscore-dangle
+      for (let index_ = 0; index_ < files.length; index_++) {
+        const file = files.item(index_);
 
-          if (file) {
-            const reader = new FileReader();
+        if (file) {
+          const reader = new FileReader();
 
-            reader.addEventListener('load', event_ => {
-              setFilesSrc(previousState => ({
-                ...previousState,
-                [file.name]: String(event_.target?.result) || '',
-                url: String(event_.target?.result) || '',
-                file,
-              }));
-            });
+          reader.addEventListener('load', event_ => {
+            setFilesSrc(previousState => ({
+              ...previousState,
+              [file.name]: String(event_.target?.result) || '',
+              url: String(event_.target?.result) || '',
+              file,
+            }));
+          });
 
-            reader.readAsDataURL(file);
-          }
+          reader.readAsDataURL(file);
         }
       }
     }
@@ -107,8 +106,10 @@ export const StyledDocs = ({
     setDisabled(false);
   };
 
+  const [isDemandOpen, setIsDemandOpen] = useState(false);
+
   const handleNavigate = () => {
-    navigate('/demand', { state: { prevPath: pathname } });
+    setIsDemandOpen(true);
   };
 
   useEffect(() => {
@@ -270,6 +271,7 @@ export const StyledDocs = ({
           disabled
         />
       </div>
+      <DemandPage open={isDemandOpen} onClose={setIsDemandOpen} />
     </div>
   );
 };
