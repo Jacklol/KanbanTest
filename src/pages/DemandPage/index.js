@@ -30,6 +30,8 @@ export const DemandPage = () => {
           isIconRegistretion
           navigatePatch={`${state?.prevPath}`}
           paddingBottom
+          fixed
+          paddingTop={79}
         >
           <div
             style={{
