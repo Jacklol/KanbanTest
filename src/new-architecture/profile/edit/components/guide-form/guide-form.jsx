@@ -36,6 +36,7 @@ export const GuideForm = ({ guide }) => {
   const dispatch = useDispatch();
   const [schemasIndex, setSchemasIndex] = useState(0);
   const activeType = useSelector(authActiveType);
+  const [coordinatesValid, setCoordinatesValid] = useState(true);
   const [linksValid, setLinksValid] = useState({
     viber: true,
     telegram: true,
@@ -152,6 +153,7 @@ export const GuideForm = ({ guide }) => {
                 ...fields,
                 contact: {
                   ...fields.contact,
+                  coordinates: coordinatesValid ? fields.contacts.coordinates : '',
                   viberLink: linksValid.viber ? fields.contact.viberLink : '',
                   whatsAppLink: linksValid.whatsapp ? fields.contact.whatsAppLink : '',
                   telegramLink: linksValid.telegram ? fields.contact.telegramLink : '',
@@ -637,12 +639,15 @@ export const GuideForm = ({ guide }) => {
               id={12}
               country={fields?.contact?.country || 'Россия'}
               value={fields?.contact?.coordinates}
-              onChange={e =>
+              onChange={e => {
+                const { value } = e.target;
+                const pattern = /^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/;
+                setCoordinatesValid(!value || pattern.test(value));
                 setFields({
                   ...fields,
-                  contact: { ...fields.contact, coordinates: e.target.value },
-                })
-              }
+                  contacts: { ...fields.contacts, coordinates: value },
+                });
+              }}
               title="Геолокация. Координаты"
               textOpacity={50}
               placeholder="Прикрепить"

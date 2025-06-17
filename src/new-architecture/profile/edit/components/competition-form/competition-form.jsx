@@ -36,6 +36,7 @@ export const CompetitionForm = ({ competition }) => {
   const [protocolsIndex, setProtocolsIndex] = useState(0);
   const [schemasIndex, setSchemasIndex] = useState(0);
   const activeType = useSelector(authActiveType);
+  const [coordinatesValid, setCoordinatesValid] = useState(true);
   const [linksValid, setLinksValid] = useState({
     viber: true,
     telegram: true,
@@ -153,6 +154,7 @@ export const CompetitionForm = ({ competition }) => {
                 ...fields,
                 contacts: {
                   ...fields.contacts,
+                  coordinates: coordinatesValid ? fields.contacts.coordinates : '',
                   viberLink: linksValid.viber ? fields.contacts.viberLink : '',
                   whatsAppLink: linksValid.whatsapp ? fields.contacts.whatsAppLink : '',
                   telegramLink: linksValid.telegram ? fields.contacts.telegramLink : '',
@@ -693,12 +695,15 @@ export const CompetitionForm = ({ competition }) => {
               id={12}
               country={fields?.contacts?.country || 'Россия'}
               value={fields?.contacts?.coordinates}
-              onChange={e =>
+              onChange={e => {
+                const { value } = e.target;
+                const pattern = /^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/;
+                setCoordinatesValid(!value || pattern.test(value));
                 setFields({
                   ...fields,
-                  contacts: { ...fields.contacts, coordinates: e.target.value },
-                })
-              }
+                  contacts: { ...fields.contacts, coordinates: value },
+                });
+              }}
               title="Геолокация. Координаты"
               textOpacity={50}
               placeholder="Прикрепить"
