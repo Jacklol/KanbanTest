@@ -386,7 +386,7 @@ export const Calendar = ({
         }
       } else {
         const sportOrPause = dayEvents.find(event => event?.isSportOrPause);
-        if (sportOrPause) return;
+        if (sportOrPause && disabled) return;
       }
 
       if (multiple || isNightTariff) {
@@ -586,7 +586,7 @@ export const Calendar = ({
   const getDayInObjectCalendar = (day, dayNumber, monthNumber, year) => {
     const isCurrentDayDisabled = isDayDisabled(day);
     const onClick = () => handleSelectDate(day.date, isCurrentDayDisabled, day.events);
-    const onIconClick = () => handleSelectDate(day.date, false, day.events);
+    const onIconClick = () => handleSelectDate(day.date, isCurrentDayDisabled, day.events);
     const isWithSportOrPause = isDayWithSportOrPause(day.date);
     return (
       <Day
