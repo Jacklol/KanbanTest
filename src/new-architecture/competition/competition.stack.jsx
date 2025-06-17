@@ -52,12 +52,14 @@ const Stack = () => {
     setData: setCompetition,
     setUpdateFunction: setUpdateCompetitionFunction,
   } = useCompetition();
-  const getData = () =>
+  const getData = () => {
     getCompetition({
-      competitionId: Number.isNaN(window.location.pathname.split('/')[2])
-        ? activeId
-        : window.location.pathname.split('/')[2],
+      competitionId:
+        typeof window.location.pathname.split('/')[2] === 'number'
+          ? window.location.pathname.split('/')[2]
+          : activeId,
     }).then(setCompetition);
+  };
 
   useEffect(() => {
     if (onStack) {
