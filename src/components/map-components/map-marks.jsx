@@ -12,13 +12,13 @@ import defaultMarkGuide from '../../assets/images/placemarks/sport.svg';
 import defaultMarkGuideFav from '../../assets/images/placemarks/sport-fav.svg';
 import { generateIcon } from './generateIcon';
 
-const renderPlacemark = ({ items, getCoords, getId, getName, getIcon, onClick }) =>
+const renderPlacemark = ({ items = [], getCoords, getId, getName, getIcon, onClick }) =>
   items
-    ?.filter(item => {
+    .filter(item => {
       const coords = getCoords(item);
       return !item.deletedAt && coords?.[0] && coords?.[1];
     })
-    ?.map(item => {
+    .map(item => {
       const coords = getCoords(item);
       const id = getId(item);
       const name = getName(item);
