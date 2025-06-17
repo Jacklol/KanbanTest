@@ -41,6 +41,8 @@ import { StateContext } from './state-provider';
 export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
   const { position } = usePosition();
 
+  console.log('selectedItem', selectedItem);
+
   const navigate = useNavigate();
   const [isFiltersSelected, setIsFiltersSelected] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -554,13 +556,13 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
           <div className="search-menu-item-filter-content">
             <p
               style={{
-                width: px(210),
                 fontSize: px(32),
                 lineHeight: px(32),
+                whiteSpace: 'pre-line',
               }}
               className="font-light"
             >
-              {selectedItem?.title}
+              {selectedItem?.title?.replaceAll('\\n', '\n')}
             </p>
             <div className="search-menu-item-filter-horiz-slider">
               <div className="search-menu-item-filter-horiz-slider-data">
