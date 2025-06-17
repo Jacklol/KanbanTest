@@ -171,15 +171,10 @@ export const Tiket = () => {
                   height: px(45),
                   boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.16)',
                   borderRadius: px(15),
+                  paddingLeft: px(4),
                 }}
               >
-                <LogoIcon
-                  style={{
-                    width: px(33.95),
-                    height: px(37.35),
-                    paddingLeft: px(5),
-                  }}
-                />
+                <LogoIcon width={px(26)} height={px(30)} />
               </div>
               <div className="flex flex-col items-end">
                 <p

@@ -1692,7 +1692,7 @@ export const SectorSelection = () => {
             height: px(45),
             borderWidth: px(1),
             borderColor: COLORS.blueVivid,
-            borderRadius: px(5),
+            borderRadius: px(8),
             padding: px(4),
           }}
         >
@@ -1734,7 +1734,13 @@ export const SectorSelection = () => {
           </div>
           <div
             className="text-center"
-            style={{ fontSize: px(7), lineHeight: px(7), marginTop: px(2) }}
+            style={{
+              fontSize: px(7),
+              lineHeight: px(7),
+              marginTop: px(2),
+              opacity: 0.5,
+              fontWeight: 400,
+            }}
           >
             cектор
           </div>
