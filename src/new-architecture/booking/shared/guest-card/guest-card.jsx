@@ -254,7 +254,7 @@ export const GuestCard = ({ reserve, guest }) => {
               >
                 ГАРАНТИИ
               </p>
-              <div className="flex" style={{ gap: px(5), marginBottom: px(42) }}>
+              <div className="flex" style={{ gap: px(5), marginBottom: px(41) }}>
                 {[1, 2, 3, 4, 5, 6].map(item =>
                   item <= countOfGaranties ? (
                     <div

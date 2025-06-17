@@ -183,7 +183,7 @@ export const ReservationStatusCard = ({ reserve }) => {
           </div>
           <p
             style={{
-              marginBottom: px(11),
+              marginBottom: px(9),
               fontSize: px(10),
               lineHeight: px(14),
               color: '#ffffff',
