@@ -55,9 +55,9 @@ const Stack = () => {
   const getData = () => {
     getCompetition({
       competitionId:
-        typeof window.location.pathname.split('/')[2] === 'string'
-          ? activeId
-          : window.location.pathname.split('/')[2],
+        typeof window.location.pathname.split('/')[2] === 'number'
+          ? window.location.pathname.split('/')[2]
+          : activeId,
     }).then(setCompetition);
   };
 
