@@ -20,6 +20,8 @@ export const PreviewPage = () => {
   const { pathname } = useLocation();
   const { id } = useParams();
 
+  console.log('id', id);
+
   const auth = useSelector(authSelector);
   const favouritesCards = useSelector(favouritesSelector);
   const dispatch = useDispatch();
@@ -27,6 +29,8 @@ export const PreviewPage = () => {
   const {
     data: { cabinet },
   } = useCompetition();
+
+  console.log('cabinet', cabinet);
 
   const handleFavourites = () => {
     if (auth) {

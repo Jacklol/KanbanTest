@@ -2,7 +2,7 @@
 export const filtersDataArray = [
   {
     id: 1,
-    title: `Рыбалка.\nОтдых.\nУслуги`,
+    title: `Рыбалка.\nОтдых. Услуги`,
     value: 'object',
     eventType: 'object',
     iconUrl: '/games.svg',
@@ -10,7 +10,7 @@ export const filtersDataArray = [
   },
   {
     id: 2,
-    title: 'Гиды.\nТуры.\nОбучение',
+    title: 'Гиды.\nТуры.Обучение',
     value: 'guide',
     eventType: 'guide',
     iconUrl: '/guide.svg',
