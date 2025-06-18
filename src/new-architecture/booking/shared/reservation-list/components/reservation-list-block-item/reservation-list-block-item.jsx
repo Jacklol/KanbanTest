@@ -50,9 +50,10 @@ export const ReservationListBlockItem = ({ reservation, onClick, style }) => {
           className="font-normal leading-none text-white opacity-50"
           style={{
             fontSize: px(15),
-            marginLeft: px(16),
             marginTop: px(4),
             marginBottom: px(13),
+            marginLeft: 'auto',
+            marginRight: 'auto',
           }}
         >
           сектор

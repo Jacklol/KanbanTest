@@ -1313,10 +1313,8 @@ export const SectorSelection = () => {
   };
 
   const iconMode = useCallback(
-    (colorIcon, opacity, icon) => {
+    (colorIcon, opacity, icon, size) => {
       let sector = null;
-
-      console.log(icon);
 
       if ([null, undefined].includes(selectedSector?.id) === false) {
         sector = filteredSectors.find(item => item?.id === selectedSector?.id);
@@ -1339,8 +1337,8 @@ export const SectorSelection = () => {
       return sector?.place?.includes?.('free') || TypesIcon.FREEZONEICON === icon ? (
         <FreeZoneIcon
           style={{
-            height: px(47),
-            width: px(39),
+            height: px(size || 47),
+            width: px(size || 39),
             color: colorIcon,
           }}
           opacity={opacity}
@@ -1348,8 +1346,8 @@ export const SectorSelection = () => {
       ) : sector?.place?.includes?.('winterFromIce') || TypesIcon.ICEICON === icon ? (
         <IceIcon
           style={{
-            width: px(35),
-            height: px(32),
+            width: px(size || 35),
+            height: px(size || 32),
             color: colorIcon,
           }}
           opacity={opacity}
@@ -1358,16 +1356,16 @@ export const SectorSelection = () => {
         <DinghyIcon
           style={{
             color: colorIcon,
-            width: px(icon ? 40 : 53),
-            height: px(icon ? 30 : 43),
+            width: px(icon ? 40 : size || 53),
+            height: px(icon ? 30 : size ? size - 2 : 43),
           }}
           opacity={opacity}
         />
       ) : sector?.services?.includes?.('boat') || TypesIcon.RENTBOATICON === icon ? (
         <RentBoatIcon
           style={{
-            width: px(icon ? 43 : 53),
-            height: px(icon ? 33 : 43),
+            width: px(icon ? 43 : size || 53),
+            height: px(icon ? 33 : size ? size - 1 : 43),
             color: colorIcon,
           }}
           opacity={opacity}
@@ -1375,8 +1373,8 @@ export const SectorSelection = () => {
       ) : sector?.services?.includes?.('myDinghy') || TypesIcon.SHIPICON === icon ? (
         <BoatIcon
           style={{
-            width: px(53),
-            height: px(43),
+            width: px(size || 53),
+            height: px(size ? size - 4 : 43),
             color: colorIcon,
           }}
           opacity={opacity}
@@ -1384,8 +1382,8 @@ export const SectorSelection = () => {
       ) : sector?.services?.includes?.('dinghy') || TypesIcon.RENTSHIPICON === icon ? (
         <RentDinghyIcon
           style={{
-            width: px(57),
-            height: px(25),
+            width: px(size || 57),
+            height: px(size ? size - 4 : 25),
             color: colorIcon,
           }}
           opacity={opacity}
@@ -1393,8 +1391,8 @@ export const SectorSelection = () => {
       ) : sector?.services?.includes?.('fishMat') || icon === 'FISHMATICON' ? (
         <FishMatIcon
           style={{
-            width: px(icon ? 37 : 41),
-            height: px(icon ? 23 : 27),
+            width: px(icon ? 37 : size || 41),
+            height: px(icon ? 23 : size ? size - 2 : 27),
             color: colorIcon,
           }}
           opacity={opacity}
@@ -1402,8 +1400,8 @@ export const SectorSelection = () => {
       ) : sector?.services?.includes?.('fishingRod') || icon === 'FISHINGRODICON' ? (
         <FishingRodIcon
           style={{
-            width: px(icon ? 23 : 33),
-            height: px(41),
+            width: px(icon ? 23 : size || 33),
+            height: px(size || 41),
             color: colorIcon,
           }}
           opacity={opacity}
@@ -1411,17 +1409,18 @@ export const SectorSelection = () => {
       ) : sector?.services?.includes?.('spinning') || icon === 'SPINNINGICON' ? (
         <SpinningIcon
           style={{
-            width: px(30),
-            height: px(31),
+            width: px(size || 30),
+            height: px(size || 31),
             color: colorIcon,
           }}
           opacity={opacity}
         />
       ) : sector?.services?.includes?.('landingNet') || icon === 'LANDINGNETICON' ? (
         <LandingNetIcon
+          viewBox={size ? '0 0 47 30' : '0 0 47 47'}
           style={{
-            width: px(47),
-            height: px(icon ? 37 : 47),
+            width: px(size || 47),
+            height: px(icon ? 37 : size || 47),
             color: colorIcon,
             marginBottom: icon ? px(-2) : 0,
           }}
@@ -1430,8 +1429,8 @@ export const SectorSelection = () => {
       ) : sector?.services?.includes?.('cage') || icon === 'CAGEICON' ? (
         <CageIcon
           style={{
-            width: px(57),
-            height: px(36),
+            width: px(size || 57),
+            height: px(size ? size - 4 : 36),
             color: colorIcon,
           }}
           opacity={opacity}
@@ -1439,8 +1438,8 @@ export const SectorSelection = () => {
       ) : sector?.services?.includes?.('float') || icon === 'FLOATICON' ? (
         <FloatIcon
           style={{
-            width: px(icon ? 29 : 39),
-            height: px(icon ? 27 : 37),
+            width: px(icon ? 29 : size || 39),
+            height: px(icon ? 27 : size || 37),
             color: colorIcon,
           }}
           opacity={opacity}
@@ -1448,8 +1447,8 @@ export const SectorSelection = () => {
       ) : sector?.services?.includes?.('instructor') || icon === 'INSTRUCTORICON' ? (
         <InstructorIcon
           style={{
-            width: px(54),
-            height: px(37),
+            width: px(size || 54),
+            height: px(size ? size - 3 : 37),
             color: colorIcon,
           }}
           opacity={opacity}
@@ -1457,8 +1456,8 @@ export const SectorSelection = () => {
       ) : sector?.services?.includes?.('grill') || icon === 'GRILLICON' ? (
         <GrillIcon
           style={{
-            width: px(31),
-            height: px(32),
+            width: px(size || 31),
+            height: px(size || 32),
             color: colorIcon,
           }}
           opacity={opacity}
@@ -1466,8 +1465,8 @@ export const SectorSelection = () => {
       ) : sector?.watersideObject?.includes?.('cottage') || icon === 'COTTAGEICON' ? (
         <CottageIcon
           style={{
-            width: px(40),
-            height: px(27),
+            width: px(size || 40),
+            height: px(size ? size - 3 : 27),
             color: colorIcon,
           }}
           opacity={opacity}
@@ -1475,8 +1474,8 @@ export const SectorSelection = () => {
       ) : sector?.watersideObject?.includes?.('bath') || icon === 'BATHICON' ? (
         <BathIcon
           style={{
-            height: px(icon ? 27 : 33),
-            width: px(36),
+            height: px(icon ? 27 : size || 33),
+            width: px(size || 36),
             color: colorIcon,
             marginTop: px(icon ? -4 : 0),
           }}
@@ -1485,8 +1484,8 @@ export const SectorSelection = () => {
       ) : sector?.watersideObject?.includes?.('safari') || icon === 'AWNINGICON' ? (
         <AwningIcon
           style={{
-            width: px(33),
-            height: px(28),
+            width: px(size || 33),
+            height: px(size || 28),
             color: colorIcon,
           }}
         />
@@ -1496,8 +1495,8 @@ export const SectorSelection = () => {
         icon === 'HOUSEOBJECT' ? (
         <HouseIcon
           style={{
-            height: px(31),
-            width: px(27),
+            height: px(size ? size + 2 : 31),
+            width: px(size || 27),
             color: colorIcon,
           }}
           opacity={opacity}
@@ -1505,8 +1504,8 @@ export const SectorSelection = () => {
       ) : sector?.watersideObject?.includes?.('alcove') || icon === 'ALCOVE' ? (
         <AlcoveIcon
           style={{
-            height: px(27),
-            width: px(35),
+            height: px(size || 27),
+            width: px(size || 35),
             color: colorIcon,
           }}
           opacity={opacity}
@@ -1514,8 +1513,8 @@ export const SectorSelection = () => {
       ) : sector?.watersideObject?.includes?.('tent') || icon === 'CANOPY' ? (
         <CanopyIcon
           style={{
-            height: px(27),
-            width: px(35),
+            height: px(size || 27),
+            width: px(size || 35),
             color: colorIcon,
           }}
           opacity={opacity}
@@ -1523,8 +1522,8 @@ export const SectorSelection = () => {
       ) : sector?.watersideObject?.includes?.('hotel') || icon === 'HOTELICON' ? (
         <HotelIcon
           style={{
-            height: px(34.262),
-            width: px(29.446),
+            height: px(size || 34.262),
+            width: px(size || 29.446),
             color: colorIcon,
           }}
           opacity={opacity}
@@ -1532,8 +1531,8 @@ export const SectorSelection = () => {
       ) : sector?.services?.find?.(i => i?.startsWith?.('lure')) || icon === 'LUREICON' ? (
         <LureIcon
           style={{
-            width: px(27),
-            height: px(24),
+            width: px(size || 27),
+            height: px(size || 24),
             color: colorIcon,
           }}
           opacity={opacity}
@@ -1541,8 +1540,8 @@ export const SectorSelection = () => {
       ) : (
         <ShoreIcon
           style={{
-            width: px(31),
-            height: px(29),
+            width: px(size || 31),
+            height: px(size || 29),
             color: colorIcon,
           }}
           opacity={opacity}
@@ -1693,58 +1692,65 @@ export const SectorSelection = () => {
             height: px(45),
             borderWidth: px(1),
             borderColor: COLORS.blueVivid,
-            borderRadius: px(5),
+            borderRadius: px(8),
             padding: px(4),
           }}
         >
           {(multySelectSectors?.length > 1 || multySelectSectorsTime?.length > 1) &&
             renderCounter()}
-          <div
-            className="relative flex justify-between"
-            style={{ height: px(13), marginBottom: px(3) }}
-          >
+          <div style={{ height: px(15), display: 'grid', alignItems: 'center' }}>
             <div
               style={{
-                width: px(3),
-                height: px(3),
-                transform: 'scale(0.5) translate(-210%, 40%)',
+                paddingRight: px(3),
+                display: 'grid',
+                gridTemplateColumns: '1fr max-content',
               }}
             >
-              {iconMode(COLORS.black)}
+              {iconMode(COLORS.black, 0.5, false, 13)}
+              <p
+                className="font-normal opacity-50"
+                style={{
+                  alignSelf: 'flex-end',
+                  color: 'black',
+                  fontSize:
+                    (multySelectSectors?.[0]?.number.length ||
+                      multySelectSectorsTime?.[0]?.number.length ||
+                      selectedSector?.number.length) > 2
+                      ? px(11)
+                      : px(16),
+                  lineHeight:
+                    (multySelectSectors?.[0]?.number.length ||
+                      multySelectSectorsTime?.[0]?.number.length ||
+                      selectedSector?.number.length) > 2
+                      ? px(9)
+                      : px(11),
+                }}
+              >
+                {multySelectSectors?.[0]?.number ||
+                  multySelectSectorsTime?.[0]?.number ||
+                  selectedSector?.number}
+              </p>
             </div>
-            <p
-              className="font-normal opacity-50"
-              style={{
-                color: 'black',
-                fontSize:
-                  (multySelectSectors?.[0]?.number.length ||
-                    multySelectSectorsTime?.[0]?.number.length ||
-                    selectedSector?.number.length) > 2
-                    ? px(11)
-                    : px(16),
-                marginRight: px(-2.5),
-                lineHeight: px(19),
-              }}
-            >
-              {multySelectSectors?.[0]?.number ||
-                multySelectSectorsTime?.[0]?.number ||
-                selectedSector?.number}
-            </p>
           </div>
-          <div className="flex justify-center">
-            <span
-              className="text-center"
-              style={{ fontSize: px(7), height: px(7), marginBottom: px(3) }}
-            >
-              cектор
-            </span>
+          <div
+            className="text-center"
+            style={{
+              fontSize: px(7),
+              lineHeight: px(7),
+              marginTop: px(2),
+              opacity: 0.5,
+              fontWeight: 400,
+            }}
+          >
+            cектор
           </div>
-          <div className="flex justify-center">
-            <span className="text-center font-normal" style={{ fontSize: px(10), height: px(10) }}>
-              {multySelectSectors?.[0]?.price ||
-                multySelectSectorsTime?.[0]?.price ||
-                selectedSector?.price}
-            </span>
+          <div
+            className="text-center font-normal"
+            style={{ fontSize: px(10), lineHeight: px(10), marginTop: px(3) }}
+          >
+            {multySelectSectors?.[0]?.price ||
+              multySelectSectorsTime?.[0]?.price ||
+              selectedSector?.price}
           </div>
         </div>
       );

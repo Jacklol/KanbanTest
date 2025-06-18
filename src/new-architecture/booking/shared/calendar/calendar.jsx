@@ -327,63 +327,66 @@ export const Calendar = ({
         return;
       }
 
-      const sportOrPause = dayEvents.find(
-        event =>
-          pauseSportPageType &&
-          event?.isSportOrPausePage &&
-          event?.type === ReservetionsTypes[pauseSportPageType],
-      );
-      const {
-        startDate: sportOrPauseStartDate,
-        endDate: sportOrPauseEndDate,
-        id: sportOrPauseId,
-        competitionId,
-        type,
-        lastDay,
-        firstDay,
-      } = sportOrPause || {};
-
-      if (isPagePauseOrSport && !sportOrPause && dayEvents.length > 0) return;
-
-      if (sportOrPauseStartDate && sportOrPauseEndDate) {
-        const parsedSportOrPauseStartDate = noTime(new Date(sportOrPauseStartDate));
-        const parsedSportOrPauseEndDate = noTime(new Date(sportOrPauseEndDate));
-        if (startDate && endDate && sportOrPauseId) {
-          const isCurrentSelectedDateIncludeEvent = areIntervalsOverlapping(
-            { start: noTimeStartDate, end: noTimeEndDate },
-            { start: parsedSportOrPauseStartDate, end: addDays(parsedSportOrPauseEndDate, 1) },
-          );
-          if (isCurrentSelectedDateIncludeEvent) {
-            setStartDate(null);
-            setEndDate(null);
-            setIsPauseOrSportSelected(false);
+      if (isPagePauseOrSport) {
+        const sportOrPause = dayEvents.find(
+          event =>
+            pauseSportPageType &&
+            event?.isSportOrPausePage &&
+            event?.type === ReservetionsTypes[pauseSportPageType],
+        );
+        const {
+          startDate: sportOrPauseStartDate,
+          endDate: sportOrPauseEndDate,
+          id: sportOrPauseId,
+          competitionId,
+          type,
+          lastDay,
+          firstDay,
+        } = sportOrPause || {};
+        if (!sportOrPause && dayEvents.length > 0) return;
+        if (sportOrPauseStartDate && sportOrPauseEndDate) {
+          const parsedSportOrPauseStartDate = noTime(new Date(sportOrPauseStartDate));
+          const parsedSportOrPauseEndDate = noTime(new Date(sportOrPauseEndDate));
+          if (startDate && endDate && sportOrPauseId) {
+            const isCurrentSelectedDateIncludeEvent = areIntervalsOverlapping(
+              { start: noTimeStartDate, end: noTimeEndDate },
+              { start: parsedSportOrPauseStartDate, end: addDays(parsedSportOrPauseEndDate, 1) },
+            );
+            if (isCurrentSelectedDateIncludeEvent) {
+              setStartDate(null);
+              setEndDate(null);
+              setIsPauseOrSportSelected(false);
+              setBooking({
+                ...bookingData,
+                competitionData: {},
+              });
+            }
+          } else {
+            setStartDate(parsedSportOrPauseStartDate);
+            setEndDate(addDays(parsedSportOrPauseEndDate, 1));
             setBooking({
               ...bookingData,
-              competitionData: {},
+              competitionData: {
+                ...bookingData.competitionData,
+                id: sportOrPauseId,
+                competitionId,
+                type,
+                lastDay,
+                firstDay,
+                startDate: format(sportOrPauseStartDate, dateFormat),
+                endDate: format(sportOrPauseEndDate, dateFormat),
+              },
             });
+            setIsPauseOrSportSelected(true);
           }
-        } else {
-          setStartDate(parsedSportOrPauseStartDate);
-          setEndDate(addDays(parsedSportOrPauseEndDate, 1));
-          setBooking({
-            ...bookingData,
-            competitionData: {
-              ...bookingData.competitionData,
-              id: sportOrPauseId,
-              competitionId,
-              type,
-              lastDay,
-              firstDay,
-              startDate: format(sportOrPauseStartDate, dateFormat),
-              endDate: format(sportOrPauseEndDate, dateFormat),
-            },
-          });
-          setIsPauseOrSportSelected(true);
+          return;
         }
-        return;
-      }
-      if (isPauseOrSportSelected) {
-        return;
+        if (isPauseOrSportSelected) {
+          return;
+        }
+      } else {
+        const sportOrPause = dayEvents.find(event => event?.isSportOrPause);
+        if (sportOrPause && disabled) return;
       }
 
       if (multiple || isNightTariff) {
@@ -583,7 +586,7 @@ export const Calendar = ({
   const getDayInObjectCalendar = (day, dayNumber, monthNumber, year) => {
     const isCurrentDayDisabled = isDayDisabled(day);
     const onClick = () => handleSelectDate(day.date, isCurrentDayDisabled, day.events);
-    const onIconClick = () => handleSelectDate(day.date, false, day.events);
+    const onIconClick = () => handleSelectDate(day.date, isCurrentDayDisabled, day.events);
     const isWithSportOrPause = isDayWithSportOrPause(day.date);
     return (
       <Day

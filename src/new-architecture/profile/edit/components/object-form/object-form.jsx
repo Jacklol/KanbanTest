@@ -48,6 +48,7 @@ export const ObjectForm = ({ object }) => {
     telegram: true,
     whatsapp: true,
   });
+  const [coordinatesValid, setCoordinatesValid] = useState(true);
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
@@ -149,6 +150,7 @@ export const ObjectForm = ({ object }) => {
         ...fields,
         contacts: {
           ...fields.contacts,
+          coordinates: coordinatesValid ? fields.contacts.coordinates : '',
           viberLink: linksValid.viber ? fields.contacts.viberLink : '',
           whatsAppLink: linksValid.whatsapp ? fields.contacts.whatsAppLink : '',
           telegramLink: linksValid.telegram ? fields.contacts.telegramLink : '',
@@ -756,15 +758,19 @@ export const ObjectForm = ({ object }) => {
               id={12}
               country={fields?.contacts?.country || 'Россия'}
               value={fields?.contacts?.coordinates}
-              onChange={e =>
+              error={!coordinatesValid}
+              onChange={e => {
+                const { value } = e.target;
+                const pattern = /^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/;
+                setCoordinatesValid(!value || pattern.test(value));
                 setFields({
                   ...fields,
-                  contacts: { ...fields.contacts, coordinates: e.target.value },
-                })
-              }
+                  contacts: { ...fields.contacts, coordinates: value },
+                });
+              }}
               title="Геолокация. Координаты"
               textOpacity={50}
-              placeholder="Прикрепить"
+              placeholder="Прикрепить (lat, lng)"
               placeholderOpacity
               bluePlaceholder
             />

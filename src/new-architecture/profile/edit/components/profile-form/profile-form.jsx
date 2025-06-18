@@ -106,6 +106,8 @@ export const ProfileForm = ({ profile }) => {
     })();
   }, [JSON.stringify(fields?.recommends)]);
 
+  console.log('fields', fields);
+
   return (
     <>
       {isLoading && <LoaderComponent />}
