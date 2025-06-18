@@ -179,7 +179,7 @@ export const AccessReservation = () => {
     <main>
       <Header
         style={{ position: 'fixed', top: 0, paddingTop: px(10), marginTop: 0 }}
-        backHandler={() => navigate(`/booking/${object?.id}/sector-selection`)}
+        backHandler={() => navigate(`/booking/${object?.id}/filter`)}
       />
       <div
         style={{
