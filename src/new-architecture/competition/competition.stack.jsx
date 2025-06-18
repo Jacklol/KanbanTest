@@ -46,19 +46,19 @@ const Stack = () => {
   const activeId = useSelector(authActiveIdSelector);
   const location = useLocation();
   const onStack = !!matchRoutes(ROUTES, location);
+  const matches = matchRoutes(ROUTES, location);
+  const routeParams = matches?.[0]?.params;
+  const competitionIdParam = routeParams?.id;
+  const competitionId = competitionIdParam ? Number(competitionIdParam) : activeId;
 
   const {
     data: competitionData,
     setData: setCompetition,
     setUpdateFunction: setUpdateCompetitionFunction,
   } = useCompetition();
+
   const getData = () => {
-    getCompetition({
-      competitionId:
-        typeof window.location.pathname.split('/')[2] === 'number'
-          ? window.location.pathname.split('/')[2]
-          : activeId,
-    }).then(setCompetition);
+    getCompetition({ competitionId }).then(setCompetition);
   };
 
   useEffect(() => {
