@@ -6,14 +6,15 @@ import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { isObject } from 'lodash';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+
+import { authActiveIdSelector } from '@/selectors/auth';
 
 import { Icon } from '../../../shared';
 import { IMPORTANT_RULES_ARRAY } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
-import { useSelector } from 'react-redux';
-import { authActiveIdSelector } from '@/selectors/auth';
 
 export const AccessReservation = () => {
   const location = useLocation();
@@ -167,6 +168,11 @@ export const AccessReservation = () => {
   }, [selectedLocationId, selectedSectorId]);
 
   const disabledButtonSubmit = useMemo(() => {
+    // Owner should always be allowed to submit
+    if (isUserOwnerObject) {
+      return false;
+    }
+
     if (inputValue) {
       if (!selectedAllowanceSectionGroupsId) {
         return false;
@@ -175,7 +181,13 @@ export const AccessReservation = () => {
     }
 
     return !inputValue;
-  }, [selectedAllowanceSectionGroupsId, userHaveClubCart, inputValue, isAllRulesComplies]);
+  }, [
+    isUserOwnerObject,
+    selectedAllowanceSectionGroupsId,
+    userHaveClubCart,
+    inputValue,
+    isAllRulesComplies,
+  ]);
 
   useLayoutEffect(() => {
     // TODO: refactoring set cardHolder to bookingContext on booking page ore service
@@ -366,7 +378,8 @@ export const AccessReservation = () => {
                   style={{
                     fontSize: px(15),
                     fontWeight: 400,
-                    color: el.required && !el.value ? '#FF0A0A' : 'black',
+                    // Do not highlight in red for object owners
+                    color: !isUserOwnerObject && el.required && !el.value ? '#FF0A0A' : 'black',
                   }}
                 >
                   {el.label}
@@ -381,7 +394,8 @@ export const AccessReservation = () => {
                       width: px(17),
                       height: px(17),
                       borderWidth: 1,
-                      borderColor: '#FF0A0A',
+                      // Use black border for object owners
+                      borderColor: !isUserOwnerObject ? '#FF0A0A' : 'black',
                     }}
                   />
                 ) : (
