@@ -11,7 +11,7 @@ export const getClubCardData = (cardHolderId, data, attachmentTypes) => {
     cardIdToShow: cardHolderId?.id || data?.id,
     cardId: cardHolderId?.id || data?.id,
     logoUrl: eventAttachment?.imageUrl || '',
-    cardDiscount: `${cardData?.cardDiscount || ''}%`,
+    cardDiscount: `${cardData?.cardDiscount || 0}%`,
     profileName:
       `${holderProfile?.name || data?.profile?.name || ''} ${holderProfile?.surname || data?.profile?.surname || ''}`.trim(),
     openUntill: cardHolderId?.openUntill || data?.openUntill,

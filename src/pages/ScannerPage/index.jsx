@@ -1,8 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { QrReader } from 'react-qr-reader';
 import { useNavigate } from 'react-router';
 
-import { Button } from '@/components';
+import { Button, TruncatedText } from '@/components';
 import { px } from '@/constants/Px';
 import { BackButton } from '@/new-architecture/shared';
 
@@ -89,32 +89,56 @@ const ScannerPage = () => {
         }}
       />
       {permissionState !== 'granted' && (
-        <div style={{ color: 'red', textAlign: 'center', padding: '1rem' }}>
-          Доступ к камере не предоставлен. Нажмите кнопку ниже, чтобы запросить доступ.
-          <Button
-            type="button"
-            onClick={handleRequestPermission}
-            style={{ display: 'block', margin: '0.5rem auto' }}
+        <div
+          style={{
+            width: px(320),
+            paddingLeft: px(15),
+            paddingRight: px(15),
+          }}
+        >
+          <div
+            style={{
+              paddingTop: px(29),
+              paddingBottom: px(6),
+              fontSize: px(32),
+              lineHeight: px(32),
+            }}
           >
-            Запросить доступ
+            Сканирование <br /> QR-кода билета
+          </div>
+          <TruncatedText
+            data={{
+              textBefore:
+                'Разрешите приложению использовать доступ к камере на этом устройстве, чтобы проверять подлинность',
+              textAfter:
+                'Разрешите приложению использовать доступ к камере на этом устройстве, чтобы проверять подлинность электронных билетов',
+              lines: 3,
+              textLength: 90,
+            }}
+          />
+          <Button
+            onClick={handleRequestPermission}
+            style={{ width: '100%', marginTop: px(123) }}
+            borderRadius={0}
+          >
+            Разрешить
           </Button>
         </div>
       )}
       {permissionState === 'granted' && (
         <QrReader
-          key={readerKey}
-          containerStyle={{ height: '100vh', width: px(320) }}
-          delay={300}
           onResult={handleResult}
-          style={{ width: px(768) }}
           constraints={{ facingMode: 'environment' }}
+          containerStyle={{ width: px(320), height: px(280), padding: 0, margin: 0 }}
+          videoContainerStyle={{ width: px(320), height: px(280), padding: 0, margin: 0 }}
+          videoStyle={{ width: px(320), height: px(280), objectFit: 'cover' }}
         />
       )}
-      {error && (
+      {/* {error && (
         <div style={{ color: 'red', textAlign: 'center', padding: '1rem' }}>
           Нет доступа к камере. Проверьте разрешения в настройках браузера.
         </div>
-      )}
+      )} */}
     </div>
   );
 };
