@@ -12,11 +12,14 @@ import { Icon } from '../../../shared';
 import { IMPORTANT_RULES_ARRAY } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
+import { useSelector } from 'react-redux';
+import { authActiveIdSelector } from '@/selectors/auth';
 
 export const AccessReservation = () => {
   const location = useLocation();
 
   const [userCartHolder, setUserCartHolder] = useState(null);
+  const activeId = useSelector(authActiveIdSelector);
   const [inputValue, setInputValue] = useState(false);
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -49,11 +52,15 @@ export const AccessReservation = () => {
     }
   }, [locations]);
 
+  console.log(object?.ClubCards?.find(item => userCartHolder?.find(el => el.card.id === item.id)));
+
   const userHaveClubCart = useMemo(
     () =>
       isObject(object?.ClubCards?.find(item => userCartHolder?.find(el => el.card.id === item.id))),
     [object, userCartHolder],
   );
+
+  console.log('userHaveClubCart', userHaveClubCart);
 
   const selectedLocations = useMemo(
     () => locations?.find(item => item.id === selectedLocationId),
@@ -111,7 +118,18 @@ export const AccessReservation = () => {
         value: !!sportAchivments?.image?.id,
       },
     ];
-  }, [user, userHaveClubCart]);
+  }, [
+    departure?.images?.length,
+    recommends?.length,
+    selectedLocations?.allowanceSectionGroups,
+    selectedSector?.sectionAllowanceGroupId,
+    sportAchivments?.club?.length,
+    sportAchivments?.image?.id,
+    sportAchivments?.team?.length,
+    userHaveClubCart,
+  ]);
+
+  console.log('userAchivments', userAchivments);
 
   const isAllRulesComplies = useMemo(() => {
     const userAchivmentsFound = userAchivments?.filter(item => item.required === true);
@@ -168,6 +186,11 @@ export const AccessReservation = () => {
       })
         .then(cart => {
           if (cart?.data) {
+            console.log(
+              "cart?.data.filter(item => item?.status === 'ACTIVE')",
+              cart?.data.filter(item => item?.status === 'ACTIVE'),
+            );
+
             setUserCartHolder(cart?.data.filter(item => item?.status === 'ACTIVE'));
           }
         })
@@ -306,7 +329,7 @@ export const AccessReservation = () => {
                 }}
               >
                 Заполнить в Личном кабинете свою
-                {isUserOwnerObject ? (
+                {isUserOwnerObject && object?.id === activeId ? (
                   ' Регистрационную карту'
                 ) : (
                   <Link
@@ -348,9 +371,18 @@ export const AccessReservation = () => {
                 >
                   {el.label}
                 </span>
-                {el.required ? (
+                {el.value ? (
                   <div
                     style={{ width: px(17), height: px(17), backgroundColor: COLORS.blueVivid }}
+                  />
+                ) : el.required ? (
+                  <div
+                    style={{
+                      width: px(17),
+                      height: px(17),
+                      borderWidth: 1,
+                      borderColor: '#FF0A0A',
+                    }}
                   />
                 ) : (
                   <div

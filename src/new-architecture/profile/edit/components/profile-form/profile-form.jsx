@@ -422,6 +422,7 @@ export const ProfileForm = ({ profile }) => {
             }}
           >
             <p
+              id="registration-card"
               className="font-normal"
               style={{
                 fontSize: px(20),
