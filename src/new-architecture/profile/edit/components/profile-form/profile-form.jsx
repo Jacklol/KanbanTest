@@ -55,7 +55,7 @@ export const ProfileForm = ({ profile }) => {
     }
 
     if (state?.navigateBack !== undefined) {
-      navigate(state.navigateBack);
+      navigate(state.navigateBack, { state });
     }
   };
 
@@ -105,8 +105,6 @@ export const ProfileForm = ({ profile }) => {
           ?.catch(() => setRec2Error(true));
     })();
   }, [JSON.stringify(fields?.recommends)]);
-
-  console.log('fields', fields);
 
   return (
     <>
@@ -422,6 +420,7 @@ export const ProfileForm = ({ profile }) => {
             }}
           >
             <p
+              id="registration-card"
               className="font-normal"
               style={{
                 fontSize: px(20),

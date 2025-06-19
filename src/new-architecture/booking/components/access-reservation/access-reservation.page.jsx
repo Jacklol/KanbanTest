@@ -6,7 +6,10 @@ import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { isObject } from 'lodash';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+
+import { authActiveIdSelector } from '@/selectors/auth';
 
 import { Icon } from '../../../shared';
 import { IMPORTANT_RULES_ARRAY } from '../../constants/types';
@@ -17,6 +20,7 @@ export const AccessReservation = () => {
   const location = useLocation();
 
   const [userCartHolder, setUserCartHolder] = useState(null);
+  const activeId = useSelector(authActiveIdSelector);
   const [inputValue, setInputValue] = useState(false);
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -111,7 +115,16 @@ export const AccessReservation = () => {
         value: !!sportAchivments?.image?.id,
       },
     ];
-  }, [user, userHaveClubCart]);
+  }, [
+    departure?.images?.length,
+    recommends?.length,
+    selectedLocations?.allowanceSectionGroups,
+    selectedSector?.sectionAllowanceGroupId,
+    sportAchivments?.club?.length,
+    sportAchivments?.image?.id,
+    sportAchivments?.team?.length,
+    userHaveClubCart,
+  ]);
 
   const isAllRulesComplies = useMemo(() => {
     const userAchivmentsFound = userAchivments?.filter(item => item.required === true);
@@ -153,6 +166,10 @@ export const AccessReservation = () => {
       if (!selectedAllowanceSectionGroupsId) {
         return false;
       }
+      const isUserAdmin = !!user?.EventAdmin.find(
+        adminAccount => adminAccount.adminId === user?.id,
+      );
+      if (isUserOwnerObject || isUserAdmin) return false;
       return !isAllRulesComplies;
     }
 
@@ -168,6 +185,11 @@ export const AccessReservation = () => {
       })
         .then(cart => {
           if (cart?.data) {
+            console.log(
+              "cart?.data.filter(item => item?.status === 'ACTIVE')",
+              cart?.data.filter(item => item?.status === 'ACTIVE'),
+            );
+
             setUserCartHolder(cart?.data.filter(item => item?.status === 'ACTIVE'));
           }
         })
@@ -178,16 +200,28 @@ export const AccessReservation = () => {
   const ownerPaymentLink = localStorage.getItem('ownerPaymentLink');
   const paymentLink = localStorage.getItem('paymentLink');
 
-  const backLocation =
-    ownerPaymentLink || paymentLink
-      ? `/booking/${object?.id}/filter`
-      : `/booking/${object?.id}/sector-selection`;
+  const getBackLocation = id =>
+    ownerPaymentLink || paymentLink ? `/booking/${id}/filter` : `/booking/${id}/sector-selection`;
+
+  const onBackButtonClick = () => {
+    const currentObjectId = object?.id || pathname.split('/')?.[2];
+    if (currentObjectId) {
+      const backLocation = getBackLocation(currentObjectId);
+      navigate(backLocation);
+    }
+  };
+
+  const onSubmit = () => {
+    navigate(`/booking/${object?.id}/bookable-object/preview`, {
+      state: { previewObjectData: location.state?.previewObjectData },
+    });
+  };
 
   return (
     <main>
       <Header
         style={{ position: 'fixed', top: 0, paddingTop: px(10), marginTop: 0 }}
-        backHandler={() => navigate(backLocation)}
+        backHandler={onBackButtonClick}
       />
       <div
         style={{
@@ -306,7 +340,7 @@ export const AccessReservation = () => {
                 }}
               >
                 Заполнить в Личном кабинете свою
-                {isUserOwnerObject ? (
+                {isUserOwnerObject && object?.id === activeId ? (
                   ' Регистрационную карту'
                 ) : (
                   <Link
@@ -318,7 +352,10 @@ export const AccessReservation = () => {
                       lineHeight: px(18),
                     }}
                     to="/profile/edit#registration-card"
-                    state={{ navigateBack: `/booking/${object?.id}/access-reservation` }}
+                    state={{
+                      navigateBack: `/booking/${object?.id}/access-reservation`,
+                      previewObjectData: location.state?.previewObjectData,
+                    }}
                   >
                     Регистрационную карту
                   </Link>
@@ -348,9 +385,18 @@ export const AccessReservation = () => {
                 >
                   {el.label}
                 </span>
-                {el.required ? (
+                {el.value ? (
                   <div
                     style={{ width: px(17), height: px(17), backgroundColor: COLORS.blueVivid }}
+                  />
+                ) : el.required ? (
+                  <div
+                    style={{
+                      width: px(17),
+                      height: px(17),
+                      borderWidth: 1,
+                      borderColor: '#FF0A0A',
+                    }}
                   />
                 ) : (
                   <div
@@ -435,11 +481,7 @@ export const AccessReservation = () => {
             opacity: disabledButtonSubmit ? '50%' : '100%',
           }}
           type="button"
-          onClick={() => {
-            navigate(`/booking/${object?.id}/bookable-object/preview`, {
-              state: { previewObjectData: location.state?.previewObjectData },
-            });
-          }}
+          onClick={onSubmit}
         >
           Согласен
         </button>
