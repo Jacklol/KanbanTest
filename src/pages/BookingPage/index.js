@@ -35,7 +35,7 @@ export const BookingPage = () => {
                 style={{ paddingRight: px(12), paddingLeft: px(12), height: px(50) }}
               >
                 <Icon
-                  type={TypesIcon.REGISTRATION}
+                  type={TypesIcon}
                   width={px(21.66)}
                   height={px(21.66)}
                   viewBox="0 0 21.66 21.66"
