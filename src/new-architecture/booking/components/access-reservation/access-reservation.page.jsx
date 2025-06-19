@@ -175,11 +175,19 @@ export const AccessReservation = () => {
     }
   }, [user]);
 
+  const ownerPaymentLink = localStorage.getItem('ownerPaymentLink');
+  const paymentLink = localStorage.getItem('paymentLink');
+
+  const backLocation =
+    ownerPaymentLink || paymentLink
+      ? `/booking/${object?.id}/filter`
+      : `/booking/${object?.id}/sector-selection`;
+
   return (
     <main>
       <Header
         style={{ position: 'fixed', top: 0, paddingTop: px(10), marginTop: 0 }}
-        backHandler={() => navigate(`/booking/${object?.id}/sector-selection`)}
+        backHandler={() => navigate(backLocation)}
       />
       <div
         style={{
