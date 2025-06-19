@@ -42,6 +42,9 @@ export const AccessReservation = () => {
       localStorage.setItem('selected_location_id', Number(selectedLocationId));
       localStorage.setItem('selected_sector_id', Number(selectedSectorId));
     }
+    if (filterData) {
+      localStorage.setItem('filterData', JSON.stringify(filterData));
+    }
   }, [selectedSectorId, selectedLocationId]);
 
   useLayoutEffect(() => {
@@ -49,9 +52,12 @@ export const AccessReservation = () => {
       setBooking({
         selectedLocationId: Number(localStorage.getItem('selected_location_id')),
         selectedSectorId: Number(localStorage.getItem('selected_sector_id')),
+        filterData: JSON.parse(localStorage.getItem('filterData')),
       });
     }
   }, [locations]);
+
+  console.log('filterData', filterData);
 
   const userHaveClubCart = useMemo(
     () =>
