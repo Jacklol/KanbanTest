@@ -166,6 +166,10 @@ export const AccessReservation = () => {
       if (!selectedAllowanceSectionGroupsId) {
         return false;
       }
+      const isUserAdmin = !!user?.EventAdmin.find(
+        adminAccount => adminAccount.adminId === user?.id,
+      );
+      if (isUserOwnerObject || isUserAdmin) return false;
       return !isAllRulesComplies;
     }
 
