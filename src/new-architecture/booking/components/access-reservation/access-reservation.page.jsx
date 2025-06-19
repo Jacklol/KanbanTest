@@ -6,14 +6,15 @@ import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { isObject } from 'lodash';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+
+import { authActiveIdSelector } from '@/selectors/auth';
 
 import { Icon } from '../../../shared';
 import { IMPORTANT_RULES_ARRAY } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
-import { useSelector } from 'react-redux';
-import { authActiveIdSelector } from '@/selectors/auth';
 
 export const AccessReservation = () => {
   const location = useLocation();
@@ -52,15 +53,11 @@ export const AccessReservation = () => {
     }
   }, [locations]);
 
-  console.log(object?.ClubCards?.find(item => userCartHolder?.find(el => el.card.id === item.id)));
-
   const userHaveClubCart = useMemo(
     () =>
       isObject(object?.ClubCards?.find(item => userCartHolder?.find(el => el.card.id === item.id))),
     [object, userCartHolder],
   );
-
-  console.log('userHaveClubCart', userHaveClubCart);
 
   const selectedLocations = useMemo(
     () => locations?.find(item => item.id === selectedLocationId),
@@ -128,8 +125,6 @@ export const AccessReservation = () => {
     sportAchivments?.team?.length,
     userHaveClubCart,
   ]);
-
-  console.log('userAchivments', userAchivments);
 
   const isAllRulesComplies = useMemo(() => {
     const userAchivmentsFound = userAchivments?.filter(item => item.required === true);
@@ -210,6 +205,12 @@ export const AccessReservation = () => {
       const backLocation = getBackLocation(currentObjectId);
       navigate(backLocation);
     }
+  };
+
+  const onSubmit = () => {
+    navigate(`/booking/${object?.id}/bookable-object/preview`, {
+      state: { previewObjectData: location.state?.previewObjectData },
+    });
   };
 
   return (
@@ -347,7 +348,10 @@ export const AccessReservation = () => {
                       lineHeight: px(18),
                     }}
                     to="/profile/edit#registration-card"
-                    state={{ navigateBack: `/booking/${object?.id}/access-reservation` }}
+                    state={{
+                      navigateBack: `/booking/${object?.id}/access-reservation`,
+                      previewObjectData: location.state?.previewObjectData,
+                    }}
                   >
                     Регистрационную карту
                   </Link>
@@ -473,11 +477,7 @@ export const AccessReservation = () => {
             opacity: disabledButtonSubmit ? '50%' : '100%',
           }}
           type="button"
-          onClick={() => {
-            navigate(`/booking/${object?.id}/bookable-object/preview`, {
-              state: { previewObjectData: location.state?.previewObjectData },
-            });
-          }}
+          onClick={onSubmit}
         >
           Согласен
         </button>
