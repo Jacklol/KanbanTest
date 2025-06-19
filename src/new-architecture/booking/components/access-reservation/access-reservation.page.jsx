@@ -201,16 +201,22 @@ export const AccessReservation = () => {
   const ownerPaymentLink = localStorage.getItem('ownerPaymentLink');
   const paymentLink = localStorage.getItem('paymentLink');
 
-  const backLocation =
-    ownerPaymentLink || paymentLink
-      ? `/booking/${object?.id}/filter`
-      : `/booking/${object?.id}/sector-selection`;
+  const getBackLocation = id =>
+    ownerPaymentLink || paymentLink ? `/booking/${id}/filter` : `/booking/${id}/sector-selection`;
+
+  const onBackButtonClick = () => {
+    const currentObjectId = object?.id || pathname.split('/')?.[2];
+    if (currentObjectId) {
+      const backLocation = getBackLocation(currentObjectId);
+      navigate(backLocation);
+    }
+  };
 
   return (
     <main>
       <Header
         style={{ position: 'fixed', top: 0, paddingTop: px(10), marginTop: 0 }}
-        backHandler={() => navigate(backLocation)}
+        backHandler={onBackButtonClick}
       />
       <div
         style={{
