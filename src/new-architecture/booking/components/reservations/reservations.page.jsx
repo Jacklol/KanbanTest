@@ -563,7 +563,11 @@ export const ReservationPages = () => {
 
       {sortShow && (
         <DraggableModal
-          style={{ overflow: 'auto' }}
+          style={{
+            overflow: 'auto',
+            overscrollBehaviorY: 'contain',
+            WebkitOverflowScrolling: 'touch',
+          }}
           isShowClosePopupLine={false}
           onClose={() => setSortShow(false)}
           isLine={false}
