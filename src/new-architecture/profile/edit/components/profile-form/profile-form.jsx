@@ -71,6 +71,8 @@ export const ProfileForm = ({ profile }) => {
     // await administeredObjectGetProfile();
   };
 
+  console.log('fields', fields);
+
   const navigateBack = async () => {
     if (!isLoading) {
       const data = {
