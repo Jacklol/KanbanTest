@@ -42,6 +42,9 @@ export const AccessReservation = () => {
       localStorage.setItem('selected_location_id', Number(selectedLocationId));
       localStorage.setItem('selected_sector_id', Number(selectedSectorId));
     }
+    if (filterData) {
+      localStorage.setItem('filterData', JSON.stringify(filterData));
+    }
   }, [selectedSectorId, selectedLocationId]);
 
   useLayoutEffect(() => {
@@ -49,19 +52,18 @@ export const AccessReservation = () => {
       setBooking({
         selectedLocationId: Number(localStorage.getItem('selected_location_id')),
         selectedSectorId: Number(localStorage.getItem('selected_sector_id')),
+        filterData: JSON.parse(localStorage.getItem('filterData')),
       });
     }
   }, [locations]);
 
-  console.log(object?.ClubCards?.find(item => userCartHolder?.find(el => el.card.id === item.id)));
+  console.log('filterData', filterData);
 
   const userHaveClubCart = useMemo(
     () =>
       isObject(object?.ClubCards?.find(item => userCartHolder?.find(el => el.card.id === item.id))),
     [object, userCartHolder],
   );
-
-  console.log('userHaveClubCart', userHaveClubCart);
 
   const selectedLocations = useMemo(
     () => locations?.find(item => item.id === selectedLocationId),
@@ -130,8 +132,6 @@ export const AccessReservation = () => {
     userHaveClubCart,
   ]);
 
-  console.log('userAchivments', userAchivments);
-
   const isAllRulesComplies = useMemo(() => {
     const userAchivmentsFound = userAchivments?.filter(item => item.required === true);
     return !userAchivmentsFound?.some(item => item.required !== item.value);
@@ -177,6 +177,10 @@ export const AccessReservation = () => {
       if (!selectedAllowanceSectionGroupsId) {
         return false;
       }
+      const isUserAdmin = !!user?.EventAdmin.find(
+        adminAccount => adminAccount.adminId === user?.id,
+      );
+      if (isUserOwnerObject || isUserAdmin) return false;
       return !isAllRulesComplies;
     }
 
@@ -213,16 +217,28 @@ export const AccessReservation = () => {
   const ownerPaymentLink = localStorage.getItem('ownerPaymentLink');
   const paymentLink = localStorage.getItem('paymentLink');
 
-  const backLocation =
-    ownerPaymentLink || paymentLink
-      ? `/booking/${object?.id}/filter`
-      : `/booking/${object?.id}/sector-selection`;
+  const getBackLocation = id =>
+    ownerPaymentLink || paymentLink ? `/booking/${id}/filter` : `/booking/${id}/sector-selection`;
+
+  const onBackButtonClick = () => {
+    const currentObjectId = object?.id || pathname.split('/')?.[2];
+    if (currentObjectId) {
+      const backLocation = getBackLocation(currentObjectId);
+      navigate(backLocation);
+    }
+  };
+
+  const onSubmit = () => {
+    navigate(`/booking/${object?.id}/bookable-object/preview`, {
+      state: { previewObjectData: location.state?.previewObjectData },
+    });
+  };
 
   return (
     <main>
       <Header
         style={{ position: 'fixed', top: 0, paddingTop: px(10), marginTop: 0 }}
-        backHandler={() => navigate(backLocation)}
+        backHandler={onBackButtonClick}
       />
       <div
         style={{
@@ -353,7 +369,10 @@ export const AccessReservation = () => {
                       lineHeight: px(18),
                     }}
                     to="/profile/edit#registration-card"
-                    state={{ navigateBack: `/booking/${object?.id}/access-reservation` }}
+                    state={{
+                      navigateBack: `/booking/${object?.id}/access-reservation`,
+                      previewObjectData: location.state?.previewObjectData,
+                    }}
                   >
                     Регистрационную карту
                   </Link>
@@ -481,11 +500,7 @@ export const AccessReservation = () => {
             opacity: disabledButtonSubmit ? '50%' : '100%',
           }}
           type="button"
-          onClick={() => {
-            navigate(`/booking/${object?.id}/bookable-object/preview`, {
-              state: { previewObjectData: location.state?.previewObjectData },
-            });
-          }}
+          onClick={onSubmit}
         >
           Согласен
         </button>
