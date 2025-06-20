@@ -57,8 +57,6 @@ export const AccessReservation = () => {
     }
   }, [locations]);
 
-  console.log('filterData', filterData);
-
   const userHaveClubCart = useMemo(
     () =>
       isObject(object?.ClubCards?.find(item => userCartHolder?.find(el => el.card.id === item.id))),
@@ -414,7 +412,7 @@ export const AccessReservation = () => {
                       height: px(17),
                       borderWidth: 1,
                       // Use black border for object owners
-                      borderColor: !isUserOwnerObject ? '#FF0A0A' : 'black',
+                      borderColor: isUserOwnerObject ? 'black' : '#FF0A0A',
                     }}
                   />
                 ) : (

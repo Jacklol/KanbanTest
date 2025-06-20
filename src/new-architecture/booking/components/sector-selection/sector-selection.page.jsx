@@ -1802,6 +1802,7 @@ export const SectorSelection = () => {
     setBooking({
       dataForReservation: data,
     });
+    localStorage.setItem('dataForReservation', JSON.stringify(data));
     localStorage.setItem('ownerPaymentLink', '');
     localStorage.setItem('paymentLink', '');
 
@@ -1858,6 +1859,7 @@ export const SectorSelection = () => {
           } = response;
 
           const accessReservationLocationState = { previewObjectData: responseData };
+          localStorage.setItem('previewObjectDataId', responseData?.id);
 
           navigate(`/booking/${object.id}/access-reservation`, {
             state: accessReservationLocationState,
