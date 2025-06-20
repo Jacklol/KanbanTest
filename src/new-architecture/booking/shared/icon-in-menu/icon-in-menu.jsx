@@ -21,7 +21,7 @@ export const IconInMenu = ({
     (selectedSector && locationSelected?.type === LocationTypes.SERVICE) ||
     locationSelected?.type === LocationTypes.FISHING
   ) {
-    return iconMode(COLORS.white, opacity, true);
+    return iconMode(COLORS.white, opacity, activeFilters[0]);
   }
 
   if (activeFilters && locationSelected?.type === LocationTypes.SERVICE) {
@@ -44,6 +44,18 @@ export const IconInMenu = ({
       : null;
   }
 
+  if (
+    selectedSector?.place?.includes('free') ||
+    multySelectSectors?.some(el => el?.place?.includes('free'))
+  ) {
+    const iconElement = IconsType.FREEZONEICON.icon;
+    return iconElement
+      ? React.cloneElement(iconElement, {
+          style: { ...iconElement.props.style, opacity },
+        })
+      : null;
+  }
+
   if (locationSelected?.type === LocationTypes.FISHING) {
     if (
       ((multySelectSectors?.length > 1 || activeFilters?.length > 1) && !selectedSector) ||
@@ -61,16 +73,6 @@ export const IconInMenu = ({
           height={px(28.63)}
         />
       );
-    }
-
-    if (
-      selectedSector?.place?.includes('free') ||
-      multySelectSectors?.some(el => el?.place?.includes('free'))
-    ) {
-      const iconElement = IconsType.FREEZONEICON.icon;
-      return iconElement
-        ? React.cloneElement(iconElement, { style: { ...iconElement.props.style, opacity } })
-        : null;
     }
 
     if (activeFilters?.length === 1 && !selectedSector) {
