@@ -80,7 +80,15 @@ const handleAchievementData = async (oldField, fields, setFields, id) => {
   const { sportAchivments: oldSportAchivments } = oldField;
   const { sportAchivments: newSportAchivments } = fields;
 
-  if (oldSportAchivments.image && !newSportAchivments.image) {
+  console.log('oldSportAchivments', oldSportAchivments);
+  console.log('newSportAchivments', newSportAchivments);
+  console.log(
+    'oldSportAchivments?.image?.[0].src && !newSportAchivments?.image?.[0].src',
+    oldSportAchivments?.image?.[0].src,
+    !newSportAchivments?.image?.[0].src,
+  );
+
+  if (oldSportAchivments?.image && !newSportAchivments?.image?.[0].src) {
     await deleteImage({ id: oldSportAchivments.imageId });
     setFields(prev => ({
       ...prev,
@@ -104,10 +112,12 @@ const handleAchievementData = async (oldField, fields, setFields, id) => {
 
   setFields(prev => ({
     ...prev,
-    team: response.data?.team,
-    club: response.data?.club,
-    imageId: response.data?.image.id,
-    image: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${response.data?.image?.url}`,
+    sportAchivments: {
+      team: response.data?.team,
+      club: response.data?.club,
+      imageId: response.data?.image.id,
+      image: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${response.data?.image?.url}`,
+    },
   }));
 };
 

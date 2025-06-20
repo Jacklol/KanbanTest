@@ -70,6 +70,12 @@ export const BookableObject = () => {
         ? previewObjectDataLocation
         : null;
 
+  const reservationData =
+    dataForReservation || JSON.parse(localStorage.getItem('dataForReservation')) || {};
+  const reservationId =
+    previewObjectDataState?.id || JSON.parse(localStorage.getItem('previewObjectDataId'));
+  const resultReservationData = { ...reservationData, id: reservationId };
+
   const dataBookable = useMemo(() => {
     const getFormatedTime = (date, tz) => formatWithTz(date, TIME_FORMAT, { timeZone: tz });
 
@@ -469,7 +475,7 @@ export const BookableObject = () => {
       }
     }
 
-    dispatch(setObjectReservation({ ...dataForReservation, id: previewObjectDataState?.id }))
+    dispatch(setObjectReservation(resultReservationData))
       .then(response => {
         const {
           payload: {
