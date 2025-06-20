@@ -423,6 +423,7 @@ export const ProfileForm = ({ profile }) => {
               id="registration-card"
               className="font-normal"
               style={{
+                scrollMarginTop: px(40),
                 fontSize: px(20),
                 lineHeight: px(26),
                 paddingTop: px(29),

@@ -173,6 +173,7 @@ export const Footer = () => {
             <Link
               key={title}
               to={link}
+              state={{ title }}
               style={{ pointerEvents: !content && 'none' }}
               className="notranslate"
             >

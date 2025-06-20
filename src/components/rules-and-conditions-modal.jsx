@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router';
 
 import { BackButton } from '../new-architecture/shared';
 import { parseMarkdown, px } from '../new-architecture/utils';
 
 export const RulesAndConditionsModal = ({ onClose, isOpen }) => {
   const [data, setData] = useState();
+  const location = useLocation();
+  const { title } = location.state || {};
   useEffect(() => {
     if (isOpen) {
       document.documentElement.classList.add('lock');
@@ -19,7 +22,7 @@ export const RulesAndConditionsModal = ({ onClose, isOpen }) => {
     fetch(
       `${
         import.meta.env.VITE_REACT_APP_API_ADMIN
-      }/api/content-pages?populate=deep&filters[title][$eq]=Privacy`,
+      }/api/content-pages?populate=deep&filters[title][$eq]=${title}`,
     )
       .then(response => response.json())
       .then(d => {
