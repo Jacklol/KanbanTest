@@ -11,9 +11,10 @@ export const PrivacyPage = () => {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-  const { pathname } = location;
+  const { pathname, state } = location;
+
+  const { title } = state || {};
   const handleClose = () => {
-    const { state } = location;
     const previousPath = state?.from || '/';
     navigate(previousPath);
   };
@@ -25,7 +26,7 @@ export const PrivacyPage = () => {
   useEffect(() => {
     setIsLoading(true);
     fetch(
-      `${import.meta.env.VITE_REACT_APP_API_ADMIN}/api/content-pages?populate=deep&filters[title][$eq]=Privacy`,
+      `${import.meta.env.VITE_REACT_APP_API_ADMIN}/api/content-pages?populate=deep&filters[title][$eq]=${title}`,
     )
       .then(response => response.json())
       .then(d => {

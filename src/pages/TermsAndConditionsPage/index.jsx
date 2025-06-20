@@ -8,6 +8,8 @@ export const TermsAndConditionsPage = () => {
   const [data, setData] = useState();
   const navigate = useNavigate();
   const { pathname, state } = useLocation();
+  const location = useLocation();
+  const { title } = location.state || {};
   const handleClose = () => {
     const previousPath = state?.from || '/';
     navigate(previousPath);
@@ -21,7 +23,7 @@ export const TermsAndConditionsPage = () => {
     fetch(
       `${
         import.meta.env.VITE_REACT_APP_API_ADMIN
-      }/api/content-pages?populate=deep&filters[title][$eq]=Terms and conditions`,
+      }/api/content-pages?populate=deep&filters[title][$eq]=${title}`,
     )
       .then(response => response.json())
       .then(d => {

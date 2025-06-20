@@ -8,6 +8,9 @@ export const OfUsePage = () => {
   const [data, setData] = useState();
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const location = useLocation();
+  const { title } = location.state || {};
+
   const handleClose = () => {
     navigate(-1);
   };
@@ -20,7 +23,7 @@ export const OfUsePage = () => {
     fetch(
       `${
         import.meta.env.VITE_REACT_APP_API_ADMIN
-      }/api/content-pages?populate=deep&filters[title][$eq]=of Use`,
+      }/api/content-pages?populate=deep&filters[title][$eq]=${title}`,
     )
       .then(response => response.json())
       .then(d => {

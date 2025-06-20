@@ -10,6 +10,7 @@ export const CookiesPage = () => {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  const { title } = location.state || {};
   const { pathname } = location;
   const handleClose = () => {
     const { state } = location;
@@ -26,7 +27,7 @@ export const CookiesPage = () => {
     fetch(
       `${
         import.meta.env.VITE_REACT_APP_API_ADMIN
-      }/api/content-pages?populate=deep&filters[title][$eq]=Cookies`,
+      }/api/content-pages?populate=deep&filters[title][$eq]=${title}`,
     )
       .then(response => response.json())
       .then(d => {

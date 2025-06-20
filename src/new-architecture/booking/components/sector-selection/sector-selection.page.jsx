@@ -219,11 +219,10 @@ export const SectorSelection = () => {
   }, [filterData, selectedSections, selectedLocationId]);
 
   useLayoutEffect(() => {
-    if (!filterData && !selectedSections) {
+    if (!filterData || !selectedSections) {
       const newFilterData = localStorage.getItem('filter_data');
       const newSelectedSections = localStorage.getItem('selected_sections');
       const newSelectedLocationId = localStorage.getItem('selected_location_id');
-      // window.alert(newFilterData);
       if (newFilterData && newSelectedSections) {
         setBooking({
           filterData: JSON.parse(newFilterData),
@@ -283,6 +282,8 @@ export const SectorSelection = () => {
 
   const filteredSectors = useMemo(() => {
     let sectors = [];
+
+    if (!selectedSections) return [];
 
     if (filterData?.activeFilters && !isPagePauseOrSport) {
       /**
@@ -1787,6 +1788,7 @@ export const SectorSelection = () => {
     setBooking({
       dataForReservation: data,
     });
+    localStorage.setItem('dataForReservation', JSON.stringify(data));
     localStorage.setItem('ownerPaymentLink', '');
     localStorage.setItem('paymentLink', '');
 
@@ -1843,6 +1845,7 @@ export const SectorSelection = () => {
           } = response;
 
           const accessReservationLocationState = { previewObjectData: responseData };
+          localStorage.setItem('previewObjectDataId', responseData?.id);
 
           navigate(`/booking/${object.id}/access-reservation`, {
             state: accessReservationLocationState,

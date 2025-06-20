@@ -42,6 +42,9 @@ export const AccessReservation = () => {
       localStorage.setItem('selected_location_id', Number(selectedLocationId));
       localStorage.setItem('selected_sector_id', Number(selectedSectorId));
     }
+    if (filterData) {
+      localStorage.setItem('filterData', JSON.stringify(filterData));
+    }
   }, [selectedSectorId, selectedLocationId]);
 
   useLayoutEffect(() => {
@@ -49,6 +52,7 @@ export const AccessReservation = () => {
       setBooking({
         selectedLocationId: Number(localStorage.getItem('selected_location_id')),
         selectedSectorId: Number(localStorage.getItem('selected_sector_id')),
+        filterData: JSON.parse(localStorage.getItem('filterData')),
       });
     }
   }, [locations]);
@@ -162,6 +166,11 @@ export const AccessReservation = () => {
   }, [selectedLocationId, selectedSectorId]);
 
   const disabledButtonSubmit = useMemo(() => {
+    // Owner should always be allowed to submit
+    if (isUserOwnerObject) {
+      return false;
+    }
+
     if (inputValue) {
       if (!selectedAllowanceSectionGroupsId) {
         return false;
@@ -174,7 +183,13 @@ export const AccessReservation = () => {
     }
 
     return !inputValue;
-  }, [selectedAllowanceSectionGroupsId, userHaveClubCart, inputValue, isAllRulesComplies]);
+  }, [
+    isUserOwnerObject,
+    selectedAllowanceSectionGroupsId,
+    userHaveClubCart,
+    inputValue,
+    isAllRulesComplies,
+  ]);
 
   useLayoutEffect(() => {
     // TODO: refactoring set cardHolder to bookingContext on booking page ore service
@@ -380,7 +395,8 @@ export const AccessReservation = () => {
                   style={{
                     fontSize: px(15),
                     fontWeight: 400,
-                    color: el.required && !el.value ? '#FF0A0A' : 'black',
+                    // Do not highlight in red for object owners
+                    color: !isUserOwnerObject && el.required && !el.value ? '#FF0A0A' : 'black',
                   }}
                 >
                   {el.label}
@@ -395,7 +411,8 @@ export const AccessReservation = () => {
                       width: px(17),
                       height: px(17),
                       borderWidth: 1,
-                      borderColor: '#FF0A0A',
+                      // Use black border for object owners
+                      borderColor: isUserOwnerObject ? 'black' : '#FF0A0A',
                     }}
                   />
                 ) : (

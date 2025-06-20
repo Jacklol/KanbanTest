@@ -31,7 +31,8 @@ export const ProfileForm = ({ profile }) => {
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
   const activeType = useSelector(authActiveType);
-  const { state } = useLocation();
+  const location = useLocation();
+  const { state, hash } = location;
   const { updateFunction: updateProfileFunction } = useProfile();
   const [linksValid, setLinksValid] = useState({
     viber: true,
@@ -71,6 +72,8 @@ export const ProfileForm = ({ profile }) => {
     // await administeredObjectGetProfile();
   };
 
+  console.log('fields', fields);
+
   const navigateBack = async () => {
     if (!isLoading) {
       const data = {
@@ -105,6 +108,19 @@ export const ProfileForm = ({ profile }) => {
           ?.catch(() => setRec2Error(true));
     })();
   }, [JSON.stringify(fields?.recommends)]);
+
+  useEffect(() => {
+    if (!hash) return;
+    const id = hash.replace('#', '');
+    const el = document.getElementById(id);
+    if (el) {
+      setTimeout(() => {
+        const yOffset = -60;
+        const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }, 0);
+    }
+  }, [hash]);
 
   return (
     <>
@@ -423,6 +439,7 @@ export const ProfileForm = ({ profile }) => {
               id="registration-card"
               className="font-normal"
               style={{
+                scrollMarginTop: px(60),
                 fontSize: px(20),
                 lineHeight: px(26),
                 paddingTop: px(29),
