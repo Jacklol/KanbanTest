@@ -1335,20 +1335,23 @@ export const SectorSelection = () => {
         );
       }
 
-      return sector?.place?.includes?.('free') || TypesIcon.FREEZONEICON === icon ? (
+      console.log('icon', icon);
+
+      return sector?.place?.includes?.('free') || icon === 'FREEZONEICON' ? (
         <FreeZoneIcon
           style={{
-            height: px(size || 47),
-            width: px(size || 39),
+            height: px(icon ? 28 : 47),
+            width: px(icon ? 25 : 39),
             color: colorIcon,
           }}
+          color={colorIcon}
           opacity={opacity}
         />
       ) : sector?.place?.includes?.('winterFromIce') || TypesIcon.ICEICON === icon ? (
         <IceIcon
           style={{
-            width: px(size || 35),
-            height: px(size || 32),
+            width: px(icon ? 31 : size || 35),
+            height: px(icon ? 28 : size || 32),
             color: colorIcon,
           }}
           opacity={opacity}
@@ -1489,6 +1492,7 @@ export const SectorSelection = () => {
             height: px(size || 28),
             color: colorIcon,
           }}
+          opacity={opacity}
         />
       ) : sector?.watersideObject?.includes?.('house') ||
         sector?.watersideObject?.includes?.('ecoHouse') ||
@@ -1549,7 +1553,17 @@ export const SectorSelection = () => {
         />
       );
     },
-    [selectedSector, multySelectSectors, selectedTariffType],
+    [
+      selectedSector?.id,
+      multySelectSectors,
+      filterData,
+      selectedTariffType,
+      filteredSectors,
+      selectedSections,
+      locations,
+      selectedLocationId,
+      locationSelected,
+    ],
   );
 
   const scrollCalendarToTop = calendarRef => {
