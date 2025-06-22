@@ -429,19 +429,17 @@ export const AccessReservation = () => {
               </div>
             </div>
           ))}
-          {isAllRulesComplies ? (
-            <p
-              style={{
-                fontSize: px(15),
-                lineHeight: px(18),
-                marginTop: px(filterData?.configTariff?.isCaughtValue ? -2 : 0),
-                marginBottom: px(29),
-              }}
-            >
-              * Красным шрифтом отмечены разделы которые необходимо заполнить, чтобы бронирование
-              стало доступным. Синим цветом отмечены сведения из вашей Регистрационной карты
-            </p>
-          ) : null}
+          <p
+            style={{
+              fontSize: px(15),
+              lineHeight: px(18),
+              marginTop: px(filterData?.configTariff?.isCaughtValue ? -2 : 0),
+              marginBottom: px(29),
+            }}
+          >
+            * Красным шрифтом отмечены разделы которые необходимо заполнить, чтобы бронирование
+            стало доступным. Синим цветом отмечены сведения из вашей Регистрационной карты
+          </p>
         </div>
         {filterData?.configTariff?.isCaughtValue ? (
           <div>
