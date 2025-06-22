@@ -45,6 +45,9 @@ export const AccessReservation = () => {
     if (filterData) {
       localStorage.setItem('filterData', JSON.stringify(filterData));
     }
+    if (locations) {
+      localStorage.setItem('locations', JSON.stringify(locations));
+    }
   }, [selectedSectorId, selectedLocationId]);
 
   useLayoutEffect(() => {
@@ -53,6 +56,7 @@ export const AccessReservation = () => {
         selectedLocationId: Number(localStorage.getItem('selected_location_id')),
         selectedSectorId: Number(localStorage.getItem('selected_sector_id')),
         filterData: JSON.parse(localStorage.getItem('filterData')),
+        locations: JSON.parse(localStorage.getItem('locations')),
       });
     }
   }, [locations]);
@@ -129,6 +133,8 @@ export const AccessReservation = () => {
     sportAchivments?.team?.length,
     userHaveClubCart,
   ]);
+
+  console.log('sas', userAchivments);
 
   const isAllRulesComplies = useMemo(() => {
     const userAchivmentsFound = userAchivments?.filter(item => item.required === true);
