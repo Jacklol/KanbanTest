@@ -564,9 +564,9 @@ export const ReservationPages = () => {
       {sortShow && (
         <DraggableModal
           style={{
-            overflow: 'auto',
             overscrollBehaviorY: 'contain',
             WebkitOverflowScrolling: 'touch',
+            overflowY: 'auto',
           }}
           isShowClosePopupLine={false}
           onClose={() => setSortShow(false)}
@@ -583,7 +583,7 @@ export const ReservationPages = () => {
                 position: 'fixed',
                 top: 0,
                 width: '100%',
-                zIndex: 100,
+                zIndex: 10_000,
               }}
               leftChildElement={
                 <Icon

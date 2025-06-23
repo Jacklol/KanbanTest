@@ -673,11 +673,11 @@ export const ProfileForm = ({ profile }) => {
             >
               <StyledInput
                 title="WhatsApp"
-                placeholder="https://api.whatsapp.com/send?phone=70000000000"
+                placeholder="https://wa.me/74951479784"
                 value={fields?.socials?.whatsupLink}
                 onChange={e => {
                   const { value } = e.target;
-                  const pattern = /^https:\/\/api\.whatsapp\.com\/send\?phone=\d+$/;
+                  const pattern = /^https:\/\/wa\.me\/\d+$/;
                   if (!value || pattern.test(value)) {
                     setLinksValid(prev => ({ ...prev, whatsapp: true }));
                   } else {
@@ -692,7 +692,7 @@ export const ProfileForm = ({ profile }) => {
                 error={!linksValid?.whatsapp}
                 textOpacity={50}
                 placeholderOpacity={50}
-                className="placeholder:text-[9px]"
+                className="placeholder:text-[17px]"
               />
               <StyledInput
                 title="Telegram"
@@ -715,7 +715,7 @@ export const ProfileForm = ({ profile }) => {
                 isMarginBottom
                 textOpacity={50}
                 placeholderOpacity={50}
-                className="placeholder:text-[9px]"
+                className="placeholder:text-[17px]"
               />
               <StyledInput
                 title="Viber"
@@ -738,7 +738,7 @@ export const ProfileForm = ({ profile }) => {
                 error={!linksValid?.viber}
                 textOpacity={50}
                 placeholderOpacity={50}
-                className="placeholder:text-[9px]"
+                className="placeholder:text-[17px]"
               />
             </div>
             <div

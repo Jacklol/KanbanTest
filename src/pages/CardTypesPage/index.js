@@ -136,7 +136,7 @@ export const CardsTypesPage = () => {
                       .sort((a, b) => a.id - b.id)
                       .map(item => (
                         <SwiperSlide key={item?.id} className="swiper-slide">
-                          <div className="flex w-full justify-center" style={{ width: px(142) }}>
+                          <div className="flex w-full justify-center" style={{ width: px(150) }}>
                             <LoyalCard
                               color="#fff"
                               data={{

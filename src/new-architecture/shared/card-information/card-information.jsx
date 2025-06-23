@@ -39,6 +39,8 @@ export const CardInformation = ({
               paddingTop: pdd ? px(22) : px(25),
               paddingBottom: pdd ? px(22) : px(25),
               gap: dropDown && px(10),
+              height: openIndex === index ? 'auto' : px(70),
+              overflow: dropDown ? 'hidden' : 'visible',
             }}
             key={clickable ? el?.drumId : el?.id}
             className={`${
