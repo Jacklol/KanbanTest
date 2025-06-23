@@ -563,150 +563,162 @@ export const ReservationPages = () => {
 
       {sortShow && (
         <DraggableModal
-          style={{
-            overscrollBehaviorY: 'contain',
-            WebkitOverflowScrolling: 'touch',
-            overflowY: 'auto',
-          }}
           isShowClosePopupLine={false}
           onClose={() => setSortShow(false)}
           isLine={false}
         >
-          <div>
-            <BlueBackground />
-            <Header
-              headerTitleText="Бронирования"
-              topMargin={0}
-              topPadding={10}
-              showCrossButton
-              style={{
-                position: 'fixed',
-                top: 0,
-                width: '100%',
-                zIndex: 10_000,
-              }}
-              leftChildElement={
-                <Icon
-                  type={TypesIcon.BOOKING_CHEARE_WT_TEXT_BLACK}
-                  viewBox="0 0 29.1 33.31"
-                  width={px(29.1)}
-                  height={px(33.31)}
-                  fill={COLORS.black}
-                />
-              }
-              showHeaderTitle
-              showLeftIconElement
-              showLeftBackButton={false}
-              backHandler={() => setSortShow(false)}
-            />
-          </div>
           <div
             style={{
-              paddingRight: px(15),
-              paddingLeft: px(15),
-              paddingTop: px(60),
-              paddingBottom: px(20),
+              height: '100vh',
+              overflowY: 'auto',
+              overscrollBehaviorY: 'contain',
+              WebkitOverflowScrolling: 'auto',
             }}
           >
-            <div className="flex justify-center" style={{ marginTop: px(29), marginBottom: px(1) }}>
-              <div
-                style={{ display: 'flex', alignItems: 'center', marginRight: px(10), opacity: 0.5 }}
-              >
-                <Icon
-                  type={TypesIcon.SORT}
-                  viewBox="0 0 24 23.61"
-                  width={px(24)}
-                  height={px(23.61)}
-                  color={COLORS.white}
-                  currentColor={COLORS.white}
-                />
-              </div>
-              <h4
+            <div>
+              <BlueBackground />
+              <Header
+                headerTitleText="Бронирования"
+                topMargin={0}
+                topPadding={10}
+                showCrossButton
                 style={{
-                  fontSize: px(32),
-                  lineHeight: px(32),
-                  color: COLORS.white,
-                  opacity: '50%',
+                  position: 'fixed',
+                  top: 0,
+                  width: '100%',
+                  zIndex: 10_000,
                 }}
-              >
-                Сортировка
-              </h4>
-            </div>
-            {isUserOwnerObject && locations instanceof Object && (
-              <div style={{ marginBottom: px(-9) }}>
-                <Dropdown
-                  listStyle={{ zIndex: 2001 }}
-                  onPointerDown={e => e.stopPropagation()}
-                  open={activeDropdown === 'locations'}
-                  setOpen={value => {
-                    if (value) setActiveDropdown('locations');
-                    else setActiveDropdown(null);
-                  }}
-                  light
-                  items={locationsForDropdown?.map(({ name: label, id: value }) => ({
-                    label,
-                    value,
-                  }))}
-                  value={dropdownValue}
-                  onChange={setDropdownValue}
-                />
-              </div>
-            )}
-
-            <div style={{ marginBottom: px(25) }}>
-              <Dropdown
-                light
-                listStyle={{ zIndex: 2001 }}
-                onPointerDown={e => e.stopPropagation()}
-                open={activeDropdown === 'status'}
-                setOpen={value => {
-                  if (value) setActiveDropdown('status');
-                  else setActiveDropdown(null);
-                }}
-                items={Object.values(ReservationStatusForMenu)
-                  .filter(status => status !== ReservationStatus.REJECTED)
-                  ?.map(value => ({
-                    label: ReservationStatusForMenuTranslate[value],
-                    value,
-                  }))}
-                value={statusDropdownValue}
-                onChange={value => {
-                  setCalendarData({ startDate: null, endDate: null });
-                  setBooking({ reservationStatus: value, groupedByPinReservations: undefined });
-                  setStatusDropdownValue(value);
-                }}
+                leftChildElement={
+                  <Icon
+                    type={TypesIcon.BOOKING_CHEARE_WT_TEXT_BLACK}
+                    viewBox="0 0 29.1 33.31"
+                    width={px(29.1)}
+                    height={px(33.31)}
+                    fill={COLORS.black}
+                  />
+                }
+                showHeaderTitle
+                showLeftIconElement
+                showLeftBackButton={false}
+                backHandler={() => setSortShow(false)}
               />
             </div>
-            <div>
-              {Object.values(SORT_TYPES).map(item => (
+            <div
+              style={{
+                paddingRight: px(15),
+                paddingLeft: px(15),
+                paddingTop: px(60),
+                paddingBottom: px(20),
+              }}
+            >
+              <div
+                className="flex justify-center"
+                style={{ marginTop: px(29), marginBottom: px(1) }}
+              >
                 <div
-                  key={item.value}
-                  className="flex flex-row items-center justify-between"
-                  style={{ marginBottom: px(39), position: 'relative', zIndex: 2000 }}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    marginRight: px(10),
+                    opacity: 0.5,
+                  }}
                 >
-                  <span
-                    style={{
-                      color: COLORS.white,
-                      fontSize: px(20),
-                      opacity: '50%',
-                      fontWeight: 400,
-                    }}
-                  >
-                    {item.label}
-                  </span>
-                  <div style={{ opacity: sortSelectedValue.value === item.value ? 1 : 0.5 }}>
-                    <Checkbox
-                      margin={1}
-                      checked={sortSelectedValue.value === item.value}
-                      value={item.value}
-                      onChange={() => {
-                        setSortSelectedValue(item);
-                        setSortShow(false);
-                      }}
-                    />
-                  </div>
+                  <Icon
+                    type={TypesIcon.SORT}
+                    viewBox="0 0 24 23.61"
+                    width={px(24)}
+                    height={px(23.61)}
+                    color={COLORS.white}
+                    currentColor={COLORS.white}
+                  />
                 </div>
-              ))}
+                <h4
+                  style={{
+                    fontSize: px(32),
+                    lineHeight: px(32),
+                    color: COLORS.white,
+                    opacity: '50%',
+                  }}
+                >
+                  Сортировка
+                </h4>
+              </div>
+              {isUserOwnerObject && locations instanceof Object && (
+                <div style={{ marginBottom: px(-9) }}>
+                  <Dropdown
+                    listStyle={{ zIndex: 2001 }}
+                    onPointerDown={e => e.stopPropagation()}
+                    open={activeDropdown === 'locations'}
+                    setOpen={value => {
+                      if (value) setActiveDropdown('locations');
+                      else setActiveDropdown(null);
+                    }}
+                    light
+                    items={locationsForDropdown?.map(({ name: label, id: value }) => ({
+                      label,
+                      value,
+                    }))}
+                    value={dropdownValue}
+                    onChange={setDropdownValue}
+                  />
+                </div>
+              )}
+
+              <div style={{ marginBottom: px(25) }}>
+                <Dropdown
+                  light
+                  listStyle={{ zIndex: 2001 }}
+                  onPointerDown={e => e.stopPropagation()}
+                  open={activeDropdown === 'status'}
+                  setOpen={value => {
+                    if (value) setActiveDropdown('status');
+                    else setActiveDropdown(null);
+                  }}
+                  items={Object.values(ReservationStatusForMenu)
+                    .filter(status => status !== ReservationStatus.REJECTED)
+                    ?.map(value => ({
+                      label: ReservationStatusForMenuTranslate[value],
+                      value,
+                    }))}
+                  value={statusDropdownValue}
+                  onChange={value => {
+                    setCalendarData({ startDate: null, endDate: null });
+                    setBooking({ reservationStatus: value, groupedByPinReservations: undefined });
+                    setStatusDropdownValue(value);
+                  }}
+                />
+              </div>
+              <div>
+                {Object.values(SORT_TYPES).map(item => (
+                  <div
+                    key={item.value}
+                    className="flex flex-row items-center justify-between"
+                    style={{ marginBottom: px(39), position: 'relative', zIndex: 2000 }}
+                  >
+                    <span
+                      style={{
+                        color: COLORS.white,
+                        fontSize: px(20),
+                        opacity: '50%',
+                        fontWeight: 400,
+                      }}
+                    >
+                      {item.label}
+                    </span>
+                    <div style={{ opacity: sortSelectedValue.value === item.value ? 1 : 0.5 }}>
+                      <Checkbox
+                        margin={1}
+                        checked={sortSelectedValue.value === item.value}
+                        value={item.value}
+                        onChange={() => {
+                          setSortSelectedValue(item);
+                          setSortShow(false);
+                        }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </DraggableModal>
