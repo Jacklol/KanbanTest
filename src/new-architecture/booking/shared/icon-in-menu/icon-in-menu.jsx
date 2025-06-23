@@ -19,29 +19,14 @@ export const IconInMenu = ({
 }) => {
   if (
     (selectedSector && locationSelected?.type === LocationTypes.SERVICE) ||
-    locationSelected?.type === LocationTypes.FISHING
+    locationSelected?.type === LocationTypes.FISHING ||
+    locationSelected?.type === LocationTypes.REST
   ) {
     return iconMode(COLORS.white, opacity, activeFilters[0]);
   }
 
   if (activeFilters && locationSelected?.type === LocationTypes.SERVICE) {
     return iconMode(COLORS.white, opacity, activeFilters[0]);
-  }
-
-  if (
-    activeFilters &&
-    (locationSelected?.type === LocationTypes.REST ||
-      locationSelected?.type === LocationTypes.SERVICE)
-  ) {
-    const iconElement = IconsType[activeFilters[0]]?.icon;
-    return iconElement
-      ? React.cloneElement(iconElement, {
-          style: {
-            ...iconElement.props.style,
-            opacity,
-          },
-        })
-      : null;
   }
 
   if (
