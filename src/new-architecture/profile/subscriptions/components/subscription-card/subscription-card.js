@@ -97,7 +97,7 @@ export const SubscriptionCard = props => {
         }}
         className="flex items-center justify-between"
       >
-        <div style={{ fontSize: px(15) }}>Статус подписки</div>
+        <div style={{ fontSize: px(15), fontWeight: 400 }}>Статус подписки</div>
         <div
           style={{
             fontSize: px(20),
