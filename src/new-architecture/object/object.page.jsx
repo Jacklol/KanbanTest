@@ -355,7 +355,7 @@ export const ObjectPage = () => {
                 </div>
                 <div
                   className="flex items-center justify-center"
-                  style={{ gap: px(10), marginBottom: px(20) }}
+                  style={{ gap: px(10), marginBottom: px(19) }}
                 >
                   <BookingButton
                     onClick={openBooking}
