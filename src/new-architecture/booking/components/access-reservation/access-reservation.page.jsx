@@ -45,6 +45,9 @@ export const AccessReservation = () => {
     if (filterData) {
       localStorage.setItem('filterData', JSON.stringify(filterData));
     }
+    if (locations) {
+      localStorage.setItem('locations', JSON.stringify(locations));
+    }
   }, [selectedSectorId, selectedLocationId]);
 
   useLayoutEffect(() => {
@@ -53,6 +56,7 @@ export const AccessReservation = () => {
         selectedLocationId: Number(localStorage.getItem('selected_location_id')),
         selectedSectorId: Number(localStorage.getItem('selected_sector_id')),
         filterData: JSON.parse(localStorage.getItem('filterData')),
+        locations: JSON.parse(localStorage.getItem('locations')),
       });
     }
   }, [locations]);
@@ -129,6 +133,8 @@ export const AccessReservation = () => {
     sportAchivments?.team?.length,
     userHaveClubCart,
   ]);
+
+  console.log('sas', userAchivments);
 
   const isAllRulesComplies = useMemo(() => {
     const userAchivmentsFound = userAchivments?.filter(item => item.required === true);
@@ -423,19 +429,17 @@ export const AccessReservation = () => {
               </div>
             </div>
           ))}
-          {isAllRulesComplies ? (
-            <p
-              style={{
-                fontSize: px(15),
-                lineHeight: px(18),
-                marginTop: px(filterData?.configTariff?.isCaughtValue ? -2 : 0),
-                marginBottom: px(29),
-              }}
-            >
-              * Красным шрифтом отмечены разделы которые необходимо заполнить, чтобы бронирование
-              стало доступным
-            </p>
-          ) : null}
+          <p
+            style={{
+              fontSize: px(15),
+              lineHeight: px(18),
+              marginTop: px(filterData?.configTariff?.isCaughtValue ? -2 : 0),
+              marginBottom: px(29),
+            }}
+          >
+            * Красным шрифтом отмечены разделы которые необходимо заполнить, чтобы бронирование
+            стало доступным. Синим цветом отмечены сведения из вашей Регистрационной карты
+          </p>
         </div>
         {filterData?.configTariff?.isCaughtValue ? (
           <div>

@@ -45,7 +45,7 @@ const ScannerPage = () => {
     if (navigator.permissions) {
       navigator.permissions.query({ name: 'camera' }).then(perm => {
         setPermissionState(perm.state);
-        perm.onchange = () => setPermissionState(perm.state);
+        perm.addEventListener('change', () => setPermissionState(perm.state));
         if (perm.state === 'granted') {
           requestCamera();
         }
@@ -72,10 +72,10 @@ const ScannerPage = () => {
         setPermissionState('granted');
         setError(null);
         setReaderKey(Date.now());
-        stream.getTracks().forEach(t => t.stop());
+        for (const t of stream.getTracks()) t.stop();
       })
-      .catch(err => {
-        setError(err);
+      .catch(error_ => {
+        setError(error_);
         setPermissionState('denied');
       });
   };
@@ -118,7 +118,15 @@ const ScannerPage = () => {
           />
           <Button
             onClick={handleRequestPermission}
-            style={{ width: '100%', marginTop: px(123) }}
+            style={{
+              width: px(290),
+              position: 'absolute',
+              left: '50%',
+              transform: 'translate(-50%)',
+              marginBottom: 0,
+              marginTop: 0,
+              bottom: px(137.5),
+            }}
             borderRadius={0}
           >
             Разрешить
