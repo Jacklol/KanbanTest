@@ -130,7 +130,7 @@ export const GuidePage = () => {
           )}
 
           <main>
-            <div className="relative" style={{ marginBottom: px(75) }}>
+            <div className="relative" style={{ marginBottom: px(66) }}>
               <div>
                 {cabinet && cabinet?.attachments?.find(image => image.type === 'BANNER') ? (
                   <img
@@ -147,8 +147,10 @@ export const GuidePage = () => {
               <div
                 className="absolute z-10 overflow-hidden bg-white shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
                 style={{
-                  left: `calc(50% - ${px(65)})`,
-                  bottom: `${px(-65)}`,
+                  left: `50%`,
+                  transform: 'translateX(-50%)',
+                  bottom: `${px(-55)}`,
+
                   height: px(130),
                   width: px(130),
                   borderRadius: px(15),
@@ -172,6 +174,7 @@ export const GuidePage = () => {
                 lineHeight: px(26),
                 paddingLeft: px(15),
                 paddingRight: px(15),
+                textAlign: 'center',
               }}
               className="... overflow-hidden text-ellipsis whitespace-nowrap text-center font-normal"
             >

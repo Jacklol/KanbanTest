@@ -234,7 +234,7 @@ export const ObjectPage = () => {
               ) : null}
 
               <main>
-                <div className="relative" style={{ marginBottom: px(75) }}>
+                <div className="relative" style={{ marginBottom: px(66) }}>
                   <div style={{ height: px(183) }}>
                     {object?.EventAttachment &&
                     object?.EventAttachment?.find(item => item.type === attachmentTypes.BANNER)
@@ -253,8 +253,9 @@ export const ObjectPage = () => {
                   <div
                     className="absolute z-10 overflow-hidden bg-white shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
                     style={{
-                      left: `calc(50% - ${px(65)})`,
-                      bottom: `${px(-65)}`,
+                      left: `50%`,
+                      transform: 'translateX(-50%)',
+                      bottom: `${px(-55)}`,
                       height: px(130),
                       width: px(130),
                       borderRadius: px(15),
@@ -293,7 +294,7 @@ export const ObjectPage = () => {
                 </div>
                 <p
                   style={{
-                    marginBottom: px(10),
+                    marginBottom: px(9),
                     gap: px(5),
                     fontSize: px(15),
                     lineHeight: px(20),
