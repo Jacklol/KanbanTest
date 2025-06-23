@@ -685,7 +685,7 @@ export const ObjectForm = ({ object }) => {
               value={fields?.contacts?.whatsAppLink}
               onChange={e => {
                 const { value } = e.target;
-                const pattern = /^https:\/\/api\.whatsapp\.com\/send\?phone=\d+$/;
+                const pattern = /^https:\/\/wa\.me\/\d+$/;
                 if (!value || pattern.test(value)) {
                   setLinksValid(prev => ({ ...prev, whatsapp: true }));
                 } else {
@@ -699,9 +699,9 @@ export const ObjectForm = ({ object }) => {
               error={!linksValid?.whatsapp}
               textOpacity={50}
               title="Ссылка на чат в WhatsApp"
-              placeholder="https://api.whatsapp.com/send?phone=70000000000"
+              placeholder="https://wa.me/74951479784"
               placeholderOpacity
-              className="placeholder:text-[9px]"
+              className="placeholder:text-[17px]"
             />
             <StyledInput
               isBorder
@@ -726,16 +726,16 @@ export const ObjectForm = ({ object }) => {
               textOpacity={50}
               placeholder="https://t.me/username"
               placeholderOpacity
-              className="placeholder:text-[9px]"
+              className="placeholder:text-[17px]"
             />
             <StyledInput
               isBorder
               id={11}
               country={fields?.contacts?.country || 'Россия'}
-              value={fields?.contacts?.viberLink}
+              value={fields?.contacts?.viberLink.replace('https://www.viber.com/', '')}
               onChange={e => {
                 const { value } = e.target;
-                const pattern = /^https:\/\/www\.viber\.com\/viber:\/\/chat\?number=\+\d+$/;
+                const pattern = /^viber:\/\/chat\?number=\+\d+$/;
                 if (!value || pattern.test(value)) {
                   setLinksValid(prev => ({ ...prev, viber: true }));
                 } else {
@@ -743,15 +743,18 @@ export const ObjectForm = ({ object }) => {
                 }
                 setFields({
                   ...fields,
-                  contacts: { ...fields?.contacts, viberLink: value },
+                  contacts: {
+                    ...fields?.contacts,
+                    viberLink: `https://www.viber.com/${value}`,
+                  },
                 });
               }}
               error={!linksValid?.viber}
               title="Ссылка на чат в Viber"
               textOpacity={50}
-              placeholder="https://www.viber.com/viber://chat?number=+70000000000"
+              placeholder="viber://chat?number=+7495..."
               placeholderOpacity
-              className="placeholder:text-[9px]"
+              className="placeholder:text-[17px]"
             />
             <StyledInput
               isBorder

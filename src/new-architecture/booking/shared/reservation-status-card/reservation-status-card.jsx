@@ -420,7 +420,7 @@ export const ReservationStatusCard = ({ reserve }) => {
         <span
           style={{
             fontSize: px(6),
-            lineHeight: px(6),
+            lineHeight: px(11),
             fontWeight: 400,
             color: '#05FCDD',
             opacity: 0.5,
@@ -432,7 +432,7 @@ export const ReservationStatusCard = ({ reserve }) => {
         <span
           style={{
             fontSize: px(6),
-            lineHeight: px(6),
+            lineHeight: px(11),
             fontWeight: 400,
             color: '#05FCDD',
             opacity: 0.5,

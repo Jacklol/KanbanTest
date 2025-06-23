@@ -443,7 +443,7 @@ export const SubscriptionsPage = () => {
             style={{
               fontSize: px(32),
               lineHeight: px(32),
-              paddingTop: px(26),
+              paddingTop: px(27),
               paddingBottom: px(5),
             }}
             className="text-center font-light"
@@ -470,7 +470,7 @@ export const SubscriptionsPage = () => {
               <div
                 className="w-full"
                 style={{
-                  marginBottom: px(20),
+                  marginBottom: px(15),
                 }}
               >
                 <Swiper

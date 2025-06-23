@@ -43,6 +43,8 @@ export const GuideForm = ({ guide }) => {
     whatsapp: true,
   });
 
+  console.log('fields', fields);
+
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
 
@@ -108,6 +110,9 @@ export const GuideForm = ({ guide }) => {
     else await handleAttachments(fields, data, setFields, guide?.id);
   };
 
+  console.log('coordinatesValid', coordinatesValid);
+  console.log('linksValid', linksValid);
+
   return (
     <>
       {isLoading && <LoaderComponent />}
@@ -147,21 +152,27 @@ export const GuideForm = ({ guide }) => {
       <div className="fixed top-0 z-10 w-full bg-[white]">
         <BackButton
           onClick={async () => {
-            if (!isLoading) {
-              setIsLoading(true);
-              await updateGuide(guide, {
-                ...fields,
-                contact: {
-                  ...fields.contact,
-                  coordinates: coordinatesValid ? fields.contacts.coordinates : '',
-                  viberLink: linksValid.viber ? fields.contact.viberLink : '',
-                  whatsAppLink: linksValid.whatsapp ? fields.contact.whatsAppLink : '',
-                  telegramLink: linksValid.telegram ? fields.contact.telegramLink : '',
-                },
-              });
-              await updateProfileFunction();
+            try {
+              if (!isLoading) {
+                setIsLoading(true);
+                await updateGuide(guide, {
+                  ...fields,
+                  contact: {
+                    ...fields.contact,
+                    coordinates: coordinatesValid ? fields.contact.coordinates : '',
+                    viberLink: linksValid.viber ? fields.contact.viberLink : '',
+                    whatsAppLink: linksValid.whatsapp ? fields.contact.whatsAppLink : '',
+                    telegramLink: linksValid.telegram ? fields.contact.telegramLink : '',
+                  },
+                });
+                await updateProfileFunction();
+                setIsLoading(false);
+                navigate(`/user-guide`);
+              }
+            } catch (error) {
+              console.error(error);
+
               setIsLoading(false);
-              navigate(`/user-guide`);
             }
           }}
         />
@@ -566,7 +577,7 @@ export const GuideForm = ({ guide }) => {
               value={fields?.contact?.whatsAppLink}
               onChange={e => {
                 const { value } = e.target;
-                const pattern = /^https:\/\/api\.whatsapp\.com\/send\?phone=\d+$/;
+                const pattern = /^https:\/\/wa\.me\/\d+$/;
                 if (!value || pattern.test(value)) {
                   setLinksValid(prev => ({ ...prev, whatsapp: true }));
                 } else {
@@ -580,9 +591,9 @@ export const GuideForm = ({ guide }) => {
               error={!linksValid?.whatsapp}
               textOpacity={50}
               title="Ссылка на чат в WhatsApp"
-              placeholder="https://api.whatsapp.com/send?phone=70000000000"
+              placeholder="https://wa.me/74951479784"
               placeholderOpacity
-              className="placeholder:text-[9px]"
+              className="placeholder:text-[17px]"
             />
             <StyledInput
               isBorder
@@ -607,16 +618,16 @@ export const GuideForm = ({ guide }) => {
               textOpacity={50}
               placeholder="https://t.me/username"
               placeholderOpacity
-              className="placeholder:text-[9px]"
+              className="placeholder:text-[17px]"
             />
             <StyledInput
               isBorder
               id={11}
               country={fields?.contact?.country || 'Россия'}
-              value={fields?.contact?.viberLink}
+              value={fields?.contact?.viberLink.replace('https://www.viber.com/', '')}
               onChange={e => {
                 const { value } = e.target;
-                const pattern = /^https:\/\/www\.viber\.com\/viber:\/\/chat\?number=\+\d+$/;
+                const pattern = /^viber:\/\/chat\?number=\+\d+$/;
                 if (!value || pattern.test(value)) {
                   setLinksValid(prev => ({ ...prev, viber: true }));
                 } else {
@@ -624,15 +635,15 @@ export const GuideForm = ({ guide }) => {
                 }
                 setFields({
                   ...fields,
-                  contact: { ...fields?.contact, viberLink: value },
+                  contact: { ...fields?.contact, viberLink: `https://www.viber.com/${value}` },
                 });
               }}
               error={!linksValid?.viber}
               title="Ссылка на чат в Viber"
               textOpacity={50}
-              placeholder="https://www.viber.com/viber://chat?number=+70000000000"
+              placeholder="viber://chat?number=+7495..."
               placeholderOpacity
-              className="placeholder:text-[9px]"
+              className="placeholder:text-[17px]"
             />
             <StyledInput
               isBorder

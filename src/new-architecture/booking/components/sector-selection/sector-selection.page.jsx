@@ -1488,7 +1488,7 @@ export const SectorSelection = () => {
       ) : sector?.watersideObject?.includes?.('safari') || icon === 'AWNINGICON' ? (
         <AwningIcon
           style={{
-            width: px(size || 33),
+            width: px(icon ? 32 : size || 33),
             height: px(size || 28),
             color: colorIcon,
           }}
@@ -1500,9 +1500,10 @@ export const SectorSelection = () => {
         icon === 'HOUSEOBJECT' ? (
         <HouseIcon
           style={{
-            height: px(size ? size + 2 : 31),
-            width: px(size || 27),
+            height: px(icon ? 29 : size ? size - 2 : 31),
+            width: px(icon ? 24 : size || 27),
             color: colorIcon,
+            marginTop: px(icon ? -2 : 0),
           }}
           opacity={opacity}
         />
@@ -1674,7 +1675,7 @@ export const SectorSelection = () => {
             height: px(45),
             borderWidth: px(1),
             borderColor: COLORS.blueVivid,
-            borderRadius: px(5),
+            borderRadius: px(8),
             padding: px(4),
           }}
         >
@@ -1761,7 +1762,12 @@ export const SectorSelection = () => {
           </div>
           <div
             className="text-center font-normal"
-            style={{ fontSize: px(10), lineHeight: px(10), marginTop: px(3) }}
+            style={{
+              fontSize: px(10),
+              lineHeight: px(10),
+              marginTop: px(3),
+              color: COLORS.blueVivid,
+            }}
           >
             {multySelectSectors?.[0]?.price ||
               multySelectSectorsTime?.[0]?.price ||
@@ -1771,12 +1777,14 @@ export const SectorSelection = () => {
       );
     }
   }, [
-    selectedSector,
+    multySelectSectors,
+    multySelectSectorsTime,
+    selectedSector?.place,
+    selectedSector?.id,
+    selectedSector?.number,
+    selectedSector?.price,
+    onClickHandlerRightElement,
     iconMode,
-    isHorisontalSectorView,
-    JSON.stringify(multySelectSectors),
-    JSON.stringify(multySelectSectorsTime),
-    sectorsSwiper,
   ]);
 
   const setDataPreview = () => {
