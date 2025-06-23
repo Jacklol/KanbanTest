@@ -173,7 +173,7 @@ export const AccessReservation = () => {
 
   const disabledButtonSubmit = useMemo(() => {
     // Owner should always be allowed to submit
-    if (isUserOwnerObject) {
+    if (isUserOwnerObject && inputValue) {
       return false;
     }
 
