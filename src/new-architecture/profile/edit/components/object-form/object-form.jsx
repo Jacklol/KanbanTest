@@ -701,7 +701,6 @@ export const ObjectForm = ({ object }) => {
               title="Ссылка на чат в WhatsApp"
               placeholder="https://wa.me/74951479784"
               placeholderOpacity
-              className="placeholder:text-[17px]"
             />
             <StyledInput
               isBorder
@@ -726,7 +725,6 @@ export const ObjectForm = ({ object }) => {
               textOpacity={50}
               placeholder="https://t.me/username"
               placeholderOpacity
-              className="placeholder:text-[17px]"
             />
             <StyledInput
               isBorder
@@ -754,7 +752,7 @@ export const ObjectForm = ({ object }) => {
               textOpacity={50}
               placeholder="viber://chat?number=+7495..."
               placeholderOpacity
-              className="placeholder:text-[17px]"
+              className={`placeholder:text-[${px(17)}]`}
             />
             <StyledInput
               isBorder

@@ -692,7 +692,6 @@ export const ProfileForm = ({ profile }) => {
                 error={!linksValid?.whatsapp}
                 textOpacity={50}
                 placeholderOpacity={50}
-                className="placeholder:text-[17px]"
               />
               <StyledInput
                 title="Telegram"
@@ -715,15 +714,14 @@ export const ProfileForm = ({ profile }) => {
                 isMarginBottom
                 textOpacity={50}
                 placeholderOpacity={50}
-                className="placeholder:text-[17px]"
               />
               <StyledInput
                 title="Viber"
-                placeholder="https://www.viber.com/viber://chat?number=+70000000000"
-                value={fields?.socials?.viberLink}
+                placeholder="viber://chat?number=+7495..."
+                value={fields?.socials?.viberLink.replace('https://www.viber.com/', '')}
                 onChange={e => {
                   const { value } = e.target;
-                  const pattern = /^https:\/\/www\.viber\.com\/viber:\/\/chat\?number=\+\d+$/;
+                  const pattern = /^viber:\/\/chat\?number=\+\d+$/;
                   if (!value || pattern.test(value)) {
                     setLinksValid(prev => ({ ...prev, viber: true }));
                   } else {
@@ -738,7 +736,6 @@ export const ProfileForm = ({ profile }) => {
                 error={!linksValid?.viber}
                 textOpacity={50}
                 placeholderOpacity={50}
-                className="placeholder:text-[17px]"
               />
             </div>
             <div

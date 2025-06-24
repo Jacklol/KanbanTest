@@ -638,7 +638,6 @@ export const CompetitionForm = ({ competition }) => {
               title="Ссылка на чат в WhatsApp"
               placeholder="https://wa.me/74951479784"
               placeholderOpacity
-              className="placeholder:text-[17px]"
             />
             <StyledInput
               isBorder
@@ -663,7 +662,6 @@ export const CompetitionForm = ({ competition }) => {
               textOpacity={50}
               placeholder="https://t.me/username"
               placeholderOpacity
-              className="placeholder:text-[17px]"
             />
             <StyledInput
               isBorder
@@ -688,7 +686,6 @@ export const CompetitionForm = ({ competition }) => {
               textOpacity={50}
               placeholder="viber://chat?number=+7495..."
               placeholderOpacity
-              className="placeholder:text-[17px]"
             />
             <StyledInput
               isBorder
