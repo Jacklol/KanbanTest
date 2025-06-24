@@ -125,6 +125,7 @@ const ScannerPage = () => {
               transform: 'translate(-50%)',
               marginBottom: 0,
               marginTop: 0,
+              height: px(60),
               bottom: px(137.5),
             }}
             borderRadius={0}
