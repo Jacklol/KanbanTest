@@ -1,5 +1,6 @@
 /* eslint-disable react/jsx-no-useless-fragment */
 /* eslint-disable no-shadow */
+
 import { throttle } from 'lodash';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -701,6 +702,8 @@ export const ObjectForm = ({ object }) => {
               title="Ссылка на чат в WhatsApp"
               placeholder="https://wa.me/74951479784"
               placeholderOpacity
+              className="dynamic-placeholder"
+              style={{ '--ph-size': px(17) }}
             />
             <StyledInput
               isBorder
@@ -725,6 +728,8 @@ export const ObjectForm = ({ object }) => {
               textOpacity={50}
               placeholder="https://t.me/username"
               placeholderOpacity
+              className="dynamic-placeholder"
+              style={{ '--ph-size': px(17) }}
             />
             <StyledInput
               isBorder
@@ -752,7 +757,8 @@ export const ObjectForm = ({ object }) => {
               textOpacity={50}
               placeholder="viber://chat?number=+7495..."
               placeholderOpacity
-              className={`placeholder:text-[${px(17)}]`}
+              className="dynamic-placeholder"
+              style={{ '--ph-size': px(17) }}
             />
             <StyledInput
               isBorder
