@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import InputMask from 'react-input-mask';
-
+import './styles/input.css';
 import { TypesIcon } from '@/types/TypesIcon';
 
 import { regexEmail } from '../constants/Component';
@@ -238,9 +238,9 @@ export const StyledInput = ({
             fontSize: `${px(20)}`,
             height: `${px(26)}`,
           }}
-          className={`!text-black outline-none ${
+          className={`${className} !text-black outline-none ${
             cursorPointer || readOnly ? 'cursor-pointer' : ''
-          } font-normal focus:outline-none  ${className}  ${
+          } font-normal focus:outline-none   ${
             bluePlaceholder
               ? ''
               : placeholderOpacity

@@ -692,6 +692,8 @@ export const ProfileForm = ({ profile }) => {
                 error={!linksValid?.whatsapp}
                 textOpacity={50}
                 placeholderOpacity={50}
+                className="dynamic-placeholder"
+                style={{ '--ph-size': px(17) }}
               />
               <StyledInput
                 title="Telegram"
@@ -714,6 +716,8 @@ export const ProfileForm = ({ profile }) => {
                 isMarginBottom
                 textOpacity={50}
                 placeholderOpacity={50}
+                className="dynamic-placeholder"
+                style={{ '--ph-size': px(17) }}
               />
               <StyledInput
                 title="Viber"
@@ -736,6 +740,8 @@ export const ProfileForm = ({ profile }) => {
                 error={!linksValid?.viber}
                 textOpacity={50}
                 placeholderOpacity={50}
+                className="dynamic-placeholder"
+                style={{ '--ph-size': px(17) }}
               />
             </div>
             <div
