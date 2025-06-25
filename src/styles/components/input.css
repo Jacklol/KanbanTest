@@ -8,8 +8,8 @@
   border-radius: px(20);
   border: none;
   -webkit-appearance: none;
-     -moz-appearance: none;
-          appearance: none;
+  -moz-appearance: none;
+  appearance: none;
   padding: 0 px(15);
   outline: none;
 }
@@ -114,4 +114,4 @@
 }
 .number input:placeholder-shown {
   font-size: px(20);
-}/*# sourceMappingURL=input.css.map */
+} /*# sourceMappingURL=input.css.map */

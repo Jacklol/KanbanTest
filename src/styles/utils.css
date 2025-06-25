@@ -10,9 +10,10 @@
   --gray-hover: #3d3b3b;
   --green: rgba(57, 202, 36, 0.3);
   --error: #fe0a0a;
-  --font-family-sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-  --font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-family-sans-serif: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+  --font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
 }
 
 .text-white {
@@ -69,6 +70,11 @@
 
 .bg-light-gray {
   background-color: var(--light-gray);
+}
+
+.dynamic-placeholder {
+  font-size: var(--ph-size);
+  color: red;
 }
 
 .text-dark-gray {
@@ -144,7 +150,7 @@ ol[class] {
 
 a:not([class]) {
   -webkit-text-decoration-skip: ink;
-          text-decoration-skip-ink: auto;
+  text-decoration-skip-ink: auto;
 }
 
 img {
@@ -7470,4 +7476,4 @@ strong {
 
 .sticky {
   position: sticky;
-}/*# sourceMappingURL=utils.css.map */
+} /*# sourceMappingURL=utils.css.map */
