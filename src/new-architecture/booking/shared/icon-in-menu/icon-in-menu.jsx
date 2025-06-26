@@ -18,9 +18,10 @@ export const IconInMenu = ({
   opacity,
 }) => {
   if (
-    (selectedSector && locationSelected?.type === LocationTypes.SERVICE) ||
-    locationSelected?.type === LocationTypes.FISHING ||
-    locationSelected?.type === LocationTypes.REST
+    ((selectedSector && locationSelected?.type === LocationTypes.SERVICE) ||
+      locationSelected?.type === LocationTypes.FISHING ||
+      locationSelected?.type === LocationTypes.REST) &&
+    activeFilters
   ) {
     return iconMode(COLORS.white, opacity, activeFilters[0]);
   }
