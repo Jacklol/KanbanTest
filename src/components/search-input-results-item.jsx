@@ -40,11 +40,10 @@ export const SearchInputResultsItem = ({
           activeType="object"
           eventSelectorData={object}
           logo={
-            object?.event_attachments?.find(item => item?.type === attachmentTypes.LOGO)
-              ?.imageUrl ||
+            object?.EventAttachment?.find(item => item?.type === attachmentTypes.LOGO)?.imageUrl ||
             object?.competition_attachments?.find(item => item?.type === attachmentTypes.LOGO)
               ?.url ||
-            object?.guide_attachments?.find(item => item?.type === attachmentTypes.LOGO)?.url
+            object?.attachments?.find(item => item?.type === attachmentTypes.LOGO)?.url
           }
         />
       </div>
