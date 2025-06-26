@@ -376,7 +376,7 @@ export const ReservationStatusCard = ({ reserve }) => {
       <button
         type="button"
         style={{
-          marginBottom: px(43),
+          marginBottom: px(48),
           fontSize: px(15),
           lineHeight: px(20),
           fontWeight: 400,
@@ -411,7 +411,7 @@ export const ReservationStatusCard = ({ reserve }) => {
           marginBottom: px(13),
           fontSize: px(20),
           fontWeight: 400,
-          lineHeight: px(20),
+          lineHeight: px(13),
           color: '#FF0A0A',
           opacity: delayTime ? 1 : 0.3,
         }}
@@ -420,7 +420,7 @@ export const ReservationStatusCard = ({ reserve }) => {
         <span
           style={{
             fontSize: px(6),
-            lineHeight: px(11),
+            lineHeight: px(4),
             fontWeight: 400,
             color: '#05FCDD',
             opacity: 0.5,
@@ -432,7 +432,7 @@ export const ReservationStatusCard = ({ reserve }) => {
         <span
           style={{
             fontSize: px(6),
-            lineHeight: px(11),
+            lineHeight: px(4),
             fontWeight: 400,
             color: '#05FCDD',
             opacity: 0.5,
