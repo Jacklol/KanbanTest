@@ -27,6 +27,8 @@ export const Search = ({
   const dispatch = useDispatch();
   const searchedData = useSelector(sport ? searchCompetitionSelector : searchSelector);
 
+  console.log('searchedData', searchedData);
+
   const clearSearchInput = () => {
     setSearchValue('');
   };
