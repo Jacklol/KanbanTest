@@ -64,6 +64,9 @@ export const RegistrationCardModal = ({
 
     return () => document.documentElement.classList.remove('lock');
   }, [isOpen]);
+
+  console.log('registrationCardData', registrationCardData);
+
   // mapped received information
   const registrationCardInformation = useMemo(
     () => ({
@@ -97,7 +100,11 @@ export const RegistrationCardModal = ({
             images={
               registrationCardInformation?.images.length > 0
                 ? registrationCardInformation?.images
-                    ?.sort((a, b) => a.priority - b.priority)
+                    ?.sort((a, b) => {
+                      if (a.priority === 1 && b.priority !== 1) return -1;
+                      if (a.priority !== 1 && b.priority === 1) return 1;
+                      return a.priority - b.priority;
+                    })
                     ?.map(item => ({
                       type: 'image',
                       src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${item?.url}` || '',
