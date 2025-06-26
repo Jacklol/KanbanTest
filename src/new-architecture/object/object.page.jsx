@@ -235,11 +235,12 @@ export const ObjectPage = () => {
 
               <main>
                 <div className="relative" style={{ marginBottom: px(66) }}>
-                  <div style={{ height: px(183) }}>
+                  <div>
                     {object?.EventAttachment &&
                     object?.EventAttachment?.find(item => item.type === attachmentTypes.BANNER)
                       ?.imageUrl ? (
                       <img
+                        style={{ height: px(183) }}
                         src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
                           object?.EventAttachment?.find(
                             item => item.type === attachmentTypes.BANNER,

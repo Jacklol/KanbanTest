@@ -136,6 +136,7 @@ export const CompetitionPage = () => {
               <div>
                 {cabinet && cabinet?.attachments?.find(image => image.type === 'BANNER') ? (
                   <img
+                    style={{ height: px(183) }}
                     src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
                       cabinet?.attachments?.find(image => image.type === 'BANNER')?.url
                     }`}
