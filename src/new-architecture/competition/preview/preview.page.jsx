@@ -91,7 +91,7 @@ export const PreviewPage = () => {
             <div
               className="overflow-hidden bg-white shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
               style={{
-                marginTop: px(21),
+                marginTop: px(22),
                 marginRight: 'auto',
                 marginLeft: 'auto',
                 height: px(130),
@@ -172,7 +172,7 @@ export const PreviewPage = () => {
                   viewBox="0 0 24.1 26.8"
                 />
               </span>
-              <span style={{ paddingRight: px(5), paddingLeft: px(10) }}>Участвовать</span>
+              <span style={{ paddingRight: px(10), paddingLeft: px(10) }}>Участвовать</span>
             </button>
             <div>
               <CircleButton

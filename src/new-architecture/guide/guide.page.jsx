@@ -139,6 +139,7 @@ export const GuidePage = () => {
                     }`}
                     alt="heroImage"
                     className="w-full"
+                    style={{ height: px(183) }}
                   />
                 ) : (
                   <div style={{ height: px(183), width: '100%' }} />
