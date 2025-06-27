@@ -303,7 +303,7 @@ export const ReservationStatusCard = ({ reserve }) => {
       </p>
       <p
         style={{
-          marginBottom: px(8),
+          marginBottom: px(13),
           fontSize: px(10),
           lineHeight: px(10),
           color: '#ffffff',
@@ -318,7 +318,7 @@ export const ReservationStatusCard = ({ reserve }) => {
           gap: px(6),
           marginBottom: px(13),
           fontSize: px(20),
-          lineHeight: px(20),
+          lineHeight: px(13),
           fontWeight: 400,
           color: '#FF0A0A',
         }}
@@ -327,7 +327,7 @@ export const ReservationStatusCard = ({ reserve }) => {
         <span
           style={{
             fontSize: px(6),
-            lineHeight: px(13),
+            lineHeight: px(4),
             color: '#05FCDD',
             opacity: 0.5,
           }}
@@ -338,7 +338,7 @@ export const ReservationStatusCard = ({ reserve }) => {
         <span
           style={{
             fontSize: px(6),
-            lineHeight: px(13),
+            lineHeight: px(4),
             fontWeight: 400,
             color: '#05FCDD',
             opacity: 0.5,
