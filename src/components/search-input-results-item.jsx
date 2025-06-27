@@ -3,6 +3,7 @@ import { isFunction } from 'lodash';
 import React from 'react';
 import { useNavigate } from 'react-router';
 
+import iconUrl from '/guide.svg';
 import { attachmentTypes } from '@/new-architecture/constants/types';
 
 export const SearchInputResultsItem = ({
@@ -36,16 +37,21 @@ export const SearchInputResultsItem = ({
       aria-hidden
     >
       <div className="search-input-results-item-svg shrink-0">
-        <ImgLogoHeader
-          activeType="object"
-          eventSelectorData={object}
-          logo={
-            object?.EventAttachment?.find(item => item?.type === attachmentTypes.LOGO)?.imageUrl ||
-            object?.competition_attachments?.find(item => item?.type === attachmentTypes.LOGO)
-              ?.url ||
-            object?.attachments?.find(item => item?.type === attachmentTypes.LOGO)?.url
-          }
-        />
+        {type === 'guides' ? (
+          <img src={`${iconUrl}`} alt="icon" />
+        ) : (
+          <ImgLogoHeader
+            activeType="object"
+            eventSelectorData={object}
+            logo={
+              object?.EventAttachment?.find(item => item?.type === attachmentTypes.LOGO)
+                ?.imageUrl ||
+              object?.competition_attachments?.find(item => item?.type === attachmentTypes.LOGO)
+                ?.url ||
+              object?.attachments?.find(item => item?.type === attachmentTypes.LOGO)?.url
+            }
+          />
+        )}
       </div>
       <div className="search-input-results-item-content">
         <h3 className="line-clamp-1">{title}</h3>
