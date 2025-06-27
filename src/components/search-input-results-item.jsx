@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router';
 
 import iconUrl from '/guide.svg';
 import { attachmentTypes } from '@/new-architecture/constants/types';
+import { px } from '@/new-architecture/utils';
 
 export const SearchInputResultsItem = ({
   title,
@@ -16,6 +17,7 @@ export const SearchInputResultsItem = ({
   type,
 }) => {
   const navigate = useNavigate();
+  console.log('type', type);
 
   return (
     <div
@@ -38,7 +40,17 @@ export const SearchInputResultsItem = ({
     >
       <div className="search-input-results-item-svg shrink-0">
         {type === 'guides' ? (
-          <img src={`${iconUrl}`} alt="icon" />
+          <div
+            style={{
+              height: px(40),
+              width: px(40),
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <img style={{ height: px(24), width: px(24) }} src={`${iconUrl}`} alt="icon" />
+          </div>
         ) : (
           <ImgLogoHeader
             activeType="object"
