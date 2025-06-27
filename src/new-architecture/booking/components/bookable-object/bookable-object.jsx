@@ -294,7 +294,7 @@ export const BookableObject = () => {
         await navigator.share({
           title: 'Booking Fishing',
           text: 'Забронированный обьект',
-          url: `booking/${object?.id}/ticket/${ticketId}`,
+          url: `${ticketId}`,
         });
       } catch (error) {
         console.error(error);
