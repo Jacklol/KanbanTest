@@ -184,7 +184,7 @@ export const BookableObject = () => {
         value: prePayCost ?? '-',
       },
       rateType: {
-        title: 'ТАРИФ',
+        title: 'ПЕРИОД',
         value: TarifsTypes[priceRate?.type] ?? '-',
         color: 'white',
       },

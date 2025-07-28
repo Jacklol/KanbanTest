@@ -87,7 +87,11 @@ export const OffersEditPage = () => {
               >
                 <Dropdown
                   key={selectedLocationId}
-                  items={locations?.map(({ name: label, id: value }) => ({ label, value }))}
+                  items={locations?.map(({ name: label, id: value, isVisible }) => ({
+                    label,
+                    value,
+                    isVisible,
+                  }))}
                   // eslint-disable-next-line unicorn/consistent-destructuring
                   value={selectedLocation.id}
                   visibleItemsCount={2}
@@ -182,7 +186,9 @@ export const OffersEditPage = () => {
                   <Checkbox
                     checked={locationCategory === 'FISHING'}
                     onChange={() => {
-                      if (locations?.filter(l => l?.type === 'FISHING')?.length > 0) {
+                      if (
+                        locations?.filter(l => l?.type === 'FISHING' && l?.isVisible)?.length > 0
+                      ) {
                         setProfile({
                           selectedLocationId: locations?.find(l => l?.type === 'FISHING')?.id,
                         });
@@ -365,11 +371,15 @@ export const OffersEditPage = () => {
                 <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
                   <Checkbox
                     checked={locationCategory === 'SERVICE'}
-                    onChange={() =>
-                      setProfile({
-                        selectedLocationId: locations?.find(l => l?.type === 'SERVICE')?.id,
-                      })
-                    }
+                    onChange={() => {
+                      if (
+                        locations?.filter(l => l?.type === 'FISHING' && l?.isVisible)?.length > 0
+                      ) {
+                        setProfile({
+                          selectedLocationId: locations?.find(l => l?.type === 'SERVICE')?.id,
+                        });
+                      }
+                    }}
                   />
                 </div>
               </div>

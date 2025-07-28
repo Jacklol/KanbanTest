@@ -44,7 +44,7 @@ const OfferTile = ({
           const isBlocked = checkIsBlocked(sectionGroup);
           const isOpen = checkIsOpen(sectionGroup);
 
-          return !isBlocked && isOpen;
+          return !isBlocked && isOpen && loc.isVisible;
         }),
     );
   const attachment = object?.EventAttachment?.find(item => item.type === attachmentType);

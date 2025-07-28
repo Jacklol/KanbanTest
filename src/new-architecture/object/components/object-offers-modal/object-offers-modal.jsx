@@ -609,8 +609,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   >
                     <Dropdown
                       key={selectedLocation?.id}
-                      items={locationsSelector?.map(({ name: label, id: value }) => ({
+                      items={locationsSelector?.map(({ name: label, id: value, isVisible }) => ({
                         label,
+                        isVisible,
                         value,
                       }))}
                       value={selectedLocation?.id || locationsSelector[0]}

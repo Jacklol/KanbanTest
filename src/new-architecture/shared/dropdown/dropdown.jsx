@@ -38,9 +38,12 @@ export const Dropdown = ({
     [selectedValue, items],
   );
 
+  console.log('items', items);
+
   const filteredItems = useMemo(
-    () => (items?.length > 0 ? items.filter(i => i?.label !== selectedItem?.label) : []),
-    [items, selectedItem?.label],
+    () =>
+      items?.length > 0 ? items.filter(i => i?.label !== selectedItem?.label && i?.isVisible) : [],
+    [items, selectedItem?.isVisible, selectedItem?.label],
   );
 
   useEffect(() => {

@@ -1,11 +1,13 @@
 /* eslint-disable no-unsafe-optional-chaining */
 // TODO: implement sort by prices
 
+import { sortBySmartNumber } from '@/new-architecture/object/components/object-offers-modal/components/object-offers-sectors/object-offers-sectors';
+
 export const sortOptions = [
   {
     id: 1,
     title: 'По умолчанию',
-    cb: (a, b) => b.id - a.id,
+    cb: sortBySmartNumber,
   },
   {
     id: 2,

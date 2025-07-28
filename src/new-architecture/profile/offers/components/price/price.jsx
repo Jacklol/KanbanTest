@@ -234,7 +234,7 @@ export const Price = ({ locationCategory }) => {
               <Checkbox
                 checked={type === 'FISHING'}
                 onChange={() => {
-                  if (locations?.filter(l => l?.type === 'FISHING')?.length > 0) {
+                  if (locations?.filter(l => l?.type === 'FISHING' && l?.isVisible)?.length > 0) {
                     setType('FISHING');
                     setProfile({
                       selectedLocationId: locations?.find(l => l?.type === 'FISHING')?.id,
@@ -420,10 +420,12 @@ export const Price = ({ locationCategory }) => {
               <Checkbox
                 checked={type === 'SERVICE'}
                 onChange={() => {
-                  setType('SERVICE');
-                  setProfile({
-                    selectedLocationId: locations?.find(l => l?.type === 'SERVICE')?.id,
-                  });
+                  if (locations?.filter(l => l?.type === 'SERVICE' && l?.isVisible)?.length > 0) {
+                    setType('SERVICE');
+                    setProfile({
+                      selectedLocationId: locations?.find(l => l?.type === 'SERVICE')?.id,
+                    });
+                  }
                 }}
               />
             </div>
@@ -441,7 +443,11 @@ export const Price = ({ locationCategory }) => {
           <Dropdown
             visibleItemsCount={2}
             key={selectedLocationId}
-            items={locations?.map(({ name: label, id: value }) => ({ label, value }))}
+            items={locations?.map(({ name: label, id: value, isVisible }) => ({
+              label,
+              value,
+              isVisible,
+            }))}
             value={selectedLocation?.id}
             onChange={id => {
               setProfile({ selectedLocationId: locations?.find(i => i?.id === id)?.id });
