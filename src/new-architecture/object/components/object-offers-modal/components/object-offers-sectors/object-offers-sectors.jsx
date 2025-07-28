@@ -3,6 +3,33 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { px } from '../../../../../utils';
 
+export const sortBySmartNumber = (a, b) => {
+  const getSortKey = val => {
+    const match = val?.match(/^([^\d]+)?(\d+)?(.*)?$/);
+    const prefix = match?.[1] || '';
+    const number = match?.[2] ? Number.parseInt(match[2], 10) : null;
+    const suffix = match?.[3] || '';
+    return { prefix, number, suffix };
+  };
+
+  const aKey = getSortKey(a?.number);
+  const bKey = getSortKey(b?.number);
+
+  console.log('aKey', a, 'bKey', b);
+
+  if (aKey.prefix < bKey.prefix) return -1;
+  if (aKey.prefix > bKey.prefix) return 1;
+
+  if (aKey.number !== null && bKey.number !== null) {
+    if (aKey.number < bKey.number) return -1;
+    if (aKey.number > bKey.number) return 1;
+  }
+
+  return aKey.suffix.localeCompare(bKey.suffix);
+};
+
+export const sortSectors = sectors => [...(sectors ?? [])].sort(sortBySmartNumber);
+
 export const ObjectOffersSectors = ({ sectors, setCurrentSector }) => {
   const [swiper, setSwiper] = useState(null);
 
@@ -21,27 +48,7 @@ export const ObjectOffersSectors = ({ sectors, setCurrentSector }) => {
     }
   };
 
-  const getSortKey = val => {
-    const match = val.match(/^([^\d]+)?(\d+)?(.*)?$/);
-    const prefix = match?.[1] || '';
-    const number = match?.[2] ? Number.parseInt(match[2], 10) : null;
-    const suffix = match?.[3] || '';
-    return { prefix, number, suffix };
-  };
-  const sortedSectors = [...(sectors ?? [])].sort((a, b) => {
-    const aKey = getSortKey(a.number);
-    const bKey = getSortKey(b.number);
-
-    if (aKey.prefix < bKey.prefix) return -1;
-    if (aKey.prefix > bKey.prefix) return 1;
-
-    if (aKey.number !== null && bKey.number !== null) {
-      if (aKey.number < bKey.number) return -1;
-      if (aKey.number > bKey.number) return 1;
-    }
-
-    return aKey.suffix.localeCompare(bKey.suffix);
-  });
+  const sortedSectors = sortSectors(sectors);
 
   return (
     <div className="w-full" style={{ height: px(46) }}>

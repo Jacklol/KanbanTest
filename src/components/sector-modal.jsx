@@ -8,6 +8,7 @@ import { Button, Dropdown } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { ModalHeader } from './modal-header';
+import { sortBySmartNumber } from '@/new-architecture/object/components/object-offers-modal/components/object-offers-sectors/object-offers-sectors';
 
 export const SectorModal = ({
   data,
@@ -108,7 +109,7 @@ export const SectorModal = ({
             }}
             className="flex flex-wrap"
           >
-            {data?.map(item => (
+            {data?.sort(sortBySmartNumber).map(item => (
               <Sector
                 locations={locations}
                 selectedLocationId={selectedLocationId}
