@@ -41,6 +41,10 @@ const SORT_TYPES = {
   SERVICE: { label: 'Только услуги', value: 'service' },
 };
 
+const PAST_SORT_TYPE = {
+  PENALTY: { label: 'Брони со штрафом', value: 'penalty' },
+};
+
 const DefaultDate = {
   year: getYear(new Date()).toString(),
   day: getDate(new Date()).toString(),
@@ -150,6 +154,10 @@ function filterReservations(
 function sortReservations(data, sortSelectedValue) {
   if (!data) return [];
 
+  if (sortSelectedValue.value === PAST_SORT_TYPE.PENALTY.value) {
+    return data.filter(value => value.penalty).sort((a, b) => b.id - a.id);
+  }
+
   if (sortSelectedValue.value === SORT_TYPES.FISHING.value)
     return [...data]
       .filter(value => value.sections?.[0]?.type === LocationTypes.FISHING)
@@ -207,6 +215,7 @@ function sortReservations(data, sortSelectedValue) {
             currentTariffValue = '';
           }
         }
+
         if (!currentPromotion) return false;
 
         const costDiscount =
@@ -689,7 +698,11 @@ export const ReservationPages = () => {
                 />
               </div>
               <div>
-                {Object.values(SORT_TYPES).map(item => (
+                {Object.values(
+                  reservationStatus === ReservationStatusForMenu.PAST
+                    ? Object.assign(SORT_TYPES, PAST_SORT_TYPE)
+                    : SORT_TYPES,
+                ).map(item => (
                   <div
                     key={item.value}
                     className="flex flex-row items-center justify-between"
