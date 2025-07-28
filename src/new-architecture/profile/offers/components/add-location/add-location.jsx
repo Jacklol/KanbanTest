@@ -1,7 +1,10 @@
 /* eslint-disable sonarjs/no-duplicate-string */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
+
+import { Icon } from '@/new-architecture/shared';
+import TypesIcon from '@/types/TypesIcon';
 
 // TODO: move to new arch
 import { createLocation } from '../../../../../actions/location/thunks';
@@ -11,33 +14,97 @@ import { px } from '../../../../../constants/Px';
 import { authSelector } from '../../../../../selectors/auth';
 import { useProfile } from '../../../hooks';
 
-const LocationButton = ({ item, onClick }) => (
-  <button
-    className="location-button"
-    key={item.id}
-    type="button"
-    onClick={onClick}
-    style={{
-      width: px(290),
-      height: px(60),
-      paddingLeft: px(18),
-      paddingRight: px(18),
-      marginBottom: px(10),
-      fontSize: px(20),
-      fontWeight: 400,
-      textAlign: 'left',
-      overflow: 'hidden',
-      display: '-webkit-box',
-      WebkitBoxOrient: 'vertical',
-      WebkitLineClamp: 1,
-      textOverflow: 'ellipsis',
-      whiteSpace: 'normal',
-      lineHeight: px(20),
-    }}
-  >
-    {item.name}
-  </button>
-);
+const LocationButton = ({ item, onClick, dispatch, updateProfile }) => {
+  const inputRef = useRef(null);
+  const [isEdit, setIsEdit] = useState(false);
+  const [inputValue, setInputValue] = useState(item.name);
+
+  const handleSubmitEdit = async () => {
+    await dispatch(
+      createLocation({ name: inputValue, eventId: item.eventId, locationId: item.id }),
+    );
+    await updateProfile();
+  };
+
+  return (
+    <div
+      className="location-button"
+      key={item.id}
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'minmax(0,1fr) max-content max-content',
+        gap: px(10),
+        alignItems: 'center',
+        width: px(290),
+        paddingRight: px(10),
+        marginBottom: px(10),
+        fontSize: px(20),
+        fontWeight: 400,
+
+        lineHeight: px(20),
+      }}
+    >
+      {isEdit ? (
+        <input
+          ref={inputRef}
+          style={{
+            all: 'unset',
+            height: px(60),
+            paddingLeft: px(18),
+          }}
+          value={inputValue}
+          onBlur={() => {
+            setIsEdit(false);
+            handleSubmitEdit();
+          }}
+          placeholder="Название водоёма (пруда)"
+          onChange={e => setInputValue(e.target.value)}
+        />
+      ) : (
+        <button
+          onClick={onClick}
+          type="button"
+          style={{
+            overflow: 'hidden',
+            WebkitBoxOrient: 'vertical',
+            WebkitLineClamp: 1,
+            textOverflow: 'ellipsis',
+            whiteSpace: 'normal',
+            textAlign: 'left',
+            height: px(60),
+            paddingLeft: px(18),
+          }}
+        >
+          {inputValue}
+        </button>
+      )}
+
+      <button type="button">
+        <Icon
+          onClick={() => {
+            setIsEdit(!isEdit);
+            setTimeout(() => {
+              inputRef.current?.focus();
+            }, 0);
+          }}
+          type={TypesIcon.PENSIL}
+          width={px(18.51)}
+          height={px(23.873)}
+          viewBox="0 0 18.51 23.873"
+          fill="#0A84FE"
+        />
+      </button>
+      <button type="button">
+        <Icon
+          type={TypesIcon.EYECLOSE}
+          width={px(26.47)}
+          height={px(16.87)}
+          viewBox="0 0 26.47 18.5"
+        />
+      </button>
+    </div>
+  );
+};
 
 export const AddLocation = ({ onClose }) => {
   const navigate = useNavigate();
@@ -60,9 +127,7 @@ export const AddLocation = ({ onClose }) => {
     if (e.key === 'Enter') {
       const create = async () => {
         setIsLoading(true);
-        const creation = await dispatch(
-          createLocation({ name: locationTitle, eventId: object?.id }),
-        );
+        await dispatch(createLocation({ name: locationTitle, eventId: object?.id }));
         await updateProfile();
         setIsLoading(false);
       };
@@ -129,6 +194,15 @@ export const AddLocation = ({ onClose }) => {
           {locations?.map(item => (
             <LocationButton key={item.id} item={item} onClick={() => handleButtonClick(item)} />
           ))}
+          <button type="button">
+            <Icon
+              type={TypesIcon.DOTS}
+              width={px(28)}
+              height={px(8)}
+              viewBox="0 0 28 6"
+              className="opacity-30 [&_*]:!fill-[#000000] [&_*]:!stroke-[#000000] "
+            />
+          </button>
         </div>
       </div>
     </>
