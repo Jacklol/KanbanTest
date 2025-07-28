@@ -60,7 +60,7 @@ export const BookingPage = () => {
 
   const defaultDropdownElement = useMemo(
     () =>
-      locations?.find(item => item.type === 'FISHING')?.id ||
+      locations?.find(item => item.type === 'FISHING' && item?.isVisible)?.id ||
       locations?.find(item => item.type === 'REST')?.id,
     [locations],
   );
@@ -77,7 +77,7 @@ export const BookingPage = () => {
         return false;
       }
 
-      if (locationsFound?.sections?.length <= 0) {
+      if (locationsFound?.sections?.length <= 0 || !locationsFound?.isVisible) {
         return true;
       }
 
@@ -459,9 +459,10 @@ export const BookingPage = () => {
             <Dropdown
               light
               opacity={50}
-              items={locations?.map(({ name: label, id: value }) => ({
+              items={locations?.map(({ name: label, id: value, isVisible }) => ({
                 label,
                 value,
+                isVisible,
               }))}
               value={selectedLocationId}
               onChange={val => {

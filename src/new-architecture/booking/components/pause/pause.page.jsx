@@ -188,9 +188,10 @@ export const PauseSportPage = () => {
     if (competitions) {
       return [
         { label: 'Нет в списке', value: null },
-        ...competitions.map(({ name: label, id: value }) => ({
+        ...competitions.map(({ name: label, id: value, isVisible }) => ({
           label,
           value,
+          isVisible,
         })),
       ];
     }

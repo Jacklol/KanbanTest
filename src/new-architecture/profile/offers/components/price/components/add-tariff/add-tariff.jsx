@@ -91,7 +91,7 @@ export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
               <Dropdown
                 items={locations
                   ?.filter(location => location.type === 'FISHING')
-                  ?.map(({ name: label, id: value }) => ({ label, value }))}
+                  ?.map(({ name: label, id: value, isVisible }) => ({ label, value, isVisible }))}
                 // eslint-disable-next-line unicorn/consistent-destructuring
                 value={loc}
                 onChange={id => {

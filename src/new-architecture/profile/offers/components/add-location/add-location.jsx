@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
+import { editLocation } from '@/actions/location/thunks/edit-location';
 import { Icon } from '@/new-architecture/shared';
 import TypesIcon from '@/types/TypesIcon';
 
@@ -19,10 +20,17 @@ const LocationButton = ({ item, onClick, dispatch, updateProfile }) => {
   const [isEdit, setIsEdit] = useState(false);
   const [inputValue, setInputValue] = useState(item.name);
 
-  const handleSubmitEdit = async () => {
+  const nonEditableField = 'Общая территория';
+
+  const handleSubmitEdit = async isVisible => {
     await dispatch(
-      createLocation({ name: inputValue, eventId: item.eventId, locationId: item.id }),
+      editLocation({
+        name: inputValue,
+        locationId: item.id,
+        isVisible: isVisible ?? item.isVisible,
+      }),
     );
+
     await updateProfile();
   };
 
@@ -62,14 +70,13 @@ const LocationButton = ({ item, onClick, dispatch, updateProfile }) => {
         />
       ) : (
         <button
-          onClick={onClick}
+          onClick={item?.isVisible && onClick}
           type="button"
           style={{
             overflow: 'hidden',
             WebkitBoxOrient: 'vertical',
-            WebkitLineClamp: 1,
             textOverflow: 'ellipsis',
-            whiteSpace: 'normal',
+            whiteSpace: 'nowrap',
             textAlign: 'left',
             height: px(60),
             paddingLeft: px(18),
@@ -78,30 +85,38 @@ const LocationButton = ({ item, onClick, dispatch, updateProfile }) => {
           {inputValue}
         </button>
       )}
-
-      <button type="button">
-        <Icon
-          onClick={() => {
-            setIsEdit(!isEdit);
-            setTimeout(() => {
-              inputRef.current?.focus();
-            }, 0);
-          }}
-          type={TypesIcon.PENSIL}
-          width={px(18.51)}
-          height={px(23.873)}
-          viewBox="0 0 18.51 23.873"
-          fill="#0A84FE"
-        />
-      </button>
-      <button type="button">
-        <Icon
-          type={TypesIcon.EYECLOSE}
-          width={px(26.47)}
-          height={px(16.87)}
-          viewBox="0 0 26.47 18.5"
-        />
-      </button>
+      {item?.name !== nonEditableField && (
+        <>
+          <button type="button" style={{ height: px(60) }}>
+            <Icon
+              onClick={() => {
+                setIsEdit(!isEdit);
+                setTimeout(() => {
+                  inputRef.current?.focus();
+                }, 0);
+              }}
+              type={TypesIcon.PENSIL}
+              width={px(18.51)}
+              height={px(23.873)}
+              viewBox="0 0 18.51 23.873"
+              fill="#0A84FE"
+            />
+          </button>
+          <button
+            onClick={() => handleSubmitEdit(!item?.isVisible)}
+            style={{ color: '#0A84FE', height: px(60) }}
+            type="button"
+          >
+            <Icon
+              type={item?.isVisible ? TypesIcon.EYECLOSE : TypesIcon.EYEOPEN}
+              width={px(26.47)}
+              height={px(16.87)}
+              viewBox="0 0 26.47 18.5"
+              fill="#0A84FE"
+            />
+          </button>
+        </>
+      )}
     </div>
   );
 };
@@ -110,6 +125,7 @@ export const AddLocation = ({ onClose }) => {
   const navigate = useNavigate();
   const auth = useSelector(authSelector);
   const [isLoading, setIsLoading] = useState(false);
+  const [showHiddenLocations, setShowHiddenLocations] = useState(false);
 
   const [locationTitle, setLocationTitle] = useState('');
   const dispatch = useDispatch();
@@ -151,6 +167,9 @@ export const AddLocation = ({ onClose }) => {
     return () => document.documentElement.classList.remove('lock');
   }, []);
 
+  const hiddenLocations = locations?.filter(item => !item.isVisible);
+  const visibleLocations = locations?.filter(item => item.isVisible);
+
   return (
     <>
       {isLoading && <LoaderComponent />}
@@ -191,18 +210,42 @@ export const AddLocation = ({ onClose }) => {
               onKeyDown={e => handleKeyPress(e)}
             />
           </div>
-          {locations?.map(item => (
-            <LocationButton key={item.id} item={item} onClick={() => handleButtonClick(item)} />
-          ))}
-          <button type="button">
-            <Icon
-              type={TypesIcon.DOTS}
-              width={px(28)}
-              height={px(8)}
-              viewBox="0 0 28 6"
-              className="opacity-30 [&_*]:!fill-[#000000] [&_*]:!stroke-[#000000] "
+          {visibleLocations?.map(item => (
+            <LocationButton
+              dispatch={dispatch}
+              updateProfile={updateProfile}
+              key={item.id}
+              item={item}
+              onClick={() => handleButtonClick(item)}
             />
-          </button>
+          ))}
+          {hiddenLocations.length > 0 && (
+            <button
+              onClick={() => {
+                setShowHiddenLocations(value => !value);
+              }}
+              style={{ marginBottom: px(10) }}
+              type="button"
+            >
+              <Icon
+                type={TypesIcon.DOTS}
+                width={px(28)}
+                height={px(8)}
+                viewBox="0 0 28 6"
+                className="opacity-30 [&_*]:!fill-[#000000] [&_*]:!stroke-[#000000] "
+              />
+            </button>
+          )}
+          {showHiddenLocations &&
+            hiddenLocations?.map(item => (
+              <LocationButton
+                dispatch={dispatch}
+                updateProfile={updateProfile}
+                key={item.id}
+                item={item}
+                onClick={() => handleButtonClick(item)}
+              />
+            ))}
         </div>
       </div>
     </>

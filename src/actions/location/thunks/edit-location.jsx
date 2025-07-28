@@ -5,7 +5,7 @@ import { createRequest } from '../../../helpers/api/createRequest';
 
 export const EDIT_LOCATION = 'location/editLocation';
 
-export const createLocation = createAsyncThunk(
+export const editLocation = createAsyncThunk(
   EDIT_LOCATION,
   createRequest({
     type: EDIT_LOCATION,

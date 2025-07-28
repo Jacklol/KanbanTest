@@ -95,7 +95,11 @@ export const SectorModal = ({
         >
           <Dropdown
             visibleItemsCount={2}
-            items={locations?.map(({ name: label, id: value }) => ({ label, value }))}
+            items={locations?.map(({ name: label, id: value, isVisible }) => ({
+              label,
+              value,
+              isVisible,
+            }))}
             value={selectedLocation?.id}
             onChange={id => {
               setProfile({ selectedLocationId: locations?.find(i => i?.id === id)?.id });

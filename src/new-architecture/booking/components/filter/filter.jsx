@@ -489,9 +489,10 @@ export const Filter = () => {
           )}
           <Dropdown
             light
-            items={locations?.map(({ name: label, id: value }) => ({
+            items={locations?.map(({ name: label, id: value, isVisible }) => ({
               label,
               value,
+              isVisible,
             }))}
             opacity={50}
             value={selectedLocationId}

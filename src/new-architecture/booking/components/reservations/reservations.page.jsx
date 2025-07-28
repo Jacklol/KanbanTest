@@ -663,8 +663,9 @@ export const ReservationPages = () => {
                       else setActiveDropdown(null);
                     }}
                     light
-                    items={locationsForDropdown?.map(({ name: label, id: value }) => ({
+                    items={locationsForDropdown?.map(({ name: label, id: value, isVisible }) => ({
                       label,
+                      isVisible,
                       value,
                     }))}
                     value={dropdownValue}
