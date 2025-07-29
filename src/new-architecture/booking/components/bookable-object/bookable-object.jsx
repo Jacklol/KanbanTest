@@ -547,6 +547,7 @@ export const BookableObject = () => {
         <h3
           className="font-light "
           style={{
+            textAlign: 'center',
             color: 'white',
             fontSize: px(20),
             lineHeight: px(20),
@@ -920,6 +921,7 @@ export const BookableObject = () => {
                   marginBottom: px(13),
                   lineHeight: px(15),
                   color: 'white',
+                  wordBreak: 'break-all',
                 }}
               >
                 {el?.value}
