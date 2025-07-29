@@ -15,7 +15,7 @@ import { px } from '../../../../../constants/Px';
 import { authSelector } from '../../../../../selectors/auth';
 import { useProfile } from '../../../hooks';
 
-const LocationButton = ({ item, onClick, dispatch, updateProfile }) => {
+const LocationButton = ({ item, onClick, dispatch, updateProfile, setProfile, locations }) => {
   const inputRef = useRef(null);
   const [isEdit, setIsEdit] = useState(false);
   const [inputValue, setInputValue] = useState(item.name);
@@ -23,6 +23,13 @@ const LocationButton = ({ item, onClick, dispatch, updateProfile }) => {
   const nonEditableField = 'Общая территория';
 
   const handleSubmitEdit = async isVisible => {
+    setProfile({
+      locations: locations.map(loc =>
+        loc?.id === item?.id
+          ? { ...item, isVisible: isVisible ?? item.isVisible, name: inputValue }
+          : loc,
+      ),
+    });
     await dispatch(
       editLocation({
         name: inputValue,
@@ -31,7 +38,7 @@ const LocationButton = ({ item, onClick, dispatch, updateProfile }) => {
       }),
     );
 
-    await updateProfile();
+    // await updateProfile();
   };
 
   return (
@@ -167,8 +174,12 @@ export const AddLocation = ({ onClose }) => {
     return () => document.documentElement.classList.remove('lock');
   }, []);
 
-  const hiddenLocations = locations?.filter(item => !item.isVisible);
-  const visibleLocations = locations?.filter(item => item.isVisible);
+  const hiddenLocations = locations
+    ?.filter(item => !item.isVisible)
+    .sort((a, b) => a.custmId - b.custmId);
+  const visibleLocations = locations
+    ?.filter(item => item.isVisible)
+    .sort((a, b) => a.custmId - b.custmId);
 
   return (
     <>
@@ -212,6 +223,8 @@ export const AddLocation = ({ onClose }) => {
           </div>
           {visibleLocations?.map(item => (
             <LocationButton
+              locations={locations}
+              setProfile={setProfile}
               dispatch={dispatch}
               updateProfile={updateProfile}
               key={item.id}
@@ -240,6 +253,8 @@ export const AddLocation = ({ onClose }) => {
             hiddenLocations?.map(item => (
               <LocationButton
                 dispatch={dispatch}
+                locations={locations}
+                setProfile={setProfile}
                 updateProfile={updateProfile}
                 key={item.id}
                 item={item}
