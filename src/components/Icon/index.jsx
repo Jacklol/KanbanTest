@@ -213,6 +213,7 @@ import whiteLock from './icons/white-lock.svg?react';
 import whiteSearch from './icons/white-seach.svg?react';
 import withperson from './icons/withperson.svg?react';
 import youtube from './icons/youtube.svg?react';
+import competition from './icons/competition.svg?react';
 
 const sprite = {
   [TypesIcon.HAND]: hand,
@@ -421,6 +422,7 @@ const sprite = {
   [TypesIcon.CANCELED]: canceled,
   [TypesIcon.CURRENT]: current,
   [TypesIcon.WITHPERSON]: withperson,
+  [TypesIcon.COMPETITION]: competition,
   [TypesIcon.CALENDARONE]: calendarOne,
   [TypesIcon.CALENDARTWO]: calendarTwo,
   [TypesIcon.CALENDARFIVE]: calendarFive,

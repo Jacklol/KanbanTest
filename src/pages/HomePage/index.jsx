@@ -38,6 +38,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { LogoIcon } from '../../new-architecture/icons/logo';
 import { CircleButton, Popup, ScrollButtonsContainer } from '../../new-architecture/shared';
 import { Modal } from '../../new-architecture/shared/modal';
+import { he } from 'date-fns/locale';
+import COLORS from '@/new-architecture/theme/colors';
 
 export const HomePage = () => {
   const navigate = useNavigate();
@@ -65,6 +67,11 @@ export const HomePage = () => {
   const [isValidEmail, setIsValidEmail] = useState(true);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
+  const [eventsCardsFilter, setEventsCardsFilter] = useState({
+    guides: true,
+    competitions: true,
+    objects: true,
+  });
   const videoRef = useRef(null);
   const frameRef = useRef();
   const [videoLink, setVideoLink] = useState('');
@@ -350,17 +357,118 @@ export const HomePage = () => {
                       showAllEventsCards={showAllEventsCards}
                     />
                   </div>
-                  {showAllEventsCards === false && arrayCompetition?.length > 7 ? (
+                  {showAllEventsCards === false && arrayCompetition?.length > 7 && (
                     <div
-                      className="m-auto cursor-pointer whitespace-nowrap"
+                      className="cursor-pointer whitespace-nowrap rounded-full  border-[1px] border-solid"
                       style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'max-content minmax(0,1fr)',
+                        gap: px(5),
                         marginTop: px(2),
-                        width: px(156),
+                        borderColor:
+                          !eventsCardsFilter.competitions &&
+                          !eventsCardsFilter.guides &&
+                          !eventsCardsFilter.objects
+                            ? 'rgba(10, 132, 254, 0.3)'
+                            : '#0a84fe',
                       }}
                     >
-                      <Button onClick={() => setShowAllEventsCards(true)}>Показать все</Button>
+                      <div style={{ display: 'flex', gap: px(10), padding: px(5) }}>
+                        <Button
+                          onClick={() => {
+                            setEventsCardsFilter({
+                              ...eventsCardsFilter,
+                              objects: !eventsCardsFilter.objects,
+                            });
+                          }}
+                          style={{
+                            height: px(50),
+                            opacity: eventsCardsFilter.objects ? 1 : 0.5,
+                            width: px(50),
+                            padding: 0,
+                            boxShadow: '0px 3px 6px rgba(0, 0, 0, 0.25)',
+                          }}
+                        >
+                          <Icon
+                            type={TypesIcon.CHAIR}
+                            width={px(24.1)}
+                            height={px(26.8)}
+                            viewBox="0 0 24.1 26.8"
+                            currentColor={COLORS.white}
+                          />
+                        </Button>
+                        <Button
+                          onClick={() => {
+                            setEventsCardsFilter({
+                              ...eventsCardsFilter,
+                              guides: !eventsCardsFilter.guides,
+                            });
+                          }}
+                          style={{
+                            opacity: eventsCardsFilter.guides ? 1 : 0.5,
+                            height: px(50),
+                            width: px(50),
+                            padding: 0,
+                            boxShadow: '0px 3px 6px rgba(0, 0, 0, 0.25)',
+                          }}
+                        >
+                          <Icon
+                            type={TypesIcon.EDUCATION}
+                            width={px(26.34)}
+                            height={px(26.34)}
+                            viewBox="0 0 26.34 26.34"
+                            currentColor={COLORS.white}
+                          />
+                        </Button>
+                        <Button
+                          onClick={() => {
+                            setEventsCardsFilter({
+                              ...eventsCardsFilter,
+                              competitions: !eventsCardsFilter.competitions,
+                            });
+                          }}
+                          style={{
+                            opacity: eventsCardsFilter.competitions ? 1 : 0.5,
+                            height: px(50),
+                            width: px(50),
+                            padding: 0,
+                            boxShadow: '0px 3px 6px rgba(0, 0, 0, 0.25)',
+                          }}
+                        >
+                          <Icon
+                            type={TypesIcon.COMPETITION}
+                            width={px(29.26)}
+                            height={px(26.34)}
+                            viewBox="0 0 29.26 26.34"
+                            currentColor={COLORS.white}
+                          />
+                        </Button>
+                      </div>
+                      <Button
+                        style={{
+                          opacity:
+                            !eventsCardsFilter.competitions &&
+                            !eventsCardsFilter.guides &&
+                            !eventsCardsFilter.objects
+                              ? 0.5
+                              : 1,
+
+                          height: '100%',
+                          borderRadius: ` 0 9999px 9999px 0`,
+                          padding: `0 ${px(32)}`,
+                          fontWeight: 400,
+                        }}
+                        onClick={() => setShowAllEventsCards(true)}
+                        disabled={
+                          eventsCardsFilter.competitions &&
+                          eventsCardsFilter.guides &&
+                          eventsCardsFilter.objects
+                        }
+                      >
+                        Ещё
+                      </Button>
                     </div>
-                  ) : null}
+                  )}
                 </div>
               </section>
               <section className="home__ad home__ad--2">
