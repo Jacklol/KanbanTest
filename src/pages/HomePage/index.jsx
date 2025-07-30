@@ -231,10 +231,21 @@ export const HomePage = () => {
 
   const arrayCompetition = useMemo(() => {
     if (cards !== undefined && competitionCabinets !== undefined && guideCabinets !== undefined) {
-      return [...cards, ...competitionCabinets, ...guideCabinets];
+      return [
+        ...(eventsCardsFilter.objects ? cards : []),
+        ...(eventsCardsFilter.competitions ? competitionCabinets : []),
+        ...(eventsCardsFilter.guides ? guideCabinets : []),
+      ];
     }
     return [];
-  }, [cards, competitionCabinets, guideCabinets]);
+  }, [
+    cards,
+    competitionCabinets,
+    eventsCardsFilter.competitions,
+    eventsCardsFilter.guides,
+    eventsCardsFilter.objects,
+    guideCabinets,
+  ]);
 
   if (!auth || activeType === undefined || activeType === profileTypes.ADMINISTERED_PROFILE)
     return (
@@ -284,37 +295,36 @@ export const HomePage = () => {
                   </h2>
                 </div>
               </section>
-              <section>
-                <div
-                  className="container flex flex-wrap"
-                  style={{ gap: px(8), marginTop: px(20), marginBottom: px(10) }}
-                >
-                  {block
-                    ?.sort((a, b) => a.priority - b.priority)
-                    ?.map(item => (
-                      <ImageBlock
-                        key={item.id}
-                        className="cursor-pointer"
-                        video={item.isVideoLink}
-                        onClick={() => {
-                          if (item.link === '[booking]') setShowVideo(true);
-                          else if (item.isVideoLink && item.link) {
-                            const url = new URL(item.link);
-                            const searchParams = url.searchParams.get('v');
-                            setVideoLink(searchParams);
-                            setShowFrame(true);
-                          }
-                        }}
-                        style={{
-                          width: item.width === 'half' ? px(141) : px(290),
-                          height: px(item.height),
-                          borderRadius: item.border === 'rounded' ? px(20) : px(0),
-                        }}
-                        src={`${item?.image?.data?.attributes?.url}`}
-                        adLink={item.isVideoLink || item.link}
-                      />
-                    ))}
-                </div>
+              <section
+                className="container flex flex-wrap"
+                style={{ gap: px(8), marginTop: px(20), marginBottom: px(10) }}
+              >
+                {block
+                  ?.sort((a, b) => a.priority - b.priority)
+                  ?.filter((_, index) => index === 0 || index > 3)
+                  ?.map(item => (
+                    <ImageBlock
+                      key={item.id}
+                      className="cursor-pointer"
+                      video={item.isVideoLink}
+                      onClick={() => {
+                        if (item.link === '[booking]') setShowVideo(true);
+                        else if (item.isVideoLink && item.link) {
+                          const url = new URL(item.link);
+                          const searchParams = url.searchParams.get('v');
+                          setVideoLink(searchParams);
+                          setShowFrame(true);
+                        }
+                      }}
+                      style={{
+                        width: item.width === 'half' ? px(141) : px(290),
+                        height: px(item.height),
+                        borderRadius: item.border === 'rounded' ? px(20) : px(0),
+                      }}
+                      src={`${item?.image?.data?.attributes?.url}`}
+                      adLink={item.isVideoLink || item.link}
+                    />
+                  ))}
               </section>
               <section
                 style={{
@@ -324,15 +334,16 @@ export const HomePage = () => {
                 }}
               >
                 <div className="container">
-                  <h2
+                  <img
+                    src="/seven.webp"
                     style={{
-                      marginBottom: px(60),
-                      opacity: 0,
+                      width: px(173),
+                      margin: '0 auto',
+                      marginBottom: px(22),
+                      marginTop: px(28),
                     }}
-                    className="h1"
-                  >
-                    Заголовок
-                  </h2>
+                    alt="Великолепный семёрка"
+                  />
                   <div
                     className={`row ${cards?.length >= 7 && 'events-cards-container'} ${
                       showAllEventsCards && 'show-all'
@@ -343,15 +354,20 @@ export const HomePage = () => {
                         cards &&
                         competitionCabinets &&
                         guideCabinets &&
-                        arrayCompetition.sort(function (a, b) {
-                          if (b.updatedAt > a.updatedAt) {
-                            return 1;
-                          }
-                          if (b.updatedAt < a.updatedAt) {
-                            return -1;
-                          }
-                          return 0;
-                        })
+                        arrayCompetition
+                          .sort(function (a, b) {
+                            if (b.updatedAt > a.updatedAt) {
+                              return 1;
+                            }
+                            if (b.updatedAt < a.updatedAt) {
+                              return -1;
+                            }
+                            return 0;
+                          })
+                          .filter(card => {
+                            console.log(card);
+                            return true;
+                          })
                       }
                       setShowAllEventsCards={setShowAllEventsCards}
                       showAllEventsCards={showAllEventsCards}
@@ -444,6 +460,7 @@ export const HomePage = () => {
                           />
                         </Button>
                       </div>
+
                       <Button
                         style={{
                           opacity:
@@ -460,9 +477,9 @@ export const HomePage = () => {
                         }}
                         onClick={() => setShowAllEventsCards(true)}
                         disabled={
-                          eventsCardsFilter.competitions &&
-                          eventsCardsFilter.guides &&
-                          eventsCardsFilter.objects
+                          !eventsCardsFilter.competitions &&
+                          !eventsCardsFilter.guides &&
+                          !eventsCardsFilter.objects
                         }
                       >
                         Ещё
@@ -470,6 +487,37 @@ export const HomePage = () => {
                     </div>
                   )}
                 </div>
+              </section>
+              <section
+                className="container flex flex-wrap"
+                style={{ gap: px(8), marginTop: px(20), marginBottom: px(10) }}
+              >
+                {block
+                  ?.sort((a, b) => a.priority - b.priority)
+                  ?.slice(1, 4)
+                  ?.map(item => (
+                    <ImageBlock
+                      key={item.id}
+                      className="cursor-pointer"
+                      video={item.isVideoLink}
+                      onClick={() => {
+                        if (item.link === '[booking]') setShowVideo(true);
+                        else if (item.isVideoLink && item.link) {
+                          const url = new URL(item.link);
+                          const searchParams = url.searchParams.get('v');
+                          setVideoLink(searchParams);
+                          setShowFrame(true);
+                        }
+                      }}
+                      style={{
+                        width: item.width === 'half' ? px(141) : px(290),
+                        height: px(item.height),
+                        borderRadius: item.border === 'rounded' ? px(20) : px(0),
+                      }}
+                      src={`${item?.image?.data?.attributes?.url}`}
+                      adLink={item.isVideoLink || item.link}
+                    />
+                  ))}
               </section>
               <section className="home__ad home__ad--2">
                 <div className="container ">
