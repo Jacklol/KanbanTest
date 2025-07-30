@@ -1,8 +1,12 @@
-import { Main } from '../../components';
-import { px } from '../../constants/Px';
-import { Switch } from '../../components/switch';
-import { useNavigate } from 'react-router';
+/* eslint-disable react/no-array-index-key */
+/* eslint-disable jsx-a11y/click-events-have-key-events */
+/* eslint-disable react/react-in-jsx-scope */
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
+
+import { Main } from '../../components';
+import { Switch } from '../../components/switch';
+import { px } from '../../constants/Px';
 
 export const NotificationDevices = () => {
   const navigate = useNavigate();
@@ -60,8 +64,9 @@ export const NotificationDevices = () => {
           marginTop: px(25),
         }}
       >
-        {data.map(item => (
+        {data.map((item, index) => (
           <div
+            key={index}
             className="flex flex-row items-center justify-between"
             style={{
               marginBottom: item.bottom,

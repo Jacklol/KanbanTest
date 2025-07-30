@@ -54,8 +54,8 @@ const OPTIONS = [
     width: 22.97,
     height: 27.56,
     viewBox: '0 0 22.968 27.562',
-    // link: 'notification',
-    link: 'profile',
+    link: 'notification',
+    // link: 'profile',
     bottom: px(23.2),
   },
   {
