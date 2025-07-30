@@ -4,7 +4,7 @@ import { getProfileById as getProfileByIdRequest } from '@api/profile';
 import ad7Image from '@assets/images/ads/7.png';
 import { Checkboxes, Footer, LoaderComponent, SettingProfileTitles } from '@components';
 import { StyledInput } from '@components/styled-input';
-import { profileTypes } from '@constants/Component';
+import { AreaAndDistrictOptions, profileTypes } from '@constants/Component';
 import { addLeadingZeros, getFormatDate } from '@constants/Function';
 import { authActiveType } from '@selectors/auth';
 import { TypesIcon } from '@types/TypesIcon';
@@ -39,6 +39,19 @@ export const ProfileForm = ({ profile }) => {
     telegram: true,
     whatsapp: true,
   });
+
+  const optionAreaDistrictFilter = (id, country) => {
+    if (country === '') {
+      return [];
+    }
+    return id === 2 && country === 'Россия'
+      ? AreaAndDistrictOptions.russiaDistricts
+      : id === 3 && country === 'Россия'
+        ? AreaAndDistrictOptions.regionsAndAreas[fields?.region] || []
+        : id === 3 && country === 'Беларусь'
+          ? AreaAndDistrictOptions.belarusAreas
+          : AreaAndDistrictOptions.kazachstanAreas;
+  };
 
   const navigate = useNavigate();
 
@@ -211,13 +224,61 @@ export const ProfileForm = ({ profile }) => {
             />
           </div>
           <StyledInput
-            title="Страна"
-            placeholder="Страна проживания"
+            isBorder
+            id={1}
+            country={fields?.country || 'Россия'}
             value={fields?.country}
-            onChange={e => setFields({ ...fields, country: e.target.value })}
             isMarginBottom
+            onChange={e =>
+              setFields({
+                ...fields,
+                country: e.target.value,
+                region: '',
+                district: '',
+              })
+            }
+            options={['Россия', 'Беларусь', 'Казахстан']}
+            title="Страна"
             textOpacity={50}
+            placeholder="Выбор из списка"
+            placeholderOpacity
+          />
+          <StyledInput
+            isBorder
+            id={2}
+            country={fields?.country || 'Россия'}
+            value={fields?.region}
+            onChange={e => {
+              const newFields = {
+                ...fields,
+                region: e.target.value,
+                district: '',
+              };
+              setFields(newFields);
+            }}
+            options={optionAreaDistrictFilter(2, fields?.country)}
+            title="Регион"
+            textOpacity={50}
+            placeholder="Выбор из списка"
             placeholderOpacity={50}
+            isMarginBottom
+            disabled={
+              fields?.country === 'Беларусь' || fields?.country === 'Казахстан' || !fields?.country
+            }
+          />
+          <StyledInput
+            isBorder
+            id={3}
+            country={fields?.country || 'Россия'}
+            value={fields?.district}
+            onChange={e => setFields({ ...fields, district: e.target.value })}
+            isMarginBottom
+            options={optionAreaDistrictFilter(3, fields?.country)}
+            title="Область"
+            textOpacity={50}
+            placeholder="Выбор из списка"
+            placeholderOpacity
+            disabled={!fields?.country || (fields?.country === 'Россия' && !fields?.region)}
           />
           <StyledInput
             title="Город"
@@ -227,6 +288,22 @@ export const ProfileForm = ({ profile }) => {
             isMarginBottom
             textOpacity={50}
             placeholderOpacity={50}
+          />
+          <InputWithMask
+            title="Дата рождения"
+            value={fields?.birthDate || ''}
+            onChange={birthDate =>
+              setFields({
+                ...fields,
+                birthDate,
+              })
+            }
+            isBorder
+            mask="99.99.9999"
+            maskChar="0"
+            style={{
+              marginBottom: px(10),
+            }}
           />
 
           <p

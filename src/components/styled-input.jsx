@@ -160,7 +160,7 @@ export const StyledInput = ({
               height: `${px(50)}`,
               paddingRight: px(28),
               paddingTop: px(26),
-              opacity: (value === 'Выбор из списка' || value === '') && 0.5,
+              opacity: (value === 'Выбор из списка' || !value) && 0.5,
               background: 'transparent',
               zIndex: 3,
             }}

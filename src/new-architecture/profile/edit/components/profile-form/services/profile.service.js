@@ -67,12 +67,15 @@ const updateProfileData = async (id, fields) => {
     name: fields?.name,
     surname: fields?.surname,
     country: fields?.country,
+    birthDate: fields?.birthDate,
+    region: fields?.region,
+    district: fields?.district,
     town: fields?.town,
     id,
   });
   await updateProfileApi({
-    phone: fields?.phone,
     id,
+    phone: fields?.phone,
   });
 };
 
