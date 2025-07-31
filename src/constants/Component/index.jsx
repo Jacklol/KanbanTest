@@ -497,11 +497,12 @@ export const timeDateSendingNotification = {
   ],
 };
 
-export const NotificationSendingTimePageDataDays = [
-  { id: 1, day: 'Ежедневно' },
-  { id: 2, day: 'Будние' },
-  { id: 3, day: 'Выходные' },
-];
+export const NotificationSendingTimePageDataDays = {
+  everyday: 'Каждый день',
+  workingDay: 'Будние',
+  weekendDays: 'Выходные',
+};
+
 export const UserProfilePageMenuOptions = [
   {
     id: 1,
