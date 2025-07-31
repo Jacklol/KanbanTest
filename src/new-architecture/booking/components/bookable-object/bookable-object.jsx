@@ -112,15 +112,15 @@ export const BookableObject = () => {
       user: userObjectData,
       priceRate,
       prePayCost,
-      clubCard,
       guestsCount,
       helpersCount,
       postPayCost,
-      totalCost,
       paymentDate,
       timeZone,
       economy,
-      discountAmount,
+
+      discountPresentage,
+
       prePayPercent,
     } = reservation ?? {};
 
@@ -189,8 +189,8 @@ export const BookableObject = () => {
         color: 'white',
       },
       saleType: {
-        title: 'СКИДКА',
-        value: discountAmount === 0 ? '-' : `${discountAmount}%`,
+        title: 'АКЦИЯ',
+        value: discountPresentage || '-',
         color: 'white',
       },
       prepayment: {
@@ -312,6 +312,17 @@ export const BookableObject = () => {
     retentionCost,
     paymentDate,
     timeZone,
+    discountPresentage,
+    clubCardName,
+    clubCardEconomyAmount,
+    promocodeName,
+    promocodeEconomyAmount,
+    pointsName,
+    pointsEconomyAmount,
+    sertificateName,
+    sertificateEconomyAmount,
+    bfCardName,
+    bfCardEconomyAmount,
   } = reservationFromId || {};
 
   const getFormattedDate = date => {
@@ -399,6 +410,14 @@ export const BookableObject = () => {
       valueTime,
     ],
   );
+
+  const economyArray = [
+    { title: 'Карта', amount: clubCardEconomyAmount, name: clubCardName },
+    { title: 'Промокод', amount: promocodeEconomyAmount, name: promocodeName },
+    { title: 'Списание', amount: pointsEconomyAmount, name: pointsName },
+    { title: 'Списания', amount: sertificateEconomyAmount, name: sertificateName },
+    { title: 'Карта', amount: bfCardEconomyAmount, name: bfCardName },
+  ];
 
   const bookIcon = useMemo(
     () =>
@@ -792,6 +811,49 @@ export const BookableObject = () => {
             ))}
           </div>
         </div>
+        {economyArray.map(item => (
+          <div
+            key={item?.title}
+            className="flex justify-between"
+            style={{
+              width: '100%',
+            }}
+          >
+            {[
+              { title: 'Экономия (₽)', value: item.amount, color: 'white' },
+              { title: item?.title, value: item.name, color: 'white' },
+            ]
+              .filter(el => el.value && el.name)
+              .map(el => (
+                <div key={el?.title ?? Math.random()}>
+                  <h4
+                    className="text-right font-light opacity-50"
+                    style={{
+                      textTransform: 'uppercase',
+                      color: 'white',
+                      fontSize: px(10),
+                      marginBottom: px(5),
+                      lineHeight: px(10),
+                    }}
+                  >
+                    {el?.title}
+                  </h4>
+                  <p
+                    className="text-right font-light"
+                    style={{
+                      fontSize: px(15),
+                      marginBottom: px(13),
+                      lineHeight: px(15),
+                      color: el?.color,
+                    }}
+                  >
+                    {el?.value}
+                  </p>
+                </div>
+              ))}
+          </div>
+        ))}
+
         <div className="flex w-full flex-row justify-between">
           <div className="flex flex-col">
             <h4
