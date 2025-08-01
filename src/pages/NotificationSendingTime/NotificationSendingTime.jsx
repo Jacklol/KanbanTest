@@ -2,6 +2,8 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 import React, { useState } from 'react';
 
+import { getNotificationsTime, updateNotificationsTime } from '@/api/notification';
+
 import { DatePicker, Main, Switch } from '../../components';
 import {
   NotificationSendingTimePageDataDays,
@@ -9,30 +11,56 @@ import {
 } from '../../constants/Component';
 import { px } from '../../constants/Px';
 
+const dataTime = [
+  { id: 1, title: 'Начало' },
+  { id: 2, title: 'Окончание' },
+];
+
 export const NotificationSendingTime = () => {
-  const [everyDayToggle, setEveryDayToggle] = useState(false);
-  const [workingDaysToggle, setWorkingDaysToggle] = useState(false);
-  const [weekendDayToggle, setWeekendDaysToggle] = useState(false);
+  const defaultTime = `${new Date()?.getHours()}:00`;
+  const [timeSettings, setTimeSettings] = useState({
+    startTime: { hour: defaultTime },
+    endTime: { hour: defaultTime },
+    days: 'everyday',
+  });
 
-  const dataTime = [
-    { id: 1, title: 'Начало' },
-    { id: 2, title: 'Окончание' },
-  ];
+  useState(() => {
+    const fetchData = async () => {
+      try {
+        const response = await getNotificationsTime();
+        if (response) {
+          setTimeSettings({
+            startTime: { hour: response.startTime },
+            endTime: { hour: response.endTime },
+            days: response.days,
+          });
+        }
+      } catch (error) {
+        console.error('Ошибка получения времени рассылки', error);
+      }
+    };
+    fetchData();
+  }, []);
 
-  const date = new Date();
-  const hour = date?.getHours();
+  const { startTime, endTime, days } = timeSettings;
+
   const [show, setShow] = useState(false);
   const [id, setId] = useState(null);
-  const [time, setTime] = useState({
-    hour: `${hour}:00` || '1',
-  });
-  const [endTime, setEndTime] = useState({
-    hour: `${hour}:00` || '1',
-  });
+
   const openPicker = value => {
     setId(value);
-    // setShow(true);
+    setShow(true);
   };
+
+  const updateTime = async value => {
+    setTimeSettings(prevValue => ({ ...prevValue, ...value }));
+    await updateNotificationsTime({
+      ...timeSettings,
+      ...value,
+      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    });
+  };
+
   return (
     <Main title="Время рассылки">
       <DatePicker
@@ -41,8 +69,12 @@ export const NotificationSendingTime = () => {
         setShow={setShow}
         show={show}
         data={timeDateSendingNotification}
-        setPickerValue={id === 1 ? setTime : setEndTime}
-        pickerValue={id === 1 ? time : endTime}
+        setPickerValue={value =>
+          updateTime(
+            id === 1 ? { ...timeSettings, startTime: value } : { ...timeSettings, endTime: value },
+          )
+        }
+        pickerValue={id === 1 ? startTime : endTime}
         buttonTitle="Применить"
         isLine
       />
@@ -52,12 +84,12 @@ export const NotificationSendingTime = () => {
           paddingTop: px(33),
         }}
       >
-        {NotificationSendingTimePageDataDays.map(item => (
+        {Object.entries(NotificationSendingTimePageDataDays).map(([key, day], index) => (
           <div
-            key={item.id}
+            key={key}
             className="flex flex-row items-center justify-between"
             style={{
-              paddingBottom: item?.id === 3 ? px(22) : px(39),
+              paddingBottom: index === 2 ? px(22) : px(39),
             }}
           >
             <p
@@ -67,7 +99,7 @@ export const NotificationSendingTime = () => {
                 lineHeight: px(26),
               }}
             >
-              {item.day}
+              {day}
             </p>
             <div
               style={{
@@ -76,20 +108,10 @@ export const NotificationSendingTime = () => {
               }}
             >
               <Switch
-                toggle={
-                  item?.id === 1
-                    ? everyDayToggle
-                    : item?.id === 2
-                      ? workingDaysToggle
-                      : weekendDayToggle
-                }
-                setToggle={
-                  item?.id === 1
-                    ? setEveryDayToggle
-                    : item?.id === 2
-                      ? setWorkingDaysToggle
-                      : setWeekendDaysToggle
-                }
+                toggle={days === key}
+                setToggle={() => {
+                  updateTime({ days: key });
+                }}
               />
             </div>
           </div>
@@ -118,7 +140,7 @@ export const NotificationSendingTime = () => {
                   paddingBottom: px(5),
                 }}
               >
-                {item.id === 1 ? time.hour : endTime.hour}
+                {item.id === 1 ? startTime.hour : endTime.hour}
               </p>
               <hr
                 style={{

@@ -1,13 +1,46 @@
-import { Main } from '../../components';
-import { px } from '../../constants/Px';
-import { Switch } from '../../components/switch';
-import { useNavigate } from 'react-router';
+/* eslint-disable react/no-array-index-key */
+/* eslint-disable jsx-a11y/click-events-have-key-events */
+/* eslint-disable react/react-in-jsx-scope */
 import { useState } from 'react';
+import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router';
+
+import { disablePushNotifications, enablePushNotifications } from '@/api/notification';
+import { authActiveType } from '@/selectors/auth';
+import { profileByIdSelector, profileSelector } from '@/selectors/profile';
+
+import { Main } from '../../components';
+import { Switch } from '../../components/switch';
+import { px } from '../../constants/Px';
 
 export const NotificationDevices = () => {
   const navigate = useNavigate();
   const [pushNotificationToggle, setPushNotificationToggle] = useState(false);
   const [notificationToggle, setNotificationToggle] = useState(false);
+  const activeType = useSelector(authActiveType);
+  const profile = useSelector(
+    activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
+  );
+
+  const togglePushNotifications = async () => {
+    if (profile.pushEnabled) {
+      setPushNotificationToggle(false);
+      try {
+        await disablePushNotifications();
+      } catch (error) {
+        console.error('Error disabling push notifications:', error);
+        setPushNotificationToggle(true);
+      }
+    } else {
+      setPushNotificationToggle(true);
+      try {
+        await enablePushNotifications();
+      } catch (error) {
+        console.error('Error enabling push notifications:', error);
+        setPushNotificationToggle(false);
+      }
+    }
+  };
 
   const navigateTo = link => {
     navigate(link);
@@ -36,21 +69,21 @@ export const NotificationDevices = () => {
       bottom: px(14),
       link: '/notification-sending-time',
     },
-    {
-      id: 4,
-      title: 'Раздел уведомлений',
-      subTitle: 'Просмотр уведомлений до авторизации',
-      switch: true,
-      bottom: px(14),
-    },
-    {
-      id: 5,
-      title: 'Push-коды',
-      subTitle: 'Iphone',
-      switch: false,
-      bottom: px(0),
-      link: '/notification-push-codes',
-    },
+    // {
+    //   id: 4,
+    //   title: 'Раздел уведомлений',
+    //   subTitle: 'Просмотр уведомлений до авторизации',
+    //   switch: true,
+    //   bottom: px(14),
+    // },
+    // {
+    //   id: 5,
+    //   title: 'Push-коды',
+    //   subTitle: 'Iphone',
+    //   switch: false,
+    //   bottom: px(0),
+    //   link: '/notification-push-codes',
+    // },
   ];
 
   return (
@@ -60,8 +93,9 @@ export const NotificationDevices = () => {
           marginTop: px(25),
         }}
       >
-        {data.map(item => (
+        {data.map((item, index) => (
           <div
+            key={index}
             className="flex flex-row items-center justify-between"
             style={{
               marginBottom: item.bottom,
@@ -96,7 +130,7 @@ export const NotificationDevices = () => {
                   }
                   setToggle={
                     item?.id === 1
-                      ? setPushNotificationToggle
+                      ? togglePushNotifications
                       : item?.id === 4 && setNotificationToggle
                   }
                 />

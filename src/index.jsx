@@ -21,6 +21,17 @@ registerSW({
   immediate: true,
 });
 
+if ('serviceWorker' in navigator) {
+  (async () => {
+    try {
+      await navigator.serviceWorker.register('/sw.js');
+      console.log('Service Worker зарегистрирован');
+    } catch (err) {
+      console.error('Ошибка регистрации SW:', err);
+    }
+  })();
+}
+
 const root = ReactDOM.createRoot(document.querySelector('#root'));
 root.render(
   <React.StrictMode>

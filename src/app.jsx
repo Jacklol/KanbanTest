@@ -10,10 +10,11 @@ import { PersistGate } from 'redux-persist/integration/react';
 
 import { Cookie } from './components';
 import { Modals } from './components/modals';
+import { usePushSubscribe } from './new-architecture/hooks/use-push-subscribe';
 
 export const App = () => {
   const persistor = persistStore(store);
-
+  usePushSubscribe();
   return (
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
