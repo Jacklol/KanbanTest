@@ -36,19 +36,19 @@ export const NotificationDevicesList = () => {
   const toggleDevice = async device => {
     try {
       if (device.pushEnabled) {
-        await disableDevicePushNotifications({
-          endpoint: device.endpoint,
-        });
         setDevices(prevDevices =>
           prevDevices.map(d => (d.endpoint === device.endpoint ? { ...d, pushEnabled: false } : d)),
         );
-      } else {
-        await enableDevicePushNotifications({
+        await disableDevicePushNotifications({
           endpoint: device.endpoint,
         });
+      } else {
         setDevices(prevDevices =>
           prevDevices.map(d => (d.endpoint === device.endpoint ? { ...d, pushEnabled: true } : d)),
         );
+        await enableDevicePushNotifications({
+          endpoint: device.endpoint,
+        });
       }
     } catch (error) {
       console.error('Ошибка переключения устройства', error);
