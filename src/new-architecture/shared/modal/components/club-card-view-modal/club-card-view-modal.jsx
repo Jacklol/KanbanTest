@@ -344,6 +344,11 @@ export const ClubCardViewModal = ({
                           value: clubCardData?.cardName,
                           disabled: clubCardData?.status === 'BLOCKED',
                         },
+                        {
+                          id: 4,
+                          title: { label: 'Применение для (число Гостей)' },
+                          value: clubCardData?.people === -1 ? '1+' : clubCardData?.people,
+                        },
                       ]}
                     />
                   ) : (
@@ -370,6 +375,11 @@ export const ClubCardViewModal = ({
                             clubCardData?.openUntill,
                           ),
                           disabled: clubCardData?.status === 'BLOCKED',
+                        },
+                        {
+                          id: 4,
+                          title: { label: 'Применение для (число Гостей)' },
+                          value: clubCardData?.people === -1 ? '1+' : clubCardData?.people,
                         },
                       ]}
                     />

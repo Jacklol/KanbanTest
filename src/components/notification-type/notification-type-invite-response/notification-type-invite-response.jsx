@@ -29,6 +29,7 @@ export const NotificationTypeInviteResponse = ({ item }) => {
             : `Срок действия карты: ${format2DigitDate(item?.body?.openUntill)}`
           : '',
       message: item?.body?.message?.length > 0 ? item?.body?.message : '',
+      people: `Применение для (число Гостей): ${item?.body?.people === -1 ? '1+' : item?.body?.people}`,
     }),
     [item],
   );
@@ -41,6 +42,7 @@ export const NotificationTypeInviteResponse = ({ item }) => {
         <p className="w-full break-words">{notificationMessage?.cardType}</p>
         <p className="w-full break-words">{notificationMessage?.cardStatus}</p>
         <p className="w-full break-words">{notificationMessage?.cardActiveDate}</p>
+        <p className="w-full break-words">{notificationMessage?.people}</p>
       </div>
       {notificationMessage?.message && (
         <div className="flex w-full flex-col items-start justify-start">
