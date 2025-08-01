@@ -155,7 +155,7 @@ function sortReservations(data, sortSelectedValue) {
   if (!data) return [];
 
   if (sortSelectedValue.value === PAST_SORT_TYPE.PENALTY.value) {
-    return data.filter(value => value.penalty).sort((a, b) => b.id - a.id);
+    return [...data].filter(value => value?.penalty).sort((a, b) => b.id - a.id);
   }
 
   if (sortSelectedValue.value === SORT_TYPES.FISHING.value)
