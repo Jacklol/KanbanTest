@@ -191,8 +191,13 @@ export const ClubCardViewModal = ({
                       title: { label: 'Срок действия' },
                       value: formattedExpirationDate(data?.card?.activeDate, data?.openUntill),
                     },
-                    data?.card?.cardPaymentType !== 'FREE' && {
+                    {
                       id: 4,
+                      title: { label: 'Применение для (число Гостей)' },
+                      value: data?.card?.people === -1 ? '1+' : data?.card?.people,
+                    },
+                    data?.card?.cardPaymentType !== 'FREE' && {
+                      id: 5,
                       title: { label: 'Условия получения' },
                       value: data?.card?.receiptConditions,
                     },

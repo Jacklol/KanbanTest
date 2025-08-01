@@ -198,8 +198,13 @@ export const ClubCardsModal = ({ show, onClose }) => {
                           title: { label: 'Срок действия' },
                           value: `${currentCard?.activeDate || ''}`,
                         },
-                        currentCard?.cardPaymentType !== 'FREE' && {
+                        {
                           id: 4,
+                          title: { label: 'Пименение для (число Гостей)' },
+                          value: currentCard?.people === -1 ? '1+' : currentCard?.people,
+                        },
+                        currentCard?.cardPaymentType !== 'FREE' && {
+                          id: 5,
                           title: { label: 'Условия получения' },
                           value: currentCard?.receiptConditions,
                         },
