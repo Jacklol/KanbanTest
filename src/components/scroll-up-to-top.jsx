@@ -1,24 +1,45 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
 import { px } from '../constants/Px';
-import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
 import { CircleButton } from '../new-architecture/shared';
+import { TypesIcon } from '../types/TypesIcon';
 
 export const ScrollUpToTopArrow = () => {
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
+
   const handleScrollToTop = () => {
     window.scrollTo({
       top: 0,
       behavior: 'smooth',
     });
   };
+
+  const icon = useMemo(
+    () => ({
+      type: TypesIcon.ARROWTOP,
+      viewBox: '0 0 14 21',
+      width: px(14),
+      height: px(21),
+    }),
+    [],
+  );
+
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollActiveBottom(window.scrollY >= scrollableHeight - 800);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const threshold = Math.max(scrollableHeight - 800, 0);
+          setScrollActiveBottom(window.scrollY >= threshold);
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
     window.addEventListener('scroll', handleScroll);
+    // run once to initialize in case user is already at bottom on mount
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -27,17 +48,14 @@ export const ScrollUpToTopArrow = () => {
   }`;
 
   return (
-    <div className={containerClass} onClick={handleScrollToTop} aria-hidden>
-      <CircleButton
-        icon={{
-          type: TypesIcon.ARROWTOP,
-          viewBox: '0 0 14 21',
-          width: px(14),
-          height: px(21),
-        }}
-        className="text-[#0A84FE]"
-      />
-    </div>
+    <button
+      type="button"
+      className={containerClass}
+      onClick={handleScrollToTop}
+      aria-label="Прокрутить наверх"
+    >
+      <CircleButton icon={icon} className="text-[#0A84FE]" />
+    </button>
   );
 };
 
