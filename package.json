@@ -53,6 +53,7 @@
     "socket.io-client": "^4.7.5",
     "styled-components": "^6.0.8",
     "swiper": "^10.2.0",
+    "ua-parser-js": "^2.0.4",
     "use-deep-compare": "^1.2.1",
     "vite": "^5.2.11",
     "vite-plugin-pwa": "^0.21.2",

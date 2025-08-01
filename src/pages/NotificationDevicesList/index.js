@@ -25,7 +25,7 @@ export const NotificationDevicesList = () => {
         setCurrentEndpoint(sub?.endpoint || null);
 
         const devs = await getNotificationsDevices();
-        setDevices(devs || []);
+        setDevices(devs?.data || []);
       } catch (error) {
         console.error('Ошибка получения устройств или подписки', error);
       }

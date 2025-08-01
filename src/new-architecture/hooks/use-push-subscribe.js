@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { UAParser } from 'ua-parser-js';
 
 import { addNotificationSubscribe, getVapidPublicKey } from '@/api/notification';
 
@@ -10,22 +11,31 @@ function urlBase64ToUint8Array(base64String) {
 }
 
 export function usePushSubscribe() {
+  const parser = new UAParser();
+  const { browser, os } = parser.getResult();
   useEffect(() => {
     async function subscribe() {
       if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
       const permission = await Notification.requestPermission();
-      const { publicKey } = getVapidPublicKey();
+      const { data } = await getVapidPublicKey();
+
       if (permission !== 'granted') return;
 
       const registration = await navigator.serviceWorker.ready;
       const subscription = await registration.pushManager.subscribe({
         userVisibleOnly: true,
-        applicationServerKey: urlBase64ToUint8Array(publicKey),
+        applicationServerKey: urlBase64ToUint8Array(data?.publicKey),
       });
 
-      await addNotificationSubscribe(subscription);
+      await addNotificationSubscribe({
+        ...subscription.toJSON(),
+        device: `${browser.name} ${browser.version} / ${os.name} ${os.version}`,
+      });
     }
-
-    subscribe();
-  }, []);
+    try {
+      subscribe();
+    } catch (error) {
+      console.error(error);
+    }
+  }, [browser.name, browser.version, os.name, os.version]);
 }
