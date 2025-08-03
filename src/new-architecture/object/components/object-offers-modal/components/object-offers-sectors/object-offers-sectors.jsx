@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { px } from '../../../../../utils';
@@ -33,12 +33,15 @@ export const sortSectors = sectors => [...(sectors ?? [])].sort(sortBySmartNumbe
 export const ObjectOffersSectors = ({ sectors, setCurrentSector }) => {
   const [swiper, setSwiper] = useState(null);
 
+  const sortedSectors = useMemo(() => sortSectors(sectors), [sectors]);
+
   useEffect(() => {
-    setCurrentSector(sectors?.[0]);
-  }, [sectors]);
+    if (sortedSectors) setCurrentSector(sortedSectors?.[0]);
+  }, [sortedSectors]);
+
   const handleSlideChange = () => {
     if (swiper) {
-      setCurrentSector(sectors[swiper.activeIndex]);
+      setCurrentSector(sortedSectors[swiper.activeIndex]);
     }
   };
 
@@ -47,8 +50,6 @@ export const ObjectOffersSectors = ({ sectors, setCurrentSector }) => {
       swiper.slideTo(index);
     }
   };
-
-  const sortedSectors = sortSectors(sectors);
 
   return (
     <div className="w-full" style={{ height: px(46) }}>
