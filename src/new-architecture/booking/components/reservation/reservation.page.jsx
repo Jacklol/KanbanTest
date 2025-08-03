@@ -6,8 +6,11 @@ import { TypesIcon } from '@types/TypesIcon';
 import { differenceInMinutes, isBefore } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import React, { useEffect, useMemo, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router';
 import { Link } from 'react-router-dom';
+
+import { authActiveIdSelector } from '@/selectors/auth';
 
 import { Button, Icon, Modal } from '../../../shared';
 import { px } from '../../../utils';
@@ -25,7 +28,7 @@ export const ReservationPage = () => {
   const [isWithoutPenalty, setIsWithoutPenalty] = useState(true);
   const [showSearch, setShowSearch] = useState(false);
   const [guest, setGuest] = useState();
-
+  const authId = useSelector(authActiveIdSelector);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -34,10 +37,14 @@ export const ReservationPage = () => {
 
   const navigate = useNavigate();
   const {
-    data: { reservationFromId, activeType, loading },
+    data: { reservationFromId, activeType, object, loading },
     updateFunction: updateBookingFunc,
     setData: setBooking,
   } = useBooking();
+
+  console.log('activeType', object);
+
+  const isObjectOwner = authId === object?.id;
 
   const {
     completeDate,
@@ -310,7 +317,7 @@ export const ReservationPage = () => {
           )}
           {status === ReservationStatus.COMPLETE &&
             penalty &&
-            !activeType &&
+            !isObjectOwner &&
             !penaltyPaymentDate && (
               <Button
                 style={{
@@ -329,7 +336,7 @@ export const ReservationPage = () => {
             )}
           {status === ReservationStatus.COMPLETE &&
             penalty &&
-            activeType &&
+            isObjectOwner &&
             !penaltyPaymentDate && (
               <Button
                 style={{
