@@ -614,7 +614,7 @@ export const Calendar = ({
           gap: px(1.6),
           position: horizontal ? 'absolute' : 'sticky',
           left: 0,
-          zIndex: 1,
+          zIndex: 20,
           backgroundImage: `linear-gradient(to right, black, #13125E)`,
           backgroundRepeat: 'no-repeat',
           backgroundSize: '100% 100%',
