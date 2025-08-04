@@ -25,31 +25,35 @@ export const ScrollUpToTopArrow = () => {
   );
 
   useEffect(() => {
-    let ticking = false;
+    const tickingRef = { current: false };
+
+    const updateScrollState = () => {
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const threshold = Math.max(scrollableHeight - 800, 0);
+      setScrollActiveBottom(window.scrollY >= threshold);
+    };
+
     const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-          const threshold = Math.max(scrollableHeight - 800, 0);
-          setScrollActiveBottom(window.scrollY >= threshold);
-          ticking = false;
-        });
-        ticking = true;
+      if (tickingRef.current) return;
+      tickingRef.current = true;
+      window.requestAnimationFrame(() => {
+        updateScrollState();
+        tickingRef.current = false;
+      });
+    };
+
+    if (typeof window !== 'undefined') {
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      window.addEventListener('resize', handleScroll, { passive: true });
+      handleScroll();
+    }
+
+    return () => {
+      if (typeof window !== 'undefined') {
+        window.removeEventListener('scroll', handleScroll);
+        window.removeEventListener('resize', handleScroll);
       }
     };
-    window.addEventListener('scroll', handleScroll);
-    // run once to initialize in case user is already at bottom on mount
-    setTimeout(() => {
-      handleScroll();
-    }, 50);
-
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    if (window.scrollY === 0) {
-      setScrollActiveBottom(false);
-    }
   }, []);
 
   const containerClass = `scroll-up-to-top-container ${
