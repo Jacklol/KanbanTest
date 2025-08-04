@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useCallback } from 'react';
 import { UAParser } from 'ua-parser-js';
 
 import { addNotificationSubscribe, getVapidPublicKey } from '@/api/notification';
@@ -13,29 +13,28 @@ function urlBase64ToUint8Array(base64String) {
 export function usePushSubscribe() {
   const parser = new UAParser();
   const { browser, os } = parser.getResult();
-  useEffect(() => {
-    async function subscribe() {
-      if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
+
+  const subscribe = useCallback(async () => {
+    if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
+
+    // Запрос разрешения только по клику
+    if (Notification.permission !== 'granted') {
       const permission = await Notification.requestPermission();
-      const { data } = await getVapidPublicKey();
-
       if (permission !== 'granted') return;
-
-      const registration = await navigator.serviceWorker.ready;
-      const subscription = await registration.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: urlBase64ToUint8Array(data?.publicKey),
-      });
-
-      await addNotificationSubscribe({
-        ...subscription.toJSON(),
-        device: `${browser.name} ${browser.version} / ${os.name} ${os.version}`,
-      });
     }
-    try {
-      subscribe();
-    } catch (error) {
-      console.error(error);
-    }
+
+    const { data } = await getVapidPublicKey();
+    const registration = await navigator.serviceWorker.ready;
+    const subscription = await registration.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: urlBase64ToUint8Array(data?.publicKey),
+    });
+
+    await addNotificationSubscribe({
+      ...subscription.toJSON(),
+      device: `${browser.name} ${browser.version} / ${os.name} ${os.version}`,
+    });
   }, [browser.name, browser.version, os.name, os.version]);
+
+  return { subscribe };
 }
