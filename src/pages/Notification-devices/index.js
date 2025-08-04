@@ -24,6 +24,19 @@ export const NotificationDevices = () => {
   const [notificationToggle, setNotificationToggle] = useState(false);
 
   const togglePushNotifications = async () => {
+    // Check and request browser notification permission if needed
+    if (Notification && Notification.permission === 'default') {
+      try {
+        const permission = await Notification.requestPermission();
+        if (permission !== 'granted') {
+          console.warn('Push notifications permission was not granted.');
+          return;
+        }
+      } catch (error) {
+        console.error('Error requesting push notification permission:', error);
+        return;
+      }
+    }
     if (pushNotificationToggle) {
       setPushNotificationToggle(false);
       try {
