@@ -39,8 +39,17 @@ export const ScrollUpToTopArrow = () => {
     };
     window.addEventListener('scroll', handleScroll);
     // run once to initialize in case user is already at bottom on mount
-    handleScroll();
+    setTimeout(() => {
+      handleScroll();
+    }, 50);
+
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    if (window.scrollY === 0) {
+      setScrollActiveBottom(false);
+    }
   }, []);
 
   const containerClass = `scroll-up-to-top-container ${

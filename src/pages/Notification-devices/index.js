@@ -51,7 +51,6 @@ export const NotificationDevices = () => {
     const fetchTime = async () => {
       try {
         const res = await getNotificationsTime();
-        console.log('response', res);
 
         if (res?.data) {
           setTimeSettings({
@@ -73,6 +72,7 @@ export const NotificationDevices = () => {
   const profile = useSelector(
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
   );
+
   const [pushNotificationToggle, setPushNotificationToggle] = useState(profile?.pushEnabled);
   const [notificationToggle, setNotificationToggle] = useState(false);
 
@@ -152,6 +152,8 @@ export const NotificationDevices = () => {
     //   link: '/notification-push-codes',
     // },
   ];
+
+  console.log('profile', profile);
 
   return (
     <Main title="Уведомления" light>
