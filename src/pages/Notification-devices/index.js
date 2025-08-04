@@ -15,15 +15,16 @@ import { px } from '../../constants/Px';
 
 export const NotificationDevices = () => {
   const navigate = useNavigate();
-  const [pushNotificationToggle, setPushNotificationToggle] = useState(false);
-  const [notificationToggle, setNotificationToggle] = useState(false);
   const activeType = useSelector(authActiveType);
+
   const profile = useSelector(
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
   );
+  const [pushNotificationToggle, setPushNotificationToggle] = useState(profile?.pushEnabled);
+  const [notificationToggle, setNotificationToggle] = useState(false);
 
   const togglePushNotifications = async () => {
-    if (profile.pushEnabled) {
+    if (pushNotificationToggle) {
       setPushNotificationToggle(false);
       try {
         await disablePushNotifications();
