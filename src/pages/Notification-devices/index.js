@@ -1,11 +1,17 @@
 /* eslint-disable react/no-array-index-key */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 /* eslint-disable react/react-in-jsx-scope */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { disablePushNotifications, enablePushNotifications } from '@/api/notification';
+import {
+  disablePushNotifications,
+  enablePushNotifications,
+  getNotificationsDevices,
+  getNotificationsTime,
+} from '@/api/notification';
+import { NotificationSendingTimePageDataDays } from '@/constants/Component';
 import { authActiveType } from '@/selectors/auth';
 import { profileByIdSelector, profileSelector } from '@/selectors/profile';
 
@@ -16,6 +22,53 @@ import { px } from '../../constants/Px';
 export const NotificationDevices = () => {
   const navigate = useNavigate();
   const activeType = useSelector(authActiveType);
+  const [currentDevice, setCurrentDevice] = useState('');
+
+  const defaultTime = `${new Date()?.getHours()}:00`;
+  const [timeSettings, setTimeSettings] = useState({
+    startTime: { hour: defaultTime },
+    endTime: { hour: defaultTime },
+    days: 'everyday',
+  });
+
+  useEffect(() => {}, []);
+
+  useEffect(() => {
+    const fetchDevice = async () => {
+      try {
+        const reg = await navigator.serviceWorker.ready;
+        const sub = await reg.pushManager.getSubscription();
+        const devs = await getNotificationsDevices();
+
+        setCurrentDevice(
+          devs?.data.find(device => device.endpoint === sub?.endpoint)?.device || [],
+        );
+      } catch (error) {
+        console.error('Ошибка получения устройств или подписки', error);
+      }
+    };
+
+    const fetchTime = async () => {
+      try {
+        const res = await getNotificationsTime();
+        console.log('response', res);
+
+        if (res?.data) {
+          setTimeSettings({
+            startTime: { hour: res?.data.startTime },
+            endTime: { hour: res?.data.endTime },
+            days: res?.data.days,
+          });
+        }
+      } catch (error) {
+        console.error('Ошибка получения времени рассылки', error);
+      }
+    };
+
+    fetchTime();
+
+    fetchDevice();
+  }, []);
 
   const profile = useSelector(
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
@@ -70,7 +123,7 @@ export const NotificationDevices = () => {
     {
       id: 2,
       title: 'Куда присылать push',
-      subTitle: 'Iphone',
+      subTitle: currentDevice,
       switch: false,
       bottom: px(24),
       link: '/notification-devices-list',
@@ -78,7 +131,7 @@ export const NotificationDevices = () => {
     {
       id: 3,
       title: 'Время рассылки',
-      subTitle: 'Ежедневно с 9:00 по 23:00',
+      subTitle: `${NotificationSendingTimePageDataDays[timeSettings?.days]} с ${timeSettings?.startTime?.hour} по ${timeSettings?.endTime?.hour}`,
       switch: false,
       bottom: px(14),
       link: '/notification-sending-time',

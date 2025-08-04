@@ -1,6 +1,7 @@
+/* eslint-disable unicorn/consistent-destructuring */
 /* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { getNotificationsTime, updateNotificationsTime } from '@/api/notification';
 
@@ -24,15 +25,17 @@ export const NotificationSendingTime = () => {
     days: 'everyday',
   });
 
-  useState(() => {
+  useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await getNotificationsTime();
-        if (response) {
+        const res = await getNotificationsTime();
+        console.log('response', res);
+
+        if (res?.data) {
           setTimeSettings({
-            startTime: { hour: response.startTime },
-            endTime: { hour: response.endTime },
-            days: response.days,
+            startTime: { hour: res?.data.startTime },
+            endTime: { hour: res?.data.endTime },
+            days: res?.data.days,
           });
         }
       } catch (error) {
@@ -52,13 +55,57 @@ export const NotificationSendingTime = () => {
     setShow(true);
   };
 
-  const updateTime = async value => {
-    setTimeSettings(prevValue => ({ ...prevValue, ...value }));
-    await updateNotificationsTime({
-      ...timeSettings,
-      ...value,
-      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-    });
+  const updateTime = async (value, withUpdate = true) => {
+    const isNew24h =
+      value.startTime?.hour === 'Круглосуточно' || value.endTime?.hour === 'Круглосуточно';
+    const isCurrent24h =
+      timeSettings.startTime?.hour === 'Круглосуточно' ||
+      timeSettings.endTime?.hour === 'Круглосуточно';
+    const { timeZone } = Intl.DateTimeFormat().resolvedOptions();
+
+    if (isNew24h) {
+      const updatedState = {
+        ...timeSettings,
+        ...value,
+        startTime: { hour: 'Круглосуточно' },
+        endTime: { hour: 'Круглосуточно' },
+      };
+      setTimeSettings(updatedState);
+      if (withUpdate)
+        await updateNotificationsTime({
+          ...updatedState,
+          startTime: { hour: '00:01' },
+          endTime: { hour: '23:59' },
+          timeZone,
+        });
+
+      return;
+    }
+
+    if (isCurrent24h) {
+      const updatedState = {
+        ...timeSettings,
+        startTime: { hour: '9:00' },
+        endTime: { hour: '23:00' },
+        ...value,
+      };
+      setTimeSettings(updatedState);
+      if (withUpdate)
+        await updateNotificationsTime({
+          ...updatedState,
+          timeZone,
+        });
+
+      return;
+    }
+
+    const updatedState = { ...timeSettings, ...value };
+    setTimeSettings(updatedState);
+    if (withUpdate)
+      await updateNotificationsTime({
+        ...updatedState,
+        timeZone,
+      });
   };
 
   return (
@@ -70,10 +117,9 @@ export const NotificationSendingTime = () => {
         show={show}
         data={timeDateSendingNotification}
         setPickerValue={value =>
-          updateTime(
-            id === 1 ? { ...timeSettings, startTime: value } : { ...timeSettings, endTime: value },
-          )
+          updateTime(id === 1 ? { startTime: value } : { endTime: value }, false)
         }
+        onSubmit={value => updateTime(id === 1 ? { startTime: value } : { endTime: value })}
         pickerValue={id === 1 ? startTime : endTime}
         buttonTitle="Применить"
         isLine
