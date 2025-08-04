@@ -2,9 +2,11 @@ self.addEventListener('push', event => {
   console.log('event', event);
 
   const data = event.data?.json() || {};
+  console.log('data', data);
+
   event.waitUntil(
-    self.registration.showNotification(data.title || 'Новое уведомление', {
-      body: data.body || '',
+    self.registration.showNotification(data?.title || 'Новое уведомление', {
+      body: data?.title || '',
       icon: '/android-chrome-192x192.png',
       badge: '/badge.png',
       data: { url: data.url || '/' },
