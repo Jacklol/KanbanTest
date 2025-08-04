@@ -3,16 +3,27 @@ import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
+import { UAParser } from 'ua-parser-js';
 
+import { addNotificationSubscribe, getVapidPublicKey } from '@/api/notification';
 import { authSelector } from '@/selectors/auth';
 
 import { px } from '../constants/Px';
+
+function urlBase64ToUint8Array(base64String) {
+  const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+  const base64 = (base64String + padding).replaceAll('-', '+').replaceAll('_', '/');
+  const rawData = window.atob(base64);
+  return Uint8Array.from([...rawData].map(char => char.codePointAt(0)));
+}
 
 export const Cookie = () => {
   const auth = useSelector(authSelector);
   const [pushModal, setPushModal] = useState();
   const [cookieModal, setCookieModal] = useState(false);
   const [cookies, setCookie] = useCookies(['myCookie']);
+  const parser = new UAParser();
+  const { browser, os } = parser.getResult();
 
   useEffect(() => {
     const hasAcceptedCookie = cookies.fishingCookies === 'accepted';
@@ -21,7 +32,7 @@ export const Cookie = () => {
     } else {
       setTimeout(() => setCookieModal(true), 5000);
     }
-  }, []);
+  }, [cookies.fishingCookies]);
 
   useEffect(() => {
     const checkPushPermission = async () => {
@@ -34,10 +45,10 @@ export const Cookie = () => {
       }
     };
 
-    if ('Notification' in window) {
+    if ('Notification' in window && auth && !cookieModal) {
       checkPushPermission();
     }
-  }, []);
+  }, [auth, cookieModal]);
 
   const handleAcceptCookie = () => {
     setCookie('fishingCookies', 'accepted', { maxAge: 31_536_000_000, path: '/' });
@@ -45,17 +56,36 @@ export const Cookie = () => {
     setPushModal(true);
   };
 
-  const handleAcceptPush = () => {
-    if ('Notification' in window && Notification.permission !== 'granted') {
-      Notification.requestPermission().then(permission => {
-        if (permission === 'granted') {
-          console.log('Push-уведомления разрешены пользователем.');
-        } else {
+  const handleAcceptPush = async () => {
+    try {
+      if ('Notification' in window && Notification.permission !== 'granted') {
+        const permission = await Notification.requestPermission();
+        if (permission !== 'granted') {
           console.log('Пользователь отклонил push-уведомления.');
+          setPushModal(false);
+          return;
         }
-      });
+        console.log('Push-уведомления разрешены пользователем.');
+      }
+
+      if ('serviceWorker' in navigator) {
+        const { data } = await getVapidPublicKey();
+        const registration = await navigator.serviceWorker.ready;
+        const subscription = await registration.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(data?.publicKey),
+        });
+
+        await addNotificationSubscribe({
+          ...subscription.toJSON(),
+          device: `${browser.name} ${browser.version} / ${os.name} ${os.version}`,
+        });
+      }
+    } catch (error) {
+      console.error('Ошибка при подписке на push-уведомления:', error);
+    } finally {
+      setPushModal(false);
     }
-    setPushModal(false);
   };
 
   return (
