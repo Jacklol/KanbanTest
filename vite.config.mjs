@@ -42,8 +42,12 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       strategies: 'injectManifest',
-      srcDir: 'public',
+      srcDir: 'src/service-worker',
       filename: 'sw.js',
+      devOptions: {
+        enabled: true,
+        type: 'module',
+      },
       manifest: {
         name: 'dev.booking.fishing',
         short_name: 'dev.booking.fishing',
@@ -88,6 +92,7 @@ export default defineConfig({
       },
     },
   },
+
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'src/'),

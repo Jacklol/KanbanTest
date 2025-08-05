@@ -43,12 +43,19 @@ self.addEventListener('notificationclick', event => {
 
 self.addEventListener('pushsubscriptionchange', event => {
   event.waitUntil(
-    self.registration.pushManager.subscribe(event.oldSubscription.options).then(subscription => {
-      return fetch('/push/subscribe', {
-        method: 'POST',
-        body: JSON.stringify(subscription),
-        headers: { 'Content-Type': 'application/json' },
-      });
-    }),
+    (async () => {
+      try {
+        const options = event.oldSubscription?.options;
+        const newSubscription = await self.registration.pushManager.subscribe(options);
+        await fetch('/push/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(newSubscription.toJSON()),
+        });
+        console.log('[SW] Подписка обновлена', newSubscription.endpoint);
+      } catch (err) {
+        console.error('[SW] Не удалось обновить подписку', err);
+      }
+    })(),
   );
 });
