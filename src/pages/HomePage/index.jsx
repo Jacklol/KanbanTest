@@ -213,6 +213,8 @@ export const HomePage = () => {
     fetchReq();
   }, []);
 
+  console.log('blov', block);
+
   if (
     auth &&
     (activeType === profileTypes.OBJECT || activeType === profileTypes.ADMINISTERED_OBJECT)
@@ -299,32 +301,27 @@ export const HomePage = () => {
                 className="container flex flex-wrap"
                 style={{ gap: px(8), marginTop: px(20), marginBottom: px(10) }}
               >
-                {block
-                  ?.sort((a, b) => a.priority - b.priority)
-                  ?.filter((_, index) => index === 0 || index > 3)
-                  ?.map(item => (
-                    <ImageBlock
-                      key={item.id}
-                      className="cursor-pointer"
-                      video={item.isVideoLink}
-                      onClick={() => {
-                        if (item.link === '[booking]') setShowVideo(true);
-                        else if (item.isVideoLink && item.link) {
-                          const url = new URL(item.link);
-                          const searchParams = url.searchParams.get('v');
-                          setVideoLink(searchParams);
-                          setShowFrame(true);
-                        }
-                      }}
-                      style={{
-                        width: item.width === 'half' ? px(141) : px(290),
-                        height: px(item.height),
-                        borderRadius: item.border === 'rounded' ? px(20) : px(0),
-                      }}
-                      src={`${item?.image?.data?.attributes?.url}`}
-                      adLink={item.isVideoLink || item.link}
-                    />
-                  ))}
+                <ImageBlock
+                  key={block?.[0].id}
+                  className="cursor-pointer"
+                  video={block?.[0].isVideoLink}
+                  onClick={() => {
+                    if (block?.[0].link === '[booking]') setShowVideo(true);
+                    else if (block?.[0].isVideoLink && block?.[0].link) {
+                      const url = new URL(block?.[0].link);
+                      const searchParams = url.searchParams.get('v');
+                      setVideoLink(searchParams);
+                      setShowFrame(true);
+                    }
+                  }}
+                  style={{
+                    width: block?.[0].width === 'half' ? px(141) : px(290),
+                    height: px(block?.[0].height),
+                    borderRadius: block?.[0].border === 'rounded' ? px(20) : px(0),
+                  }}
+                  src={`${block?.[0]?.image?.data?.attributes?.url}`}
+                  adLink={block?.[0].isVideoLink || block?.[0].link}
+                />
               </section>
               <section
                 style={{
@@ -494,7 +491,7 @@ export const HomePage = () => {
               >
                 {block
                   ?.sort((a, b) => a.priority - b.priority)
-                  ?.slice(1, 4)
+                  ?.slice(1, block.length)
                   ?.map(item => (
                     <ImageBlock
                       key={item.id}

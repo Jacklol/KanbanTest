@@ -20,7 +20,7 @@ const LocationButton = ({ item, onClick, dispatch, updateProfile, setProfile, lo
   const [isEdit, setIsEdit] = useState(false);
   const [inputValue, setInputValue] = useState(item.name);
 
-  const nonEditableField = 'Общая территория';
+  const nonEditableFields = ['Общая территория', 'Услуги'];
 
   const handleSubmitEdit = async isVisible => {
     setProfile({
@@ -92,7 +92,7 @@ const LocationButton = ({ item, onClick, dispatch, updateProfile, setProfile, lo
           {inputValue}
         </button>
       )}
-      {item?.name !== nonEditableField && (
+      {!nonEditableFields.includes(item?.name) && (
         <>
           <button type="button" style={{ height: px(60) }}>
             <Icon
@@ -232,6 +232,19 @@ export const AddLocation = ({ onClose }) => {
               onClick={() => handleButtonClick(item)}
             />
           ))}
+
+          {showHiddenLocations &&
+            hiddenLocations?.map(item => (
+              <LocationButton
+                dispatch={dispatch}
+                locations={locations}
+                setProfile={setProfile}
+                updateProfile={updateProfile}
+                key={item.id}
+                item={item}
+                onClick={() => handleButtonClick(item)}
+              />
+            ))}
           {hiddenLocations.length > 0 && (
             <button
               onClick={() => {
@@ -245,22 +258,10 @@ export const AddLocation = ({ onClose }) => {
                 width={px(28)}
                 height={px(8)}
                 viewBox="0 0 28 6"
-                className="opacity-30 [&_*]:!fill-[#000000] [&_*]:!stroke-[#000000] "
+                className="[&_*]:!fill-[#0A84FE] [&_*]:!stroke-[#0A84FE] "
               />
             </button>
           )}
-          {showHiddenLocations &&
-            hiddenLocations?.map(item => (
-              <LocationButton
-                dispatch={dispatch}
-                locations={locations}
-                setProfile={setProfile}
-                updateProfile={updateProfile}
-                key={item.id}
-                item={item}
-                onClick={() => handleButtonClick(item)}
-              />
-            ))}
         </div>
       </div>
     </>
