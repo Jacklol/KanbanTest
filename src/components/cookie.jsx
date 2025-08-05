@@ -76,6 +76,8 @@ export const Cookie = () => {
           applicationServerKey: urlBase64ToUint8Array(data?.publicKey),
         });
 
+        console.log('subscription', subscription);
+
         await addNotificationSubscribe({
           ...subscription.toJSON(),
           device: `${browser.name} ${browser.version} / ${os.name} ${os.version}`,
