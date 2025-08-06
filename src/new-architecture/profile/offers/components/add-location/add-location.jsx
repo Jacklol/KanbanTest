@@ -40,6 +40,12 @@ const LocationButton = ({ item, onClick, dispatch, setProfile, locations }) => {
     );
   };
 
+  useEffect(() => {
+    if (isEdit) {
+      inputRef.current?.focus();
+    }
+  }, [isEdit]);
+
   return (
     <div
       className="location-button"
@@ -97,9 +103,6 @@ const LocationButton = ({ item, onClick, dispatch, setProfile, locations }) => {
             <Icon
               onClick={() => {
                 setIsEdit(!isEdit);
-                setTimeout(() => {
-                  inputRef.current?.focus();
-                }, 0);
               }}
               type={TypesIcon.PENSIL}
               width={px(18.51)}
@@ -179,10 +182,7 @@ export const AddLocation = ({ onClose }) => {
     ?.filter(item => item.isVisible)
     .sort((a, b) => a.custmId - b.custmId);
 
-  const [showHiddenLocations, setShowHiddenLocations] = useState(false);
-
   const toggleHidden = async () => {
-    setShowHiddenLocations(true);
     const prevLocs = locations;
     setProfile({
       locations: locations.map(loc => ({ ...loc, isVisible: true })),
@@ -192,7 +192,6 @@ export const AddLocation = ({ onClose }) => {
       await showLocations({ eventId: object?.id });
     } catch (error) {
       console.error(error);
-      setShowHiddenLocations(false);
       setProfile({
         locations: prevLocs,
       });
@@ -240,7 +239,7 @@ export const AddLocation = ({ onClose }) => {
             />
           </div>
           {[
-            ...(showHiddenLocations
+            ...(hiddenLocations > 0
               ? locations.sort((a, b) => a.custmId - b.custmId)
               : visibleLocations),
           ].map(item => (
