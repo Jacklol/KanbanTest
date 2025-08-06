@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { editLocation } from '@/actions/location/thunks/edit-location';
+import { showLocations } from '@/api/location';
 import { Icon } from '@/new-architecture/shared';
 import TypesIcon from '@/types/TypesIcon';
 
@@ -15,7 +16,7 @@ import { px } from '../../../../../constants/Px';
 import { authSelector } from '../../../../../selectors/auth';
 import { useProfile } from '../../../hooks';
 
-const LocationButton = ({ item, onClick, dispatch, updateProfile, setProfile, locations }) => {
+const LocationButton = ({ item, onClick, dispatch, setProfile, locations }) => {
   const inputRef = useRef(null);
   const [isEdit, setIsEdit] = useState(false);
   const [inputValue, setInputValue] = useState(item.name);
@@ -37,8 +38,6 @@ const LocationButton = ({ item, onClick, dispatch, updateProfile, setProfile, lo
         isVisible: isVisible ?? item.isVisible,
       }),
     );
-
-    // await updateProfile();
   };
 
   return (
@@ -115,7 +114,7 @@ const LocationButton = ({ item, onClick, dispatch, updateProfile, setProfile, lo
             type="button"
           >
             <Icon
-              type={item?.isVisible ? TypesIcon.EYECLOSE : TypesIcon.EYEOPEN}
+              type={TypesIcon.EYECLOSE}
               width={px(26.47)}
               height={px(16.87)}
               viewBox="0 0 26.47 18.5"
@@ -132,7 +131,6 @@ export const AddLocation = ({ onClose }) => {
   const navigate = useNavigate();
   const auth = useSelector(authSelector);
   const [isLoading, setIsLoading] = useState(false);
-  const [showHiddenLocations, setShowHiddenLocations] = useState(false);
 
   const [locationTitle, setLocationTitle] = useState('');
   const dispatch = useDispatch();
@@ -181,6 +179,18 @@ export const AddLocation = ({ onClose }) => {
     ?.filter(item => item.isVisible)
     .sort((a, b) => a.custmId - b.custmId);
 
+  const [showHiddenLocations, setShowHiddenLocations] = useState(false);
+
+  const toggleHidden = async () => {
+    setShowHiddenLocations(true);
+    try {
+      await dispatch(showLocations);
+    } catch (error) {
+      console.error(error);
+      setShowHiddenLocations(false);
+    }
+  };
+
   return (
     <>
       {isLoading && <LoaderComponent />}
@@ -221,38 +231,19 @@ export const AddLocation = ({ onClose }) => {
               onKeyDown={e => handleKeyPress(e)}
             />
           </div>
-          {visibleLocations?.map(item => (
+          {[...(showHiddenLocations ? locations : visibleLocations)].map(item => (
             <LocationButton
               locations={locations}
               setProfile={setProfile}
               dispatch={dispatch}
-              updateProfile={updateProfile}
               key={item.id}
               item={item}
               onClick={() => handleButtonClick(item)}
             />
           ))}
 
-          {showHiddenLocations &&
-            hiddenLocations?.map(item => (
-              <LocationButton
-                dispatch={dispatch}
-                locations={locations}
-                setProfile={setProfile}
-                updateProfile={updateProfile}
-                key={item.id}
-                item={item}
-                onClick={() => handleButtonClick(item)}
-              />
-            ))}
           {hiddenLocations.length > 0 && (
-            <button
-              onClick={() => {
-                setShowHiddenLocations(value => !value);
-              }}
-              style={{ marginBottom: px(10) }}
-              type="button"
-            >
+            <button onClick={toggleHidden} style={{ marginBottom: px(10) }} type="button">
               <Icon
                 type={TypesIcon.DOTS}
                 width={px(28)}
