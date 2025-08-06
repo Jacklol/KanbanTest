@@ -7,7 +7,7 @@ import { createCard } from '../../actions/card';
 import { getEvent } from '../../api/event';
 import { Button, ObjectDescriptionTextarea, SelectPhotoForCard } from '../../components';
 import { AddLoyalCard } from '../../components/add-loyal-card';
-import { addYearsToDate, createObjectDram, removePercent } from '../../constants/Function';
+import { createObjectDram, removePercent } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { BackButton, CardInformation, Picker } from '../../new-architecture/shared';
 import { PickerInput } from '../../new-architecture/shared/picker-input/picker-input';
@@ -86,7 +86,7 @@ export const AddLoyalCardPage = () => {
     type: 'С оплатой',
     receiptConditions: '0',
     cardDiscount: '10%',
-    activeDate: 'Точная дата',
+    activeDate: '2 года',
     people: -1,
     allowance: '',
     generalInformation: '',
@@ -293,10 +293,24 @@ export const AddLoyalCardPage = () => {
               {
                 id: 6,
                 title: { label: 'Срок действия' },
-                value: values?.activeDate || 'Точная дата',
+
                 onClick: () => {
                   setShowCardActiveDatePicker(true);
                 },
+                value: (
+                  <span
+                    style={{
+                      color:
+                        values.type === 'С оплатой' && values?.activeDate === 'Точная дата'
+                          ? 'red'
+                          : 'inherit',
+                    }}
+                  >
+                    {values?.activeDate || '2 года'}
+                  </span>
+                ),
+                disabled:
+                  values?.activeDate === 'Точная дата' && values.receiptConditions === 'С оплатой',
               },
               {
                 id: 7,
@@ -538,7 +552,8 @@ export const AddLoyalCardPage = () => {
               values.agreement === '' ||
               values.useTerms === '' ||
               disabledButtonCreate ||
-              (values.type === 'С оплатой' && Number(values.receiptConditions) <= 0)
+              (values.type === 'С оплатой' && Number(values.receiptConditions) <= 0) ||
+              (values.type === 'С оплатой' && values.activeDate === 'Точная дата')
             }
           >
             Создать
