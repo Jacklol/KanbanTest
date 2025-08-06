@@ -25,7 +25,6 @@ const LocationButton = ({ item, onClick, dispatch, setProfile, locations }) => {
   useEffect(() => {
     if (isEdit) {
       inputRef.current?.focus();
-      inputRef.current?.click();
     }
   }, [isEdit]);
 
@@ -97,8 +96,9 @@ const LocationButton = ({ item, onClick, dispatch, setProfile, locations }) => {
               onClick={e => {
                 e.stopPropagation();
                 flushSync(() => setIsEdit(true));
-                inputRef.current?.focus();
-                inputRef.current?.click();
+                setTimeout(() => {
+                  inputRef.current?.focus();
+                }, 0);
               }}
               type={TypesIcon.PENSIL}
               width={px(18.51)}
