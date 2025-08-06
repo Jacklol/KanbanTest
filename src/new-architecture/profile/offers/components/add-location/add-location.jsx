@@ -1,5 +1,5 @@
 /* eslint-disable sonarjs/no-duplicate-string */
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -21,6 +21,13 @@ const LocationButton = ({ item, onClick, dispatch, setProfile, locations }) => {
   const inputRef = useRef(null);
   const [isEdit, setIsEdit] = useState(false);
   const [inputValue, setInputValue] = useState(item.name);
+
+  useEffect(() => {
+    if (isEdit) {
+      inputRef.current?.focus();
+      inputRef.current?.click();
+    }
+  }, [isEdit]);
 
   const nonEditableFields = ['Общая территория', 'Услуги'];
 
@@ -59,48 +66,39 @@ const LocationButton = ({ item, onClick, dispatch, setProfile, locations }) => {
         lineHeight: px(20),
       }}
     >
-      {isEdit ? (
-        <input
-          ref={inputRef}
-          style={{
-            all: 'unset',
-            height: px(60),
-            paddingLeft: px(18),
-          }}
-          value={inputValue}
-          onBlur={() => {
-            setIsEdit(false);
-            handleSubmitEdit();
-          }}
-          placeholder="Название водоёма (пруда)"
-          onChange={e => setInputValue(e.target.value)}
-        />
-      ) : (
-        <button
-          onClick={item?.isVisible && onClick}
-          type="button"
-          style={{
-            overflow: 'hidden',
-            WebkitBoxOrient: 'vertical',
-            textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap',
-            textAlign: 'left',
-            height: px(60),
-            paddingLeft: px(18),
-          }}
-        >
-          {inputValue}
-        </button>
-      )}
+      {/* {isEdit ? ( */}
+      <input
+        ref={inputRef}
+        autoFocus={isEdit}
+        style={{
+          all: 'unset',
+          height: px(60),
+          paddingLeft: px(18),
+        }}
+        value={inputValue}
+        readOnly={!isEdit}
+        onClick={e => {
+          if (!isEdit) {
+            onClick();
+          }
+        }}
+        onBlur={() => {
+          setIsEdit(false);
+          handleSubmitEdit();
+        }}
+        placeholder="Название водоёма (пруда)"
+        onChange={e => setInputValue(e.target.value)}
+      />
+
       {!nonEditableFields.includes(item?.name) && (
         <>
           <button type="button" style={{ height: px(60) }}>
             <Icon
-              onClick={() => {
-                flushSync(() => {
-                  setIsEdit(true);
-                });
-                inputRef.current?.click();
+              onClick={e => {
+                e.stopPropagation();
+
+                setIsEdit(true);
+                inputRef.current?.focus();
               }}
               type={TypesIcon.PENSIL}
               width={px(18.51)}
@@ -110,7 +108,10 @@ const LocationButton = ({ item, onClick, dispatch, setProfile, locations }) => {
             />
           </button>
           <button
-            onClick={() => handleSubmitEdit(!item?.isVisible)}
+            onClick={e => {
+              e.stopPropagation();
+              handleSubmitEdit(!item?.isVisible);
+            }}
             style={{ color: '#0A84FE', height: px(60) }}
             type="button"
           >
