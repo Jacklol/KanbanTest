@@ -183,11 +183,19 @@ export const AddLocation = ({ onClose }) => {
 
   const toggleHidden = async () => {
     setShowHiddenLocations(true);
+    const prevLocs = locations;
+    setProfile({
+      locations: locations.map(loc => ({ ...loc, isVisible: true })),
+    });
+
     try {
-      await dispatch(showLocations);
+      await showLocations({ eventId: object?.id });
     } catch (error) {
       console.error(error);
       setShowHiddenLocations(false);
+      setProfile({
+        locations: prevLocs,
+      });
     }
   };
 
@@ -231,7 +239,11 @@ export const AddLocation = ({ onClose }) => {
               onKeyDown={e => handleKeyPress(e)}
             />
           </div>
-          {[...(showHiddenLocations ? locations : visibleLocations)].map(item => (
+          {[
+            ...(showHiddenLocations
+              ? locations.sort((a, b) => a.custmId - b.custmId)
+              : visibleLocations),
+          ].map(item => (
             <LocationButton
               locations={locations}
               setProfile={setProfile}
