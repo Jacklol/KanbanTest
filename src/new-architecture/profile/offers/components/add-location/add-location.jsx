@@ -96,9 +96,9 @@ const LocationButton = ({ item, onClick, dispatch, setProfile, locations }) => {
             <Icon
               onClick={e => {
                 e.stopPropagation();
-
-                setIsEdit(true);
+                flushSync(() => setIsEdit(true));
                 inputRef.current?.focus();
+                inputRef.current?.click();
               }}
               type={TypesIcon.PENSIL}
               width={px(18.51)}
