@@ -308,6 +308,9 @@ export const ClubCardsModal = ({ show, onClose }) => {
             profileId: profile?.id,
             activeDate: currentCard?.activeDate,
           }}
+          onSubmit={() => {
+            setProfileCards(prev => [...prev, { cardId: currentCard?.id }]);
+          }}
           setShowAlert={setShowAlert}
         />
       )}
