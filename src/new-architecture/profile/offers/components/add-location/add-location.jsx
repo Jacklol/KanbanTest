@@ -1,5 +1,6 @@
 /* eslint-disable sonarjs/no-duplicate-string */
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
@@ -39,11 +40,6 @@ const LocationButton = ({ item, onClick, dispatch, setProfile, locations }) => {
       }),
     );
   };
-  useEffect(() => {
-    if (isEdit) {
-      inputRef.current?.click();
-    }
-  }, [isEdit]);
 
   return (
     <div
@@ -101,7 +97,10 @@ const LocationButton = ({ item, onClick, dispatch, setProfile, locations }) => {
           <button type="button" style={{ height: px(60) }}>
             <Icon
               onClick={() => {
-                setIsEdit(!isEdit);
+                flushSync(() => {
+                  setIsEdit(true);
+                });
+                inputRef.current?.click();
               }}
               type={TypesIcon.PENSIL}
               width={px(18.51)}
