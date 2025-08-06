@@ -38,8 +38,6 @@ export const Dropdown = ({
     [selectedValue, items],
   );
 
-  console.log('items', items);
-
   const filteredItems = useMemo(
     () =>
       items?.length > 0

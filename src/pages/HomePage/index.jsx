@@ -18,28 +18,23 @@ import {
 } from '@components';
 import { Banner } from '@components/banner';
 import { DraggableModal } from '@components/draggable-modal';
-import { EventsCards } from '@components/events-cards';
 import { Icon } from '@components/Icon';
-import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
 import { StateContext } from '@components/state-provider';
 import { profileTypes, regexEmail } from '@constants/Component/index';
 import { px } from '@constants/Px';
 import { authActiveIdSelector, authActiveType, authSelector } from '@selectors/auth';
-import { listOfCompetitionsSelector } from '@selectors/competition';
-import { cardsSelector } from '@selectors/event';
-import { listOfGuidesSelector } from '@selectors/guide';
 import { profileSelector } from '@selectors/profile';
 import { subscribeSelector } from '@selectors/subscription';
 import { TypesIcon } from '@types/TypesIcon';
-import React, { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import { LogoIcon } from '../../new-architecture/icons/logo';
 import { CircleButton, Popup, ScrollButtonsContainer } from '../../new-architecture/shared';
 import { Modal } from '../../new-architecture/shared/modal';
-import { he } from 'date-fns/locale';
-import COLORS from '@/new-architecture/theme/colors';
+import EventsCardSection from './EventsCardSection';
+import WrappedUpArrow from './WrappedUpArrow';
 
 export const HomePage = () => {
   const navigate = useNavigate();
@@ -47,11 +42,8 @@ export const HomePage = () => {
   const [showSubscriptionPopup, setShowSubscriptionPopup] = useState(false);
 
   const { showSearch, setShowSearch } = useContext(StateContext);
-  const prevScrollTop = useRef(0);
-  const guideCabinets = useSelector(listOfGuidesSelector);
-  const competitionCabinets = useSelector(listOfCompetitionsSelector);
+
   const profile = useSelector(profileSelector);
-  const cards = useSelector(cardsSelector);
   const activeType = useSelector(authActiveType);
   const activeID = useSelector(authActiveIdSelector);
   const auth = useSelector(authSelector);
@@ -59,19 +51,13 @@ export const HomePage = () => {
   const [isLocked, setIsLocked] = useState(false);
   const [showAdd, setShowAdd] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
-  const [scrollActive, setScrollActive] = useState(false);
-  const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
+
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [showFilter, setShowFilter] = useState(false);
   const [subscription, setSubscription] = useState('');
   const [isValidEmail, setIsValidEmail] = useState(true);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
-  const [showAllEventsCards, setShowAllEventsCards] = useState(false);
-  const [eventsCardsFilter, setEventsCardsFilter] = useState({
-    guides: true,
-    competitions: true,
-    objects: true,
-  });
+
   const videoRef = useRef(null);
   const frameRef = useRef();
   const [videoLink, setVideoLink] = useState('');
@@ -90,13 +76,6 @@ export const HomePage = () => {
     setIsLocked(!isLocked);
   };
 
-  const handleScrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
-  };
-
   const dispatch = useDispatch();
   const isSubscribed = useSelector(subscribeSelector);
 
@@ -113,23 +92,6 @@ export const HomePage = () => {
 
     setIsValidEmail(regexEmail.test(e));
   };
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const { scrollTop, scrollHeight } = document.documentElement;
-      if (scrollTop > prevScrollTop.current + 3) {
-        setScrollActive(false);
-      } else if (scrollTop < prevScrollTop.current - 1) {
-        setScrollActive(true);
-      }
-      prevScrollTop.current = scrollTop;
-
-      const scrollableHeight = scrollHeight - window.innerHeight;
-      setScrollActiveBottom(window.scrollY >= scrollableHeight - 800);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     if (window.location.hash === '#ad') {
@@ -175,7 +137,7 @@ export const HomePage = () => {
       // eslint-disable-next-line no-restricted-globals
       history.pushState('', document.title, window.location.pathname + window.location.search);
     }
-  }, [JSON.stringify(cards)]);
+  }, [hash]);
 
   useEffect(() => {
     if (showSearch) {
@@ -213,8 +175,6 @@ export const HomePage = () => {
     fetchReq();
   }, []);
 
-  console.log('blov', block);
-
   if (
     auth &&
     (activeType === profileTypes.OBJECT || activeType === profileTypes.ADMINISTERED_OBJECT)
@@ -230,24 +190,6 @@ export const HomePage = () => {
 
   if (auth && (activeType === profileTypes.GUIDE || activeType === profileTypes.ADMINISTERED_GUIDE))
     navigate(`/guide/${activeID}`);
-
-  const arrayCompetition = useMemo(() => {
-    if (cards !== undefined && competitionCabinets !== undefined && guideCabinets !== undefined) {
-      return [
-        ...(eventsCardsFilter.objects ? cards : []),
-        ...(eventsCardsFilter.competitions ? competitionCabinets : []),
-        ...(eventsCardsFilter.guides ? guideCabinets : []),
-      ];
-    }
-    return [];
-  }, [
-    cards,
-    competitionCabinets,
-    eventsCardsFilter.competitions,
-    eventsCardsFilter.guides,
-    eventsCardsFilter.objects,
-    guideCabinets,
-  ]);
 
   if (!auth || activeType === undefined || activeType === profileTypes.ADMINISTERED_PROFILE)
     return (
@@ -323,168 +265,7 @@ export const HomePage = () => {
                   adLink={block?.[0].isVideoLink || block?.[0].link}
                 />
               </section>
-              <section
-                style={{
-                  paddingTop: px(10),
-                  paddingBottom: px(20),
-                  backgroundColor: 'rgba(11, 131, 254, 0.3)',
-                }}
-              >
-                <div className="container">
-                  <img
-                    src="/seven.webp"
-                    style={{
-                      width: px(173),
-                      margin: '0 auto',
-                      marginBottom: px(22),
-                      marginTop: px(28),
-                    }}
-                    alt="Великолепный семёрка"
-                  />
-                  <div
-                    className={`row ${cards?.length >= 7 && 'events-cards-container'} ${
-                      showAllEventsCards && 'show-all'
-                    }`}
-                  >
-                    <EventsCards
-                      cards={
-                        cards &&
-                        competitionCabinets &&
-                        guideCabinets &&
-                        arrayCompetition
-                          .sort(function (a, b) {
-                            if (b.updatedAt > a.updatedAt) {
-                              return 1;
-                            }
-                            if (b.updatedAt < a.updatedAt) {
-                              return -1;
-                            }
-                            return 0;
-                          })
-                          .filter(card => {
-                            console.log(card);
-                            return true;
-                          })
-                      }
-                      setShowAllEventsCards={setShowAllEventsCards}
-                      showAllEventsCards={showAllEventsCards}
-                    />
-                  </div>
-                  {showAllEventsCards === false && arrayCompetition?.length > 7 && (
-                    <div
-                      className="cursor-pointer whitespace-nowrap rounded-full  border-[1px] border-solid"
-                      style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'max-content minmax(0,1fr)',
-                        gap: px(5),
-                        marginTop: px(2),
-                        borderColor:
-                          !eventsCardsFilter.competitions &&
-                          !eventsCardsFilter.guides &&
-                          !eventsCardsFilter.objects
-                            ? 'rgba(10, 132, 254, 0.3)'
-                            : '#0a84fe',
-                      }}
-                    >
-                      <div style={{ display: 'flex', gap: px(10), padding: px(5) }}>
-                        <Button
-                          onClick={() => {
-                            setEventsCardsFilter({
-                              ...eventsCardsFilter,
-                              objects: !eventsCardsFilter.objects,
-                            });
-                          }}
-                          style={{
-                            height: px(50),
-                            opacity: eventsCardsFilter.objects ? 1 : 0.5,
-                            width: px(50),
-                            padding: 0,
-                            boxShadow: '0px 3px 6px rgba(0, 0, 0, 0.25)',
-                          }}
-                        >
-                          <Icon
-                            type={TypesIcon.CHAIR}
-                            width={px(24.1)}
-                            height={px(26.8)}
-                            viewBox="0 0 24.1 26.8"
-                            currentColor={COLORS.white}
-                          />
-                        </Button>
-                        <Button
-                          onClick={() => {
-                            setEventsCardsFilter({
-                              ...eventsCardsFilter,
-                              guides: !eventsCardsFilter.guides,
-                            });
-                          }}
-                          style={{
-                            opacity: eventsCardsFilter.guides ? 1 : 0.5,
-                            height: px(50),
-                            width: px(50),
-                            padding: 0,
-                            boxShadow: '0px 3px 6px rgba(0, 0, 0, 0.25)',
-                          }}
-                        >
-                          <Icon
-                            type={TypesIcon.EDUCATION}
-                            width={px(26.34)}
-                            height={px(26.34)}
-                            viewBox="0 0 26.34 26.34"
-                            currentColor={COLORS.white}
-                          />
-                        </Button>
-                        <Button
-                          onClick={() => {
-                            setEventsCardsFilter({
-                              ...eventsCardsFilter,
-                              competitions: !eventsCardsFilter.competitions,
-                            });
-                          }}
-                          style={{
-                            opacity: eventsCardsFilter.competitions ? 1 : 0.5,
-                            height: px(50),
-                            width: px(50),
-                            padding: 0,
-                            boxShadow: '0px 3px 6px rgba(0, 0, 0, 0.25)',
-                          }}
-                        >
-                          <Icon
-                            type={TypesIcon.COMPETITION}
-                            width={px(29.26)}
-                            height={px(26.34)}
-                            viewBox="0 0 29.26 26.34"
-                            currentColor={COLORS.white}
-                          />
-                        </Button>
-                      </div>
-
-                      <Button
-                        style={{
-                          opacity:
-                            !eventsCardsFilter.competitions &&
-                            !eventsCardsFilter.guides &&
-                            !eventsCardsFilter.objects
-                              ? 0.5
-                              : 1,
-
-                          height: '100%',
-                          borderRadius: ` 0 9999px 9999px 0`,
-                          padding: `0 ${px(32)}`,
-                          fontWeight: 400,
-                        }}
-                        onClick={() => setShowAllEventsCards(true)}
-                        disabled={
-                          !eventsCardsFilter.competitions &&
-                          !eventsCardsFilter.guides &&
-                          !eventsCardsFilter.objects
-                        }
-                      >
-                        Ещё
-                      </Button>
-                    </div>
-                  )}
-                </div>
-              </section>
+              <EventsCardSection />
               <section
                 className="container flex flex-wrap"
                 style={{ gap: px(8), marginTop: px(20), marginBottom: px(10) }}
@@ -647,10 +428,7 @@ export const HomePage = () => {
               </section>
             </main>
             <Footer />
-            <ScrollUpToTopArrow
-              scrollActive={scrollActiveBottom}
-              handleScrollToTop={handleScrollToTop}
-            />
+            <WrappedUpArrow />
             <ScrollButtonsContainer>
               <CircleButton
                 onClick={() => {

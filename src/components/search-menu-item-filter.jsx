@@ -34,7 +34,7 @@ import { BackButton, CircleButton, Icon, ScrollButtonsContainer } from '../new-a
 import { CheckboxFieldGroup } from '../new-architecture/shared/checkbox-field-group';
 import { Button } from './button';
 import { Checkbox } from './checkbox';
-import { EventsCards } from './events-cards';
+import { EventsCards } from './EventsCards';
 import { RangeSlider } from './range-slider';
 import { StateContext } from './state-provider';
 
