@@ -7,7 +7,7 @@ import { addModal } from '../../modal/addModal';
 export const LOGIN_START = 'auth/loginStart';
 
 const onFail = error => async dispatch => {
-  // eslint-disable-next-line eqeqeq
+   
   if (error == 'Error: Request failed with status code 403') {
     await dispatch(
       addModal({
@@ -19,7 +19,7 @@ const onFail = error => async dispatch => {
         },
       }),
     );
-    // eslint-disable-next-line eqeqeq
+     
   } else if (error == 'Error: Request failed with status code 400') {
     await dispatch(
       addModal({

@@ -1,6 +1,8 @@
+import { createAsyncThunk } from '@reduxjs/toolkit';
+
 import * as authApi from '@/api/auth';
 import { createRequest } from '@/helpers/api/createRequest';
-import { createAsyncThunk } from '@reduxjs/toolkit';
+
 import { clearProfile } from '../../profile';
 import { clearAuth } from '../clear-auth';
 

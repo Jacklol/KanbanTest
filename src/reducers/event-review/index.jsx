@@ -1,4 +1,5 @@
 import { createReducer } from '@reduxjs/toolkit';
+
 import { getObjectFeedback, getObjectFeedbackNoAuth } from '../../actions/event-review';
 
 export const eventReview = createReducer({}, (builder) => {

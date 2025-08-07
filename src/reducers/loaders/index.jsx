@@ -1,6 +1,7 @@
+import { createReducer } from "@reduxjs/toolkit"
+
 import { addLoader, removeLoader, updateLoader } from "@/actions/loaders"
 import { createLoader } from "@/helpers/loaders/createLoader"
-import { createReducer } from "@reduxjs/toolkit"
 
 const add = (state, loader) => ({
     ...state,

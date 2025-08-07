@@ -1,6 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { createRequest } from '@/helpers/api/createRequest';
+
 import * as authApi from '@/api/document';
+import { createRequest } from '@/helpers/api/createRequest';
 
 export const ADD_DOCUMENT = 'document/addDocument';
 

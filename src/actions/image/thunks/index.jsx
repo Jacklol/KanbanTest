@@ -1,4 +1,4 @@
-export { deleteImage, DELETE_IMAGE } from './delete-image';
+export { DELETE_IMAGE,deleteImage } from './delete-image';
 
 
 

@@ -1,8 +1,8 @@
 /* eslint-disable no-console */
-/* eslint-disable no-shadow */
+ 
 /* eslint-disable unicorn/no-array-for-each */
-/* eslint-disable no-await-in-loop */
-/* eslint-disable no-restricted-syntax */
+ 
+ 
 import { nanoid } from '@reduxjs/toolkit';
 
 import { urlToBlob } from '@/new-architecture/utils/blob';

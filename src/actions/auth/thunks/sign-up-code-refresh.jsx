@@ -1,7 +1,9 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { createRequest } from '@/helpers/api/createRequest';
-import { addModal } from '../../modal/addModal';
+
 import * as authApi from '@/api/auth';
+import { createRequest } from '@/helpers/api/createRequest';
+
+import { addModal } from '../../modal/addModal';
 
 export const SIGNUPCODEREFRESH = 'auth/signUpCodeRefresh';
 

@@ -1,6 +1,8 @@
+import { createAsyncThunk } from '@reduxjs/toolkit';
+
 import * as profileAdminApi from '@/api/profile-admin';
 import { createRequest } from '@/helpers/api/createRequest';
-import { createAsyncThunk } from '@reduxjs/toolkit';
+
 import { getAdmins } from './get-admins';
 
 

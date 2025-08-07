@@ -1,1 +1,1 @@
-export { addLoader, removeLoader, updateLoader, ADD_LOADER, REMOVE_LOADER, UPDATE_LOADER } from './action';
+export { ADD_LOADER, addLoader, REMOVE_LOADER, removeLoader, UPDATE_LOADER,updateLoader } from './action';

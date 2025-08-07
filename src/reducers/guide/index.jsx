@@ -1,5 +1,3 @@
-/* eslint-disable unicorn/prefer-spread */
-/* eslint-disable unicorn/no-useless-undefined */
 import { createReducer } from '@reduxjs/toolkit';
 
 import {
@@ -9,7 +7,6 @@ import {
   getGuideReview,
   getGuides,
 } from '../../actions/guide';
-/* import { objectImageTypeSlider } from '../../constants/Component'; */
 
 export const guide = createReducer({}, builder => {
   builder.addCase(getGuideCabinetByProfile.fulfilled, (state, { payload }) => ({

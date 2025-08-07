@@ -1,13 +1,13 @@
-/* eslint-disable camelcase */
+ 
 /* eslint-disable security/detect-object-injection */
-/* eslint-disable no-restricted-syntax */
+ 
 import { getCompetitionCabinet } from '../../../api/competition';
 import { getEvent } from '../../../api/event';
 import { getGuideCabinet } from '../../../api/guide';
 import { getLocations } from '../../../api/location';
 import { request } from '../../../helpers/api/request';
 
-// eslint-disable-next-line consistent-return
+ 
 export const getProfile = async ({ objectId, activeType }) => {
   try {
     const subscriptions = await request({

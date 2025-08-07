@@ -1,8 +1,8 @@
 /* eslint-disable no-console */
-/* eslint-disable no-shadow */
+ 
 /* eslint-disable unicorn/no-array-for-each */
-/* eslint-disable no-await-in-loop */
-/* eslint-disable no-restricted-syntax */
+ 
+ 
 import { getEvent as getEventAction } from '../../../../../../actions/event';
 import { updateContacts } from '../../../../../../api/contacts';
 import { updateEvent } from '../../../../../../api/event';

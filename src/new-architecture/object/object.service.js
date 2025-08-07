@@ -1,6 +1,7 @@
 /* eslint-disable security/detect-object-injection */
-/* eslint-disable no-restricted-syntax */
+ 
 import { getIsBookingAvailable } from '@api/booking/is-available';
+
 import { getEvent } from '../../api/event';
 import { getLocations } from '../../api/location';
 

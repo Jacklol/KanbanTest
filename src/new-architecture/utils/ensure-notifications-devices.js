@@ -1,4 +1,3 @@
-/* eslint-disable consistent-return */
 import { UAParser } from 'ua-parser-js';
 
 import {
@@ -34,14 +33,6 @@ export const ensureNotificationsDevices = async () => {
     // Handle cases where auto-subscription isn't possible
     if (Notification.permission === 'default') {
       localStorage.setItem('pushModalClosed', 'false');
-    } else if (Notification.permission === 'denied') {
-      console.warn('Push notifications have been denied by the user.');
-    }
-    if (!('serviceWorker' in navigator)) {
-      console.warn('Service workers are not supported in this browser.');
-    }
-    if (!('PushManager' in window)) {
-      console.warn('Push API is not supported in this browser.');
     }
   }
 };

@@ -1,7 +1,8 @@
+import { createAsyncThunk } from '@reduxjs/toolkit';
+
+import { addModal } from '@/actions/modal';
 import * as profileAdminApi from '@/api/profile-admin';
 import { createRequest } from '@/helpers/api/createRequest';
-import { createAsyncThunk } from '@reduxjs/toolkit';
-import { addModal } from '@/actions/modal';
 
 export const ADD_ADMIN = 'profile-admin/addAdmin';
 

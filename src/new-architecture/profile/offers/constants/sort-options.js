@@ -1,4 +1,4 @@
-/* eslint-disable no-unsafe-optional-chaining */
+ 
 // TODO: implement sort by prices
 
 import { sortBySmartNumber } from '@/new-architecture/object/components/object-offers-modal/components/object-offers-sectors/object-offers-sectors';

@@ -1,4 +1,3 @@
-/* eslint-disable unicorn/no-useless-undefined */
 import { createReducer } from '@reduxjs/toolkit';
 
 import { getAllEvents, getEvent, getEvents, getProfileEvent } from '../../actions/event';

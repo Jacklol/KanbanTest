@@ -1,6 +1,6 @@
 /* eslint-disable unicorn/no-array-for-each */
-/* eslint-disable no-await-in-loop */
-/* eslint-disable no-restricted-syntax */
+ 
+ 
 import isEqual from 'lodash/isEqual';
 
 import { addAchievement as addAchievementApi } from '../../../../../../api/achievement';

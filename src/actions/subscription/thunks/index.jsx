@@ -1,8 +1,8 @@
-export { getSubscription, GET_SUBSCRIPTIONS } from './get-subscription';
-export { addSubscription, ADD_SUBSCRIPTIONS } from './add-subscription';
-export { deleteSubscription, DELETE_SUBSCRIPTIONS } from './delete-subscription';
-export { updateSubscription, UPDATE_SUBSCRIPTIONS } from './update-subscription';
-export { getSingleSubscription , GET_SINGLE_SUBSCRIPTIONS } from './get-single-subscription';
+export { ADD_SUBSCRIPTIONS,addSubscription } from './add-subscription';
+export { DELETE_SUBSCRIPTIONS,deleteSubscription } from './delete-subscription';
+export { GET_SINGLE_SUBSCRIPTIONS,getSingleSubscription  } from './get-single-subscription';
+export { GET_SUBSCRIPTIONS,getSubscription } from './get-subscription';
+export { UPDATE_SUBSCRIPTIONS,updateSubscription } from './update-subscription';
 
 
 

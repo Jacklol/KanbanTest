@@ -1,6 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import * as profileAdminApi from '@/api/event-admin';
+
 import { createRequest } from '../../../helpers/api/createRequest';
 
 export const GET_EVENT_ADMINS = 'profile-admin/getEventAdmins';

@@ -1,4 +1,4 @@
-export { addAdmin, ADD_ADMIN} from './add-admin';
-export { deleteAdmin, DELETE_ADMIN} from './delete-admin';
-export { getAdmins, GET_ADMINS} from './get-admins';
-export { blockAdmin, BLOCK_ADMIN} from './block-admin';
+export { ADD_ADMIN,addAdmin} from './add-admin';
+export { BLOCK_ADMIN,blockAdmin} from './block-admin';
+export { DELETE_ADMIN,deleteAdmin} from './delete-admin';
+export { GET_ADMINS,getAdmins} from './get-admins';

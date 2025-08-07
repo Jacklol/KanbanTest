@@ -231,7 +231,7 @@ const getCustomTariffDiscountAndPromotion = (
 
   if (tariffName && sectionDiscount) {
     const discountItem = sectionDiscount.customRates.find(
-      // eslint-disable-next-line no-return-assign, no-param-reassign
+       
       item => (item.name = tariffName) && customRateId === item.customRateId,
     );
     if (discountItem?.checked) {
@@ -257,7 +257,7 @@ const getCustomTariffDiscountAndPromotion = (
 
   if (tariffName && sectionPromotion) {
     const promotionItem = sectionPromotion.customRates.find(
-      // eslint-disable-next-line no-return-assign, no-param-reassign
+       
       item => (item.name = tariffName) && customRateId === item.customRateId,
     );
     if (promotionItem?.checked) {
@@ -287,7 +287,7 @@ const getCustomTariffDiscountAndPromotion = (
 const parseTariffPrices = (tariffPricesRaw = {}) => {
   const resultTariffKeys = [...tariffKeys, 'cost', 'helpValue'];
   const tariffPrices = {};
-  // eslint-disable-next-line no-restricted-syntax
+   
   for (const key of resultTariffKeys) {
     tariffPrices[key] = Number(tariffPricesRaw[key]) || 0;
   }
@@ -311,7 +311,7 @@ const parsePromotionsAndDiscounts = (
   );
   const { cost } = promotions;
   const filteredPromotions = {};
-  // eslint-disable-next-line no-restricted-syntax
+   
   for (const key of tariffKeys) {
     const promotion = tariffDaysInPromotion ? promotions[key] : null;
     const resultPromotion = {

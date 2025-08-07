@@ -7,7 +7,7 @@ import { addModal } from '../../modal/addModal';
 export const GUIDE_EMAIL_START = 'guide/emailStart';
 
 const onFail = error => async dispatch => {
-  // eslint-disable-next-line eqeqeq
+   
   if (error == 'Error: Request failed with status code 400') {
     await dispatch(
       addModal({

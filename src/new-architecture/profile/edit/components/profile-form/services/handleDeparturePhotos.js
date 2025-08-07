@@ -1,5 +1,5 @@
-/* eslint-disable no-await-in-loop */
-/* eslint-disable no-restricted-syntax */
+ 
+ 
 /* eslint-disable unicorn/no-array-for-each */
 import { addDeparture, updateDeparture } from '@/api/departure';
 import { deleteImage } from '@/api/image';

@@ -1,4 +1,4 @@
-/* eslint-disable no-undef */
+ 
 import { addLeadingZeros } from '../../../../../../constants/Function';
 import { INITIAL_COMPETITION_FIELDS } from '../constants/competition.constants';
 

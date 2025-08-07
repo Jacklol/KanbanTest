@@ -1,6 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { createRequest } from '@/helpers/api/createRequest';
+
 import * as authApi from '@/api/auth';
+import { createRequest } from '@/helpers/api/createRequest';
 
 export const AUTH_CODE_UPDATE = 'auth/authCodeUpdate';
 

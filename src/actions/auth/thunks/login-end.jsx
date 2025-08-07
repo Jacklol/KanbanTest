@@ -1,7 +1,9 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { createRequest } from '@/helpers/api/createRequest';
-import * as authApi from '@/api/auth';
+
 import { addModal } from '@/actions/modal';
+import * as authApi from '@/api/auth';
+import { createRequest } from '@/helpers/api/createRequest';
+
 import { getProfile } from '../../profile';
 
 export const LOGIN_END = 'auth/loginEnd';

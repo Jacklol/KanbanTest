@@ -1,5 +1,5 @@
-/* eslint-disable no-await-in-loop */
-/* eslint-disable no-restricted-syntax */
+ 
+ 
 /* eslint-disable unicorn/no-array-for-each */
 
 import { addDocument, updateDocument } from '@/api/document';

@@ -1,6 +1,6 @@
 /* eslint-disable unicorn/no-array-for-each */
-/* eslint-disable no-await-in-loop */
-/* eslint-disable no-restricted-syntax */
+ 
+ 
 import { updateGuideCabinet, updateGuidesContacts } from '../../../../../../api/guide';
 
 export async function updateGuideCabinetService(guideId, fields) {

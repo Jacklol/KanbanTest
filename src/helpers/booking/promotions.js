@@ -13,15 +13,15 @@ const getCustomTariffPromotion = (customRates, custumTarifData) => {
 
 const getMaxPromotion = promotions => {
   let maxPromotion = 0;
-  // eslint-disable-next-line no-restricted-syntax
+   
   for (const promotion of promotions) {
-    // eslint-disable-next-line no-restricted-syntax
+     
     for (const [key, valueKey] of Object.entries(PriceRateTypesValues)) {
       const currentPromotion = promotion[valueKey];
       if (currentPromotion) {
         let promotionValue = 0;
         if (valueKey === PriceRateTypesValues.CUSTOM_RATES) {
-          // eslint-disable-next-line no-restricted-syntax
+           
           for (const currentCustomPromotion of currentPromotion) {
             const currentCustomPromotionValue =
               currentCustomPromotion?.checked && currentCustomPromotion.value

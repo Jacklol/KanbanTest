@@ -1,6 +1,6 @@
 import { numberPx } from '../../../utils';
 
-/* eslint-disable consistent-return */
+ 
 export const createImage = url =>
   new Promise((resolve, reject) => {
     const image = new Image();

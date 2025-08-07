@@ -1,6 +1,8 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { createRequest } from '@/helpers/api/createRequest';
+
 import * as authApi from '@/api/profile';
+import { createRequest } from '@/helpers/api/createRequest';
+
 import { addModal } from '../../modal/addModal';
 
 export const UPDATE_PROFILE = 'profile/updateProfile';

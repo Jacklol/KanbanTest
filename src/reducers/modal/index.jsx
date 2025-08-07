@@ -1,5 +1,6 @@
-import { addModal, removeModal } from '@/actions/modal';
 import { createReducer } from '@reduxjs/toolkit';
+
+import { addModal, removeModal } from '@/actions/modal';
 
 
 

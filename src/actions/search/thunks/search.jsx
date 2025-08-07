@@ -1,6 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { createRequest } from '@/helpers/api/createRequest';
+
 import * as authApi from '@/api/search';
+import { createRequest } from '@/helpers/api/createRequest';
 
 export const SEARCH = 'subscription/addSubscription';
 

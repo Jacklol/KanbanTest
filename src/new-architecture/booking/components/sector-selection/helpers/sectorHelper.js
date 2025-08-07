@@ -70,9 +70,9 @@ const getSectorSelectedInFilter = (
   selectedLocationId,
   locationSelected,
 ) => {
-  // eslint-disable-next-line no-restricted-syntax
+   
   for (const element of filterData.activeFilters) {
-    // eslint-disable-next-line no-restricted-syntax
+     
     for (const section of selectedSections) {
       const allPlace = section.place;
       const allPlaceNames = allPlace?.flatMap(({ name }) => name);

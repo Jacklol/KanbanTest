@@ -1,10 +1,9 @@
-/* eslint-disable import/no-unresolved */
+ 
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
+import { addModal } from '@/actions/modal';
 import * as eventAdminApi from '@/api/event-admin';
 import { createRequest } from '@/helpers/api/createRequest';
-
-import { addModal } from '@/actions/modal';
 
 export const ADD_EVENT_ADMIN = 'event-admin/addEventAdmin';
 

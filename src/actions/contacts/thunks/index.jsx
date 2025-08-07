@@ -1,5 +1,5 @@
-export {getContacts,GET_CONTACTS } from './get-contacts'
-export {updateContacts,UPDATE_CONTACTS} from './update-contacts'
+export {GET_CONTACTS,getContacts } from './get-contacts'
+export {UPDATE_CONTACTS,updateContacts} from './update-contacts'
 
 
 

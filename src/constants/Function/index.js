@@ -1,4 +1,5 @@
 import { jsPDF } from 'jspdf';
+import { isString } from 'lodash';
 import * as XLSX from 'xlsx';
 
 import {
@@ -8,7 +9,6 @@ import {
   userCardMonthDate,
 } from '../Component';
 import { headers } from '../Component/modal-price';
-import { isString } from 'lodash';
 
 const optionsFormat = {
   year: 'numeric',
@@ -132,7 +132,7 @@ export const getMonth = date => {
 
 export const toISO8601 = (data, hour) => {
   const date = new Date(
-    // eslint-disable-next-line no-unsafe-optional-chaining
+     
     `${data?.year}/${monthObject[data?.month]}/${data?.day} ${hour?.hour}`,
   );
   return date.toISOString();
@@ -304,7 +304,7 @@ export const formattedExpirationDate = (activeDate, openUntillDate) => {
   return '00/00';
 };
 
-// eslint-disable-next-line consistent-return
+ 
 export const datePlusOneDay = date => new Date(date.getTime() + dayInMilliseconds);
 
 export const getFormatedDate = (date, option = optionsFormat, format = 'en-GB') =>

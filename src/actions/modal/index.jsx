@@ -1,2 +1,2 @@
-export { addModal, ADD_MODAL } from './addModal';
-export { removeModal, REMOVE_MODAL } from './removeModal';
+export { ADD_MODAL,addModal } from './addModal';
+export { REMOVE_MODAL,removeModal } from './removeModal';

@@ -1,7 +1,8 @@
+import { createAsyncThunk } from '@reduxjs/toolkit';
+
 import * as authApi from '@/api/auth';
 import { createRequest } from '@/helpers/api/createRequest';
-import { createAsyncThunk } from '@reduxjs/toolkit';
-import { addModal } from '../../modal/addModal';
+
 
 export const LOGIN_CODE = 'auth/loginCode';
 

@@ -1,0 +1,44 @@
+import js from '@eslint/js';
+import globals from 'globals';
+import eslintPluginReact from 'eslint-plugin-react';
+import eslintPluginReactHooks from 'eslint-plugin-react-hooks';
+import eslintPluginImport from 'eslint-plugin-import';
+import eslintPluginA11y from 'eslint-plugin-jsx-a11y';
+import eslintPluginUnusedImports from 'eslint-plugin-unused-imports';
+import eslintPluginSimpleImportSort from 'eslint-plugin-simple-import-sort';
+
+export default [
+  {
+    files: ['**/*.js', '**/*.jsx'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+      globals: {
+        ...globals.browser,
+        ...globals.node,
+      },
+    },
+    plugins: {
+      react: eslintPluginReact,
+      'react-hooks': eslintPluginReactHooks,
+      import: eslintPluginImport,
+      'jsx-a11y': eslintPluginA11y,
+      'unused-imports': eslintPluginUnusedImports,
+      'simple-import-sort': eslintPluginSimpleImportSort,
+    },
+    rules: {
+      'no-console': 'warn',
+      'no-debugger': 'warn',
+      'react/react-in-jsx-scope': 'off',
+      'react/prop-types': 'off',
+      'unused-imports/no-unused-imports': 'error',
+      'simple-import-sort/imports': 'error',
+      'simple-import-sort/exports': 'error',
+    },
+    settings: {
+      react: {
+        version: 'detect',
+      },
+    },
+  },
+];

@@ -1,4 +1,5 @@
 import { createReducer } from '@reduxjs/toolkit';
+
 import { getAdmins } from '../../actions/profile-admin';
 
 export const profileAdmin = createReducer({}, (builder) => {

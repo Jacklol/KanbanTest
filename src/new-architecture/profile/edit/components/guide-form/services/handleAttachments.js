@@ -1,7 +1,7 @@
 /* eslint-disable unicorn/no-array-for-each */
 /* eslint-disable unicorn/no-array-for-each */
-/* eslint-disable no-await-in-loop */
-/* eslint-disable no-restricted-syntax */
+ 
+ 
 import {
   addGuideAttachment,
   deleteGuideAttachment,
@@ -37,7 +37,7 @@ export const handleAttachments = async (oldFields, fields, setFields, id) => {
     }
   }
 
-  // eslint-disable-next-line no-shadow
+   
   for (const { id } of attachmentsToDelete) {
     try {
       await deleteGuideAttachment({ id });
