@@ -86,7 +86,9 @@ const EventsCardSection = () => {
                 }}
                 style={{
                   height: px(50),
-                  opacity: eventsCardsFilter.objects ? 1 : 0.5,
+                  backgroundColor: eventsCardsFilter.objects
+                    ? 'rgb(10, 132, 254)'
+                    : 'rgb(10, 132, 254, 0.3)',
                   width: px(50),
                   padding: 0,
                   boxShadow: '0px 3px 6px rgba(0, 0, 0, 0.25)',
@@ -108,7 +110,9 @@ const EventsCardSection = () => {
                   });
                 }}
                 style={{
-                  opacity: eventsCardsFilter.guides ? 1 : 0.5,
+                  backgroundColor: eventsCardsFilter.guides
+                    ? 'rgb(10, 132, 254)'
+                    : 'rgb(10, 132, 254, 0.3)',
                   height: px(50),
                   width: px(50),
                   padding: 0,
@@ -131,7 +135,9 @@ const EventsCardSection = () => {
                   });
                 }}
                 style={{
-                  opacity: eventsCardsFilter.competitions ? 1 : 0.5,
+                  backgroundColor: eventsCardsFilter.competitions
+                    ? 'rgb(10, 132, 254)'
+                    : 'rgb(10, 132, 254, 0.3)',
                   height: px(50),
                   width: px(50),
                   padding: 0,
@@ -150,17 +156,18 @@ const EventsCardSection = () => {
 
             <Button
               style={{
-                opacity:
+                backgroundColor:
                   !eventsCardsFilter.competitions &&
                   !eventsCardsFilter.guides &&
                   !eventsCardsFilter.objects
-                    ? 0.5
-                    : 1,
+                    ? 'rgb(10, 132, 254, 0.3)'
+                    : 'rgb(10, 132, 254)',
 
                 height: '100%',
                 borderRadius: ` 0 9999px 9999px 0`,
                 padding: `0 ${px(32)}`,
                 fontWeight: 400,
+                opacity: 1,
               }}
               onClick={() => setEventsCardsFilter(prev => ({ ...prev, isActive: true }))}
               disabled={
