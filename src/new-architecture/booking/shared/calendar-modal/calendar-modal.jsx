@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 import bgBlue from '@assets/images/bg-blue.jpg';
 import { addDays } from 'date-fns';
 import { useState } from 'react';

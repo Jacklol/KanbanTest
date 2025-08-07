@@ -1,0 +1,20 @@
+{
+  "ignorePaths": [
+    "node_modules",
+    "**.svg",
+    "**.json",
+    "Dockerfile",
+    ".env**",
+    "**.config.js",
+    "**.cjs",
+    ".git**",
+    ".gitignore",
+    "dist",
+  ],
+  "caseSensitive": false,
+  "dictionaries": ["ru_RU", "en_US", "project-dict"],
+  "dictionaryDefinitions": [
+    { "name": "ru_RU", "path": "./node_modules/@cspell/dict-ru_ru/ru_ru.trie.gz" },
+    { "name": "project-dict", "path": "./cspell-dict.txt" }
+  ]
+}

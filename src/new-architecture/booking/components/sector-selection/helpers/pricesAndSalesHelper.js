@@ -22,7 +22,7 @@ const getTotalPrice = (
   costWithSale,
   helperCostWithSale,
   countHelper,
-  locationSelectedType,
+  locationSelectedType
 ) => {
   if (isServiceOrRestSelected(locationSelectedType)) {
     return costWithSale + Math.round(helperCostWithSale) * countHelper;
@@ -93,7 +93,7 @@ const getDaysInPromotionCountHelper = (
   promotionStartDate,
   promotionEndDate,
   weekendDays,
-  selectedTariffType,
+  selectedTariffType
 ) => {
   const selectedCalendarInterval = { start: startDate, end: endDate };
   const parsedPromotionEndDate = promotionEndDate;
@@ -104,38 +104,22 @@ const getDaysInPromotionCountHelper = (
   let weekendDaysCount = 0;
   const isPromotionExistInSelectedInterval = areIntervalsOverlapping(
     selectedCalendarInterval,
-    promotionInterval,
+    promotionInterval
   );
   const isStartOfSelectedPeriodInPromotion = isWithinInterval(startDate, promotionInterval);
   const isEndOfSelectedPeriodInPromotion = isWithinInterval(endDate, promotionInterval);
   const isEndOfSelectedPeriodIsEndOfPromotion = parsedPromotionEndDate === endDate;
   const isStartOfSelectedPeriodIsEndOfPromotion = parsedPromotionEndDate === startDate;
-  /*  console.log('debug start', {
-    promotionInterval,
-    promotionStartDate,
-    promotionEndDate,
-    selectedCalendarInterval,
-    parsedPromotionEndDate,
-    isStartOfSelectedPeriodInPromotion,
-    isEndOfSelectedPeriodInPromotion,
-    isEndOfSelectedPeriodIsEndOfPromotion,
-    isStartOfSelectedPeriodIsEndOfPromotion,
-    isPromotionExistInSelectedInterval,
-  }); */
-  // Если выбранный период полностью входит в период акции (например выбанный период с 10 по 20, а акция с 1 по 31)
+
   if (isStartOfSelectedPeriodInPromotion && isEndOfSelectedPeriodInPromotion) {
     weekendDaysCount = getWeekendIntervals(startDate, endDate, weekendDays);
-  }
-  // Если старт выбранного периода входит в период акции, а конец выбранного периода не входит в период акции
-  else if (
+  } else if (
     isStartOfSelectedPeriodInPromotion &&
     !isEndOfSelectedPeriodInPromotion &&
     !isStartOfSelectedPeriodIsEndOfPromotion
   ) {
     weekendDaysCount = getWeekendIntervals(startDate, parsedPromotionEndDate, weekendDays);
-  }
-  // Если старт выбранного периода не входит в период акции, а конец выбранного периода входит в период акции
-  else if (
+  } else if (
     !isStartOfSelectedPeriodInPromotion &&
     isEndOfSelectedPeriodInPromotion &&
     !isEndOfSelectedPeriodIsEndOfPromotion
@@ -154,12 +138,7 @@ const getDaysInPromotionCountHelper = (
       ? 1
       : getOverlappingDaysInIntervals(promotionInterval, selectedCalendarInterval);
   const workDaysCount = allDaysCount - weekendDaysCount;
-  /*  console.log('debug getDaysInPromotionCountHelper', {
-    sas: {
-      workDaysCount,
-      weekendDaysCount,
-    },
-  }); */
+
   return {
     workDaysCount,
     weekendDaysCount,
@@ -171,7 +150,7 @@ const getDaysInPromotionCount = (
   promotions = {},
   selectedTariffType,
   timeZone,
-  weekendDays,
+  weekendDays
 ) => {
   const { startDate, endDate } = calendarData;
   const { periodStart, periodEnd, objectPeriodStart, objectperiodEnd } = promotions;
@@ -195,7 +174,7 @@ const getDaysInPromotionCount = (
     comparePeriodStart,
     comparePeriodEnd,
     weekendDays,
-    selectedTariffType,
+    selectedTariffType
   );
   const objectDaysInPromotion = getDaysInPromotionCountHelper(
     compareStartDate,
@@ -203,7 +182,7 @@ const getDaysInPromotionCount = (
     compareObjectPeriodStart,
     compareObjectPeriodEnd,
     weekendDays,
-    selectedTariffType,
+    selectedTariffType
   );
   return { tariffDaysInPromotion, objectDaysInPromotion };
 };
@@ -215,7 +194,7 @@ const getCustomTariffDiscountAndPromotion = (
   filterData,
   timeZone,
   calendarData,
-  weekendDays,
+  weekendDays
 ) => {
   const customTariff = filterData.configTariff.custumTarifData.item;
   const tariffName = customTariff.checked && customTariff.name;
@@ -230,8 +209,7 @@ const getCustomTariffDiscountAndPromotion = (
 
   if (tariffName && sectionDiscount) {
     const discountItem = sectionDiscount.customRates.find(
-       
-      item => (item.name = tariffName) && customRateId === item.customRateId,
+      item => (item.name = tariffName) && customRateId === item.customRateId
     );
     if (discountItem?.checked) {
       const discount = discountItem?.value
@@ -242,7 +220,7 @@ const getCustomTariffDiscountAndPromotion = (
         sectionDiscount,
         selectedTariffType,
         timeZone,
-        weekendDays,
+        weekendDays
       );
       const isDiscountExist =
         tariffDaysInPromotion && Object.keys(tariffDaysInPromotion).length > 0 && discount;
@@ -256,8 +234,7 @@ const getCustomTariffDiscountAndPromotion = (
 
   if (tariffName && sectionPromotion) {
     const promotionItem = sectionPromotion.customRates.find(
-       
-      item => (item.name = tariffName) && customRateId === item.customRateId,
+      item => (item.name = tariffName) && customRateId === item.customRateId
     );
     if (promotionItem?.checked) {
       const promotion = promotionItem.value
@@ -268,7 +245,7 @@ const getCustomTariffDiscountAndPromotion = (
         sectionPromotion,
         selectedTariffType,
         timeZone,
-        weekendDays,
+        weekendDays
       );
       const isPromotionExist =
         tariffDaysInPromotion && Object.keys(tariffDaysInPromotion).length > 0 && promotion;
@@ -286,7 +263,7 @@ const getCustomTariffDiscountAndPromotion = (
 const parseTariffPrices = (tariffPricesRaw = {}) => {
   const resultTariffKeys = [...tariffKeys, 'cost', 'helpValue'];
   const tariffPrices = {};
-   
+
   for (const key of resultTariffKeys) {
     tariffPrices[key] = Number(tariffPricesRaw[key]) || 0;
   }
@@ -299,18 +276,18 @@ const parsePromotionsAndDiscounts = (
   selectedTariffType,
   timeZone,
   weekendDays,
-  isNotFishing,
+  isNotFishing
 ) => {
   const { tariffDaysInPromotion, objectDaysInPromotion } = getDaysInPromotionCount(
     calendarData,
     promotions,
     selectedTariffType,
     timeZone,
-    weekendDays,
+    weekendDays
   );
   const { cost } = promotions;
   const filteredPromotions = {};
-   
+
   for (const key of tariffKeys) {
     const promotion = tariffDaysInPromotion ? promotions[key] : null;
     const resultPromotion = {
@@ -323,7 +300,6 @@ const parsePromotionsAndDiscounts = (
     promotion: cost ? cost.replaceAll('%', '') / 100 : 0,
     daysInPromotion: isNotFishing ? tariffDaysInPromotion : objectDaysInPromotion,
   };
-  // console.log('filt', tariffDaysInPromotion, objectDaysInPromotion);
   filteredPromotions.cost = resultObjectPromotion;
   return filteredPromotions;
 };
@@ -333,7 +309,7 @@ const calculateResultTariffPrice = (
   allSelectedDays,
   weekendChargeRaw = 0,
   selectedWeekendDays = 0,
-  tariffSale = { promotion: 0 },
+  tariffSale = { promotion: 0 }
 ) => {
   const weekendCharge = weekendChargeRaw || 0;
   const selectedWorkDays = allSelectedDays - selectedWeekendDays;
