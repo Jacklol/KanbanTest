@@ -5,6 +5,9 @@ import { visualizer } from 'rollup-plugin-visualizer';
 import { defineConfig, transformWithEsbuild } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import svgr from 'vite-plugin-svgr';
+import { createSvgIconsPlugin } from 'vite-plugin-svg-icons';
+
+import UnusedFiles from 'vite-plugin-unused-files';
 
 export default defineConfig({
   root: './',
@@ -29,6 +32,27 @@ export default defineConfig({
       filename: 'dist/stats.html',
       gzipSize: true,
       brotliSize: true,
+    }),
+    UnusedFiles({
+      glob: ['src/**/*.{js,jsx,ts,tsx}'],
+      exclude: ['**/*.test.*', '**/*.spec.*'],
+      failOnUnused: false,
+    }),
+    createSvgIconsPlugin({
+      // Путь к папке с иконками
+      iconDirs: [path.resolve(process.cwd(), 'src/new-architecture/shared/icon/icons')],
+      // Как будут именоваться символы: icon-[name]
+      symbolId: 'icon-[name]',
+      // Внедрять <svg><symbol> в конец <body>
+      inject: 'body-last',
+
+      svgoOptions: {
+        plugins: [
+          { name: 'removeAttrs', params: { attrs: '(fill|stroke)' } },
+          { name: 'convertPathData' },
+          { name: 'removeTitle' },
+        ],
+      },
     }),
     {
       name: 'treat-js-files-as-jsx',
