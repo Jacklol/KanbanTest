@@ -1,4 +1,3 @@
-import React from 'react';
 
 import { px } from '../../constants/Px';
 import { getAdditionalLogo, isObjectOrCompetitionType } from './img-logo-header.utils';

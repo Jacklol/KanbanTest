@@ -64,7 +64,6 @@ const getWeekendIntervals = (startDate, endDate, weekendDays) => {
 
     if (currentIsWeekend && nextIsWeekend) {
       weekendDaysCount++;
-      // eslint-disable-next-line sonarjs/no-duplicated-branches
     } else if (currentIsWeekend && !nextIsWeekend) {
       weekendDaysCount++;
     }

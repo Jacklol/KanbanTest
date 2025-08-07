@@ -63,8 +63,8 @@ export const AddEmailPage = () => {
         setIsCode(true);
         /*      payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`); */
       }
-    } catch {
-      console.log('error emailEnd');
+    } catch (error) {
+      console.error('error emailEnd', error);
     }
   };
 

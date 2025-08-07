@@ -1,7 +1,7 @@
-/* eslint-disable no-param-reassign */
+ 
 import { COLORS } from '@colors';
 import { motion, useAnimation, useDragControls } from 'framer-motion';
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { ClosePopupLine } from '../../../../../assets/svgs/close-popup-line';
 import { px } from '../../../../utils';

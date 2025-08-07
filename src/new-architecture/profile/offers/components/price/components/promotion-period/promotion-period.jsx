@@ -1,6 +1,6 @@
 import { isValid } from 'date-fns';
 import { format } from 'date-fns-tz';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { PeriodType } from '@/new-architecture/booking/constants/types';
 

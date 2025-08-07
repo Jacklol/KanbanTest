@@ -1,5 +1,5 @@
 import bgBlue from '@assets/images/bg-blue.jpg';
-import React, { useCallback, useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { Modal } from '../../../shared';
 import { px } from '../../../utils';
@@ -7,11 +7,6 @@ import { Clock } from '../clock';
 import testAvatarImage from '../clock/assets/test-avatar.jpg';
 
 export const ClockModal = props => {
-  const handlePinClick = useCallback(
-    pin => console.log('RESERVATIONS CLICKED', pin.reservations),
-    [],
-  );
-
   const [reservations, date] = useMemo(
     () => [
       [
@@ -34,7 +29,7 @@ export const ClockModal = props => {
       ],
       new Date(2024, 5, 26),
     ],
-    [],
+    []
   );
 
   return (
@@ -56,13 +51,7 @@ export const ClockModal = props => {
           paddingTop: px(23),
         }}
       >
-        <Clock
-          date={date}
-          single
-          hourOvertimePayment={700}
-          reservations={reservations}
-          onPinClick={handlePinClick}
-        />
+        <Clock date={date} single hourOvertimePayment={700} reservations={reservations} />
         <div
           style={{
             marginTop: px(30),

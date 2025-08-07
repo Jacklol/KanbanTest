@@ -3,7 +3,7 @@ import { getFeedbackAverageTotal } from '@api/booking';
 import { addLeadingZeros } from '@constants/Function';
 import { px } from '@constants/Px/index';
 import { TypesIcon } from '@types/TypesIcon';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
@@ -65,7 +65,6 @@ export const RegistrationCardModal = ({
     return () => document.documentElement.classList.remove('lock');
   }, [isOpen]);
 
-  console.log('registrationCardData', registrationCardData);
 
   // mapped received information
   const registrationCardInformation = useMemo(

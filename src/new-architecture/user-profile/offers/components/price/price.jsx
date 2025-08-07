@@ -1,5 +1,4 @@
-/* eslint-disable sonarjs/no-duplicate-string */
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 // TODO: move to new arch (everything) and alias
@@ -41,7 +40,7 @@ export const Price = () => {
 
   const selectedLocation = useMemo(
     () => locations?.find(location => location.id === selectedLocationId) || locations[0],
-    [locations, selectedLocationId],
+    [locations, selectedLocationId]
   );
 
   const groups = [
@@ -751,7 +750,6 @@ export const Price = () => {
     },
   ]; */
 
-  // eslint-disable-next-line sonarjs/cognitive-complexity
   /* const onchangeValue = value => {
     if (pickerId === 0) {
       setPickerDate({
@@ -1415,7 +1413,6 @@ export const Price = () => {
             value,
             isVisible,
           }))}
-          // eslint-disable-next-line unicorn/consistent-destructuring
           value={selectedLocation?.id}
           onChange={id => {
             setUserProfile({ selectedLocationId: locations?.find(i => i?.id === id)?.id });

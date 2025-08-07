@@ -1,5 +1,3 @@
-/* eslint-disable sonarjs/no-nested-template-literals */
-/* eslint-disable no-shadow */
 import React, { useEffect, useState } from 'react';
 
 import { Icon } from '../../../components/Icon';

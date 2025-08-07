@@ -1,13 +1,11 @@
-/* eslint-disable jsx-a11y/media-has-caption */
-/* eslint-disable import/no-unresolved */
+ 
+ 
 import 'swiper/scss';
 
-import jsPDF from 'jspdf';
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { amiriFont } from '../constants/Font';
 import { Icon } from '../new-architecture/shared';
 import { numberPx, px } from '../new-architecture/utils';
 import { TypesIcon } from '../types/TypesIcon';

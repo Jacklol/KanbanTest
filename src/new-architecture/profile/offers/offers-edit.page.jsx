@@ -1,5 +1,4 @@
-/* eslint-disable sonarjs/no-duplicate-string */
-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { Checkbox } from '../../../components';
@@ -34,7 +33,7 @@ export const OffersEditPage = () => {
 
   const selectedLocation = useMemo(
     () => locations?.find?.(location => location.id === selectedLocationId) || locations[0],
-    [JSON.stringify(locations), selectedLocationId],
+    [JSON.stringify(locations), selectedLocationId]
   );
 
   useLayoutEffect(() => {
@@ -92,7 +91,6 @@ export const OffersEditPage = () => {
                     value,
                     isVisible,
                   }))}
-                  // eslint-disable-next-line unicorn/consistent-destructuring
                   value={selectedLocation.id}
                   visibleItemsCount={2}
                   onChange={id =>

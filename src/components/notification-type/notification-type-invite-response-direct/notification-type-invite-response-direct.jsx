@@ -1,6 +1,6 @@
 import { px } from '@constants/Px';
 import { format2DigitDate } from '@utils';
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { CardTypes } from '@/new-architecture/constants/card-types';
 import { CardTypesLocalization } from '@/new-architecture/constants/card-types/localization';

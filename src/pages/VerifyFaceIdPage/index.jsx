@@ -21,11 +21,7 @@ export const VerifyFaceIdPage = () => {
 
   const handleNavigate = async ({ patch, deleteCode }) => {
     if (deleteCode) {
-      try {
-        dispatch(authCodeDelete());
-      } catch {
-        console.log('error authCodeDelete');
-      }
+      dispatch(authCodeDelete());
     } else {
       navigate(`/${patch}`);
     }
@@ -33,34 +29,26 @@ export const VerifyFaceIdPage = () => {
 
   const genKey = async event => {
     event.preventDefault();
-    try {
-      const response = await signupChallenge(encode({}));
-      console.log('response', response);
+    const response = await signupChallenge(encode({}));
 
-      const parsedOptions = await decodeFirst(new Uint8Array(response?.data));
+    const parsedOptions = await decodeFirst(new Uint8Array(response?.data));
 
-      console.log('parsedOptions', parsedOptions);
+    const credential = await navigator.credentials.create({
+      publicKey: parsedOptions?.[0],
+    });
 
-      const credential = await navigator.credentials.create({
-        publicKey: parsedOptions?.[0],
-      });
-      console.log(' credential', credential);
-
-      const responseBiometric = await dispatch(
-        signupBiometric(
-          encode({
-            rawId: credential.rawId,
-            type: credential.type,
-            response: {
-              attestationObject: credential.response.attestationObject,
-              clientDataJSON: credential.response.clientDataJSON,
-            },
-          }),
-        ),
-      );
-    } catch (error_) {
-      console.log(error_, 'error');
-    }
+    await dispatch(
+      signupBiometric(
+        encode({
+          rawId: credential.rawId,
+          type: credential.type,
+          response: {
+            attestationObject: credential.response.attestationObject,
+            clientDataJSON: credential.response.clientDataJSON,
+          },
+        })
+      )
+    );
   };
 
   const onClickButtonSubmit = () => {

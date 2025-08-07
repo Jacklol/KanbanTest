@@ -1,13 +1,15 @@
-import { removeModal } from '@/actions/modal';
-import { useAppDispatch } from '@/store';
-import React, { useCallback, useRef } from 'react';
+import { useCallback, useRef } from 'react';
 import { useSelector } from 'react-redux';
-import { selectModals } from '@/selectors/modals';
+import { useNavigate } from 'react-router-dom';
+
+import { removeModal } from '@/actions/modal';
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
 import { useOutSideClick } from '@/hooks/useOutSideClick';
+import { selectModals } from '@/selectors/modals';
+import { useAppDispatch } from '@/store';
+
 import { px } from '../../constants/Px';
 import Button from '../button';
-import { useNavigate } from 'react-router-dom';
 
 export const Modal = ({ id, onClose, data, path, pathSubmit }) => {
   const modals = useSelector(selectModals);

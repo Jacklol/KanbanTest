@@ -1,4 +1,4 @@
-/* eslint-disable no-unsafe-optional-chaining */
+ 
 import { addObjectFeedback, deleteObjectFeedback, getObjectFeedback } from '@actions/event-review';
 import {
   Button,
@@ -21,7 +21,7 @@ import { feedbackSelector } from '@selectors/event-review';
 import { profileSelector } from '@selectors/profile';
 import { TypesIcon } from '@types/TypesIcon';
 import { capitalizeFirstLetter, px } from '@utils';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 

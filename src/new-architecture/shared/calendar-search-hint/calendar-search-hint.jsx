@@ -1,6 +1,5 @@
 import { COLORS } from '@colors';
 import { px } from '@utils';
-import React from 'react';
 
 export const CalendarSearchHint = ({ title, description, show = false, paddingTop = 29 }) => {
   if (show) {

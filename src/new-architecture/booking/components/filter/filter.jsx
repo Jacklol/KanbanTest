@@ -10,7 +10,7 @@ import { px } from '@utils';
 import { isWithinInterval } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment/moment';
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';

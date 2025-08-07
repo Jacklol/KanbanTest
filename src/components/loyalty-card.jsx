@@ -1,6 +1,5 @@
 import { px } from '@constants/Px';
 import { TypesIcon } from '@types/TypesIcon';
-import React from 'react';
 import QRCode from 'react-qr-code';
 
 import { Icon } from './Icon';

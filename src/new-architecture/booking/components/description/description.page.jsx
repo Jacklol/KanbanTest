@@ -1,7 +1,7 @@
-import React, { useEffect } from 'react';
+import { px } from '@utils';
+import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-import { px } from '@utils';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
 

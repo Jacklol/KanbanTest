@@ -1,6 +1,3 @@
- 
- 
-/* eslint-disable unicorn/no-array-for-each */
 import { addDeparture, updateDeparture } from '@/api/departure';
 import { deleteImage } from '@/api/image';
 import { urlToBlob } from '@/new-architecture/utils/blob';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Route, Routes } from 'react-router-dom';
 
 import { StateProvider } from '../components';
@@ -59,6 +58,7 @@ import { RegistrationPage } from './RegistrationPage';
 import { RootRouter } from './RootRouter';
 import { RssNewsPage } from './RssNewsPage';
 import { RssProductsPage } from './RssProductsPage';
+import ScannerPage from './ScannerPage';
 import { SchemaPage } from './SchemaPage';
 import { SelectProfile } from './SelectProfilePage';
 import { SliderPage } from './SliderPage';
@@ -70,7 +70,6 @@ import { Test } from './Test';
 import { TransferPage } from './TransferPage';
 import { UserAccount } from './UserAccount';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
-import ScannerPage from './ScannerPage';
 
 export const Router = () => (
   <StateProvider>

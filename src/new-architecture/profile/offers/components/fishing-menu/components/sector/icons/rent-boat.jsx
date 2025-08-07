@@ -1,4 +1,3 @@
-import React from 'react';
 
 export const RentBoatIcon = ({ opacity = '0.5', ...props }) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37.228 30.19" {...props}>

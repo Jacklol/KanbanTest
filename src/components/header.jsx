@@ -1,4 +1,4 @@
-/* eslint-disable react/jsx-no-useless-fragment */
+ 
 import { getCompetitionCabinet } from '@actions/competition/thunks';
 import { getEvent } from '@actions/event';
 import { getGuideCabinet } from '@actions/guide';
@@ -23,7 +23,7 @@ import { logoObjectSelector } from '@selectors/get-event';
 import { guideLogoSelector, guideSelector } from '@selectors/guide';
 import { profileByIdSelector, profileSelector } from '@selectors/profile';
 import { TypesIcon } from '@types/TypesIcon';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 

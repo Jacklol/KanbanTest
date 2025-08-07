@@ -1,6 +1,3 @@
- 
- 
- 
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -39,7 +36,7 @@ export const NotificationDevices = () => {
         const devs = await getNotificationsDevices();
 
         setCurrentDevice(
-          devs?.data.find(device => device.endpoint === sub?.endpoint)?.device || [],
+          devs?.data.find(device => device.endpoint === sub?.endpoint)?.device || []
         );
       } catch (error) {
         console.error('Ошибка получения устройств или подписки', error);
@@ -68,7 +65,7 @@ export const NotificationDevices = () => {
   }, []);
 
   const profile = useSelector(
-    activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
+    activeType === 'administeredProfile' ? profileByIdSelector : profileSelector
   );
 
   const [pushNotificationToggle, setPushNotificationToggle] = useState(profile?.pushEnabled);
@@ -150,8 +147,6 @@ export const NotificationDevices = () => {
     //   link: '/notification-push-codes',
     // },
   ];
-
-  console.log('profile', profile);
 
   return (
     <Main title="Уведомления" light>

@@ -1,4 +1,3 @@
- 
 import { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -20,7 +19,6 @@ const CardNameInput = ({ values, handleChangeCode }) => {
       {focused ? (
         <input
           ref={ref}
-           
           autoFocus
           onBlur={() => setFocused(false)}
           type="text"
@@ -150,7 +148,7 @@ export const AddLoyalCardPage = () => {
       formData.append('people', values?.people || -1);
       formData.append(
         'receiptConditions',
-        values?.type === 'С оплатой' ? values?.receiptConditions : '0',
+        values?.type === 'С оплатой' ? values?.receiptConditions : '0'
       );
       formData.append('cardDiscount', removePercent(values?.cardDiscount));
       formData.append('cardPaymentType', values?.type === 'Бесплатная' ? 'FREE' : 'PAID');
@@ -160,7 +158,7 @@ export const AddLoyalCardPage = () => {
           ? 'DISCOUNT'
           : values?.kind === 'Клубная'
             ? 'CLUB'
-            : 'PREFERENTIAL',
+            : 'PREFERENTIAL'
       );
       formData.append('displayLogo', selectedOption === 'logo');
       formData.append('eventId', activeId?.toString());
@@ -219,7 +217,7 @@ export const AddLoyalCardPage = () => {
               cardDiscount: values?.cardDiscount,
               cardLogo: {
                 imageSrc: event?.EventAttachment?.filter(
-                  attachment => attachment.type === 'LOGO',
+                  attachment => attachment.type === 'LOGO'
                 )[0]?.imageUrl,
                 showLogo: selectedOption === 'logo',
               },
@@ -360,7 +358,7 @@ export const AddLoyalCardPage = () => {
             onClose={() => setShowCardActiveDatePicker(false)}
             data={createObjectDram(
               ['activeDate'],
-              ['2 года', '1 год', 'Точная дата', 'Бессрочно', '5 лет'],
+              ['2 года', '1 год', 'Точная дата', 'Бессрочно', '5 лет']
             )}
             onChange={({ activeDate }) => setValues({ ...values, activeDate })}
             value={values?.activeDate}
@@ -404,7 +402,7 @@ export const AddLoyalCardPage = () => {
                   <ObjectDescriptionTextarea
                     objectStyles={{
                       height: 140,
-                      // eslint-disable-next-line sonarjs/no-duplicate-string
+
                       placeholder: 'Вставьте текст или напишите…',
                       paddingTop: 4,
                       paddingLeft: 18,

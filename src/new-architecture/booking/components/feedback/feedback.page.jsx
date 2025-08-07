@@ -1,11 +1,11 @@
-/* eslint-disable camelcase */
-/* eslint-disable no-unsafe-optional-chaining */
+ 
+ 
 import { createFeedback, deleteFeedback, getFeedbackAverage } from '@api/booking';
 import { COLORS } from '@colors';
 import { Button, CustomAlert, FeedbackStar, LoaderComponent, Main } from '@components';
 import { feedbackComponentCriterion } from '@constants/Component';
 import { px } from '@utils';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
 export const UserFeedbackPage = () => {

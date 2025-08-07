@@ -1,6 +1,4 @@
-/* eslint-disable no-shadow */
-/* eslint-disable sonarjs/no-duplicate-string */
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { changeDiscountGroup } from '../../../../../actions/section-discount/thunks';
@@ -40,12 +38,12 @@ export const Price = ({ locationCategory }) => {
 
   const selectedLocation = useMemo(
     () => locations?.find(location => location.id === selectedLocationId) || locations[0],
-    [locations, selectedLocationId],
+    [locations, selectedLocationId]
   );
 
   const selectedSectorItem = useMemo(
     () => selectedLocation?.sections?.find(item => item?.id === selectedSector),
-    [selectedLocation, selectedSector],
+    [selectedLocation, selectedSector]
   );
 
   const handlePriceDiscountActionChange = value => setPriceDiscountAction(value);
@@ -65,7 +63,7 @@ export const Price = ({ locationCategory }) => {
       selectedSectorItem?.place[1]?.name === 'free' ||
       selectedSectorItem?.place[1]?.name === 'winterFromIce' ||
       selectedSectorItem?.place[0]?.name === 'winterFromIce',
-    [locations, selectedLocationId, selectedSector],
+    [locations, selectedLocationId, selectedSector]
   );
 
   const disabledButton = useMemo(() => {
@@ -73,11 +71,11 @@ export const Price = ({ locationCategory }) => {
       return selectedLocation?.sections?.every(section => section.priceId);
     if (priceDiscountAction === 'action')
       return selectedLocation?.sections?.every(
-        section => section.promotionId || section.discountId,
+        section => section.promotionId || section.discountId
       );
     if (priceDiscountAction === 'discount')
       return selectedLocation?.sections?.every(
-        section => section.discountId || section.promotionId,
+        section => section.discountId || section.promotionId
       );
     return null;
   }, [selectedLocation, priceDiscountAction]);
@@ -87,7 +85,7 @@ export const Price = ({ locationCategory }) => {
       setProfile({
         selectedLocationId: locations?.find(l => l?.type === type)?.id,
       }),
-    [type],
+    [type]
   );
 
   useEffect(() => {

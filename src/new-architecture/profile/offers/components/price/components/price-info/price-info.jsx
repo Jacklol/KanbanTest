@@ -1,9 +1,5 @@
-/* eslint-disable no-restricted-syntax */
-/* eslint-disable no-shadow */
-/* eslint-disable no-unused-expressions */
-/* eslint-disable unicorn/no-useless-spread */
-/* eslint-disable sonarjs/no-duplicate-string */
-import React, { useEffect, useMemo, useState } from 'react';
+
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { updatePrice } from '../../../../../../../actions/section-price';
@@ -82,7 +78,7 @@ export const PriceInfo = ({
       updatePrice({
         data,
         id,
-      }),
+      })
     );
   };
 
@@ -90,7 +86,7 @@ export const PriceInfo = ({
     () =>
       locations?.find(location => location.id === selectedLocationId)?.customRates ||
       locations[0]?.customRates,
-    [locations, selectedLocationId],
+    [locations, selectedLocationId]
   );
 
   const setCurrentPriceGroup = fields => {
@@ -105,7 +101,7 @@ export const PriceInfo = ({
 
   const currentCustomRates = useMemo(
     () => LocationCustomRates.filter(cr => cr.type === type),
-    [LocationCustomRates, type],
+    [LocationCustomRates, type]
   );
 
   const updateRates = () => {
@@ -414,7 +410,7 @@ export const PriceInfo = ({
                 .filter(
                   item =>
                     item.title !== 'Наценка на выходные' &&
-                    item.title !== 'Штраф за поздний выезд (1 час)',
+                    item.title !== 'Штраф за поздний выезд (1 час)'
                 )
                 .map(item => {
                   const isSelected = currentPriceGroup?.[item.checkedValue];
@@ -538,7 +534,7 @@ export const PriceInfo = ({
                 .filter(
                   item =>
                     item.title === 'Наценка на выходные' ||
-                    item.title === 'Штраф за поздний выезд (1 час)',
+                    item.title === 'Штраф за поздний выезд (1 час)'
                 )
                 .map(item => {
                   const isSelected = currentPriceGroup?.[item.checkedValue];

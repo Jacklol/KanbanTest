@@ -1,14 +1,15 @@
-import React, { useEffect, useState } from 'react';
-import { useLocation } from 'react-router';
-import { Button, FeedbackStar, Main } from '../../components';
-import { px } from '../../constants/Px';
+import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { Icon } from '../../components/Icon';
+import { useLocation } from 'react-router';
+
 import { addObjectFeedback } from '../../actions/event-review';
+import { Button, FeedbackStar, Main } from '../../components';
+import { Icon } from '../../components/Icon';
 import {
   createFeedbackPageCriterion,
   createFeedbackPageFeedbackButtonIcons,
 } from '../../constants/Component';
+import { px } from '../../constants/Px';
 
 export const ObjectCreateFeedbackPage = () => {
   const { pathname } = useLocation();

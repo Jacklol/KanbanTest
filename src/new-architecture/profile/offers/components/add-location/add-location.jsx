@@ -1,5 +1,4 @@
-/* eslint-disable sonarjs/no-duplicate-string */
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
@@ -27,7 +26,7 @@ const LocationButton = ({ item, onClick, dispatch, updateProfile, setProfile, lo
       locations: locations.map(loc =>
         loc?.id === item?.id
           ? { ...item, isVisible: isVisible ?? item.isVisible, name: inputValue }
-          : loc,
+          : loc
       ),
     });
     await dispatch(
@@ -35,7 +34,7 @@ const LocationButton = ({ item, onClick, dispatch, updateProfile, setProfile, lo
         name: inputValue,
         locationId: item.id,
         isVisible: isVisible ?? item.isVisible,
-      }),
+      })
     );
 
     // await updateProfile();

@@ -1,6 +1,5 @@
 import { ImgLogoHeader } from '@components/header-component/img-logo-header';
 import { isFunction } from 'lodash';
-import React from 'react';
 import { useNavigate } from 'react-router';
 
 import iconUrl from '/guide.svg';
@@ -17,7 +16,6 @@ export const SearchInputResultsItem = ({
   type,
 }) => {
   const navigate = useNavigate();
-  console.log('type', type);
 
   return (
     <div

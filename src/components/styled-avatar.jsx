@@ -1,7 +1,9 @@
-import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import Cropper from 'react-easy-crop';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
+
+import { DemandPage } from '@/pages/DemandPage';
 
 import { addAttachment, updateAttachment } from '../actions/attachment';
 import { getEvent } from '../actions/event';
@@ -13,7 +15,6 @@ import { CircleButton } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { StateContext } from './state-provider';
-import { DemandPage } from '@/pages/DemandPage';
 
 // Container
 export const StyledAvatar = ({ index, data }) => {
@@ -40,7 +41,7 @@ export const StyledAvatar = ({ index, data }) => {
     if (e?.target?.files[0]) {
       if (e.target.files) {
         const { files } = e.target;
-        // eslint-disable-next-line no-underscore-dangle, no-plusplus
+         
         for (let i = 0; i < files.length; i++) {
           const file = files.item(i);
 
@@ -74,7 +75,7 @@ export const StyledAvatar = ({ index, data }) => {
     setDisabled(true);
   };
 
-  // eslint-disable-next-line no-shadow
+   
   const handleCropComplete = useCallback((croppedArea, croppedAreaPixels) => {
     setcroppedAreaPixels(croppedAreaPixels);
   }, []);
@@ -90,7 +91,7 @@ export const StyledAvatar = ({ index, data }) => {
     try {
       const formDateFile = new FormData();
 
-      // eslint-disable-next-line no-shadow
+       
       const croppedImage = await getCroppedImg(filesSrc?.url, croppedAreaPixels, 0);
 
       setCroppedImage(croppedImage);

@@ -1,6 +1,4 @@
-/* eslint-disable jsx-a11y/label-has-associated-control */
-/* eslint-disable unicorn/no-null */
-import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import Cropper from 'react-easy-crop';
 import { useLocation } from 'react-router';
 
@@ -46,7 +44,7 @@ export const StyledDocs = ({
   const handleImgChange = event => {
     if (event?.target?.files[0] && event.target.files) {
       const { files } = event.target;
-      // eslint-disable-next-line no-underscore-dangle
+
       for (let index_ = 0; index_ < files.length; index_++) {
         const file = files.item(index_);
 

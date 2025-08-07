@@ -1,5 +1,3 @@
-/* eslint-disable jsx-a11y/media-has-caption */
-/* eslint-disable react/no-unknown-property */
 import { getProfile } from '@actions/profile';
 import { addSubscription } from '@actions/subscription';
 import ad5Image from '@assets/images/ads/5.png';
@@ -31,15 +29,15 @@ import { listOfGuidesSelector } from '@selectors/guide';
 import { profileSelector } from '@selectors/profile';
 import { subscribeSelector } from '@selectors/subscription';
 import { TypesIcon } from '@types/TypesIcon';
-import React, { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+
+import COLORS from '@/new-architecture/theme/colors';
 
 import { LogoIcon } from '../../new-architecture/icons/logo';
 import { CircleButton, Popup, ScrollButtonsContainer } from '../../new-architecture/shared';
 import { Modal } from '../../new-architecture/shared/modal';
-import { he } from 'date-fns/locale';
-import COLORS from '@/new-architecture/theme/colors';
 
 export const HomePage = () => {
   const navigate = useNavigate();
@@ -172,7 +170,7 @@ export const HomePage = () => {
   useEffect(() => {
     if (hash.includes('#privacy')) {
       window.scrollTo(0, document.body.scrollHeight);
-      // eslint-disable-next-line no-restricted-globals
+
       history.pushState('', document.title, window.location.pathname + window.location.search);
     }
   }, [JSON.stringify(cards)]);
@@ -196,7 +194,7 @@ export const HomePage = () => {
               data?.data?.attributes?.slider?.images?.data?.map(item => ({
                 type: 'image',
                 src: `${item?.attributes?.url}`,
-              })),
+              }))
             );
             setIsDynamic(data?.data?.attributes?.slider?.isDynamic);
             setTitle(data?.data?.attributes?.title_subtitle?.title);
@@ -207,13 +205,11 @@ export const HomePage = () => {
           })
           .then(() => setIsLoading(false));
       } catch (error) {
-        console.log(error);
+        console.error(error);
       }
     };
     fetchReq();
   }, []);
-
-  console.log('blov', block);
 
   if (
     auth &&
@@ -351,20 +347,15 @@ export const HomePage = () => {
                         cards &&
                         competitionCabinets &&
                         guideCabinets &&
-                        arrayCompetition
-                          .sort(function (a, b) {
-                            if (b.updatedAt > a.updatedAt) {
-                              return 1;
-                            }
-                            if (b.updatedAt < a.updatedAt) {
-                              return -1;
-                            }
-                            return 0;
-                          })
-                          .filter(card => {
-                            console.log(card);
-                            return true;
-                          })
+                        arrayCompetition.sort(function (a, b) {
+                          if (b.updatedAt > a.updatedAt) {
+                            return 1;
+                          }
+                          if (b.updatedAt < a.updatedAt) {
+                            return -1;
+                          }
+                          return 0;
+                        })
                       }
                       setShowAllEventsCards={setShowAllEventsCards}
                       showAllEventsCards={showAllEventsCards}

@@ -1,6 +1,3 @@
-/* eslint-disable unicorn/no-array-for-each */
- 
- 
 import {
   addCompetitionAttachment,
   deleteCompetitionAttachment,
@@ -39,7 +36,6 @@ export const handleGallery = async (oldFields, fields, setFields, id) => {
     }
   });
 
-   
   for (const { id } of imagesToDelete) {
     try {
       await deleteCompetitionAttachment({ id });
@@ -73,7 +69,7 @@ export const handleGallery = async (oldFields, fields, setFields, id) => {
         setFields(prev => ({
           ...prev,
           gallery: prev.gallery.map(item =>
-            item.id === newImage.id ? resImage : { ...item, first: resImage ? false : item.first },
+            item.id === newImage.id ? resImage : { ...item, first: resImage ? false : item.first }
           ),
         }));
       } catch (error) {

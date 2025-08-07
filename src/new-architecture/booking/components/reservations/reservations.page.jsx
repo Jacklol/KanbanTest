@@ -1,4 +1,3 @@
-/* eslint-disable unicorn/no-array-for-each */
 import 'moment/locale/ru';
 
 import ad7Image from '@assets/images/ads/7.png';
@@ -11,7 +10,7 @@ import { px } from '@utils';
 import { areIntervalsOverlapping, getDate, getMonth, getYear } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment';
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import {
@@ -114,7 +113,7 @@ function filterReservations(
   reservationStatus,
   dropdownValue,
   calendarData,
-  today,
+  today
 ) {
   return (
     reservationsData?.filter(item => {
@@ -142,7 +141,7 @@ function filterReservations(
             {
               start: zonedStartDate,
               end: zonedEndDate,
-            },
+            }
           );
       }
 
@@ -395,7 +394,7 @@ export const ReservationPages = () => {
       reservationStatus,
       dropdownValue,
       calendarData,
-      today,
+      today
     );
 
     const sorted = sortReservations(filtered, sortSelectedValue);
@@ -564,7 +563,7 @@ export const ReservationPages = () => {
           onReservationClick={reservation => {
             if (reservation.sector?.id)
               navigate(
-                `/booking/${reservation?.sector?.location?.eventId}/reservation/${reservation?.id}`,
+                `/booking/${reservation?.sector?.location?.eventId}/reservation/${reservation?.id}`
               );
           }}
         />
@@ -702,7 +701,7 @@ export const ReservationPages = () => {
                 {Object.values(
                   reservationStatus === ReservationStatusForMenu.PAST
                     ? Object.assign(SORT_TYPES, PAST_SORT_TYPE)
-                    : SORT_TYPES,
+                    : SORT_TYPES
                 ).map(item => (
                   <div
                     key={item.value}
@@ -871,12 +870,12 @@ export const ReservationPages = () => {
 
           const startDate = moment(
             `${pickerValueStart.year}-${monthMap[pickerValueStart.month]}-${pickerValueStart.day}`,
-            'YYYY-MM-DD',
+            'YYYY-MM-DD'
           ).format('ddd MMM DD YYYY');
 
           const endDate = moment(
             `${pickerValueEnd.year}-${monthMap[pickerValueEnd.month]}-${pickerValueEnd.day}`,
-            'YYYY-MM-DD',
+            'YYYY-MM-DD'
           ).format('ddd MMM DD YYYY');
           setCalendarData({
             startDate: new Date(startDate),

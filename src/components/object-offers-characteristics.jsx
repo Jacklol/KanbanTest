@@ -1,10 +1,9 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Checkbox } from './checkbox';
 import { Icon } from './Icon';
-import { SearchMenuFilterBlockItem } from './search-menu-filter-block-item';
 
 export const ObjectOffersCharacteristics = ({ characteristicsItems }) => {
   const [showCharacteristics, setShowCharacteristics] = useState();

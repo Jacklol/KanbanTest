@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';

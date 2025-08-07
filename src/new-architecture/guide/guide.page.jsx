@@ -1,9 +1,3 @@
-/* eslint-disable no-unsafe-optional-chaining */
-/* eslint-disable sonarjs/no-duplicate-string */
-/* eslint-disable jsx-a11y/media-has-caption */
-/* eslint-disable consistent-return */
-/* eslint-disable sonarjs/no-nested-template-literals */
-/* eslint-disable import/no-unresolved */
 import { addFavourites, deleteFavourites, getFavourites } from '@actions/favourites';
 import { getGuideCabinet, getGuideReview } from '@actions/guide';
 import map1 from '@assets/images/apples-maps.png';
@@ -17,7 +11,7 @@ import { Map, YMaps } from '@pbe/react-yandex-maps';
 import { authSelector } from '@selectors/auth';
 import { favouritesSelector } from '@selectors/favourites';
 import { TypesIcon } from '@types/TypesIcon';
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
@@ -66,7 +60,7 @@ export const GuidePage = () => {
         dispatch(
           deleteFavourites({
             id: favouritesCards.find(item => item.guideId === cabinet?.id)?.id,
-          }),
+          })
         );
       else dispatch(addFavourites({ ...cabinet, guideId: cabinet?.id }));
     } else {

@@ -1,7 +1,4 @@
-/* eslint-disable sonarjs/no-nested-template-literals */
-/* eslint-disable no-unsafe-optional-chaining */
-/* eslint-disable no-shadow */
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { DatePicker, Switch } from '../../../../../../../components';
 import {
@@ -22,7 +19,6 @@ export const AccessSettingsTime = ({
   end,
   block,
 }) => {
-  /* const [openToggle, setOpenToggle] = useState(false); */
   const [id, setId] = useState();
   const [show, setShow] = useState(false);
 
@@ -125,7 +121,7 @@ export const AccessSettingsTime = ({
       block
         ? setAllownaceGroup({
             blockStart: `${startDate.year}-${getMonthBack(startDate.month)}-${getDay(
-              startDate.day,
+              startDate.day
             )}T${time.hour}:00.085Z`,
             blockEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(endDate.day)}T${
               endTime.hour
@@ -133,13 +129,13 @@ export const AccessSettingsTime = ({
           })
         : setAllownaceGroup({
             openStart: `${startDate.year}-${getMonthBack(startDate.month)}-${getDay(
-              startDate.day,
+              startDate.day
             )}T${time.hour}:00.085Z`,
             openEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(endDate.day)}T${
               endTime.hour
             }:00.085Z`,
           }),
-    [time, startDate, endTime, endDate],
+    [time, startDate, endTime, endDate]
   );
 
   return (
@@ -150,7 +146,6 @@ export const AccessSettingsTime = ({
         title="Календарь"
         setShow={setShow}
         show={show}
-        // eslint-disable-next-line sonarjs/no-redundant-boolean
         isDate={id === 2 || (id === 4 && true)}
         data={
           id === 2 || id === 4
@@ -161,8 +156,8 @@ export const AccessSettingsTime = ({
                   1 +
                     getDaysInMonth(
                       startDate?.year,
-                      selectionsDate?.month?.indexOf(startDate?.month) + 1,
-                    ),
+                      selectionsDate?.month?.indexOf(startDate?.month) + 1
+                    )
                 ),
               }
             : timeDate

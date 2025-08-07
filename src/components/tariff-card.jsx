@@ -1,5 +1,4 @@
 import sunImage from '@assets/images/tariffCard/sun.png';
-import React from 'react';
 
 import activeNightImage from '../assets/images/tariffCard/active-night.png';
 import activeSunImage from '../assets/images/tariffCard/active-sun.png';

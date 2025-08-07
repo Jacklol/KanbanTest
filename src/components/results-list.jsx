@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import { useContext } from 'react';
 
 import { px } from '../constants/Px';
 import { CircleButton } from '../new-architecture/shared';

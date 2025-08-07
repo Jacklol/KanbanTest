@@ -1,4 +1,3 @@
-import React from 'react';
 
 import { FixTruncate } from './fix-truncate';
 

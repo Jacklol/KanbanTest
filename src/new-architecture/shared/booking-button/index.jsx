@@ -1,7 +1,6 @@
 import { COLORS } from '@colors';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import React from 'react';
 
 import { useOnPressAnimation } from '@/new-architecture/hooks';
 import { Icon } from '@/new-architecture/shared/icon';

@@ -1,4 +1,3 @@
-import React from 'react';
 
 import { data } from '../constants/Component/object-price-discount-action';
 import { px } from '../constants/Px';

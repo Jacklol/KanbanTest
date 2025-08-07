@@ -1,8 +1,7 @@
-import React from 'react';
 
 import SearchSvg from '../assets/svgs/search';
-import { Input } from './input';
 import { px } from '../new-architecture/utils';
+import { Input } from './input';
 
 export const HeroSearch = ({ setShowSearch }) => {
   const handleClick = () => {

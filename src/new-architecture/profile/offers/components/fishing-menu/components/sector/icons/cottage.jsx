@@ -1,4 +1,3 @@
-import React from 'react';
 
 export const CottageIcon = ({ opacity = '0.5', ...props }) => (
   <svg viewBox="0 0 47.54 26.71" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>

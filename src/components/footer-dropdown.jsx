@@ -1,6 +1,6 @@
 import { px } from '@constants/Px';
 import { TypesIcon } from '@types/TypesIcon';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { Icon } from './Icon';

@@ -1,5 +1,3 @@
-/* eslint-disable security/detect-object-injection */
- 
 import { getIsBookingAvailable } from '@api/booking/is-available';
 
 import { getEvent } from '../../api/event';
@@ -12,9 +10,7 @@ export const getObject = async ({ objectId }) => {
       getEvent({ id: objectId }),
       getIsBookingAvailable({ id: objectId }),
     ])
-  )
-    // eslint-disable-next-line unicorn/no-await-expression-member
-    .map(item => item?.value?.data); // TODO: current object
+  ).map(item => item?.value?.data); // TODO: current object
 
   if (typeof object === 'object') {
     object.available = availableData?.data?.available || false;
@@ -28,10 +24,10 @@ export const getObject = async ({ objectId }) => {
         ...sector,
         priceGroup: location?.sectionGroups?.find?.(({ id }) => id === sector?.sectionGroupId),
         accessGroup: location?.allowanceSectionGroups?.find?.(
-          ({ id }) => id === sector?.sectionAllowanceGroupId,
+          ({ id }) => id === sector?.sectionAllowanceGroupId
         ),
       })),
-    })),
+    }))
   );
 
   return {

@@ -2,7 +2,7 @@ import { COLORS } from '@colors';
 import { Banner } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import QRCode from 'react-qr-code';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';

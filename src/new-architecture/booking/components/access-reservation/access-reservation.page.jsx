@@ -5,7 +5,7 @@ import { Checkbox } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { isObject } from 'lodash';
-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
@@ -64,23 +64,23 @@ export const AccessReservation = () => {
   const userHaveClubCart = useMemo(
     () =>
       isObject(object?.ClubCards?.find(item => userCartHolder?.find(el => el.card.id === item.id))),
-    [object, userCartHolder],
+    [object, userCartHolder]
   );
 
   const selectedLocations = useMemo(
     () => locations?.find(item => item.id === selectedLocationId),
-    [selectedLocationId],
+    [selectedLocationId]
   );
 
   const selectedSector = useMemo(
     () => selectedLocations?.sections?.find(item => item.id === selectedSectorId),
-    [selectedLocationId],
+    [selectedLocationId]
   );
 
   const userAchivments = useMemo(() => {
     const allOwanceSectionGroups = selectedLocations?.allowanceSectionGroups;
     const selectedAllowanceGroup = allOwanceSectionGroups?.find(
-      item => item.id === selectedSector?.sectionAllowanceGroupId,
+      item => item.id === selectedSector?.sectionAllowanceGroupId
     );
 
     const foundRequired = type => !!selectedAllowanceGroup?.booking.find(item => item === type);
@@ -134,7 +134,6 @@ export const AccessReservation = () => {
     userHaveClubCart,
   ]);
 
-  console.log('sas', userAchivments);
 
   const isAllRulesComplies = useMemo(() => {
     const userAchivmentsFound = userAchivments?.filter(item => item.required === true);
@@ -145,20 +144,20 @@ export const AccessReservation = () => {
 
   const selectedLocationData = useMemo(
     () => locations?.find(item => item.id === selectedLocationId),
-    [selectedLocationId],
+    [selectedLocationId]
   );
 
   const selectedAllowanceSectionGroupsId = useMemo(
     () =>
       selectedLocationData?.sections?.find(item => item.id === selectedSectorId)
         ?.sectionAllowanceGroupId,
-    [selectedLocationId, selectedSectorId],
+    [selectedLocationId, selectedSectorId]
   );
 
   useEffect(() => {
     userAchivmentsRef.current = userAchivmentsRef.current.map(achivment => {
       const allowanceSectionGroups = selectedLocationData?.allowanceSectionGroups?.find(
-        item => item.id === selectedAllowanceSectionGroupsId,
+        item => item.id === selectedAllowanceSectionGroupsId
       );
 
       const { booking } = allowanceSectionGroups ?? {};
@@ -182,7 +181,7 @@ export const AccessReservation = () => {
         return false;
       }
       const isUserAdmin = !!user?.EventAdmin.find(
-        adminAccount => adminAccount.adminId === user?.id,
+        adminAccount => adminAccount.adminId === user?.id
       );
       if (isUserOwnerObject || isUserAdmin) return false;
       return !isAllRulesComplies;
@@ -206,11 +205,6 @@ export const AccessReservation = () => {
       })
         .then(cart => {
           if (cart?.data) {
-            console.log(
-              "cart?.data.filter(item => item?.status === 'ACTIVE')",
-              cart?.data.filter(item => item?.status === 'ACTIVE'),
-            );
-
             setUserCartHolder(cart?.data.filter(item => item?.status === 'ACTIVE'));
           }
         })

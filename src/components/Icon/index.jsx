@@ -1,4 +1,3 @@
-import React from 'react';
 
 import { colors } from '../../constants/Colors';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -68,6 +67,7 @@ import close from './icons/close.svg?react';
 import closeRed from './icons/close-red.svg?react';
 import clubCarts from './icons/clubCarts.svg?react';
 import colorBack from './icons/color-back.svg?react';
+import competition from './icons/competition.svg?react';
 import confirm from './icons/confirm.svg?react';
 import control from './icons/control.svg?react';
 import cross from './icons/cross.svg?react';
@@ -213,7 +213,6 @@ import whiteLock from './icons/white-lock.svg?react';
 import whiteSearch from './icons/white-seach.svg?react';
 import withperson from './icons/withperson.svg?react';
 import youtube from './icons/youtube.svg?react';
-import competition from './icons/competition.svg?react';
 
 const sprite = {
   [TypesIcon.HAND]: hand,

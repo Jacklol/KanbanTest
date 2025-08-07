@@ -14,7 +14,7 @@ import { competitionsSelector } from '@selectors/competition';
 import { eventsSelector } from '@selectors/event';
 import { guidesSelector } from '@selectors/guide';
 import { profileSelector } from '@selectors/profile';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link, useLocation } from 'react-router-dom';
@@ -66,38 +66,34 @@ export const SelectProfile = () => {
         ?.concat(
           profile?.administered
             ?.filter(item => item.status === cabinetStatusTypes.ACTIVE)
-            ?.map(admin => ({ ...admin.profile, type: profileTypes.ADMINISTERED_PROFILE })),
+            ?.map(admin => ({ ...admin.profile, type: profileTypes.ADMINISTERED_PROFILE }))
         )
         ?.concat(
           profile?.EventAdmin?.filter?.(item => item.eventAdminStatus === cabinetStatusTypes.ACTIVE)
             ?.filter(item => !events.map(ev => ev.id).includes(item.eventId))
-            ?.map(admin => ({ ...admin.event, type: profileTypes.ADMINISTERED_OBJECT })),
+            ?.map(admin => ({ ...admin.event, type: profileTypes.ADMINISTERED_OBJECT }))
         )
         ?.concat(events?.map(event => ({ ...event, type: profileTypes.OBJECT })))
         ?.concat(
-          competitions?.map(competition => ({ ...competition, type: profileTypes.COMPETITION })),
+          competitions?.map(competition => ({ ...competition, type: profileTypes.COMPETITION }))
         )
         ?.concat(
           profile?.competitionAdmim
             ?.filter?.(item => item.eventAdminStatus === cabinetStatusTypes.ACTIVE)
             ?.filter(item => !competitions?.map(ev => ev.id).includes(item.cabinetId))
-            ?.map(admin => ({ ...admin?.cabinet, type: profileTypes.ADMINISTERED_COMPETITION })),
+            ?.map(admin => ({ ...admin?.cabinet, type: profileTypes.ADMINISTERED_COMPETITION }))
         )
         ?.concat(guides?.map(guide => ({ ...guide, type: profileTypes.GUIDE })))
         ?.concat(
           profile?.guideAdmin
             ?.filter?.(item => item.eventAdminStatus === cabinetStatusTypes.ACTIVE)
             ?.filter(item => !guides?.map(ev => ev.id).includes(item.cabinetId))
-            ?.map(admin => ({ ...admin?.cabinet, type: profileTypes.ADMINISTERED_GUIDE })),
+            ?.map(admin => ({ ...admin?.cabinet, type: profileTypes.ADMINISTERED_GUIDE }))
         )
     : [];
 
   const onClickButtonSubmit = async () => {
-    try {
-      await dispatch(logout());
-    } catch {
-      console.log('logout error');
-    }
+    await dispatch(logout());
     navigate('/');
   };
 
@@ -444,7 +440,6 @@ export const SelectProfile = () => {
             {showAlert === true ? (
               <CustomAlert
                 onClickButtonSubmit={onClickButtonSubmit}
-                // eslint-disable-next-line react/jsx-no-bind
                 onClickButtonClose={onClickButtonClose}
                 title="Вы действительно хотите выйти?"
                 buttonLeftText="Отмена"

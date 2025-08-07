@@ -1,13 +1,10 @@
-/* eslint-disable unicorn/no-lonely-if */
-/* eslint-disable no-restricted-syntax */
-/* eslint-disable no-param-reassign */
 import COLORS from '@colors';
 import { getTariffPromotion } from '@helpers/booking/promotions';
 import { px } from '@utils';
-import { areIntervalsOverlapping, isWithinInterval } from 'date-fns';
+import { areIntervalsOverlapping } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { isServiceOrRestSelected } from '@/new-architecture/booking/components/sector-selection/helpers/pricesAndSalesHelper';
 import { PeriodType } from '@/new-architecture/booking/constants/types';
@@ -52,7 +49,6 @@ const orderObject = unordered =>
 
 const getSectorHeight = (isHourTariff, height) => (isHourTariff ? px(29) : height);
 
-// eslint-disable-next-line sonarjs/cognitive-complexity
 export const Sector = ({
   sector,
   active,
@@ -81,7 +77,7 @@ export const Sector = ({
       const isDateSelected = !!(startDate && endDate);
       const selectedLocation = locations?.find(item => item.id === selectedLocationId);
       const selectedSection = selectedLocation?.promotions?.find(item =>
-        item.sections.find(i => i.id === id),
+        item.sections.find(i => i.id === id)
       );
       const { timeZone } = selectedLocation;
       const currentPromotion = selectedSection?.rates?.find(rate => rate.type === selectedRange);
@@ -105,7 +101,7 @@ export const Sector = ({
           end: compareEndDate || compareStartDate,
         },
         promotionInterval,
-        { inclusive: isDayTariff },
+        { inclusive: isDayTariff }
       );
       const objectPromotionInterval = {
         start: compareObjectPeriodStart,
@@ -114,7 +110,7 @@ export const Sector = ({
       const isObjectPromotionActiveNow = areIntervalsOverlapping(
         { start: compareStartDate, end: compareEndDate || compareStartDate },
         objectPromotionInterval,
-        { inclusive: isDayTariff },
+        { inclusive: isDayTariff }
       );
       let promo = 0;
       if (isDateSelected && (isPromotionActiveNow || isObjectPromotionActiveNow)) {
@@ -130,7 +126,7 @@ export const Sector = ({
               isPromotionActiveNow,
               isObjectPromotionActiveNow,
               counterHelpers,
-              isServiceOrRestSelected(selectedLocation.type),
+              isServiceOrRestSelected(selectedLocation.type)
             ) || 0;
         }
       }
@@ -142,12 +138,12 @@ export const Sector = ({
     () =>
       JSON.stringify(orderObject(sector), (k, v) => (v === undefined ? [] : v)).replaceAll(
         '"',
-        '',
+        ''
       ) ===
       JSON.stringify(orderObject(INITIAL_STATE?.sectorFields), (k, v) =>
-        v === undefined ? [] : v,
+        v === undefined ? [] : v
       ).replaceAll('"', ''),
-    [JSON.stringify(sector)],
+    [JSON.stringify(sector)]
   );
 
   const getTspanPromotion = () => {
@@ -229,10 +225,9 @@ export const Sector = ({
                 ? COLORS.white
                 : COLORS.veryDarkDesaturatedBlue,
           },
-    [isBookingStyle, active],
+    [isBookingStyle, active]
   );
 
-  // eslint-disable-next-line consistent-return
   const getIconColor = useMemo(() => {
     if (isBookingStyle) {
       return COLORS.white;
@@ -650,10 +645,10 @@ export const Sector = ({
               <p
                 style={{
                   fontSize: px(
-                    sector?.number?.length === 3 ? 20 : sector?.number?.length > 3 ? 15 : 32,
+                    sector?.number?.length === 3 ? 20 : sector?.number?.length > 3 ? 15 : 32
                   ),
                   lineHeight: px(
-                    sector?.number?.length === 3 ? 15 : sector?.number?.length > 3 ? 12 : 23,
+                    sector?.number?.length === 3 ? 15 : sector?.number?.length > 3 ? 12 : 23
                   ),
 
                   color: getIconColor,

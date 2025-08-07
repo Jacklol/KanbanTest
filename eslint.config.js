@@ -32,17 +32,24 @@ export default [
       'simple-import-sort': eslintPluginSimpleImportSort,
     },
     rules: {
-      'no-console': 'warn',
       'no-debugger': 'warn',
       'react/react-in-jsx-scope': 'off',
       'react/prop-types': 'off',
+      'react/jsx-uses-vars': 'error',
       'unused-imports/no-unused-imports': 'error',
       'simple-import-sort/imports': 'error',
       'simple-import-sort/exports': 'error',
+      'no-console': ['error', { allow: ['error', 'warn'] }],
     },
     settings: {
       react: {
         version: 'detect',
+      },
+      'import/resolver': {
+        node: {
+          extensions: ['.js', '.jsx'],
+          moduleDirectory: ['node_modules', 'src'],
+        },
       },
     },
   },

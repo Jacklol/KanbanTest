@@ -34,25 +34,23 @@ export const RegistrationPage = () => {
     setPhone(event.target.value);
   };
 
-  // eslint-disable-next-line sonarjs/cognitive-complexity
   const onSubmit = async event => {
     event.preventDefault();
-    try {
-      if (isCode) {
-        const { payload } = await dispatch(
-          verify({ phone: `+${phone.replaceAll(/\D/g, '')}`, code }),
-        );
-        if (payload?.status === 201) {
-          ensureNotificationsDevices();
-        }
-      } else {
-        const { payload } = await dispatch(
-          signUp({ phone: `+${phone.replaceAll(/\D/g, '')}`, name }),
-        );
-        if (payload?.data?.verificationCode) {
-          alert(`Ваш код ${payload?.data?.verificationCode}`);
-        }
-        /* if (payload?.statusCode === 403) {
+    if (isCode) {
+      const { payload } = await dispatch(
+        verify({ phone: `+${phone.replaceAll(/\D/g, '')}`, code })
+      );
+      if (payload?.status === 201) {
+        ensureNotificationsDevices();
+      }
+    } else {
+      const { payload } = await dispatch(
+        signUp({ phone: `+${phone.replaceAll(/\D/g, '')}`, name })
+      );
+      if (payload?.data?.verificationCode) {
+        alert(`Ваш код ${payload?.data?.verificationCode}`);
+      }
+      /* if (payload?.statusCode === 403) {
           const response = await dispatch(
             signUpCodeRefresh({ phone: `+${phone.replaceAll(/\D/g, '')}` }),
           );
@@ -63,11 +61,8 @@ export const RegistrationPage = () => {
             alert(`Ваш код ${response?.payload?.data?.verificationCode}`);
           }
         } else */ if (payload?.status === 201) {
-          setIsCode(true);
-        }
+        setIsCode(true);
       }
-    } catch {
-      console.log('error signUp');
     }
   };
 
@@ -75,21 +70,21 @@ export const RegistrationPage = () => {
     event.preventDefault();
     try {
       const { payload } = await dispatch(
-        signUp({ phone: `+${phone.replaceAll(/\D/g, '')}`, name }),
+        signUp({ phone: `+${phone.replaceAll(/\D/g, '')}`, name })
       );
       if (payload?.data?.verificationCode) {
         alert(`Ваш код ${payload?.data?.verificationCode}`);
       }
       if (payload?.statusCode === 403) {
         const response = await dispatch(
-          signUpCodeRefresh({ phone: `+${phone.replaceAll(/\D/g, '')}` }),
+          signUpCodeRefresh({ phone: `+${phone.replaceAll(/\D/g, '')}` })
         );
         if (response?.payload?.data?.verificationCode) {
           alert(`Ваш код ${response?.payload?.data?.verificationCode}`);
         }
       }
-    } catch {
-      console.log('error signUp');
+    } catch(error) {
+      console.error('error signUp', error);
     }
   };
 

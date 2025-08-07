@@ -1,4 +1,3 @@
-/* eslint-disable sonarjs/no-nested-template-literals */
 import { format } from 'date-fns';
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';

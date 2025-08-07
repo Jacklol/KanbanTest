@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import InputMask from 'react-input-mask';
 
 import { px } from '../constants/Px';

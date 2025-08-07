@@ -1,6 +1,5 @@
 import { COLORS } from '@colors';
 import { px } from '@constants/Px/index';
-import React from 'react';
 
 import { useOnPressAnimation } from '@/new-architecture/hooks';
 

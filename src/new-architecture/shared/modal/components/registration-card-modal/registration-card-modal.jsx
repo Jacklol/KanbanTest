@@ -4,7 +4,7 @@ import {
   default as sliderImage3,
   default as sliderImage4,
 } from '@assets/images/slider/1.png';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { getRegistrationCard } from '../../../../../actions/profile';

@@ -1,4 +1,3 @@
-import React from 'react';
 
 export const CageIcon = ({ opacity = '0.5', ...props }) => (
   <svg viewBox="0 0 57 36" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>

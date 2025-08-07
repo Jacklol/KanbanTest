@@ -1,5 +1,5 @@
 import { decodeFirst, encode } from 'cborg';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
@@ -70,13 +70,13 @@ export const FaceIdPage = () => {
               signature: credential.response.signature,
               userHandle: credential.response.userHandle,
             },
-          }),
-        ),
+          })
+        )
       );
 
       payload?.status === 201 && navigate('/profile');
-    } catch (error_) {
-      console.log('error', error_);
+    } catch (error) {
+      console.error('error', error);
     }
   };
 

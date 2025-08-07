@@ -1,5 +1,5 @@
 import { debounce } from 'lodash';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { addCompetitionAdmin } from '../../actions/competition/thunks/add-competition-admin';

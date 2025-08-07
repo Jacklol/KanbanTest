@@ -4,7 +4,7 @@ import { SearchInputResults } from '@components/search-input-results';
 import { StateContext } from '@components/state-provider';
 import { px } from '@constants/Px';
 import { TypesIcon } from '@types/TypesIcon';
-import React, { useContext } from 'react';
+import { useContext } from 'react';
 
 export const SearchInput = ({
   searchInputOpen,

@@ -1,5 +1,4 @@
-/* eslint-disable react/jsx-no-useless-fragment */
-import React from 'react';
+ 
 import { useNavigate } from 'react-router';
 
 import { px } from '../constants/Px';

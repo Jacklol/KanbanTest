@@ -1,12 +1,11 @@
-/* eslint-disable react/jsx-no-useless-fragment */
+ 
 import { COLORS } from '@colors';
 import { Icon } from '@components/Icon';
 import { AddressLineFormat, GuideTruncate } from '@components/line-component';
 import { useWindowSize } from '@components/line-component/useWndiwSize';
 import { px } from '@constants/Px';
 import { TypesIcon } from '@types/TypesIcon';
-import React from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
 export const CardGuide = ({

@@ -3,7 +3,7 @@ import RegistrationCardModal from '@components/registration-card-modal';
 import { px } from '@constants/Px';
 import { eventObjectSelector } from '@selectors/get-event';
 import TypesIcon from '@types/TypesIcon';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 

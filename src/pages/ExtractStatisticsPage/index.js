@@ -1,10 +1,9 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 import { DatePicker, Main, Switch } from '../../components';
 import {
   selectionsDate,
   statisticDistributionPage,
-  statisticsExtractsPage,
   timeDate,
 } from '../../constants/Component';
 import { getPeriodString } from '../../constants/Function/index';

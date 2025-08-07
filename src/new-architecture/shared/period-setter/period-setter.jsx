@@ -1,8 +1,4 @@
-/* eslint-disable import/no-cycle */
-/* eslint-disable sonarjs/no-nested-template-literals */
-/* eslint-disable no-unsafe-optional-chaining */
-/* eslint-disable no-shadow */
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { DatePicker } from '../../../components';
 import {
@@ -122,7 +118,7 @@ export const PeriodSetter = ({ start, end, onChangeStart, onChangeEnd }) => {
           ...selectionsDate,
           day: selectionsDate.day.slice(
             0,
-            1 + getDaysInMonth(startDate.year, selectionsDate.month.indexOf(startDate.month) + 1),
+            1 + getDaysInMonth(startDate.year, selectionsDate.month.indexOf(startDate.month) + 1)
           ),
         }
       : timeDate;
@@ -194,7 +190,7 @@ export const PeriodSetter = ({ start, end, onChangeStart, onChangeEnd }) => {
                   ))}
                 </div>
               </div>
-            ),
+            )
           )}
         </div>
       </div>

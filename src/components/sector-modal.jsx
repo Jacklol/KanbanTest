@@ -1,4 +1,6 @@
-import React, { useEffect, useMemo, useRef } from 'react';
+import { useMemo } from 'react';
+
+import { sortBySmartNumber } from '@/new-architecture/object/components/object-offers-modal/components/object-offers-sectors/object-offers-sectors';
 
 import { px } from '../constants/Px';
 import { useProfile } from '../new-architecture/profile/hooks';
@@ -8,7 +10,6 @@ import { Button, Dropdown } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { ModalHeader } from './modal-header';
-import { sortBySmartNumber } from '@/new-architecture/object/components/object-offers-modal/components/object-offers-sectors/object-offers-sectors';
 
 export const SectorModal = ({
   data,

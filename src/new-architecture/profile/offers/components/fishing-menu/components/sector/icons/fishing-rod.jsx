@@ -1,4 +1,3 @@
-import React from 'react';
 
 export const FishingRodIcon = ({ opacity = '0.5', ...props }) => (
   <svg viewBox="0 0 33 41" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>

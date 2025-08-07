@@ -1,4 +1,3 @@
-import React from 'react';
 
 import { objectSearchForOwnerResultItemStyles } from '../../styles';
 

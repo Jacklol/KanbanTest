@@ -1,5 +1,3 @@
-/* eslint-disable unicorn/no-array-for-each */
- 
 const rotateArrayOnStepFurther = initialArray => {
   const resultArray = [];
   initialArray?.forEach((item, index, self) => {

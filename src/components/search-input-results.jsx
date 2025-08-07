@@ -4,7 +4,6 @@ import { SearchInputResultsItem } from '@components/search-input-results-item';
 import SearchInputResultsItemSport from '@components/search-input-results-item-sport';
 import { SearchInputResultsNoItem } from '@components/search-input-results-no-item';
 import { px } from '@constants/Px';
-import React from 'react';
 import { useNavigate } from 'react-router';
 
 import { CircleButton, Icon } from '@/new-architecture/shared';

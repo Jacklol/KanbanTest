@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { getCompetitions } from '../actions/competition';
@@ -18,7 +18,6 @@ export const EventsCards = ({
   noAdvertising,
 }) => {
   const advertCards = [
-    // eslint-disable-next-line sonarjs/no-duplicate-string
     { link: '/', image: cardImage6, type: 'ad' },
     { link: '/', image: cardImage6, type: 'ad' },
     { link: '/', image: cardImage6, type: 'ad' },
@@ -58,7 +57,7 @@ export const EventsCards = ({
 
   const cardsToDisplay = useMemo(
     () => (showAllEventsCards ? formattedEventsCards : formattedEventsCards?.slice(0, 8)),
-    [formattedEventsCards, showAllEventsCards],
+    [formattedEventsCards, showAllEventsCards]
   );
 
   return (
@@ -225,7 +224,7 @@ export const EventsCards = ({
                   />
                 )}
               </div>
-            ),
+            )
           )}
       </div>
       <div
@@ -388,7 +387,7 @@ export const EventsCards = ({
                   />
                 )}
               </div>
-            ),
+            )
           )}
       </div>
     </>

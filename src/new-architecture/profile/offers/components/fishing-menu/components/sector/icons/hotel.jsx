@@ -1,4 +1,3 @@
-import React from 'react';
 
 export const HotelIcon = ({ opacity = '0.5', ...props }) => (
   <svg

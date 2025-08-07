@@ -1,7 +1,6 @@
-/* eslint-disable react/no-array-index-key */
+ 
 import { isWithinInterval } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
-import React from 'react';
 
 import { px } from '../utils';
 import { LocationTypes } from './components/object-offers-modal/types';

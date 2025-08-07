@@ -51,8 +51,8 @@ export const LoginPage = () => {
       if (payload?.status === 201) {
         setIsSendPhone(true);
       }
-    } catch {
-      console.log('error loginStart');
+    } catch (error) {
+      console.error('error loginStart', error);
     }
   };
 
@@ -60,7 +60,7 @@ export const LoginPage = () => {
     event.preventDefault();
     try {
       const { payload } = await dispatch(
-        loginEnd({ phone: `+${phone.replaceAll(/\D/g, '')}`, code }),
+        loginEnd({ phone: `+${phone.replaceAll(/\D/g, '')}`, code })
       );
       if (payload?.status === 201) {
         ensureNotificationsDevices();
@@ -68,8 +68,8 @@ export const LoginPage = () => {
       }
       setIsSendPhone(false);
       setCode('');
-    } catch {
-      console.log('error loginEnd');
+    } catch (error) {
+      console.error('error loginEnd', error);
     }
   };
 

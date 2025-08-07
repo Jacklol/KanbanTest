@@ -1,8 +1,3 @@
-/* eslint-disable no-console */
- 
-/* eslint-disable unicorn/no-array-for-each */
- 
- 
 import { urlToBlob } from '@/new-architecture/utils/blob';
 
 import {

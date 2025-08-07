@@ -1,12 +1,12 @@
-import React, { useContext, useEffect, useState } from 'react';
-import DraggableModal from './draggable-modal';
+import { useContext, useEffect, useState } from 'react';
+
+import { px } from '../constants/Px';
+import { TypesIcon } from '../types/TypesIcon';
+import { Icon } from './Icon';
+import { Modal } from './portals';
 import { SearchMenuItemPreferencesOption } from './search-menu-item-preferences-option';
 import { Select } from './select';
 import { StateContext } from './state-provider';
-import { Icon } from './Icon';
-import { TypesIcon } from '../types/TypesIcon';
-import { px } from '../constants/Px';
-import { Modal } from './portals';
 export const SearchMenuItemPreferencesSelect = ({
   title,
   value,

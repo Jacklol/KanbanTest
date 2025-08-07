@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router';
 
@@ -7,9 +7,9 @@ import { Button, FeedbackComponent } from '../../components';
 import FeedbackStar from '../../components/feedback-star';
 import { feedbackComponentCriterion } from '../../constants/Component';
 import { px } from '../../constants/Px';
-import { feedbackSelector, feedbackSelectorNoAuth } from '../../selectors/event-review';
-import { authSelector } from '../../selectors/auth';
 import ObjectFeedbackHeader from '../../new-architecture/object/components/object-feedback-header/object-feedback-header';
+import { authSelector } from '../../selectors/auth';
+import { feedbackSelector, feedbackSelectorNoAuth } from '../../selectors/event-review';
 
 export const ObjectFeedbackPage = () => {
   const { state } = useLocation();

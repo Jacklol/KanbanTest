@@ -14,7 +14,7 @@ import {
 import { formattedExpirationDate } from '@constants/Function';
 import { TypesIcon } from '@types/TypesIcon';
 import { addMinutes, format } from 'date-fns';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import QRCode from 'react-qr-code';
 import { useDispatch } from 'react-redux';
 

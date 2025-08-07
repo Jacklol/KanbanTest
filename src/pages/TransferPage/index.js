@@ -1,4 +1,4 @@
-/* eslint-disable no-shadow */
+ 
 import { transferCompetition } from '@actions/competition/thunks';
 import { getProfileEvent, transferEvent } from '@actions/event';
 import { transferGuide } from '@actions/guide';
@@ -19,7 +19,7 @@ import { competitionsSelector } from '@selectors/competition';
 import { eventsSelector } from '@selectors/event';
 import { guidesSelector } from '@selectors/guide';
 import { profileByIdSelector, profileSelector } from '@selectors/profile';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Dropdown } from '@/new-architecture/shared';

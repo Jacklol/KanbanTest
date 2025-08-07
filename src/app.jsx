@@ -1,6 +1,5 @@
 import { Router } from '@pages';
 import { store } from '@store';
-import React from 'react';
 import { CookiesProvider } from 'react-cookie';
 import { Provider } from 'react-redux';
 import { BrowserRouter } from 'react-router-dom';

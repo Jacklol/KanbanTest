@@ -1,6 +1,6 @@
-/* eslint-disable no-shadow */
+ 
 import { throttle } from 'lodash';
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 

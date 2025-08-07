@@ -1,8 +1,7 @@
-/* eslint-disable no-unsafe-optional-chaining */
-import React, { useEffect, useMemo, useState } from 'react';
+ 
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
-// eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
 
 import { getProfile } from '../../../actions/profile';

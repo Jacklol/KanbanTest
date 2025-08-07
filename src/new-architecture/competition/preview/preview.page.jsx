@@ -1,5 +1,5 @@
-/* eslint-disable import/no-unresolved */
-/* eslint-disable consistent-return */
+ 
+ 
 import { getCompetitionCabinet } from '@actions/competition/thunks';
 import { addFavourites, deleteFavourites, getFavourites } from '@actions/favourites';
 import { Banner } from '@components';
@@ -7,7 +7,7 @@ import { px } from '@constants/Px';
 import { authSelector } from '@selectors/auth';
 import { favouritesSelector } from '@selectors/favourites';
 import { TypesIcon } from '@types/TypesIcon';
-import React, { useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 

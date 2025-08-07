@@ -1,7 +1,7 @@
 import { ClosePopupLine } from '@assets/svgs/close-popup-line';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { getDaysWhenAllSectorsDisabledForDayOfWeek } from '@/new-architecture/booking/components/sector-selection/components/calendars/dateSearch/helpers';
 import { getAvailableSectorsForSelectedDate } from '@/new-architecture/booking/components/sector-selection/helpers/getAvailableSectorsForCurrentDate';

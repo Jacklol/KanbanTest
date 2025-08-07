@@ -1,10 +1,9 @@
-/* eslint-disable unicorn/prefer-ternary */
 import './booking.page.scss';
 
 import { LoaderComponent } from '@components';
 import { isWithinInterval } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
 import { TypesIcon } from '../../types/TypesIcon';
@@ -116,7 +115,7 @@ export const BookingPage = () => {
         if (!isAllowance) {
           return true;
         }
-        // eslint-disable-next-line no-else-return
+         
       } else {
         return true;
       }
@@ -134,7 +133,7 @@ export const BookingPage = () => {
           return true;
         }
       } else {
-        // eslint-disable-next-line no-else-return
+         
         return true;
       }
 
@@ -155,7 +154,7 @@ export const BookingPage = () => {
     arrayOfOffers.map(el => {
       let locationsFound = null;
 
-      // eslint-disable-next-line no-restricted-syntax
+       
       for (const location of locations || []) {
         if (!locationsFound && location.type === el.type) {
           locationsFound = location;
@@ -172,7 +171,7 @@ export const BookingPage = () => {
 
       const changeLocation = () => {
         if (!el.selected) {
-          // eslint-disable-next-line no-param-reassign
+           
           el.selected = true;
           setBooking({ selectedLocationId: locationsFound?.id, pauseSportPageType: false });
         }
@@ -207,7 +206,7 @@ export const BookingPage = () => {
           el.type === LocationTypes.FISHING &&
           locations.find(item => item.id === selectedLocationId).type === LocationTypes.FISHING
         ) {
-          // eslint-disable-next-line no-param-reassign
+           
           el.selected = true;
           moveToFilter();
 
@@ -222,7 +221,7 @@ export const BookingPage = () => {
           el.type === LocationTypes.FISHING &&
           locations.find(item => item.id === selectedLocationId).type === LocationTypes.FISHING
         ) {
-          // eslint-disable-next-line no-param-reassign
+           
           el.selected = true;
           moveToFilter();
 
@@ -272,7 +271,6 @@ export const BookingPage = () => {
         navigate(`/booking/${object?.id}/sector-selection`);
       };
 
-      // eslint-disable-next-line sonarjs/no-identical-functions
       const pauseRestHandler = () => {
         setBooking({
           pauseSportPageType: LocationTypes.PAUSE,
@@ -284,9 +282,9 @@ export const BookingPage = () => {
 
       return (
         <button
-          // eslint-disable-next-line jsx-a11y/mouse-events-have-key-events
+           
           onMouseOver={() => {
-            // eslint-disable-next-line no-param-reassign
+             
             el.selected = false;
           }}
           key={el.name}

@@ -1,7 +1,6 @@
 import { px } from '@constants/Px';
 import TypesIcon from '@types/TypesIcon';
 import { isFunction } from 'lodash';
-import React from 'react';
 import { useNavigate } from 'react-router';
 
 import { Icon } from '@/new-architecture/shared';

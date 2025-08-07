@@ -1,5 +1,5 @@
-/* eslint-disable no-restricted-syntax */
-import React, { useLayoutEffect, useRef } from 'react';
+ 
+import { useLayoutEffect, useRef } from 'react';
 
 import { px } from '../../constants/Px';
 

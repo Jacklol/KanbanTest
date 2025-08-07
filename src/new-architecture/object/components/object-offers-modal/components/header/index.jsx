@@ -1,7 +1,7 @@
 import { ClosePopupLine } from '@assets/svgs/close-popup-line';
 import { StateContext } from '@components/state-provider';
 import { px } from '@utils';
-import React, { useContext, useMemo } from 'react';
+import { useContext, useMemo } from 'react';
 
 import { useObject } from '@/new-architecture/object/hooks';
 

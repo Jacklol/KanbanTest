@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
@@ -32,7 +32,7 @@ export const FileUpload = ({
     } else {
       setSelectedFiles(prevSelectedFiles => [...prevSelectedFiles, ...files]);
     }
-    // eslint-disable-next-line no-param-reassign
+     
     event.target.value = '';
   };
 

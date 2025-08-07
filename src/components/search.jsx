@@ -1,5 +1,5 @@
-/* eslint-disable import/no-cycle */
-import React, { useContext, useEffect, useState } from 'react';
+ 
+import { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { useDebounce } from '@/new-architecture/hooks';
@@ -27,7 +27,6 @@ export const Search = ({
   const dispatch = useDispatch();
   const searchedData = useSelector(sport ? searchCompetitionSelector : searchSelector);
 
-  console.log('searchedData', searchedData);
 
   const clearSearchInput = () => {
     setSearchValue('');

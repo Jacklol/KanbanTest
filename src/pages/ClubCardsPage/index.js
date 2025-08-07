@@ -1,7 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
-// eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
 
 import { getCards } from '../../actions/card';

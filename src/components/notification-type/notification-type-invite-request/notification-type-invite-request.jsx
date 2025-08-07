@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
@@ -41,7 +41,7 @@ export const NotificationTypeInviteRequest = ({
       holderProfileId: item?.body?.holderProfileId ? `ID: ${item?.body?.holderProfileId}` : '',
       people: `Применение для (число Гостей): ${item?.body?.people === -1 ? '1+' : item?.body?.people}`,
     }),
-    [item],
+    [item]
   );
 
   return (
@@ -104,10 +104,10 @@ export const NotificationTypeInviteRequest = ({
                     style={{
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
-                      // eslint-disable-next-line sonarjs/no-duplicate-string
+
                       display: '-webkit-box',
                       WebkitBoxOrient: 'vertical',
-                      // eslint-disable-next-line sonarjs/no-duplicate-string
+
                       wordWrap: 'break-word',
                       WebkitLineClamp: 1,
                     }}
@@ -141,7 +141,7 @@ export const NotificationTypeInviteRequest = ({
                     cardId: item?.body?.cardId,
                     notificationId: item.id,
                   },
-                }),
+                })
               );
               navigate(`/present-card`, {
                 state: {

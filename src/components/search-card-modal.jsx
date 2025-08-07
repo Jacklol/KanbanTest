@@ -1,5 +1,5 @@
 import { debounce } from 'lodash';
-import React, { useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { getProfileById } from '../actions/profile';

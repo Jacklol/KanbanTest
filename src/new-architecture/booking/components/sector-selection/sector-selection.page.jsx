@@ -1,7 +1,3 @@
-/* eslint-disable unicorn/no-array-for-each */
-/* eslint-disable no-plusplus */
-/* eslint-disable import/no-unresolved */
-// eslint-disable-next-line import/no-unresolved
 import { setObjectReservationsPreview } from '@actions/booking';
 import { surchargeReservation } from '@api/booking';
 import { ClosePopupLine } from '@assets/svgs/close-popup-line';
@@ -9,14 +5,13 @@ import { COLORS } from '@colors';
 import { CustomAlert } from '@components';
 import { Checkbox } from '@components/checkbox';
 import { Search } from '@components/search';
-import { competition } from '@reducers/competition';
 import { authActiveType } from '@selectors/auth';
 import { TypesIcon } from '@types/TypesIcon';
 import { numberPx, px } from '@utils';
-import { areIntervalsOverlapping, differenceInDays, format, formatISO, isEqual } from 'date-fns';
+import { areIntervalsOverlapping, differenceInDays, format, formatISO } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import moment from 'moment';
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useMatch, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -61,7 +56,6 @@ import { BlueBackground } from '@/new-architecture/booking/shared/blue-backgroun
 import {
   getHoursOrMinutesFromTime,
   isDayDisabledBecauseReservation,
-  noTime,
 } from '@/new-architecture/booking/shared/calendar/utils';
 import { RentBoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-boat';
 import { RentDinghyIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-dinghy';
@@ -99,7 +93,7 @@ import { IconInMenu } from '../../shared/icon-in-menu';
 import { Sector } from '../sector';
 
 const availableSortTypes = Object.values(SORT_TYPES).filter(
-  type => type.value !== SORT_TYPES.DEFAULT.value,
+  type => type.value !== SORT_TYPES.DEFAULT.value
 );
 
 export const SectorSelection = () => {
@@ -145,7 +139,7 @@ export const SectorSelection = () => {
     useState(false);
   const [showCalendarModal, setShowCalendarModal] = useState(false);
   const [showButtonSportPauseForOwner, setShowButtonSportPauseForOwner] = useState(
-    INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER,
+    INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER
   );
 
   const isPauseSportPageType =
@@ -173,14 +167,14 @@ export const SectorSelection = () => {
 
   const toggleIsCantReserveModal = (
     isOpen = !isCantReserveModal.isOpen,
-    text = 'Вы не можете бронировать объекты и услуги на этом водоеме',
+    text = 'Вы не можете бронировать объекты и услуги на этом водоеме'
   ) => setIsCantReserveModal({ isOpen, text });
 
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
 
   const isPagePauseOrSport = useMemo(
     () => pauseSportPageType === LocationTypes.PAUSE || pauseSportPageType === LocationTypes.SPORT,
-    [pauseSportPageType],
+    [pauseSportPageType]
   );
 
   const isActiveSector = useCallback(
@@ -199,7 +193,7 @@ export const SectorSelection = () => {
 
       return false;
     },
-    [selectedSector, isPagePauseOrSport, multySelectSectors, multySelectSectorsTime],
+    [selectedSector, isPagePauseOrSport, multySelectSectors, multySelectSectorsTime]
   );
 
   useLayoutEffect(() => {
@@ -249,19 +243,19 @@ export const SectorSelection = () => {
 
   const locationSelected = useMemo(
     () => locations?.find(item => item.id === selectedLocationId),
-    [selectedLocationId, locations],
+    [selectedLocationId, locations]
   );
 
   const timeZone = useMemo(() => locationSelected?.timeZone, [locationSelected]) || 'Europe/Moscow';
 
   const allRates = useMemo(
     () => locationSelected?.prices?.flatMap(({ rates }) => rates),
-    [locationSelected],
+    [locationSelected]
   );
 
   const allRatesHour = useMemo(
     () => allRates?.filter(item => item.type === PeriodType.HOUR),
-    [allRates],
+    [allRates]
   );
 
   const getCounterGuestsValue = () => {
@@ -289,9 +283,8 @@ export const SectorSelection = () => {
       /**
        * Found for condition's
        */
-      // eslint-disable-next-line no-restricted-syntax
+
       for (const element of filterData.activeFilters) {
-        // eslint-disable-next-line no-restricted-syntax
         for (const section of selectedSections) {
           section.icon = IconsType[element]?.icon;
           const allPlace = section.place;
@@ -304,8 +297,6 @@ export const SectorSelection = () => {
             ...(section.services ?? []),
           ];
 
-          // eslint-disable-next-line consistent-return
-
           if (
             isSectorFound(
               section,
@@ -313,7 +304,7 @@ export const SectorSelection = () => {
               sectorConditions,
               locations,
               selectedLocationId,
-              filterData,
+              filterData
             ) &&
             sectorHasFilterDataTariff(section, filterData, locationSelected)
           ) {
@@ -333,7 +324,7 @@ export const SectorSelection = () => {
             const countWeekendIntervals = getWeekendIntervals(
               calendarData?.startDate,
               calendarData?.endDate,
-              weekendDays,
+              weekendDays
             );
 
             if (countWeekendIntervals > 0) {
@@ -372,31 +363,30 @@ export const SectorSelection = () => {
               return counterDaysDifference + 1;
             };
 
-            // eslint-disable-next-line sonarjs/no-use-of-empty-return-value
             const counterGuestsValue = getCounterGuestsValue();
 
             const counterDaysValue = getCounterDaysDifference(
               calendarData.endDate,
-              calendarData.startDate,
+              calendarData.startDate
             );
 
             /**
              * Calculate price witch tarif promotion:
              */
             const promotionArr = locationSelected?.promotions?.find(item =>
-              item?.sections?.find(i => i.id === section?.id),
+              item?.sections?.find(i => i.id === section?.id)
             )?.rates;
 
             const discountArray = locationSelected?.discounts?.find(
-              item => item.id === section?.discountId,
+              item => item.id === section?.discountId
             )?.rates;
 
             const selecterPromotionRate = promotionArr?.find(
-              item => item.type === filterData?.seletedTariff?.type,
+              item => item.type === filterData?.seletedTariff?.type
             );
 
             const sectionDiscount = discountArray?.find(
-              item => item.type === filterData?.seletedTariff?.type,
+              item => item.type === filterData?.seletedTariff?.type
             );
 
             const selectedTariff = filterData?.configTariff;
@@ -420,7 +410,7 @@ export const SectorSelection = () => {
               filterData?.seletedTariff?.type,
               timeZone,
               weekendDays,
-              isNotFishing,
+              isNotFishing
             );
 
             const {
@@ -435,7 +425,7 @@ export const SectorSelection = () => {
               filterData?.seletedTariff?.type,
               timeZone,
               weekendDays,
-              isNotFishing,
+              isNotFishing
             );
 
             const { withNormValue, withoutNormValue, caughtValue, helpValue, cost } =
@@ -443,7 +433,7 @@ export const SectorSelection = () => {
 
             const { sale: objectSale, isPromotion: isObjectPromotion } = getPromotionOrDiscount(
               objectPromotion,
-              objectDiscount,
+              objectDiscount
             );
             setSaleData(prevState => ({ ...prevState, objectPromotion: isObjectPromotion }));
             const costWithSale = calculateResultTariffPrice(
@@ -451,7 +441,7 @@ export const SectorSelection = () => {
               counterDaysValue,
               objectWeekendCharge,
               countWeekendIntervals,
-              objectSale,
+              objectSale
             );
 
             let resultTariffPrice = 0;
@@ -461,7 +451,7 @@ export const SectorSelection = () => {
             if (selectedTariff?.custumTarifData?.checked) {
               const tariffPrice = Number(
                 selectedPriceData?.customRates?.find(item => item.customRateId === customRateId)
-                  ?.value,
+                  ?.value
               );
               const customTariffConfig = getCustomTariffDiscountAndPromotion(
                 customRateId,
@@ -470,7 +460,7 @@ export const SectorSelection = () => {
                 filterData,
                 timeZone,
                 calendarData,
-                weekendDays,
+                weekendDays
               );
               setSaleData(prevState => ({
                 ...prevState,
@@ -481,14 +471,14 @@ export const SectorSelection = () => {
                 counterDaysValue,
                 ratesWeekendCharge,
                 countWeekendIntervals,
-                customTariffConfig,
+                customTariffConfig
               );
             }
 
             if (selectedTariff?.isCaughtValue) {
               const { sale: tariffSale, isPromotion } = getPromotionOrDiscount(
                 caughtPromotion,
-                caughtDiscount,
+                caughtDiscount
               );
               setSaleData(prevState => ({ ...prevState, tariffPromotion: isPromotion }));
               resultTariffPrice = calculateResultTariffPrice(
@@ -496,14 +486,14 @@ export const SectorSelection = () => {
                 counterDaysValue,
                 ratesWeekendCharge,
                 countWeekendIntervals,
-                tariffSale,
+                tariffSale
               );
             }
 
             if (selectedTariff?.withoutNorm) {
               const { sale: tariffSale, isPromotion } = getPromotionOrDiscount(
                 withoutNormPromotion,
-                withoutNormDiscount,
+                withoutNormDiscount
               );
               setSaleData(prevState => ({ ...prevState, tariffPromotion: isPromotion }));
               resultTariffPrice = calculateResultTariffPrice(
@@ -511,14 +501,14 @@ export const SectorSelection = () => {
                 counterDaysValue,
                 ratesWeekendCharge,
                 countWeekendIntervals,
-                tariffSale,
+                tariffSale
               );
             }
 
             if (selectedTariff?.withNorm) {
               const { sale: tariffSale, isPromotion } = getPromotionOrDiscount(
                 withNormPromotion,
-                withNormDiscount,
+                withNormDiscount
               );
               setSaleData(prevState => ({ ...prevState, tariffPromotion: isPromotion }));
               resultTariffPrice = calculateResultTariffPrice(
@@ -526,13 +516,13 @@ export const SectorSelection = () => {
                 counterDaysValue,
                 ratesWeekendCharge,
                 countWeekendIntervals,
-                tariffSale,
+                tariffSale
               );
             }
 
             const { sale: helperSale, isHelperPromotion } = getPromotionOrDiscount(
               helpersPromotion,
-              helpersDiscount,
+              helpersDiscount
             );
             setSaleData(prevState => ({ ...prevState, helperPromotion: isHelperPromotion }));
             const helperCostWithSale = calculateResultTariffPrice(
@@ -540,7 +530,7 @@ export const SectorSelection = () => {
               counterDaysValue,
               ratesWeekendCharge,
               countWeekendIntervals,
-              helperSale,
+              helperSale
             );
 
             const countHelper = filterData?.counterHelpers ?? 0;
@@ -556,7 +546,7 @@ export const SectorSelection = () => {
                 costWithSale,
                 helperCostWithSale,
                 countHelper,
-                locationSelected?.type,
+                locationSelected?.type
               );
 
               sectionFormatted.price = Math.round(totalPrice);
@@ -574,8 +564,6 @@ export const SectorSelection = () => {
                   dateNowFormated > sectionFormatted?.sectionAllowance?.openStart &&
                   dateNowFormated < sectionFormatted?.sectionAllowance?.openEnd
                 ) {
-                  // eslint-disable-next-line unicorn/no-lonely-if
-
                   if (
                     sectionFormatted?.sectionAllowance?.isBlocked &&
                     (dateNowFormated < sectionFormatted?.sectionAllowance?.blockStart ||
@@ -584,7 +572,6 @@ export const SectorSelection = () => {
                     sectors.push(sectionFormatted);
                   }
 
-                  // eslint-disable-next-line unicorn/no-lonely-if
                   if (!sectionFormatted?.sectionAllowance?.isBlocked) {
                     sectors.push(sectionFormatted);
                   }
@@ -597,7 +584,7 @@ export const SectorSelection = () => {
                */
               if (filterData?.seletedTariff.type === PeriodType.HOUR) {
                 const selectedHour = allRatesHour?.find(
-                  item => item.groupId === selectedSector?.priceId,
+                  item => item.groupId === selectedSector?.priceId
                 );
                 if (selectedSector) {
                   sectors = [];
@@ -648,9 +635,9 @@ export const SectorSelection = () => {
                   const hoursArray = splitInterval(
                     selectedHour?.periodStart,
                     selectedHour?.periodEnd,
-                    1,
+                    1
                   );
-                  // eslint-disable-next-line no-restricted-syntax
+
                   for (const [id, item] of hoursArray.entries()) {
                     const { start, end } = item;
                     const hour = start.slice(0, 2);
@@ -677,7 +664,7 @@ export const SectorSelection = () => {
                       PeriodType.HOUR,
                       timeZone,
                       weekendDays,
-                      true,
+                      true
                     );
                     const { cost: objectPromotionForCurrentHour } = parsePromotionsAndDiscounts(
                       hourDate,
@@ -685,11 +672,11 @@ export const SectorSelection = () => {
                       PeriodType.HOUR,
                       timeZone,
                       weekendDays,
-                      true,
+                      true
                     );
                     const { sale: hourSale, isHourPromotion } = getPromotionOrDiscount(
                       objectPromotionForCurrentHour,
-                      objectDiscountForCurrentHour,
+                      objectDiscountForCurrentHour
                     );
                     setSaleData(prevState => ({ ...prevState, tariffPromotion: isHourPromotion }));
                     const hourPromotion = objectPromotionForCurrentHour?.daysInPromotion
@@ -700,8 +687,7 @@ export const SectorSelection = () => {
                       rawCost = Number(
                         locationSelected?.prices
                           .find(item => item.id === selectedSector.priceId)
-                          ?.rates?.find(item => item.type === filterData?.seletedTariff?.type)
-                          ?.cost,
+                          ?.rates?.find(item => item.type === filterData?.seletedTariff?.type)?.cost
                       );
                     }
                     const costWithSaleForCurrentHour = calculateResultTariffPrice(
@@ -709,7 +695,7 @@ export const SectorSelection = () => {
                       1,
                       objectWeekendCharge,
                       countWeekendIntervals,
-                      hourSale,
+                      hourSale
                     );
                     const resultPrice = costWithSaleForCurrentHour * counterGuestsValue;
                     const sectorWithTime = {
@@ -802,7 +788,7 @@ export const SectorSelection = () => {
     const { startDate, endDate } = calendarData;
     return preFilteredSectors.filter(sector => {
       const reservationsForCurrentSector = reservations.filter(reservation =>
-        reservation.sections.find(reservationSector => reservationSector.id === sector.id),
+        reservation.sections.find(reservationSector => reservationSector.id === sector.id)
       );
 
       if (reservationsForCurrentSector?.length) {
@@ -828,7 +814,7 @@ export const SectorSelection = () => {
               {
                 start: startDate,
                 end: endDate,
-              },
+              }
             );
           }
           return false;
@@ -854,12 +840,12 @@ export const SectorSelection = () => {
 
   const haveTimeArrayOnSector = useMemo(
     () => filteredSectors?.flatMap(({ time }) => time)[0] === undefined,
-    [filteredSectors],
+    [filteredSectors]
   );
 
   const showHorisontalButton = useMemo(
     () => isObjectSearch && filteredSectors?.length > 3 && haveTimeArrayOnSector,
-    [isObjectSearch, filteredSectors, multySelectSectorsTime],
+    [isObjectSearch, filteredSectors, multySelectSectorsTime]
   );
 
   const showEditButton = useMemo(() => {
@@ -915,7 +901,7 @@ export const SectorSelection = () => {
       competitionData?.id &&
       !competitionData?.competitionId &&
       competitionData?.type === ReservetionsTypes.SPORT,
-    [isUserOwnerObject, pauseSportPageType, competitionData, calendarData],
+    [isUserOwnerObject, pauseSportPageType, competitionData, calendarData]
   );
 
   useEffect(() => {
@@ -1006,7 +992,7 @@ export const SectorSelection = () => {
             }
           }
         },
-        // eslint-disable-next-line react/no-unstable-nested-components
+
         icon: () => {
           if (item?.type === ReservetionsTypes.PAUSE) {
             return (
@@ -1054,7 +1040,7 @@ export const SectorSelection = () => {
           locationSelected,
           currentPageType,
           selectedTariffType,
-          timeZone,
+          timeZone
         )
       : getReservationsForSector(
           allSectorsReservations,
@@ -1063,7 +1049,7 @@ export const SectorSelection = () => {
           currentPageType,
           selectedTariffType,
           timeZone,
-          isFreeZoneOrIsIce,
+          isFreeZoneOrIsIce
         );
 
     if ((selectedSector?.id || multySelectSectors?.length > 0) && allReservations.length > 0) {
@@ -1105,8 +1091,8 @@ export const SectorSelection = () => {
     return reservations.filter(reservation =>
       areIntervalsOverlapping(
         { start: calendarDataStartMinimumTime, end: calendarDataEndMaximumTime },
-        { start: reservation.startDate, end: reservation.endDate },
-      ),
+        { start: reservation.startDate, end: reservation.endDate }
+      )
     );
   }, [reservations, calendarData]);
 
@@ -1135,8 +1121,8 @@ export const SectorSelection = () => {
       reservationsOnSelectedDate.some(reservation =>
         areIntervalsOverlapping(
           { start: reservation.startDate, end: reservation.endDate },
-          selectedCalendarPeriod,
-        ),
+          selectedCalendarPeriod
+        )
       );
     return (
       <Sector
@@ -1183,7 +1169,7 @@ export const SectorSelection = () => {
           if (filterData?.seletedTariff?.type === PeriodType.HOUR) {
             let newMultySelectSectorsTime = [...multySelectSectorsTime];
             const index = newMultySelectSectorsTime.findIndex(
-              el => el?.time?.id === item?.time?.id,
+              el => el?.time?.id === item?.time?.id
             );
 
             if (index >= 0) {
@@ -1194,7 +1180,6 @@ export const SectorSelection = () => {
                 newMultySelectSectorsTime.splice(index, 1);
               }
             } else {
-              // eslint-disable-next-line unicorn/no-abusive-eslint-disable,no-lonely-if
               if (item?.time?.id >= 0) {
                 const sorted = newMultySelectSectorsTime.sort((a, b) => {
                   if (a.time.id > b.time.id) {
@@ -1211,7 +1196,6 @@ export const SectorSelection = () => {
                 }
 
                 if (newMultySelectSectorsTime.length > 0) {
-                  // eslint-disable-next-line unicorn/no-lonely-if
                   if (
                     sorted[0].time.end === item.time.start ||
                     item.time.end === sorted[0].time.start
@@ -1228,7 +1212,7 @@ export const SectorSelection = () => {
               }
             }
             newMultySelectSectorsTime = newMultySelectSectorsTime.filter(
-              (value, index, self) => index === self.findIndex(t => t.time.id === value.time.id),
+              (value, index, self) => index === self.findIndex(t => t.time.id === value.time.id)
             );
             setMultySelectSectorsTime(newMultySelectSectorsTime);
           }
@@ -1255,7 +1239,7 @@ export const SectorSelection = () => {
       locationSelected?.prices
         ?.find(price => price?.id === selectedSector?.priceId)
         ?.rates.find(rate => rate?.type === filterData?.seletedTariff?.type),
-    [selectedSector, locationSelected, filterData],
+    [selectedSector, locationSelected, filterData]
   );
 
   const [startTime, endTime] = useMemo(() => {
@@ -1277,11 +1261,10 @@ export const SectorSelection = () => {
 
     const sortedMultySelectSectorsTime = multySelectSectorsTime
       .filter(
-        (value, index, self) =>
-          index === self.findIndex(sector => sector.time.id === value.time.id),
+        (value, index, self) => index === self.findIndex(sector => sector.time.id === value.time.id)
       )
       .sort((sector1, sector2) =>
-        +sector1.time.start.slice(0, 2) < +sector2.time.start.slice(0, 2) ? -1 : 1,
+        +sector1.time.start.slice(0, 2) < +sector2.time.start.slice(0, 2) ? -1 : 1
       );
 
     if (sortedMultySelectSectorsTime.length > 0) {
@@ -1290,7 +1273,6 @@ export const SectorSelection = () => {
         end = sortedMultySelectSectorsTime[0].time.end;
       }
 
-      // eslint-disable-next-line unicorn/explicit-length-check
       if (sortedMultySelectSectorsTime.length >= 1) {
         start = sortedMultySelectSectorsTime[0]?.time?.start;
         end = sortedMultySelectSectorsTime.at(-1)?.time?.end;
@@ -1331,11 +1313,9 @@ export const SectorSelection = () => {
           selectedSections,
           locations,
           selectedLocationId,
-          locationSelected,
+          locationSelected
         );
       }
-
-      console.log('icon', icon);
 
       return sector?.place?.includes?.('free') || icon === 'FREEZONEICON' ? (
         <FreeZoneIcon
@@ -1564,7 +1544,7 @@ export const SectorSelection = () => {
       locations,
       selectedLocationId,
       locationSelected,
-    ],
+    ]
   );
 
   const scrollCalendarToTop = calendarRef => {
@@ -1624,7 +1604,6 @@ export const SectorSelection = () => {
     setSortSelectedValue(SORT_TYPES.CONSISTENTLY.value);
   };
 
-  // eslint-disable-next-line consistent-return
   const renderHeaderRightIcon = useMemo(() => {
     const isMoreThen1AndLessThen10Sectors =
       (multySelectSectors?.length !== 0 && multySelectSectors?.length < 10) ||
@@ -1845,7 +1824,7 @@ export const SectorSelection = () => {
           if (response?.payload?.statusCode === 400) {
             toggleIsCantReserveModal(
               undefined,
-              'Уже забронировано или зарезервировано. Попробуйте через 15 минут.',
+              'Уже забронировано или зарезервировано. Попробуйте через 15 минут.'
             );
             return;
           }
@@ -1909,7 +1888,6 @@ export const SectorSelection = () => {
     setShowSearch(false);
   };
 
-  // eslint-disable-next-line consistent-return
   const showIconPlus = useMemo(() => {
     if (
       multySelectSectors?.length <= 0 &&
@@ -1966,7 +1944,7 @@ export const SectorSelection = () => {
       startTime,
       endTime,
       selectedTariffType === PeriodType.HOUR,
-      selectedTariffType === PeriodType.NIGHT,
+      selectedTariffType === PeriodType.NIGHT
     );
   }, [startTime, endTime, calendarData.startDate, reservations, selectedTariffType]);
 
@@ -2000,20 +1978,20 @@ export const SectorSelection = () => {
           lastDay: true,
           firstDay: true,
           isFreeZoneOrIsIce: true,
-        })),
+        }))
       );
       let otherReservations = addReservationForSectorOpeningAndClosingAndBlock(
         [],
         selectedSector,
         locationSelected,
-        timeZone,
+        timeZone
       );
       otherReservations = addReservationIfTodayTariffEnded(
         otherReservations,
         selectedTariffType,
         locationSelected,
         selectedSector,
-        timeZone,
+        timeZone
       );
       parsedFreezoneAndIceReservations = [
         ...parsedFreezoneAndIceReservations,
@@ -2041,7 +2019,7 @@ export const SectorSelection = () => {
       const response = await fetchFreezoneReservedIntersectedDates(
         selectedLocationId,
         selectedTariffType,
-        sectorType,
+        sectorType
       );
       setFreezoneAndIceReservations(response);
     };
@@ -2078,7 +2056,7 @@ export const SectorSelection = () => {
           isShowClosePopupLine={false}
           onClose={() => {
             navigate(
-              isPauseSportPageType ? `/booking/${object?.id}` : `/booking/${object?.id}/filter`,
+              isPauseSportPageType ? `/booking/${object?.id}` : `/booking/${object?.id}/filter`
             );
           }}
         >
@@ -2420,7 +2398,6 @@ export const SectorSelection = () => {
                   }
 
                   if (!isUserOwnerObject) {
-                    // eslint-disable-next-line unicorn/no-lonely-if
                     if (
                       showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT &&
                       showButtonSportPauseForOwner.id !== null
@@ -2460,7 +2437,6 @@ export const SectorSelection = () => {
             options.show = !options.show;
             setPenaltyModalOptions(options);
           }}
-          /* eslint-disable-next-line react/no-children-prop */
           children={
             <div className="flex items-center justify-center" style={{}}>
               <p

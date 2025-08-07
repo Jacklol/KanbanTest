@@ -1,6 +1,3 @@
-/* eslint-disable unicorn/no-array-for-each */
- 
- 
 import {
   addCompetitionAttachment,
   deleteCompetitionAttachment,
@@ -36,7 +33,6 @@ export const handleAttachments = async (oldFields, fields, setFields, id) => {
     }
   }
 
-   
   for (const { id } of attachmentsToDelete) {
     try {
       await deleteCompetitionAttachment({ id });

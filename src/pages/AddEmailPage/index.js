@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { competitionEmailEnd, competitionEmailStart } from '../../actions/competition';
@@ -64,8 +64,8 @@ export const AddEmailPage = () => {
         setIsCode(true);
         /*      payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`); */
       }
-    } catch {
-      console.log('error emailEnd');
+    } catch (error) {
+      console.error('error emailEnd', error);
     }
   };
 

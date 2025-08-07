@@ -1,13 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { useLocation } from 'react-router';
 
 import { acceptAdmins } from '../../../actions/profile-admin/thunks/accept-admins';
 import { px } from '../../../constants/Px';
 import { Popup } from '../../../new-architecture/shared';
-import { formatCreditCardNumber } from '../../../new-architecture/utils';
-import { TypesIcon } from '../../../types/TypesIcon';
-import { Icon } from '../../Icon';
 
 export const NotificationTypeInvite = ({ item }) => {
   const dispatch = useDispatch();
@@ -19,7 +15,7 @@ export const NotificationTypeInvite = ({ item }) => {
       profileName: `${item?.body?.name || ''} ${item?.body?.surname || ''}` || '',
       additionalLink: item?.additionalLink || '',
     }),
-    [],
+    []
   );
   const handleAcceptInvite = async additionalLink => {
     try {
@@ -29,12 +25,6 @@ export const NotificationTypeInvite = ({ item }) => {
           'Content-Type': 'application/json',
         },
       });
-
-      if (response.ok) {
-        console.log('Запрос успешно выполнен');
-      } else {
-        console.error('Ошибка при выполнении запроса:', response.statusText);
-      }
     } catch (error) {
       console.error('Произошла ошибка:', error.message);
     }

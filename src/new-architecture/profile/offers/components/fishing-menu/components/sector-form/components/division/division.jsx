@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 
 import { Icon } from '../../../../../../../../../components/Icon';
 import { px } from '../../../../../../../../utils';

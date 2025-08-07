@@ -1,5 +1,5 @@
-/* eslint-disable jsx-a11y/click-events-have-key-events */
-import React, { useMemo } from 'react';
+ 
+import { useMemo } from 'react';
 
 import { px } from '../../../../../utils';
 

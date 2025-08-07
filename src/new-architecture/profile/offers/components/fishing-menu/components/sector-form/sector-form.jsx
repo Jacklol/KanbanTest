@@ -2,7 +2,7 @@ import { deleteSection } from '@api/section';
 import { LoaderComponent } from '@components';
 import { Button } from '@components/button';
 import { alphabet, assistantData, sectorData } from '@constants/Component/date-picker';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { useDidMountEffect } from '../../../../../../hooks';
 import { Picker, Popup } from '../../../../../../shared';

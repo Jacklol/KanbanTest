@@ -1,4 +1,3 @@
-/* eslint-disable react/jsx-no-useless-fragment */
 import { cancelReservation, delayReservation, rejectReservation } from '@api/booking';
 import { blockUser, unblockUser } from '@api/event';
 import { CustomAlert } from '@components';
@@ -6,16 +5,17 @@ import { period } from '@constants/Component/date-picker';
 import { feedbackRatingSelector } from '@selectors/event-review';
 import { TypesIcon } from '@types/TypesIcon';
 import { differenceInMinutes } from 'date-fns';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
+
+import { authActiveIdSelector, authActiveType } from '@/selectors/auth';
+import { profileByIdSelector, profileSelector } from '@/selectors/profile';
 
 import { CircleButton, Icon, Picker } from '../../../shared';
 import { px } from '../../../utils';
 import { CheckoutTime, ReservationStatus } from '../../constants/types';
 import { useBooking } from '../../hooks';
-import { authActiveIdSelector, authActiveType } from '@/selectors/auth';
-import { profileByIdSelector, profileSelector } from '@/selectors/profile';
 
 const NOTIFICATION_TEXT = {
   CANCEL: 'ОТМЕНА ЗАЕЗДА',
@@ -50,7 +50,7 @@ export const ReservationStatusCard = ({ reserve }) => {
 
   const type = useSelector(authActiveType);
   const profile = useSelector(
-    type === 'administeredProfile' ? profileByIdSelector : profileSelector,
+    type === 'administeredProfile' ? profileByIdSelector : profileSelector
   );
 
   const selectorId = useSelector(authActiveIdSelector);
@@ -61,24 +61,22 @@ export const ReservationStatusCard = ({ reserve }) => {
     object?.id === authId ||
     object?.createdById === authId;
 
-  console.log('isObjectOwnerOrAdmin', isObjectOwnerOrAdmin);
-
   const isReservationStarted = currentTime > startTime;
   const hoursUntil = useMemo(
     () => Math.trunc((startTime - currentTime) / (1000 * 60 * 60)),
-    [startTime, currentTime],
+    [startTime, currentTime]
   );
   const minutesUntil = useMemo(
     () => Math.floor((startTime - currentTime - hoursUntil * (1000 * 60 * 60)) / (1000 * 60)),
-    [startTime, currentTime, hoursUntil],
+    [startTime, currentTime, hoursUntil]
   );
 
   const isGuestBlocked = useMemo(
     () =>
       reserve?.sections?.[0]?.location?.object?.BlockedProfileOnObject?.some(
-        profile => profile.profileId === reserve?.user?.id,
+        profile => profile.profileId === reserve?.user?.id
       ),
-    [reserve],
+    [reserve]
   );
 
   const objectRank = useMemo(() => {

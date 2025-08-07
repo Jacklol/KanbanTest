@@ -28,8 +28,8 @@ export const RegistrationObjectPage = () => {
       if (state.type === 'competition')
         await dispatch(createCompetitionCabinet({ name, description: '' }));
       if (state.type === 'guide') await dispatch(createGuideCabinet({ name, description: '' }));
-    } catch {
-      console.log('RegistrationObjectPage');
+    } catch (error) {
+      console.error('RegistrationObjectPage', error);
     } finally {
       setName('');
       setDisable(false);

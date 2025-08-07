@@ -1,6 +1,6 @@
-/* eslint-disable no-lonely-if */
-/* eslint-disable no-unused-expressions */
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+ 
+ 
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { createGroup } from '../../../../../../../actions/allow-group/thunks';

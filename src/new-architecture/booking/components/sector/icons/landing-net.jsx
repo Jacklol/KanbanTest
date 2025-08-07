@@ -1,4 +1,3 @@
-import React from 'react';
 
 export const LandingNetIcon = props => (
   <svg viewBox="0 0 47 47" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>

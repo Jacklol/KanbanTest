@@ -1,4 +1,3 @@
-import React from 'react';
 
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { px } from '../../../../utils'; // TODO: alias

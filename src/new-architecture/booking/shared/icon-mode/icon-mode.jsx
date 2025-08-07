@@ -1,5 +1,4 @@
 import { px } from '@utils';
-import React from 'react';
 
 import {
   AlcoveIcon,

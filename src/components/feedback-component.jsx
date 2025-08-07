@@ -1,6 +1,4 @@
-import React from 'react';
 
-import user from '../assets/images/jonnyDeph.jpg';
 import { feedbackComponentFeedbackTitles } from '../constants/Component';
 import { getFormatDate } from '../constants/Function';
 import { px } from '../constants/Px';

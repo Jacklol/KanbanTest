@@ -1,5 +1,5 @@
-/* eslint-disable jsx-a11y/anchor-is-valid */
-/* eslint-disable react/react-in-jsx-scope */
+ 
+ 
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 

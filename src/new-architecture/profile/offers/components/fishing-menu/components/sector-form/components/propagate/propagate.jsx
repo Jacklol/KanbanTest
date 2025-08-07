@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 import { assistantData } from '../../../../../../../../../constants/Component/date-picker';
 import { Button, Picker } from '../../../../../../../../shared';

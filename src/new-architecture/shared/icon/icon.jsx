@@ -1,6 +1,6 @@
-/* eslint-disable import/no-unresolved */
+ 
 /* eslint-disable simple-import-sort/imports */
-import React from 'react'; // TODO: definitely refactor
+// TODO: definitely refactor
 
 // !REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR REFACTOR
 // !delete svg files and use file with compressed svgs

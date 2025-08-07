@@ -1,8 +1,6 @@
-import React from 'react';
-
-import qrCode from '../assets/images/qr-code.png';
-import { px } from '../constants/Px';
 import QRCode from 'react-qr-code';
+
+import { px } from '../constants/Px';
 
 export const AddLoyalCard = ({
   cardData: {
@@ -89,10 +87,10 @@ export const AddLoyalCard = ({
               lineHeight: px(26),
               overflow: 'hidden',
               textOverflow: 'ellipsis',
-              // eslint-disable-next-line sonarjs/no-duplicate-string
+
               display: '-webkit-box',
               WebkitBoxOrient: 'vertical',
-              // eslint-disable-next-line sonarjs/no-duplicate-string
+
               wordWrap: 'break-word',
               WebkitLineClamp: 1,
               paddingBottom: px(5),

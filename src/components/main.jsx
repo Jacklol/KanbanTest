@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { px } from '../constants/Px';
@@ -27,7 +27,6 @@ export const Main = ({
   banner = false,
   onNavigateBack,
   style,
-  // eslint-disable-next-line sonarjs/cognitive-complexity
 }) => {
   const navigete = useNavigate();
   const { pathname } = useLocation();

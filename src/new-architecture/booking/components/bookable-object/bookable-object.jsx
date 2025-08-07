@@ -7,7 +7,7 @@ import { px } from '@utils';
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
 import { format as formatWithTz, toZonedTime } from 'date-fns-tz';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import QRCode from 'react-qr-code';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
@@ -227,7 +227,7 @@ export const BookableObject = () => {
       sector: sections?.[0] === undefined ? null : sections[0],
     };
 
-    // eslint-disable-next-line consistent-return
+     
     return data;
   }, [
     ticketId,

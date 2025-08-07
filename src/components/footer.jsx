@@ -1,6 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-// eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
 
 import mastercardImage from '../assets/images/payments/mastercard.png';
@@ -68,7 +67,7 @@ export const Footer = () => {
             );
           });
       } catch (error) {
-        console.log(error);
+        console.error(error);
       }
     };
     fetchReq();

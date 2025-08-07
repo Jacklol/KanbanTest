@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router';
 
@@ -30,8 +30,8 @@ export const RegistrationObjectPage = () => {
       if (state.type === 'competition')
         await dispatch(createCompetitionCabinet({ name, description: '' }));
       if (state.type === 'guide') await dispatch(createGuideCabinet({ name, description: '' }));
-    } catch {
-      console.log('RegistrationObjectPage');
+    } catch(error) {
+      console.error('error', error);
     } finally {
       setName('');
       setDisable(false);

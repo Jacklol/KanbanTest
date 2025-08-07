@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 
 import {
   AlcoveIcon,
@@ -39,7 +39,7 @@ export const ReservationListModal = props => {
         },
       },
     ],
-    [],
+    []
   );
 
   return (
@@ -61,13 +61,7 @@ export const ReservationListModal = props => {
           paddingTop: px(23),
         }}
       >
-        <ReservationList
-          reservations={reservations}
-          horizontal={false}
-          onReservationClick={reservation => {
-            console.log('CLICKED ON RESERVATION', reservation);
-          }}
-        />
+        <ReservationList reservations={reservations} horizontal={false} />
       </div>
     </Modal>
   );

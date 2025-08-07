@@ -1,4 +1,3 @@
-import React from 'react';
 
 const isSectorSingleSelected = sectorKey => sectorKey === 'FREEZONEICON' || sectorKey === 'ICEICON';
 

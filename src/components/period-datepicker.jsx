@@ -1,4 +1,3 @@
-import React from 'react';
 
 import { blockTheAccountPageTimeData } from '../constants/Component';
 import { priceModal } from '../constants/Component/date-picker';

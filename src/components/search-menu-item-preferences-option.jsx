@@ -1,4 +1,3 @@
-import React from "react"
 import Option from "./option"
 
 export const SearchMenuItemPreferencesOption = ({ option, onSelect }) => {

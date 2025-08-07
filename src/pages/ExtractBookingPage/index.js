@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 import { DatePicker, Main, Switch } from '../../components';
 import { selectionsDate, statisticDistributionPage, timeDate } from '../../constants/Component';

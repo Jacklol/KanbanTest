@@ -1,4 +1,4 @@
-/* eslint-disable react/jsx-no-useless-fragment */
+ 
 import { COLORS } from '@colors';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils/px';

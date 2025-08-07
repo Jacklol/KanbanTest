@@ -1,7 +1,4 @@
-/* eslint-disable unicorn/consistent-destructuring */
-/* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
-/* eslint-disable jsx-a11y/click-events-have-key-events */
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { getNotificationsTime, updateNotificationsTime } from '@/api/notification';
 
@@ -29,7 +26,6 @@ export const NotificationSendingTime = () => {
     const fetchData = async () => {
       try {
         const res = await getNotificationsTime();
-        console.log('response', res);
 
         if (res?.data) {
           setTimeSettings({

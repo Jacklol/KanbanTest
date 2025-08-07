@@ -1,9 +1,8 @@
-/* eslint-disable no-shadow */
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+ 
+import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { updatePrice } from '../../../../../../../actions/section-price';
-import { updatePromotion } from '../../../../../../../actions/section-promotion';
 import { Picker } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';

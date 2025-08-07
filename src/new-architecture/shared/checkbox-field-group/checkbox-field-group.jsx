@@ -1,5 +1,5 @@
-/* eslint-disable no-unsafe-optional-chaining */
-import React, { useLayoutEffect, useState } from 'react';
+ 
+import { useLayoutEffect, useState } from 'react';
 
 import { Checkbox } from '../../../components/checkbox';
 import { Icon } from '../../../components/Icon';

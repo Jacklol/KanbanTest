@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { Checkbox } from '../../../../../components/checkbox';
 import { TypesIcon } from '../../../../../types/TypesIcon';
@@ -22,7 +22,7 @@ export const SortModal = ({ options, closeButton, title, onChange, show, onClose
     return () => document.documentElement.classList.remove('lock');
   }, [show]);
   return (
-    // eslint-disable-next-line react/jsx-no-useless-fragment
+     
     <>
       {closeButton && show && (
         <div className="scrollable-container fixed top-[0] z-[101] h-full w-full max-w-[768px] bg-white">

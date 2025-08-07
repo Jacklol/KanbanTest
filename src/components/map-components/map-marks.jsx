@@ -1,6 +1,4 @@
-/* eslint-disable sonarjs/no-duplicate-string */
 import { Placemark } from '@pbe/react-yandex-maps';
-import React from 'react';
 import { useSelector } from 'react-redux';
 
 import { listOfCompetitionsSelector } from '@/selectors/competition';

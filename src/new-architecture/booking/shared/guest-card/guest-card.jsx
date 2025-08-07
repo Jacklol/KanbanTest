@@ -1,8 +1,7 @@
-/* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
-/* eslint-disable jsx-a11y/click-events-have-key-events */
-/* eslint-disable no-plusplus */
-/* eslint-disable unicorn/no-negated-condition */
-/* eslint-disable react/jsx-no-useless-fragment */
+ 
+ 
+ 
+ 
 import { addFavourites, deleteFavourites, getFavourites } from '@actions/favourites';
 import { getRegistrationCard } from '@actions/profile';
 import { getFeedbackAverageTotal } from '@api/booking';
@@ -10,7 +9,7 @@ import { CustomAlert, LoaderComponent } from '@components';
 import { RegistrationCardModal } from '@components/registration-card-modal';
 import { favouritesSelector } from '@selectors/favourites';
 import { TypesIcon } from '@types/TypesIcon';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 

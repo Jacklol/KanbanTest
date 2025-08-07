@@ -1,5 +1,5 @@
 import { SliderModal } from '@components/SliderModal';
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 export const SliderPage = () => {

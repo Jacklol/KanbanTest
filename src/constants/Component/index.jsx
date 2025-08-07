@@ -1,4 +1,3 @@
-/* eslint-disable sonarjs/no-duplicate-string */
 import landRover from '../../assets/images/land-rover-card.png';
 import { TypesIcon } from '../../types/TypesIcon';
 import { px } from '../Px';

@@ -1,6 +1,6 @@
 import { TariffCard } from '@components';
 import { px } from '@utils';
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 
 const tariffCardsDefault = [
   {

@@ -1,14 +1,7 @@
-/* eslint-disable sonarjs/no-duplicate-string */
-/* eslint-disable no-shadow */
-/* eslint-disable unicorn/no-useless-fallback-in-spread */
-/* eslint-disable sonarjs/cognitive-complexity */
-/* eslint-disable no-unused-expressions */
-/* eslint-disable unicorn/no-null */
-/* eslint-disable import/no-unresolved */
 import 'swiper/scss';
 
 import { COLORS } from '@colors';
-import React, { useCallback, useEffect, useLayoutEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
@@ -48,7 +41,7 @@ export const DynamicImageSlider = ({
         ? defaultItems
         : [...(defaultItems ?? [])]
             ?.sort((a, b) => Number(Boolean(b.first)) - Number(Boolean(a.first)))
-            ?.map((item, index) => ({ ...item, key: index }))) || [],
+            ?.map((item, index) => ({ ...item, key: index }))) || []
     );
   }, [JSON.stringify(defaultItems)]);
 
@@ -184,7 +177,6 @@ export const DynamicImageSlider = ({
             const crop = item?.crop ?? defaultCrop;
 
             return (
-              // eslint-disable-next-line react/no-array-index-key
               <SwiperSlide key={item?.key}>
                 <div
                   className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
@@ -279,7 +271,7 @@ export const DynamicImageSlider = ({
           });
 
           const newItems = (isStatic ? mergedItems : mergedItems?.filter(item => item?.src))?.sort(
-            (a, b) => Number(b.first) - Number(a.first),
+            (a, b) => Number(b.first) - Number(a.first)
           );
           setItems(newItems);
           onEditModalClose?.(newItems);

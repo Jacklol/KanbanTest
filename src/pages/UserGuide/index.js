@@ -1,6 +1,6 @@
-/* eslint-disable no-unsafe-optional-chaining */
-/* eslint-disable no-shadow */
-import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
+ 
+ 
+import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
@@ -67,7 +67,6 @@ export const UserGuidePage = () => {
     [JSON.stringify(fields?.attachments)],
   );
 
-  // eslint-disable-next-line unicorn/consistent-function-scoping
   const handleScrollToTop = () => {
     window.scrollTo({
       top: 0,

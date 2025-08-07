@@ -1,6 +1,7 @@
-/* eslint-disable no-unsafe-optional-chaining */
-/* eslint-disable no-shadow */
-import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
+ 
+ 
+import { getObjectFeedback } from '@actions/event-review';
+import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
@@ -24,7 +25,6 @@ import { useProfile } from '../../new-architecture/profile/hooks';
 import { ImageLoaderModal, Modal } from '../../new-architecture/shared';
 import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveType } from '../../selectors/auth';
-import { getObjectFeedback } from '@actions/event-review';
 
 const removeAttachments = async (eventId, type) => {
   const {
@@ -61,7 +61,6 @@ export const UserObjectPage = () => {
     [JSON.stringify(fields?.attachments)],
   );
 
-  // eslint-disable-next-line unicorn/consistent-function-scoping
   const handleScrollToTop = () => {
     window.scrollTo({
       top: 0,

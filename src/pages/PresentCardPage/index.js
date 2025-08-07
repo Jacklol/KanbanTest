@@ -1,5 +1,5 @@
-/* eslint-disable react/jsx-no-useless-fragment */
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+ 
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
@@ -69,7 +69,7 @@ const CardNameInput = ({
       {(focused || values.profileId) && (
         <input
           ref={ref}
-          // eslint-disable-next-line jsx-a11y/no-autofocus
+           
           autoFocus={focusedAfterClick}
           type="text"
           name="my-input"

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
@@ -34,7 +34,7 @@ export const DeleteAccountPage = () => {
           ? deleteEvent({ id: activeId })
           : activeType === 'competition'
             ? deleteCompetitionCabinet({ id: activeId })
-            : deleteGuideCabinet({ id: activeId }),
+            : deleteGuideCabinet({ id: activeId })
       );
 
       if (payload?.status === 200) {
@@ -43,8 +43,8 @@ export const DeleteAccountPage = () => {
       }
 
       handleClose();
-    } catch {
-      console.log('deleteEvent console;');
+    } catch (error) {
+      console.error('deleteEvent console;', error);
     }
   };
 

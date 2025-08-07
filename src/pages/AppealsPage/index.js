@@ -1,11 +1,11 @@
-/* eslint-disable react/no-array-index-key */
-/* eslint-disable jsx-a11y/click-events-have-key-events */
+ 
+ 
 import { Checkbox, Main } from '@components';
 import { Icon } from '@components/Icon';
 import { appealsPage } from '@constants/Component';
 import { px } from '@constants/Px';
 import { TypesIcon } from '@types/TypesIcon';
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 import { Button } from '@/new-architecture/shared';
 

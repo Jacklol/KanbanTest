@@ -20,9 +20,8 @@ import {
   notificationSelector,
   offersSelector,
 } from '@selectors/notification';
-import React, { Fragment, useContext, useEffect, useState } from 'react';
+import { Fragment, useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-// eslint-disable-next-line import/no-unresolved
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 export const NotificationsPage = () => {

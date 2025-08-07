@@ -3,7 +3,6 @@ import { COLORS } from '@colors';
 import { TariffCard } from '@components/tariff-card';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import React from 'react';
 
 import RentalBoatIcon from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rental-boat';
 import RentalShipIcon from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rental-ship';

@@ -1,8 +1,7 @@
-/* eslint-disable unicorn/no-lonely-if */
-/* eslint-disable no-restricted-syntax */
-/* eslint-disable no-param-reassign */
+ 
+ 
 import COLORS from '@colors';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { RentBoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-boat';
 import { RentDinghyIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-dinghy';

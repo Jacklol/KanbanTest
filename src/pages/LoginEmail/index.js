@@ -1,6 +1,8 @@
+import { useNavigate } from 'react-router-dom';
+
 import { Icon } from '@/components/Icon';
 import { TypesIcon } from '@/types/TypesIcon';
-import { useNavigate } from 'react-router-dom';
+
 import { px } from '../../constants/Px';
 
 export const Main = ({ title, children, navigatePatch }) => {

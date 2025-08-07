@@ -1,6 +1,5 @@
-/* eslint-disable sonarjs/no-duplicate-string */
 import { Map, Placemark, YMaps } from '@pbe/react-yandex-maps';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -166,17 +165,17 @@ export const GuideOffersPage = () => {
                                     : el?.id === 2
                                       ? `${offers[0]?.periodStart?.slice(
                                           8,
-                                          10,
+                                          10
                                         )}.${offers[0]?.periodStart?.slice(
                                           5,
-                                          7,
+                                          7
                                         )}.${offers[0]?.periodStart?.slice(2, 4)}`
                                       : `${offers[0]?.periodEnd?.slice(
                                           8,
-                                          10,
+                                          10
                                         )}.${offers[0]?.periodEnd?.slice(
                                           5,
-                                          7,
+                                          7
                                         )}.${offers[0]?.periodEnd?.slice(2, 4)}`}
                               </p>
                               <hr

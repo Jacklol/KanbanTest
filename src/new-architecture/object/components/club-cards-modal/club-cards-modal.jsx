@@ -1,5 +1,5 @@
 import { purchaseOfAClubCard } from '@api/card-holder/purchase-of-a-club-card';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { SwiperSlide } from 'swiper/react';
 
@@ -38,7 +38,7 @@ export const ClubCardsModal = ({ show, onClose }) => {
 
   useEffect(() => {
     if (auth) {
-      // eslint-disable-next-line no-void
+       
       void getProfileCards();
     }
   }, [auth]);

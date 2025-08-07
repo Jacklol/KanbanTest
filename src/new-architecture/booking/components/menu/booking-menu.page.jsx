@@ -1,7 +1,6 @@
 import ad7Image from '@assets/images/ads/7.png';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { ReservationStatusForMenu } from '@/new-architecture/booking/constants/types';

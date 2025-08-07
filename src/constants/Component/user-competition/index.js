@@ -50,7 +50,7 @@ export const userCompetitionData = props => [
     width: 29.117,
     height: 23.077,
     viewBox: '0 0 29.117 23.077',
-    // eslint-disable-next-line sonarjs/no-duplicate-string
+
     link: 'schemas',
     bottom: px(25),
   },

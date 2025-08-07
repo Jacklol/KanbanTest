@@ -1,4 +1,3 @@
-import React from 'react';
 
 import { addLeadingZeros } from '../constants/Function';
 import { px } from '../constants/Px';

@@ -1,10 +1,10 @@
-import React from 'react';
-import { useNavigate, useLocation } from 'react-router';
 import { useEffect } from 'react';
-import { px } from '../../../../constants/Px';
-import { TypesIcon } from '../../../../types/TypesIcon';
+import { useLocation,useNavigate } from 'react-router';
+
 import { Banner } from '../../../../components/banner';
 import { Icon } from '../../../../components/Icon';
+import { px } from '../../../../constants/Px';
+import { TypesIcon } from '../../../../types/TypesIcon';
 
 const ObjectFeedbackHeader = ({
     

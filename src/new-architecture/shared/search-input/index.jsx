@@ -2,7 +2,6 @@ import Icon from '@components/Icon';
 import Input from '@components/input';
 import { px } from '@constants/Px';
 import TypesIcon from '@types/TypesIcon';
-import React from 'react';
 
 const SearchInput = ({ value = '', setValue = () => {}, containerStyle = {} }) => (
   <div className="search-input-container" style={containerStyle}>

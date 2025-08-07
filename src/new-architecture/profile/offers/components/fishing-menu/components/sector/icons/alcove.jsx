@@ -1,4 +1,3 @@
-import React from 'react';
 
 export const AlcoveIcon = ({ opacity = '0.5', ...props }) => (
   <svg viewBox="0 0 34.01 26.69" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>

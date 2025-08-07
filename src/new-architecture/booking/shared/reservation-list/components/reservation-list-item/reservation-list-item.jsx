@@ -2,7 +2,6 @@ import { px } from '@utils';
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
 import { toZonedTime } from 'date-fns-tz';
-import React from 'react';
 
 import { PlaceTypes } from '@/new-architecture/booking/constants/types';
 

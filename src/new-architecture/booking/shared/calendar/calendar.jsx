@@ -1,8 +1,8 @@
-/* eslint-disable react-hooks/rules-of-hooks */
-/* eslint-disable no-param-reassign */
-/* eslint-disable default-param-last */
-/* eslint-disable react-hooks/exhaustive-deps */
-/* eslint-disable react/no-array-index-key */
+ 
+ 
+ 
+ 
+ 
 import {
   addDays,
   addHours,
@@ -15,7 +15,6 @@ import {
   endOfWeek,
   format,
   getDaysInMonth,
-  isAfter,
   isEqual,
   isSameDay,
   isWithinInterval,
@@ -25,7 +24,7 @@ import {
   subMonths,
 } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { PeriodType, ReservetionsTypes } from '@/new-architecture/booking/constants/types';

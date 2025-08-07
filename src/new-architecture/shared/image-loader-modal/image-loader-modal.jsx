@@ -1,6 +1,6 @@
 import { COLORS } from '@colors';
 import heic2any from 'heic2any';
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import Cropper from 'react-easy-crop';
 
 import { DemandPage } from '@/pages/DemandPage';
@@ -35,8 +35,6 @@ export const ImageLoaderModal = ({
 
   const setCurrentItem = useCallback(
     (payload, key = currentKey) => {
-      console.log('payload', payload);
-
       setItems(prevItems =>
         prevItems?.map(item =>
           item?.key === key
@@ -52,11 +50,11 @@ export const ImageLoaderModal = ({
                   ...item,
                   ...payload,
                 }
-            : item,
-        ),
+            : item
+        )
       );
     },
-    [currentKey],
+    [currentKey]
   );
 
   useLayoutEffect(() => setCurrentKey(defaultItems?.[0]?.key || 0), []);
@@ -73,7 +71,7 @@ export const ImageLoaderModal = ({
         image: undefined,
         key: item?.key || index,
         id: item?.id,
-      })),
+      }))
     );
   }, [show]);
 
@@ -96,7 +94,7 @@ export const ImageLoaderModal = ({
           .then(convertedBlob => {
             const reader = new FileReader();
             reader.addEventListener('load', ({ target: { result: image } }) =>
-              setCurrentItem({ image, savedImage: undefined }),
+              setCurrentItem({ image, savedImage: undefined })
             );
             reader.readAsDataURL(convertedBlob);
           })
@@ -106,7 +104,7 @@ export const ImageLoaderModal = ({
       } else {
         const reader = new FileReader();
         reader.addEventListener('load', ({ target: { result: image } }) =>
-          setCurrentItem({ image, savedImage: undefined }),
+          setCurrentItem({ image, savedImage: undefined })
         );
         reader.readAsDataURL(file);
       }
@@ -136,7 +134,7 @@ export const ImageLoaderModal = ({
       show={show}
       onClose={() => {
         const onChangeValue = Object.fromEntries(
-          items.map(item => [item.key, { id: item.id, ...item?.savedImage }]),
+          items.map(item => [item.key, { id: item.id, ...item?.savedImage }])
         );
         onChange?.(onChangeValue);
         onClose?.();
@@ -298,7 +296,7 @@ export const ImageLoaderModal = ({
                     }));
                   }
                   return Promise.resolve(null);
-                }),
+                })
               ).then(results => {
                 const newItems = items.map(item => {
                   const result = results.find(res => res && res.key === item.key);
@@ -365,7 +363,7 @@ export const ImageLoaderModal = ({
                           first: item?.key === currentKey ? !item?.savedImage?.first : false,
                         }
                       : undefined,
-                  })),
+                  }))
                 )
               }
               disabled={!currentItem?.savedImage?.src}

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useAnimation, useDragControls } from 'framer-motion';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { ClosePopupLine } from '../assets/svgs/close-popup-line';
 import { ModalHeader } from './modal-header';

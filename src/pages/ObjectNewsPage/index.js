@@ -1,8 +1,4 @@
-/* eslint-disable no-restricted-syntax */
-/* eslint-disable no-await-in-loop */
-/* eslint-disable no-unsafe-optional-chaining */
-/* eslint-disable unicorn/prefer-spread */
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
@@ -123,7 +119,7 @@ export const ObjectNewsPage = () => {
       ? competitionNewsSelector
       : activeType === 'object' || activeType === 'administeredObject'
         ? newsObjectSelector
-        : guideNewsSelector,
+        : guideNewsSelector
   );
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
@@ -137,7 +133,7 @@ export const ObjectNewsPage = () => {
     news?.map((item, key) => ({
       src: item.images.slice().sort((a, b) => a.id - b.id)[item.images.length - 1].url,
       key,
-    })),
+    }))
   );
 
   const currentImage = useMemo(() => images?.[index], [index, JSON.stringify(images)]);
@@ -152,7 +148,7 @@ export const ObjectNewsPage = () => {
 
   const currentFields = useMemo(
     () => fieldsArray?.[currentImage?.key || 0] || '',
-    [currentImage?.key, JSON.stringify(fieldsArray)],
+    [currentImage?.key, JSON.stringify(fieldsArray)]
   );
 
   useEffect(() => {
@@ -162,7 +158,7 @@ export const ObjectNewsPage = () => {
           item.images.slice().sort((a, b) => a.id - b.id)[item.images.length - 1].url
         }`,
         key,
-      })),
+      }))
     );
 
     setFieldsArray(
@@ -201,8 +197,8 @@ export const ObjectNewsPage = () => {
               },
             },
           ];
-        }) || [],
-      ),
+        }) || []
+      )
     );
   }, [JSON.stringify(news)]);
 
@@ -218,14 +214,14 @@ export const ObjectNewsPage = () => {
         ? deleteCompetitionNews({ id: defaultId || news[index]?.id })
         : activeType === 'object' || activeType === 'administeredObject'
           ? deleteNews({ id: defaultId || news[index]?.id })
-          : deleteGuideNews({ id: defaultId || news[index]?.id }),
+          : deleteGuideNews({ id: defaultId || news[index]?.id })
     );
     await dispatch(
       activeType === 'competition' || activeType === 'administeredCompetition'
         ? getCompetitionCabinet({ id })
         : activeType === 'object' || activeType === 'administeredObject'
           ? getEvent({ id })
-          : getGuideCabinet({ id }),
+          : getGuideCabinet({ id })
     );
     setIsLoading(false);
   };
@@ -242,7 +238,7 @@ export const ObjectNewsPage = () => {
       selectionsDate?.month?.indexOf(currentFields?.startDate?.month),
       currentFields?.startDate?.day,
       currentFields?.startTime?.hour?.split(':')[0],
-      0,
+      0
     );
 
     const endDateObject = new Date(
@@ -250,7 +246,7 @@ export const ObjectNewsPage = () => {
       selectionsDate?.month?.indexOf(currentFields?.endDate?.month),
       currentFields?.endDate?.day,
       currentFields?.endTime?.hour?.split(':')[0],
-      0,
+      0
     );
 
     return (
@@ -268,7 +264,7 @@ export const ObjectNewsPage = () => {
         ? getCompetitionCabinet({ id })
         : activeType === 'object' || activeType === 'administeredObject'
           ? getEvent({ id })
-          : getGuideCabinet({ id }),
+          : getGuideCabinet({ id })
     );
   }, [id]);
 
@@ -297,15 +293,15 @@ export const ObjectNewsPage = () => {
         'startsAt',
         toISO8601(
           fields?.startDate || defaultFields()?.startDate,
-          fields?.startTime || defaultFields()?.startTime,
-        ),
+          fields?.startTime || defaultFields()?.startTime
+        )
       );
       formData.append(
         'endsAt',
         toISO8601(
           fields?.endDate || defaultFields()?.endDate,
-          fields?.endTime || defaultFields()?.endTime,
-        ),
+          fields?.endTime || defaultFields()?.endTime
+        )
       );
       formData.append('competitionId', id);
       formData.append('guideId', id);
@@ -316,7 +312,7 @@ export const ObjectNewsPage = () => {
           ? createCompetitionNews(formData)
           : activeType === 'object' || activeType === 'administeredObject'
             ? addNews(formData)
-            : createGuideNews(formData),
+            : createGuideNews(formData)
       );
     }
 
@@ -325,14 +321,14 @@ export const ObjectNewsPage = () => {
         ? getCompetitionCabinet({ id })
         : activeType === 'object' || activeType === 'administeredObject'
           ? getEvent({ id })
-          : getGuideCabinet({ id }),
+          : getGuideCabinet({ id })
     );
     navigate(
       activeType === 'competition' || activeType === 'administeredCompetition'
         ? '/user-competition'
         : activeType === 'object' || activeType === 'administeredObject'
           ? '/user-object'
-          : '/user-guide',
+          : '/user-guide'
     );
   };
 
@@ -354,13 +350,13 @@ export const ObjectNewsPage = () => {
         new Date(
           testFields?.startDate?.year,
           selectionsDate?.month?.indexOf(testFields?.startDate?.month),
-          testFields?.startDate?.day,
+          testFields?.startDate?.day
         ),
         new Date(
           testFields?.endDate?.year,
           selectionsDate?.month?.indexOf(testFields?.endDate?.month),
-          testFields?.endDate?.day,
-        ),
+          testFields?.endDate?.day
+        )
       ) > 30 ||
       !images?.[index]?.src ||
       haveNotChanged
@@ -379,7 +375,7 @@ export const ObjectNewsPage = () => {
                   ? '/user-competition'
                   : activeType === 'object' || activeType === 'administeredObject'
                     ? '/user-object'
-                    : '/user-guide',
+                    : '/user-guide'
               )
             }
           />
@@ -561,8 +557,8 @@ export const ObjectNewsPage = () => {
                       1 +
                         getDaysInMonth(
                           (currentFields?.startDate || defaultFields().startDate)?.year,
-                          getMonth((currentFields?.startDate || defaultFields().startDate)?.month),
-                        ),
+                          getMonth((currentFields?.startDate || defaultFields().startDate)?.month)
+                        )
                     ),
                   },
                   pickerValue: currentFields?.startDate || defaultFields().startDate,
@@ -586,8 +582,8 @@ export const ObjectNewsPage = () => {
                       1 +
                         getDaysInMonth(
                           (currentFields?.endDate || defaultFields().endDate)?.year,
-                          getMonth((currentFields?.endDate || defaultFields().endDate)?.month),
-                        ),
+                          getMonth((currentFields?.endDate || defaultFields().endDate)?.month)
+                        )
                     ),
                   },
                   pickerValue: currentFields?.endDate || defaultFields().endDate,

@@ -1,6 +1,3 @@
-/* eslint-disable unicorn/no-array-for-each */
- 
- 
 import {
   updateCompetitionCabinet,
   updateCompetitionsContacts,

@@ -1,6 +1,6 @@
-/* eslint-disable prefer-template */
-/* eslint-disable no-unsafe-optional-chaining */
-/* eslint-disable no-shadow */
+ 
+ 
+ 
 import { blockCompetitionCabinet } from '@actions/competition';
 import { blockEvent } from '@actions/event';
 import { blockGuideCabinet } from '@actions/guide';
@@ -21,7 +21,7 @@ import { competitionSelector } from '@selectors/competition';
 import { eventObjectSelector } from '@selectors/get-event';
 import { guideSelector } from '@selectors/guide';
 import { format, fromZonedTime, toZonedTime } from 'date-fns-tz';
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 

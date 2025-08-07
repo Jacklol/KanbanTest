@@ -1,5 +1,5 @@
 import { useDragControls } from 'framer-motion';
-import { createContext, useContext, useRef, useState } from 'react';
+import { createContext, useRef, useState } from 'react';
 
 export const StateContext = createContext();
 

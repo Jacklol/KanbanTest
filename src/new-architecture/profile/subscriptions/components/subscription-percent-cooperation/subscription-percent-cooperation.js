@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { CheckboxFieldGroup } from '../../../../shared/checkbox-field-group';
 import { px } from '../../../../utils';
@@ -35,7 +35,7 @@ const CooperationItem = props => {
 
   const items = useMemo(
     () =>
-      // eslint-disable-next-line no-shadow
+       
       radioItems.map(({ value, ...radioProps }, index) => ({
         id: index,
         label: <RadioLabel {...radioProps} />,

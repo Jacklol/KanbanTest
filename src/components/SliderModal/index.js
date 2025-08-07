@@ -3,12 +3,11 @@ import { Icon } from '@components/Icon';
 import { px } from '@constants/Px';
 import { TypesIcon } from '@types/TypesIcon';
 import { debounce } from 'lodash';
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch';
 import { Autoplay, Navigation, Pagination, Zoom } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-// eslint-disable-next-line import/no-cycle
 import { Modal } from '@/new-architecture/shared';
 
 export const SliderModal = ({ open, onClose, loop = false, images = [] }) => {

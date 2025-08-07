@@ -71,8 +71,8 @@ export const FaceIdPage = () => {
       );
 
       payload?.status === 201 && navigate('/profile');
-    } catch (error_) {
-      console.log('error', error_);
+    } catch (error) {
+      console.error('error', error);
     }
   };
 

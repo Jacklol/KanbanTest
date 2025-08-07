@@ -1,7 +1,3 @@
-/* eslint-disable jsx-a11y/media-has-caption */
-/* eslint-disable sonarjs/no-duplicate-string */
-/* eslint-disable consistent-return */
-/* eslint-disable import/no-unresolved */
 import { getObjectFeedbackNoAuth } from '@actions/event-review';
 import { getObjectFeedback } from '@actions/event-review/thunks/get-object-feedback';
 import { addFavourites, deleteFavourites, getFavourites } from '@actions/favourites';
@@ -37,7 +33,7 @@ import {
 } from '@selectors/event-review';
 import { favouritesSelector } from '@selectors/favourites';
 import { TypesIcon } from '@types/TypesIcon';
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 
@@ -103,7 +99,7 @@ export const ObjectPage = () => {
         dispatch(
           deleteFavourites({
             id: favouritesCards.find(item => item?.eventId === object?.id)?.id,
-          }),
+          })
         );
       else dispatch(addFavourites({ ...object, eventId: object?.id }));
     } else {
@@ -243,7 +239,7 @@ export const ObjectPage = () => {
                         style={{ height: px(183) }}
                         src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
                           object?.EventAttachment?.find(
-                            item => item.type === attachmentTypes.BANNER,
+                            item => item.type === attachmentTypes.BANNER
                           )?.imageUrl
                         }`}
                         alt="heroImage"
@@ -434,7 +430,7 @@ export const ObjectPage = () => {
                     },
                     object?.EventAttachment &&
                       object?.EventAttachment.some(
-                        image => image.type === attachmentTypes.GALLERY,
+                        image => image.type === attachmentTypes.GALLERY
                       ) && {
                         title: 'Галерея',
                         body: (
@@ -457,7 +453,7 @@ export const ObjectPage = () => {
                             </p>
                             <Slider
                               images={object?.EventAttachment?.filter(
-                                item => item.type === attachmentTypes.GALLERY,
+                                item => item.type === attachmentTypes.GALLERY
                               )
                                 ?.sort((a, b) => a.priority - b.priority)
                                 ?.map(image => ({
@@ -481,7 +477,7 @@ export const ObjectPage = () => {
                           }}
                         >
                           {object?.EventNews?.filter?.(
-                            item => item.status === cabinetStatusTypes.ACTIVE,
+                            item => item.status === cabinetStatusTypes.ACTIVE
                           )?.length > 0 && (
                             <p
                               className="container"
@@ -496,7 +492,7 @@ export const ObjectPage = () => {
                           )}
                           <SliderNews
                             images={object?.EventNews?.filter?.(
-                              item => item.status === cabinetStatusTypes.ACTIVE,
+                              item => item.status === cabinetStatusTypes.ACTIVE
                             )?.map(image => ({
                               type: 'image',
                               title: image.title,
@@ -551,7 +547,7 @@ export const ObjectPage = () => {
                     },
                     object?.EventAttachment &&
                       object?.EventAttachment.some(
-                        image => image.type === attachmentTypes.SCHEMA,
+                        image => image.type === attachmentTypes.SCHEMA
                       ) && {
                         title: 'Карты, Схемы',
                         body: (
@@ -575,13 +571,13 @@ export const ObjectPage = () => {
                             </p>
                             {object?.EventAttachment &&
                               object?.EventAttachment.some(
-                                image => image.type === attachmentTypes.SCHEMA,
+                                image => image.type === attachmentTypes.SCHEMA
                               ) && (
                                 <SliderMaps
                                   setVideo={setVideo}
                                   setShowVideo={setShowVideo}
                                   images={object?.EventAttachment?.filter(
-                                    item => item.type === attachmentTypes.SCHEMA,
+                                    item => item.type === attachmentTypes.SCHEMA
                                   )
                                     ?.sort((a, b) => a.priority - b.priority)
                                     ?.map(item => ({

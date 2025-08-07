@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { userCardMonthDate } from '../constants/Component';
 import { getFormatDate } from '../constants/Function';

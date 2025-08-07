@@ -1,7 +1,6 @@
 import { COLORS } from '@colors';
 import { px } from '@constants/Px';
 import { motion } from 'framer-motion';
-import React from 'react';
 
 export const Switch = ({ className, toggle = false, setToggle, disabled = false }) => (
   <motion.div

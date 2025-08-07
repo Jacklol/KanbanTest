@@ -1,12 +1,8 @@
-/* eslint-disable sonarjs/no-duplicate-string */
-/* eslint-disable import/no-unresolved */
-/* eslint-disable react/jsx-no-useless-fragment */
-/* eslint-disable no-shadow */
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 import competition from '../../assets/images/competition.png';
 import { Button, CardInformation, ObjectDescriptionTextarea } from '../../components';
@@ -150,7 +146,6 @@ export const Test = () => {
             style={{ height: px(218) }}
           >
             {(data?.length === 0 ? [{}] : data)?.map((item, index) => (
-              // eslint-disable-next-line react/no-array-index-key
               <SwiperSlide key={index}>
                 <div className="relative" style={{ width: px(270), height: px(218) }}>
                   <img
@@ -991,7 +986,6 @@ export const Test = () => {
                   <ObjectDescriptionTextarea
                     objectStyles={{
                       height: 140,
-                      // eslint-disable-next-line sonarjs/no-duplicate-string
                       placeholder: 'Вставьте текст или напишите…',
                       paddingTop: 4,
                       paddingLeft: 18,
@@ -1021,7 +1015,6 @@ export const Test = () => {
                   <ObjectDescriptionTextarea
                     objectStyles={{
                       height: 140,
-                      // eslint-disable-next-line sonarjs/no-duplicate-string
                       placeholder: 'Вставьте текст или напишите…',
                       paddingTop: 4,
                       paddingLeft: 18,
@@ -1051,7 +1044,7 @@ export const Test = () => {
                   <ObjectDescriptionTextarea
                     objectStyles={{
                       height: 140,
-                      // eslint-disable-next-line sonarjs/no-duplicate-string
+
                       placeholder: 'Вставьте текст или напишите…',
                       paddingTop: 4,
                       paddingLeft: 18,
@@ -1081,7 +1074,6 @@ export const Test = () => {
                   <ObjectDescriptionTextarea
                     objectStyles={{
                       height: 140,
-                      // eslint-disable-next-line sonarjs/no-duplicate-string
                       placeholder: 'Вставьте текст или напишите…',
                       paddingTop: 4,
                       paddingLeft: 18,

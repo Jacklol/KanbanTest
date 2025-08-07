@@ -1,11 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import PickerComponent from 'react-mobile-picker';
 
 import { getData } from '../../../constants/Component';
 import { saveEmptyFile } from '../../../constants/Function';
 import { numberPx, px } from '../../utils';
 import { Button } from '../button';
-// eslint-disable-next-line import/no-cycle
 import { Modal } from '../modal';
 
 export const Picker = ({

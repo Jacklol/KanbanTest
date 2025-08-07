@@ -1,7 +1,7 @@
-/* eslint-disable react/no-array-index-key */
-/* eslint-disable react-hooks/exhaustive-deps */
-import { addDays, areIntervalsOverlapping, differenceInDays, isAfter, isEqual } from 'date-fns';
-import React, { useMemo } from 'react';
+ 
+ 
+import { differenceInDays, isEqual } from 'date-fns';
+import { useMemo } from 'react';
 
 import { ReservetionsTypes } from '@/new-architecture/booking/constants/types';
 

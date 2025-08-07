@@ -1,4 +1,3 @@
-import bgBlue from '@assets/images/bg-blue.jpg';
 import { COLORS } from '@colors';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
@@ -62,7 +61,7 @@ export const Hints = () => (
               {item.icon}
             </div>
             {item.title.map(row => (
-              // eslint-disable-next-line react/no-array-index-key
+               
               <p style={{ fontSize: px(10), lineHeight: px(14), color: COLORS.white }} key={row}>
                 {row}
               </p>

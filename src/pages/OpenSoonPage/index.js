@@ -1,9 +1,10 @@
-import { Icon } from '../../components/Icon';
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+
 import { HomeAddPopup } from '../../components/home-add-popup';
+import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
-import { useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
 
 
 export const OpenSoonPage = () => {

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 
 import ad7Image from '../assets/images/ads/7.png';

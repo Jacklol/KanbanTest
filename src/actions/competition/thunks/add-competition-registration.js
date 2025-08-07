@@ -1,4 +1,3 @@
-/* eslint-disable sonarjs/no-extra-arguments */
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import * as authApi from '../../../api/competition';

@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
-import InputMask from 'react-input-mask';
 import './styles/input.css';
+
+import { useState } from 'react';
+import InputMask from 'react-input-mask';
+
 import { TypesIcon } from '@/types/TypesIcon';
 
 import { regexEmail } from '../constants/Component';

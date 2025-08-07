@@ -3,14 +3,13 @@ import { Slider } from '@components';
 import { Icon } from '@components/Icon';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import {
   ObjectTypeFishingLocalization,
   ObjectTypeRestLocalization,
 } from '@/new-architecture/constants/booking-characteristics-localization/object-type';
 import { RefundsLocalization } from '@/new-architecture/constants/booking-characteristics-localization/refunds';
-import { PriceRateTypes } from '@/new-architecture/constants/price-rates';
 import { PenaltiesLocalization } from '@/new-architecture/constants/price-rates-localization/penalties';
 import { PriceRatesLocalization } from '@/new-architecture/constants/price-rates-localization/price-rates';
 import { FieldGroupView } from '@/new-architecture/object/components/object-offers-modal/components';
@@ -221,7 +220,6 @@ const BookingCharacteristics = ({
         checkBox: false,
       });
 
-    // eslint-disable-next-line unicorn/no-array-for-each
     customRates?.forEach(rate => {
       if (rate.checked) {
         rates.push({ value: rate?.value, label: rate?.name, checkBox: false });

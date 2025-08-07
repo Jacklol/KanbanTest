@@ -1,8 +1,9 @@
-import { Main } from '../../components';
-import { px } from '../../constants/Px';
-import { Switch } from '../../components/switch';
-import { Link } from 'react-router-dom';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+
+import { Main } from '../../components';
+import { Switch } from '../../components/switch';
+import { px } from '../../constants/Px';
 
 export const NotificationPushCodes = () => {
   const [toggle, setToggle] = useState(false);

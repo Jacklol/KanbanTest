@@ -56,7 +56,6 @@ export const UserCompetitionPage = () => {
     [JSON.stringify(fields?.attachments)],
   );
 
-  // eslint-disable-next-line unicorn/consistent-function-scoping
   const handleScrollToTop = () => {
     window.scrollTo({
       top: 0,

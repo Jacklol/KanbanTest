@@ -1,5 +1,5 @@
 import { px } from '@utils';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 export const ObjectOffersIcons = ({ icons }) => {

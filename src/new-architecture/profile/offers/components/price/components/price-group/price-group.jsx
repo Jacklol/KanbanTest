@@ -1,8 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { sortBySmartNumber } from '@/new-architecture/object/components/object-offers-modal/components/object-offers-sectors/object-offers-sectors';
 
-// eslint-disable-next-line import/no-cycle
 import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
 import { mapSectorToFields } from '../../../../helpers/sector.helpers';

@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { cardHolderInvite } from '../../../../actions/card-holder/thunks';
-import { CustomAlert, ObjectDescriptionTextarea, TruncatedText } from '../../../../components';
+import { ObjectDescriptionTextarea, TruncatedText } from '../../../../components';
 import { FileUpload } from '../../../../components/file-upload';
 import { Button, Modal } from '../../../shared';
 import { capitalizeFirstLetter, px } from '../../../utils';
@@ -58,7 +58,7 @@ export const RequestClubCardModal = ({
       );
       formData.append('status', 'INVITED');
       formData.append('plasticNumber', values?.plasticCardId || '');
-      // eslint-disable-next-line no-restricted-syntax
+       
       for (const file of selectedFiles) {
         formData.append('files', file);
       }
