@@ -1,5 +1,6 @@
 
-import { Icon } from '../../../components/Icon';
+import { Icon } from '@/new-architecture/shared';
+
 import { TypesIcon } from '../../../types/TypesIcon';
 import { px } from '../../utils';
 import { CircleButton } from '../circle-button';

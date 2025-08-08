@@ -2,7 +2,7 @@ import { px } from '@constants/Px';
 import { TypesIcon } from '@types/TypesIcon';
 import QRCode from 'react-qr-code';
 
-import { Icon } from './Icon';
+import { Icon } from '@/new-architecture/shared';
 
 export const LoyaltyCard = ({
   data: {

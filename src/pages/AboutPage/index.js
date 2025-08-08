@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
-import { Icon } from '../../components/Icon';
+import { Icon } from '@/new-architecture/shared';
+
 import { px } from '../../constants/Px';
 import { LogoIcon } from '../../new-architecture/icons';
 import { BackButton } from '../../new-architecture/shared';

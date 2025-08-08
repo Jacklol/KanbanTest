@@ -4,7 +4,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Banner } from './banner';
-import { Icon } from './Icon';
+import { Icon } from '@/new-architecture/shared';
 
 export const Main = ({
   registration,

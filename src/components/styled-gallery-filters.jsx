@@ -11,7 +11,7 @@ import { numberPx, px } from '../constants/Px';
 import { CircleButton } from '../new-architecture/shared';
 import { galleryObjectSelector } from '../selectors/get-event';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
+import { Icon } from '@/new-architecture/shared';
 import { StateContext } from './state-provider';
 
 export const StyledGalleryFilters = ({

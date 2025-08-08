@@ -7,7 +7,7 @@ import { TypesIcon } from '@/types/TypesIcon';
 
 import { regexEmail } from '../constants/Component';
 import { px } from '../constants/Px';
-import { Icon } from './Icon';
+import { Icon } from '@/new-architecture/shared';
 import { InputWithDataPicker } from './input-with-dataPicker';
 
 export const StyledInput = ({

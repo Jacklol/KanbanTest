@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
+import { Icon } from '@/new-architecture/shared';
+
 import { deleteCompetitionAdmin, getCompetitionCabinet } from '../../actions/competition/thunks';
 import { getEvent } from '../../actions/event';
 import { deleteEventAdmin } from '../../actions/event-admin/thunks';
@@ -9,7 +11,6 @@ import { deleteGuideAdmin, getGuideCabinet } from '../../actions/guide';
 import { getProfile } from '../../actions/profile';
 import { deleteAdmin, getAdmins } from '../../actions/profile-admin';
 import { AdminManager, CustomAlert, LoaderComponent, Main, TruncatedText } from '../../components';
-import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
 import { CircleButton } from '../../new-architecture/shared';
 import { getImageUrl, getPlasholderName } from '../../new-architecture/utils/avatars';

@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
+import { Icon } from '@/new-architecture/shared';
+
 // TODO: move to new arch (everything) and alias
 import { Checkbox, ObjectPriceDiscountAction } from '../../../../../components';
-import { Icon } from '../../../../../components/Icon';
 import { selectionsDate } from '../../../../../constants/Component';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { Button, CircleButton, Dropdown, ScrollButtonsContainer } from '../../../../shared';

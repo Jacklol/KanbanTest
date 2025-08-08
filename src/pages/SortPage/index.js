@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import { Checkbox, Main, SearchCardModal } from '../../components';
-import { Icon } from '../../components/Icon';
+import { Icon } from '@/new-architecture/shared';
 import { sort } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';

@@ -13,7 +13,7 @@ import getCroppedImg from '../constants/Images';
 import { numberPx, px } from '../constants/Px';
 import { CircleButton } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
+import { Icon } from '@/new-architecture/shared';
 import { StateContext } from './state-provider';
 
 // Container
@@ -41,7 +41,7 @@ export const StyledAvatar = ({ index, data }) => {
     if (e?.target?.files[0]) {
       if (e.target.files) {
         const { files } = e.target;
-         
+
         for (let i = 0; i < files.length; i++) {
           const file = files.item(i);
 
@@ -75,7 +75,6 @@ export const StyledAvatar = ({ index, data }) => {
     setDisabled(true);
   };
 
-   
   const handleCropComplete = useCallback((croppedArea, croppedAreaPixels) => {
     setcroppedAreaPixels(croppedAreaPixels);
   }, []);
@@ -91,7 +90,6 @@ export const StyledAvatar = ({ index, data }) => {
     try {
       const formDateFile = new FormData();
 
-       
       const croppedImage = await getCroppedImg(filesSrc?.url, croppedAreaPixels, 0);
 
       setCroppedImage(croppedImage);

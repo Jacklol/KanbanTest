@@ -9,7 +9,7 @@ import { useNavigate } from 'react-router';
 
 import { ClubCardViewModal } from '../new-architecture/shared/modal';
 import { Banner } from './banner';
-import { Icon } from './Icon';
+import { Icon } from '@/new-architecture/shared';
 import { LoaderComponent } from './loader';
 import { Modal } from './portals';
 import { Slider } from './slider';
@@ -65,7 +65,6 @@ export const RegistrationCardModal = ({
     return () => document.documentElement.classList.remove('lock');
   }, [isOpen]);
 
-
   // mapped received information
   const registrationCardInformation = useMemo(
     () => ({
@@ -79,7 +78,7 @@ export const RegistrationCardModal = ({
       clubCards: registrationCardData?.ClubCardHolder || [],
       images: registrationCardData?.departure?.images || [],
     }),
-    [registrationCardData],
+    [registrationCardData]
   );
 
   const [showCardTypeView, setShowCardTypeView] = useState(false);

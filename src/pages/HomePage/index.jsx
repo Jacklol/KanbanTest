@@ -17,7 +17,7 @@ import {
 import { Banner } from '@components/banner';
 import { DraggableModal } from '@components/draggable-modal';
 import { EventsCards } from '@components/events-cards';
-import { Icon } from '@components/Icon';
+import { Icon } from '@/new-architecture/shared';
 import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
 import { StateContext } from '@components/state-provider';
 import { profileTypes, regexEmail } from '@constants/Component/index';

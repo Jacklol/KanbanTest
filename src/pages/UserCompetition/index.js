@@ -1,5 +1,3 @@
- 
- 
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -19,7 +17,7 @@ import {
 } from '../../components';
 import { Banner } from '../../components/banner';
 import { DraggableModal } from '../../components/draggable-modal';
-import { Icon } from '../../components/Icon';
+import { Icon } from '@/new-architecture/shared';
 import { StateContext } from '../../components/state-provider';
 import { userCompetitionData } from '../../constants/Component/user-competition';
 import { addLeadingZeros } from '../../constants/Function';
@@ -64,7 +62,7 @@ export const UserCompetitionPage = () => {
 
   const logo = useMemo(
     () => fields?.attachments?.find?.(att => att?.key === 'logo')?.src,
-    [JSON.stringify(fields?.attachments)],
+    [JSON.stringify(fields?.attachments)]
   );
 
   const handleScrollToTop = () => {
@@ -296,7 +294,7 @@ export const UserCompetitionPage = () => {
                       {item.name}
                     </h1>
                   </div>
-                ),
+                )
               )}
           </div>
 
@@ -336,7 +334,7 @@ export const UserCompetitionPage = () => {
                     formData.append('cabinetId', competition?.id);
                     formData.append('type', 'GALLERY');
                     await addCompetitionAttachment(formData);
-                  }),
+                  })
                 );
               }
               await updateProfileFunction();

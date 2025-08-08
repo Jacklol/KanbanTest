@@ -3,7 +3,7 @@ import { TypesIcon } from '@types/TypesIcon';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-import { Icon } from './Icon';
+import { Icon } from '@/new-architecture/shared';
 
 export const FooterDropdown = ({
   options,

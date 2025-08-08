@@ -1,4 +1,4 @@
-import Icon from '@components/Icon';
+import { Icon } from '@/new-architecture/shared';
 import Input from '@components/input';
 import { px } from '@constants/Px';
 import TypesIcon from '@types/TypesIcon';

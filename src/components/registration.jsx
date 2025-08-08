@@ -1,10 +1,9 @@
 import { useNavigate } from 'react-router-dom';
 
-import { Icon } from '@/components/Icon';
-
 import { colors } from '../constants/Colors';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
+import { Icon } from '@/new-architecture/shared';
 
 export const Registration = ({ title, children, navigatePatch }) => {
   const navigete = useNavigate();

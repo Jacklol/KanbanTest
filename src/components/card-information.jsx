@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
+import { Icon } from '@/new-architecture/shared';
 
 export const CardInformation = ({ data, onChange, cardHolder, dropDown, handleComponentClick }) => {
   const [openIndex, setOpenIndex] = useState();

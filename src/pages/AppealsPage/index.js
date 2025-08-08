@@ -1,7 +1,5 @@
- 
- 
 import { Checkbox, Main } from '@components';
-import { Icon } from '@components/Icon';
+import { Icon } from '@/new-architecture/shared';
 import { appealsPage } from '@constants/Component';
 import { px } from '@constants/Px';
 import { TypesIcon } from '@types/TypesIcon';
@@ -97,7 +95,7 @@ export const AppealsPage = () => {
                   </p>
                 </div>
               </div>
-            ),
+            )
         )}
       {selectedOption && !isOpen && (
         <div

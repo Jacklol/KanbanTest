@@ -1,13 +1,11 @@
- 
- 
-
 import { throttle } from 'lodash';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
+import { Icon } from '@/new-architecture/shared';
+
 import { DatePicker, LoaderComponent } from '../../../../../components';
-import { Icon } from '../../../../../components/Icon';
 import { StyledInput } from '../../../../../components/styled-input';
 import { AreaAndDistrictOptions, timeDateProfile } from '../../../../../constants/Component';
 import { addLeadingZeros } from '../../../../../constants/Function';
@@ -64,7 +62,7 @@ export const ObjectForm = ({ object }) => {
     const scrollHandler = throttle(() => {
       setShowClearButton(
         JSON.stringify(getInitialFields(object)) !== JSON.stringify(fields) &&
-          !(window.scrollY > scrollValue.current && scrollValue.current > 500),
+          !(window.scrollY > scrollValue.current && scrollValue.current > 500)
       );
       scrollValue.current = window.scrollY;
     }, 200);
@@ -129,7 +127,7 @@ export const ObjectForm = ({ object }) => {
       }
       if (isPeriod === 'end') {
         setPhoneTime(PHONE_TIMES.secondaryPhoneEndTime, value);
-         
+
         return;
       }
     }
@@ -382,7 +380,7 @@ export const ObjectForm = ({ object }) => {
                     ...fields,
                     gallery: files,
                   },
-                  'GALLERY',
+                  'GALLERY'
                 );
               }}
             />

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { Icon } from '../../../components/Icon';
+import { Icon } from '@/new-architecture/shared';
+
 import { addLeadingZeros } from '../../../constants/Function';
 // TODO: this page needs a complete refactor
 import { TypesIcon } from '../../../types/TypesIcon'; // TODO: To new arch

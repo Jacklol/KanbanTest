@@ -20,7 +20,7 @@ import { numberPx } from '../new-architecture/utils';
 import { TypesIcon } from '../types/TypesIcon';
 import { FooterDropdown } from './footer-dropdown';
 import { FooterSlider } from './footer-slider';
-import { Icon } from './Icon';
+import { Icon } from '@/new-architecture/shared';
 
 export const Footer = () => {
   const { pathname } = useLocation();
@@ -63,7 +63,7 @@ export const Footer = () => {
               d?.data?.map(({ attributes }) => {
                 const { title, page_link_prefix: link, content } = attributes || {};
                 return { title, link, content };
-              }),
+              })
             );
           });
       } catch (error) {

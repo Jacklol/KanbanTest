@@ -7,9 +7,10 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
+import { Icon } from '@/new-architecture/shared';
+
 import { getRegistrationCard } from '../../../../../actions/profile';
 import { Banner } from '../../../../../components/banner';
-import { Icon } from '../../../../../components/Icon';
 import { Slider } from '../../../../../components/slider';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { px } from '../../../../utils/px';

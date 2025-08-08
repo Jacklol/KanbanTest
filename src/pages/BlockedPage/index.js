@@ -5,7 +5,7 @@ import { useLocation } from 'react-router-dom';
 import { TypesIcon } from '@/types/TypesIcon';
 
 import { Button } from '../../components';
-import { Icon } from '../../components/Icon';
+import { Icon } from '@/new-architecture/shared';
 import { getMinutesString } from '../../constants/Function';
 import { BackButton } from '../../new-architecture/shared';
 

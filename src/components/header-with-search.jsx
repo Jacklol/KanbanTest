@@ -17,14 +17,14 @@ import { eventSelector } from '../selectors/event';
 import { guideSelector } from '../selectors/guide';
 import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
+import { Icon } from '@/new-architecture/shared';
 
 export const HeaderWithSearch = ({ setSearchReq, style }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const activeType = useSelector(authActiveType);
   const profile = useSelector(
-    activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
+    activeType === 'administeredProfile' ? profileByIdSelector : profileSelector
   );
   const [search, setSearch] = useState(false);
   const [searchValue, setSearchValue] = useState('');

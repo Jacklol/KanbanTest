@@ -7,7 +7,7 @@ import { addActiveType, clearActiveId, loginBiometric, loginCode } from '../../a
 import { loginChallenge } from '../../api/auth';
 import { CustomAlert } from '../../components';
 import { FaceIdDot } from '../../components/face-id-dot';
-import { Icon } from '../../components/Icon';
+import { Icon } from '@/new-architecture/shared';
 import { faceIdPageConstant } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { BackButton } from '../../new-architecture/shared';
@@ -101,7 +101,7 @@ export const FaceIdPage = () => {
             loginCode({
               authCode: code,
               codeToken: isCode,
-            }),
+            })
           );
 
           if (payload?.status === 201) {
@@ -269,7 +269,7 @@ export const FaceIdPage = () => {
                     </div>
                   )}
                 </div>
-              ),
+              )
             )}
           </div>
         </div>

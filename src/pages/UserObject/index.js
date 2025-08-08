@@ -1,5 +1,3 @@
- 
- 
 import { getObjectFeedback } from '@actions/event-review';
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -16,7 +14,7 @@ import {
   StyledAvatar,
 } from '../../components';
 import { Banner } from '../../components/banner';
-import { Icon } from '../../components/Icon';
+import { Icon } from '@/new-architecture/shared';
 import { StateContext } from '../../components/state-provider';
 import { userObjectData } from '../../constants/Component/user-object';
 import { px } from '../../constants/Px';
@@ -58,7 +56,7 @@ export const UserObjectPage = () => {
 
   const logo = useMemo(
     () => fields?.attachments?.find?.(att => att?.key === 'logo')?.src,
-    [JSON.stringify(fields?.attachments)],
+    [JSON.stringify(fields?.attachments)]
   );
 
   const handleScrollToTop = () => {
@@ -279,7 +277,7 @@ export const UserObjectPage = () => {
                       {item.name}
                     </h1>
                   </div>
-                ),
+                )
               )}
           </div>
           <ImageLoaderModal
@@ -317,7 +315,7 @@ export const UserObjectPage = () => {
                     formData.append('eventId', object?.id);
                     formData.append('type', 'GALLERY');
                     await addAttachment(formData);
-                  }),
+                  })
                 );
               }
               await updateProfileFunction();

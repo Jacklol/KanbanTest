@@ -91,7 +91,7 @@ export const TypesIcon = {
   DROPDOWN: 'DROPDOWN',
   WHITELOCK: 'WHITELOCK',
   LINE: 'LINE',
-  ARROWTOP: 'ARROWTOP',
+  ARROWTOP: 'arrow-top',
   JCB: 'JCB',
   VISA: 'VISA',
   MASTERCARD: 'MASTERCARD',

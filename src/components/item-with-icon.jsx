@@ -1,6 +1,5 @@
-
 import { px } from '../constants/Px';
-import { Icon } from './Icon';
+import { Icon } from '@/new-architecture/shared';
 
 export const ItemWithIcon = ({ arrayLinks, title, marginTop, ...properties }) => (
   <>

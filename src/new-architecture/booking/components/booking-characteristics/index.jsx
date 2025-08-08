@@ -1,6 +1,6 @@
 import { COLORS } from '@colors';
 import { Slider } from '@components';
-import { Icon } from '@components/Icon';
+import { Icon } from '@/new-architecture/shared';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { useMemo, useState } from 'react';
@@ -51,12 +51,12 @@ const BookingCharacteristics = ({
 
   const landscapeItems = useMemo(
     () => landscape.filter(item => characteristics?.landscape?.includes(item?.value)),
-    [characteristics?.landscape],
+    [characteristics?.landscape]
   );
 
   const shoreItems = useMemo(
     () => shore.filter(item => characteristics?.place?.includes(item?.value)),
-    [characteristics?.place],
+    [characteristics?.place]
   );
 
   const conditionsItems = useMemo(
@@ -64,7 +64,7 @@ const BookingCharacteristics = ({
       locationType === LocationTypes.FISHING && characteristics?.conditions?.length > 0
         ? conditionsSector.filter(item => characteristics?.conditions.includes(item?.value))
         : [],
-    [locationType, characteristics?.conditions],
+    [locationType, characteristics?.conditions]
   );
 
   const objectTypeItems = useMemo(() => {
@@ -86,7 +86,7 @@ const BookingCharacteristics = ({
       ].filter(
         item =>
           characteristics?.objectTypeRaw[item.key] === 'true' ||
-          (item.key === 'capacity' && characteristics?.objectTypeRaw.number),
+          (item.key === 'capacity' && characteristics?.objectTypeRaw.number)
       );
     }
 
@@ -102,7 +102,7 @@ const BookingCharacteristics = ({
       ].filter(
         item =>
           characteristics?.objectTypeRaw[item.key] === 'true' ||
-          (item.key === 'capacity' && characteristics?.objectTypeRaw.number),
+          (item.key === 'capacity' && characteristics?.objectTypeRaw.number)
       );
     }
     return [];
@@ -113,7 +113,7 @@ const BookingCharacteristics = ({
       locationType === LocationTypes.REST && characteristics?.aquazone?.length > 0
         ? typesOfAquaZones.filter(item => characteristics?.aquazone?.includes(item?.value))
         : [],
-    [locationType, characteristics?.aquazone],
+    [locationType, characteristics?.aquazone]
   );
 
   const recreationalServicesItems = useMemo(
@@ -121,25 +121,25 @@ const BookingCharacteristics = ({
       locationType === LocationTypes.REST && characteristics?.forRest?.length > 0
         ? recreationalServices.filter(item => characteristics?.forRest?.includes(item?.value))
         : [],
-    [locationType, characteristics?.forRest],
+    [locationType, characteristics?.forRest]
   );
 
   const facilitiesItems = useMemo(
     () =>
       locationType === LocationTypes.FISHING
         ? getFacilityItemsFishing(
-            characteristics?.facilitiesRaw?.find(convenience => convenience.name === 'bed')?.number,
+            characteristics?.facilitiesRaw?.find(convenience => convenience.name === 'bed')?.number
           ).filter(item =>
-            characteristics.facilitiesRaw?.some(facility => facility.name === item.key),
+            characteristics.facilitiesRaw?.some(facility => facility.name === item.key)
           )
         : locationType === LocationTypes.REST
           ? getFacilityItemsRest(
-              characteristics?.facilitiesRaw?.find(facility => facility.name === 'bed')?.number,
+              characteristics?.facilitiesRaw?.find(facility => facility.name === 'bed')?.number
             ).filter(item =>
-              characteristics?.facilitiesRaw?.some(facility => facility.name === item.key),
+              characteristics?.facilitiesRaw?.some(facility => facility.name === item.key)
             )
           : [],
-    [locationType, characteristics?.facilitiesRaw],
+    [locationType, characteristics?.facilitiesRaw]
   );
 
   const fishingTypeItem = useMemo(
@@ -147,17 +147,17 @@ const BookingCharacteristics = ({
       locationType === LocationTypes.FISHING && characteristics?.fishing?.length > 0
         ? fishingTypes.filter(item => characteristics?.fishing === item?.value)
         : [],
-    [locationType, characteristics?.fishing],
+    [locationType, characteristics?.fishing]
   );
 
   const directionItems = useMemo(
     () =>
       locationType === LocationTypes.FISHING && characteristics?.direction?.length > 0
         ? typesOfFishingDestinations.filter(item =>
-            characteristics?.direction?.includes(item?.value),
+            characteristics?.direction?.includes(item?.value)
           )
         : [],
-    [locationType, characteristics?.direction],
+    [locationType, characteristics?.direction]
   );
 
   const disciplineItems = useMemo(
@@ -165,17 +165,17 @@ const BookingCharacteristics = ({
       locationType === LocationTypes.FISHING && characteristics?.discipline?.length > 0
         ? disciplines.filter(item => characteristics?.discipline?.includes(item?.value))
         : [],
-    [locationType, characteristics?.discipline],
+    [locationType, characteristics?.discipline]
   );
 
   const additionalConditionsItems = useMemo(
     () =>
       locationType === LocationTypes.FISHING && characteristics?.addConditions?.length > 0
         ? additionalConditionsForFishing.filter(item =>
-            characteristics?.addConditions?.includes(item?.value),
+            characteristics?.addConditions?.includes(item?.value)
           )
         : [],
-    [locationType, characteristics?.addConditions],
+    [locationType, characteristics?.addConditions]
   );
 
   const fishTypeItems = useMemo(
@@ -183,7 +183,7 @@ const BookingCharacteristics = ({
       locationType === LocationTypes.FISHING && characteristics?.fish?.length > 0
         ? typesOfFish.filter(item => characteristics?.fish?.includes(item?.value))
         : [],
-    [locationType, characteristics?.fish],
+    [locationType, characteristics?.fish]
   );
 
   const tariffItems = useMemo(() => {
@@ -275,10 +275,10 @@ const BookingCharacteristics = ({
     () =>
       characteristics?.sectionAllowance?.payment.length > 0
         ? paymentTypes.filter(item =>
-            characteristics?.sectionAllowance?.payment.includes(item?.value),
+            characteristics?.sectionAllowance?.payment.includes(item?.value)
           )
         : [],
-    [characteristics?.sectionAllowance?.payment],
+    [characteristics?.sectionAllowance?.payment]
   );
 
   const refundItems = useMemo(() => {
@@ -327,11 +327,11 @@ const BookingCharacteristics = ({
     () =>
       characteristics?.sectionAllowance?.discounts?.length > 0
         ? discounts.filter(item =>
-            characteristics?.sectionAllowance?.discounts?.includes(item?.value),
+            characteristics?.sectionAllowance?.discounts?.includes(item?.value)
           )
         : [],
 
-    [characteristics?.sectionAllowance?.discounts],
+    [characteristics?.sectionAllowance?.discounts]
   );
 
   return (

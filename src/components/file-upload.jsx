@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { CustomAlert } from './custom-alert';
-import { Icon } from './Icon';
+import { Icon } from '@/new-architecture/shared';
 
 export const FileUpload = ({
   title,
@@ -32,7 +32,7 @@ export const FileUpload = ({
     } else {
       setSelectedFiles(prevSelectedFiles => [...prevSelectedFiles, ...files]);
     }
-     
+
     event.target.value = '';
   };
 

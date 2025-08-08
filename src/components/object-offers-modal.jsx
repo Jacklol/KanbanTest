@@ -7,7 +7,7 @@ import { px } from '../constants/Px';
 import { galleryObjectSelector } from '../selectors/get-event';
 import { TypesIcon } from '../types/TypesIcon';
 import { DropdownList } from './dropdown-list';
-import { Icon } from './Icon';
+import { Icon } from '@/new-architecture/shared';
 import { ObjectOffersCharacteristics } from './object-offers-characteristics';
 import { ObjectOffersIcons } from './object-offers-icons';
 import { ObjectOffersSectors } from './object-offers-sectors';

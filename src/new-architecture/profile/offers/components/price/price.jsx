@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
+import { Icon } from '@/new-architecture/shared';
+
 import { changeDiscountGroup } from '../../../../../actions/section-discount/thunks';
 import { changeSectionGroup } from '../../../../../actions/section-group/thunks';
 import { changePromotionGroup } from '../../../../../actions/section-promotion';
@@ -10,7 +12,6 @@ import {
   LoaderComponent,
   ObjectPriceDiscountAction,
 } from '../../../../../components';
-import { Icon } from '../../../../../components/Icon';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { Button, CircleButton, Dropdown, Picker, ScrollButtonsContainer } from '../../../../shared';
 import { px } from '../../../../utils';

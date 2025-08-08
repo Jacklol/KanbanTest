@@ -1,7 +1,8 @@
 import { useState } from 'react';
 
+import { Icon } from '@/new-architecture/shared';
+
 import { Checkbox } from '../../../../../../components/checkbox';
-import { Icon } from '../../../../../../components/Icon';
 import { TypesIcon } from '../../../../../../types/TypesIcon';
 import { px } from '../../../../../utils';
 

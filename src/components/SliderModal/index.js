@@ -1,5 +1,5 @@
 import { COLORS } from '@colors';
-import { Icon } from '@components/Icon';
+import { Icon } from '@/new-architecture/shared';
 import { px } from '@constants/Px';
 import { TypesIcon } from '@types/TypesIcon';
 import { debounce } from 'lodash';

@@ -8,7 +8,7 @@ import { Sector } from '../new-architecture/profile/offers/components/fishing-me
 import { mapSectorToFields } from '../new-architecture/profile/offers/helpers/sector.helpers';
 import { Button, Dropdown } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
+import { Icon } from '@/new-architecture/shared';
 import { ModalHeader } from './modal-header';
 
 export const SectorModal = ({
@@ -31,7 +31,7 @@ export const SectorModal = ({
 
   const selectedLocation = useMemo(
     () => locations?.find(location => location.id === selectedLocationId) || locations[0],
-    [locations, selectedLocationId],
+    [locations, selectedLocationId]
   );
 
   return (

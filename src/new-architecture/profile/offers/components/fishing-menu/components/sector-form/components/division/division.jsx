@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 
-import { Icon } from '../../../../../../../../../components/Icon';
+import { Icon } from '@/new-architecture/shared';
+
 import { px } from '../../../../../../../../utils';
 
 export const Division = ({

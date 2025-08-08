@@ -2,11 +2,12 @@ import { useMemo } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
+import { Icon } from '@/new-architecture/shared';
+
 import { acceptNotification } from '../../../actions/card-holder/thunks';
 import { px } from '../../../constants/Px';
 import { formatCreditCardNumber } from '../../../new-architecture/utils';
 import { TypesIcon } from '../../../types/TypesIcon';
-import { Icon } from '../../Icon';
 
 export const NotificationTypeInviteRequest = ({
   item,

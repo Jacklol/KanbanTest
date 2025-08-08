@@ -1,4 +1,3 @@
- 
 import { addObjectFeedback, deleteObjectFeedback, getObjectFeedback } from '@actions/event-review';
 import {
   Button,
@@ -8,7 +7,7 @@ import {
   Main,
   TruncatedComponent,
 } from '@components';
-import { Icon } from '@components/Icon';
+import { Icon } from '@/new-architecture/shared';
 import {
   createFeedbackButtonIcons,
   createFeedbackPageFeedbackButtonIcons,
@@ -77,7 +76,7 @@ export const FeedbackPage = () => {
           positiveText: feedback.goodFeedback,
           negativeText: feedback.badFeedback,
           eventId: state?.eventId || object?.id,
-        }),
+        })
       );
       await dispatch(getObjectFeedback({ id: state?.eventId || object?.id }));
       navigate(-1);
@@ -90,7 +89,7 @@ export const FeedbackPage = () => {
 
   const isRatingListFull = useMemo(
     () => !Object.values(estimate).every(num => num > 0),
-    [JSON.stringify(estimate)],
+    [JSON.stringify(estimate)]
   );
 
   useEffect(() => {
@@ -430,7 +429,7 @@ export const FeedbackPage = () => {
               deleteObjectFeedback({
                 eventId: state?.eventId || object?.id,
                 profileId: profile?.id,
-              }),
+              })
             );
             await dispatch(getObjectFeedback({ id: state?.eventId || object?.id }));
             setShowDelete(false);

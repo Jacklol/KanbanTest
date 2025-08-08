@@ -1,8 +1,7 @@
- 
 import { useNavigate } from 'react-router';
 
 import { px } from '../constants/Px';
-import { Icon } from './Icon';
+import { Icon } from '@/new-architecture/shared';
 
 export const SearchMenuItem = ({
   svg,

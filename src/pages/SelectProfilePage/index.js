@@ -6,7 +6,7 @@ import { cancelDeleteGuideCabinet, getGuideCabinetByProfile } from '@actions/gui
 import { getProfile, getProfileById } from '@actions/profile';
 import { Button, CustomAlert, LoaderComponent } from '@components';
 import { Header } from '@components/header';
-import { Icon } from '@components/Icon';
+import { Icon } from '@/new-architecture/shared';
 import { profileTypes } from '@constants/Component';
 import { px } from '@constants/Px';
 import { authActiveIdSelector, authActiveType } from '@selectors/auth';

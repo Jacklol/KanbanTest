@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 
 import { HomeAddPopup } from '../../components/home-add-popup';
-import { Icon } from '../../components/Icon';
+import { Icon } from '@/new-architecture/shared';
 import { px } from '../../constants/Px';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { TypesIcon } from '../../types/TypesIcon';

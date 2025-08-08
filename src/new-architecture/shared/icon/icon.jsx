@@ -1,34 +1,70 @@
-// src/components/Icon.jsx
-import React from 'react';
+import { lazy, Suspense } from 'react';
 
-import TypesIcon from '@/types/TypesIcon';
+import { colors } from '../../../constants/Colors';
+import { TypesIcon } from '../../../types/TypesIcon';
 
-
-const modules = import.meta.glob('../assets/icons/*.svg', { import: 'default', eager: true });
-
-const fileNameFromType = type =>
-  type
-    .toLowerCase() 
-    .replace(/_/g, '-'); 
-
-const sprite = Object.values(TypesIcon).reduce((acc, typeValue) => {
-  const fileName = fileNameFromType(typeValue);
-  const path = `../assets/icons/${fileName}.svg`;
-  const Svg = modules[path];
-
-  if (!Svg) {
-    console.warn(`Icon: не найден файл ${path} для типа "${typeValue}"`);
-  } else {
-    acc[typeValue] = Svg;
+const iconImporters = {};
+const modules = import.meta.glob('./icons/**/*.svg');
+Object.keys(modules).forEach(path => {
+  const fileName = path.substring(path.lastIndexOf('/') + 1).replace('.svg', '');
+  const typeKey = fileName.toUpperCase().replace(/-/g, '_');
+  if (TypesIcon[typeKey]) {
+    iconImporters[TypesIcon[typeKey]] = () => import(`./icons/${fileName}.svg?react`);
   }
+});
 
-  return acc;
-}, {});
-
-export const Icon = React.memo(
-  ({ type, width = 24, height = 24, fill = 'currentColor', ...props }) => {
-    const Svg = sprite[type];
-    if (!Svg) return null;
-    return <Svg width={width} height={height} fill={fill} {...props} />;
-  }
+const sprite = Object.fromEntries(
+  Object.entries(iconImporters).map(([key, importer]) => [key, lazy(importer)])
 );
+
+export const Icon = props => {
+  const {
+    type,
+    xmlns = 'http://www.w3.org/2000/svg',
+    xmlnsXlink = 'http://www.w3.org/1999/xlink',
+    viewBox = '0 0 24 24',
+    width = '24px',
+    height = '24px',
+    fill = colors.black,
+    color = '',
+    currentColor,
+    onClick,
+    onMouseDown,
+    onMouseOver,
+    opacity,
+    strokeOpacity,
+    fillOpacity,
+    className,
+  } = props;
+
+  const IconComponent = sprite[type];
+  if (!IconComponent) {
+    console.warn(`Icon type "${type}" not found in sprite`);
+    return null;
+  }
+
+  return (
+    <Suspense fallback={null}>
+      <IconComponent
+        {...props}
+        xmlns={xmlns}
+        xmlnsXlink={xmlnsXlink}
+        viewBox={viewBox}
+        width={width}
+        height={height}
+        fill={fill}
+        stroke={color}
+        color={currentColor}
+        className={className}
+        onClick={onClick}
+        onMouseDown={onMouseDown}
+        onMouseOver={onMouseOver}
+        opacity={opacity}
+        strokeOpacity={strokeOpacity}
+        fillOpacity={fillOpacity}
+      />
+    </Suspense>
+  );
+};
+
+export default Icon;

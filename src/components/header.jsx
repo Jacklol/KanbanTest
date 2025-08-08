@@ -1,11 +1,10 @@
- 
 import { getCompetitionCabinet } from '@actions/competition/thunks';
 import { getEvent } from '@actions/event';
 import { getGuideCabinet } from '@actions/guide';
 import { getProfile, getProfileById } from '@actions/profile';
 import COLORS from '@colors';
 import { ImgLogoHeader } from '@components/header-component/img-logo-header';
-import { Icon } from '@components/Icon';
+import { Icon } from '@/new-architecture/shared';
 import { Search } from '@components/search';
 import { profileTypes } from '@constants/Component';
 import { px } from '@constants/Px';
@@ -47,17 +46,17 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
       : activeType === profileTypes.COMPETITION ||
           activeType === profileTypes.ADMINISTERED_COMPETITION
         ? competitionLogoSelector
-        : guideLogoSelector,
+        : guideLogoSelector
   );
 
   const eventSelectorData = useSelector(eventSelector);
   const profile = useSelector(
-    activeType === profileTypes.ADMINISTERED_PROFILE ? profileByIdSelector : profileSelector,
+    activeType === profileTypes.ADMINISTERED_PROFILE ? profileByIdSelector : profileSelector
   );
   const competition = useSelector(
     activeType === profileTypes.COMPETITION || activeType === profileTypes.ADMINISTERED_COMPETITION
       ? competitionSelector
-      : guideSelector,
+      : guideSelector
   );
 
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);

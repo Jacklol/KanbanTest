@@ -2,7 +2,7 @@ import { useContext, useEffect, useState } from 'react';
 
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
+import { Icon } from '@/new-architecture/shared';
 import { Modal } from './portals';
 import { SearchMenuItemPreferencesOption } from './search-menu-item-preferences-option';
 import { Select } from './select';
@@ -32,8 +32,9 @@ export const SearchMenuItemPreferencesSelect = ({
 
   return (
     <>
-      <Select className="search-menu-item-preferences-select" 
-      // onClick={() => setIsOpen(!isOpen)}
+      <Select
+        className="search-menu-item-preferences-select"
+        // onClick={() => setIsOpen(!isOpen)}
       >
         <div className="search-menu-item-preferences-select-container">
           {title && <p>{title}</p>}

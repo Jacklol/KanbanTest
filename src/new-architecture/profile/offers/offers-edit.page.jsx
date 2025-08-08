@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+import { Icon } from '@/new-architecture/shared';
+
 import { Checkbox } from '../../../components';
-import { Icon } from '../../../components/Icon';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { CircleButton, Dropdown, Modal, ScrollButtonsContainer } from '../../shared';
 import { px } from '../../utils';

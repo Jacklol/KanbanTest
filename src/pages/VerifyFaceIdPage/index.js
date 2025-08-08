@@ -7,7 +7,7 @@ import { authCodeDelete, signupBiometric } from '../../actions/auth';
 import { deleteBiometric } from '../../actions/profile';
 import { signupChallenge } from '../../api/auth';
 import { CustomAlert, Main, Switch } from '../../components';
-import { Icon } from '../../components/Icon';
+import { Icon } from '@/new-architecture/shared';
 import { verifyFaceId } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { isBiometricSelector } from '../../selectors/auth';

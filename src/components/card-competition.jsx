@@ -1,10 +1,9 @@
- 
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
+import { Icon } from '@/new-architecture/shared';
 import { AddressLineFormat, FixTruncate } from './line-component';
 import { useWindowSize } from './line-component/useWndiwSize';
 

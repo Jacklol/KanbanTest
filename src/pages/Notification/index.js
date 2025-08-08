@@ -2,7 +2,7 @@ import { useContext, useState } from 'react';
 import { useNavigate } from 'react-router';
 
 import { Main } from '../../components';
-import { Icon } from '../../components/Icon';
+import { Icon } from '@/new-architecture/shared';
 import { ItemWithIcon } from '../../components/item-with-icon';
 import { StateContext } from '../../components/state-provider';
 import {
@@ -34,8 +34,15 @@ export const Notification = () => {
   };
 
   return (
-    <Main title="Уведомления" light lineHeight={32} navigatePatch="/profile" paddingBottom fixed
-    paddingTop={60}>
+    <Main
+      title="Уведомления"
+      light
+      lineHeight={32}
+      navigatePatch="/profile"
+      paddingBottom
+      fixed
+      paddingTop={60}
+    >
       <div
         style={{
           marginTop: px(9),
@@ -91,7 +98,7 @@ export const Notification = () => {
                     onClick={() => {
                       navigateTo(
                         item.navigatePatch,
-                        item.id === 2 ? 'booking' : item.id === 3 ? 'statistic' : 'suppose',
+                        item.id === 2 ? 'booking' : item.id === 3 ? 'statistic' : 'suppose'
                       );
                     }}
                   >
@@ -153,7 +160,7 @@ export const Notification = () => {
                       )}
                     </div>
                   </div>
-                ),
+                )
             )}
           </div>
         </>

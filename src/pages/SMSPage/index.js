@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import { Link, useLocation } from 'react-router-dom';
 
-import { Icon } from '../../components/Icon';
+import { Icon } from '@/new-architecture/shared';
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
 

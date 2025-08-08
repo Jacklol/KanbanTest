@@ -1,4 +1,3 @@
- 
 import { createGuideFeedback, deleteGuideReview, getGuideReview } from '@actions/guide';
 import {
   Button,
@@ -8,7 +7,7 @@ import {
   Main,
   TruncatedComponent,
 } from '@components';
-import { Icon } from '@components/Icon';
+import { Icon } from '@/new-architecture/shared';
 import {
   createFeedbackButtonIcons,
   createFeedbackPageFeedbackButtonIcons,
@@ -76,7 +75,7 @@ export const FeedbackPage = () => {
           positiveText: feedback.goodFeedback,
           negativeText: feedback.badFeedback,
           guideId: cabinet?.id,
-        }),
+        })
       );
       await dispatch(getGuideReview({ id: cabinet?.id }));
       navigate(-1);
@@ -89,7 +88,7 @@ export const FeedbackPage = () => {
 
   const isGuideType = useMemo(
     () => activeType === profileTypes.GUIDE || activeType === profileTypes.ADMINISTERED_GUIDE,
-    [activeType],
+    [activeType]
   );
 
   useEffect(() => {

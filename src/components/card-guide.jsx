@@ -1,6 +1,5 @@
- 
 import { COLORS } from '@colors';
-import { Icon } from '@components/Icon';
+import { Icon } from '@/new-architecture/shared';
 import { AddressLineFormat, GuideTruncate } from '@components/line-component';
 import { useWindowSize } from '@components/line-component/useWndiwSize';
 import { px } from '@constants/Px';

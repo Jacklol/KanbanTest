@@ -9,7 +9,7 @@ import getCroppedImg from '../constants/Images';
 import { numberPx, px } from '../constants/Px';
 import { CircleButton } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
+import { Icon } from '@/new-architecture/shared';
 import { StateContext } from './state-provider';
 
 export const StyledDocs = ({

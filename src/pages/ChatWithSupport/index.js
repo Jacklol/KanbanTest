@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
 import { Button, Checkbox, Main } from '../../components';
-import { Icon } from '../../components/Icon';
+import { Icon } from '@/new-architecture/shared';
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
 

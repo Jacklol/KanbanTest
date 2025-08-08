@@ -1,5 +1,3 @@
- 
- 
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -19,7 +17,7 @@ import {
 } from '../../components';
 import { Banner } from '../../components/banner';
 import { DraggableModal } from '../../components/draggable-modal';
-import { Icon } from '../../components/Icon';
+import { Icon } from '@/new-architecture/shared';
 import { StateContext } from '../../components/state-provider';
 import { userGuideData } from '../../constants/Component/user-guide';
 import { addLeadingZeros } from '../../constants/Function';
@@ -64,7 +62,7 @@ export const UserGuidePage = () => {
 
   const logo = useMemo(
     () => fields?.attachments?.find?.(att => att?.key === 'logo')?.src,
-    [JSON.stringify(fields?.attachments)],
+    [JSON.stringify(fields?.attachments)]
   );
 
   const handleScrollToTop = () => {
@@ -296,7 +294,7 @@ export const UserGuidePage = () => {
                       {item.name}
                     </h1>
                   </div>
-                ),
+                )
               )}
           </div>
 
@@ -335,7 +333,7 @@ export const UserGuidePage = () => {
                     formData.append('cabinetId', guide?.id);
                     formData.append('type', 'GALLERY');
                     await addGuideAttachment(formData);
-                  }),
+                  })
                 );
               }
               await updateProfileFunction();
