@@ -124,7 +124,6 @@ export const DatePicker = ({
 
   const handleClick = () => {
     if (isDatePeriod) {
-      // if (id === 1) saveEmptyFile(type);
       if (onSubmit) {
         onSubmit(pickerValue, true);
       } else if (onClick) {

@@ -1,6 +1,4 @@
-import { jsPDF } from 'jspdf';
 import { isString } from 'lodash';
-import * as XLSX from 'xlsx';
 
 import {
   monthObject,
@@ -71,16 +69,9 @@ export const getMinutesString = minutes => {
 export const saveEmptyFile = fileType => {
   switch (fileType) {
     case 'EXCEL': {
-      const wb = XLSX.utils.book_new();
-      const ws = XLSX.utils.json_to_sheet([]);
-      XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
-      XLSX.writeFile(wb, 'empty.xlsx');
-
       break;
     }
     case 'PDF': {
-      const document_ = new jsPDF();
-      document_.save('empty.pdf');
       break;
     }
     case 'TXT (1C)': {
@@ -131,10 +122,7 @@ export const getMonth = date => {
 };
 
 export const toISO8601 = (data, hour) => {
-  const date = new Date(
-     
-    `${data?.year}/${monthObject[data?.month]}/${data?.day} ${hour?.hour}`,
-  );
+  const date = new Date(`${data?.year}/${monthObject[data?.month]}/${data?.day} ${hour?.hour}`);
   return date.toISOString();
 };
 
@@ -227,7 +215,7 @@ export function addYearsToDate(years) {
       newDate = new Date(
         currentDate.getFullYear() + 2,
         currentDate.getMonth(),
-        currentDate.getDate(),
+        currentDate.getDate()
       );
       break;
     }
@@ -235,7 +223,7 @@ export function addYearsToDate(years) {
       newDate = new Date(
         currentDate.getFullYear() + 1,
         currentDate.getMonth(),
-        currentDate.getDate(),
+        currentDate.getDate()
       );
       break;
     }
@@ -243,7 +231,7 @@ export function addYearsToDate(years) {
       newDate = new Date(
         currentDate.getFullYear() + 5,
         currentDate.getMonth(),
-        currentDate.getDate(),
+        currentDate.getDate()
       );
       break;
     }
@@ -304,7 +292,6 @@ export const formattedExpirationDate = (activeDate, openUntillDate) => {
   return '00/00';
 };
 
- 
 export const datePlusOneDay = date => new Date(date.getTime() + dayInMilliseconds);
 
 export const getFormatedDate = (date, option = optionsFormat, format = 'en-GB') =>

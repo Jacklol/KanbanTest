@@ -1,5 +1,4 @@
 import { COLORS } from '@colors';
-import heic2any from 'heic2any';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import Cropper from 'react-easy-crop';
 
@@ -79,28 +78,28 @@ export const ImageLoaderModal = ({
     if (onController) onController({ currentKey, currentItem, setCurrentKey });
   }, []);
 
-  const handleImgChange = event => {
+  const handleImgChange = async event => {
     const file = event?.target?.files[0];
 
     if (file) {
       if (file.size > 5_242_880) {
         setShowAlert(true);
       } else if (file.type === 'image/heic' || file.name.toLowerCase().endsWith('.heic')) {
-        heic2any({
-          blob: file,
-          toType: 'image/jpeg',
-          quality: 0.8,
-        })
-          .then(convertedBlob => {
-            const reader = new FileReader();
-            reader.addEventListener('load', ({ target: { result: image } }) =>
-              setCurrentItem({ image, savedImage: undefined })
-            );
-            reader.readAsDataURL(convertedBlob);
-          })
-          .catch(error => {
-            console.error('Error converting HEIC image:', error);
+        try {
+          const { default: heic2any } = await import('heic2any');
+          const convertedBlob = await heic2any({
+            blob: file,
+            toType: 'image/jpeg',
+            quality: 0.8,
           });
+          const reader = new FileReader();
+          reader.addEventListener('load', ({ target: { result: image } }) =>
+            setCurrentItem({ image, savedImage: undefined })
+          );
+          reader.readAsDataURL(convertedBlob);
+        } catch (error) {
+          console.error('Error converting HEIC image:', error);
+        }
       } else {
         const reader = new FileReader();
         reader.addEventListener('load', ({ target: { result: image } }) =>
