@@ -3,11 +3,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { getProfile, updateProfile } from '../../actions/profile';
+import { Button, Input, Main } from '../../components';
+import { PhoneInput } from '../../components/phoneInput';
 import { px } from '../../constants/Px';
 import { request } from '../../helpers/api/request';
 import { profileSelector } from '../../selectors/profile';
 
-export const ChangePhonePage = () => {
+const ChangePhonePage = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [isValidPhone, setIsValidPhone] = useState(true);
@@ -158,3 +160,6 @@ export const ChangePhonePage = () => {
     </Main>
   );
 };
+
+
+export default ChangePhonePage;

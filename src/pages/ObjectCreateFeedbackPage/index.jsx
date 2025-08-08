@@ -3,13 +3,15 @@ import { useDispatch } from 'react-redux';
 import { useLocation } from 'react-router';
 
 import { addObjectFeedback } from '../../actions/event-review';
+import { Button, FeedbackStar, Main } from '../../components';
+import { Icon } from '@/new-architecture/shared';
 import {
   createFeedbackPageCriterion,
   createFeedbackPageFeedbackButtonIcons,
 } from '../../constants/Component';
 import { px } from '../../constants/Px';
 
-export const ObjectCreateFeedbackPage = () => {
+const ObjectCreateFeedbackPage = () => {
   const { pathname } = useLocation();
   const dispatch = useDispatch();
 
@@ -29,7 +31,7 @@ export const ObjectCreateFeedbackPage = () => {
 
   const arr = [1, 2, 3, 4, 5];
 
-  const onSubmit = (e) => {
+  const onSubmit = e => {
     e.preventDefault();
     try {
       dispatch(
@@ -42,34 +44,32 @@ export const ObjectCreateFeedbackPage = () => {
           positiveText: feedback.goodFeedback,
           negativeText: feedback.badFeedback,
           eventId: 518,
-        }),
+        })
       );
-    } catch (error) {
-
-    }
+    } catch (error) {}
   };
 
   return (
     <Main
       feedback
-      title='Отзыв'
+      title="Отзыв"
       fontSize={32}
       lineHeight={43}
       light
-      navigatePatch='/about'
+      navigatePatch="/about"
       withUserId
     >
-      <div className='flex flex-column' style={{ gap: px(10), marginTop: px(36) }}>
-        {createFeedbackPageCriterion.map((item) => (
-          <div className='flex flex-row justify-between items-center' style={{ height: px(31) }}>
-            <p className='font-normal' style={{ fontSize: px(15), lineHeight: px(20) }}>
+      <div className="flex flex-column" style={{ gap: px(10), marginTop: px(36) }}>
+        {createFeedbackPageCriterion.map(item => (
+          <div className="flex flex-row justify-between items-center" style={{ height: px(31) }}>
+            <p className="font-normal" style={{ fontSize: px(15), lineHeight: px(20) }}>
               {item.title}
             </p>
             <div
-              className='flex flex-row justify-center items-center'
+              className="flex flex-row justify-center items-center"
               style={{ marginTop: px(18), marginBottom: px(18), gap: px(10) }}
             >
-              {arr.map((e) => (
+              {arr.map(e => (
                 <FeedbackStar
                   starId={e}
                   objectKey={item.objectKey}
@@ -83,15 +83,15 @@ export const ObjectCreateFeedbackPage = () => {
         ))}
       </div>
 
-      <div className='flex flex-column '>
-        {createFeedbackPageFeedbackButtonIcons.map((item) => (
+      <div className="flex flex-column ">
+        {createFeedbackPageFeedbackButtonIcons.map(item => (
           <>
             <div
-              className='flex flex-row items-center'
+              className="flex flex-row items-center"
               style={{ gap: px(17), marginBottom: px(10), marginTop: px(20) }}
             >
               <div
-                className='  flex justify-center items-center rounded-[50%] border-solid border-[1px] border-black '
+                className="  flex justify-center items-center rounded-[50%] border-solid border-[1px] border-black "
                 style={{
                   height: px(31),
                   width: px(31),
@@ -104,21 +104,21 @@ export const ObjectCreateFeedbackPage = () => {
                   height={item.iconHeight}
                 />
               </div>
-              <p className='font-normal' style={{ fontSize: px(20), lineHeight: px(26) }}>
+              <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
                 {item.title}
               </p>
             </div>
             <textarea
-              className='outline-none border-solid rounded-[2%] border-[1px] border-black border-opacity-30 w-full resize-none font-normal placeholder:text-black placeholder:opacity-50'
+              className="outline-none border-solid rounded-[2%] border-[1px] border-black border-opacity-30 w-full resize-none font-normal placeholder:text-black placeholder:opacity-50"
               style={{
                 height: px(114),
                 fontSize: px(20),
                 lineHeight: px(26),
                 paddingLeft: px(20),
               }}
-              placeholder='Ваш отзыв...'
+              placeholder="Ваш отзыв..."
               value={item.id === 1 ? feedback.goodFeedback : feedback.badFeedback}
-              onChange={(e) =>
+              onChange={e =>
                 item.id === 1
                   ? setFeedback({ ...feedback, goodFeedback: e.target.value })
                   : setFeedback({ ...feedback, badFeedback: e.target.value })
@@ -129,13 +129,13 @@ export const ObjectCreateFeedbackPage = () => {
       </div>
 
       <Button
-        className='w-full'
+        className="w-full"
         borderRadius={5}
         marginTop={10}
         fontSize={24}
         lineHeight={32}
         height={60}
-        disabled={!Object.values(estimate).every((num) => num > 0)}
+        disabled={!Object.values(estimate).every(num => num > 0)}
         onClick={onSubmit}
       >
         Отправить
@@ -143,3 +143,6 @@ export const ObjectCreateFeedbackPage = () => {
     </Main>
   );
 };
+
+
+export default ObjectCreateFeedbackPage;

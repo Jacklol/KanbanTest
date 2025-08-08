@@ -4,6 +4,10 @@
 import { blockCompetitionCabinet } from '@actions/competition';
 import { blockEvent } from '@actions/event';
 import { blockGuideCabinet } from '@actions/guide';
+import { CustomAlert, DatePicker, Main } from '@components';
+import { Checkbox } from '@components/checkbox';
+import { StyledInput } from '@components/styled-input';
+import { Switch } from '@components/switch';
 import {
   blockTheAccountPageTimeData,
   getDaysInMonth,
@@ -38,7 +42,7 @@ export const months = {
   Dec: '12',
 };
 
-export const BlockTheAccountPage = () => {
+const BlockTheAccountPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -393,3 +397,6 @@ export const BlockTheAccountPage = () => {
     </Main>
   );
 };
+
+
+export default BlockTheAccountPage;

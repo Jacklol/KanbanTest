@@ -3,6 +3,10 @@ import { transferCompetition } from '@actions/competition/thunks';
 import { getProfileEvent, transferEvent } from '@actions/event';
 import { transferGuide } from '@actions/guide';
 import { getProfile, getProfileById } from '@actions/profile';
+import { Button, CustomAlert, DatePicker, Main } from '@components';
+import { Checkbox } from '@components/checkbox';
+import { StyledInput } from '@components/styled-input';
+import { Switch } from '@components/switch';
 import {
   getDaysInMonth,
   selectionsDate,
@@ -18,8 +22,9 @@ import { profileByIdSelector, profileSelector } from '@selectors/profile';
 import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { Dropdown } from '@/new-architecture/shared';
 
-export const TransferPage = () => {
+const TransferPage = () => {
   const dispatch = useDispatch();
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState();
@@ -522,3 +527,6 @@ export const TransferPage = () => {
     </Main>
   );
 };
+
+
+export default TransferPage;

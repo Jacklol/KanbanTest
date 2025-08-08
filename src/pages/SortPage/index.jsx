@@ -1,10 +1,12 @@
 import { useState } from 'react';
 
+import { Checkbox, Main, SearchCardModal } from '../../components';
+import { Icon } from '@/new-architecture/shared';
 import { sort } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
 
-export const SortPage = () => {
+const SortPage = () => {
   const [selectedOption, setSelectedOption] = useState('default');
   const [show, setShow] = useState(true);
   const handleOptionChange = e => setSelectedOption(e.target.value);
@@ -63,3 +65,6 @@ export const SortPage = () => {
     </Main>
   );
 };
+
+
+export default SortPage;

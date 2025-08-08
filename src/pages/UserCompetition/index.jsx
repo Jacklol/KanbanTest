@@ -1,5 +1,3 @@
- 
- 
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -10,12 +8,23 @@ import {
   deleteCompetitionAttachment,
   getCompetitionCabinet as getCompetitionCabinetApi,
 } from '../../api/competition';
+import {
+  Footer,
+  Header,
+  LoaderComponent,
+  ScrollUpToTopArrow,
+  StyledAvatar,
+} from '../../components';
+import { Banner } from '../../components/banner';
+import { DraggableModal } from '../../components/draggable-modal';
+import { Icon } from '@/new-architecture/shared';
 import { StateContext } from '../../components/state-provider';
 import { userCompetitionData } from '../../constants/Component/user-competition';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { mapCompetitionToFields } from '../../new-architecture/profile/edit/components/competition-form/helpers/competition.helpers';
 import { useProfile } from '../../new-architecture/profile/hooks';
+import { ImageLoaderModal } from '../../new-architecture/shared';
 import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 
@@ -31,7 +40,7 @@ const removeAttachments = async (eventId, type) => {
   }
 };
 
-export const UserCompetitionPage = () => {
+const UserCompetitionPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -53,7 +62,7 @@ export const UserCompetitionPage = () => {
 
   const logo = useMemo(
     () => fields?.attachments?.find?.(att => att?.key === 'logo')?.src,
-    [JSON.stringify(fields?.attachments)],
+    [JSON.stringify(fields?.attachments)]
   );
 
   const handleScrollToTop = () => {
@@ -285,7 +294,7 @@ export const UserCompetitionPage = () => {
                       {item.name}
                     </h1>
                   </div>
-                ),
+                )
               )}
           </div>
 
@@ -325,7 +334,7 @@ export const UserCompetitionPage = () => {
                     formData.append('cabinetId', competition?.id);
                     formData.append('type', 'GALLERY');
                     await addCompetitionAttachment(formData);
-                  }),
+                  })
                 );
               }
               await updateProfileFunction();
@@ -350,3 +359,6 @@ export const UserCompetitionPage = () => {
     </>
   );
 };
+
+
+export default UserCompetitionPage;

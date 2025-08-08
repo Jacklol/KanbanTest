@@ -2,7 +2,7 @@ import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import Cropper from 'react-easy-crop';
 import { useLocation } from 'react-router';
 
-import { DemandPage } from '@/pages/DemandPage';
+import DemandPage from '@/pages/DemandPage';
 
 import { styledGallery } from '../constants/Component';
 import getCroppedImg from '../constants/Images';

@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
+import { Button, Checkbox, Main } from '../../components';
+import { Icon } from '@/new-architecture/shared';
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
 
-export const ChatWithSupport = () => {
+const ChatWithSupport = () => {
   const [selectedMessager, setSelectedMessager] = useState();
   const { state } = useLocation();
   const navigate = useNavigate();
@@ -120,3 +122,6 @@ export const ChatWithSupport = () => {
     </Main>
   );
 };
+
+
+export default ChatWithSupport;

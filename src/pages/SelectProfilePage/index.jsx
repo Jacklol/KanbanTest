@@ -4,6 +4,8 @@ import { cancelDeleteCabinet } from '@actions/competition/thunks/cancel-delete-c
 import { cancelDelete, getEvents } from '@actions/event';
 import { cancelDeleteGuideCabinet, getGuideCabinetByProfile } from '@actions/guide';
 import { getProfile, getProfileById } from '@actions/profile';
+import { Button, CustomAlert, LoaderComponent } from '@components';
+import { Header } from '@components/header';
 import { profileTypes } from '@constants/Component';
 import { px } from '@constants/Px';
 import { authActiveIdSelector, authActiveType } from '@selectors/auth';
@@ -14,12 +16,13 @@ import { profileSelector } from '@selectors/profile';
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 import { registerUserVisit } from '@/api/auth';
 import { cabinetStatusTypes } from '@/new-architecture/constants/types';
+import { Icon } from '@/new-architecture/shared';
 
-export const SelectProfile = () => {
+const SelectProfile = () => {
   const dispatch = useDispatch();
   const profile = useSelector(profileSelector);
   const events = useSelector(eventsSelector);
@@ -91,7 +94,6 @@ export const SelectProfile = () => {
 
   const onClickButtonSubmit = async () => {
     await dispatch(logout());
-
     navigate('/');
   };
 
@@ -450,3 +452,6 @@ export const SelectProfile = () => {
     </>
   );
 };
+
+
+export default SelectProfile;

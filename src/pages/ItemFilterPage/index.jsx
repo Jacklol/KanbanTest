@@ -1,9 +1,10 @@
 import { useContext, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
+import { SearchMenuItemFilter } from '../../components/search-menu-item-filter';
 import { StateContext } from '../../components/state-provider';
 
-export const ItemFilterPage = () => {
+const ItemFilterPage = () => {
   const { setSelectedItem } = useContext(StateContext);
   const { pathname, state } = useLocation();
 
@@ -26,3 +27,6 @@ export const ItemFilterPage = () => {
     </div>
   );
 };
+
+
+export default ItemFilterPage;

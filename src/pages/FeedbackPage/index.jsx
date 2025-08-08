@@ -3,9 +3,10 @@ import { useDispatch } from 'react-redux';
 import { useLocation } from 'react-router';
 
 import { addFeedback } from '../../actions/feedback';
+import { Button, FeedbackStar, LoaderComponent, Main } from '../../components';
 import { px } from '../../constants/Px';
 
-export const FeedbackPage = () => {
+const FeedbackPage = () => {
   const { pathname } = useLocation();
   const dispatch = useDispatch();
   const [estimate, setEstimate] = useState(0);
@@ -70,3 +71,6 @@ export const FeedbackPage = () => {
     </>
   );
 };
+
+
+export default FeedbackPage;

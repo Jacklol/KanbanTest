@@ -1,11 +1,13 @@
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
+import { Main } from '../../components';
+import { Icon } from '@/new-architecture/shared';
 import { mobilePageLinks as mobile } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 
-export const MobilePage = () => {
+const MobilePage = () => {
   const navigate = useNavigate();
   const activeId = useSelector(authActiveIdSelector);
 
@@ -69,3 +71,6 @@ export const MobilePage = () => {
     </Main>
   );
 };
+
+
+export default MobilePage;

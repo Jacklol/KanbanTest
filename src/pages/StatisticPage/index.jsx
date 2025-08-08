@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
+import { Main, Switch } from '../../components';
 import { px } from '../../constants/Px';
 
-export const StatisticPage = () => {
+const StatisticPage = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
@@ -51,3 +52,6 @@ export const StatisticPage = () => {
     </Main>
   );
 };
+
+
+export default StatisticPage;

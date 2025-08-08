@@ -7,11 +7,13 @@ import { addEventAdmin } from '../../actions/event-admin/thunks/invite-admin';
 import { addGuideAdmin } from '../../actions/guide/thunks/add-guide-admin';
 import { getProfileById } from '../../actions/profile';
 import { addAdmin } from '../../actions/profile-admin';
+import { Button, LoaderComponent, Main } from '../../components';
+import { StyledInput } from '../../components/styled-input';
 import { px } from '../../constants/Px';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { profileSelector } from '../../selectors/profile';
 
-export const AddAdministratorPage = () => {
+const AddAdministratorPage = () => {
   const dispatch = useDispatch();
   const [nameValue, setNameValue] = useState();
   const [roomValue, setRoomValue] = useState();
@@ -87,3 +89,6 @@ export const AddAdministratorPage = () => {
     </>
   );
 };
+
+
+export default AddAdministratorPage;

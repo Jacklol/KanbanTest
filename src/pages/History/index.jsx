@@ -2,13 +2,17 @@
 import { format } from 'date-fns-tz';
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { Link } from 'react-router-dom';
+
+import RegistrationCardModal from '@/components/registration-card-modal';
 
 import { getVisit } from '../../actions/visit/thunks';
+import { Main } from '../../components';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { visitSelector } from '../../selectors/visit';
 
-export const History = () => {
+const History = () => {
   const dispatch = useDispatch();
   const [activeRegistrationCardUser, setActiveRegistrationCardUser] = useState(null);
   const visit = useSelector(visitSelector);
@@ -127,3 +131,6 @@ export const History = () => {
     </Main>
   );
 };
+
+
+export default History;

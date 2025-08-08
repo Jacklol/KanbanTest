@@ -1,10 +1,11 @@
 import { useState } from 'react';
 
+import { DatePicker, Main, Switch } from '../../components';
 import { selectionsDate, statisticDistributionPage, timeDate } from '../../constants/Component';
 import { getPeriodString } from '../../constants/Function/index';
 import { px } from '../../constants/Px';
 
-export const ExtractOfferPage = () => {
+const ExtractOfferPage = () => {
   const current = new Date();
   const currentYear = current.getFullYear();
   const currentMonth = current.getMonth();
@@ -211,3 +212,6 @@ export const ExtractOfferPage = () => {
     </Main>
   );
 };
+
+
+export default ExtractOfferPage;

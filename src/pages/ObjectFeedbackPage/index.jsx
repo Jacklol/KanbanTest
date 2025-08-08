@@ -3,12 +3,15 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router';
 
 import { getObjectFeedback, getObjectFeedbackNoAuth } from '../../actions/event-review';
+import { Button, FeedbackComponent } from '../../components';
+import FeedbackStar from '../../components/feedback-star';
 import { feedbackComponentCriterion } from '../../constants/Component';
 import { px } from '../../constants/Px';
+import ObjectFeedbackHeader from '../../new-architecture/object/components/object-feedback-header/object-feedback-header';
 import { authSelector } from '../../selectors/auth';
 import { feedbackSelector, feedbackSelectorNoAuth } from '../../selectors/event-review';
 
-export const ObjectFeedbackPage = () => {
+const ObjectFeedbackPage = () => {
   const { state } = useLocation();
   const auth = useSelector(authSelector);
   const { pathname } = useLocation();
@@ -94,3 +97,6 @@ export const ObjectFeedbackPage = () => {
     </ObjectFeedbackHeader>
   );
 };
+
+
+export default ObjectFeedbackPage;

@@ -1,7 +1,3 @@
- 
- 
- 
- 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
@@ -14,7 +10,10 @@ import {
 } from '../../actions/competition';
 import { getEvent } from '../../actions/event';
 import { addGuideAttachment, deleteGuideAttachment, getGuideCabinet } from '../../actions/guide';
+import { Button, LoaderComponent } from '../../components';
+import { FileUpload } from '../../components/file-upload';
 import { px } from '../../constants/Px';
+import { BackButton, DynamicImageSlider, Textarea } from '../../new-architecture/shared';
 import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
@@ -30,7 +29,7 @@ const getFileFromUrl = async (url, name, defaultType = 'image/jpeg') => {
   });
 };
 
-export const SchemaPage = () => {
+const SchemaPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { pathname, state } = useLocation();
@@ -46,7 +45,7 @@ export const SchemaPage = () => {
       ? competitionSchemasSelector
       : activeType === 'object' || activeType === 'administeredObject'
         ? schemaObjectSelector
-        : guideSchemasSelector,
+        : guideSchemasSelector
   );
 
   const [images, setImages] = useState([]);
@@ -70,12 +69,12 @@ export const SchemaPage = () => {
 
   const currentTitle = useMemo(
     () => titles?.[currentImage?.key || 0] || '',
-    [currentImage?.key, JSON.stringify(titles)],
+    [currentImage?.key, JSON.stringify(titles)]
   );
 
   const currentFile = useMemo(
     () => files?.[currentImage?.key || 0],
-    [currentImage?.key, JSON.stringify(files)],
+    [currentImage?.key, JSON.stringify(files)]
   );
 
   useLayoutEffect(() => {
@@ -83,7 +82,7 @@ export const SchemaPage = () => {
       schema?.map((item, key) => ({
         src: item?.src,
         key,
-      })),
+      }))
     );
     setTitles(Object.fromEntries(schema?.map((item, key) => [key, item?.title || '']) || []));
 
@@ -93,12 +92,12 @@ export const SchemaPage = () => {
           schema?.map(async (item, key) => {
             const pdfFile = await getFileFromUrl(
               `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${item?.textFileUrl}`,
-              item?.textFileName,
+              item?.textFileName
             );
 
             return [key, pdfFile];
-          }) || [],
-        )) || [],
+          }) || []
+        )) || []
       );
 
       setFiles(newFiles);
@@ -134,7 +133,7 @@ export const SchemaPage = () => {
           ? '/user-competition'
           : activeType === 'object' || activeType === 'administeredObject'
             ? '/user-object'
-            : '/user-guide',
+            : '/user-guide'
       );
     } else {
       /* if (activeType === 'object' || activeType === 'administeredObject')
@@ -193,7 +192,7 @@ export const SchemaPage = () => {
           ? addCompetitionAttachment(formData)
           : activeType === 'object' || activeType === 'administeredObject'
             ? addAttachment(formData)
-            : addGuideAttachment(formData),
+            : addGuideAttachment(formData)
       );
     }
 
@@ -202,7 +201,7 @@ export const SchemaPage = () => {
         ? getCompetitionCabinet({ id })
         : activeType === 'object' || activeType === 'administeredObject'
           ? getEvent({ id })
-          : getGuideCabinet({ id }),
+          : getGuideCabinet({ id })
     );
     handleNavigateObject();
   };
@@ -366,3 +365,6 @@ export const SchemaPage = () => {
     </>
   );
 };
+
+
+export default SchemaPage;

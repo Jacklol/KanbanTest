@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { QrReader } from 'react-qr-reader';
 import { useNavigate } from 'react-router';
 
@@ -25,7 +25,7 @@ const ScannerPage = () => {
     }
 
     if (error) {
-      console.error(error);
+      console.info(error);
     }
   };
 

@@ -1,7 +1,8 @@
+import { SliderModal } from '@components/SliderModal';
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-export const SliderPage = () => {
+const SliderPage = () => {
   const navigate = useNavigate();
 
   const { state } = useLocation();
@@ -21,3 +22,6 @@ export const SliderPage = () => {
 
   return <SliderModal open onClose={onClose} loop={state?.loop} images={state?.images} />;
 };
+
+
+export default SliderPage;

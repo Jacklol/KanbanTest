@@ -7,9 +7,11 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { ensureNotificationsDevices } from '@/new-architecture/utils/ensure-notifications-devices';
 
 import { addActiveType, clearActiveId, loginEnd, loginStart } from '../../actions/auth';
+import { Button, Input, Main } from '../../components';
+import { PhoneInput } from '../../components/phoneInput';
 import { px } from '../../constants/Px';
 
-export const LoginPage = () => {
+const LoginPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -251,3 +253,6 @@ export const LoginPage = () => {
     </Main>
   );
 };
+
+
+export default LoginPage;

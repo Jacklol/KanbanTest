@@ -10,9 +10,11 @@ import {
 import { getEvent } from '../../actions/event';
 import { createGuideNews, deleteGuideNews, getGuideCabinet } from '../../actions/guide';
 import { addNews, deleteNews } from '../../actions/news';
+import { Button, LoaderComponent, PeriodDatepicker } from '../../components';
 import { getDaysInMonth, selectionsDate, timeDate } from '../../constants/Component';
 import { toISO8601 } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import { BackButton, DynamicImageSlider, Textarea } from '../../new-architecture/shared';
 import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
@@ -107,7 +109,7 @@ const defaultFields = () => {
   };
 };
 
-export const ObjectNewsPage = () => {
+const ObjectNewsPage = () => {
   const dispatch = useDispatch();
   const { pathname } = useLocation();
   const [index, setIndex] = useState(0);
@@ -653,3 +655,6 @@ export const ObjectNewsPage = () => {
     </>
   );
 };
+
+
+export default ObjectNewsPage;

@@ -6,10 +6,12 @@ import { createCompetitionCabinet } from '../../actions/competition/thunks/creat
 import { addEvent } from '../../actions/event';
 import { createGuideCabinet } from '../../actions/guide/thunks/create-guide-cabinet';
 import { getProfile } from '../../actions/profile';
+import { Button, Input, LoaderComponent, Main } from '../../components';
+import { PhoneInput } from '../../components/phoneInput';
 import { regexPhone } from '../../constants/Component';
 import { profileSelector } from '../../selectors/profile';
 
-export const RegistrationObjectPage = () => {
+const RegistrationObjectPage = () => {
   const dispatch = useDispatch();
   const profile = useSelector(profileSelector);
   const [name, setName] = useState('');
@@ -28,8 +30,8 @@ export const RegistrationObjectPage = () => {
       if (state.type === 'competition')
         await dispatch(createCompetitionCabinet({ name, description: '' }));
       if (state.type === 'guide') await dispatch(createGuideCabinet({ name, description: '' }));
-    } catch (error) {
-      console.error('RegistrationObjectPage', error);
+    } catch(error) {
+      console.error('error', error);
     } finally {
       setName('');
       setDisable(false);
@@ -90,3 +92,6 @@ export const RegistrationObjectPage = () => {
     </>
   );
 };
+
+
+export default RegistrationObjectPage;

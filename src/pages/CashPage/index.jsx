@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
 
+import { Main, Switch } from '../../components';
 import { px } from '../../constants/Px';
 
-export const CashPage = () => {
+const CashPage = () => {
   const { pathname } = useLocation();
   const [toggle, setToggle] = useState(false);
 
@@ -33,3 +34,6 @@ export const CashPage = () => {
     </Main>
   );
 };
+
+
+export default CashPage;

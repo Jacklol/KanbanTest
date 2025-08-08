@@ -1,15 +1,27 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
+import { SwiperSlide } from 'swiper/react';
 
 import { deleteCard, getCards } from '../../actions/card';
 import { getEvent } from '../../api/event';
+import {
+  Button,
+  CustomAlert,
+  FooterSlider,
+  LoaderComponent,
+  SearchCardModal,
+  TruncatedText,
+} from '../../components';
+import { LoyalCard } from '../../components/loyal-card';
 import { px } from '../../constants/Px';
+import { BackButton, CardInformation, CircleButton } from '../../new-architecture/shared';
+import { ScrollButtonsContainer } from '../../new-architecture/shared/scroll-buttons-container/scroll-buttons-container';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { cardsSelector, cardsSliderSelector } from '../../selectors/card';
 import { TypesIcon } from '../../types/TypesIcon';
 
-export const CardsTypesPage = () => {
+const CardsTypesPage = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { pathname } = useLocation();
@@ -324,3 +336,6 @@ export const CardsTypesPage = () => {
     </>
   );
 };
+
+
+export default CardsTypesPage;

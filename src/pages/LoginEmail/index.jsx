@@ -1,10 +1,11 @@
 import { useNavigate } from 'react-router-dom';
 
+import { Icon } from '@/components/Icon';
 import { TypesIcon } from '@/types/TypesIcon';
 
 import { px } from '../../constants/Px';
 
-export const Main = ({ title, children, navigatePatch }) => {
+const Main = ({ title, children, navigatePatch }) => {
   const navigete = useNavigate();
 
   const handleNavigateBack = () => {
@@ -46,3 +47,6 @@ export const Main = ({ title, children, navigatePatch }) => {
     </div>
   );
 };
+
+
+export default Main;

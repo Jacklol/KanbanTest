@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { DatePicker, Main, Switch } from '../../components';
 import {
   selectionsDate,
   statisticDistributionPage,
@@ -8,7 +9,7 @@ import {
 import { getPeriodString } from '../../constants/Function/index';
 import { px } from '../../constants/Px';
 
-export const ExtractStatisticsPage = () => {
+const ExtractStatisticsPage = () => {
   const current = new Date();
   const currentYear = current.getFullYear();
   const currentMonth = current.getMonth();
@@ -216,3 +217,6 @@ export const ExtractStatisticsPage = () => {
     </Main>
   );
 };
+
+
+export default ExtractStatisticsPage;

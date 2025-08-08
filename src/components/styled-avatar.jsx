@@ -3,7 +3,7 @@ import Cropper from 'react-easy-crop';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
-import { DemandPage } from '@/pages/DemandPage';
+import DemandPage from '@/pages/DemandPage';
 
 import { addAttachment, updateAttachment } from '../actions/attachment';
 import { getEvent } from '../actions/event';

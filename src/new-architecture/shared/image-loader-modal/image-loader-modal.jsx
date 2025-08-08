@@ -3,7 +3,7 @@ import heic2any from 'heic2any';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import Cropper from 'react-easy-crop';
 
-import { DemandPage } from '@/pages/DemandPage';
+import DemandPage from '@/pages/DemandPage';
 
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Icon } from '../../shared/icon';

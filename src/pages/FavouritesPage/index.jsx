@@ -3,12 +3,16 @@ import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import mapBtnImg from '../../assets/images/map-btn-img.png';
+import { LoaderComponent } from '../../components';
+import { FavouritesCards } from '../../components/favourites-cards';
+import { Icon } from '@/new-architecture/shared';
 import { px } from '../../constants/Px';
+import { CircleButton, ScrollButtonsContainer } from '../../new-architecture/shared';
 import { authSelector } from '../../selectors/auth';
 import { favouritesSelector } from '../../selectors/favourites';
 import { TypesIcon } from '../../types/TypesIcon';
 
-export const FavouritesPage = () => {
+const FavouritesPage = () => {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
   const [scrollActive, setScrollActive] = useState(false);
@@ -120,3 +124,6 @@ export const FavouritesPage = () => {
     </>
   );
 };
+
+
+export default FavouritesPage;

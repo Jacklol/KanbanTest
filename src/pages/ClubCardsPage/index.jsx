@@ -1,18 +1,25 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
+import { SwiperSlide } from 'swiper/react';
 
 import { getCards } from '../../actions/card';
 import { getEvent } from '../../api/event';
+import { FooterSlider, SearchCardModal } from '../../components';
+import { LoyalCard } from '../../components/loyal-card';
+import { LoyaltyCard } from '../../components/loyalty-card';
 import { standartDate } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { sortOptionsCards } from '../../new-architecture/constants/sort-options';
+import { BackButton, CircleButton, ScrollButtonsContainer } from '../../new-architecture/shared';
+import { SortModal } from '../../new-architecture/shared/modal/components';
+import { ClubCardViewModal } from '../../new-architecture/shared/modal/components/club-card-view-modal/club-card-view-modal';
 import { format2DigitDate } from '../../new-architecture/utils';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { cardsSelector } from '../../selectors/card';
 import { TypesIcon } from '../../types/TypesIcon';
 
-export const ClubCardsPage = () => {
+const ClubCardsPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const activeId = useSelector(authActiveIdSelector);
@@ -282,3 +289,6 @@ export const ClubCardsPage = () => {
     </>
   );
 };
+
+
+export default ClubCardsPage;

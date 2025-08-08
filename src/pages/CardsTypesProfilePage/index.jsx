@@ -2,17 +2,24 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
+import { SwiperSlide } from 'swiper/react';
 
 import { getCardHolderCards } from '../../api/card-holder';
 import { restoreDeleteCardHolder } from '../../api/card-holder/delete-card-holder';
 import { getProfile } from '../../api/profile';
+import { Button, ClubCardViewModal, FooterSlider, SearchCardModal } from '../../components';
+import { LoyalCard } from '../../components/loyal-card';
+import { TruncatedText } from '../../components/trancated-text';
 import { formattedExpirationDate } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { sortOptionsCards } from '../../new-architecture/constants/sort-options';
+import { SortModal } from '../../new-architecture/object/components/object-offers-modal/components';
+import { BackButton, CardInformation, CircleButton } from '../../new-architecture/shared';
+import { ScrollButtonsContainer } from '../../new-architecture/shared/scroll-buttons-container/scroll-buttons-container';
 import { profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
 
-export const CardsTypesProfilePage = () => {
+const CardsTypesProfilePage = () => {
   const navigate = useNavigate();
   const [sortOption, setSortOption] = useState(sortOptionsCards[0]);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -352,3 +359,6 @@ export const CardsTypesProfilePage = () => {
     </>
   );
 };
+
+
+export default CardsTypesProfilePage;

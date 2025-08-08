@@ -1,4 +1,14 @@
 import { getNotification } from '@actions/notification';
+import { Banner, DateContainer, HeaderWithSearch, LoaderComponent } from '@components';
+import {
+  NotificationTypeInvite,
+  NotificationTypeInviteRequest,
+  NotificationTypeInviteResponse,
+  NotificationTypeReservation,
+} from '@components/notification-type';
+import { NotificationSubscription } from '@components/notification-type/notification-subscription';
+import { NotificationTypeInviteResponseDirect } from '@components/notification-type/notification-type-invite-response-direct';
+import { RegistrationCardModal } from '@components/registration-card-modal';
 import { StateContext } from '@components/state-provider';
 import { APP_NAME, notificationsTypes, profileTypes } from '@constants/Component';
 import { getFormatDate, getFormatDateHours } from '@constants/Function';
@@ -10,10 +20,11 @@ import {
   notificationSelector,
   offersSelector,
 } from '@selectors/notification';
-import { useContext, useEffect, useState } from 'react';
+import { Fragment, useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { Swiper, SwiperSlide } from 'swiper/react';
 
-export const NotificationsPage = () => {
+const NotificationsPage = () => {
   const { showSearch, setShowSearch } = useContext(StateContext);
   // states for RegistrationCardModal
   const [registrationCardProfileId, setRegistrationCardProfileId] = useState();
@@ -464,3 +475,6 @@ export const NotificationsPage = () => {
     </>
   );
 };
+
+
+export default NotificationsPage;

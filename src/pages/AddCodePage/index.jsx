@@ -3,11 +3,14 @@ import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { authCodeUpdate } from '../../actions/auth';
+import { CustomAlert, Main } from '../../components';
+import FaceIdDot from '../../components/face-id-dot';
+import { Icon } from '@/new-architecture/shared';
 import { changeCodePageConstant } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
 
-export const AddCodePage = () => {
+const AddCodePage = () => {
   const dispatch = useDispatch();
   const [code, setCode] = useState('');
   const [confirm, setСonfirm] = useState('');
@@ -31,7 +34,7 @@ export const AddCodePage = () => {
         dispatch(
           authCodeUpdate({
             authCode: confirm,
-          }),
+          })
         );
 
         navigate('/verify-face-id');
@@ -160,7 +163,7 @@ export const AddCodePage = () => {
                   </div>
                 )}
               </div>
-            ),
+            )
           )}
         </div>
       </div>
@@ -178,3 +181,6 @@ export const AddCodePage = () => {
     </Main>
   );
 };
+
+
+export default AddCodePage;

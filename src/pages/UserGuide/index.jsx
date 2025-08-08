@@ -1,5 +1,3 @@
- 
- 
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -10,12 +8,23 @@ import {
   deleteGuideAttachment,
   getGuideCabinet as getGuideCabinetApi,
 } from '../../api/guide';
+import {
+  Footer,
+  Header,
+  LoaderComponent,
+  ScrollUpToTopArrow,
+  StyledAvatar,
+} from '../../components';
+import { Banner } from '../../components/banner';
+import { DraggableModal } from '../../components/draggable-modal';
+import { Icon } from '@/new-architecture/shared';
 import { StateContext } from '../../components/state-provider';
 import { userGuideData } from '../../constants/Component/user-guide';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { mapGuideToFields } from '../../new-architecture/profile/edit/components/guide-form/helpers/guide.helpers';
 import { useProfile } from '../../new-architecture/profile/hooks';
+import { ImageLoaderModal } from '../../new-architecture/shared';
 import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 
@@ -31,7 +40,7 @@ const removeAttachments = async (eventId, type) => {
   }
 };
 
-export const UserGuidePage = () => {
+const UserGuidePage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -53,7 +62,7 @@ export const UserGuidePage = () => {
 
   const logo = useMemo(
     () => fields?.attachments?.find?.(att => att?.key === 'logo')?.src,
-    [JSON.stringify(fields?.attachments)],
+    [JSON.stringify(fields?.attachments)]
   );
 
   const handleScrollToTop = () => {
@@ -285,7 +294,7 @@ export const UserGuidePage = () => {
                       {item.name}
                     </h1>
                   </div>
-                ),
+                )
               )}
           </div>
 
@@ -324,7 +333,7 @@ export const UserGuidePage = () => {
                     formData.append('cabinetId', guide?.id);
                     formData.append('type', 'GALLERY');
                     await addGuideAttachment(formData);
-                  }),
+                  })
                 );
               }
               await updateProfileFunction();
@@ -349,3 +358,6 @@ export const UserGuidePage = () => {
     </>
   );
 };
+
+
+export default UserGuidePage;

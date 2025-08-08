@@ -12,9 +12,11 @@ import { NotificationSendingTimePageDataDays } from '@/constants/Component';
 import { authActiveType } from '@/selectors/auth';
 import { profileByIdSelector, profileSelector } from '@/selectors/profile';
 
+import { Main } from '../../components';
+import { Switch } from '../../components/switch';
 import { px } from '../../constants/Px';
 
-export const NotificationDevices = () => {
+const NotificationDevices = () => {
   const navigate = useNavigate();
   const activeType = useSelector(authActiveType);
   const [currentDevice, setCurrentDevice] = useState('');
@@ -204,3 +206,6 @@ export const NotificationDevices = () => {
     </Main>
   );
 };
+
+
+export default NotificationDevices;

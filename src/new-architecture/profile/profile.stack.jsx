@@ -9,10 +9,10 @@ import {
   useNavigationType,
 } from 'react-router-dom';
 
-import { AccountControl } from '../../pages/AccountControlPage';
-import { UserCompetitionPage } from '../../pages/UserCompetition';
-import { UserGuidePage } from '../../pages/UserGuide';
-import { UserObjectPage } from '../../pages/UserObject';
+import AccountControl from '../../pages/AccountControlPage';
+import UserCompetitionPage from '../../pages/UserCompetition';
+import UserGuidePage from '../../pages/UserGuide';
+import UserObjectPage from '../../pages/UserObject';
 import { authActiveIdSelector, authActiveType, authSelector } from '../../selectors/auth';
 import { ClubCardsPage } from './club-cards';
 import { ProfileProvider } from './context';

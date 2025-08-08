@@ -14,7 +14,7 @@ const dataTime = [
   { id: 2, title: 'Окончание' },
 ];
 
-export const NotificationSendingTime = () => {
+const NotificationSendingTime = () => {
   const defaultTime = `${new Date()?.getHours()}:00`;
   const [timeSettings, setTimeSettings] = useState({
     startTime: { hour: defaultTime },
@@ -196,3 +196,4 @@ export const NotificationSendingTime = () => {
     </Main>
   );
 };
+export default NotificationSendingTime;

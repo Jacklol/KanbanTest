@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router';
 
 import { getProfile } from '../../actions/profile';
+import { Header, Menu } from '../../components';
 import { StateContext } from '../../components/state-provider';
 import {
   menuCompetitionItems,
@@ -14,7 +15,7 @@ import { px } from '../../constants/Px';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { profileSelector } from '../../selectors/profile';
 
-export const UserAccount = () => {
+const UserAccount = () => {
   const { showSearch, setShowSearch } = useContext(StateContext);
   const location = useLocation();
 
@@ -70,3 +71,6 @@ export const UserAccount = () => {
     </div>
   );
 };
+
+
+export default UserAccount;

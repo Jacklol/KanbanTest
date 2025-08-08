@@ -1,10 +1,14 @@
 import { useState } from 'react';
 
+import { Icon } from '@/new-architecture/shared';
+
+import { Button, Checkbox, Main } from '../../components';
+import { StyledInput } from '../../components/styled-input';
 import { addCardPageOptions } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
 
-export const AddCardPage = () => {
+const AddCardPage = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   const [card, setCard] = useState({
@@ -127,7 +131,7 @@ export const AddCardPage = () => {
                   bigTitle={item?.id === 2}
                 />
               </div>
-            ),
+            )
         )}
       {isOpen && (
         <Button height={60} borderRadius={0} className="w-full " onClick={() => setIsOpen(!isOpen)}>
@@ -137,3 +141,6 @@ export const AddCardPage = () => {
     </Main>
   );
 };
+
+
+export default AddCardPage;

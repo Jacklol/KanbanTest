@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
+import { Icon } from '@/new-architecture/shared';
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
 
-export const SMSPage = () => {
+const SMSPage = () => {
   const navigate = useNavigate();
 
   const { pathname } = useLocation();
@@ -141,3 +142,6 @@ export const SMSPage = () => {
     </div>
   );
 };
+
+
+export default SMSPage;

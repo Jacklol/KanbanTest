@@ -1,9 +1,9 @@
-import React, { lazy, Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 
 import { StateProvider } from '../components';
 import { routes } from '../constants/Routes';
-import { HomePage } from './HomePage';
+import HomePage from './HomePage';
 const AboutPage = lazy(() => import('./AboutPage'));
 const AddAdministratorPage = lazy(() => import('./AddAdministratorPage'));
 const AddCardPage = lazy(() => import('./AddCardPage'));
@@ -56,19 +56,20 @@ const RssNewsPage = lazy(() => import('./RssNewsPage'));
 const RssProductsPage = lazy(() => import('./RssProductsPage'));
 const ScannerPage = lazy(() => import('./ScannerPage'));
 const SchemaPage = lazy(() => import('./SchemaPage'));
-import { SelectProfile } from './SelectProfilePage';
+import SelectProfile from './SelectProfilePage';
 const SliderPage = lazy(() => import('./SliderPage'));
 const SMSPage = lazy(() => import('./SMSPage'));
 const SortPage = lazy(() => import('./SortPage'));
 const StatisticPage = lazy(() => import('./StatisticPage'));
 const TermsAndConditionsPage = lazy(() => import('./TermsAndConditionsPage'));
-const Test = lazy(() => import('./Test'));
 const TransferPage = lazy(() => import('./TransferPage'));
 const UserAccount = lazy(() => import('./UserAccount'));
 const VerifyFaceIdPage = lazy(() => import('./VerifyFaceIdPage'));
 
 const BookingStack = lazy(() =>
-  import('../new-architecture/booking/booking.stack').then(module => ({ default: module.BookingStack }))
+  import('../new-architecture/booking/booking.stack').then(module => ({
+    default: module.BookingStack,
+  }))
 );
 const CompetitionStack = lazy(() =>
   import('../new-architecture/competition').then(module => ({ default: module.CompetitionStack }))
@@ -331,7 +332,6 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      <Route path={routes.test} element={<Test />} />
       <Route
         path={routes.cardTypes}
         element={

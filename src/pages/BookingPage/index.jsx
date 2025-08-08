@@ -1,11 +1,14 @@
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+import { HomeAddPopup } from '../../components/home-add-popup';
+import { Icon } from '@/new-architecture/shared';
 import { px } from '../../constants/Px';
+import { CircleButton } from '../../new-architecture/shared';
 import { TypesIcon } from '../../types/TypesIcon';
 
 // TODO: remove this page
-export const BookingPage = () => {
+const BookingPage = () => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
@@ -55,3 +58,6 @@ export const BookingPage = () => {
     </div>
   );
 };
+
+
+export default BookingPage;

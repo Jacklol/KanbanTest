@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
+import { HomeAddPopup } from '../../components/home-add-popup';
 
-export const FilterPage = () => {
+const FilterPage = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -20,3 +21,6 @@ export const FilterPage = () => {
     </div>
   );
 };
+
+
+export default FilterPage;

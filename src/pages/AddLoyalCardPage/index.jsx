@@ -4,8 +4,12 @@ import { useNavigate } from 'react-router';
 
 import { createCard } from '../../actions/card';
 import { getEvent } from '../../api/event';
+import { Button, ObjectDescriptionTextarea, SelectPhotoForCard } from '../../components';
+import { AddLoyalCard } from '../../components/add-loyal-card';
 import { createObjectDram, removePercent } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import { BackButton, CardInformation, Picker } from '../../new-architecture/shared';
+import { PickerInput } from '../../new-architecture/shared/picker-input/picker-input';
 import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector } from '../../selectors/auth';
@@ -68,7 +72,7 @@ const CardNameInput = ({ values, handleChangeCode }) => {
   );
 };
 
-export const AddLoyalCardPage = () => {
+const AddLoyalCardPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const activeId = useSelector(authActiveIdSelector);
@@ -542,5 +546,7 @@ export const AddLoyalCardPage = () => {
     </div>
   );
 };
+
+
 
 export default AddLoyalCardPage;

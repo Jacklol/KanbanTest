@@ -1,6 +1,7 @@
  
  
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 import {
   disableDevicePushNotifications,
@@ -8,9 +9,11 @@ import {
   getNotificationsDevices,
 } from '@/api/notification';
 
+import { Main } from '../../components';
+import { Switch } from '../../components/switch';
 import { px } from '../../constants/Px';
 
-export const NotificationDevicesList = () => {
+const NotificationDevicesList = () => {
   const [currentEndpoint, setCurrentEndpoint] = useState(null);
   const [devices, setDevices] = useState([]);
 
@@ -147,3 +150,6 @@ export const NotificationDevicesList = () => {
     </Main>
   );
 };
+
+
+export default NotificationDevicesList;

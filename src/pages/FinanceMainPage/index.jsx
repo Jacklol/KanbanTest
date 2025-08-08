@@ -3,12 +3,22 @@ import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { addLegalInformation } from '../../actions/mail/thunks';
+import { Button, CustomAlert, LoaderComponent } from '../../components';
+import { FileUpload } from '../../components/file-upload';
+import { SettingProfileInfo } from '../../components/setting-profile-info';
 import { financePlaceholder, financePlaceholderInfo } from '../../constants/Component';
 import { createObjectDram } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import {
+  BackButton,
+  CircleButton,
+  Picker,
+  ScrollButtonsContainer,
+} from '../../new-architecture/shared';
 import { TypesIcon } from '../../types/TypesIcon';
+import DemandPage from '../DemandPage';
 
-export const FinanceMainPage = () => {
+const FinanceMainPage = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isDemandOpen, setIsDemandOpen] = useState(false);
   const dispatch = useDispatch();
@@ -114,7 +124,7 @@ export const FinanceMainPage = () => {
               onClose={() => setShow(false)}
               data={createObjectDram(
                 ['legalForm'],
-                ['НПД', 'ИП', 'ООО', 'АО', 'Физическое лицо', 'Самозанятый'],
+                ['НПД', 'ИП', 'ООО', 'АО', 'Физическое лицо', 'Самозанятый']
               )}
               onChange={({ legalForm }) => setValues({ ...values, legalForm })}
               value={values?.legalForm}
@@ -216,3 +226,5 @@ export const FinanceMainPage = () => {
     </>
   );
 };
+
+export default FinanceMainPage;

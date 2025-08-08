@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
+import { Main } from '../../components';
 import { px } from '../../constants/Px';
 
-export const DemandPage = ({ onClose, open }) => {
+const DemandPage = ({ onClose, open }) => {
   const { pathname, state } = useLocation();
   useEffect(() => {
     if (document.documentElement.classList.contains('lock')) {
@@ -171,3 +172,6 @@ export const DemandPage = ({ onClose, open }) => {
       </div>
     );
 };
+
+
+export default DemandPage;

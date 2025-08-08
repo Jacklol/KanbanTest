@@ -4,9 +4,12 @@ import { useLocation } from 'react-router-dom';
 
 import { TypesIcon } from '@/types/TypesIcon';
 
+import { Button } from '../../components';
+import { Icon } from '@/new-architecture/shared';
 import { getMinutesString } from '../../constants/Function';
+import { BackButton } from '../../new-architecture/shared';
 
-export const BlockedPage = () => {
+const BlockedPage = () => {
   const navigate = useNavigate();
   const { pathname, state } = useLocation();
   const handleNavigate = () => {};
@@ -86,3 +89,6 @@ export const BlockedPage = () => {
     </main>
   );
 };
+
+
+export default BlockedPage;

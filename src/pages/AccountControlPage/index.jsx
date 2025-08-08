@@ -2,13 +2,17 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
+import { Icon } from '@/new-architecture/shared';
+
 import { deleteCompetitionAdmin, getCompetitionCabinet } from '../../actions/competition/thunks';
 import { getEvent } from '../../actions/event';
 import { deleteEventAdmin } from '../../actions/event-admin/thunks';
 import { deleteGuideAdmin, getGuideCabinet } from '../../actions/guide';
 import { getProfile } from '../../actions/profile';
 import { deleteAdmin, getAdmins } from '../../actions/profile-admin';
+import { AdminManager, CustomAlert, LoaderComponent, Main, TruncatedText } from '../../components';
 import { px } from '../../constants/Px';
+import { CircleButton } from '../../new-architecture/shared';
 import { getImageUrl, getPlasholderName } from '../../new-architecture/utils/avatars';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { competitionSelector } from '../../selectors/competition';
@@ -18,7 +22,7 @@ import { profileSelector } from '../../selectors/profile';
 import { adminsSelector } from '../../selectors/profile-admin';
 import { TypesIcon } from '../../types/TypesIcon';
 
-export const AccountControl = () => {
+const AccountControl = () => {
   const [showAdmins, setShowAdmins] = useState(false);
   const [adminId, setAdminId] = useState();
   const navigate = useNavigate();
@@ -279,3 +283,6 @@ export const AccountControl = () => {
     </>
   );
 };
+
+
+export default AccountControl;

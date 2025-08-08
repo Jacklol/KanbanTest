@@ -3,7 +3,7 @@ import Cropper from 'react-easy-crop';
 import { useSelector } from 'react-redux';
 import { useLocation } from 'react-router';
 
-import { DemandPage } from '@/pages/DemandPage';
+import DemandPage from '@/pages/DemandPage';
 
 import { styledGallery } from '../constants/Component';
 import getCroppedImg from '../constants/Images';

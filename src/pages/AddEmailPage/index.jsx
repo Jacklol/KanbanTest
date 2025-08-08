@@ -5,6 +5,7 @@ import { competitionEmailEnd, competitionEmailStart } from '../../actions/compet
 import { eventEmailEnd, eventEmailStart } from '../../actions/event';
 import { guideEmailEnd, guideEmailStart } from '../../actions/guide';
 import { emailEnd, emailStart } from '../../actions/profile';
+import { Button, Input, Registration } from '../../components';
 import { regexEmail } from '../../constants/Component/index';
 import { px } from '../../constants/Px';
 import { authActiveType } from '../../selectors/auth';
@@ -12,7 +13,7 @@ import { competitionSelector } from '../../selectors/competition';
 import { eventObjectSelector } from '../../selectors/get-event';
 import { guideSelector } from '../../selectors/guide';
 
-export const AddEmailPage = () => {
+const AddEmailPage = () => {
   const dispatch = useDispatch();
   const [isCode, setIsCode] = useState(false);
   const [isValidEmail, setIsValidEmail] = useState(true);
@@ -141,3 +142,6 @@ export const AddEmailPage = () => {
     </Registration>
   );
 };
+
+
+export default AddEmailPage;

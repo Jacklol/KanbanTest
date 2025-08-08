@@ -3,11 +3,13 @@ import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 
+import { HomeAddPopup } from '../../components/home-add-popup';
+import { Icon } from '@/new-architecture/shared';
 import { px } from '../../constants/Px';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { TypesIcon } from '../../types/TypesIcon';
 
-export const HolidayPage = () => {
+const HolidayPage = () => {
   const { pathname, state } = useLocation();
 
   const activeId = useSelector(authActiveIdSelector);
@@ -70,5 +72,7 @@ export const HolidayPage = () => {
     </div>
   );
 };
+
+
 
 export default HolidayPage;

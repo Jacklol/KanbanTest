@@ -6,10 +6,14 @@ import { UAParser } from 'ua-parser-js';
 import { ensureNotificationsDevices } from '@/new-architecture/utils/ensure-notifications-devices';
 
 import { signUp, signUpCodeRefresh, verify } from '../../actions/auth';
+import { Button, Input, Main } from '../../components';
+import { Checkbox } from '../../components/checkbox';
+import { PhoneInput } from '../../components/phoneInput';
+import { RulesAndConditionsModal } from '../../components/rules-and-conditions-modal';
 import { regexPhone } from '../../constants/Component';
 import { px } from '../../constants/Px';
 
-export const RegistrationPage = () => {
+const RegistrationPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { pathname, search } = useLocation();
@@ -36,21 +40,22 @@ export const RegistrationPage = () => {
 
   const onSubmit = async event => {
     event.preventDefault();
-    if (isCode) {
-      const { payload } = await dispatch(
-        verify({ phone: `+${phone.replaceAll(/\D/g, '')}`, code })
-      );
-      if (payload?.status === 201) {
-        ensureNotificationsDevices();
-      }
-    } else {
-      const { payload } = await dispatch(
-        signUp({ phone: `+${phone.replaceAll(/\D/g, '')}`, name })
-      );
-      if (payload?.data?.verificationCode) {
-        alert(`Ваш код ${payload?.data?.verificationCode}`);
-      }
-      /* if (payload?.statusCode === 403) {
+    try {
+      if (isCode) {
+        const { payload } = await dispatch(
+          verify({ phone: `+${phone.replaceAll(/\D/g, '')}`, code })
+        );
+        if (payload?.status === 201) {
+          ensureNotificationsDevices();
+        }
+      } else {
+        const { payload } = await dispatch(
+          signUp({ phone: `+${phone.replaceAll(/\D/g, '')}`, name })
+        );
+        if (payload?.data?.verificationCode) {
+          alert(`Ваш код ${payload?.data?.verificationCode}`);
+        }
+        /* if (payload?.statusCode === 403) {
           const response = await dispatch(
             signUpCodeRefresh({ phone: `+${phone.replaceAll(/\D/g, '')}` }),
           );
@@ -61,8 +66,11 @@ export const RegistrationPage = () => {
             alert(`Ваш код ${response?.payload?.data?.verificationCode}`);
           }
         } else */ if (payload?.status === 201) {
-        setIsCode(true);
+          setIsCode(true);
+        }
       }
+    } catch (error) {
+      console.error('error signUp', error);
     }
   };
 
@@ -270,3 +278,6 @@ export const RegistrationPage = () => {
     </>
   );
 };
+
+
+export default RegistrationPage;

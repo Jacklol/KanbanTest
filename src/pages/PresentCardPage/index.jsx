@@ -7,6 +7,16 @@ import { findCard } from '../../actions/card';
 import { cardHolderAccept } from '../../actions/card-holder/thunks';
 import { getProfileById } from '../../actions/profile';
 import { getEvent } from '../../api/event';
+import {
+  AddLoyalCard,
+  CustomAlert,
+  DatePicker,
+  LoaderComponent,
+  Main,
+  ObjectDescriptionTextarea,
+  Switch,
+} from '../../components';
+import { PeriodBlock } from '../../components/period-block';
 import { selectionsDate } from '../../constants/Component';
 import { periodData } from '../../constants/Component/date-picker';
 import {
@@ -17,6 +27,7 @@ import {
   toISO8601,
 } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import { Button, CardInformation } from '../../new-architecture/shared';
 import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { cardSelector } from '../../selectors/card';
@@ -92,7 +103,7 @@ const CardNameInput = ({
   );
 };
 
-export const PresentCardPage = () => {
+const PresentCardPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { state } = useLocation();
@@ -428,3 +439,6 @@ export const PresentCardPage = () => {
     </>
   );
 };
+
+
+export default PresentCardPage;

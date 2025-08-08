@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 
+import { Button, Main, Switch } from '../../components';
 import { px } from '../../constants/Px';
 
-export const FinancePage = () => {
+const FinancePage = () => {
   const navigate = useNavigate();
   const [toggle, setToggle] = useState(false);
   const [toggleOrganization, setToggleOrganization] = useState(true);
@@ -72,3 +73,6 @@ export const FinancePage = () => {
     </Main>
   );
 };
+
+
+export default FinancePage;

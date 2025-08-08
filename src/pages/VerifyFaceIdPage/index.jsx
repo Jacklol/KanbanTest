@@ -3,14 +3,17 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+import { Icon } from '@/new-architecture/shared';
+
 import { authCodeDelete, signupBiometric } from '../../actions/auth';
 import { deleteBiometric } from '../../actions/profile';
 import { signupChallenge } from '../../api/auth';
+import { CustomAlert, Main, Switch } from '../../components';
 import { verifyFaceId } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { isBiometricSelector } from '../../selectors/auth';
 
-export const VerifyFaceIdPage = () => {
+const VerifyFaceIdPage = () => {
   const dispatch = useDispatch();
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -165,3 +168,6 @@ export const VerifyFaceIdPage = () => {
     </Main>
   );
 };
+
+
+export default VerifyFaceIdPage;
