@@ -1,8 +1,10 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
+
+const LogoIcon = lazy(() => import('@/new-architecture/icons/logo'));
 
 export const AboutPage = () => {
   const navigate = useNavigate();
@@ -16,12 +18,14 @@ export const AboutPage = () => {
       <BackButton onClick={() => navigate('/mobile')} />
       <main>
         <div className="flex-column flex items-center justify-center">
-          <LogoIcon
-            style={{
-              width: px(35.7),
-              height: px(40),
-            }}
-          />
+          <Suspense fallback={null}>
+            <LogoIcon
+              style={{
+                width: px(35.7),
+                height: px(40),
+              }}
+            />
+          </Suspense>
           <p
             className="font-light"
             style={{

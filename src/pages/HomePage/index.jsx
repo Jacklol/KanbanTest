@@ -17,7 +17,6 @@ import {
 import { Banner } from '@components/banner';
 import { DraggableModal } from '@components/draggable-modal';
 import { EventsCards } from '@components/events-cards';
-import { Icon } from '@/new-architecture/shared';
 import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
 import { StateContext } from '@components/state-provider';
 import { profileTypes, regexEmail } from '@constants/Component/index';
@@ -29,15 +28,26 @@ import { listOfGuidesSelector } from '@selectors/guide';
 import { profileSelector } from '@selectors/profile';
 import { subscribeSelector } from '@selectors/subscription';
 import { TypesIcon } from '@types/TypesIcon';
-import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import {
+  lazy,
+  Suspense,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
+import { Icon } from '@/new-architecture/shared';
 import COLORS from '@/new-architecture/theme/colors';
 
-import { LogoIcon } from '../../new-architecture/icons/logo';
 import { CircleButton, Popup, ScrollButtonsContainer } from '../../new-architecture/shared';
 import { Modal } from '../../new-architecture/shared/modal';
+
+const LogoIcon = lazy(() => import('@/new-architecture/icons/logo'));
 
 export const HomePage = () => {
   const navigate = useNavigate();
@@ -680,14 +690,16 @@ export const HomePage = () => {
                   }}
                 >
                   <div className="flex h-full w-full items-center justify-center">
-                    <LogoIcon
-                      style={{
-                        width: px(23),
-                        height: px(26),
-                        margin: 0,
-                        padding: 0,
-                      }}
-                    />
+                    <Suspense fallback={null}>
+                      <LogoIcon
+                        style={{
+                          width: px(23),
+                          height: px(26),
+                          margin: 0,
+                          padding: 0,
+                        }}
+                      />
+                    </Suspense>
                   </div>
                 </button>
               </div>

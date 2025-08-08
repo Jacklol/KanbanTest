@@ -1,6 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 
 import { px } from '../../../../utils';
+
+const LogoIcon = lazy(() => import('@/new-architecture/icons/logo'));
 
 export const SubscriptionMoneyCooperation = props => {
   const { fields, setFields, subscription, onClick } = props;
@@ -14,7 +16,7 @@ export const SubscriptionMoneyCooperation = props => {
           ? 2
           : fields?.cooperation === '3 месяца'
             ? 1
-            : 0,
+            : 0
     );
   }, [fields?.cooperation]);
 
@@ -55,7 +57,7 @@ export const SubscriptionMoneyCooperation = props => {
         id: 3,
       },
     ],
-    [subscription],
+    [subscription]
   );
 
   return (
@@ -88,7 +90,9 @@ export const SubscriptionMoneyCooperation = props => {
               className="w-fit overflow-hidden"
               style={{ borderRadius: px(15), backgroundColor: 'white', marginBottom: px(10) }}
             >
-              <LogoIcon style={{ width: px(30), height: px(30), padding: px(5) }} />
+              <Suspense fallback={null}>
+                <LogoIcon style={{ width: px(30), height: px(30), padding: px(5) }} />
+              </Suspense>
             </div>
             <p
               className={`${

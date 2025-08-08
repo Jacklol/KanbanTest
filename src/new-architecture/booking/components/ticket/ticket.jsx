@@ -2,7 +2,7 @@ import { COLORS } from '@colors';
 import { Banner } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { useMemo } from 'react';
+import { lazy, Suspense, useMemo } from 'react';
 import QRCode from 'react-qr-code';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -10,7 +10,7 @@ import { useParams, useSearchParams } from 'react-router-dom';
 
 import { authActiveIdSelector } from '@/selectors/auth';
 
-import { LogoIcon } from '../../../icons';
+const LogoIcon = lazy(() => import('@/new-architecture/icons/logo'));
 import { CircleButton, Icon } from '../../../shared';
 import { DraggableModal } from '../../../shared/modal';
 import { ReservationStatus } from '../../constants/types';
@@ -173,7 +173,9 @@ export const Tiket = () => {
                   borderRadius: px(15),
                 }}
               >
-                <LogoIcon width={px(29)} height={px(32)} />
+                <Suspense fallback={null}>
+                  <LogoIcon width={px(29)} height={px(32)} />
+                </Suspense>
               </div>
               <div className="flex flex-col items-end">
                 <p

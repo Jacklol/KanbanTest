@@ -4,7 +4,6 @@ import { getGuideCabinet } from '@actions/guide';
 import { getProfile, getProfileById } from '@actions/profile';
 import COLORS from '@colors';
 import { ImgLogoHeader } from '@components/header-component/img-logo-header';
-import { Icon } from '@/new-architecture/shared';
 import { Search } from '@components/search';
 import { profileTypes } from '@constants/Component';
 import { px } from '@constants/Px';
@@ -22,11 +21,12 @@ import { logoObjectSelector } from '@selectors/get-event';
 import { guideLogoSelector, guideSelector } from '@selectors/guide';
 import { profileByIdSelector, profileSelector } from '@selectors/profile';
 import { TypesIcon } from '@types/TypesIcon';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
-import { LogoIcon } from '@/new-architecture/icons';
+const LogoIcon = lazy(() => import('@/new-architecture/icons/logo'));
+import { Icon } from '@/new-architecture/shared';
 import { Modal } from '@/new-architecture/shared';
 import { ObjectSearchForOwnerModal } from '@/new-architecture/shared/object-search-for-owner-modal';
 
@@ -144,12 +144,14 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
           {auth && (
             <li className="navbar__item navbar-item">
               <Link className="navbar-item__link" to={golfButtonNavigate}>
-                <LogoIcon
-                  style={{
-                    width: px(35.7),
-                    height: px(40),
-                  }}
-                />
+                <Suspense fallback={null}>
+                  <LogoIcon
+                    style={{
+                      width: px(35.7),
+                      height: px(40),
+                    }}
+                  />
+                </Suspense>
               </Link>
             </li>
           )}
