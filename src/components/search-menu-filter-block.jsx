@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 
+import { Icon } from '@/new-architecture/shared';
+
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Checkbox } from './checkbox';
-import { Icon } from '@/new-architecture/shared';
 import { SearchMenuFilterBlockItem } from './search-menu-filter-block-item';
 
 export const SearchMenuFilterBlock = ({

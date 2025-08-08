@@ -2,6 +2,7 @@ import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import Cropper from 'react-easy-crop';
 import { useLocation } from 'react-router';
 
+import { Icon } from '@/new-architecture/shared';
 import DemandPage from '@/pages/DemandPage';
 
 import { styledGallery } from '../constants/Component';
@@ -9,7 +10,6 @@ import getCroppedImg from '../constants/Images';
 import { numberPx, px } from '../constants/Px';
 import { CircleButton } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from '@/new-architecture/shared';
 import { StateContext } from './state-provider';
 
 export const StyledGalleryDocs = ({

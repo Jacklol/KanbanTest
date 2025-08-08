@@ -1,10 +1,11 @@
-import { Icon } from '@/new-architecture/shared';
 import Input from '@components/input';
 import { SearchInputResults } from '@components/search-input-results';
 import { StateContext } from '@components/state-provider';
 import { px } from '@constants/Px';
 import { TypesIcon } from '@types/TypesIcon';
 import { useContext } from 'react';
+
+import { Icon } from '@/new-architecture/shared';
 
 export const SearchInput = ({
   searchInputOpen,

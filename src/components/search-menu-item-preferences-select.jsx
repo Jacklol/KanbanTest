@@ -1,8 +1,9 @@
 import { useContext, useEffect, useState } from 'react';
 
+import { Icon } from '@/new-architecture/shared';
+
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from '@/new-architecture/shared';
 import { Modal } from './portals';
 import { SearchMenuItemPreferencesOption } from './search-menu-item-preferences-option';
 import { Select } from './select';

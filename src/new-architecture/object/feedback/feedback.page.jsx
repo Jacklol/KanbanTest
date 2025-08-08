@@ -7,7 +7,6 @@ import {
   Main,
   TruncatedComponent,
 } from '@components';
-import { Icon } from '@/new-architecture/shared';
 import {
   createFeedbackButtonIcons,
   createFeedbackPageFeedbackButtonIcons,
@@ -23,6 +22,8 @@ import { capitalizeFirstLetter, px } from '@utils';
 import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
+
+import { Icon } from '@/new-architecture/shared';
 
 import { useObject } from '../hooks';
 

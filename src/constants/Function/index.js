@@ -1,4 +1,5 @@
-import { isString } from 'lodash';
+
+import { isString } from '@/new-architecture/utils/lodash-functions';
 
 import {
   monthObject,

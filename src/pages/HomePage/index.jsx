@@ -23,11 +23,11 @@ import { authActiveIdSelector, authActiveType, authSelector } from '@selectors/a
 import { profileSelector } from '@selectors/profile';
 import { subscribeSelector } from '@selectors/subscription';
 import { TypesIcon } from '@types/TypesIcon';
-import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
-import LogoIcon from '../../new-architecture/icons/logo';
+const LogoIcon = lazy(() => import('@/new-architecture/icons/logo'));
 import { CircleButton, Icon, Popup, ScrollButtonsContainer } from '../../new-architecture/shared';
 import { Modal } from '../../new-architecture/shared/modal';
 import EventsCardSection from './EventsCardSection';
@@ -131,7 +131,7 @@ const HomePage = () => {
   useEffect(() => {
     if (hash.includes('#privacy')) {
       window.scrollTo(0, document.body.scrollHeight);
-      // eslint-disable-next-line no-restricted-globals
+       
       history.pushState('', document.title, window.location.pathname + window.location.search);
     }
   }, [hash]);
@@ -464,14 +464,16 @@ const HomePage = () => {
                   }}
                 >
                   <div className="flex h-full w-full items-center justify-center">
-                    <LogoIcon
-                      style={{
-                        width: px(23),
-                        height: px(26),
-                        margin: 0,
-                        padding: 0,
-                      }}
-                    />
+                    <Suspense fallback={null}>
+                      <LogoIcon
+                        style={{
+                          width: px(23),
+                          height: px(26),
+                          margin: 0,
+                          padding: 0,
+                        }}
+                      />
+                    </Suspense>
                   </div>
                 </button>
               </div>

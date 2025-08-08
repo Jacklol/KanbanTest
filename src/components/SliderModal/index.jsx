@@ -1,11 +1,10 @@
 import { COLORS } from '@colors';
 import { px } from '@constants/Px';
 import { TypesIcon } from '@types/TypesIcon';
-import { debounce } from 'lodash';
 import { useEffect, useRef, useState } from 'react';
 import { Autoplay, Navigation, Pagination, Zoom } from 'swiper/modules';
 
-
+import { debounce } from '@/new-architecture/utils/lodash-functions';
 
 export const SliderModal = ({ open, onClose, loop = false, images = [] }) => {
   const [isLandscape, setIsLandscape] = useState(false);

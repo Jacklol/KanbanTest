@@ -1,8 +1,9 @@
+import { Icon } from '@/new-architecture/shared';
+
 import { feedbackComponentFeedbackTitles } from '../constants/Component';
 import { getFormatDate } from '../constants/Function';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from '@/new-architecture/shared';
 
 export const FeedbackComponent = ({ data }) => {
   const arr = [1, 2, 3, 4, 5];

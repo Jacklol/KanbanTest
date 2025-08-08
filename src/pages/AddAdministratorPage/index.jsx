@@ -1,6 +1,7 @@
-import { debounce } from 'lodash';
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+
+import { debounce } from '@/new-architecture/utils/lodash-functions';
 
 import { addCompetitionAdmin } from '../../actions/competition/thunks/add-competition-admin';
 import { addEventAdmin } from '../../actions/event-admin/thunks/invite-admin';
@@ -42,7 +43,7 @@ const AddAdministratorPage = () => {
           ? addCompetitionAdmin({ name: nameValue, adminId: +roomValue, cabinetId: activeId })
           : activeType === 'guide'
             ? addGuideAdmin({ name: nameValue, adminId: +roomValue, cabinetId: activeId })
-            : addAdmin({ data: { name: nameValue, adminId: +roomValue }, id: profile?.id }),
+            : addAdmin({ data: { name: nameValue, adminId: +roomValue }, id: profile?.id })
     );
     setNameValue('');
     setRoomValue('');
@@ -89,6 +90,5 @@ const AddAdministratorPage = () => {
     </>
   );
 };
-
 
 export default AddAdministratorPage;

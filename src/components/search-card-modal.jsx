@@ -1,6 +1,8 @@
-import { debounce } from 'lodash';
 import { useCallback, useState } from 'react';
 import { useDispatch } from 'react-redux';
+
+import { Icon } from '@/new-architecture/shared';
+import { debounce } from '@/new-architecture/utils/lodash-functions';
 
 import { getProfileById } from '../actions/profile';
 import { cardHolderFind, getCardHolder } from '../api/card-holder';
@@ -9,7 +11,6 @@ import { ClubCardViewModal } from '../new-architecture/shared/modal';
 import { TypesIcon } from '../types/TypesIcon';
 import { Button } from './button';
 import { CustomAlert } from './custom-alert';
-import { Icon } from '@/new-architecture/shared';
 import { PhoneInput } from './phoneInput';
 import { Modal } from './portals';
 import { ProfileClubCardsViewModal } from './profile-club-cards-view-modal';

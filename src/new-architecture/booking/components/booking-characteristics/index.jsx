@@ -1,6 +1,5 @@
 import { COLORS } from '@colors';
 import { Slider } from '@components';
-import { Icon } from '@/new-architecture/shared';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { useMemo, useState } from 'react';
@@ -28,6 +27,7 @@ import {
   typesOfFish,
   typesOfFishingDestinations,
 } from '@/new-architecture/object/components/object-offers-modal/types';
+import { Icon } from '@/new-architecture/shared';
 
 import {
   OBJECT_TYPE_FISHING_CHARACTERISTICS,

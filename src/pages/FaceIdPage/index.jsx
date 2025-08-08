@@ -3,11 +3,12 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+import { Icon } from '@/new-architecture/shared';
+
 import { addActiveType, clearActiveId, loginBiometric, loginCode } from '../../actions/auth';
 import { loginChallenge } from '../../api/auth';
 import { CustomAlert } from '../../components';
 import { FaceIdDot } from '../../components/face-id-dot';
-import { Icon } from '@/new-architecture/shared';
 import { faceIdPageConstant } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { BackButton } from '../../new-architecture/shared';

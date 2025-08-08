@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
 
+import { Icon } from '@/new-architecture/shared';
+
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from '@/new-architecture/shared';
 
 export const ImageBlock = ({ className, video, src, adLink, ...properties }) => (
   <div {...properties} className={`image-block ${className || ''}`}>

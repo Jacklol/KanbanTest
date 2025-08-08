@@ -1,7 +1,8 @@
-import { Icon } from '@/new-architecture/shared';
 import Input from '@components/input';
 import { px } from '@constants/Px';
 import TypesIcon from '@types/TypesIcon';
+
+import { Icon } from '@/new-architecture/shared';
 
 const SearchInput = ({ value = '', setValue = () => {}, containerStyle = {} }) => (
   <div className="search-input-container" style={containerStyle}>

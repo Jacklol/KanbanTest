@@ -3,11 +3,11 @@ import './styles/input.css';
 import { useState } from 'react';
 import InputMask from 'react-input-mask';
 
+import { Icon } from '@/new-architecture/shared';
 import { TypesIcon } from '@/types/TypesIcon';
 
 import { regexEmail } from '../constants/Component';
 import { px } from '../constants/Px';
-import { Icon } from '@/new-architecture/shared';
 import { InputWithDataPicker } from './input-with-dataPicker';
 
 export const StyledInput = ({

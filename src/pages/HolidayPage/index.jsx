@@ -3,8 +3,9 @@ import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 
-import { HomeAddPopup } from '../../components/home-add-popup';
 import { Icon } from '@/new-architecture/shared';
+
+import { HomeAddPopup } from '../../components/home-add-popup';
 import { px } from '../../constants/Px';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { TypesIcon } from '../../types/TypesIcon';

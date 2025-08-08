@@ -3,6 +3,8 @@ import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+import { Icon } from '@/new-architecture/shared';
+
 import { getEvent } from '../../actions/event';
 import { addAttachment, deleteAttachment } from '../../api/attachment';
 import { getEvent as getEventApi } from '../../api/event';
@@ -14,7 +16,6 @@ import {
   StyledAvatar,
 } from '../../components';
 import { Banner } from '../../components/banner';
-import { Icon } from '@/new-architecture/shared';
 import { StateContext } from '../../components/state-provider';
 import { userObjectData } from '../../constants/Component/user-object';
 import { px } from '../../constants/Px';

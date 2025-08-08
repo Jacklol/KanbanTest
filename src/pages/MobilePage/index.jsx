@@ -1,8 +1,9 @@
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { Main } from '../../components';
 import { Icon } from '@/new-architecture/shared';
+
+import { Main } from '../../components';
 import { mobilePageLinks as mobile } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';

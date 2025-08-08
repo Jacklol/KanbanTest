@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { HomeAddPopup } from '../../components/home-add-popup';
 import { Icon } from '@/new-architecture/shared';
+
+import { HomeAddPopup } from '../../components/home-add-popup';
 import { px } from '../../constants/Px';
 import { CircleButton } from '../../new-architecture/shared';
 import { TypesIcon } from '../../types/TypesIcon';

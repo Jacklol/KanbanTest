@@ -1,8 +1,9 @@
 import { useState } from 'react';
 
+import { Icon } from '@/new-architecture/shared';
+
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from '@/new-architecture/shared';
 
 export const DropdownList = ({ objectDropdownList, index, setActiveIndex, light }) => {
   const [isOpen, setIsOpen] = useState(false);

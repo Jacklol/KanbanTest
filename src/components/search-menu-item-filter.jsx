@@ -11,12 +11,12 @@ import { px } from '@constants/Px';
 import usePosition from '@hooks/usePosition';
 import { filtersSelector } from '@selectors/filters';
 import { TypesIcon } from '@types/TypesIcon';
-import { debounce } from 'lodash';
 import { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { LocationTypes } from '@/new-architecture/booking/constants/types';
+import { debounce } from '@/new-architecture/utils/lodash-functions';
 
 import { Division } from '../new-architecture/profile/offers/components/fishing-menu/components/sector-form/components';
 import { BackButton, CircleButton, Icon, ScrollButtonsContainer } from '../new-architecture/shared';

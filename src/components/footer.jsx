@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { SwiperSlide } from 'swiper/react';
 
+import { Icon } from '@/new-architecture/shared';
+
 import mastercardImage from '../assets/images/payments/mastercard.png';
 import mirImage from '../assets/images/payments/mir.png';
 import mtspayImage from '../assets/images/payments/mtspay.png';
@@ -20,7 +22,6 @@ import { numberPx } from '../new-architecture/utils';
 import { TypesIcon } from '../types/TypesIcon';
 import { FooterDropdown } from './footer-dropdown';
 import { FooterSlider } from './footer-slider';
-import { Icon } from '@/new-architecture/shared';
 
 export const Footer = () => {
   const { pathname } = useLocation();

@@ -3,6 +3,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
+import { Icon } from '@/new-architecture/shared';
+
 import { getCompetitionCabinet } from '../actions/competition';
 import { getEvent } from '../actions/event';
 import { getGuideCabinet } from '../actions/guide/thunks/get-guide-cabinet';
@@ -17,7 +19,6 @@ import { eventSelector } from '../selectors/event';
 import { guideSelector } from '../selectors/guide';
 import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from '@/new-architecture/shared';
 
 export const HeaderWithSearch = ({ setSearchReq, style }) => {
   const dispatch = useDispatch();

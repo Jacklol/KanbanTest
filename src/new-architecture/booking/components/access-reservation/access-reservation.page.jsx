@@ -4,11 +4,11 @@ import { COLORS } from '@colors';
 import { Checkbox } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { isObject } from 'lodash';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
+import { isObject } from '@/new-architecture/utils/lodash-functions';
 import { authActiveIdSelector } from '@/selectors/auth';
 
 import { Icon } from '../../../shared';

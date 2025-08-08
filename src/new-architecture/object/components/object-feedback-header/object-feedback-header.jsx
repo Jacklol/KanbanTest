@@ -1,10 +1,11 @@
 import { useEffect } from 'react';
 import { useLocation,useNavigate } from 'react-router';
 
+import { Icon } from '@/new-architecture/shared';
+
 import { Banner } from '../../../../components/banner';
 import { px } from '../../../../constants/Px';
 import { TypesIcon } from '../../../../types/TypesIcon';
-import { Icon } from '@/new-architecture/shared';
 
 const ObjectFeedbackHeader = ({
     

@@ -1,11 +1,12 @@
 import { COLORS } from '@colors';
-import { Icon } from '@/new-architecture/shared';
 import { AddressLineFormat, GuideTruncate } from '@components/line-component';
 import { useWindowSize } from '@components/line-component/useWndiwSize';
 import { px } from '@constants/Px';
 import { TypesIcon } from '@types/TypesIcon';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
+
+import { Icon } from '@/new-architecture/shared';
 
 export const CardGuide = ({
   className,

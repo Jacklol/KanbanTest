@@ -1,8 +1,9 @@
 import { useContext, useState } from 'react';
 import { useNavigate } from 'react-router';
 
-import { Main } from '../../components';
 import { Icon } from '@/new-architecture/shared';
+
+import { Main } from '../../components';
 import { ItemWithIcon } from '../../components/item-with-icon';
 import { StateContext } from '../../components/state-provider';
 import {

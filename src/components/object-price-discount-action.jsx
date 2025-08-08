@@ -1,7 +1,8 @@
+import { Icon } from '@/new-architecture/shared';
+
 import { data } from '../constants/Component/object-price-discount-action';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from '@/new-architecture/shared';
 
 export const ObjectPriceDiscountAction = ({
   handlePriceDiscountActionChange,

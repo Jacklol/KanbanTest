@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation } from 'react-router';
 
+import { Icon } from '@/new-architecture/shared';
+
 import { addObjectFeedback } from '../../actions/event-review';
 import { Button, FeedbackStar, Main } from '../../components';
-import { Icon } from '@/new-architecture/shared';
 import {
   createFeedbackPageCriterion,
   createFeedbackPageFeedbackButtonIcons,

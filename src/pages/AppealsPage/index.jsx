@@ -1,10 +1,10 @@
 import { Checkbox, Main } from '@components';
-import { Icon } from '@/new-architecture/shared';
 import { appealsPage } from '@constants/Component';
 import { px } from '@constants/Px';
 import { TypesIcon } from '@types/TypesIcon';
 import { useState } from 'react';
 
+import { Icon } from '@/new-architecture/shared';
 import { Button } from '@/new-architecture/shared';
 
 const AppealsPage = () => {

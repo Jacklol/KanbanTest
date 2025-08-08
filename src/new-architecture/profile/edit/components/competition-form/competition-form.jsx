@@ -1,8 +1,8 @@
- 
-import { throttle } from 'lodash';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
+
+import { throttle } from '@/new-architecture/utils/lodash-functions';
 
 import { DatePicker, LoaderComponent } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
@@ -54,7 +54,7 @@ export const CompetitionForm = ({ competition }) => {
     const scrollHandler = throttle(() => {
       setShowClearButton(
         JSON.stringify(getInitialFields(competition)) !== JSON.stringify(fields) &&
-          !(window.scrollY > scrollValue.current && scrollValue.current > 500),
+          !(window.scrollY > scrollValue.current && scrollValue.current > 500)
       );
       scrollValue.current = window.scrollY;
     }, 200);

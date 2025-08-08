@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { QrReader } from 'react-qr-reader';
 import { useNavigate } from 'react-router';
 
@@ -25,7 +25,7 @@ const ScannerPage = () => {
     }
 
     if (error) {
-      console.info(error);
+      console.error(error);
     }
   };
 
@@ -143,11 +143,6 @@ const ScannerPage = () => {
           videoStyle={{ width: px(320), height: px(280), objectFit: 'cover' }}
         />
       )}
-      {/* {error && (
-        <div style={{ color: 'red', textAlign: 'center', padding: '1rem' }}>
-          Нет доступа к камере. Проверьте разрешения в настройках браузера.
-        </div>
-      )} */}
     </div>
   );
 };

@@ -1,5 +1,6 @@
-import { px } from '../constants/Px';
 import { Icon } from '@/new-architecture/shared';
+
+import { px } from '../constants/Px';
 
 export const SettingProfileTitles = ({
   gap,

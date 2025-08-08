@@ -2,11 +2,12 @@ import { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
+import { Icon } from '@/new-architecture/shared';
+
 import { getProfile } from '../../actions/profile';
 import ad2Image from '../../assets/images/ad-2.png';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
 import { Banner } from '../../components/banner';
-import { Icon } from '@/new-architecture/shared';
 import { StateContext } from '../../components/state-provider';
 import { UserProfilePageMenuOptions, UserProfilePageOptions } from '../../constants/Component';
 import { addLeadingZeros } from '../../constants/Function';

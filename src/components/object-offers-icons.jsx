@@ -1,7 +1,7 @@
+import { Icon } from '@/new-architecture/shared';
 import { TypesIcon } from '@/types/TypesIcon';
 
 import { px } from '../constants/Px';
-import { Icon } from '@/new-architecture/shared';
 
 export const ObjectOffersIcons = ({ icons }) => (
   <div style={{ gap: px(8) }} className="flex items-center justify-center">

@@ -7,9 +7,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
+import { Icon } from '@/new-architecture/shared';
+
 import { ClubCardViewModal } from '../new-architecture/shared/modal';
 import { Banner } from './banner';
-import { Icon } from '@/new-architecture/shared';
 import { LoaderComponent } from './loader';
 import { Modal } from './portals';
 import { Slider } from './slider';

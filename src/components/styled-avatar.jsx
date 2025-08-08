@@ -3,6 +3,7 @@ import Cropper from 'react-easy-crop';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
+import { Icon } from '@/new-architecture/shared';
 import DemandPage from '@/pages/DemandPage';
 
 import { addAttachment, updateAttachment } from '../actions/attachment';
@@ -13,7 +14,6 @@ import getCroppedImg from '../constants/Images';
 import { numberPx, px } from '../constants/Px';
 import { CircleButton } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from '@/new-architecture/shared';
 import { StateContext } from './state-provider';
 
 // Container

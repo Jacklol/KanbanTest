@@ -1,14 +1,14 @@
 import { COLORS } from '@colors';
-import { Icon } from '@/new-architecture/shared';
 import { px } from '@constants/Px';
 import { TypesIcon } from '@types/TypesIcon';
-import { debounce } from 'lodash';
 import { useEffect, useRef, useState } from 'react';
 import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch';
 import { Autoplay, Navigation, Pagination, Zoom } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
+import { Icon } from '@/new-architecture/shared';
 import { Modal } from '@/new-architecture/shared';
+import { debounce } from '@/new-architecture/utils/lodash-functions';
 
 export const SliderModal = ({ open, onClose, loop = false, images = [] }) => {
   const [isLandscape, setIsLandscape] = useState(false);

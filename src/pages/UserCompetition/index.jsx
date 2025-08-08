@@ -2,6 +2,8 @@ import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+import { Icon } from '@/new-architecture/shared';
+
 import { getCompetitionCabinet } from '../../actions/competition/thunks';
 import {
   addCompetitionAttachment,
@@ -17,7 +19,6 @@ import {
 } from '../../components';
 import { Banner } from '../../components/banner';
 import { DraggableModal } from '../../components/draggable-modal';
-import { Icon } from '@/new-architecture/shared';
 import { StateContext } from '../../components/state-provider';
 import { userCompetitionData } from '../../constants/Component/user-competition';
 import { addLeadingZeros } from '../../constants/Function';
