@@ -3,13 +3,13 @@ import { useSelector } from 'react-redux';
 
 import { Button } from '@/components';
 import EventsCards from '@/components/events-cards';
+import { Icon } from '@/new-architecture/shared';
 import COLORS from '@/new-architecture/theme/colors';
 import { px } from '@/new-architecture/utils';
 import { listOfCompetitionsSelector } from '@/selectors/competition';
 import { cardsSelector } from '@/selectors/event';
 import { listOfGuidesSelector } from '@/selectors/guide';
 import TypesIcon from '@/types/TypesIcon';
-import { Icon } from '@/new-architecture/shared';
 
 const EventsCardSection = () => {
   const cards = useSelector(cardsSelector);
