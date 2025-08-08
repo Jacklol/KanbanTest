@@ -1,75 +1,87 @@
+import React, { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 
 import { StateProvider } from '../components';
 import { routes } from '../constants/Routes';
-import { BookingStack } from '../new-architecture/booking/booking.stack';
-import { CompetitionStack } from '../new-architecture/competition';
-import { GuideStack } from '../new-architecture/guide/guide.stack';
-import { ObjectStack } from '../new-architecture/object';
-import { ProfileStack } from '../new-architecture/profile';
-import { AboutPage } from './AboutPage';
-import { AddAdministratorPage } from './AddAdministratorPage';
-import { AddCardPage } from './AddCardPage';
-import { AddCodePage } from './AddCodePage';
-import { AddEmailPage } from './AddEmailPage';
-import { AddLoyalCardPage } from './AddLoyalCardPage';
-import { AppealsPage } from './AppealsPage';
-import { BlockedPage } from './BlockedPage';
-import { BlockTheAccountPage } from './BlockTheAccountPage';
-import { CardsTypesProfilePage } from './CardsTypesProfilePage';
-import { CardsTypesPage } from './CardTypesPage';
-import { CashPage } from './CashPage';
-import { ChangePhonePage } from './ChangePhonePage';
-import { ChatWithSupport } from './ChatWithSupport';
-import { ClubCardsPage } from './ClubCardsPage';
-import { CookiesPage } from './CookiesPage';
-import { DeleteAccountPage } from './DeleteAccountPage';
-import { DemandPage } from './DemandPage';
-import { ExtractBookingPage } from './ExtractBookingPage';
-import { ExtractOfferPage } from './ExtractOfferPage';
-import { ExtractStatisticsPage } from './ExtractStatisticsPage';
-import { FaceIdPage } from './FaceIdPage';
-import { FavouritesPage } from './FavouritesPage';
-import { FeedbackPage } from './FeedbackPage';
-import { FilterPage } from './FilterPage';
-import { FinanceMainPage } from './FinanceMainPage';
-import { History } from './History';
-import { HolidayPage } from './HolidayPage';
 import { HomePage } from './HomePage';
-import { ItemFilterPage } from './ItemFilterPage';
-import { LoginPage } from './LoginPage';
-import { MapPage } from './MapPage';
-import { MobilePage } from './MobilePage';
-import { Notification } from './Notification';
-import { NotificationDevices } from './Notification-devices';
-import { NotificationDevicesList } from './NotificationDevicesList';
-import { NotificationPushCodes } from './NotificationPushCodes';
-import { NotificationSendingTime } from './NotificationSendingTime';
-import { NotificationsPage } from './NotificationsPage';
-import { ObjectCreateFeedbackPage } from './ObjectCreateFeedbackPage';
-import { ObjectNewsPage } from './ObjectNewsPage';
-import { OfUsePage } from './OfUsePage';
-import { OpenSoonPage } from './OpenSoonPage';
-import { PreferencesPage } from './PreferencesPage';
-import { PresentCardPage } from './PresentCardPage';
-import { PrivacyPage } from './PrivacyPage';
-import { RegistrationObjectPage } from './RegistrationObjectPage';
-import { RegistrationPage } from './RegistrationPage';
+const AboutPage = lazy(() => import('./AboutPage'));
+const AddAdministratorPage = lazy(() => import('./AddAdministratorPage'));
+const AddCardPage = lazy(() => import('./AddCardPage'));
+const AddCodePage = lazy(() => import('./AddCodePage'));
+const AddEmailPage = lazy(() => import('./AddEmailPage'));
+const AddLoyalCardPage = lazy(() => import('./AddLoyalCardPage'));
+const AppealsPage = lazy(() => import('./AppealsPage'));
+const BlockedPage = lazy(() => import('./BlockedPage'));
+const BlockTheAccountPage = lazy(() => import('./BlockTheAccountPage'));
+const CardsTypesProfilePage = lazy(() => import('./CardsTypesProfilePage'));
+const CardsTypesPage = lazy(() => import('./CardTypesPage'));
+const CashPage = lazy(() => import('./CashPage'));
+const ChangePhonePage = lazy(() => import('./ChangePhonePage'));
+const ChatWithSupport = lazy(() => import('./ChatWithSupport'));
+const ClubCardsPage = lazy(() => import('./ClubCardsPage'));
+const CookiesPage = lazy(() => import('./CookiesPage'));
+const DeleteAccountPage = lazy(() => import('./DeleteAccountPage'));
+const DemandPage = lazy(() => import('./DemandPage'));
+const ExtractBookingPage = lazy(() => import('./ExtractBookingPage'));
+const ExtractOfferPage = lazy(() => import('./ExtractOfferPage'));
+const ExtractStatisticsPage = lazy(() => import('./ExtractStatisticsPage'));
+const FaceIdPage = lazy(() => import('./FaceIdPage'));
+const FavouritesPage = lazy(() => import('./FavouritesPage'));
+const FeedbackPage = lazy(() => import('./FeedbackPage'));
+const FilterPage = lazy(() => import('./FilterPage'));
+const FinanceMainPage = lazy(() => import('./FinanceMainPage'));
+const History = lazy(() => import('./History'));
+const HolidayPage = lazy(() => import('./HolidayPage'));
+const ItemFilterPage = lazy(() => import('./ItemFilterPage'));
+const LoginPage = lazy(() => import('./LoginPage'));
+const MapPage = lazy(() => import('./MapPage'));
+const MobilePage = lazy(() => import('./MobilePage'));
+const Notification = lazy(() => import('./Notification'));
+const NotificationDevices = lazy(() => import('./Notification-devices'));
+const NotificationDevicesList = lazy(() => import('./NotificationDevicesList'));
+const NotificationPushCodes = lazy(() => import('./NotificationPushCodes'));
+const NotificationSendingTime = lazy(() => import('./NotificationSendingTime'));
+const NotificationsPage = lazy(() => import('./NotificationsPage'));
+const ObjectCreateFeedbackPage = lazy(() => import('./ObjectCreateFeedbackPage'));
+const ObjectNewsPage = lazy(() => import('./ObjectNewsPage'));
+const OfUsePage = lazy(() => import('./OfUsePage'));
+const OpenSoonPage = lazy(() => import('./OpenSoonPage'));
+const PreferencesPage = lazy(() => import('./PreferencesPage'));
+const PresentCardPage = lazy(() => import('./PresentCardPage'));
+const PrivacyPage = lazy(() => import('./PrivacyPage'));
+const RegistrationObjectPage = lazy(() => import('./RegistrationObjectPage'));
+const RegistrationPage = lazy(() => import('./RegistrationPage'));
 import { RootRouter } from './RootRouter';
-import { RssNewsPage } from './RssNewsPage';
-import { RssProductsPage } from './RssProductsPage';
-import ScannerPage from './ScannerPage';
-import { SchemaPage } from './SchemaPage';
+const RssNewsPage = lazy(() => import('./RssNewsPage'));
+const RssProductsPage = lazy(() => import('./RssProductsPage'));
+const ScannerPage = lazy(() => import('./ScannerPage'));
+const SchemaPage = lazy(() => import('./SchemaPage'));
 import { SelectProfile } from './SelectProfilePage';
-import { SliderPage } from './SliderPage';
-import { SMSPage } from './SMSPage';
-import { SortPage } from './SortPage';
-import { StatisticPage } from './StatisticPage';
-import { TermsAndConditionsPage } from './TermsAndConditionsPage';
-import { Test } from './Test';
-import { TransferPage } from './TransferPage';
-import { UserAccount } from './UserAccount';
-import { VerifyFaceIdPage } from './VerifyFaceIdPage';
+const SliderPage = lazy(() => import('./SliderPage'));
+const SMSPage = lazy(() => import('./SMSPage'));
+const SortPage = lazy(() => import('./SortPage'));
+const StatisticPage = lazy(() => import('./StatisticPage'));
+const TermsAndConditionsPage = lazy(() => import('./TermsAndConditionsPage'));
+const Test = lazy(() => import('./Test'));
+const TransferPage = lazy(() => import('./TransferPage'));
+const UserAccount = lazy(() => import('./UserAccount'));
+const VerifyFaceIdPage = lazy(() => import('./VerifyFaceIdPage'));
+
+const BookingStack = lazy(() =>
+  import('../new-architecture/booking/booking.stack').then(module => ({ default: module.BookingStack }))
+);
+const CompetitionStack = lazy(() =>
+  import('../new-architecture/competition').then(module => ({ default: module.CompetitionStack }))
+);
+const GuideStack = lazy(() =>
+  import('../new-architecture/guide/guide.stack').then(module => ({ default: module.GuideStack }))
+);
+const ObjectStack = lazy(() =>
+  import('../new-architecture/object').then(module => ({ default: module.ObjectStack }))
+);
+const ProfileStack = lazy(() =>
+  import('../new-architecture/profile').then(module => ({ default: module.ProfileStack }))
+);
 
 export const Router = () => (
   <StateProvider>
@@ -100,10 +112,7 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      <Route
-        path={routes.termsAndConditions}
-        element={ <TermsAndConditionsPage /> }
-      />
+      <Route path={routes.termsAndConditions} element={<TermsAndConditionsPage />} />
       <Route
         path={routes.rssNews}
         element={
@@ -477,10 +486,12 @@ export const Router = () => (
       <Route path={routes.privacy} element={<PrivacyPage />} />
       <Route path={routes.cookies} element={<CookiesPage />} />
     </Routes>
-    <ProfileStack />
-    <ObjectStack />
-    <CompetitionStack />
-    <GuideStack />
-    <BookingStack />
+    <Suspense fallback={null}>
+      <ProfileStack />
+      <ObjectStack />
+      <CompetitionStack />
+      <GuideStack />
+      <BookingStack />
+    </Suspense>
   </StateProvider>
 );
