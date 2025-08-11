@@ -8,9 +8,28 @@ import { Search } from '@components/search';
 import { authActiveType } from '@selectors/auth';
 import { TypesIcon } from '@types/TypesIcon';
 import { numberPx, px } from '@utils';
-import { areIntervalsOverlapping, differenceInDays, format, formatISO } from 'date-fns';
+import {
+  addHours,
+  areIntervalsOverlapping,
+  differenceInDays,
+  differenceInMinutes,
+  format,
+  formatISO,
+  getHours,
+  getMinutes,
+  getSeconds,
+  isAfter,
+  isBefore,
+  isSameDay,
+  isValid,
+  parseISO,
+  setHours,
+  setMilliseconds,
+  setMinutes,
+  setSeconds,
+  startOfDay,
+} from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
-import moment from 'moment';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useMatch, useNavigate } from 'react-router';
@@ -347,15 +366,13 @@ export const SectorSelection = () => {
               const counterDaysDifference = differenceInDays(endDate, startDate);
 
               if (filterData?.seletedTariff?.type === PeriodType.TWHOUR) {
-                const momentStartDate = moment(startDate);
-                const momentEndDate = moment(endDate);
-                const hoursAreEqual = momentStartDate.get('hour') === momentEndDate.get('hour');
-                const minutesAreEqual =
-                  momentStartDate.get('minute') === momentEndDate.get('minute');
-                const secondsAreEqual =
-                  momentStartDate.get('second') === momentEndDate.get('second');
+                const dateStart = typeof startDate === 'string' ? parseISO(startDate) : startDate;
+                const dateEnd = typeof endDate === 'string' ? parseISO(endDate) : endDate;
+                const hoursAreEqual = getHours(dateStart) === getHours(dateEnd);
+                const minutesAreEqual = getMinutes(dateStart) === getMinutes(dateEnd);
+                const secondsAreEqual = getSeconds(dateStart) === getSeconds(dateEnd);
                 const timeIsEqual = hoursAreEqual && minutesAreEqual && secondsAreEqual;
-                const daysDifference = momentEndDate.diff(moment(momentStartDate), 'days');
+                const daysDifference = differenceInDays(dateEnd, dateStart);
                 if (timeIsEqual) return daysDifference;
                 return daysDifference + 1;
               }
@@ -590,44 +607,55 @@ export const SectorSelection = () => {
                   sectors = [];
                   const splitInterval = (start, end, step) => {
                     const result = [];
-                    let startMoment = moment(start, FORMAT_TIME);
-                    let endMoment = moment(end, FORMAT_TIME);
-                    if (startMoment.isAfter(endMoment)) {
-                      [startMoment, endMoment] = [endMoment, startMoment];
+                    // Parse time in format 'HH:mm' or 'HH:mm:ss'
+                    const parseTime = t => {
+                      const [h, m = '0', s = '0'] = t.split(':');
+                      const d = new Date();
+                      d.setHours(Number(h), Number(m), Number(s), 0);
+                      return d;
+                    };
+                    let startTime = parseTime(start);
+                    let endTime = parseTime(end);
+                    // If start > end, swap
+                    if (isAfter(startTime, endTime)) {
+                      [startTime, endTime] = [endTime, startTime];
                     }
                     if (start === end) {
-                      const startMomentHours = startMoment.get('hours');
-                      const previousHour = startMomentHours === 0 ? 23 : startMomentHours - 1;
-                      endMoment.set('hours', previousHour).set('minutes', 59);
+                      const startHours = startTime.getHours();
+                      const previousHour = startHours === 0 ? 23 : startHours - 1;
+                      endTime.setHours(previousHour, 59, 0, 0);
                     }
-
+                    // Determine if today
                     const selectedDate = calendarData.startDate
-                      ? moment(calendarData.startDate).startOf('day')
-                      : moment().startOf('day');
-                    const isToday = selectedDate.isSame(moment().startOf('day'), 'day');
-                    const currentTime = moment();
-
-                    if (!startMoment.isValid() || !endMoment.isValid()) {
+                      ? startOfDay(
+                          typeof calendarData.startDate === 'string'
+                            ? parseISO(calendarData.startDate)
+                            : calendarData.startDate
+                        )
+                      : startOfDay(new Date());
+                    const isToday = isSameDay(selectedDate, startOfDay(new Date()));
+                    const currentTime = new Date();
+                    if (!isValid(startTime) || !isValid(endTime)) {
                       return result;
                     }
-
-                    for (let m = startMoment; m.isBefore(endMoment); m.add(step, 'hours')) {
-                      const nextMoment = m.clone().add(step, 'hours');
-
+                    let m = new Date(startTime);
+                    while (isBefore(m, endTime)) {
+                      const nextM = addHours(m, step);
                       if (isToday) {
-                        const minutesUntilInterval = m.diff(currentTime, 'minutes');
+                        const minutesUntilInterval = differenceInMinutes(m, currentTime);
                         if (minutesUntilInterval >= 60) {
                           result.push({
-                            start: m.format(FORMAT_TIME),
-                            end: nextMoment.format(FORMAT_TIME),
+                            start: format(m, FORMAT_TIME),
+                            end: format(nextM, FORMAT_TIME),
                           });
                         }
                       } else {
                         result.push({
-                          start: m.format(FORMAT_TIME),
-                          end: nextMoment.format(FORMAT_TIME),
+                          start: format(m, FORMAT_TIME),
+                          end: format(nextM, FORMAT_TIME),
                         });
                       }
+                      m = nextM;
                     }
                     return result;
                   };
@@ -642,21 +670,24 @@ export const SectorSelection = () => {
                     const { start, end } = item;
                     const hour = start.slice(0, 2);
                     const nextHour = (+hour + 1).toString();
-                    const currentTimeStartWithHourInterval = moment(calendarData.startDate);
-                    currentTimeStartWithHourInterval.set({
-                      hour,
-                      minutes: '00',
-                      seconds: '00',
-                    });
-                    const currentTimeEndWithHourInterval = moment(calendarData.startDate);
-                    currentTimeEndWithHourInterval.set({
-                      hour: nextHour,
-                      minutes: '00',
-                      seconds: '00',
-                    });
+                    // Set hour intervals for the selected date
+                    const baseDate =
+                      typeof calendarData.startDate === 'string'
+                        ? parseISO(calendarData.startDate)
+                        : calendarData.startDate;
+                    // Set start time
+                    let currentTimeStartWithHourInterval = setMilliseconds(
+                      setSeconds(setMinutes(setHours(new Date(baseDate), Number(hour)), 0), 0),
+                      0
+                    );
+                    // Set end time
+                    let currentTimeEndWithHourInterval = setMilliseconds(
+                      setSeconds(setMinutes(setHours(new Date(baseDate), Number(nextHour)), 0), 0),
+                      0
+                    );
                     const hourDate = {
-                      startDate: currentTimeStartWithHourInterval.toDate(),
-                      endDate: currentTimeEndWithHourInterval.toDate(),
+                      startDate: currentTimeStartWithHourInterval,
+                      endDate: currentTimeEndWithHourInterval,
                     };
                     const { cost: objectDiscountForCurrentHour } = parsePromotionsAndDiscounts(
                       hourDate,
@@ -804,8 +835,12 @@ export const SectorSelection = () => {
             reservedStatus !== 'CANCELLED' &&
             reservedStatus !== 'REJECTED'
           ) {
-            const reservedStartDateParsed = moment(reservedStartDate);
-            const reservedEndDateParsed = moment(reservedEndDate);
+            const reservedStartDateParsed =
+              typeof reservedStartDate === 'string'
+                ? parseISO(reservedStartDate)
+                : reservedStartDate;
+            const reservedEndDateParsed =
+              typeof reservedEndDate === 'string' ? parseISO(reservedEndDate) : reservedEndDate;
             return areIntervalsOverlapping(
               {
                 start: reservedStartDateParsed,
@@ -914,8 +949,17 @@ export const SectorSelection = () => {
 
   const getReservationItem = array =>
     array?.map(item => {
-      const FORMAT_DATA = 'ddd MMM DD YYYY HH:mm:ss';
-
+      // FORMAT_DATA for date-fns: 'eee MMM dd yyyy HH:mm:ss'
+      const FORMAT_DATA = 'eee MMM dd yyyy HH:mm:ss';
+      const parseDate = d => {
+        // If string and ends with Z, remove Z (to be compatible with local time)
+        if (typeof d === 'string') {
+          let str = d.endsWith('Z') ? d.slice(0, -1) : d;
+          // Try to parse as ISO, fallback to Date
+          return parseISO(str);
+        }
+        return d;
+      };
       return {
         id: item?.id,
         ...(item?.subType && {
@@ -934,8 +978,8 @@ export const SectorSelection = () => {
           isFreeZoneOrIsIce: item?.isFreeZoneOrIsIce,
         }),
         // slice (0, -1) is converting date to GMT+0
-        startDate: new Date(moment(item.startDate?.slice(0, -1)).format(FORMAT_DATA)),
-        endDate: new Date(moment(item.endDate?.slice(0, -1)).format(FORMAT_DATA)),
+        startDate: parseDate(item.startDate?.slice(0, -1)),
+        endDate: parseDate(item.endDate?.slice(0, -1)),
         isSportOrPausePage:
           pauseSportPageType === LocationTypes.SPORT || pauseSportPageType === LocationTypes.PAUSE,
         isSportOrPause:
@@ -969,8 +1013,8 @@ export const SectorSelection = () => {
               setShowButtonSportPauseForOwner({
                 type: ReservetionsTypes.PAUSE,
                 id: item?.id,
-                startDate: new Date(moment(item.startDate).format(FORMAT_DATA)),
-                endDate: new Date(moment(item.endDate).format(FORMAT_DATA)),
+                startDate: parseDate(item.startDate),
+                endDate: parseDate(item.endDate),
                 firstDay: item.firstDay || false,
                 lastDay: item.lastDay || false,
                 competitionId: null,
@@ -981,8 +1025,8 @@ export const SectorSelection = () => {
               setShowButtonSportPauseForOwner({
                 type: ReservetionsTypes.SPORT,
                 id: item?.id,
-                startDate: new Date(moment(item.startDate).format(FORMAT_DATA)),
-                endDate: new Date(moment(item.endDate).format(FORMAT_DATA)),
+                startDate: parseDate(item.startDate),
+                endDate: parseDate(item.endDate),
                 firstDay: item.firstDay || false,
                 lastDay: item.lastDay || false,
                 competitionId: item?.competition?.id || null,
@@ -1071,26 +1115,44 @@ export const SectorSelection = () => {
   ]);
 
   const reservationsOnSelectedDate = useMemo(() => {
-    const calendarDataStartMinimumTime = moment(calendarData.startDate)
-      .set({
-        hours: 0,
-        minutes: 0,
-        seconds: 0,
-        milliseconds: 0,
-      })
-      .toDate();
-
-    const calendarDataEndMaximumTime = moment(calendarData.endDate)
-      .set({
-        hours: 23,
-        minutes: 59,
-        seconds: 59,
-        millisecond: 999,
-      })
-      .toDate();
+    // Set start of day and end of day for the selected dates
+    const startDate =
+      calendarData.startDate &&
+      setMilliseconds(
+        setSeconds(
+          setMinutes(
+            setHours(
+              typeof calendarData.startDate === 'string'
+                ? parseISO(calendarData.startDate)
+                : calendarData.startDate,
+              0
+            ),
+            0
+          ),
+          0
+        ),
+        0
+      );
+    const endDate =
+      calendarData.endDate &&
+      setMilliseconds(
+        setSeconds(
+          setMinutes(
+            setHours(
+              typeof calendarData.endDate === 'string'
+                ? parseISO(calendarData.endDate)
+                : calendarData.endDate,
+              23
+            ),
+            59
+          ),
+          59
+        ),
+        999
+      );
     return reservations.filter(reservation =>
       areIntervalsOverlapping(
-        { start: calendarDataStartMinimumTime, end: calendarDataEndMaximumTime },
+        { start: startDate, end: endDate },
         { start: reservation.startDate, end: reservation.endDate }
       )
     );
@@ -1109,8 +1171,14 @@ export const SectorSelection = () => {
 
     const { startDate, endDate } = calendarData;
     const selectedCalendarPeriod = {
-      start: moment(startDate).set('hours', sectorTimeStart).toDate(),
-      end: moment(endDate).set('hours', sectorTimeEnd).set('minutes', '00').toDate(),
+      start: setHours(
+        setMinutes(typeof startDate === 'string' ? parseISO(startDate) : startDate, 0),
+        sectorTimeStart
+      ),
+      end: setHours(
+        setMinutes(typeof endDate === 'string' ? parseISO(endDate) : endDate, 0),
+        sectorTimeEnd
+      ),
     };
 
     const isTimeAlreadyReserved =
@@ -1777,7 +1845,7 @@ export const SectorSelection = () => {
       /**
        * guestsCount = counterService
        */
-      guestsCount: counterService > 1 ? counterService : counterGuests ?? 1,
+      guestsCount: counterService > 1 ? counterService : (counterGuests ?? 1),
       helpersCount: counterHelpers ?? 0,
       isCaught: isCaughtValue ?? false,
       isWithoutNorm: withoutNorm ?? false,

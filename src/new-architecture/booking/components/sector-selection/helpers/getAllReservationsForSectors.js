@@ -1,4 +1,4 @@
-import moment from 'moment';
+import { differenceInMinutes, parseISO } from 'date-fns';
 
 import {
   addGapForHourTariff,
@@ -27,7 +27,7 @@ const getReservationsForSector = (
     if (
       item.status === ReservationStatus.CONFIRMED ||
       (item.status === ReservationStatus.PENDING &&
-        moment(Date.now()).diff(item?.createdAt) / 1000 / 60 <= 15)
+        differenceInMinutes(Date.now(), parseISO(item?.createdAt)) <= 15)
     ) {
       return item?.sections?.some(section => section?.number === sector?.number);
     }

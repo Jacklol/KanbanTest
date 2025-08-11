@@ -4,10 +4,12 @@ import {
   eachDayOfInterval,
   getDay,
   getOverlappingDaysInIntervals,
+  isEqual,
   isWithinInterval,
+  parseISO,
+  startOfDay,
 } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
-import moment from 'moment/moment';
 
 import { LocationTypes, PeriodType } from '@/new-architecture/booking/constants/types';
 
@@ -72,17 +74,19 @@ const getWeekendIntervals = (startDate, endDate, weekendDays) => {
   return weekendDaysCount;
 };
 
+const toDate = d => (d instanceof Date ? d : typeof d === 'string' ? parseISO(d) : new Date(d));
+
 const isSelectedSingleDay = (startDate, endDate) => {
-  const compareStartDate = moment(startDate).startOf('day').toString();
-  const compareEndDate = moment(endDate).startOf('day').toString();
-  return compareStartDate === compareEndDate;
+  const compareStartDate = startOfDay(toDate(startDate));
+  const compareEndDate = startOfDay(toDate(endDate));
+  return isEqual(compareStartDate, compareEndDate);
 };
 
 const parsePromotionEndDate = (endDate, selectedTariffType) => {
-  let resultDate = endDate;
-  // Если выбранный тариф сутки\ночь, то если выбрана дата с 16 по 17, а акция\скидка заканчивается 16, то все равно необходимо применять акцию\скидку
+  let resultDate = endDate instanceof Date ? endDate : toDate(endDate);
+  // Если выбранный тариф сутки/ночь, то если выбрана дата с 16 по 17, а акция/скидка заканчивается 16, то всё равно необходимо применять акцию/скидку
   if (selectedTariffType === PeriodType.TWHOUR || selectedTariffType === PeriodType.NIGHT) {
-    resultDate = moment(endDate).add(1, 'day').toString();
+    resultDate = addDays(resultDate, 1);
   }
   return resultDate;
 };
@@ -108,8 +112,8 @@ const getDaysInPromotionCountHelper = (
   );
   const isStartOfSelectedPeriodInPromotion = isWithinInterval(startDate, promotionInterval);
   const isEndOfSelectedPeriodInPromotion = isWithinInterval(endDate, promotionInterval);
-  const isEndOfSelectedPeriodIsEndOfPromotion = parsedPromotionEndDate === endDate;
-  const isStartOfSelectedPeriodIsEndOfPromotion = parsedPromotionEndDate === startDate;
+  const isEndOfSelectedPeriodIsEndOfPromotion = isEqual(parsedPromotionEndDate, endDate);
+  const isStartOfSelectedPeriodIsEndOfPromotion = isEqual(parsedPromotionEndDate, startDate);
 
   if (isStartOfSelectedPeriodInPromotion && isEndOfSelectedPeriodInPromotion) {
     weekendDaysCount = getWeekendIntervals(startDate, endDate, weekendDays);
@@ -154,19 +158,19 @@ const getDaysInPromotionCount = (
 ) => {
   const { startDate, endDate } = calendarData;
   const { periodStart, periodEnd, objectPeriodStart, objectperiodEnd } = promotions;
-  let compareStartDate = startDate;
-  let compareEndDate = endDate;
+  let compareStartDate = startDate instanceof Date ? startDate : toDate(startDate);
+  let compareEndDate = endDate instanceof Date ? endDate : toDate(endDate);
   let comparePeriodStart = toZonedTime(periodStart, timeZone);
   let comparePeriodEnd = toZonedTime(periodEnd, timeZone);
   let compareObjectPeriodStart = toZonedTime(objectPeriodStart, timeZone);
   let compareObjectPeriodEnd = toZonedTime(objectperiodEnd, timeZone);
   if (selectedTariffType !== PeriodType.HOUR) {
-    compareStartDate = moment(startDate).startOf('day').toString();
-    compareEndDate = moment(compareEndDate).startOf('day').toString();
-    comparePeriodStart = moment(comparePeriodStart).startOf('day').toString();
-    comparePeriodEnd = moment(comparePeriodEnd).startOf('day').toString();
-    compareObjectPeriodStart = moment(compareObjectPeriodStart).startOf('day').toString();
-    compareObjectPeriodEnd = moment(compareObjectPeriodEnd).startOf('day').toString();
+    compareStartDate = startOfDay(compareStartDate);
+    compareEndDate = startOfDay(compareEndDate);
+    comparePeriodStart = startOfDay(comparePeriodStart);
+    comparePeriodEnd = startOfDay(comparePeriodEnd);
+    compareObjectPeriodStart = startOfDay(compareObjectPeriodStart);
+    compareObjectPeriodEnd = startOfDay(compareObjectPeriodEnd);
   }
   const tariffDaysInPromotion = getDaysInPromotionCountHelper(
     compareStartDate,

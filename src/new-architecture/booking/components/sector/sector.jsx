@@ -1,9 +1,8 @@
 import COLORS from '@colors';
 import { getTariffPromotion } from '@helpers/booking/promotions';
 import { px } from '@utils';
-import { areIntervalsOverlapping } from 'date-fns';
+import { areIntervalsOverlapping, parseISO, startOfDay } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
-import moment from 'moment';
 import { useEffect, useMemo, useState } from 'react';
 
 import { isServiceOrRestSelected } from '@/new-architecture/booking/components/sector-selection/helpers/pricesAndSalesHelper';
@@ -82,18 +81,18 @@ export const Sector = ({
       const { timeZone } = selectedLocation;
       const currentPromotion = selectedSection?.rates?.find(rate => rate.type === selectedRange);
       const { periodStart, periodEnd, objectPeriodStart, objectperiodEnd } = currentPromotion || {};
-      const compareStartDate = moment(startDate).startOf('day').toString();
-      const compareEndDate = moment(endDate).startOf('day').toString();
-      const comparePeriodStart = moment(toZonedTime(periodStart, timeZone))
-        .startOf('day')
-        .toString();
-      const comparePeriodEnd = moment(toZonedTime(periodEnd, timeZone)).startOf('day').toString();
-      const compareObjectPeriodStart = moment(toZonedTime(objectPeriodStart, timeZone))
-        .startOf('day')
-        .toString();
-      const compareObjectPeriodEnd = moment(toZonedTime(objectperiodEnd, timeZone))
-        .startOf('day')
-        .toString();
+
+      const toDate = d =>
+        d instanceof Date ? d : typeof d === 'string' ? parseISO(d) : new Date(d);
+
+      const compareStartDate = startOfDay(toDate(startDate));
+      const compareEndDate = endDate ? startOfDay(toDate(endDate)) : null;
+
+      const comparePeriodStart = startOfDay(toZonedTime(periodStart, timeZone));
+      const comparePeriodEnd = startOfDay(toZonedTime(periodEnd, timeZone));
+      const compareObjectPeriodStart = startOfDay(toZonedTime(objectPeriodStart, timeZone));
+      const compareObjectPeriodEnd = startOfDay(toZonedTime(objectperiodEnd, timeZone));
+
       const promotionInterval = { start: comparePeriodStart, end: comparePeriodEnd };
       const isPromotionActiveNow = areIntervalsOverlapping(
         {
@@ -103,6 +102,7 @@ export const Sector = ({
         promotionInterval,
         { inclusive: isDayTariff }
       );
+
       const objectPromotionInterval = {
         start: compareObjectPeriodStart,
         end: compareObjectPeriodEnd,

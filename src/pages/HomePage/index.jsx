@@ -34,32 +34,6 @@ const VideoModal = lazy(() => import('./VideoModal'));
 const WrappedUpArrow = lazy(() => import('./WrappedUpArrow'));
 const YouTubeFrameOverlay = lazy(() => import('./YouTubeFrameOverlay'));
 
-const LazyOnViewport = ({ children, rootMargin = '200px' }) => {
-  const ref = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    if (isVisible) return;
-    const node = ref.current;
-    if (!node) return;
-    const obs = new window.IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-            obs.disconnect();
-          }
-        });
-      },
-      { root: null, rootMargin, threshold: 0.01 }
-    );
-    obs.observe(node);
-    return () => obs.disconnect();
-  }, [isVisible, rootMargin]);
-
-  return <div ref={ref}>{isVisible ? children : null}</div>;
-};
-
 const HomePage = () => {
   const { hash } = useLocation();
 
@@ -198,52 +172,38 @@ const HomePage = () => {
               setShowFrame={setShowFrame}
             />
             <Suspense fallback={null}>
-              <LazyOnViewport>
-                <EventsCardSection />
-              </LazyOnViewport>
+              <EventsCardSection />
             </Suspense>
             <Suspense fallback={null}>
-              <LazyOnViewport>
-                <BlocksGridSection
-                  blocks={block}
-                  setShowVideo={setShowVideo}
-                  setVideoLink={setVideoLink}
-                  setShowFrame={setShowFrame}
-                />
-              </LazyOnViewport>
+              <BlocksGridSection
+                blocks={block}
+                setShowVideo={setShowVideo}
+                setVideoLink={setVideoLink}
+                setShowFrame={setShowFrame}
+              />
             </Suspense>
             <Suspense fallback={null}>
-              <LazyOnViewport>
-                <AdBannerSection />
-              </LazyOnViewport>
+              <AdBannerSection />
             </Suspense>
             <Suspense fallback={null}>
-              <LazyOnViewport>
-                <NewsletterSection
-                  formTitle={newsletter.title}
-                  formSubtitle={newsletter.subtitle}
-                  onSubscribe={email => dispatch(addSubscription({ email }))}
-                />
-              </LazyOnViewport>
+              <NewsletterSection
+                formTitle={newsletter.title}
+                formSubtitle={newsletter.subtitle}
+                onSubscribe={email => dispatch(addSubscription({ email }))}
+              />
             </Suspense>
             <Suspense fallback={null}>
-              <LazyOnViewport>
-                <BottomAdSection />
-              </LazyOnViewport>
+              <BottomAdSection />
             </Suspense>
           </main>
           <Suspense fallback={null}>
             <Footer />
           </Suspense>
           <Suspense fallback={null}>
-            <LazyOnViewport>
-              <WrappedUpArrow />
-            </LazyOnViewport>
+            <WrappedUpArrow />
           </Suspense>
           <Suspense fallback={null}>
-            <LazyOnViewport>
-              <FloatingActions />
-            </LazyOnViewport>
+            <FloatingActions />
           </Suspense>
 
           <Suspense fallback={null}>

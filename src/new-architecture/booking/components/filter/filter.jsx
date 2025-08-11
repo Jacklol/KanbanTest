@@ -7,9 +7,8 @@ import {
 } from '@helpers/booking/promotions';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { isWithinInterval } from 'date-fns';
+import { isWithinInterval, startOfDay } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
-import moment from 'moment/moment';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -58,7 +57,7 @@ export const Filter = () => {
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
   const selectedTariffType = selectedTariff?.type;
   const customTariffs = selectedTariff?.customRates?.filter(
-    tariff => +tariff.value && tariff.checked,
+    tariff => +tariff.value && tariff.checked
   );
 
   const resetAllCheckboxeds = () => {
@@ -70,7 +69,7 @@ export const Filter = () => {
 
   const isTarifSelected = useMemo(
     () => isCaughtValue || withNorm || withoutNorm || custumTarifData?.checkeCustomRateId,
-    [isCaughtValue, withNorm, withoutNorm, custumTarifData],
+    [isCaughtValue, withNorm, withoutNorm, custumTarifData]
   );
 
   useLayoutEffect(() => {
@@ -92,7 +91,7 @@ export const Filter = () => {
 
   const selectedLocations = useMemo(
     () => locations?.find(item => item.id === selectedLocationId),
-    [locations, selectedLocationId],
+    [locations, selectedLocationId]
   );
 
   const selectedLocationsType = selectedLocations?.type;
@@ -103,18 +102,18 @@ export const Filter = () => {
         const sectionsId = location.sections.map(section => section.id);
         return location.rates.map(rate => ({ ...rate, sectionsId }));
       }),
-    [locations, selectedLocations],
+    [locations, selectedLocations]
   );
 
   const getPromotion = () => {
     const promotionWithoutSelectedTariffAndSector = getPromotionWithoutSelectedTariffAndSector(
       locations,
-      selectedTariff,
+      selectedTariff
     );
     if (promotionWithoutSelectedTariffAndSector) return promotionWithoutSelectedTariffAndSector;
     const promotions = selectedLocations?.promotions.at(0)?.rates;
     const promotionsForCurrentPeriodType = promotions?.find(
-      rate => rate.type === selectedTariff.type,
+      rate => rate.type === selectedTariff.type
     );
     if (promotionsForCurrentPeriodType) {
       const { timeZone } = selectedLocations || {};
@@ -126,16 +125,16 @@ export const Filter = () => {
       let compareObjectPeriodStart = toZonedTime(objectPeriodStart, timeZone);
       let compareObjectPeriodEnd = toZonedTime(objectperiodEnd, timeZone);
       if (filterData?.seletedTariff?.type !== PeriodType.HOUR) {
-        today = moment(today).startOf('day').toString();
-        comparePeriodStart = moment(comparePeriodStart).startOf('day').toString();
-        comparePeriodEnd = moment(comparePeriodEnd).startOf('day').toString();
-        compareObjectPeriodStart = moment(compareObjectPeriodStart).startOf('day').toString();
-        compareObjectPeriodEnd = moment(compareObjectPeriodEnd).startOf('day').toString();
+        today = startOfDay(today);
+        comparePeriodStart = startOfDay(comparePeriodStart);
+        comparePeriodEnd = startOfDay(comparePeriodEnd);
+        compareObjectPeriodStart = startOfDay(compareObjectPeriodStart);
+        compareObjectPeriodEnd = startOfDay(compareObjectPeriodEnd);
       }
       const isPromotionActiveNow = isWithinInterval(
         today,
         { start: comparePeriodStart, end: comparePeriodEnd },
-        { inclusive: true },
+        { inclusive: true }
       );
       const isObjectPromotionActiveNow = isWithinInterval(
         today,
@@ -143,7 +142,7 @@ export const Filter = () => {
           start: compareObjectPeriodStart,
           end: compareObjectPeriodEnd,
         },
-        { inclusive: true },
+        { inclusive: true }
       );
       return getTariffPromotion(
         promotionsForCurrentPeriodType,
@@ -154,7 +153,7 @@ export const Filter = () => {
         isPromotionActiveNow,
         isObjectPromotionActiveNow,
         counterHelpers,
-        locations,
+        locations
       );
     }
     return null;
@@ -256,7 +255,7 @@ export const Filter = () => {
 
   const allSections = useMemo(
     () => selectedLocations?.prices.flatMap(({ sections }) => sections),
-    [selectedLocations],
+    [selectedLocations]
   );
 
   useEffect(() => {
@@ -264,7 +263,7 @@ export const Filter = () => {
       allSections,
       selectedLocations,
       selectedTariffType,
-      selectedLocationsType,
+      selectedLocationsType
     );
     setBooking({
       selectedSections: filteredSections,
@@ -278,7 +277,7 @@ export const Filter = () => {
       allSections,
       selectedLocations,
       selectedTariffType,
-      selectedLocationsType,
+      selectedLocationsType
     );
     const filteredSections = filterSectionsByAllowance(filteredSectionsByParse, selectedLocations);
 
@@ -299,7 +298,7 @@ export const Filter = () => {
       allSections,
       selectedLocations,
       iconFromPeriodArray,
-      conditions,
+      conditions
     ).sort((a, b) => {
       if (a.active && (a.label === 'winter_from_ice' || a.label === 'free_zone')) {
         return -1;
@@ -366,8 +365,8 @@ export const Filter = () => {
           (value, index, self) =>
             index ===
             self.findIndex(
-              t => t.place === value.place && t.customRateId === value.customRateId && value.value,
-            ),
+              t => t.place === value.place && t.customRateId === value.customRateId && value.value
+            )
         );
         setSelectedTariff(prevTariff => ({ ...prevTariff, ...newTariff }));
       }
@@ -1050,7 +1049,7 @@ export const Filter = () => {
                                     item,
                                     checked: true,
                                     checkeCustomRateId: item.customRateId,
-                                  },
+                                  }
                             );
                             setIsCaughtValue(false);
                             setWithNorm(false);
