@@ -1,4 +1,3 @@
- 
 import { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -26,7 +25,6 @@ export const Search = ({
   const [resultsListItems, setResultsListItems] = useState([]);
   const dispatch = useDispatch();
   const searchedData = useSelector(sport ? searchCompetitionSelector : searchSelector);
-
 
   const clearSearchInput = () => {
     setSearchValue('');

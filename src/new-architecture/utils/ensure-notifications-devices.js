@@ -1,5 +1,3 @@
-import { UAParser } from 'ua-parser-js';
-
 import {
   addNotificationSubscribe,
   getNotificationsDevices,
@@ -7,6 +5,7 @@ import {
 } from '@/api/notification';
 
 export const ensureNotificationsDevices = async () => {
+  const { UAParser } = await import('ua-parser-js');
   const parser = new UAParser();
   const { browser, os } = parser.getResult();
   const browserPushAllowed = Notification.permission === 'granted';

@@ -1,10 +1,11 @@
 import { getProfile } from '@actions/profile';
 import { addSubscription } from '@actions/subscription';
-import { Footer } from '@components';
 import { StateContext } from '@components/state-provider';
 import { authActiveIdSelector, authActiveType, authSelector } from '@selectors/auth';
 import { profileSelector } from '@selectors/profile';
 import {
+  lazy,
+  Suspense,
   useCallback,
   useContext,
   useEffect,
@@ -12,8 +13,6 @@ import {
   useMemo,
   useRef,
   useState,
-  lazy,
-  Suspense,
 } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
@@ -22,8 +21,7 @@ import HeaderArea from './HeaderArea';
 import PrimaryBlockSection from './PrimaryBlockSection';
 import RedirectByRole from './RedirectByRole';
 import SliderSection from './SliderSection';
-
-// Lazy imports
+const Footer = lazy(() => import('../../components/footer'));
 const AdBannerSection = lazy(() => import('./AdBannerSection'));
 const AdDraggable = lazy(() => import('./AdDraggable'));
 const BlocksGridSection = lazy(() => import('./BlocksGridSection'));
@@ -36,13 +34,12 @@ const VideoModal = lazy(() => import('./VideoModal'));
 const WrappedUpArrow = lazy(() => import('./WrappedUpArrow'));
 const YouTubeFrameOverlay = lazy(() => import('./YouTubeFrameOverlay'));
 
-
 const LazyOnViewport = ({ children, rootMargin = '200px' }) => {
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    if (isVisible) return; // уже смонтировано
+    if (isVisible) return;
     const node = ref.current;
     if (!node) return;
     const obs = new window.IntersectionObserver(
@@ -60,11 +57,7 @@ const LazyOnViewport = ({ children, rootMargin = '200px' }) => {
     return () => obs.disconnect();
   }, [isVisible, rootMargin]);
 
-  return (
-    <div ref={ref}>
-      {isVisible ? children : null}
-    </div>
-  );
+  return <div ref={ref}>{isVisible ? children : null}</div>;
 };
 
 const HomePage = () => {
@@ -239,8 +232,9 @@ const HomePage = () => {
               </LazyOnViewport>
             </Suspense>
           </main>
-
-          <Footer />
+          <Suspense fallback={null}>
+            <Footer />
+          </Suspense>
           <Suspense fallback={null}>
             <LazyOnViewport>
               <WrappedUpArrow />

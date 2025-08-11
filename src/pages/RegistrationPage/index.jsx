@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { UAParser } from 'ua-parser-js';
 
 import { ensureNotificationsDevices } from '@/new-architecture/utils/ensure-notifications-devices';
 
@@ -28,8 +27,6 @@ const RegistrationPage = () => {
   const [rulesAndConditionsOpen, setRulesAndConditionsOpen] = useState(false);
   const minutes = Math.floor(time / 60);
   const seconds = time % 60;
-  const parser = new UAParser();
-  const { browser, os } = parser.getResult();
 
   const handleChangePhone = event => {
     const input = event.target.value.replaceAll(/\D/g, '');

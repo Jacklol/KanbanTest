@@ -1,7 +1,7 @@
-import { ImageBlock } from "@/components";
-import { px } from "@/constants/Px";
+import { ImageBlock } from '@/components';
+import { px } from '@/constants/Px';
 
-const PrimaryBlockSection = (block0, setShowVideo, setVideoLink, setShowFrame) => {
+const PrimaryBlockSection = ({ block0, setShowVideo, setVideoLink, setShowFrame }) => {
   if (!block0) return null;
   const handleClick = () => {
     if (block0.link === '[booking]') setShowVideo(true);

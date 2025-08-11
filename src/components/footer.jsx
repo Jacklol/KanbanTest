@@ -23,7 +23,7 @@ import { TypesIcon } from '../types/TypesIcon';
 import { FooterDropdown } from './footer-dropdown';
 import { FooterSlider } from './footer-slider';
 
-export const Footer = () => {
+const Footer = () => {
   const { pathname } = useLocation();
   const paymentMethodsReference = useRef(null);
   const [copyright, setCopyright] = useState('');

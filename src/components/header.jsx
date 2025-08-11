@@ -27,8 +27,12 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 const LogoIcon = lazy(() => import('@/new-architecture/icons/logo'));
 import { Icon } from '@/new-architecture/shared';
-import { Modal } from '@/new-architecture/shared';
-import { ObjectSearchForOwnerModal } from '@/new-architecture/shared/object-search-for-owner-modal';
+const Modal = lazy(() => import('@/new-architecture/shared').then(m => ({ default: m.Modal })));
+const ObjectSearchForOwnerModal = lazy(() =>
+  import('@/new-architecture/shared/object-search-for-owner-modal').then(m => ({
+    default: m.ObjectSearchForOwnerModal,
+  }))
+);
 
 export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, fixed }) => {
   const dispatch = useDispatch();
@@ -71,7 +75,16 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
           ? `/competition/${id}`
           : `/guide/${id}`;
 
+  const preloadModals = () => {
+    if (activeType === profileTypes.OBJECT) {
+      import('@/new-architecture/shared/object-search-for-owner-modal');
+    } else {
+      import('@/new-architecture/shared');
+    }
+  };
+
   const handleOpen = () => {
+    preloadModals();
     if (pathname === '/user-account') window.scrollTo(0, 0);
     if (
       activeType !== profileTypes.ADMINISTERED_OBJECT &&
@@ -283,25 +296,33 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
         </ul>
       </nav>
       {activeType === profileTypes.OBJECT ? (
-        <ObjectSearchForOwnerModal
-          objectId={id}
-          show={showSearch}
-          onClose={() => setShowSearch(false)}
-        />
+        <Suspense fallback={null}>
+          {showSearch && (
+            <ObjectSearchForOwnerModal
+              objectId={id}
+              show={showSearch}
+              onClose={() => setShowSearch(false)}
+            />
+          )}
+        </Suspense>
       ) : (
-        <Modal
-          show={showSearch}
-          onClose={() => {
-            setShowSearch(false);
-          }}
-        >
-          <Search
-            searchMenuOpen={searchMenuOpen}
-            setSearchMenuOpen={setSearchMenuOpen}
-            setShowSearch={setShowSearch}
-            sport={false}
-          />
-        </Modal>
+        <Suspense fallback={null}>
+          {showSearch && (
+            <Modal
+              show={showSearch}
+              onClose={() => {
+                setShowSearch(false);
+              }}
+            >
+              <Search
+                searchMenuOpen={searchMenuOpen}
+                setSearchMenuOpen={setSearchMenuOpen}
+                setShowSearch={setShowSearch}
+                sport={false}
+              />
+            </Modal>
+          )}
+        </Suspense>
       )}
       {showFilter}
     </header>
