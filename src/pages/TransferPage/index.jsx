@@ -1,4 +1,3 @@
- 
 import { transferCompetition } from '@actions/competition/thunks';
 import { getProfileEvent, transferEvent } from '@actions/event';
 import { transferGuide } from '@actions/guide';
@@ -64,7 +63,7 @@ const TransferPage = () => {
         value: el?.id,
         label: el?.name,
       })),
-    [profileEvent, competitions, guides],
+    [profileEvent, competitions, guides]
   );
 
   function mainSelect() {
@@ -87,14 +86,14 @@ const TransferPage = () => {
 
   const changeHandler = async e => {
     setValue(e.target.value);
-    const rezult = await dispatch(getProfileById({ id: e.target.value }));
-    setIsValid(rezult?.payload?.status === 200);
+    const result = await dispatch(getProfileById({ id: e.target.value }));
+    setIsValid(result?.payload?.status === 200);
   };
 
   const handleSubmit = () => {
     if (profileEvent.map(item => item.id).includes(selectedOption))
       dispatch(
-        transferEvent({ toId: +value, eventId, transferStartsAt: toISO8601(startDate, time) }),
+        transferEvent({ toId: +value, eventId, transferStartsAt: toISO8601(startDate, time) })
       );
     if (competitions.map(item => item.id).includes(selectedOption))
       dispatch(
@@ -102,7 +101,7 @@ const TransferPage = () => {
           toId: +value,
           competitionCabinetId: eventId,
           transferStartsAt: toISO8601(startDate, time),
-        }),
+        })
       );
     if (guides.map(item => item.id).includes(selectedOption))
       dispatch(
@@ -110,7 +109,7 @@ const TransferPage = () => {
           toId: +value,
           guideId: eventId,
           transferStartsAt: toISO8601(startDate, time),
-        }),
+        })
       );
     setConfirm(false);
     setSubmit(true);
@@ -159,8 +158,8 @@ const TransferPage = () => {
                   1 +
                     getDaysInMonth(
                       startDate?.year,
-                      selectionsDate?.month?.indexOf(startDate?.month) + 1,
-                    ),
+                      selectionsDate?.month?.indexOf(startDate?.month) + 1
+                    )
                 ),
               }
             : timeDate
@@ -527,6 +526,5 @@ const TransferPage = () => {
     </Main>
   );
 };
-
 
 export default TransferPage;

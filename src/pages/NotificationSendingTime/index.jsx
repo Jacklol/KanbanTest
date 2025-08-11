@@ -57,6 +57,7 @@ const NotificationSendingTime = () => {
     const isCurrent24h =
       timeSettings.startTime?.hour === 'Круглосуточно' ||
       timeSettings.endTime?.hour === 'Круглосуточно';
+    // eslint-disable-next-line no-undef
     const { timeZone } = Intl.DateTimeFormat().resolvedOptions();
 
     if (isNew24h) {

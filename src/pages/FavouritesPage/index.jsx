@@ -2,13 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { Icon } from '@/new-architecture/shared';
+import { CircleButton, Icon, ScrollButtonsContainer } from '@/new-architecture/shared';
 
 import mapBtnImg from '../../assets/images/map-btn-img.png';
 import { LoaderComponent } from '../../components';
 import { FavouritesCards } from '../../components/favourites-cards';
 import { px } from '../../constants/Px';
-import { CircleButton, ScrollButtonsContainer } from '../../new-architecture/shared';
 import { authSelector } from '../../selectors/auth';
 import { favouritesSelector } from '../../selectors/favourites';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -125,6 +124,5 @@ const FavouritesPage = () => {
     </>
   );
 };
-
 
 export default FavouritesPage;

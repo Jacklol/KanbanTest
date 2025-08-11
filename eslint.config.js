@@ -12,7 +12,7 @@ import globals from 'globals';
 
 export default [
   {
-    files: ['**/*.js', '**/*.jsx'],
+    files: ['src/**/*.{js,jsx}'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',

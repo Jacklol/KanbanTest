@@ -1,14 +1,12 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
-import { Icon } from '@/new-architecture/shared';
+import { BackButton, Icon } from '@/new-architecture/shared';
 
 import { px } from '../../constants/Px';
-import { BackButton } from '../../new-architecture/shared';
 import { TypesIcon } from '../../types/TypesIcon';
 
 const LogoIcon = lazy(() => import('@/new-architecture/icons/logo'));
-
 
 const AboutPage = () => {
   const navigate = useNavigate();
@@ -77,6 +75,5 @@ const AboutPage = () => {
     </div>
   );
 };
-
 
 export default AboutPage;

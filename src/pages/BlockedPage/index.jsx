@@ -2,12 +2,11 @@ import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import { useLocation } from 'react-router-dom';
 
-import { Icon } from '@/new-architecture/shared';
+import { BackButton, Icon } from '@/new-architecture/shared';
 import { TypesIcon } from '@/types/TypesIcon';
 
 import { Button } from '../../components';
 import { getMinutesString } from '../../constants/Function';
-import { BackButton } from '../../new-architecture/shared';
 
 const BlockedPage = () => {
   const navigate = useNavigate();
@@ -89,6 +88,5 @@ const BlockedPage = () => {
     </main>
   );
 };
-
 
 export default BlockedPage;

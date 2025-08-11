@@ -6,8 +6,7 @@ import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch';
 import { Autoplay, Navigation, Pagination, Zoom } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { Icon } from '@/new-architecture/shared';
-import { Modal } from '@/new-architecture/shared';
+import { Icon, Modal } from '@/new-architecture/shared';
 import { debounce } from '@/new-architecture/utils/lodash-functions';
 
 export const SliderModal = ({ open, onClose, loop = false, images = [] }) => {

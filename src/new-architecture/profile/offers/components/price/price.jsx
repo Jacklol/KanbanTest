@@ -1,7 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
-import { Icon } from '@/new-architecture/shared';
+import {
+  Button,
+  CircleButton,
+  Dropdown,
+  Icon,
+  Picker,
+  ScrollButtonsContainer,
+} from '@/new-architecture/shared';
 
 import { changeDiscountGroup } from '../../../../../actions/section-discount/thunks';
 import { changeSectionGroup } from '../../../../../actions/section-group/thunks';
@@ -13,7 +20,6 @@ import {
   ObjectPriceDiscountAction,
 } from '../../../../../components';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { Button, CircleButton, Dropdown, Picker, ScrollButtonsContainer } from '../../../../shared';
 import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { GroupModal } from '../access/components';
@@ -118,13 +124,11 @@ export const Price = ({ locationCategory }) => {
       }
     }
 
-    // При первом рендере просто сохраняем длину
     if (prevGroupsLength.current === null) {
       prevGroupsLength.current = groupsArray.length;
       return;
     }
 
-    // Скроллим только если длина увеличилась (новая группа добавлена)
     if (groupsArray.length > prevGroupsLength.current && lastPriceGroupRef.current) {
       lastPriceGroupRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }

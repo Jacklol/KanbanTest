@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { Icon } from '@/new-architecture/shared';
+import { BackButton, Icon } from '@/new-architecture/shared';
 
 import { addActiveType, clearActiveId, loginBiometric, loginCode } from '../../actions/auth';
 import { loginChallenge } from '../../api/auth';
@@ -11,7 +11,6 @@ import { CustomAlert } from '../../components';
 import { FaceIdDot } from '../../components/face-id-dot';
 import { faceIdPageConstant } from '../../constants/Component';
 import { px } from '../../constants/Px';
-import { BackButton } from '../../new-architecture/shared';
 import { isBiometricSelector, isCodeSelector } from '../../selectors/auth';
 import { TypesIcon } from '../../types/TypesIcon';
 
@@ -26,7 +25,7 @@ const FaceIdPage = () => {
   const [code, setCode] = useState('');
   const [greeting, setGreeting] = useState('');
   const [error, setError] = useState(false);
-  const [confrirm, setConfirm] = useState(false);
+  const [confirm, setConfirm] = useState(false);
   const [errorCount, setErrorCount] = useState(0);
 
   const handleChangeCode = value => {
@@ -114,10 +113,10 @@ const FaceIdPage = () => {
             navigate('/blocked', { state: { time: payload?.data?.blockTime } });
           } else if (errorCount === 1) {
             setError(true);
-            setErrorCount(prew => prew + 1);
+            setErrorCount(prev => prev + 1);
           } else {
             setError(true);
-            setErrorCount(prew => prew + 1);
+            setErrorCount(prev => prev + 1);
             setTimeout(() => {
               setError(false);
               setCode('');
@@ -168,7 +167,7 @@ const FaceIdPage = () => {
             }}
           >
             {Array?.from({ length: 4 }, (_, index) => (
-              <FaceIdDot confrirm={confrirm} key={index} error={error} code={code} index={index} />
+              <FaceIdDot confirm={confirm} key={index} error={error} code={code} index={index} />
             ))}
           </div>
 
@@ -290,6 +289,5 @@ const FaceIdPage = () => {
     </div>
   );
 };
-
 
 export default FaceIdPage;

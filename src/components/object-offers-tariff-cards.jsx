@@ -1,10 +1,9 @@
-
 import { px } from '../constants/Px';
-import { TariffСard } from './tarif-card';
+import TariffCard from './tariff-card';
 
-export const ObjectOffersTariffСards = ({ activeTarifIndex }) => (
+export const ObjectOffersTariffCards = ({ activeTariffIndex }) => (
   <div className="flex items-center justify-center" style={{ gap: px(10) }}>
-    <TariffСard
+    <TariffCard
       price="2500"
       time="06:00"
       endTime="19:00"
@@ -12,9 +11,9 @@ export const ObjectOffersTariffСards = ({ activeTarifIndex }) => (
       isSunActive
       bgClassName="transparent rounded-[15%] border-[1px] border-solid border-[#444444]"
       priceColor="#0A84FE"
-      activeCard={activeTarifIndex === 1}
+      activeCard={activeTariffIndex === 1}
     />
-    <TariffСard
+    <TariffCard
       price="143500"
       time="06:00"
       endTime="19:00"
@@ -22,18 +21,18 @@ export const ObjectOffersTariffСards = ({ activeTarifIndex }) => (
       isSunActive
       priceColor="#0A84FE"
       bgClassName="transparent rounded-[15%] border-[1px] border-solid border-[#444444]"
-      activeCard={activeTarifIndex === 2}
+      activeCard={activeTariffIndex === 2}
     />
-    <TariffСard
+    <TariffCard
       price="18000"
       time="06:00"
       endTime="19:00"
       typeTime="Ночь"
       priceColor="#0A84FE"
       bgClassName="transparent rounded-[15%] border-[1px] border-solid border-[#444444]"
-      activeCard={activeTarifIndex === 3}
+      activeCard={activeTariffIndex === 3}
     />
   </div>
 );
 
-export default ObjectOffersTariffСards;
+export default ObjectOffersTariffCards;

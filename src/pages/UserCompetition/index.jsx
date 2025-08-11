@@ -2,7 +2,7 @@ import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { Icon } from '@/new-architecture/shared';
+import { Icon, ImageLoaderModal } from '@/new-architecture/shared';
 
 import { getCompetitionCabinet } from '../../actions/competition/thunks';
 import {
@@ -25,7 +25,6 @@ import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { mapCompetitionToFields } from '../../new-architecture/profile/edit/components/competition-form/helpers/competition.helpers';
 import { useProfile } from '../../new-architecture/profile/hooks';
-import { ImageLoaderModal } from '../../new-architecture/shared';
 import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 
@@ -73,7 +72,7 @@ const UserCompetitionPage = () => {
     });
   };
 
-  const navigeRoute = link => {
+  const navigateRoute = link => {
     navigate(`/${link}`, {
       state: { prevPath: pathname },
     });
@@ -268,8 +267,10 @@ const UserCompetitionPage = () => {
                       height: px(70),
                     }}
                     key={item.id}
-                    onClick={() => (item?.onClick ? item?.onClick?.() : navigeRoute(item?.link))}
-                    onKeyDown={() => (item?.onClick ? item?.onClick?.() : navigeRoute(item?.link))}
+                    onClick={() => (item?.onClick ? item?.onClick?.() : navigateRoute(item?.link))}
+                    onKeyDown={() =>
+                      item?.onClick ? item?.onClick?.() : navigateRoute(item?.link)
+                    }
                   >
                     {item?.iconName && (
                       <div
@@ -360,6 +361,5 @@ const UserCompetitionPage = () => {
     </>
   );
 };
-
 
 export default UserCompetitionPage;

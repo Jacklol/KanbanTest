@@ -3,10 +3,9 @@ import { useContext, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
-import { Icon } from '@/new-architecture/shared';
+import { CircleButton, Icon } from '@/new-architecture/shared';
 
 import { px } from '../constants/Px';
-import { CircleButton } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
 import { StateContext } from './state-provider';
 

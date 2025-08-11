@@ -1,13 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
-import { Icon } from '@/new-architecture/shared';
+import {
+  Button,
+  CircleButton,
+  Dropdown,
+  Icon,
+  Picker,
+  ScrollButtonsContainer,
+} from '@/new-architecture/shared';
 
 import { changeAllowGroup } from '../../../../../actions/allow-group/thunks';
 // TODO: move to new arch (everything) and alias
 import { Checkbox, CustomAlert, LoaderComponent } from '../../../../../components';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { Button, CircleButton, Dropdown, Picker, ScrollButtonsContainer } from '../../../../shared';
 import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { GroupModal } from './components';

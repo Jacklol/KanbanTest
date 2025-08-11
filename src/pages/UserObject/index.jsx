@@ -3,7 +3,7 @@ import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { Icon } from '@/new-architecture/shared';
+import { Icon, ImageLoaderModal, Modal } from '@/new-architecture/shared';
 
 import { getEvent } from '../../actions/event';
 import { addAttachment, deleteAttachment } from '../../api/attachment';
@@ -21,7 +21,6 @@ import { userObjectData } from '../../constants/Component/user-object';
 import { px } from '../../constants/Px';
 import { mapObjectToFields } from '../../new-architecture/profile/edit/components/object-form/helpers/object.helpers';
 import { useProfile } from '../../new-architecture/profile/hooks';
-import { ImageLoaderModal, Modal } from '../../new-architecture/shared';
 import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveType } from '../../selectors/auth';
 
@@ -67,7 +66,7 @@ const UserObjectPage = () => {
     });
   };
 
-  const navigeRoute = link => {
+  const navigateRoute = link => {
     navigate(`/${link}`, {
       state: { prevPath: pathname },
     });
@@ -251,8 +250,10 @@ const UserObjectPage = () => {
                       height: px(70),
                     }}
                     key={item.id}
-                    onClick={() => (item?.onClick ? item?.onClick?.() : navigeRoute(item?.link))}
-                    onKeyDown={() => (item?.onClick ? item?.onClick?.() : navigeRoute(item?.link))}
+                    onClick={() => (item?.onClick ? item?.onClick?.() : navigateRoute(item?.link))}
+                    onKeyDown={() =>
+                      item?.onClick ? item?.onClick?.() : navigateRoute(item?.link)
+                    }
                   >
                     {item?.iconName && (
                       <div
@@ -341,6 +342,5 @@ const UserObjectPage = () => {
     </>
   );
 };
-
 
 export default UserObjectPage;

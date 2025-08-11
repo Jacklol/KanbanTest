@@ -2,7 +2,7 @@ import { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
-import { Icon } from '@/new-architecture/shared';
+import { Icon, Modal } from '@/new-architecture/shared';
 
 import { getProfile } from '../../actions/profile';
 import ad2Image from '../../assets/images/ad-2.png';
@@ -12,7 +12,6 @@ import { StateContext } from '../../components/state-provider';
 import { UserProfilePageMenuOptions, UserProfilePageOptions } from '../../constants/Component';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { Modal } from '../../new-architecture/shared';
 import { profileSelector } from '../../selectors/profile';
 
 const UserProfile = () => {
@@ -33,7 +32,7 @@ const UserProfile = () => {
     });
   };
 
-  const navigeRoute = link => {
+  const navigateRoute = link => {
     navigate(`/${link}`, { state: { prevPath: pathname } });
   };
 
@@ -138,7 +137,7 @@ const UserProfile = () => {
                 height: px(70),
               }}
               key={item.id}
-              onClick={() => navigeRoute(item?.link)}
+              onClick={() => navigateRoute(item?.link)}
             >
               {item?.iconName && (
                 <div
@@ -206,8 +205,8 @@ const UserProfile = () => {
                 flex-row items-center border-opacity-30 ${
                   item.id === 3 ? 'border-b-0' : 'border-b-solid border-b-[2px] border-black'
                 }`}
-                  onClick={item.id === 1 ? () => navigeRoute(`profile`) : () => {}}
-                  onKeyDown={item.id === 1 ? () => navigeRoute(`profile`) : () => {}}
+                  onClick={item.id === 1 ? () => navigateRoute(`profile`) : () => {}}
+                  onKeyDown={item.id === 1 ? () => navigateRoute(`profile`) : () => {}}
                 >
                   <h1
                     className="
@@ -244,6 +243,5 @@ const UserProfile = () => {
     </div>
   );
 };
-
 
 export default UserProfile;

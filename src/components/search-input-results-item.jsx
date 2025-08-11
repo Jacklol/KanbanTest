@@ -1,6 +1,7 @@
 import { ImgLogoHeader } from '@components/header-component/img-logo-header';
 import { useNavigate } from 'react-router';
 
+// eslint-disable-next-line import/no-unresolved
 import iconUrl from '/guide.svg';
 import { attachmentTypes } from '@/new-architecture/constants/types';
 import { px } from '@/new-architecture/utils';

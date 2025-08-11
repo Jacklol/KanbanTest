@@ -2,7 +2,14 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { Icon } from '@/new-architecture/shared';
+import {
+  BackButton,
+  CircleButton,
+  DynamicImageSlider,
+  Icon,
+  ScrollButtonsContainer,
+  Textarea,
+} from '@/new-architecture/shared';
 import { throttle } from '@/new-architecture/utils/lodash-functions';
 
 import { DatePicker, LoaderComponent } from '../../../../../components';
@@ -12,13 +19,6 @@ import { addLeadingZeros } from '../../../../../constants/Function';
 import { authActiveType } from '../../../../../selectors/auth';
 import { schemaObjectSelector } from '../../../../../selectors/get-event';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import {
-  BackButton,
-  CircleButton,
-  DynamicImageSlider,
-  ScrollButtonsContainer,
-  Textarea,
-} from '../../../../shared';
 import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { getInitialFields, mapObjectToFields } from './helpers/object.helpers';

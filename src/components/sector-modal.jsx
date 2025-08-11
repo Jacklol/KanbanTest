@@ -1,13 +1,12 @@
 import { useMemo } from 'react';
 
 import { sortBySmartNumber } from '@/new-architecture/object/components/object-offers-modal/components/object-offers-sectors/object-offers-sectors';
-import { Icon } from '@/new-architecture/shared';
+import { Button, Dropdown, Icon } from '@/new-architecture/shared';
 
 import { px } from '../constants/Px';
 import { useProfile } from '../new-architecture/profile/hooks';
 import { Sector } from '../new-architecture/profile/offers/components/fishing-menu/components';
 import { mapSectorToFields } from '../new-architecture/profile/offers/helpers/sector.helpers';
-import { Button, Dropdown } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
 import { ModalHeader } from './modal-header';
 

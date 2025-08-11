@@ -1,19 +1,17 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { Icon } from '@/new-architecture/shared';
+import { CircleButton, Icon, Modal } from '@/new-architecture/shared';
 
 import { addLeadingZeros } from '../../../constants/Function';
-// TODO: this page needs a complete refactor
-import { TypesIcon } from '../../../types/TypesIcon'; // TODO: To new arch
-import { CircleButton, Modal } from '../../shared';
+import { TypesIcon } from '../../../types/TypesIcon';
 import { px } from '../../utils';
 import { useProfile } from '../hooks';
 import { Access, AddLocation, FishingMenu, Price } from './components';
 
 export const OffersPage = () => {
   const navigate = useNavigate();
-  const [showAddLocaionModal, setShowAddLocationModal] = useState(false);
+  const [showAddLocationModal, setShowAddLocationModal] = useState(false);
   const [showFishingMenuModal, setShowFishingMenuModal] = useState(false);
   const [showAccessMenuModal, setShowAccessMenuModal] = useState(false);
   const [showPriceMenuModal, setShowPriceMenuModal] = useState(false);
@@ -199,7 +197,7 @@ export const OffersPage = () => {
         />
       </section>
 
-      <Modal show={showAddLocaionModal} onClose={() => setShowAddLocationModal(false)}>
+      <Modal show={showAddLocationModal} onClose={() => setShowAddLocationModal(false)}>
         <AddLocation
           onClose={() => {
             setShowAddLocationModal(false);

@@ -3,7 +3,7 @@ import Cropper from 'react-easy-crop';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
-import { Icon } from '@/new-architecture/shared';
+import { CircleButton, Icon } from '@/new-architecture/shared';
 import DemandPage from '@/pages/DemandPage';
 
 import { addAttachment, updateAttachment } from '../actions/attachment';
@@ -12,7 +12,6 @@ import { getProfile, profileAvatar } from '../actions/profile';
 import { styledAvatar } from '../constants/Component';
 import getCroppedImg from '../constants/Images';
 import { numberPx, px } from '../constants/Px';
-import { CircleButton } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
 import { StateContext } from './state-provider';
 
@@ -28,15 +27,14 @@ export const StyledAvatar = ({ index, data }) => {
   const inputRef = useRef(null);
   const [filesSrc, setFilesSrc] = useState();
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-  const [croppedAreaPixels, setcroppedAreaPixels] = useState();
+  const [croppedAreaPixels, setCroppedAreaPixels] = useState();
   const [disabled, setDisabled] = useState(false);
   const [croppedImage, setCroppedImage] = useState();
-  const [slideIndex, setslideIndex] = useState(index || 0);
+  const [slideIndex, setSlideIndex] = useState(index || 0);
 
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
 
-  // handle Change
   const handleImgChange = e => {
     if (e?.target?.files[0]) {
       if (e.target.files) {
@@ -76,7 +74,7 @@ export const StyledAvatar = ({ index, data }) => {
   };
 
   const handleCropComplete = useCallback((croppedArea, croppedAreaPixels) => {
-    setcroppedAreaPixels(croppedAreaPixels);
+    setCroppedAreaPixels(croppedAreaPixels);
   }, []);
 
   // handle save
@@ -151,13 +149,13 @@ export const StyledAvatar = ({ index, data }) => {
 
   const changeSlideIndexPlus = () => {
     if (slideIndex < 9) {
-      setslideIndex(slideIndex + 1);
+      setSlideIndex(slideIndex + 1);
     }
   };
 
   const changeSlideIndexMinus = () => {
     if (slideIndex > 0) {
-      setslideIndex(slideIndex - 1);
+      setSlideIndex(slideIndex - 1);
     }
   };
 

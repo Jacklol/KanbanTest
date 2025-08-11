@@ -4,15 +4,14 @@ import { px } from '@constants/Px';
 import { TypesIcon } from '@types/TypesIcon';
 import { useState } from 'react';
 
-import { Icon } from '@/new-architecture/shared';
-import { Button } from '@/new-architecture/shared';
+import { Button, Icon } from '@/new-architecture/shared';
 
 const AppealsPage = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState();
-  const [selectedMessager, setSelectedMessager] = useState('');
+  const [selectedMessenger, setSelectedMessenger] = useState('');
 
-  const messagerLinks = appealsPage?.find(obj => obj?.title === selectedOption);
+  const messengerLinks = appealsPage?.find(obj => obj?.title === selectedOption);
 
   function select(e) {
     appealsPage.map(elem => {
@@ -122,8 +121,8 @@ const AppealsPage = () => {
               </div>
               <div className="pl-[9px]">
                 <Checkbox
-                  checked={selectedMessager === 'whatsapp'}
-                  onChange={() => setSelectedMessager('whatsapp')}
+                  checked={selectedMessenger === 'whatsapp'}
+                  onChange={() => setSelectedMessenger('whatsapp')}
                 />
               </div>
             </div>
@@ -139,8 +138,8 @@ const AppealsPage = () => {
               </div>
               <div className="pl-[9px]">
                 <Checkbox
-                  checked={selectedMessager === 'telegram'}
-                  onChange={() => setSelectedMessager('telegram')}
+                  checked={selectedMessenger === 'telegram'}
+                  onChange={() => setSelectedMessenger('telegram')}
                 />
               </div>
             </div>
@@ -150,16 +149,13 @@ const AppealsPage = () => {
                 <Icon width={px(50)} height={px(54)} viewBox="0 0 50 54" type={TypesIcon.VIBER} />
               </div>
               <div className="pl-[9px]">
-                <Checkbox
-                  checked={false}
-                  // onChange={() => setSelectedMessager('viber')}
-                />
+                <Checkbox checked={false} />
               </div>
             </div>
           </div>
           <Button
-            onClick={() => (window.location.href = messagerLinks[selectedMessager])}
-            disabled={selectedMessager?.length === undefined || selectedMessager?.length === 0}
+            onClick={() => (window.location.href = messengerLinks[selectedMessenger])}
+            disabled={selectedMessenger?.length === undefined || selectedMessenger?.length === 0}
             borderRadius={0}
             fontSize={24}
             height={60}
@@ -171,6 +167,5 @@ const AppealsPage = () => {
     </Main>
   );
 };
-
 
 export default AppealsPage;

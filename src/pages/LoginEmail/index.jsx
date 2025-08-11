@@ -1,25 +1,25 @@
 import { useNavigate } from 'react-router-dom';
 
-import { Icon } from '@/components/Icon';
+import { Icon } from '@/new-architecture/shared';
 import { TypesIcon } from '@/types/TypesIcon';
 
 import { px } from '../../constants/Px';
 
 const Main = ({ title, children, navigatePatch }) => {
-  const navigete = useNavigate();
+  const navigate = useNavigate();
 
   const handleNavigateBack = () => {
-    navigete(navigatePatch || -1);
+    navigate(navigatePatch || -1);
   };
-  
+
   return (
-    <div className='global-container'>
+    <div className="global-container">
       <main>
-        <div className='min-h-screen h-auto'>
-          <div className='search-menu-item-filter-close' onClick={handleNavigateBack}>
+        <div className="min-h-screen h-auto">
+          <div className="search-menu-item-filter-close" onClick={handleNavigateBack}>
             <Icon
               type={TypesIcon.COLORBACK}
-              viewBox='0 0 11.6 19.76'
+              viewBox="0 0 11.6 19.76"
               width={px(11.6)}
               height={px(17)}
             />
@@ -35,7 +35,7 @@ const Main = ({ title, children, navigatePatch }) => {
                 fontSize: px(32),
                 lineHeight: px(32),
               }}
-              className=' text-[#000000]  font-light'
+              className=" text-[#000000]  font-light"
             >
               {title}
             </p>
@@ -47,6 +47,5 @@ const Main = ({ title, children, navigatePatch }) => {
     </div>
   );
 };
-
 
 export default Main;
