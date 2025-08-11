@@ -1,7 +1,7 @@
 import { differenceInDays, isEqual } from 'date-fns';
 import { useMemo } from 'react';
 
-import { ReservetionsTypes } from '@/new-architecture/booking/constants/types';
+import { ReservationsTypes } from '@/new-architecture/booking/constants/types';
 
 import { px } from '../../../../../utils';
 import { noTime } from '../../utils';
@@ -157,8 +157,8 @@ export const Day = ({
   const competitionToday = isWithSportOrPause
     ? events.find(
         event =>
-          event.type === ReservetionsTypes.SPORT ||
-          (ReservetionsTypes.PAUSE &&
+          event.type === ReservationsTypes.SPORT ||
+          (ReservationsTypes.PAUSE &&
             (isEqual(noTime(event.startDate), noTime(event.endDate)) ||
               differenceInDays(today, noTime(event.startDate)) === 1))
       )
@@ -204,7 +204,7 @@ export const Day = ({
               !!color &&
               !!icon
             ) {
-              if (!competitionId && type !== ReservetionsTypes.PAUSE) {
+              if (!competitionId && type !== ReservationsTypes.PAUSE) {
                 return (
                   <>
                     {isSportOrPausePage && (

@@ -47,7 +47,7 @@ export const ReservationStatusForMenu = {
   REJECTED: ReservationStatus.REJECTED,
 };
 
-export const ReservetionsTypes = {
+export const ReservationsTypes = {
   SPORT: 'COMPETITION',
   PAUSE: 'PAUSE',
   DEFAULT: 'DEFAULT',
@@ -118,7 +118,7 @@ export const MonthAbbrTypes = {
   Nov: '11',
   Dec: '12',
 };
-export const FisshingOffer = {
+export const FishingOffer = {
   name: 'РЫБАЛКА',
   type: 'FISHING',
   icon: (
@@ -132,7 +132,7 @@ export const FisshingOffer = {
   offers: ['МОСТИК', 'НАВЕС', 'ДОМИК', 'FREE ZONE', '...'],
 };
 export const ArrayOfOffersClient = [
-  FisshingOffer,
+  FishingOffer,
   {
     name: 'ОТДЫХ',
     type: 'REST',
@@ -152,7 +152,7 @@ export const ArrayOfOffersClient = [
 ];
 
 export const ArrayOfOffersOwnerFishing = [
-  FisshingOffer,
+  FishingOffer,
   {
     name: 'ПАУЗА',
     type: 'PAUSE',
@@ -186,7 +186,7 @@ export const ArrayOfOffersOwnerFishing = [
 ];
 
 export const ArrayOfOffersOwnerRest = [
-  FisshingOffer,
+  FishingOffer,
   {
     name: 'ОТДЫХ',
     type: 'REST',
@@ -266,7 +266,7 @@ export const PlaceTypes = {
   lure7: lurePlace,
 };
 
-export const TarifsTypes = {
+export const TariffsTypes = {
   HOUR: 'ЧАС',
   DAY: 'ДЕНЬ',
   NIGHT: 'НОЧЬ',
@@ -646,7 +646,7 @@ export const IconsType = {
   },
 };
 
-export const TarifPriceType = {
+export const TariffPriceType = {
   DAY: 'ДЕНЬ',
   TWHOUR: 'СУТКИ',
   NIGHT: 'НОЧЬ',
@@ -945,7 +945,7 @@ export const SectorTypes = [
 export const Tariffs = [
   {
     id: 1,
-    tarifCard: (
+    tariffCard: (
       <TariffCard
         price="2500"
         isSunActive
@@ -960,7 +960,7 @@ export const Tariffs = [
   },
   {
     id: 2,
-    tarifCard: (
+    tariffCard: (
       <TariffCard
         price="7500"
         isSunActive
@@ -975,7 +975,7 @@ export const Tariffs = [
   },
   {
     id: 3,
-    tarifCard: (
+    tariffCard: (
       <TariffCard
         price="2000"
         isSunActive
@@ -990,7 +990,7 @@ export const Tariffs = [
   },
   {
     id: 4,
-    tarifCard: (
+    tariffCard: (
       <TariffCard
         price="500"
         isSunActive
@@ -1005,7 +1005,7 @@ export const Tariffs = [
   },
   {
     id: 5,
-    tarifCard: (
+    tariffCard: (
       <p
         style={{
           fontSize: px(15),
@@ -1423,18 +1423,18 @@ export const PageTypes = {
 export default {
   LocationTypes,
   IconsType,
-  TarifPriceType,
+  TariffPriceType,
   SectorTypes,
   Tariffs,
   IconsTypes,
   PlaceTypes,
   CategoryTypes,
-  TarifsTypes,
+  TariffsTypes,
   IMPORTANT_RULES_ARRAY,
   PeriodType,
-  ReservetionsTypes,
+  ReservationsTypes,
   ReservationStatusForMenu,
-  FisshingOffer,
+  FishingOffer,
   ArrayOfOffersClient,
   ArrayOfOffersOwnerFishing,
   ArrayOfOffersOwnerRest,

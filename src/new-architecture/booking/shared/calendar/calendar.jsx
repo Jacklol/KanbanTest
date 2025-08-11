@@ -22,7 +22,7 @@ import { toZonedTime } from 'date-fns-tz';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { PeriodType, ReservetionsTypes } from '@/new-architecture/booking/constants/types';
+import { PeriodType, ReservationsTypes } from '@/new-architecture/booking/constants/types';
 import { useBooking } from '@/new-architecture/booking/hooks';
 
 import { useDidMountEffect } from '../../../hooks';
@@ -82,12 +82,12 @@ export const Calendar = ({
   disablePreviousDates = true, // Блокировка выбора прошедших дат
   disableReservedDates = true, // Блокировка дат, занятых в бронировании
   isDateSearch = false, // Календарь поиска по дате
-  startAndEndTariffPeriodsForSectors, // Старт и конец тарифа для всех выюранных в фильтре секторов (нужно только для календаря поиска по дате)
+  startAndEndTariffPeriodsForSectors, // Старт и конец тарифа для всех выбранных в фильтре секторов (нужно только для календаря поиска по дате)
   noSelectionArc,
   disabledDays, // Дни недели, заблокированные для выбор (потому что их нет ни в выходных ни в рабочих днях) Первый элемент в массиве - воскресенье
-  timeZone, // Таймзона обьекта
+  timeZone, // Таймзона объекта
   selectedTariffType, // Выбранный тариф
-  presettedDate, // Дата, к которой нужно заскроллиться (для поиска по дате)
+  presettedDate, // Дата, к которой нужно переключиться (для поиска по дате)
   isOnlyMonthInTitle,
   startTimeForHourTariff,
   endTimeForHourTariff,
@@ -326,7 +326,7 @@ export const Calendar = ({
           event =>
             pauseSportPageType &&
             event?.isSportOrPausePage &&
-            event?.type === ReservetionsTypes[pauseSportPageType]
+            event?.type === ReservationsTypes[pauseSportPageType]
         );
         const {
           startDate: sportOrPauseStartDate,
@@ -446,9 +446,6 @@ export const Calendar = ({
         }
         setStartDate(noTimeDate);
         setEndDate(noTimeDate);
-        // Закоментил и добавил верхнюю строчку чтобы в дневном тарифе выбиралось одно число а не как в суточном
-        // if (isNextDay) setEndDate(addDays(noTimeDate, 1));
-        // else setEndDate(noTimeDate);
       }
     },
     [multiple, isNextDay, startDate, endDate, isDisableSelection, monthsByWeeks, pauseSportPageType]
@@ -520,15 +517,6 @@ export const Calendar = ({
     endHours,
     endMinutes,
   ]);
-
-  useDidMountEffect(() => {
-    // setStartDate(null);
-    // setEndDate(null);
-    // IMPORTANT: changed in order to fix bug EFNG-1122
-    // In case of any problems with calendar, firstly revert next line
-    // to wat it was:
-    // [ownerView, isNextDay, multiple]) (previous version of effect dependencies)
-  }, [multiple]);
 
   useEffect(() => {
     if (autoScrollToToday && !startDate && !endDate) {

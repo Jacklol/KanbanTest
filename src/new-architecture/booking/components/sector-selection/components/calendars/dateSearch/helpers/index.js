@@ -1,7 +1,7 @@
 import { getDay, set } from 'date-fns';
-import { intersection } from 'lodash/array';
 
-import { getSectorDisabledDaysOfWeek } from '@/new-architecture/booking/components/sector-selection/helpers/getDisbledDaysOfWeek';
+import { getSectorDisabledDaysOfWeek } from '@/new-architecture/booking/components/sector-selection/helpers/getDisabledDaysOfWeek';
+import { intersection } from '@/new-architecture/utils/lodash-functions';
 
 const getDaysWhenAllSectorsDisabledForDayOfWeek = sectors => {
   const allSectorsDisabledDaysOfWeek = [];

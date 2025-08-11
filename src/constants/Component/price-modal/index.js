@@ -16,7 +16,7 @@ export const priceModalSectors = [
   },
 ];
 
-export const tarifCardValues = [
+export const tariffCardValues = [
   {
     id: 0,
     value: 'day',

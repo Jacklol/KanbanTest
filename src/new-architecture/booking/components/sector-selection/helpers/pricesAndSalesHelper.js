@@ -200,10 +200,10 @@ const getCustomTariffDiscountAndPromotion = (
   calendarData,
   weekendDays
 ) => {
-  const customTariff = filterData.configTariff.custumTarifData.item;
+  const customTariff = filterData.configTariff.customTariffData.item;
   const tariffName = customTariff.checked && customTariff.name;
 
-  const selectedTariffType = filterData?.seletedTariff?.type;
+  const selectedTariffType = filterData?.selectedTariff?.type;
 
   let tariffSaleData = {
     promotion: 0,

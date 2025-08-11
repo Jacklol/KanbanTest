@@ -11,7 +11,7 @@ export const Switch = ({ className, toggle = false, setToggle, disabled = false 
       height: px(31),
       padding: px(2),
       paddingRight: px(2.5),
-      backgroundColor: !disabled && toggle ? COLORS.greenStronglime : COLORS.lightGray,
+      backgroundColor: !disabled && toggle ? COLORS.greenStrongLime : COLORS.lightGray,
     }}
     className={`flex  cursor-pointer items-center rounded-full   transition-colors ${
       !disabled && toggle ? 'justify-end' : 'justify-start '

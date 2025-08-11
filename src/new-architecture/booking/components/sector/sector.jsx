@@ -61,8 +61,8 @@ export const Sector = ({
   filterData,
 }) => {
   const [promotion, setPromotion] = useState(0);
-  const isHourTariff = filterData?.seletedTariff?.type === PeriodType.HOUR;
-  const isDayTariff = filterData?.seletedTariff?.type === PeriodType.DAY;
+  const isHourTariff = filterData?.selectedTariff?.type === PeriodType.HOUR;
+  const isDayTariff = filterData?.selectedTariff?.type === PeriodType.DAY;
 
   useEffect(() => {
     if (!filterData) return;
@@ -71,8 +71,8 @@ export const Sector = ({
       setPromotion(hourPromotion || 0);
     } else {
       const { startDate, endDate } = calendarData;
-      const { configTariff, seletedTariff, counterHelpers } = filterData;
-      const selectedRange = seletedTariff?.type;
+      const { configTariff, selectedTariff, counterHelpers } = filterData;
+      const selectedRange = selectedTariff?.type;
       const isDateSelected = !!(startDate && endDate);
       const selectedLocation = locations?.find(item => item.id === selectedLocationId);
       const selectedSection = selectedLocation?.promotions?.find(item =>
@@ -114,7 +114,7 @@ export const Sector = ({
       );
       let promo = 0;
       if (isDateSelected && (isPromotionActiveNow || isObjectPromotionActiveNow)) {
-        const { isCaughtValue, withNorm, withoutNorm, custumTarifData } = configTariff;
+        const { isCaughtValue, withNorm, withoutNorm, customTariffData } = configTariff;
         if (currentPromotion) {
           promo =
             getTariffPromotion(
@@ -122,7 +122,7 @@ export const Sector = ({
               isCaughtValue,
               withNorm,
               withoutNorm,
-              custumTarifData,
+              customTariffData,
               isPromotionActiveNow,
               isObjectPromotionActiveNow,
               counterHelpers,
@@ -223,7 +223,7 @@ export const Sector = ({
                 !sector?.watersideObject &&
                 !sector?.services)
                 ? COLORS.white
-                : COLORS.veryDarkDesaturatedBlue,
+                : COLORS.veryDarkDestructedBlue,
           },
     [isBookingStyle, active]
   );
@@ -239,7 +239,7 @@ export const Sector = ({
           (!sector?.place || sector?.place.length === 0) &&
           !sector?.watersideObject &&
           !sector?.services)
-        ? COLORS.veryDarkDesaturatedBlue
+        ? COLORS.veryDarkDestructedBlue
         : COLORS.white;
     }
   }, [isBookingStyle, active]);

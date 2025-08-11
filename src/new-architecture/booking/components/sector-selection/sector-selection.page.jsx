@@ -105,7 +105,7 @@ import { BoatIcon } from '../../../profile/offers/components/fishing-menu/compon
 import { mapSectorToFields } from '../../../profile/offers/helpers/sector.helpers';
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
 import { DraggableModal, Modal } from '../../../shared/modal';
-import { IconsType, LocationTypes, PeriodType, ReservetionsTypes } from '../../constants/types';
+import { IconsType, LocationTypes, PeriodType, ReservationsTypes } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
 import { IconInMenu } from '../../shared/icon-in-menu';
@@ -133,7 +133,7 @@ export const SectorSelection = () => {
     setUpdateFunction: setUpdateBookingFunction,
   } = useBooking();
 
-  const selectedTariffType = filterData?.seletedTariff?.type;
+  const selectedTariffType = filterData?.selectedTariff?.type;
   const currentPageType = selectedSections?.[0].type;
 
   const { data: allSectorsReservations } = objectReservations ?? {};
@@ -150,10 +150,10 @@ export const SectorSelection = () => {
   const [sortSelectedValue, setSortSelectedValue] = useState(SORT_TYPES.DEFAULT);
   const [calendarData, setCalendarData] = useState({ startDate: null, endDate: null });
   const [presettedDate, setPresettedDate] = useState(null);
-  const [isHorisontalSectorView, setIsHorisontalSectorView] = useState(true);
+  const [isHorizontalSectorView, setIsHorizontalSectorView] = useState(true);
   const [selectedSector, setSelectedSector] = useState(null);
-  const [multySelectSectors, setMultySelectSectors] = useState([]);
-  const [multySelectSectorsTime, setMultySelectSectorsTime] = useState([]);
+  const [multiSelectSectors, setMultiSelectSectors] = useState([]);
+  const [multiSelectSectorsTime, setMultiSelectSectorsTime] = useState([]);
   const [isBookingDisabledBecauseReservation, setIsBookingDisabledBecauseReservation] =
     useState(false);
   const [showCalendarModal, setShowCalendarModal] = useState(false);
@@ -175,7 +175,7 @@ export const SectorSelection = () => {
   const [penaltyModalOptions, setPenaltyModalOptions] = useState({ show: false, title: '' });
   const [isCantReserveModal, setIsCantReserveModal] = useState({ isOpen: false, text: '' });
 
-  const containerScrolableRef = useRef(null);
+  const containerScrollableRef = useRef(null);
 
   const [sectorsSwiper, setSectorsSwiper] = useState(null);
   const objectSearchCalendarWrapperRef = useRef(null);
@@ -198,21 +198,21 @@ export const SectorSelection = () => {
 
   const isActiveSector = useCallback(
     item => {
-      if (!isPagePauseOrSport && filterData?.seletedTariff?.type !== PeriodType.HOUR) {
+      if (!isPagePauseOrSport && filterData?.selectedTariff?.type !== PeriodType.HOUR) {
         return selectedSector?.id === item?.id;
       }
 
-      if (isPagePauseOrSport && filterData?.seletedTariff?.type !== PeriodType.HOUR) {
-        return !!multySelectSectors.some(el => el?.id === item?.id);
+      if (isPagePauseOrSport && filterData?.selectedTariff?.type !== PeriodType.HOUR) {
+        return !!multiSelectSectors.some(el => el?.id === item?.id);
       }
 
-      if (filterData?.seletedTariff?.type === PeriodType.HOUR) {
-        return !!multySelectSectorsTime.some(el => el?.time?.id === item?.time?.id);
+      if (filterData?.selectedTariff?.type === PeriodType.HOUR) {
+        return !!multiSelectSectorsTime.some(el => el?.time?.id === item?.time?.id);
       }
 
       return false;
     },
-    [selectedSector, isPagePauseOrSport, multySelectSectors, multySelectSectorsTime]
+    [selectedSector, isPagePauseOrSport, multiSelectSectors, multiSelectSectorsTime]
   );
 
   useLayoutEffect(() => {
@@ -329,7 +329,7 @@ export const SectorSelection = () => {
           ) {
             const selectedPriceData = locationSelected?.prices
               .find(item => item.id === section.priceId)
-              ?.rates?.find(item => item.type === filterData?.seletedTariff?.type);
+              ?.rates?.find(item => item.type === filterData?.selectedTariff?.type);
             const sectionFormatted = mapSectorToFields(section, locations, selectedLocationId);
 
             /**
@@ -365,7 +365,7 @@ export const SectorSelection = () => {
 
               const counterDaysDifference = differenceInDays(endDate, startDate);
 
-              if (filterData?.seletedTariff?.type === PeriodType.TWHOUR) {
+              if (filterData?.selectedTariff?.type === PeriodType.TWHOUR) {
                 const dateStart = typeof startDate === 'string' ? parseISO(startDate) : startDate;
                 const dateEnd = typeof endDate === 'string' ? parseISO(endDate) : endDate;
                 const hoursAreEqual = getHours(dateStart) === getHours(dateEnd);
@@ -387,9 +387,6 @@ export const SectorSelection = () => {
               calendarData.startDate
             );
 
-            /**
-             * Calculate price witch tarif promotion:
-             */
             const promotionArr = locationSelected?.promotions?.find(item =>
               item?.sections?.find(i => i.id === section?.id)
             )?.rates;
@@ -398,18 +395,18 @@ export const SectorSelection = () => {
               item => item.id === section?.discountId
             )?.rates;
 
-            const selecterPromotionRate = promotionArr?.find(
-              item => item.type === filterData?.seletedTariff?.type
+            const selectedPromotionRate = promotionArr?.find(
+              item => item.type === filterData?.selectedTariff?.type
             );
 
             const sectionDiscount = discountArray?.find(
-              item => item.type === filterData?.seletedTariff?.type
+              item => item.type === filterData?.selectedTariff?.type
             );
 
             const selectedTariff = filterData?.configTariff;
 
             const isNotFishing = !(
-              selectedTariff.custumTarifData ||
+              selectedTariff.customTariffData ||
               selectedTariff.isCaughtValue ||
               selectedTariff.withoutNorm ||
               selectedTariff.withNorm
@@ -423,8 +420,8 @@ export const SectorSelection = () => {
               cost: objectPromotion,
             } = parsePromotionsAndDiscounts(
               calendarData,
-              selecterPromotionRate,
-              filterData?.seletedTariff?.type,
+              selectedPromotionRate,
+              filterData?.selectedTariff?.type,
               timeZone,
               weekendDays,
               isNotFishing
@@ -439,7 +436,7 @@ export const SectorSelection = () => {
             } = parsePromotionsAndDiscounts(
               calendarData,
               sectionDiscount,
-              filterData?.seletedTariff?.type,
+              filterData?.selectedTariff?.type,
               timeZone,
               weekendDays,
               isNotFishing
@@ -463,9 +460,9 @@ export const SectorSelection = () => {
 
             let resultTariffPrice = 0;
 
-            const customRateId = selectedTariff?.custumTarifData?.item?.customRateId;
+            const customRateId = selectedTariff?.customTariffData?.item?.customRateId;
 
-            if (selectedTariff?.custumTarifData?.checked) {
+            if (selectedTariff?.customTariffData?.checked) {
               const tariffPrice = Number(
                 selectedPriceData?.customRates?.find(item => item.customRateId === customRateId)
                   ?.value
@@ -473,7 +470,7 @@ export const SectorSelection = () => {
               const customTariffConfig = getCustomTariffDiscountAndPromotion(
                 customRateId,
                 sectionDiscount,
-                selecterPromotionRate,
+                selectedPromotionRate,
                 filterData,
                 timeZone,
                 calendarData,
@@ -552,10 +549,6 @@ export const SectorSelection = () => {
 
             const countHelper = filterData?.counterHelpers ?? 0;
 
-            /**
-             * UnInclude dublicate:
-             */
-
             if (!sectors?.find(item => item.id === section.id)) {
               const totalPrice = getTotalPrice(
                 resultTariffPrice,
@@ -576,15 +569,15 @@ export const SectorSelection = () => {
                */
 
               if (sectionFormatted?.sectionAllowance?.isOpen) {
-                const dateNowFormated = formatISO(toZonedTime(new Date(), timeZone));
+                const dateNowFormatted = formatISO(toZonedTime(new Date(), timeZone));
                 if (
-                  dateNowFormated > sectionFormatted?.sectionAllowance?.openStart &&
-                  dateNowFormated < sectionFormatted?.sectionAllowance?.openEnd
+                  dateNowFormatted > sectionFormatted?.sectionAllowance?.openStart &&
+                  dateNowFormatted < sectionFormatted?.sectionAllowance?.openEnd
                 ) {
                   if (
                     sectionFormatted?.sectionAllowance?.isBlocked &&
-                    (dateNowFormated < sectionFormatted?.sectionAllowance?.blockStart ||
-                      dateNowFormated > sectionFormatted?.sectionAllowance?.blockEnd)
+                    (dateNowFormatted < sectionFormatted?.sectionAllowance?.blockStart ||
+                      dateNowFormatted > sectionFormatted?.sectionAllowance?.blockEnd)
                   ) {
                     sectors.push(sectionFormatted);
                   }
@@ -599,7 +592,7 @@ export const SectorSelection = () => {
                * Set to array of sectors
                * separated by time depending on the tariff with changing id
                */
-              if (filterData?.seletedTariff.type === PeriodType.HOUR) {
+              if (filterData?.selectedTariff.type === PeriodType.HOUR) {
                 const selectedHour = allRatesHour?.find(
                   item => item.groupId === selectedSector?.priceId
                 );
@@ -699,7 +692,7 @@ export const SectorSelection = () => {
                     );
                     const { cost: objectPromotionForCurrentHour } = parsePromotionsAndDiscounts(
                       hourDate,
-                      selecterPromotionRate,
+                      selectedPromotionRate,
                       PeriodType.HOUR,
                       timeZone,
                       weekendDays,
@@ -718,7 +711,8 @@ export const SectorSelection = () => {
                       rawCost = Number(
                         locationSelected?.prices
                           .find(item => item.id === selectedSector.priceId)
-                          ?.rates?.find(item => item.type === filterData?.seletedTariff?.type)?.cost
+                          ?.rates?.find(item => item.type === filterData?.selectedTariff?.type)
+                          ?.cost
                       );
                     }
                     const costWithSaleForCurrentHour = calculateResultTariffPrice(
@@ -814,7 +808,7 @@ export const SectorSelection = () => {
 
     const preFilteredSectors = sectors.filter(el => el.price > 0);
 
-    if (filterData?.seletedTariff?.type === PeriodType.HOUR) return preFilteredSectors;
+    if (filterData?.selectedTariff?.type === PeriodType.HOUR) return preFilteredSectors;
     const { data: reservations } = objectReservations ?? {};
     const { startDate, endDate } = calendarData;
     return preFilteredSectors.filter(sector => {
@@ -878,9 +872,9 @@ export const SectorSelection = () => {
     [filteredSectors]
   );
 
-  const showHorisontalButton = useMemo(
+  const showHorizontalButton = useMemo(
     () => isObjectSearch && filteredSectors?.length > 3 && haveTimeArrayOnSector,
-    [isObjectSearch, filteredSectors, multySelectSectorsTime]
+    [isObjectSearch, filteredSectors, multiSelectSectorsTime]
   );
 
   const showEditButton = useMemo(() => {
@@ -892,11 +886,11 @@ export const SectorSelection = () => {
 
     if (
       isPagePauseOrSport === true &&
-      multySelectSectors?.length > 0 &&
+      multiSelectSectors?.length > 0 &&
       showButtonSportPauseForOwner.id &&
-      (showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
+      (showButtonSportPauseForOwner.type === ReservationsTypes.SPORT
         ? pauseSportPageType === LocationTypes.SPORT
-        : showButtonSportPauseForOwner.type === ReservetionsTypes.PAUSE
+        : showButtonSportPauseForOwner.type === ReservationsTypes.PAUSE
           ? pauseSportPageType === LocationTypes.PAUSE
           : true)
     ) {
@@ -905,7 +899,7 @@ export const SectorSelection = () => {
 
     if (
       isPagePauseOrSport &&
-      multySelectSectors?.length > 0 &&
+      multiSelectSectors?.length > 0 &&
       !showButtonSportPauseForOwner.id &&
       calendarData.startDate &&
       calendarData.endDate
@@ -913,7 +907,7 @@ export const SectorSelection = () => {
       return true;
     }
 
-    if (isPagePauseOrSport === false && multySelectSectors?.length > 0) {
+    if (isPagePauseOrSport === false && multiSelectSectors?.length > 0) {
       result = true;
     }
 
@@ -923,7 +917,7 @@ export const SectorSelection = () => {
     pauseSportPageType,
     isPagePauseOrSport,
     calendarData,
-    multySelectSectors?.length,
+    multiSelectSectors?.length,
     showButtonSportPauseForOwner,
   ]);
 
@@ -935,13 +929,13 @@ export const SectorSelection = () => {
       pauseSportPageType === LocationTypes.SPORT &&
       competitionData?.id &&
       !competitionData?.competitionId &&
-      competitionData?.type === ReservetionsTypes.SPORT,
+      competitionData?.type === ReservationsTypes.SPORT,
     [isUserOwnerObject, pauseSportPageType, competitionData, calendarData]
   );
 
   useEffect(() => {
-    setIsHorisontalSectorView(haveTimeArrayOnSector);
-    containerScrolableRef?.current?.scrollTo({
+    setIsHorizontalSectorView(haveTimeArrayOnSector);
+    containerScrollableRef?.current?.scrollTo({
       top: 0,
       behavior: 'smooth',
     });
@@ -983,7 +977,7 @@ export const SectorSelection = () => {
         isSportOrPausePage:
           pauseSportPageType === LocationTypes.SPORT || pauseSportPageType === LocationTypes.PAUSE,
         isSportOrPause:
-          item.type === ReservetionsTypes.PAUSE || item.type === ReservetionsTypes.SPORT,
+          item.type === ReservationsTypes.PAUSE || item.type === ReservationsTypes.SPORT,
         ...(item?.competition?.id && {
           competitionId: item?.competition?.id,
         }),
@@ -998,20 +992,20 @@ export const SectorSelection = () => {
         }),
         onClick: () => {
           if (!(isUserOwnerObject && isPagePauseOrSport)) {
-            if (item.type === ReservetionsTypes.PAUSE) {
+            if (item.type === ReservationsTypes.PAUSE) {
               return;
             }
 
-            if (item.type === ReservetionsTypes.SPORT && item?.competition?.id) {
+            if (item.type === ReservationsTypes.SPORT && item?.competition?.id) {
               setShowButtonSportPauseForClient(item?.competition?.id);
               navigate(`/competition-preview/${item?.competition?.id}`);
             }
           }
 
           if (isUserOwnerObject) {
-            if (item.type === ReservetionsTypes.PAUSE) {
+            if (item.type === ReservationsTypes.PAUSE) {
               setShowButtonSportPauseForOwner({
-                type: ReservetionsTypes.PAUSE,
+                type: ReservationsTypes.PAUSE,
                 id: item?.id,
                 startDate: parseDate(item.startDate),
                 endDate: parseDate(item.endDate),
@@ -1021,9 +1015,9 @@ export const SectorSelection = () => {
               });
             }
 
-            if (item.type === ReservetionsTypes.SPORT) {
+            if (item.type === ReservationsTypes.SPORT) {
               setShowButtonSportPauseForOwner({
-                type: ReservetionsTypes.SPORT,
+                type: ReservationsTypes.SPORT,
                 id: item?.id,
                 startDate: parseDate(item.startDate),
                 endDate: parseDate(item.endDate),
@@ -1038,7 +1032,7 @@ export const SectorSelection = () => {
         },
 
         icon: () => {
-          if (item?.type === ReservetionsTypes.PAUSE) {
+          if (item?.type === ReservationsTypes.PAUSE) {
             return (
               <Icon
                 type={TypesIcon.SERVICE_BOOKING}
@@ -1048,7 +1042,7 @@ export const SectorSelection = () => {
               />
             );
           }
-          if (item?.type === ReservetionsTypes.SPORT && item?.competition !== null) {
+          if (item?.type === ReservationsTypes.SPORT && item?.competition !== null) {
             return (
               <Icon
                 type={TypesIcon.ICON_CURSIVE_BOOKING_SMALL}
@@ -1061,15 +1055,15 @@ export const SectorSelection = () => {
 
           return null;
         },
-        iconOpacity: item.type === ReservetionsTypes.SPORT && item.competition === null,
+        iconOpacity: item.type === ReservationsTypes.SPORT && item.competition === null,
         color:
-          (item?.type === ReservetionsTypes.PAUSE && COLORS.yellowVivid) ||
-          (item?.type === ReservetionsTypes.SPORT && COLORS.magenta) ||
+          (item?.type === ReservationsTypes.PAUSE && COLORS.yellowVivid) ||
+          (item?.type === ReservationsTypes.SPORT && COLORS.magenta) ||
           // TODO: fixed after ask max and alex
-          // (item?.type === ReservetionsTypes.DEFAULT &&
+          // (item?.type === ReservationsTypes.DEFAULT &&
           //   isUserOwnerObject &&
           //   'rgba(108, 122, 137, 0.9)') ||
-          (item?.type === ReservetionsTypes.DEFAULT && ''),
+          (item?.type === ReservationsTypes.DEFAULT && ''),
         canBookFirstDay: item?.competition === null ? true : item.firstDay,
         canBookLastDay: item?.competition === null ? true : item.lastDay,
         canOwnerBook: true,
@@ -1080,7 +1074,7 @@ export const SectorSelection = () => {
     const allReservations = isPagePauseOrSport
       ? getReservationsForAllSelectedSectors(
           allSectorsReservations,
-          multySelectSectors,
+          multiSelectSectors,
           locationSelected,
           currentPageType,
           selectedTariffType,
@@ -1096,14 +1090,14 @@ export const SectorSelection = () => {
           isFreeZoneOrIsIce
         );
 
-    if ((selectedSector?.id || multySelectSectors?.length > 0) && allReservations.length > 0) {
+    if ((selectedSector?.id || multiSelectSectors?.length > 0) && allReservations.length > 0) {
       return getReservationItem(allReservations);
     }
     return [];
   }, [
     allSectorsReservations,
     selectedSector,
-    multySelectSectors,
+    multiSelectSectors,
     isUserOwnerObject,
     navigate,
     selectedSections,
@@ -1160,7 +1154,7 @@ export const SectorSelection = () => {
 
   const renderSector = item => {
     const isTimePeriodTypeSelectedWithoutDate =
-      filterData?.seletedTariff?.type === PeriodType.HOUR &&
+      filterData?.selectedTariff?.type === PeriodType.HOUR &&
       calendarData.startDate === null &&
       calendarData.endDate === null &&
       item?.time?.id !== undefined &&
@@ -1182,7 +1176,7 @@ export const SectorSelection = () => {
     };
 
     const isTimeAlreadyReserved =
-      filterData?.seletedTariff?.type === PeriodType.HOUR &&
+      filterData?.selectedTariff?.type === PeriodType.HOUR &&
       startDate !== null &&
       endDate !== null &&
       (item?.time?.id || item?.time?.id === 0) &&
@@ -1213,43 +1207,37 @@ export const SectorSelection = () => {
             selectedPrice: item?.price,
           });
 
-          /**
-           * Pause Sprot Multy Select
-           */
           if (isPagePauseOrSport) {
-            const newMultySelectSectors = [...multySelectSectors];
-            const index = newMultySelectSectors.findIndex(el => el.id === item?.id);
+            const newMultiSelectSectors = [...multiSelectSectors];
+            const index = newMultiSelectSectors.findIndex(el => el.id === item?.id);
 
             if (index >= 0) {
-              newMultySelectSectors.splice(index, 1);
+              newMultiSelectSectors.splice(index, 1);
             } else {
-              newMultySelectSectors.push(item);
+              newMultiSelectSectors.push(item);
             }
-            if (newMultySelectSectors.length === 0) {
+            if (newMultiSelectSectors.length === 0) {
               setSelectedSector(null);
             }
-            setMultySelectSectors(newMultySelectSectors);
+            setMultiSelectSectors(newMultiSelectSectors);
           }
 
-          /**
-           * Hour Multy Select
-           */
-          if (filterData?.seletedTariff?.type === PeriodType.HOUR) {
-            let newMultySelectSectorsTime = [...multySelectSectorsTime];
-            const index = newMultySelectSectorsTime.findIndex(
+          if (filterData?.selectedTariff?.type === PeriodType.HOUR) {
+            let newMultiSelectSectorsTime = [...multiSelectSectorsTime];
+            const index = newMultiSelectSectorsTime.findIndex(
               el => el?.time?.id === item?.time?.id
             );
 
             if (index >= 0) {
               if (
-                newMultySelectSectorsTime[0].time.id === item.time.id ||
-                newMultySelectSectorsTime.at(-1).time.id === item.time.id
+                newMultiSelectSectorsTime[0].time.id === item.time.id ||
+                newMultiSelectSectorsTime.at(-1).time.id === item.time.id
               ) {
-                newMultySelectSectorsTime.splice(index, 1);
+                newMultiSelectSectorsTime.splice(index, 1);
               }
             } else {
               if (item?.time?.id >= 0) {
-                const sorted = newMultySelectSectorsTime.sort((a, b) => {
+                const sorted = newMultiSelectSectorsTime.sort((a, b) => {
                   if (a.time.id > b.time.id) {
                     return 1;
                   }
@@ -1259,30 +1247,30 @@ export const SectorSelection = () => {
                   return 0;
                 });
 
-                if (newMultySelectSectorsTime.length <= 0) {
-                  newMultySelectSectorsTime.push(item);
+                if (newMultiSelectSectorsTime.length <= 0) {
+                  newMultiSelectSectorsTime.push(item);
                 }
 
-                if (newMultySelectSectorsTime.length > 0) {
+                if (newMultiSelectSectorsTime.length > 0) {
                   if (
                     sorted[0].time.end === item.time.start ||
                     item.time.end === sorted[0].time.start
                   ) {
-                    newMultySelectSectorsTime.unshift(item);
+                    newMultiSelectSectorsTime.unshift(item);
                   }
                   if (
                     sorted.at(-1).time.end === item.time.start ||
                     item.time.end === sorted.at(-1).time.start
                   ) {
-                    newMultySelectSectorsTime.push(item);
+                    newMultiSelectSectorsTime.push(item);
                   }
                 }
               }
             }
-            newMultySelectSectorsTime = newMultySelectSectorsTime.filter(
+            newMultiSelectSectorsTime = newMultiSelectSectorsTime.filter(
               (value, index, self) => index === self.findIndex(t => t.time.id === value.time.id)
             );
-            setMultySelectSectorsTime(newMultySelectSectorsTime);
+            setMultiSelectSectorsTime(newMultiSelectSectorsTime);
           }
         }}
       />
@@ -1290,9 +1278,6 @@ export const SectorSelection = () => {
   };
 
   const calendarOnchangeHandler = value => {
-    /**
-     * Resset buttons pause and sport
-     */
     setShowButtonSportPauseForOwner(INITIAL_SHOW_BUTTON_SPORT_PAUSE_FOR_OWNER);
     setShowButtonSportPauseForClient(null);
     setCalendarData(value);
@@ -1306,7 +1291,7 @@ export const SectorSelection = () => {
     () =>
       locationSelected?.prices
         ?.find(price => price?.id === selectedSector?.priceId)
-        ?.rates.find(rate => rate?.type === filterData?.seletedTariff?.type),
+        ?.rates.find(rate => rate?.type === filterData?.selectedTariff?.type),
     [selectedSector, locationSelected, filterData]
   );
 
@@ -1327,7 +1312,7 @@ export const SectorSelection = () => {
       end = currentTariff?.periodEnd;
     }
 
-    const sortedMultySelectSectorsTime = multySelectSectorsTime
+    const sortedMultiSelectSectorsTime = multiSelectSectorsTime
       .filter(
         (value, index, self) => index === self.findIndex(sector => sector.time.id === value.time.id)
       )
@@ -1335,15 +1320,15 @@ export const SectorSelection = () => {
         +sector1.time.start.slice(0, 2) < +sector2.time.start.slice(0, 2) ? -1 : 1
       );
 
-    if (sortedMultySelectSectorsTime.length > 0) {
-      if (sortedMultySelectSectorsTime.length === 1) {
-        start = sortedMultySelectSectorsTime[0].time.start;
-        end = sortedMultySelectSectorsTime[0].time.end;
+    if (sortedMultiSelectSectorsTime.length > 0) {
+      if (sortedMultiSelectSectorsTime.length === 1) {
+        start = sortedMultiSelectSectorsTime[0].time.start;
+        end = sortedMultiSelectSectorsTime[0].time.end;
       }
 
-      if (sortedMultySelectSectorsTime.length >= 1) {
-        start = sortedMultySelectSectorsTime[0]?.time?.start;
-        end = sortedMultySelectSectorsTime.at(-1)?.time?.end;
+      if (sortedMultiSelectSectorsTime.length >= 1) {
+        start = sortedMultiSelectSectorsTime[0]?.time?.start;
+        end = sortedMultiSelectSectorsTime.at(-1)?.time?.end;
       }
     }
 
@@ -1351,14 +1336,14 @@ export const SectorSelection = () => {
   }, [
     currentTariff?.periodEnd,
     currentTariff?.periodStart,
-    multySelectSectorsTime,
+    multiSelectSectorsTime,
     isPagePauseOrSport,
   ]);
 
   const resetSelectedData = () => {
     setSelectedSector(null);
-    setMultySelectSectors([]);
-    setMultySelectSectorsTime([]);
+    setMultiSelectSectors([]);
+    setMultiSelectSectorsTime([]);
     setCalendarData({ startDate: null, endDate: null });
     controller?.clear();
   };
@@ -1371,8 +1356,8 @@ export const SectorSelection = () => {
         sector = filteredSectors.find(item => item?.id === selectedSector?.id);
       }
 
-      if ([null, undefined].includes(multySelectSectors?.[0]?.id) === false) {
-        sector = filteredSectors.find(item => item?.id === multySelectSectors?.[0]?.id);
+      if ([null, undefined].includes(multiSelectSectors?.[0]?.id) === false) {
+        sector = filteredSectors.find(item => item?.id === multiSelectSectors?.[0]?.id);
       }
 
       if (!sector && filterData?.activeFilters && selectedTariffType === PeriodType.HOUR) {
@@ -1604,7 +1589,7 @@ export const SectorSelection = () => {
     },
     [
       selectedSector?.id,
-      multySelectSectors,
+      multiSelectSectors,
       filterData,
       selectedTariffType,
       filteredSectors,
@@ -1636,17 +1621,17 @@ export const SectorSelection = () => {
     }
   };
 
-  const onClickHandlerRightElement = isCurrentHorisontalSectorView => {
-    if (isCurrentHorisontalSectorView ?? isHorisontalSectorView) {
+  const onClickHandlerRightElement = isCurrentHorizontalSectorView => {
+    if (isCurrentHorizontalSectorView ?? isHorizontalSectorView) {
       jumpToSelectedSector();
     } else {
       scrollCalendarToTop(objectSearchCalendarWrapperRef);
       let sectorId = null;
-      if (multySelectSectors.length > 0) {
-        sectorId = multySelectSectors[0]?.id;
+      if (multiSelectSectors.length > 0) {
+        sectorId = multiSelectSectors[0]?.id;
       }
-      if (multySelectSectorsTime.length > 0) {
-        sectorId = multySelectSectorsTime[0]?.id;
+      if (multiSelectSectorsTime.length > 0) {
+        sectorId = multiSelectSectorsTime[0]?.id;
       }
       if (selectedSector?.id) {
         sectorId = selectedSector?.id;
@@ -1665,17 +1650,17 @@ export const SectorSelection = () => {
 
   useEffect(() => {
     onClickHandlerRightElement();
-  }, [isHorisontalSectorView, sectorsSwiper]);
+  }, [isHorizontalSectorView, sectorsSwiper]);
 
   const changeSectorView = () => {
-    setIsHorisontalSectorView(prevIsHorisontalSectorView => !prevIsHorisontalSectorView);
+    setIsHorizontalSectorView(prevIsHorizontalSectorView => !prevIsHorizontalSectorView);
     setSortSelectedValue(SORT_TYPES.CONSISTENTLY.value);
   };
 
   const renderHeaderRightIcon = useMemo(() => {
     const isMoreThen1AndLessThen10Sectors =
-      (multySelectSectors?.length !== 0 && multySelectSectors?.length < 10) ||
-      (multySelectSectorsTime?.length !== 0 && multySelectSectorsTime?.length < 10);
+      (multiSelectSectors?.length !== 0 && multiSelectSectors?.length < 10) ||
+      (multiSelectSectorsTime?.length !== 0 && multiSelectSectorsTime?.length < 10);
 
     const renderCounter = () => (
       <div
@@ -1698,18 +1683,18 @@ export const SectorSelection = () => {
             color: COLORS.white,
           }}
         >
-          {multySelectSectors?.length > 0
-            ? multySelectSectors?.length
-            : multySelectSectorsTime?.length}
+          {multiSelectSectors?.length > 0
+            ? multiSelectSectors?.length
+            : multiSelectSectorsTime?.length}
         </p>
       </div>
     );
     // WORKAROUND to show free zone icon with correct size in header with multiple select
     if (
-      multySelectSectors?.length > 0
-        ? multySelectSectors[0]?.place?.includes('free')
-        : multySelectSectorsTime?.length > 0
-          ? multySelectSectors[0]?.place?.includes('free')
+      multiSelectSectors?.length > 0
+        ? multiSelectSectors[0]?.place?.includes('free')
+        : multiSelectSectorsTime?.length > 0
+          ? multiSelectSectors[0]?.place?.includes('free')
           : selectedSector?.place?.find(item => item === 'free') !== undefined
     ) {
       return (
@@ -1726,7 +1711,7 @@ export const SectorSelection = () => {
             padding: px(4),
           }}
         >
-          {(multySelectSectors?.length > 1 || multySelectSectorsTime?.length > 1) &&
+          {(multiSelectSectors?.length > 1 || multiSelectSectorsTime?.length > 1) &&
             renderCounter()}
           <div
             style={{
@@ -1759,7 +1744,7 @@ export const SectorSelection = () => {
             padding: px(4),
           }}
         >
-          {(multySelectSectors?.length > 1 || multySelectSectorsTime?.length > 1) &&
+          {(multiSelectSectors?.length > 1 || multiSelectSectorsTime?.length > 1) &&
             renderCounter()}
           <div style={{ height: px(15), display: 'grid', alignItems: 'center' }}>
             <div
@@ -1776,21 +1761,21 @@ export const SectorSelection = () => {
                   alignSelf: 'flex-end',
                   color: 'black',
                   fontSize:
-                    (multySelectSectors?.[0]?.number.length ||
-                      multySelectSectorsTime?.[0]?.number.length ||
+                    (multiSelectSectors?.[0]?.number.length ||
+                      multiSelectSectorsTime?.[0]?.number.length ||
                       selectedSector?.number.length) > 2
                       ? px(11)
                       : px(16),
                   lineHeight:
-                    (multySelectSectors?.[0]?.number.length ||
-                      multySelectSectorsTime?.[0]?.number.length ||
+                    (multiSelectSectors?.[0]?.number.length ||
+                      multiSelectSectorsTime?.[0]?.number.length ||
                       selectedSector?.number.length) > 2
                       ? px(9)
                       : px(11),
                 }}
               >
-                {multySelectSectors?.[0]?.number ||
-                  multySelectSectorsTime?.[0]?.number ||
+                {multiSelectSectors?.[0]?.number ||
+                  multiSelectSectorsTime?.[0]?.number ||
                   selectedSector?.number}
               </p>
             </div>
@@ -1816,16 +1801,16 @@ export const SectorSelection = () => {
               color: COLORS.blueVivid,
             }}
           >
-            {multySelectSectors?.[0]?.price ||
-              multySelectSectorsTime?.[0]?.price ||
+            {multiSelectSectors?.[0]?.price ||
+              multiSelectSectorsTime?.[0]?.price ||
               selectedSector?.price}
           </div>
         </div>
       );
     }
   }, [
-    multySelectSectors,
-    multySelectSectorsTime,
+    multiSelectSectors,
+    multiSelectSectorsTime,
     selectedSector?.place,
     selectedSector?.id,
     selectedSector?.number,
@@ -1836,7 +1821,7 @@ export const SectorSelection = () => {
 
   const setDataPreview = () => {
     const { counterService, counterGuests, counterHelpers, configTariff } = filterData ?? {};
-    const { isCaughtValue, withNorm, withoutNorm, custumTarifData } = configTariff || {};
+    const { isCaughtValue, withNorm, withoutNorm, customTariffData } = configTariff || {};
     const data = {
       sectionId: selectedSector?.id,
       rateId: selectedRatesId,
@@ -1851,7 +1836,9 @@ export const SectorSelection = () => {
       isWithoutNorm: withoutNorm ?? false,
       isWithNorm: withNorm ?? false,
       saleData,
-      optionIds: custumTarifData?.checkeCustomRateId ? [custumTarifData?.checkeCustomRateId] : [],
+      optionIds: customTariffData?.checkedCustomRateId
+        ? [customTariffData?.checkedCustomRateId]
+        : [],
       ...competitionData,
     };
     setBooking({
@@ -1928,17 +1915,17 @@ export const SectorSelection = () => {
     }
 
     if (isUserOwnerObject && pauseSportPageType) {
-      setBooking({ multySelectSectors, previewObjectData: data });
+      setBooking({ multiSelectSectors, previewObjectData: data });
       navigate(`/booking/${object?.id}/pause-sport`);
     }
   };
 
   const handleSelectAll = () => {
-    if (multySelectSectors.length > 0 && multySelectSectors.length === filteredSectors.length) {
-      setMultySelectSectors([]);
+    if (multiSelectSectors.length > 0 && multiSelectSectors.length === filteredSectors.length) {
+      setMultiSelectSectors([]);
       setSelectedSector(null);
     } else {
-      setMultySelectSectors(filteredSectors);
+      setMultiSelectSectors(filteredSectors);
       setSelectedSector(filteredSectors[0]);
     }
   };
@@ -1958,29 +1945,29 @@ export const SectorSelection = () => {
 
   const showIconPlus = useMemo(() => {
     if (
-      multySelectSectors?.length <= 0 &&
+      multiSelectSectors?.length <= 0 &&
       filterData?.activeFilters?.length > 1 &&
       !selectedSector
     ) {
       return true;
     }
 
-    if (multySelectSectors?.length > 1) {
+    if (multiSelectSectors?.length > 1) {
       return true;
     }
 
-    if (isPagePauseOrSport && multySelectSectors.length === 0) {
+    if (isPagePauseOrSport && multiSelectSectors.length === 0) {
       return true;
     }
 
-    if (multySelectSectorsTime?.length > 1) {
+    if (multiSelectSectorsTime?.length > 1) {
       return false;
     }
 
-    if (multySelectSectors?.length <= 0 && selectedSector) {
+    if (multiSelectSectors?.length <= 0 && selectedSector) {
       return false;
     }
-  }, [filterData, multySelectSectors?.length, pageType, selectedSector]);
+  }, [filterData, multiSelectSectors?.length, pageType, selectedSector]);
 
   useEffect(() => {
     resetSelectedData();
@@ -1995,7 +1982,7 @@ export const SectorSelection = () => {
   };
 
   const isTimeSelectedIfHourTariff =
-    filterData?.seletedTariff?.type === PeriodType.HOUR ? multySelectSectorsTime.length : true;
+    filterData?.selectedTariff?.type === PeriodType.HOUR ? multiSelectSectorsTime.length : true;
 
   const isSelectedDayDisabled = useMemo(() => {
     const [startHours, startMinutes, endHours, endMinutes] = [
@@ -2166,7 +2153,6 @@ export const SectorSelection = () => {
                   type="button"
                   onClick={() => {
                     setIsObjectSearch(false);
-                    // TODO: ask obout it form client
                     if (!isObjectSearch) {
                       moveToDateFromCalendarHandler();
                     }
@@ -2190,7 +2176,6 @@ export const SectorSelection = () => {
                   type="button"
                   onClick={() => {
                     setIsObjectSearch(true);
-                    // TODO: ask obout it form client
                     if (isObjectSearch) {
                       moveToDateFromCalendarHandler();
                     }
@@ -2204,7 +2189,7 @@ export const SectorSelection = () => {
                 >
                   <IconInMenu
                     opacity={isObjectSearch ? 1 : 0.5}
-                    multySelectSectors={multySelectSectors}
+                    multiSelectSectors={multiSelectSectors}
                     activeFilters={filterData?.activeFilters}
                     iconMode={iconMode}
                     selectedSector={selectedSector}
@@ -2304,9 +2289,9 @@ export const SectorSelection = () => {
                     allSectorsReservations={allSectorsReservations}
                     showCalendarModal={showCalendarModal}
                     timeZone={timeZone}
-                    isHorisontalSectorView={isHorisontalSectorView}
+                    isHorizontalSectorView={isHorizontalSectorView}
                     sectors={filteredSectors}
-                    multySelectSectors={multySelectSectors}
+                    multiSelectSectors={multiSelectSectors}
                     selectedSector={selectedSector}
                     renderSector={renderSector}
                     setSectorsSwiper={setSectorsSwiper}
@@ -2363,9 +2348,9 @@ export const SectorSelection = () => {
                 }}
               />
             )}
-            {showHorisontalButton && (
+            {showHorizontalButton && (
               <CircleButton
-                className={isHorisontalSectorView ? 'rotate-90' : ''}
+                className={isHorizontalSectorView ? 'rotate-90' : ''}
                 icon={{
                   type: TypesIcon.HORIZONTAL,
                   viewBox: '0 0 28 8',
@@ -2449,7 +2434,7 @@ export const SectorSelection = () => {
                       setBooking({
                         competitionData: {
                           pauseSportPageType:
-                            showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT
+                            showButtonSportPauseForOwner.type === ReservationsTypes.SPORT
                               ? LocationTypes.SPORT
                               : LocationTypes.PAUSE,
                           id: showButtonSportPauseForOwner.id,
@@ -2467,7 +2452,7 @@ export const SectorSelection = () => {
 
                   if (!isUserOwnerObject) {
                     if (
-                      showButtonSportPauseForOwner.type === ReservetionsTypes.SPORT &&
+                      showButtonSportPauseForOwner.type === ReservationsTypes.SPORT &&
                       showButtonSportPauseForOwner.id !== null
                     ) {
                       navigate(`competition/${showButtonSportPauseForOwner.id}`);

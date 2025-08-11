@@ -61,7 +61,6 @@ export const Hints = () => (
               {item.icon}
             </div>
             {item.title.map(row => (
-               
               <p style={{ fontSize: px(10), lineHeight: px(14), color: COLORS.white }} key={row}>
                 {row}
               </p>
@@ -300,7 +299,7 @@ export const Hints = () => (
         }}
       >
         {Tariffs.map(tariff => (
-          <React.Fragment key={tariff.id}>{tariff.tarifCard}</React.Fragment>
+          <React.Fragment key={tariff.id}>{tariff.tariffCard}</React.Fragment>
         ))}
       </div>
       <div

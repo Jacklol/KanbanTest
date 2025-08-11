@@ -34,7 +34,7 @@ export const PauseSportPage = () => {
       pauseSportPageType,
       object,
       competitionData,
-      multySelectSectors,
+      multiSelectSectors,
       selectedLocationId,
       locations,
     },
@@ -75,8 +75,8 @@ export const PauseSportPage = () => {
       lastDay: fields?.lastDay,
     };
 
-    if (multySelectSectors instanceof Object) {
-      requestData.sectionIds = multySelectSectors.flatMap(({ id }) => id);
+    if (multiSelectSectors instanceof Object) {
+      requestData.sectionIds = multiSelectSectors.flatMap(({ id }) => id);
     }
 
     if (fields?.competitionId !== null && fields?.competitionId !== undefined) {
@@ -128,7 +128,7 @@ export const PauseSportPage = () => {
       }
       parsedEndDate = format(parsedEndDate, dateFormat);
       setFields({
-        sectionIds: multySelectSectors?.map(item => item?.id),
+        sectionIds: multiSelectSectors?.map(item => item?.id),
         isClose: previewObjectData?.isClose || !!competitionData || false,
         firstDay: previewObjectData?.firstDay || competitionData?.firstDay || false,
         lastDay: previewObjectData?.lastDay || competitionData?.lastDay || false,
@@ -142,7 +142,7 @@ export const PauseSportPage = () => {
         id: competitionData?.id || null,
       });
     }
-  }, [pauseSportPageType, previewObjectData, competitionData, multySelectSectors]);
+  }, [pauseSportPageType, previewObjectData, competitionData, multiSelectSectors]);
 
   useEffect(() => {
     return () =>

@@ -16,7 +16,7 @@ import { Link } from 'react-router-dom';
 import { mapSectorToFields } from '@/new-architecture/profile/offers/helpers/sector.helpers';
 
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
-import { CategoryTypes, PlaceTypes, ReservationStatus, TarifsTypes } from '../../constants/types';
+import { CategoryTypes, PlaceTypes, ReservationStatus, TariffsTypes } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
 import BookingCharacteristics from '../booking-characteristics';
@@ -55,9 +55,7 @@ export const BookableObject = () => {
   const selectedLocation = locations?.find(location => location.id === selectedLocationId);
 
   const allowanceSectionGroup = selectedLocation?.allowanceSectionGroups.find(allowanceGroup =>
-    selectedLocation.sections.some(
-      section => section.sectionAllowanceGroupId === allowanceGroup.id,
-    ),
+    selectedLocation.sections.some(section => section.sectionAllowanceGroupId === allowanceGroup.id)
   );
 
   const previewObjectDataLocation =
@@ -77,7 +75,7 @@ export const BookableObject = () => {
   const resultReservationData = { ...reservationData, id: reservationId };
 
   const dataBookable = useMemo(() => {
-    const getFormatedTime = (date, tz) => formatWithTz(date, TIME_FORMAT, { timeZone: tz });
+    const getFormattedTime = (date, tz) => formatWithTz(date, TIME_FORMAT, { timeZone: tz });
 
     const getFormattedDate = (date, tz) => {
       const [day, dayNum, month] = formatWithTz(date, 'EEEEEE dd MMM', {
@@ -140,7 +138,7 @@ export const BookableObject = () => {
       (acc, curr) =>
         acc +
         (PlaceTypes[curr]?.length > 0 ? `${acc.length > 0 ? ', ' : ''}${PlaceTypes[curr]}` : ''),
-      '',
+      ''
     );
 
     const { country, district, region, street, town } = object?.EventContact || {};
@@ -156,17 +154,17 @@ export const BookableObject = () => {
         value:
           `${sections?.[0].type === 'SERVICE' ? '' : sections[0].number}${sectorTypes?.length > 0 && sections?.[0].type !== 'SERVICE' ? ',' : ''} ${sections?.[0].type === 'SERVICE' ? sectorTypes.charAt(0).toUpperCase() + sectorTypes.slice(1) : sectorTypes}` ??
           '-',
-        color: COLORS.greenStronglime,
+        color: COLORS.greenStrongLime,
       },
       dateStart: {
         title: 'РЕГИСТРАЦИЯ ЗАЕЗДА',
         value: getFormattedDate(startDate, timeZone) ?? '-',
-        timeValue: getFormatedTime(startDate, timeZone) ?? '-',
+        timeValue: getFormattedTime(startDate, timeZone) ?? '-',
       },
       dateEnd: {
         title: 'РЕГИСТРАЦИЯ ОТЪЕЗДА',
         value: getFormattedDate(endDate, timeZone) ?? '-',
-        timeValue: getFormatedTime(endDate, timeZone) ?? '-',
+        timeValue: getFormattedTime(endDate, timeZone) ?? '-',
       },
       type: {
         title: 'КАТЕГОРИЯ',
@@ -185,7 +183,7 @@ export const BookableObject = () => {
       },
       rateType: {
         title: 'ПЕРИОД',
-        value: TarifsTypes[priceRate?.type] ?? '-',
+        value: TariffsTypes[priceRate?.type] ?? '-',
         color: 'white',
       },
       saleType: {
@@ -227,7 +225,6 @@ export const BookableObject = () => {
       sector: sections?.[0] === undefined ? null : sections[0],
     };
 
-     
     return data;
   }, [
     ticketId,
@@ -255,7 +252,7 @@ export const BookableObject = () => {
             ?.find(location => location.id === locationId)
             ?.sections?.find(el => el.id === sectionId),
           locations,
-          locationId,
+          locationId
         ),
         priceRate: dataBookable?.priceRate === undefined ? null : dataBookable?.priceRate,
       };
@@ -273,7 +270,7 @@ export const BookableObject = () => {
           ?.find(location => location.id === selectedLocationId)
           ?.sections?.find(el => el.id === selectedSectorId),
         locations,
-        selectedLocationId,
+        selectedLocationId
       ),
       priceRate: dataBookable?.priceRate === undefined ? null : dataBookable?.priceRate,
     };
@@ -293,7 +290,7 @@ export const BookableObject = () => {
       try {
         await navigator.share({
           title: 'Booking Fishing',
-          text: 'Забронированный обьект',
+          text: 'Забронированный объект',
           url: `${ticketId}`,
         });
       } catch (error) {
@@ -332,14 +329,14 @@ export const BookableObject = () => {
 
   const valueDate = reservationFromId?.cancellationDate
     ? getFormattedDate(
-        ISOToZonedTime(reservationFromId?.cancellationDate, reservationFromId?.timeZone),
+        ISOToZonedTime(reservationFromId?.cancellationDate, reservationFromId?.timeZone)
       )
     : '-';
 
   const valueTime = reservationFromId?.cancellationDate
     ? format(
         ISOToZonedTime(reservationFromId?.cancellationDate, reservationFromId?.timeZone),
-        'HH:mm',
+        'HH:mm'
       )
     : '-';
 
@@ -408,7 +405,7 @@ export const BookableObject = () => {
       status,
       valueDate,
       valueTime,
-    ],
+    ]
   );
 
   const economyArray = [
@@ -436,7 +433,7 @@ export const BookableObject = () => {
             height: px(24),
             currentColor: COLORS.blueVivid,
           },
-    [isUserOwnerObject],
+    [isUserOwnerObject]
   );
 
   useEffect(() => {
@@ -453,7 +450,7 @@ export const BookableObject = () => {
             selectedLocationId: sector?.location?.id,
             selectedSectorId: sector?.id,
           },
-          0,
+          0
         );
         // used to comprehend react state race conditions
       }, 0);
