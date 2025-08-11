@@ -12,7 +12,7 @@ import { getNotification } from '../actions/notification/thunks';
 import { getProfile, getProfileById } from '../actions/profile';
 import { px } from '../constants/Px';
 import useNotificationCount from '../hooks/useNotificationCount';
-import { getImageUrl, getPlasholderName } from '../new-architecture/utils';
+import { getImageUrl, getPlaceholderName } from '../new-architecture/utils';
 import { authActiveIdSelector, authActiveType } from '../selectors/auth';
 import { competitionSelector } from '../selectors/competition';
 import { eventSelector } from '../selectors/event';
@@ -203,7 +203,7 @@ export const HeaderWithSearch = ({ setSearchReq, style }) => {
                     className="font-light text-black"
                     style={{ fontSize: px(32), lineHeight: px(43) }}
                   >
-                    {getPlasholderName(activeType, eventSelectorData, guide, competition, profile)}
+                    {getPlaceholderName(activeType, eventSelectorData, guide, competition, profile)}
                   </p>
                 </div>
               )}

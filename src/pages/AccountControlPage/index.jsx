@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { Icon } from '@/new-architecture/shared';
+import { CircleButton, Icon } from '@/new-architecture/shared';
 
 import { deleteCompetitionAdmin, getCompetitionCabinet } from '../../actions/competition/thunks';
 import { getEvent } from '../../actions/event';
@@ -12,8 +12,7 @@ import { getProfile } from '../../actions/profile';
 import { deleteAdmin, getAdmins } from '../../actions/profile-admin';
 import { AdminManager, CustomAlert, LoaderComponent, Main, TruncatedText } from '../../components';
 import { px } from '../../constants/Px';
-import { CircleButton } from '../../new-architecture/shared';
-import { getImageUrl, getPlasholderName } from '../../new-architecture/utils/avatars';
+import { getImageUrl, getPlaceholderName } from '../../new-architecture/utils/avatars';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { competitionSelector } from '../../selectors/competition';
 import { eventObjectSelector } from '../../selectors/get-event';
@@ -55,7 +54,7 @@ const AccountControl = () => {
           ? deleteCompetitionAdmin({ profileAdminId: adminId })
           : activeType === 'guide'
             ? deleteGuideAdmin({ profileAdminId: adminId })
-            : deleteAdmin({ profileAdminId: adminId }),
+            : deleteAdmin({ profileAdminId: adminId })
     );
     if (activeType === 'object') await dispatch(getEvent({ id: activeId }));
     if (activeType === 'competition') await dispatch(getCompetitionCabinet({ id: activeId }));
@@ -73,8 +72,6 @@ const AccountControl = () => {
   useEffect(() => {
     dispatch(getAdmins());
   }, []);
-
-  
 
   return (
     <>
@@ -103,9 +100,9 @@ const AccountControl = () => {
           <TruncatedText
             data={{
               textBefore:
-                'Управляйте кабинетом, обьектами или услугами вместе с сотрудниками, родственниками или друзьями',
+                'Управляйте кабинетом, объектами или услугами вместе с сотрудниками, родственниками или друзьями',
               textAfter:
-                'Управляйте кабинетом, обьектами или услугами вместе с сотрудниками, родственниками или друзьями. Управляющий имеет все права. Администраторы не имеют доступ к важным настройкам кабинета и разделам. Доступна история посещений и функция быстрой блокировки доступа в кабинет ',
+                'Управляйте кабинетом, объектами или услугами вместе с сотрудниками, родственниками или друзьями. Управляющий имеет все права. Администраторы не имеют доступ к важным настройкам кабинета и разделам. Доступна история посещений и функция быстрой блокировки доступа в кабинет ',
               lines: 3,
             }}
           />
@@ -153,7 +150,7 @@ const AccountControl = () => {
                   className="font-light text-black"
                   style={{ fontSize: px(40), lineHeight: px(43) }}
                 >
-                  {getPlasholderName(activeType, event, guide, competition, profile)}
+                  {getPlaceholderName(activeType, event, guide, competition, profile)}
                 </p>
               </div>
             )}
@@ -283,6 +280,5 @@ const AccountControl = () => {
     </>
   );
 };
-
 
 export default AccountControl;

@@ -1,4 +1,4 @@
-export const getPlasholderName = (activeType, event, guide, competition, profile) => {
+export const getPlaceholderName = (activeType, event, guide, competition, profile) => {
   if ((activeType === 'object' || activeType === 'administeredObject') && event?.name) {
     return event.name?.charAt(0)?.toUpperCase();
   }

@@ -9,8 +9,9 @@
     "**.cjs",
     ".git**",
     ".gitignore",
-    "dist",
+    "dist"
   ],
+  "ignoreRegExpList": ["TypesIcon\\.[A-Z_]+"],
   "caseSensitive": false,
   "dictionaries": ["ru_RU", "en_US", "project-dict"],
   "dictionaryDefinitions": [
