@@ -1,42 +1,74 @@
 import { getProfile } from '@actions/profile';
 import { addSubscription } from '@actions/subscription';
-import ad5Image from '@assets/images/ads/5.png';
-import ad7Image from '@assets/images/ads/7.png';
-import ad8Image from '@assets/images/ads/8.png';
-import mapBtnImg from '@assets/images/map-btn-img.png';
-import {
-  Button,
-  Checkbox,
-  Footer,
-  Header,
-  ImageBlock,
-  Input,
-  LoaderComponent,
-  Slider,
-} from '@components';
-import { Banner } from '@components/banner';
-import { DraggableModal } from '@components/draggable-modal';
+import { Footer } from '@components';
 import { StateContext } from '@components/state-provider';
-import { profileTypes, regexEmail } from '@constants/Component/index';
-import { px } from '@constants/Px';
 import { authActiveIdSelector, authActiveType, authSelector } from '@selectors/auth';
 import { profileSelector } from '@selectors/profile';
-import { subscribeSelector } from '@selectors/subscription';
-import { TypesIcon } from '@types/TypesIcon';
-import { lazy, Suspense, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  lazy,
+  Suspense,
+} from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 
-const LogoIcon = lazy(() => import('@/new-architecture/icons/logo'));
-import { CircleButton, Icon, Popup, ScrollButtonsContainer } from '../../new-architecture/shared';
-import { Modal } from '../../new-architecture/shared/modal';
-import EventsCardSection from './EventsCardSection';
-import WrappedUpArrow from './WrappedUpArrow';
+import HeaderArea from './HeaderArea';
+import PrimaryBlockSection from './PrimaryBlockSection';
+import RedirectByRole from './RedirectByRole';
+import SliderSection from './SliderSection';
+
+// Lazy imports
+const AdBannerSection = lazy(() => import('./AdBannerSection'));
+const AdDraggable = lazy(() => import('./AdDraggable'));
+const BlocksGridSection = lazy(() => import('./BlocksGridSection'));
+const BottomAdSection = lazy(() => import('./BottomAdSection'));
+const EventsCardSection = lazy(() => import('./EventsCardSection'));
+const FloatingActions = lazy(() => import('./FloatingActions'));
+const FullscreenVideoPlayer = lazy(() => import('./FullscreenVideoPlayer'));
+const NewsletterSection = lazy(() => import('./NewsletterSection'));
+const VideoModal = lazy(() => import('./VideoModal'));
+const WrappedUpArrow = lazy(() => import('./WrappedUpArrow'));
+const YouTubeFrameOverlay = lazy(() => import('./YouTubeFrameOverlay'));
+
+
+const LazyOnViewport = ({ children, rootMargin = '200px' }) => {
+  const ref = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    if (isVisible) return; // уже смонтировано
+    const node = ref.current;
+    if (!node) return;
+    const obs = new window.IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            obs.disconnect();
+          }
+        });
+      },
+      { root: null, rootMargin, threshold: 0.01 }
+    );
+    obs.observe(node);
+    return () => obs.disconnect();
+  }, [isVisible, rootMargin]);
+
+  return (
+    <div ref={ref}>
+      {isVisible ? children : null}
+    </div>
+  );
+};
 
 const HomePage = () => {
-  const navigate = useNavigate();
   const { hash } = useLocation();
-  const [showSubscriptionPopup, setShowSubscriptionPopup] = useState(false);
 
   const { showSearch, setShowSearch } = useContext(StateContext);
 
@@ -47,12 +79,9 @@ const HomePage = () => {
   const [showAdPopup, setShowAdPopup] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
   const [showAdd, setShowAdd] = useState(false);
-  const [isChecked, setIsChecked] = useState(false);
 
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [showFilter, setShowFilter] = useState(false);
-  const [subscription, setSubscription] = useState('');
-  const [isValidEmail, setIsValidEmail] = useState(true);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
 
   const videoRef = useRef(null);
@@ -60,69 +89,35 @@ const HomePage = () => {
   const [videoLink, setVideoLink] = useState('');
   const [showVideo, setShowVideo] = useState(false);
   const [showFrame, setShowFrame] = useState(false);
-  const [sliderImages, setSliderImages] = useState([]);
-  const [title, setTitle] = useState('');
-  const [subtitle, setSubtitle] = useState('');
-  const [formTitle, setFormTitle] = useState('');
-  const [formSubtitle, setFormSubtitle] = useState('');
+  const [slider, setSlider] = useState({ images: [], isDynamic: false });
+  const [hero, setHero] = useState({ title: '', subtitle: '' });
+  const [newsletter, setNewsletter] = useState({ title: '', subtitle: '' });
   const [block, setBlock] = useState([]);
-  const [isDynamic, setIsDynamic] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
-  const toggleLockClass = () => {
-    setIsLocked(!isLocked);
-  };
+  const toggleLockClass = useCallback(() => setIsLocked(prev => !prev), []);
 
   const dispatch = useDispatch();
-  const isSubscribed = useSelector(subscribeSelector);
-
-  const handleSubmit = e => {
-    e.preventDefault();
-
-    dispatch(addSubscription({ email: subscription }));
-    setIsChecked(isSubscribed);
-    setShowSubscriptionPopup(true);
-  };
-
-  const handleChangeEmail = e => {
-    setSubscription(e);
-
-    setIsValidEmail(regexEmail.test(e));
-  };
 
   useEffect(() => {
     if (window.location.hash === '#ad') {
       toggleLockClass();
       setShowAdPopup(true);
     }
-
     if (window.location.hash === '#video-modal') {
       setIsVideoModalOpen(true);
     }
-  }, []);
+  }, [toggleLockClass]);
 
   useEffect(() => {
-    if (subscription.trim() === '') {
-      setIsChecked(false);
-    }
-  }, [subscription]);
-
-  useEffect(() => {
-    if (isLocked) {
-      document.documentElement.classList.add('lock');
-    } else {
-      document.documentElement.classList.remove('lock');
-    }
-    return () => {
-      document.documentElement.classList.remove('lock');
-    };
+    if (isLocked) document.documentElement.classList.add('lock');
+    else document.documentElement.classList.remove('lock');
+    return () => document.documentElement.classList.remove('lock');
   }, [isLocked]);
 
   useEffect(() => {
-    if (!profile?.id) {
-      dispatch(getProfile());
-    }
-  }, [profile?.id]);
+    if (!profile?.id) dispatch(getProfile());
+  }, [profile?.id, dispatch]);
 
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
@@ -131,17 +126,13 @@ const HomePage = () => {
   useEffect(() => {
     if (hash.includes('#privacy')) {
       window.scrollTo(0, document.body.scrollHeight);
-       
       history.pushState('', document.title, window.location.pathname + window.location.search);
     }
   }, [hash]);
 
   useEffect(() => {
-    if (showSearch) {
-      document.documentElement.classList.add('lock');
-    } else {
-      document.documentElement.classList.remove('lock');
-    }
+    if (showSearch) document.documentElement.classList.add('lock');
+    else document.documentElement.classList.remove('lock');
   }, [showSearch]);
 
   useEffect(() => {
@@ -151,17 +142,23 @@ const HomePage = () => {
         await fetch(`${import.meta.env.VITE_REACT_APP_API_ADMIN}/api/main-page?populate=deep`)
           .then(response => response.json())
           .then(data => {
-            setSliderImages(
+            const mappedImages =
               data?.data?.attributes?.slider?.images?.data?.map(item => ({
                 type: 'image',
                 src: `${item?.attributes?.url}`,
-              }))
-            );
-            setIsDynamic(data?.data?.attributes?.slider?.isDynamic);
-            setTitle(data?.data?.attributes?.title_subtitle?.title);
-            setSubtitle(data?.data?.attributes?.title_subtitle?.subtitle);
-            setFormTitle(data?.data?.attributes?.newslettter_form?.title);
-            setFormSubtitle(data?.data?.attributes?.newslettter_form?.subtitle);
+              })) || [];
+            setSlider({
+              images: mappedImages,
+              isDynamic: data?.data?.attributes?.slider?.isDynamic,
+            });
+            setHero({
+              title: data?.data?.attributes?.title_subtitle?.title,
+              subtitle: data?.data?.attributes?.title_subtitle?.subtitle,
+            });
+            setNewsletter({
+              title: data?.data?.attributes?.newslettter_form?.title,
+              subtitle: data?.data?.attributes?.newslettter_form?.subtitle,
+            });
             setBlock(data?.data?.attributes?.blocks);
           })
           .then(() => setIsLoading(false));
@@ -172,413 +169,131 @@ const HomePage = () => {
     fetchReq();
   }, []);
 
-  if (
-    auth &&
-    (activeType === profileTypes.OBJECT || activeType === profileTypes.ADMINISTERED_OBJECT)
-  )
-    navigate(`/object/${activeID}`);
+  const firstBlock = useMemo(() => block?.[0], [block]);
 
-  if (
-    auth &&
-    (activeType === profileTypes.COMPETITION ||
-      activeType === profileTypes.ADMINISTERED_COMPETITION)
-  )
-    navigate(`/competition/${activeID}`);
+  return (
+    <>
+      <RedirectByRole auth={auth} activeType={activeType} activeID={activeID} />
 
-  if (auth && (activeType === profileTypes.GUIDE || activeType === profileTypes.ADMINISTERED_GUIDE))
-    navigate(`/guide/${activeID}`);
+      <HeaderArea
+        isLoading={isLoading}
+        menuToggleOpen={menuToggleOpen}
+        showFilter={showFilter}
+        setShowFilter={setShowFilter}
+        showSearch={showSearch}
+        setShowSearch={setShowSearch}
+        toggleLockClass={toggleLockClass}
+        showAdd={showAdd}
+        setShowAdd={setShowAdd}
+        profile={profile}
+      />
 
-  if (!auth || activeType === undefined || activeType === profileTypes.ADMINISTERED_PROFILE)
-    return (
-      <>
-        {isLoading && <LoaderComponent />}
-        {!menuToggleOpen && !isLoading && <Banner style={{ maxWidth: 768 }} />}
-        {!isLoading && (
-          <Header
-            menuToggleOpen={menuToggleOpen}
-            setMenuToggleOpen={setMenuToggleOpen}
-            showFilter={showFilter}
-            setShowFilter={setShowFilter}
-            showSearch={showSearch}
-            setShowSearch={setShowSearch}
-            toggleLockClass={toggleLockClass}
-            showAdd={showAdd}
-            setShowAdd={setShowAdd}
-            profile={profile}
-          />
-        )}
-        {!isLoading && (
-          <div className="global-container">
-            <main>
-              <div className="cursor-pointer">
-                <Slider images={sliderImages} setShowSearch={setShowSearch} loop={isDynamic} />
-              </div>
-              <section>
-                <div className="container">
-                  <h1
-                    style={{
-                      marginTop: px(20),
-                    }}
-                    className="home_page_main-title"
-                  >
-                    {title}
-                  </h1>
-                  <h2
-                    style={{
-                      marginTop: px(5),
-                      marginLeft: 'auto',
-                      marginRight: 'auto',
-                      width: px(239),
-                    }}
-                    className="home_page_main-title"
-                  >
-                    {subtitle}
-                  </h2>
-                </div>
-              </section>
-              <section
-                className="container flex flex-wrap"
-                style={{ gap: px(8), marginTop: px(20), marginBottom: px(10) }}
-              >
-                <ImageBlock
-                  key={block?.[0].id}
-                  className="cursor-pointer"
-                  video={block?.[0].isVideoLink}
-                  onClick={() => {
-                    if (block?.[0].link === '[booking]') setShowVideo(true);
-                    else if (block?.[0].isVideoLink && block?.[0].link) {
-                      const url = new URL(block?.[0].link);
-                      const searchParams = url.searchParams.get('v');
-                      setVideoLink(searchParams);
-                      setShowFrame(true);
-                    }
-                  }}
-                  style={{
-                    width: block?.[0].width === 'half' ? px(141) : px(290),
-                    height: px(block?.[0].height),
-                    borderRadius: block?.[0].border === 'rounded' ? px(20) : px(0),
-                  }}
-                  src={`${block?.[0]?.image?.data?.attributes?.url}`}
-                  adLink={block?.[0].isVideoLink || block?.[0].link}
+      {!isLoading && (
+        <div className="global-container">
+          <main>
+            <SliderSection
+              images={slider.images}
+              loop={slider.isDynamic}
+              title={hero.title}
+              subtitle={hero.subtitle}
+              setShowSearch={setShowSearch}
+            />
+            <PrimaryBlockSection
+              block0={firstBlock}
+              setShowVideo={setShowVideo}
+              setVideoLink={setVideoLink}
+              setShowFrame={setShowFrame}
+            />
+            <Suspense fallback={null}>
+              <LazyOnViewport>
+                <EventsCardSection />
+              </LazyOnViewport>
+            </Suspense>
+            <Suspense fallback={null}>
+              <LazyOnViewport>
+                <BlocksGridSection
+                  blocks={block}
+                  setShowVideo={setShowVideo}
+                  setVideoLink={setVideoLink}
+                  setShowFrame={setShowFrame}
                 />
-              </section>
-              <EventsCardSection />
-              <section
-                className="container flex flex-wrap"
-                style={{ gap: px(8), marginTop: px(20), marginBottom: px(10) }}
-              >
-                {block
-                  ?.sort((a, b) => a.priority - b.priority)
-                  ?.slice(1, block.length)
-                  ?.map(item => (
-                    <ImageBlock
-                      key={item.id}
-                      className="cursor-pointer"
-                      video={item.isVideoLink}
-                      onClick={() => {
-                        if (item.link === '[booking]') setShowVideo(true);
-                        else if (item.isVideoLink && item.link) {
-                          const url = new URL(item.link);
-                          const searchParams = url.searchParams.get('v');
-                          setVideoLink(searchParams);
-                          setShowFrame(true);
-                        }
-                      }}
-                      style={{
-                        width: item.width === 'half' ? px(141) : px(290),
-                        height: px(item.height),
-                        borderRadius: item.border === 'rounded' ? px(20) : px(0),
-                      }}
-                      src={`${item?.image?.data?.attributes?.url}`}
-                      adLink={item.isVideoLink || item.link}
-                    />
-                  ))}
-              </section>
-              <section className="home__ad home__ad--2">
-                <div className="container ">
-                  <Link to="/" target="_blank" className="pointer-events-none">
-                    <img loading="lazy" src={ad7Image} className="home__ad-image" alt="home-ad-2" />
-                  </Link>
-                </div>
-              </section>
+              </LazyOnViewport>
+            </Suspense>
+            <Suspense fallback={null}>
+              <LazyOnViewport>
+                <AdBannerSection />
+              </LazyOnViewport>
+            </Suspense>
+            <Suspense fallback={null}>
+              <LazyOnViewport>
+                <NewsletterSection
+                  formTitle={newsletter.title}
+                  formSubtitle={newsletter.subtitle}
+                  onSubscribe={email => dispatch(addSubscription({ email }))}
+                />
+              </LazyOnViewport>
+            </Suspense>
+            <Suspense fallback={null}>
+              <LazyOnViewport>
+                <BottomAdSection />
+              </LazyOnViewport>
+            </Suspense>
+          </main>
 
-              <section
-                style={{
-                  paddingTop: px(10),
-                  paddingBottom: px(20),
-                  backgroundColor: 'rgba(11, 131, 254, 0.3)',
-                }}
-              >
-                <div className="container ">
-                  <p
-                    style={{
-                      marginBottom: px(10),
-                      fontSize: px(20),
-                      lineHeight: px(25),
-                    }}
-                    className="text-center font-normal"
-                  >
-                    <strong>{formTitle}</strong>
-                  </p>
-                  <p
-                    className="text-center font-light"
-                    style={{
-                      fontSize: px(20),
-                      lineHeight: px(25),
-                      marginLeft: 'auto',
-                      marginRight: 'auto',
-                      width: px(274),
-                    }}
-                  >
-                    {formSubtitle}
-                  </p>
-                  <form onSubmit={handleSubmit}>
-                    <Input
-                      style={{
-                        marginTop: px(10),
-                        marginBottom: px(25),
-                      }}
-                      className={`${!isValidEmail && 'error'}`}
-                      placeholder="E-mail"
-                      onChange={e => handleChangeEmail(e.target.value)}
-                      value={subscription}
-                    />
-                    <div className="flex flex-row">
-                      <Checkbox
-                        onChange={e => setIsChecked(e.target.checked)}
-                        checked={isChecked}
-                        isChecked={isChecked}
-                        style={{
-                          marginBottom: px(20),
-                        }}
-                      />
-                      <p
-                        className={`${isChecked && 'text-[#0A84FE]'}`}
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                        }}
-                      >
-                        Принимаю условия
-                        <br />
-                        <a
-                          href="/privacy"
-                          style={{
-                            fontSize: px(15),
-                            lineHeight: px(20),
-                          }}
-                        >
-                          <u
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                            }}
-                            className={` ${isChecked ? 'text-[#0A84FE]' : 'text-[#000]'}`}
-                          >{`политики конфиденциальности\n`}</u>
-                        </a>
-                        и<br />
-                        даю согласие на обработку персональных данных
-                      </p>
-                    </div>
+          <Footer />
+          <Suspense fallback={null}>
+            <LazyOnViewport>
+              <WrappedUpArrow />
+            </LazyOnViewport>
+          </Suspense>
+          <Suspense fallback={null}>
+            <LazyOnViewport>
+              <FloatingActions />
+            </LazyOnViewport>
+          </Suspense>
 
-                    <div
-                      className="m-auto"
-                      style={{
-                        width: px(183),
-                      }}
-                    >
-                      <Button
-                        aria-hidden
-                        marginTop={20}
-                        bgcolorhover="#0a84fe"
-                        type="submit"
-                        disabled={!isChecked || !isValidEmail || !subscription}
-                        className="flex flex-row "
-                        style={{
-                          gap: px(9.6),
-                        }}
-                      >
-                        <Icon
-                          type={TypesIcon.MAILSUBSCRIBE}
-                          width={px(19.393)}
-                          height={px(12.929)}
-                          viewBox="0 0 19.393 12.929"
-                        />
-                        Подписаться
-                      </Button>
-                    </div>
-                  </form>
-                  {showSubscriptionPopup && (
-                    <Popup
-                      data={{
-                        single: true,
-                        title: 'Спасибо за подписку на рассылку',
-                        buttonLeftText: 'Ок',
-                      }}
-                      onClose={() => setShowSubscriptionPopup(false)}
-                    />
-                  )}
-                </div>
-              </section>
-              <section className="home__ad home__ad--3 ip-0 cursor-pointer">
-                <img src={ad8Image} className="home__ad-image" alt="home-ad-3" />
-              </section>
-            </main>
-            <Footer />
-            <WrappedUpArrow />
-            <ScrollButtonsContainer>
-              <CircleButton
-                onClick={() => {
-                  navigate('/filter');
-                }}
-                icon={{
-                  type: TypesIcon.SETTINGSFILTER,
-                  viewBox: '0 0 20 20',
-                  width: px(20),
-                  height: px(20),
-                  fill: '#ffffff',
-                  stroke: '#0a84fe',
-                }}
+          <Suspense fallback={null}>
+            {isVideoModalOpen && (
+              <VideoModal
+                isVideoModalOpen={isVideoModalOpen}
+                onClose={() => setIsVideoModalOpen(false)}
+                onPlay={() => setShowVideo(true)}
               />
-              <CircleButton
-                onClick={() => {
-                  navigate('/map');
-                }}
-              >
-                <img src={mapBtnImg} alt="action-map-button" className="map-btn-img " />
-              </CircleButton>
-            </ScrollButtonsContainer>
-            <Modal show={isVideoModalOpen} onClose={() => setIsVideoModalOpen(false)}>
-              <div className="flex h-full flex-col items-center justify-center">
-                <button
-                  type="button"
-                  className="play-button flex items-center justify-center"
-                  onClick={() => setShowVideo(true)}
-                  style={{
-                    fontSize: '4rem',
-                    width: px(50),
-                    height: px(50),
-                    borderRadius: '50%',
-                    border: '1px solid #00000029',
-                    boxShadow: '2px 4px 6px 0 #00000029',
-                  }}
-                >
-                  <div className="flex h-full w-full items-center justify-center">
-                    <Suspense fallback={null}>
-                      <LogoIcon
-                        style={{
-                          width: px(23),
-                          height: px(26),
-                          margin: 0,
-                          padding: 0,
-                        }}
-                      />
-                    </Suspense>
-                  </div>
-                </button>
-              </div>
-            </Modal>
+            )}
+          </Suspense>
+          <Suspense fallback={null}>
             {showAdPopup && (
-              <DraggableModal setShowAdPopup={setShowAdPopup} toggleLockClass={toggleLockClass}>
-                <div className="home__ad-container-overflow">
-                  <div className="home__ad home__ad--5">
-                    <div className="container">
-                      <Link to="/" target="_blank">
-                        <img
-                          loading="lazy"
-                          src={ad5Image}
-                          className="home__ad-image"
-                          alt="home-ad-1"
-                        />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </DraggableModal>
+              <AdDraggable
+                showAdPopup={showAdPopup}
+                setShowAdPopup={setShowAdPopup}
+                toggleLockClass={toggleLockClass}
+              />
             )}
+          </Suspense>
+          <Suspense fallback={null}>
             {showVideo && (
-              <video
-                ref={videoRef}
-                onEnded={() => {
-                  videoRef?.current?.webkitExitFullScreen();
-                  setShowVideo(false);
-                }}
-                autoPlay
-                playsInline
-                onLoadedData={e => {
-                  if (e?.target?.webkitEnterFullScreen) e?.target?.webkitEnterFullScreen();
-                  if (e?.target?.requestFullscreen) e?.target?.requestFullscreen();
-                  if (!e.target.playing) e.target.play();
-                  setIsVideoModalOpen(false);
-
-                  const handleFullscreen = () => {
-                    if (
-                      !document.fullscreen &&
-                      !document.mozFullScreen &&
-                      !document.webkitIsFullScreen
-                    ) {
-                      e.target.pause();
-                      e.target.currentTime = 0;
-                      setShowVideo(false);
-                    }
-                  };
-
-                  e.target?.addEventListener?.('fullscreenchange', handleFullscreen);
-                  e.target?.addEventListener?.('mozfullscreenchange', handleFullscreen);
-                  e.target?.addEventListener?.('webkitfullscreenchange', handleFullscreen);
-                  e.target?.addEventListener?.('webkitendfullscreen', handleFullscreen);
-                }}
-                controls
-              >
-                <source src="/home-video.mp4" type="video/mp4" />
-              </video>
+              <FullscreenVideoPlayer
+                showVideo={showVideo}
+                setShowVideo={setShowVideo}
+                setIsVideoModalOpen={setIsVideoModalOpen}
+                videoRef={videoRef}
+              />
             )}
+          </Suspense>
+          <Suspense fallback={null}>
             {showFrame && (
-              <div
-                className="fixed z-[100] flex flex-col justify-center bg-black"
-                style={{ height: '100dvh', width: px(320) }}
-              >
-                <div
-                  style={{ top: px(19), right: px(28) }}
-                  className="absolute z-[70]"
-                  aria-hidden
-                  onClick={() => setShowFrame(false)}
-                  onKeyDown={() => setShowFrame(false)}
-                >
-                  <Icon
-                    type={TypesIcon.CROSS}
-                    width={px(17)}
-                    height={px(17)}
-                    viewBox="0 0 17 17"
-                    color="white"
-                    fill="white"
-                  />
-                </div>
-                <div className="">
-                  <iframe
-                    style={{
-                      width: '100%',
-                      height: px(320),
-                    }}
-                    ref={frameRef}
-                    title="video"
-                    id="player"
-                    type="text/html"
-                    width="320"
-                    height="320"
-                    allow="autoplay"
-                    playing
-                    allowfullscreen
-                    src={`https://www.youtube.com/embed/${videoLink}?enablejsapi=1&origin=http://example.com&autoplay=1`}
-                    frameborder="0"
-                  />
-                </div>
-              </div>
+              <YouTubeFrameOverlay
+                showFrame={showFrame}
+                setShowFrame={setShowFrame}
+                videoLink={videoLink}
+                frameRef={frameRef}
+              />
             )}
-          </div>
-        )}
-      </>
-    );
+          </Suspense>
+        </div>
+      )}
+    </>
+  );
 };
 
 export default HomePage;
