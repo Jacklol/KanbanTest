@@ -2,11 +2,13 @@
 /* eslint-disable import/no-extraneous-dependencies */
 import { clientsClaim } from 'workbox-core';
 import { cleanupOutdatedCaches, precacheAndRoute } from 'workbox-precaching';
+import { StaleWhileRevalidate } from 'workbox-strategies';
+
+registerRoute(({ request }) => request.destination === 'script', new StaleWhileRevalidate());
 
 self.skipWaiting();
 clientsClaim();
 
-// Обработка ошибки при precache, чтобы не ломать установку SW, если ассет недоступен
 try {
   precacheAndRoute(self.__WB_MANIFEST);
 } catch (e) {
