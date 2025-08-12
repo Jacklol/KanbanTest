@@ -46,19 +46,19 @@ export default defineConfig({
     host: true,
   },
   plugins: [
-    visualizer({
-      open: true,
-      filename: 'dist/stats.html',
-      gzipSize: true,
-      brotliSize: true,
-    }),
-    UnusedFiles({
-      include: ['src/**/*'],
-      exclude: ['**/*.test.*', '**/*.spec.*', 'src/**/icons/**', '**/index.{js,jsx,ts,tsx}'],
-      alias: aliases,
-      dryRun: true,
-      failOnUnused: false,
-    }),
+    // visualizer({
+    //   open: true,
+    //   filename: 'dist/stats.html',
+    //   gzipSize: true,
+    //   brotliSize: true,
+    // }),
+    // UnusedFiles({
+    //   include: ['src/**/*'],
+    //   exclude: ['**/*.test.*', '**/*.spec.*', 'src/**/icons/**', '**/index.{js,jsx,ts,tsx}'],
+    //   alias: aliases,
+    //   dryRun: true,
+    //   failOnUnused: false,
+    // }),
 
     {
       name: 'treat-js-files-as-jsx',

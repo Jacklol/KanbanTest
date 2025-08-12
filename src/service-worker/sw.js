@@ -6,7 +6,13 @@ import { cleanupOutdatedCaches, precacheAndRoute } from 'workbox-precaching';
 self.skipWaiting();
 clientsClaim();
 
-precacheAndRoute(self.__WB_MANIFEST);
+// Обработка ошибки при precache, чтобы не ломать установку SW, если ассет недоступен
+try {
+  precacheAndRoute(self.__WB_MANIFEST);
+} catch (e) {
+  console.warn('Precache failed:', e);
+}
+
 cleanupOutdatedCaches();
 
 self.addEventListener('push', event => {
