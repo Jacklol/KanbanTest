@@ -1,9 +1,9 @@
 import { addFavourites, deleteFavourites, getFavourites } from '@actions/favourites';
 import { getGuideCabinet, getGuideReview } from '@actions/guide';
-import map1 from '@assets/images/apples-maps.png';
-import map4 from '@assets/images/google-maps.png';
-import map3 from '@assets/images/yandex-maps.png';
-import map2 from '@assets/images/yandex-nav.png';
+import map1 from '@assets/images/apples-maps.webp';
+import map4 from '@assets/images/google-maps.webp';
+import map3 from '@assets/images/yandex-maps.webp';
+import map2 from '@assets/images/yandex-nav.webp';
 import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
 import { StateContext } from '@components/state-provider';
 import { px } from '@constants/Px';

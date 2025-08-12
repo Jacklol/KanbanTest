@@ -283,7 +283,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
                     <ImgLogoHeader {...{ activeType, logo, eventSelectorData, competition }} />
                   ) : (
                     <Icon
-                      type={TypesIcon.HEADER_PROFILE}
+                      type={TypesIcon.PERSON_IN_CIRCLE_HEADER}
                       width={px(40)}
                       height={px(40)}
                       viewBox="0 0 40 40"

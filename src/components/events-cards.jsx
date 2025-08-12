@@ -4,7 +4,7 @@ import { useDispatch } from 'react-redux';
 import { getCompetitions } from '../actions/competition';
 import { getAllEvents } from '../actions/event';
 import { getGuides } from '../actions/guide';
-import cardImage6 from '../assets/images/ad.png';
+import cardImage6 from '../assets/images/ad.webp';
 import { px } from '../constants/Px';
 import { Card } from './card';
 import { CardCompetition } from './card-competition';

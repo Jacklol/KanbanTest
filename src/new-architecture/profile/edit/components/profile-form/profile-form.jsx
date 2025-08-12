@@ -1,6 +1,6 @@
 import { getProfileById } from '@actions/profile';
 import { getProfileById as getProfileByIdRequest } from '@api/profile';
-import ad7Image from '@assets/images/ads/7.png';
+import ad7Image from '@assets/images/ads/7.webp';
 import { Checkboxes, Footer, LoaderComponent, SettingProfileTitles } from '@components';
 import { StyledInput } from '@components/styled-input';
 import { AreaAndDistrictOptions, profileTypes } from '@constants/Component';

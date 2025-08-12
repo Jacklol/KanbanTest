@@ -1,4 +1,4 @@
-import ad7Image from '@assets/images/ads/7.png';
+import ad7Image from '@assets/images/ads/7.webp';
 import { Link } from 'react-router-dom';
 const AdBannerSection = () => {
   return (

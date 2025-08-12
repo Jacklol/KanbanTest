@@ -3997,7 +3997,7 @@
                               },
                               {
                                 "uid": "fc60061d-1867",
-                                "name": "person-in-circle-header.svg?react"
+                                "name": "PERSON_IN_CIRCLE_HEADER.svg?react"
                               },
                               {
                                 "uid": "fc60061d-1869",
@@ -6525,7 +6525,7 @@
                           },
                           {
                             "uid": "fc60061d-1325",
-                            "name": "person-in-circle-header.svg?react"
+                            "name": "PERSON_IN_CIRCLE_HEADER.svg?react"
                           },
                           {
                             "uid": "fc60061d-1327",
@@ -49293,7 +49293,7 @@
       ]
     },
     "fc60061d-1324": {
-      "id": "/src/components/Icon/icons/person-in-circle-header.svg?react",
+      "id": "/src/components/Icon/icons/PERSON_IN_CIRCLE_HEADER.svg?react",
       "moduleParts": {
         "index.DvawqsKr.js": "fc60061d-1325"
       },
@@ -54487,7 +54487,7 @@
       ]
     },
     "fc60061d-1866": {
-      "id": "/src/new-architecture/shared/icon/icons/person-in-circle-header.svg?react",
+      "id": "/src/new-architecture/shared/icon/icons/PERSON_IN_CIRCLE_HEADER.svg?react",
       "moduleParts": {
         "index.DvawqsKr.js": "fc60061d-1867"
       },
@@ -84667,7 +84667,7 @@
       ]
     },
     "fc60061d-4090": {
-      "id": "/src/assets/images/ads/8.png",
+      "id": "/src/assets/images/ads/8.webp",
       "moduleParts": {
         "index.DvawqsKr.js": "fc60061d-4091"
       },

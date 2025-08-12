@@ -1,4 +1,4 @@
-import schema from '@assets/images/schema.png';
+import schema from '@assets/images/schema.webp';
 import { COLORS } from '@colors';
 import { TariffCard } from '@components/tariff-card';
 import { TypesIcon } from '@types/TypesIcon';

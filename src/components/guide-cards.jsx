@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { getGuides } from '../actions/guide';
-import cardImage6 from '../assets/images/cards/6.png';
+import cardImage6 from '../assets/images/cards/6.webp';
 import { px } from '../constants/Px';
 import { cardsSelector } from '../selectors/event';
 import { listOfGuidesSelector } from '../selectors/guide';

@@ -1,4 +1,4 @@
-import ad1Image from '@assets/images/ads/0.png';
+import ad1Image from '@assets/images/ads/0.webp';
 import { px } from '@constants/Px';
 import { Link } from 'react-router-dom';
 

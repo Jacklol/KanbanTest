@@ -4,13 +4,13 @@ import { SwiperSlide } from 'swiper/react';
 
 import { Icon } from '@/new-architecture/shared';
 
-import mastercardImage from '../assets/images/payments/mastercard.png';
-import mirImage from '../assets/images/payments/mir.png';
-import mtspayImage from '../assets/images/payments/mtspay.png';
-import spbImage from '../assets/images/payments/spb.png';
-import unionpayImage from '../assets/images/payments/unionpay.png';
-import visaImage from '../assets/images/payments/visa.png';
-import yapayImage from '../assets/images/payments/yapay.png';
+import mastercardImage from '../assets/images/payments/mastercard.webp';
+import mirImage from '../assets/images/payments/mir.webp';
+import mtspayImage from '../assets/images/payments/mtspay.webp';
+import spbImage from '../assets/images/payments/spb.webp';
+import unionpayImage from '../assets/images/payments/unionpay.webp';
+import visaImage from '../assets/images/payments/visa.webp';
+import yapayImage from '../assets/images/payments/yapay.webp';
 import {
   footerAdvertOptions,
   footerChatOptions,

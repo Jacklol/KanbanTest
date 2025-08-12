@@ -12,7 +12,7 @@ import { Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { getCompetitionEvent } from '../../../actions/competition';
-import ad9Image from '../../../assets/images/ads/9.png';
+import ad9Image from '../../../assets/images/ads/9.webp';
 import competition from '../../../assets/images/competitionBg.webp';
 import { Banner, CardInformation, LoaderComponent, TruncatedComponent } from '../../../components';
 import { blockTheAccountPageTimeData } from '../../../constants/Component';

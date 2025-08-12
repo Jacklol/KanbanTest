@@ -1,5 +1,5 @@
 import { cardHolderFind } from '@api/card-holder';
-import Elips from '@assets/images/elips.png';
+import Elips from '@assets/images/elips.webp';
 import { COLORS } from '@colors';
 import { Checkbox } from '@components';
 import { TypesIcon } from '@types/TypesIcon';

@@ -1,4 +1,4 @@
-import ad8Image from '@assets/images/ads/8.png';
+import ad8Image from '@assets/images/ads/8.webp';
 
 const BottomAdSection = () => {
   return (

@@ -121,6 +121,22 @@ export default defineConfig({
       // },
     }),
   ],
+  build: {
+    target: 'es2020',
+    minify: 'esbuild',
+    cssCodeSplit: true,
+    sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('react')) return 'vendor_react';
+            return 'vendor';
+          }
+        },
+      },
+    },
+  },
   optimizeDeps: {
     force: true,
     esbuildOptions: {

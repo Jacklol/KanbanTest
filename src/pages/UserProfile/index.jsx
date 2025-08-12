@@ -5,7 +5,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Icon, Modal } from '@/new-architecture/shared';
 
 import { getProfile } from '../../actions/profile';
-import ad2Image from '../../assets/images/ad-2.png';
+import ad2Image from '../../assets/images/ad-2.webp';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
 import { Banner } from '../../components/banner';
 import { StateContext } from '../../components/state-provider';

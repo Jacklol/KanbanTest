@@ -1,4 +1,4 @@
-import landRover from '../../assets/images/land-rover-card.png';
+import landRover from '../../assets/images/land-rover-card.webp';
 import { TypesIcon } from '../../types/TypesIcon';
 import { px } from '../Px';
 

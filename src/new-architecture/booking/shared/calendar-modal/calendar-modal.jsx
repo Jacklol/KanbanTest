@@ -1,5 +1,5 @@
 /* eslint-disable no-console */
-import bgBlue from '@assets/images/bg-blue.jpg';
+import bgBlue from '@assets/images/bg-blue.webp';
 import { addDays } from 'date-fns';
 import { useState } from 'react';
 

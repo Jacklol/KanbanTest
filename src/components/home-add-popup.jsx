@@ -1,4 +1,4 @@
-import ad9Image from '@assets/images/ads/9.png';
+import ad9Image from '@assets/images/ads/9.webp';
 import { useContext, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';

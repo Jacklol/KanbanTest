@@ -9,7 +9,7 @@ import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
 import { deleteGuideOffer, updateGuideOffer } from '../../../../actions/guide';
-import ad9Image from '../../../../assets/images/ads/9.png';
+import ad9Image from '../../../../assets/images/ads/9.webp';
 import defPlacemark from '../../../../assets/images/placemarks/half-sport.svg';
 import { CardInformation, LoaderComponent, TruncatedComponent } from '../../../../components';
 import { blockTheAccountPageTimeData } from '../../../../constants/Component';

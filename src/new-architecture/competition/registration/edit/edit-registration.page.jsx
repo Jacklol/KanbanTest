@@ -12,8 +12,8 @@ import { Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { deleteCompetitionEvent, updateCompetitionEvent } from '../../../../actions/competition';
-import ad7Image from '../../../../assets/images/ads/7.png';
-import ad9Image from '../../../../assets/images/ads/9.png';
+import ad7Image from '../../../../assets/images/ads/7.webp';
+import ad9Image from '../../../../assets/images/ads/9.webp';
 import competition from '../../../../assets/images/competitionBg.webp';
 import {
   Banner,

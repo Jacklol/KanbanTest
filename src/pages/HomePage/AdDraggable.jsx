@@ -1,4 +1,4 @@
-import ad5Image from '@assets/images/ads/5.png';
+import ad5Image from '@assets/images/ads/5.webp';
 import { Link } from 'react-router-dom';
 
 import { DraggableModal } from '@/new-architecture/shared/modal';

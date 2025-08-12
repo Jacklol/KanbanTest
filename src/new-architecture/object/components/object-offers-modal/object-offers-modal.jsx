@@ -1,4 +1,4 @@
-import offersBackground from '@assets/images/offers-bg.png';
+import offersBackground from '@assets/images/offers-bg.webp';
 import { COLORS } from '@colors';
 import { Slider } from '@components/slider';
 import checkBookingAvailability from '@helpers/booking/checkBookingAvailability';

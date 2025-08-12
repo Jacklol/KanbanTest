@@ -1,5 +1,5 @@
 import { cancelPenalty, completeReservation, surchargeReservation } from '@api/booking';
-import ad7Image from '@assets/images/ads/7.png';
+import ad7Image from '@assets/images/ads/7.webp';
 import { Checkbox, CustomAlert, Header, LoaderComponent } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { differenceInMinutes, isBefore } from 'date-fns';

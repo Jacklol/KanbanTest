@@ -2,13 +2,13 @@ import { getObjectFeedbackNoAuth } from '@actions/event-review';
 import { getObjectFeedback } from '@actions/event-review/thunks/get-object-feedback';
 import { addFavourites, deleteFavourites, getFavourites } from '@actions/favourites';
 import { getObjectBlock, getObjectPenalty, surchargeReservation } from '@api/booking';
-import map1 from '@assets/images/apples-maps.png';
-import glory from '@assets/images/glory.png';
-import map4 from '@assets/images/google-maps.png';
-import clubCardsObject from '@assets/images/object-club-cards.png';
-import statisticsImage from '@assets/images/object-statistics.png';
-import map3 from '@assets/images/yandex-maps.png';
-import map2 from '@assets/images/yandex-nav.png';
+import map1 from '@assets/images/apples-maps.webp';
+import glory from '@assets/images/glory.webp';
+import map4 from '@assets/images/google-maps.webp';
+import clubCardsObject from '@assets/images/object-club-cards.webp';
+import statisticsImage from '@assets/images/object-statistics.webp';
+import map3 from '@assets/images/yandex-maps.webp';
+import map2 from '@assets/images/yandex-nav.webp';
 import { COLORS } from '@colors';
 import {
   CustomAlert,

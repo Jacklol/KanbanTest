@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 
 import { Icon } from '@/new-architecture/shared';
 
-import offersBackground from '../assets/images/offers-bg.png';
+import offersBackground from '../assets/images/offers-bg.webp';
 import { filterObjectData, filterPlaceData, fishingFilterData } from '../constants/Component/index';
 import { px } from '../constants/Px';
 import { GALLERY_OBJECTSelector } from '../selectors/get-event';
