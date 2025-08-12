@@ -1,28 +1,41 @@
-/* eslint-disable no-undef */
+/* eslint-disable import/no-unresolved */
 /* eslint-disable import/no-extraneous-dependencies */
+/* eslint-disable no-undef */
 import { clientsClaim } from 'workbox-core';
+import { ExpirationPlugin } from 'workbox-expiration';
+import { registerRoute } from 'workbox-routing';
+import { CacheFirst, NetworkFirst, StaleWhileRevalidate } from 'workbox-strategies';
 
 self.skipWaiting();
 clientsClaim();
 
-// precacheAndRoute(self.__WB_MANIFEST);
+registerRoute(
+  ({ request }) => request.destination === 'script' || request.destination === 'style',
+  new StaleWhileRevalidate({
+    cacheName: 'runtime-js-css',
+  })
+);
 
-// registerRoute(
-//   ({ request }) => request.destination === 'script' || request.destination === 'style',
-//   new NetworkFirst({
-//     cacheName: 'runtime-js-css',
-//     networkTimeoutSeconds: 15,
-//   })
-// );
+registerRoute(
+  ({ request }) => request.destination === 'image',
+  new CacheFirst({
+    cacheName: 'runtime-images',
+    plugins: [
+      new ExpirationPlugin({
+        maxEntries: 200,
+        maxAgeSeconds: 30 * 24 * 60 * 60,
+      }),
+    ],
+  })
+);
 
-// registerRoute(
-//   ({ request }) => request.destination === 'image',
-//   new CacheFirst({
-//     cacheName: 'runtime-images',
-//   })
-// );
-
-// cleanupOutdatedCaches();
+registerRoute(
+  ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/api/'),
+  new NetworkFirst({
+    cacheName: 'runtime-api',
+    networkTimeoutSeconds: 10,
+  })
+);
 
 self.addEventListener('push', event => {
   const data = event.data?.json() || {};
