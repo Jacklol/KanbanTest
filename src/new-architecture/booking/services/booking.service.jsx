@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/no-unresolved
 import { getObjectReservations, getReservationId, getReservations } from '@api/booking';
 import { getEvent } from '@api/event';
 import { getLocations } from '@api/location';

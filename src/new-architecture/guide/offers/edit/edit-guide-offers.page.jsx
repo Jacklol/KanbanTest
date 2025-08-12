@@ -1,19 +1,15 @@
-/* eslint-disable sonarjs/no-duplicate-string */
-/* eslint-disable import/no-unresolved */
-/* eslint-disable react/jsx-no-useless-fragment */
-/* eslint-disable no-shadow */
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
 import { Map, Placemark, YMaps } from '@pbe/react-yandex-maps';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
 import { deleteGuideOffer, updateGuideOffer } from '../../../../actions/guide';
-import ad9Image from '../../../../assets/images/ads/9.png';
+import ad9Image from '../../../../assets/images/ads/9.webp';
 import defPlacemark from '../../../../assets/images/placemarks/half-sport.svg';
 import { CardInformation, LoaderComponent, TruncatedComponent } from '../../../../components';
 import { blockTheAccountPageTimeData } from '../../../../constants/Component';
@@ -91,7 +87,7 @@ export const GuideOffersEditPage = () => {
               {offers?.length === 0 && (
                 <CircleButton
                   icon={{
-                    type: TypesIcon.ADDPLUS,
+                    type: TypesIcon.ADD_PLUS,
                     viewBox: '0 0 26.95 26.95',
                     width: px(26.95),
                     height: px(26.95),
@@ -232,17 +228,17 @@ export const GuideOffersEditPage = () => {
                                     : el?.id === 2
                                       ? `${offers[0]?.periodStart?.slice(
                                           8,
-                                          10,
+                                          10
                                         )}.${offers[0]?.periodStart?.slice(
                                           5,
-                                          7,
+                                          7
                                         )}.${offers[0]?.periodStart?.slice(2, 4)}`
                                       : `${offers[0]?.periodEnd?.slice(
                                           8,
-                                          10,
+                                          10
                                         )}.${offers[0]?.periodEnd?.slice(
                                           5,
-                                          7,
+                                          7
                                         )}.${offers[0]?.periodEnd?.slice(2, 4)}`}
                               </p>
                               <hr
@@ -761,14 +757,14 @@ export const GuideOffersEditPage = () => {
                     borderRadius={0}
                     onClick={async () => {
                       isLoad(true);
-                      // eslint-disable-next-line unicorn/prefer-ternary
+
                       await dispatch(
                         updateGuideOffer({
                           data: {
                             isBookingOpen: !offers[0]?.isBookingOpen,
                           },
                           id: offers[0]?.id,
-                        }),
+                        })
                       );
                       await updateCompetition();
                       isLoad(false);

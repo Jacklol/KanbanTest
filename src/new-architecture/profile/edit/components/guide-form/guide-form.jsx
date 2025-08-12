@@ -1,8 +1,8 @@
-/* eslint-disable no-shadow */
-import { throttle } from 'lodash';
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
+
+import { throttle } from '@/new-architecture/utils/lodash-functions';
 
 import { DatePicker, LoaderComponent } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
@@ -43,8 +43,6 @@ export const GuideForm = ({ guide }) => {
     whatsapp: true,
   });
 
-  console.log('fields', fields);
-
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
 
@@ -56,7 +54,7 @@ export const GuideForm = ({ guide }) => {
     const scrollHandler = throttle(() => {
       setShowClearButton(
         JSON.stringify(getInitialFields(guide)) !== JSON.stringify(fields) &&
-          !(window.scrollY > scrollValue.current && scrollValue.current > 500),
+          !(window.scrollY > scrollValue.current && scrollValue.current > 500)
       );
       scrollValue.current = window.scrollY;
     }, 200);
@@ -109,9 +107,6 @@ export const GuideForm = ({ guide }) => {
     if (isGallery) handleGallery(fields, data, setFields, guide?.id);
     else await handleAttachments(fields, data, setFields, guide?.id);
   };
-
-  console.log('coordinatesValid', coordinatesValid);
-  console.log('linksValid', linksValid);
 
   return (
     <>
@@ -731,7 +726,7 @@ export const GuideForm = ({ guide }) => {
             <CircleButton
               onClick={() => setFields(getInitialFields(guide))}
               icon={{
-                type: TypesIcon.ROUNDEDRETURN,
+                type: TypesIcon.ROUNDED_RETURN,
                 viewBox: '0 0 28.451 26.164',
                 width: px(28.451),
                 height: px(26.164),

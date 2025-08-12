@@ -1,14 +1,10 @@
-/* eslint-disable sonarjs/no-duplicate-string */
-/* eslint-disable import/no-unresolved */
-/* eslint-disable react/jsx-no-useless-fragment */
-/* eslint-disable no-shadow */
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
 import { differenceInDays, differenceInHours, differenceInMinutes, format } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -16,8 +12,8 @@ import { Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { deleteCompetitionEvent, updateCompetitionEvent } from '../../../../actions/competition';
-import ad7Image from '../../../../assets/images/ads/7.png';
-import ad9Image from '../../../../assets/images/ads/9.png';
+import ad7Image from '../../../../assets/images/ads/7.webp';
+import ad9Image from '../../../../assets/images/ads/9.webp';
 import competition from '../../../../assets/images/competitionBg.webp';
 import {
   Banner,
@@ -49,13 +45,13 @@ export const CompetitionRegistrationEditPage = () => {
   } = useCompetition();
 
   const sortedCompetitions = (competitions?.length === 0 ? [{}] : [...(competitions || [])])?.sort(
-    (a, b) => a.periodStart.localeCompare(b.periodStart),
+    (a, b) => a.periodStart.localeCompare(b.periodStart)
   );
   const currentCompetition = sortedCompetitions?.[activeIndex];
 
   const registrationStart = toZonedTime(
     currentCompetition?.registrationStart ?? new Date(),
-    'Europe/Moscow',
+    'Europe/Moscow'
   );
 
   const start = toZonedTime(currentCompetition?.periodStart ?? new Date(), 'Europe/Moscow');
@@ -144,7 +140,6 @@ export const CompetitionRegistrationEditPage = () => {
               {sortedCompetitions?.map((item, index) => {
                 const { days, hours, minutes, year } = calculatePeriod(item);
                 return (
-                  // eslint-disable-next-line react/no-array-index-key
                   <SwiperSlide key={index}>
                     <div className="relative" style={{ width: px(270), height: px(218) }}>
                       <img
@@ -289,7 +284,7 @@ export const CompetitionRegistrationEditPage = () => {
           <ScrollButtonsContainer>
             <CircleButton
               icon={{
-                type: TypesIcon.ADDPLUS,
+                type: TypesIcon.ADD_PLUS,
                 viewBox: '0 0 26.95 26.95',
                 width: px(26.95),
                 height: px(26.95),
@@ -787,7 +782,7 @@ export const CompetitionRegistrationEditPage = () => {
                           dangerouslySetInnerHTML={{
                             __html: currentCompetition?.registrationProcedure.replace(
                               '\n',
-                              '&#10;',
+                              '&#10;'
                             ),
                           }}
                         />
@@ -1051,14 +1046,14 @@ export const CompetitionRegistrationEditPage = () => {
                   /* disabled={loading} */
                   onClick={async () => {
                     isLoad(true);
-                    // eslint-disable-next-line unicorn/prefer-ternary
+
                     await dispatch(
                       updateCompetitionEvent({
                         data: {
                           isRegistrationOpen: !currentCompetition?.isRegistrationOpen,
                         },
                         id: currentCompetition?.id,
-                      }),
+                      })
                     );
                     await updateCompetition();
                     isLoad(false);

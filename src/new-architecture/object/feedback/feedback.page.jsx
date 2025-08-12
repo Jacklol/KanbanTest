@@ -1,4 +1,3 @@
-/* eslint-disable no-unsafe-optional-chaining */
 import { addObjectFeedback, deleteObjectFeedback, getObjectFeedback } from '@actions/event-review';
 import {
   Button,
@@ -8,7 +7,6 @@ import {
   Main,
   TruncatedComponent,
 } from '@components';
-import { Icon } from '@components/Icon';
 import {
   createFeedbackButtonIcons,
   createFeedbackPageFeedbackButtonIcons,
@@ -21,9 +19,11 @@ import { feedbackSelector } from '@selectors/event-review';
 import { profileSelector } from '@selectors/profile';
 import { TypesIcon } from '@types/TypesIcon';
 import { capitalizeFirstLetter, px } from '@utils';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
+
+import { Icon } from '@/new-architecture/shared';
 
 import { useObject } from '../hooks';
 
@@ -77,7 +77,7 @@ export const FeedbackPage = () => {
           positiveText: feedback.goodFeedback,
           negativeText: feedback.badFeedback,
           eventId: state?.eventId || object?.id,
-        }),
+        })
       );
       await dispatch(getObjectFeedback({ id: state?.eventId || object?.id }));
       navigate(-1);
@@ -90,7 +90,7 @@ export const FeedbackPage = () => {
 
   const isRatingListFull = useMemo(
     () => !Object.values(estimate).every(num => num > 0),
-    [JSON.stringify(estimate)],
+    [JSON.stringify(estimate)]
   );
 
   useEffect(() => {
@@ -263,8 +263,8 @@ export const FeedbackPage = () => {
                                   key={e}
                                   type={
                                     item_?.totalRating >= e - 0.5
-                                      ? TypesIcon.LITTLEFEEDBACKSTARFILL
-                                      : TypesIcon.LITTLEFEEDBACKSTARBORDER
+                                      ? TypesIcon.LITTLE_FEEDBACK_STAR_FILL
+                                      : TypesIcon.LITTLE_FEEDBACK_STAR_BORDER
                                   }
                                   width={px(15)}
                                   height={px(15)}
@@ -430,7 +430,7 @@ export const FeedbackPage = () => {
               deleteObjectFeedback({
                 eventId: state?.eventId || object?.id,
                 profileId: profile?.id,
-              }),
+              })
             );
             await dispatch(getObjectFeedback({ id: state?.eventId || object?.id }));
             setShowDelete(false);

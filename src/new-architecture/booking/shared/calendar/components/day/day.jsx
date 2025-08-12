@@ -1,9 +1,7 @@
-/* eslint-disable react/no-array-index-key */
-/* eslint-disable react-hooks/exhaustive-deps */
-import { addDays, areIntervalsOverlapping, differenceInDays, isAfter, isEqual } from 'date-fns';
-import React, { useMemo } from 'react';
+import { differenceInDays, isEqual } from 'date-fns';
+import { useMemo } from 'react';
 
-import { ReservetionsTypes } from '@/new-architecture/booking/constants/types';
+import { ReservationsTypes } from '@/new-architecture/booking/constants/types';
 
 import { px } from '../../../../../utils';
 import { noTime } from '../../utils';
@@ -49,8 +47,6 @@ const TimeArc = ({ start, end, defaultColor = '#39CA1C', overtimeColor = '#0A84F
     if (blueColor.has(hours)) return overtimeColor;
     return defaultColor;
   };
-
-  // console.log('start', start, end);
 
   const hours = start?.hours || end?.hours;
   const minutes = start?.minutes || end?.minutes;
@@ -153,7 +149,7 @@ export const Day = ({
 
   const date = useMemo(
     () => noTime(props.date),
-    [props.date.getFullYear(), props.date.getMonth(), props.date.getDate()],
+    [props.date.getFullYear(), props.date.getMonth(), props.date.getDate()]
   );
 
   const today = useMemo(() => noTime(new Date()), []);
@@ -161,16 +157,16 @@ export const Day = ({
   const competitionToday = isWithSportOrPause
     ? events.find(
         event =>
-          event.type === ReservetionsTypes.SPORT ||
-          (ReservetionsTypes.PAUSE &&
+          event.type === ReservationsTypes.SPORT ||
+          (ReservationsTypes.PAUSE &&
             (isEqual(noTime(event.startDate), noTime(event.endDate)) ||
-              differenceInDays(today, noTime(event.startDate)) === 1)),
+              differenceInDays(today, noTime(event.startDate)) === 1))
       )
     : false;
 
   const isToday = useMemo(
     () => differenceInDays(date, today) === 0 && !competitionToday,
-    [date, today, competitionToday],
+    [date, today, competitionToday]
   );
 
   return (
@@ -208,7 +204,7 @@ export const Day = ({
               !!color &&
               !!icon
             ) {
-              if (!competitionId && type !== ReservetionsTypes.PAUSE) {
+              if (!competitionId && type !== ReservationsTypes.PAUSE) {
                 return (
                   <>
                     {isSportOrPausePage && (
@@ -278,18 +274,7 @@ export const Day = ({
                 </div>
               );
             }
-            /*        if (!isAfter(date, addDays(new Date(), 4))) {
-          console.log(
-            'dateRender2',
-            date,
-            'eventr',
-            event,
-            'events',
-            events,
-            noSelectionArc,
-            noTime(endDate),
-          );
-        } */
+
             if (
               (!noSelectionArc && isEqual(date, noTime(startDate)) && !isSportOrPause) ||
               (!noSelectionArc && isEqual(date, noTime(endDate)))

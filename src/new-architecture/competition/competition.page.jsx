@@ -1,14 +1,9 @@
-/* eslint-disable jsx-a11y/media-has-caption */
-/* eslint-disable sonarjs/no-duplicate-string */
-/* eslint-disable consistent-return */
-/* eslint-disable sonarjs/no-nested-template-literals */
-/* eslint-disable import/no-unresolved */
 import { getCompetitionCabinet } from '@actions/competition/thunks';
 import { addFavourites, deleteFavourites, getFavourites } from '@actions/favourites';
-import map1 from '@assets/images/apples-maps.png';
-import map4 from '@assets/images/google-maps.png';
-import map3 from '@assets/images/yandex-maps.png';
-import map2 from '@assets/images/yandex-nav.png';
+import map1 from '@assets/images/apples-maps.webp';
+import map4 from '@assets/images/google-maps.webp';
+import map3 from '@assets/images/yandex-maps.webp';
+import map2 from '@assets/images/yandex-nav.webp';
 import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
 import { StateContext } from '@components/state-provider';
 import { px } from '@constants/Px';
@@ -17,7 +12,7 @@ import { authSelector } from '@selectors/auth';
 import { competitionGallerySelector, competitionNewsSelector } from '@selectors/competition';
 import { favouritesSelector } from '@selectors/favourites';
 import { TypesIcon } from '@types/TypesIcon';
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
@@ -61,7 +56,7 @@ export const CompetitionPage = () => {
         dispatch(
           deleteFavourites({
             id: favouritesCards.find(item => item.competitionId === cabinet?.id)?.id,
-          }),
+          })
         );
       else dispatch(addFavourites({ ...cabinet, competitionCabinetId: cabinet?.id }));
     } else {
@@ -490,7 +485,7 @@ export const CompetitionPage = () => {
                               width: px(27.5),
                               height: px(26.233),
                               fill: favouritesCards?.some(
-                                item => item?.competitionId === cabinet?.id,
+                                item => item?.competitionId === cabinet?.id
                               )
                                 ? 'white'
                                 : '#0a84fe',
@@ -731,7 +726,7 @@ export const CompetitionPage = () => {
                                 width={px(50)}
                                 height={px(54)}
                                 viewBox="0 0 28.814 31.106"
-                                type={TypesIcon.VIBERSMALL}
+                                type={TypesIcon.VIBER_SMALL}
                               />
                             </a>
                           )}

@@ -1,5 +1,4 @@
-/* eslint-disable no-restricted-globals */
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { matchRoutes, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
@@ -46,7 +45,6 @@ const Stack = () => {
   const getData = () => {
     setGuide({ loading: true });
     getGuide({
-      // eslint-disable-next-line unicorn/prefer-number-properties
       competitionId: isNaN(window.location.pathname.split('/')[2])
         ? activeId
         : window.location.pathname.split('/')[2],

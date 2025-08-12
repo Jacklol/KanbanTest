@@ -1,4 +1,3 @@
-/* eslint-disable no-unsafe-optional-chaining */
 import { createGuideFeedback, deleteGuideReview, getGuideReview } from '@actions/guide';
 import {
   Button,
@@ -8,7 +7,6 @@ import {
   Main,
   TruncatedComponent,
 } from '@components';
-import { Icon } from '@components/Icon';
 import {
   createFeedbackButtonIcons,
   createFeedbackPageFeedbackButtonIcons,
@@ -21,12 +19,14 @@ import { guideReviewSelector } from '@selectors/guide';
 import { profileSelector } from '@selectors/profile';
 import { TypesIcon } from '@types/TypesIcon';
 import { capitalizeFirstLetter, px } from '@utils';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
-import { useGuide } from '../hooks';
+import { Icon } from '@/new-architecture/shared';
 import COLORS from '@/new-architecture/theme/colors';
+
+import { useGuide } from '../hooks';
 
 const STARS = [1, 2, 3, 4, 5];
 
@@ -75,7 +75,7 @@ export const FeedbackPage = () => {
           positiveText: feedback.goodFeedback,
           negativeText: feedback.badFeedback,
           guideId: cabinet?.id,
-        }),
+        })
       );
       await dispatch(getGuideReview({ id: cabinet?.id }));
       navigate(-1);
@@ -88,7 +88,7 @@ export const FeedbackPage = () => {
 
   const isGuideType = useMemo(
     () => activeType === profileTypes.GUIDE || activeType === profileTypes.ADMINISTERED_GUIDE,
-    [activeType],
+    [activeType]
   );
 
   useEffect(() => {
@@ -307,8 +307,8 @@ export const FeedbackPage = () => {
                                 key={e}
                                 type={
                                   item_?.totalRating >= e - 0.5
-                                    ? TypesIcon.LITTLEFEEDBACKSTARFILL
-                                    : TypesIcon.LITTLEFEEDBACKSTARBORDER
+                                    ? TypesIcon.LITTLE_FEEDBACK_STAR_FILL
+                                    : TypesIcon.LITTLE_FEEDBACK_STAR_BORDER
                                 }
                                 width={px(15)}
                                 height={px(16)}

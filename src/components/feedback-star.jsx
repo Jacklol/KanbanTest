@@ -1,8 +1,7 @@
-import React from 'react';
+import { Icon } from '@/new-architecture/shared';
 
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
 
 export const FeedbackStar = ({
   estimate,
@@ -37,15 +36,15 @@ export const FeedbackStar = ({
   };
   const starBg = createObjectFeedback
     ? starId <= estimate[objectKey]
-      ? 'FEEDBACKSTARFILL'
-      : 'FEEDBACKSTARBORDER'
+      ? 'FEEDBACK_STAR_FILL'
+      : 'FEEDBACK_STAR_BORDER'
     : starId <= selectedStar
-      ? 'FEEDBACKSTARFILL'
-      : 'FEEDBACKSTARBORDER';
+      ? 'FEEDBACK_STAR_FILL'
+      : 'FEEDBACK_STAR_BORDER';
 
   const objectFeedbackBgStar =
     objectFeedback &&
-    (starId <= feedbackRound(objectKey) ? 'FEEDBACKSTARFILL' : 'FEEDBACKSTARBORDER');
+    (starId <= feedbackRound(objectKey) ? 'FEEDBACK_STAR_FILL' : 'FEEDBACK_STAR_BORDER');
 
   return (
     <div

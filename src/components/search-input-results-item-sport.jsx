@@ -1,11 +1,10 @@
 import { px } from '@constants/Px';
 import TypesIcon from '@types/TypesIcon';
-import { isFunction } from 'lodash';
-import React from 'react';
 import { useNavigate } from 'react-router';
 
 import { Icon } from '@/new-architecture/shared';
 import ObjectOwnerSearchResultItem from '@/new-architecture/shared/object-search-for-owner-modal/components/search-result-item';
+import { isFunction } from '@/new-architecture/utils/lodash-functions';
 
 export const SearchInputResultsItemSport = ({ title, object, handler, setShowSearch, sport }) => {
   const navigate = useNavigate();

@@ -1,8 +1,8 @@
-import React, { useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { getAvailableSectorsForSelectedDate } from '@/new-architecture/booking/components/sector-selection/helpers/getAvailableSectorsForCurrentDate';
-import { getSectorDisabledDaysOfWeek } from '@/new-architecture/booking/components/sector-selection/helpers/getDisbledDaysOfWeek';
+import { getSectorDisabledDaysOfWeek } from '@/new-architecture/booking/components/sector-selection/helpers/getDisabledDaysOfWeek';
 import { PeriodType } from '@/new-architecture/booking/constants/types';
 import { CalendarWrapper } from '@/new-architecture/booking/shared/calendar-wrapper';
 import { CalendarSearchHint } from '@/new-architecture/shared/calendar-search-hint';
@@ -21,9 +21,9 @@ const ObjectSearchCalendar = ({
   allSectorsReservations,
   showCalendarModal,
   timeZone,
-  isHorisontalSectorView,
+  isHorizontalSectorView,
   sectors,
-  multySelectSectors,
+  multiSelectSectors,
   selectedSector,
   renderSector,
   setSectorsSwiper,
@@ -46,11 +46,11 @@ const ObjectSearchCalendar = ({
 
   const isHintAvailable =
     Number.isInteger(selectedSector?.id) === false &&
-    multySelectSectors?.length === 0 &&
-    isHorisontalSectorView;
+    multiSelectSectors?.length === 0 &&
+    isHorizontalSectorView;
 
   const showCalendar =
-    (!showCalendarModal && Number.isInteger(selectedSector?.id)) || multySelectSectors?.length > 0;
+    (!showCalendarModal && Number.isInteger(selectedSector?.id)) || multiSelectSectors?.length > 0;
 
   const sectorDisabledDaysOfWeek = getSectorDisabledDaysOfWeek(selectedSector);
 
@@ -60,13 +60,13 @@ const ObjectSearchCalendar = ({
 
   const events = useMemo(
     () => (freezoneAndIceReservations?.length ? freezoneAndIceReservations : reservations),
-    [freezoneAndIceReservations, reservations],
+    [freezoneAndIceReservations, reservations]
   );
 
   useEffect(() => {
     if (!isPagePauseOrSport) {
-      const selectedSectors = multySelectSectors?.length
-        ? multySelectSectors.map(sector => sector?.number)
+      const selectedSectors = multiSelectSectors?.length
+        ? multiSelectSectors.map(sector => sector?.number)
         : [selectedSector?.number];
       if (selectedSectors.length > 0) {
         const availableSectors = new Set(
@@ -80,8 +80,8 @@ const ObjectSearchCalendar = ({
             timeZone,
             isFreeZoneOrIsIce,
             freezoneAndIceReservations,
-            isHourTariff,
-          ).map(sector => sector.number),
+            isHourTariff
+          ).map(sector => sector.number)
         );
         if (selectedSectors.every(sector => availableSectors.has(sector))) {
           setIsBookingDisabledBecauseReservation(false);
@@ -129,7 +129,7 @@ const ObjectSearchCalendar = ({
       pauseSportPageType={pauseSportPageType}
     >
       <div>
-        {isHorisontalSectorView ? (
+        {isHorizontalSectorView ? (
           <div style={styles.horizontalView.sectorsContainer}>
             <Swiper spaceBetween={3} slidesPerView={3} onSwiper={onSwiper}>
               {sectors?.map(item => (

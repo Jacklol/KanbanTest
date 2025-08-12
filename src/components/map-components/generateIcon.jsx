@@ -1,7 +1,3 @@
-/* eslint-disable unicorn/no-array-for-each */
-/* eslint-disable sonarjs/no-duplicate-string */
-/* eslint-disable no-unsafe-optional-chaining */
-
 import { defaultMark } from './defaultMark';
 
 const COLORS = {
@@ -13,7 +9,6 @@ const COLORS = {
   loveStroke: '#369cb9',
 };
 
-/* eslint-disable no-restricted-syntax */
 const createElementFromHTML = htmlString => {
   const container = document.createElement('div');
   container.innerHTML = htmlString.trim();

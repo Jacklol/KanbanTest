@@ -1,23 +1,24 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import InputMask from 'react-input-mask';
+
+import { Icon } from '@/new-architecture/shared';
 
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
 
 export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled }) => {
   const [country, setCountry] = useState({
     name: 'Россия',
     code: 'ru',
     phoneCode: '+7',
-    svg: TypesIcon.FLAGRUSSIAN,
+    svg: TypesIcon.FLAG_RUSSIAN,
   });
   const [isSelectOpen, setIsSelectOpen] = useState(false);
   const [isFocus, setIsFocus] = useState(false);
 
   const countryData = [
-    { id: 1, name: 'Россия', phoneCode: '+7', svg: TypesIcon.FLAGRUSSIAN },
-    { id: 2, name: 'Беларусь', phoneCode: '+375', svg: TypesIcon.FLAGBELARUS },
+    { id: 1, name: 'Россия', phoneCode: '+7', svg: TypesIcon.FLAG_RUSSIAN },
+    { id: 2, name: 'Беларусь', phoneCode: '+375', svg: TypesIcon.FLAG_BELARUS },
     { id: 3, name: 'Казахстан', phoneCode: '+7', svg: TypesIcon.KAZAKHSTAN },
   ];
 
@@ -68,7 +69,7 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
           >
             <Icon type={country.svg} viewBox="0 0 22 14.667" width={px(30)} height={px(24)} />
 
-            <Icon type={TypesIcon.ARROWDOWN} width={px(8)} height={px(5.17)} viewBox="0 0 8 6" />
+            <Icon type={TypesIcon.ARROW_DOWN} width={px(8)} height={px(5.17)} viewBox="0 0 8 6" />
           </div>
           <InputMask
             mask={country.phoneCode === '+7' ? '+7 (999) 999-99-99' : '+375 (99) 999-99-99'}

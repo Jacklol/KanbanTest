@@ -1,11 +1,10 @@
-/* eslint-disable sonarjs/no-duplicate-string */
 import { COLORS } from '@colors';
 import { checkBookingAvailability } from '@helpers/booking/checkBookingAvailability';
 import { authActiveType } from '@selectors/auth';
 import { eventObjectSelector } from '@selectors/get-event';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -62,8 +61,6 @@ export const Menu = ({ activeObjectId }) => {
       }
 
       getObjectBlock({ id: object?.id }).then(responceBlock => {
-        console.log('responceBlock', responceBlock);
-
         if (!responceBlock.data.isBlocked) {
           if (locationId) {
             navigate(`/booking/${object?.id}/filter`, { state: { locationId } });
@@ -81,7 +78,7 @@ export const Menu = ({ activeObjectId }) => {
 
   const isActiveId = useMemo(
     () => activeObjectId === 100_000_000 || activeObjectId === undefined,
-    [activeObjectId],
+    [activeObjectId]
   );
 
   const handleClickHints = () => {
@@ -258,7 +255,7 @@ export const Menu = ({ activeObjectId }) => {
           borderRadius: '50%',
         }}
         icon={{
-          type: TypesIcon.LAMPBLUE,
+          type: TypesIcon.LAMP_BLUE,
           viewBox: '0 0 24.715 29.646',
           width: px(38.17),
           height: px(45.78),
@@ -326,7 +323,7 @@ export const Menu = ({ activeObjectId }) => {
                 : activeType === profileTypes.COMPETITION ||
                     activeType === profileTypes.ADMINISTERED_COMPETITION
                   ? '/user-competition'
-                  : '/user-guide',
+                  : '/user-guide'
           )
         }
         style={{
@@ -357,7 +354,7 @@ export const Menu = ({ activeObjectId }) => {
           background: COLORS.blueVivid,
         }}
         icon={{
-          type: TypesIcon.OPENMAIL,
+          type: TypesIcon.OPEN_MAIL,
           viewBox: '0 0 40.081 40.081',
           width: px(40.081),
           height: px(40.081),
@@ -442,7 +439,7 @@ export const Menu = ({ activeObjectId }) => {
                   ? '/guide-offers/edit'
                   : activeType === profileTypes.COMPETITION
                     ? `/competition/registration/${activeObjectId}`
-                    : `/booking/${activeObjectId}`,
+                    : `/booking/${activeObjectId}`
               );
             }}
             disabled={!isBookingAvailable && activeType !== profileTypes.GUIDE}
@@ -453,7 +450,7 @@ export const Menu = ({ activeObjectId }) => {
               background: COLORS.blueVivid,
             }}
             icon={{
-              type: TypesIcon.GAMESWHITE,
+              type: TypesIcon.GAMES_WHITE,
               viewBox: '0 0 24.13 26.85',
               width: px(24.13),
               height: px(26.85),

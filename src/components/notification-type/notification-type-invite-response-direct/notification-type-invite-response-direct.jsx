@@ -1,6 +1,6 @@
 import { px } from '@constants/Px';
 import { format2DigitDate } from '@utils';
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { CardTypes } from '@/new-architecture/constants/card-types';
 import { CardTypesLocalization } from '@/new-architecture/constants/card-types/localization';
@@ -28,7 +28,7 @@ export const NotificationTypeInviteResponseDirect = ({ item }) => {
         : '',
       message: item?.body?.message?.length > 0 ? `${item?.body?.message}` : '',
     }),
-    [item],
+    [item]
   );
   return (
     <div className="flex w-full flex-col items-start justify-start" style={{ gap: px(20) }}>

@@ -1,6 +1,7 @@
-import bgBlue from '@assets/images/bg-blue.jpg';
+/* eslint-disable no-console */
+import bgBlue from '@assets/images/bg-blue.webp';
 import { addDays } from 'date-fns';
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 import { Modal } from '../../../shared';
 import { px } from '../../../utils';
@@ -116,7 +117,7 @@ export const CalendarModal = props => {
               id: 2,
               startDate: new Date(2024, 6, 23, 9),
               endDate: new Date(2024, 6, 27, 17),
-              onClick: () => console.log('EVENT 2'),
+              onClick: () => console.warn('EVENT 2'),
               color: '#FAFA06',
               icon: () => maintanenceIcon,
               canBookFirstDay: true,

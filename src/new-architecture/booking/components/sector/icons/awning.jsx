@@ -1,12 +1,5 @@
-import React from 'react';
-
-export const AwningIcon = props => (
-  <svg
-    viewBox="0 0 33 28"
-    fill="currentColor"
-    xmlns="http://www.w3.org/2000/svg"
-    {...props}
-  >
+export const AWNING_ICON = props => (
+  <svg viewBox="0 0 33 28" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
     <g opacity="0.5">
       <path
         d="M5 15.499C5 15.2229 5.22386 14.999 5.5 14.999C5.77614 14.999 6 15.2229 6 15.499V25.499C6 25.7752 5.77614 25.999 5.5 25.999C5.22386 25.999 5 25.7752 5 25.499V15.499Z"

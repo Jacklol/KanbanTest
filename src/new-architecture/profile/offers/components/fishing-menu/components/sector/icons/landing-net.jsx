@@ -1,6 +1,4 @@
-import React from 'react';
-
-export const LandingNetIcon = ({ opacity = '0.5', ...props }) => (
+export const LANDING_NET_ICON = ({ opacity = '0.5', ...props }) => (
   <svg viewBox="0 0 47 30" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
     <g opacity={opacity}>
       <path

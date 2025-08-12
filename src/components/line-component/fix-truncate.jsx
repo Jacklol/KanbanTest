@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { numberPx } from '../../constants/Px';
 
 export const FixTruncate = ({ title, spanClass }) => {

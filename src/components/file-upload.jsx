@@ -1,9 +1,10 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
+
+import { Icon } from '@/new-architecture/shared';
 
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { CustomAlert } from './custom-alert';
-import { Icon } from './Icon';
 
 export const FileUpload = ({
   title,
@@ -32,7 +33,7 @@ export const FileUpload = ({
     } else {
       setSelectedFiles(prevSelectedFiles => [...prevSelectedFiles, ...files]);
     }
-    // eslint-disable-next-line no-param-reassign
+
     event.target.value = '';
   };
 
@@ -127,7 +128,7 @@ export const FileUpload = ({
               className="flex justify-between"
             >
               <Icon
-                type={TypesIcon.DOCUMENTFINANCE}
+                type={TypesIcon.DOCUMENT_FINANCE}
                 width={px(18.018)}
                 height={px(23.655)}
                 viewBox="0 0 18.018 23.655"
@@ -152,7 +153,7 @@ export const FileUpload = ({
               }Мб`}</p>
               <Icon
                 onClick={handleShowAlert}
-                type={TypesIcon.CLOSERED}
+                type={TypesIcon.CLOSE_RED}
                 width={px(40)}
                 height={px(40)}
                 viewBox="0 0 40 40"

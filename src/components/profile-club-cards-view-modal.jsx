@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { SwiperSlide } from 'swiper/react';
 
@@ -43,7 +43,7 @@ export const ProfileClubCardsViewModal = ({ data, setShowProfileClubCardsView })
         openUntill: item?.openUntill,
         profile: item?.profile,
       })),
-    [data],
+    [data]
   );
 
   return (
@@ -112,7 +112,7 @@ export const ProfileClubCardsViewModal = ({ data, setShowProfileClubCardsView })
                                     logo: {
                                       logoSrc:
                                         item?.clubCardHolder?.card?.event?.EventAttachment?.find(
-                                          attachment => attachment.type === 'LOGO',
+                                          attachment => attachment.type === 'LOGO'
                                         )?.imageUrl || '',
                                       showLogo: item?.clubCardHolder?.card?.displayLogo,
                                     },

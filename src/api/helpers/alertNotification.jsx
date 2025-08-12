@@ -1,6 +1,7 @@
-import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-export const notify = (text) => {
+
+import { toast } from 'react-toastify';
+export const notify = text => {
   toast(text, {
     position: 'bottom-center',
     autoClose: 5000,
@@ -9,10 +10,10 @@ export const notify = (text) => {
     pauseOnHover: true,
     draggable: true,
     progress: undefined,
-    progressClassName: 'toastProgress'
+    progressClassName: 'toastProgress',
   });
 };
-export const notifySuccess = (text) => {
+export const notifySuccess = text => {
   toast.success(text, {
     position: 'bottom-center',
     autoClose: 1000,
@@ -21,11 +22,11 @@ export const notifySuccess = (text) => {
     pauseOnHover: true,
     draggable: true,
     progress: undefined,
-    progressClassName: 'toastProgress'
+    progressClassName: 'toastProgress',
   });
 };
 
-export const notifyInfo = (text) => {
+export const notifyInfo = text => {
   toast.success(text, {
     position: 'bottom-center',
     autoClose: 3000,
@@ -35,11 +36,11 @@ export const notifyInfo = (text) => {
     pauseOnHover: true,
     draggable: true,
     progress: undefined,
-    progressClassName: 'toastProgress'
+    progressClassName: 'toastProgress',
   });
 };
 
-export const notifyError = (text) => {
+export const notifyError = text => {
   toast.error(text, {
     position: 'bottom-center',
     autoClose: 3000,
@@ -48,11 +49,11 @@ export const notifyError = (text) => {
     pauseOnHover: true,
     draggable: true,
     progress: undefined,
-    progressClassName: 'toastProgress'
+    progressClassName: 'toastProgress',
   });
 };
 
-export const notifyWarning = (text) => {
+export const notifyWarning = text => {
   toast.warning(text, {
     position: 'bottom-center',
     autoClose: 3000,
@@ -61,6 +62,6 @@ export const notifyWarning = (text) => {
     pauseOnHover: true,
     draggable: true,
     progress: undefined,
-    progressClassName: 'toastProgress'
+    progressClassName: 'toastProgress',
   });
 };

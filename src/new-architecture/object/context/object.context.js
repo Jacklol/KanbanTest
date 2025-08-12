@@ -1,4 +1,4 @@
-import React, { createContext, useMemo, useState } from 'react';
+import { createContext, useMemo, useState } from 'react';
 
 export const objectContext = createContext(undefined);
 
@@ -16,12 +16,12 @@ export const ObjectProvider = ({ children }) => {
             : {
                 ...prevState,
                 ...payload,
-              },
+              }
         ),
       updateFunction,
       setUpdateFunction,
     }),
-    [data, updateFunction],
+    [data, updateFunction]
   );
 
   return <objectContext.Provider value={value}>{children}</objectContext.Provider>;

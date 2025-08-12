@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { createCustomRates } from '../../../../../../../actions/location';
@@ -92,7 +92,6 @@ export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
                 items={locations
                   ?.filter(location => location.type === 'FISHING')
                   ?.map(({ name: label, id: value, isVisible }) => ({ label, value, isVisible }))}
-                // eslint-disable-next-line unicorn/consistent-destructuring
                 value={loc}
                 onChange={id => {
                   setLoc(locations?.find(i => i?.id === id)?.id);
@@ -170,7 +169,7 @@ export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
                           locationId: loc,
                           name: tariffName,
                           types: array,
-                        }),
+                        })
                       );
                       updateProfile();
 

@@ -1,6 +1,8 @@
-import { debounce } from 'lodash';
-import React, { useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useDispatch } from 'react-redux';
+
+import { Icon } from '@/new-architecture/shared';
+import { debounce } from '@/new-architecture/utils/lodash-functions';
 
 import { getProfileById } from '../actions/profile';
 import { cardHolderFind, getCardHolder } from '../api/card-holder';
@@ -9,7 +11,6 @@ import { ClubCardViewModal } from '../new-architecture/shared/modal';
 import { TypesIcon } from '../types/TypesIcon';
 import { Button } from './button';
 import { CustomAlert } from './custom-alert';
-import { Icon } from './Icon';
 import { PhoneInput } from './phoneInput';
 import { Modal } from './portals';
 import { ProfileClubCardsViewModal } from './profile-club-cards-view-modal';
@@ -73,7 +74,7 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
       const result = await dispatch(getProfileById({ id }));
       setIsValid(result?.payload?.status === 200);
     }, 300),
-    [dispatch],
+    [dispatch]
   );
 
   const debouncedGetCardHolder = useCallback(
@@ -87,7 +88,7 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
         setIsValidCardId(false);
       }
     }, 300),
-    [dispatch],
+    [dispatch]
   );
 
   const inputHandler = e => {
@@ -118,7 +119,7 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
             className="flex items-center justify-center"
           >
             <Icon
-              type={TypesIcon.BLACKSEARCH}
+              type={TypesIcon.BLACK_SEARCH}
               viewBox="0 0 22.357 22.357"
               width={px(22.357)}
               height={px(22.357)}
@@ -168,7 +169,7 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
               value={
                 searchProfileIdValue || profileId
                   ? `ID: ${profileId ?? searchProfileIdValue}`
-                  : profileId ?? searchProfileIdValue
+                  : (profileId ?? searchProfileIdValue)
               }
               error={!isValid}
               isBorder

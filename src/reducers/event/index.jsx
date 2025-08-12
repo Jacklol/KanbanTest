@@ -1,4 +1,3 @@
-/* eslint-disable unicorn/no-useless-undefined */
 import { createReducer } from '@reduxjs/toolkit';
 
 import { getAllEvents, getEvent, getEvents, getProfileEvent } from '../../actions/event';
@@ -38,7 +37,7 @@ export const eventObject = createReducer({}, builder => {
             }`,
             type: payload?.data?.EventAttachment?.filter(index => index.type === type)[0].type,
           }
-        : { id: index_, src: '', type: 'blueBg' },
+        : { id: index_, src: '', type: 'blueBg' }
     ),
     gallery:
       payload?.data?.EventAttachment?.filter(index => index?.type === 'GALLERY').length > 0
@@ -75,7 +74,7 @@ export const eventObject = createReducer({}, builder => {
               }`,
               type: payload?.data?.EventAttachment?.filter(index => index.type === type)[0].type,
             }
-          : undefined,
+          : undefined
       )
       .indexOf(undefined),
   }));

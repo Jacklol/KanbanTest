@@ -1,12 +1,7 @@
-/* eslint-disable sonarjs/cognitive-complexity */
-/* eslint-disable no-unused-expressions */
-/* eslint-disable unicorn/no-null */
-/* eslint-disable import/no-unresolved */
 import 'swiper/scss';
 
 import { COLORS } from '@colors';
 import { HeroSearch } from '@components/hero-search';
-// eslint-disable-next-line import/no-cycle
 import { SliderModal } from '@components/SliderModal';
 import { StateContext } from '@components/state-provider';
 import { StyledVideo } from '@components/styled-video';
@@ -14,9 +9,9 @@ import { px } from '@constants/Px';
 import { authActiveIdSelector } from '@selectors/auth';
 import { emptyIndexObjectSelector } from '@selectors/get-event';
 import { TypesIcon } from '@types/TypesIcon';
-import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { useLocation, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { Autoplay, Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
@@ -47,8 +42,8 @@ const EmptyIndexCircleButton = (emptyIndex = 0, onClick = () => {}) => {
       <CircleButton
         onClick={onClick}
         icon={{
-          type: TypesIcon.ADDPLUS,
-          // eslint-disable-next-line sonarjs/no-duplicate-string
+          type: TypesIcon.ADD_PLUS,
+
           viewBox: '0 0 26.95 26.95',
           width: px(26.95),
           height: px(26.95),
@@ -155,12 +150,12 @@ export const Slider = ({
             prevEl: '.swiper-button-prev',
             nextEl: '.swiper-button-next',
           },
-    [screenWidthHorizontal],
+    [screenWidthHorizontal]
   );
 
   const classNameSwiper = useMemo(
     () => `home_page-hero   ${(screenWidthVertical || screenWidthHorizontal) && 'horizontal'}`,
-    [screenWidthVertical, screenWidthHorizontal],
+    [screenWidthVertical, screenWidthHorizontal]
   );
 
   const emptyIndexCircleButtonHander = () => {
@@ -173,7 +168,6 @@ export const Slider = ({
     <>
       <Swiper
         loop={loop}
-        /* eslint-disable-next-line no-return-assign */
         onSwiper={instance => (swiper.current = instance)}
         /* autoplay={{ delay: 3000, disableOnInteraction: false }} */
         spaceBetween={0}
@@ -190,7 +184,6 @@ export const Slider = ({
         }}
       >
         {images?.map((img, index_) => (
-          // eslint-disable-next-line react/no-array-index-key
           <SwiperSlide key={index_} style={{ overflow: 'hidden' }}>
             {img.type === ImgTypes.IMAGE ? (
               <img
@@ -226,7 +219,7 @@ export const Slider = ({
                   }}
                   icon={{
                     type: TypesIcon.PENSIL,
-                    // eslint-disable-next-line sonarjs/no-duplicate-string
+
                     viewBox: '0 0 18.51 23.873',
                     width: px(18.51),
                     height: px(23.873),
@@ -248,8 +241,8 @@ export const Slider = ({
                           : setStyledComponent('Attachment');
                     }}
                     icon={{
-                      type: TypesIcon.ADDPLUS,
-                      // eslint-disable-next-line sonarjs/no-duplicate-string
+                      type: TypesIcon.ADD_PLUS,
+
                       viewBox: '0 0 26.95 26.95',
                       width: px(26.95),
                       height: px(26.95),
@@ -385,7 +378,7 @@ export const Slider = ({
                 <CircleButton
                   onClick={() => {
                     setIndex(
-                      img.type === ImgTypes.GAME ? 3 : img.type === ImgTypes.SERVICE ? 5 : 4,
+                      img.type === ImgTypes.GAME ? 3 : img.type === ImgTypes.SERVICE ? 5 : 4
                     );
                     handleShow();
                     setStyledComponent('Attachment');
@@ -448,7 +441,7 @@ export const Slider = ({
                     setStyledComponent('Gallery');
                   }}
                   icon={{
-                    type: TypesIcon.ADDPLUS,
+                    type: TypesIcon.ADD_PLUS,
                     viewBox: '0 0 26.95 26.95',
                     width: px(26.95),
                     height: px(26.95),
@@ -497,7 +490,7 @@ export const Slider = ({
                     setStyledComponent('Map');
                   }}
                   icon={{
-                    type: TypesIcon.ADDPLUS,
+                    type: TypesIcon.ADD_PLUS,
                     viewBox: '0 0 26.95 26.95',
                     width: px(26.95),
                     height: px(26.95),
@@ -527,7 +520,7 @@ export const Slider = ({
                     navigate(`/object-description/${id}/shema/new`);
                   }}
                   icon={{
-                    type: TypesIcon.ADDPLUS,
+                    type: TypesIcon.ADD_PLUS,
                     viewBox: '0 0 26.95 26.95',
                     width: px(26.95),
                     height: px(26.95),

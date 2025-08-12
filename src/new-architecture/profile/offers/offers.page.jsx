@@ -1,19 +1,17 @@
-/* eslint-disable sonarjs/no-duplicate-string */
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { Icon } from '../../../components/Icon';
+import { CircleButton, Icon, Modal } from '@/new-architecture/shared';
+
 import { addLeadingZeros } from '../../../constants/Function';
-// TODO: this page needs a complete refactor
-import { TypesIcon } from '../../../types/TypesIcon'; // TODO: To new arch
-import { CircleButton, Modal } from '../../shared';
+import { TypesIcon } from '../../../types/TypesIcon';
 import { px } from '../../utils';
 import { useProfile } from '../hooks';
 import { Access, AddLocation, FishingMenu, Price } from './components';
 
 export const OffersPage = () => {
   const navigate = useNavigate();
-  const [showAddLocaionModal, setShowAddLocationModal] = useState(false);
+  const [showAddLocationModal, setShowAddLocationModal] = useState(false);
   const [showFishingMenuModal, setShowFishingMenuModal] = useState(false);
   const [showAccessMenuModal, setShowAccessMenuModal] = useState(false);
   const [showPriceMenuModal, setShowPriceMenuModal] = useState(false);
@@ -69,7 +67,7 @@ export const OffersPage = () => {
             zIndex: 6,
           }}
         >
-          <Icon type={TypesIcon.OFFERMENU} width={px(27)} height={px(30)} viewBox="0 0 27 30" />
+          <Icon type={TypesIcon.OFFER_MENU} width={px(27)} height={px(30)} viewBox="0 0 27 30" />
         </div>
         <div
           style={{
@@ -151,7 +149,7 @@ export const OffersPage = () => {
           className="!absolute"
           style={{ top: px(297), left: px(55), zIndex: 6 }}
           icon={{
-            type: TypesIcon.ADDPLUS,
+            type: TypesIcon.ADD_PLUS,
             viewBox: '0 0 26.95 26.95',
             width: px(26.95),
             height: px(26.95),
@@ -199,7 +197,7 @@ export const OffersPage = () => {
         />
       </section>
 
-      <Modal show={showAddLocaionModal} onClose={() => setShowAddLocationModal(false)}>
+      <Modal show={showAddLocationModal} onClose={() => setShowAddLocationModal(false)}>
         <AddLocation
           onClose={() => {
             setShowAddLocationModal(false);

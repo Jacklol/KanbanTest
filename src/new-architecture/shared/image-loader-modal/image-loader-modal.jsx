@@ -1,9 +1,8 @@
 import { COLORS } from '@colors';
-import heic2any from 'heic2any';
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import Cropper from 'react-easy-crop';
 
-import { DemandPage } from '@/pages/DemandPage';
+import DemandPage from '@/pages/DemandPage';
 
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Icon } from '../../shared/icon';
@@ -35,8 +34,6 @@ export const ImageLoaderModal = ({
 
   const setCurrentItem = useCallback(
     (payload, key = currentKey) => {
-      console.log('payload', payload);
-
       setItems(prevItems =>
         prevItems?.map(item =>
           item?.key === key
@@ -52,11 +49,11 @@ export const ImageLoaderModal = ({
                   ...item,
                   ...payload,
                 }
-            : item,
-        ),
+            : item
+        )
       );
     },
-    [currentKey],
+    [currentKey]
   );
 
   useLayoutEffect(() => setCurrentKey(defaultItems?.[0]?.key || 0), []);
@@ -73,7 +70,7 @@ export const ImageLoaderModal = ({
         image: undefined,
         key: item?.key || index,
         id: item?.id,
-      })),
+      }))
     );
   }, [show]);
 
@@ -81,32 +78,32 @@ export const ImageLoaderModal = ({
     if (onController) onController({ currentKey, currentItem, setCurrentKey });
   }, []);
 
-  const handleImgChange = event => {
+  const handleImgChange = async event => {
     const file = event?.target?.files[0];
 
     if (file) {
       if (file.size > 5_242_880) {
         setShowAlert(true);
       } else if (file.type === 'image/heic' || file.name.toLowerCase().endsWith('.heic')) {
-        heic2any({
-          blob: file,
-          toType: 'image/jpeg',
-          quality: 0.8,
-        })
-          .then(convertedBlob => {
-            const reader = new FileReader();
-            reader.addEventListener('load', ({ target: { result: image } }) =>
-              setCurrentItem({ image, savedImage: undefined }),
-            );
-            reader.readAsDataURL(convertedBlob);
-          })
-          .catch(error => {
-            console.error('Error converting HEIC image:', error);
+        try {
+          const { default: heic2any } = await import('heic2any');
+          const convertedBlob = await heic2any({
+            blob: file,
+            toType: 'image/jpeg',
+            quality: 0.8,
           });
+          const reader = new FileReader();
+          reader.addEventListener('load', ({ target: { result: image } }) =>
+            setCurrentItem({ image, savedImage: undefined })
+          );
+          reader.readAsDataURL(convertedBlob);
+        } catch (error) {
+          console.error('Error converting HEIC image:', error);
+        }
       } else {
         const reader = new FileReader();
         reader.addEventListener('load', ({ target: { result: image } }) =>
-          setCurrentItem({ image, savedImage: undefined }),
+          setCurrentItem({ image, savedImage: undefined })
         );
         reader.readAsDataURL(file);
       }
@@ -136,7 +133,7 @@ export const ImageLoaderModal = ({
       show={show}
       onClose={() => {
         const onChangeValue = Object.fromEntries(
-          items.map(item => [item.key, { id: item.id, ...item?.savedImage }]),
+          items.map(item => [item.key, { id: item.id, ...item?.savedImage }])
         );
         onChange?.(onChangeValue);
         onClose?.();
@@ -233,7 +230,7 @@ export const ImageLoaderModal = ({
                   }}
                 >
                   <Icon
-                    type={TypesIcon.PLUSFORBUTTON}
+                    type={TypesIcon.PLUS_FOR_BUTTON}
                     viewBox="0 0 16.971 16.971"
                     width={px(16.971)}
                     height={px(16.971)}
@@ -298,7 +295,7 @@ export const ImageLoaderModal = ({
                     }));
                   }
                   return Promise.resolve(null);
-                }),
+                })
               ).then(results => {
                 const newItems = items.map(item => {
                   const result = results.find(res => res && res.key === item.key);
@@ -322,7 +319,7 @@ export const ImageLoaderModal = ({
               // navigate('/demand', { state: { prevPath: pathname } });
             }}
             icon={{
-              type: TypesIcon.INFOCURSIVE,
+              type: TypesIcon.INFO_CURSIVE,
               viewBox: '0 0 17 25',
               width: px(17),
               height: px(25),
@@ -365,7 +362,7 @@ export const ImageLoaderModal = ({
                           first: item?.key === currentKey ? !item?.savedImage?.first : false,
                         }
                       : undefined,
-                  })),
+                  }))
                 )
               }
               disabled={!currentItem?.savedImage?.src}

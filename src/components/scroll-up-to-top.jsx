@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { px } from '../constants/Px';
 import { CircleButton } from '../new-architecture/shared';
@@ -16,12 +16,12 @@ export const ScrollUpToTopArrow = () => {
 
   const icon = useMemo(
     () => ({
-      type: TypesIcon.ARROWTOP,
+      type: TypesIcon.ARROW_TOP,
       viewBox: '0 0 14 21',
       width: px(14),
       height: px(21),
     }),
-    [],
+    []
   );
 
   useEffect(() => {

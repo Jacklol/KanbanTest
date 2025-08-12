@@ -1,4 +1,4 @@
-import offersBackground from '@assets/images/offers-bg.png';
+import offersBackground from '@assets/images/offers-bg.webp';
 import { COLORS } from '@colors';
 import { Slider } from '@components/slider';
 import checkBookingAvailability from '@helpers/booking/checkBookingAvailability';
@@ -7,7 +7,7 @@ import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { isWithinInterval } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
@@ -69,7 +69,6 @@ const countPrice = (price, eventType) => {
   addToPriceArray(price.withoutNormValue, price.isWithoutNorm, price.cost);
 
   if (price.customRates) {
-    // eslint-disable-next-line no-restricted-syntax
     for (const cr of price.customRates) {
       if (cr.checked && cr.value * 1)
         priceArray.push(+cr.value + (price.cost * 1 ? +price.cost : 0));
@@ -98,7 +97,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
   const navigate = useNavigate();
   const topRef = useRef();
 
-  const [eyeOpen, setEyeOpen] = useState(true);
+  const [EYE_OPEN, setEYE_OPEN] = useState(true);
   const [sortOption, setSortOption] = useState(sortOptions[0]);
   const [showSortModal, setShowSortModal] = useState(false);
   const [currentSector, setCurrentSector] = useState();
@@ -130,13 +129,13 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
 
   const locationsSelector = useMemo(
     () => locations?.filter(location => location?.type === eventType),
-    [locations, eventType],
+    [locations, eventType]
   );
 
   const profile = useSelector(profileSelector);
   const isUserOwnerObject = useMemo(
     () => object?.createdById === profile?.id,
-    [profile?.id, object?.createdById],
+    [profile?.id, object?.createdById]
   );
 
   const refundItems = useMemo(() => {
@@ -193,7 +192,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
   const filteredSectors = sectors?.filter(sector => {
     if (selectedLocation?.allowanceSectionGroups.length > 0) {
       const allowance = selectedLocation.allowanceSectionGroups.find(
-        allowanceGroup => sector.sectionAllowanceGroupId === allowanceGroup.id,
+        allowanceGroup => sector.sectionAllowanceGroupId === allowanceGroup.id
       );
 
       return allowance === undefined ? false : !checkIsBlocked(allowance) && checkIsOpen(allowance);
@@ -204,14 +203,12 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
 
   useEffect(() => {
     const promotionArr = locationsSelector?.[0]?.promotions?.find(
-      item => item.id === currentSector?.promotionId,
+      item => item.id === currentSector?.promotionId
     )?.rates;
 
     let promo = 0;
     if (promotionArr) {
-      // eslint-disable-next-line no-restricted-syntax
       for (const pr of promotionArr) {
-        // eslint-disable-next-line no-loop-func
         const checkAndUpdatePromo = value => {
           if (value && value !== '0 %' && +value.slice(0, -1) > promo) {
             promo = value.slice(0, -1);
@@ -223,7 +220,6 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
         checkAndUpdatePromo(pr.isHelp ? pr.helpValue : null);
         checkAndUpdatePromo(pr.cost);
         if (pr.customRates) {
-          // eslint-disable-next-line no-restricted-syntax
           for (const cr of pr.customRates) {
             if (cr.checked && cr?.value !== '0 %' && +cr.value.slice(0, -1) > promo) {
               promo = cr?.value.slice(0, -1);
@@ -242,7 +238,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     const isFound = (sectorConditions, arrayConditions) => {
       if (sectorConditions.length > 0) {
         const foundConditions = arrayConditions.some(condition =>
-          sectorConditions.includes(condition),
+          sectorConditions.includes(condition)
         );
 
         return !!foundConditions;
@@ -272,8 +268,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
         return { ...type, key, active };
       })
       .sort((a, b) => {
-        // eslint-disable-next-line unicorn/prefer-set-has
-        const sectorsFirst = [TypesIcon.FREEZONEICON, TypesIcon.ICEICON];
+        const sectorsFirst = [TypesIcon.FREE_ZONE_ICON, TypesIcon.ICE_ICON];
 
         if (a.active === true && b.active === true && sectorsFirst.includes(a.key)) {
           return -1;
@@ -305,7 +300,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
       (acc, curr) =>
         acc +
         (PlaceTypes[curr]?.length > 0 ? `${acc.length > 0 ? ', ' : ''}${PlaceTypes[curr]}` : ''),
-      '',
+      ''
     );
   }, [currentSector]);
 
@@ -320,18 +315,18 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
         object?.EventContact?.town && object?.EventContact?.region ? ', ' : ''
       }${object?.EventContact?.street || ''}`,
     }),
-    [object],
+    [object]
   );
 
   const tariffCards = useMemo(() => {
     let returnedArray = [];
     const enteredArray = selectedLocation?.prices?.find(
-      item => item.id === currentSector?.priceId,
+      item => item.id === currentSector?.priceId
     )?.rates;
 
     if (enteredArray) {
       returnedArray = ['DAY', 'TWHOUR', eventType === FISHING ? 'NIGHT' : 'HOUR'].map(type =>
-        enteredArray.find(item => item.type === type),
+        enteredArray.find(item => item.type === type)
       );
     }
 
@@ -341,7 +336,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
   const tariffPrices = useMemo(() => {
     const returnedObject = [];
     const enteredArray = selectedLocation?.prices?.find(
-      item => item.id === currentSector?.priceId,
+      item => item.id === currentSector?.priceId
     )?.rates;
 
     if (enteredArray) {
@@ -358,7 +353,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
       addPriceObject('С нормой вылова', 'withNormValue');
 
       const customRates = new Set(selectedLocation.customRates.map(item => item.name));
-      // eslint-disable-next-line no-restricted-syntax
+
       for (const item of customRates) {
         const val = enteredArray
           .flatMap(ea => ea.customRates)
@@ -383,11 +378,11 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
         block: 'start',
       });
     }
-  }, [eyeOpen]);
+  }, [EYE_OPEN]);
 
   useEffect(() => {
     if (show) {
-      setEyeOpen(true);
+      setEYE_OPEN(true);
     }
   }, [show]);
 
@@ -401,16 +396,16 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
   }, [show]);
 
   const renderEyeIcon = () => {
-    if (eyeOpen) {
+    if (EYE_OPEN) {
       return (
         <div
           aria-hidden
-          onClick={() => setEyeOpen(false)}
+          onClick={() => setEYE_OPEN(false)}
           className="text-[#0A84FE]"
           style={{ paddingTop: px(12.2) }}
         >
           <Icon
-            type={TypesIcon.EYEOPEN}
+            type={TypesIcon.EYE_OPEN}
             width={px(26.47)}
             height={px(16.87)}
             viewBox="0 0 26.47 16.87"
@@ -422,12 +417,12 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     return (
       <div
         aria-hidden
-        onClick={() => setEyeOpen(true)}
+        onClick={() => setEYE_OPEN(true)}
         className="text-[#0A84FE]"
         style={{ paddingTop: px(15) }}
       >
         <Icon
-          type={TypesIcon.EYECLOSE}
+          type={TypesIcon.EYE_CLOSE}
           width={px(26.47)}
           height={px(16.87)}
           viewBox="0 0 26.47 16.87"
@@ -515,7 +510,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
   const tariffExtraPrices = useMemo(() => {
     const returnedObject = [];
     const enteredArray = locationsSelector?.[0]?.prices?.find(
-      item => item.id === currentSector?.priceId,
+      item => item.id === currentSector?.priceId
     )?.rates;
 
     if (enteredArray) {
@@ -539,7 +534,6 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
         show={show}
         onClose={onClose}
         title={title}
-        // eslint-disable-next-line react/no-unstable-nested-components
         customHeader={() => <ObjectOffersModalHeader title={title} onPointerDown={onClose} />}
         isShowClosePopupLine={false}
       >
@@ -562,7 +556,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
               }}
               ref={topRef}
             />
-            {eyeOpen && (
+            {EYE_OPEN && (
               <div className="relative">
                 <div
                   className="z-2 relative w-full"
@@ -635,7 +629,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
               </div>
             )}
             <div className="relative">
-              {!eyeOpen && (
+              {!EYE_OPEN && (
                 <img
                   src={offersBackground}
                   alt="offers-background"
@@ -792,14 +786,14 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                           label: 'FREE ZONE',
                           value: 'free',
                           number: currentSector?.place?.find(
-                            item => item?.name === 'free' && item.value,
+                            item => item?.name === 'free' && item.value
                           ),
                         },
                         {
                           label: 'ЗИМНЯЯ СО ЛЬДА',
                           value: 'winterFromIce',
                           number: currentSector?.place?.find(
-                            item => item?.name === 'winterFromIce' && item.value,
+                            item => item?.name === 'winterFromIce' && item.value
                           ),
                         },
                         { label: 'Мостик', value: 'bridge' },
@@ -807,7 +801,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         { label: 'Английский берег', value: 'english' },
                         { label: 'Дикий берег', value: 'wild' },
                       ].filter(item =>
-                        currentSector.place.find(place => place.name === item.value),
+                        currentSector.place.find(place => place.name === item.value)
                       )}
                     />
                   )}
@@ -818,7 +812,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         paddingTop: px(20),
                       }}
                       items={landscape.filter(item =>
-                        currentSector?.landscape?.includes(item?.value),
+                        currentSector?.landscape?.includes(item?.value)
                       )}
                     />
                   )}
@@ -829,7 +823,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       }}
                       title="Условия на месте"
                       items={conditionsSector.filter(item =>
-                        currentSector?.conditions?.includes(item?.value),
+                        currentSector?.conditions?.includes(item?.value)
                       )}
                     />
                   )}
@@ -848,11 +842,11 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       items={
                         eventType === FISHING
                           ? sectorsLoacationFishing.filter(item =>
-                              currentSector?.objects?.includes(item?.value),
+                              currentSector?.objects?.includes(item?.value)
                             )
                           : eventType === REST
                             ? sectorsLoacationRest.filter(item =>
-                                currentSector?.objects?.includes(item?.value),
+                                currentSector?.objects?.includes(item?.value)
                               )
                             : []
                       }
@@ -878,7 +872,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                               ].filter(
                                 item =>
                                   currentSector?.objectType[item.key] === 'true' ||
-                                  (item.key === 'capacity' && currentSector?.objectType.number),
+                                  (item.key === 'capacity' && currentSector?.objectType.number)
                               )
                             : eventType === REST
                               ? [
@@ -892,7 +886,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                                 ].filter(
                                   item =>
                                     currentSector?.objectType[item.key] === 'true' ||
-                                    (item.key === 'capacity' && currentSector?.objectType.number),
+                                    (item.key === 'capacity' && currentSector?.objectType.number)
                                 )
                               : []
                         }
@@ -915,7 +909,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                           label: 'Спальное место',
                           value: 'bed',
                           number: currentSector?.conveniences.find(
-                            convenience => convenience.name === 'bed',
+                            convenience => convenience.name === 'bed'
                           )?.number,
                         },
                         { label: 'Мебель (минимум)', value: 'furniture' },
@@ -932,8 +926,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         { label: 'Уборка мусора', value: 'cleaning' },
                       ].filter(item =>
                         currentSector.conveniences.some(
-                          convenience => convenience.name === item.value,
-                        ),
+                          convenience => convenience.name === item.value
+                        )
                       )}
                     />
                   ) : eventType === REST && currentSector?.conveniences?.length > 0 ? (
@@ -954,7 +948,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                           label: 'Спальное место',
                           value: 'bed',
                           number: currentSector?.conveniences.find(
-                            convenience => convenience.name === 'bed',
+                            convenience => convenience.name === 'bed'
                           )?.number,
                         },
                         { id: 8, label: 'Мебель (минимум)', value: 'furniture' },
@@ -971,8 +965,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         { id: 19, label: 'Уборка мусора', value: 'cleaning' },
                       ].filter(item =>
                         currentSector.conveniences.some(
-                          convenience => convenience.name === item.value,
-                        ),
+                          convenience => convenience.name === item.value
+                        )
                       )}
                     />
                   ) : (
@@ -986,7 +980,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       }}
                       title="Рыбалка"
                       items={fishingTypes.filter(
-                        item => currentSector?.fishingType === item?.value,
+                        item => currentSector?.fishingType === item?.value
                       )}
                     />
                   )}
@@ -997,7 +991,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         paddingTop: px(20),
                       }}
                       items={disciplines.filter(item =>
-                        currentSector?.discipline?.includes(item?.value),
+                        currentSector?.discipline?.includes(item?.value)
                       )}
                     />
                   )}
@@ -1008,7 +1002,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       }}
                       title="Направление"
                       items={typesOfFishingDestinations.filter(item =>
-                        currentSector?.direction?.includes(item?.value),
+                        currentSector?.direction?.includes(item?.value)
                       )}
                     />
                   )}
@@ -1019,7 +1013,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       }}
                       title="Доп. условия"
                       items={additionalConditionsForFishing.filter(item =>
-                        currentSector?.additionalConditions?.includes(item?.value),
+                        currentSector?.additionalConditions?.includes(item?.value)
                       )}
                     />
                   )}
@@ -1030,7 +1024,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         paddingTop: px(20),
                       }}
                       items={typesOfFish.filter(item =>
-                        currentSector?.fishType?.includes(item?.value),
+                        currentSector?.fishType?.includes(item?.value)
                       )}
                     />
                   )}
@@ -1042,7 +1036,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         paddingTop: px(20),
                       }}
                       items={typesOfAquaZones.filter(item =>
-                        currentSector?.aquazone?.includes(item?.value),
+                        currentSector?.aquazone?.includes(item?.value)
                       )}
                     />
                   )}
@@ -1053,7 +1047,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         paddingTop: px(20),
                       }}
                       items={recreationalServices.filter(item =>
-                        currentSector?.forRest?.includes(item?.value),
+                        currentSector?.forRest?.includes(item?.value)
                       )}
                     />
                   )}
@@ -1064,7 +1058,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         paddingTop: px(20),
                       }}
                       items={services.filter(item =>
-                        currentSector?.services?.includes(item?.value),
+                        currentSector?.services?.includes(item?.value)
                       )}
                     />
                   )}
@@ -1095,7 +1089,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       options={{ paddingTop: px(20) }}
                       title="Оплата при заезде"
                       items={paymentTypes.filter(item =>
-                        currentSector?.accessGroup?.payment.includes(item?.value),
+                        currentSector?.accessGroup?.payment.includes(item?.value)
                       )}
                     />
                   )}
@@ -1136,7 +1130,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         paddingTop: px(20),
                       }}
                       items={discounts.filter(item =>
-                        currentSector?.accessGroup?.discounts?.includes(item?.value),
+                        currentSector?.accessGroup?.discounts?.includes(item?.value)
                       )}
                     />
                   ) : null}
@@ -1145,7 +1139,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       title="Бронирование при наличии"
                       options={{ fontLabel: 20, noHide: true }}
                       items={accessConditions.filter(item =>
-                        currentSector?.accessGroup?.booking?.includes(item?.value),
+                        currentSector?.accessGroup?.booking?.includes(item?.value)
                       )}
                     />
                   ) : null}

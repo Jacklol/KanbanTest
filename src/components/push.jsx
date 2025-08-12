@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
-import { UAParser } from 'ua-parser-js';
 
 import { addNotificationSubscribe, getVapidPublicKey } from '@/api/notification';
 import { px } from '@/constants/Px';
@@ -17,8 +16,23 @@ function urlBase64ToUint8Array(base64String) {
 const PushModal = () => {
   const [open, setOpen] = useState(() => localStorage.getItem('pushModalClosed') === 'false');
   const auth = useSelector(authSelector);
-  const parser = new UAParser();
-  const { browser, os } = parser.getResult();
+  const [browser, setBrowser] = useState({});
+  const [os, setOs] = useState({});
+
+  useEffect(() => {
+    let mounted = true;
+    (async () => {
+      const { UAParser } = await import('ua-parser-js');
+      if (!mounted) return;
+      const parser = new UAParser();
+      const { browser, os } = parser.getResult();
+      setBrowser(browser);
+      setOs(os);
+    })();
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   useEffect(() => {
     const checkPushPermission = async () => {
@@ -75,7 +89,7 @@ const PushModal = () => {
 
         await addNotificationSubscribe({
           ...subscription.toJSON(),
-          device: `${browser.name} ${browser.version} / ${os.name} ${os.version}`,
+          device: `${browser?.name || ''} ${browser?.version || ''} / ${os?.name || ''} ${os?.version || ''}`,
         });
       }
     } catch (error) {

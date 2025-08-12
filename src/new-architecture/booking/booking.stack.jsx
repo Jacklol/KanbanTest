@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useMatch } from 'react-router';
 import { matchRoutes, Navigate, Route, Routes, useLocation } from 'react-router-dom';
@@ -138,7 +138,7 @@ const Stack = () => {
     location.pathname
       .replace(/\/booking\/\d+/, '/booking/:id')
       .replace(/\/ticket\/\d+/, '/ticket/:ticketId')
-      .replace(/\/reservation\/\d+/, '/reservation/:ticketId'),
+      .replace(/\/reservation\/\d+/, '/reservation/:ticketId')
   );
 
   const objectId = match?.params?.id;

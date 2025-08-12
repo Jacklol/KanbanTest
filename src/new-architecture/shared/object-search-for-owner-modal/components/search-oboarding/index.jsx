@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { ownerObjectSearchStyles } from './styles';
 
 const OwnerObjectSearchOnboarding = () => (

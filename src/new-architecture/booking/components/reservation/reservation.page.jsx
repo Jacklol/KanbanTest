@@ -1,11 +1,10 @@
-/* eslint-disable no-console */
 import { cancelPenalty, completeReservation, surchargeReservation } from '@api/booking';
-import ad7Image from '@assets/images/ads/7.png';
+import ad7Image from '@assets/images/ads/7.webp';
 import { Checkbox, CustomAlert, Header, LoaderComponent } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { differenceInMinutes, isBefore } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -42,8 +41,6 @@ export const ReservationPage = () => {
     setData: setBooking,
   } = useBooking();
 
-  console.log('activeType', object);
-
   const isObjectOwner = authId === object?.id;
 
   const {
@@ -69,13 +66,13 @@ export const ReservationPage = () => {
 
   const checkoutPenalty =
     sections?.[0].type === 'FISHING'
-      ? priceRate?.checkoutPenalty ?? 0
-      : priceRate?.objectCheckoutPenalty ?? 0;
+      ? (priceRate?.checkoutPenalty ?? 0)
+      : (priceRate?.objectCheckoutPenalty ?? 0);
 
   const checkoutTimeLimit =
     sections?.[0]?.type === 'FISHING'
-      ? priceRate?.checkoutTimeLimit ?? 0
-      : priceRate?.objectCheckoutTimeLimit ?? 0;
+      ? (priceRate?.checkoutTimeLimit ?? 0)
+      : (priceRate?.objectCheckoutTimeLimit ?? 0);
 
   const zonedToday = ISOToZonedTime(new Date());
   const zonedStartDate = ISOToZonedTime(startDate);
@@ -167,7 +164,7 @@ export const ReservationPage = () => {
         return TypesIcon.CANCELED;
       }
       case ReservationStatus.START: {
-        return TypesIcon.WITHPERSON;
+        return TypesIcon.WITH_PERSON;
       }
       case ReservationStatus.CONFIRMED: {
         return TypesIcon.CURRENT;
@@ -180,8 +177,6 @@ export const ReservationPage = () => {
       }
     }
   })();
-
-  console.log('activeType', activeType);
 
   return (
     <>
@@ -248,7 +243,7 @@ export const ReservationPage = () => {
               }}
             >
               <Icon
-                type={TypesIcon.LISTBOOKINGICON}
+                type={TypesIcon.LIST_BOOKING_ICON}
                 viewBox="0 0 30 30"
                 width={px(30)}
                 height={px(30)}

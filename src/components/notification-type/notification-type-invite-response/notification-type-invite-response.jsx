@@ -1,6 +1,6 @@
 import { px } from '@constants/Px';
 import { format2DigitDate } from '@utils';
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { CartTypeRu } from '@/new-architecture/booking/constants/types';
 import { CardTypes } from '@/new-architecture/constants/card-types';
@@ -31,7 +31,7 @@ export const NotificationTypeInviteResponse = ({ item }) => {
       message: item?.body?.message?.length > 0 ? item?.body?.message : '',
       people: `Применение для (число Гостей): ${item?.body?.people === -1 ? '1+' : item?.body?.people}`,
     }),
-    [item],
+    [item]
   );
   return (
     <div className="flex w-full flex-col items-start justify-start" style={{ gap: px(20) }}>

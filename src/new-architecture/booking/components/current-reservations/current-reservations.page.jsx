@@ -1,11 +1,11 @@
-import ad7Image from '@assets/images/ads/7.png';
+import ad7Image from '@assets/images/ads/7.webp';
 import { ClosePopupLine } from '@assets/svgs/close-popup-line';
 import { COLORS } from '@colors';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { areIntervalsOverlapping, endOfDay, startOfDay } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import {
@@ -13,7 +13,7 @@ import {
   PlaceTypes,
   ReservationStatus,
   ReservationStatusForMenu,
-  ReservetionsTypes,
+  ReservationsTypes,
 } from '@/new-architecture/booking/constants/types';
 import { useBooking } from '@/new-architecture/booking/hooks';
 import { Calendar } from '@/new-architecture/booking/shared/calendar';
@@ -74,8 +74,8 @@ export const CurrentReservations = () => {
       const zonedEndDate = ISOToZonedTime(endDate, timeZone);
       if (
         status !== ReservationStatus.PENDING &&
-        type !== ReservetionsTypes.PAUSE &&
-        type !== ReservetionsTypes.SPORT
+        type !== ReservationsTypes.PAUSE &&
+        type !== ReservationsTypes.SPORT
       ) {
         isFound = true;
 
@@ -104,7 +104,7 @@ export const CurrentReservations = () => {
 
           return areIntervalsOverlapping(
             { start: zonedStartDate, end: zonedEndDate },
-            { start: startOfZonedToday, end: endOfZonedToday },
+            { start: startOfZonedToday, end: endOfZonedToday }
           );
         }
       }
@@ -145,7 +145,7 @@ export const CurrentReservations = () => {
         location: `${country} ${town}`,
         sector: sections[0],
         overtimePeriod:
-          item?.status === ReservetionsTypes.COMPLETE
+          item?.status === ReservationsTypes.COMPLETE
             ? Number(checkoutDelayTime)
             : CheckoutTime[priceRate?.checkoutTimeLimit],
         gothicPeriod: sections?.[0]?.section_allowance.isPrefDeparture
@@ -162,7 +162,7 @@ export const CurrentReservations = () => {
 
       if (isDifficultPin) {
         const groupedByPinReservations = reservationsFound?.filter(reservation =>
-          pin.reservations.some(pinReservation => pinReservation.id === reservation.id),
+          pin.reservations.some(pinReservation => pinReservation.id === reservation.id)
         );
 
         setBooking({
@@ -184,7 +184,7 @@ export const CurrentReservations = () => {
         navigate(`/booking/${eventId}/reservation/${id}`);
       }
     },
-    [moveToReservationsPage, navigate, reservationsFound, setBooking],
+    [moveToReservationsPage, navigate, reservationsFound, setBooking]
   );
 
   const onClickChair = () => {

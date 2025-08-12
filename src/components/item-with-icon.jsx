@@ -1,7 +1,6 @@
-import React from 'react';
+import { Icon } from '@/new-architecture/shared';
 
 import { px } from '../constants/Px';
-import { Icon } from './Icon';
 
 export const ItemWithIcon = ({ arrayLinks, title, marginTop, ...properties }) => (
   <>

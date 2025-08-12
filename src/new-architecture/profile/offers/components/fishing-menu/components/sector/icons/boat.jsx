@@ -1,6 +1,4 @@
-import React from 'react';
-
-export const BoatIcon = ({ opacity = '0.5', ...props }) => (
+export const BOAT_ICON = ({ opacity = '0.5', ...props }) => (
   <svg viewBox="0 0 57 25" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
     <g clipPath="url(#clip0_4031_2152)">
       <path

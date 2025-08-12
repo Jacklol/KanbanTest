@@ -1,7 +1,6 @@
-/* eslint-disable import/no-unresolved */
 import 'swiper/scss';
 
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { px } from '../new-architecture/utils';

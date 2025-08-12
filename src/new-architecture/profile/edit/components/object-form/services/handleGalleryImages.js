@@ -1,8 +1,3 @@
-/* eslint-disable no-console */
-/* eslint-disable no-shadow */
-/* eslint-disable unicorn/no-array-for-each */
-/* eslint-disable no-await-in-loop */
-/* eslint-disable no-restricted-syntax */
 import { nanoid } from '@reduxjs/toolkit';
 
 import { urlToBlob } from '@/new-architecture/utils/blob';
@@ -78,7 +73,7 @@ export async function handleGalleryImages(oldFields, fields, setFields, id) {
         setFields(prev => ({
           ...prev,
           gallery: prev.gallery.map(item =>
-            item.id === newImage.id ? resImage : { ...item, first: resImage ? false : item.first },
+            item.id === newImage.id ? resImage : { ...item, first: resImage ? false : item.first }
           ),
         }));
       } catch (error) {

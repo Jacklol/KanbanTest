@@ -1,10 +1,9 @@
-/* eslint-disable sonarjs/no-duplicate-string */
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import { Button } from '@/components';
 import EventsCards from '@/components/events-cards';
-import Icon from '@/components/Icon';
+import { Icon } from '@/new-architecture/shared';
 import COLORS from '@/new-architecture/theme/colors';
 import { px } from '@/new-architecture/utils';
 import { listOfCompetitionsSelector } from '@/selectors/competition';

@@ -1,7 +1,4 @@
-/* eslint-disable unicorn/no-array-for-each */
-import 'moment/locale/ru';
-
-import ad7Image from '@assets/images/ads/7.png';
+import ad7Image from '@assets/images/ads/7.webp';
 import { ClosePopupLine } from '@assets/svgs/close-popup-line';
 import { COLORS } from '@colors';
 import { Checkbox, DatePicker } from '@components';
@@ -10,8 +7,7 @@ import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { areIntervalsOverlapping, getDate, getMonth, getYear } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
-import moment from 'moment';
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import {
@@ -21,7 +17,7 @@ import {
   ReservationStatus,
   ReservationStatusForMenu,
   ReservationStatusForMenuTranslate,
-  ReservetionsTypes,
+  ReservationsTypes,
 } from '@/new-architecture/booking/constants/types';
 import { useBooking } from '@/new-architecture/booking/hooks';
 import { BlueBackground } from '@/new-architecture/booking/shared/blue-background';
@@ -81,8 +77,8 @@ function filterByReservationStatus(item, reservationStatus, today) {
 
   if (
     status === ReservationStatus.PENDING ||
-    type === ReservetionsTypes.PAUSE ||
-    type === ReservetionsTypes.SPORT
+    type === ReservationsTypes.PAUSE ||
+    type === ReservationsTypes.SPORT
   ) {
     return false;
   }
@@ -114,7 +110,7 @@ function filterReservations(
   reservationStatus,
   dropdownValue,
   calendarData,
-  today,
+  today
 ) {
   return (
     reservationsData?.filter(item => {
@@ -142,7 +138,7 @@ function filterReservations(
             {
               start: zonedStartDate,
               end: zonedEndDate,
-            },
+            }
           );
       }
 
@@ -292,7 +288,7 @@ export const ReservationPages = () => {
 
   const [controller, setController] = useState(null);
   const [sortShow, setSortShow] = useState(false);
-  const [isListReservationHorisontal, setIsListReservationHorisontal] = useState(false);
+  const [isListReservationHorizontal, setIsListReservationHorizontal] = useState(false);
   const [showCalendarModal, setShowCalendarModal] = useState(false);
   const [statusDropdownValue, setStatusDropdownValue] = useState(reservationStatus);
   const [dropdownValue, setDropdownValue] = useState('All');
@@ -395,7 +391,7 @@ export const ReservationPages = () => {
       reservationStatus,
       dropdownValue,
       calendarData,
-      today,
+      today
     );
 
     const sorted = sortReservations(filtered, sortSelectedValue);
@@ -415,15 +411,23 @@ export const ReservationPages = () => {
 
   useEffect(() => {
     if (calendarData.startDate && calendarData.endDate) {
+      const s =
+        calendarData.startDate instanceof Date
+          ? calendarData.startDate
+          : new Date(calendarData.startDate);
+      const e =
+        calendarData.endDate instanceof Date
+          ? calendarData.endDate
+          : new Date(calendarData.endDate);
       setPickerValueStart({
-        year: moment(calendarData.startDate).year().toString(),
-        day: moment(calendarData.startDate).date().toString(),
-        month: MonthTypes[`0${(moment(calendarData.startDate).month() + 1).toString()}`],
+        year: getYear(s).toString(),
+        day: getDate(s).toString(),
+        month: MonthTypes[`0${(getMonth(s) + 1).toString()}`],
       });
       setPickerValueEnd({
-        year: moment(calendarData.endDate).year().toString(),
-        day: moment(calendarData.endDate).date().toString(),
-        month: MonthTypes[`0${(moment(calendarData.endDate).month() + 1).toString()}`],
+        year: getYear(e).toString(),
+        day: getDate(e).toString(),
+        month: MonthTypes[`0${(getMonth(e) + 1).toString()}`],
       });
     } else if (calendarData.startDate === null && calendarData.endDate === null) {
       setPickerValueStart(DefaultDate);
@@ -434,7 +438,7 @@ export const ReservationPages = () => {
   const renderCalendar = horizontal => (
     <Calendar
       autoScrollToToday
-      noSeleclionArc
+      noSelectionArc
       monthsBackward={
         [
           ReservationStatusForMenu.PAST,
@@ -498,9 +502,9 @@ export const ReservationPages = () => {
             </button>
             <button
               type="button"
-              onClick={() => setIsListReservationHorisontal(!isListReservationHorisontal)}
+              onClick={() => setIsListReservationHorizontal(!isListReservationHorizontal)}
             >
-              {isListReservationHorisontal ? (
+              {isListReservationHorizontal ? (
                 <Icon
                   type={TypesIcon.HORISONTAL_WHITE_VERTICAL}
                   viewBox="0 0 8 30"
@@ -560,11 +564,11 @@ export const ReservationPages = () => {
         )}
         <ReservationList
           reservations={formattedReservations}
-          horizontal={isListReservationHorisontal}
+          horizontal={isListReservationHorizontal}
           onReservationClick={reservation => {
             if (reservation.sector?.id)
               navigate(
-                `/booking/${reservation?.sector?.location?.eventId}/reservation/${reservation?.id}`,
+                `/booking/${reservation?.sector?.location?.eventId}/reservation/${reservation?.id}`
               );
           }}
         />
@@ -702,7 +706,7 @@ export const ReservationPages = () => {
                 {Object.values(
                   reservationStatus === ReservationStatusForMenu.PAST
                     ? Object.assign(SORT_TYPES, PAST_SORT_TYPE)
-                    : SORT_TYPES,
+                    : SORT_TYPES
                 ).map(item => (
                   <div
                     key={item.value}
@@ -827,7 +831,7 @@ export const ReservationPages = () => {
             />
             <CircleButton
               icon={{
-                type: TypesIcon.ROUNDEDRETURN,
+                type: TypesIcon.ROUNDED_RETURN,
                 viewBox: '1 0 27.45 25.16',
                 width: px(27.45),
                 height: px(25.16),
@@ -869,18 +873,19 @@ export const ReservationPages = () => {
             Декабрь: '12',
           };
 
-          const startDate = moment(
-            `${pickerValueStart.year}-${monthMap[pickerValueStart.month]}-${pickerValueStart.day}`,
-            'YYYY-MM-DD',
-          ).format('ddd MMM DD YYYY');
+          const startYear = Number(pickerValueStart.year);
+          const startMonth = Number(monthMap[pickerValueStart.month]) - 1;
+          const startDay = Number(pickerValueStart.day);
+          const endYear = Number(pickerValueEnd.year);
+          const endMonth = Number(monthMap[pickerValueEnd.month]) - 1;
+          const endDay = Number(pickerValueEnd.day);
 
-          const endDate = moment(
-            `${pickerValueEnd.year}-${monthMap[pickerValueEnd.month]}-${pickerValueEnd.day}`,
-            'YYYY-MM-DD',
-          ).format('ddd MMM DD YYYY');
+          const startDate = new Date(startYear, startMonth, startDay);
+          const endDate = new Date(endYear, endMonth, endDay);
+
           setCalendarData({
-            startDate: new Date(startDate),
-            endDate: new Date(endDate),
+            startDate,
+            endDate,
           });
         }}
         onClick={(e, index) => {

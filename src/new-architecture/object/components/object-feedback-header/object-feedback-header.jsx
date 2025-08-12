@@ -1,13 +1,13 @@
-import React from 'react';
-import { useNavigate, useLocation } from 'react-router';
 import { useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router';
+
+import { Icon } from '@/new-architecture/shared';
+
+import { Banner } from '../../../../components/banner';
 import { px } from '../../../../constants/Px';
 import { TypesIcon } from '../../../../types/TypesIcon';
-import { Banner } from '../../../../components/banner';
-import { Icon } from '../../../../components/Icon';
 
 const ObjectFeedbackHeader = ({
-    
   title,
   children,
   navigatePatch,
@@ -19,10 +19,9 @@ const ObjectFeedbackHeader = ({
   withId,
   withBanner,
   marginTop,
-  objectId
+  objectId,
 }) => {
-
-const navigete = useNavigate();
+  const navigete = useNavigate();
   const { pathname } = useLocation();
 
   const handleNavigateBack = () => {
@@ -32,8 +31,8 @@ const navigete = useNavigate();
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-    return (
-        <div className="global-container">
+  return (
+    <div className="global-container">
       <main>
         <div style={{ paddingBottom: paddingBottom && px(80) }}>
           <div className="w-full " style={{ height: px(60) }}>
@@ -43,12 +42,17 @@ const navigete = useNavigate();
                 className="absolute left-0 right-0 flex flex-row items-center justify-center"
               >
                 <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
-               ID: { objectId}
+                  ID: {objectId}
                 </p>
               </div>
             )}
-            {withBanner && <div style={{marginTop:px(59)}}> <Banner/></div>}
-            
+            {withBanner && (
+              <div style={{ marginTop: px(59) }}>
+                {' '}
+                <Banner />
+              </div>
+            )}
+
             <div
               className=" absolute top-0"
               style={{
@@ -62,43 +66,38 @@ const navigete = useNavigate();
               <div
                 style={{
                   marginTop: px(19),
-                  marginRight:px(28),
-                 
+                  marginRight: px(28),
                 }}
                 className=" flex cursor-pointer  justify-end bg-[#fff] justify-end"
               >
-               
-                  <Icon type={TypesIcon.CLOSE} viewBox="0 0 17 17" width={px(17)} height={px(17)} />
-            
+                <Icon type={TypesIcon.CLOSE} viewBox="0 0 17 17" width={px(17)} height={px(17)} />
               </div>
             </div>
           </div>
           <div
             style={{
               marginTop: `${marginTop || 0}`,
-              padding: `${ px(10)} ${px(15)} ${px(18)} ${px(15)}`,
+              padding: `${px(10)} ${px(15)} ${px(18)} ${px(15)}`,
             }}
           >
-           
-                <p
-                  style={{
-                    fontSize: `${px(fontSize || 32)}`,
-                    lineHeight: ` ${px(lineHeight || 43)}`,
-                   
-                  }}
-                  className={`${light ? 'font-light' : 'font-normal'} text-[#000000] ${
-                    center && 'text-center'
-                  } whitespace-pre-wrap `}
-                >
-                  {title}
-                </p>
-            
+            <p
+              style={{
+                fontSize: `${px(fontSize || 32)}`,
+                lineHeight: ` ${px(lineHeight || 43)}`,
+              }}
+              className={`${light ? 'font-light' : 'font-normal'} text-[#000000] ${
+                center && 'text-center'
+              } whitespace-pre-wrap `}
+            >
+              {title}
+            </p>
+
             {children}
           </div>
         </div>
       </main>
     </div>
-    );
+  );
 };
 
 export default ObjectFeedbackHeader;

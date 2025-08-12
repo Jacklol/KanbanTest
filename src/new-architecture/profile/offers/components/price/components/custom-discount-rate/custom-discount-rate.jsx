@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 import { interestData } from '../../../../../../../constants/Component/date-picker';
 import { Picker } from '../../../../../../shared';

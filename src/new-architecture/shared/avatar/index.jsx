@@ -1,5 +1,4 @@
 import { px } from '@utils/px';
-import React from 'react';
 
 const Avatar = ({ url, firstName }) => (
   <div

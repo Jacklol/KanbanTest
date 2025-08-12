@@ -7,7 +7,6 @@ import { addModal } from '../../modal/addModal';
 export const COMPETITION_EMAIL_START = 'competition/emailStart';
 
 const onFail = error => async dispatch => {
-  // eslint-disable-next-line eqeqeq
   if (error == 'Error: Request failed with status code 400') {
     await dispatch(
       addModal({
@@ -17,7 +16,7 @@ const onFail = error => async dispatch => {
           buttonLeftText: 'Ok',
           single: true,
         },
-      }),
+      })
     );
   }
 };
@@ -28,5 +27,5 @@ export const competitionEmailStart = createAsyncThunk(
     type: COMPETITION_EMAIL_START,
     loader: data => authApi.competitionEmailStart(data),
   }),
-  onFail,
+  onFail
 );

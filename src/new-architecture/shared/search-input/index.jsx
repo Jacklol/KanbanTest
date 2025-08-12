@@ -1,19 +1,15 @@
-import Icon from '@components/Icon';
 import Input from '@components/input';
 import { px } from '@constants/Px';
 import TypesIcon from '@types/TypesIcon';
-import React from 'react';
+
+import { Icon } from '@/new-architecture/shared';
 
 const SearchInput = ({ value = '', setValue = () => {}, containerStyle = {} }) => (
   <div className="search-input-container" style={containerStyle}>
-    <div
-      onPointerDown={e => {
-        dragControls.start(e);
-      }}
-    >
+    <div>
       <div className="search-input">
         <Icon
-          type={TypesIcon.BLACKSEARCH}
+          type={TypesIcon.BLACK_SEARCH}
           width={px(21.36)}
           height={px(21.36)}
           viewBox="0 0 21.357 21.358"

@@ -13,7 +13,7 @@ export const sectorRequest = async (fields, location, sectorId) => {
   const newMappedFields = {};
   for (const key of Object.keys(mappedFields)) {
     const value = mappedFields[key];
-    // eslint-disable-next-line unicorn/prefer-ternary
+
     if (key === 'objects' && Array.isArray(value) && value.length === 0) {
       newMappedFields[key] = [''];
     } else {
@@ -26,10 +26,10 @@ export const sectorRequest = async (fields, location, sectorId) => {
   const { schemas, photos } = fields;
 
   await Promise.all(
-    photos?.map(async ({ src }, index) => formData.append('images', await urlToBlob(src, index))),
+    photos?.map(async ({ src }, index) => formData.append('images', await urlToBlob(src, index)))
   );
   await Promise.all(
-    schemas?.map(async ({ src }, index) => formData.append('schemas', await urlToBlob(src, index))),
+    schemas?.map(async ({ src }, index) => formData.append('schemas', await urlToBlob(src, index)))
   );
 
   return sectorId ? sectionUpdate(sectorId, formData) : sectionPost(formData);

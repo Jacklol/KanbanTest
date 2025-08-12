@@ -1,11 +1,10 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 
 import { Button } from '@/components';
 import { px } from '@/constants/Px';
 
-import webAppBanner from '../../../../assets/images/ads/7.png';
-import hallOfFameImage from '../../../../assets/images/bs/glory.png';
+import webAppBanner from '../../../../assets/images/ads/7.webp';
+import hallOfFameImage from '../../../../assets/images/bs/glory.webp';
 import chatsImage from './chatsImage.webp';
 import diaryImage from './diaryImage.webp';
 import statisticsImage from './statisticsImage.webp';

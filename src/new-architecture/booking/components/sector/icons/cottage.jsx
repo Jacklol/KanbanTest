@@ -1,6 +1,4 @@
-import React from 'react';
-
-export const CottageIcon = props => (
+export const COTTAGE_ICON = props => (
   <svg viewBox="0 0 47.54 26.71" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
     <path
       opacity="0.5"

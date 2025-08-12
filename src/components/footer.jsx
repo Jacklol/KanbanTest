@@ -1,15 +1,16 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-// eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
 
-import mastercardImage from '../assets/images/payments/mastercard.png';
-import mirImage from '../assets/images/payments/mir.png';
-import mtspayImage from '../assets/images/payments/mtspay.png';
-import spbImage from '../assets/images/payments/spb.png';
-import unionpayImage from '../assets/images/payments/unionpay.png';
-import visaImage from '../assets/images/payments/visa.png';
-import yapayImage from '../assets/images/payments/yapay.png';
+import { Icon } from '@/new-architecture/shared';
+
+import mastercardImage from '../assets/images/payments/mastercard.webp';
+import mirImage from '../assets/images/payments/mir.webp';
+import mtspayImage from '../assets/images/payments/mtspay.webp';
+import spbImage from '../assets/images/payments/spb.webp';
+import unionpayImage from '../assets/images/payments/unionpay.webp';
+import visaImage from '../assets/images/payments/visa.webp';
+import yapayImage from '../assets/images/payments/yapay.webp';
 import {
   footerAdvertOptions,
   footerChatOptions,
@@ -21,9 +22,8 @@ import { numberPx } from '../new-architecture/utils';
 import { TypesIcon } from '../types/TypesIcon';
 import { FooterDropdown } from './footer-dropdown';
 import { FooterSlider } from './footer-slider';
-import { Icon } from './Icon';
 
-export const Footer = () => {
+const Footer = () => {
   const { pathname } = useLocation();
   const paymentMethodsReference = useRef(null);
   const [copyright, setCopyright] = useState('');
@@ -64,11 +64,11 @@ export const Footer = () => {
               d?.data?.map(({ attributes }) => {
                 const { title, page_link_prefix: link, content } = attributes || {};
                 return { title, link, content };
-              }),
+              })
             );
           });
       } catch (error) {
-        console.log(error);
+        console.error(error);
       }
     };
     fetchReq();
@@ -109,7 +109,7 @@ export const Footer = () => {
         <div className="footer__payment-methods">
           <div className="footer__payment-methods-protection">
             <Icon
-              type={TypesIcon.WHITELOCK}
+              type={TypesIcon.WHITE_LOCK}
               width={px(16.992)}
               height={px(22.656)}
               viewBox="0 0 16.992 22.656"

@@ -1,11 +1,11 @@
-import React, { useContext, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
+
+import { Icon } from '@/new-architecture/shared';
 
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Checkbox } from './checkbox';
-import { Icon } from './Icon';
 import { SearchMenuFilterBlockItem } from './search-menu-filter-block-item';
-import { StateContext } from './state-provider';
 
 export const SearchMenuFilterBlock = ({
   filter,

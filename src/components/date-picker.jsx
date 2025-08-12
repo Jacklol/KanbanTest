@@ -1,6 +1,6 @@
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Picker from 'react-mobile-picker';
 import { useLocation } from 'react-router';
 
@@ -124,7 +124,6 @@ export const DatePicker = ({
 
   const handleClick = () => {
     if (isDatePeriod) {
-      // if (id === 1) saveEmptyFile(type);
       if (onSubmit) {
         onSubmit(pickerValue, true);
       } else if (onClick) {

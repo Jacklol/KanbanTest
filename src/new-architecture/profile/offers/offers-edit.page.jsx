@@ -1,11 +1,16 @@
-/* eslint-disable sonarjs/no-duplicate-string */
-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+import {
+  CircleButton,
+  Dropdown,
+  Icon,
+  Modal,
+  ScrollButtonsContainer,
+} from '@/new-architecture/shared';
+
 import { Checkbox } from '../../../components';
-import { Icon } from '../../../components/Icon';
 import { TypesIcon } from '../../../types/TypesIcon';
-import { CircleButton, Dropdown, Modal, ScrollButtonsContainer } from '../../shared';
 import { px } from '../../utils';
 import { useProfile } from '../hooks';
 import { Access, AddLocation, FishingMenu, Price } from './components';
@@ -21,7 +26,7 @@ export const OffersEditPage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  const [showAddLocaionModal, setShowAddLocationModal] = useState(false);
+  const [showAddLocationModal, setShowAddLocationModal] = useState(false);
   const [showAccessMenuModal, setShowAccessMenuModal] = useState(false);
   const [showFishingMenuModal, setShowFishingMenuModal] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -34,7 +39,7 @@ export const OffersEditPage = () => {
 
   const selectedLocation = useMemo(
     () => locations?.find?.(location => location.id === selectedLocationId) || locations[0],
-    [JSON.stringify(locations), selectedLocationId],
+    [JSON.stringify(locations), selectedLocationId]
   );
 
   useLayoutEffect(() => {
@@ -60,7 +65,7 @@ export const OffersEditPage = () => {
         >
           <div className="cursor-pointer">
             <Icon
-              type={TypesIcon.COLORBACK}
+              type={TypesIcon.COLOR_BACK}
               viewBox="0 0 11.61 19.762"
               width={px(11.61)}
               height={px(19.762)}
@@ -92,7 +97,6 @@ export const OffersEditPage = () => {
                     value,
                     isVisible,
                   }))}
-                  // eslint-disable-next-line unicorn/consistent-destructuring
                   value={selectedLocation.id}
                   visibleItemsCount={2}
                   onChange={id =>
@@ -124,7 +128,7 @@ export const OffersEditPage = () => {
                   }}
                 >
                   <Icon
-                    type={TypesIcon.BIGFISH}
+                    type={TypesIcon.BIG_FISH}
                     viewBox="0 0 50.226 22.966"
                     width={px(50.226)}
                     height={px(22.966)}
@@ -389,7 +393,7 @@ export const OffersEditPage = () => {
         <ScrollButtonsContainer>
           <CircleButton
             icon={{
-              type: TypesIcon.ADDPLUS,
+              type: TypesIcon.ADD_PLUS,
               viewBox: '0 0 26.95 26.95',
               width: px(26.95),
               height: px(26.95),
@@ -431,56 +435,8 @@ export const OffersEditPage = () => {
             onClick={() => setShowPriceMenuModal(true)}
           />
         </ScrollButtonsContainer>
-        {/* <div
-          className="fixed flex w-full max-w-[768px] flex-row items-center justify-center"
-          style={{
-            bottom: px(54),
-            gap: px(10),
-          }}
-        >
-          <CircleButton
-            icon={{
-              type: TypesIcon.ADDPLUS,
-              viewBox: '0 0 26.95 26.95',
-              width: px(26.95),
-              height: px(26.95),
-            }}
-            onClick={() => setShowAddLocationModal(true)}
-          />
 
-          <CircleButton
-            onClick={() => setShowFishingMenuModal(true)}
-            icon={{
-              type: TypesIcon.PENSIL,
-              viewBox: '0 0 18.51 23.873',
-              width: px(18.51),
-              height: px(23.873),
-              fill: '#0A84FE',
-            }}
-          />
-          <CircleButton
-            onClick={() => setShowAccessMenuModal(true)}
-            icon={{
-              type: TypesIcon.ACCESS,
-              viewBox: '0 0 24.703 26.238',
-              width: px(24.703),
-              height: px(26.238),
-              fill: '#0A84FE',
-            }}
-          />
-          <CircleButton
-            icon={{
-              type: TypesIcon.PRICE,
-              viewBox: '0 0 23.355 26.228',
-              width: px(23.355),
-              height: px(26.228),
-              className: '[&_*]:!stroke-[#0A84FE]',
-            }}
-            onClick={() => setShowPriceMenuModal(true)}
-          />
-        </div> */}
-
-        <Modal show={showAddLocaionModal} onClose={() => setShowAddLocationModal(false)}>
+        <Modal show={showAddLocationModal} onClose={() => setShowAddLocationModal(false)}>
           <AddLocation
             onClose={() => {
               setShowFishingMenuModal(true);

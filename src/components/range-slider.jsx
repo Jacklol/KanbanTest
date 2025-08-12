@@ -1,5 +1,5 @@
 import { motion, useAnimation } from 'framer-motion';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { px } from '../constants/Px';
 
@@ -24,7 +24,7 @@ export const RangeSlider = ({
   useEffect(() => {
     if (constraintsRef?.current) {
       setTrackWidth(
-        Number.parseFloat(getComputedStyle?.(constraintsRef?.current, ':before')?.width),
+        Number.parseFloat(getComputedStyle?.(constraintsRef?.current, ':before')?.width)
       );
     }
   }, []);
@@ -34,7 +34,7 @@ export const RangeSlider = ({
   useEffect(() => {
     const handleResize = () => {
       setTrackWidth(
-        Number.parseFloat(getComputedStyle?.(constraintsRef?.current, ':before')?.width),
+        Number.parseFloat(getComputedStyle?.(constraintsRef?.current, ':before')?.width)
       );
     };
     window.addEventListener('resize', handleResize);

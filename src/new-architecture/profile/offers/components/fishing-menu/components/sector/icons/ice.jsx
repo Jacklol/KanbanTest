@@ -1,6 +1,4 @@
-import React from 'react';
-
-export const IceIcon = ({ opacity = '0.5', ...props }) => (
+export const ICE_ICON = ({ opacity = '0.5', ...props }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="33.971"

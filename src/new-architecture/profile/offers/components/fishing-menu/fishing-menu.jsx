@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import { px } from '../../../../../constants/Px';
 import { TypesIcon } from '../../../../../types/TypesIcon';
@@ -23,14 +23,14 @@ export const FishingMenu = () => {
     () =>
       locations?.find(location => location.id === selectedLocationId) ||
       locations?.find(location => location.type === 'REST'),
-    [JSON.stringify(locations), selectedLocationId],
+    [JSON.stringify(locations), selectedLocationId]
   );
 
   const { sections: sectors, type: locationCategory } = selectedLocation;
 
   const sortedSectors = useMemo(
     () => sectors?.sort(sortOption?.cb),
-    [sortOption, selectedLocation],
+    [sortOption, selectedLocation]
   );
 
   return (
@@ -75,7 +75,6 @@ export const FishingMenu = () => {
                 value,
                 isVisible,
               }))}
-              // eslint-disable-next-line unicorn/consistent-destructuring
               value={selectedLocation?.id}
               onChange={id =>
                 setProfile({ selectedLocationId: locations?.find(i => i?.id === id)?.id })

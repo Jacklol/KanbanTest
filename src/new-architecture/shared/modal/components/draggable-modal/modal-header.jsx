@@ -1,6 +1,6 @@
 import { StateContext } from '@components/state-provider';
 import { px } from '@utils';
-import React, { useContext } from 'react';
+import { useContext } from 'react';
 
 export const ModalHeader = ({ title, isLine, onPointerDown, style }) => {
   const { dragControls } = useContext(StateContext);

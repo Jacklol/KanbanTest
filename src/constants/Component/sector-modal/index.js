@@ -35,7 +35,7 @@ export const sectorModal = [
   {
     id: 105,
     price: '12345',
-    type: TypesIcon.LOGHOUSE,
+    type: TypesIcon.LOG_HOUSE,
     sectorNumber: 6,
   },
   {
@@ -47,13 +47,13 @@ export const sectorModal = [
   {
     id: 107,
     price: '12345',
-    type: TypesIcon.FREEZONE,
+    type: TypesIcon.FREE_ZONE,
     sectorNumber: 12,
   },
   {
     id: 108,
     price: '12345',
-    type: TypesIcon.LOGHOUSE,
+    type: TypesIcon.LOG_HOUSE,
     sectorNumber: 45,
     discount: 15,
   },
@@ -61,7 +61,7 @@ export const sectorModal = [
     id: 109,
     price: '12345',
     sectorNumber: 1,
-    type: TypesIcon.FREEZONE,
+    type: TypesIcon.FREE_ZONE,
   },
   {
     id: 110,

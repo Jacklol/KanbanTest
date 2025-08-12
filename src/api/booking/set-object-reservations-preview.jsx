@@ -16,7 +16,6 @@ export const setObjectReservationsPreview = async ({
   saleData,
   optionIds,
 }) => {
-  // eslint-disable-next-line sonarjs/prefer-immediate-return
   const response = await request({
     url: URL,
     method: METHOD,

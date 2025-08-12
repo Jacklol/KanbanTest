@@ -1,11 +1,9 @@
-import React from 'react';
 import { px } from '../constants/Px';
 
 export const Checkboxes = ({ checkboxes, handleInputChange }) => {
-
   return (
     <>
-      {Object?.keys(checkboxes)?.map((key) => (
+      {Object?.keys(checkboxes)?.map(key => (
         <div
           key={key}
           value={checkboxes?.[key]}

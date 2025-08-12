@@ -1,17 +1,16 @@
-import ad7Image from '@assets/images/ads/7.png';
+import ad7Image from '@assets/images/ads/7.webp';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { ReservationStatusForMenu } from '@/new-architecture/booking/constants/types';
 import { useBooking } from '@/new-architecture/booking/hooks';
-import clockCircleImage from '@/new-architecture/booking/shared/clock/assets/clock-circle.png';
 import { ClockFace } from '@/new-architecture/booking/shared/clock/components';
 import { Icon } from '@/new-architecture/shared';
 
 import { DraggableModal } from '../../../shared/modal';
 import { BlueBackground } from '../../shared/blue-background/blue-background';
+import clockCircleImage from '../../shared/clock/assets/clock-circle.png';
 
 export const BookingMenu = () => {
   const navigate = useNavigate();

@@ -1,4 +1,3 @@
-/* eslint-disable import/no-unresolved */
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import * as authApi from '@/api/guide';
@@ -11,5 +10,5 @@ export const getGuideOffer = createAsyncThunk(
   createRequest({
     type: GET_GUIDE_OFFER,
     loader: data => authApi.getGuideOffer(data),
-  }),
+  })
 );

@@ -1,11 +1,11 @@
 import { ImgLogoHeader } from '@components/header-component/img-logo-header';
-import { isFunction } from 'lodash';
-import React from 'react';
 import { useNavigate } from 'react-router';
 
+// eslint-disable-next-line import/no-unresolved
 import iconUrl from '/guide.svg';
 import { attachmentTypes } from '@/new-architecture/constants/types';
 import { px } from '@/new-architecture/utils';
+import { isFunction } from '@/new-architecture/utils/lodash-functions';
 
 export const SearchInputResultsItem = ({
   title,
@@ -17,7 +17,6 @@ export const SearchInputResultsItem = ({
   type,
 }) => {
   const navigate = useNavigate();
-  console.log('type', type);
 
   return (
     <div

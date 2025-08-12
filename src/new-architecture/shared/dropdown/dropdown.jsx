@@ -1,7 +1,7 @@
 import { COLORS } from '@colors';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { Icon } from '../icon';
 
@@ -35,17 +35,17 @@ export const Dropdown = ({
 
   const selectedItem = useMemo(
     () => items?.find(i => i?.value === selectedValue),
-    [selectedValue, items],
+    [selectedValue, items]
   );
 
   const filteredItems = useMemo(
     () =>
       items?.length > 0
         ? items.filter(
-            i => i?.label !== selectedItem?.label && (i?.isVisible || i?.isVisible === undefined),
+            i => i?.label !== selectedItem?.label && (i?.isVisible || i?.isVisible === undefined)
           )
         : [],
-    [items, selectedItem?.isVisible, selectedItem?.label],
+    [items, selectedItem?.isVisible, selectedItem?.label]
   );
 
   useEffect(() => {
@@ -74,7 +74,6 @@ export const Dropdown = ({
         }}
       >
         <p
-          // eslint-disable-next-line sonarjs/no-duplicate-string
           className={`font-normal ${light ? 'text-[#ffffff80]' : 'text-black'}`}
           style={{
             fontSize: px(20),
@@ -85,7 +84,7 @@ export const Dropdown = ({
         </p>
         {isOpen === false ? (
           <div className={`${light ? 'text-[#ffffff80]' : 'text-black text-opacity-50'}`}>
-            <Icon width={px(8)} height={px(6)} viewBox="0 0 8 6" type={TypesIcon.ARROWDOWN} />
+            <Icon width={px(8)} height={px(6)} viewBox="0 0 8 6" type={TypesIcon.ARROW_DOWN} />
           </div>
         ) : null}
       </div>

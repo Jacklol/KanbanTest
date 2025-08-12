@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 
+import { Icon } from '@/new-architecture/shared';
+
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
 
 export const CardInformation = ({ data, onChange, cardHolder, dropDown, handleComponentClick }) => {
   const [openIndex, setOpenIndex] = useState();
@@ -58,7 +59,7 @@ export const CardInformation = ({ data, onChange, cardHolder, dropDown, handleCo
                 }`}
               >
                 <Icon
-                  type={TypesIcon.DROPDOWNTRIANGLE}
+                  type={TypesIcon.DROPDOWN_TRIANGLE}
                   width={px(8)}
                   height={px(6)}
                   viewBox="0 0 8 6"

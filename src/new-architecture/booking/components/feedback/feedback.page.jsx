@@ -1,11 +1,9 @@
-/* eslint-disable camelcase */
-/* eslint-disable no-unsafe-optional-chaining */
 import { createFeedback, deleteFeedback, getFeedbackAverage } from '@api/booking';
 import { COLORS } from '@colors';
 import { Button, CustomAlert, FeedbackStar, LoaderComponent, Main } from '@components';
 import { feedbackComponentCriterion } from '@constants/Component';
 import { px } from '@utils';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
 export const UserFeedbackPage = () => {
@@ -105,8 +103,7 @@ export const UserFeedbackPage = () => {
         withUserId={state?.profileId}
         paddingBottom={60}
       >
-        {state?.editable === true ||
-        state?.editable === true ? (
+        {state?.editable === true || state?.editable === true ? (
           <>
             <div className="flex-column flex" style={{ gap: px(10), marginTop: px(36) }}>
               {feedbackComponentCriterion.map(item => (

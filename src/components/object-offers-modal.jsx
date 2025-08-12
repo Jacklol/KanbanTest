@@ -1,29 +1,30 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useSelector } from 'react-redux';
 
-import offersBackground from '../assets/images/offers-bg.png';
+import { Icon } from '@/new-architecture/shared';
+
+import offersBackground from '../assets/images/offers-bg.webp';
 import { filterObjectData, filterPlaceData, fishingFilterData } from '../constants/Component/index';
 import { px } from '../constants/Px';
-import { galleryObjectSelector } from '../selectors/get-event';
+import { GALLERY_OBJECTSelector } from '../selectors/get-event';
 import { TypesIcon } from '../types/TypesIcon';
 import { DropdownList } from './dropdown-list';
-import { Icon } from './Icon';
 import { ObjectOffersCharacteristics } from './object-offers-characteristics';
 import { ObjectOffersIcons } from './object-offers-icons';
 import { ObjectOffersSectors } from './object-offers-sectors';
-import { ObjectOffersTariffСards } from './object-offers-tarif-cards';
+import { ObjectOffersTariffCards } from './object-offers-tariff-cards';
 import { Slider } from './slider';
 
 export const ObjectOffersModal = ({
   sectors,
   activeLocation,
   setActiveLocation,
-  activeTarifIndex,
+  activeTariffIndex,
   icons,
   setShowSearch,
   locations,
 }) => {
-  const gallery = useSelector(galleryObjectSelector);
+  const gallery = useSelector(GALLERY_OBJECTSelector);
   const characteristicsItems = useState([
     ...filterPlaceData,
     ...filterObjectData,
@@ -57,7 +58,7 @@ export const ObjectOffersModal = ({
           >
             <div className="text-[#0A84FE]" style={{ paddingTop: px(15), marginRight: px(39.53) }}>
               <Icon
-                type={TypesIcon.EYEOPEN}
+                type={TypesIcon.EYE_OPEN}
                 width={px(26.47)}
                 height={px(16.87)}
                 viewBox="0 0 26.47 16.87"
@@ -93,7 +94,7 @@ export const ObjectOffersModal = ({
           <div className="" style={{ paddingTop: px(10), paddingBottom: px(20) }}>
             <ObjectOffersIcons icons={icons} />
           </div>
-          <ObjectOffersTariffСards activeTarifIndex={activeTarifIndex} />
+          <ObjectOffersTariffCards activeTariffIndex={activeTariffIndex} />
         </div>
       </div>
       <div>
@@ -107,7 +108,7 @@ export const ObjectOffersModal = ({
         >
           <div className="text-[#0A84FE]" style={{ padding: px(17) }}>
             <Icon
-              type={TypesIcon.EYEOPEN}
+              type={TypesIcon.EYE_OPEN}
               width={px(26.47)}
               height={px(16.87)}
               viewBox="0 0 26.47 16.87"

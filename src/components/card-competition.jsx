@@ -1,11 +1,10 @@
-/* eslint-disable react/jsx-no-useless-fragment */
-import React from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
+
+import { Icon } from '@/new-architecture/shared';
 
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
 import { AddressLineFormat, FixTruncate } from './line-component';
 import { useWindowSize } from './line-component/useWndiwSize';
 
@@ -77,7 +76,7 @@ export const CardCompetition = ({
               viewBox="0 0 68 68"
               width={px(68)}
               height={px(68)}
-              type={TypesIcon.BIGLOCK}
+              type={TypesIcon.BIG_LOCK}
             />
           )}
           <div className="relative mx-auto">

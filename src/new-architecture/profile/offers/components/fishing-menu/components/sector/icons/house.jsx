@@ -1,5 +1,3 @@
-import React from 'react';
-
 export const HouseIcon = ({ opacity = '0.5', ...props }) => (
   <svg viewBox="0 0 26.89 29.89" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
     <path

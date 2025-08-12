@@ -1,4 +1,4 @@
-import React from 'react'; // TODO: check component and rework if needed
+// TODO: check component and rework if needed
 
 import { Icon } from '../icon';
 

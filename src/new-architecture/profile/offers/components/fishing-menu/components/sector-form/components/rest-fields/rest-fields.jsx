@@ -1,7 +1,4 @@
-/* eslint-disable sonarjs/no-duplicate-string */
-/* eslint-disable no-shadow */
-/* eslint-disable sonarjs/no-identical-functions */
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 
 import { ObjectDescriptionTextarea } from '../../../../../../../../../components';
 import { StyledInput } from '../../../../../../../../../components/styled-input';
@@ -37,7 +34,7 @@ export const RestFields = ({ error }) => {
           ...payload,
         },
       }),
-    [JSON.stringify(sectorFields)],
+    [JSON.stringify(sectorFields)]
   );
 
   const {
@@ -191,7 +188,7 @@ export const RestFields = ({ error }) => {
                   title: 'Вместимость',
                   data: {
                     capacityNumber: assistantDataWithZero?.assistant.map(mappedItem =>
-                      mappedItem.toString(),
+                      mappedItem.toString()
                     ),
                   },
                   value: {
@@ -269,7 +266,7 @@ export const RestFields = ({ error }) => {
                   title: 'Вместимость',
                   data: {
                     capacityNumber: assistantDataWithZero?.assistant.map(mappedItem =>
-                      mappedItem.toString(),
+                      mappedItem.toString()
                     ),
                   },
                   value: {
@@ -302,7 +299,7 @@ export const RestFields = ({ error }) => {
                   title: 'Спальное место',
                   data: {
                     sleepPlaces: assistantDataWithZero?.assistant.map(mappedItem =>
-                      mappedItem.toString(),
+                      mappedItem.toString()
                     ),
                   },
                   value: {

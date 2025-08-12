@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 
 import { filtersDataArray } from '../data/filters';
 import { SearchMenuItem } from './search-menu-item';

@@ -1,5 +1,4 @@
 import sunImage from '@assets/images/tariffCard/sun.png';
-import React from 'react';
 
 import activeNightImage from '../assets/images/tariffCard/active-night.png';
 import activeSunImage from '../assets/images/tariffCard/active-sun.png';
@@ -113,7 +112,7 @@ export const TariffCard = ({
                 : 'text-[#FF0A0A]'
           } font-normal`}
         >
-          {discount === null ? price ?? 0 : Math.ceil(discount)}
+          {discount === null ? (price ?? 0) : Math.ceil(discount)}
         </p>
       )}
       {priceDiscountAction === 'action' && (
@@ -130,7 +129,7 @@ export const TariffCard = ({
                 : 'text-[#FF0A0A]'
           } font-normal`}
         >
-          {promotion === null ? price ?? 0 : Math.ceil(promotion)}
+          {promotion === null ? (price ?? 0) : Math.ceil(promotion)}
         </p>
       )}
       {priceDiscountAction === 'price' && (

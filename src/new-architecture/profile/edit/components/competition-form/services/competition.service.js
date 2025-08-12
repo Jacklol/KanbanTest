@@ -1,6 +1,3 @@
-/* eslint-disable unicorn/no-array-for-each */
-/* eslint-disable no-await-in-loop */
-/* eslint-disable no-restricted-syntax */
 import {
   updateCompetitionCabinet,
   updateCompetitionsContacts,

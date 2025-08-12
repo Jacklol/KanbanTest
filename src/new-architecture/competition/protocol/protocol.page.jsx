@@ -1,8 +1,4 @@
-/* eslint-disable no-restricted-syntax */
-/* eslint-disable react-hooks/exhaustive-deps */
-/* eslint-disable no-await-in-loop */
-// eslint-disable-next-line import/no-extraneous-dependencies
-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
@@ -61,12 +57,12 @@ export const ProtocolPage = () => {
 
   const currentTitle = useMemo(
     () => titles?.[currentImage?.key || 0] || '',
-    [currentImage?.key, JSON.stringify(titles)],
+    [currentImage?.key, JSON.stringify(titles)]
   );
 
   const currentFile = useMemo(
     () => files?.[currentImage?.key || 0],
-    [currentImage?.key, JSON.stringify(files)],
+    [currentImage?.key, JSON.stringify(files)]
   );
 
   useLayoutEffect(() => {
@@ -74,7 +70,7 @@ export const ProtocolPage = () => {
       protocol?.map((item, key) => ({
         src: item?.src,
         key,
-      })),
+      }))
     );
     setTitles(Object.fromEntries(protocol?.map((item, key) => [key, item?.title || '']) || []));
 
@@ -84,12 +80,12 @@ export const ProtocolPage = () => {
           protocol?.map(async (item, key) => {
             const pdfFile = await getFileFromUrl(
               `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${item?.textFileUrl}`,
-              item?.textFileName,
+              item?.textFileName
             );
 
             return [key, pdfFile];
-          }) || [],
-        )) || [],
+          }) || []
+        )) || []
       );
 
       setFiles(newFiles);
@@ -131,7 +127,7 @@ export const ProtocolPage = () => {
     await dispatch(
       deleteCompetitionAttachment({
         id: removeId,
-      }),
+      })
     );
     await dispatch(getCompetitionCabinet({ id }));
     /* handleNavigateObject(); */

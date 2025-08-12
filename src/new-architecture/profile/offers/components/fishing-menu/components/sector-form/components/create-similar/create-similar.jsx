@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import { Button, Picker } from '../../../../../../../../shared';
 import { px } from '../../../../../../../../utils';
@@ -12,7 +12,7 @@ export const CreateSimilar = ({ onSubmit }) => {
 
   const selectedLocation = useMemo(
     () => locations?.find(location => location.id === selectedLocationId),
-    [JSON.stringify(locations), selectedLocationId],
+    [JSON.stringify(locations), selectedLocationId]
   );
 
   const [value, setValue] = useState();
@@ -49,7 +49,7 @@ export const CreateSimilar = ({ onSubmit }) => {
             onClose={() => setShowPicker(false)}
             data={{
               similarSector: selectedLocation.sections?.map?.(
-                sector => `${sector?.id}:${sector?.number}`,
+                sector => `${sector?.id}:${sector?.number}`
               ),
             }}
             onChange={({ similarSector }) => setValue(similarSector)}
@@ -83,8 +83,8 @@ export const CreateSimilar = ({ onSubmit }) => {
             onClick={() =>
               onSubmit(
                 selectedLocation?.sections?.find(
-                  s => s?.id === Number?.parseInt(value?.split(':')?.[0], 10),
-                ),
+                  s => s?.id === Number?.parseInt(value?.split(':')?.[0], 10)
+                )
               )
             }
           >

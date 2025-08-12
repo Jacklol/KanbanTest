@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { acceptAdmins } from '../../../actions/profile-admin/thunks/accept-admins';
@@ -15,8 +15,20 @@ export const NotificationTypeInvite = ({ item }) => {
       profileName: `${item?.body?.name || ''} ${item?.body?.surname || ''}` || '',
       additionalLink: item?.additionalLink || '',
     }),
-    [],
+    []
   );
+  const handleAcceptInvite = async additionalLink => {
+    try {
+      const response = await fetch(`${import.meta.env.VITE_REACT_APP_API_URL}${additionalLink}`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+    } catch (error) {
+      console.error('Произошла ошибка:', error.message);
+    }
+  };
 
   return (
     <div className="flex w-full flex-col items-start justify-start">

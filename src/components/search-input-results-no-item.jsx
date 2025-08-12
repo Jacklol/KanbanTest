@@ -1,7 +1,6 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 
-import ad7Image from '../assets/images/ads/7.png';
+import ad7Image from '../assets/images/ads/7.webp';
 
 export const SearchInputResultsNoItem = () => (
   <div className="search-input-results">
