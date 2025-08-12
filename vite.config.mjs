@@ -33,10 +33,10 @@ export default defineConfig({
   base: './',
   publicDir: 'public',
   build: {
-    target: 'es2020',
-    minify: 'esbuild',
-    cssCodeSplit: true,
-    sourcemap: false,
+    // target: 'es2020',
+    // minify: 'esbuild',
+    // cssCodeSplit: true,
+    sourcemap: true,
     rollupOptions: {
       output: {
         entryFileNames: '[name].[hash].js',
@@ -117,11 +117,7 @@ export default defineConfig({
       injectManifest: {
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
         globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2}'],
-        globIgnores: [
-          '**/*.[a-f0-9]{8,}.js', 
-          '**/*.[a-f0-9]{8,}.css',
-          '**/assets/**',
-        ],
+        globDirectory: 'public',
       },
     }),
   ],
