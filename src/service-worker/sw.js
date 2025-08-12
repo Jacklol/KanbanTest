@@ -10,12 +10,26 @@ import { CacheFirst, NetworkFirst, StaleWhileRevalidate } from 'workbox-strategi
 self.skipWaiting();
 
 precacheAndRoute(self.__WB_MANIFEST);
+
 clientsClaim();
 
 registerRoute(
   ({ request }) => request.destination === 'script' || request.destination === 'style',
   new StaleWhileRevalidate({
     cacheName: 'runtime-js-css',
+  })
+);
+
+registerRoute(
+  ({ url }) => url.pathname.startsWith('/icons/') && url.pathname.endsWith('.svg'),
+  new CacheFirst({
+    cacheName: 'icons-runtime-cache',
+    plugins: [
+      new ExpirationPlugin({
+        maxEntries: 300,
+        maxAgeSeconds: 30 * 24 * 60 * 60,
+      }),
+    ],
   })
 );
 
@@ -37,8 +51,26 @@ registerRoute(
   new NetworkFirst({
     cacheName: 'runtime-api',
     networkTimeoutSeconds: 10,
+    plugins: [
+      new ExpirationPlugin({
+        maxEntries: 50,
+        maxAgeSeconds: 5 * 60,
+      }),
+    ],
   })
 );
+
+self.addEventListener('activate', event => {
+  event.waitUntil(clients.claim());
+});
+
+let skipWaitingCalled = false;
+self.addEventListener('message', async event => {
+  if (event.data === 'skipWaiting' && !skipWaitingCalled) {
+    skipWaitingCalled = true;
+    await self.skipWaiting();
+  }
+});
 
 self.addEventListener('push', event => {
   const data = event.data?.json() || {};
