@@ -58,7 +58,7 @@ export const ObjectSearchForOwnerModal = ({
   const selectedClubCardData = useMemo(() => {
     if (selectedClubCardId !== null) {
       const foundClubCard = searchResult.clubCards.find(
-        clubCard => clubCard.id === selectedClubCardId,
+        clubCard => clubCard.id === selectedClubCardId
       );
       if (foundClubCard) {
         return { ...foundClubCard, cardData: { ...foundClubCard.cardData, event } };
@@ -70,7 +70,7 @@ export const ObjectSearchForOwnerModal = ({
 
   const isSearchResult = useMemo(
     () => Object.values(searchResult).some(el => el.length),
-    [searchResult],
+    [searchResult]
   );
 
   const onClickUser = id => {
@@ -92,7 +92,7 @@ export const ObjectSearchForOwnerModal = ({
       clubCards: prev.clubCards.map(clubCard =>
         clubCard.id === selectedClubCardId
           ? { ...clubCard, holderData: { ...clubCard.holderData, ...data } }
-          : clubCard,
+          : clubCard
       ),
     }));
   };
@@ -123,7 +123,7 @@ export const ObjectSearchForOwnerModal = ({
                 cardData: clubCard,
                 holderData: cardHolder,
                 id: cardHolder.id,
-              })),
+              }))
             ),
           }
         : INITIAL_SEARCH_RESULT;
@@ -205,7 +205,7 @@ export const ObjectSearchForOwnerModal = ({
             subtitle={`${clubCard.holderData.profile?.surname || ''} ${clubCard.holderData.profile?.name}`.trim()}
             Icon={
               <Icon
-                type={TypesIcon.CLUBCARTS}
+                type={TypesIcon.CLUB_CARDS}
                 viewBox="0 0 27.41 19.172"
                 width={px(27.41)}
                 height={px(19.17)}
@@ -220,7 +220,7 @@ export const ObjectSearchForOwnerModal = ({
           <CircleButton
             onClick={clearSearch}
             icon={{
-              type: TypesIcon.ROUNDEDRETURN,
+              type: TypesIcon.ROUNDED_RETURN,
               viewBox: '0 0 28.451 26.164',
               width: px(28.451),
               height: px(26.164),

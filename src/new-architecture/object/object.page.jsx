@@ -326,8 +326,8 @@ export const ObjectPage = () => {
                         key={e}
                         type={
                           rating >= e - 0.5
-                            ? TypesIcon.LITTLEFEEDBACKSTARFILL
-                            : TypesIcon.LITTLEFEEDBACKSTARBORDER
+                            ? TypesIcon.LITTLE_FEEDBACK_STAR_FILL
+                            : TypesIcon.LITTLE_FEEDBACK_STAR_BORDER
                         }
                         width={px(15)}
                         height={px(15)}
@@ -629,7 +629,7 @@ export const ObjectPage = () => {
                                   setShowClubCards(true);
                                 }}
                                 icon={{
-                                  type: TypesIcon.EYEOPEN,
+                                  type: TypesIcon.EYE_OPEN,
                                   viewBox: '0 0 26 18',
                                   width: px(26.47),
                                   height: px(16.87),

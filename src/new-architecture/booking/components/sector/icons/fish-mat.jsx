@@ -1,11 +1,5 @@
-
-export const FishMatIcon = props => (
-  <svg
-    viewBox="0 0 41 27"
-    fill="currentColor"
-    xmlns="http://www.w3.org/2000/svg"
-    {...props}
-  >
+export const FISH_MAT_ICON = props => (
+  <svg viewBox="0 0 41 27" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
     <path
       opacity="0.295871"
       d="M38.4489 13.1724L21.7776 15.9978L2.08008 13.1724V2.6875H38.4489L38.4489 13.1724Z"

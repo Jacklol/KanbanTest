@@ -59,7 +59,7 @@ export const CardInformation = ({ data, onChange, cardHolder, dropDown, handleCo
                 }`}
               >
                 <Icon
-                  type={TypesIcon.DROPDOWNTRIANGLE}
+                  type={TypesIcon.DROPDOWN_TRIANGLE}
                   width={px(8)}
                   height={px(6)}
                   viewBox="0 0 8 6"

@@ -4,71 +4,71 @@ import { ObjectLocationTypes } from '@/new-architecture/booking/shared/icon-mode
 
 export const IconModeHelper = sector => {
   if (sector?.place?.includes?.(ObjectLocationTypes.FREE)) {
-    return TypesIcon.FREEZONEICON;
+    return TypesIcon.FREE_ZONE_ICON;
   }
 
   if (sector?.place?.includes?.(ObjectLocationTypes.WINTER_FROM_ICE)) {
-    return TypesIcon.ICEICON;
+    return TypesIcon.ICE_ICON;
   }
 
   if (sector?.services?.includes?.(ObjectLocationTypes.MY_BOAT)) {
-    return TypesIcon.BOATICON;
+    return TypesIcon.BOAT_ICON;
   }
 
   if (sector?.services?.includes?.(ObjectLocationTypes.BOAT)) {
-    return TypesIcon.RENTBOATICON;
+    return TypesIcon.RENT_BOAT_ICON;
   }
 
   if (sector?.services?.includes?.(ObjectLocationTypes.MY_DINGHY)) {
-    return TypesIcon.SHIPICON;
+    return TypesIcon.SHIP_ICON;
   }
 
   if (sector?.services?.includes?.(ObjectLocationTypes.DINGHY)) {
-    return TypesIcon.RENTSHIPICON;
+    return TypesIcon.RENT_SHIP_ICON;
   }
 
   if (sector?.services?.includes?.(ObjectLocationTypes.FISH_MAT)) {
-    return TypesIcon.FISHMATICON;
+    return TypesIcon.FISH_MAT_ICON;
   }
 
   if (sector?.services?.includes?.(ObjectLocationTypes.FISHING_ROD)) {
-    return TypesIcon.FISHINGRODICON;
+    return TypesIcon.FISHING_ROD_ICON;
   }
 
   if (sector?.services?.includes?.(ObjectLocationTypes.SPINNING)) {
-    return TypesIcon.SPINNINGICON;
+    return TypesIcon.SPINNING_ICON;
   }
 
   if (sector?.services?.includes?.(ObjectLocationTypes.LANDING_NET)) {
-    return TypesIcon.LANDINGNETICON;
+    return TypesIcon.LANDING_NET_ICON;
   }
 
   if (sector?.services?.includes?.(ObjectLocationTypes.CAGE)) {
-    return TypesIcon.CAGEICON;
+    return TypesIcon.CAGE_ICON;
   }
 
   if (sector?.services?.includes?.(ObjectLocationTypes.FLOAT)) {
-    return TypesIcon.FLOATICON;
+    return TypesIcon.FLOAT_ICON;
   }
 
   if (sector?.services?.includes?.(ObjectLocationTypes.INSTRUCTOR)) {
-    return TypesIcon.INSTRUCTORICON;
+    return TypesIcon.INSTRUCTOR_ICON;
   }
 
   if (sector?.services?.includes?.(ObjectLocationTypes.GRILL)) {
-    return TypesIcon.GRILLICON;
+    return TypesIcon.GRILL_ICON;
   }
 
   if (sector?.watersideObject?.includes?.(ObjectLocationTypes.COTTAGE)) {
-    return TypesIcon.COTTAGEICON;
+    return TypesIcon.COTTAGE_ICON;
   }
 
   if (sector?.watersideObject?.includes?.(ObjectLocationTypes.BATH)) {
-    return TypesIcon.BATHICON;
+    return TypesIcon.BATH_ICON;
   }
 
   if (sector?.watersideObject?.includes?.(ObjectLocationTypes.SAFARI)) {
-    return TypesIcon.AWNINGICON;
+    return TypesIcon.AWNING_ICON;
   }
 
   if (
@@ -76,7 +76,7 @@ export const IconModeHelper = sector => {
     sector?.watersideObject?.includes?.(ObjectLocationTypes.ECO_HOUSE) ||
     sector?.watersideObject?.includes?.(ObjectLocationTypes.TRAILER)
   ) {
-    return TypesIcon.HOUSEOBJECT;
+    return TypesIcon.HOUSE_OBJECT;
   }
 
   if (sector?.watersideObject?.includes?.(ObjectLocationTypes.ALCOVE)) {
@@ -88,11 +88,11 @@ export const IconModeHelper = sector => {
   }
 
   if (sector?.watersideObject?.includes?.(ObjectLocationTypes.HOTEL)) {
-    return TypesIcon.HOTELICON;
+    return TypesIcon.HOTEL_ICON;
   }
 
   if (sector?.services?.find?.(i => i?.startsWith?.(ObjectLocationTypes.LURE))) {
-    return TypesIcon.LUREICON;
+    return TypesIcon.LURE_ICON;
   }
 
   return TypesIcon.SHORE;

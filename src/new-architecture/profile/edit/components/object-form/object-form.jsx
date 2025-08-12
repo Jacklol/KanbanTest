@@ -843,7 +843,7 @@ export const ObjectForm = ({ object }) => {
             <CircleButton
               onClick={() => setFields(getInitialFields(object))}
               icon={{
-                type: TypesIcon.ROUNDEDRETURN,
+                type: TypesIcon.ROUNDED_RETURN,
                 viewBox: '0 0 28.451 26.164',
                 width: px(28.451),
                 height: px(26.164),

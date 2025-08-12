@@ -554,7 +554,7 @@ export const BookableObject = () => {
           }}
         >
           <Icon
-            type={TypesIcon.INFOCURSIVE}
+            type={TypesIcon.INFO_CURSIVE}
             width={px(15.84)}
             height={px(23.92)}
             viewBox="0 0 15.84 23.92"

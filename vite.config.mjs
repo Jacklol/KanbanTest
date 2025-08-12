@@ -8,6 +8,26 @@ import svgr from 'vite-plugin-svgr';
 
 import UnusedFiles from 'vite-plugin-unused-files';
 
+const aliases = {
+  '@': path.resolve(__dirname, 'src/'),
+  '@actions': path.resolve(__dirname, 'src/actions'),
+  '@api': path.resolve(__dirname, 'src/api'),
+  '@utils': path.resolve(__dirname, 'src/new-architecture/utils'),
+  '@colors': path.resolve(__dirname, 'src/new-architecture/theme/colors'),
+  '@assets': path.resolve(__dirname, 'src/assets'),
+  '@components': path.resolve(__dirname, 'src/components'),
+  '@constants': path.resolve(__dirname, 'src/constants'),
+  '@data': path.resolve(__dirname, 'src/data'),
+  '@helpers': path.resolve(__dirname, 'src/helpers'),
+  '@hooks': path.resolve(__dirname, 'src/hooks'),
+  '@pages': path.resolve(__dirname, 'src/pages'),
+  '@reducers': path.resolve(__dirname, 'src/reducers'),
+  '@selectors': path.resolve(__dirname, 'src/selectors'),
+  '@store': path.resolve(__dirname, 'src/store'),
+  '@styles': path.resolve(__dirname, 'src/styles'),
+  '@types': path.resolve(__dirname, 'src/types'),
+};
+
 export default defineConfig({
   root: './',
   base: './',
@@ -33,8 +53,10 @@ export default defineConfig({
       brotliSize: true,
     }),
     UnusedFiles({
-      glob: ['src/**/*.{js,jsx,ts,tsx}'],
-      exclude: ['**/*.test.*', '**/*.spec.*'],
+      include: ['src/**/*'],
+      exclude: ['**/*.test.*', '**/*.spec.*', 'src/**/icons/**', '**/index.{js,jsx,ts,tsx}'],
+      alias: aliases,
+      dryRun: true,
       failOnUnused: false,
     }),
 
@@ -109,24 +131,6 @@ export default defineConfig({
   },
 
   resolve: {
-    alias: {
-      '@': path.resolve(__dirname, 'src/'),
-      '@actions': path.resolve(__dirname, 'src/actions'),
-      '@api': path.resolve(__dirname, 'src/api'),
-      '@utils': path.resolve(__dirname, 'src/new-architecture/utils'),
-      '@colors': path.resolve(__dirname, 'src/new-architecture/theme/colors'),
-      '@assets': path.resolve(__dirname, 'src/assets'),
-      '@components': path.resolve(__dirname, 'src/components'),
-      '@constants': path.resolve(__dirname, 'src/constants'),
-      '@data': path.resolve(__dirname, 'src/data'),
-      '@helpers': path.resolve(__dirname, 'src/helpers'),
-      '@hooks': path.resolve(__dirname, 'src/hooks'),
-      '@pages': path.resolve(__dirname, 'src/pages'),
-      '@reducers': path.resolve(__dirname, 'src/reducers'),
-      '@selectors': path.resolve(__dirname, 'src/selectors'),
-      '@store': path.resolve(__dirname, 'src/store'),
-      '@styles': path.resolve(__dirname, 'src/styles'),
-      '@types': path.resolve(__dirname, 'src/types'),
-    },
+    alias: aliases,
   },
 });

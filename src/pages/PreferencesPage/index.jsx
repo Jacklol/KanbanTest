@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react';
+import { startTransition, useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useLocation } from 'react-router-dom';
 
@@ -40,9 +40,9 @@ export const PreferencesPage = () => {
           <SearchMenuItemPreferencesSelect
             title="Страна"
             options={countriesDataArray.map(country => country.countryName)}
-            arrowDown
+            ARROW_DOWN
             selectedCountry={selectedCountry}
-            onSelect={value => setSelectedCountry(value)}
+            onSelect={value => startTransition(() => setSelectedCountry(value))}
             showSelect={showSelect}
             setShowSelect={setShowSelect}
           />
@@ -51,8 +51,8 @@ export const PreferencesPage = () => {
               title="Регион"
               options={selectedCountryData.regions.map(region => region.name)}
               selectedRegion={selectedRegion}
-              arrowDown
-              onSelect={value => setSelectedRegion(value)}
+              ARROW_DOWN
+              onSelect={value => startTransition(() => setSelectedRegion(value))}
               showSelect={showSelect}
               setShowSelect={setShowSelect}
             />
@@ -62,8 +62,8 @@ export const PreferencesPage = () => {
             title="Язык"
             options={selectedCountryData.languages.map(language => language.name)}
             selectedLanguage={selectedLanguage}
-            arrowDown
-            onSelect={value => setSelectedLanguage(value)}
+            ARROW_DOWN
+            onSelect={value => startTransition(() => setSelectedLanguage(value))}
             showSelect={showSelect}
             setShowSelect={setShowSelect}
           />
@@ -71,8 +71,8 @@ export const PreferencesPage = () => {
             title="Валюта"
             options={selectedCountryData.currencies.map(currency => currency.name)}
             selectedCurrency={selectedCurrency}
-            arrowDown
-            onSelect={value => setSelectedCurrency(value)}
+            ARROW_DOWN
+            onSelect={value => startTransition(() => setSelectedCurrency(value))}
             showSelect={showSelect}
             setShowSelect={setShowSelect}
           />
@@ -84,13 +84,15 @@ export const PreferencesPage = () => {
           marginTop={10}
           height={60}
           onClick={() => {
-            setSelectedPreferences({
-              country: selectedCountry,
-              currency: selectedCurrency,
-              iconUrl: selectedCountryData.iconUrl,
-              svgUrl: selectedCountryData?.svgUrl,
+            startTransition(() => {
+              setSelectedPreferences({
+                country: selectedCountry,
+                currency: selectedCurrency,
+                iconUrl: selectedCountryData.iconUrl,
+                svgUrl: selectedCountryData?.svgUrl,
+              });
+              navigate(-1);
             });
-            navigate(-1);
           }}
         >
           Применить

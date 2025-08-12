@@ -9,7 +9,7 @@ import DemandPage from '@/pages/DemandPage';
 import { styledGallery } from '../constants/Component';
 import getCroppedImg from '../constants/Images';
 import { numberPx, px } from '../constants/Px';
-import { galleryObjectSelector } from '../selectors/get-event';
+import { GALLERY_OBJECTSelector } from '../selectors/get-event';
 import { TypesIcon } from '../types/TypesIcon';
 import { StateContext } from './state-provider';
 
@@ -36,7 +36,7 @@ export const StyledGalleryFilters = ({
 
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
-  const eventObject = useSelector(galleryObjectSelector);
+  const eventObject = useSelector(GALLERY_OBJECTSelector);
 
   // setUrl(filesSrc?.file);
 
@@ -206,7 +206,7 @@ export const StyledGalleryFilters = ({
         <CircleButton
           onClick={() => handleNavigate()}
           icon={{
-            type: TypesIcon.INFOCURSIVE,
+            type: TypesIcon.INFO_CURSIVE,
             viewBox: '0 0 17 25',
             width: px(17),
             height: px(25),

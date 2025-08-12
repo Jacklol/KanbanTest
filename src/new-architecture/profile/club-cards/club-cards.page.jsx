@@ -1,4 +1,3 @@
- 
 import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -95,7 +94,7 @@ export const ClubCardsPage = () => {
             card =>
               card.openUntill !== null &&
               new Date(card.openUntill) <= new Date() &&
-              card.status !== 'BLOCKED',
+              card.status !== 'BLOCKED'
           )
         : [];
     }
@@ -134,7 +133,7 @@ export const ClubCardsPage = () => {
             openUntill: formattedExpirationDate(card?.card?.activeDate, card?.openUntill),
           },
         })),
-    [sortedCards],
+    [sortedCards]
   );
 
   return (
@@ -241,7 +240,7 @@ export const ClubCardsPage = () => {
                           sortedCards?.filter(card => card.status !== 'INVITED')?.[activeIndex]
                             ?.card?.activeDate,
                           sortedCards?.filter(card => card.status !== 'INVITED')?.[activeIndex]
-                            ?.openUntill,
+                            ?.openUntill
                         ),
                       },
                       {
@@ -418,7 +417,7 @@ export const ClubCardsPage = () => {
                     setShowCardTypeView(true);
                   }}
                   icon={{
-                    type: TypesIcon.EYEOPEN,
+                    type: TypesIcon.EYE_OPEN,
                     viewBox: '0 0 26 18',
                     width: px(26.47),
                     height: px(16.87),
@@ -431,7 +430,7 @@ export const ClubCardsPage = () => {
               <CustomAlert
                 onClickButtonSubmit={async () => {
                   onClickButtonDelete(
-                    sortedCards?.filter(card => card.status !== 'INVITED')[activeIndex]?.id,
+                    sortedCards?.filter(card => card.status !== 'INVITED')[activeIndex]?.id
                   );
                 }}
                 onClickButtonClose={() => setShowAlertDeleteCard(false)}

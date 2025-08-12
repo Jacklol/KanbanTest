@@ -588,7 +588,7 @@ export const ProfileForm = ({ profile }) => {
             gap={px(17)}
             bottom={px(24)}
             top={px(27)}
-            iconType={TypesIcon.PERSONINCIRCLE}
+            iconType={TypesIcon.PERSON_IN_CIRCLE}
             iconViewBox="0 0 30.936 30.936"
             iconWidth={px(30.5)}
             iconHeight={px(30.936)}

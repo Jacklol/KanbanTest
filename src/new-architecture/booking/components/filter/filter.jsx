@@ -409,7 +409,7 @@ export const Filter = () => {
                 style={{
                   opacity: '50%',
                 }}
-                type={TypesIcon.SETTINGSBOOKING}
+                type={TypesIcon.SETTINGS_BOOKING}
                 width={px(20)}
                 height={px(19)}
                 viewBox="0 0 20 19"
@@ -701,7 +701,7 @@ export const Filter = () => {
                   }}
                 >
                   <Icon
-                    type={TypesIcon.MINUSBUTTON}
+                    type={TypesIcon.MINUS_BUTTON}
                     viewBox="0 0 31 31"
                     width={px(31)}
                     height={px(31)}
@@ -745,7 +745,7 @@ export const Filter = () => {
                   }}
                 >
                   <Icon
-                    type={TypesIcon.PLUSBUTTON}
+                    type={TypesIcon.PLUS_BUTTON}
                     viewBox="0 0 31 31"
                     width={px(31)}
                     height={px(31)}
@@ -790,7 +790,7 @@ export const Filter = () => {
                     }}
                   >
                     <Icon
-                      type={TypesIcon.MINUSBUTTON}
+                      type={TypesIcon.MINUS_BUTTON}
                       viewBox="0 0 31 31"
                       width={px(31)}
                       height={px(31)}
@@ -830,7 +830,7 @@ export const Filter = () => {
                     }}
                   >
                     <Icon
-                      type={TypesIcon.PLUSBUTTON}
+                      type={TypesIcon.PLUS_BUTTON}
                       viewBox="0 0 31 31"
                       width={px(31)}
                       height={px(31)}
@@ -877,7 +877,7 @@ export const Filter = () => {
                       }}
                     >
                       <Icon
-                        type={TypesIcon.EYEOPEN}
+                        type={TypesIcon.EYE_OPEN}
                         viewBox="0 0 26.47 17.7"
                         width={px(26.47)}
                         height={px(16.87)}
@@ -928,7 +928,7 @@ export const Filter = () => {
                       }}
                     >
                       <Icon
-                        type={TypesIcon.EYEOPEN}
+                        type={TypesIcon.EYE_OPEN}
                         viewBox="0 0 26.47 17.7"
                         width={px(26.47)}
                         height={px(16.87)}
@@ -979,7 +979,7 @@ export const Filter = () => {
                       }}
                     >
                       <Icon
-                        type={TypesIcon.EYEOPEN}
+                        type={TypesIcon.EYE_OPEN}
                         viewBox="0 0 26.47 17.7"
                         width={px(26.47)}
                         height={px(16.87)}
@@ -1032,7 +1032,7 @@ export const Filter = () => {
                         }}
                       >
                         <Icon
-                          type={TypesIcon.EYEOPEN}
+                          type={TypesIcon.EYE_OPEN}
                           viewBox="0 0 26.47 17.7"
                           width={px(26.47)}
                           height={px(16.87)}

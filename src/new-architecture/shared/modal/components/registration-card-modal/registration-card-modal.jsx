@@ -58,7 +58,7 @@ export const RegistrationCardModal = ({
       sportAchievementsAthletesBook: registrationCardData?.sportAchivments?.image?.url || '',
       clubCards: registrationCardData?.ClubCardHolder || [],
     }),
-    [registrationCardData],
+    [registrationCardData]
   );
   const [showCardTypeView, setShowCardTypeView] = useState(false);
   return (
@@ -130,7 +130,7 @@ export const RegistrationCardModal = ({
                 {[1, 2, 3, 4, 5].map(e => (
                   <Icon
                     key={e}
-                    type={TypesIcon.LITTLEFEEDBACKSTARFILL}
+                    type={TypesIcon.LITTLE_FEEDBACK_STAR_FILL}
                     width={px(15)}
                     height={px(16)}
                     viewBox="0 0 15 16"
@@ -197,7 +197,7 @@ export const RegistrationCardModal = ({
                   >
                     {registrationCardInformation?.sportAchievementsAthletesBook.replaceAll(
                       '/uploads/',
-                      '',
+                      ''
                     )}
                   </a>
                 </div>
@@ -238,8 +238,8 @@ export const RegistrationCardModal = ({
                       key={e}
                       type={
                         rating >= e - 0.5
-                          ? TypesIcon.LITTLEFEEDBACKSTARFILL
-                          : TypesIcon.LITTLEFEEDBACKSTARBORDER
+                          ? TypesIcon.LITTLE_FEEDBACK_STAR_FILL
+                          : TypesIcon.LITTLE_FEEDBACK_STAR_BORDER
                       }
                       width={px(15)}
                       height={px(16)}

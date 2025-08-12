@@ -230,7 +230,7 @@ export const ImageLoaderModal = ({
                   }}
                 >
                   <Icon
-                    type={TypesIcon.PLUSFORBUTTON}
+                    type={TypesIcon.PLUS_FOR_BUTTON}
                     viewBox="0 0 16.971 16.971"
                     width={px(16.971)}
                     height={px(16.971)}
@@ -319,7 +319,7 @@ export const ImageLoaderModal = ({
               // navigate('/demand', { state: { prevPath: pathname } });
             }}
             icon={{
-              type: TypesIcon.INFOCURSIVE,
+              type: TypesIcon.INFO_CURSIVE,
               viewBox: '0 0 17 25',
               width: px(17),
               height: px(25),

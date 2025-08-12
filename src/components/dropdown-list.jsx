@@ -61,7 +61,7 @@ export const DropdownList = ({ objectDropdownList, index, setActiveIndex, light 
               width={px(8)}
               height={px(6)}
               viewBox="0 0 8 6"
-              type={TypesIcon.ARROWDOWN}
+              type={TypesIcon.ARROW_DOWN}
             />
           </div>
         )}

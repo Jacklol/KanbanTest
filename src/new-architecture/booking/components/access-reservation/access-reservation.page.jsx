@@ -134,7 +134,6 @@ export const AccessReservation = () => {
     userHaveClubCart,
   ]);
 
-
   const isAllRulesComplies = useMemo(() => {
     const userAchivmentsFound = userAchivments?.filter(item => item.required === true);
     return !userAchivmentsFound?.some(item => item.required !== item.value);
@@ -296,7 +295,7 @@ export const AccessReservation = () => {
               }}
             >
               <Icon
-                type={TypesIcon.ERRORATTENTION}
+                type={TypesIcon.ERROR_ATTENTION}
                 viewBox="0 0 68 68"
                 width={px(68)}
                 height={px(68)}

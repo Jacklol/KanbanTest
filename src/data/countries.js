@@ -3,7 +3,7 @@ export const countriesDataArray = [
     countryName: 'Россия',
 
     iconUrl: '/russia.png',
-    svgUrl: 'FLAGRUSSIAN',
+    svgUrl: 'FLAG_RUSSIAN',
     languages: [{ name: 'Русский' }, { name: 'Английский' }, { name: 'Китайский' }],
     currencies: [{ name: 'RUB' }, { name: 'USD' }, { name: 'CNY' }],
     regions: [
@@ -21,7 +21,7 @@ export const countriesDataArray = [
   {
     countryName: 'Беларусь',
     iconUrl: '/belarus.png',
-    svgUrl: 'FLAGBELARUS',
+    svgUrl: 'FLAG_BELARUS',
     languages: [{ name: 'Белорусский' }, { name: 'Русский' }],
     currencies: [{ name: 'BYN' }, { name: 'USD' }, { name: 'CYN' }],
     regions: [

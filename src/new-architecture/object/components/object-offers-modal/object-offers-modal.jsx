@@ -97,7 +97,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
   const navigate = useNavigate();
   const topRef = useRef();
 
-  const [eyeOpen, setEyeOpen] = useState(true);
+  const [EYE_OPEN, setEYE_OPEN] = useState(true);
   const [sortOption, setSortOption] = useState(sortOptions[0]);
   const [showSortModal, setShowSortModal] = useState(false);
   const [currentSector, setCurrentSector] = useState();
@@ -268,7 +268,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
         return { ...type, key, active };
       })
       .sort((a, b) => {
-        const sectorsFirst = [TypesIcon.FREEZONEICON, TypesIcon.ICEICON];
+        const sectorsFirst = [TypesIcon.FREE_ZONE_ICON, TypesIcon.ICE_ICON];
 
         if (a.active === true && b.active === true && sectorsFirst.includes(a.key)) {
           return -1;
@@ -378,11 +378,11 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
         block: 'start',
       });
     }
-  }, [eyeOpen]);
+  }, [EYE_OPEN]);
 
   useEffect(() => {
     if (show) {
-      setEyeOpen(true);
+      setEYE_OPEN(true);
     }
   }, [show]);
 
@@ -396,16 +396,16 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
   }, [show]);
 
   const renderEyeIcon = () => {
-    if (eyeOpen) {
+    if (EYE_OPEN) {
       return (
         <div
           aria-hidden
-          onClick={() => setEyeOpen(false)}
+          onClick={() => setEYE_OPEN(false)}
           className="text-[#0A84FE]"
           style={{ paddingTop: px(12.2) }}
         >
           <Icon
-            type={TypesIcon.EYEOPEN}
+            type={TypesIcon.EYE_OPEN}
             width={px(26.47)}
             height={px(16.87)}
             viewBox="0 0 26.47 16.87"
@@ -417,12 +417,12 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     return (
       <div
         aria-hidden
-        onClick={() => setEyeOpen(true)}
+        onClick={() => setEYE_OPEN(true)}
         className="text-[#0A84FE]"
         style={{ paddingTop: px(15) }}
       >
         <Icon
-          type={TypesIcon.EYECLOSE}
+          type={TypesIcon.EYE_CLOSE}
           width={px(26.47)}
           height={px(16.87)}
           viewBox="0 0 26.47 16.87"
@@ -556,7 +556,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
               }}
               ref={topRef}
             />
-            {eyeOpen && (
+            {EYE_OPEN && (
               <div className="relative">
                 <div
                   className="z-2 relative w-full"
@@ -629,7 +629,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
               </div>
             )}
             <div className="relative">
-              {!eyeOpen && (
+              {!EYE_OPEN && (
                 <img
                   src={offersBackground}
                   alt="offers-background"

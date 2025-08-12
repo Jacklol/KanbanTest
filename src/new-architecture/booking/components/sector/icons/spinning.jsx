@@ -1,11 +1,5 @@
-
-export const SpinningIcon = props => (
-  <svg
-    viewBox="0 0 30 31"
-    fill="currentColor"
-    xmlns="http://www.w3.org/2000/svg"
-    {...props}
-  >
+export const SPINNING_ICON = props => (
+  <svg viewBox="0 0 30 31" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
     <g opacity="0.5">
       <path
         d="M4.07471 23.0596L0.79618 26.3381C-0.265393 27.4003 -0.265393 29.1276 0.79618 30.1898C1.85836 31.252 3.58629 31.2513 4.64787 30.1898L6.61971 28.2179C6.37882 28.0382 6.14884 27.8384 5.93217 27.6218C4.67577 26.3653 4.05656 24.71 4.07471 23.0596Z"

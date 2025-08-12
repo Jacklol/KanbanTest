@@ -307,8 +307,8 @@ export const FeedbackPage = () => {
                                 key={e}
                                 type={
                                   item_?.totalRating >= e - 0.5
-                                    ? TypesIcon.LITTLEFEEDBACKSTARFILL
-                                    : TypesIcon.LITTLEFEEDBACKSTARBORDER
+                                    ? TypesIcon.LITTLE_FEEDBACK_STAR_FILL
+                                    : TypesIcon.LITTLE_FEEDBACK_STAR_BORDER
                                 }
                                 width={px(15)}
                                 height={px(16)}

@@ -183,7 +183,7 @@ export const StyledAvatar = ({ index, data }) => {
           <div>
             {/* {slideIndex !== 9 && slideIndex !== 0 && (
                 <Icon
-                  type={TypesIcon.ARROWLEFT}
+                  type={TypesIcon.ARROW_LEFT}
                   viewBox="0 0 21 14"
                   width={px(21)}
                   height={px(14)}
@@ -208,7 +208,7 @@ export const StyledAvatar = ({ index, data }) => {
           </div>
           {/* {slideIndex !== 9 && (
             <Icon
-              type={TypesIcon.ARROWRIGHT}
+              type={TypesIcon.ARROW_RIGHT}
               viewBox='0 0 21 14'
               width={px(21)}
               height={px(14)}
@@ -286,7 +286,7 @@ export const StyledAvatar = ({ index, data }) => {
           <CircleButton
             onClick={() => setIsDemandOpen(true)}
             icon={{
-              type: TypesIcon.INFOCURSIVE,
+              type: TypesIcon.INFO_CURSIVE,
               viewBox: '0 0 17 25',
               width: px(17),
               height: px(25),

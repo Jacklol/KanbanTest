@@ -146,7 +146,7 @@ const CardsTypesPage = () => {
                                 bgImg: item?.imageUrl,
                                 logo: {
                                   logoSrc: event?.EventAttachment?.filter(
-                                    attachment => attachment.type === 'LOGO',
+                                    attachment => attachment.type === 'LOGO'
                                   )[0]?.imageUrl,
                                   showLogo: item?.showLogo,
                                 },
@@ -268,7 +268,7 @@ const CardsTypesPage = () => {
               <CircleButton
                 onClick={() => navigate(`/add-loyal-card`)}
                 icon={{
-                  type: TypesIcon.PLUSBIG,
+                  type: TypesIcon.PLUS_BIG,
                   viewBox: '0 0 24.846 24.847',
                   width: px(24.846),
                   height: px(24.847),
@@ -302,7 +302,7 @@ const CardsTypesPage = () => {
                 />
               )}
               {sortedCards?.[activeIndex]?.ClubCardHolders?.filter(
-                item => item.status === 'ACTIVE' || item.status === 'BLOCKED',
+                item => item.status === 'ACTIVE' || item.status === 'BLOCKED'
               )?.length > 0 && (
                 <CircleButton
                   onClick={() => navigate(`/club-cards`)}
@@ -336,6 +336,5 @@ const CardsTypesPage = () => {
     </>
   );
 };
-
 
 export default CardsTypesPage;

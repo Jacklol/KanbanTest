@@ -7,7 +7,7 @@ export const StateProvider = ({ children }) => {
   const [selectedPreferences, setSelectedPreferences] = useState({
     country: 'Россия',
     currency: 'рубль',
-    svgUrl: 'FLAGRUSSIAN',
+    svgUrl: 'FLAG_RUSSIAN',
     iconUrl: '/russia.png',
   });
 

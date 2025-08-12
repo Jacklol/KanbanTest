@@ -52,8 +52,8 @@ const CalendarModal = ({
         timeZone,
         isFreeZoneOrIsIce,
         freezoneAndIceReservations.intersectedSectorsReservation,
-        true,
-      ),
+        true
+      )
     );
     return getFormattedReservation(reservationsForAllSectors);
   }, [
@@ -72,11 +72,11 @@ const CalendarModal = ({
         const { periodStart, periodEnd } = getSectorTariffPeriod(
           locationSelected,
           sector,
-          selectedTariffType,
+          selectedTariffType
         );
         return { periodStart, periodEnd, sector: sector.number };
       }),
-    [sectors, locationSelected, selectedTariffType],
+    [sectors, locationSelected, selectedTariffType]
   );
 
   const availableSectorsForSelectedDate = useMemo(
@@ -92,7 +92,7 @@ const CalendarModal = ({
         isFreeZoneOrIsIce,
         freezoneAndIceReservations,
         isHourTariff,
-        isPagePauseOrSport,
+        isPagePauseOrSport
       ),
     [
       calendarData,
@@ -105,7 +105,7 @@ const CalendarModal = ({
       isFreeZoneOrIsIce,
       freezoneAndIceReservations?.sectorsReservations,
       isPagePauseOrSport,
-    ],
+    ]
   );
 
   if (!showCalendarModal) return null;
@@ -209,7 +209,7 @@ const CalendarModal = ({
             />
             <CircleButton
               icon={{
-                type: TypesIcon.ROUNDEDRETURN,
+                type: TypesIcon.ROUNDED_RETURN,
                 viewBox: '1 0 27.45 25.16',
                 width: px(27.45),
                 height: px(25.16),

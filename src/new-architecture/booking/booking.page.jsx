@@ -42,7 +42,7 @@ export const BookingPage = () => {
       localStorage.setItem('filter_data', JSON.stringify(dataToSet));
       setBooking({ filterData: dataToSet });
     },
-    [filterData, setBooking],
+    [filterData, setBooking]
   );
 
   const arrayOfOffers = useMemo(() => {
@@ -61,7 +61,7 @@ export const BookingPage = () => {
     () =>
       locations?.find(item => item.type === 'FISHING' && item?.isVisible)?.id ||
       locations?.find(item => item.type === 'REST')?.id,
-    [locations],
+    [locations]
   );
 
   useEffect(() => {
@@ -83,7 +83,7 @@ export const BookingPage = () => {
       if (locationsFound?.allowanceSectionGroups.length > 0) {
         const isAllowance = locationsFound.sections.some(section => {
           const allowance = locationsFound.allowanceSectionGroups.find(
-            allowanceGroup => section.sectionAllowanceGroupId === allowanceGroup.id,
+            allowanceGroup => section.sectionAllowanceGroupId === allowanceGroup.id
           );
 
           const zonedToday = toZonedTime(new Date(), locationsFound.timeZone);
@@ -115,7 +115,6 @@ export const BookingPage = () => {
         if (!isAllowance) {
           return true;
         }
-         
       } else {
         return true;
       }
@@ -126,14 +125,13 @@ export const BookingPage = () => {
             locationsFound.type === LocationTypes.FISHING
               ? [rate.isCaught, rate.isHelp, rate.isWithNorm, rate.isWithoutNorm].includes(true) ||
                 rate.customRates.some(customRate => customRate.checked === true)
-              : !!rate.cost,
-          ),
+              : !!rate.cost
+          )
         );
         if (!isPrice) {
           return true;
         }
       } else {
-         
         return true;
       }
 
@@ -147,14 +145,13 @@ export const BookingPage = () => {
 
       return !locationsFound;
     },
-    [isUserOwnerObject],
+    [isUserOwnerObject]
   );
 
   const getButtonsOffers = () =>
     arrayOfOffers.map(el => {
       let locationsFound = null;
 
-       
       for (const location of locations || []) {
         if (!locationsFound && location.type === el.type) {
           locationsFound = location;
@@ -171,7 +168,6 @@ export const BookingPage = () => {
 
       const changeLocation = () => {
         if (!el.selected) {
-           
           el.selected = true;
           setBooking({ selectedLocationId: locationsFound?.id, pauseSportPageType: false });
         }
@@ -206,7 +202,6 @@ export const BookingPage = () => {
           el.type === LocationTypes.FISHING &&
           locations.find(item => item.id === selectedLocationId).type === LocationTypes.FISHING
         ) {
-           
           el.selected = true;
           moveToFilter();
 
@@ -221,7 +216,6 @@ export const BookingPage = () => {
           el.type === LocationTypes.FISHING &&
           locations.find(item => item.id === selectedLocationId).type === LocationTypes.FISHING
         ) {
-           
           el.selected = true;
           moveToFilter();
 
@@ -282,9 +276,7 @@ export const BookingPage = () => {
 
       return (
         <button
-           
           onMouseOver={() => {
-             
             el.selected = false;
           }}
           key={el.name}
@@ -425,7 +417,7 @@ export const BookingPage = () => {
               style={{
                 opacity: '50%',
               }}
-              type={TypesIcon.SETTINGSBOOKING}
+              type={TypesIcon.SETTINGS_BOOKING}
               width={px(20)}
               height={px(19)}
               viewBox="0 0 20 19"

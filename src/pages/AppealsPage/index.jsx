@@ -63,7 +63,7 @@ const AppealsPage = () => {
               }}
             >
               {' '}
-              <Icon width={px(8)} height={px(6)} viewBox="0 0 8 6" type={TypesIcon.ARROWDOWN} />
+              <Icon width={px(8)} height={px(6)} viewBox="0 0 8 6" type={TypesIcon.ARROW_DOWN} />
             </div>
           )}
         </div>

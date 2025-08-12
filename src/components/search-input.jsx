@@ -31,7 +31,7 @@ export const SearchInput = ({
       >
         <div className="search-input">
           <Icon
-            type={TypesIcon.BLACKSEARCH}
+            type={TypesIcon.BLACK_SEARCH}
             width={px(21.36)}
             height={px(21.36)}
             viewBox="0 0 21.357 21.358"

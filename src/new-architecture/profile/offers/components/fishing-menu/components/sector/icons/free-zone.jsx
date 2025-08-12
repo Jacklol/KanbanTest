@@ -1,7 +1,6 @@
-
 import { px } from '@/new-architecture/utils';
 
-export const FreeZoneIcon = ({ opacity = '0.5', ...props }) => (
+export const FREE_ZONE_ICON = ({ opacity = '0.5', ...props }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     xmlnsXlink="http://www.w3.org/1999/xlink"

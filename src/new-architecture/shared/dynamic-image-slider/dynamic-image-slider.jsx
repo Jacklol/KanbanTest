@@ -103,7 +103,7 @@ export const DynamicImageSlider = ({
   };
 
   const addIcon = {
-    type: TypesIcon.ADDPLUS,
+    type: TypesIcon.ADD_PLUS,
     viewBox: '0 0 26.95 26.95',
     width: px(26.95),
     height: px(26.95),
@@ -119,7 +119,7 @@ export const DynamicImageSlider = ({
   };
 
   const clearIcon = {
-    type: TypesIcon.ROUNDEDRETURN,
+    type: TypesIcon.ROUNDED_RETURN,
     viewBox: '0 0 28.451 26.164',
     width: px(28.451),
     height: px(26.164),

@@ -32,7 +32,7 @@ export const ObjectPriceDiscountAction = ({
           {element?.type === priceDiscountAction ? (
             <Icon type={TypesIcon.PRICE} width={px(24)} height={px(27)} viewBox="0 0 24 27" />
           ) : (
-            <Icon type={TypesIcon.BLUEPRICE} width={px(24)} height={px(27)} viewBox="0 0 24 27" />
+            <Icon type={TypesIcon.BLUE_PRICE} width={px(24)} height={px(27)} viewBox="0 0 24 27" />
           )}
         </div>
 

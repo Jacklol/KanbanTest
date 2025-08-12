@@ -10,17 +10,17 @@ import ShoreWithPlusIcon from '@/new-architecture/profile/offers/components/fish
 
 import {
   AlcoveIcon,
-  AwningIcon,
-  BathIcon,
+  AWNING_ICON,
+  BATH_ICON,
   CanopyIcon,
-  CottageIcon,
-  FreeZoneIcon,
-  HotelIcon,
+  COTTAGE_ICON,
+  FREE_ZONE_ICON,
+  HOTEL_ICON,
   HouseIcon,
-  IceIcon,
+  ICE_ICON,
 } from '../../profile/offers/components/fishing-menu/components/sector/icons';
 import { Icon } from '../../shared';
-import { LandingNetIcon } from '../components/sector/icons';
+import { LANDING_NET_ICON } from '../components/sector/icons';
 
 export const ReservationStatus = {
   PENDING: 'PENDING', // Unpaid reservations are not displayed
@@ -123,7 +123,7 @@ export const FishingOffer = {
   type: 'FISHING',
   icon: (
     <Icon
-      type={TypesIcon.BIGFISH}
+      type={TypesIcon.BIG_FISH}
       viewBox="0 0 50.226 22.966"
       width={px(50.226)}
       height={px(22.966)}
@@ -306,10 +306,10 @@ export const IconsType = {
     conditions: ['tent'],
     conditionsUnInclude: [],
   },
-  HOUSEOBJECT: {
+  HOUSE_OBJECT: {
     icon: (
       <Icon
-        type={TypesIcon.HOUSEOBJECT}
+        type={TypesIcon.HOUSE_OBJECT}
         width={px(26.6)}
         height={px(29.89)}
         style={{
@@ -338,10 +338,10 @@ export const IconsType = {
     conditions: ['alcove'],
     conditionsUnInclude: [],
   },
-  FREEZONEICON: {
+  FREE_ZONE_ICON: {
     icon: (
       <Icon
-        type={TypesIcon.FREEZONEICON}
+        type={TypesIcon.FREE_ZONE_ICON}
         style={{
           opacity: 0.5,
         }}
@@ -355,10 +355,10 @@ export const IconsType = {
     conditionsUnInclude: [],
     label: 'free_zone',
   },
-  COTTAGEICON: {
+  COTTAGE_ICON: {
     icon: (
       <Icon
-        type={TypesIcon.COTTAGEICON}
+        type={TypesIcon.COTTAGE_ICON}
         style={{
           opacity: 0.5,
         }}
@@ -371,13 +371,13 @@ export const IconsType = {
     conditions: ['cottage'],
     conditionsUnInclude: [],
   },
-  AWNINGICON: {
+  AWNING_ICON: {
     icon: (
       <Icon
         style={{
           opacity: 0.5,
         }}
-        type={TypesIcon.AWNINGICON}
+        type={TypesIcon.AWNING_ICON}
         width={px(31)}
         height={px(26)}
         viewBox="0 0 31 27"
@@ -387,10 +387,10 @@ export const IconsType = {
     conditions: ['safari'],
     conditionsUnInclude: [],
   },
-  BATHICON: {
+  BATH_ICON: {
     icon: (
       <Icon
-        type={TypesIcon.BATHICON}
+        type={TypesIcon.BATH_ICON}
         style={{
           opacity: 0.5,
         }}
@@ -403,13 +403,13 @@ export const IconsType = {
     conditions: ['bath'],
     conditionsUnInclude: [],
   },
-  HOTELICON: {
+  HOTEL_ICON: {
     icon: (
       <Icon
         style={{
           opacity: 0.5,
         }}
-        type={TypesIcon.HOTELICON}
+        type={TypesIcon.HOTEL_ICON}
         width={px(34.26)}
         height={px(29.45)}
         viewBox="0 0 34.26 29.45"
@@ -419,13 +419,13 @@ export const IconsType = {
     conditions: ['hotel'],
     conditionsUnInclude: [],
   },
-  BOATICON: {
+  BOAT_ICON: {
     icon: (
       <Icon
         style={{
           opacity: 0.5,
         }}
-        type={TypesIcon.BOATICON}
+        type={TypesIcon.BOAT_ICON}
         width={px(37.23)}
         height={px(30.19)}
         viewBox="0 0 37.23 30.19"
@@ -435,13 +435,13 @@ export const IconsType = {
     conditions: ['myBoat'],
     conditionsUnInclude: [],
   },
-  RENTBOATICON: {
+  RENT_BOAT_ICON: {
     icon: (
       <Icon
         style={{
           opacity: 0.5,
         }}
-        type={TypesIcon.RENTBOATICON}
+        type={TypesIcon.RENT_BOAT_ICON}
         width={px(37.23)}
         height={px(30.19)}
         viewBox="0 0 37.23 30.19"
@@ -451,13 +451,13 @@ export const IconsType = {
     conditions: ['boat'],
     conditionsUnInclude: [],
   },
-  SHIPICON: {
+  SHIP_ICON: {
     icon: (
       <Icon
         style={{
           opacity: 0.5,
         }}
-        type={TypesIcon.SHIPICON}
+        type={TypesIcon.SHIP_ICON}
         width={px(34)}
         height={px(30.19)}
         viewBox="0 0 34 18"
@@ -467,13 +467,13 @@ export const IconsType = {
     conditions: ['myDinghy'],
     conditionsUnInclude: [],
   },
-  RENTSHIPICON: {
+  RENT_SHIP_ICON: {
     icon: (
       <Icon
         style={{
           opacity: 0.5,
         }}
-        type={TypesIcon.RENTSHIPICON}
+        type={TypesIcon.RENT_SHIP_ICON}
         width={px(34)}
         height={px(30.19)}
         viewBox="0 0 34 18"
@@ -483,13 +483,13 @@ export const IconsType = {
     conditions: ['dinghy'],
     conditionsUnInclude: [],
   },
-  FISHMATICON: {
+  FISH_MAT_ICON: {
     icon: (
       <Icon
         style={{
           opacity: 0.5,
         }}
-        type={TypesIcon.FISHMATICON}
+        type={TypesIcon.FISH_MAT_ICON}
         width={px(27.95)}
         height={px(18.49)}
         viewBox="0 0 27.95 18.49"
@@ -499,13 +499,13 @@ export const IconsType = {
     conditions: ['fishMat'],
     conditionsUnInclude: [],
   },
-  FISHINGRODICON: {
+  FISHING_ROD_ICON: {
     icon: (
       <Icon
         style={{
           opacity: 0.5,
         }}
-        type={TypesIcon.FISHINGRODICON}
+        type={TypesIcon.FISHING_ROD_ICON}
         width={px(33.72)}
         height={px(23.67)}
         viewBox="0 0 33.72 23.67"
@@ -515,10 +515,10 @@ export const IconsType = {
     conditions: ['fishingRod'],
     conditionsUnInclude: [],
   },
-  SPINNINGICON: {
+  SPINNING_ICON: {
     icon: (
       <Icon
-        type={TypesIcon.SPINNINGICON}
+        type={TypesIcon.SPINNING_ICON}
         width={px(29.05)}
         style={{
           opacity: 0.5,
@@ -531,10 +531,10 @@ export const IconsType = {
     conditions: ['spinning'],
     conditionsUnInclude: [],
   },
-  LANDINGNETICON: {
+  LANDING_NET_ICON: {
     icon: (
       <Icon
-        type={TypesIcon.LANDINGNETICON}
+        type={TypesIcon.LANDING_NET_ICON}
         width={px(31.95)}
         style={{
           opacity: 0.5,
@@ -547,10 +547,10 @@ export const IconsType = {
     conditions: ['landingNet'],
     conditionsUnInclude: [],
   },
-  CAGEICON: {
+  CAGE_ICON: {
     icon: (
       <Icon
-        type={TypesIcon.CAGEICON}
+        type={TypesIcon.CAGE_ICON}
         width={px(35.54)}
         style={{
           opacity: 0.5,
@@ -563,10 +563,10 @@ export const IconsType = {
     conditions: ['cage'],
     conditionsUnInclude: [],
   },
-  FLOATICON: {
+  FLOAT_ICON: {
     icon: (
       <Icon
-        type={TypesIcon.FLOATICON}
+        type={TypesIcon.FLOAT_ICON}
         width={px(32.3)}
         style={{
           opacity: 0.5,
@@ -579,10 +579,10 @@ export const IconsType = {
     conditions: ['float'],
     conditionsUnInclude: [],
   },
-  INSTRUCTORICON: {
+  INSTRUCTOR_ICON: {
     icon: (
       <Icon
-        type={TypesIcon.INSTRUCTORICON}
+        type={TypesIcon.INSTRUCTOR_ICON}
         width={px(34.07)}
         style={{
           opacity: 0.5,
@@ -595,10 +595,10 @@ export const IconsType = {
     conditions: ['instructor'],
     conditionsUnInclude: [],
   },
-  GRILLICON: {
+  GRILL_ICON: {
     icon: (
       <Icon
-        type={TypesIcon.GRILLICON}
+        type={TypesIcon.GRILL_ICON}
         width={px(30.31)}
         style={{
           opacity: 0.5,
@@ -611,13 +611,13 @@ export const IconsType = {
     conditions: ['grill'],
     conditionsUnInclude: [],
   },
-  LUREICON: {
+  LURE_ICON: {
     icon: (
       <Icon
         style={{
           opacity: 0.5,
         }}
-        type={TypesIcon.LUREICON}
+        type={TypesIcon.LURE_ICON}
         width={px(27)}
         height={px(24)}
         viewBox="0 0 27 24"
@@ -627,13 +627,13 @@ export const IconsType = {
     conditions: ['lure1', 'lure2', 'lure3', 'lure4', 'lure5', 'lure6', 'lure7'],
     conditionsUnInclude: [],
   },
-  ICEICON: {
+  ICE_ICON: {
     icon: (
       <Icon
         style={{
           opacity: 0.5,
         }}
-        type={TypesIcon.ICEICON}
+        type={TypesIcon.ICE_ICON}
         width={px(35)}
         height={px(32)}
         viewBox="0 0 35 32"
@@ -709,7 +709,7 @@ export const SectorTypes = [
   {
     id: 5,
     icon: (
-      <AwningIcon
+      <AWNING_ICON
         style={{
           width: px(33),
           height: px(28),
@@ -721,7 +721,7 @@ export const SectorTypes = [
   },
   {
     id: 6,
-    icon: <FreeZoneIcon color={COLORS.white} />,
+    icon: <FREE_ZONE_ICON color={COLORS.white} />,
     title: ['Лови где', 'свободно'],
   },
   {
@@ -733,7 +733,7 @@ export const SectorTypes = [
     id: 8,
     icon: (
       <Icon
-        type={TypesIcon.CALENDARSELECTED}
+        type={TypesIcon.CALENDAR_SELECTED}
         style={{ opacity: 0.5 }}
         viewBox="0 0 25 27.5"
         width={px(25)}
@@ -746,7 +746,7 @@ export const SectorTypes = [
   {
     id: 9,
     icon: (
-      <CottageIcon
+      <COTTAGE_ICON
         style={{
           width: px(40),
           height: px(27),
@@ -759,7 +759,7 @@ export const SectorTypes = [
   {
     id: 10,
     icon: (
-      <HotelIcon
+      <HOTEL_ICON
         style={{
           height: px(34.262),
           width: px(29.446),
@@ -772,7 +772,7 @@ export const SectorTypes = [
   {
     id: 11,
     icon: (
-      <BathIcon
+      <BATH_ICON
         style={{
           height: px(33),
           width: px(36),
@@ -785,7 +785,7 @@ export const SectorTypes = [
   {
     id: 12,
     icon: (
-      <IceIcon
+      <ICE_ICON
         style={{
           width: px(35),
           height: px(32),
@@ -799,7 +799,7 @@ export const SectorTypes = [
     id: 13,
     icon: (
       <Icon
-        type={TypesIcon.SHIPICON}
+        type={TypesIcon.SHIP_ICON}
         style={{ opacity: 0.5 }}
         width={px(33.53)}
         height={px(14.42)}
@@ -817,7 +817,7 @@ export const SectorTypes = [
     id: 15,
     icon: (
       <Icon
-        type={TypesIcon.BOATICON}
+        type={TypesIcon.BOAT_ICON}
         style={{ opacity: 0.5 }}
         width={px(37.23)}
         height={px(30.19)}
@@ -835,7 +835,7 @@ export const SectorTypes = [
     id: 17,
     icon: (
       <Icon
-        type={TypesIcon.FISHMATICON}
+        type={TypesIcon.FISH_MAT_ICON}
         style={{ opacity: 0.5 }}
         width={px(27.95)}
         height={px(18.49)}
@@ -848,7 +848,7 @@ export const SectorTypes = [
     id: 18,
     icon: (
       <Icon
-        type={TypesIcon.FISHINGRODICON}
+        type={TypesIcon.FISHING_ROD_ICON}
         style={{ opacity: 0.5 }}
         width={px(33.72)}
         height={px(23.67)}
@@ -861,7 +861,7 @@ export const SectorTypes = [
     id: 19,
     icon: (
       <Icon
-        type={TypesIcon.SPINNINGICON}
+        type={TypesIcon.SPINNING_ICON}
         style={{ opacity: 0.5 }}
         width={px(29.05)}
         height={px(30.99)}
@@ -872,14 +872,14 @@ export const SectorTypes = [
   },
   {
     id: 20,
-    icon: <LandingNetIcon style={{ color: 'white', transform: 'rotate(-45deg)' }} />,
+    icon: <LANDING_NET_ICON style={{ color: 'white', transform: 'rotate(-45deg)' }} />,
     title: ['Аренда подсака'],
   },
   {
     id: 21,
     icon: (
       <Icon
-        type={TypesIcon.CAGEICON}
+        type={TypesIcon.CAGE_ICON}
         width={px(35.54)}
         style={{ opacity: 0.5 }}
         height={px(22.4)}
@@ -892,7 +892,7 @@ export const SectorTypes = [
     id: 22,
     icon: (
       <Icon
-        type={TypesIcon.FLOATICON}
+        type={TypesIcon.FLOAT_ICON}
         width={px(32.3)}
         style={{ opacity: 0.5 }}
         height={px(30.98)}
@@ -905,7 +905,7 @@ export const SectorTypes = [
     id: 23,
     icon: (
       <Icon
-        type={TypesIcon.INSTRUCTORICON}
+        type={TypesIcon.INSTRUCTOR_ICON}
         style={{ opacity: 0.5 }}
         width={px(35.54)}
         height={px(22.4)}
@@ -918,7 +918,7 @@ export const SectorTypes = [
     id: 24,
     icon: (
       <Icon
-        type={TypesIcon.GRILLICON}
+        type={TypesIcon.GRILL_ICON}
         style={{ opacity: 0.5 }}
         width={px(32.3)}
         height={px(30.98)}
@@ -931,7 +931,7 @@ export const SectorTypes = [
     id: 25,
     icon: (
       <Icon
-        type={TypesIcon.LUREICON}
+        type={TypesIcon.LURE_ICON}
         style={{ opacity: 0.5 }}
         width={px(27)}
         height={px(24)}
@@ -1027,14 +1027,14 @@ export const Tariffs = [
 export const IconsTypes = [
   {
     id: 1,
-    icon: <Icon type={TypesIcon.INFOCURSIVE} width={px(17)} height={px(25)} viewBox="0 0 17 25" />,
+    icon: <Icon type={TypesIcon.INFO_CURSIVE} width={px(17)} height={px(25)} viewBox="0 0 17 25" />,
     title: ['ИНФОРМАЦИЯ', 'Заказ согласно', 'выбранным условиям'],
   },
   {
     id: 2,
     icon: (
       <Icon
-        type={TypesIcon.EYEOPEN}
+        type={TypesIcon.EYE_OPEN}
         width={px(26.47)}
         height={px(16.87)}
         className="text-[#0A84FE]"
@@ -1106,7 +1106,7 @@ export const IconsTypes = [
     id: 9,
     icon: (
       <Icon
-        type={TypesIcon.ADDPLUS}
+        type={TypesIcon.ADD_PLUS}
         width={px(26.95)}
         height={px(26.95)}
         viewBox="0 0 26.95 26.95"
@@ -1181,7 +1181,7 @@ export const IconsTypes = [
   },
   {
     id: 15,
-    icon: <Icon type={TypesIcon.BLUEPRICE} width={px(24)} height={px(267)} viewBox="0 0 24 27" />,
+    icon: <Icon type={TypesIcon.BLUE_PRICE} width={px(24)} height={px(267)} viewBox="0 0 24 27" />,
     title: ['ОПЛАТА', 'Добавить,', 'создать, править'],
   },
   {
@@ -1260,7 +1260,7 @@ export const IconsTypes = [
     id: 23,
     icon: (
       <Icon
-        type={TypesIcon.ROUNDEDRETURN}
+        type={TypesIcon.ROUNDED_RETURN}
         width={px(28.451)}
         height={px(26.164)}
         viewBox="0 0 28.451 26.164"
@@ -1272,7 +1272,7 @@ export const IconsTypes = [
     id: 24,
     icon: (
       <Icon
-        type={TypesIcon.SETTINGSFILTER}
+        type={TypesIcon.SETTINGS_FILTER}
         width={px(20)}
         height={px(19)}
         viewBox="0 0 20 19"
@@ -1305,7 +1305,7 @@ export const IconsTypes = [
     id: 27,
     icon: (
       <Icon
-        type={TypesIcon.MOVETOANOTHERGROUP}
+        type={TypesIcon.MOVE_TO_ANOTHER_GROUP}
         width={px(26.215)}
         height={px(30.616)}
         viewBox="0 0 26.215 30.616"
@@ -1328,7 +1328,7 @@ export const IconsTypes = [
   {
     id: 29,
     icon: (
-      <Icon type={TypesIcon.REMOVEALPHABET} width={px(26)} height={px(41)} viewBox="0 0 26 41" />
+      <Icon type={TypesIcon.REMOVE_ALPHABET} width={px(26)} height={px(41)} viewBox="0 0 26 41" />
     ),
     title: ['СКРЫТЬ', 'Неактивные в', 'группах'],
   },
@@ -1336,7 +1336,7 @@ export const IconsTypes = [
     id: 30,
     icon: (
       <Icon
-        type={TypesIcon.CALENDARGRID}
+        type={TypesIcon.CALENDAR_GRID}
         width={px(26.09)}
         height={px(27.72)}
         viewBox="0 0 26.09 27.72"
@@ -1376,7 +1376,7 @@ export const IconsTypes = [
         style={{ width: px(30), height: px(30), borderRadius: px(15), backgroundColor: '#FE00FF' }}
       >
         <Icon
-          type={TypesIcon.INFOCURSIVEWHITE}
+          type={TypesIcon.INFO_CURSIVE_WHITE}
           width={px(12.672)}
           height={px(19.136)}
           viewBox="0 0 12.672 19.136"

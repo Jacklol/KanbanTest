@@ -4,7 +4,7 @@ export const userCompetitionData = props => [
   {
     id: 1,
     name: 'Имя. Логотип. Описание',
-    iconName: 'PERSONALINFO',
+    iconName: 'PERSONAL_INFO',
     width: 22.47,
     height: 25.56,
     viewBox: '0 0 22.466 25.561',
@@ -24,7 +24,7 @@ export const userCompetitionData = props => [
   {
     id: 3,
     name: 'Галерея',
-    iconName: 'GALLERYOBJECT',
+    iconName: 'GALLERY_OBJECT',
     width: 28.501,
     height: 22.6272,
     viewBox: '0 0 28.501 22.6272',
@@ -57,7 +57,7 @@ export const userCompetitionData = props => [
   {
     id: 6,
     name: 'Протоколы',
-    iconName: 'CLUBCARTS',
+    iconName: 'CLUB_CARDS',
     width: 27.41,
     height: 19.172,
     viewBox: '0 0 27.41 19.172',

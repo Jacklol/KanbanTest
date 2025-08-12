@@ -255,7 +255,7 @@ export const Menu = ({ activeObjectId }) => {
           borderRadius: '50%',
         }}
         icon={{
-          type: TypesIcon.LAMPBLUE,
+          type: TypesIcon.LAMP_BLUE,
           viewBox: '0 0 24.715 29.646',
           width: px(38.17),
           height: px(45.78),
@@ -354,7 +354,7 @@ export const Menu = ({ activeObjectId }) => {
           background: COLORS.blueVivid,
         }}
         icon={{
-          type: TypesIcon.OPENMAIL,
+          type: TypesIcon.OPEN_MAIL,
           viewBox: '0 0 40.081 40.081',
           width: px(40.081),
           height: px(40.081),
@@ -450,7 +450,7 @@ export const Menu = ({ activeObjectId }) => {
               background: COLORS.blueVivid,
             }}
             icon={{
-              type: TypesIcon.GAMESWHITE,
+              type: TypesIcon.GAMES_WHITE,
               viewBox: '0 0 24.13 26.85',
               width: px(24.13),
               height: px(26.85),

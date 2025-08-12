@@ -726,7 +726,7 @@ export const GuideForm = ({ guide }) => {
             <CircleButton
               onClick={() => setFields(getInitialFields(guide))}
               icon={{
-                type: TypesIcon.ROUNDEDRETURN,
+                type: TypesIcon.ROUNDED_RETURN,
                 viewBox: '0 0 28.451 26.164',
                 width: px(28.451),
                 height: px(26.164),

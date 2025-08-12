@@ -1,4 +1,3 @@
- 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
@@ -69,7 +68,6 @@ const CardNameInput = ({
       {(focused || values.profileId) && (
         <input
           ref={ref}
-           
           autoFocus={focusedAfterClick}
           type="text"
           name="my-input"
@@ -123,7 +121,7 @@ const PresentCardPage = () => {
           : card?.activeDate === '5 лет'
             ? date.getFullYear() + 5
             : date.getFullYear(),
-    [card],
+    [card]
   );
   const [values, setValues] = useState({
     profileId: `${state?.profileId || ''}`,
@@ -161,7 +159,7 @@ const PresentCardPage = () => {
         notificationId: state.notificationId,
         openUntill: toISO8601(
           { month: values?.month, day: values?.day, year: values?.year },
-          { hour: values?.endTime },
+          { hour: values?.endTime }
         ),
       };
       const profileId =
@@ -244,7 +242,7 @@ const PresentCardPage = () => {
             ['month', 'day', 'year'],
             periodData?.month,
             periodData?.day,
-            periodData?.year,
+            periodData?.year
           )}
           setPickerValue={onChangeValue}
           withoutPreviousDates
@@ -261,7 +259,7 @@ const PresentCardPage = () => {
                 ?.imageUrl,
               showLogo: card?.displayLogo,
             },
-            cardBackground: card?.image?.url,
+            CARD_BACKground: card?.image?.url,
             cardActiveDate: addYearsToDate(card?.activeDate),
             cardProfileName: state?.profileName || 'Имя владельца',
           }}
@@ -439,6 +437,5 @@ const PresentCardPage = () => {
     </>
   );
 };
-
 
 export default PresentCardPage;

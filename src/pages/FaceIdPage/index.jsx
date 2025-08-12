@@ -237,7 +237,7 @@ const FaceIdPage = () => {
                     />
                   ) : item?.isIcon && code?.length !== 0 ? (
                     <Icon
-                      type={TypesIcon.DELETECODE}
+                      type={TypesIcon.DELETE_CODE}
                       viewBox="0 0 40 40"
                       width={px(41)}
                       height={px(41)}

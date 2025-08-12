@@ -95,7 +95,7 @@ export const NotificationTypeInviteRequest = ({
                 >
                   <div style={{ width: px(18.018), height: px(23.655) }}>
                     <Icon
-                      type={TypesIcon.DOCUMENTFINANCE}
+                      type={TypesIcon.DOCUMENT_FINANCE}
                       width={px(18.018)}
                       height={px(23.655)}
                       viewBox="0 0 18.018 23.655"

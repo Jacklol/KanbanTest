@@ -90,7 +90,7 @@ export const HeaderWithSearch = ({ setSearchReq, style }) => {
         <div className="flex items-center">
           <div onClick={handleClose} onKeyDown={handleClose} className="cursor-pointer">
             <Icon
-              type={TypesIcon.COLORBACK}
+              type={TypesIcon.COLOR_BACK}
               viewBox="0 0 11.61 19.762"
               width={px(11.61)}
               height={px(19.762)}
@@ -115,7 +115,7 @@ export const HeaderWithSearch = ({ setSearchReq, style }) => {
             onKeyDown={handleChangeSearch}
           >
             <Icon
-              type={TypesIcon.BLACKSEARCH}
+              type={TypesIcon.BLACK_SEARCH}
               width={px(21.357)}
               height={px(21.358)}
               viewBox="0 0 21.357 21.358"
@@ -163,7 +163,7 @@ export const HeaderWithSearch = ({ setSearchReq, style }) => {
                   ''
                 )}
                 <Icon
-                  type={TypesIcon.HEADERBELL}
+                  type={TypesIcon.HEADER_BELL}
                   width={px(19.901)}
                   height={px(22.643)}
                   viewBox="0 0 19.901 22.643"

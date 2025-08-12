@@ -109,7 +109,7 @@ const Footer = () => {
         <div className="footer__payment-methods">
           <div className="footer__payment-methods-protection">
             <Icon
-              type={TypesIcon.WHITELOCK}
+              type={TypesIcon.WHITE_LOCK}
               width={px(16.992)}
               height={px(22.656)}
               viewBox="0 0 16.992 22.656"

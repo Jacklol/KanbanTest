@@ -1,4 +1,3 @@
- 
 import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -100,7 +99,7 @@ const CardsTypesProfilePage = () => {
           },
         };
       }),
-    [sortedCards],
+    [sortedCards]
   );
 
   return (
@@ -197,7 +196,7 @@ const CardsTypesProfilePage = () => {
                         title: { label: 'Срок действия' },
                         value: formattedExpirationDate(
                           sortedCards?.[activeIndex]?.card?.activeDate,
-                          sortedCards?.[activeIndex]?.openUntill,
+                          sortedCards?.[activeIndex]?.openUntill
                         ),
                       },
                       {
@@ -333,7 +332,7 @@ const CardsTypesProfilePage = () => {
                     setShowCardTypeView(true);
                   }}
                   icon={{
-                    type: TypesIcon.EYEOPEN,
+                    type: TypesIcon.EYE_OPEN,
                     viewBox: '0 0 26 18',
                     width: px(26.47),
                     height: px(16.87),
@@ -359,6 +358,5 @@ const CardsTypesProfilePage = () => {
     </>
   );
 };
-
 
 export default CardsTypesProfilePage;

@@ -77,7 +77,7 @@ export const SearchInputResults = ({
                 }
                 onClick={() =>
                   navigate(
-                    `/booking/${searchInputResult?.section?.[0]?.section.location.eventId}/reservation/${searchInputResult?.id}`,
+                    `/booking/${searchInputResult?.section?.[0]?.section.location.eventId}/reservation/${searchInputResult?.id}`
                   )
                 }
               />
@@ -141,7 +141,7 @@ export const SearchInputResults = ({
             clearSearchInput();
           }}
           icon={{
-            type: TypesIcon.ROUNDEDRETURN,
+            type: TypesIcon.ROUNDED_RETURN,
             viewBox: '0 0 28.451 26.164',
             width: px(28.451),
             height: px(26.164),

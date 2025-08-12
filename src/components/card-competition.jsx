@@ -76,7 +76,7 @@ export const CardCompetition = ({
               viewBox="0 0 68 68"
               width={px(68)}
               height={px(68)}
-              type={TypesIcon.BIGLOCK}
+              type={TypesIcon.BIG_LOCK}
             />
           )}
           <div className="relative mx-auto">

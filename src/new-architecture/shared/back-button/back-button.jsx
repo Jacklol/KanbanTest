@@ -1,4 +1,3 @@
-
 import { Icon } from '@/new-architecture/shared';
 
 import { TypesIcon } from '../../../types/TypesIcon';
@@ -22,7 +21,7 @@ export const BackButton = ({ onClick, marker, circle }) => (
           <CircleButton
             onClick={onClick}
             icon={{
-              type: TypesIcon.COLORBACK,
+              type: TypesIcon.COLOR_BACK,
               viewBox: '0 0 11.6 19.76',
               width: px(11.6),
               height: px(19.76),
@@ -33,7 +32,7 @@ export const BackButton = ({ onClick, marker, circle }) => (
           />
         ) : (
           <Icon
-            type={TypesIcon.COLORBACK}
+            type={TypesIcon.COLOR_BACK}
             viewBox="0 0 11.6 19.76"
             width={px(11.6)}
             height={px(19.76)}

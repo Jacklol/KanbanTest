@@ -86,7 +86,7 @@ export const ClubCardViewModal = ({
 
   const clubCardData = useMemo(
     () => getClubCardData(cardHolderId, data, attachmentTypes),
-    [cardHolderId, data],
+    [cardHolderId, data]
   );
 
   const handleComponentClick = id => {
@@ -257,7 +257,7 @@ export const ClubCardViewModal = ({
                             >
                               {formattedExpirationDate(
                                 clubCardData?.activeDate,
-                                clubCardData?.openUntill,
+                                clubCardData?.openUntill
                               ) || ''}
                             </p>
                             <p
@@ -299,7 +299,7 @@ export const ClubCardViewModal = ({
                       <CircleButton
                         onClick={() => setShowInfo(!showInfo)}
                         icon={{
-                          type: TypesIcon.ARROWTOP,
+                          type: TypesIcon.ARROW_TOP,
                           viewBox: '0 0 14 21',
                           width: px(14),
                           height: px(21),
@@ -372,7 +372,7 @@ export const ClubCardViewModal = ({
                           title: { label: 'Срок действия' },
                           value: formattedExpirationDate(
                             clubCardData?.activeDate,
-                            clubCardData?.openUntill,
+                            clubCardData?.openUntill
                           ),
                           disabled: clubCardData?.status === 'BLOCKED',
                         },
@@ -544,7 +544,7 @@ export const ClubCardViewModal = ({
                                                 endTime,
                                                 startDate,
                                                 endDate,
-                                                selectionsDate,
+                                                selectionsDate
                                               )}
                                             </p>
                                             <hr
@@ -630,8 +630,8 @@ export const ClubCardViewModal = ({
                         1 +
                           getDaysInMonth(
                             startDate?.year,
-                            selectionsDate?.month?.indexOf(startDate?.month) + 1,
-                          ),
+                            selectionsDate?.month?.indexOf(startDate?.month) + 1
+                          )
                       ),
                     }
                   : timeDate

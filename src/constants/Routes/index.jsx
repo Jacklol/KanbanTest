@@ -59,7 +59,7 @@ export const routes = {
   booking: '/booking',
   objectNews: '/news',
   shema: '/schemas',
-  offerMenu: '/offer-menu',
+  OFFER_MENU: '/offer-menu',
   userObject: '/user-object',
   userCompetition: '/user-competition',
   userGuide: '/user-guide',

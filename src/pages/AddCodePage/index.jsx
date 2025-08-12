@@ -137,7 +137,7 @@ const AddCodePage = () => {
                     }}
                   >
                     <Icon
-                      type={TypesIcon.DELETECODESMALL}
+                      type={TypesIcon.DELETE_CODE_SMALL}
                       viewBox="0 0 34.876 23.251"
                       width={px(34.876)}
                       height={px(23.251)}
@@ -182,6 +182,5 @@ const AddCodePage = () => {
     </Main>
   );
 };
-
 
 export default AddCodePage;

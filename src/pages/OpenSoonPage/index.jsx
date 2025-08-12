@@ -19,7 +19,7 @@ const OpenSoonPage = () => {
         <HomeAddPopup>
           <p>Скоро открытие</p>
           <div className={`card__popup`}>
-            <Icon viewBox="0 0 21 28" width={px(21)} height={px(28)} type={TypesIcon.OPENLOCK} />
+            <Icon viewBox="0 0 21 28" width={px(21)} height={px(28)} type={TypesIcon.OPEN_LOCK} />
             <p className="card__time">06:00 26.07.22 </p>
           </div>
         </HomeAddPopup>
@@ -27,6 +27,5 @@ const OpenSoonPage = () => {
     </div>
   );
 };
-
 
 export default OpenSoonPage;

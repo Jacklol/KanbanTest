@@ -1,5 +1,3 @@
- 
- 
 import 'swiper/scss';
 
 import { useEffect, useRef, useState } from 'react';
@@ -92,7 +90,7 @@ const Slide = ({ slide, setShowVideo, setVideo }) => (
         >
           <span>
             <Icon
-              type={TypesIcon.ARROWDOWNLOAD}
+              type={TypesIcon.ARROW_DOWNLOAD}
               width={px(6.669)}
               height={px(10.003)}
               viewBox="0 0 6.669 10.003"

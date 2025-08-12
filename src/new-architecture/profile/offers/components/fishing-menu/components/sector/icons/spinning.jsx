@@ -1,5 +1,4 @@
-
-export const SpinningIcon = ({ opacity = '0.5', ...props }) => (
+export const SPINNING_ICON = ({ opacity = '0.5', ...props }) => (
   <svg viewBox="0 0 30 31" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
     <g opacity={opacity}>
       <path

@@ -42,7 +42,7 @@ const BlockedPage = () => {
               viewBox="0 0 59.3 59.3"
               width={px(59.3)}
               height={px(59.3)}
-              type={TypesIcon.REDCLOSE}
+              type={TypesIcon.RED_CLOSE}
             />
           </div>
           <div style={{ paddingLeft: px(15), paddingRight: px(15) }}>

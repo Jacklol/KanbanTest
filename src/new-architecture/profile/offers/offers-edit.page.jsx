@@ -65,7 +65,7 @@ export const OffersEditPage = () => {
         >
           <div className="cursor-pointer">
             <Icon
-              type={TypesIcon.COLORBACK}
+              type={TypesIcon.COLOR_BACK}
               viewBox="0 0 11.61 19.762"
               width={px(11.61)}
               height={px(19.762)}
@@ -128,7 +128,7 @@ export const OffersEditPage = () => {
                   }}
                 >
                   <Icon
-                    type={TypesIcon.BIGFISH}
+                    type={TypesIcon.BIG_FISH}
                     viewBox="0 0 50.226 22.966"
                     width={px(50.226)}
                     height={px(22.966)}
@@ -393,7 +393,7 @@ export const OffersEditPage = () => {
         <ScrollButtonsContainer>
           <CircleButton
             icon={{
-              type: TypesIcon.ADDPLUS,
+              type: TypesIcon.ADD_PLUS,
               viewBox: '0 0 26.95 26.95',
               width: px(26.95),
               height: px(26.95),

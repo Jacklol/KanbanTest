@@ -5,6 +5,51 @@ import { TypesIcon } from '../../../types/TypesIcon';
 
 const iconImporters = {};
 const modules = import.meta.glob('./icons/**/*.svg');
+// --- Debug: сравнение списка SVG и ключей TypesIcon ---
+try {
+  const svgKeys = Object.keys(modules).map(path =>
+    path
+      .substring(path.lastIndexOf('/') + 1)
+      .replace('.svg', '')
+      .toUpperCase()
+      .replace(/-/g, '_')
+  );
+  const typesKeys = Object.keys(TypesIcon);
+
+  const missingInTypesIcon = svgKeys.filter(k => !typesKeys.includes(k));
+  const missingInIconsFolder = typesKeys.filter(k => !svgKeys.includes(k));
+
+  // Combine differences into a single array and log it
+  const differences = [
+    ...missingInTypesIcon.map(name => ({ name, status: 'missing_in_TypesIcon' })),
+    ...missingInIconsFolder.map(name => ({ name, status: 'missing_in_icons_folder' })),
+  ];
+  if (differences.length) {
+    // eslint-disable-next-line no-console
+    console.log('[Icon] Differences array:', differences);
+  }
+
+  if (missingInTypesIcon.length || missingInIconsFolder.length) {
+    // Используем groupCollapsed, чтобы не засорять консоль
+    // Печатаем один раз на инициализации модуля
+    // eslint-disable-next-line no-console
+    console.groupCollapsed('[Icon] Несоответствия icons ↔ TypesIcon');
+    if (missingInTypesIcon.length) {
+      // eslint-disable-next-line no-console
+      console.warn('Есть SVG без соответствующих ключей в TypesIcon:', missingInTypesIcon);
+    }
+    if (missingInIconsFolder.length) {
+      // eslint-disable-next-line no-console
+      console.warn('Есть ключи TypesIcon без соответствующих SVG:', missingInIconsFolder);
+    }
+    // eslint-disable-next-line no-console
+    console.groupEnd();
+  }
+} catch (e) {
+  // eslint-disable-next-line no-console
+  console.warn('[Icon] Не удалось проверить соответствие icons и TypesIcon:', e);
+}
+// --- /Debug ---
 Object.keys(modules).forEach(path => {
   const fileName = path.substring(path.lastIndexOf('/') + 1).replace('.svg', '');
   const typeKey = fileName.toUpperCase().replace(/-/g, '_');

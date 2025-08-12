@@ -7,34 +7,34 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { isServiceOrRestSelected } from '@/new-architecture/booking/components/sector-selection/helpers/pricesAndSalesHelper';
 import { PeriodType } from '@/new-architecture/booking/constants/types';
-import { RentBoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-boat';
+import { RENT_BOAT_ICON } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-boat';
 import { RentDinghyIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-dinghy';
 
 import { INITIAL_STATE } from '../../constants';
 import { ObjectLocationTypes } from '../../shared/icon-mode/object-location.type';
 import {
   AlcoveIcon,
-  AwningIcon,
-  BathIcon,
-  CageIcon,
+  AWNING_ICON,
+  BATH_ICON,
+  CAGE_ICON,
   CanopyIcon,
-  CottageIcon,
+  COTTAGE_ICON,
   DinghyIcon,
-  FishingRodIcon,
-  FishMatIcon,
-  FloatIcon,
-  FreeZoneIcon,
-  GrillIcon,
-  HotelIcon,
+  FISH_MAT_ICON,
+  FISHING_ROD_ICON,
+  FLOAT_ICON,
+  FREE_ZONE_ICON,
+  GRILL_ICON,
+  HOTEL_ICON,
   HouseIcon,
-  IceIcon,
-  InstructorIcon,
-  LandingNetIcon,
-  LureIcon,
+  ICE_ICON,
+  INSTRUCTOR_ICON,
+  LANDING_NET_ICON,
+  LURE_ICON,
   ShoreIcon,
-  SpinningIcon,
+  SPINNING_ICON,
 } from './icons';
-import { BoatIcon } from './icons/boat';
+import { BOAT_ICON } from './icons/boat';
 import { IceText } from './icons/iceText';
 import { SnowFlakeIcon } from './icons/snowflake';
 
@@ -331,7 +331,7 @@ export const Sector = ({
             }}
             className="flex items-center justify-center"
           >
-            <FreeZoneIcon
+            <FREE_ZONE_ICON
               style={{
                 height: px(47),
                 width: px(39),
@@ -347,7 +347,7 @@ export const Sector = ({
             }}
             className="flex items-center justify-center"
           >
-            <IceIcon
+            <ICE_ICON
               style={{
                 width: px(35),
                 height: getSectorHeightInCurrentTariff(px(32)),
@@ -379,7 +379,7 @@ export const Sector = ({
             }}
             className="flex items-center justify-center"
           >
-            <RentBoatIcon
+            <RENT_BOAT_ICON
               style={{
                 width: px(53),
                 height: getSectorHeightInCurrentTariff(px(43)),
@@ -395,7 +395,7 @@ export const Sector = ({
             }}
             className="flex items-center justify-center"
           >
-            <BoatIcon
+            <BOAT_ICON
               style={{
                 width: px(57),
                 height: getSectorHeightInCurrentTariff(px(25)),
@@ -427,7 +427,7 @@ export const Sector = ({
             }}
             className="flex items-center justify-center"
           >
-            <FishMatIcon
+            <FISH_MAT_ICON
               style={{
                 width: px(41),
                 height: getSectorHeightInCurrentTariff(px(27)),
@@ -443,7 +443,7 @@ export const Sector = ({
             }}
             className="flex items-center justify-center"
           >
-            <FishingRodIcon
+            <FISHING_ROD_ICON
               style={{
                 width: px(33),
                 height: getSectorHeightInCurrentTariff(px(41)),
@@ -459,7 +459,7 @@ export const Sector = ({
             }}
             className="flex items-center justify-center"
           >
-            <SpinningIcon
+            <SPINNING_ICON
               style={{
                 width: px(30),
                 height: getSectorHeightInCurrentTariff(px(31)),
@@ -475,7 +475,7 @@ export const Sector = ({
             }}
             className="flex items-center justify-center"
           >
-            <LandingNetIcon
+            <LANDING_NET_ICON
               style={{
                 width: px(47),
                 height: getSectorHeightInCurrentTariff(px(47)),
@@ -491,7 +491,7 @@ export const Sector = ({
             }}
             className="flex items-center justify-center"
           >
-            <CageIcon
+            <CAGE_ICON
               style={{
                 width: px(57),
                 height: getSectorHeightInCurrentTariff(px(36)),
@@ -507,7 +507,7 @@ export const Sector = ({
             }}
             className="flex items-center justify-center"
           >
-            <FloatIcon
+            <FLOAT_ICON
               style={{
                 width: px(39),
                 height: getSectorHeightInCurrentTariff(px(37)),
@@ -523,7 +523,7 @@ export const Sector = ({
             }}
             className="flex items-center justify-center"
           >
-            <InstructorIcon
+            <INSTRUCTOR_ICON
               style={{
                 width: px(54),
                 height: getSectorHeightInCurrentTariff(px(37)),
@@ -539,7 +539,7 @@ export const Sector = ({
             }}
             className="flex items-center justify-center"
           >
-            <GrillIcon
+            <GRILL_ICON
               style={{
                 width: px(31),
                 height: getSectorHeightInCurrentTariff(px(32)),
@@ -560,7 +560,7 @@ export const Sector = ({
             >
               <div className="flex items-end">
                 {sector?.watersideObject?.includes?.(ObjectLocationTypes.COTTAGE) ? (
-                  <CottageIcon
+                  <COTTAGE_ICON
                     style={{
                       width: px(40),
                       height: px(27),
@@ -568,7 +568,7 @@ export const Sector = ({
                     }}
                   />
                 ) : sector?.watersideObject?.includes?.(ObjectLocationTypes.BATH) ? (
-                  <BathIcon
+                  <BATH_ICON
                     style={{
                       height: px(33),
                       width: px(36),
@@ -576,7 +576,7 @@ export const Sector = ({
                     }}
                   />
                 ) : sector?.watersideObject?.includes?.(ObjectLocationTypes.SAFARI) ? (
-                  <AwningIcon
+                  <AWNING_ICON
                     style={{
                       width: px(33),
                       height: px(28),
@@ -610,7 +610,7 @@ export const Sector = ({
                     }}
                   />
                 ) : sector?.watersideObject?.includes?.(ObjectLocationTypes.HOTEL) ? (
-                  <HotelIcon
+                  <HOTEL_ICON
                     style={{
                       height: px(34.262),
                       width: px(29.446),
@@ -618,7 +618,7 @@ export const Sector = ({
                     }}
                   />
                 ) : sector?.services?.find?.(i => i?.startsWith?.(ObjectLocationTypes.LURE)) ? (
-                  <LureIcon
+                  <LURE_ICON
                     style={{
                       width: px(27),
                       height: px(24),

@@ -616,7 +616,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                     }}
                   >
                     <Icon
-                      type={TypesIcon.BIGFISH}
+                      type={TypesIcon.BIG_FISH}
                       viewBox="0 0 50.226 22.966"
                       width={px(50.226)}
                       height={px(22.966)}
@@ -1505,7 +1505,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                   <CircleButton
                     onClick={handleClear}
                     icon={{
-                      type: TypesIcon.ROUNDEDRETURN,
+                      type: TypesIcon.ROUNDED_RETURN,
                       viewBox: '0 0 28.451 26.164',
                       width: px(28.451),
                       height: px(26.164),

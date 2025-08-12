@@ -726,7 +726,7 @@ export const CompetitionPage = () => {
                                 width={px(50)}
                                 height={px(54)}
                                 viewBox="0 0 28.814 31.106"
-                                type={TypesIcon.VIBERSMALL}
+                                type={TypesIcon.VIBER_SMALL}
                               />
                             </a>
                           )}

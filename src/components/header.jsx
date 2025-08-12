@@ -140,7 +140,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
             <div className="navbar-item__link" onClick={handleOpen} onKeyDown={handleOpen}>
               <div>
                 <Icon
-                  type={TypesIcon.BLACKSEARCH}
+                  type={TypesIcon.BLACK_SEARCH}
                   width={px(21.357)}
                   height={px(21.358)}
                   viewBox="0 0 21.357 21.358"
@@ -177,7 +177,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
               <div className="navbar-item__link">
                 {!menuToggleOpen && (
                   <Icon
-                    type={TypesIcon.BURGERMENU}
+                    type={TypesIcon.BURGER_MENU}
                     width={px(22)}
                     height={px(18)}
                     viewBox="0 0 22 18"
@@ -222,7 +222,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
                   ''
                 )}
                 <Icon
-                  type={TypesIcon.HEADERBELL}
+                  type={TypesIcon.HEADER_BELL}
                   width={px(19.901)}
                   height={px(22.643)}
                   viewBox="0 0 19.901 22.643"
@@ -283,7 +283,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
                     <ImgLogoHeader {...{ activeType, logo, eventSelectorData, competition }} />
                   ) : (
                     <Icon
-                      type={TypesIcon.HEADERPROFILE}
+                      type={TypesIcon.HEADER_PROFILE}
                       width={px(40)}
                       height={px(40)}
                       viewBox="0 0 40 40"

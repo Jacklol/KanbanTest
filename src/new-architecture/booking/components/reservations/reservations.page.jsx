@@ -831,7 +831,7 @@ export const ReservationPages = () => {
             />
             <CircleButton
               icon={{
-                type: TypesIcon.ROUNDEDRETURN,
+                type: TypesIcon.ROUNDED_RETURN,
                 viewBox: '1 0 27.45 25.16',
                 width: px(27.45),
                 height: px(25.16),

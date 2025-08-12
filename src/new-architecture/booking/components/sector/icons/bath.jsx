@@ -1,11 +1,5 @@
-
-export const BathIcon = props => (
-  <svg
-    viewBox="0 0 36 33"
-    fill="currentColor"
-    xmlns="http://www.w3.org/2000/svg"
-    {...props}
-  >
+export const BATH_ICON = props => (
+  <svg viewBox="0 0 36 33" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
     <g clipPath="url(#clip0_4031_2007)">
       <g opacity="0.5">
         <path

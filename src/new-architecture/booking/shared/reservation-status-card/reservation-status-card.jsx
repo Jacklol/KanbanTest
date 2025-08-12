@@ -194,7 +194,7 @@ export const ReservationStatusCard = ({ reserve }) => {
               viewBox="0 0 19.901 22.643"
               width={px(34, 17)}
               height={px(41)}
-              type={TypesIcon.HEADERBELL}
+              type={TypesIcon.HEADER_BELL}
               fill="#39ca1c"
             />
           </div>
@@ -226,7 +226,7 @@ export const ReservationStatusCard = ({ reserve }) => {
                     viewBox="0 0 30 30"
                     width={px(30)}
                     height={px(30)}
-                    type={TypesIcon.PHONERED}
+                    type={TypesIcon.PHONE_RED}
                   />
                 </a>
               </div>
@@ -257,7 +257,7 @@ export const ReservationStatusCard = ({ reserve }) => {
                     viewBox="0 0 30 30"
                     width={px(30)}
                     height={px(30)}
-                    type={TypesIcon.VIBERSMALL}
+                    type={TypesIcon.VIBER_SMALL}
                   />
                 </a>
               </div>
@@ -271,7 +271,7 @@ export const ReservationStatusCard = ({ reserve }) => {
   const renderUpcomingSection = () => (
     <>
       <div style={{ marginBottom: px(43), opacity: 0.3 }}>
-        <Icon viewBox="0 0 41 41" width={px(41)} height={px(41)} type={TypesIcon.REDCLOSEMIN} />
+        <Icon viewBox="0 0 41 41" width={px(41)} height={px(41)} type={TypesIcon.RED_CLOSE_MIN} />
       </div>
       <p
         aria-hidden
@@ -374,7 +374,7 @@ export const ReservationStatusCard = ({ reserve }) => {
           viewBox="0 0 19.901 22.643"
           width={px(34, 17)}
           height={px(41)}
-          type={TypesIcon.HEADERBELL}
+          type={TypesIcon.HEADER_BELL}
           fill="#39ca1c"
         />
       </div>
@@ -467,7 +467,7 @@ export const ReservationStatusCard = ({ reserve }) => {
     return (
       <>
         <div style={{ marginBottom: px(40) }}>
-          <Icon viewBox="0 0 41 41" width={px(41)} height={px(41)} type={TypesIcon.REDCLOSEMIN} />
+          <Icon viewBox="0 0 41 41" width={px(41)} height={px(41)} type={TypesIcon.RED_CLOSE_MIN} />
         </div>
         <p
           style={{
@@ -507,7 +507,7 @@ export const ReservationStatusCard = ({ reserve }) => {
               viewBox="0 0 32.988 41.772"
               width={px(19.59)}
               height={px(24.81)}
-              type={TypesIcon.CONFIRMGREEN}
+              type={TypesIcon.CONFIRM_GREEN}
             />
           </div>
         )}

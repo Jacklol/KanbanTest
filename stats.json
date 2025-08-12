@@ -3253,7 +3253,7 @@
                               },
                               {
                                 "uid": "fc60061d-1495",
-                                "name": "bathhouse_avatar.svg?react"
+                                "name": "BATH_HOUSE_AVATAR.svg?react"
                               },
                               {
                                 "uid": "fc60061d-1497",
@@ -3437,7 +3437,7 @@
                               },
                               {
                                 "uid": "fc60061d-1587",
-                                "name": "calendargrid.svg?react"
+                                "name": "CALENDAR_GRID.svg?react"
                               },
                               {
                                 "uid": "fc60061d-1589",
@@ -3521,7 +3521,7 @@
                               },
                               {
                                 "uid": "fc60061d-1629",
-                                "name": "clubCarts.svg?react"
+                                "name": "CLUB_CARDS.svg?react"
                               },
                               {
                                 "uid": "fc60061d-1631",
@@ -3605,7 +3605,7 @@
                               },
                               {
                                 "uid": "fc60061d-1671",
-                                "name": "dropDownTriangle.svg?react"
+                                "name": "DROPDOWN_TRIANGLE.svg?react"
                               },
                               {
                                 "uid": "fc60061d-1673",
@@ -3821,7 +3821,7 @@
                               },
                               {
                                 "uid": "fc60061d-1779",
-                                "name": "infocursivewhite.svg?react"
+                                "name": "INFO_CURSIVE_WHITE.svg?react"
                               },
                               {
                                 "uid": "fc60061d-1781",
@@ -4001,7 +4001,7 @@
                               },
                               {
                                 "uid": "fc60061d-1869",
-                                "name": "personalInfo.svg?react"
+                                "name": "PERSONAL_INFO.svg?react"
                               },
                               {
                                 "uid": "fc60061d-1871",
@@ -4261,7 +4261,7 @@
                               },
                               {
                                 "uid": "fc60061d-1999",
-                                "name": "vibersmall.svg?react"
+                                "name": "VIBER_SMALL.svg?react"
                               },
                               {
                                 "uid": "fc60061d-2001",
@@ -4297,7 +4297,7 @@
                               },
                               {
                                 "uid": "fc60061d-2017",
-                                "name": "withperson.svg?react"
+                                "name": "WITH_PERSON.svg?react"
                               },
                               {
                                 "uid": "fc60061d-2019",
@@ -5997,7 +5997,7 @@
                           },
                           {
                             "uid": "fc60061d-1061",
-                            "name": "bathhouse_avatar.svg?react"
+                            "name": "BATH_HOUSE_AVATAR.svg?react"
                           },
                           {
                             "uid": "fc60061d-1063",
@@ -6097,7 +6097,7 @@
                           },
                           {
                             "uid": "fc60061d-1111",
-                            "name": "calendargrid.svg?react"
+                            "name": "CALENDAR_GRID.svg?react"
                           },
                           {
                             "uid": "fc60061d-1113",
@@ -6169,7 +6169,7 @@
                           },
                           {
                             "uid": "fc60061d-1147",
-                            "name": "clubCarts.svg?react"
+                            "name": "CLUB_CARDS.svg?react"
                           },
                           {
                             "uid": "fc60061d-1149",
@@ -6237,7 +6237,7 @@
                           },
                           {
                             "uid": "fc60061d-1181",
-                            "name": "dropDownTriangle.svg?react"
+                            "name": "DROPDOWN_TRIANGLE.svg?react"
                           },
                           {
                             "uid": "fc60061d-1183",
@@ -6377,7 +6377,7 @@
                           },
                           {
                             "uid": "fc60061d-1251",
-                            "name": "infocursivewhite.svg?react"
+                            "name": "INFO_CURSIVE_WHITE.svg?react"
                           },
                           {
                             "uid": "fc60061d-1253",
@@ -6529,7 +6529,7 @@
                           },
                           {
                             "uid": "fc60061d-1327",
-                            "name": "personalInfo.svg?react"
+                            "name": "PERSONAL_INFO.svg?react"
                           },
                           {
                             "uid": "fc60061d-1329",
@@ -6753,7 +6753,7 @@
                           },
                           {
                             "uid": "fc60061d-1439",
-                            "name": "withperson.svg?react"
+                            "name": "WITH_PERSON.svg?react"
                           },
                           {
                             "uid": "fc60061d-1441",
@@ -47181,7 +47181,7 @@
       ]
     },
     "fc60061d-1060": {
-      "id": "/src/components/Icon/icons/bathhouse_avatar.svg?react",
+      "id": "/src/components/Icon/icons/BATH_HOUSE_AVATAR.svg?react",
       "moduleParts": {
         "index.DvawqsKr.js": "fc60061d-1061"
       },
@@ -47581,7 +47581,7 @@
       ]
     },
     "fc60061d-1110": {
-      "id": "/src/components/Icon/icons/calendargrid.svg?react",
+      "id": "/src/components/Icon/icons/CALENDAR_GRID.svg?react",
       "moduleParts": {
         "index.DvawqsKr.js": "fc60061d-1111"
       },
@@ -47869,7 +47869,7 @@
       ]
     },
     "fc60061d-1146": {
-      "id": "/src/components/Icon/icons/clubCarts.svg?react",
+      "id": "/src/components/Icon/icons/CLUB_CARDS.svg?react",
       "moduleParts": {
         "index.DvawqsKr.js": "fc60061d-1147"
       },
@@ -48141,7 +48141,7 @@
       ]
     },
     "fc60061d-1180": {
-      "id": "/src/components/Icon/icons/dropDownTriangle.svg?react",
+      "id": "/src/components/Icon/icons/DROPDOWN_TRIANGLE.svg?react",
       "moduleParts": {
         "index.DvawqsKr.js": "fc60061d-1181"
       },
@@ -48701,7 +48701,7 @@
       ]
     },
     "fc60061d-1250": {
-      "id": "/src/components/Icon/icons/infocursivewhite.svg?react",
+      "id": "/src/components/Icon/icons/INFO_CURSIVE_WHITE.svg?react",
       "moduleParts": {
         "index.DvawqsKr.js": "fc60061d-1251"
       },
@@ -49309,7 +49309,7 @@
       ]
     },
     "fc60061d-1326": {
-      "id": "/src/components/Icon/icons/personalInfo.svg?react",
+      "id": "/src/components/Icon/icons/PERSONAL_INFO.svg?react",
       "moduleParts": {
         "index.DvawqsKr.js": "fc60061d-1327"
       },
@@ -50205,7 +50205,7 @@
       ]
     },
     "fc60061d-1438": {
-      "id": "/src/components/Icon/icons/withperson.svg?react",
+      "id": "/src/components/Icon/icons/WITH_PERSON.svg?react",
       "moduleParts": {
         "index.DvawqsKr.js": "fc60061d-1439"
       },
@@ -51511,7 +51511,7 @@
       ]
     },
     "fc60061d-1494": {
-      "id": "/src/new-architecture/shared/icon/icons/bathhouse_avatar.svg?react",
+      "id": "/src/new-architecture/shared/icon/icons/BATH_HOUSE_AVATAR.svg?react",
       "moduleParts": {
         "index.DvawqsKr.js": "fc60061d-1495"
       },
@@ -52247,7 +52247,7 @@
       ]
     },
     "fc60061d-1586": {
-      "id": "/src/new-architecture/shared/icon/icons/calendargrid.svg?react",
+      "id": "/src/new-architecture/shared/icon/icons/CALENDAR_GRID.svg?react",
       "moduleParts": {
         "index.DvawqsKr.js": "fc60061d-1587"
       },
@@ -52583,7 +52583,7 @@
       ]
     },
     "fc60061d-1628": {
-      "id": "/src/new-architecture/shared/icon/icons/clubCarts.svg?react",
+      "id": "/src/new-architecture/shared/icon/icons/CLUB_CARDS.svg?react",
       "moduleParts": {
         "index.DvawqsKr.js": "fc60061d-1629"
       },
@@ -52919,7 +52919,7 @@
       ]
     },
     "fc60061d-1670": {
-      "id": "/src/new-architecture/shared/icon/icons/dropDownTriangle.svg?react",
+      "id": "/src/new-architecture/shared/icon/icons/DROPDOWN_TRIANGLE.svg?react",
       "moduleParts": {
         "index.DvawqsKr.js": "fc60061d-1671"
       },
@@ -53783,7 +53783,7 @@
       ]
     },
     "fc60061d-1778": {
-      "id": "/src/new-architecture/shared/icon/icons/infocursivewhite.svg?react",
+      "id": "/src/new-architecture/shared/icon/icons/INFO_CURSIVE_WHITE.svg?react",
       "moduleParts": {
         "index.DvawqsKr.js": "fc60061d-1779"
       },
@@ -54503,7 +54503,7 @@
       ]
     },
     "fc60061d-1868": {
-      "id": "/src/new-architecture/shared/icon/icons/personalInfo.svg?react",
+      "id": "/src/new-architecture/shared/icon/icons/PERSONAL_INFO.svg?react",
       "moduleParts": {
         "index.DvawqsKr.js": "fc60061d-1869"
       },
@@ -55543,7 +55543,7 @@
       ]
     },
     "fc60061d-1998": {
-      "id": "/src/new-architecture/shared/icon/icons/vibersmall.svg?react",
+      "id": "/src/new-architecture/shared/icon/icons/VIBER_SMALL.svg?react",
       "moduleParts": {
         "index.DvawqsKr.js": "fc60061d-1999"
       },
@@ -55687,7 +55687,7 @@
       ]
     },
     "fc60061d-2016": {
-      "id": "/src/new-architecture/shared/icon/icons/withperson.svg?react",
+      "id": "/src/new-architecture/shared/icon/icons/WITH_PERSON.svg?react",
       "moduleParts": {
         "index.DvawqsKr.js": "fc60061d-2017"
       },

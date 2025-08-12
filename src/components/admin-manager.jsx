@@ -40,7 +40,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId, setI
             })
           : activeType === 'guide'
             ? blockGuideAdmin({ eventAdminId: admin?.id, data: { status } })
-            : blockAdmin({ profileAdminId: admin?.id, status }),
+            : blockAdmin({ profileAdminId: admin?.id, status })
     );
     if (status === 'BLOCKED') {
       setControl(false);
@@ -55,7 +55,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId, setI
 
   useEffect(() => {
     dispatch(getProfileById({ id: admin?.adminId })).then(res =>
-      setAvatar(res?.payload?.data?.avatar?.url),
+      setAvatar(res?.payload?.data?.avatar?.url)
     );
   }, []);
 
@@ -136,7 +136,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId, setI
           disabled
           onClick={handleControl}
           icon={{
-            type: TypesIcon.ADMINCONTROL,
+            type: TypesIcon.ADMIN_CONTROL,
             viewBox: '0 0 28.47 28.47',
             width: px(28.47),
             height: px(28.47),

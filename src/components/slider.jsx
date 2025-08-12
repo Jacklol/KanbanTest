@@ -42,7 +42,7 @@ const EmptyIndexCircleButton = (emptyIndex = 0, onClick = () => {}) => {
       <CircleButton
         onClick={onClick}
         icon={{
-          type: TypesIcon.ADDPLUS,
+          type: TypesIcon.ADD_PLUS,
 
           viewBox: '0 0 26.95 26.95',
           width: px(26.95),
@@ -241,7 +241,7 @@ export const Slider = ({
                           : setStyledComponent('Attachment');
                     }}
                     icon={{
-                      type: TypesIcon.ADDPLUS,
+                      type: TypesIcon.ADD_PLUS,
 
                       viewBox: '0 0 26.95 26.95',
                       width: px(26.95),
@@ -441,7 +441,7 @@ export const Slider = ({
                     setStyledComponent('Gallery');
                   }}
                   icon={{
-                    type: TypesIcon.ADDPLUS,
+                    type: TypesIcon.ADD_PLUS,
                     viewBox: '0 0 26.95 26.95',
                     width: px(26.95),
                     height: px(26.95),
@@ -490,7 +490,7 @@ export const Slider = ({
                     setStyledComponent('Map');
                   }}
                   icon={{
-                    type: TypesIcon.ADDPLUS,
+                    type: TypesIcon.ADD_PLUS,
                     viewBox: '0 0 26.95 26.95',
                     width: px(26.95),
                     height: px(26.95),
@@ -520,7 +520,7 @@ export const Slider = ({
                     navigate(`/object-description/${id}/shema/new`);
                   }}
                   icon={{
-                    type: TypesIcon.ADDPLUS,
+                    type: TypesIcon.ADD_PLUS,
                     viewBox: '0 0 26.95 26.95',
                     width: px(26.95),
                     height: px(26.95),

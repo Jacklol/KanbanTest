@@ -1,5 +1,4 @@
-
-export const LureIcon = ({ opacity = '0.5', ...props }) => (
+export const LURE_ICON = ({ opacity = '0.5', ...props }) => (
   <svg viewBox="0 0 31 25.68" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
     <circle opacity={opacity} cx="6.5" cy="8.5" r="3.5" fill="currentColor" />
     <circle opacity={opacity} cx="11.5" cy="2.5" r="2.5" fill="currentColor" />

@@ -12,7 +12,7 @@ const FloatingActions = () => {
       <CircleButton
         onClick={() => navigate('/filter')}
         icon={{
-          type: TypesIcon.SETTINGSFILTER,
+          type: TypesIcon.SETTINGS_FILTER,
           viewBox: '0 0 20 20',
           width: px(20),
           height: px(20),

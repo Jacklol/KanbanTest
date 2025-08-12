@@ -54,7 +54,7 @@ const HolidayPage = () => {
     const formattedDate = format(endDate, 'HH:mm dd.MM.yyyy');
     return (
       <div className="card__popup">
-        <Icon viewBox="0 0 21 28" width={px(21)} height={px(28)} type={TypesIcon.OPENLOCK} />
+        <Icon viewBox="0 0 21 28" width={px(21)} height={px(28)} type={TypesIcon.OPEN_LOCK} />
         <p style={{ fontSize: px(20), lineHeight: px(26) }} className="font-normal opacity-50">
           {formattedDate}
         </p>
@@ -73,7 +73,5 @@ const HolidayPage = () => {
     </div>
   );
 };
-
-
 
 export default HolidayPage;

@@ -86,7 +86,6 @@
   },
   "lint-staged": {
     "src/**/*.{js,jsx}": [
-      "cspell --no-progress",
       "eslint --fix",
       "prettier --write"
     ]

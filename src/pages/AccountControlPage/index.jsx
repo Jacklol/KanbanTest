@@ -215,7 +215,7 @@ const AccountControl = () => {
               navigate('/add-administrator');
             }}
             icon={{
-              type: TypesIcon.ADDPROFILE,
+              type: TypesIcon.ADD_PROFILE,
               viewBox: '0 0 40 40',
               width: px(40),
               height: px(40),
@@ -234,7 +234,7 @@ const AccountControl = () => {
             >
               <div>
                 <Icon
-                  type={TypesIcon.ADMINLIST}
+                  type={TypesIcon.ADMIN_LIST}
                   width={px(26.1)}
                   height={px(34.8)}
                   viewBox="0 0 26.1 34.8"

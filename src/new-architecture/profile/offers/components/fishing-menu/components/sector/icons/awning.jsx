@@ -1,5 +1,4 @@
-
-export const AwningIcon = ({ opacity = '0.5', ...props }) => (
+export const AWNING_ICON = ({ opacity = '0.5', ...props }) => (
   <svg viewBox="0 0 33 28" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
     <g opacity={opacity}>
       <path

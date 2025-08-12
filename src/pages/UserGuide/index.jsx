@@ -142,7 +142,7 @@ const UserGuidePage = () => {
                   width={px(40)}
                   height={px(40)}
                   viewBox="0 0 40 40"
-                  type="USERPHOTO"
+                  type="USER_PHOTO"
                 />
               )}
             </div>

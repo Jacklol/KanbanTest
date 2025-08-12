@@ -67,7 +67,7 @@ export const OffersPage = () => {
             zIndex: 6,
           }}
         >
-          <Icon type={TypesIcon.OFFERMENU} width={px(27)} height={px(30)} viewBox="0 0 27 30" />
+          <Icon type={TypesIcon.OFFER_MENU} width={px(27)} height={px(30)} viewBox="0 0 27 30" />
         </div>
         <div
           style={{
@@ -149,7 +149,7 @@ export const OffersPage = () => {
           className="!absolute"
           style={{ top: px(297), left: px(55), zIndex: 6 }}
           icon={{
-            type: TypesIcon.ADDPLUS,
+            type: TypesIcon.ADD_PLUS,
             viewBox: '0 0 26.95 26.95',
             width: px(26.95),
             height: px(26.95),

@@ -215,8 +215,8 @@ export const GuidePage = () => {
                       reviews?.map(item => item.totalRating).reduce((acc, curr) => acc + curr, 0) /
                         reviews?.length >=
                       e - 0.5
-                        ? TypesIcon.LITTLEFEEDBACKSTARFILL
-                        : TypesIcon.LITTLEFEEDBACKSTARBORDER
+                        ? TypesIcon.LITTLE_FEEDBACK_STAR_FILL
+                        : TypesIcon.LITTLE_FEEDBACK_STAR_BORDER
                     }
                     width={px(15)}
                     height={px(16)}
@@ -761,7 +761,7 @@ export const GuidePage = () => {
                                   width={px(50)}
                                   height={px(54)}
                                   viewBox="0 0 28.814 31.106"
-                                  type={TypesIcon.VIBERSMALL}
+                                  type={TypesIcon.VIBER_SMALL}
                                 />
                               </a>
                             )}

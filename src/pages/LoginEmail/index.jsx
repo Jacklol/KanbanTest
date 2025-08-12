@@ -18,7 +18,7 @@ const Main = ({ title, children, navigatePatch }) => {
         <div className="min-h-screen h-auto">
           <div className="search-menu-item-filter-close" onClick={handleNavigateBack}>
             <Icon
-              type={TypesIcon.COLORBACK}
+              type={TypesIcon.COLOR_BACK}
               viewBox="0 0 11.6 19.76"
               width={px(11.6)}
               height={px(17)}

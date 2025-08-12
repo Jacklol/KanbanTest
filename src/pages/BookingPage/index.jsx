@@ -45,7 +45,7 @@ const BookingPage = () => {
             </button>
             <CircleButton
               icon={{
-                type: TypesIcon.LAMPBLUE,
+                type: TypesIcon.LAMP_BLUE,
                 viewBox: '0 0 27.5 26.233',
                 width: px(27.5),
                 height: px(26.233),

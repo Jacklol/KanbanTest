@@ -7,15 +7,15 @@ export const eventObjectSelector = createSelector(selectRoot, eventObject => eve
 export const imagesObjectSelector = createSelector(selectRoot, eventObject => eventObject?.images);
 export const logoObjectSelector = createSelector(selectMainRoot, event => event?.logoImageUrl);
 export const nameObjectSelector = createSelector(selectMainRoot, event => event?.name);
-export const galleryObjectSelector = createSelector(
+export const GALLERY_OBJECTSelector = createSelector(
   selectRoot,
-  eventObject => eventObject?.gallery,
+  eventObject => eventObject?.gallery
 );
 export const schemaObjectSelector = createSelector(selectRoot, eventObject =>
-  eventObject?.schema?.slice()?.sort((a, b) => a.priority - b.priority),
+  eventObject?.schema?.slice()?.sort((a, b) => a.priority - b.priority)
 );
 export const emptyIndexObjectSelector = createSelector(
   selectRoot,
-  eventObject => eventObject?.emptyIndex,
+  eventObject => eventObject?.emptyIndex
 );
 export const newsObjectSelector = createSelector(selectRoot, eventObject => eventObject?.news);

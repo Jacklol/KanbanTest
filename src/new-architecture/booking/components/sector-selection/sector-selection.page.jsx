@@ -76,32 +76,32 @@ import {
   getHoursOrMinutesFromTime,
   isDayDisabledBecauseReservation,
 } from '@/new-architecture/booking/shared/calendar/utils';
-import { RentBoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-boat';
+import { RENT_BOAT_ICON } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-boat';
 import { RentDinghyIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-dinghy';
 
 import {
   AlcoveIcon,
-  AwningIcon,
-  BathIcon,
-  CageIcon,
+  AWNING_ICON,
+  BATH_ICON,
+  CAGE_ICON,
   CanopyIcon,
-  CottageIcon,
+  COTTAGE_ICON,
   DinghyIcon,
-  FishingRodIcon,
-  FishMatIcon,
-  FloatIcon,
-  FreeZoneIcon,
-  GrillIcon,
-  HotelIcon,
+  FISH_MAT_ICON,
+  FISHING_ROD_ICON,
+  FLOAT_ICON,
+  FREE_ZONE_ICON,
+  GRILL_ICON,
+  HOTEL_ICON,
   HouseIcon,
-  IceIcon,
-  InstructorIcon,
-  LandingNetIcon,
-  LureIcon,
+  ICE_ICON,
+  INSTRUCTOR_ICON,
+  LANDING_NET_ICON,
+  LURE_ICON,
   ShoreIcon,
-  SpinningIcon,
+  SPINNING_ICON,
 } from '../../../profile/offers/components/fishing-menu/components/sector/icons';
-import { BoatIcon } from '../../../profile/offers/components/fishing-menu/components/sector/icons/boat';
+import { BOAT_ICON } from '../../../profile/offers/components/fishing-menu/components/sector/icons/boat';
 import { mapSectorToFields } from '../../../profile/offers/helpers/sector.helpers';
 import { CircleButton, Icon, ScrollButtonsContainer } from '../../../shared';
 import { DraggableModal, Modal } from '../../../shared/modal';
@@ -1370,8 +1370,8 @@ export const SectorSelection = () => {
         );
       }
 
-      return sector?.place?.includes?.('free') || icon === 'FREEZONEICON' ? (
-        <FreeZoneIcon
+      return sector?.place?.includes?.('free') || icon === 'FREE_ZONE_ICON' ? (
+        <FREE_ZONE_ICON
           style={{
             height: px(icon ? 28 : 47),
             width: px(icon ? 25 : 39),
@@ -1380,8 +1380,8 @@ export const SectorSelection = () => {
           color={colorIcon}
           opacity={opacity}
         />
-      ) : sector?.place?.includes?.('winterFromIce') || TypesIcon.ICEICON === icon ? (
-        <IceIcon
+      ) : sector?.place?.includes?.('winterFromIce') || TypesIcon.ICE_ICON === icon ? (
+        <ICE_ICON
           style={{
             width: px(icon ? 31 : size || 35),
             height: px(icon ? 28 : size || 32),
@@ -1389,7 +1389,7 @@ export const SectorSelection = () => {
           }}
           opacity={opacity}
         />
-      ) : sector?.services?.includes?.('myBoat') || TypesIcon.BOATICON === icon ? (
+      ) : sector?.services?.includes?.('myBoat') || TypesIcon.BOAT_ICON === icon ? (
         <DinghyIcon
           style={{
             color: colorIcon,
@@ -1398,8 +1398,8 @@ export const SectorSelection = () => {
           }}
           opacity={opacity}
         />
-      ) : sector?.services?.includes?.('boat') || TypesIcon.RENTBOATICON === icon ? (
-        <RentBoatIcon
+      ) : sector?.services?.includes?.('boat') || TypesIcon.RENT_BOAT_ICON === icon ? (
+        <RENT_BOAT_ICON
           style={{
             width: px(icon ? 43 : size || 53),
             height: px(icon ? 33 : size ? size - 1 : 43),
@@ -1407,8 +1407,8 @@ export const SectorSelection = () => {
           }}
           opacity={opacity}
         />
-      ) : sector?.services?.includes?.('myDinghy') || TypesIcon.SHIPICON === icon ? (
-        <BoatIcon
+      ) : sector?.services?.includes?.('myDinghy') || TypesIcon.SHIP_ICON === icon ? (
+        <BOAT_ICON
           style={{
             width: px(size || 53),
             height: px(size ? size - 4 : 43),
@@ -1416,7 +1416,7 @@ export const SectorSelection = () => {
           }}
           opacity={opacity}
         />
-      ) : sector?.services?.includes?.('dinghy') || TypesIcon.RENTSHIPICON === icon ? (
+      ) : sector?.services?.includes?.('dinghy') || TypesIcon.RENT_SHIP_ICON === icon ? (
         <RentDinghyIcon
           style={{
             width: px(size || 57),
@@ -1425,8 +1425,8 @@ export const SectorSelection = () => {
           }}
           opacity={opacity}
         />
-      ) : sector?.services?.includes?.('fishMat') || icon === 'FISHMATICON' ? (
-        <FishMatIcon
+      ) : sector?.services?.includes?.('fishMat') || icon === 'FISH_MAT_ICON' ? (
+        <FISH_MAT_ICON
           style={{
             width: px(icon ? 37 : size || 41),
             height: px(icon ? 23 : size ? size - 2 : 27),
@@ -1434,8 +1434,8 @@ export const SectorSelection = () => {
           }}
           opacity={opacity}
         />
-      ) : sector?.services?.includes?.('fishingRod') || icon === 'FISHINGRODICON' ? (
-        <FishingRodIcon
+      ) : sector?.services?.includes?.('fishingRod') || icon === 'FISHING_ROD_ICON' ? (
+        <FISHING_ROD_ICON
           style={{
             width: px(icon ? 23 : size || 33),
             height: px(size || 41),
@@ -1443,8 +1443,8 @@ export const SectorSelection = () => {
           }}
           opacity={opacity}
         />
-      ) : sector?.services?.includes?.('spinning') || icon === 'SPINNINGICON' ? (
-        <SpinningIcon
+      ) : sector?.services?.includes?.('spinning') || icon === 'SPINNING_ICON' ? (
+        <SPINNING_ICON
           style={{
             width: px(size || 30),
             height: px(size || 31),
@@ -1452,8 +1452,8 @@ export const SectorSelection = () => {
           }}
           opacity={opacity}
         />
-      ) : sector?.services?.includes?.('landingNet') || icon === 'LANDINGNETICON' ? (
-        <LandingNetIcon
+      ) : sector?.services?.includes?.('landingNet') || icon === 'LANDING_NET_ICON' ? (
+        <LANDING_NET_ICON
           viewBox={size ? '0 0 47 30' : '0 0 47 47'}
           style={{
             width: px(size || 47),
@@ -1463,8 +1463,8 @@ export const SectorSelection = () => {
           }}
           opacity={opacity}
         />
-      ) : sector?.services?.includes?.('cage') || icon === 'CAGEICON' ? (
-        <CageIcon
+      ) : sector?.services?.includes?.('cage') || icon === 'CAGE_ICON' ? (
+        <CAGE_ICON
           style={{
             width: px(size || 57),
             height: px(size ? size - 4 : 36),
@@ -1472,8 +1472,8 @@ export const SectorSelection = () => {
           }}
           opacity={opacity}
         />
-      ) : sector?.services?.includes?.('float') || icon === 'FLOATICON' ? (
-        <FloatIcon
+      ) : sector?.services?.includes?.('float') || icon === 'FLOAT_ICON' ? (
+        <FLOAT_ICON
           style={{
             width: px(icon ? 29 : size || 39),
             height: px(icon ? 27 : size || 37),
@@ -1481,8 +1481,8 @@ export const SectorSelection = () => {
           }}
           opacity={opacity}
         />
-      ) : sector?.services?.includes?.('instructor') || icon === 'INSTRUCTORICON' ? (
-        <InstructorIcon
+      ) : sector?.services?.includes?.('instructor') || icon === 'INSTRUCTOR_ICON' ? (
+        <INSTRUCTOR_ICON
           style={{
             width: px(size || 54),
             height: px(size ? size - 3 : 37),
@@ -1490,8 +1490,8 @@ export const SectorSelection = () => {
           }}
           opacity={opacity}
         />
-      ) : sector?.services?.includes?.('grill') || icon === 'GRILLICON' ? (
-        <GrillIcon
+      ) : sector?.services?.includes?.('grill') || icon === 'GRILL_ICON' ? (
+        <GRILL_ICON
           style={{
             width: px(size || 31),
             height: px(size || 32),
@@ -1499,8 +1499,8 @@ export const SectorSelection = () => {
           }}
           opacity={opacity}
         />
-      ) : sector?.watersideObject?.includes?.('cottage') || icon === 'COTTAGEICON' ? (
-        <CottageIcon
+      ) : sector?.watersideObject?.includes?.('cottage') || icon === 'COTTAGE_ICON' ? (
+        <COTTAGE_ICON
           style={{
             width: px(size || 40),
             height: px(size ? size - 3 : 27),
@@ -1508,8 +1508,8 @@ export const SectorSelection = () => {
           }}
           opacity={opacity}
         />
-      ) : sector?.watersideObject?.includes?.('bath') || icon === 'BATHICON' ? (
-        <BathIcon
+      ) : sector?.watersideObject?.includes?.('bath') || icon === 'BATH_ICON' ? (
+        <BATH_ICON
           style={{
             height: px(icon ? 27 : size || 33),
             width: px(size || 36),
@@ -1518,8 +1518,8 @@ export const SectorSelection = () => {
           }}
           opacity={opacity}
         />
-      ) : sector?.watersideObject?.includes?.('safari') || icon === 'AWNINGICON' ? (
-        <AwningIcon
+      ) : sector?.watersideObject?.includes?.('safari') || icon === 'AWNING_ICON' ? (
+        <AWNING_ICON
           style={{
             width: px(icon ? 32 : size || 33),
             height: px(size || 28),
@@ -1530,7 +1530,7 @@ export const SectorSelection = () => {
       ) : sector?.watersideObject?.includes?.('house') ||
         sector?.watersideObject?.includes?.('ecoHouse') ||
         sector?.watersideObject?.includes?.('trailer') ||
-        icon === 'HOUSEOBJECT' ? (
+        icon === 'HOUSE_OBJECT' ? (
         <HouseIcon
           style={{
             height: px(icon ? 29 : size ? size - 2 : 31),
@@ -1558,8 +1558,8 @@ export const SectorSelection = () => {
           }}
           opacity={opacity}
         />
-      ) : sector?.watersideObject?.includes?.('hotel') || icon === 'HOTELICON' ? (
-        <HotelIcon
+      ) : sector?.watersideObject?.includes?.('hotel') || icon === 'HOTEL_ICON' ? (
+        <HOTEL_ICON
           style={{
             height: px(size || 34.262),
             width: px(size || 29.446),
@@ -1567,8 +1567,8 @@ export const SectorSelection = () => {
           }}
           opacity={opacity}
         />
-      ) : sector?.services?.find?.(i => i?.startsWith?.('lure')) || icon === 'LUREICON' ? (
-        <LureIcon
+      ) : sector?.services?.find?.(i => i?.startsWith?.('lure')) || icon === 'LURE_ICON' ? (
+        <LURE_ICON
           style={{
             width: px(size || 27),
             height: px(size || 24),
@@ -2165,7 +2165,7 @@ export const SectorSelection = () => {
                   }}
                 >
                   <Icon
-                    type={TypesIcon.CALENDARSELECTED}
+                    type={TypesIcon.CALENDAR_SELECTED}
                     viewBox="0 0 25 27.5"
                     width={px(25)}
                     height={px(27.5)}
@@ -2206,7 +2206,7 @@ export const SectorSelection = () => {
                       }}
                     >
                       <Icon
-                        type={TypesIcon.CIRCLEPLUS}
+                        type={TypesIcon.CIRCLE_PLUS}
                         viewBox="0 0 23 23"
                         width={px(23)}
                         height={px(23)}
@@ -2231,7 +2231,7 @@ export const SectorSelection = () => {
                 >
                   <Icon
                     style={{ opacity: 0.5 }}
-                    type={TypesIcon.SETTINGSBOOKING}
+                    type={TypesIcon.SETTINGS_BOOKING}
                     width={px(20)}
                     height={px(19)}
                     viewBox="0 0 20 19"
@@ -2248,7 +2248,7 @@ export const SectorSelection = () => {
                   }}
                 >
                   <Icon
-                    type={TypesIcon.SEVENLITE}
+                    type={TypesIcon.SEVEN_LITE}
                     width={px(43)}
                     height={px(36)}
                     viewBox="0 0 43 36"
@@ -2267,7 +2267,7 @@ export const SectorSelection = () => {
                   }}
                 >
                   <Icon
-                    type={TypesIcon.BIGSORTWHITE}
+                    type={TypesIcon.BIG_SORT_WHITE}
                     width={px(24)}
                     height={px(23.61)}
                     viewBox="0 0 24 23.61"
@@ -2338,7 +2338,7 @@ export const SectorSelection = () => {
             {!isObjectSearch && (
               <CircleButton
                 icon={{
-                  type: TypesIcon.CALENDARGRID,
+                  type: TypesIcon.CALENDAR_GRID,
                   viewBox: '0 0 26.09 27.72',
                   width: px(26.09),
                   height: px(27.72),
@@ -2363,7 +2363,7 @@ export const SectorSelection = () => {
             {isDayBookable && (
               <CircleButton
                 icon={{
-                  type: TypesIcon.INFOCURSIVE,
+                  type: TypesIcon.INFO_CURSIVE,
                   viewBox: '0 0 17 25',
                   width: px(17),
                   height: px(25),
@@ -2406,7 +2406,7 @@ export const SectorSelection = () => {
                   }}
                 >
                   <Icon
-                    type={TypesIcon.INFOCURSIVEWHITE}
+                    type={TypesIcon.INFO_CURSIVE_WHITE}
                     width={px(12.672)}
                     height={px(19.136)}
                     viewBox="0 0 12.672 19.136"
@@ -2590,7 +2590,7 @@ export const SectorSelection = () => {
             >
               <div className="flex items-center justify-center">
                 <Icon
-                  type={TypesIcon.BIGSORTWHITE}
+                  type={TypesIcon.BIG_SORT_WHITE}
                   width={px(24)}
                   height={px(23.61)}
                   viewBox="0 0 24 24"

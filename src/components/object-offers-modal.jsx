@@ -6,7 +6,7 @@ import { Icon } from '@/new-architecture/shared';
 import offersBackground from '../assets/images/offers-bg.png';
 import { filterObjectData, filterPlaceData, fishingFilterData } from '../constants/Component/index';
 import { px } from '../constants/Px';
-import { galleryObjectSelector } from '../selectors/get-event';
+import { GALLERY_OBJECTSelector } from '../selectors/get-event';
 import { TypesIcon } from '../types/TypesIcon';
 import { DropdownList } from './dropdown-list';
 import { ObjectOffersCharacteristics } from './object-offers-characteristics';
@@ -24,7 +24,7 @@ export const ObjectOffersModal = ({
   setShowSearch,
   locations,
 }) => {
-  const gallery = useSelector(galleryObjectSelector);
+  const gallery = useSelector(GALLERY_OBJECTSelector);
   const characteristicsItems = useState([
     ...filterPlaceData,
     ...filterObjectData,
@@ -58,7 +58,7 @@ export const ObjectOffersModal = ({
           >
             <div className="text-[#0A84FE]" style={{ paddingTop: px(15), marginRight: px(39.53) }}>
               <Icon
-                type={TypesIcon.EYEOPEN}
+                type={TypesIcon.EYE_OPEN}
                 width={px(26.47)}
                 height={px(16.87)}
                 viewBox="0 0 26.47 16.87"
@@ -108,7 +108,7 @@ export const ObjectOffersModal = ({
         >
           <div className="text-[#0A84FE]" style={{ padding: px(17) }}>
             <Icon
-              type={TypesIcon.EYEOPEN}
+              type={TypesIcon.EYE_OPEN}
               width={px(26.47)}
               height={px(16.87)}
               viewBox="0 0 26.47 16.87"

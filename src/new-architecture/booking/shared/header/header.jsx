@@ -31,7 +31,7 @@ export const Header = ({
 
   const logoUrl = useMemo(
     () => object?.EventAttachment?.find(item => item.type === 'LOGO')?.imageUrl,
-    [object],
+    [object]
   );
 
   return (
@@ -70,7 +70,7 @@ export const Header = ({
         >
           <div style={{ paddingTop: px(10) }}>
             <Icon
-              type={TypesIcon.COLORBACK}
+              type={TypesIcon.COLOR_BACK}
               viewBox="0 0 11.6 19.76"
               width={px(11.6)}
               height={px(19.76)}

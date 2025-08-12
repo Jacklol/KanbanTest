@@ -114,7 +114,7 @@ const LocationButton = ({ item, onClick, dispatch, updateProfile, setProfile, lo
             type="button"
           >
             <Icon
-              type={item?.isVisible ? TypesIcon.EYECLOSE : TypesIcon.EYEOPEN}
+              type={item?.isVisible ? TypesIcon.EYE_CLOSE : TypesIcon.EYE_OPEN}
               width={px(26.47)}
               height={px(16.87)}
               viewBox="0 0 26.47 18.5"

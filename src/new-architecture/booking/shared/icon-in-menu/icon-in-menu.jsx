@@ -33,7 +33,7 @@ export const IconInMenu = ({
     selectedSector?.place?.includes('free') ||
     multiSelectSectors?.some(el => el?.place?.includes('free'))
   ) {
-    const iconElement = IconsType.FREEZONEICON.icon;
+    const iconElement = IconsType.FREE_ZONE_ICON.icon;
     return iconElement
       ? React.cloneElement(iconElement, {
           style: { ...iconElement.props.style, opacity },
@@ -67,7 +67,7 @@ export const IconInMenu = ({
             style: {
               ...iconElement.props.style,
               opacity,
-              marginTop: activeFilters[0] === 'BATHICON' ? px(-5) : 0,
+              marginTop: activeFilters[0] === 'BATH_ICON' ? px(-5) : 0,
             },
           })
         : null;

@@ -119,7 +119,7 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
             className="flex items-center justify-center"
           >
             <Icon
-              type={TypesIcon.BLACKSEARCH}
+              type={TypesIcon.BLACK_SEARCH}
               viewBox="0 0 22.357 22.357"
               width={px(22.357)}
               height={px(22.357)}

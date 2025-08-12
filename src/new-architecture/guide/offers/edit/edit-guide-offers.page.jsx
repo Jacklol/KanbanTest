@@ -87,7 +87,7 @@ export const GuideOffersEditPage = () => {
               {offers?.length === 0 && (
                 <CircleButton
                   icon={{
-                    type: TypesIcon.ADDPLUS,
+                    type: TypesIcon.ADD_PLUS,
                     viewBox: '0 0 26.95 26.95',
                     width: px(26.95),
                     height: px(26.95),

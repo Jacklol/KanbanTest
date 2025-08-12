@@ -11,7 +11,7 @@ import { StateContext } from './state-provider';
 export const SearchMenuItemPreferencesSelect = ({
   title,
   value,
-  arrowDown,
+  ARROW_DOWN,
   options,
   onSelect,
   selectedCountry,
@@ -48,9 +48,9 @@ export const SearchMenuItemPreferencesSelect = ({
           ) : (
             <h3>{selectedCurrency}</h3>
           )}
-          {arrowDown && (
+          {ARROW_DOWN && (
             <div className={`arrow-down ${isOpen ? 'open' : ''}`}>
-              <Icon type={TypesIcon.ARROWDOWN} width={px(8)} height={px(6)} viewBox={'0 0 8 6'} />
+              <Icon type={TypesIcon.ARROW_DOWN} width={px(8)} height={px(6)} viewBox={'0 0 8 6'} />
             </div>
           )}
         </div>

@@ -1,5 +1,4 @@
-
-export const LandingNetIcon = props => (
+export const LANDING_NET_ICON = props => (
   <svg viewBox="0 0 47 47" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
     <g opacity="0.5">
       <path

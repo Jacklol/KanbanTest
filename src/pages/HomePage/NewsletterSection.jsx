@@ -105,7 +105,7 @@ const NewsletterSection = ({ formTitle, formSubtitle, onSubscribe }) => {
               style={{ gap: px(9.6) }}
             >
               <Icon
-                type={TypesIcon.MAILSUBSCRIBE}
+                type={TypesIcon.MAIL_SUBSCRIBE}
                 width={px(19.393)}
                 height={px(12.929)}
                 viewBox="0 0 19.393 12.929"

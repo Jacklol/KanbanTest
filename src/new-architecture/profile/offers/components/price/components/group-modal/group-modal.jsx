@@ -1,4 +1,3 @@
- 
 import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 
@@ -70,10 +69,10 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
           onClick={async () => {
             price
               ? await dispatch(
-                  createSectionGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),
+                  createSectionGroup({ locationId: selectedLocationId, sectionIds: selectedItems })
                 )
               : await dispatch(
-                  createGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),
+                  createGroup({ locationId: selectedLocationId, sectionIds: selectedItems })
                 );
             await updateProfile();
           }}
@@ -94,7 +93,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
                 setHideIfInAGroup(false);
               }}
               icon={{
-                type: TypesIcon.REMOVEALPHABET,
+                type: TypesIcon.REMOVE_ALPHABET,
                 viewBox: '0 0 26 41',
                 width: px(26),
                 height: px(41),

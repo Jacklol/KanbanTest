@@ -1,5 +1,4 @@
-
-export const FishMatIcon = ({ opacity = '0.5', ...props }) => (
+export const FISH_MAT_ICON = ({ opacity = '0.5', ...props }) => (
   <svg viewBox="0 0 41 27" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
     <path
       opacity="0.295871"

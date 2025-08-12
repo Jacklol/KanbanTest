@@ -70,8 +70,8 @@ export const FeedbackComponent = ({ data }) => {
               <Icon
                 type={
                   data?.totalRating >= e
-                    ? TypesIcon.LITTLEFEEDBACKSTARFILL
-                    : TypesIcon.LITTLEFEEDBACKSTARBORDER
+                    ? TypesIcon.LITTLE_FEEDBACK_STAR_FILL
+                    : TypesIcon.LITTLE_FEEDBACK_STAR_BORDER
                 }
                 width={px(15)}
                 height={px(16)}

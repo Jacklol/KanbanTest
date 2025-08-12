@@ -340,14 +340,14 @@ const BookingCharacteristics = ({
         <button onClick={toggleShowCharacteristics} type="button" style={eyeDarkButtonStyle}>
           {showCharacteristics ? (
             <Icon
-              type={TypesIcon.EYEOPEN}
+              type={TypesIcon.EYE_OPEN}
               width={px(26.47)}
               height={px(16.87)}
               viewBox="0 0 26.47 16.87"
             />
           ) : (
             <Icon
-              type={TypesIcon.EYECLOSE}
+              type={TypesIcon.EYE_CLOSE}
               width={px(26.47)}
               height={px(16.87)}
               viewBox="0 0 26.47 16.87"

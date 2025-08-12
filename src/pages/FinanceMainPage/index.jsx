@@ -186,7 +186,7 @@ const FinanceMainPage = () => {
                     setIsDemandOpen(true);
                   }}
                   icon={{
-                    type: TypesIcon.INFOCURSIVE,
+                    type: TypesIcon.INFO_CURSIVE,
                     viewBox: '0 0 17 25',
                     width: px(17),
                     height: px(25),
@@ -198,7 +198,7 @@ const FinanceMainPage = () => {
                   <CircleButton
                     onClick={handleRemoveAll}
                     icon={{
-                      type: TypesIcon.ROUNDEDRETURN,
+                      type: TypesIcon.ROUNDED_RETURN,
                       viewBox: '0 0 28.451 26.164',
                       width: px(28.451),
                       height: px(26.164),

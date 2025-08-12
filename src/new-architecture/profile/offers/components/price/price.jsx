@@ -175,7 +175,7 @@ export const Price = ({ locationCategory }) => {
               }}
             >
               <Icon
-                type={TypesIcon.BIGFISH}
+                type={TypesIcon.BIG_FISH}
                 viewBox="0 0 50.226 22.966"
                 width={px(50.226)}
                 height={px(22.966)}
@@ -545,7 +545,7 @@ export const Price = ({ locationCategory }) => {
                 } else setShowGroupPicker(true);
               }}
               icon={{
-                type: TypesIcon.MOVETOANOTHERGROUP,
+                type: TypesIcon.MOVE_TO_ANOTHER_GROUP,
                 viewBox: '0 0 26.215 30.616',
                 width: px(26.215),
                 height: px(30.616),

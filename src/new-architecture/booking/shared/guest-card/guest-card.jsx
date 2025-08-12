@@ -1,7 +1,3 @@
- 
- 
- 
- 
 import { addFavourites, deleteFavourites, getFavourites } from '@actions/favourites';
 import { getRegistrationCard } from '@actions/profile';
 import { getFeedbackAverageTotal } from '@api/booking';
@@ -274,7 +270,7 @@ export const GuestCard = ({ reserve, guest }) => {
                         border: `1px solid ${COLORS.blueVivid}`,
                       }}
                     />
-                  ),
+                  )
                 )}
               </div>
               {showContactIcons && (
@@ -295,7 +291,7 @@ export const GuestCard = ({ reserve, guest }) => {
                           viewBox="0 0 30 30"
                           width={px(30)}
                           height={px(30)}
-                          type={TypesIcon.PHONERED}
+                          type={TypesIcon.PHONE_RED}
                         />
                       </a>
                     </div>
@@ -344,7 +340,7 @@ export const GuestCard = ({ reserve, guest }) => {
                           viewBox="0 0 30 30"
                           width={px(30)}
                           height={px(30)}
-                          type={TypesIcon.VIBERSMALL}
+                          type={TypesIcon.VIBER_SMALL}
                         />
                       </a>
                     </div>
@@ -394,7 +390,7 @@ export const GuestCard = ({ reserve, guest }) => {
                     viewBox="0 0 32.988 41.772"
                     width={px(19.59)}
                     height={px(24.81)}
-                    type={TypesIcon.CONFIRMGREEN}
+                    type={TypesIcon.CONFIRM_GREEN}
                   />
                 </div>
               )}
@@ -440,7 +436,7 @@ export const GuestCard = ({ reserve, guest }) => {
           <div style={{ marginBottom: px(18) }}>
             <Icon
               onClick={handleFavouriteToggle}
-              type={TypesIcon.FEEDBACKBOOKING}
+              type={TypesIcon.FEEDBACK_BOOKING}
               width={px(55.3)}
               height={px(55.3)}
               viewBox="0 0 31 31"
