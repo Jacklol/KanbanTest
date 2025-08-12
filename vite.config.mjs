@@ -117,6 +117,7 @@ export default defineConfig({
       injectManifest: {
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
         globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2}'],
+        globIgnores: ['**/*.[hash].js', '**/*.[hash].css'],
       },
     }),
   ],
