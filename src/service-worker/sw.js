@@ -3,10 +3,13 @@
 /* eslint-disable no-undef */
 import { clientsClaim } from 'workbox-core';
 import { ExpirationPlugin } from 'workbox-expiration';
+import { precacheAndRoute } from 'workbox-precaching';
 import { registerRoute } from 'workbox-routing';
 import { CacheFirst, NetworkFirst, StaleWhileRevalidate } from 'workbox-strategies';
 
 self.skipWaiting();
+
+precacheAndRoute(self.__WB_MANIFEST);
 clientsClaim();
 
 registerRoute(
