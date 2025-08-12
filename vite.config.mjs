@@ -112,11 +112,7 @@ export default defineConfig({
       },
       injectManifest: {
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
-        // skipWaiting: true,
-        globDirectory: 'public',
-        globPatterns: ['*.{js,css,html,png,svg,ico,woff2}'],
-        // cleanupOutdatedCaches: true,
-        // clientsClaim: true,
+        globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2}'],
       },
     }),
   ],

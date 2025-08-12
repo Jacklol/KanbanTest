@@ -7,6 +7,8 @@ import { StaleWhileRevalidate } from 'workbox-strategies';
 
 registerRoute(({ request }) => request.destination === 'script', new StaleWhileRevalidate());
 
+registerRoute(({ url }) => url.pathname.endsWith('.webp'), new StaleWhileRevalidate());
+
 self.skipWaiting();
 clientsClaim();
 
