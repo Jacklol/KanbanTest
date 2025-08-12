@@ -5,19 +5,15 @@ import { cleanupOutdatedCaches, precacheAndRoute } from 'workbox-precaching';
 import { registerRoute } from 'workbox-routing';
 import { StaleWhileRevalidate } from 'workbox-strategies';
 
+self.skipWaiting();
+clientsClaim();
+
+precacheAndRoute(self.__WB_MANIFEST);
+
 registerRoute(
   ({ request }) => ['script', 'image', 'style'].includes(request.destination),
   new StaleWhileRevalidate()
 );
-
-self.skipWaiting();
-clientsClaim();
-
-try {
-  precacheAndRoute(self.__WB_MANIFEST);
-} catch (e) {
-  console.warn('Precache failed:', e);
-}
 
 cleanupOutdatedCaches();
 
