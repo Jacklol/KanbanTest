@@ -5,9 +5,10 @@ import { cleanupOutdatedCaches, precacheAndRoute } from 'workbox-precaching';
 import { registerRoute } from 'workbox-routing';
 import { StaleWhileRevalidate } from 'workbox-strategies';
 
-registerRoute(({ request }) => request.destination === 'script', new StaleWhileRevalidate());
-
-registerRoute(({ url }) => url.pathname.endsWith('.webp'), new StaleWhileRevalidate());
+registerRoute(
+  ({ request }) => ['script', 'image', 'style'].includes(request.destination),
+  new StaleWhileRevalidate()
+);
 
 self.skipWaiting();
 clientsClaim();
