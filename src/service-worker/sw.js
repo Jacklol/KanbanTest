@@ -1,37 +1,28 @@
 /* eslint-disable no-undef */
 /* eslint-disable import/no-extraneous-dependencies */
 import { clientsClaim } from 'workbox-core';
-import { cleanupOutdatedCaches, precacheAndRoute } from 'workbox-precaching';
-import { registerRoute } from 'workbox-routing';
-import { CacheFirst, NetworkFirst } from 'workbox-strategies';
 
 self.skipWaiting();
 clientsClaim();
 
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    (async () => {
-      precacheAndRoute(self.__WB_MANIFEST);
+// precacheAndRoute(self.__WB_MANIFEST);
 
-      registerRoute(
-        ({ request }) => request.destination === 'script' || request.destination === 'style',
-        new NetworkFirst({
-          cacheName: 'runtime-js-css',
-          networkTimeoutSeconds: 15,
-        })
-      );
+// registerRoute(
+//   ({ request }) => request.destination === 'script' || request.destination === 'style',
+//   new NetworkFirst({
+//     cacheName: 'runtime-js-css',
+//     networkTimeoutSeconds: 15,
+//   })
+// );
 
-      registerRoute(
-        ({ request }) => request.destination === 'image',
-        new CacheFirst({
-          cacheName: 'runtime-images',
-        })
-      );
+// registerRoute(
+//   ({ request }) => request.destination === 'image',
+//   new CacheFirst({
+//     cacheName: 'runtime-images',
+//   })
+// );
 
-      cleanupOutdatedCaches();
-    })()
-  );
-});
+// cleanupOutdatedCaches();
 
 self.addEventListener('push', event => {
   const data = event.data?.json() || {};
