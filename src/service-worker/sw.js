@@ -3,7 +3,7 @@
 import { clientsClaim } from 'workbox-core';
 import { cleanupOutdatedCaches, precacheAndRoute } from 'workbox-precaching';
 import { registerRoute } from 'workbox-routing';
-import { StaleWhileRevalidate } from 'workbox-strategies';
+import { NetworkFirst } from 'workbox-strategies';
 
 self.skipWaiting();
 clientsClaim();
@@ -11,8 +11,14 @@ clientsClaim();
 precacheAndRoute(self.__WB_MANIFEST);
 
 registerRoute(
-  ({ request }) => ['script', 'image', 'style'].includes(request.destination),
-  new StaleWhileRevalidate()
+  ({ request }) =>
+    request.destination === 'script' ||
+    request.destination === 'style' ||
+    request.destination === 'image',
+  new NetworkFirst({
+    cacheName: 'runtime-cache',
+    networkTimeoutSeconds: 5,
+  })
 );
 
 cleanupOutdatedCaches();
