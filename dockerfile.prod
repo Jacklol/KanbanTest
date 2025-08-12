@@ -4,6 +4,8 @@ WORKDIR /app
 
 COPY package*.json ./
 
+RUN npm install -g pnpm
+
 RUN pnpm install --no-frozen-lockfile
 
 ENV PATH /app/node_modules/.bin:$PATH
