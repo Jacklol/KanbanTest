@@ -17,7 +17,7 @@ registerRoute(
     request.destination === 'image',
   new NetworkFirst({
     cacheName: 'runtime-cache',
-    networkTimeoutSeconds: 5,
+    networkTimeoutSeconds: 15,
   })
 );
 
