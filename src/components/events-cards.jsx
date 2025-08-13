@@ -4,17 +4,16 @@ import { useDispatch } from 'react-redux';
 import { getCompetitions } from '../actions/competition';
 import { getAllEvents } from '../actions/event';
 import { getGuides } from '../actions/guide';
-import cardImage6 from '../assets/images/ad.webp';
 import { px } from '../constants/Px';
 import { Card } from './card';
 import { CardCompetition } from './card-competition';
 import { CardGuide } from './card-guide';
 
 export const advertCards = [
-  { link: '/', image: cardImage6, type: 'ad' },
-  { link: '/', image: cardImage6, type: 'ad' },
-  { link: '/', image: cardImage6, type: 'ad' },
-  { link: '/', image: cardImage6, type: 'ad' },
+  { link: '/', image: '/assets/images/ad.webp', type: 'ad' },
+  { link: '/', image: '/assets/images/ad.webp', type: 'ad' },
+  { link: '/', image: '/assets/images/ad.webp', type: 'ad' },
+  { link: '/', image: '/assets/images/ad.webp', type: 'ad' },
 ];
 
 export const EventsCards = ({ cards, competitions, filter, noAdvertising }) => {

@@ -1,9 +1,3 @@
-import {
-  default as sliderImage1,
-  default as sliderImage2,
-  default as sliderImage3,
-  default as sliderImage4,
-} from '@assets/images/slider/1.webp';
 import { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
@@ -66,10 +60,10 @@ export const RegistrationCardModal = ({
       <div className="cursor-pointer">
         <Slider
           images={[
-            { type: 'image', src: sliderImage1 },
-            { type: 'image', src: sliderImage2 },
-            { type: 'image', src: sliderImage3 },
-            { type: 'image', src: sliderImage4 },
+            { type: 'image', src: 'assets/images/slider/1.webp' },
+            { type: 'image', src: 'assets/images/slider/1.webp' },
+            { type: 'image', src: 'assets/images/slider/1.webp' },
+            { type: 'image', src: 'assets/images/slider/1.webp' },
           ]}
           isOpen={isOpen}
         />

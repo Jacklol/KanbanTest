@@ -1,9 +1,5 @@
 import { addFavourites, deleteFavourites, getFavourites } from '@actions/favourites';
 import { getGuideCabinet, getGuideReview } from '@actions/guide';
-import map1 from '@assets/images/apples-maps.webp';
-import map4 from '@assets/images/google-maps.webp';
-import map3 from '@assets/images/yandex-maps.webp';
-import map2 from '@assets/images/yandex-nav.webp';
 import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
 import { StateContext } from '@components/state-provider';
 import { px } from '@constants/Px';
@@ -94,10 +90,10 @@ export const GuidePage = () => {
   const [activeTab, setActiveTab] = useState('');
 
   const directions = [
-    { id: 1, imageSrc: map1, label: 'Apple Maps', link: '...' },
-    { id: 2, imageSrc: map2, label: 'Яндекс Навигатор', link: '...' },
-    { id: 3, imageSrc: map3, label: 'Яндекс Карты', link: '...' },
-    { id: 4, imageSrc: map4, label: 'Google Maps', link: '...' },
+    { id: 1, imageSrc: '/assets/images/apples-maps.webp', label: 'Apple Maps', link: '...' },
+    { id: 2, imageSrc: '/assets/images/yandex-nav.webp', label: 'Яндекс Навигатор', link: '...' },
+    { id: 3, imageSrc: '/assets/images/yandex-maps.webp', label: 'Яндекс Карты', link: '...' },
+    { id: 4, imageSrc: '/assets/images/google-maps.webp', label: 'Google Maps', link: '...' },
   ];
 
   if (cabinet && cabinet?.status === 'BLOCKED')

@@ -6,8 +6,6 @@ import { useDeepCompareMemo } from 'use-deep-compare';
 import { px } from '../../../utils';
 import { ReservationStatus } from '../../constants/types';
 import { noTime } from '../calendar/utils';
-import clockCircleImage from './assets/clock-circle.png';
-import clockCircleImageBlue from './assets/clock-crc.png';
 import { ClockFace, ReservationPin } from './components';
 
 const Point = ({ angle, color = '#39CA1C', distance = 1, radius, innerRadius = 7.5, x, y }) => (
@@ -420,7 +418,7 @@ export const Clock = React.memo(
               width: px(224),
               height: px(224),
             }}
-            src={circle === true ? clockCircleImageBlue : clockCircleImage}
+            src={circle === true ? '/assets/clock/clock-crc.png' : '/assets/clock/clock-circle.png'}
             alt="clock-circle"
           />
         )}

@@ -1,4 +1,3 @@
-import ad1Image from '@assets/images/ads/0.webp';
 import { px } from '@constants/Px';
 import { Link } from 'react-router-dom';
 
@@ -12,7 +11,7 @@ export const Banner = ({ noZIndex, style }) => (
     }}
   >
     <Link to="/" className="pointer-events-none" target="_blank">
-      <img src={ad1Image} alt="home-ad-1" />
+      <img src={'/assets/images/ads/0.webp'} alt="home-ad-1" />
     </Link>
   </div>
 );

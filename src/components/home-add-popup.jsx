@@ -1,4 +1,3 @@
-import ad9Image from '@assets/images/ads/9.webp';
 import { useContext, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -44,7 +43,7 @@ export const HomeAddPopup = ({ children, search, path, book }) => {
           <div className="home-add-popup-content-photo-text">
             <div className="home__ad home__ad--4">
               <Link to="/" target="_blank" className="pointer-events-none">
-                <img src={ad9Image} className="home__ad-image" alt="home-ad-4" />
+                <img src={'/assets/images/ads/9.webp'} className="home__ad-image" alt="home-ad-4" />
               </Link>
             </div>
             <div

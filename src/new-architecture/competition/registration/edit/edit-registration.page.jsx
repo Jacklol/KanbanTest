@@ -12,9 +12,6 @@ import { Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { deleteCompetitionEvent, updateCompetitionEvent } from '../../../../actions/competition';
-import ad7Image from '../../../../assets/images/ads/7.webp';
-import ad9Image from '../../../../assets/images/ads/9.webp';
-import competition from '../../../../assets/images/competitionBg.webp';
 import {
   Banner,
   CardInformation,
@@ -143,7 +140,7 @@ export const CompetitionRegistrationEditPage = () => {
                   <SwiperSlide key={index}>
                     <div className="relative" style={{ width: px(270), height: px(218) }}>
                       <img
-                        src={competition}
+                        src={'/assets/images/competitionBg.webp'}
                         alt="card"
                         style={{ width: px(270), height: px(218), objectFit: 'cover' }}
                       />
@@ -720,14 +717,22 @@ export const CompetitionRegistrationEditPage = () => {
                 style={{ paddingLeft: px(15), paddingRight: px(15) }}
               >
                 <Link to="/" target="_blank" className="pointer-events-none">
-                  <img src={ad9Image} className="home__ad-image" alt="home-ad-4" />
+                  <img
+                    src={'/assets/images/ads/9.webp'}
+                    className="home__ad-image"
+                    alt="home-ad-4"
+                  />
                 </Link>
               </div>
               <Banner noZIndex />
               <section className="home__ad home__ad--2">
                 <div className="container ">
                   <Link to="/" target="_blank" className="pointer-events-none">
-                    <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
+                    <img
+                      src={'/assets/images/ads/7.webp'}
+                      className="home__ad-image"
+                      alt="home-ad-2"
+                    />
                   </Link>
                 </div>
               </section>
@@ -1030,7 +1035,11 @@ export const CompetitionRegistrationEditPage = () => {
                 style={{ paddingLeft: px(15), paddingRight: px(15) }}
               >
                 <Link to="/" target="_blank" className="pointer-events-none">
-                  <img src={ad9Image} className="home__ad-image" alt="home-ad-4" />
+                  <img
+                    src={'/assets/images/ads/9.webp'}
+                    className="home__ad-image"
+                    alt="home-ad-4"
+                  />
                 </Link>
               </div>
             </div>

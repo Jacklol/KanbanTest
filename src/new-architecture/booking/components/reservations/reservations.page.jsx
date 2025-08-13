@@ -1,4 +1,3 @@
-import ad7Image from '@assets/images/ads/7.webp';
 import { ClosePopupLine } from '@assets/svgs/close-popup-line';
 import { COLORS } from '@colors';
 import { Checkbox, DatePicker } from '@components';
@@ -557,7 +556,7 @@ export const ReservationPages = () => {
           >
             <div className="container">
               <Link to="/" target="_blank" className="pointer-events-none">
-                <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
+                <img src={'/assets/images/ads/7.webp'} className="home__ad-image" alt="home-ad-2" />
               </Link>
             </div>
           </section>

@@ -1,4 +1,3 @@
-import offersBackground from '@assets/images/offers-bg.webp';
 import { COLORS } from '@colors';
 import { Slider } from '@components/slider';
 import checkBookingAvailability from '@helpers/booking/checkBookingAvailability';
@@ -631,7 +630,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
             <div className="relative">
               {!EYE_OPEN && (
                 <img
-                  src={offersBackground}
+                  src={'/assets/images/offers-bg.webp'}
                   alt="offers-background"
                   className="z-1 absolute left-0 top-0 w-full max-w-[768px]"
                   style={{

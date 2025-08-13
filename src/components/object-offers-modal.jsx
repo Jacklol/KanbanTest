@@ -3,7 +3,6 @@ import { useSelector } from 'react-redux';
 
 import { Icon } from '@/new-architecture/shared';
 
-import offersBackground from '../assets/images/offers-bg.webp';
 import { filterObjectData, filterPlaceData, fishingFilterData } from '../constants/Component/index';
 import { px } from '../constants/Px';
 import { GALLERY_OBJECTSelector } from '../selectors/get-event';
@@ -42,7 +41,7 @@ export const ObjectOffersModal = ({
     >
       <div className="relative">
         <img
-          src={offersBackground}
+          src={'/assets/images/offers-bg.webp'}
           alt="offers-background"
           className="z-1 absolute left-0 top-0 h-full w-full"
         />

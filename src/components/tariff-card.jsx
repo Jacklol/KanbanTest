@@ -1,8 +1,3 @@
-import sunImage from '@assets/images/tariffCard/sun.png';
-
-import activeNightImage from '../assets/images/tariffCard/active-night.png';
-import activeSunImage from '../assets/images/tariffCard/active-sun.png';
-import nightImage from '../assets/images/tariffCard/night.png';
 import { px } from '../constants/Px';
 
 export const TariffCard = ({
@@ -47,12 +42,20 @@ export const TariffCard = ({
       className="flex items-center justify-center"
     >
       <img
-        src={typeTime === 'НОЧЬ' ? sunImage : activeSunImage}
+        src={
+          typeTime === 'НОЧЬ'
+            ? '/assets/images/tariffCard/sun.png'
+            : '/assets/images/tariffCard/active-sun.png'
+        }
         alt=""
         style={{ width: px(30.624), height: px(29.889) }}
       />
       <img
-        src={typeTime === 'ДЕНЬ' ? nightImage : activeNightImage}
+        src={
+          typeTime === 'ДЕНЬ'
+            ? '/assets/images/tariffCard/night.png'
+            : '/assets/images/tariffCard/active-night.png'
+        }
         alt=""
         style={{ width: px(23.127), height: px(24.893) }}
       />

@@ -4,13 +4,13 @@ import { colors } from '../../../constants/Colors';
 import { TypesIcon } from '../../../types/TypesIcon';
 
 const iconImporters = {};
-const modules = import.meta.glob('/icons/**/*.svg');
+const modules = import.meta.glob('./icons/**/*.svg');
 
 Object.keys(modules).forEach(path => {
   const fileName = path.substring(path.lastIndexOf('/') + 1).replace('.svg', '');
   const typeKey = fileName.toUpperCase().replace(/-/g, '_');
   if (TypesIcon[typeKey]) {
-    iconImporters[TypesIcon[typeKey]] = () => import(`/icons/${fileName}.svg?react`);
+    iconImporters[TypesIcon[typeKey]] = () => import(`./icons/${fileName}.svg?react`);
   }
 });
 

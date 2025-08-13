@@ -3,12 +3,6 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components';
 import { px } from '@/constants/Px';
 
-import webAppBanner from '../../../../assets/images/ads/7.webp';
-import hallOfFameImage from '../../../../assets/images/bs/glory.webp';
-import chatsImage from './chatsImage.webp';
-import diaryImage from './diaryImage.webp';
-import statisticsImage from './statisticsImage.webp';
-
 const ReservationFeatureList = () => {
   const blockStyle = {
     display: 'flex',
@@ -44,7 +38,11 @@ const ReservationFeatureList = () => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-      <img style={{ width: px(266), marginTop: px(40) }} src={chatsImage} alt="chatsImage" />
+      <img
+        style={{ width: px(266), marginTop: px(40) }}
+        src={'/assets/reservation-feature-list/chatsImage.webp'}
+        alt="chatsImage"
+      />
       <div style={blockStyle}>
         <div style={blockTitleStyle}>Чат</div>
         <div style={blockTextStyle}>
@@ -54,7 +52,7 @@ const ReservationFeatureList = () => {
           Войти
         </Button>
       </div>
-      <img src={diaryImage} alt="diaryImage" />
+      <img src={'/assets/reservation-feature-list/diaryImage.webp'} alt="diaryImage" />
       <div style={blockStyle}>
         <div style={blockTitleStyle}>Дневник</div>
         <div style={blockTextStyle}>
@@ -66,7 +64,7 @@ const ReservationFeatureList = () => {
         </Button>
       </div>
       <img
-        src={statisticsImage}
+        src={'/assets/reservation-feature-list/statisticsImage.webp'}
         style={{ width: px(214), height: px(214) }}
         alt="statisticsImage"
       />
@@ -80,7 +78,7 @@ const ReservationFeatureList = () => {
           Изучить
         </Button>
       </div>
-      <img src={hallOfFameImage} alt="hallOfFameImage" />
+      <img src={'/assets/images/bs/glory.webp'} alt="hallOfFameImage" />
       <div style={{ ...blockStyle, marginTop: px(-7), marginBottom: px(60) }}>
         <div style={blockTitleStyle}> Зал Славы</div>
         <div style={blockTextStyle}>
@@ -93,7 +91,7 @@ const ReservationFeatureList = () => {
       <section style={{ marginBottom: px(61) }} className="home__ad home__ad--2">
         <div className="container">
           <Link to="/" target="_blank" className="pointer-events-none">
-            <img src={webAppBanner} className="home__ad-image" alt="home-ad-2" />
+            <img src={'/assets/images/ads/7.webp'} className="home__ad-image" alt="home-ad-2" />
           </Link>
         </div>
       </section>

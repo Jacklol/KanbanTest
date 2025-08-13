@@ -9,8 +9,6 @@ import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
 import { deleteGuideOffer, updateGuideOffer } from '../../../../actions/guide';
-import ad9Image from '../../../../assets/images/ads/9.webp';
-import defPlacemark from '../../../../assets/images/placemarks/half-sport.svg';
 import { CardInformation, LoaderComponent, TruncatedComponent } from '../../../../components';
 import { blockTheAccountPageTimeData } from '../../../../constants/Component';
 import { px } from '../../../../constants/Px';
@@ -162,7 +160,7 @@ export const GuideOffersEditPage = () => {
                         ]}
                         options={{
                           iconLayout: 'default#image',
-                          iconImageHref: defPlacemark,
+                          iconImageHref: '/assets/images/placemarks/half-sport.svg',
                           iconImageSize: [11, 11],
                         }}
                       />
@@ -742,7 +740,11 @@ export const GuideOffersEditPage = () => {
                   style={{ paddingLeft: px(15), paddingRight: px(15) }}
                 >
                   <Link to="/" target="_blank" className="pointer-events-none">
-                    <img src={ad9Image} className="home__ad-image" alt="home-ad-4" />
+                    <img
+                      src={'/assets/images/ads/9.webp'}
+                      className="home__ad-image"
+                      alt="home-ad-4"
+                    />
                   </Link>
                 </div>
               </div>

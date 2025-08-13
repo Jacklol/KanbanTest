@@ -1,4 +1,3 @@
-import schema from '@assets/images/schema.webp';
 import { COLORS } from '@colors';
 import { TariffCard } from '@components/tariff-card';
 import { TypesIcon } from '@types/TypesIcon';
@@ -1082,7 +1081,13 @@ export const IconsTypes = [
   },
   {
     id: 6,
-    icon: <img src={schema} alt="schema" style={{ width: px(50), height: px(50) }} />,
+    icon: (
+      <img
+        src={'/assets/images/schema.webp'}
+        alt="schema"
+        style={{ width: px(50), height: px(50) }}
+      />
+    ),
     title: ['СХЕМА', 'Размещение', 'объекта на карте'],
   },
   {

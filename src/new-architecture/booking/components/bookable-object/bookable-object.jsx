@@ -1,5 +1,4 @@
 import { setObjectReservation } from '@actions/booking';
-import bgGreen from '@assets/images/bg-green-black.webp';
 import { COLORS } from '@colors';
 import { CustomAlert, LoaderComponent } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
@@ -532,7 +531,7 @@ export const BookableObject = () => {
       <div
         className="flex flex-col items-center"
         style={{
-          backgroundImage: `url(${bgGreen})`,
+          backgroundImage: `url(${'/assets/images/bg-green-black.webp'})`,
           backgroundRepeat: 'no-repeat',
           backgroundPosition: `center ${px(60)}`,
           backgroundColor: '#051218',

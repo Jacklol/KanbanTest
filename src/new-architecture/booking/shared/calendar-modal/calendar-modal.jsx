@@ -1,5 +1,4 @@
 /* eslint-disable no-console */
-import bgBlue from '@assets/images/bg-blue.webp';
 import { addDays } from 'date-fns';
 import { useState } from 'react';
 
@@ -60,7 +59,7 @@ export const CalendarModal = props => {
   return (
     <Modal {...props}>
       <img
-        src={bgBlue}
+        src={'/assets/images/bg-blue.webp'}
         alt="bg-blue"
         style={{
           width: px(320),

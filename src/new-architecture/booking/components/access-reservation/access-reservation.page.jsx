@@ -1,5 +1,4 @@
 import { cardHolderFind } from '@api/card-holder';
-import Elips from '@assets/images/elips.webp';
 import { COLORS } from '@colors';
 import { Checkbox } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
@@ -340,7 +339,7 @@ export const AccessReservation = () => {
                 }}
               >
                 <img
-                  src={`${Elips}`}
+                  src={'/assets/images/elips.webp'}
                   alt="elips-alt"
                   style={{ objectFit: 'cover', width: px(10), height: px(10) }}
                 />
@@ -450,7 +449,7 @@ export const AccessReservation = () => {
                   }}
                 >
                   <img
-                    src={`${Elips}`}
+                    src={'/assets/images/elips.webp'}
                     alt="elips-alt"
                     style={{ objectFit: 'cover', width: px(10), height: px(10) }}
                   />

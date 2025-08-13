@@ -2,13 +2,6 @@ import { getObjectFeedbackNoAuth } from '@actions/event-review';
 import { getObjectFeedback } from '@actions/event-review/thunks/get-object-feedback';
 import { addFavourites, deleteFavourites, getFavourites } from '@actions/favourites';
 import { getObjectBlock, getObjectPenalty, surchargeReservation } from '@api/booking';
-import map1 from '@assets/images/apples-maps.webp';
-import glory from '@assets/images/glory.webp';
-import map4 from '@assets/images/google-maps.webp';
-import clubCardsObject from '@assets/images/object-club-cards.webp';
-import statisticsImage from '@assets/images/object-statistics.webp';
-import map3 from '@assets/images/yandex-maps.webp';
-import map2 from '@assets/images/yandex-nav.webp';
 import { COLORS } from '@colors';
 import {
   CustomAlert,
@@ -186,10 +179,10 @@ export const ObjectPage = () => {
 
   const [activeLocation, setActiveLocation] = useState(0);
   const directions = [
-    { id: 1, imageSrc: map1, label: 'Apple Maps', link: '...' },
-    { id: 2, imageSrc: map2, label: 'Яндекс Навигатор', link: '...' },
-    { id: 3, imageSrc: map3, label: 'Яндекс Карты', link: '...' },
-    { id: 4, imageSrc: map4, label: 'Google Maps', link: '...' },
+    { id: 1, imageSrc: '/assets/images/apples-maps.webp', label: 'Apple Maps', link: '...' },
+    { id: 2, imageSrc: '/assets/images/yandex-nav.webp', label: 'Яндекс Навигатор', link: '...' },
+    { id: 3, imageSrc: '/assets/images/yandex-maps.webp', label: 'Яндекс Карты', link: '...' },
+    { id: 4, imageSrc: '/assets/images/google-maps.webp', label: 'Google Maps', link: '...' },
   ];
   const icons = ['shore', 'canopy', 'house', 'free', 'ice'];
 
@@ -617,7 +610,7 @@ export const ObjectPage = () => {
                             Клубные карты
                           </p>
                           <img
-                            src={`${clubCardsObject}`}
+                            src={'/assets/images/object-club-cards.webp'}
                             alt="club-cards-object"
                             style={{ width: px(320), height: px(290) }}
                           />
@@ -672,7 +665,11 @@ export const ObjectPage = () => {
                           >
                             Аналитика. Опыт. Исследования
                           </p>
-                          <img src={statisticsImage} alt="statistics" style={{ width: '100%' }} />
+                          <img
+                            src={'/assets/images/object-statistics.webp'}
+                            alt="statistics"
+                            style={{ width: '100%' }}
+                          />
 
                           <p
                             className="text-center font-normal text-[#0A84FE]"
@@ -715,7 +712,11 @@ export const ObjectPage = () => {
                           >
                             Зал славы
                           </p>
-                          <img src={glory} alt="glory" style={{ width: '100%' }} />
+                          <img
+                            src={'/assets/images/glory.webp'}
+                            alt="glory"
+                            style={{ width: '100%' }}
+                          />
                         </div>
                       ),
                     },

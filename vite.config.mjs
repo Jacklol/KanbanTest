@@ -33,9 +33,10 @@ export default defineConfig({
   base: './',
   publicDir: 'public',
   build: {
-    // target: 'es2020',
-    // minify: 'esbuild',
-    // cssCodeSplit: true,
+    assetsDir: 'assets',
+    target: 'es2020',
+    minify: 'esbuild',
+    cssCodeSplit: true,
     sourcemap: true,
     rollupOptions: {
       output: {
@@ -82,9 +83,7 @@ export default defineConfig({
     svgr(),
     VitePWA({
       registerType: 'autoUpdate',
-      strategies: 'injectManifest',
-      srcDir: 'src/service-worker',
-      filename: 'sw.js',
+      strategies: 'generateSW',
       devOptions: {
         enabled: true,
         type: 'module',
@@ -114,11 +113,15 @@ export default defineConfig({
         background_color: '#ffffff',
         display: 'standalone',
       },
-      injectManifest: {
+      workbox: {
+        cacheId: `my-app-${Date.now()}`,
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
-        globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2}'],
-        globDirectory: 'public',
+        globPatterns: ['**/*.{js,css,html,png,webp,svg,ico,woff2}'],
+        skipWaiting: true,
+        clientsClaim: true,
       },
+      injectRegister: 'auto',
+      selfDestroying: false,
     }),
   ],
 

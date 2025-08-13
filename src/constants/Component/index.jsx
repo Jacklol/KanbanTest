@@ -1,4 +1,3 @@
-import landRover from '../../assets/images/land-rover-card.webp';
 import { TypesIcon } from '../../types/TypesIcon';
 import { px } from '../Px';
 
@@ -941,7 +940,7 @@ export const presentCard = [
 export const cardTypesPageCardData = [
   {
     id: 1,
-    bgImg: landRover,
+    bgImg: '/assets/images/land-rover-card.webp',
     textColor: '#fff',
     percent: '15',
     ownerName: 'Имя владельца',

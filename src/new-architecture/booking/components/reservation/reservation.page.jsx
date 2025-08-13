@@ -1,5 +1,4 @@
 import { cancelPenalty, completeReservation, surchargeReservation } from '@api/booking';
-import ad7Image from '@assets/images/ads/7.webp';
 import { Checkbox, CustomAlert, Header, LoaderComponent } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { differenceInMinutes, isBefore } from 'date-fns';
@@ -386,7 +385,7 @@ export const ReservationPage = () => {
         >
           <div className="container">
             <Link to="/" target="_blank" className="pointer-events-none">
-              <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
+              <img src={'/assets/images/ads/7.webp'} className="home__ad-image" alt="home-ad-2" />
             </Link>
           </div>
         </section>

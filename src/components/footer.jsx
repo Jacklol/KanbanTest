@@ -4,13 +4,6 @@ import { SwiperSlide } from 'swiper/react';
 
 import { Icon } from '@/new-architecture/shared';
 
-import mastercardImage from '../assets/images/payments/mastercard.webp';
-import mirImage from '../assets/images/payments/mir.webp';
-import mtspayImage from '../assets/images/payments/mtspay.webp';
-import spbImage from '../assets/images/payments/spb.webp';
-import unionpayImage from '../assets/images/payments/unionpay.webp';
-import visaImage from '../assets/images/payments/visa.webp';
-import yapayImage from '../assets/images/payments/yapay.webp';
 import {
   footerAdvertOptions,
   footerChatOptions,
@@ -120,37 +113,37 @@ const Footer = () => {
             <FooterSlider slidesPerView={3} gap={numberPx(15)}>
               <SwiperSlide className="swiper-slide">
                 <div className="footer__payment-methods-images-img">
-                  <img src={mirImage} alt="mir" />
+                  <img src={'/assets/images/payments/mir.webp'} alt="mir" />
                 </div>
               </SwiperSlide>
               <SwiperSlide className="swiper-slide">
                 <div className="footer__payment-methods-images-img">
-                  <img src={mastercardImage} alt="mastercard" />
+                  <img src={'/assets/images/payments/mastercard.webp'} alt="mastercard" />
                 </div>
               </SwiperSlide>
               <SwiperSlide className="swiper-slide">
                 <div className="footer__payment-methods-images-img">
-                  <img src={visaImage} alt="visa" />
+                  <img src={'/assets/images/payments/visa.webp'} alt="visa" />
                 </div>
               </SwiperSlide>
               <SwiperSlide className="swiper-slide">
                 <div className="footer__payment-methods-images-img">
-                  <img src={unionpayImage} alt="unionpay" />
+                  <img src={'/assets/images/payments/unionpay.webp'} alt="unionpay" />
                 </div>
               </SwiperSlide>
               <SwiperSlide className="swiper-slide">
                 <div className="footer__payment-methods-images-img">
-                  <img src={spbImage} alt="spb" />
+                  <img src={'/assets/images/payments/spb.webp'} alt="spb" />
                 </div>
               </SwiperSlide>
               <SwiperSlide className="swiper-slide">
                 <div className="footer__payment-methods-images-img">
-                  <img src={yapayImage} alt="yapay" />
+                  <img src={'/assets/images/payments/yapay.webp'} alt="yapay" />
                 </div>
               </SwiperSlide>
               <SwiperSlide className="swiper-slide">
                 <div className="footer__payment-methods-images-img">
-                  <img src={mtspayImage} alt="mtspay" />
+                  <img src={'/assets/images/payments/mtspay.webp'} alt="mtspay" />
                 </div>
               </SwiperSlide>
             </FooterSlider>

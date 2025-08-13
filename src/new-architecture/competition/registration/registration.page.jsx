@@ -12,8 +12,6 @@ import { Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { getCompetitionEvent } from '../../../actions/competition';
-import ad9Image from '../../../assets/images/ads/9.webp';
-import competition from '../../../assets/images/competitionBg.webp';
 import { Banner, CardInformation, LoaderComponent, TruncatedComponent } from '../../../components';
 import { blockTheAccountPageTimeData } from '../../../constants/Component';
 import { px } from '../../../constants/Px';
@@ -111,7 +109,7 @@ export const CompetitionRegistrationPage = () => {
                   <SwiperSlide key={index}>
                     <div className="relative" style={{ width: px(270), height: px(218) }}>
                       <img
-                        src={competition}
+                        src={'/assets/images/competitionBg.webp'}
                         alt="card"
                         style={{ width: px(270), height: px(218), objectFit: 'cover' }}
                       />
@@ -657,7 +655,7 @@ export const CompetitionRegistrationPage = () => {
               style={{ paddingLeft: px(15), paddingRight: px(15) }}
             >
               <Link to="/" target="_blank" className="pointer-events-none">
-                <img src={ad9Image} className="home__ad-image" alt="home-ad-4" />
+                <img src={'/assets/images/ads/9.webp'} className="home__ad-image" alt="home-ad-4" />
               </Link>
             </div>
             <Banner noZIndex />

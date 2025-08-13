@@ -1,6 +1,5 @@
 import { getProfileById } from '@actions/profile';
 import { getProfileById as getProfileByIdRequest } from '@api/profile';
-import ad7Image from '@assets/images/ads/7.webp';
 import { Checkboxes, Footer, LoaderComponent, SettingProfileTitles } from '@components';
 import { StyledInput } from '@components/styled-input';
 import { AreaAndDistrictOptions, profileTypes } from '@constants/Component';
@@ -842,7 +841,7 @@ export const ProfileForm = ({ profile }) => {
         <section className="home__ad home__ad--2">
           <div className="container">
             <Link to="/" target="_blank" className="pointer-events-none">
-              <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
+              <img src={'/assets/images/ads/7.webp'} className="home__ad-image" alt="home-ad-2" />
             </Link>
           </div>
         </section>

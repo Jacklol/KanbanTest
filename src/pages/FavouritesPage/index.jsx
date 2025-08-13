@@ -4,7 +4,6 @@ import { useNavigate } from 'react-router';
 
 import { CircleButton, Icon, ScrollButtonsContainer } from '@/new-architecture/shared';
 
-import mapBtnImg from '../../assets/images/map-btn-img.png';
 import { LoaderComponent } from '../../components';
 import { FavouritesCards } from '../../components/favourites-cards';
 import { px } from '../../constants/Px';
@@ -117,7 +116,11 @@ const FavouritesPage = () => {
               navigate('/map');
             }}
           >
-            <img src={mapBtnImg} alt="action-map-button" className="map-btn-img " />
+            <img
+              src={'/assets/images/map-btn-img.png'}
+              alt="action-map-button"
+              className="map-btn-img "
+            />
           </CircleButton>
         </ScrollButtonsContainer>
       </>

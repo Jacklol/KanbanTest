@@ -1,4 +1,3 @@
-import mapBtnImg from '@assets/images/map-btn-img.png';
 import { useNavigate } from 'react-router';
 
 import { px } from '@/constants/Px';
@@ -21,7 +20,11 @@ const FloatingActions = () => {
         }}
       />
       <CircleButton onClick={() => navigate('/map')}>
-        <img src={mapBtnImg} alt="action-map-button" className="map-btn-img " />
+        <img
+          src={'/assets/images/map-btn-img.png'}
+          alt="action-map-button"
+          className="map-btn-img "
+        />
       </CircleButton>
     </ScrollButtonsContainer>
   );
