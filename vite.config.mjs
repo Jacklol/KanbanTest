@@ -33,11 +33,11 @@ export default defineConfig({
   base: '/',
   publicDir: 'public',
   build: {
-    assetsDir: 'assets',
-    target: 'es2020',
-    minify: 'esbuild',
-    cssCodeSplit: true,
-    sourcemap: true,
+    // assetsDir: 'assets',
+    // target: 'es2020',
+    // minify: 'esbuild',
+    // cssCodeSplit: true,
+    // sourcemap: true,
     rollupOptions: {
       output: {
         entryFileNames: 'assets/[name].[hash].js',
@@ -121,8 +121,6 @@ export default defineConfig({
         globIgnores: ['**/assets/images/payments/**', '**/*.map', '**/api/**'],
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
       },
-      injectRegister: 'auto',
-      selfDestroying: false,
     }),
   ],
 
