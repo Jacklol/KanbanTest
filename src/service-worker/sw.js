@@ -18,11 +18,10 @@ registerRoute(
 );
 
 registerRoute(
-  ({ url }) => {
+  ({ url }) =>
     url.pathname.startsWith('/assets/clock/') ||
-      url.pathname.startsWith('/assets/images/') ||
-      url.pathname.startsWith('/assets/reservation-feature-list/');
-  },
+    url.pathname.startsWith('/assets/images/') ||
+    url.pathname.startsWith('/assets/reservation-feature-list/'),
   new NetworkFirst({
     cacheName: 'runtime-images',
     networkTimeoutSeconds: 10,
