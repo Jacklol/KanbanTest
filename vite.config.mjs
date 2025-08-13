@@ -117,7 +117,7 @@ export default defineConfig({
       },
       // These options control how files are discovered and injected into the precache manifest
       injectManifest: {
-        globPatterns: ['**/*.{css,html,ico,woff2}'],
+        globPatterns: ['**/*.{css,html,js,png,jpg,jpeg,webp,svg,ico,woff2}'],
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
       },
       injectRegister: 'auto',
