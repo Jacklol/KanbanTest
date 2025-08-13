@@ -2,7 +2,10 @@
 /* eslint-disable import/no-extraneous-dependencies */
 /* eslint-disable no-undef */
 import { clientsClaim } from 'workbox-core';
+import { ExpirationPlugin } from 'workbox-expiration';
 import { cleanupOutdatedCaches, precacheAndRoute } from 'workbox-precaching';
+import { registerRoute } from 'workbox-routing';
+import { CacheFirst, StaleWhileRevalidate } from 'workbox-strategies';
 
 self.skipWaiting();
 clientsClaim();
@@ -10,6 +13,19 @@ clientsClaim();
 cleanupOutdatedCaches();
 
 precacheAndRoute(self.__WB_MANIFEST);
+
+registerRoute(
+  ({ request }) => request.destination === 'image',
+  new CacheFirst({
+    cacheName: 'runtime-images',
+    plugins: [new ExpirationPlugin({ maxEntries: 300, maxAgeSeconds: 30 * 24 * 3600 })],
+  })
+);
+
+registerRoute(
+  ({ request }) => ['style', 'script', 'font'].includes(request.destination),
+  new StaleWhileRevalidate({ cacheName: 'runtime-assets' })
+);
 
 self.addEventListener('push', event => {
   const data = event.data?.json() || {};
