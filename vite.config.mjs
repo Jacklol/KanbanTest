@@ -30,7 +30,7 @@ const aliases = {
 
 export default defineConfig({
   root: './',
-  base: './',
+  base: '/',
   publicDir: 'public',
   build: {
     assetsDir: 'assets',
