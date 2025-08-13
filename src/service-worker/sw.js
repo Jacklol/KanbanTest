@@ -28,6 +28,11 @@ registerRoute(
   })
 );
 
+self.addEventListener('fetch', event => {
+  // eslint-disable-next-line no-console
+  console.log('[SW FETCH]', event.request.url, event.request.destination, event.request.mode);
+});
+
 // runtime caching для SVG иконок через NetworkFirst
 registerRoute(
   ({ url }) => url.pathname.startsWith('/icons/') && url.pathname.endsWith('.svg'),
