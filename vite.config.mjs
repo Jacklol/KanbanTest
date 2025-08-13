@@ -83,7 +83,9 @@ export default defineConfig({
     svgr(),
     VitePWA({
       registerType: 'autoUpdate',
-      strategies: 'generateSW',
+      strategies: 'injectManifest',
+      srcDir: 'src/service-worker',
+      filename: 'sw.js',
       devOptions: {
         enabled: true,
         type: 'module',
@@ -113,17 +115,10 @@ export default defineConfig({
         background_color: '#ffffff',
         display: 'standalone',
       },
-      workbox: {
-        cacheId: `my-app-${Date.now()}`,
-        maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
+      // These options control how files are discovered and injected into the precache manifest
+      injectManifest: {
         globPatterns: ['**/*.{css,html,png,svg,ico,woff2}'],
-        skipWaiting: true,
-        clientsClaim: true,
-        cleanupOutdatedCaches: true,
-        navigateFallbackDenylist: [
-          /\/assets\//,
-          /.*\.(?:js|css|map|json|png|jpg|jpeg|svg|webp|ico|woff|woff2)$/
-        ],
+        maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
       },
       injectRegister: 'auto',
       selfDestroying: false,
