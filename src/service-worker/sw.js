@@ -71,3 +71,9 @@ self.addEventListener('pushsubscriptionchange', event => {
     })()
   );
 });
+
+self.addEventListener('message', e => {
+  if (e && e.data === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
