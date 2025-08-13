@@ -1,21 +1,13 @@
 /* eslint-disable no-undef */
+import { clientsClaim } from 'workbox-core';
 import { ExpirationPlugin } from 'workbox-expiration';
 import { createHandlerBoundToURL, precacheAndRoute } from 'workbox-precaching';
 import { registerRoute } from 'workbox-routing';
 import { NetworkFirst } from 'workbox-strategies';
 
-// precache статические файлы
-precacheAndRoute(self.__WB_MANIFEST);
+clientsClaim();
 
-// runtime caching для всех скриптов через NetworkFirst
-registerRoute(
-  ({ request }) => request.destination === 'script',
-  new NetworkFirst({
-    cacheName: 'runtime-js',
-    networkTimeoutSeconds: 10,
-    plugins: [new ExpirationPlugin({ maxEntries: 50, maxAgeSeconds: 7 * 24 * 60 * 60 })],
-  })
-);
+precacheAndRoute(self.__WB_MANIFEST);
 
 registerRoute(
   ({ url }) =>
@@ -44,6 +36,20 @@ registerRoute(({ request }) => request.mode === 'navigate', handler);
 
 // skipWaiting через сообщение
 let skipWaitingCalled = false;
+let reloaded = false;
+
+self.addEventListener('controllerchange', () => {
+  if (reloaded) return;
+  reloaded = true;
+  setTimeout(
+    () =>
+      self.clients
+        .matchAll({ type: 'window', includeUncontrolled: true })
+        .then(list => list.forEach(c => c.navigate(c.url))),
+    100
+  );
+});
+
 self.addEventListener('message', async event => {
   if (event.data === 'skipWaiting' && !skipWaitingCalled) {
     skipWaitingCalled = true;

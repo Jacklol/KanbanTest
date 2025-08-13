@@ -119,6 +119,8 @@ export default defineConfig({
         globPatterns: ['**/*.{css,html,png,svg,ico,woff2}'],
         skipWaiting: true,
         clientsClaim: true,
+        cleanupOutdatedCaches: true,
+        navigateFallbackDenylist: [/^\/assets\//],
       },
       injectRegister: 'auto',
       selfDestroying: false,
