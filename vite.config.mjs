@@ -116,7 +116,7 @@ export default defineConfig({
       workbox: {
         cacheId: `my-app-${Date.now()}`,
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
-        globPatterns: ['**/*.{css,html,png,webp,svg,ico,woff2}'],
+        globPatterns: ['**/*.{css,html,png,svg,ico,woff2}'],
         skipWaiting: true,
         clientsClaim: true,
       },
