@@ -88,7 +88,7 @@ export default defineConfig({
       filename: 'sw.js',
       devOptions: {
         enabled: true,
-        type: 'module',
+        type: 'classic',
       },
       manifest: {
         name: 'dev.booking.fishing',
