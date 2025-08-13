@@ -68,7 +68,7 @@ export default defineConfig({
     {
       name: 'treat-js-files-as-jsx',
       async transform(code, id) {
-        if (!/src\/.*\.js$/.test(id)) return null;
+        if (!/src\/.*\.js$/.test(id) || /src\/service-worker\/.+\.js$/.test(id)) return null;
         return transformWithEsbuild(code, id, {
           loader: 'jsx',
           jsx: 'automatic',
@@ -116,7 +116,7 @@ export default defineConfig({
         display: 'standalone',
       },
       injectManifest: {
-        globPatterns: ['**/*.{html,css,js,svg,ico,woff2,png}'],
+        globPatterns: ['**/*.{html,css,svg,ico,woff2,png}'],
         globIgnores: ['**/assets/images/payments/**', '**/*.map', '**/api/**'],
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
       },
