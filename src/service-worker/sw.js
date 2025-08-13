@@ -2,12 +2,12 @@
 import { ExpirationPlugin } from 'workbox-expiration';
 import { createHandlerBoundToURL, precacheAndRoute } from 'workbox-precaching';
 import { registerRoute } from 'workbox-routing';
-import { CacheFirst, NetworkFirst } from 'workbox-strategies';
+import { NetworkFirst } from 'workbox-strategies';
 
 // precache статические файлы
 precacheAndRoute(self.__WB_MANIFEST);
 
-// runtime caching для динамических JS чанков
+// runtime caching для всех скриптов через NetworkFirst
 registerRoute(
   ({ request }) => request.destination === 'script',
   new NetworkFirst({
@@ -17,20 +17,22 @@ registerRoute(
   })
 );
 
-// runtime caching для изображений (ads, payments и др.)
+// runtime caching для изображений через NetworkFirst
 registerRoute(
   ({ request }) => request.destination === 'image',
-  new CacheFirst({
+  new NetworkFirst({
     cacheName: 'runtime-images',
+    networkTimeoutSeconds: 10,
     plugins: [new ExpirationPlugin({ maxEntries: 300, maxAgeSeconds: 30 * 24 * 60 * 60 })],
   })
 );
 
-// runtime caching для SVG иконок
+// runtime caching для SVG иконок через NetworkFirst
 registerRoute(
   ({ url }) => url.pathname.startsWith('/icons/') && url.pathname.endsWith('.svg'),
-  new CacheFirst({
+  new NetworkFirst({
     cacheName: 'icons-runtime-cache',
+    networkTimeoutSeconds: 10,
     plugins: [new ExpirationPlugin({ maxEntries: 300, maxAgeSeconds: 30 * 24 * 60 * 60 })],
   })
 );
@@ -38,6 +40,8 @@ registerRoute(
 // catch-all для SPA
 const handler = createHandlerBoundToURL('/index.html');
 registerRoute(({ request }) => request.mode === 'navigate', handler);
+
+// skipWaiting через сообщение
 let skipWaitingCalled = false;
 self.addEventListener('message', async event => {
   if (event.data === 'skipWaiting' && !skipWaitingCalled) {
@@ -45,7 +49,6 @@ self.addEventListener('message', async event => {
     await self.skipWaiting();
   }
 });
-
 self.addEventListener('push', event => {
   const data = event.data?.json() || {};
 
