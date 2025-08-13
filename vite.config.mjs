@@ -88,7 +88,7 @@ export default defineConfig({
       filename: 'sw.js',
       devOptions: {
         enabled: true,
-        type: 'classic',
+        type: 'module',
       },
       manifest: {
         name: 'dev.booking.fishing',
@@ -115,13 +115,11 @@ export default defineConfig({
         background_color: '#ffffff',
         display: 'standalone',
       },
-      // These options control how files are discovered and injected into the precache manifest
       injectManifest: {
         globPatterns: ['**/*.{html,css,js,svg,ico,woff2,png}'],
         globIgnores: ['**/assets/images/payments/**', '**/*.map', '**/api/**'],
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
       },
-      injectRegister: 'script',
     }),
   ],
 
