@@ -40,9 +40,9 @@ export default defineConfig({
     sourcemap: true,
     rollupOptions: {
       output: {
-        entryFileNames: '[name].[hash].js',
-        chunkFileNames: '[name].[hash].js',
-        assetFileNames: '[name].[hash].[ext]',
+        entryFileNames: 'assets/[name].[hash].js',
+        chunkFileNames: 'assets/[name].[hash].js',
+        assetFileNames: 'assets/[name].[hash].[ext]',
       },
     },
   },
@@ -120,7 +120,10 @@ export default defineConfig({
         skipWaiting: true,
         clientsClaim: true,
         cleanupOutdatedCaches: true,
-        navigateFallbackDenylist: [/^\/assets\//],
+        navigateFallbackDenylist: [
+          /\/assets\//,
+          /.*\.(?:js|css|map|json|png|jpg|jpeg|svg|webp|ico|woff|woff2)$/
+        ],
       },
       injectRegister: 'auto',
       selfDestroying: false,

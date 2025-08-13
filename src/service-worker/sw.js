@@ -20,7 +20,6 @@ registerRoute(
   })
 );
 
-// runtime caching для SVG иконок через NetworkFirst
 registerRoute(
   ({ url }) => url.pathname.startsWith('/icons/') && url.pathname.endsWith('.svg'),
   new NetworkFirst({
@@ -30,11 +29,9 @@ registerRoute(
   })
 );
 
-// catch-all для SPA
 const handler = createHandlerBoundToURL('/index.html');
 registerRoute(({ request }) => request.mode === 'navigate', handler);
 
-// skipWaiting через сообщение
 let skipWaitingCalled = false;
 let reloaded = false;
 
