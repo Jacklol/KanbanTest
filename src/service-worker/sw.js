@@ -17,13 +17,15 @@ registerRoute(
   })
 );
 
-// runtime caching для изображений через NetworkFirst
 registerRoute(
-  ({ request }) => request.destination === 'image',
+  ({ url }) => {
+    url.pathname.startsWith('/assets/clock/') ||
+      url.pathname.startsWith('/assets/images/') ||
+      url.pathname.startsWith('/assets/reservation-feature-list/');
+  },
   new NetworkFirst({
     cacheName: 'runtime-images',
     networkTimeoutSeconds: 10,
-    plugins: [new ExpirationPlugin({ maxEntries: 300, maxAgeSeconds: 30 * 24 * 60 * 60 })],
   })
 );
 
