@@ -1,60 +1,8 @@
 /* eslint-disable no-undef */
-import { ExpirationPlugin } from 'workbox-expiration';
-import { createHandlerBoundToURL, precacheAndRoute } from 'workbox-precaching';
-import { registerRoute } from 'workbox-routing';
-import { NetworkFirst } from 'workbox-strategies';
+import { precacheAndRoute } from 'workbox-precaching';
 
-// precache статические файлы
 precacheAndRoute(self.__WB_MANIFEST);
 
-// runtime caching для всех скриптов через NetworkFirst
-registerRoute(
-  ({ request }) => request.destination === 'script',
-  new NetworkFirst({
-    cacheName: 'runtime-js',
-    networkTimeoutSeconds: 10,
-    plugins: [new ExpirationPlugin({ maxEntries: 50, maxAgeSeconds: 7 * 24 * 60 * 60 })],
-  })
-);
-
-registerRoute(
-  ({ url }) =>
-    url.pathname.startsWith('/assets/clock/') ||
-    url.pathname.startsWith('/assets/images/') ||
-    url.pathname.startsWith('/assets/reservation-feature-list/'),
-  new NetworkFirst({
-    cacheName: 'runtime-images',
-    networkTimeoutSeconds: 10,
-  })
-);
-
-self.addEventListener('fetch', event => {
-  // eslint-disable-next-line no-console
-  console.log('[SW FETCH]', event.request.url, event.request.destination, event.request.mode);
-});
-
-// runtime caching для SVG иконок через NetworkFirst
-registerRoute(
-  ({ url }) => url.pathname.startsWith('/icons/') && url.pathname.endsWith('.svg'),
-  new NetworkFirst({
-    cacheName: 'icons-runtime-cache',
-    networkTimeoutSeconds: 10,
-    plugins: [new ExpirationPlugin({ maxEntries: 300, maxAgeSeconds: 30 * 24 * 60 * 60 })],
-  })
-);
-
-// catch-all для SPA
-const handler = createHandlerBoundToURL('/index.html');
-registerRoute(({ request }) => request.mode === 'navigate', handler);
-
-// skipWaiting через сообщение
-let skipWaitingCalled = false;
-self.addEventListener('message', async event => {
-  if (event.data === 'skipWaiting' && !skipWaitingCalled) {
-    skipWaitingCalled = true;
-    await self.skipWaiting();
-  }
-});
 self.addEventListener('push', event => {
   const data = event.data?.json() || {};
 
