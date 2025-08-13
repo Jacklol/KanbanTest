@@ -116,8 +116,8 @@ export default defineConfig({
         display: 'standalone',
       },
       injectManifest: {
-        globPatterns: ['**/*.{html,css,ico,woff2}'],
-        globIgnores: ['**/assets/images/payments/**', '**/*.map', '**/api/**'],
+        globPatterns: ['**/*.{html,css,ico,woff2,png,svg,jpg,jpeg,webp}'],
+        globIgnores: ['**/*.map', '**/api/**'],
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
       },
       injectRegister: 'script',
