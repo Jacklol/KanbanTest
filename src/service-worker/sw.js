@@ -1,18 +1,13 @@
-/* eslint-disable import/no-unresolved */
-/* eslint-disable import/no-extraneous-dependencies */
 /* eslint-disable no-undef */
-import { clientsClaim } from 'workbox-core';
 import { ExpirationPlugin } from 'workbox-expiration';
-import { precacheAndRoute } from 'workbox-precaching';
+import { createHandlerBoundToURL, precacheAndRoute } from 'workbox-precaching';
 import { registerRoute } from 'workbox-routing';
 import { CacheFirst, NetworkFirst } from 'workbox-strategies';
 
-self.skipWaiting();
-
+// precache статические файлы
 precacheAndRoute(self.__WB_MANIFEST);
 
-clientsClaim();
-
+// runtime caching для динамических JS чанков
 registerRoute(
   ({ request }) => request.destination === 'script',
   new NetworkFirst({
@@ -22,50 +17,27 @@ registerRoute(
   })
 );
 
-registerRoute(
-  ({ url }) => url.pathname.startsWith('/icons/') && url.pathname.endsWith('.svg'),
-  new CacheFirst({
-    cacheName: 'icons-runtime-cache',
-    plugins: [
-      new ExpirationPlugin({
-        maxEntries: 300,
-        maxAgeSeconds: 30 * 24 * 60 * 60,
-      }),
-    ],
-  })
-);
-
+// runtime caching для изображений (ads, payments и др.)
 registerRoute(
   ({ request }) => request.destination === 'image',
   new CacheFirst({
     cacheName: 'runtime-images',
-    plugins: [
-      new ExpirationPlugin({
-        maxEntries: 200,
-        maxAgeSeconds: 30 * 24 * 60 * 60,
-      }),
-    ],
+    plugins: [new ExpirationPlugin({ maxEntries: 300, maxAgeSeconds: 30 * 24 * 60 * 60 })],
   })
 );
 
+// runtime caching для SVG иконок
 registerRoute(
-  ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/api/'),
-  new NetworkFirst({
-    cacheName: 'runtime-api',
-    networkTimeoutSeconds: 10,
-    plugins: [
-      new ExpirationPlugin({
-        maxEntries: 50,
-        maxAgeSeconds: 5 * 60,
-      }),
-    ],
+  ({ url }) => url.pathname.startsWith('/icons/') && url.pathname.endsWith('.svg'),
+  new CacheFirst({
+    cacheName: 'icons-runtime-cache',
+    plugins: [new ExpirationPlugin({ maxEntries: 300, maxAgeSeconds: 30 * 24 * 60 * 60 })],
   })
 );
 
-self.addEventListener('activate', event => {
-  event.waitUntil(clients.claim());
-});
-
+// catch-all для SPA
+const handler = createHandlerBoundToURL('/index.html');
+registerRoute(({ request }) => request.mode === 'navigate', handler);
 let skipWaitingCalled = false;
 self.addEventListener('message', async event => {
   if (event.data === 'skipWaiting' && !skipWaitingCalled) {
