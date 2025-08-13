@@ -120,6 +120,7 @@ export default defineConfig({
         globIgnores: ['**/assets/images/payments/**', '**/*.map', '**/api/**'],
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
       },
+      injectRegister: 'script',
     }),
   ],
 
