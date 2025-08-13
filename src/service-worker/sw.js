@@ -22,7 +22,7 @@ registerRoute(
   })
 );
 
-egisterRoute(
+registerRoute(
   ({ request }) => ['style', 'script', 'font'].includes(request.destination),
   new StaleWhileRevalidate({ cacheName: 'runtime-assets' })
 );
