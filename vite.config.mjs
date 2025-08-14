@@ -116,7 +116,7 @@ export default defineConfig({
         display: 'standalone',
       },
       injectManifest: {
-        globPatterns: ['**/*.{html,css,ico,woff2,png,svg,jpg,jpeg,webp}'],
+        globPatterns: ['**/*.{css,ico,woff2,png,svg,jpg,jpeg,webp}'],
         globIgnores: ['**/*.map', '**/api/**'],
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
       },
