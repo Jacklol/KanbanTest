@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 
+import { sortBySmartNumber } from '@/new-architecture/object/components/object-offers-modal/components/object-offers-sectors/object-offers-sectors';
+
 // eslint-disable-next-line import/no-cycle
 import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
@@ -78,7 +80,7 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
         </p>
       </div>
       <div className="flex flex-wrap" style={{ gap: px(10), marginBottom: px(19) }}>
-        {sectors?.map(item => (
+        {sectors?.sort(sortBySmartNumber).map(item => (
           <Sector
             locations={locations}
             selectedLocationId={selectedLocationId}

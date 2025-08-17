@@ -290,7 +290,7 @@ export const PresentCardPage = () => {
               value: card?.name,
             },
             {
-              id: 2,
+              id: 3,
               title: { label: 'Вид карты' },
               value: card?.cardType
                 ? `${
@@ -301,6 +301,11 @@ export const PresentCardPage = () => {
                         : 'Льготная'
                   }`
                 : '',
+            },
+            {
+              id: 4,
+              title: { label: 'Применение для (число Гостей)' },
+              value: card?.people === -1 ? '1+' : card?.people,
             },
           ]}
           clickable

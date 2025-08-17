@@ -16,7 +16,7 @@ export const Cookie = () => {
     } else {
       setTimeout(() => setCookieModal(true), 5000);
     }
-  }, []);
+  }, [cookies.fishingCookies]);
 
   const handleAcceptCookie = () => {
     setCookie('fishingCookies', 'accepted', { maxAge: 31_536_000_000, path: '/' });
@@ -36,7 +36,7 @@ export const Cookie = () => {
             left: px(15),
             bottom: px(28),
             padding: `${px(6)} ${px(10)}`,
-            zIndex: 50,
+            zIndex: 51,
           }}
         >
           <p style={{ fontSize: px(10), lineHeight: px(14), fontWeight: 400, width: px(219) }}>

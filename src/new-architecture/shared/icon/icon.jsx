@@ -134,6 +134,7 @@ import feedbackBooking from './icons/feedback-booking.svg?react';
 import feedbackStarBorder from './icons/feedback-star-border.svg?react';
 import feedbackStarFill from './icons/feedback-star-fill.svg?react';
 import feedbackStarGreen from './icons/feedback-star-green.svg?react';
+import dots from './icons/dots.svg?react';
 import filter from './icons/filter.svg?react';
 import finance from './icons/finance.svg?react';
 import finger from './icons/finger.svg?react';
@@ -347,6 +348,7 @@ const sprite = {
   [TypesIcon.BIGBASKET]: bigBasket,
   [TypesIcon.PASSPORT]: passport,
   [TypesIcon.DOCUMENT]: document,
+  [TypesIcon.DOTS]: dots,
   [TypesIcon.HOME]: home,
   [TypesIcon.STATS]: stats,
   [TypesIcon.GAMES]: games,

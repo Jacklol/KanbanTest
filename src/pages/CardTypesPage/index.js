@@ -185,6 +185,14 @@ export const CardsTypesPage = () => {
                       },
                       {
                         id: 4,
+                        title: { label: 'Применение для (число Гостей)' },
+                        value:
+                          sortedCards?.[activeIndex]?.people === -1
+                            ? '1+'
+                            : sortedCards?.[activeIndex]?.people,
+                      },
+                      {
+                        id: 5,
                         title: { label: 'Условия получения' },
                         value: sortedCards?.[activeIndex]?.receiptConditions,
                       },

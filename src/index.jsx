@@ -8,19 +8,14 @@ import { registerSW } from 'virtual:pwa-register';
 import { App } from './app';
 
 registerSW({
-  onRegistered(registration) {
-    if (registration) {
-      setInterval(
-        () => {
-          registration.update();
-        },
-        60 * 60 * 1000,
-      );
-    }
-  },
   immediate: true,
+  onRegistered(swReg) {
+    console.log('SW зарегистрирован', swReg);
+  },
+  onRegisterError(error) {
+    console.error('Ошибка регистрации SW', error);
+  },
 });
-
 const root = ReactDOM.createRoot(document.querySelector('#root'));
 root.render(
   <React.StrictMode>

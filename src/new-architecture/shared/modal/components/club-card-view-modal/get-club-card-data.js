@@ -30,5 +30,6 @@ export const getClubCardData = (cardHolderId, data, attachmentTypes) => {
     deletedAt: cardHolderId?.deletedAt || data?.card?.deletedAt,
     status: cardHolderId?.status || data?.status,
     contacts: cardData?.event?.EventContact,
+    people: cardData?.people,
   };
 };

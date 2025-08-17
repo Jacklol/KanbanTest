@@ -39,6 +39,7 @@ export const NotificationTypeInviteRequest = ({
         ? `Номер пластиковой карты:\n №${formatCreditCardNumber(item?.body?.holderPlastic)}`
         : '',
       holderProfileId: item?.body?.holderProfileId ? `ID: ${item?.body?.holderProfileId}` : '',
+      people: `Применение для (число Гостей): ${item?.body?.people === -1 ? '1+' : item?.body?.people}`,
     }),
     [item],
   );
@@ -52,6 +53,7 @@ export const NotificationTypeInviteRequest = ({
         <p className="w-full break-words">{notificationMessage?.cardType}</p>
         <p className="w-full break-words">{notificationMessage?.cardStatus}</p>
         <p className="w-full break-words">{notificationMessage?.cardActiveDate}</p>
+        <p className="w-full break-words">{notificationMessage?.people}</p>
       </div>
       <div className="flex w-full flex-col items-start justify-start">
         <h4 className="font-[400]">От кого запрос:</h4>

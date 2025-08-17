@@ -1,4 +1,13 @@
 export { addNotification } from './add-notification';
 export { addNotificationEvent } from './add-notification-event';
+export { addNotificationSubscribe } from './add-notification-subscribe';
+export { disableDevicePushNotifications } from './disable-device-push-notifications';
+export { disablePushNotifications } from './disable-push-notifications';
+export { enableDevicePushNotifications } from './enable-device-push-notifications';
+export { enablePushNotifications } from './enable-push-notifications';
 export { getNotification } from './get-notification';
 export { getNotificationCount } from './get-notification-count';
+export { getNotificationsDevices } from './get-notifications-devices';
+export { getNotificationsTime } from './get-notifications-time';
+export { getVapidPublicKey } from './get-vapid-public-key';
+export { updateNotificationsTime } from './update-notifications-time';

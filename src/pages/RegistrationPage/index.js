@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { UAParser } from 'ua-parser-js';
+
+import { ensureNotificationsDevices } from '@/new-architecture/utils/ensure-notifications-devices';
 
 import { signUp, signUpCodeRefresh, verify } from '../../actions/auth';
 import { Button, Input, Main } from '../../components';
@@ -25,6 +28,8 @@ export const RegistrationPage = () => {
   const [rulesAndConditionsOpen, setRulesAndConditionsOpen] = useState(false);
   const minutes = Math.floor(time / 60);
   const seconds = time % 60;
+  const parser = new UAParser();
+  const { browser, os } = parser.getResult();
 
   const handleChangePhone = event => {
     const input = event.target.value.replaceAll(/\D/g, '');
@@ -41,6 +46,9 @@ export const RegistrationPage = () => {
         const { payload } = await dispatch(
           verify({ phone: `+${phone.replaceAll(/\D/g, '')}`, code }),
         );
+        if (payload?.status === 201) {
+          ensureNotificationsDevices();
+        }
       } else {
         const { payload } = await dispatch(
           signUp({ phone: `+${phone.replaceAll(/\D/g, '')}`, name }),

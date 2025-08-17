@@ -10,10 +10,10 @@ import { PersistGate } from 'redux-persist/integration/react';
 
 import { Cookie } from './components';
 import { Modals } from './components/modals';
+import PushModal from './components/push';
 
 export const App = () => {
   const persistor = persistStore(store);
-
   return (
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
@@ -22,6 +22,7 @@ export const App = () => {
             <Router />
             <Modals />
             <Cookie />
+            <PushModal />
           </CookiesProvider>
         </BrowserRouter>
         <ToastContainer />

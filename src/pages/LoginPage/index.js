@@ -4,6 +4,8 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+import { ensureNotificationsDevices } from '@/new-architecture/utils/ensure-notifications-devices';
+
 import { addActiveType, clearActiveId, loginEnd, loginStart } from '../../actions/auth';
 import { Button, Input, Main } from '../../components';
 import { PhoneInput } from '../../components/phoneInput';
@@ -63,6 +65,7 @@ export const LoginPage = () => {
         loginEnd({ phone: `+${phone.replaceAll(/\D/g, '')}`, code }),
       );
       if (payload?.status === 201) {
+        ensureNotificationsDevices();
         navigate('/');
       }
       setIsSendPhone(false);

@@ -31,6 +31,8 @@ export const Access = ({ locationCategory }) => {
     updateFunction: updateProfile,
   } = useProfile();
 
+  console.log('locations', locations);
+
   const selectedLocation = useMemo(
     () => locations?.find(location => location.id === selectedLocationId) || locations[0],
     [locations, selectedLocationId],
@@ -189,7 +191,7 @@ export const Access = ({ locationCategory }) => {
               <Checkbox
                 checked={type === 'FISHING'}
                 onChange={() => {
-                  if (locations?.filter(l => l?.type === 'FISHING')?.length > 0) {
+                  if (locations?.filter(l => l?.type === 'FISHING' && l.isVisible)?.length > 0) {
                     setType('FISHING');
                     setProfile({
                       selectedLocationId: locations?.find(l => l?.type === 'FISHING')?.id,
@@ -374,10 +376,12 @@ export const Access = ({ locationCategory }) => {
               <Checkbox
                 checked={type === 'SERVICE'}
                 onChange={() => {
-                  setType('SERVICE');
-                  setProfile({
-                    selectedLocationId: locations?.find(l => l?.type === 'SERVICE')?.id,
-                  });
+                  if (locations?.filter(l => l?.type === 'SERVICE' && l.isVisible)?.length > 0) {
+                    setType('SERVICE');
+                    setProfile({
+                      selectedLocationId: locations?.find(l => l?.type === 'SERVICE')?.id,
+                    });
+                  }
                 }}
               />
             </div>
@@ -423,7 +427,11 @@ export const Access = ({ locationCategory }) => {
           <Dropdown
             visibleItemsCount={2}
             key={selectedLocationId}
-            items={locations?.map(({ name: label, id: value }) => ({ label, value }))}
+            items={locations?.map(({ name: label, id: value, isVisible }) => ({
+              label,
+              value,
+              isVisible,
+            }))}
             // eslint-disable-next-line unicorn/consistent-destructuring
             value={selectedLocation?.id}
             onChange={id => {

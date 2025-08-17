@@ -14,6 +14,8 @@ import { CircleButton, Icon, Picker } from '../../../shared';
 import { px } from '../../../utils';
 import { CheckoutTime, ReservationStatus } from '../../constants/types';
 import { useBooking } from '../../hooks';
+import { authActiveIdSelector, authActiveType } from '@/selectors/auth';
+import { profileByIdSelector, profileSelector } from '@/selectors/profile';
 
 const NOTIFICATION_TEXT = {
   CANCEL: 'ОТМЕНА ЗАЕЗДА',
@@ -45,6 +47,21 @@ export const ReservationStatusCard = ({ reserve }) => {
     data: { activeType, object },
     updateFunction: updateBookingFunc,
   } = useBooking();
+
+  const type = useSelector(authActiveType);
+  const profile = useSelector(
+    type === 'administeredProfile' ? profileByIdSelector : profileSelector,
+  );
+
+  const selectorId = useSelector(authActiveIdSelector);
+  const authId = selectorId === 100_000_000 ? profile?.id : selectorId;
+
+  const isObjectOwnerOrAdmin =
+    object?.EventAdmin.some(admin => admin?.id === authId) ||
+    object?.id === authId ||
+    object?.createdById === authId;
+
+  console.log('isObjectOwnerOrAdmin', isObjectOwnerOrAdmin);
 
   const isReservationStarted = currentTime > startTime;
   const hoursUntil = useMemo(
@@ -92,8 +109,10 @@ export const ReservationStatusCard = ({ reserve }) => {
     return minutes <= bookingDuration;
   });
 
-  const navigateToObjectReviewHandler = () =>
+  const navigateToObjectReviewHandler = () => {
+    if (isObjectOwnerOrAdmin) return;
     navigate(`/object-feedback/${object?.id}`, { state: { eventId: object?.id } });
+  };
 
   const renderPastSection = () => (
     <>

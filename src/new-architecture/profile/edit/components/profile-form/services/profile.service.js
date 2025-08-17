@@ -67,26 +67,21 @@ const updateProfileData = async (id, fields) => {
     name: fields?.name,
     surname: fields?.surname,
     country: fields?.country,
+    birthDate: fields?.birthDate,
+    region: fields?.region,
+    district: fields?.district,
     town: fields?.town,
     id,
   });
   await updateProfileApi({
-    phone: fields?.phone,
     id,
+    phone: fields?.phone,
   });
 };
 
 const handleAchievementData = async (oldField, fields, setFields, id) => {
   const { sportAchivments: oldSportAchivments } = oldField;
   const { sportAchivments: newSportAchivments } = fields;
-
-  console.log('oldSportAchivments', oldSportAchivments);
-  console.log('newSportAchivments', newSportAchivments);
-  console.log(
-    'oldSportAchivments?.image?.[0].src && !newSportAchivments?.image?.[0].src',
-    oldSportAchivments?.image?.[0].src,
-    !newSportAchivments?.image?.[0].src,
-  );
 
   if (oldSportAchivments?.image && !newSportAchivments?.image?.[0].src) {
     await deleteImage({ id: oldSportAchivments.imageId });

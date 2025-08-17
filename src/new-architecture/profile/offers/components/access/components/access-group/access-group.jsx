@@ -6,6 +6,7 @@ import { useProfile } from '../../../../../hooks';
 import { mapSectorToFields } from '../../../../helpers/sector.helpers';
 import { Sector } from '../../../fishing-menu/components';
 import { AccessSettings } from '../access-settings';
+import { sortBySmartNumber } from '@/new-architecture/object/components/object-offers-modal/components/object-offers-sectors/object-offers-sectors';
 
 export const AccessGroup = ({ data, sectors, type }) => {
   const {
@@ -52,7 +53,7 @@ export const AccessGroup = ({ data, sectors, type }) => {
         </p>
       </div>
       <div className="flex flex-wrap" style={{ gap: px(10), marginBottom: px(25) }}>
-        {sectors?.map(item => (
+        {sectors?.sort(sortBySmartNumber).map(item => (
           <Sector
             locations={locations}
             selectedLocationId={selectedLocationId}

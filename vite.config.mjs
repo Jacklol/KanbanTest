@@ -41,6 +41,13 @@ export default defineConfig({
     svgr(),
     VitePWA({
       registerType: 'autoUpdate',
+      strategies: 'injectManifest',
+      srcDir: 'src/service-worker',
+      filename: 'sw.js',
+      devOptions: {
+        enabled: true,
+        type: 'module',
+      },
       manifest: {
         name: 'booking.fishing',
         short_name: 'booking.fishing',
@@ -66,16 +73,15 @@ export default defineConfig({
         background_color: '#ffffff',
         display: 'standalone',
       },
-      // devOptions: {
-      //   enabled: true,
-      // },
-      workbox: {
-        cleanupOutdatedCaches: true,
-        clientsClaim: true,
-        skipWaiting: true,
+      injectManifest: {
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
-        globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2}'],
       },
+      // workbox: {
+      //   cleanupOutdatedCaches: true,
+      //   clientsClaim: true,
+      //   skipWaiting: true,
+      //   globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2}'],
+      // },
     }),
   ],
   optimizeDeps: {
@@ -86,6 +92,7 @@ export default defineConfig({
       },
     },
   },
+
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'src/'),

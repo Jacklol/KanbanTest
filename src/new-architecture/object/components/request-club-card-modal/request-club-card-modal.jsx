@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { cardHolderInvite } from '../../../../actions/card-holder/thunks';
-import { CustomAlert, ObjectDescriptionTextarea, TruncatedText } from '../../../../components';
+import { ObjectDescriptionTextarea, TruncatedText } from '../../../../components';
 import { FileUpload } from '../../../../components/file-upload';
 import { Button, Modal } from '../../../shared';
 import { capitalizeFirstLetter, px } from '../../../utils';
@@ -13,6 +13,7 @@ export const RequestClubCardModal = ({
   setShowAlert,
   title,
   data: { cardId: initialCardId, profileId: initialProfileId, activeDate },
+  onSubmit,
 }) => {
   const dispatch = useDispatch();
   const [selectedFiles, setSelectedFiles] = useState([]);
@@ -67,6 +68,7 @@ export const RequestClubCardModal = ({
         onClose();
         setShowAlert(true);
         setDisabledButtonSubmit(false);
+        onSubmit?.();
       }
     } catch (error) {
       setDisabledButtonSubmit(false);

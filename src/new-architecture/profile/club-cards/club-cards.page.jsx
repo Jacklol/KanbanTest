@@ -245,6 +245,17 @@ export const ClubCardsPage = () => {
                             ?.openUntill,
                         ),
                       },
+                      {
+                        id: 4,
+                        title: { label: 'Применение для (число Гостей)' },
+                        value:
+                          sortedCards?.filter(card => card.status !== 'INVITED')?.[activeIndex]
+                            ?.card?.people === -1
+                            ? '1+'
+                            : sortedCards?.filter(card => card.status !== 'INVITED')?.[activeIndex]
+                                ?.card?.people,
+                      },
+
                       /* {
                       id: 4,
                       title: { label: 'Условия получения' },
