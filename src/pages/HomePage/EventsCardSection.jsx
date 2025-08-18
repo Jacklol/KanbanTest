@@ -36,16 +36,16 @@ const EventsCardSection = () => {
       }}
     >
       <div className="container">
-        <img
-          src="/seven.webp"
-          style={{
-            width: px(173),
-            margin: '0 auto',
-            marginBottom: px(22),
-            marginTop: px(28),
-          }}
-          alt="Великолепный семёрка"
-        />
+        {/*<img*/}
+        {/*  src="/seven.webp"*/}
+        {/*  style={{*/}
+        {/*    width: px(173),*/}
+        {/*    margin: '0 auto',*/}
+        {/*    marginBottom: px(22),*/}
+        {/*    marginTop: px(28),*/}
+        {/*  }}*/}
+        {/*  alt="Великолепный семёрка"*/}
+        {/*/>*/}
         <div className="row">
           <EventsCards
             cards={allCards?.sort((a, b) => {
