@@ -51,8 +51,8 @@ const addReservationIfTodayTariffEnded = (
       const reservationForToday = {
         id: selectedSector?.id,
         sector: selectedSector.number,
-        startDate: tariffStartPeriod.toString(),
-        endDate: tariffEndPeriod.toString(),
+        startDate: tariffStartPeriod.toISOString(),
+        endDate: tariffEndPeriod.toISOString(),
         type: ReservationsTypes.DEFAULT,
       };
       const newReservations = [...reservations];
@@ -67,8 +67,9 @@ const parseReservationsForCorrectTimezone = (reservations, timeZone) =>
   reservations?.map(reservation => {
     const { startDate, endDate } = reservation;
     if (startDate && endDate) {
-      const parsedStartDate = toZonedTime(startDate, timeZone).toString();
-      const parsedEndDate = toZonedTime(endDate, timeZone).toString();
+      const parsedStartDate = toZonedTime(startDate, timeZone).toISOString();
+      const parsedEndDate = toZonedTime(endDate, timeZone).toISOString();
+
       return {
         ...reservation,
         startDate: parsedStartDate,
@@ -108,8 +109,8 @@ const addGapForHourTariff = (reservations, currentTariff) => {
         const newEndDate = set(endDate, { hours: newEndHour });
         return {
           ...reservation,
-          startDate: newStartDate.toString(),
-          endDate: newEndDate.toString(),
+          startDate: newStartDate.toISOString(),
+          endDate: newEndDate.toISOString(),
           subType: ReservationsSubTypes.HOUR,
         };
       }
@@ -142,16 +143,16 @@ const addReservationForSectorOpeningAndClosingAndBlock = (
         {
           id: sector?.id,
           sector: sector.number,
-          startDate: subDays(todayInObjectTime, 1).toString(),
-          endDate: subDays(parsedOpenStart, 1).toString(),
+          startDate: subDays(todayInObjectTime, 1).toISOString(),
+          endDate: subDays(parsedOpenStart, 1).toISOString(),
           type: ReservationsTypes.DEFAULT,
           subType: ReservationsSubTypes.START,
         },
         {
           id: sector?.id,
           sector: sector.number,
-          startDate: parsedOpenEnd.toString(),
-          endDate: addYears(todayInObjectTime, 3).toString(),
+          startDate: parsedOpenEnd.toISOString(),
+          endDate: addYears(todayInObjectTime, 3).toISOString(),
           type: ReservationsTypes.DEFAULT,
           subType: ReservationsSubTypes.END,
         }
@@ -161,8 +162,8 @@ const addReservationForSectorOpeningAndClosingAndBlock = (
       newReservations?.push({
         id: sector?.id,
         sector: sector.number,
-        startDate: parsedBlockStart.toString(),
-        endDate: parsedBlockEnd.toString(),
+        startDate: parsedBlockStart.toISOString(),
+        endDate: parsedBlockEnd.toISOString(),
         type: ReservationsTypes.DEFAULT,
         subType: ReservationsSubTypes.BLOCK,
       });

@@ -1,6 +1,7 @@
-export const parseMarkdown = async md => {
+import { marked } from 'marked';
+
+export const parseMarkdown = md => {
   if (!md) return { __html: '' };
-  const { marked } = await import('marked');
-  const result = marked?.parse(md);
-  return { __html: result };
+  const result = marked.parse(md ?? '');
+  return { __html: typeof result === 'string' ? result : String(result) };
 };

@@ -16,7 +16,9 @@ import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { profileSelector } from '../../selectors/profile';
 
 const UserAccount = () => {
-  const { showSearch, setShowSearch } = useContext(StateContext);
+  const stateCtx = useContext(StateContext);
+  const showSearch = stateCtx?.showSearch ?? false;
+  const setShowSearch = stateCtx?.setShowSearch ?? (() => {});
   const location = useLocation();
 
   const { pathname } = location;

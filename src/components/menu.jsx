@@ -574,7 +574,7 @@ export const Menu = ({ activeObjectId }) => {
           borderRadius: '50%',
         }}
         icon={{
-          type: TypesIcon.DOTSMORE,
+          type: TypesIcon.DOTS_MORE,
           viewBox: '0 0 28 6',
           width: px(28),
           height: px(6),

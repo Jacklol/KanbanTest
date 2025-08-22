@@ -123,7 +123,7 @@ const EventsCardSection = () => {
                   width={px(26.34)}
                   height={px(26.34)}
                   viewBox="0 0 26.34 26.34"
-                  currentColor={COLORS.white}
+                  fill={COLORS.white}
                 />
               </Button>
               <Button
@@ -144,7 +144,7 @@ const EventsCardSection = () => {
                 }}
               >
                 <Icon
-                  type={TypesIcon.COMPETITION}
+                  type={TypesIcon.TROPHY}
                   width={px(29.26)}
                   height={px(26.34)}
                   viewBox="0 0 29.26 26.34"

@@ -33,7 +33,8 @@ export const CookiesPage = () => {
       .then(d => {
         setData(d?.data?.[0]?.attributes?.content);
         setIsLoading(false);
-      });
+      })
+      .catch(console.error);
   }, []);
 
   return (

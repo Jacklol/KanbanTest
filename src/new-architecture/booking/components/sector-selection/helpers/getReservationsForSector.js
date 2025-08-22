@@ -1,4 +1,4 @@
-import { differenceInMinutes, parseISO } from 'date-fns';
+import { differenceInMinutes } from 'date-fns';
 
 import {
   addGapForHourTariff,
@@ -28,10 +28,7 @@ const getReservationsForSector = (
       item.status === ReservationStatus.START ||
       item.status === ReservationStatus.CONFIRMED ||
       (item.status === ReservationStatus.PENDING &&
-        differenceInMinutes(
-          Date.now(),
-          typeof item?.createdAt === 'string' ? parseISO(item.createdAt) : item.createdAt
-        ) <= 15)
+        differenceInMinutes(Date.now(), item.createdAt) <= 15)
     ) {
       return item?.sections?.some(section => section?.number === sector?.number);
     }
@@ -52,6 +49,7 @@ const getReservationsForSector = (
     sector,
     timeZone
   );
+
   currentReservations = addGapForHourTariff(currentReservations, selectedTariffType);
 
   currentReservations = addReservationForSectorOpeningAndClosingAndBlock(
@@ -97,10 +95,7 @@ const getReservationsForAllSelectedSectors = (
       item.status === ReservationStatus.START ||
       item.status === ReservationStatus.CONFIRMED ||
       (item.status === ReservationStatus.PENDING &&
-        differenceInMinutes(
-          Date.now(),
-          typeof item?.createdAt === 'string' ? parseISO(item.createdAt) : item.createdAt
-        ) <= 15)
+        differenceInMinutes(Date.now(), item.createdAt) <= 15)
     ) {
       return item?.sections?.some(section => allSectorsNumbers.has(section?.number));
     }

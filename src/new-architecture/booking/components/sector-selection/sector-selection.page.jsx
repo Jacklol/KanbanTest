@@ -971,9 +971,8 @@ export const SectorSelection = () => {
         ...(item?.isFreeZoneOrIsIce && {
           isFreeZoneOrIsIce: item?.isFreeZoneOrIsIce,
         }),
-        // slice (0, -1) is converting date to GMT+0
-        startDate: parseDate(item.startDate?.slice(0, -1)),
-        endDate: parseDate(item.endDate?.slice(0, -1)),
+        startDate: new Date(item.startDate),
+        endDate: new Date(item.endDate),
         isSportOrPausePage:
           pauseSportPageType === LocationTypes.SPORT || pauseSportPageType === LocationTypes.PAUSE,
         isSportOrPause:

@@ -456,6 +456,7 @@ export const Calendar = ({
       if (isDayDisabledBecauseNotAllowed(date, disabledDays)) {
         return true;
       }
+
       if (
         dayEvents.length === 1 &&
         dayEvents[0].isSportOrPause &&
@@ -482,6 +483,7 @@ export const Calendar = ({
           endTimeForHourTariff
         );
       }
+
       return false;
     },
     [
