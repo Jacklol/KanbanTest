@@ -319,7 +319,7 @@ export const BookableObject = () => {
     sertificateEconomyAmount,
     bfCardName,
     bfCardEconomyAmount,
-  } = reservationFromId || {};
+  } = reservationFromId || previewObjectData || {};
 
   const getFormattedDate = date => {
     const [day, dayNum, month] = format(date, 'EEEEEE dd MMM', { locale: ru }).split(' ');
@@ -819,8 +819,8 @@ export const BookableObject = () => {
               { title: 'Экономия (₽)', value: item.amount, color: 'white' },
               { title: item?.title, value: item.name, color: 'white' },
             ]
-              .filter(el => el.value && el.name)
-              .map(el => (
+              .filter(el => el.value)
+              .map((el, index) => (
                 <div key={el?.title ?? Math.random()}>
                   <h4
                     className="text-right font-light opacity-50"
@@ -837,6 +837,7 @@ export const BookableObject = () => {
                   <p
                     className="text-right font-light"
                     style={{
+                      textAlign: index === 0 ? 'left' : 'right',
                       fontSize: px(15),
                       marginBottom: px(13),
                       lineHeight: px(15),
