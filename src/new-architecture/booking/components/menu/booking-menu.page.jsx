@@ -244,7 +244,7 @@ export const BookingMenu = () => {
                       }}
                     >
                       <Icon
-                        type={TypesIcon.BOOking_P}
+                        type={TypesIcon.BOOKING_PULSE}
                         viewBox="0 0 19.74 47.13"
                         width={px(19.74)}
                         height={px(47.13)}

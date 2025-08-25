@@ -85,8 +85,8 @@ const ProfileStack = lazy(() =>
 );
 
 export const Router = () => (
-  <Suspense fallback={null}>
-    <StateProvider>
+  <StateProvider>
+    <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route
@@ -494,6 +494,6 @@ export const Router = () => (
         <GuideStack />
         <BookingStack />
       </Suspense>
-    </StateProvider>
-  </Suspense>
+    </Suspense>
+  </StateProvider>
 );
