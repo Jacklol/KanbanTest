@@ -18,13 +18,29 @@ const simulateMouseEvent = (type, elem) => {
 };
 
 const tryClick = ({ clientX, clientY, target }) => {
-  target.hidden = true;
-  const newEl = document.elementFromPoint(clientX, clientY);
-  setTimeout(() => {
-    target.hidden = false;
-  }, 100);
+  const el = target;
+  const prevPE = el.style.pointerEvents;
+  const prevVis = el.style.visibility;
 
-  simulateMouseEvent('click', newEl).focus();
+  // Temporarily disable hit-testing for the header without removing it from flow
+  el.style.pointerEvents = 'none';
+  // If you also need to hide it visually for the probe, uncomment the next line
+  // el.style.visibility = 'hidden';
+
+  const newEl = document.elementFromPoint(clientX, clientY);
+
+  // Restore styles on the next frame and dispatch a synthetic click safely
+  requestAnimationFrame(() => {
+    el.style.pointerEvents = prevPE || 'auto';
+    el.style.visibility = prevVis || '';
+
+    if (newEl) {
+      simulateMouseEvent('click', newEl);
+      if (typeof newEl.focus === 'function') {
+        newEl.focus();
+      }
+    }
+  });
 };
 
 export const DraggableModal = ({
@@ -59,16 +75,17 @@ export const DraggableModal = ({
     controls.start({ y: 0 });
 
     const element = document.querySelector(`#${id}`);
-    const onMouseUp = () => {
-      setTimeout(() => {
-        element.hidden = false;
-      }, 100);
+    const onPointerUp = () => {
+      if (element) {
+        element.style.pointerEvents = 'auto';
+        element.style.visibility = '';
+      }
     };
 
-    document.addEventListener('pointerup', onMouseUp);
+    document.addEventListener('pointerup', onPointerUp, { passive: true });
 
     return () => {
-      document.removeEventListener('pointerup', onMouseUp);
+      document.removeEventListener('pointerup', onPointerUp);
     };
   }, []);
 
@@ -111,12 +128,19 @@ export const DraggableModal = ({
         onPointerDown={e => {
           dragControls.start(e);
           if (e.pointerType === 'touch') {
-            e.target.hidden = true;
+            // Disable hit-testing during the gesture without removing from layout
+            e.currentTarget.style.pointerEvents = 'none';
+            // If you also need to hide it visually during the probe, uncomment:
+            // e.currentTarget.style.visibility = 'hidden';
           }
-
           prevMousePos.current = e.clientY;
         }}
         onPointerUp={e => {
+          // Restore header interactivity immediately on gesture end
+          e.currentTarget.style.pointerEvents = 'auto';
+          e.currentTarget.style.visibility = '';
+
+          // For small mouse moves treat as click-through probe
           if (Math.abs(prevMousePos.current - e.clientY) < 10 && e.pointerType === 'mouse') {
             tryClick(e);
           }
