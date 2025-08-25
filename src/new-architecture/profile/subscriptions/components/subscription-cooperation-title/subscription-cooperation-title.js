@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { px } from '../../../../utils';
 
 export const SubscriptionCooperationTitle = props => {

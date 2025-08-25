@@ -1,14 +1,8 @@
-/* eslint-disable no-shadow */
-/* eslint-disable sonarjs/no-identical-functions */
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 
 import { ObjectDescriptionTextarea } from '../../../../../../../../../components';
-import {
-  assistantData,
-  assistantDataWithZero,
-} from '../../../../../../../../../constants/Component/date-picker';
+import { assistantDataWithZero } from '../../../../../../../../../constants/Component/date-picker';
 import { TypesIcon } from '../../../../../../../../../types/TypesIcon';
-import { useDidMountEffect } from '../../../../../../../../hooks';
 import { Button, DynamicImageSlider } from '../../../../../../../../shared';
 import { CheckboxFieldGroup } from '../../../../../../../../shared/checkbox-field-group';
 import { capitalizeFirstLetter, px } from '../../../../../../../../utils';
@@ -96,7 +90,7 @@ export const FishingFields = ({ error, type }) => {
                 title: 'FREE ZONE',
                 data: {
                   freeZoneNumber: assistantDataWithZero?.assistant.map(mappedItem =>
-                    mappedItem.toString(),
+                    mappedItem.toString()
                   ),
                 },
                 value: {
@@ -113,7 +107,7 @@ export const FishingFields = ({ error, type }) => {
                 title: 'ЗИМНЯЯ СО ЛЬДА',
                 data: {
                   winterFromIceNumber: assistantDataWithZero?.assistant.map(mappedItem =>
-                    mappedItem.toString(),
+                    mappedItem.toString()
                   ),
                 },
                 value: {
@@ -208,7 +202,7 @@ export const FishingFields = ({ error, type }) => {
                 title: 'Вместимость',
                 data: {
                   capacityNumber: assistantDataWithZero?.assistant.map(mappedItem =>
-                    mappedItem.toString(),
+                    mappedItem.toString()
                   ),
                 },
                 value: {
@@ -241,7 +235,7 @@ export const FishingFields = ({ error, type }) => {
                 title: 'Спальное место',
                 data: {
                   sleepPlaces: assistantDataWithZero?.assistant.map(mappedItem =>
-                    mappedItem.toString(),
+                    mappedItem.toString()
                   ),
                 },
                 value: {

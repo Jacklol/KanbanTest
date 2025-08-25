@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useMemo, useState } from 'react';
+import { useLayoutEffect, useMemo, useState } from 'react';
 
 import { Checkbox } from '../../../components/checkbox';
 import { px } from '../../utils';
@@ -20,7 +20,7 @@ export const CheckboxField = ({
 
   const formattedPickerValue = useMemo(
     () => picker?.formatValue(picker?.value),
-    [picker?.value, picker?.formatValue],
+    [picker?.value, picker?.formatValue]
   );
 
   useLayoutEffect(() => {

@@ -1,4 +1,3 @@
-/* eslint-disable import/no-unresolved */
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import * as authApi from '@/api/competition';
@@ -11,5 +10,5 @@ export const transferCompetition = createAsyncThunk(
   createRequest({
     type: TRANSFER_COMPETITION,
     loader: data => authApi.transferCompetition(data),
-  }),
+  })
 );

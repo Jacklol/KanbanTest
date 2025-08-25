@@ -17,7 +17,7 @@ export { DatePicker } from './date-picker';
 export { DropdownList } from './dropdown-list';
 export { FeedbackComponent } from './feedback-component';
 export { FeedbackStar } from './feedback-star';
-export { Footer } from './footer';
+export { default as Footer } from './footer';
 export { FooterDropdown } from './footer-dropdown';
 export { FooterSlider } from './footer-slider';
 export { GuideCards } from './guide-cards';

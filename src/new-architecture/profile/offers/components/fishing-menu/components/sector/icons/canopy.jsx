@@ -1,5 +1,3 @@
-import React from 'react';
-
 export const CanopyIcon = ({ opacity = '0.5', ...props }) => (
   <svg viewBox="0 0 34.01 26.71" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
     <g clipPath="url(#clip0_4031_1887)">

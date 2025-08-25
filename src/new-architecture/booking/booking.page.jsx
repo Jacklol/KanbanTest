@@ -1,10 +1,9 @@
-/* eslint-disable unicorn/prefer-ternary */
 import './booking.page.scss';
 
 import { LoaderComponent } from '@components';
 import { isWithinInterval } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
 import { TypesIcon } from '../../types/TypesIcon';
@@ -43,7 +42,7 @@ export const BookingPage = () => {
       localStorage.setItem('filter_data', JSON.stringify(dataToSet));
       setBooking({ filterData: dataToSet });
     },
-    [filterData, setBooking],
+    [filterData, setBooking]
   );
 
   const arrayOfOffers = useMemo(() => {
@@ -62,7 +61,7 @@ export const BookingPage = () => {
     () =>
       locations?.find(item => item.type === 'FISHING' && item?.isVisible)?.id ||
       locations?.find(item => item.type === 'REST')?.id,
-    [locations],
+    [locations]
   );
 
   useEffect(() => {
@@ -84,7 +83,7 @@ export const BookingPage = () => {
       if (locationsFound?.allowanceSectionGroups.length > 0) {
         const isAllowance = locationsFound.sections.some(section => {
           const allowance = locationsFound.allowanceSectionGroups.find(
-            allowanceGroup => section.sectionAllowanceGroupId === allowanceGroup.id,
+            allowanceGroup => section.sectionAllowanceGroupId === allowanceGroup.id
           );
 
           const zonedToday = toZonedTime(new Date(), locationsFound.timeZone);
@@ -116,7 +115,6 @@ export const BookingPage = () => {
         if (!isAllowance) {
           return true;
         }
-        // eslint-disable-next-line no-else-return
       } else {
         return true;
       }
@@ -127,14 +125,13 @@ export const BookingPage = () => {
             locationsFound.type === LocationTypes.FISHING
               ? [rate.isCaught, rate.isHelp, rate.isWithNorm, rate.isWithoutNorm].includes(true) ||
                 rate.customRates.some(customRate => customRate.checked === true)
-              : !!rate.cost,
-          ),
+              : !!rate.cost
+          )
         );
         if (!isPrice) {
           return true;
         }
       } else {
-        // eslint-disable-next-line no-else-return
         return true;
       }
 
@@ -148,14 +145,13 @@ export const BookingPage = () => {
 
       return !locationsFound;
     },
-    [isUserOwnerObject],
+    [isUserOwnerObject]
   );
 
   const getButtonsOffers = () =>
     arrayOfOffers.map(el => {
       let locationsFound = null;
 
-      // eslint-disable-next-line no-restricted-syntax
       for (const location of locations || []) {
         if (!locationsFound && location.type === el.type) {
           locationsFound = location;
@@ -172,7 +168,6 @@ export const BookingPage = () => {
 
       const changeLocation = () => {
         if (!el.selected) {
-          // eslint-disable-next-line no-param-reassign
           el.selected = true;
           setBooking({ selectedLocationId: locationsFound?.id, pauseSportPageType: false });
         }
@@ -207,7 +202,6 @@ export const BookingPage = () => {
           el.type === LocationTypes.FISHING &&
           locations.find(item => item.id === selectedLocationId).type === LocationTypes.FISHING
         ) {
-          // eslint-disable-next-line no-param-reassign
           el.selected = true;
           moveToFilter();
 
@@ -222,7 +216,6 @@ export const BookingPage = () => {
           el.type === LocationTypes.FISHING &&
           locations.find(item => item.id === selectedLocationId).type === LocationTypes.FISHING
         ) {
-          // eslint-disable-next-line no-param-reassign
           el.selected = true;
           moveToFilter();
 
@@ -272,7 +265,6 @@ export const BookingPage = () => {
         navigate(`/booking/${object?.id}/sector-selection`);
       };
 
-      // eslint-disable-next-line sonarjs/no-identical-functions
       const pauseRestHandler = () => {
         setBooking({
           pauseSportPageType: LocationTypes.PAUSE,
@@ -284,9 +276,7 @@ export const BookingPage = () => {
 
       return (
         <button
-          // eslint-disable-next-line jsx-a11y/mouse-events-have-key-events
           onMouseOver={() => {
-            // eslint-disable-next-line no-param-reassign
             el.selected = false;
           }}
           key={el.name}
@@ -427,7 +417,7 @@ export const BookingPage = () => {
               style={{
                 opacity: '50%',
               }}
-              type={TypesIcon.SETTINGSBOOKING}
+              type={TypesIcon.SETTINGS_BOOKING}
               width={px(20)}
               height={px(19)}
               viewBox="0 0 20 19"

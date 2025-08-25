@@ -4,7 +4,6 @@ import { LoaderState } from '../../types/Loaders/LoaderState';
 
 export const createRequest =
   ({ loader, onSuccess, onFail, type, shouldUpdateLoader = true }) =>
-  // eslint-disable-next-line sonarjs/cognitive-complexity
   async (argument, thunkAPI) => {
     try {
       const { state: loaderState } = selectLoadersByName(type)(thunkAPI.getState()) || {};
@@ -21,7 +20,7 @@ export const createRequest =
       }
 
       return Promise.resolve(thunkAPI.fulfillWithValue(result)).then(
-        thunkAPI.dispatch(updateLoader(type, LoaderState.FULFILLED)),
+        thunkAPI.dispatch(updateLoader(type, LoaderState.FULFILLED))
       );
     } catch (error) {
       if (onFail) {
@@ -29,7 +28,7 @@ export const createRequest =
       }
 
       return Promise.reject(thunkAPI.rejectWithValue(error)).then(
-        thunkAPI.dispatch(updateLoader(type, LoaderState.REJECT)),
+        thunkAPI.dispatch(updateLoader(type, LoaderState.REJECT))
       );
     }
   };

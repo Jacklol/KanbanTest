@@ -1,13 +1,10 @@
-/* eslint-disable unicorn/no-array-for-each */
-/* eslint-disable no-await-in-loop */
-/* eslint-disable no-restricted-syntax */
-import isEqual from 'lodash/isEqual';
+import { isEqual } from '@/new-architecture/utils/lodash-functions';
 
 import { addAchievement as addAchievementApi } from '../../../../../../api/achievement';
 import { deleteImage } from '../../../../../../api/image';
 import {
   profilePassport as profilePassportApi,
-  profileSocials as profileSocualsApi,
+  profileSocials as profileSocialsApi,
   updateProfile as updateProfileApi,
 } from '../../../../../../api/profile';
 import { addRecommendation as addRecommendationApi } from '../../../../../../api/recommendation';
@@ -19,19 +16,14 @@ const updatePassportData = async (id, passportDetails) => {
   passportData.append('issuedBy', passportDetails?.issuedBy);
   passportData.append('divisionCode', passportDetails?.divisionCode);
   passportData.append('issueDate', passportDetails?.issueDate);
-  // if (passportDetails?.image) {
-  //   passportData.append('file', await urlToBlob(passportDetails.image));
-  // }
+
   await profilePassportApi({ data: passportData, id });
 };
 
-const updateAchievementData = async (id, sportAchivments) => {
+const updateAchievementData = async (id, sportAchievements) => {
   const achievementData = new FormData();
-  achievementData.append('club', sportAchivments?.club);
-  achievementData.append('team', sportAchivments?.team);
-  // if (sportAchivments?.image) {
-  //   achievementData.append('file', await urlToBlob(sportAchivments.image));
-  // }
+  achievementData.append('club', sportAchievements?.club);
+  achievementData.append('team', sportAchievements?.team);
   await addAchievementApi({ data: achievementData, id });
 };
 
@@ -51,7 +43,7 @@ const updateRecommendations = async (id, recommends) => {
 };
 
 const updateProfileSocials = async (id, socials) => {
-  await profileSocualsApi({
+  await profileSocialsApi({
     whatsappLink: socials?.whatsupLink,
     whatsappLinkVisible: socials?.whatsupLinkVisible,
     telegramLink: socials?.telegramLink,
@@ -80,11 +72,11 @@ const updateProfileData = async (id, fields) => {
 };
 
 const handleAchievementData = async (oldField, fields, setFields, id) => {
-  const { sportAchivments: oldSportAchivments } = oldField;
-  const { sportAchivments: newSportAchivments } = fields;
+  const { sportAchivments: oldSportAchievements } = oldField;
+  const { sportAchivments: newSportAchievements } = fields;
 
-  if (oldSportAchivments?.image && !newSportAchivments?.image?.[0].src) {
-    await deleteImage({ id: oldSportAchivments.imageId });
+  if (oldSportAchievements?.image && !newSportAchievements?.image?.[0].src) {
+    await deleteImage({ id: oldSportAchievements.imageId });
     setFields(prev => ({
       ...prev,
       sportAchivments: {
@@ -97,11 +89,11 @@ const handleAchievementData = async (oldField, fields, setFields, id) => {
   }
   const achievementData = new FormData();
 
-  achievementData.append('club', newSportAchivments?.club);
-  achievementData.append('team', newSportAchivments?.team);
+  achievementData.append('club', newSportAchievements?.club);
+  achievementData.append('team', newSportAchievements?.team);
 
-  if (newSportAchivments?.image?.[0].src) {
-    achievementData.append('file', await urlToBlob(newSportAchivments?.image?.[0].src));
+  if (newSportAchievements?.image?.[0].src) {
+    achievementData.append('file', await urlToBlob(newSportAchievements?.image?.[0].src));
   }
   const response = await addAchievementApi({ data: achievementData, id });
 

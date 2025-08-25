@@ -1,5 +1,4 @@
-/* eslint-disable jsx-a11y/click-events-have-key-events */
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { px } from '../../../../../utils';
 
@@ -40,7 +39,7 @@ export const ReservationPin = ({
       RADIUS + RADIUS * Math.cos(((angle - 90) * Math.PI) / 180) * DISTANCE + 1,
       RADIUS + RADIUS * Math.sin(((angle - 90) * Math.PI) / 180) * DISTANCE + 2,
     ],
-    [angle],
+    [angle]
   );
 
   const backgroundColor = delayed ? COLORS.delayed : out ? COLORS.out : COLORS.available;

@@ -1,10 +1,7 @@
-/* eslint-disable unicorn/no-lonely-if */
-/* eslint-disable no-restricted-syntax */
-/* eslint-disable no-param-reassign */
 import COLORS from '@colors';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
-import { RentBoatIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-boat';
+import { RENT_BOAT_ICON } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-boat';
 import { RentDinghyIcon } from '@/new-architecture/profile/offers/components/fishing-menu/components/sector/icons/rent-dinghy';
 
 import { px } from '../../../../../../utils';
@@ -12,27 +9,27 @@ import { INITIAL_STATE } from '../../../../../constants';
 import { useProfile } from '../../../../../hooks';
 import {
   AlcoveIcon,
-  AwningIcon,
-  BathIcon,
-  CageIcon,
+  AWNING_ICON,
+  BATH_ICON,
+  CAGE_ICON,
   CanopyIcon,
-  CottageIcon,
+  COTTAGE_ICON,
   DinghyIcon,
-  FishingRodIcon,
-  FishMatIcon,
-  FloatIcon,
-  FreeZoneIcon,
-  GrillIcon,
-  HotelIcon,
+  FISH_MAT_ICON,
+  FISHING_ROD_ICON,
+  FLOAT_ICON,
+  FREE_ZONE_ICON,
+  GRILL_ICON,
+  HOTEL_ICON,
   HouseIcon,
-  IceIcon,
-  InstructorIcon,
-  LandingNetIcon,
-  LureIcon,
+  ICE_ICON,
+  INSTRUCTOR_ICON,
+  LANDING_NET_ICON,
+  LURE_ICON,
   ShoreIcon,
-  SpinningIcon,
+  SPINNING_ICON,
 } from './icons';
-import { BoatIcon } from './icons/boat';
+import { BOAT_ICON } from './icons/boat';
 import { IceText } from './icons/iceText';
 import { SnowFlakeIcon } from './icons/snowflake';
 
@@ -53,7 +50,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
   useEffect(() => {
     const currentLocation = locations?.find(item => item.id === selectedLocationId);
     const promotionRates = currentLocation?.promotions?.find(promo =>
-      promo.sections.some(section => section.id === id),
+      promo.sections.some(section => section.id === id)
     )?.rates;
 
     const parseRate = value => Number.parseFloat(value.slice(0, -1)) || 0;
@@ -95,12 +92,12 @@ export const Sector = ({ sector, active, onClick, id }) => {
     () =>
       JSON.stringify(orderObject(sector), (k, v) => (v === undefined ? [] : v)).replaceAll(
         '"',
-        '',
+        ''
       ) ===
       JSON.stringify(orderObject(INITIAL_STATE?.sectorFields), (k, v) =>
-        v === undefined ? [] : v,
+        v === undefined ? [] : v
       ).replaceAll('"', ''),
-    [JSON.stringify(sector)],
+    [JSON.stringify(sector)]
   );
 
   const getTspanPromotion = () => {
@@ -224,7 +221,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
           style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
-          <FreeZoneIcon
+          <FREE_ZONE_ICON
             style={{ height: px(47), width: px(39), color: active ? '#000000' : '#FFFFFF' }}
             color={active ? '#000000' : '#FFFFFF'}
           />
@@ -234,7 +231,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
           style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
-          <IceIcon
+          <ICE_ICON
             style={{ width: px(35), height: px(32), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
@@ -252,7 +249,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
           style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
-          <RentBoatIcon
+          <RENT_BOAT_ICON
             style={{ width: px(77), height: px(45), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
@@ -261,7 +258,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
           style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
-          <BoatIcon
+          <BOAT_ICON
             style={{ width: px(57), height: px(25), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
@@ -279,7 +276,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
           style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
-          <FishMatIcon
+          <FISH_MAT_ICON
             style={{ width: px(41), height: px(27), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
@@ -288,7 +285,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
           style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
-          <FishingRodIcon
+          <FISHING_ROD_ICON
             style={{ width: px(33), height: px(41), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
@@ -297,7 +294,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
           style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
-          <SpinningIcon
+          <SPINNING_ICON
             style={{ width: px(30), height: px(31), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
@@ -306,7 +303,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
           style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
-          <LandingNetIcon
+          <LANDING_NET_ICON
             style={{ width: px(47), height: px(47), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
@@ -315,7 +312,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
           style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
-          <CageIcon
+          <CAGE_ICON
             style={{ width: px(57), height: px(36), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
@@ -324,7 +321,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
           style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
-          <FloatIcon
+          <FLOAT_ICON
             style={{ width: px(39), height: px(37), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
@@ -333,7 +330,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
           style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
-          <InstructorIcon
+          <INSTRUCTOR_ICON
             style={{ width: px(54), height: px(37), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
@@ -342,7 +339,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
           style={{ paddingTop: px(8), paddingBottom: px(4) }}
           className="flex items-center justify-center"
         >
-          <GrillIcon
+          <GRILL_ICON
             style={{ width: px(31), height: px(32), color: active ? '#000000' : '#FFFFFF' }}
           />
         </div>
@@ -358,15 +355,15 @@ export const Sector = ({ sector, active, onClick, id }) => {
           >
             <div className="flex items-end">
               {sector?.watersideObject?.includes?.('cottage') ? (
-                <CottageIcon
+                <COTTAGE_ICON
                   style={{ width: px(40), height: px(27), color: active ? '#000000' : '#FFFFFF' }}
                 />
               ) : sector?.watersideObject?.includes?.('bath') ? (
-                <BathIcon
+                <BATH_ICON
                   style={{ height: px(33), width: px(36), color: active ? '#000000' : '#FFFFFF' }}
                 />
               ) : sector?.watersideObject?.includes?.('safari') ? (
-                <AwningIcon
+                <AWNING_ICON
                   style={{ width: px(33), height: px(28), color: active ? '#000000' : '#FFFFFF' }}
                 />
               ) : sector?.watersideObject?.includes?.('house') ||
@@ -384,7 +381,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
                   style={{ height: px(27), width: px(35), color: active ? '#000000' : '#FFFFFF' }}
                 />
               ) : sector?.watersideObject?.includes?.('hotel') ? (
-                <HotelIcon
+                <HOTEL_ICON
                   style={{
                     height: px(34.262),
                     width: px(29.446),
@@ -392,7 +389,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
                   }}
                 />
               ) : sector?.services?.find?.(i => i?.startsWith?.('lure')) ? (
-                <LureIcon
+                <LURE_ICON
                   style={{ width: px(27), height: px(24), color: active ? '#000000' : '#FFFFFF' }}
                 />
               ) : isDefault ||
@@ -410,10 +407,10 @@ export const Sector = ({ sector, active, onClick, id }) => {
             <p
               style={{
                 fontSize: px(
-                  sector?.number?.length === 3 ? 20 : sector?.number?.length > 3 ? 15 : 32,
+                  sector?.number?.length === 3 ? 20 : sector?.number?.length > 3 ? 15 : 32
                 ),
                 lineHeight: px(
-                  sector?.number?.length === 3 ? 26 : sector?.number?.length > 3 ? 20 : 43,
+                  sector?.number?.length === 3 ? 26 : sector?.number?.length > 3 ? 20 : 43
                 ),
                 paddingTop: px(sector?.number?.length >= 3 ? 10 : 0),
               }}

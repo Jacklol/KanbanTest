@@ -1,10 +1,5 @@
-/* eslint-disable no-unsafe-optional-chaining */
-/* eslint-disable sonarjs/no-duplicate-string */
-/* eslint-disable no-restricted-syntax */
-/* eslint-disable unicorn/prefer-array-flat-map */
-/* eslint-disable unicorn/no-null */
 import { Map, YMaps } from '@pbe/react-yandex-maps';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
@@ -13,7 +8,6 @@ import { getAllEvents } from '../actions/event';
 import { addFavourites, deleteFavourites, getFavourites } from '../actions/favourites';
 import { getGuides } from '../actions/guide';
 import { px } from '../constants/Px';
-// eslint-disable-next-line import/no-cycle
 import { BackButton, CircleButton } from '../new-architecture/shared';
 import { authSelector } from '../selectors/auth';
 import { cardsSelector } from '../selectors/event';
@@ -47,7 +41,7 @@ export const YandexMap = ({ isMapOpen, ...props }) => {
       favouritesCards?.some(item => item?.eventId === selectedCard?.id) ||
       favouritesCards?.some(item => item?.competitionId === selectedCard?.id) ||
       favouritesCards?.some(item => item?.guideId === selectedCard?.id),
-    [favouritesCards, selectedCard],
+    [favouritesCards, selectedCard]
   );
 
   const handleNavigateLogin = () => {
@@ -59,7 +53,7 @@ export const YandexMap = ({ isMapOpen, ...props }) => {
               favouritesCards.find(item => item?.eventId === selectedCard?.id)?.id ||
               favouritesCards?.find(item => item?.competitionId === selectedCard?.id)?.id ||
               favouritesCards?.find(item => item?.guideId === selectedCard?.id)?.id,
-          }),
+          })
         );
       else
         dispatch(
@@ -68,7 +62,7 @@ export const YandexMap = ({ isMapOpen, ...props }) => {
             eventId: selectedCard?.EventContact ? selectedCard?.id : null,
             competitionCabinetId: selectedCard?.contacts ? selectedCard?.id : null,
             guideId: selectedCard?.contact ? selectedCard?.id : null,
-          }),
+          })
         );
     } else {
       navigate('/login');

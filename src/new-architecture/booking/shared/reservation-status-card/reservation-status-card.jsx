@@ -1,4 +1,3 @@
-/* eslint-disable react/jsx-no-useless-fragment */
 import { cancelReservation, delayReservation, rejectReservation } from '@api/booking';
 import { blockUser, unblockUser } from '@api/event';
 import { CustomAlert } from '@components';
@@ -6,16 +5,17 @@ import { period } from '@constants/Component/date-picker';
 import { feedbackRatingSelector } from '@selectors/event-review';
 import { TypesIcon } from '@types/TypesIcon';
 import { differenceInMinutes } from 'date-fns';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
+
+import { authActiveIdSelector, authActiveType } from '@/selectors/auth';
+import { profileByIdSelector, profileSelector } from '@/selectors/profile';
 
 import { CircleButton, Icon, Picker } from '../../../shared';
 import { px } from '../../../utils';
 import { CheckoutTime, ReservationStatus } from '../../constants/types';
 import { useBooking } from '../../hooks';
-import { authActiveIdSelector, authActiveType } from '@/selectors/auth';
-import { profileByIdSelector, profileSelector } from '@/selectors/profile';
 
 const NOTIFICATION_TEXT = {
   CANCEL: 'ОТМЕНА ЗАЕЗДА',
@@ -50,7 +50,7 @@ export const ReservationStatusCard = ({ reserve }) => {
 
   const type = useSelector(authActiveType);
   const profile = useSelector(
-    type === 'administeredProfile' ? profileByIdSelector : profileSelector,
+    type === 'administeredProfile' ? profileByIdSelector : profileSelector
   );
 
   const selectorId = useSelector(authActiveIdSelector);
@@ -61,24 +61,22 @@ export const ReservationStatusCard = ({ reserve }) => {
     object?.id === authId ||
     object?.createdById === authId;
 
-  console.log('isObjectOwnerOrAdmin', isObjectOwnerOrAdmin);
-
   const isReservationStarted = currentTime > startTime;
   const hoursUntil = useMemo(
     () => Math.trunc((startTime - currentTime) / (1000 * 60 * 60)),
-    [startTime, currentTime],
+    [startTime, currentTime]
   );
   const minutesUntil = useMemo(
     () => Math.floor((startTime - currentTime - hoursUntil * (1000 * 60 * 60)) / (1000 * 60)),
-    [startTime, currentTime, hoursUntil],
+    [startTime, currentTime, hoursUntil]
   );
 
   const isGuestBlocked = useMemo(
     () =>
       reserve?.sections?.[0]?.location?.object?.BlockedProfileOnObject?.some(
-        profile => profile.profileId === reserve?.user?.id,
+        profile => profile.profileId === reserve?.user?.id
       ),
-    [reserve],
+    [reserve]
   );
 
   const objectRank = useMemo(() => {
@@ -196,7 +194,7 @@ export const ReservationStatusCard = ({ reserve }) => {
               viewBox="0 0 19.901 22.643"
               width={px(34, 17)}
               height={px(41)}
-              type={TypesIcon.HEADERBELL}
+              type={TypesIcon.HEADER_BELL}
               fill="#39ca1c"
             />
           </div>
@@ -228,7 +226,7 @@ export const ReservationStatusCard = ({ reserve }) => {
                     viewBox="0 0 30 30"
                     width={px(30)}
                     height={px(30)}
-                    type={TypesIcon.PHONERED}
+                    type={TypesIcon.PHONE_RED}
                   />
                 </a>
               </div>
@@ -259,7 +257,7 @@ export const ReservationStatusCard = ({ reserve }) => {
                     viewBox="0 0 30 30"
                     width={px(30)}
                     height={px(30)}
-                    type={TypesIcon.VIBERSMALL}
+                    type={TypesIcon.VIBER_SMALL}
                   />
                 </a>
               </div>
@@ -273,7 +271,7 @@ export const ReservationStatusCard = ({ reserve }) => {
   const renderUpcomingSection = () => (
     <>
       <div style={{ marginBottom: px(43), opacity: 0.3 }}>
-        <Icon viewBox="0 0 41 41" width={px(41)} height={px(41)} type={TypesIcon.REDCLOSEMIN} />
+        <Icon viewBox="0 0 41 41" width={px(41)} height={px(41)} type={TypesIcon.RED_CLOSE_MIN} />
       </div>
       <p
         aria-hidden
@@ -376,7 +374,7 @@ export const ReservationStatusCard = ({ reserve }) => {
           viewBox="0 0 19.901 22.643"
           width={px(34, 17)}
           height={px(41)}
-          type={TypesIcon.HEADERBELL}
+          type={TypesIcon.HEADER_BELL}
           fill="#39ca1c"
         />
       </div>
@@ -469,7 +467,7 @@ export const ReservationStatusCard = ({ reserve }) => {
     return (
       <>
         <div style={{ marginBottom: px(40) }}>
-          <Icon viewBox="0 0 41 41" width={px(41)} height={px(41)} type={TypesIcon.REDCLOSEMIN} />
+          <Icon viewBox="0 0 41 41" width={px(41)} height={px(41)} type={TypesIcon.RED_CLOSE_MIN} />
         </div>
         <p
           style={{
@@ -509,7 +507,7 @@ export const ReservationStatusCard = ({ reserve }) => {
               viewBox="0 0 32.988 41.772"
               width={px(19.59)}
               height={px(24.81)}
-              type={TypesIcon.CONFIRMGREEN}
+              type={TypesIcon.CONFIRM_GREEN}
             />
           </div>
         )}

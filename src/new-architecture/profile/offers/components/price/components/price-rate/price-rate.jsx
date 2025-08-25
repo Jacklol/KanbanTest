@@ -1,5 +1,4 @@
-/* eslint-disable unicorn/no-array-for-each */
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { Checkbox, TariffCard } from '../../../../../../../components';
 import { px } from '../../../../../../utils';
@@ -35,8 +34,8 @@ export const calculatePriceWithDiscount = (currentDiscountGroup, cost, priceInfo
         priceInfo.caughtValue,
         currentDiscountGroup.isCaught,
         currentDiscountGroup.caughtValue,
-        objectPrice,
-      ),
+        objectPrice
+      )
     );
   }
 
@@ -50,8 +49,8 @@ export const calculatePriceWithDiscount = (currentDiscountGroup, cost, priceInfo
         priceInfo.withoutNormValue,
         currentDiscountGroup.isWithoutNorm,
         currentDiscountGroup.withoutNormValue,
-        objectPrice,
-      ),
+        objectPrice
+      )
     );
   }
 
@@ -61,8 +60,8 @@ export const calculatePriceWithDiscount = (currentDiscountGroup, cost, priceInfo
         priceInfo.withNormValue,
         currentDiscountGroup.isWithNorm,
         currentDiscountGroup.withNormValue,
-        objectPrice,
-      ),
+        objectPrice
+      )
     );
   }
 
@@ -110,7 +109,7 @@ export const calculatePriceWithDiscount = (currentDiscountGroup, cost, priceInfo
     if (currentDiscountGroup.customRates && priceInfo?.customRates) {
       priceInfo.customRates.forEach(customRate => {
         const discountCustomRate = currentDiscountGroup.customRates.find(
-          cr => cr.name === customRate.name,
+          cr => cr.name === customRate.name
         );
 
         if (
@@ -190,7 +189,7 @@ export const PriceRate = ({
         if (priceInfo?.[cat.flag] && priceInfo?.[cat.value] !== '0' && priceInfo?.[cat.value]) {
           priceArray.push(
             +priceInfo[cat.value] +
-              (priceInfo?.cost !== '0' && priceInfo?.cost ? +priceInfo.cost : 0),
+              (priceInfo?.cost !== '0' && priceInfo?.cost ? +priceInfo.cost : 0)
           );
         }
       });
@@ -198,7 +197,7 @@ export const PriceRate = ({
         priceInfo.customRates.forEach(cr => {
           if (cr.checked && cr.value !== '0' && cr.value) {
             priceArray.push(
-              +cr.value + (priceInfo?.cost !== '0' && priceInfo?.cost ? +priceInfo.cost : 0),
+              +cr.value + (priceInfo?.cost !== '0' && priceInfo?.cost ? +priceInfo.cost : 0)
             );
           }
         });

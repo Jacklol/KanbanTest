@@ -1,14 +1,19 @@
-/* eslint-disable no-shadow */
-/* eslint-disable sonarjs/no-duplicate-string */
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
+
+import {
+  Button,
+  CircleButton,
+  Dropdown,
+  Icon,
+  Picker,
+  ScrollButtonsContainer,
+} from '@/new-architecture/shared';
 
 import { changeAllowGroup } from '../../../../../actions/allow-group/thunks';
 // TODO: move to new arch (everything) and alias
 import { Checkbox, CustomAlert, LoaderComponent } from '../../../../../components';
-import { Icon } from '../../../../../components/Icon';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { Button, CircleButton, Dropdown, Picker, ScrollButtonsContainer } from '../../../../shared';
 import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { GroupModal } from './components';
@@ -31,22 +36,20 @@ export const Access = ({ locationCategory }) => {
     updateFunction: updateProfile,
   } = useProfile();
 
-  console.log('locations', locations);
-
   const selectedLocation = useMemo(
     () => locations?.find(location => location.id === selectedLocationId) || locations[0],
-    [locations, selectedLocationId],
+    [locations, selectedLocationId]
   );
 
   const selectedSectorItem = useMemo(
     () => selectedLocation?.sections?.find(item => item?.id === selectedSector),
-    [selectedLocation, selectedSector],
+    [selectedLocation, selectedSector]
   );
 
   const disabledButton = useMemo(
     () => selectedLocation?.sections?.every(section => section.sectionAllowanceGroupId),
 
-    [selectedLocation],
+    [selectedLocation]
   );
 
   const handleMoveSector = async (data, sectionId) => {
@@ -62,7 +65,7 @@ export const Access = ({ locationCategory }) => {
       selectedSectorItem?.place[1]?.name === 'free' ||
       selectedSectorItem?.place[1]?.name === 'winterFromIce' ||
       selectedSectorItem?.place[0]?.name === 'winterFromIce',
-    [locations, selectedLocationId, selectedSector],
+    [locations, selectedLocationId, selectedSector]
   );
 
   useEffect(
@@ -70,7 +73,7 @@ export const Access = ({ locationCategory }) => {
       setProfile({
         selectedLocationId: locations?.find(l => l?.type === type)?.id,
       }),
-    [type],
+    [type]
   );
 
   useEffect(() => {
@@ -129,7 +132,7 @@ export const Access = ({ locationCategory }) => {
               }}
             >
               <Icon
-                type={TypesIcon.BIGFISH}
+                type={TypesIcon.BIG_FISH}
                 viewBox="0 0 50.226 22.966"
                 width={px(50.226)}
                 height={px(22.966)}
@@ -432,7 +435,6 @@ export const Access = ({ locationCategory }) => {
               value,
               isVisible,
             }))}
-            // eslint-disable-next-line unicorn/consistent-destructuring
             value={selectedLocation?.id}
             onChange={id => {
               setProfile({ selectedLocationId: locations?.find(i => i?.id === id)?.id });
@@ -452,7 +454,7 @@ export const Access = ({ locationCategory }) => {
                   type={type}
                   data={item}
                   sectors={selectedLocation.sections?.filter(
-                    it => it.sectionAllowanceGroupId === item.id,
+                    it => it.sectionAllowanceGroupId === item.id
                   )}
                 />
               </div>
@@ -487,7 +489,7 @@ export const Access = ({ locationCategory }) => {
                 else setShowGroupPicker(true);
               }}
               icon={{
-                type: TypesIcon.MOVETOANOTHERGROUP,
+                type: TypesIcon.MOVE_TO_ANOTHER_GROUP,
                 viewBox: '0 0 26.215 30.616',
                 width: px(26.215),
                 height: px(30.616),
@@ -564,14 +566,13 @@ export const Access = ({ locationCategory }) => {
           data={{
             groups: selectedLocation?.allowanceSectionGroups
               .map(item => item.groupNumber)
-              // eslint-disable-next-line unicorn/prefer-spread
               .slice()
               .sort(),
           }}
           onChange={({ groups }) => {
             setId(
               selectedLocation?.allowanceSectionGroups?.find(item => item.groupNumber === groups)
-                ?.id,
+                ?.id
             );
             setGroups(groups);
           }}

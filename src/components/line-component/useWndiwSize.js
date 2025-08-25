@@ -1,5 +1,6 @@
-import throttle from 'lodash/throttle';
 import React, { useEffect } from 'react';
+
+import { throttle } from '@/new-architecture/utils/lodash-functions';
 
 export function useWindowSize() {
   const [windowSize, setWindowSize] = React.useState({

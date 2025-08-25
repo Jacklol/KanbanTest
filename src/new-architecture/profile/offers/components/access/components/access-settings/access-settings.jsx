@@ -1,7 +1,5 @@
-/* eslint-disable no-unsafe-optional-chaining */
-/* eslint-disable no-shadow */
 import { toZonedTime } from 'date-fns-tz';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { updateGroup } from '../../../../../../../actions/allow-group/thunks';
@@ -10,7 +8,6 @@ import { hoursNumber, interestData } from '../../../../../../../constants/Compon
 import { Picker } from '../../../../../../shared';
 import { CheckboxFieldGroup } from '../../../../../../shared/checkbox-field-group';
 import { px } from '../../../../../../utils';
-// eslint-disable-next-line import/no-cycle
 import { useProfile } from '../../../../../hooks';
 import { AccessSettingsPeriod } from '../access-settings-period';
 
@@ -94,7 +91,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
       updateGroup({
         data: payload,
         id: allowanceGroup.id,
-      }),
+      })
     );
     setProfile({
       allowanceGroup: {

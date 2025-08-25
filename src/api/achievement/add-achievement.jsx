@@ -1,6 +1,6 @@
 import { request } from '@/helpers/api/request';
 
-export const addAchievement = async ({data, id}) => {
+export const addAchievement = async ({ data, id }) => {
   const response = await request({
     url: `achievement/${id}`,
     headers: {

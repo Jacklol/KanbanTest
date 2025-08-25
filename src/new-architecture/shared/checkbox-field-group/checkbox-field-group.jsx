@@ -1,8 +1,8 @@
-/* eslint-disable no-unsafe-optional-chaining */
-import React, { useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
+
+import { Icon } from '@/new-architecture/shared';
 
 import { Checkbox } from '../../../components/checkbox';
-import { Icon } from '../../../components/Icon';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { px } from '../../utils';
 import { CheckboxField } from '../checkbox-field';
@@ -128,7 +128,7 @@ export const CheckboxFieldGroup = ({
                       : value?.filter(i => i !== option?.value)
                     : c
                       ? [option?.value]
-                      : [],
+                      : []
                 )
               }
             />

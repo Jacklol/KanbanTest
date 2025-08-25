@@ -1,6 +1,8 @@
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
+
+import { Icon, ImageLoaderModal, Modal } from '@/new-architecture/shared';
 
 import {
   deleteProfileAvatar,
@@ -16,20 +18,18 @@ import {
   StyledAvatar,
 } from '../../components';
 import { Banner } from '../../components/banner';
-import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { profileByIdSelector, profileSelector } from '../../selectors/profile';
-import { ImageLoaderModal, Modal } from '../shared';
 import { urlToBlob } from '../utils/blob';
 
 const OPTIONS = [
   {
     id: 1,
     name: 'Личная информация',
-    iconName: 'PERSONALINFO',
+    iconName: 'PERSONAL_INFO',
     width: 22.47,
     height: 25.56,
     viewBox: '0 0 22.466 25.561',
@@ -114,7 +114,7 @@ const OPTIONS = [
   {
     id: 9,
     name: 'Клубные карты',
-    iconName: 'CLUBCARTS',
+    iconName: 'CLUB_CARDS',
     width: 27.41,
     height: 19.17,
     viewBox: '0 0 27.41 19.172',
@@ -223,14 +223,14 @@ export const ProfilePage = () => {
   const activeId = useSelector(authActiveIdSelector);
   const [isLoading, setIsLoading] = useState(false);
   const profile = useSelector(
-    activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
+    activeType === 'administeredProfile' ? profileByIdSelector : profileSelector
   );
 
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
   const { showSearch, setShowSearch, show, handleClose } = useContext(StateContext);
   const [showAvatarLoaderModal, setShowAvatarLoaderModal] = useState(false);
 
-  const navigeRoute = link => {
+  const navigateRoute = link => {
     navigate(`/${link}`, { state: { prevPath: pathname } });
   };
 
@@ -308,7 +308,7 @@ export const ProfilePage = () => {
                   width={px(40)}
                   height={px(40)}
                   viewBox="0 0 40 40"
-                  type="USERPHOTO"
+                  type="USER_PHOTO"
                 />
               )}
             </div>
@@ -325,18 +325,18 @@ export const ProfilePage = () => {
                     await dispatch(
                       activeType === 'administeredProfile'
                         ? getProfileById({ id: activeId })
-                        : getProfile(),
+                        : getProfile()
                     );
                   } else {
                     await dispatch(
                       deleteProfileAvatar({
                         id: activeType === 'administeredProfile' ? activeId : profile?.id,
-                      }),
+                      })
                     );
                     await dispatch(
                       activeType === 'administeredProfile'
                         ? getProfileById({ id: activeId })
-                        : getProfile(),
+                        : getProfile()
                     );
                   }
                 } catch (error) {
@@ -396,7 +396,7 @@ export const ProfilePage = () => {
             }}
           >
             {OPTIONS?.filter(item =>
-              activeType === 'administeredProfile' ? !item.personal : item,
+              activeType === 'administeredProfile' ? !item.personal : item
             )?.map(item =>
               item?.phoneNumber ? (
                 <a key={item.id} className=" text-[black]" href={item?.link}>
@@ -448,7 +448,7 @@ export const ProfilePage = () => {
                     height: px(70),
                   }}
                   key={item.id}
-                  onClick={() => navigeRoute(item?.link)}
+                  onClick={() => navigateRoute(item?.link)}
                 >
                   {item?.iconName && (
                     <div
@@ -474,7 +474,7 @@ export const ProfilePage = () => {
                     {item.name}
                   </h1>
                 </div>
-              ),
+              )
             )}
           </div>
           <Banner />

@@ -7,7 +7,7 @@ const sectorHasFilterDataTariff = (section, filterData, locationSelected) => {
   if (locationSelected?.type === LocationTypes.FISHING) {
     const isRateMatching = (rate, configValue, property) => rate?.[property] === configValue;
 
-    const rate = section?.rates.find(item => item.type === filterData?.seletedTariff?.type);
+    const rate = section?.rates.find(item => item.type === filterData?.selectedTariff?.type);
 
     if (filterData?.configTariff?.isCaughtValue) {
       return isRateMatching(rate, filterData?.configTariff?.isCaughtValue, 'isCaught');
@@ -21,12 +21,12 @@ const sectorHasFilterDataTariff = (section, filterData, locationSelected) => {
       return isRateMatching(rate, filterData?.configTariff?.withoutNorm, 'isWithoutNorm');
     }
 
-    if (filterData?.configTariff?.custumTarifData instanceof Object) {
+    if (filterData?.configTariff?.customTariffData instanceof Object) {
       return (
-        section?.rates.find(item => item.type === filterData?.seletedTariff?.type)?.customRates
+        section?.rates.find(item => item.type === filterData?.selectedTariff?.type)?.customRates
           .length >
           0 ===
-        filterData?.configTariff?.custumTarifData.checked
+        filterData?.configTariff?.customTariffData.checked
       );
     }
   }
@@ -40,7 +40,7 @@ const isSectorFound = (
   sectorConditions,
   locations,
   selectedLocationId,
-  filterData,
+  filterData
 ) => {
   let sectorFound = false;
 
@@ -68,11 +68,9 @@ const getSectorSelectedInFilter = (
   selectedSections,
   locations,
   selectedLocationId,
-  locationSelected,
+  locationSelected
 ) => {
-  // eslint-disable-next-line no-restricted-syntax
   for (const element of filterData.activeFilters) {
-    // eslint-disable-next-line no-restricted-syntax
     for (const section of selectedSections) {
       const allPlace = section.place;
       const allPlaceNames = allPlace?.flatMap(({ name }) => name);

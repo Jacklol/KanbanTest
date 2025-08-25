@@ -1,6 +1,4 @@
-/* eslint-disable no-lonely-if */
-/* eslint-disable no-unused-expressions */
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { createGroup } from '../../../../../../../actions/allow-group/thunks';
@@ -67,30 +65,30 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
           ?.find(item_ => item_?.id === selectedLocationId)
           ?.sections?.filter(it => it?.place[0]?.name === 'free')
           .map(f => f.id)
-          .includes(item),
+          .includes(item)
       ) ||
       selectedItems.some(item =>
         locations
           ?.find(item_ => item_?.id === selectedLocationId)
           ?.sections?.filter(it => it?.place[1]?.name === 'free')
           .map(f => f.id)
-          .includes(item),
+          .includes(item)
       ) ||
       selectedItems.some(item =>
         locations
           ?.find(item_ => item_?.id === selectedLocationId)
           ?.sections?.filter(it => it?.place[0]?.name === 'winterFromIce')
           .map(f => f.id)
-          .includes(item),
+          .includes(item)
       ) ||
       selectedItems.some(item =>
         locations
           ?.find(item_ => item_?.id === selectedLocationId)
           ?.sections?.filter(it => it?.place[1]?.name === 'winterFromIce')
           .map(f => f.id)
-          .includes(item),
+          .includes(item)
       ),
-    [selectedItems, locations, selectedLocationId],
+    [selectedItems, locations, selectedLocationId]
   );
 
   useEffect(() => {
@@ -230,7 +228,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
                     createSectionGroup({
                       locationId: selectedLocationId,
                       sectionIds: selectedItems,
-                    }),
+                    })
                   );
                   await updateProfile();
                   setDisabledButtonSubmit(false);
@@ -248,7 +246,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
                     createDiscountGroup({
                       locationId: selectedLocationId,
                       sectionIds: selectedItems,
-                    }),
+                    })
                   );
                   await updateProfile();
                   setDisabledButtonSubmit(false);
@@ -266,7 +264,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
                     createPromotionGroup({
                       locationId: selectedLocationId,
                       sectionIds: selectedItems,
-                    }),
+                    })
                   );
                   await updateProfile();
                   setDisabledButtonSubmit(false);
@@ -281,7 +279,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
                 setIsLoading(false);
               } else {
                 await dispatch(
-                  createGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),
+                  createGroup({ locationId: selectedLocationId, sectionIds: selectedItems })
                 );
                 await updateProfile();
                 setDisabledButtonSubmit(false);
@@ -306,7 +304,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
                 setHideIfInAGroup(false);
               }}
               icon={{
-                type: TypesIcon.REMOVEALPHABET,
+                type: TypesIcon.REMOVE_ALPHABET,
                 viewBox: '0 0 26 41',
                 width: px(26),
                 height: px(41),

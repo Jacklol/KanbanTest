@@ -1,4 +1,4 @@
-import React, { createContext, useMemo, useState } from 'react';
+import { createContext, useMemo, useState } from 'react';
 
 import { INITIAL_STATE } from '../constants';
 
@@ -20,7 +20,7 @@ export const GuideProvider = ({ children }) => {
       setUpdateFunction,
       initialState: INITIAL_STATE,
     }),
-    [data, updateFunction],
+    [data, updateFunction]
   );
 
   return <guideContext.Provider value={value}>{children}</guideContext.Provider>;

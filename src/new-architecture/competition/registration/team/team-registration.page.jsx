@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 
@@ -193,7 +193,7 @@ export const TeamRegistrationPage = () => {
                     competitionId: +state.competitionId,
                     dataId: state.id,
                   },
-                }),
+                })
               );
               setIsLoading(false);
             }}

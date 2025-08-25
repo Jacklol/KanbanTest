@@ -21,7 +21,6 @@ const useNotificationCount = trigger => {
         },
       });
 
-      // eslint-disable-next-line no-inner-declarations
       function onFooEvent(value) {
         setUnreadNotificationsCount(value?.count);
       }

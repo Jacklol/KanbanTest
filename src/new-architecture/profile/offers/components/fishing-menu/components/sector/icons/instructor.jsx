@@ -1,6 +1,4 @@
-import React from 'react';
-
-export const InstructorIcon = ({ opacity = '0.5', ...props }) => (
+export const INSTRUCTOR_ICON = ({ opacity = '0.5', ...props }) => (
   <svg viewBox="0 0 54 37" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
     <g opacity={opacity}>
       <path

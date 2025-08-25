@@ -1,8 +1,7 @@
-import React, { useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { getGuides } from '../actions/guide';
-import cardImage6 from '../assets/images/cards/6.png';
 import { px } from '../constants/Px';
 import { cardsSelector } from '../selectors/event';
 import { listOfGuidesSelector } from '../selectors/guide';
@@ -57,11 +56,10 @@ const GuideCardsColumn = ({ item }) =>
 
 export const GuideCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
   const advertCards = [
-    // eslint-disable-next-line sonarjs/no-duplicate-string
-    { link: 'https://booking.fishing', image: cardImage6, type: 'ad' },
-    { link: 'https://booking.fishing', image: cardImage6, type: 'ad' },
-    { link: 'https://booking.fishing', image: cardImage6, type: 'ad' },
-    { link: 'https://booking.fishing', image: cardImage6, type: 'ad' },
+    { link: 'https://booking.fishing', image: '/assets/images/cards/6.webp', type: 'ad' },
+    { link: 'https://booking.fishing', image: '/assets/images/cards/6.webp', type: 'ad' },
+    { link: 'https://booking.fishing', image: '/assets/images/cards/6.webp', type: 'ad' },
+    { link: 'https://booking.fishing', image: '/assets/images/cards/6.webp', type: 'ad' },
   ];
   const dispatch = useDispatch();
   const cards = useSelector(cardsSelector);
@@ -79,7 +77,7 @@ export const GuideCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
           if (index === 2 || (index - 2) % 4 === 0) return [...accumulator, item, advertCards[0]];
           return [...accumulator, item];
         }, []),
-    [cards, guideCabinets],
+    [cards, guideCabinets]
   );
 
   useEffect(() => {
@@ -90,7 +88,7 @@ export const GuideCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
 
   const cardsToDisplay = useMemo(
     () => (showAllEventsCards ? formattedEventsCards : formattedEventsCards?.slice(0, 8)),
-    [formattedEventsCards, showAllEventsCards],
+    [formattedEventsCards, showAllEventsCards]
   );
 
   return (

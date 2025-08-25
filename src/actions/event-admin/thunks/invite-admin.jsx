@@ -1,10 +1,8 @@
-/* eslint-disable import/no-unresolved */
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
+import { addModal } from '@/actions/modal';
 import * as eventAdminApi from '@/api/event-admin';
 import { createRequest } from '@/helpers/api/createRequest';
-
-import { addModal } from '@/actions/modal';
 
 export const ADD_EVENT_ADMIN = 'event-admin/addEventAdmin';
 
@@ -19,7 +17,7 @@ const onFail = error => async dispatch => {
           buttonLeftText: 'Ok',
           single: true,
         },
-      }),
+      })
     );
   }
 };
@@ -34,7 +32,7 @@ const onSuccess = data => async dispatch => {
         single: true,
       },
       path: 'account-control',
-    }),
+    })
   );
 };
 
@@ -45,5 +43,5 @@ export const addEventAdmin = createAsyncThunk(
     loader: data => eventAdminApi.addEventAdmin(data),
     onFail,
     onSuccess: data => onSuccess(data.data.name),
-  }),
+  })
 );

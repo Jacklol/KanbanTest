@@ -1,5 +1,3 @@
-/* eslint-disable unicorn/prefer-spread */
-/* eslint-disable unicorn/no-useless-undefined */
 import { createReducer } from '@reduxjs/toolkit';
 
 import {
@@ -8,7 +6,6 @@ import {
   getCompetitionEvent,
   getCompetitions,
 } from '../../actions/competition';
-/* import { objectImageTypeSlider } from '../../constants/Component'; */
 
 export const competition = createReducer({}, builder => {
   builder.addCase(getCompetitionCabinetByProfile.fulfilled, (state, { payload }) => ({

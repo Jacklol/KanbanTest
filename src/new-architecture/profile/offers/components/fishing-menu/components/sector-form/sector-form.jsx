@@ -2,7 +2,7 @@ import { deleteSection } from '@api/section';
 import { LoaderComponent } from '@components';
 import { Button } from '@components/button';
 import { alphabet, assistantData, sectorData } from '@constants/Component/date-picker';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { useDidMountEffect } from '../../../../../../hooks';
 import { Picker, Popup } from '../../../../../../shared';
@@ -43,7 +43,7 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
     () =>
       locations?.find(location => location.id === selectedLocationId) ||
       locations?.find(location => location.type === 'REST'),
-    [JSON.stringify(locations), selectedLocationId],
+    [JSON.stringify(locations), selectedLocationId]
   );
 
   const { number, place, services, watersideObject } = sectorFields || {};
@@ -204,8 +204,8 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
                 propagateSector(sector, selectedLocation, from, to)?.then(() =>
                   updateProfile()
                     ?.then(() => setIsLoading(false))
-                    ?.then(onClose),
-                ),
+                    ?.then(onClose)
+                )
               );
             }}
           />
@@ -226,14 +226,14 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
             sectorRequest(
               sectorFields,
               creation ? selectedLocation : undefined,
-              creation ? undefined : defaultSector?.id,
+              creation ? undefined : defaultSector?.id
             )
               ?.then(() =>
                 updateProfile()
                   .then(() => {
                     onClose();
                   })
-                  .catch(error_ => console.error(error_)),
+                  .catch(error_ => console.error(error_))
               )
               .finally(() => setIsLoading(false));
           }}

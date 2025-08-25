@@ -1,19 +1,16 @@
-/* eslint-disable jsx-a11y/label-has-associated-control */
-/* eslint-disable unicorn/no-null */
-import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import Cropper from 'react-easy-crop';
 import { useSelector } from 'react-redux';
-import { useLocation, useNavigate } from 'react-router';
+import { useLocation } from 'react-router';
 
-import { DemandPage } from '@/pages/DemandPage';
+import { CircleButton, Icon } from '@/new-architecture/shared';
+import DemandPage from '@/pages/DemandPage';
 
 import { styledGallery } from '../constants/Component';
 import getCroppedImg from '../constants/Images';
 import { numberPx, px } from '../constants/Px';
-import { CircleButton } from '../new-architecture/shared';
-import { galleryObjectSelector } from '../selectors/get-event';
+import { GALLERY_OBJECTSelector } from '../selectors/get-event';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
 import { StateContext } from './state-provider';
 
 export const StyledGalleryFilters = ({
@@ -33,13 +30,13 @@ export const StyledGalleryFilters = ({
   const inputRef = useRef(null);
   const [filesSrc, setFilesSrc] = useState(null);
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-  const [croppedAreaPixels, setcroppedAreaPixels] = useState(null);
+  const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
   const [disabled, setDisabled] = useState(false);
   const [croppedImage, setCroppedImage] = useState(null);
 
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
-  const eventObject = useSelector(galleryObjectSelector);
+  const eventObject = useSelector(GALLERY_OBJECTSelector);
 
   // setUrl(filesSrc?.file);
 
@@ -47,7 +44,7 @@ export const StyledGalleryFilters = ({
   const handleImgChange = event => {
     if (event?.target?.files[0] && event.target.files) {
       const { files } = event.target;
-      // eslint-disable-next-line no-underscore-dangle
+
       for (let index_ = 0; index_ < files.length; index_++) {
         const file = files.item(index_);
 
@@ -71,7 +68,7 @@ export const StyledGalleryFilters = ({
   };
 
   const handleCropComplete = useCallback((croppedArea, croppedAreaPixels) => {
-    setcroppedAreaPixels(croppedAreaPixels);
+    setCroppedAreaPixels(croppedAreaPixels);
   }, []);
 
   const handleSave = async event_ => {
@@ -209,7 +206,7 @@ export const StyledGalleryFilters = ({
         <CircleButton
           onClick={() => handleNavigate()}
           icon={{
-            type: TypesIcon.INFOCURSIVE,
+            type: TypesIcon.INFO_CURSIVE,
             viewBox: '0 0 17 25',
             width: px(17),
             height: px(25),

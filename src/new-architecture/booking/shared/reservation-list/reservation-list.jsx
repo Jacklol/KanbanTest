@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { px } from '../../../utils';
 import { ReservationListBlockItem, ReservationListItem } from './components';
@@ -46,7 +46,7 @@ export const ReservationList = ({ reservations, onReservationClick, horizontal }
             reservation={reservation}
             onClick={onReservationClick}
           />
-        ),
+        )
       )}
     </div>
   );

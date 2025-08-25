@@ -1,16 +1,17 @@
-import React, { useContext, useEffect, useState } from 'react';
-import DraggableModal from './draggable-modal';
+import { useContext, useEffect, useState } from 'react';
+
+import { Icon } from '@/new-architecture/shared';
+
+import { px } from '../constants/Px';
+import { TypesIcon } from '../types/TypesIcon';
+import { Modal } from './portals';
 import { SearchMenuItemPreferencesOption } from './search-menu-item-preferences-option';
 import { Select } from './select';
 import { StateContext } from './state-provider';
-import { Icon } from './Icon';
-import { TypesIcon } from '../types/TypesIcon';
-import { px } from '../constants/Px';
-import { Modal } from './portals';
 export const SearchMenuItemPreferencesSelect = ({
   title,
   value,
-  arrowDown,
+  ARROW_DOWN,
   options,
   onSelect,
   selectedCountry,
@@ -32,8 +33,9 @@ export const SearchMenuItemPreferencesSelect = ({
 
   return (
     <>
-      <Select className="search-menu-item-preferences-select" 
-      // onClick={() => setIsOpen(!isOpen)}
+      <Select
+        className="search-menu-item-preferences-select"
+        // onClick={() => setIsOpen(!isOpen)}
       >
         <div className="search-menu-item-preferences-select-container">
           {title && <p>{title}</p>}
@@ -46,9 +48,9 @@ export const SearchMenuItemPreferencesSelect = ({
           ) : (
             <h3>{selectedCurrency}</h3>
           )}
-          {arrowDown && (
+          {ARROW_DOWN && (
             <div className={`arrow-down ${isOpen ? 'open' : ''}`}>
-              <Icon type={TypesIcon.ARROWDOWN} width={px(8)} height={px(6)} viewBox={'0 0 8 6'} />
+              <Icon type={TypesIcon.ARROW_DOWN} width={px(8)} height={px(6)} viewBox={'0 0 8 6'} />
             </div>
           )}
         </div>

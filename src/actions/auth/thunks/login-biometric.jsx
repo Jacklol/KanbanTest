@@ -1,12 +1,14 @@
+import { createAsyncThunk } from '@reduxjs/toolkit';
+
 import * as authApi from '@/api/auth';
 import { createRequest } from '@/helpers/api/createRequest';
-import { createAsyncThunk } from '@reduxjs/toolkit';
+
 import { addModal } from '../../modal/addModal';
 import { getProfile } from '../../profile';
 
 export const LOGIN_BIOMETRIC = 'auth/loginBiometric';
 
-const onFail = () => async (dispatch) => {
+const onFail = () => async dispatch => {
   await dispatch(
     addModal({
       id: 15,
@@ -15,11 +17,11 @@ const onFail = () => async (dispatch) => {
         buttonLeftText: 'Ok',
         single: true,
       },
-    }),
+    })
   );
 };
 
-const onSuccess = () => async (dispatch) => {
+const onSuccess = () => async dispatch => {
   await dispatch(getProfile());
 };
 
@@ -27,8 +29,8 @@ export const loginBiometric = createAsyncThunk(
   LOGIN_BIOMETRIC,
   createRequest({
     type: LOGIN_BIOMETRIC,
-    loader: (data) => authApi.loginBiometric(data),
+    loader: data => authApi.loginBiometric(data),
     onSuccess,
     onFail,
-  }),
+  })
 );

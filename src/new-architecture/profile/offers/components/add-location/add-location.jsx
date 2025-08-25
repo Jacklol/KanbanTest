@@ -1,5 +1,4 @@
-/* eslint-disable sonarjs/no-duplicate-string */
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -9,7 +8,6 @@ import { showLocations } from '@/api/location';
 import { Icon } from '@/new-architecture/shared';
 import TypesIcon from '@/types/TypesIcon';
 
-// TODO: move to new arch
 import { createLocation } from '../../../../../actions/location/thunks';
 import { LoaderComponent } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
@@ -35,7 +33,7 @@ const LocationButton = ({ item, onClick, dispatch, setProfile, locations }) => {
       locations: locations.map(loc =>
         loc?.id === item?.id
           ? { ...item, isVisible: isVisible ?? item.isVisible, name: inputValue }
-          : loc,
+          : loc
       ),
     });
     await dispatch(
@@ -43,7 +41,7 @@ const LocationButton = ({ item, onClick, dispatch, setProfile, locations }) => {
         name: inputValue,
         locationId: item.id,
         isVisible: isVisible ?? item.isVisible,
-      }),
+      })
     );
   };
 
@@ -116,7 +114,7 @@ const LocationButton = ({ item, onClick, dispatch, setProfile, locations }) => {
             type="button"
           >
             <Icon
-              type={TypesIcon.EYECLOSE}
+              type={TypesIcon.EYE_CLOSE}
               width={px(26.47)}
               height={px(16.87)}
               viewBox="0 0 26.47 18.5"

@@ -1,5 +1,3 @@
-import React from 'react';
-
 export const IceText = props => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 14" {...props}>
     <g id="Сгруппировать_4172" data-name="Сгруппировать 4172" transform="translate(-109 -679)">

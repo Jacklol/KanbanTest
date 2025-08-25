@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { getCompetitions } from '@/actions/competition';
@@ -47,7 +47,7 @@ export const EventsCards = ({
 
   const cardsToDisplay = useMemo(
     () => (showAllEventsCards ? formattedEventsCards : formattedEventsCards?.slice(0, 8)),
-    [formattedEventsCards, showAllEventsCards],
+    [formattedEventsCards, showAllEventsCards]
   );
 
   // Вынесем повторяющийся рендер карточки в отдельную функцию
@@ -59,11 +59,11 @@ export const EventsCards = ({
     // Для Card: проверяем Array.isArray(item.Location)
     // Для CardCompetition: Array.isArray(item.competitionEvents)
     // Иначе CardGuide
-    const handleClick = () => setSelectedCard(item);
+    // const handleClick = () => setSelectedCard(item);
     const commonProps = {
       key: item?.id || key,
       'aria-hidden': true,
-      onClick: handleClick,
+      // onClick: handleClick,
     };
     // marginBottom всегда одинаковый
     const style = { marginBottom: px(8) };

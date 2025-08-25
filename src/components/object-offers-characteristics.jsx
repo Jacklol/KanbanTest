@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+
+import { Icon } from '@/new-architecture/shared';
 
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Checkbox } from './checkbox';
-import { Icon } from './Icon';
-import { SearchMenuFilterBlockItem } from './search-menu-filter-block-item';
 
 export const ObjectOffersCharacteristics = ({ characteristicsItems }) => {
   const [showCharacteristics, setShowCharacteristics] = useState();
@@ -47,7 +47,7 @@ export const ObjectOffersCharacteristics = ({ characteristicsItems }) => {
                   <div className="search-menu-filter-block-game-content">
                     <div className="search-menu-filter-block-game-svg text-[#ffffff80]">
                       <Icon
-                        type={TypesIcon.GAMESWHITE}
+                        type={TypesIcon.GAMES_WHITE}
                         width={px(24.128)}
                         height={px(26.848)}
                         viewBox="0 0 24.128 26.848"
@@ -61,7 +61,7 @@ export const ObjectOffersCharacteristics = ({ characteristicsItems }) => {
                   </div>
                   <Checkbox checked />
                 </div>
-              ),
+              )
             )}
           </div>
         </div>

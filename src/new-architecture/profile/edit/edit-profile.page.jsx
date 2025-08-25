@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router';
 
@@ -16,7 +16,7 @@ export const EditProfilePage = () => {
   const dispatch = useDispatch();
   const { pathname, hash } = useLocation();
   const profile = useSelector(
-    activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
+    activeType === 'administeredProfile' ? profileByIdSelector : profileSelector
   );
 
   const {
@@ -24,7 +24,6 @@ export const EditProfilePage = () => {
   } = useProfile();
 
   useEffect(() => {
-    // eslint-disable-next-line sonarjs/no-duplicate-string
     if (hash.includes('#') && !hash.includes('#registration-card')) {
       if (hash === '#contacts') window.location.href = '#contacts';
       if (hash === '#terms') window.location.href = '#terms';

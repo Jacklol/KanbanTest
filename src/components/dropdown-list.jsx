@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+
+import { Icon } from '@/new-architecture/shared';
 
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
 
 export const DropdownList = ({ objectDropdownList, index, setActiveIndex, light }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -60,7 +61,7 @@ export const DropdownList = ({ objectDropdownList, index, setActiveIndex, light 
               width={px(8)}
               height={px(6)}
               viewBox="0 0 8 6"
-              type={TypesIcon.ARROWDOWN}
+              type={TypesIcon.ARROW_DOWN}
             />
           </div>
         )}
@@ -94,7 +95,7 @@ export const DropdownList = ({ objectDropdownList, index, setActiveIndex, light 
                   </p>
                 </div>
               </div>
-            ),
+            )
         )}
     </div>
   );

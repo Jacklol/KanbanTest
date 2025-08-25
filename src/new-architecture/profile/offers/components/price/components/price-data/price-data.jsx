@@ -1,6 +1,4 @@
-/* eslint-disable unicorn/no-useless-spread */
-/* eslint-disable sonarjs/no-duplicate-string */
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { interestData } from '../../../../../../../constants/Component/date-picker';
 import { Picker, PickerInput } from '../../../../../../shared';

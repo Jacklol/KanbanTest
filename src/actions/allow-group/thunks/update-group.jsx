@@ -1,4 +1,3 @@
-/* eslint-disable import/no-unresolved */
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import * as authApi from '@/api/allow-group';
@@ -11,5 +10,5 @@ export const updateGroup = createAsyncThunk(
   createRequest({
     type: UPDATE_GROUP,
     loader: data => authApi.updateGroup(data),
-  }),
+  })
 );

@@ -1,17 +1,33 @@
-import { precacheAndRoute, cleanupOutdatedCaches } from 'workbox-precaching';
+/* eslint-disable import/no-unresolved */
+/* eslint-disable import/no-extraneous-dependencies */
+/* eslint-disable no-undef */
 import { clientsClaim } from 'workbox-core';
+import { cleanupOutdatedCaches, precacheAndRoute } from 'workbox-precaching';
+import { registerRoute } from 'workbox-routing';
+import { StaleWhileRevalidate } from 'workbox-strategies';
 
 self.skipWaiting();
 clientsClaim();
 
-precacheAndRoute(self.__WB_MANIFEST);
 cleanupOutdatedCaches();
 
-self.addEventListener('push', event => {
-  console.log('event', event);
+precacheAndRoute(self.__WB_MANIFEST);
 
+// registerRoute(
+//   ({ request }) => request.destination === 'image',
+//   new CacheFirst({
+//     cacheName: 'runtime-images',
+//     plugins: [new ExpirationPlugin({ maxEntries: 300, maxAgeSeconds: 30 * 24 * 3600 })],
+//   })
+// );
+
+registerRoute(
+  ({ request }) => ['style', 'script', 'font'].includes(request.destination),
+  new StaleWhileRevalidate({ cacheName: 'runtime-assets' })
+);
+
+self.addEventListener('push', event => {
   const data = event.data?.json() || {};
-  console.log('data', data);
 
   event.waitUntil(
     self.registration.showNotification(data?.title || 'Новое уведомление', {
@@ -19,7 +35,7 @@ self.addEventListener('push', event => {
       icon: '/android-chrome-192x192.png',
       badge: '/badge.png',
       data: { url: data.url || '/' },
-    }),
+    })
   );
 });
 
@@ -37,25 +53,20 @@ self.addEventListener('notificationclick', event => {
       if (clients.openWindow) {
         return clients.openWindow(url);
       }
-    }),
+    })
   );
 });
 
 self.addEventListener('pushsubscriptionchange', event => {
   event.waitUntil(
     (async () => {
-      try {
-        const options = event.oldSubscription?.options;
-        const newSubscription = await self.registration.pushManager.subscribe(options);
-        await fetch('/push/subscribe', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(newSubscription.toJSON()),
-        });
-        console.log('[SW] Подписка обновлена', newSubscription.endpoint);
-      } catch (err) {
-        console.error('[SW] Не удалось обновить подписку', err);
-      }
-    })(),
+      const options = event.oldSubscription?.options;
+      const newSubscription = await self.registration.pushManager.subscribe(options);
+      await fetch('/push/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newSubscription.toJSON()),
+      });
+    })()
   );
 });

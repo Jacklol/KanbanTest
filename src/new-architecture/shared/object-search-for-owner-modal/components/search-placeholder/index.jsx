@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { ownerObjectSearchPlaceholderStyles } from './styles';
 
 const OwnerObjectSearchPlaceholder = () => (

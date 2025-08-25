@@ -1,5 +1,4 @@
-/* eslint-disable camelcase */
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { Button } from '../../../../../components';
 import { px } from '../../../../utils';

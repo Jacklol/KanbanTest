@@ -1,4 +1,3 @@
-/* eslint-disable no-shadow */
 import { setPause, setSport } from '@actions/booking';
 import { getCompetitions } from '@actions/competition';
 import { deleteReservation, updateReservation } from '@api/booking';
@@ -9,7 +8,7 @@ import { listOfCompetitionsSelector } from '@selectors/competition';
 import { px } from '@utils';
 import { differenceInDays, format, getHours, getMinutes, parse, set, subDays } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
@@ -35,7 +34,7 @@ export const PauseSportPage = () => {
       pauseSportPageType,
       object,
       competitionData,
-      multySelectSectors,
+      multiSelectSectors,
       selectedLocationId,
       locations,
     },
@@ -52,7 +51,7 @@ export const PauseSportPage = () => {
 
   const locationSelected = useMemo(
     () => locations?.find(item => item.id === selectedLocationId),
-    [selectedLocationId, locations],
+    [selectedLocationId, locations]
   );
 
   const timeZone = useMemo(() => locationSelected?.timeZone, [locationSelected]) || 'Europe/Moscow';
@@ -76,8 +75,8 @@ export const PauseSportPage = () => {
       lastDay: fields?.lastDay,
     };
 
-    if (multySelectSectors instanceof Object) {
-      requestData.sectionIds = multySelectSectors.flatMap(({ id }) => id);
+    if (multiSelectSectors instanceof Object) {
+      requestData.sectionIds = multiSelectSectors.flatMap(({ id }) => id);
     }
 
     if (fields?.competitionId !== null && fields?.competitionId !== undefined) {
@@ -92,7 +91,7 @@ export const PauseSportPage = () => {
               ...requestData,
               competitionId: fields?.competitionId,
               type: LocationTypes.SPORT,
-            }),
+            })
       )
         .then(() => updateBookingFunc())
         .then(res => {
@@ -129,7 +128,7 @@ export const PauseSportPage = () => {
       }
       parsedEndDate = format(parsedEndDate, dateFormat);
       setFields({
-        sectionIds: multySelectSectors?.map(item => item?.id),
+        sectionIds: multiSelectSectors?.map(item => item?.id),
         isClose: previewObjectData?.isClose || !!competitionData || false,
         firstDay: previewObjectData?.firstDay || competitionData?.firstDay || false,
         lastDay: previewObjectData?.lastDay || competitionData?.lastDay || false,
@@ -143,9 +142,8 @@ export const PauseSportPage = () => {
         id: competitionData?.id || null,
       });
     }
-  }, [pauseSportPageType, previewObjectData, competitionData, multySelectSectors]);
+  }, [pauseSportPageType, previewObjectData, competitionData, multiSelectSectors]);
 
-  // eslint-disable-next-line arrow-body-style
   useEffect(() => {
     return () =>
       setBooking(prev => ({ ...prev, competitionData: false, previewObjectData: false }));
@@ -156,14 +154,14 @@ export const PauseSportPage = () => {
     () => ({
       hour: fields?.startDate?.slice(11, 16),
     }),
-    [fields?.startDate],
+    [fields?.startDate]
   );
 
   const endTime = useMemo(
     () => ({
       hour: fields?.endDate?.slice(11, 16),
     }),
-    [fields?.endDate],
+    [fields?.endDate]
   );
 
   const startDateValue = useMemo(
@@ -172,7 +170,7 @@ export const PauseSportPage = () => {
       month: MonthTypes[fields?.startDate?.slice(5, 7)],
       day: fields?.startDate?.slice(8, 10),
     }),
-    [fields?.startDate],
+    [fields?.startDate]
   );
 
   const endDateValue = useMemo(
@@ -181,7 +179,7 @@ export const PauseSportPage = () => {
       month: MonthTypes[fields?.endDate?.slice(5, 7)],
       day: fields?.endDate?.slice(8, 10),
     }),
-    [fields?.endDate],
+    [fields?.endDate]
   );
 
   const items = useMemo(() => {
@@ -330,8 +328,8 @@ export const PauseSportPage = () => {
                       1 +
                         getDaysInMonth(
                           fields?.startDate?.year,
-                          MonthTypes[fields?.startDate?.month],
-                        ),
+                          MonthTypes[fields?.startDate?.month]
+                        )
                     ),
                   },
                   pickerValue: startDateValue,
@@ -356,7 +354,7 @@ export const PauseSportPage = () => {
                     ...selectionsDate,
                     day: selectionsDate?.day?.slice(
                       0,
-                      1 + getDaysInMonth(fields?.endDate?.year, MonthTypes[fields?.endDate?.month]),
+                      1 + getDaysInMonth(fields?.endDate?.year, MonthTypes[fields?.endDate?.month])
                     ),
                   },
                   pickerValue: endDateValue,
@@ -415,7 +413,6 @@ export const PauseSportPage = () => {
                 <Dropdown
                   style={{ marginTop: px(-16) }}
                   items={items}
-                  // eslint-disable-next-line unicorn/consistent-destructuring
                   value={fields?.competitionId || null}
                   onChange={id =>
                     setFields({

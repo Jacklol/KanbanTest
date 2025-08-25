@@ -1,4 +1,3 @@
-/* eslint-disable import/no-unresolved */
 // UNUSED CODE
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
@@ -19,7 +18,7 @@ const onSuccess = () => async dispatch => {
         single: true,
       },
       path: 'profile',
-    }),
+    })
   );
 };
 
@@ -29,5 +28,5 @@ export const addAppeal = createAsyncThunk(
     type: ADD_APPEAL,
     loader: data => authApi.addAppeal(data),
     onSuccess,
-  }),
+  })
 );

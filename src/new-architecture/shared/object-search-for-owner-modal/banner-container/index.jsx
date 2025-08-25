@@ -1,5 +1,4 @@
 import Banner from '@components/banner';
-import React from 'react';
 
 import { ownerObjectSearchBannerContainerStyles } from './styles';
 

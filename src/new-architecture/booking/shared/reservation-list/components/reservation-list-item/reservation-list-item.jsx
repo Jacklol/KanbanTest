@@ -2,7 +2,6 @@ import { px } from '@utils';
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
 import { toZonedTime } from 'date-fns-tz';
-import React from 'react';
 
 import { PlaceTypes } from '@/new-architecture/booking/constants/types';
 
@@ -22,7 +21,7 @@ export const ReservationListItem = ({ reservation, onClick, style }) => {
     (acc, curr) =>
       acc +
       (PlaceTypes[curr]?.length > 0 ? `${acc.length > 0 ? ', ' : ''}${PlaceTypes[curr]}` : ''),
-    '',
+    ''
   );
 
   const zonedStartDate = ISOToZonedTime(startDate);

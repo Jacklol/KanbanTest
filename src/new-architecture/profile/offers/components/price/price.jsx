@@ -1,7 +1,14 @@
-/* eslint-disable no-shadow */
-/* eslint-disable sonarjs/no-duplicate-string */
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
+
+import {
+  Button,
+  CircleButton,
+  Dropdown,
+  Icon,
+  Picker,
+  ScrollButtonsContainer,
+} from '@/new-architecture/shared';
 
 import { changeDiscountGroup } from '../../../../../actions/section-discount/thunks';
 import { changeSectionGroup } from '../../../../../actions/section-group/thunks';
@@ -12,9 +19,7 @@ import {
   LoaderComponent,
   ObjectPriceDiscountAction,
 } from '../../../../../components';
-import { Icon } from '../../../../../components/Icon';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { Button, CircleButton, Dropdown, Picker, ScrollButtonsContainer } from '../../../../shared';
 import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { GroupModal } from '../access/components';
@@ -40,12 +45,12 @@ export const Price = ({ locationCategory }) => {
 
   const selectedLocation = useMemo(
     () => locations?.find(location => location.id === selectedLocationId) || locations[0],
-    [locations, selectedLocationId],
+    [locations, selectedLocationId]
   );
 
   const selectedSectorItem = useMemo(
     () => selectedLocation?.sections?.find(item => item?.id === selectedSector),
-    [selectedLocation, selectedSector],
+    [selectedLocation, selectedSector]
   );
 
   const handlePriceDiscountActionChange = value => setPriceDiscountAction(value);
@@ -65,7 +70,7 @@ export const Price = ({ locationCategory }) => {
       selectedSectorItem?.place[1]?.name === 'free' ||
       selectedSectorItem?.place[1]?.name === 'winterFromIce' ||
       selectedSectorItem?.place[0]?.name === 'winterFromIce',
-    [locations, selectedLocationId, selectedSector],
+    [locations, selectedLocationId, selectedSector]
   );
 
   const disabledButton = useMemo(() => {
@@ -73,11 +78,11 @@ export const Price = ({ locationCategory }) => {
       return selectedLocation?.sections?.every(section => section.priceId);
     if (priceDiscountAction === 'action')
       return selectedLocation?.sections?.every(
-        section => section.promotionId || section.discountId,
+        section => section.promotionId || section.discountId
       );
     if (priceDiscountAction === 'discount')
       return selectedLocation?.sections?.every(
-        section => section.discountId || section.promotionId,
+        section => section.discountId || section.promotionId
       );
     return null;
   }, [selectedLocation, priceDiscountAction]);
@@ -87,7 +92,7 @@ export const Price = ({ locationCategory }) => {
       setProfile({
         selectedLocationId: locations?.find(l => l?.type === type)?.id,
       }),
-    [type],
+    [type]
   );
 
   useEffect(() => {
@@ -119,13 +124,11 @@ export const Price = ({ locationCategory }) => {
       }
     }
 
-    // При первом рендере просто сохраняем длину
     if (prevGroupsLength.current === null) {
       prevGroupsLength.current = groupsArray.length;
       return;
     }
 
-    // Скроллим только если длина увеличилась (новая группа добавлена)
     if (groupsArray.length > prevGroupsLength.current && lastPriceGroupRef.current) {
       lastPriceGroupRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -172,7 +175,7 @@ export const Price = ({ locationCategory }) => {
               }}
             >
               <Icon
-                type={TypesIcon.BIGFISH}
+                type={TypesIcon.BIG_FISH}
                 viewBox="0 0 50.226 22.966"
                 width={px(50.226)}
                 height={px(22.966)}
@@ -542,7 +545,7 @@ export const Price = ({ locationCategory }) => {
                 } else setShowGroupPicker(true);
               }}
               icon={{
-                type: TypesIcon.MOVETOANOTHERGROUP,
+                type: TypesIcon.MOVE_TO_ANOTHER_GROUP,
                 viewBox: '0 0 26.215 30.616',
                 width: px(26.215),
                 height: px(30.616),

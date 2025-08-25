@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { cardHolderInvite } from '../../../../actions/card-holder/thunks';
@@ -55,11 +55,11 @@ export const RequestClubCardModal = ({
             ? date.getFullYear() + 2
             : activeDate === '5 лет'
               ? date.getFullYear() + 5
-              : date.getFullYear(),
+              : date.getFullYear()
       );
       formData.append('status', 'INVITED');
       formData.append('plasticNumber', values?.plasticCardId || '');
-      // eslint-disable-next-line no-restricted-syntax
+
       for (const file of selectedFiles) {
         formData.append('files', file);
       }

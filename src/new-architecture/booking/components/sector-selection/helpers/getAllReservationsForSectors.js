@@ -1,4 +1,4 @@
-import moment from 'moment';
+import { differenceInMinutes, parseISO } from 'date-fns';
 
 import {
   addGapForHourTariff,
@@ -21,13 +21,13 @@ const getReservationsForSector = (
   timeZone,
   isFreeZoneOrIsIce,
   freezoneAndIceReservations,
-  intersected,
+  intersected
 ) => {
   const filteredData = reservations?.filter(item => {
     if (
       item.status === ReservationStatus.CONFIRMED ||
       (item.status === ReservationStatus.PENDING &&
-        moment(Date.now()).diff(item?.createdAt) / 1000 / 60 <= 15)
+        differenceInMinutes(Date.now(), parseISO(item?.createdAt)) <= 15)
     ) {
       return item?.sections?.some(section => section?.number === sector?.number);
     }
@@ -37,7 +37,7 @@ const getReservationsForSector = (
   let currentReservations = parseReservationsForCorrectTimezone(filteredData, timeZone);
   currentReservations = parseReservationsForIntersectionWithService(
     currentReservations,
-    currentPageType,
+    currentPageType
   );
 
   currentReservations = addReservationIfTodayTariffEnded(
@@ -45,7 +45,7 @@ const getReservationsForSector = (
     selectedTariffType,
     locationSelected,
     sector,
-    timeZone,
+    timeZone
   );
   currentReservations = addGapForHourTariff(currentReservations, selectedTariffType);
 
@@ -53,25 +53,25 @@ const getReservationsForSector = (
     currentReservations,
     sector,
     locationSelected,
-    timeZone,
+    timeZone
   );
 
   if (isFreeZoneOrIsIce) {
     currentReservations = filterReservationsForFreezoneOrIce(
       currentReservations,
       selectedTariffType,
-      isFreeZoneOrIsIce,
+      isFreeZoneOrIsIce
     );
     currentReservations = addReservationForFreezoneOrIce(
       currentReservations,
       freezoneAndIceReservations,
-      sector,
+      sector
     );
 
     if (intersected) {
       currentReservations = addIntersectedReservationForFreezoneOrIce(
         currentReservations,
-        freezoneAndIceReservations,
+        freezoneAndIceReservations
       );
     }
   }

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import QRCode from 'react-qr-code';
 
 import { getCardHolderCards } from '../api/card-holder';
@@ -80,13 +80,13 @@ export const ClubCardViewModal = ({
                       }}
                     >
                       {data?.card?.event?.EventAttachment?.find(
-                        attachment => attachment.type === 'LOGO',
+                        attachment => attachment.type === 'LOGO'
                       )?.imageUrl && (
                         <img
                           className="h-full w-full object-cover"
                           src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
                             data?.card?.event?.EventAttachment?.find(
-                              attachment => attachment.type === 'LOGO',
+                              attachment => attachment.type === 'LOGO'
                             )?.imageUrl
                           }`}
                           alt="avatarImage"
@@ -155,7 +155,7 @@ export const ClubCardViewModal = ({
                     <CircleButton
                       onClick={() => setShowInfo(!showInfo)}
                       icon={{
-                        type: TypesIcon.ARROWTOP,
+                        type: TypesIcon.ARROW_TOP,
                         viewBox: '0 0 14 21',
                         width: px(14),
                         height: px(21),

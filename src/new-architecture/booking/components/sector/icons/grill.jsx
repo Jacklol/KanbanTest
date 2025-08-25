@@ -1,12 +1,5 @@
-import React from 'react';
-
-export const GrillIcon = props => (
-  <svg
-    viewBox="0 0 31 32"
-    fill="currentColor"
-    xmlns="http://www.w3.org/2000/svg"
-    {...props}
-  >
+export const GRILL_ICON = props => (
+  <svg viewBox="0 0 31 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
     <g clipPath="url(#clip0_4031_2213)">
       <g opacity="0.5">
         <path

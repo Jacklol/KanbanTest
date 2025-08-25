@@ -1,4 +1,3 @@
-/* eslint-disable no-unsafe-optional-chaining */
 // TODO: implement sort by prices
 
 import { sortBySmartNumber } from '@/new-architecture/object/components/object-offers-modal/components/object-offers-sectors/object-offers-sectors';
@@ -33,9 +32,9 @@ export const sortOptions = [
               Number(props?.isHelp && props?.helpValue),
               Number(props?.isWithNorm && props?.withNormValue),
               Number(props?.isWithoutNorm && props?.withoutNormValue),
-            ]?.filter(item => item !== 0),
-          ),
-        ),
+            ]?.filter(item => item !== 0)
+          )
+        )
       ) -
       Math?.min?.apply(
         null,
@@ -47,9 +46,9 @@ export const sortOptions = [
               Number(props?.isHelp && props?.helpValue),
               Number(props?.isWithNorm && props?.withNormValue),
               Number(props?.isWithoutNorm && props?.withoutNormValue),
-            ]?.filter(item => item !== 0),
-          ),
-        ),
+            ]?.filter(item => item !== 0)
+          )
+        )
       ),
   },
   {
@@ -65,10 +64,10 @@ export const sortOptions = [
                 (item?.isCaught && item?.caughtValue && item?.caughtValue !== '0 %') ||
                 (item?.isHelp && item?.helpValue && item?.helpValue !== '0 %') ||
                 (item?.isWithNorm && item?.withNormValue && item?.withNormValue !== '0 %') ||
-                (item?.isWithoutNorm && item?.withoutNormValue && item?.withoutNormValue !== '0 %'),
-            ),
-          ),
-        ),
+                (item?.isWithoutNorm && item?.withoutNormValue && item?.withoutNormValue !== '0 %')
+            )
+          )
+        )
       ) -
       Math?.max?.apply?.(
         null,
@@ -79,10 +78,10 @@ export const sortOptions = [
                 (item?.isCaught && item?.caughtValue && item?.caughtValue !== '0 %') ||
                 (item?.isHelp && item?.helpValue && item?.helpValue !== '0 %') ||
                 (item?.isWithNorm && item?.withNormValue && item?.withNormValue !== '0 %') ||
-                (item?.isWithoutNorm && item?.withoutNormValue && item?.withoutNormValue !== '0 %'),
-            ),
-          ),
-        ),
+                (item?.isWithoutNorm && item?.withoutNormValue && item?.withoutNormValue !== '0 %')
+            )
+          )
+        )
       ),
   },
   {
@@ -99,10 +98,10 @@ export const sortOptions = [
                 (item?.isCaught && item?.caughtValue && item?.caughtValue !== '0 %') ||
                 (item?.isHelp && item?.helpValue && item?.helpValue !== '0 %') ||
                 (item?.isWithNorm && item?.withNormValue && item?.withNormValue !== '0 %') ||
-                (item?.isWithoutNorm && item?.withoutNormValue && item?.withoutNormValue !== '0 %'),
-            ),
-          ),
-        ),
+                (item?.isWithoutNorm && item?.withoutNormValue && item?.withoutNormValue !== '0 %')
+            )
+          )
+        )
       ) -
       Math?.max?.apply?.(
         null,
@@ -113,10 +112,10 @@ export const sortOptions = [
                 (item?.isCaught && item?.caughtValue && item?.caughtValue !== '0 %') ||
                 (item?.isHelp && item?.helpValue && item?.helpValue !== '0 %') ||
                 (item?.isWithNorm && item?.withNormValue && item?.withNormValue !== '0 %') ||
-                (item?.isWithoutNorm && item?.withoutNormValue && item?.withoutNormValue !== '0 %'),
-            ),
-          ),
-        ),
+                (item?.isWithoutNorm && item?.withoutNormValue && item?.withoutNormValue !== '0 %')
+            )
+          )
+        )
       ),
   },
 ];

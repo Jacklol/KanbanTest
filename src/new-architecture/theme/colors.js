@@ -9,11 +9,11 @@ export const COLORS = {
   brightYellow: '#fed42d',
   strongLimeGreen: '#39ca24',
   red: '#ff0000',
-  greenStronglime: '#39ca1c',
+  greenStrongLime: '#39ca1c',
   lightGray: '#c7c7c7',
   veryDarkGray: '#707070',
   veryDarkBlue: '#00064B',
-  veryDarkDesaturatedBlue: '#212B35',
+  veryDarkDestructedBlue: '#212B35',
   verySoftBlue: '#b6dafd',
 };
 

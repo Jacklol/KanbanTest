@@ -1,12 +1,10 @@
-import React from 'react';
-
 export const Option = ({
   className,
   style,
   onClick,
   children,
   title,
-  arrowDown,
+  ARROW_DOWN,
   ...properties
 }) => (
   <div
@@ -16,7 +14,7 @@ export const Option = ({
     onClick={onClick}
     onKeyDown={onClick}
   >
-    {arrowDown && (
+    {ARROW_DOWN && (
       <svg xmlns="http://www.w3.org/2000/svg" width="8" height="6" viewBox="0 0 8 6">
         <g id="down-arrow" transform="translate(-2.247 -55.333)">
           <g id="Сгруппировать_37" data-name="Сгруппировать 37" transform="translate(2.247 55.333)">

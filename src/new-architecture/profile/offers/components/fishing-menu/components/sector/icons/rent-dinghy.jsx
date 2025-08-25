@@ -1,5 +1,3 @@
-import React from 'react';
-
 export const RentDinghyIcon = ({ opacity = '0.5', ...props }) => (
   <svg
     id="Сгруппировать_6272"

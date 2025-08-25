@@ -1,6 +1,6 @@
 import { addActiveObjectId, addActiveType } from '@actions/auth';
 import { px } from '@constants/Px';
-import React, { useCallback } from 'react';
+import { useCallback } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 

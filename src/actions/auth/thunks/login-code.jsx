@@ -1,11 +1,11 @@
+import { createAsyncThunk } from '@reduxjs/toolkit';
+
 import * as authApi from '@/api/auth';
 import { createRequest } from '@/helpers/api/createRequest';
-import { createAsyncThunk } from '@reduxjs/toolkit';
-import { addModal } from '../../modal/addModal';
 
 export const LOGIN_CODE = 'auth/loginCode';
 
-const onFail = () => async (dispatch) => {
+const onFail = () => async dispatch => {
   // await dispatch(
   //   addModal({
   //     id: 8,
@@ -24,8 +24,8 @@ export const loginCode = createAsyncThunk(
   LOGIN_CODE,
   createRequest({
     type: LOGIN_CODE,
-    loader: (data) => authApi.loginCode(data),
+    loader: data => authApi.loginCode(data),
 
     onFail,
-  }),
+  })
 );

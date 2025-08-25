@@ -1,7 +1,3 @@
-/* eslint-disable jsx-a11y/alt-text */
-import React from 'react';
-
-import { px } from '../constants/Px';
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
 
 export const LoaderComponent = () => {

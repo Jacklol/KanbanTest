@@ -1,9 +1,8 @@
-import React from 'react';
+import { Icon } from '@/new-architecture/shared';
 
 import { data } from '../constants/Component/object-price-discount-action';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
 
 export const ObjectPriceDiscountAction = ({
   handlePriceDiscountActionChange,
@@ -33,7 +32,7 @@ export const ObjectPriceDiscountAction = ({
           {element?.type === priceDiscountAction ? (
             <Icon type={TypesIcon.PRICE} width={px(24)} height={px(27)} viewBox="0 0 24 27" />
           ) : (
-            <Icon type={TypesIcon.BLUEPRICE} width={px(24)} height={px(27)} viewBox="0 0 24 27" />
+            <Icon type={TypesIcon.BLUE_PRICE} width={px(24)} height={px(27)} viewBox="0 0 24 27" />
           )}
         </div>
 

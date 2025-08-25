@@ -1,6 +1,4 @@
-import React from 'react';
-
-export const HotelIcon = ({ opacity = '0.5', ...props }) => (
+export const HOTEL_ICON = ({ opacity = '0.5', ...props }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="34.262"

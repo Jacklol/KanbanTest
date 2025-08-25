@@ -1,6 +1,5 @@
 import { numberPx } from '../../../utils';
 
-/* eslint-disable consistent-return */
 export const createImage = url =>
   new Promise((resolve, reject) => {
     const image = new Image();
@@ -52,7 +51,7 @@ export const getCroppedImg = async (imageSrc, pixelCrop) => {
     0,
     0,
     pixelCrop.width,
-    pixelCrop.height,
+    pixelCrop.height
   );
 
   // As Base64 string

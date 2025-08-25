@@ -1,7 +1,6 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { Icon } from '@/components/Icon';
+import { Icon } from '@/new-architecture/shared';
 
 import { colors } from '../constants/Colors';
 import { px } from '../constants/Px';

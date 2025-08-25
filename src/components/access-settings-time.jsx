@@ -1,6 +1,5 @@
-/* eslint-disable sonarjs/no-nested-template-literals */
 import { format } from 'date-fns';
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 import {
   blockTheAccountPageTimeData,
@@ -247,16 +246,6 @@ export const AccessSettingsTime = ({
             return d >= nowDay;
           });
 
-  console.log(
-    id === 2 || id === 4
-      ? {
-          month: availableMonths,
-          day: availableDays,
-          year: availableYears,
-        }
-      : timeDate,
-  );
-
   return (
     <>
       <DatePicker
@@ -362,7 +351,7 @@ export const AccessSettingsTime = ({
                           endTime,
                           startDate,
                           endDate,
-                          selectionsDate,
+                          selectionsDate
                         )}
                       </p>
                       <hr

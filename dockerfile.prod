@@ -4,7 +4,9 @@ WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm install --legacy-peer-deps 
+RUN npm install -g pnpm
+
+RUN pnpm install --no-frozen-lockfile
 
 ENV PATH /app/node_modules/.bin:$PATH
 
@@ -26,7 +28,7 @@ ENV VITE_REACT_APP_API_ADMIN=https://admin.booking.fishing
 
 ENV NODE_OPTIONS="--max_old_space_size=4096"
 
-RUN npm run build
+RUN pnpm run build
 
 FROM nginx:1.25.4-alpine3.18
 

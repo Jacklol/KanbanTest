@@ -1,26 +1,24 @@
-/* eslint-disable react/jsx-no-useless-fragment */
-/* eslint-disable no-shadow */
-
-import { throttle } from 'lodash';
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
+import {
+  BackButton,
+  CircleButton,
+  DynamicImageSlider,
+  Icon,
+  ScrollButtonsContainer,
+  Textarea,
+} from '@/new-architecture/shared';
+import { throttle } from '@/new-architecture/utils/lodash-functions';
+
 import { DatePicker, LoaderComponent } from '../../../../../components';
-import { Icon } from '../../../../../components/Icon';
 import { StyledInput } from '../../../../../components/styled-input';
 import { AreaAndDistrictOptions, timeDateProfile } from '../../../../../constants/Component';
 import { addLeadingZeros } from '../../../../../constants/Function';
 import { authActiveType } from '../../../../../selectors/auth';
 import { schemaObjectSelector } from '../../../../../selectors/get-event';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import {
-  BackButton,
-  CircleButton,
-  DynamicImageSlider,
-  ScrollButtonsContainer,
-  Textarea,
-} from '../../../../shared';
 import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { getInitialFields, mapObjectToFields } from './helpers/object.helpers';
@@ -64,7 +62,7 @@ export const ObjectForm = ({ object }) => {
     const scrollHandler = throttle(() => {
       setShowClearButton(
         JSON.stringify(getInitialFields(object)) !== JSON.stringify(fields) &&
-          !(window.scrollY > scrollValue.current && scrollValue.current > 500),
+          !(window.scrollY > scrollValue.current && scrollValue.current > 500)
       );
       scrollValue.current = window.scrollY;
     }, 200);
@@ -129,7 +127,7 @@ export const ObjectForm = ({ object }) => {
       }
       if (isPeriod === 'end') {
         setPhoneTime(PHONE_TIMES.secondaryPhoneEndTime, value);
-        // eslint-disable-next-line no-useless-return
+
         return;
       }
     }
@@ -382,7 +380,7 @@ export const ObjectForm = ({ object }) => {
                     ...fields,
                     gallery: files,
                   },
-                  'GALLERY',
+                  'GALLERY'
                 );
               }}
             />
@@ -845,7 +843,7 @@ export const ObjectForm = ({ object }) => {
             <CircleButton
               onClick={() => setFields(getInitialFields(object))}
               icon={{
-                type: TypesIcon.ROUNDEDRETURN,
+                type: TypesIcon.ROUNDED_RETURN,
                 viewBox: '0 0 28.451 26.164',
                 width: px(28.451),
                 height: px(26.164),

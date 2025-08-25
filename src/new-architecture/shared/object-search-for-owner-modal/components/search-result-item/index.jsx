@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { objectSearchForOwnerResultItemStyles } from '../../styles';
 
 const ObjectOwnerSearchResultItem = ({ Icon, title = '', subtitle = '', onClick, style }) => (

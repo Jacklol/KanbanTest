@@ -1,15 +1,9 @@
-/* eslint-disable sonarjs/no-duplicate-string */
 import { Placemark } from '@pbe/react-yandex-maps';
-import React from 'react';
 import { useSelector } from 'react-redux';
 
 import { listOfCompetitionsSelector } from '@/selectors/competition';
 import { listOfGuidesSelector } from '@/selectors/guide';
 
-import defaultMarkComp from '../../assets/images/placemarks/default.svg';
-import defaultMarkCompFav from '../../assets/images/placemarks/default-fav.svg';
-import defaultMarkGuide from '../../assets/images/placemarks/sport.svg';
-import defaultMarkGuideFav from '../../assets/images/placemarks/sport-fav.svg';
 import { generateIcon } from './generateIcon';
 
 const renderPlacemark = ({ items = [], getCoords, getId, getName, getIcon, onClick }) =>
@@ -59,7 +53,10 @@ const MapMarks = ({ cards, setSelectedCard, favouritesCards }) => {
       getCoords: c => c?.contacts?.coordinates,
       getId: c => c.id,
       getName: c => c.name,
-      getIcon: c => (isFavourite(c, 'competition') ? defaultMarkCompFav : defaultMarkComp),
+      getIcon: c =>
+        isFavourite(c, 'competition')
+          ? '/assets/images/placemarks/default-fav.svg'
+          : '/assets/images/placemarks/default.svg',
       onClick: c => setSelectedCard(competitions.find(x => x.id === c.id)),
     }),
     ...renderPlacemark({
@@ -67,7 +64,10 @@ const MapMarks = ({ cards, setSelectedCard, favouritesCards }) => {
       getCoords: g => g?.contact?.coordinates,
       getId: g => g.id,
       getName: g => g.name,
-      getIcon: g => (isFavourite(g, 'guide') ? defaultMarkGuideFav : defaultMarkGuide),
+      getIcon: g =>
+        isFavourite(g, 'guide')
+          ? '/assets/images/placemarks/sport-fav.svg'
+          : '/assets/images/placemarks/sport.svg',
       onClick: g => setSelectedCard(guides.find(x => x.id === g.id)),
     }),
   ];

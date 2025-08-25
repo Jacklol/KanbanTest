@@ -1,5 +1,4 @@
-/* eslint-disable no-shadow */
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 import { Switch } from '../../../../../../../components';
 import { period } from '../../../../../../../constants/Component/date-picker';

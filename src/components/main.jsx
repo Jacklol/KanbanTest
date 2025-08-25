@@ -1,10 +1,11 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+
+import { Icon } from '@/new-architecture/shared';
 
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Banner } from './banner';
-import { Icon } from './Icon';
 
 export const Main = ({
   registration,
@@ -27,7 +28,6 @@ export const Main = ({
   banner = false,
   onNavigateBack,
   style,
-  // eslint-disable-next-line sonarjs/cognitive-complexity
 }) => {
   const navigete = useNavigate();
   const { pathname } = useLocation();
@@ -87,7 +87,7 @@ export const Main = ({
                   <Icon type={TypesIcon.CLOSE} viewBox="0 0 17 17" width={px(17)} height={px(17)} />
                 ) : (
                   <Icon
-                    type={TypesIcon.COLORBACK}
+                    type={TypesIcon.COLOR_BACK}
                     viewBox="0 0 11.6 19.76"
                     width={px(11.6)}
                     height={px(19.76)}

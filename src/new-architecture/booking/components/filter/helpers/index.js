@@ -1,6 +1,5 @@
-import React from 'react';
-
-const isSectorSingleSelected = sectorKey => sectorKey === 'FREEZONEICON' || sectorKey === 'ICEICON';
+const isSectorSingleSelected = sectorKey =>
+  sectorKey === 'FREE_ZONE_ICON' || sectorKey === 'ICE_ICON';
 
 const getPromotionElement = resultPromotion => {
   if (Number(resultPromotion)) {

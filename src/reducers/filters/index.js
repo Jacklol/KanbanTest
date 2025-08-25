@@ -1,4 +1,3 @@
-/* eslint-disable unicorn/no-useless-undefined */
 import { createReducer } from '@reduxjs/toolkit';
 
 import {
@@ -24,6 +23,6 @@ export const filter = createReducer({}, builder => {
     builder.addCase(action.fulfilled, (state, { payload }) => ({
       ...state,
       [value]: payload?.data,
-    })),
+    }))
   );
 });

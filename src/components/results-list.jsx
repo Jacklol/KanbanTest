@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import { useContext } from 'react';
 
 import { px } from '../constants/Px';
 import { CircleButton } from '../new-architecture/shared';
@@ -39,7 +39,7 @@ export const ResultsList = ({ setResultsListOpen }) => {
           <CircleButton
             onClick={setResultsListOpen}
             icon={{
-              type: TypesIcon.ROUNDEDRETURN,
+              type: TypesIcon.ROUNDED_RETURN,
               viewBox: '0 0 28.451 26.164',
               width: px(28.451),
               height: px(26.164),

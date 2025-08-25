@@ -1,5 +1,4 @@
-/* eslint-disable no-shadow */
-import React, { useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import InputMask from 'react-input-mask';
 
 import { px } from '../../utils';

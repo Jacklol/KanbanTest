@@ -1,6 +1,1 @@
-export { addFeedback, ADD_FEEDBACK} from './add-feedback';
-
-
-
-
-
+export { ADD_FEEDBACK, addFeedback } from './add-feedback';

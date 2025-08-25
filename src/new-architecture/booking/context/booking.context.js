@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useMemo, useState } from 'react';
+import { createContext, useCallback, useMemo, useState } from 'react';
 
 import { INITIAL_STATE } from '../constants';
 
@@ -15,7 +15,7 @@ export const BookingProvider = ({ children }) => {
         : {
             ...prevState,
             ...payload,
-          },
+          }
     );
   }, []);
 
@@ -28,7 +28,7 @@ export const BookingProvider = ({ children }) => {
       setUpdateFunction,
       initialState: INITIAL_STATE,
     }),
-    [data, changeData, updateFunction],
+    [data, changeData, updateFunction]
   );
 
   return <bookingContext.Provider value={value}>{children}</bookingContext.Provider>;

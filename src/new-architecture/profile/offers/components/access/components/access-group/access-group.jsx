@@ -1,12 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-// eslint-disable-next-line import/no-cycle
+import { sortBySmartNumber } from '@/new-architecture/object/components/object-offers-modal/components/object-offers-sectors/object-offers-sectors';
+
 import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
 import { mapSectorToFields } from '../../../../helpers/sector.helpers';
 import { Sector } from '../../../fishing-menu/components';
 import { AccessSettings } from '../access-settings';
-import { sortBySmartNumber } from '@/new-architecture/object/components/object-offers-modal/components/object-offers-sectors/object-offers-sectors';
 
 export const AccessGroup = ({ data, sectors, type }) => {
   const {

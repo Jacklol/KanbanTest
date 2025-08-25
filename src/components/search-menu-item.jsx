@@ -1,9 +1,8 @@
-/* eslint-disable react/jsx-no-useless-fragment */
-import React from 'react';
 import { useNavigate } from 'react-router';
 
+import { Icon } from '@/new-architecture/shared';
+
 import { px } from '../constants/Px';
-import { Icon } from './Icon';
 
 export const SearchMenuItem = ({
   svg,

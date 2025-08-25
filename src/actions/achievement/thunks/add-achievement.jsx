@@ -1,4 +1,3 @@
-/* eslint-disable import/no-unresolved */
 // UNUSED CODE
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
@@ -12,5 +11,5 @@ export const addAchievement = createAsyncThunk(
   createRequest({
     type: ADD_ACHIEVEMENT,
     loader: data => authApi.addAchievement(data),
-  }),
+  })
 );
