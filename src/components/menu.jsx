@@ -15,6 +15,8 @@ import { profileTypes } from '@/constants/Component';
 import { CircleButton } from '@/new-architecture/shared/circle-button';
 
 import CustomAlert from './custom-alert';
+import { getAPToken } from '@/api/auth';
+import { profileByIdSelector, profileSelector } from '@/selectors/profile';
 
 export const Menu = ({ activeObjectId }) => {
   const [penaltyModalOptions, setPenaltyModalOptions] = useState(false);
@@ -24,6 +26,25 @@ export const Menu = ({ activeObjectId }) => {
   const object = useSelector(eventObjectSelector);
 
   const isBookingAvailable = checkBookingAvailability(object);
+  const profile = useSelector(
+    activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
+  );
+
+  const APRedirect = async () => {
+    try {
+      const { data } = await getAPToken({ userId: profile?.id });
+
+      if (data?.ssoToken) {
+        const url = `https://console.booking.fishing/auth-redirect?token=${encodeURIComponent(data.ssoToken)}`;
+
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else {
+        console.error('AP token not received');
+      }
+    } catch (err) {
+      console.error('Failed to get AP token', err);
+    }
+  };
 
   const openBooking = ({ locationId }) => {
     getObjectPenalty({ id: object?.id }).then(responce => {
@@ -229,7 +250,7 @@ export const Menu = ({ activeObjectId }) => {
         </svg>
       </button>
       <CircleButton
-        disabled
+        onClick={APRedirect}
         className="!group-active:[&_*]:fill-[#0A84FE] ![&_*]:!fill-[#0A84FE]"
         style={{
           position: 'absolute',

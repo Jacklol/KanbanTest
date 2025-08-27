@@ -1,3 +1,4 @@
+export { getAPToken } from './get-ap-token';
 export { authCodeDelete } from './auth-code-delete';
 export { authCodeUpdate } from './auth-code-update';
 export { codeRestore } from './code-restore';
