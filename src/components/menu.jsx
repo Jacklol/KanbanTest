@@ -35,7 +35,7 @@ export const Menu = ({ activeObjectId }) => {
       const { data } = await getAPToken({ userId: profile?.id });
 
       if (data?.ssoToken) {
-        const url = `https://console.booking.fishing/auth-redirect?token=${encodeURIComponent(data.ssoToken)}`;
+        const url = `https://console.booking.fishing/?token=${encodeURIComponent(data.ssoToken)}`;
 
         window.open(url, '_blank', 'noopener,noreferrer');
       } else {
@@ -251,6 +251,7 @@ export const Menu = ({ activeObjectId }) => {
       </button>
       <CircleButton
         onClick={APRedirect}
+        disabled={activeType !== 'object' && activeType !== 'guide' && activeType !== 'competition'}
         className="!group-active:[&_*]:fill-[#0A84FE] ![&_*]:!fill-[#0A84FE]"
         style={{
           position: 'absolute',
