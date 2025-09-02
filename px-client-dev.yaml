@@ -18,7 +18,7 @@ spec:
           image: project-x.gitlab.yandexcloud.net:5050/project-x/project-x-frontend-mirror:IMAGE_TAG
           imagePullPolicy: Always
           ports:
-            - containerPort: 3000
+            - containerPort: 3003
           resources:
             requests:
               memory: "512Mi"
@@ -39,4 +39,4 @@ spec:
   selector:
     app: px-client-dev
   ports:
-    - port: 3000
+    - port: 3003

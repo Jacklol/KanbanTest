@@ -40,10 +40,10 @@ deploy:
   script:
     - echo "IMAGE_TAG=${IMAGE_TAG}"
     - echo "COMMIT_HASH=${COMMIT_HASH}"
-    - kubectl get pods
+    - kubectl get pods -n dev
     - sed -i 's|IMAGE_TAG|'${COMMIT_HASH}'|g' px-client-dev.yaml
     - kubectl apply -f px-client-dev.yaml
-    - kubectl get pods
+    - kubectl get pods -n dev
   only:
     - mainDev
 
