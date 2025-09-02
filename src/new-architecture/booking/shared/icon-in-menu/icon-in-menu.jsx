@@ -1,4 +1,3 @@
-/* eslint-disable react/jsx-no-useless-fragment */
 import { COLORS } from '@colors';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils/px';
@@ -9,7 +8,7 @@ import { Icon } from '@/new-architecture/shared/icon';
 import { IconsType, LocationTypes } from '../../constants/types';
 
 export const IconInMenu = ({
-  multySelectSectors,
+  multiSelectSectors,
   selectedSector,
   iconMode,
   activeFilters,
@@ -32,9 +31,9 @@ export const IconInMenu = ({
 
   if (
     selectedSector?.place?.includes('free') ||
-    multySelectSectors?.some(el => el?.place?.includes('free'))
+    multiSelectSectors?.some(el => el?.place?.includes('free'))
   ) {
-    const iconElement = IconsType.FREEZONEICON.icon;
+    const iconElement = IconsType.FREE_ZONE_ICON.icon;
     return iconElement
       ? React.cloneElement(iconElement, {
           style: { ...iconElement.props.style, opacity },
@@ -44,9 +43,9 @@ export const IconInMenu = ({
 
   if (locationSelected?.type === LocationTypes.FISHING) {
     if (
-      ((multySelectSectors?.length > 1 || activeFilters?.length > 1) && !selectedSector) ||
-      (multySelectSectors?.length > 1 && selectedSector) ||
-      (isPagePauseOrSport && multySelectSectors.length === 0)
+      ((multiSelectSectors?.length > 1 || activeFilters?.length > 1) && !selectedSector) ||
+      (multiSelectSectors?.length > 1 && selectedSector) ||
+      (isPagePauseOrSport && multiSelectSectors.length === 0)
     ) {
       return (
         <Icon
@@ -68,7 +67,7 @@ export const IconInMenu = ({
             style: {
               ...iconElement.props.style,
               opacity,
-              marginTop: activeFilters[0] === 'BATHICON' ? px(-5) : 0,
+              marginTop: activeFilters[0] === 'BATH_ICON' ? px(-5) : 0,
             },
           })
         : null;

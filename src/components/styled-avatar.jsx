@@ -1,7 +1,10 @@
-import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import Cropper from 'react-easy-crop';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
+
+import { CircleButton, Icon } from '@/new-architecture/shared';
+import DemandPage from '@/pages/DemandPage';
 
 import { addAttachment, updateAttachment } from '../actions/attachment';
 import { getEvent } from '../actions/event';
@@ -9,11 +12,8 @@ import { getProfile, profileAvatar } from '../actions/profile';
 import { styledAvatar } from '../constants/Component';
 import getCroppedImg from '../constants/Images';
 import { numberPx, px } from '../constants/Px';
-import { CircleButton } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
 import { StateContext } from './state-provider';
-import { DemandPage } from '@/pages/DemandPage';
 
 // Container
 export const StyledAvatar = ({ index, data }) => {
@@ -27,20 +27,19 @@ export const StyledAvatar = ({ index, data }) => {
   const inputRef = useRef(null);
   const [filesSrc, setFilesSrc] = useState();
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-  const [croppedAreaPixels, setcroppedAreaPixels] = useState();
+  const [croppedAreaPixels, setCroppedAreaPixels] = useState();
   const [disabled, setDisabled] = useState(false);
   const [croppedImage, setCroppedImage] = useState();
-  const [slideIndex, setslideIndex] = useState(index || 0);
+  const [slideIndex, setSlideIndex] = useState(index || 0);
 
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
 
-  // handle Change
   const handleImgChange = e => {
     if (e?.target?.files[0]) {
       if (e.target.files) {
         const { files } = e.target;
-        // eslint-disable-next-line no-underscore-dangle, no-plusplus
+
         for (let i = 0; i < files.length; i++) {
           const file = files.item(i);
 
@@ -74,9 +73,8 @@ export const StyledAvatar = ({ index, data }) => {
     setDisabled(true);
   };
 
-  // eslint-disable-next-line no-shadow
   const handleCropComplete = useCallback((croppedArea, croppedAreaPixels) => {
-    setcroppedAreaPixels(croppedAreaPixels);
+    setCroppedAreaPixels(croppedAreaPixels);
   }, []);
 
   // handle save
@@ -90,7 +88,6 @@ export const StyledAvatar = ({ index, data }) => {
     try {
       const formDateFile = new FormData();
 
-      // eslint-disable-next-line no-shadow
       const croppedImage = await getCroppedImg(filesSrc?.url, croppedAreaPixels, 0);
 
       setCroppedImage(croppedImage);
@@ -152,13 +149,13 @@ export const StyledAvatar = ({ index, data }) => {
 
   const changeSlideIndexPlus = () => {
     if (slideIndex < 9) {
-      setslideIndex(slideIndex + 1);
+      setSlideIndex(slideIndex + 1);
     }
   };
 
   const changeSlideIndexMinus = () => {
     if (slideIndex > 0) {
-      setslideIndex(slideIndex - 1);
+      setSlideIndex(slideIndex - 1);
     }
   };
 
@@ -186,7 +183,7 @@ export const StyledAvatar = ({ index, data }) => {
           <div>
             {/* {slideIndex !== 9 && slideIndex !== 0 && (
                 <Icon
-                  type={TypesIcon.ARROWLEFT}
+                  type={TypesIcon.ARROW_LEFT}
                   viewBox="0 0 21 14"
                   width={px(21)}
                   height={px(14)}
@@ -211,7 +208,7 @@ export const StyledAvatar = ({ index, data }) => {
           </div>
           {/* {slideIndex !== 9 && (
             <Icon
-              type={TypesIcon.ARROWRIGHT}
+              type={TypesIcon.ARROW_RIGHT}
               viewBox='0 0 21 14'
               width={px(21)}
               height={px(14)}
@@ -289,7 +286,7 @@ export const StyledAvatar = ({ index, data }) => {
           <CircleButton
             onClick={() => setIsDemandOpen(true)}
             icon={{
-              type: TypesIcon.INFOCURSIVE,
+              type: TypesIcon.INFO_CURSIVE,
               viewBox: '0 0 17 25',
               width: px(17),
               height: px(25),

@@ -1,6 +1,6 @@
 import { isValid } from 'date-fns';
 import { format } from 'date-fns-tz';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { PeriodType } from '@/new-architecture/booking/constants/types';
 
@@ -60,7 +60,7 @@ const getFormattedDate = (date, timeZone) => {
 
 const formatPeriodDate = (dateObject, time) =>
   `${dateObject.year}-${getMonthBack(dateObject.month)}-${getDay(
-    dateObject.day,
+    dateObject.day
   )} ${time ?? '00'}:00`;
 
 export const PromotionPeriod = ({
@@ -138,12 +138,12 @@ export const PromotionPeriod = ({
   const formattedEndDate = getFormattedDate(end, timeZone);
 
   const formattedStartTime = {
-    hour: start ? format(start, 'HH:mm', timeZone) : priceInfo.periodStart ?? '00:00',
+    hour: start ? format(start, 'HH:mm', timeZone) : (priceInfo.periodStart ?? '00:00'),
   };
   const formattedEndTime = {
     hour: end
       ? format(end ?? priceInfo.periodEnd, 'HH:mm', timeZone)
-      : priceInfo.periodEnd ?? '00:00',
+      : (priceInfo.periodEnd ?? '00:00'),
   };
 
   const isHourRate = currentDiscountGroup.type === PeriodType.HOUR;
@@ -267,12 +267,16 @@ export const PromotionPeriod = ({
 
   const isStartDateValid = (y, m, d) => {
     const start = new Date(`${y}-${m}-${d}`);
-    const end = new Date(`${endYearNum}-${String(endMonthNum).padStart(2, '0')}-${String(endDayNum).padStart(2, '0')}`);
+    const end = new Date(
+      `${endYearNum}-${String(endMonthNum).padStart(2, '0')}-${String(endDayNum).padStart(2, '0')}`
+    );
     return start <= end;
   };
 
   const isEndDateValid = (y, m, d) => {
-    const start = new Date(`${startYearNum}-${String(startMonthNum).padStart(2, '0')}-${String(startDayNum).padStart(2, '0')}`);
+    const start = new Date(
+      `${startYearNum}-${String(startMonthNum).padStart(2, '0')}-${String(startDayNum).padStart(2, '0')}`
+    );
     const end = new Date(`${y}-${m}-${d}`);
     return end >= start;
   };
@@ -284,7 +288,7 @@ export const PromotionPeriod = ({
           const m = String(startMonthNum).padStart(2, '0');
           const y = startYearNum;
           return (
-            (endYearNum === nowYear && endMonthNum === nowMonth ? d >= nowDay : true)  &&
+            (endYearNum === nowYear && endMonthNum === nowMonth ? d >= nowDay : true) &&
             d <= getDaysInMonth(y, startMonthNum) &&
             isStartDateValid(y, m, String(d).padStart(2, '0'))
           );

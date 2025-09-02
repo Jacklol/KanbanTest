@@ -1,9 +1,7 @@
-import React from 'react';
-
+import { Icon } from '@/new-architecture/shared';
 import { TypesIcon } from '@/types/TypesIcon';
 
 import { px } from '../constants/Px';
-import { Icon } from './Icon';
 
 export const ObjectOffersIcons = ({ icons }) => (
   <div style={{ gap: px(8) }} className="flex items-center justify-center">
@@ -16,7 +14,7 @@ export const ObjectOffersIcons = ({ icons }) => (
         >
           {icon === 'shore' && (
             <Icon
-              type={TypesIcon.SHORELANDSCAPEAVATAR}
+              type={TypesIcon.SHORE_LANDSCAPE_AVATAR}
               viewBox="0 0 31 29"
               width={px(31)}
               height={px(29)}
@@ -24,7 +22,7 @@ export const ObjectOffersIcons = ({ icons }) => (
           )}
           {icon === 'free' && (
             <Icon
-              type={TypesIcon.FREEZONEAVATAR}
+              type={TypesIcon.FREE_ZONE_AVATAR}
               viewBox="0 0 36 35"
               width={px(36)}
               height={px(35)}
@@ -32,18 +30,23 @@ export const ObjectOffersIcons = ({ icons }) => (
           )}
           {icon === 'bath' && (
             <Icon
-              type={TypesIcon.BATHHOUSEAVATAR}
+              type={TypesIcon.BATH_HOUSE_AVATAR}
               viewBox="0 0 36 33"
               width={px(36)}
               height={px(33)}
             />
           )}
           {icon === 'house' && (
-            <Icon type={TypesIcon.HOUSEAVATAR} viewBox="0 0 27 30" width={px(27)} height={px(30)} />
+            <Icon
+              type={TypesIcon.HOUSE_AVATAR}
+              viewBox="0 0 27 30"
+              width={px(27)}
+              height={px(30)}
+            />
           )}
           {icon === 'canopy' && (
             <Icon
-              type={TypesIcon.CANOPYAVATAR}
+              type={TypesIcon.CANOPY_AVATAR}
               viewBox="0 0 35 27"
               width={px(35)}
               height={px(27)}

@@ -1,4 +1,3 @@
-import bgBlue from '@assets/images/bg-blue.jpg';
 import { COLORS } from '@colors';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
@@ -62,7 +61,6 @@ export const Hints = () => (
               {item.icon}
             </div>
             {item.title.map(row => (
-              // eslint-disable-next-line react/no-array-index-key
               <p style={{ fontSize: px(10), lineHeight: px(14), color: COLORS.white }} key={row}>
                 {row}
               </p>
@@ -301,7 +299,7 @@ export const Hints = () => (
         }}
       >
         {Tariffs.map(tariff => (
-          <React.Fragment key={tariff.id}>{tariff.tarifCard}</React.Fragment>
+          <React.Fragment key={tariff.id}>{tariff.tariffCard}</React.Fragment>
         ))}
       </div>
       <div
@@ -318,7 +316,12 @@ export const Hints = () => (
             style={{ width: px(41), height: px(38), marginBottom: px(9) }}
             className="flex items-end justify-center"
           >
-            <Icon type={TypesIcon.CALENDARONE} viewBox="0 0 11 34" width={px(11)} height={px(34)} />
+            <Icon
+              type={TypesIcon.CALENDAR_ONE}
+              viewBox="0 0 11 34"
+              width={px(11)}
+              height={px(34)}
+            />
           </div>
           <p
             style={{
@@ -337,7 +340,7 @@ export const Hints = () => (
             className="flex items-end justify-center"
           >
             <Icon
-              type={TypesIcon.CALENDARTWO}
+              type={TypesIcon.CALENDAR_TWO}
               viewBox="0 0 38.001 38"
               width={px(38.001)}
               height={px(38)}
@@ -416,7 +419,7 @@ export const Hints = () => (
             className="flex items-end justify-center"
           >
             <Icon
-              type={TypesIcon.CALENDARFIVE}
+              type={TypesIcon.CALENDAR_FIVE}
               viewBox="0 0 38 38.001"
               width={px(38)}
               height={px(38.001)}
@@ -444,9 +447,14 @@ export const Hints = () => (
             }}
             className="flex items-end justify-center"
           >
-            <Icon type={TypesIcon.CALENDARSIX} viewBox="0 0 23 33" width={px(23)} height={px(33)} />
             <Icon
-              type={TypesIcon.CALENDARSIXADD}
+              type={TypesIcon.CALENDAR_SIX}
+              viewBox="0 0 23 33"
+              width={px(23)}
+              height={px(33)}
+            />
+            <Icon
+              type={TypesIcon.CALENDAR_SIX_ADD}
               viewBox="0 0 24 33"
               width={px(23)}
               height={px(33)}
@@ -474,7 +482,7 @@ export const Hints = () => (
             className="flex items-end justify-start"
           >
             <Icon
-              type={TypesIcon.CALENDARSEVEN}
+              type={TypesIcon.CALENDAR_SEVEN}
               viewBox="0 0 20 21"
               width={px(20)}
               height={px(21)}
@@ -502,7 +510,7 @@ export const Hints = () => (
             className="flex items-end justify-start"
           >
             <Icon
-              type={TypesIcon.CALENDAREIGHT}
+              type={TypesIcon.CALENDAR_EIGHT}
               viewBox="0 0 20 21"
               width={px(20)}
               height={px(21)}
@@ -540,13 +548,13 @@ export const Hints = () => (
             className="flex items-end justify-start"
           >
             <Icon
-              type={TypesIcon.CALENDARNINE}
+              type={TypesIcon.CALENDAR_NINE}
               viewBox="0 0 24 34"
               width={px(24)}
               height={px(34)}
             />
             <Icon
-              type={TypesIcon.CALENDARNINEADD}
+              type={TypesIcon.CALENDAR_NINE_ADD}
               viewBox="0 0 26 32"
               width={px(26)}
               height={px(32)}
@@ -597,7 +605,7 @@ export const Hints = () => (
             className="flex items-start justify-start"
           >
             <Icon
-              type={TypesIcon.CALENDARELEVEN}
+              type={TypesIcon.CALENDAR_ELEVEN}
               viewBox="0 0 20 21"
               width={px(20)}
               height={px(21)}
@@ -625,7 +633,7 @@ export const Hints = () => (
             className="flex items-start justify-start"
           >
             <Icon
-              type={TypesIcon.CALENDARTWELVE}
+              type={TypesIcon.CALENDAR_TWELVE}
               viewBox="0 0 18 18"
               width={px(18)}
               height={px(18)}
@@ -762,7 +770,7 @@ export const Hints = () => (
         <div>
           <div style={{ marginBottom: px(9) }}>
             <Icon
-              type={TypesIcon.WITHPERSON}
+              type={TypesIcon.WITH_PERSON}
               viewBox="0 0 50.589 64.964"
               width={px(50.589)}
               height={px(64.964)}

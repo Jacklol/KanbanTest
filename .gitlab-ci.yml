@@ -17,14 +17,14 @@ build:
     - >-
       /kaniko/executor
       --context "${CI_PROJECT_DIR}"
-      --dockerfile "${CI_PROJECT_DIR}/dockerfile.dev"
+      --dockerfile "${CI_PROJECT_DIR}/dockerfile.prod"
       --destination "${CI_REGISTRY}/${CI_PROJECT_PATH}:${COMMIT_HASH}"
       --snapshot-mode=redo
       --single-snapshot
 
   # Пропускаем стадию, если не изменился Dockerfile или другие файлы
   only:
-    - mainDev
+    - mainProd
     
     
       
@@ -45,7 +45,7 @@ deploy:
     - kubectl apply -f px-client.yaml
     - kubectl get pods
   only:
-    - mainDev
+    - mainProd
 
 # Блок для стадии afterdeploy
 afterdeploy:
@@ -55,7 +55,7 @@ afterdeploy:
     entrypoint: [""]
   script:
     - >-
-      if kubectl rollout status deployment/px-client-dev -n dev --timeout=60s; then
+      if kubectl rollout status deployment/px-client --timeout=60s; then
         echo "Deployment successful!";
       else
         echo "Deployment failed!" && exit 1;

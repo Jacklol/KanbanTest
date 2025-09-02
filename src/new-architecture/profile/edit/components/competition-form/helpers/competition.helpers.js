@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 import { addLeadingZeros } from '../../../../../../constants/Function';
 import { INITIAL_COMPETITION_FIELDS } from '../constants/competition.constants';
 
@@ -9,7 +8,7 @@ export const mapCompetitionToFields = object => ({
   attachments:
     object?.attachments
       ?.filter?.(
-        att => att?.type !== 'GALLERY' && att?.type !== 'SCHEMA' && att?.type !== 'PROTOCOL',
+        att => att?.type !== 'GALLERY' && att?.type !== 'SCHEMA' && att?.type !== 'PROTOCOL'
       )
       ?.map(({ url, type: t, id }, index) => ({
         src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${url}`,

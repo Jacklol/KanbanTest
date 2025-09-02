@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { px } from '../constants/Px';
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
 import { Button } from './button';

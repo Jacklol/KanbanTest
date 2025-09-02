@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { px } from '../../../../utils'; // TODO: alias
 import { Icon } from '../../../icon';
@@ -24,7 +22,7 @@ export const ImageLoaderModalHeader = ({ title, isLine, dragControls, onBack, on
     >
       {onBack && (
         <Icon
-          type={TypesIcon.ARROWLEFT}
+          type={TypesIcon.ARROW_LEFT}
           viewBox="0 0 21 14"
           width={px(21)}
           height={px(14)}
@@ -34,7 +32,7 @@ export const ImageLoaderModalHeader = ({ title, isLine, dragControls, onBack, on
       <div />
       {onNext && (
         <Icon
-          type={TypesIcon.ARROWRIGHT}
+          type={TypesIcon.ARROW_RIGHT}
           viewBox="0 0 21 14"
           width={px(21)}
           height={px(14)}

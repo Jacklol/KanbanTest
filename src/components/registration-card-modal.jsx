@@ -3,13 +3,14 @@ import { getFeedbackAverageTotal } from '@api/booking';
 import { addLeadingZeros } from '@constants/Function';
 import { px } from '@constants/Px/index';
 import { TypesIcon } from '@types/TypesIcon';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
+import { Icon } from '@/new-architecture/shared';
+
 import { ClubCardViewModal } from '../new-architecture/shared/modal';
 import { Banner } from './banner';
-import { Icon } from './Icon';
 import { LoaderComponent } from './loader';
 import { Modal } from './portals';
 import { Slider } from './slider';
@@ -65,8 +66,6 @@ export const RegistrationCardModal = ({
     return () => document.documentElement.classList.remove('lock');
   }, [isOpen]);
 
-  console.log('registrationCardData', registrationCardData);
-
   // mapped received information
   const registrationCardInformation = useMemo(
     () => ({
@@ -80,7 +79,7 @@ export const RegistrationCardModal = ({
       clubCards: registrationCardData?.ClubCardHolder || [],
       images: registrationCardData?.departure?.images || [],
     }),
-    [registrationCardData],
+    [registrationCardData]
   );
 
   const [showCardTypeView, setShowCardTypeView] = useState(false);
@@ -181,8 +180,8 @@ export const RegistrationCardModal = ({
                       key={star}
                       type={
                         rank >= star - 0.5
-                          ? TypesIcon.LITTLEFEEDBACKSTARFILL
-                          : TypesIcon.LITTLEFEEDBACKSTARBORDER
+                          ? TypesIcon.LITTLE_FEEDBACK_STAR_FILL
+                          : TypesIcon.LITTLE_FEEDBACK_STAR_BORDER
                       }
                       width={px(15)}
                       height={px(16)}

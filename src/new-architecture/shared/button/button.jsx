@@ -1,7 +1,7 @@
 import { COLORS } from '@colors';
 import { px } from '@constants/Px';
-import React from 'react'; // TODO: check and refactor
 
+// TODO: check and refactor
 import { useOnPressAnimation } from '@/new-architecture/hooks/use-on-press-animation';
 
 export const Button = ({
@@ -27,7 +27,7 @@ export const Button = ({
   const { isPressedIn, handlePointerDown, handlePointerUp, handlePointerOut } = useOnPressAnimation(
     {
       disabled: onClickAnimationDisabled || disabled,
-    },
+    }
   );
 
   return (

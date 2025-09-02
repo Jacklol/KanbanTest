@@ -1,7 +1,5 @@
-/* eslint-disable no-shadow */
-import React, { useState } from 'react';
+import { useState } from 'react';
 
-// eslint-disable-next-line import/no-cycle
 import { useProfile } from '../../../../../hooks';
 import { PriceRate } from '../price-rate';
 

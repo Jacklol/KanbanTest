@@ -1,5 +1,3 @@
-import React from 'react';
-
 export const ScrollUpToTopArrowSvg = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="21" viewBox="0 0 14 21">
     <g id="right" transform="translate(-85.333 21) rotate(-90)">

@@ -1,7 +1,4 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
-
-import ad7Image from '../assets/images/ads/7.png';
 
 export const SearchInputResultsNoItem = () => (
   <div className="search-input-results">
@@ -9,7 +6,7 @@ export const SearchInputResultsNoItem = () => (
     <section className="home__ad home__ad--2">
       <div className="container ">
         <Link to="/" target="_blank">
-          <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
+          <img src={'/assets/images/ads/7.webp'} className="home__ad-image" alt="home-ad-2" />
         </Link>
       </div>
     </section>

@@ -1,4 +1,3 @@
-/* eslint-disable import/no-unresolved */
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import * as profileAdminApi from '@/api/competition';
@@ -19,5 +18,5 @@ export const blockCompetitionAdmin = createAsyncThunk(
   createRequest({
     type: BLOCK_COMPETITION_ADMIN,
     loader: data => profileAdminApi.blockCompetitionAdmin(data),
-  }),
+  })
 );

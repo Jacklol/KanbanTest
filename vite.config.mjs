@@ -1,32 +1,74 @@
 import path from 'node:path';
 
 import react from '@vitejs/plugin-react';
+import { visualizer } from 'rollup-plugin-visualizer';
 import { defineConfig, transformWithEsbuild } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import svgr from 'vite-plugin-svgr';
 
+import UnusedFiles from 'vite-plugin-unused-files';
+
+const aliases = {
+  '@': path.resolve(__dirname, 'src/'),
+  '@actions': path.resolve(__dirname, 'src/actions'),
+  '@api': path.resolve(__dirname, 'src/api'),
+  '@utils': path.resolve(__dirname, 'src/new-architecture/utils'),
+  '@colors': path.resolve(__dirname, 'src/new-architecture/theme/colors'),
+  '@assets': path.resolve(__dirname, 'src/assets'),
+  '@components': path.resolve(__dirname, 'src/components'),
+  '@constants': path.resolve(__dirname, 'src/constants'),
+  '@data': path.resolve(__dirname, 'src/data'),
+  '@helpers': path.resolve(__dirname, 'src/helpers'),
+  '@hooks': path.resolve(__dirname, 'src/hooks'),
+  '@pages': path.resolve(__dirname, 'src/pages'),
+  '@reducers': path.resolve(__dirname, 'src/reducers'),
+  '@selectors': path.resolve(__dirname, 'src/selectors'),
+  '@store': path.resolve(__dirname, 'src/store'),
+  '@styles': path.resolve(__dirname, 'src/styles'),
+  '@types': path.resolve(__dirname, 'src/types'),
+};
+
 export default defineConfig({
   root: './',
-  base: './',
+  base: '/',
   publicDir: 'public',
   build: {
+    // assetsDir: 'assets',
+    // target: 'es2020',
+    // minify: 'esbuild',
+    // cssCodeSplit: true,
+    // sourcemap: true,
     rollupOptions: {
       output: {
-        entryFileNames: '[name].[hash].js',
-        chunkFileNames: '[name].[hash].js',
-        assetFileNames: '[name].[hash].[ext]',
+        entryFileNames: 'assets/[name].[hash].js',
+        chunkFileNames: 'assets/[name].[hash].js',
+        assetFileNames: 'assets/[name].[hash].[ext]',
       },
     },
   },
   server: {
-    port: 3003,
+    port: 3000,
     host: true,
   },
   plugins: [
+    // visualizer({
+    //   open: true,
+    //   filename: 'dist/stats.html',
+    //   gzipSize: true,
+    //   brotliSize: true,
+    // }),
+    // UnusedFiles({
+    //   include: ['src/**/*'],
+    //   exclude: ['**/*.test.*', '**/*.spec.*', 'src/**/icons/**', '**/index.{js,jsx,ts,tsx}'],
+    //   alias: aliases,
+    //   dryRun: true,
+    //   failOnUnused: false,
+    // }),
+
     {
       name: 'treat-js-files-as-jsx',
       async transform(code, id) {
-        if (!/src\/.*\.js$/.test(id)) return null;
+        if (!/src\/.*\.js$/.test(id) || /src\/service-worker\/.+\.js$/.test(id)) return null;
         return transformWithEsbuild(code, id, {
           loader: 'jsx',
           jsx: 'automatic',
@@ -49,8 +91,8 @@ export default defineConfig({
         type: 'module',
       },
       manifest: {
-        name: 'dev.booking.fishing',
-        short_name: 'dev.booking.fishing',
+        name: 'booking.fishing',
+        short_name: 'booking.fishing',
         icons: [
           { src: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
           { src: '/android-chrome-512x512.png', sizes: '512x512', type: 'image/png' },
@@ -74,16 +116,14 @@ export default defineConfig({
         display: 'standalone',
       },
       injectManifest: {
+        globPatterns: ['**/*.{css,ico,woff2,png,svg,jpg,jpeg,webp}'],
+        globIgnores: ['**/*.map', '**/api/**'],
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
       },
-      // workbox: {
-      //   cleanupOutdatedCaches: true,
-      //   clientsClaim: true,
-      //   skipWaiting: true,
-      //   globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2}'],
-      // },
+      injectRegister: 'auto',
     }),
   ],
+
   optimizeDeps: {
     force: true,
     esbuildOptions: {
@@ -94,24 +134,6 @@ export default defineConfig({
   },
 
   resolve: {
-    alias: {
-      '@': path.resolve(__dirname, 'src/'),
-      '@actions': path.resolve(__dirname, 'src/actions'),
-      '@api': path.resolve(__dirname, 'src/api'),
-      '@utils': path.resolve(__dirname, 'src/new-architecture/utils'),
-      '@colors': path.resolve(__dirname, 'src/new-architecture/theme/colors'),
-      '@assets': path.resolve(__dirname, 'src/assets'),
-      '@components': path.resolve(__dirname, 'src/components'),
-      '@constants': path.resolve(__dirname, 'src/constants'),
-      '@data': path.resolve(__dirname, 'src/data'),
-      '@helpers': path.resolve(__dirname, 'src/helpers'),
-      '@hooks': path.resolve(__dirname, 'src/hooks'),
-      '@pages': path.resolve(__dirname, 'src/pages'),
-      '@reducers': path.resolve(__dirname, 'src/reducers'),
-      '@selectors': path.resolve(__dirname, 'src/selectors'),
-      '@store': path.resolve(__dirname, 'src/store'),
-      '@styles': path.resolve(__dirname, 'src/styles'),
-      '@types': path.resolve(__dirname, 'src/types'),
-    },
+    alias: aliases,
   },
 });

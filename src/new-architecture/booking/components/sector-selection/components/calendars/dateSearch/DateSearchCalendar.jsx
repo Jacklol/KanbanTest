@@ -1,5 +1,4 @@
-/* eslint-disable no-restricted-syntax */
-import React, { useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 
 import { getDaysWhenAllSectorsDisabledForDayOfWeek } from '@/new-architecture/booking/components/sector-selection/components/calendars/dateSearch/helpers';
 import { getAvailableSectorsForSelectedDate } from '@/new-architecture/booking/components/sector-selection/helpers/getAvailableSectorsForCurrentDate';
@@ -59,7 +58,7 @@ const DateSearchCalendar = ({
         isFreeZoneOrIsIce,
         freezoneAndIceReservations,
         isHourTariff,
-        isPagePauseOrSport,
+        isPagePauseOrSport
       ),
     [
       calendarData,
@@ -72,13 +71,13 @@ const DateSearchCalendar = ({
       isFreeZoneOrIsIce,
       freezoneAndIceReservations?.sectorsReservations,
       isPagePauseOrSport,
-    ],
+    ]
   );
 
   useEffect(() => {
     if (selectedSector) {
       const isSelectedSectorBookable = availableSectorsForSelectedDate.find(
-        sector => sector.number === selectedSector.number,
+        sector => sector.number === selectedSector.number
       );
       if (isSelectedSectorBookable) {
         setIsBookingDisabledBecauseReservation(false);
@@ -97,11 +96,11 @@ const DateSearchCalendar = ({
         const { periodStart, periodEnd } = getSectorTariffPeriod(
           locationSelected,
           sector,
-          selectedTariffType,
+          selectedTariffType
         );
         return { periodStart, periodEnd, sector: sector.number };
       }),
-    [sectors, locationSelected, selectedTariffType],
+    [sectors, locationSelected, selectedTariffType]
   );
 
   const intersectedReservationsForAllSectors = useMemo(() => {
@@ -115,8 +114,8 @@ const DateSearchCalendar = ({
         timeZone,
         isFreeZoneOrIsIce,
         freezoneAndIceReservations.intersectedSectorsReservation,
-        true,
-      ),
+        true
+      )
     );
     return getFormattedReservation(reservationsForAllSectors);
   }, [

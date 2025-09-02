@@ -1,4 +1,3 @@
-/* eslint-disable import/no-unresolved */
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import * as authApi from '@/api/filters';
@@ -11,5 +10,5 @@ export const getFishingObjects = createAsyncThunk(
   createRequest({
     type: GET_FISHING_OBJECTS,
     loader: data => authApi.getObjects(data),
-  }),
+  })
 );

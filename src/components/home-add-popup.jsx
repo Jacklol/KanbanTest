@@ -1,12 +1,11 @@
-import ad9Image from '@assets/images/ads/9.png';
-import React, { useContext, useEffect } from 'react';
+import { useContext, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
+import { CircleButton, Icon } from '@/new-architecture/shared';
+
 import { px } from '../constants/Px';
-import { CircleButton } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
 import { StateContext } from './state-provider';
 
 export const HomeAddPopup = ({ children, search, path, book }) => {
@@ -44,7 +43,7 @@ export const HomeAddPopup = ({ children, search, path, book }) => {
           <div className="home-add-popup-content-photo-text">
             <div className="home__ad home__ad--4">
               <Link to="/" target="_blank" className="pointer-events-none">
-                <img src={ad9Image} className="home__ad-image" alt="home-ad-4" />
+                <img src={'/assets/images/ads/9.webp'} className="home__ad-image" alt="home-ad-4" />
               </Link>
             </div>
             <div

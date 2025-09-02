@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { BackButton } from '../../new-architecture/shared';
@@ -23,7 +23,7 @@ export const TermsAndConditionsPage = () => {
     fetch(
       `${
         import.meta.env.VITE_REACT_APP_API_ADMIN
-      }/api/content-pages?populate=deep&filters[title][$eq]=${title}`,
+      }/api/content-pages?populate=deep&filters[title][$eq]=${title}`
     )
       .then(response => response.json())
       .then(d => {

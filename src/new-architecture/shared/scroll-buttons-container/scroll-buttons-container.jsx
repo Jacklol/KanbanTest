@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export const ScrollButtonsContainer = ({ children, style }) => {
   const [scrollActive, setScrollActive] = useState(true);

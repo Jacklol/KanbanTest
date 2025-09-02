@@ -1,5 +1,3 @@
-/* eslint-disable import/no-unresolved */
-/* eslint-disable consistent-return */
 import { getCompetitionCabinet } from '@actions/competition/thunks';
 import { addFavourites, deleteFavourites, getFavourites } from '@actions/favourites';
 import { Banner } from '@components';
@@ -7,7 +5,7 @@ import { px } from '@constants/Px';
 import { authSelector } from '@selectors/auth';
 import { favouritesSelector } from '@selectors/favourites';
 import { TypesIcon } from '@types/TypesIcon';
-import React, { useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
@@ -34,11 +32,11 @@ export const PreviewPage = () => {
         dispatch(
           deleteFavourites({
             id: favouritesCards.find(item => item.competitionId === cabinet?.id)?.id,
-          }),
+          })
         ).catch(error => console.error(error));
       else
         dispatch(addFavourites({ ...cabinet, competitionCabinetId: cabinet?.id })).catch(error =>
-          console.error(error),
+          console.error(error)
         );
     } else {
       navigate('/login');
@@ -66,7 +64,7 @@ export const PreviewPage = () => {
     () =>
       cabinet?.subscriptions &&
       cabinet?.subscriptions?.some(sub => new Date(sub.endDate) > new Date()),
-    [JSON.stringify(cabinet)],
+    [JSON.stringify(cabinet)]
   );
 
   const openPage = () => {

@@ -1,3 +1,3 @@
-export { getFavourites, GET_FAVOURITES } from './get-favourites';
-export { addFavourites, ADD_FAVOURITES } from './add-favourites';
-export { deleteFavourites, DELETE_FAVOURITES } from './delete-favourites';
+export { ADD_FAVOURITES, addFavourites } from './add-favourites';
+export { DELETE_FAVOURITES, deleteFavourites } from './delete-favourites';
+export { GET_FAVOURITES, getFavourites } from './get-favourites';

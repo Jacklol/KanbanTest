@@ -1,15 +1,5 @@
-/* eslint-disable no-unsafe-optional-chaining */
-/* eslint-disable sonarjs/no-duplicate-string */
-/* eslint-disable jsx-a11y/media-has-caption */
-/* eslint-disable consistent-return */
-/* eslint-disable sonarjs/no-nested-template-literals */
-/* eslint-disable import/no-unresolved */
 import { addFavourites, deleteFavourites, getFavourites } from '@actions/favourites';
 import { getGuideCabinet, getGuideReview } from '@actions/guide';
-import map1 from '@assets/images/apples-maps.png';
-import map4 from '@assets/images/google-maps.png';
-import map3 from '@assets/images/yandex-maps.png';
-import map2 from '@assets/images/yandex-nav.png';
 import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
 import { StateContext } from '@components/state-provider';
 import { px } from '@constants/Px';
@@ -17,7 +7,7 @@ import { Map, YMaps } from '@pbe/react-yandex-maps';
 import { authSelector } from '@selectors/auth';
 import { favouritesSelector } from '@selectors/favourites';
 import { TypesIcon } from '@types/TypesIcon';
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
@@ -66,7 +56,7 @@ export const GuidePage = () => {
         dispatch(
           deleteFavourites({
             id: favouritesCards.find(item => item.guideId === cabinet?.id)?.id,
-          }),
+          })
         );
       else dispatch(addFavourites({ ...cabinet, guideId: cabinet?.id }));
     } else {
@@ -100,10 +90,10 @@ export const GuidePage = () => {
   const [activeTab, setActiveTab] = useState('');
 
   const directions = [
-    { id: 1, imageSrc: map1, label: 'Apple Maps', link: '...' },
-    { id: 2, imageSrc: map2, label: 'Яндекс Навигатор', link: '...' },
-    { id: 3, imageSrc: map3, label: 'Яндекс Карты', link: '...' },
-    { id: 4, imageSrc: map4, label: 'Google Maps', link: '...' },
+    { id: 1, imageSrc: '/assets/images/apples-maps.webp', label: 'Apple Maps', link: '...' },
+    { id: 2, imageSrc: '/assets/images/yandex-nav.webp', label: 'Яндекс Навигатор', link: '...' },
+    { id: 3, imageSrc: '/assets/images/yandex-maps.webp', label: 'Яндекс Карты', link: '...' },
+    { id: 4, imageSrc: '/assets/images/google-maps.webp', label: 'Google Maps', link: '...' },
   ];
 
   if (cabinet && cabinet?.status === 'BLOCKED')
@@ -221,8 +211,8 @@ export const GuidePage = () => {
                       reviews?.map(item => item.totalRating).reduce((acc, curr) => acc + curr, 0) /
                         reviews?.length >=
                       e - 0.5
-                        ? TypesIcon.LITTLEFEEDBACKSTARFILL
-                        : TypesIcon.LITTLEFEEDBACKSTARBORDER
+                        ? TypesIcon.LITTLE_FEEDBACK_STAR_FILL
+                        : TypesIcon.LITTLE_FEEDBACK_STAR_BORDER
                     }
                     width={px(15)}
                     height={px(16)}
@@ -767,7 +757,7 @@ export const GuidePage = () => {
                                   width={px(50)}
                                   height={px(54)}
                                   viewBox="0 0 28.814 31.106"
-                                  type={TypesIcon.VIBERSMALL}
+                                  type={TypesIcon.VIBER_SMALL}
                                 />
                               </a>
                             )}

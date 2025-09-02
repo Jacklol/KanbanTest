@@ -1,4 +1,3 @@
-/* eslint-disable import/no-unresolved */
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import * as authApi from '@/api/event-review';
@@ -11,5 +10,5 @@ export const deleteObjectFeedback = createAsyncThunk(
   createRequest({
     type: DELETE_OBJECT_FEEDBACK,
     loader: data => authApi.deleteObjectReview(data),
-  }),
+  })
 );

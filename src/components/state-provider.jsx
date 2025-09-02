@@ -1,5 +1,5 @@
 import { useDragControls } from 'framer-motion';
-import { createContext, useContext, useRef, useState } from 'react';
+import { createContext, useRef, useState } from 'react';
 
 export const StateContext = createContext();
 
@@ -7,7 +7,7 @@ export const StateProvider = ({ children }) => {
   const [selectedPreferences, setSelectedPreferences] = useState({
     country: 'Россия',
     currency: 'рубль',
-    svgUrl: 'FLAGRUSSIAN',
+    svgUrl: 'FLAG_RUSSIAN',
     iconUrl: '/russia.png',
   });
 

@@ -2,7 +2,7 @@ import { COLORS } from '@colors';
 import { Banner } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import React, { useMemo } from 'react';
+import { lazy, Suspense, useMemo } from 'react';
 import QRCode from 'react-qr-code';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -10,7 +10,7 @@ import { useParams, useSearchParams } from 'react-router-dom';
 
 import { authActiveIdSelector } from '@/selectors/auth';
 
-import { LogoIcon } from '../../../icons';
+const LogoIcon = lazy(() => import('@/new-architecture/icons/logo'));
 import { CircleButton, Icon } from '../../../shared';
 import { DraggableModal } from '../../../shared/modal';
 import { ReservationStatus } from '../../constants/types';
@@ -95,7 +95,7 @@ export const Tiket = () => {
           >
             <Icon
               style={{ marginTop: px(14) }}
-              type={TypesIcon.BOOKINGICON}
+              type={TypesIcon.BOOKING_ICON}
               viewBox="0 0 29.01 33.31"
               width={px(29.01)}
               height={px(33.31)}
@@ -118,7 +118,7 @@ export const Tiket = () => {
 
             <Icon
               style={{ marginTop: px(15) }}
-              type={TypesIcon.LISTBOOKINGICON}
+              type={TypesIcon.LIST_BOOKING_ICON}
               viewBox="0 0 30 30"
               width={px(30)}
               height={px(30)}
@@ -173,7 +173,9 @@ export const Tiket = () => {
                   borderRadius: px(15),
                 }}
               >
-                <LogoIcon width={px(29)} height={px(32)} />
+                <Suspense fallback={null}>
+                  <LogoIcon width={px(29)} height={px(32)} />
+                </Suspense>
               </div>
               <div className="flex flex-col items-end">
                 <p
@@ -219,7 +221,7 @@ export const Tiket = () => {
                         viewBox="0 0 32.99 41.77"
                         width={px(32.99)}
                         height={px(41.77)}
-                        type={TypesIcon.CONFIRMGREEN}
+                        type={TypesIcon.CONFIRM_GREEN}
                       />
                     </div>
                   )}
@@ -238,7 +240,7 @@ export const Tiket = () => {
                         viewBox="0 0 41 41"
                         width={px(41)}
                         height={px(41)}
-                        type={TypesIcon.REDCLOSEMIN}
+                        type={TypesIcon.RED_CLOSE_MIN}
                       />
                       <p
                         className="text-center font-normal"
@@ -279,7 +281,7 @@ export const Tiket = () => {
             {isUserOwnerObject && (
               <CircleButton
                 icon={{
-                  type: TypesIcon.INFOCURSIVE,
+                  type: TypesIcon.INFO_CURSIVE,
                   viewBox: '0 0 17 25',
                   width: px(17),
                   height: px(25),
@@ -294,7 +296,7 @@ export const Tiket = () => {
               <>
                 <CircleButton
                   icon={{
-                    type: TypesIcon.INFOCURSIVE,
+                    type: TypesIcon.INFO_CURSIVE,
                     viewBox: '0 0 17 25',
                     width: px(17),
                     height: px(25),
@@ -315,7 +317,7 @@ export const Tiket = () => {
                 />
                 <CircleButton
                   icon={{
-                    type: TypesIcon.EYEICONBLUE,
+                    type: TypesIcon.EYE_ICON_BLUE,
                     viewBox: '0 0 26.47 16.87',
                     width: px(26.47),
                     height: px(16.87),

@@ -1,5 +1,4 @@
-/* eslint-disable sonarjs/no-nested-template-literals */
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { StyledInput } from '../../../components/styled-input';
 import { getData } from '../../../constants/Component';
@@ -73,7 +72,7 @@ export const PickerInput = ({
                 ? e.target.value.slice(1)
                 : +e.target.value.at(-1) || +e.target.value.at(-1) === 0
                   ? e.target.value
-                  : e.target.value.slice(0, -1),
+                  : e.target.value.slice(0, -1)
             )
           }
           value={value}

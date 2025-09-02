@@ -1,6 +1,4 @@
-/* eslint-disable import/no-unresolved */
-/* eslint-disable react-hooks/exhaustive-deps */
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { px } from '@/new-architecture/utils';
 
@@ -11,14 +9,14 @@ export const CalendarWrapper = ({ children, showCalendar, calendarWrapperRef, ..
 
   const wrapperHeight = useMemo(
     () => window.innerHeight - (calendarWrapperRef?.current?.offsetTop || 0),
-    [calendarWrapperRef?.current?.offsetTop],
+    [calendarWrapperRef?.current?.offsetTop]
   );
 
   useEffect(() => {
     const scrollHandler = () => {
       setNoScroll(
         calendarWrapperRef.current.scrollTop <
-          calendarWrapperRef.current.scrollHeight - calendarWrapperRef.current.offsetHeight - 1,
+          calendarWrapperRef.current.scrollHeight - calendarWrapperRef.current.offsetHeight - 1
       );
     };
 

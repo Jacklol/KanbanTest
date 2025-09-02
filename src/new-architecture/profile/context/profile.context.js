@@ -1,4 +1,4 @@
-import React, { createContext, useMemo, useState } from 'react';
+import { createContext, useMemo, useState } from 'react';
 
 import { INITIAL_STATE } from '../constants';
 
@@ -18,13 +18,13 @@ export const ProfileProvider = ({ children }) => {
             : {
                 ...prevState,
                 ...payload,
-              },
+              }
         ),
       updateFunction,
       setUpdateFunction,
       initialState: INITIAL_STATE,
     }),
-    [data, updateFunction],
+    [data, updateFunction]
   );
 
   return <profileContext.Provider value={value}>{children}</profileContext.Provider>;

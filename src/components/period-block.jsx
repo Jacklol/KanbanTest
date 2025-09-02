@@ -1,6 +1,3 @@
-/* eslint-disable react/jsx-no-useless-fragment */
-import React from 'react';
-
 import { formatDate } from '../constants/Function';
 import { px } from '../constants/Px';
 

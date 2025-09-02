@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { px } from '../../../../../utils';
@@ -14,8 +14,6 @@ export const sortBySmartNumber = (a, b) => {
 
   const aKey = getSortKey(a?.number);
   const bKey = getSortKey(b?.number);
-
-  console.log('aKey', a, 'bKey', b);
 
   if (aKey.prefix < bKey.prefix) return -1;
   if (aKey.prefix > bKey.prefix) return 1;

@@ -7,10 +7,9 @@ import {
 } from '@helpers/booking/promotions';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { isWithinInterval } from 'date-fns';
+import { isWithinInterval, startOfDay } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
-import moment from 'moment/moment';
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -30,7 +29,7 @@ import { IconModeHelper } from '@/new-architecture/booking/shared/icon-mode';
 import { mapSectorToFields } from '@/new-architecture/profile/offers/helpers/sector.helpers';
 
 import { Dropdown, Icon } from '../../../shared';
-import { LocationTypes, PeriodType, TarifPriceType } from '../../constants/types';
+import { LocationTypes, PeriodType, TariffPriceType } from '../../constants/types';
 import { useBooking } from '../../hooks';
 import { Header } from '../../shared/header';
 
@@ -51,26 +50,26 @@ export const Filter = () => {
   const [isCaughtValue, setIsCaughtValue] = useState(false);
   const [withNorm, setWithNorm] = useState(false);
   const [withoutNorm, setWithoutNorm] = useState(false);
-  const [custumTarifData, setCustumTarifData] = useState(false);
+  const [customTariffData, setCustomTariffData] = useState(false);
   const [promotion, setPromotion] = useState(0);
 
   const [linkedIcons, setLinkedIcons] = useState([]);
   const isUserOwnerObject = useMemo(() => object?.createdById === user?.id, [user, object]);
   const selectedTariffType = selectedTariff?.type;
   const customTariffs = selectedTariff?.customRates?.filter(
-    tariff => +tariff.value && tariff.checked,
+    tariff => +tariff.value && tariff.checked
   );
 
-  const resetAllCheckboxeds = () => {
+  const resetAllCheckboxes = () => {
     setIsCaughtValue(false);
     setWithNorm(false);
     setWithoutNorm(false);
-    setCustumTarifData(false);
+    setCustomTariffData(false);
   };
 
-  const isTarifSelected = useMemo(
-    () => isCaughtValue || withNorm || withoutNorm || custumTarifData?.checkeCustomRateId,
-    [isCaughtValue, withNorm, withoutNorm, custumTarifData],
+  const isTariffSelected = useMemo(
+    () => isCaughtValue || withNorm || withoutNorm || customTariffData?.checkedCustomRateId,
+    [isCaughtValue, withNorm, withoutNorm, customTariffData]
   );
 
   useLayoutEffect(() => {
@@ -92,7 +91,7 @@ export const Filter = () => {
 
   const selectedLocations = useMemo(
     () => locations?.find(item => item.id === selectedLocationId),
-    [locations, selectedLocationId],
+    [locations, selectedLocationId]
   );
 
   const selectedLocationsType = selectedLocations?.type;
@@ -103,18 +102,18 @@ export const Filter = () => {
         const sectionsId = location.sections.map(section => section.id);
         return location.rates.map(rate => ({ ...rate, sectionsId }));
       }),
-    [locations, selectedLocations],
+    [locations, selectedLocations]
   );
 
   const getPromotion = () => {
     const promotionWithoutSelectedTariffAndSector = getPromotionWithoutSelectedTariffAndSector(
       locations,
-      selectedTariff,
+      selectedTariff
     );
     if (promotionWithoutSelectedTariffAndSector) return promotionWithoutSelectedTariffAndSector;
     const promotions = selectedLocations?.promotions.at(0)?.rates;
     const promotionsForCurrentPeriodType = promotions?.find(
-      rate => rate.type === selectedTariff.type,
+      rate => rate.type === selectedTariff.type
     );
     if (promotionsForCurrentPeriodType) {
       const { timeZone } = selectedLocations || {};
@@ -125,17 +124,17 @@ export const Filter = () => {
       let comparePeriodEnd = toZonedTime(periodEnd, timeZone);
       let compareObjectPeriodStart = toZonedTime(objectPeriodStart, timeZone);
       let compareObjectPeriodEnd = toZonedTime(objectperiodEnd, timeZone);
-      if (filterData?.seletedTariff?.type !== PeriodType.HOUR) {
-        today = moment(today).startOf('day').toString();
-        comparePeriodStart = moment(comparePeriodStart).startOf('day').toString();
-        comparePeriodEnd = moment(comparePeriodEnd).startOf('day').toString();
-        compareObjectPeriodStart = moment(compareObjectPeriodStart).startOf('day').toString();
-        compareObjectPeriodEnd = moment(compareObjectPeriodEnd).startOf('day').toString();
+      if (filterData?.selectedTariff?.type !== PeriodType.HOUR) {
+        today = startOfDay(today);
+        comparePeriodStart = startOfDay(comparePeriodStart);
+        comparePeriodEnd = startOfDay(comparePeriodEnd);
+        compareObjectPeriodStart = startOfDay(compareObjectPeriodStart);
+        compareObjectPeriodEnd = startOfDay(compareObjectPeriodEnd);
       }
       const isPromotionActiveNow = isWithinInterval(
         today,
         { start: comparePeriodStart, end: comparePeriodEnd },
-        { inclusive: true },
+        { inclusive: true }
       );
       const isObjectPromotionActiveNow = isWithinInterval(
         today,
@@ -143,18 +142,18 @@ export const Filter = () => {
           start: compareObjectPeriodStart,
           end: compareObjectPeriodEnd,
         },
-        { inclusive: true },
+        { inclusive: true }
       );
       return getTariffPromotion(
         promotionsForCurrentPeriodType,
         isCaughtValue,
         withNorm,
         withoutNorm,
-        custumTarifData,
+        customTariffData,
         isPromotionActiveNow,
         isObjectPromotionActiveNow,
         counterHelpers,
-        locations,
+        locations
       );
     }
     return null;
@@ -217,7 +216,7 @@ export const Filter = () => {
         isWithoutNorm: filteredRates.flatMap(({ isWithoutNorm }) => isWithoutNorm).find(Boolean),
         customRates: customRatesFound,
         type: periodType,
-        priceType: TarifPriceType[periodType],
+        priceType: TariffPriceType[periodType],
         checked: false,
         id,
         isActiveFormCoast: !filteredRates
@@ -251,12 +250,12 @@ export const Filter = () => {
     withNorm,
     withoutNorm,
     selectedTariff,
-    custumTarifData,
+    customTariffData,
   ]);
 
   const allSections = useMemo(
     () => selectedLocations?.prices.flatMap(({ sections }) => sections),
-    [selectedLocations],
+    [selectedLocations]
   );
 
   useEffect(() => {
@@ -264,7 +263,7 @@ export const Filter = () => {
       allSections,
       selectedLocations,
       selectedTariffType,
-      selectedLocationsType,
+      selectedLocationsType
     );
     setBooking({
       selectedSections: filteredSections,
@@ -278,16 +277,16 @@ export const Filter = () => {
       allSections,
       selectedLocations,
       selectedTariffType,
-      selectedLocationsType,
+      selectedLocationsType
     );
     const filteredSections = filterSectionsByAllowance(filteredSectionsByParse, selectedLocations);
 
     const iconFromPeriodArray = [];
     if (filteredSections?.length > 0) {
       for (const sector of filteredSections) {
-        const sectorFormated = mapSectorToFields(sector, locations, selectedLocationId);
-        const debugIcon = IconModeHelper(sectorFormated);
-        const newLinkedIcons = linkIconWithSector(sectorFormated);
+        const sectorFormatted = mapSectorToFields(sector, locations, selectedLocationId);
+        const debugIcon = IconModeHelper(sectorFormatted);
+        const newLinkedIcons = linkIconWithSector(sectorFormatted);
         if (!linkedIcons.find(icon => icon.icon === newLinkedIcons.icon)) {
           setLinkedIcons(prevLinkedIcons => [...prevLinkedIcons, newLinkedIcons]);
         }
@@ -299,7 +298,7 @@ export const Filter = () => {
       allSections,
       selectedLocations,
       iconFromPeriodArray,
-      conditions,
+      conditions
     ).sort((a, b) => {
       if (a.active && (a.label === 'winter_from_ice' || a.label === 'free_zone')) {
         return -1;
@@ -328,10 +327,10 @@ export const Filter = () => {
 
   const buttonIsActive = useMemo(() => {
     if (selectedLocations?.type === LocationTypes.FISHING) {
-      return selectedTariff?.id && activeFilters.length > 0 && isTarifSelected;
+      return selectedTariff?.id && activeFilters.length > 0 && isTariffSelected;
     }
     return activeFilters.length > 0;
-  }, [selectedTariff, activeFilters, isTarifSelected]);
+  }, [selectedTariff, activeFilters, isTariffSelected]);
 
   const iconActive = useCallback(icon => activeFilters.includes(icon.key), [activeFilters]);
 
@@ -339,7 +338,7 @@ export const Filter = () => {
     setIsCaughtValue(false);
     setWithNorm(false);
     setWithoutNorm(false);
-    setCustumTarifData(false);
+    setCustomTariffData(false);
     if (activeFilters.length > 0) {
       const filteredRates = allRates.filter(item => item.type === selectedTariffType);
       const newTariff = {
@@ -366,8 +365,8 @@ export const Filter = () => {
           (value, index, self) =>
             index ===
             self.findIndex(
-              t => t.place === value.place && t.customRateId === value.customRateId && value.value,
-            ),
+              t => t.place === value.place && t.customRateId === value.customRateId && value.value
+            )
         );
         setSelectedTariff(prevTariff => ({ ...prevTariff, ...newTariff }));
       }
@@ -410,7 +409,7 @@ export const Filter = () => {
                 style={{
                   opacity: '50%',
                 }}
-                type={TypesIcon.SETTINGSBOOKING}
+                type={TypesIcon.SETTINGS_BOOKING}
                 width={px(20)}
                 height={px(19)}
                 viewBox="0 0 20 19"
@@ -632,7 +631,7 @@ export const Filter = () => {
                         type === PeriodType.HOUR;
                       if (!clickDisabled && !getDisabled()) {
                         setSelectedTariff(period);
-                        resetAllCheckboxeds();
+                        resetAllCheckboxes();
                         setActiveFilters([]);
                       }
                     }}
@@ -679,7 +678,7 @@ export const Filter = () => {
                     lineHeight: px(18),
                   }}
                 >
-                  {selectedLocations?.type === LocationTypes.SERVICE ? 'Колличество' : 'Гостей'}
+                  {selectedLocations?.type === LocationTypes.SERVICE ? 'Количество' : 'Гостей'}
                 </p>
               </div>
 
@@ -702,7 +701,7 @@ export const Filter = () => {
                   }}
                 >
                   <Icon
-                    type={TypesIcon.MINUSBUTTON}
+                    type={TypesIcon.MINUS_BUTTON}
                     viewBox="0 0 31 31"
                     width={px(31)}
                     height={px(31)}
@@ -746,7 +745,7 @@ export const Filter = () => {
                   }}
                 >
                   <Icon
-                    type={TypesIcon.PLUSBUTTON}
+                    type={TypesIcon.PLUS_BUTTON}
                     viewBox="0 0 31 31"
                     width={px(31)}
                     height={px(31)}
@@ -791,7 +790,7 @@ export const Filter = () => {
                     }}
                   >
                     <Icon
-                      type={TypesIcon.MINUSBUTTON}
+                      type={TypesIcon.MINUS_BUTTON}
                       viewBox="0 0 31 31"
                       width={px(31)}
                       height={px(31)}
@@ -831,7 +830,7 @@ export const Filter = () => {
                     }}
                   >
                     <Icon
-                      type={TypesIcon.PLUSBUTTON}
+                      type={TypesIcon.PLUS_BUTTON}
                       viewBox="0 0 31 31"
                       width={px(31)}
                       height={px(31)}
@@ -878,7 +877,7 @@ export const Filter = () => {
                       }}
                     >
                       <Icon
-                        type={TypesIcon.EYEOPEN}
+                        type={TypesIcon.EYE_OPEN}
                         viewBox="0 0 26.47 17.7"
                         width={px(26.47)}
                         height={px(16.87)}
@@ -888,7 +887,7 @@ export const Filter = () => {
                       <Switch
                         toggle={isCaughtValue}
                         setToggle={() => {
-                          resetAllCheckboxeds();
+                          resetAllCheckboxes();
                           setIsCaughtValue(!isCaughtValue);
                         }}
                       />
@@ -929,7 +928,7 @@ export const Filter = () => {
                       }}
                     >
                       <Icon
-                        type={TypesIcon.EYEOPEN}
+                        type={TypesIcon.EYE_OPEN}
                         viewBox="0 0 26.47 17.7"
                         width={px(26.47)}
                         height={px(16.87)}
@@ -939,7 +938,7 @@ export const Filter = () => {
                       <Switch
                         toggle={withoutNorm}
                         setToggle={() => {
-                          resetAllCheckboxeds();
+                          resetAllCheckboxes();
                           setWithoutNorm(!withoutNorm);
                         }}
                       />
@@ -980,7 +979,7 @@ export const Filter = () => {
                       }}
                     >
                       <Icon
-                        type={TypesIcon.EYEOPEN}
+                        type={TypesIcon.EYE_OPEN}
                         viewBox="0 0 26.47 17.7"
                         width={px(26.47)}
                         height={px(16.87)}
@@ -990,7 +989,7 @@ export const Filter = () => {
                       <Switch
                         toggle={withNorm}
                         setToggle={() => {
-                          resetAllCheckboxeds();
+                          resetAllCheckboxes();
                           setWithNorm(!withNorm);
                         }}
                       />
@@ -1033,7 +1032,7 @@ export const Filter = () => {
                         }}
                       >
                         <Icon
-                          type={TypesIcon.EYEOPEN}
+                          type={TypesIcon.EYE_OPEN}
                           viewBox="0 0 26.47 17.7"
                           width={px(26.47)}
                           height={px(16.87)}
@@ -1041,16 +1040,16 @@ export const Filter = () => {
                       </Link>
                       <div className="flex items-center justify-center">
                         <Switch
-                          toggle={item.customRateId === custumTarifData.checkeCustomRateId}
+                          toggle={item.customRateId === customTariffData.checkedCustomRateId}
                           setToggle={() => {
-                            setCustumTarifData(prevState =>
+                            setCustomTariffData(prevState =>
                               prevState.checked
                                 ? false
                                 : {
                                     item,
                                     checked: true,
-                                    checkeCustomRateId: item.customRateId,
-                                  },
+                                    checkedCustomRateId: item.customRateId,
+                                  }
                             );
                             setIsCaughtValue(false);
                             setWithNorm(false);
@@ -1080,12 +1079,12 @@ export const Filter = () => {
                     filterData: {
                       ...filterData,
                       activeFilters,
-                      seletedTariff: selectedTariff,
+                      selectedTariff: selectedTariff,
                       counterGuests,
                       counterHelpers,
                       counterService,
                       configTariff: {
-                        custumTarifData,
+                        customTariffData,
                         withoutNorm,
                         withNorm,
                         isCaughtValue,

@@ -1,6 +1,6 @@
 import { TariffCard } from '@components';
 import { px } from '@utils';
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 
 const tariffCardsDefault = [
   {
@@ -29,7 +29,7 @@ const tariffCardsDefault = [
 export const ObjectOffersTariffCards = ({ tariffCards, handler = () => {} }) => {
   const filledTariffCards = useMemo(
     () => (tariffCards.length > 0 ? tariffCards : tariffCardsDefault),
-    [tariffCards],
+    [tariffCards]
   );
 
   return (

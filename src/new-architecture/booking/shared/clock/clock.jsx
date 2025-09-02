@@ -1,8 +1,3 @@
-/* eslint-disable no-unsafe-optional-chaining */
-/* eslint-disable react-hooks/exhaustive-deps */
-/* eslint-disable no-unused-expressions */
-/* eslint-disable unicorn/no-array-callback-reference */
-/* eslint-disable no-restricted-syntax */
 import { addMinutes, differenceInMinutes, format, isEqual, set, startOfDay } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
@@ -11,8 +6,6 @@ import { useDeepCompareMemo } from 'use-deep-compare';
 import { px } from '../../../utils';
 import { ReservationStatus } from '../../constants/types';
 import { noTime } from '../calendar/utils';
-import clockCircleImage from './assets/clock-circle.png';
-import clockCircleImageBlue from './assets/clock-crc.png';
 import { ClockFace, ReservationPin } from './components';
 
 const Point = ({ angle, color = '#39CA1C', distance = 1, radius, innerRadius = 7.5, x, y }) => (
@@ -121,7 +114,7 @@ const TimeArc = ({ start, end, time = 0, gothicPeriod = 0, overtimePeriod = 0 })
 
     const overtimeEffectiveTimeMinutes = Math.min(
       startMinutes + time,
-      endMinutes + gothicPeriod + overtimePeriod,
+      endMinutes + gothicPeriod + overtimePeriod
     );
     const oStart = gEnd;
     const oEnd = overtimeEffectiveTimeMinutes * anglePerMinute;
@@ -137,16 +130,6 @@ const TimeArc = ({ start, end, time = 0, gothicPeriod = 0, overtimePeriod = 0 })
   }, [start, time, end, gothicPeriod, overtimePeriod]);
 
   if (time <= 0 && gothicPeriod <= 0 && overtimePeriod <= 0) return null;
-
-  console.log(
-    'zaza',
-    timeStartAngle,
-    timeEndAngle,
-    gothicStartAngle,
-    gothicEndAngle,
-    overtimeStartAngle,
-    overtimeEndAngle,
-  );
 
   return (
     <svg
@@ -211,7 +194,7 @@ export const Clock = React.memo(
             hours: zonedToday.getHours(),
             minutes: zonedToday.getMinutes(),
           }),
-          totalEndDate,
+          totalEndDate
         ) > 0
       );
     };
@@ -312,23 +295,23 @@ export const Clock = React.memo(
           }
           return acc;
         },
-        [[], [], []],
+        [[], [], []]
       );
     }, [reservations, single]);
 
     const reservationsIn = useMemo(
       () => pinsIn.reduce((acc, pin) => [...acc, ...pin.reservations], []),
-      [pinsIn],
+      [pinsIn]
     );
 
     const reservationsOut = useMemo(
       () => pinsOut.reduce((acc, pin) => [...acc, ...pin.reservations], []),
-      [pinsOut],
+      [pinsOut]
     );
 
     const reservation = useDeepCompareMemo(
       () => (single ? reservations[0] : null),
-      [reservations, single],
+      [reservations, single]
     );
 
     const zonedReservationStartDate = ISOToZonedTime(reservation?.startDate, reservation?.timeZone);
@@ -371,7 +354,7 @@ export const Clock = React.memo(
 
       const maxOvertimePayment = Math.min(
         reservation?.objectCheckoutTimeLimit,
-        appliedOvertimeMinutes,
+        appliedOvertimeMinutes
       );
       const overtime = Math.ceil(appliedOvertimeMinutes);
       const penalty = appliedOvertimeMinutes
@@ -385,7 +368,7 @@ export const Clock = React.memo(
         status === ReservationStatus.CANCELLED ||
         status === ReservationStatus.REJECTED ||
         (status === ReservationStatus.CONFIRMED && reservationTime < 0),
-      [status, reservationTime],
+      [status, reservationTime]
     );
 
     const filteredReservationsCount = useMemo(() => {
@@ -435,7 +418,7 @@ export const Clock = React.memo(
               width: px(224),
               height: px(224),
             }}
-            src={circle === true ? clockCircleImageBlue : clockCircleImage}
+            src={circle === true ? '/assets/clock/clock-crc.png' : '/assets/clock/clock-circle.png'}
             alt="clock-circle"
           />
         )}
@@ -528,7 +511,7 @@ export const Clock = React.memo(
                       opacity: overtimePayment ? 1 : 0.5,
                     }}
                   >
-                    {reservation?.penaltyPaymentDate ? 0 : overtimePayment ?? 0}
+                    {reservation?.penaltyPaymentDate ? 0 : (overtimePayment ?? 0)}
                   </span>
                   &nbsp;
                   <span
@@ -727,7 +710,7 @@ export const Clock = React.memo(
         ) : null}
       </div>
     );
-  },
+  }
 );
 
 export default Clock;

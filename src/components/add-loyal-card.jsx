@@ -1,4 +1,3 @@
-import React from 'react';
 import QRCode from 'react-qr-code';
 
 import { px } from '../constants/Px';
@@ -10,7 +9,7 @@ export const AddLoyalCard = ({
     cardDiscount,
     cardLogo: { imageSrc, showLogo },
     cardImage,
-    cardBackground,
+    CARD_BACKground,
     cardActiveDate,
     cardProfileName,
   },
@@ -55,11 +54,11 @@ export const AddLoyalCard = ({
         style={{ borderRadius: px(10) }}
       >
         {cardImage && <img className="h-full w-full" src={`${cardImage}`} alt="cardImage" />}
-        {cardBackground && (
+        {CARD_BACKground && (
           <img
             className="h-full w-full"
-            src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${cardBackground}`}
-            alt="cardBackground"
+            src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${CARD_BACKground}`}
+            alt="CARD_BACKground"
           />
         )}
       </div>
@@ -81,17 +80,17 @@ export const AddLoyalCard = ({
         <div className="flex-column flex w-full">
           <p
             className={`font-light ${
-              cardImage || cardBackground ? 'text-white' : 'text-black'
+              cardImage || CARD_BACKground ? 'text-white' : 'text-black'
             } uppercase`}
             style={{
               fontSize: px(20),
               lineHeight: px(26),
               overflow: 'hidden',
               textOverflow: 'ellipsis',
-              // eslint-disable-next-line sonarjs/no-duplicate-string
+
               display: '-webkit-box',
               WebkitBoxOrient: 'vertical',
-              // eslint-disable-next-line sonarjs/no-duplicate-string
+
               wordWrap: 'break-word',
               WebkitLineClamp: 1,
               paddingBottom: px(5),
@@ -101,7 +100,7 @@ export const AddLoyalCard = ({
           </p>
           <div className="flex items-center justify-between">
             <p
-              className={`font-light ${cardImage || cardBackground ? 'text-white' : 'text-black'}`}
+              className={`font-light ${cardImage || CARD_BACKground ? 'text-white' : 'text-black'}`}
               style={{
                 fontSize: px(20),
                 lineHeight: px(26),
@@ -117,7 +116,7 @@ export const AddLoyalCard = ({
             </p>
             <p
               className={`flex self-end font-light ${
-                cardImage || cardBackground ? 'text-white' : 'text-black'
+                cardImage || CARD_BACKground ? 'text-white' : 'text-black'
               }`}
               style={{
                 fontSize: px(20),

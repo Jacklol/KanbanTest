@@ -1,12 +1,8 @@
-/* eslint-disable sonarjs/no-duplicate-string */
-/* eslint-disable import/no-unresolved */
-/* eslint-disable react/jsx-no-useless-fragment */
-/* eslint-disable no-shadow */
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { createGuideOffer, updateGuideOffer } from '../../../../../actions/guide';
@@ -184,7 +180,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
             placeholderOpacity
           />
         </div>
-        <div style={{ marginBottom: px(10), maxWidth:px(290) }}>
+        <div style={{ marginBottom: px(10), maxWidth: px(290) }}>
           <StyledInput
             isBorder
             id={2}
@@ -238,7 +234,6 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
         <div className="flex flex-col" style={{ gap: px(10) }}>
           {geo?.map((item, index) => (
             <StyledInput
-              // eslint-disable-next-line react/no-array-index-key
               key={`geo-${index}`}
               isBorder
               id={12}
@@ -694,7 +689,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
           /* disabled={loading} */
           onClick={async () => {
             setIsLoading(true);
-            // eslint-disable-next-line unicorn/prefer-ternary
+
             if (defaultInformation) {
               await dispatch(
                 updateGuideOffer({
@@ -703,18 +698,17 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
                     geolocation: geo,
                   },
                   id: defaultInformation.id,
-                }),
+                })
               );
             } else {
               await dispatch(
                 createGuideOffer({
-                  // eslint-disable-next-line unicorn/no-useless-spread
                   ...{
                     ...dataForRequest,
                     geolocation: geo,
                   },
                   guideId: activeId,
-                }),
+                })
               );
             }
             await updateGuide();
@@ -743,7 +737,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
               });
             }}
             icon={{
-              type: TypesIcon.ROUNDEDRETURN,
+              type: TypesIcon.ROUNDED_RETURN,
               viewBox: '0 0 28.451 26.164',
               width: px(28.451),
               height: px(26.164),

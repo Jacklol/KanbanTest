@@ -1,12 +1,9 @@
-import ad7Image from '@assets/images/ads/7.png';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { ReservationStatusForMenu } from '@/new-architecture/booking/constants/types';
 import { useBooking } from '@/new-architecture/booking/hooks';
-import clockCircleImage from '@/new-architecture/booking/shared/clock/assets/clock-circle.png';
 import { ClockFace } from '@/new-architecture/booking/shared/clock/components';
 import { Icon } from '@/new-architecture/shared';
 
@@ -114,7 +111,7 @@ export const BookingMenu = () => {
                   width: px(224),
                   height: px(224),
                 }}
-                src={clockCircleImage}
+                src={'/assets/clock/clock-circle.png'}
                 alt="clock-circle"
               />
             </div>
@@ -262,7 +259,7 @@ export const BookingMenu = () => {
         <section className="home__ad home__ad--2">
           <div className="container ">
             <Link to="/" target="_blank" className="pointer-events-none">
-              <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
+              <img src={'/assets/images/ads/7.webp'} className="home__ad-image" alt="home-ad-2" />
             </Link>
           </div>
         </section>

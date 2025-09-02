@@ -1,13 +1,9 @@
-/* eslint-disable sonarjs/no-duplicate-string */
-/* eslint-disable import/no-unresolved */
-/* eslint-disable react/jsx-no-useless-fragment */
-/* eslint-disable no-shadow */
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
 import { addHours, addMinutes } from 'date-fns';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { createCompetitionEvent, updateCompetitionEvent } from '../../../../../actions/competition';
@@ -63,10 +59,10 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
             Number(
               registrationStartTimezone === '-' || !registrationStartTimezone
                 ? '0'
-                : registrationStartTimezone,
-            ),
+                : registrationStartTimezone
+            )
           ),
-          3,
+          3
         )
       : addMinutes(new Date().toISOString(), -new Date().getTimezoneOffset());
 
@@ -736,7 +732,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
           /* disabled={loading} */
           onClick={async () => {
             setIsLoading(true);
-            // eslint-disable-next-line unicorn/prefer-ternary
+
             if (defaultInformation) {
               await dispatch(
                 updateCompetitionEvent({
@@ -745,18 +741,17 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
                     rules: [calendar, common, registration, result, rank, rule, fall],
                   },
                   id: defaultInformation.id,
-                }),
+                })
               );
             } else {
               await dispatch(
                 createCompetitionEvent({
-                  // eslint-disable-next-line unicorn/no-useless-spread
                   ...{
                     ...dataForRequest,
                     rules: [calendar, common, registration, result, rank, rule, fall],
                   },
                   cabinetId: activeId,
-                }),
+                })
               );
             }
             await updateCompetition();
@@ -788,7 +783,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
               setFall('');
             }}
             icon={{
-              type: TypesIcon.ROUNDEDRETURN,
+              type: TypesIcon.ROUNDED_RETURN,
               viewBox: '0 0 28.451 26.164',
               width: px(28.451),
               height: px(26.164),

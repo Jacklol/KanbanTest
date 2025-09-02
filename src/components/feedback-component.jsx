@@ -1,11 +1,9 @@
-import React from 'react';
+import { Icon } from '@/new-architecture/shared';
 
-import user from '../assets/images/jonnyDeph.jpg';
 import { feedbackComponentFeedbackTitles } from '../constants/Component';
 import { getFormatDate } from '../constants/Function';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
 
 export const FeedbackComponent = ({ data }) => {
   const arr = [1, 2, 3, 4, 5];
@@ -72,8 +70,8 @@ export const FeedbackComponent = ({ data }) => {
               <Icon
                 type={
                   data?.totalRating >= e
-                    ? TypesIcon.LITTLEFEEDBACKSTARFILL
-                    : TypesIcon.LITTLEFEEDBACKSTARBORDER
+                    ? TypesIcon.LITTLE_FEEDBACK_STAR_FILL
+                    : TypesIcon.LITTLE_FEEDBACK_STAR_BORDER
                 }
                 width={px(15)}
                 height={px(16)}

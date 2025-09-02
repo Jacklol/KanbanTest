@@ -3,7 +3,6 @@ import { px } from '@utils';
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
 import { toZonedTime } from 'date-fns-tz';
-import React from 'react';
 
 export const ReservationListBlockItem = ({ reservation, onClick, style }) => {
   const { startDate, endDate, avatar, name, sector, timeZone, id } = reservation;
@@ -38,7 +37,7 @@ export const ReservationListBlockItem = ({ reservation, onClick, style }) => {
               className="self-end font-normal leading-[0.7] text-white opacity-50"
               style={{
                 fontSize: px(
-                  sector?.number?.length === 3 ? 20 : sector?.number?.length > 3 ? 15 : 32,
+                  sector?.number?.length === 3 ? 20 : sector?.number?.length > 3 ? 15 : 32
                 ),
               }}
             >

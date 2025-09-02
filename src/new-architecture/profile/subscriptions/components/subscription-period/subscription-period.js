@@ -1,5 +1,4 @@
-import { DateTime } from 'luxon';
-import React from 'react';
+import { addMonths, format, parseISO } from 'date-fns';
 
 import { px } from '../../../../utils';
 
@@ -19,7 +18,7 @@ const Period = props => {
         className="w-fit border-b border-solid border-[#0000004D] font-[400]"
         style={{ fontSize: px(20), lineHeight: px(26), paddingTop: px(13) }}
       >
-        {date.toFormat('dd.LL.yyyy')}
+        {format(date, 'dd.MM.yyyy')}
       </div>
     </div>
   );
@@ -28,8 +27,8 @@ const Period = props => {
 export const SubscriptionPeriod = props => {
   const { period, startDate: defaultStartDate } = props;
 
-  const startDate = defaultStartDate ? DateTime.fromISO(defaultStartDate) : DateTime.now();
-  const endDate = period ? DateTime.now().plus({ months: period }) : DateTime.now();
+  const startDate = defaultStartDate ? parseISO(defaultStartDate) : new Date();
+  const endDate = period ? addMonths(new Date(), period) : new Date();
 
   return (
     <div>

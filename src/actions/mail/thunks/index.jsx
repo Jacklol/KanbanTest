@@ -1,6 +1,1 @@
-export { addLegalInformation, ADD_LEGAL_INFORMATION } from './add-legal-information';
-
-
-
-
-
+export { ADD_LEGAL_INFORMATION, addLegalInformation } from './add-legal-information';

@@ -1,7 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-/* eslint-disable unicorn/prefer-switch */
-/* eslint-disable sonarjs/no-duplicate-string */
-/* eslint-disable import/no-cycle */
 import {
   getCompetitions,
   getFishingObjects,
@@ -15,19 +11,12 @@ import { px } from '@constants/Px';
 import usePosition from '@hooks/usePosition';
 import { filtersSelector } from '@selectors/filters';
 import { TypesIcon } from '@types/TypesIcon';
-import { debounce } from 'lodash';
-import React, {
-  useCallback,
-  useContext,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useState,
-} from 'react';
+import { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { LocationTypes } from '@/new-architecture/booking/constants/types';
+import { debounce } from '@/new-architecture/utils/lodash-functions';
 
 import { Division } from '../new-architecture/profile/offers/components/fishing-menu/components/sector-form/components';
 import { BackButton, CircleButton, Icon, ScrollButtonsContainer } from '../new-architecture/shared';
@@ -40,8 +29,6 @@ import { StateContext } from './state-provider';
 
 export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
   const { position } = usePosition();
-
-  console.log('selectedItem', selectedItem);
 
   const navigate = useNavigate();
   const [isFiltersSelected, setIsFiltersSelected] = useState(false);
@@ -139,19 +126,19 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
       ? getDefaultStateMappingGuide
       : selectedItem?.eventType === 'competition'
         ? getDefaultStateMapping
-        : getDefaultStateMappingObject,
+        : getDefaultStateMappingObject
   );
   // стейт объект FISHING
   const [filterTotalOptionsFishing, setFilterTotalOptionsFishing] = useState(
-    getDefaultStateMappingObjectFishing,
+    getDefaultStateMappingObjectFishing
   );
   // стейт объект REST
   const [filterTotalOptionsRest, setFilterTotalOptionsRest] = useState(
-    getDefaultStateMappingObjectRest,
+    getDefaultStateMappingObjectRest
   );
   // стейт объект SERVICE
   const [filterTotalOptionsService, setFilterTotalOptionsService] = useState(
-    getDefaultStateMappingObjectService,
+    getDefaultStateMappingObjectService
   );
 
   const sharedFiltersOptions = {
@@ -261,7 +248,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                   conveniences: prevState?.conveniences?.map(p => ({ name: p })),
                   objectType: prevState?.objectType ? { [prevState?.objectType]: 'true' } : null,
                 },
-              }),
+              })
             );
             return prevState;
           });
@@ -276,7 +263,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                   objects: prevState?.objects ? [prevState?.objects] : null,
                   objectType: prevState?.objectType ? { [prevState?.objectType]: 'true' } : null,
                 },
-              }),
+              })
             );
             return prevState;
           });
@@ -291,7 +278,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                       ? [prevState?.services]
                       : null,
                 },
-              }),
+              })
             );
             return prevState;
           });
@@ -305,13 +292,13 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
           dispatch(
             selectedItem?.eventType === 'guide'
               ? getGuides({ data: prevState })
-              : getCompetitions({ data: prevState }),
+              : getCompetitions({ data: prevState })
           );
           return prevState;
         });
       }
     }, 100),
-    [type],
+    [type]
   );
 
   useEffect(() => {
@@ -327,7 +314,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                   // place: filterTotalOptions.place.map(p => ({ name: p })),
                   // conveniences: filterTotalOptions.conveniences.map(p => ({ name: p })),
                 },
-              }),
+              })
       );
       setIsLoaded(true);
     }
@@ -372,7 +359,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
           ? filterCompetitions
           : !isFishing && !isRest && !isService
             ? filterObjects
-            : getResultObjects(),
+            : getResultObjects()
     );
   }, [
     filterTotalOptions,
@@ -430,7 +417,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
       filterRest,
       filterService,
       type,
-    ],
+    ]
   );
 
   useEffect(() => {
@@ -629,7 +616,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                     }}
                   >
                     <Icon
-                      type={TypesIcon.BIGFISH}
+                      type={TypesIcon.BIG_FISH}
                       viewBox="0 0 50.226 22.966"
                       width={px(50.226)}
                       height={px(22.966)}
@@ -1518,7 +1505,7 @@ export const SearchMenuItemFilter = ({ selectedItem, setSelectedItem }) => {
                   <CircleButton
                     onClick={handleClear}
                     icon={{
-                      type: TypesIcon.ROUNDEDRETURN,
+                      type: TypesIcon.ROUNDED_RETURN,
                       viewBox: '0 0 28.451 26.164',
                       width: px(28.451),
                       height: px(26.164),

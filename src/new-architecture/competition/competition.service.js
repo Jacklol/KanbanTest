@@ -6,9 +6,7 @@ export const getCompetition = async ({ competitionId }) => {
       getCompetitionCabinet({ id: competitionId }),
       getCompetitionEvent({ id: competitionId }),
     ])
-  )
-    // eslint-disable-next-line unicorn/no-await-expression-member
-    .map(item => item?.value?.data); // TODO: current object
+  ).map(item => item?.value?.data); // TODO: current object
 
   // Inject sectors for each location with their group
   /* const injectedLocations = await Promise.all(

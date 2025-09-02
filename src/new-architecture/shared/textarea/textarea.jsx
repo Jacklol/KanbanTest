@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 
 import { capitalizeFirstLetter, px } from '../../utils';
 
@@ -29,8 +29,7 @@ export const Textarea = ({
         )}
         <textarea
           maxLength={maxLength}
-          value={value?.toString()?.charAt(0)?.toUpperCase() +
-            value?.toString()?.slice(1)}
+          value={value?.toString()?.charAt(0)?.toUpperCase() + value?.toString()?.slice(1)}
           onChange={event => {
             setValue(capitalizeFirstLetter(event?.target?.value));
             if (onChange) onChange(event?.target?.value);

@@ -1,11 +1,4 @@
-/* eslint-disable no-unsafe-optional-chaining */
-/* eslint-disable no-restricted-syntax */
-/* eslint-disable unicorn/no-lonely-if */
-/* eslint-disable no-unused-expressions */
-/* eslint-disable no-shadow */
-/* eslint-disable unicorn/no-useless-spread */
-/* eslint-disable sonarjs/no-duplicate-string */
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { updatePromotion } from '../../../../../../../actions/section-promotion';
@@ -72,7 +65,7 @@ export const PromotionInfo = ({ locationType, setPromotion, priceInfo }) => {
           customRates,
         },
         id: currentPromotionGroup.id,
-      }),
+      })
     );
   };
 
@@ -80,7 +73,7 @@ export const PromotionInfo = ({ locationType, setPromotion, priceInfo }) => {
     () =>
       locations?.find(location => location.id === selectedLocationId)?.customRates ||
       locations[0]?.customRates,
-    [locations, selectedLocationId],
+    [locations, selectedLocationId]
   );
 
   const {
@@ -102,7 +95,7 @@ export const PromotionInfo = ({ locationType, setPromotion, priceInfo }) => {
 
   const currentCustomRates = useMemo(
     () => LocationCustomRates.filter(cr => cr.type === type),
-    [LocationCustomRates, type],
+    [LocationCustomRates, type]
   );
 
   const setCurrentPromotionGroup = fields => {
@@ -128,7 +121,7 @@ export const PromotionInfo = ({ locationType, setPromotion, priceInfo }) => {
     }
 
     updatedCustomRates = updatedCustomRates.filter(customRate =>
-      currentCustomRates.some(currentCustomRate => currentCustomRate.name === customRate.name),
+      currentCustomRates.some(currentCustomRate => currentCustomRate.name === customRate.name)
     );
 
     newCurrentPromotionGroup = {
@@ -142,8 +135,8 @@ export const PromotionInfo = ({ locationType, setPromotion, priceInfo }) => {
       calculatePriceWithPromotion(
         newCurrentPromotionGroup,
         newCurrentPromotionGroup.cost,
-        priceInfo,
-      ),
+        priceInfo
+      )
     );
 
     setProfile({

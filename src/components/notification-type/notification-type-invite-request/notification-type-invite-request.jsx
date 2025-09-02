@@ -1,12 +1,13 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
+
+import { Icon } from '@/new-architecture/shared';
 
 import { acceptNotification } from '../../../actions/card-holder/thunks';
 import { px } from '../../../constants/Px';
 import { formatCreditCardNumber } from '../../../new-architecture/utils';
 import { TypesIcon } from '../../../types/TypesIcon';
-import { Icon } from '../../Icon';
 
 export const NotificationTypeInviteRequest = ({
   item,
@@ -41,7 +42,7 @@ export const NotificationTypeInviteRequest = ({
       holderProfileId: item?.body?.holderProfileId ? `ID: ${item?.body?.holderProfileId}` : '',
       people: `Применение для (число Гостей): ${item?.body?.people === -1 ? '1+' : item?.body?.people}`,
     }),
-    [item],
+    [item]
   );
 
   return (
@@ -94,7 +95,7 @@ export const NotificationTypeInviteRequest = ({
                 >
                   <div style={{ width: px(18.018), height: px(23.655) }}>
                     <Icon
-                      type={TypesIcon.DOCUMENTFINANCE}
+                      type={TypesIcon.DOCUMENT_FINANCE}
                       width={px(18.018)}
                       height={px(23.655)}
                       viewBox="0 0 18.018 23.655"
@@ -104,10 +105,10 @@ export const NotificationTypeInviteRequest = ({
                     style={{
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
-                      // eslint-disable-next-line sonarjs/no-duplicate-string
+
                       display: '-webkit-box',
                       WebkitBoxOrient: 'vertical',
-                      // eslint-disable-next-line sonarjs/no-duplicate-string
+
                       wordWrap: 'break-word',
                       WebkitLineClamp: 1,
                     }}
@@ -141,7 +142,7 @@ export const NotificationTypeInviteRequest = ({
                     cardId: item?.body?.cardId,
                     notificationId: item.id,
                   },
-                }),
+                })
               );
               navigate(`/present-card`, {
                 state: {

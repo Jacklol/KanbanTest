@@ -1,7 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useLocation, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
+
+import { Icon } from '@/new-architecture/shared';
 
 import { getCompetitionCabinet } from '../actions/competition';
 import { getEvent } from '../actions/event';
@@ -10,21 +12,20 @@ import { getNotification } from '../actions/notification/thunks';
 import { getProfile, getProfileById } from '../actions/profile';
 import { px } from '../constants/Px';
 import useNotificationCount from '../hooks/useNotificationCount';
-import { getImageUrl, getPlasholderName } from '../new-architecture/utils';
+import { getImageUrl, getPlaceholderName } from '../new-architecture/utils';
 import { authActiveIdSelector, authActiveType } from '../selectors/auth';
 import { competitionSelector } from '../selectors/competition';
 import { eventSelector } from '../selectors/event';
 import { guideSelector } from '../selectors/guide';
 import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
 
 export const HeaderWithSearch = ({ setSearchReq, style }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const activeType = useSelector(authActiveType);
   const profile = useSelector(
-    activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
+    activeType === 'administeredProfile' ? profileByIdSelector : profileSelector
   );
   const [search, setSearch] = useState(false);
   const [searchValue, setSearchValue] = useState('');
@@ -89,7 +90,7 @@ export const HeaderWithSearch = ({ setSearchReq, style }) => {
         <div className="flex items-center">
           <div onClick={handleClose} onKeyDown={handleClose} className="cursor-pointer">
             <Icon
-              type={TypesIcon.COLORBACK}
+              type={TypesIcon.COLOR_BACK}
               viewBox="0 0 11.61 19.762"
               width={px(11.61)}
               height={px(19.762)}
@@ -114,7 +115,7 @@ export const HeaderWithSearch = ({ setSearchReq, style }) => {
             onKeyDown={handleChangeSearch}
           >
             <Icon
-              type={TypesIcon.BLACKSEARCH}
+              type={TypesIcon.BLACK_SEARCH}
               width={px(21.357)}
               height={px(21.358)}
               viewBox="0 0 21.357 21.358"
@@ -162,7 +163,7 @@ export const HeaderWithSearch = ({ setSearchReq, style }) => {
                   ''
                 )}
                 <Icon
-                  type={TypesIcon.HEADERBELL}
+                  type={TypesIcon.HEADER_BELL}
                   width={px(19.901)}
                   height={px(22.643)}
                   viewBox="0 0 19.901 22.643"
@@ -202,7 +203,7 @@ export const HeaderWithSearch = ({ setSearchReq, style }) => {
                     className="font-light text-black"
                     style={{ fontSize: px(32), lineHeight: px(43) }}
                   >
-                    {getPlasholderName(activeType, eventSelectorData, guide, competition, profile)}
+                    {getPlaceholderName(activeType, eventSelectorData, guide, competition, profile)}
                   </p>
                 </div>
               )}

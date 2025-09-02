@@ -1,7 +1,5 @@
-/* eslint-disable no-shadow */
 import { getProfileById } from '@actions/profile';
 import { getProfileById as getProfileByIdRequest } from '@api/profile';
-import ad7Image from '@assets/images/ads/7.png';
 import { Checkboxes, Footer, LoaderComponent, SettingProfileTitles } from '@components';
 import { StyledInput } from '@components/styled-input';
 import { AreaAndDistrictOptions, profileTypes } from '@constants/Component';
@@ -9,7 +7,7 @@ import { addLeadingZeros, getFormatDate } from '@constants/Function';
 import { authActiveType } from '@selectors/auth';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -81,11 +79,7 @@ export const ProfileForm = ({ profile }) => {
 
   const saveFields = async data => {
     await updateProfile(dispatch, data, oldFields, profile?.id);
-    // await updateProfileFunction();
-    // await administeredObjectGetProfile();
   };
-
-  console.log('fields', fields);
 
   const navigateBack = async () => {
     if (!isLoading) {
@@ -584,7 +578,7 @@ export const ProfileForm = ({ profile }) => {
                   fields,
                   { ...fields, departures: files },
                   setFields,
-                  profile.id,
+                  profile.id
                 )
               }
             />
@@ -593,7 +587,7 @@ export const ProfileForm = ({ profile }) => {
             gap={px(17)}
             bottom={px(24)}
             top={px(27)}
-            iconType={TypesIcon.PERSONINCIRCLE}
+            iconType={TypesIcon.PERSON_IN_CIRCLE}
             iconViewBox="0 0 30.936 30.936"
             iconWidth={px(30.5)}
             iconHeight={px(30.936)}
@@ -704,7 +698,7 @@ export const ProfileForm = ({ profile }) => {
                   fields,
                   { ...fields, sportAchivments: { ...fields?.sportAchivments, image: files } },
                   setFields,
-                  profile.id,
+                  profile.id
                 )
               }
             />
@@ -847,7 +841,7 @@ export const ProfileForm = ({ profile }) => {
         <section className="home__ad home__ad--2">
           <div className="container">
             <Link to="/" target="_blank" className="pointer-events-none">
-              <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
+              <img src={'/assets/images/ads/7.webp'} className="home__ad-image" alt="home-ad-2" />
             </Link>
           </div>
         </section>

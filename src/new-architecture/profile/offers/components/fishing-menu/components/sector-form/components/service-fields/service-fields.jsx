@@ -1,7 +1,4 @@
-/* eslint-disable sonarjs/no-duplicate-string */
-/* eslint-disable no-shadow */
-/* eslint-disable sonarjs/no-identical-functions */
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { ObjectDescriptionTextarea } from '../../../../../../../../../components';
 import { StyledInput } from '../../../../../../../../../components/styled-input';

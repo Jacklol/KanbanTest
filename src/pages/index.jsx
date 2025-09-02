@@ -1,280 +1,290 @@
-import React from 'react';
+import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 
 import { StateProvider } from '../components';
 import { routes } from '../constants/Routes';
-import { BookingStack } from '../new-architecture/booking/booking.stack';
-import { CompetitionStack } from '../new-architecture/competition';
-import { GuideStack } from '../new-architecture/guide/guide.stack';
-import { ObjectStack } from '../new-architecture/object';
-import { ProfileStack } from '../new-architecture/profile';
-import { AboutPage } from './AboutPage';
-import { AddAdministratorPage } from './AddAdministratorPage';
-import { AddCardPage } from './AddCardPage';
-import { AddCodePage } from './AddCodePage';
-import { AddEmailPage } from './AddEmailPage';
-import { AddLoyalCardPage } from './AddLoyalCardPage';
-import { AppealsPage } from './AppealsPage';
-import { BlockedPage } from './BlockedPage';
-import { BlockTheAccountPage } from './BlockTheAccountPage';
-import { CardsTypesProfilePage } from './CardsTypesProfilePage';
-import { CardsTypesPage } from './CardTypesPage';
-import { CashPage } from './CashPage';
-import { ChangePhonePage } from './ChangePhonePage';
-import { ChatWithSupport } from './ChatWithSupport';
-import { ClubCardsPage } from './ClubCardsPage';
-import { CookiesPage } from './CookiesPage';
-import { DeleteAccountPage } from './DeleteAccountPage';
-import { DemandPage } from './DemandPage';
-import { ExtractBookingPage } from './ExtractBookingPage';
-import { ExtractOfferPage } from './ExtractOfferPage';
-import { ExtractStatisticsPage } from './ExtractStatisticsPage';
-import { FaceIdPage } from './FaceIdPage';
-import { FavouritesPage } from './FavouritesPage';
-import { FeedbackPage } from './FeedbackPage';
-import { FilterPage } from './FilterPage';
-import { FinanceMainPage } from './FinanceMainPage';
-import { History } from './History';
-import { HolidayPage } from './HolidayPage';
-import { HomePage } from './HomePage';
-import { ItemFilterPage } from './ItemFilterPage';
-import { LoginPage } from './LoginPage';
-import { MapPage } from './MapPage';
-import { MobilePage } from './MobilePage';
-import { Notification } from './Notification';
-import { NotificationDevices } from './Notification-devices';
-import { NotificationDevicesList } from './NotificationDevicesList';
-import { NotificationPushCodes } from './NotificationPushCodes';
-import { NotificationSendingTime } from './NotificationSendingTime';
-import { NotificationsPage } from './NotificationsPage';
-import { ObjectCreateFeedbackPage } from './ObjectCreateFeedbackPage';
-import { ObjectNewsPage } from './ObjectNewsPage';
-import { OfUsePage } from './OfUsePage';
-import { OpenSoonPage } from './OpenSoonPage';
-import { PreferencesPage } from './PreferencesPage';
-import { PresentCardPage } from './PresentCardPage';
-import { PrivacyPage } from './PrivacyPage';
-import { RegistrationObjectPage } from './RegistrationObjectPage';
-import { RegistrationPage } from './RegistrationPage';
+import HomePage from './HomePage';
+const AboutPage = lazy(() => import('./AboutPage'));
+const AddAdministratorPage = lazy(() => import('./AddAdministratorPage'));
+const AddCardPage = lazy(() => import('./AddCardPage'));
+const AddCodePage = lazy(() => import('./AddCodePage'));
+const AddEmailPage = lazy(() => import('./AddEmailPage'));
+const AddLoyalCardPage = lazy(() => import('./AddLoyalCardPage'));
+const AppealsPage = lazy(() => import('./AppealsPage'));
+const BlockedPage = lazy(() => import('./BlockedPage'));
+const BlockTheAccountPage = lazy(() => import('./BlockTheAccountPage'));
+const CardsTypesProfilePage = lazy(() => import('./CardsTypesProfilePage'));
+const CardsTypesPage = lazy(() => import('./CardTypesPage'));
+const CashPage = lazy(() => import('./CashPage'));
+const ChangePhonePage = lazy(() => import('./ChangePhonePage'));
+const ChatWithSupport = lazy(() => import('./ChatWithSupport'));
+const ClubCardsPage = lazy(() => import('./ClubCardsPage'));
+const DeleteAccountPage = lazy(() => import('./DeleteAccountPage'));
+const DemandPage = lazy(() => import('./DemandPage'));
+const ExtractBookingPage = lazy(() => import('./ExtractBookingPage'));
+const ExtractOfferPage = lazy(() => import('./ExtractOfferPage'));
+const ExtractStatisticsPage = lazy(() => import('./ExtractStatisticsPage'));
+const FaceIdPage = lazy(() => import('./FaceIdPage'));
+const FavouritesPage = lazy(() => import('./FavouritesPage'));
+const FeedbackPage = lazy(() => import('./FeedbackPage'));
+const FilterPage = lazy(() => import('./FilterPage'));
+const FinanceMainPage = lazy(() => import('./FinanceMainPage'));
+const History = lazy(() => import('./History'));
+const HolidayPage = lazy(() => import('./HolidayPage'));
+const ItemFilterPage = lazy(() => import('./ItemFilterPage'));
+const LoginPage = lazy(() => import('./LoginPage'));
+const MapPage = lazy(() => import('./MapPage'));
+const MobilePage = lazy(() => import('./MobilePage'));
+const Notification = lazy(() => import('./Notification'));
+const NotificationDevices = lazy(() => import('./Notification-devices'));
+const NotificationDevicesList = lazy(() => import('./NotificationDevicesList'));
+const NotificationPushCodes = lazy(() => import('./NotificationPushCodes'));
+const NotificationSendingTime = lazy(() => import('./NotificationSendingTime'));
+const NotificationsPage = lazy(() => import('./NotificationsPage'));
+const ObjectCreateFeedbackPage = lazy(() => import('./ObjectCreateFeedbackPage'));
+const ObjectNewsPage = lazy(() => import('./ObjectNewsPage'));
+const OfUsePage = lazy(() => import('./OfUsePage'));
+const OpenSoonPage = lazy(() => import('./OpenSoonPage'));
+const PreferencesPage = lazy(() => import('./PreferencesPage'));
+const PresentCardPage = lazy(() => import('./PresentCardPage'));
+const RegistrationObjectPage = lazy(() => import('./RegistrationObjectPage'));
+const RegistrationPage = lazy(() => import('./RegistrationPage'));
 import { RootRouter } from './RootRouter';
-import { RssNewsPage } from './RssNewsPage';
-import { RssProductsPage } from './RssProductsPage';
-import { SchemaPage } from './SchemaPage';
-import { SelectProfile } from './SelectProfilePage';
-import { SliderPage } from './SliderPage';
-import { SMSPage } from './SMSPage';
-import { SortPage } from './SortPage';
-import { StatisticPage } from './StatisticPage';
-import { TermsAndConditionsPage } from './TermsAndConditionsPage';
-import { Test } from './Test';
-import { TransferPage } from './TransferPage';
-import { UserAccount } from './UserAccount';
-import { VerifyFaceIdPage } from './VerifyFaceIdPage';
-import ScannerPage from './ScannerPage';
+const RssNewsPage = lazy(() => import('./RssNewsPage'));
+const RssProductsPage = lazy(() => import('./RssProductsPage'));
+const ScannerPage = lazy(() => import('./ScannerPage'));
+const SchemaPage = lazy(() => import('./SchemaPage'));
+import CookiesPage from './CookiesPage';
+import { PrivacyPage } from './PrivacyPage';
+import SelectProfile from './SelectProfilePage';
+import TermsAndConditionsPage from './TermsAndConditionsPage';
+const SliderPage = lazy(() => import('./SliderPage'));
+const SMSPage = lazy(() => import('./SMSPage'));
+const SortPage = lazy(() => import('./SortPage'));
+const StatisticPage = lazy(() => import('./StatisticPage'));
+const TransferPage = lazy(() => import('./TransferPage'));
+const UserAccount = lazy(() => import('./UserAccount'));
+const VerifyFaceIdPage = lazy(() => import('./VerifyFaceIdPage'));
+
+const BookingStack = lazy(() =>
+  import('../new-architecture/booking/booking.stack').then(module => ({
+    default: module.BookingStack,
+  }))
+);
+const CompetitionStack = lazy(() =>
+  import('../new-architecture/competition').then(module => ({ default: module.CompetitionStack }))
+);
+const GuideStack = lazy(() =>
+  import('../new-architecture/guide/guide.stack').then(module => ({ default: module.GuideStack }))
+);
+const ObjectStack = lazy(() =>
+  import('../new-architecture/object').then(module => ({ default: module.ObjectStack }))
+);
+const ProfileStack = lazy(() =>
+  import('../new-architecture/profile').then(module => ({ default: module.ProfileStack }))
+);
 
 export const Router = () => (
   <StateProvider>
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route
-        path={routes.selectProfile}
-        element={
-          <RootRouter>
-            <SelectProfile />
-          </RootRouter>
-        }
-      />
-      <Route path={routes.blocked} element={<BlockedPage />} />
-      <Route
-        path={routes.registrationObject}
-        element={
-          <RootRouter>
-            <RegistrationObjectPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.addLoyalCard}
-        element={
-          <RootRouter>
-            <AddLoyalCardPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.termsAndConditions}
-        element={ <TermsAndConditionsPage /> }
-      />
-      <Route
-        path={routes.rssNews}
-        element={
-          <RootRouter>
-            <RssNewsPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.ofUse}
-        element={
-          <RootRouter>
-            <OfUsePage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.rssProducts}
-        element={
-          <RootRouter>
-            <RssProductsPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.userAccount}
-        element={
-          <RootRouter>
-            <UserAccount />
-          </RootRouter>
-        }
-      />
+    <Suspense fallback={null}>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route
+          path={routes.selectProfile}
+          element={
+            <RootRouter>
+              <SelectProfile />
+            </RootRouter>
+          }
+        />
+        <Route path={routes.blocked} element={<BlockedPage />} />
+        <Route
+          path={routes.registrationObject}
+          element={
+            <RootRouter>
+              <RegistrationObjectPage />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.addLoyalCard}
+          element={
+            <RootRouter>
+              <AddLoyalCardPage />
+            </RootRouter>
+          }
+        />
+        <Route path={routes.termsAndConditions} element={<TermsAndConditionsPage />} />
+        <Route
+          path={routes.rssNews}
+          element={
+            <RootRouter>
+              <RssNewsPage />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.ofUse}
+          element={
+            <RootRouter>
+              <OfUsePage />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.rssProducts}
+          element={
+            <RootRouter>
+              <RssProductsPage />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.userAccount}
+          element={
+            <RootRouter>
+              <UserAccount />
+            </RootRouter>
+          }
+        />
 
-      <Route path={routes.openSoon} element={<OpenSoonPage />} />
+        <Route path={routes.openSoon} element={<OpenSoonPage />} />
 
-      <Route path={routes.sms} element={<SMSPage />} />
+        <Route path={routes.sms} element={<SMSPage />} />
 
-      <Route
-        path={routes.verifyFaceId}
-        element={
-          <RootRouter>
-            <VerifyFaceIdPage />
-          </RootRouter>
-        }
-      />
+        <Route
+          path={routes.verifyFaceId}
+          element={
+            <RootRouter>
+              <VerifyFaceIdPage />
+            </RootRouter>
+          }
+        />
 
-      <Route
-        path={routes.deleteAccountPage}
-        element={
-          <RootRouter>
-            <DeleteAccountPage />
-          </RootRouter>
-        }
-      />
+        <Route
+          path={routes.deleteAccountPage}
+          element={
+            <RootRouter>
+              <DeleteAccountPage />
+            </RootRouter>
+          }
+        />
 
-      <Route
-        path={routes.history}
-        element={
-          <RootRouter>
-            <History />
-          </RootRouter>
-        }
-      />
+        <Route
+          path={routes.history}
+          element={
+            <RootRouter>
+              <History />
+            </RootRouter>
+          }
+        />
 
-      <Route
-        path={routes.notification}
-        element={
-          <RootRouter>
-            <Notification />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.changePhone}
-        element={
-          <RootRouter>
-            <ChangePhonePage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.addCode}
-        element={
-          <RootRouter>
-            <AddCodePage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.notificationDevices}
-        element={
-          <RootRouter>
-            <NotificationDevices />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.notificationDevicesList}
-        element={
-          <RootRouter>
-            <NotificationDevicesList />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.notificationPushCodes}
-        element={
-          <RootRouter>
-            <NotificationPushCodes />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.notificationSendingTime}
-        element={
-          <RootRouter>
-            <NotificationSendingTime />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.addEmail}
-        element={
-          <RootRouter>
-            <AddEmailPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.appeals}
-        element={
-          <RootRouter>
-            <AppealsPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.chatWithSupport}
-        element={
-          <RootRouter>
-            <ChatWithSupport />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.addCard}
-        element={
-          <RootRouter>
-            <AddCardPage />
-          </RootRouter>
-        }
-      />
+        <Route
+          path={routes.notification}
+          element={
+            <RootRouter>
+              <Notification />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.changePhone}
+          element={
+            <RootRouter>
+              <ChangePhonePage />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.addCode}
+          element={
+            <RootRouter>
+              <AddCodePage />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.notificationDevices}
+          element={
+            <RootRouter>
+              <NotificationDevices />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.notificationDevicesList}
+          element={
+            <RootRouter>
+              <NotificationDevicesList />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.notificationPushCodes}
+          element={
+            <RootRouter>
+              <NotificationPushCodes />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.notificationSendingTime}
+          element={
+            <RootRouter>
+              <NotificationSendingTime />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.addEmail}
+          element={
+            <RootRouter>
+              <AddEmailPage />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.appeals}
+          element={
+            <RootRouter>
+              <AppealsPage />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.chatWithSupport}
+          element={
+            <RootRouter>
+              <ChatWithSupport />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.addCard}
+          element={
+            <RootRouter>
+              <AddCardPage />
+            </RootRouter>
+          }
+        />
 
-      <Route
-        path={routes.finance}
-        element={
-          <RootRouter>
-            <FinanceMainPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.mobile}
-        element={
-          <RootRouter>
-            <MobilePage />
-          </RootRouter>
-        }
-      />
-      {/* <Route
+        <Route
+          path={routes.finance}
+          element={
+            <RootRouter>
+              <FinanceMainPage />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.mobile}
+          element={
+            <RootRouter>
+              <MobilePage />
+            </RootRouter>
+          }
+        />
+        {/* <Route
         path={routes.accountControl}
         element={
           <RootRouter>
@@ -282,206 +292,208 @@ export const Router = () => (
           </RootRouter>
         }
       /> */}
-      <Route
-        path={routes.blockTheAccount}
-        element={
-          <RootRouter>
-            <BlockTheAccountPage />
-          </RootRouter>
-        }
-      />
+        <Route
+          path={routes.blockTheAccount}
+          element={
+            <RootRouter>
+              <BlockTheAccountPage />
+            </RootRouter>
+          }
+        />
 
-      <Route
-        path={routes.holiday}
-        element={
-          <RootRouter>
-            <HolidayPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.clubCards}
-        element={
-          <RootRouter>
-            <ClubCardsPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.sort}
-        element={
-          <RootRouter>
-            <SortPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.presentCard}
-        element={
-          <RootRouter>
-            <PresentCardPage />
-          </RootRouter>
-        }
-      />
-      <Route path={routes.test} element={<Test />} />
-      <Route
-        path={routes.cardTypes}
-        element={
-          <RootRouter>
-            <CardsTypesPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.cardsTypesProfile}
-        element={
-          <RootRouter>
-            <CardsTypesProfilePage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.favourites}
-        element={
-          <RootRouter>
-            <FavouritesPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.scanner}
-        element={
-          <RootRouter>
-            <ScannerPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.notifications}
-        element={
-          <RootRouter>
-            <NotificationsPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.statistic}
-        element={
-          <RootRouter>
-            <StatisticPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.cash}
-        element={
-          <RootRouter>
-            <CashPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.about}
-        element={
-          <RootRouter>
-            <AboutPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.feedback}
-        element={
-          <RootRouter>
-            <FeedbackPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.objectCreateFeedback}
-        element={
-          <RootRouter>
-            <ObjectCreateFeedbackPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.demand}
-        element={
-          <RootRouter>
-            <DemandPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.transfer}
-        element={
-          <RootRouter>
-            <TransferPage />
-          </RootRouter>
-        }
-      />
+        <Route
+          path={routes.holiday}
+          element={
+            <RootRouter>
+              <HolidayPage />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.clubCards}
+          element={
+            <RootRouter>
+              <ClubCardsPage />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.sort}
+          element={
+            <RootRouter>
+              <SortPage />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.presentCard}
+          element={
+            <RootRouter>
+              <PresentCardPage />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.cardTypes}
+          element={
+            <RootRouter>
+              <CardsTypesPage />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.cardsTypesProfile}
+          element={
+            <RootRouter>
+              <CardsTypesProfilePage />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.favourites}
+          element={
+            <RootRouter>
+              <FavouritesPage />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.scanner}
+          element={
+            <RootRouter>
+              <ScannerPage />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.notifications}
+          element={
+            <RootRouter>
+              <NotificationsPage />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.statistic}
+          element={
+            <RootRouter>
+              <StatisticPage />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.cash}
+          element={
+            <RootRouter>
+              <CashPage />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.about}
+          element={
+            <RootRouter>
+              <AboutPage />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.feedback}
+          element={
+            <RootRouter>
+              <FeedbackPage />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.objectCreateFeedback}
+          element={
+            <RootRouter>
+              <ObjectCreateFeedbackPage />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.demand}
+          element={
+            <RootRouter>
+              <DemandPage />
+            </RootRouter>
+          }
+        />
+        <Route
+          path={routes.transfer}
+          element={
+            <RootRouter>
+              <TransferPage />
+            </RootRouter>
+          }
+        />
 
-      <Route
-        path={routes.notificationExtractBooking}
-        element={
-          <RootRouter>
-            <ExtractBookingPage />
-          </RootRouter>
-        }
-      />
+        <Route
+          path={routes.notificationExtractBooking}
+          element={
+            <RootRouter>
+              <ExtractBookingPage />
+            </RootRouter>
+          }
+        />
 
-      <Route
-        path={routes.notificationExtractStatistics}
-        element={
-          <RootRouter>
-            <ExtractStatisticsPage />
-          </RootRouter>
-        }
-      />
+        <Route
+          path={routes.notificationExtractStatistics}
+          element={
+            <RootRouter>
+              <ExtractStatisticsPage />
+            </RootRouter>
+          }
+        />
 
-      <Route
-        path={routes.notificationExtractOffer}
-        element={
-          <RootRouter>
-            <ExtractOfferPage />
-          </RootRouter>
-        }
-      />
+        <Route
+          path={routes.notificationExtractOffer}
+          element={
+            <RootRouter>
+              <ExtractOfferPage />
+            </RootRouter>
+          }
+        />
 
-      <Route
-        path={`${routes.objectNews}`}
-        element={
-          <RootRouter>
-            <ObjectNewsPage />
-          </RootRouter>
-        }
-      />
+        <Route
+          path={`${routes.objectNews}`}
+          element={
+            <RootRouter>
+              <ObjectNewsPage />
+            </RootRouter>
+          }
+        />
 
-      <Route
-        path={`${routes.shema}`}
-        element={
-          <RootRouter>
-            <SchemaPage />
-          </RootRouter>
-        }
-      />
+        <Route
+          path={`${routes.shema}`}
+          element={
+            <RootRouter>
+              <SchemaPage />
+            </RootRouter>
+          }
+        />
 
-      <Route path={routes.filter} element={<FilterPage />} />
-      <Route path={routes.login} element={<LoginPage />} />
-      <Route path={routes.registration} element={<RegistrationPage />} />
-      <Route path={routes.faceId} element={<FaceIdPage />} />
-      <Route path={routes.map} element={<MapPage />} />
-      <Route path={routes.itemFilter} element={<ItemFilterPage />} />
-      <Route path={routes.addAdministrator} element={<AddAdministratorPage />} />
-      <Route path={routes.preferences} element={<PreferencesPage />} />
-      <Route path={routes.slider} element={<SliderPage />} />
-      <Route path={routes.privacy} element={<PrivacyPage />} />
-      <Route path={routes.cookies} element={<CookiesPage />} />
-    </Routes>
-    <ProfileStack />
-    <ObjectStack />
-    <CompetitionStack />
-    <GuideStack />
-    <BookingStack />
+        <Route path={routes.filter} element={<FilterPage />} />
+        <Route path={routes.login} element={<LoginPage />} />
+        <Route path={routes.registration} element={<RegistrationPage />} />
+        <Route path={routes.faceId} element={<FaceIdPage />} />
+        <Route path={routes.map} element={<MapPage />} />
+        <Route path={routes.itemFilter} element={<ItemFilterPage />} />
+        <Route path={routes.addAdministrator} element={<AddAdministratorPage />} />
+        <Route path={routes.preferences} element={<PreferencesPage />} />
+        <Route path={routes.slider} element={<SliderPage />} />
+        <Route path={routes.privacy} element={<PrivacyPage />} />
+        <Route path={routes.cookies} element={<CookiesPage />} />
+      </Routes>
+      <Suspense fallback={null}>
+        <ProfileStack />
+        <ObjectStack />
+        <CompetitionStack />
+        <GuideStack />
+        <BookingStack />
+      </Suspense>
+    </Suspense>
   </StateProvider>
 );

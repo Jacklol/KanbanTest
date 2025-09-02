@@ -1,15 +1,10 @@
-/* eslint-disable react/no-array-index-key */
-/* eslint-disable sonarjs/no-duplicate-string */
-/* eslint-disable import/no-unresolved */
-/* eslint-disable react/jsx-no-useless-fragment */
-/* eslint-disable no-shadow */
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
 import { differenceInDays, differenceInHours, differenceInMinutes, format } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -17,8 +12,6 @@ import { Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { getCompetitionEvent } from '../../../actions/competition';
-import ad9Image from '../../../assets/images/ads/9.png';
-import competition from '../../../assets/images/competitionBg.webp';
 import { Banner, CardInformation, LoaderComponent, TruncatedComponent } from '../../../components';
 import { blockTheAccountPageTimeData } from '../../../constants/Component';
 import { px } from '../../../constants/Px';
@@ -34,13 +27,13 @@ export const CompetitionRegistrationPage = () => {
   const dispatch = useDispatch();
   const competitions = useSelector(competitionEventsSelector);
   const sortedCompetitions = (competitions?.length === 0 ? [{}] : [...(competitions || [])])?.sort(
-    (a, b) => a.periodStart.localeCompare(b.periodStart),
+    (a, b) => a.periodStart.localeCompare(b.periodStart)
   );
   const currentCompetition = sortedCompetitions?.[activeIndex];
 
   const registrationStart = toZonedTime(
     currentCompetition?.registrationStart ?? new Date(),
-    'Europe/Moscow',
+    'Europe/Moscow'
   );
 
   const start = toZonedTime(currentCompetition?.periodStart ?? new Date(), 'Europe/Moscow');
@@ -116,7 +109,7 @@ export const CompetitionRegistrationPage = () => {
                   <SwiperSlide key={index}>
                     <div className="relative" style={{ width: px(270), height: px(218) }}>
                       <img
-                        src={competition}
+                        src={'/assets/images/competitionBg.webp'}
                         alt="card"
                         style={{ width: px(270), height: px(218), objectFit: 'cover' }}
                       />
@@ -662,7 +655,7 @@ export const CompetitionRegistrationPage = () => {
               style={{ paddingLeft: px(15), paddingRight: px(15) }}
             >
               <Link to="/" target="_blank" className="pointer-events-none">
-                <img src={ad9Image} className="home__ad-image" alt="home-ad-4" />
+                <img src={'/assets/images/ads/9.webp'} className="home__ad-image" alt="home-ad-4" />
               </Link>
             </div>
             <Banner noZIndex />
@@ -720,7 +713,7 @@ export const CompetitionRegistrationPage = () => {
                           dangerouslySetInnerHTML={{
                             __html: currentCompetition?.registrationProcedure.replace(
                               '\n',
-                              '&#10;',
+                              '&#10;'
                             ),
                           }}
                         />

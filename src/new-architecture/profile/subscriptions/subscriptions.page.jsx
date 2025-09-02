@@ -1,23 +1,13 @@
-/* eslint-disable no-unsafe-optional-chaining */
-/* eslint-disable react/jsx-no-useless-fragment */
-/* eslint-disable react-hooks/exhaustive-deps */
-/* eslint-disable no-shadow */
-/* eslint-disable camelcase */
-/* eslint-disable sonarjs/no-duplicate-string */
-// eslint-disable-next-line import/no-unresolved
 import 'swiper/css';
-// eslint-disable-next-line import/no-unresolved
 import 'swiper/css/pagination';
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-// eslint-disable-next-line import/no-unresolved
 import { Pagination } from 'swiper/modules';
-// eslint-disable-next-line import/no-unresolved
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { Button, TruncatedText } from '../../../components';
+import { Button } from '../../../components';
 import { px } from '../../../constants/Px';
 import { request } from '../../../helpers/api/request';
 import { authActiveIdSelector, authActiveType } from '../../../selectors/auth';
@@ -61,9 +51,9 @@ export const SubscriptionsPage = () => {
               ? 'GUIDE_SUB'
               : activeType === 'competition' || activeType === 'administeredCompetition'
                 ? 'COMPETITION_SUB'
-                : null),
+                : null)
       ),
-    [JSON.stringify(defaultSubscriptions)],
+    [JSON.stringify(defaultSubscriptions)]
   );
 
   const [fieldsArray, setFieldsArray] = useState([]);
@@ -71,12 +61,12 @@ export const SubscriptionsPage = () => {
 
   const fields = useMemo(
     () => fieldsArray?.[activeIndex],
-    [JSON.stringify(fieldsArray), activeIndex],
+    [JSON.stringify(fieldsArray), activeIndex]
   );
 
   const initialFields = useMemo(
     () => initialFieldsArray?.[activeIndex],
-    [JSON.stringify(initialFieldsArray), activeIndex],
+    [JSON.stringify(initialFieldsArray), activeIndex]
   );
 
   const setFields = useCallback(
@@ -86,8 +76,8 @@ export const SubscriptionsPage = () => {
         newFieldsArray[activeIndex] = { ...prevFieldsArray[activeIndex], ...value };
         return newFieldsArray;
       }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [activeIndex],
+
+    [activeIndex]
   );
 
   useEffect(() => {
@@ -152,7 +142,6 @@ export const SubscriptionsPage = () => {
       setFieldsArray(value);
       setInitialFieldsArray(value);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [JSON.stringify(subscriptions)]);
 
   useEffect(() => {
@@ -299,7 +288,7 @@ export const SubscriptionsPage = () => {
         value: fields?.cooperation,
       },
     ],
-    [title, fields?.status, fields?.cooperation],
+    [title, fields?.status, fields?.cooperation]
   );
 
   const openRules = e => {
@@ -406,12 +395,12 @@ export const SubscriptionsPage = () => {
           ),
       },
     ],
-    [fields, setFields],
+    [fields, setFields]
   );
 
   const unchanged = useMemo(
     () => JSON.stringify(fields) === JSON.stringify(initialFields),
-    [fields, initialFields],
+    [fields, initialFields]
   );
 
   useEffect(() => {
@@ -435,7 +424,7 @@ export const SubscriptionsPage = () => {
                     ? '/user-object'
                     : activeType === 'guide' || activeType === 'administeredGuide'
                       ? '/user-guide'
-                      : '/profile',
+                      : '/profile'
               )
             }
           />
@@ -491,7 +480,7 @@ export const SubscriptionsPage = () => {
                           setIsOpened(true);
                           setTimeout(
                             () => scrollRef?.current?.scrollIntoView?.({ behavior: 'smooth' }),
-                            100,
+                            100
                           );
                         }}
                         {...item}

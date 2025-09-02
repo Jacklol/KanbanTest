@@ -3,7 +3,7 @@ import { px } from '../../Px';
 export const iconSectors = [
   {
     id: 1,
-    type: 'FREEZONE',
+    type: 'FREE_ZONE',
     viewBox: '0 0 41 41.519',
     width: px(41),
     height: px(41.519),
@@ -24,7 +24,7 @@ export const iconSectors = [
   },
   {
     id: 4,
-    type: 'LOGHOUSE',
+    type: 'LOG_HOUSE',
     viewBox: '0 0 26.596 29.892',
     width: px(26.596),
     height: px(29.892),

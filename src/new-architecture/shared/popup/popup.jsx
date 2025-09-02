@@ -1,6 +1,6 @@
 // TODO: refactor the whole component
 
-import React, { useCallback, useRef } from 'react';
+import { useCallback, useRef } from 'react';
 
 import { useLockBodyScroll } from '../../../hooks/useLockBodyScroll';
 import { useOutSideClick } from '../../../hooks/useOutSideClick';
@@ -16,7 +16,7 @@ export const Popup = ({ onClose, data, onSubmit, style }) => {
     event => {
       if (!ref.current?.contains(event.target) && onClose) onClose();
     },
-    [onClose],
+    [onClose]
   );
 
   useOutSideClick(ref, handleOutSideClick);

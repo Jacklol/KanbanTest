@@ -1,7 +1,6 @@
-/* eslint-disable no-param-reassign */
 import { COLORS } from '@colors';
 import { motion, useAnimation, useDragControls } from 'framer-motion';
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { ClosePopupLine } from '../../../../../assets/svgs/close-popup-line';
 import { px } from '../../../../utils';
@@ -13,7 +12,7 @@ const simulateMouseEvent = (type, elem) => {
       view: window,
       bubbles: true,
       cancelable: true,
-    }),
+    })
   );
   return elem;
 };
@@ -27,6 +26,8 @@ const tryClick = ({ clientX, clientY, target }) => {
 
   simulateMouseEvent('click', newEl).focus();
 };
+
+const getViewportHeight = () => window.visualViewport?.height ?? window.innerHeight;
 
 export const DraggableModal = ({
   children,
@@ -65,30 +66,38 @@ export const DraggableModal = ({
         element.hidden = false;
       }, 100);
     };
+    const onPointerCancel = () => {
+      setTimeout(() => {
+        element.hidden = false;
+      }, 100);
+    };
 
     document.addEventListener('pointerup', onMouseUp);
+    document.addEventListener('pointercancel', onPointerCancel);
 
     return () => {
       document.removeEventListener('pointerup', onMouseUp);
+      document.removeEventListener('pointercancel', onPointerCancel);
     };
   }, []);
 
   return (
     <motion.div
-      style={style}
+      style={{ ...style, touchAction: 'none' }}
       initial={{
-        y: window.innerHeight,
+        y: getViewportHeight(),
       }}
       animate={controls}
       exit={{
-        y: window.innerHeight,
+        y: getViewportHeight(),
       }}
       drag="y"
       dragControls={dragControls}
       dragListener={!isDragControls}
       onDragEnd={(event, info) => {
         const { point, velocity } = info || {};
-        if (point?.y > window.innerHeight / 2 || velocity?.y > 20) {
+        const vh = getViewportHeight();
+        if (point?.y > vh / 2 || velocity?.y > 20) {
           if (onClose) onClose();
         } else {
           controls.start({
@@ -98,7 +107,7 @@ export const DraggableModal = ({
       }}
       dragConstraints={{
         top: 0,
-        bottom: window.innerHeight,
+        bottom: getViewportHeight(),
       }}
       transition={{ ease: 'easeInOut' }}
       className={`draggable-modal-container `}
@@ -108,6 +117,8 @@ export const DraggableModal = ({
         className="clickable absolute z-50 w-full"
         style={{
           height: px(60),
+          touchAction: 'none',
+          WebkitUserSelect: 'none',
         }}
         onPointerDown={e => {
           dragControls.start(e);
@@ -121,6 +132,11 @@ export const DraggableModal = ({
           if (Math.abs(prevMousePos.current - e.clientY) < 10 && e.pointerType === 'mouse') {
             tryClick(e);
           }
+        }}
+        onPointerCancel={() => {
+          const element = document.querySelector(`#${id}`);
+          if (element) element.hidden = false;
+          controls.start({ y: 0 });
         }}
       />
       {isShowClosePopupLine && <ClosePopupLine style={popupLineStyle} stroke={stroke} />}

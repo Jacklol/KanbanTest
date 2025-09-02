@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { QrReader } from 'react-qr-reader';
+import { useEffect, useState } from 'react';
+import BarcodeScanner from 'react-qr-barcode-scanner';
 import { useNavigate } from 'react-router';
 
 import { Button, TruncatedText } from '@/components';
@@ -14,18 +14,18 @@ const ScannerPage = () => {
 
   const handleResult = (result, error) => {
     if (result) {
-      const url = result?.text;
+      const text = result?.getText?.() ?? result?.text ?? '';
 
-      if (url.startsWith('http')) {
-        window.location.replace(url);
+      if (text.startsWith('http')) {
+        window.location.replace(text);
       } else {
-        window.history.replaceState(null, '', url);
+        window.history.replaceState(null, '', text);
         window.dispatchEvent(new PopStateEvent('popstate'));
       }
     }
 
     if (error) {
-      console.info(error);
+      console.error(error);
     }
   };
 
@@ -135,19 +135,14 @@ const ScannerPage = () => {
         </div>
       )}
       {permissionState === 'granted' && (
-        <QrReader
-          onResult={handleResult}
+        <BarcodeScanner
+          onUpdate={(result, err) => handleResult(result, err)}
           constraints={{ facingMode: 'environment' }}
           containerStyle={{ width: px(320), height: px(280), padding: 0, margin: 0 }}
           videoContainerStyle={{ width: px(320), height: px(280), padding: 0, margin: 0 }}
           videoStyle={{ width: px(320), height: px(280), objectFit: 'cover' }}
         />
       )}
-      {/* {error && (
-        <div style={{ color: 'red', textAlign: 'center', padding: '1rem' }}>
-          Нет доступа к камере. Проверьте разрешения в настройках браузера.
-        </div>
-      )} */}
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import ReactDOM from 'react-dom';
 
 import { DraggableModal } from './draggable-modal';
@@ -33,7 +33,7 @@ export const Modal = ({ noDraggable, children, isOpen, onClose, title, isLine })
           <DraggableModal show={isOpen} onClose={onClose} title={title} isLine={isLine}>
             {children}
           </DraggableModal>,
-          modalRoot,
+          modalRoot
         )
     : undefined;
 };

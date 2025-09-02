@@ -1,4 +1,3 @@
-/* eslint-disable import/no-unresolved */
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import * as authApi from '@/api/guide';
@@ -18,7 +17,7 @@ const onSuccess = () => async dispatch => {
         single: true,
       },
       path: 'object-create-feedback',
-    }),
+    })
   );
 };
 
@@ -28,5 +27,5 @@ export const createGuideFeedback = createAsyncThunk(
     type: CREATE_GUIDE_FEEDBACK,
     loader: data => authApi.createGuideFeedback(data),
     // onSuccess,
-  }),
+  })
 );

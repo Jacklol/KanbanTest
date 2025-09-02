@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { deleteCustomRates } from '../../../../../../../actions/location';
@@ -24,7 +24,7 @@ export const CustomRate = ({ customRate, index }) => {
     () =>
       locations?.find(location => location.id === selectedLocationId)?.customRates ||
       locations?.[0]?.customRates,
-    [locations, selectedLocationId],
+    [locations, selectedLocationId]
   );
 
   const { customRates } = currentPriceGroup || {};
@@ -87,7 +87,6 @@ export const CustomRate = ({ customRate, index }) => {
     const ratesToDelete = locationCustomRates.filter(item => item.name === customRate.name);
     await Promise.all(ratesToDelete.map(item => dispatch(deleteCustomRates({ id: item.id }))));
     const updatedCustomRates = currentPriceGroup.customRates.filter((_, i) => i !== index);
-    console.log('updatedCustomRates', updatedCustomRates);
 
     handleUpdateCurrentPriceGroup({ ...currentPriceGroup, customRates: updatedCustomRates });
     await updateProfile();

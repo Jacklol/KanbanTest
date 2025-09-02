@@ -1,4 +1,3 @@
-/* eslint-disable sonarjs/no-extra-arguments */
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import * as authApi from '../../../api/competition';
@@ -17,7 +16,7 @@ const onSuccess = id => async dispatch => {
         single: true,
       },
       path: `competition/${id}`,
-    }),
+    })
   );
 };
 
@@ -27,5 +26,5 @@ export const addCompetitionRegistration = createAsyncThunk(
     type: ADD_COMPETITION_REGISTRATION,
     loader: data => authApi.addCompetitionRegistration(data.data),
     onSuccess: data => onSuccess(JSON.parse(data.config.data).dataId),
-  }),
+  })
 );

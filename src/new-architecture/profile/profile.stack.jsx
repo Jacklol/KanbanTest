@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import {
   matchRoutes,
@@ -9,10 +9,10 @@ import {
   useNavigationType,
 } from 'react-router-dom';
 
-import { AccountControl } from '../../pages/AccountControlPage';
-import { UserCompetitionPage } from '../../pages/UserCompetition';
-import { UserGuidePage } from '../../pages/UserGuide';
-import { UserObjectPage } from '../../pages/UserObject';
+import AccountControl from '../../pages/AccountControlPage';
+import UserCompetitionPage from '../../pages/UserCompetition';
+import UserGuidePage from '../../pages/UserGuide';
+import UserObjectPage from '../../pages/UserObject';
 import { authActiveIdSelector, authActiveType, authSelector } from '../../selectors/auth';
 import { ClubCardsPage } from './club-cards';
 import { ProfileProvider } from './context';
@@ -102,7 +102,6 @@ const Stack = () => {
     const handlePopAction = event => {
       const historyTraversal =
         event.persisted ||
-        // eslint-disable-next-line unicorn/no-typeof-undefined
         (typeof window.performance !== 'undefined' && window.performance.navigation.type === 2);
       if (historyTraversal) {
         // Handle page restore.

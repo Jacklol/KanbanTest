@@ -1,10 +1,9 @@
-/* eslint-disable sonarjs/no-duplicate-string */
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import { Button } from '@/components';
 import EventsCards from '@/components/events-cards';
-import Icon from '@/components/Icon';
+import { Icon } from '@/new-architecture/shared';
 import COLORS from '@/new-architecture/theme/colors';
 import { px } from '@/new-architecture/utils';
 import { listOfCompetitionsSelector } from '@/selectors/competition';
@@ -36,16 +35,16 @@ const EventsCardSection = () => {
       }}
     >
       <div className="container">
-        <img
-          src="/seven.webp"
-          style={{
-            width: px(173),
-            margin: '0 auto',
-            marginBottom: px(22),
-            marginTop: px(28),
-          }}
-          alt="Великолепный семёрка"
-        />
+        {/*<img*/}
+        {/*  src="/seven.webp"*/}
+        {/*  style={{*/}
+        {/*    width: px(173),*/}
+        {/*    margin: '0 auto',*/}
+        {/*    marginBottom: px(22),*/}
+        {/*    marginTop: px(28),*/}
+        {/*  }}*/}
+        {/*  alt="Великолепный семёрка"*/}
+        {/*/>*/}
         <div className="row">
           <EventsCards
             cards={allCards?.sort((a, b) => {
@@ -124,7 +123,7 @@ const EventsCardSection = () => {
                   width={px(26.34)}
                   height={px(26.34)}
                   viewBox="0 0 26.34 26.34"
-                  currentColor={COLORS.white}
+                  fill={COLORS.white}
                 />
               </Button>
               <Button
@@ -145,7 +144,7 @@ const EventsCardSection = () => {
                 }}
               >
                 <Icon
-                  type={TypesIcon.COMPETITION}
+                  type={TypesIcon.TROPHY}
                   width={px(29.26)}
                   height={px(26.34)}
                   viewBox="0 0 29.26 26.34"

@@ -1,4 +1,4 @@
-import React, { createContext, useMemo, useState } from 'react';
+import { createContext, useMemo, useState } from 'react';
 
 import { INITIAL_STATE } from '../constants';
 
@@ -20,7 +20,7 @@ export const CompetitionProvider = ({ children }) => {
       setUpdateFunction,
       initialState: INITIAL_STATE,
     }),
-    [data, updateFunction],
+    [data, updateFunction]
   );
 
   return <competitionContext.Provider value={value}>{children}</competitionContext.Provider>;

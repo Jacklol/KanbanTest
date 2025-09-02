@@ -7,7 +7,6 @@ import { addModal } from '../../modal/addModal';
 export const SIGNUP = 'auth/signUp';
 
 const onFail = error => async dispatch => {
-  // eslint-disable-next-line eqeqeq
   if (error == 'Error: Request failed with status code 400') {
     await dispatch(
       addModal({
@@ -17,7 +16,7 @@ const onFail = error => async dispatch => {
           buttonLeftText: 'Ok',
           single: true,
         },
-      }),
+      })
     );
   }
   if (error.message === 'Request failed with status code 403') {
@@ -29,7 +28,7 @@ const onFail = error => async dispatch => {
           buttonLeftText: 'Ok',
           single: true,
         },
-      }),
+      })
     );
   }
 };
@@ -39,5 +38,5 @@ export const signUp = createAsyncThunk(
     type: SIGNUP,
     loader: data => authApi.signUp(data),
     onFail,
-  }),
+  })
 );

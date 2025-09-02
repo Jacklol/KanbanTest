@@ -1,10 +1,6 @@
-/* eslint-disable no-restricted-syntax */
-/* eslint-disable security/detect-object-injection */
-
 export const toFormData = object => {
   const formData = new FormData();
   for (const key of Object.keys(object)) {
-    // eslint-disable-next-line no-continue
     if (typeof object[key] === 'undefined') continue;
     else if (key === 'images') for (const item of object[key]) formData.append('images', item);
     else if (key === 'schemas') for (const item of object[key]) formData.append('schemas', item);

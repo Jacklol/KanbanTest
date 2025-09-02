@@ -1,5 +1,3 @@
-/* eslint-disable sonarjs/no-duplicate-string */
-import landRover from '../../assets/images/land-rover-card.png';
 import { TypesIcon } from '../../types/TypesIcon';
 import { px } from '../Px';
 
@@ -36,7 +34,7 @@ export const faceIdPageConstant = [
   { id: '9', value: '9', isIcon: false, position: 'right' },
   { id: '10', value: 'Не могу войти', isIcon: false, isText: true, position: 'left' },
   { id: '0', value: '0', isIcon: false, position: 'center' },
-  { id: '12', value: 'TOUCHID', isIcon: true, position: 'right' },
+  { id: '12', value: 'TOUCH_ID', isIcon: true, position: 'right' },
 ];
 
 export const changeCodePageConstant = [
@@ -113,7 +111,7 @@ export const verifyFaceId = [
   {
     id: 2,
     title: 'Изменить код доступа',
-    iconType: 'CHANGEKEY',
+    iconType: 'CHANGE_KEY',
     width: px(31.658),
     height: px(29.215),
     viewBox: '0 0 31.658 29.215',
@@ -427,7 +425,7 @@ export const settingsProfilePageValuesOthers = {
 
 export const settingsProfilePageTitlesNetwork = ['WhatsUp', 'Telegram', 'Viber'];
 
-export const settingsProfilePageTitlesPersonalInfo = [
+export const settingsProfilePageTitlesPERSONAL_INFO = [
   'Имя',
   'Фамилия',
   'Телефон (логин)',
@@ -457,7 +455,7 @@ export const settingsProfilePagePlaceholderPassport = [
   '00.00.0000',
   'XXX-XXX',
 ];
-export const settingsProfilePagePlaceholdersPersonalInfo = [
+export const settingsProfilePagePlaceholdersPERSONAL_INFO = [
   'Введите имя…',
   'Введите фамилию…',
   'Введите телефон…',
@@ -507,7 +505,7 @@ export const UserProfilePageMenuOptions = [
   {
     id: 1,
     name: 'Личная информация',
-    iconName: 'PERSONALINFO',
+    iconName: 'PERSONAL_INFO',
     width: 22.47,
     height: 25.56,
     viewBox: '0 0 22.466 25.561',
@@ -587,7 +585,7 @@ export const UserProfilePageMenuOptions = [
   {
     id: 9,
     name: 'Клубные карты',
-    iconName: 'CLUBCARTS',
+    iconName: 'CLUB_CARDS',
     width: 27.41,
     height: 19.17,
     viewBox: '0 0 27.41 19.172',
@@ -685,7 +683,7 @@ export const UserProfilePageOptions = [
 export const footerNetworkIcons = [
   {
     id: 1,
-    type: TypesIcon.TELEGRAMWITHOUTBG,
+    type: TypesIcon.TELEGRAM_WITHOUT_BG,
     width: px(31.15),
     height: px(24),
     viewBox: '0 0 31.154 24',
@@ -865,7 +863,7 @@ export const footerCardsSliderIcons = [
   },
   {
     id: 4,
-    type: TypesIcon.MIRFOOTER,
+    type: TypesIcon.MIR_FOOTER,
     width: px(60),
     height: px(60),
     viewBox: '252.448 288.608 776.384 219.776',
@@ -942,7 +940,7 @@ export const presentCard = [
 export const cardTypesPageCardData = [
   {
     id: 1,
-    bgImg: landRover,
+    bgImg: '/assets/images/land-rover-card.webp',
     textColor: '#fff',
     percent: '15',
     ownerName: 'Имя владельца',
@@ -1066,7 +1064,7 @@ export const nalog = {
 export const feedbackComponentFeedbackTitles = [
   {
     id: 1,
-    iconType: TypesIcon.PLUSFORBUTTON,
+    iconType: TypesIcon.PLUS_FOR_BUTTON,
     iconWidth: px(16.971),
     iconHeight: px(16.971),
     viewBox: '0 0 16.971 16.971',
@@ -1075,7 +1073,7 @@ export const feedbackComponentFeedbackTitles = [
   },
   {
     id: 2,
-    iconType: TypesIcon.MINUSFORBUTTON,
+    iconType: TypesIcon.MINUS_FOR_BUTTON,
     iconWidth: px(16.5),
     iconHeight: px(1),
     viewBox: '0 0 16.5 1',
@@ -1126,7 +1124,7 @@ export const createGuideFeedbackPage = [
 export const createFeedbackPageFeedbackButtonIcons = [
   {
     id: 1,
-    iconType: TypesIcon.PLUSFORBUTTON,
+    iconType: TypesIcon.PLUS_FOR_BUTTON,
     iconWidth: px(16.971),
     iconHeight: px(16.971),
     viewBox: '0 0 16.971 16.971',
@@ -1134,7 +1132,7 @@ export const createFeedbackPageFeedbackButtonIcons = [
   },
   {
     id: 2,
-    iconType: TypesIcon.MINUSFORBUTTON,
+    iconType: TypesIcon.MINUS_FOR_BUTTON,
     iconWidth: px(16.5),
     iconHeight: px(1),
     viewBox: '0 0 16.5 1',
@@ -1145,7 +1143,7 @@ export const createFeedbackPageFeedbackButtonIcons = [
 export const createFeedbackButtonIcons = [
   {
     id: 1,
-    iconType: TypesIcon.PLUSFORBUTTON,
+    iconType: TypesIcon.PLUS_FOR_BUTTON,
     iconWidth: px(16.971),
     iconHeight: px(16.971),
     viewBox: '0 0 16.971 16.971',
@@ -1153,7 +1151,7 @@ export const createFeedbackButtonIcons = [
   },
   {
     id: 2,
-    iconType: TypesIcon.MINUSFORBUTTON,
+    iconType: TypesIcon.MINUS_FOR_BUTTON,
     iconWidth: px(16.5),
     iconHeight: px(1),
     viewBox: '0 0 16.5 1',
@@ -1607,7 +1605,7 @@ export const priceMenuData = [
     id: 1,
     title: 'Рыбалка',
     subTitle: ['МОСТИК', 'НАВЕС', 'ДОМИК', 'FREE ZONE', '...'],
-    iconType: TypesIcon.BIGFISH,
+    iconType: TypesIcon.BIG_FISH,
     iconWidth: px(51),
     iconHeight: px(23),
     viewBox: '0 0 51 23',
@@ -1617,7 +1615,7 @@ export const priceMenuData = [
     id: 2,
     title: 'Отдых',
     subTitle: ['ОТЕЛЬ', 'КОТТЕДЖ', 'БЕСЕДКА', 'БАНЯ,САУНА', '...'],
-    iconType: TypesIcon.HOTELKEY,
+    iconType: TypesIcon.HOTEL_KEY,
     iconWidth: px(18),
     iconHeight: px(43),
     viewBox: '0 0 18 43',

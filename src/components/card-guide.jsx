@@ -1,13 +1,12 @@
-/* eslint-disable react/jsx-no-useless-fragment */
 import { COLORS } from '@colors';
-import { Icon } from '@components/Icon';
 import { AddressLineFormat, GuideTruncate } from '@components/line-component';
 import { useWindowSize } from '@components/line-component/useWndiwSize';
 import { px } from '@constants/Px';
 import { TypesIcon } from '@types/TypesIcon';
-import React from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
+
+import { Icon } from '@/new-architecture/shared';
 
 export const CardGuide = ({
   className,
@@ -82,7 +81,7 @@ export const CardGuide = ({
                 viewBox="0 0 68 68"
                 width={px(68)}
                 height={px(68)}
-                type={TypesIcon.BIGLOCK}
+                type={TypesIcon.BIG_LOCK}
               />
             )}
             {image !== undefined || competitionImage !== undefined ? (

@@ -1,18 +1,19 @@
-import { removeModal } from '@/actions/modal';
-import { useAppDispatch } from '@/store';
-import React, { useCallback, useRef } from 'react';
+import { useCallback, useRef } from 'react';
 import { useSelector } from 'react-redux';
-import { selectModals } from '@/selectors/modals';
+import { useNavigate } from 'react-router-dom';
+
+import { removeModal } from '@/actions/modal';
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
 import { useOutSideClick } from '@/hooks/useOutSideClick';
+import { selectModals } from '@/selectors/modals';
+import { useAppDispatch } from '@/store';
+
 import { px } from '../../constants/Px';
 import Button from '../button';
-import { useNavigate } from 'react-router-dom';
 
 export const Modal = ({ id, onClose, data, path, pathSubmit }) => {
   const modals = useSelector(selectModals);
-  const navigate = useNavigate()
-
+  const navigate = useNavigate();
 
   const ref = useRef(null);
 
@@ -21,7 +22,7 @@ export const Modal = ({ id, onClose, data, path, pathSubmit }) => {
   useLockBodyScroll();
 
   const handleOutSideClick = useCallback(
-    (event) => {
+    event => {
       if (!ref.current?.contains(event.target)) {
         if (onClose) {
           onClose();
@@ -29,7 +30,7 @@ export const Modal = ({ id, onClose, data, path, pathSubmit }) => {
         dispatch(removeModal(id));
       }
     },
-    [dispatch, modals, onClose],
+    [dispatch, modals, onClose]
   );
 
   useOutSideClick(ref, handleOutSideClick);
@@ -40,12 +41,10 @@ export const Modal = ({ id, onClose, data, path, pathSubmit }) => {
     }
 
     dispatch(removeModal(id));
-    if(path){
-      navigate(`/${path}`)
+    if (path) {
+      navigate(`/${path}`);
     }
- 
   }, [dispatch, id, onClose]);
-
 
   const onSubmit = useCallback(() => {
     if (onClose) {
@@ -53,10 +52,9 @@ export const Modal = ({ id, onClose, data, path, pathSubmit }) => {
     }
 
     dispatch(removeModal(id));
-    if(pathSubmit){
-      navigate(`/${pathSubmit}`)
+    if (pathSubmit) {
+      navigate(`/${pathSubmit}`);
     }
- 
   }, [dispatch, id, onClose]);
 
   return (
@@ -69,33 +67,35 @@ export const Modal = ({ id, onClose, data, path, pathSubmit }) => {
       ref={ref}
     >
       <div
-        className='bg-[white] grid grid-rows-[3fr_1fr] '
+        className="bg-[white] grid grid-rows-[3fr_1fr] "
         style={{
           width: px(290),
           height: px(184),
         }}
-        onClick={(e) => e.stopPropagation()}
+        onClick={e => e.stopPropagation()}
       >
-        <div className=' flex justify-center items-stretch flex-col ' style={{
-          height:px(134),
-          padding: `${px(0)} ${px(10)} `,
-          width: px(290),
-        }}>
-        {data?.title && (
-          <p
-            className=' text-center font-[400] break-words  overflow-auto'
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-            }}
-          >
-            {data?.title}
-          </p>
-        )}
+        <div
+          className=" flex justify-center items-stretch flex-col "
+          style={{
+            height: px(134),
+            padding: `${px(0)} ${px(10)} `,
+            width: px(290),
+          }}
+        >
+          {data?.title && (
+            <p
+              className=" text-center font-[400] break-words  overflow-auto"
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+            >
+              {data?.title}
+            </p>
+          )}
         </div>
-        
 
-        <div className='flex flex-row '>
+        <div className="flex flex-row ">
           {data?.buttonLeftText && (
             <Button
               bgColor={'#fff'}

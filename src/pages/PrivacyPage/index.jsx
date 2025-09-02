@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { LoaderComponent } from '../../components';
@@ -26,7 +26,7 @@ export const PrivacyPage = () => {
   useEffect(() => {
     setIsLoading(true);
     fetch(
-      `${import.meta.env.VITE_REACT_APP_API_ADMIN}/api/content-pages?populate=deep&filters[title][$eq]=${title}`,
+      `${import.meta.env.VITE_REACT_APP_API_ADMIN}/api/content-pages?populate=deep&filters[title][$eq]=${title}`
     )
       .then(response => response.json())
       .then(d => {

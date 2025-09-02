@@ -1,11 +1,9 @@
-/* eslint-disable react/jsx-no-useless-fragment */
 import { getCompetitionCabinet } from '@actions/competition/thunks';
 import { getEvent } from '@actions/event';
 import { getGuideCabinet } from '@actions/guide';
 import { getProfile, getProfileById } from '@actions/profile';
 import COLORS from '@colors';
 import { ImgLogoHeader } from '@components/header-component/img-logo-header';
-import { Icon } from '@components/Icon';
 import { Search } from '@components/search';
 import { profileTypes } from '@constants/Component';
 import { px } from '@constants/Px';
@@ -23,13 +21,18 @@ import { logoObjectSelector } from '@selectors/get-event';
 import { guideLogoSelector, guideSelector } from '@selectors/guide';
 import { profileByIdSelector, profileSelector } from '@selectors/profile';
 import { TypesIcon } from '@types/TypesIcon';
-import React, { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
-import { LogoIcon } from '@/new-architecture/icons';
-import { Modal } from '@/new-architecture/shared';
-import { ObjectSearchForOwnerModal } from '@/new-architecture/shared/object-search-for-owner-modal';
+const LogoIcon = lazy(() => import('@/new-architecture/icons/logo'));
+import { Icon } from '@/new-architecture/shared';
+const Modal = lazy(() => import('@/new-architecture/shared').then(m => ({ default: m.Modal })));
+const ObjectSearchForOwnerModal = lazy(() =>
+  import('@/new-architecture/shared/object-search-for-owner-modal').then(m => ({
+    default: m.ObjectSearchForOwnerModal,
+  }))
+);
 
 export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, fixed }) => {
   const dispatch = useDispatch();
@@ -47,17 +50,17 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
       : activeType === profileTypes.COMPETITION ||
           activeType === profileTypes.ADMINISTERED_COMPETITION
         ? competitionLogoSelector
-        : guideLogoSelector,
+        : guideLogoSelector
   );
 
   const eventSelectorData = useSelector(eventSelector);
   const profile = useSelector(
-    activeType === profileTypes.ADMINISTERED_PROFILE ? profileByIdSelector : profileSelector,
+    activeType === profileTypes.ADMINISTERED_PROFILE ? profileByIdSelector : profileSelector
   );
   const competition = useSelector(
     activeType === profileTypes.COMPETITION || activeType === profileTypes.ADMINISTERED_COMPETITION
       ? competitionSelector
-      : guideSelector,
+      : guideSelector
   );
 
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
@@ -72,7 +75,16 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
           ? `/competition/${id}`
           : `/guide/${id}`;
 
+  const preloadModals = () => {
+    if (activeType === profileTypes.OBJECT) {
+      import('@/new-architecture/shared/object-search-for-owner-modal');
+    } else {
+      import('@/new-architecture/shared');
+    }
+  };
+
   const handleOpen = () => {
+    preloadModals();
     if (pathname === '/user-account') window.scrollTo(0, 0);
     if (
       activeType !== profileTypes.ADMINISTERED_OBJECT &&
@@ -128,7 +140,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
             <div className="navbar-item__link" onClick={handleOpen} onKeyDown={handleOpen}>
               <div>
                 <Icon
-                  type={TypesIcon.BLACKSEARCH}
+                  type={TypesIcon.BLACK_SEARCH}
                   width={px(21.357)}
                   height={px(21.358)}
                   viewBox="0 0 21.357 21.358"
@@ -145,12 +157,14 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
           {auth && (
             <li className="navbar__item navbar-item">
               <Link className="navbar-item__link" to={golfButtonNavigate}>
-                <LogoIcon
-                  style={{
-                    width: px(35.7),
-                    height: px(40),
-                  }}
-                />
+                <Suspense fallback={null}>
+                  <LogoIcon
+                    style={{
+                      width: px(35.7),
+                      height: px(40),
+                    }}
+                  />
+                </Suspense>
               </Link>
             </li>
           )}
@@ -163,7 +177,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
               <div className="navbar-item__link">
                 {!menuToggleOpen && (
                   <Icon
-                    type={TypesIcon.BURGERMENU}
+                    type={TypesIcon.BURGER_MENU}
                     width={px(22)}
                     height={px(18)}
                     viewBox="0 0 22 18"
@@ -208,7 +222,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
                   ''
                 )}
                 <Icon
-                  type={TypesIcon.HEADERBELL}
+                  type={TypesIcon.HEADER_BELL}
                   width={px(19.901)}
                   height={px(22.643)}
                   viewBox="0 0 19.901 22.643"
@@ -269,7 +283,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
                     <ImgLogoHeader {...{ activeType, logo, eventSelectorData, competition }} />
                   ) : (
                     <Icon
-                      type={TypesIcon.HEADERPROFILE}
+                      type={TypesIcon.PERSON_IN_CIRCLE_HEADER}
                       width={px(40)}
                       height={px(40)}
                       viewBox="0 0 40 40"
@@ -282,25 +296,33 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
         </ul>
       </nav>
       {activeType === profileTypes.OBJECT ? (
-        <ObjectSearchForOwnerModal
-          objectId={id}
-          show={showSearch}
-          onClose={() => setShowSearch(false)}
-        />
+        <Suspense fallback={null}>
+          {showSearch && (
+            <ObjectSearchForOwnerModal
+              objectId={id}
+              show={showSearch}
+              onClose={() => setShowSearch(false)}
+            />
+          )}
+        </Suspense>
       ) : (
-        <Modal
-          show={showSearch}
-          onClose={() => {
-            setShowSearch(false);
-          }}
-        >
-          <Search
-            searchMenuOpen={searchMenuOpen}
-            setSearchMenuOpen={setSearchMenuOpen}
-            setShowSearch={setShowSearch}
-            sport={false}
-          />
-        </Modal>
+        <Suspense fallback={null}>
+          {showSearch && (
+            <Modal
+              show={showSearch}
+              onClose={() => {
+                setShowSearch(false);
+              }}
+            >
+              <Search
+                searchMenuOpen={searchMenuOpen}
+                setSearchMenuOpen={setSearchMenuOpen}
+                setShowSearch={setShowSearch}
+                sport={false}
+              />
+            </Modal>
+          )}
+        </Suspense>
       )}
       {showFilter}
     </header>

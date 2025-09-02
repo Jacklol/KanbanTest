@@ -32,7 +32,7 @@ const getAvailableSectorsForSelectedDate = (
   isFreeZoneOrIsIce,
   freezoneAndIceReservations,
   isHourTariff,
-  isPagePauseOrSportё,
+  isPagePauseOrSportё
 ) => {
   const { startDate: start, endDate: end } = calendarData;
   if (!start || !end) return [];
@@ -48,12 +48,12 @@ const getAvailableSectorsForSelectedDate = (
       selectedTariffType,
       timeZone,
       isFreeZoneOrIsIce,
-      freezoneAndIceReservations?.sectorsReservations,
+      freezoneAndIceReservations?.sectorsReservations
     );
     const { periodStart, periodEnd } = getSectorTariffPeriod(
       locationSelected,
       sector,
-      selectedTariffType,
+      selectedTariffType
     );
     for (const reservation of sectorReservations) {
       const {
@@ -68,7 +68,7 @@ const getAvailableSectorsForSelectedDate = (
         if (isHourTariff) {
           const { startHours, startMinutes, endHours, endMinutes } = getStartTimeAndEndTimeParsed(
             periodStart,
-            periodEnd,
+            periodEnd
           );
           const formattedStart = set(start, {
             hours: startHours,
@@ -92,7 +92,7 @@ const getAvailableSectorsForSelectedDate = (
           dateNotAvailableBecauseAvailability = areIntervalsOverlapping(
             { start: formattedStart, end: formattedEnd },
             { start: formattedReservationStart, end: formattedReservationEnd },
-            { inclusive: true },
+            { inclusive: true }
           );
         }
         if (dateNotAvailableBecauseAvailability) {
@@ -111,7 +111,7 @@ const getAvailableSectorsForSelectedDate = (
           const isReservationForCurrentIntervalExist =
             areIntervalsOverlapping(
               { start: selectedStartDateWithoutTime, end: selectedEndDateWithoutTime },
-              eventInterval,
+              eventInterval
             ) ||
             isSameDay(selectedStartDateWithoutTime, eventInterval.start) ||
             isSameDay(selectedEndDateWithoutTime, eventInterval.start);
@@ -119,32 +119,10 @@ const getAvailableSectorsForSelectedDate = (
             return false;
           }
         }
-        /* if (isSportOrPause) {
-          const selectedStartDateWithoutTime = removeTimeFromDate(selectedStartDateInObjectTime);
-          const selectedEndDateWithoutTime = removeTimeFromDate(selectedEndDateInObjectTime);
-          const selectedInterval = {
-            start: selectedStartDateWithoutTime,
-            end: selectedEndDateWithoutTime,
-          };
-          console.log(
-            'sel',
-            selectedInterval,
-            formattedReservationStart,
-            formattedReservationStart,
-          );
-          const isDateIsAStartOfSportOrPause = isSameDay(formattedStart, formattedReservationStart);
-          const isDateIsAnEndOfSportOrPause = isSameDay(formattedEnd, formattedReservationEnd);
-          const isDateIsAStartOrEndOfSportOrPause =
-            isDateIsAStartOfSportOrPause || isDateIsAnEndOfSportOrPause;
-          if (isDateIsAStartOrEndOfSportOrPause) dateNotAvailableBecauseAvailability = true;
-          dateNotAvailableBecauseAvailability = areIntervalsOverlapping(
-            selectedInterval,
-            eventInterval,
-          );
-        } */
+
         const { startHours, startMinutes, endHours, endMinutes } = getStartTimeAndEndTimeParsed(
           periodStart,
-          periodEnd,
+          periodEnd
         );
         const dateInSectorStartTariffPeriod = set(selectedStartDateInObjectTime, {
           hours: startHours,
@@ -158,7 +136,7 @@ const getAvailableSectorsForSelectedDate = (
         });
         const isReservationForCurrentIntervalExist = areIntervalsOverlapping(
           { start: dateInSectorStartTariffPeriod, end: dateInSectorEndTariffPeriod },
-          eventInterval,
+          eventInterval
         );
         if (isReservationForCurrentIntervalExist) {
           return false;

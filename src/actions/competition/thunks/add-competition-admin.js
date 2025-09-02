@@ -1,4 +1,3 @@
-/* eslint-disable import/no-unresolved */
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import { addModal } from '@/actions/modal';
@@ -18,7 +17,7 @@ const onFail = error => async dispatch => {
           buttonLeftText: 'Ok',
           single: true,
         },
-      }),
+      })
     );
   }
 };
@@ -33,7 +32,7 @@ const onSuccess = data => async dispatch => {
         single: true,
       },
       path: 'account-control',
-    }),
+    })
   );
 };
 
@@ -44,5 +43,5 @@ export const addCompetitionAdmin = createAsyncThunk(
     loader: data => eventAdminApi.addCompetitionAdmin(data),
     onFail,
     onSuccess: data => onSuccess(data.data.name),
-  }),
+  })
 );
