@@ -47,6 +47,7 @@ export const Dropdown = ({
         : [],
     [items, selectedItem?.isVisible, selectedItem?.label]
   );
+  // console.log('hello');
 
   useEffect(() => {
     setSelectedValue(defaultValue);
@@ -55,11 +56,7 @@ export const Dropdown = ({
   return (
     <div
       onPointerDown={onPointerDown}
-      style={{
-        position: 'relative',
-        paddingTop: style?.paddingTop || px(19),
-        ...style,
-      }}
+      style={{ position: 'relative', paddingTop: style?.paddingTop || px(19), ...style }}
     >
       <div
         className={`${
@@ -67,18 +64,11 @@ export const Dropdown = ({
         } flex flex-row items-center justify-between border-[1px] border-solid border-opacity-${opacity ?? 30}`}
         onClick={() => onOpenChange(!isOpen)}
         aria-hidden
-        style={{
-          height: px(60),
-          paddingLeft: px(18),
-          paddingRight: px(18),
-        }}
+        style={{ height: px(60), paddingLeft: px(18), paddingRight: px(18) }}
       >
         <p
           className={`font-normal ${light ? 'text-[#ffffff80]' : 'text-black'}`}
-          style={{
-            fontSize: px(20),
-            lineHeight: px(26),
-          }}
+          style={{ fontSize: px(20), lineHeight: px(26) }}
         >
           {selectedItem?.label?.length > 0 ? selectedItem?.label : placeholder}
         </p>
