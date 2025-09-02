@@ -45,6 +45,7 @@ const getMaxFromAllPromotions = locations => {
     .filter(currentPromotions => currentPromotions.length)
     .map(currentPromotions => currentPromotions.flatMap(currentPromotion => currentPromotion.rates))
     .map(currentPromotionsData => getMaxPromotion(currentPromotionsData));
+
   return allPromotions?.length > 0 ? Math.max(...allPromotions) : 0;
 };
 
@@ -81,6 +82,7 @@ export const getTariffPromotion = (
   const isCaughtTariffActive = isCurrentTariffCaught && caughtValue;
   const isWithNormTariffActive = isCurrentTariffWithNorm && isWithNorm;
   const isWithoutNormTariffActive = isCurrentTariffWithoutNorm && isWithoutNorm;
+
   if (
     !(
       isCustomTariffActive ||
@@ -93,6 +95,7 @@ export const getTariffPromotion = (
   ) {
     return null;
   }
+
   if (isPromotionActiveNow) {
     if (isCaughtTariffActive) {
       const parsedHelpValue = (counterHelpers && helpValue?.slice(0, -1)) || 0;
@@ -112,11 +115,13 @@ export const getTariffPromotion = (
     : true;
   const isCostPromotionActive =
     isObjectPromotionActiveNow || (isServiceOrRestSelected && isPromotionActiveNow);
+
   if (
     isCostPromotionActive &&
     ((cost && !resultPromotion) || isObjectPromotionBiggerTariffPromotion)
   ) {
     resultPromotion = cost;
   }
+
   return resultPromotion?.slice(0, -1) || null;
 };

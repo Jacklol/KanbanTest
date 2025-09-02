@@ -116,10 +116,7 @@ export const StyledGalleryFilters = ({
       <div className="flex-column flex w-full items-center justify-center">
         <div />
         <div
-          style={{
-            width: `${numberPx(320)}px`,
-            height: `${numberPx(304)}px`,
-          }}
+          style={{ width: `${numberPx(320)}px`, height: `${numberPx(304)}px` }}
           className="relative  bg-[#0A84FE4D]  "
         >
           {(!filesSrc && !eventObject[index]?.src) || addSlide ? (
@@ -182,13 +179,7 @@ export const StyledGalleryFilters = ({
         </div>
       </div>
 
-      <div
-        style={{
-          gap: px(10),
-          paddingTop: px(10),
-        }}
-        className="flex items-center justify-center"
-      >
+      <div style={{ gap: px(10), paddingTop: px(10) }} className="flex items-center justify-center">
         <CircleButton
           onClick={e => {
             handleSave(e);
@@ -223,10 +214,7 @@ export const StyledGalleryFilters = ({
           }}
         >
           <label
-            style={{
-              width: px(26.827),
-              height: px(23.512),
-            }}
+            style={{ width: px(26.827), height: px(23.512) }}
             className="flex items-center justify-center"
           >
             <input
@@ -255,7 +243,7 @@ export const StyledGalleryFilters = ({
           onClick={() => handleDeletePhoto()}
           disabled={!filesSrc}
           icon={{
-            type: TypesIcon.SMALLBASKET,
+            type: TypesIcon.SMALL_BASKET,
             viewBox: '0 0 20.5 25.231',
             width: px(20.5),
             height: px(25.231),

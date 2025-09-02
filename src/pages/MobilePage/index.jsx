@@ -28,27 +28,17 @@ const MobilePage = () => {
           : '/profile'
       }`}
     >
-      <div
-        style={{
-          paddingTop: `${px(22)}`,
-        }}
-      >
+      <div style={{ paddingTop: `${px(22)}` }}>
         {mobile?.map(item => (
           <div
             className="flex flex-row items-center"
-            style={{
-              paddingBottom: item.paddingBottom,
-            }}
+            style={{ paddingBottom: item.paddingBottom }}
             key={item.id}
-            onClick={() => navigate(`/${item?.link}`)}
-            onKeyDown={() => navigate(`/${item?.link}`)}
+            onClick={() => navigate(`/${item?.link}`, { state: { title: 'Privacy' } })}
+            onKeyDown={() => navigate(`/${item?.link}`, { state: { title: 'Privacy' } })}
           >
             {item?.iconName && (
-              <div
-                style={{
-                  width: `${px(58)}`,
-                }}
-              >
+              <div style={{ width: `${px(58)}` }}>
                 <Icon
                   width={px(item.width)}
                   height={px(item.height)}
@@ -59,10 +49,7 @@ const MobilePage = () => {
             )}
             <p
               className="w-full font-normal"
-              style={{
-                fontSize: `${px(20)}`,
-                lineHeight: `${px(26)}`,
-              }}
+              style={{ fontSize: `${px(20)}`, lineHeight: `${px(26)}` }}
             >
               {item.name}
             </p>

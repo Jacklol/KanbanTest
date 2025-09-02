@@ -195,7 +195,7 @@ const CalendarModal = ({
           <>
             <CircleButton
               icon={{
-                type: TypesIcon.CONFITM_SREEN_SMALL_FOR_BUTTON,
+                type: TypesIcon.CONFIRM_GREEN_SMALL_FOR_BUTTON,
                 viewBox: '0 0 19.59 24.18',
                 width: px(19.59),
                 height: px(24.18),

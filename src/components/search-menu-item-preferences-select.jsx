@@ -33,10 +33,7 @@ export const SearchMenuItemPreferencesSelect = ({
 
   return (
     <>
-      <Select
-        className="search-menu-item-preferences-select"
-        // onClick={() => setIsOpen(!isOpen)}
-      >
+      <Select className="search-menu-item-preferences-select" onClick={() => setIsOpen(!isOpen)}>
         <div className="search-menu-item-preferences-select-container">
           {title && <p>{title}</p>}
           {selectedCountry ? (

@@ -42,12 +42,7 @@ export const FieldGroupView = ({
           className={`search-menu-filter-block-game-item selected ${separatorForRadio === false ? '!border-b-0' : ''}`}
         >
           <div className="search-menu-filter-block-game-content">
-            <div
-              className="search-menu-filter-block-game-svg"
-              style={{
-                color: '#ffffff80',
-              }}
-            >
+            <div className="search-menu-filter-block-game-svg" style={{ color: '#ffffff80' }}>
               <Icon
                 type={TypesIcon.GAMES}
                 width={px(24.128)}

@@ -246,17 +246,11 @@ export const SectorSelection = () => {
           pauseSportPageType: JSON.parse(localStorage.getItem('pauseSportPageType')),
         });
       } else if (newSelectedLocationId) {
-        setBooking({
-          selectedLocationId: Number(newSelectedLocationId),
-        });
+        setBooking({ selectedLocationId: Number(newSelectedLocationId) });
       }
-      setBooking({
-        pauseSportPageType: JSON.parse(localStorage.getItem('pauseSportPageType')),
-      });
+      setBooking({ pauseSportPageType: JSON.parse(localStorage.getItem('pauseSportPageType')) });
     } else {
-      setBooking({
-        pauseSportPageType: JSON.parse(localStorage.getItem('pauseSportPageType')),
-      });
+      setBooking({ pauseSportPageType: JSON.parse(localStorage.getItem('pauseSportPageType')) });
     }
   }, [locations, filterData, selectedSections]);
 
@@ -723,16 +717,8 @@ export const SectorSelection = () => {
                       hourSale
                     );
                     const resultPrice = costWithSaleForCurrentHour * counterGuestsValue;
-                    const sectorWithTime = {
-                      ...selectedSector,
-                      price: resultPrice,
-                      hourPromotion,
-                    };
-                    sectorWithTime.time = {
-                      start,
-                      end,
-                      id,
-                    };
+                    const sectorWithTime = { ...selectedSector, price: resultPrice, hourPromotion };
+                    sectorWithTime.time = { start, end, id };
                     sectors.push(sectorWithTime);
                   }
                 }
@@ -836,14 +822,8 @@ export const SectorSelection = () => {
             const reservedEndDateParsed =
               typeof reservedEndDate === 'string' ? parseISO(reservedEndDate) : reservedEndDate;
             return areIntervalsOverlapping(
-              {
-                start: reservedStartDateParsed,
-                end: reservedEndDateParsed,
-              },
-              {
-                start: startDate,
-                end: endDate,
-              }
+              { start: reservedStartDateParsed, end: reservedEndDateParsed },
+              { start: startDate, end: endDate }
             );
           }
           return false;
@@ -935,10 +915,7 @@ export const SectorSelection = () => {
 
   useEffect(() => {
     setIsHorizontalSectorView(haveTimeArrayOnSector);
-    containerScrollableRef?.current?.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
+    containerScrollableRef?.current?.scrollTo({ top: 0, behavior: 'smooth' });
   }, [haveTimeArrayOnSector]);
 
   const getReservationItem = array =>
@@ -956,39 +933,21 @@ export const SectorSelection = () => {
       };
       return {
         id: item?.id,
-        ...(item?.subType && {
-          subType: item?.subType,
-        }),
-        ...(item?.sections?.length && {
-          sector: item?.sections?.[0].number,
-        }),
-        ...(item?.sector && {
-          sector: item?.sector,
-        }),
-        ...(item?.intersected && {
-          intersected: item?.intersected,
-        }),
-        ...(item?.isFreeZoneOrIsIce && {
-          isFreeZoneOrIsIce: item?.isFreeZoneOrIsIce,
-        }),
+        ...(item?.subType && { subType: item?.subType }),
+        ...(item?.sections?.length && { sector: item?.sections?.[0].number }),
+        ...(item?.sector && { sector: item?.sector }),
+        ...(item?.intersected && { intersected: item?.intersected }),
+        ...(item?.isFreeZoneOrIsIce && { isFreeZoneOrIsIce: item?.isFreeZoneOrIsIce }),
         startDate: new Date(item.startDate),
         endDate: new Date(item.endDate),
         isSportOrPausePage:
           pauseSportPageType === LocationTypes.SPORT || pauseSportPageType === LocationTypes.PAUSE,
         isSportOrPause:
           item.type === ReservationsTypes.PAUSE || item.type === ReservationsTypes.SPORT,
-        ...(item?.competition?.id && {
-          competitionId: item?.competition?.id,
-        }),
-        ...(item?.lastDay && {
-          lastDay: item.lastDay,
-        }),
-        ...(item?.firstDay && {
-          firstDay: item.firstDay,
-        }),
-        ...(item?.type && {
-          type: item.type,
-        }),
+        ...(item?.competition?.id && { competitionId: item?.competition?.id }),
+        ...(item?.lastDay && { lastDay: item.lastDay }),
+        ...(item?.firstDay && { firstDay: item.firstDay }),
+        ...(item?.type && { type: item.type }),
         onClick: () => {
           if (!(isUserOwnerObject && isPagePauseOrSport)) {
             if (item.type === ReservationsTypes.PAUSE) {
@@ -1281,9 +1240,7 @@ export const SectorSelection = () => {
     setShowButtonSportPauseForClient(null);
     setCalendarData(value);
 
-    setBooking({
-      calendarData: value,
-    });
+    setBooking({ calendarData: value });
   };
 
   const currentTariff = useMemo(
@@ -1371,11 +1328,7 @@ export const SectorSelection = () => {
 
       return sector?.place?.includes?.('free') || icon === 'FREE_ZONE_ICON' ? (
         <FREE_ZONE_ICON
-          style={{
-            height: px(icon ? 28 : 47),
-            width: px(icon ? 25 : 39),
-            color: colorIcon,
-          }}
+          style={{ height: px(icon ? 28 : 47), width: px(icon ? 25 : 39), color: colorIcon }}
           color={colorIcon}
           opacity={opacity}
         />
@@ -1408,20 +1361,12 @@ export const SectorSelection = () => {
         />
       ) : sector?.services?.includes?.('myDinghy') || TypesIcon.SHIP_ICON === icon ? (
         <BOAT_ICON
-          style={{
-            width: px(size || 53),
-            height: px(size ? size - 4 : 43),
-            color: colorIcon,
-          }}
+          style={{ width: px(size || 53), height: px(size ? size - 4 : 43), color: colorIcon }}
           opacity={opacity}
         />
       ) : sector?.services?.includes?.('dinghy') || TypesIcon.RENT_SHIP_ICON === icon ? (
         <RentDinghyIcon
-          style={{
-            width: px(size || 57),
-            height: px(size ? size - 4 : 25),
-            color: colorIcon,
-          }}
+          style={{ width: px(size || 57), height: px(size ? size - 4 : 25), color: colorIcon }}
           opacity={opacity}
         />
       ) : sector?.services?.includes?.('fishMat') || icon === 'FISH_MAT_ICON' ? (
@@ -1435,20 +1380,12 @@ export const SectorSelection = () => {
         />
       ) : sector?.services?.includes?.('fishingRod') || icon === 'FISHING_ROD_ICON' ? (
         <FISHING_ROD_ICON
-          style={{
-            width: px(icon ? 23 : size || 33),
-            height: px(size || 41),
-            color: colorIcon,
-          }}
+          style={{ width: px(icon ? 23 : size || 33), height: px(size || 41), color: colorIcon }}
           opacity={opacity}
         />
       ) : sector?.services?.includes?.('spinning') || icon === 'SPINNING_ICON' ? (
         <SPINNING_ICON
-          style={{
-            width: px(size || 30),
-            height: px(size || 31),
-            color: colorIcon,
-          }}
+          style={{ width: px(size || 30), height: px(size || 31), color: colorIcon }}
           opacity={opacity}
         />
       ) : sector?.services?.includes?.('landingNet') || icon === 'LANDING_NET_ICON' ? (
@@ -1464,11 +1401,7 @@ export const SectorSelection = () => {
         />
       ) : sector?.services?.includes?.('cage') || icon === 'CAGE_ICON' ? (
         <CAGE_ICON
-          style={{
-            width: px(size || 57),
-            height: px(size ? size - 4 : 36),
-            color: colorIcon,
-          }}
+          style={{ width: px(size || 57), height: px(size ? size - 4 : 36), color: colorIcon }}
           opacity={opacity}
         />
       ) : sector?.services?.includes?.('float') || icon === 'FLOAT_ICON' ? (
@@ -1482,29 +1415,17 @@ export const SectorSelection = () => {
         />
       ) : sector?.services?.includes?.('instructor') || icon === 'INSTRUCTOR_ICON' ? (
         <INSTRUCTOR_ICON
-          style={{
-            width: px(size || 54),
-            height: px(size ? size - 3 : 37),
-            color: colorIcon,
-          }}
+          style={{ width: px(size || 54), height: px(size ? size - 3 : 37), color: colorIcon }}
           opacity={opacity}
         />
       ) : sector?.services?.includes?.('grill') || icon === 'GRILL_ICON' ? (
         <GRILL_ICON
-          style={{
-            width: px(size || 31),
-            height: px(size || 32),
-            color: colorIcon,
-          }}
+          style={{ width: px(size || 31), height: px(size || 32), color: colorIcon }}
           opacity={opacity}
         />
       ) : sector?.watersideObject?.includes?.('cottage') || icon === 'COTTAGE_ICON' ? (
         <COTTAGE_ICON
-          style={{
-            width: px(size || 40),
-            height: px(size ? size - 3 : 27),
-            color: colorIcon,
-          }}
+          style={{ width: px(size || 40), height: px(size ? size - 3 : 27), color: colorIcon }}
           opacity={opacity}
         />
       ) : sector?.watersideObject?.includes?.('bath') || icon === 'BATH_ICON' ? (
@@ -1519,11 +1440,7 @@ export const SectorSelection = () => {
         />
       ) : sector?.watersideObject?.includes?.('safari') || icon === 'AWNING_ICON' ? (
         <AWNING_ICON
-          style={{
-            width: px(icon ? 32 : size || 33),
-            height: px(size || 28),
-            color: colorIcon,
-          }}
+          style={{ width: px(icon ? 32 : size || 33), height: px(size || 28), color: colorIcon }}
           opacity={opacity}
         />
       ) : sector?.watersideObject?.includes?.('house') ||
@@ -1541,47 +1458,27 @@ export const SectorSelection = () => {
         />
       ) : sector?.watersideObject?.includes?.('alcove') || icon === 'ALCOVE' ? (
         <AlcoveIcon
-          style={{
-            height: px(size || 27),
-            width: px(size || 35),
-            color: colorIcon,
-          }}
+          style={{ height: px(size || 27), width: px(size || 35), color: colorIcon }}
           opacity={opacity}
         />
       ) : sector?.watersideObject?.includes?.('tent') || icon === 'CANOPY' ? (
         <CanopyIcon
-          style={{
-            height: px(size || 27),
-            width: px(size || 35),
-            color: colorIcon,
-          }}
+          style={{ height: px(size || 27), width: px(size || 35), color: colorIcon }}
           opacity={opacity}
         />
       ) : sector?.watersideObject?.includes?.('hotel') || icon === 'HOTEL_ICON' ? (
         <HOTEL_ICON
-          style={{
-            height: px(size || 34.262),
-            width: px(size || 29.446),
-            color: colorIcon,
-          }}
+          style={{ height: px(size || 34.262), width: px(size || 29.446), color: colorIcon }}
           opacity={opacity}
         />
       ) : sector?.services?.find?.(i => i?.startsWith?.('lure')) || icon === 'LURE_ICON' ? (
         <LURE_ICON
-          style={{
-            width: px(size || 27),
-            height: px(size || 24),
-            color: colorIcon,
-          }}
+          style={{ width: px(size || 27), height: px(size || 24), color: colorIcon }}
           opacity={opacity}
         />
       ) : (
         <ShoreIcon
-          style={{
-            width: px(size || 31),
-            height: px(size || 29),
-            color: colorIcon,
-          }}
+          style={{ width: px(size || 31), height: px(size || 29), color: colorIcon }}
           opacity={opacity}
         />
       );
@@ -1639,9 +1536,7 @@ export const SectorSelection = () => {
         const selectedSectorElement = document.getElementById(sectorId);
         if (selectedSectorElement && objectSearchCalendarWrapperRef?.current) {
           const { top } = selectedSectorElement.getBoundingClientRect();
-          objectSearchCalendarWrapperRef.current.scrollTo({
-            top: top - numberPx(70),
-          });
+          objectSearchCalendarWrapperRef.current.scrollTo({ top: top - numberPx(70) });
         }
       }
     }
@@ -1676,12 +1571,7 @@ export const SectorSelection = () => {
           backgroundColor: COLORS.blueVivid,
         }}
       >
-        <p
-          style={{
-            fontSize: px(17),
-            color: COLORS.white,
-          }}
-        >
+        <p style={{ fontSize: px(17), color: COLORS.white }}>
           {multiSelectSectors?.length > 0
             ? multiSelectSectors?.length
             : multiSelectSectorsTime?.length}
@@ -1840,9 +1730,7 @@ export const SectorSelection = () => {
         : [],
       ...competitionData,
     };
-    setBooking({
-      dataForReservation: data,
-    });
+    setBooking({ dataForReservation: data });
     localStorage.setItem('dataForReservation', JSON.stringify(data));
     localStorage.setItem('ownerPaymentLink', '');
     localStorage.setItem('paymentLink', '');
@@ -1906,9 +1794,7 @@ export const SectorSelection = () => {
             state: accessReservationLocationState,
           });
 
-          setBooking({
-            previewObjectData: responseData,
-          });
+          setBooking({ previewObjectData: responseData });
         })
         .catch(error => console.error(error));
     }
@@ -2117,13 +2003,7 @@ export const SectorSelection = () => {
           <div className="flex h-full flex-col">
             <BlueBackground />
             <header style={{ backgroundColor: COLORS.white }}>
-              <ClosePopupLine
-                style={{
-                  paddingTop: px(10),
-                  paddingBottom: px(0),
-                  height: px(0),
-                }}
-              />
+              <ClosePopupLine style={{ paddingTop: px(10), paddingBottom: px(0), height: px(0) }} />
               <div style={{ top: px(10), width: px(320), zIndex: 20 }}>
                 <Header
                   topMargin={0}
@@ -2198,11 +2078,7 @@ export const SectorSelection = () => {
                   {showIconPlus && (
                     <div
                       className="absolute"
-                      style={{
-                        opacity: isObjectSearch ? 1 : 0.5,
-                        right: px(-6),
-                        top: 0,
-                      }}
+                      style={{ opacity: isObjectSearch ? 1 : 0.5, right: px(-6), top: 0 }}
                     >
                       <Icon
                         type={TypesIcon.CIRCLE_PLUS}
@@ -2217,16 +2093,10 @@ export const SectorSelection = () => {
                   className="flex items-center justify-center"
                   type="button"
                   onClick={() => {
-                    setBooking({
-                      pauseSportPageType: false,
-                    });
+                    setBooking({ pauseSportPageType: false });
                   }}
                   to={`/booking/${object?.id}/filter`}
-                  style={{
-                    width: px(45),
-                    height: px(45),
-                    transform: 'translate(-2px, -2px)',
-                  }}
+                  style={{ width: px(45), height: px(45), transform: 'translate(-2px, -2px)' }}
                 >
                   <Icon
                     style={{ opacity: 0.5 }}
@@ -2240,11 +2110,7 @@ export const SectorSelection = () => {
                   className="flex items-center justify-center"
                   onClick={() => {}}
                   to="/booking/hints"
-                  style={{
-                    width: px(45),
-                    height: px(45),
-                    transform: 'translate(-2px, -2px)',
-                  }}
+                  style={{ width: px(45), height: px(45), transform: 'translate(-2px, -2px)' }}
                 >
                   <Icon
                     type={TypesIcon.SEVEN_LITE}
@@ -2259,11 +2125,7 @@ export const SectorSelection = () => {
                   onClick={() => {
                     setSortShow(true);
                   }}
-                  style={{
-                    width: px(45),
-                    height: px(45),
-                    transform: 'translate(10px, -3px)',
-                  }}
+                  style={{ width: px(45), height: px(45), transform: 'translate(10px, -3px)' }}
                 >
                   <Icon
                     type={TypesIcon.BIG_SORT_WHITE}
@@ -2493,19 +2355,13 @@ export const SectorSelection = () => {
             <div className="flex items-center justify-center" style={{}}>
               <p
                 className="text-center font-normal"
-                style={{
-                  width: px(256),
-                  height: px(92),
-                  fontSize: px(20),
-                }}
+                style={{ width: px(256), height: px(92), fontSize: px(20) }}
               >
                 Бронирование недоступно. Имеется задолженность {penaltyModalOptions?.penalty} рублей
                 Бронь{' '}
                 <Link
                   className="font-normal"
-                  style={{
-                    color: COLORS.blueVivid,
-                  }}
+                  style={{ color: COLORS.blueVivid }}
                   to={`${import.meta.env.VITE_REACT_APP_SITE_URL}/booking/${object?.id}/reservation/${penaltyModalOptions?.reservationId}`}
                   target="_blank"
                 >
@@ -2515,15 +2371,7 @@ export const SectorSelection = () => {
             </div>
           }
           buttonLeftText="Нет"
-          buttonRightText={
-            <span
-              style={{
-                color: COLORS.blueVivid,
-              }}
-            >
-              Оплатить
-            </span>
-          }
+          buttonRightText={<span style={{ color: COLORS.blueVivid }}>Оплатить</span>}
         />
       )}
       {isCantReserveModal.isOpen && (
@@ -2581,11 +2429,7 @@ export const SectorSelection = () => {
             <BlueBackground />
             <div
               className="flex items-center justify-center"
-              style={{
-                gap: px(10),
-                paddingTop: px(29),
-                paddingBottom: px(34),
-              }}
+              style={{ gap: px(10), paddingTop: px(29), paddingBottom: px(34) }}
             >
               <div className="flex items-center justify-center">
                 <Icon
@@ -2600,19 +2444,12 @@ export const SectorSelection = () => {
               </h4>
             </div>
 
-            <div
-              style={{
-                paddingRight: px(6),
-                paddingLeft: px(15),
-              }}
-            >
+            <div style={{ paddingRight: px(6), paddingLeft: px(15) }}>
               {availableSortTypes.map(item => (
                 <div
                   key={item?.value}
                   className="flex flex-row items-center justify-between"
-                  style={{
-                    marginBottom: px(39),
-                  }}
+                  style={{ marginBottom: px(39) }}
                 >
                   <span
                     style={{

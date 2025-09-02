@@ -45,10 +45,7 @@ export const ImageLoaderModal = ({
                   zoom: 1,
                   croppedAreaPixels: undefined,
                 }
-              : {
-                  ...item,
-                  ...payload,
-                }
+              : { ...item, ...payload }
             : item
         )
       );
@@ -87,11 +84,7 @@ export const ImageLoaderModal = ({
       } else if (file.type === 'image/heic' || file.name.toLowerCase().endsWith('.heic')) {
         try {
           const { default: heic2any } = await import('heic2any');
-          const convertedBlob = await heic2any({
-            blob: file,
-            toType: 'image/jpeg',
-            quality: 0.8,
-          });
+          const convertedBlob = await heic2any({ blob: file, toType: 'image/jpeg', quality: 0.8 });
           const reader = new FileReader();
           reader.addEventListener('load', ({ target: { result: image } }) =>
             setCurrentItem({ image, savedImage: undefined })
@@ -154,10 +147,7 @@ export const ImageLoaderModal = ({
         <div className="flex-column flex w-full items-center justify-center">
           <div />
           <div
-            style={{
-              width: px(320),
-              height: px(304),
-            }}
+            style={{ width: px(320), height: px(304) }}
             className="relative flex items-center justify-center overflow-y-scroll bg-[#0A84FE4D]"
           >
             {currentItem?.savedImage?.src ? (
@@ -278,10 +268,7 @@ export const ImageLoaderModal = ({
         </div>
 
         <div
-          style={{
-            gap: px(10),
-            paddingTop: px(10),
-          }}
+          style={{ gap: px(10), paddingTop: px(10) }}
           className="flex items-center justify-center"
         >
           <CircleButton
@@ -349,9 +336,7 @@ export const ImageLoaderModal = ({
           </CircleButton>
           {canBeFirst && (
             <CircleButton
-              style={{
-                paddingRight: px(3),
-              }}
+              style={{ paddingRight: px(3) }}
               onClick={() =>
                 setItems(
                   items?.map?.(item => ({
@@ -380,7 +365,7 @@ export const ImageLoaderModal = ({
             onClick={() => setCurrentItem({ image: undefined, savedImage: undefined })}
             disabled={noDelete || (!currentItem?.image && !currentItem?.savedImage?.src)}
             icon={{
-              type: TypesIcon.SMALLBASKET,
+              type: TypesIcon.SMALL_BASKET,
               viewBox: '0 0 20.5 25.231',
               width: px(20.5),
               height: px(25.231),

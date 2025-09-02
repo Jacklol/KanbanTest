@@ -135,7 +135,7 @@ export const ReservationStatusCard = ({ reserve }) => {
         {[1, 2, 3, 4, 5].map(item => (
           <Icon
             key={item}
-            type={TypesIcon.FEEDBACKSTARGREEN}
+            type={TypesIcon.FEEDBACK_STAR_GREEN}
             width={px(15)}
             height={px(16)}
             viewBox="0 0 15 16"
@@ -276,12 +276,7 @@ export const ReservationStatusCard = ({ reserve }) => {
       <p
         aria-hidden
         className="text-[#FFFFFF] hover:text-[#0A84FE]"
-        style={{
-          marginBottom: px(44),
-          fontSize: px(15),
-          lineHeight: px(15),
-          fontWeight: 400,
-        }}
+        style={{ marginBottom: px(44), fontSize: px(15), lineHeight: px(15), fontWeight: 400 }}
         onClick={() => {
           if (reserve?.status === ReservationStatus.CONFIRMED) setShowRejectAlert(true);
         }}
@@ -341,14 +336,7 @@ export const ReservationStatusCard = ({ reserve }) => {
         }}
       >
         <span>{hoursUntil - 120 > 0 ? String(hoursUntil - 120).padStart(2, '0') : '00'}</span>
-        <span
-          style={{
-            fontSize: px(6),
-            lineHeight: px(4),
-            color: '#05FCDD',
-            opacity: 0.5,
-          }}
-        >
+        <span style={{ fontSize: px(6), lineHeight: px(4), color: '#05FCDD', opacity: 0.5 }}>
           ч.
         </span>
         <span>{hoursUntil - 120 > 0 ? String(minutesUntil).padStart(2, '0') : '00'}</span>

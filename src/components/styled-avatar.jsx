@@ -168,16 +168,10 @@ export const StyledAvatar = ({ index, data }) => {
   }, []);
 
   return (
-    <div
-      style={{
-        paddingBottom: px(80),
-      }}
-    >
+    <div style={{ paddingBottom: px(80) }}>
       <div className="flex-column flex w-full items-center justify-center">
         <div
-          style={{
-            padding: `${px(2)} ${px(12)} `,
-          }}
+          style={{ padding: `${px(2)} ${px(12)} ` }}
           className={`flex items-center ${'justify-center'}  w-full`}
         >
           <div>
@@ -195,10 +189,7 @@ export const StyledAvatar = ({ index, data }) => {
           <div>
             <p
               className="w-full text-center font-light"
-              style={{
-                fontSize: px(20),
-                lineHeight: px(26),
-              }}
+              style={{ fontSize: px(20), lineHeight: px(26) }}
               onPointerDown={e => {
                 dragControls.start(e);
               }}
@@ -218,10 +209,7 @@ export const StyledAvatar = ({ index, data }) => {
           )} */}
         </div>
         <div
-          style={{
-            width: `${numberPx(320)}px`,
-            height: `${numberPx(304)}px`,
-          }}
+          style={{ width: `${numberPx(320)}px`, height: `${numberPx(304)}px` }}
           className="relative  bg-[#0A84FE4D]  "
           key={slideIndex}
         >
@@ -267,10 +255,7 @@ export const StyledAvatar = ({ index, data }) => {
       </div>
       <div>
         <div
-          style={{
-            gap: px(10),
-            paddingTop: px(10),
-          }}
+          style={{ gap: px(10), paddingTop: px(10) }}
           className="flex items-center justify-center"
         >
           <CircleButton
@@ -304,10 +289,7 @@ export const StyledAvatar = ({ index, data }) => {
           >
             <label
               htmlFor="upload-photo"
-              style={{
-                width: px(26.827),
-                height: px(23.512),
-              }}
+              style={{ width: px(26.827), height: px(23.512) }}
               className="flex items-center justify-center"
             >
               <input
@@ -337,7 +319,7 @@ export const StyledAvatar = ({ index, data }) => {
           <CircleButton
             onClick={() => handleDeletePhoto()}
             icon={{
-              type: TypesIcon.SMALLBASKET,
+              type: TypesIcon.SMALL_BASKET,
               viewBox: '0 0 20.5 25.231',
               width: px(20.5),
               height: px(25.231),

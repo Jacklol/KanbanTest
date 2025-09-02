@@ -186,7 +186,7 @@ export const OffersPage = () => {
           style={{ top: px(297), left: px(216), zIndex: 6 }}
           noFill
           icon={{
-            type: TypesIcon.PRICE,
+            type: TypesIcon.BLUE_PRICE,
             viewBox: '0 0 24 27',
             width: px(24),
             height: px(27),

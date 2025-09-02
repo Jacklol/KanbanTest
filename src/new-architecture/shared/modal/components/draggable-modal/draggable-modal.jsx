@@ -7,13 +7,7 @@ import { px } from '../../../../utils';
 import { ModalHeader } from './modal-header';
 
 const simulateMouseEvent = (type, elem) => {
-  elem.dispatchEvent(
-    new MouseEvent(type, {
-      view: window,
-      bubbles: true,
-      cancelable: true,
-    })
-  );
+  elem.dispatchEvent(new MouseEvent(type, { view: window, bubbles: true, cancelable: true }));
   return elem;
 };
 
@@ -84,13 +78,9 @@ export const DraggableModal = ({
   return (
     <motion.div
       style={{ ...style, touchAction: 'none' }}
-      initial={{
-        y: getViewportHeight(),
-      }}
+      initial={{ y: getViewportHeight() }}
       animate={controls}
-      exit={{
-        y: getViewportHeight(),
-      }}
+      exit={{ y: getViewportHeight() }}
       drag="y"
       dragControls={dragControls}
       dragListener={!isDragControls}
@@ -100,26 +90,17 @@ export const DraggableModal = ({
         if (point?.y > vh / 2 || velocity?.y > 20) {
           if (onClose) onClose();
         } else {
-          controls.start({
-            y: 0,
-          });
+          controls.start({ y: 0 });
         }
       }}
-      dragConstraints={{
-        top: 0,
-        bottom: getViewportHeight(),
-      }}
+      dragConstraints={{ top: 0, bottom: getViewportHeight() }}
       transition={{ ease: 'easeInOut' }}
       className={`draggable-modal-container `}
     >
       <div
         id={id}
-        className="clickable absolute z-50 w-full"
-        style={{
-          height: px(60),
-          touchAction: 'none',
-          WebkitUserSelect: 'none',
-        }}
+        className="clickable absolute  w-full"
+        style={{ height: px(60), zIndex: 200, touchAction: 'none', WebkitUserSelect: 'none' }}
         onPointerDown={e => {
           dragControls.start(e);
           if (e.pointerType === 'touch') {

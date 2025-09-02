@@ -45,18 +45,20 @@ export const RangeSlider = ({
     <div className="range-slider__holder">
       <input type="hidden" name="slider" value={value} />
       <motion.div className="range-slider__track" ref={constraintsRef}>
-        {marks?.map(mark => (
-          <div
-            className="range-slider__mark"
-            key={mark}
-            style={{
-              position: 'absolute',
-              left: px(7.5),
-              top: px(-5),
-              transform: `translateX(${mapRange(mark, min, max, 0, trackWidth)}px)`,
-            }}
-          />
-        ))}
+        {marks?.map(mark => {
+          return (
+            <div
+              className="range-slider__mark"
+              key={mark}
+              style={{
+                position: 'absolute',
+                left: px(7.5),
+                top: px(-5),
+                transform: `translateX(${mapRange(mark, min, max, 0, trackWidth)}px)`,
+              }}
+            />
+          );
+        })}
         <div className="range-slider__knob range-slider__knob--grey" />
         {trackWidth && (
           <motion.div
@@ -65,7 +67,7 @@ export const RangeSlider = ({
             initial={{
               x: free
                 ? mapRange(defaultValue, min, max, 0, trackWidth)
-                : mapRange(defaultValue * 8.535, min, max, 0, trackWidth),
+                : mapRange(defaultValue, min, max, 0, trackWidth),
             }}
             animate={controls}
             dragMomentum={false}
@@ -87,10 +89,7 @@ export const RangeSlider = ({
               const newValue = Math.round(mapped < min ? min : mapped > max ? max : mapped);
 
               const closestMark = marks
-                ?.map(mark => ({
-                  delta: Math.abs(newValue - mark),
-                  point: mark,
-                }))
+                ?.map(mark => ({ delta: Math.abs(newValue - mark), point: mark }))
                 .reduce((prev, curr) => (prev?.delta < curr?.delta ? prev : curr));
 
               if (closestMark?.delta < snapRange) {

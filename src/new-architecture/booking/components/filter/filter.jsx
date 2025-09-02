@@ -107,7 +107,7 @@ export const Filter = () => {
 
   const getPromotion = () => {
     const promotionWithoutSelectedTariffAndSector = getPromotionWithoutSelectedTariffAndSector(
-      locations,
+      [selectedLocations],
       selectedTariff
     );
     if (promotionWithoutSelectedTariffAndSector) return promotionWithoutSelectedTariffAndSector;
@@ -138,12 +138,10 @@ export const Filter = () => {
       );
       const isObjectPromotionActiveNow = isWithinInterval(
         today,
-        {
-          start: compareObjectPeriodStart,
-          end: compareObjectPeriodEnd,
-        },
+        { start: compareObjectPeriodStart, end: compareObjectPeriodEnd },
         { inclusive: true }
       );
+
       return getTariffPromotion(
         promotionsForCurrentPeriodType,
         isCaughtValue,
@@ -240,6 +238,7 @@ export const Filter = () => {
 
   useEffect(() => {
     const currentPromotion = getPromotion();
+
     setPromotion(currentPromotion);
   }, [
     JSON.stringify(locations),
@@ -265,9 +264,7 @@ export const Filter = () => {
       selectedTariffType,
       selectedLocationsType
     );
-    setBooking({
-      selectedSections: filteredSections,
-    });
+    setBooking({ selectedSections: filteredSections });
   }, [allSections]);
 
   const conditions = useMemo(() => conditionIconsShow(allSections), [allSections]);
@@ -396,19 +393,11 @@ export const Filter = () => {
           paddingLeft: px(15),
         }}
       >
-        <div
-          className="flex justify-center"
-          style={{
-            paddingTop: px(29),
-            paddingBottom: px(8),
-          }}
-        >
+        <div className="flex justify-center" style={{ paddingTop: px(29), paddingBottom: px(8) }}>
           <div className="flex justify-center">
             <div style={{ width: px(30) }}>
               <Icon
-                style={{
-                  opacity: '50%',
-                }}
+                style={{ opacity: '50%' }}
                 type={TypesIcon.SETTINGS_BOOKING}
                 width={px(20)}
                 height={px(19)}
@@ -418,21 +407,9 @@ export const Filter = () => {
             <h4 style={{ fontSize: px(32), color: 'white', opacity: '50%' }}>Фильтр</h4>
           </div>
         </div>
-        <div
-          className="relative"
-          style={{
-            marginBottom: px(20),
-          }}
-        >
+        <div className="relative" style={{ marginBottom: px(20) }}>
           {promotionElement && (
-            <div
-              style={{
-                left: px(0),
-                top: px(15),
-                zIndex: 1,
-              }}
-              className="absolute "
-            >
+            <div style={{ left: px(0), top: px(15), zIndex: 1 }} className="absolute ">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width={px(21.622)}
@@ -501,12 +478,7 @@ export const Filter = () => {
             }}
           />
         </div>
-        <div
-          style={{
-            marginBottom: px(20),
-            height: px(42),
-          }}
-        >
+        <div style={{ marginBottom: px(20), height: px(42) }}>
           <Swiper spaceBetween={8} slidesPerView={6}>
             {iconsArray.map(icon => (
               <div key={icon?.key ?? Math.random()}>
@@ -563,11 +535,7 @@ export const Filter = () => {
                       }
                     }}
                   >
-                    <div
-                      style={{
-                        opacity: icon?.active && selectedTariff?.id ? '100%' : '50%',
-                      }}
-                    >
+                    <div style={{ opacity: icon?.active && selectedTariff?.id ? '100%' : '50%' }}>
                       {icon.iconJsx}
                     </div>
                   </button>
@@ -663,20 +631,11 @@ export const Filter = () => {
         </div>
         {activeFilters.length > 0 && (
           <div>
-            <div
-              className="flex flex-row justify-between"
-              style={{
-                marginBottom: px(22),
-              }}
-            >
+            <div className="flex flex-row justify-between" style={{ marginBottom: px(22) }}>
               <div className="flex items-center">
                 <p
                   className="font-normal opacity-50"
-                  style={{
-                    color: 'white',
-                    fontSize: px(15),
-                    lineHeight: px(18),
-                  }}
+                  style={{ color: 'white', fontSize: px(15), lineHeight: px(18) }}
                 >
                   {selectedLocations?.type === LocationTypes.SERVICE ? 'Количество' : 'Гостей'}
                 </p>
@@ -686,11 +645,7 @@ export const Filter = () => {
                 <button
                   className="font-normal"
                   type="button"
-                  style={{
-                    color: 'white',
-                    fontSize: px(50),
-                    marginRight: px(10),
-                  }}
+                  style={{ color: 'white', fontSize: px(50), marginRight: px(10) }}
                   onClick={() => {
                     if (selectedLocations?.type === LocationTypes.SERVICE && counterService > 1) {
                       setCounterService(counterService - 1);
@@ -726,17 +681,11 @@ export const Filter = () => {
                 <button
                   className="font-light"
                   type="button"
-                  style={{
-                    color: 'white',
-                    fontSize: px(32),
-                    marginLeft: px(10),
-                  }}
+                  style={{ color: 'white', fontSize: px(32), marginLeft: px(10) }}
                   onClick={() => {
                     if (selectedLocations?.type === LocationTypes.SERVICE) {
                       setCounterService(counterService + 1);
-                      setBooking({
-                        counterService,
-                      });
+                      setBooking({ counterService });
                     }
 
                     if (selectedLocations?.type !== LocationTypes.SERVICE && counterGuests) {
@@ -757,19 +706,12 @@ export const Filter = () => {
             {isCaughtValue && (
               <div
                 className="flex flex-row justify-between"
-                style={{
-                  marginTop: px(28),
-                  marginBottom: px(16),
-                }}
+                style={{ marginTop: px(28), marginBottom: px(16) }}
               >
                 <div className="flex items-center">
                   <p
                     className="font-normal opacity-50"
-                    style={{
-                      color: 'white',
-                      fontSize: px(15),
-                      lineHeight: px(18),
-                    }}
+                    style={{ color: 'white', fontSize: px(15), lineHeight: px(18) }}
                   >
                     Помощников
                   </p>
@@ -778,11 +720,7 @@ export const Filter = () => {
                   <button
                     className="font-light"
                     type="button"
-                    style={{
-                      color: 'white',
-                      fontSize: px(50),
-                      marginRight: px(10),
-                    }}
+                    style={{ color: 'white', fontSize: px(50), marginRight: px(10) }}
                     onClick={() => {
                       if (counterHelpers > 0) {
                         setCounterHelpers(counterHelpers - 1);
@@ -796,12 +734,7 @@ export const Filter = () => {
                       height={px(31)}
                     />
                   </button>
-                  <div
-                    className="flex items-center justify-center"
-                    style={{
-                      height: px(31),
-                    }}
-                  >
+                  <div className="flex items-center justify-center" style={{ height: px(31) }}>
                     <span
                       style={{
                         color: '#0A84FE',
@@ -818,11 +751,7 @@ export const Filter = () => {
                   <button
                     className="font-light"
                     type="button"
-                    style={{
-                      color: 'white',
-                      fontSize: px(32),
-                      marginLeft: px(10),
-                    }}
+                    style={{ color: 'white', fontSize: px(32), marginLeft: px(10) }}
                     onClick={() => {
                       if (counterHelpers < 2) {
                         setCounterHelpers(counterHelpers + 1);
@@ -839,26 +768,13 @@ export const Filter = () => {
                 </div>
               </div>
             )}
-            <div
-              style={{
-                paddingTop: px(10),
-              }}
-            >
+            <div style={{ paddingTop: px(10) }}>
               {selectedLocationsType === LocationTypes.FISHING && selectedTariff?.isCaught && (
-                <div
-                  className="flex flex-row justify-between"
-                  style={{
-                    marginBottom: px(11),
-                  }}
-                >
+                <div className="flex flex-row justify-between" style={{ marginBottom: px(11) }}>
                   <div className="flex items-center">
                     <p
                       className="font-normal opacity-50"
-                      style={{
-                        color: 'white',
-                        fontSize: px(15),
-                        lineHeight: px(18),
-                      }}
+                      style={{ color: 'white', fontSize: px(15), lineHeight: px(18) }}
                     >
                       Поймал - отпусти
                     </p>
@@ -896,20 +812,11 @@ export const Filter = () => {
                 </div>
               )}
               {selectedLocationsType === LocationTypes.FISHING && selectedTariff.isWithoutNorm && (
-                <div
-                  className="flex flex-row justify-between"
-                  style={{
-                    marginBottom: px(11),
-                  }}
-                >
+                <div className="flex flex-row justify-between" style={{ marginBottom: px(11) }}>
                   <div className="flex items-center">
                     <p
                       className="font-normal opacity-50"
-                      style={{
-                        color: 'white',
-                        fontSize: px(15),
-                        lineHeight: px(18),
-                      }}
+                      style={{ color: 'white', fontSize: px(15), lineHeight: px(18) }}
                     >
                       Без нормы вылова
                     </p>
@@ -947,20 +854,11 @@ export const Filter = () => {
                 </div>
               )}
               {selectedLocationsType === LocationTypes.FISHING && selectedTariff?.isWithNorm && (
-                <div
-                  className="flex flex-row justify-between"
-                  style={{
-                    marginBottom: px(11),
-                  }}
-                >
+                <div className="flex flex-row justify-between" style={{ marginBottom: px(11) }}>
                   <div className="flex items-center">
                     <p
                       className="font-normal opacity-50"
-                      style={{
-                        color: 'white',
-                        fontSize: px(15),
-                        lineHeight: px(18),
-                      }}
+                      style={{ color: 'white', fontSize: px(15), lineHeight: px(18) }}
                     >
                       С нормой вылова
                     </p>
@@ -1002,18 +900,12 @@ export const Filter = () => {
                   <div
                     key={item.name}
                     className="flex flex-row justify-between"
-                    style={{
-                      marginBottom: px(11),
-                    }}
+                    style={{ marginBottom: px(11) }}
                   >
                     <div className="flex items-center">
                       <p
                         className="font-normal opacity-50"
-                        style={{
-                          color: 'white',
-                          fontSize: px(15),
-                          lineHeight: px(18),
-                        }}
+                        style={{ color: 'white', fontSize: px(15), lineHeight: px(18) }}
                       >
                         {item?.name}
                       </p>
@@ -1045,11 +937,7 @@ export const Filter = () => {
                             setCustomTariffData(prevState =>
                               prevState.checked
                                 ? false
-                                : {
-                                    item,
-                                    checked: true,
-                                    checkedCustomRateId: item.customRateId,
-                                  }
+                                : { item, checked: true, checkedCustomRateId: item.customRateId }
                             );
                             setIsCaughtValue(false);
                             setWithNorm(false);
@@ -1083,12 +971,7 @@ export const Filter = () => {
                       counterGuests,
                       counterHelpers,
                       counterService,
-                      configTariff: {
-                        customTariffData,
-                        withoutNorm,
-                        withNorm,
-                        isCaughtValue,
-                      },
+                      configTariff: { customTariffData, withoutNorm, withNorm, isCaughtValue },
                     },
                   });
                   navigate(`/booking/${object?.id}/sector-selection`);

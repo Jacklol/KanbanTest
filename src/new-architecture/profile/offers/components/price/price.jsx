@@ -88,10 +88,7 @@ export const Price = ({ locationCategory }) => {
   }, [selectedLocation, priceDiscountAction]);
 
   useEffect(
-    () =>
-      setProfile({
-        selectedLocationId: locations?.find(l => l?.type === type)?.id,
-      }),
+    () => setProfile({ selectedLocationId: locations?.find(l => l?.type === type)?.id }),
     [type]
   );
 
@@ -144,13 +141,7 @@ export const Price = ({ locationCategory }) => {
     <>
       {isLoading && <LoaderComponent />}
       <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
-        <p
-          className="mb-[20px] text-center"
-          style={{
-            paddingTop: px(5),
-            marginBottom: px(22),
-          }}
-        >
+        <p className="mb-[20px] text-center" style={{ paddingTop: px(5), marginBottom: px(22) }}>
           Цена. Скидка. Акции
         </p>
         <div className="container flex justify-between" style={{ marginBottom: px(20) }}>
@@ -182,44 +173,16 @@ export const Price = ({ locationCategory }) => {
               />
             </div>
             <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white' }}>МОСТИК</p>
-            <p
-              style={{
-                fontSize: px(10),
-                lineHeight: px(14),
-                color: 'white',
-                marginTop: px(-1),
-              }}
-            >
+            <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white', marginTop: px(-1) }}>
               НАВЕС
             </p>
-            <p
-              style={{
-                fontSize: px(10),
-                lineHeight: px(14),
-                color: 'white',
-                marginTop: px(-1),
-              }}
-            >
+            <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white', marginTop: px(-1) }}>
               ДОМИК
             </p>
-            <p
-              style={{
-                fontSize: px(10),
-                lineHeight: px(14),
-                color: 'white',
-                marginTop: px(-1),
-              }}
-            >
+            <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white', marginTop: px(-1) }}>
               FREE ZONE
             </p>
-            <p
-              style={{
-                fontSize: px(10),
-                lineHeight: px(14),
-                color: 'white',
-                marginTop: px(-1),
-              }}
-            >
+            <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white', marginTop: px(-1) }}>
               ...
             </p>
             <p
@@ -276,44 +239,16 @@ export const Price = ({ locationCategory }) => {
               />
             </div>
             <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white' }}>ОТЕЛЬ</p>
-            <p
-              style={{
-                fontSize: px(10),
-                lineHeight: px(14),
-                color: 'white',
-                marginTop: px(-1),
-              }}
-            >
+            <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white', marginTop: px(-1) }}>
               КОТТЕДЖ
             </p>
-            <p
-              style={{
-                fontSize: px(10),
-                lineHeight: px(14),
-                color: 'white',
-                marginTop: px(-1),
-              }}
-            >
+            <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white', marginTop: px(-1) }}>
               БЕСЕДКА
             </p>
-            <p
-              style={{
-                fontSize: px(10),
-                lineHeight: px(14),
-                color: 'white',
-                marginTop: px(-1),
-              }}
-            >
+            <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white', marginTop: px(-1) }}>
               БАНЯ, САУНА
             </p>
-            <p
-              style={{
-                fontSize: px(10),
-                lineHeight: px(14),
-                color: 'white',
-                marginTop: px(-1),
-              }}
-            >
+            <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white', marginTop: px(-1) }}>
               ...
             </p>
             <p
@@ -332,9 +267,7 @@ export const Price = ({ locationCategory }) => {
                 checked={type === 'REST'}
                 onChange={() => {
                   setType('REST');
-                  setProfile({
-                    selectedLocationId: locations?.find(l => l?.type === 'REST')?.id,
-                  });
+                  setProfile({ selectedLocationId: locations?.find(l => l?.type === 'REST')?.id });
                 }}
               />
             </div>
@@ -368,44 +301,16 @@ export const Price = ({ locationCategory }) => {
               />
             </div>
             <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white' }}>ЛОДКА</p>
-            <p
-              style={{
-                fontSize: px(10),
-                lineHeight: px(14),
-                color: 'white',
-                marginTop: px(-1),
-              }}
-            >
+            <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white', marginTop: px(-1) }}>
               СНАСТИ
             </p>
-            <p
-              style={{
-                fontSize: px(10),
-                lineHeight: px(14),
-                color: 'white',
-                marginTop: px(-1),
-              }}
-            >
+            <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white', marginTop: px(-1) }}>
               ПРИКОРМКА
             </p>
-            <p
-              style={{
-                fontSize: px(10),
-                lineHeight: px(14),
-                color: 'white',
-                marginTop: px(-1),
-              }}
-            >
+            <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white', marginTop: px(-1) }}>
               ОБОРУДОВАНИЕ
             </p>
-            <p
-              style={{
-                fontSize: px(10),
-                lineHeight: px(14),
-                color: 'white',
-                marginTop: px(-1),
-              }}
-            >
+            <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white', marginTop: px(-1) }}>
               ...
             </p>
             <p
@@ -574,7 +479,7 @@ export const Price = ({ locationCategory }) => {
                 setProfile({ selectedSector: undefined });
               }}
               icon={{
-                type: TypesIcon.SMALLBASKET,
+                type: TypesIcon.SMALL_BASKET,
                 viewBox: '0 0 20.5 25.231',
                 width: px(20.5),
                 height: px(25.231),

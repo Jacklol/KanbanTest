@@ -230,7 +230,7 @@ export const GuestCard = ({ reserve, guest }) => {
                 {rating.map(item => (
                   <Icon
                     key={item}
-                    type={TypesIcon.FEEDBACKSTARGREEN}
+                    type={TypesIcon.FEEDBACK_STAR_GREEN}
                     width={px(15)}
                     height={px(15)}
                     fill={rank >= item - 0.5 ? COLORS.brightYellow : COLORS.white}
@@ -501,11 +501,7 @@ export const GuestCard = ({ reserve, guest }) => {
       <RegistrationCardModal
         isOpen={isRegistrationModalOpen}
         onClose={() => setRegistrationModalOpen(false)}
-        data={{
-          profileId,
-          eventId,
-          defaultRegistrationCardData: registrationCardData,
-        }}
+        data={{ profileId, eventId, defaultRegistrationCardData: registrationCardData }}
       />
       {showAlert && (
         <CustomAlert

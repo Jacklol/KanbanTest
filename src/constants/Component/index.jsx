@@ -121,7 +121,7 @@ export const verifyFaceId = [
   {
     id: 3,
     title: 'Удалить код доступа',
-    iconType: 'BIGBASKET',
+    iconType: 'BIG_BASKET',
     width: px(20.761),
     height: px(27.868),
     viewBox: '0 0 20.761 27.868',

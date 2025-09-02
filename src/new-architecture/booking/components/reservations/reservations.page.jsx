@@ -36,9 +36,7 @@ const SORT_TYPES = {
   SERVICE: { label: 'Только услуги', value: 'service' },
 };
 
-const PAST_SORT_TYPE = {
-  PENALTY: { label: 'Брони со штрафом', value: 'penalty' },
-};
+const PAST_SORT_TYPE = { PENALTY: { label: 'Брони со штрафом', value: 'penalty' } };
 
 const DefaultDate = {
   year: getYear(new Date()).toString(),
@@ -130,14 +128,8 @@ function filterReservations(
         isFound =
           isFound &&
           areIntervalsOverlapping(
-            {
-              start: calendarStartDate,
-              end: calendarEndDate,
-            },
-            {
-              start: zonedStartDate,
-              end: zonedEndDate,
-            }
+            { start: calendarStartDate, end: calendarEndDate },
+            { start: zonedStartDate, end: zonedEndDate }
           );
       }
 
@@ -280,10 +272,7 @@ export const ReservationPages = () => {
     },
   } = useBooking();
 
-  const [calendarData, setCalendarData] = useState({
-    startDate: null,
-    endDate: null,
-  });
+  const [calendarData, setCalendarData] = useState({ startDate: null, endDate: null });
 
   const [controller, setController] = useState(null);
   const [sortShow, setSortShow] = useState(false);
@@ -594,12 +583,7 @@ export const ReservationPages = () => {
                 topMargin={0}
                 topPadding={10}
                 showCrossButton
-                style={{
-                  position: 'fixed',
-                  top: 0,
-                  width: '100%',
-                  zIndex: 10_000,
-                }}
+                style={{ position: 'fixed', top: 0, width: '100%', zIndex: 10_000 }}
                 leftChildElement={
                   <Icon
                     type={TypesIcon.BOOKING_CHEARE_WT_TEXT_BLACK}
@@ -689,10 +673,7 @@ export const ReservationPages = () => {
                   }}
                   items={Object.values(ReservationStatusForMenu)
                     .filter(status => status !== ReservationStatus.REJECTED)
-                    ?.map(value => ({
-                      label: ReservationStatusForMenuTranslate[value],
-                      value,
-                    }))}
+                    ?.map(value => ({ label: ReservationStatusForMenuTranslate[value], value }))}
                   value={statusDropdownValue}
                   onChange={value => {
                     setCalendarData({ startDate: null, endDate: null });
@@ -770,13 +751,7 @@ export const ReservationPages = () => {
           onClose={() => setShowCalendarModal(false)}
           isLine={false}
         >
-          <ClosePopupLine
-            style={{
-              paddingTop: px(10),
-              paddingBottom: px(0),
-              height: px(0),
-            }}
-          />
+          <ClosePopupLine style={{ paddingTop: px(10), paddingBottom: px(0), height: px(0) }} />
           <Header
             backHandler={() => setShowCalendarModal(false)}
             headerTitleText="Календарь"
@@ -821,7 +796,7 @@ export const ReservationPages = () => {
           <ScrollButtonsContainer style={{ bottom: px(60) }}>
             <CircleButton
               icon={{
-                type: TypesIcon.CONFITM_SREEN_SMALL_FOR_BUTTON,
+                type: TypesIcon.CONFIRM_GREEN_SMALL_FOR_BUTTON,
                 viewBox: '0 0 19.59 24.18',
                 width: px(19.59),
                 height: px(24.18),
@@ -847,10 +822,7 @@ export const ReservationPages = () => {
         show={showSearch}
         setShow={setShowSearch}
         data={selectionsDate}
-        date={{
-          start: pickerValueStart,
-          end: pickerValueEnd,
-        }}
+        date={{ start: pickerValueStart, end: pickerValueEnd }}
         pickerValue={dataPickerId === 0 ? pickerValueStart : pickerValueEnd}
         setPickerValue={dataPickerId === 0 ? setPickerValueStart : setPickerValueEnd}
         buttonTitle="Применить"
@@ -882,10 +854,7 @@ export const ReservationPages = () => {
           const startDate = new Date(startYear, startMonth, startDay);
           const endDate = new Date(endYear, endMonth, endDay);
 
-          setCalendarData({
-            startDate,
-            endDate,
-          });
+          setCalendarData({ startDate, endDate });
         }}
         onClick={(e, index) => {
           setDataPickerId(index);
