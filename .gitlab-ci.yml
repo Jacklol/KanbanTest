@@ -17,14 +17,14 @@ build:
     - >-
       /kaniko/executor
       --context "${CI_PROJECT_DIR}"
-      --dockerfile "${CI_PROJECT_DIR}/dockerfile.prod"
+      --dockerfile "${CI_PROJECT_DIR}/dockerfile.dev"
       --destination "${CI_REGISTRY}/${CI_PROJECT_PATH}:${COMMIT_HASH}"
       --snapshot-mode=redo
       --single-snapshot
 
   # Пропускаем стадию, если не изменился Dockerfile или другие файлы
   only:
-    - mainProd
+    - mainDev
     
     
       
@@ -45,7 +45,7 @@ deploy:
     - kubectl apply -f px-client.yaml
     - kubectl get pods
   only:
-    - mainProd
+    - mainDev
 
 # Блок для стадии afterdeploy
 afterdeploy:
