@@ -604,7 +604,7 @@ export const ReservationPages = () => {
                 paddingRight: px(15),
                 paddingLeft: px(15),
                 paddingTop: px(60),
-                paddingBottom: px(20),
+                paddingBottom: px(60),
               }}
             >
               <div

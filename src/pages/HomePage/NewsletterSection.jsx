@@ -106,9 +106,9 @@ const NewsletterSection = ({ formTitle, formSubtitle, onSubscribe }) => {
             >
               <Icon
                 type={TypesIcon.MAIL_SUBSCRIBE}
-                width={px(19.393)}
-                height={px(12.929)}
-                viewBox="0 0 19.393 12.929"
+                width={px(20)}
+                height={px(13)}
+                viewBox="0 0 20 13"
               />
               Подписаться
             </Button>
