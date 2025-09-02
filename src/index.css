@@ -8706,7 +8706,7 @@ main {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  z-index: 20;
+  z-index: 35;
 }
 .bottom_overlay-buttons.scroll-active {
   opacity: 1;

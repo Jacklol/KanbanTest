@@ -5,7 +5,7 @@ import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
-import { format as formatWithTz, toZonedTime } from 'date-fns-tz';
+import { formatInTimeZone, toZonedTime } from 'date-fns-tz';
 import { useEffect, useMemo, useState } from 'react';
 import QRCode from 'react-qr-code';
 import { useDispatch } from 'react-redux';
@@ -74,12 +74,11 @@ export const BookableObject = () => {
   const resultReservationData = { ...reservationData, id: reservationId };
 
   const dataBookable = useMemo(() => {
-    const getFormattedTime = (date, tz) => formatWithTz(date, TIME_FORMAT, { timeZone: tz });
+    const getFormattedTime = (date, tz) => formatInTimeZone(date, tz, TIME_FORMAT);
 
     const getFormattedDate = (date, tz) => {
-      const [day, dayNum, month] = formatWithTz(date, 'EEEEEE dd MMM', {
+      const [day, dayNum, month] = formatInTimeZone(date, tz, 'EEEEEE dd MMM', {
         locale: ru,
-        timeZone: tz,
       }).split(' ');
       return `${day.charAt(0).toUpperCase()}${day.slice(1)}, ${dayNum} ${month}`;
     };
@@ -171,46 +170,19 @@ export const BookableObject = () => {
         color: 'white',
       },
       coast: { title: 'СТОИМОСТЬ (₽)', value: cost + (economy || 0) || '-', color: 'white' },
-      economy: {
-        title: 'ЭКОНОМИЯ (₽)',
-        value: economy ?? '-',
-        color: 'white',
-      },
-      paymentForReservation: {
-        title: 'К ОПЛАТЕ ДЛЯ БРОНИ (₽)',
-        value: prePayCost ?? '-',
-      },
-      rateType: {
-        title: 'ПЕРИОД',
-        value: TariffsTypes[priceRate?.type] ?? '-',
-        color: 'white',
-      },
-      saleType: {
-        title: 'АКЦИЯ',
-        value: discountPresentage || '-',
-        color: 'white',
-      },
-      prepayment: {
-        title: 'ПРЕДОПЛАТА',
-        value: prepayment ?? '-',
-      },
-      paymentAfterCheckIn: {
-        title: 'К ОПЛАТЕ ПОСЛЕ ЗАЕЗДА (₽)',
-        value: postPayCost ?? '-',
-      },
-      surcharge: {
-        title: 'ДОПЛАТА',
-        value: surchargeValue ?? '-',
-      },
+      economy: { title: 'ЭКОНОМИЯ (₽)', value: economy ?? '-', color: 'white' },
+      paymentForReservation: { title: 'К ОПЛАТЕ ДЛЯ БРОНИ (₽)', value: prePayCost ?? '-' },
+      rateType: { title: 'ПЕРИОД', value: TariffsTypes[priceRate?.type] ?? '-', color: 'white' },
+      saleType: { title: 'АКЦИЯ', value: discountPresentage || '-', color: 'white' },
+      prepayment: { title: 'ПРЕДОПЛАТА', value: prepayment ?? '-' },
+      paymentAfterCheckIn: { title: 'К ОПЛАТЕ ПОСЛЕ ЗАЕЗДА (₽)', value: postPayCost ?? '-' },
+      surcharge: { title: 'ДОПЛАТА', value: surchargeValue ?? '-' },
       reservationNumber: { title: 'НОМЕР БРОНИ / E-ticket', value: id || '-' },
       userName: {
         title: 'ВЛАДЕЛЕЦ БИЛЕТА',
         value: `${userObjectData?.name?.toUpperCase()} ${userObjectData?.surname?.toUpperCase()}`,
       },
-      cabinetId: {
-        title: 'ID КАБИНЕТА ВЛАДЕЛЬЦА БИЛЕТА',
-        value: userObjectData?.id ?? '-',
-      },
+      cabinetId: { title: 'ID КАБИНЕТА ВЛАДЕЛЬЦА БИЛЕТА', value: userObjectData?.id ?? '-' },
       people: { title: 'ГОСТЕЙ', value: people ?? '-' },
       paymentDate: {
         title: 'ВРЕМЯ ОПЛАТЫ',
@@ -365,23 +337,13 @@ export const BookableObject = () => {
     () => ({
       generalTitle: 'Возврат прихода',
       ticketNumber: { title: 'НОМЕР БРОНИ / E-ticket', value: id },
-      dateCancel: {
-        title: 'РЕГИСТРАЦИЯ ОТМЕНЫ ЗАЕЗДА',
-        valueDate,
-        valueTime,
-      },
+      dateCancel: { title: 'РЕГИСТРАЦИЯ ОТМЕНЫ ЗАЕЗДА', valueDate, valueTime },
       cancellationReason: {
         title: 'ПРИЧИНА ОТМЕНЫ',
         value: status === ReservationStatus.REJECTED ? 'ОТКАЗ' : 'ОТМЕНА',
       },
-      retentionRariff: {
-        title: 'ТАРИФ УДЕРЖАНИЕ',
-        value: getRetentionRariff(),
-      },
-      retentionRate: {
-        title: '% УДЕРЖАНИЯ',
-        value: retentionRate,
-      },
+      retentionRariff: { title: 'ТАРИФ УДЕРЖАНИЕ', value: getRetentionRariff() },
+      retentionRate: { title: '% УДЕРЖАНИЯ', value: retentionRate },
       retentionSumm: { title: 'СУММА УДЕРЖАНИЯ (₽)', value: retentionCost ?? 0 },
       forPayment: { title: 'К ОПЛАТЕ (₽)', value: returnAmount },
       objectOwnerName: { title: 'ПЛАТЕЛЬЩИК', value: 'ООО РАБОТАЕМ' },
@@ -444,13 +406,7 @@ export const BookableObject = () => {
 
     if (Number.isInteger(sector?.id) === true) {
       Promise.resolve().then(() => {
-        setBooking(
-          {
-            selectedLocationId: sector?.location?.id,
-            selectedSectorId: sector?.id,
-          },
-          0
-        );
+        setBooking({ selectedLocationId: sector?.location?.id, selectedSectorId: sector?.id }, 0);
         // used to comprehend react state race conditions
       }, 0);
     }
@@ -545,12 +501,7 @@ export const BookableObject = () => {
         <button
           className="flex items-center justify-center"
           type="button"
-          style={{
-            width: px(50),
-            height: px(50),
-            paddingRight: px(11),
-            marginBottom: px(13),
-          }}
+          style={{ width: px(50), height: px(50), paddingRight: px(11), marginBottom: px(13) }}
         >
           <Icon
             type={TypesIcon.INFO_CURSIVE}
@@ -585,58 +536,28 @@ export const BookableObject = () => {
         </p>
         <h3
           className="font-light"
-          style={{
-            color: 'white',
-            fontSize: px(15),
-            lineHeight: px(15),
-            marginBottom: px(10),
-          }}
+          style={{ color: 'white', fontSize: px(15), lineHeight: px(15), marginBottom: px(10) }}
         >
           {dataBookable?.locationName?.toUpperCase()}
         </h3>
         <p
           className="line-clamp-1 text-center font-normal"
-          style={{
-            color: '#39CA1C',
-            fontSize: px(15),
-            lineHeight: px(15),
-            marginBottom: px(13),
-          }}
+          style={{ color: '#39CA1C', fontSize: px(15), lineHeight: px(15), marginBottom: px(13) }}
         >
           {`${dataBookable?.sectorName?.title} ${dataBookable?.sectorName?.value}`}
         </p>
-        <div
-          className="flex w-full flex-row justify-between"
-          style={{
-            marginBottom: px(12),
-          }}
-        >
+        <div className="flex w-full flex-row justify-between" style={{ marginBottom: px(12) }}>
           <div className="flex flex-col">
             <h4
               className="font-light opacity-50"
-              style={{
-                color: 'white',
-                fontSize: px(10),
-                lineHeight: px(10),
-                marginBottom: px(5),
-              }}
+              style={{ color: 'white', fontSize: px(10), lineHeight: px(10), marginBottom: px(5) }}
             >
               {dataBookable?.dateStart?.title}
             </h4>
-            <div
-              className="flex flex-row"
-              style={{
-                height: px(15),
-              }}
-            >
+            <div className="flex flex-row" style={{ height: px(15) }}>
               <p
                 className="font-light"
-                style={{
-                  fontSize: px(15),
-                  color: 'white',
-                  height: px(15),
-                  lineHeight: px(15),
-                }}
+                style={{ fontSize: px(15), color: 'white', height: px(15), lineHeight: px(15) }}
               >
                 {dataBookable?.dateStart?.value}
               </p>
@@ -667,21 +588,11 @@ export const BookableObject = () => {
           <div className="flex flex-col items-end">
             <h4
               className="font-light opacity-50"
-              style={{
-                color: 'white',
-                fontSize: px(10),
-                lineHeight: px(10),
-                marginBottom: px(5),
-              }}
+              style={{ color: 'white', fontSize: px(10), lineHeight: px(10), marginBottom: px(5) }}
             >
               {dataBookable?.dateEnd?.title}
             </h4>
-            <div
-              className="flex flex-row"
-              style={{
-                height: px(15),
-              }}
-            >
+            <div className="flex flex-row" style={{ height: px(15) }}>
               <p
                 className="font-light"
                 style={{
@@ -721,13 +632,7 @@ export const BookableObject = () => {
             </div>
           </div>
         </div>
-        <div
-          className="flex flex-row justify-between"
-          style={{
-            alignSelf: 'normal',
-            gap: px(4),
-          }}
-        >
+        <div className="flex flex-row justify-between" style={{ alignSelf: 'normal', gap: px(4) }}>
           <div className="flex flex-col" style={{ flex: 1 }}>
             {[dataBookable?.type, dataBookable?.coast, dataBookable?.economy].map(el => (
               <div key={el?.title ?? Math.random()}>
@@ -772,13 +677,7 @@ export const BookableObject = () => {
             )}
           </div>
 
-          <div
-            className="flex flex-col"
-            style={{
-              marginTop: px(43),
-              flex: 1,
-            }}
-          >
+          <div className="flex flex-col" style={{ marginTop: px(43), flex: 1 }}>
             {[dataBookable?.rateType, dataBookable?.saleType].map(el => (
               <div key={el?.title ?? Math.random()}>
                 <h4
@@ -808,13 +707,7 @@ export const BookableObject = () => {
           </div>
         </div>
         {economyArray.map(item => (
-          <div
-            key={item?.title}
-            className="flex justify-between"
-            style={{
-              width: '100%',
-            }}
-          >
+          <div key={item?.title} className="flex justify-between" style={{ width: '100%' }}>
             {[
               { title: 'Экономия (₽)', value: item.amount, color: 'white' },
               { title: item?.title, value: item.name, color: 'white' },
@@ -855,12 +748,7 @@ export const BookableObject = () => {
           <div className="flex flex-col">
             <h4
               className=" opacity-50"
-              style={{
-                color: 'white',
-                fontSize: px(10),
-                lineHeight: px(10),
-                marginBottom: px(5),
-              }}
+              style={{ color: 'white', fontSize: px(10), lineHeight: px(10), marginBottom: px(5) }}
             >
               {dataBookable?.paymentForReservation?.title}
             </h4>
@@ -879,23 +767,13 @@ export const BookableObject = () => {
           <div className="flex flex-col">
             <h4
               className="font-light opacity-50"
-              style={{
-                color: 'white',
-                fontSize: px(10),
-                lineHeight: px(10),
-                marginBottom: px(5),
-              }}
+              style={{ color: 'white', fontSize: px(10), lineHeight: px(10), marginBottom: px(5) }}
             >
               {dataBookable?.prepayment?.title}
             </h4>
             <p
               className="text-right font-light"
-              style={{
-                fontSize: px(15),
-                marginBottom: px(13),
-                lineHeight: px(15),
-                color: 'white',
-              }}
+              style={{ fontSize: px(15), marginBottom: px(13), lineHeight: px(15), color: 'white' }}
             >
               {dataBookable?.prepayment?.value}
             </p>
@@ -905,23 +783,13 @@ export const BookableObject = () => {
           <div className="flex flex-col">
             <h4
               className=" opacity-50"
-              style={{
-                color: 'white',
-                fontSize: px(10),
-                lineHeight: px(10),
-                marginBottom: px(5),
-              }}
+              style={{ color: 'white', fontSize: px(10), lineHeight: px(10), marginBottom: px(5) }}
             >
               {dataBookable?.paymentAfterCheckIn?.title}
             </h4>
             <p
               className="font-light"
-              style={{
-                fontSize: px(15),
-                lineHeight: px(15),
-                marginBottom: px(13),
-                color: 'white',
-              }}
+              style={{ fontSize: px(15), lineHeight: px(15), marginBottom: px(13), color: 'white' }}
             >
               {dataBookable?.paymentAfterCheckIn?.value}
             </p>
@@ -929,23 +797,13 @@ export const BookableObject = () => {
           <div className="flex flex-col">
             <h4
               className="font-light opacity-50"
-              style={{
-                color: 'white',
-                fontSize: px(10),
-                marginBottom: px(5),
-                lineHeight: px(10),
-              }}
+              style={{ color: 'white', fontSize: px(10), marginBottom: px(5), lineHeight: px(10) }}
             >
               {dataBookable?.surcharge?.title}
             </h4>
             <p
               className="text-right font-light"
-              style={{
-                fontSize: px(15),
-                marginBottom: px(13),
-                lineHeight: px(15),
-                color: 'white',
-              }}
+              style={{ fontSize: px(15), marginBottom: px(13), lineHeight: px(15), color: 'white' }}
             >
               {dataBookable?.surcharge?.value}
             </p>
@@ -991,12 +849,7 @@ export const BookableObject = () => {
         <div>
           <h4
             className="font-normal"
-            style={{
-              fontSize: px(10),
-              lineHeight: px(10),
-              marginBottom: px(5),
-              color: '#FF0A0A',
-            }}
+            style={{ fontSize: px(10), lineHeight: px(10), marginBottom: px(5), color: '#FF0A0A' }}
           >
             ВНИМАНИЕ !
           </h4>
@@ -1016,11 +869,7 @@ export const BookableObject = () => {
             Соблюдайте{' '}
             <Link
               className="font-light"
-              style={{
-                color: '#0A84FE',
-                fontSize: px(15),
-                lineHeight: px(15),
-              }}
+              style={{ color: '#0A84FE', fontSize: px(15), lineHeight: px(15) }}
               to={`/booking/${object?.id}/terms-and-conditions`}
             >
               Правила и Условия
@@ -1030,11 +879,7 @@ export const BookableObject = () => {
             можете отменить, согласно{' '}
             <Link
               className="font-light"
-              style={{
-                color: '#0A84FE',
-                fontSize: px(15),
-                lineHeight: px(18),
-              }}
+              style={{ color: '#0A84FE', fontSize: px(15), lineHeight: px(18) }}
               to="/terms-and-conditions"
             >
               Условиям
@@ -1049,11 +894,7 @@ export const BookableObject = () => {
           <div className="flex w-full flex-col" style={{ paddingTop: px(61) }}>
             <h3
               className="font-light opacity-50"
-              style={{
-                fontSize: px(32),
-                marginBottom: px(5),
-                color: 'white',
-              }}
+              style={{ fontSize: px(32), marginBottom: px(5), color: 'white' }}
             >
               {dataPaymentBack.generalTitle}
             </h3>
@@ -1083,12 +924,7 @@ export const BookableObject = () => {
                   {dataPaymentBack.ticketNumber.value}
                 </p>
               </div>
-              <div
-                className="flex flex-col"
-                style={{
-                  marginBottom: px(13),
-                }}
-              >
+              <div className="flex flex-col" style={{ marginBottom: px(13) }}>
                 <h4
                   className="font-light opacity-50"
                   style={{
@@ -1100,40 +936,22 @@ export const BookableObject = () => {
                 >
                   {dataPaymentBack?.dateCancel?.title}
                 </h4>
-                <div
-                  className="flex flex-row"
-                  style={{
-                    alignItems: 'flex-end',
-                    height: px(15),
-                  }}
-                >
+                <div className="flex flex-row" style={{ alignItems: 'flex-end', height: px(15) }}>
                   <p
                     className="font-light"
-                    style={{
-                      fontSize: px(15),
-                      color: 'white',
-                      lineHeight: px(15),
-                    }}
+                    style={{ fontSize: px(15), color: 'white', lineHeight: px(15) }}
                   >
                     {dataPaymentBack?.dateCancel?.valueDate}
                   </p>
                   <p
                     className="font-light opacity-50"
-                    style={{
-                      lineHeight: px(10),
-                      fontSize: px(10),
-                      color: 'white',
-                    }}
+                    style={{ lineHeight: px(10), fontSize: px(10), color: 'white' }}
                   >
                     {'\u00A0в\u00A0'}
                   </p>
                   <p
                     className="font-light"
-                    style={{
-                      fontSize: px(15),
-                      lineHeight: px(15),
-                      color: 'white',
-                    }}
+                    style={{ fontSize: px(15), lineHeight: px(15), color: 'white' }}
                   >
                     {dataPaymentBack?.dateCancel.valueTime}
                   </p>
@@ -1197,12 +1015,7 @@ export const BookableObject = () => {
       <ScrollButtonsContainer>
         {ticketId ? (
           <CircleButton
-            icon={{
-              type: TypesIcon.SEND,
-              viewBox: '0 0 23 28.5',
-              width: px(23),
-              height: px(28.5),
-            }}
+            icon={{ type: TypesIcon.SEND, viewBox: '0 0 23 28.5', width: px(23), height: px(28.5) }}
             onClick={handleOnClickShare}
           />
         ) : (

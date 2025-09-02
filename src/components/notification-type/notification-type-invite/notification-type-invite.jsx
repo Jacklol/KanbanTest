@@ -21,9 +21,7 @@ export const NotificationTypeInvite = ({ item }) => {
     try {
       const response = await fetch(`${import.meta.env.VITE_REACT_APP_API_URL}${additionalLink}`, {
         method: 'GET',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
       });
     } catch (error) {
       console.error('Произошла ошибка:', error.message);
@@ -40,9 +38,9 @@ export const NotificationTypeInvite = ({ item }) => {
         <p
           aria-hidden
           className={item?.isAccepted ? 'text-black' : 'cursor-pointer text-[#0A84FE] underline'}
-          onClick={() => {
+          onClick={async () => {
             // handleAcceptInvite(item?.additionalLink);
-            dispatch(acceptAdmins({ link: item?.additionalLink.slice(1) }));
+            await dispatch(acceptAdmins({ link: item?.additionalLink.slice(1) }));
             setShowOkPopup(true);
           }}
           style={{ display: 'inline', marginLeft: px(5) }}

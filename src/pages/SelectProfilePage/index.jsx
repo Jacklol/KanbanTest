@@ -24,7 +24,9 @@ import { Icon } from '@/new-architecture/shared';
 
 const SelectProfile = () => {
   const dispatch = useDispatch();
+
   const profile = useSelector(profileSelector);
+
   const events = useSelector(eventsSelector);
   const competitions = useSelector(competitionsSelector);
   const guides = useSelector(guidesSelector);
@@ -46,6 +48,10 @@ const SelectProfile = () => {
   useEffect(() => {
     window.scrollTo({ top: -20, left: 0, behavior: 'auto' });
   }, [pathname]);
+
+  useEffect(() => {
+    dispatch(getProfile());
+  }, []);
 
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
@@ -177,11 +183,7 @@ const SelectProfile = () => {
       />
       <div className="global-container ">
         <main>
-          <div
-            style={{
-              padding: `${px(10)} ${px(15)} ${px(80)} ${px(15)}`,
-            }}
-          >
+          <div style={{ padding: `${px(10)} ${px(15)} ${px(80)} ${px(15)}` }}>
             {PROFILE.map((item, index) => (
               <div
                 style={{
@@ -209,10 +211,7 @@ const SelectProfile = () => {
                 {item?.iconName && (
                   <div
                     className="absolute flex items-center justify-start"
-                    style={{
-                      top: px(-8),
-                      left: px(-0.5),
-                    }}
+                    style={{ top: px(-8), left: px(-0.5) }}
                   >
                     <Icon
                       width={px(21.1)}
@@ -390,12 +389,7 @@ const SelectProfile = () => {
                 ) : null}
               </div>
             ))}
-            <div
-              style={{
-                gap: px(10),
-              }}
-              className="flex flex-row"
-            >
+            <div style={{ gap: px(10) }} className="flex flex-row">
               <Button
                 type="submit"
                 className="w-full border-[1px] border-solid border-[#dddddd] "
@@ -425,11 +419,7 @@ const SelectProfile = () => {
             {activeType === undefined ? (
               <Link to="/profile#registration">
                 <p
-                  style={{
-                    fontSize: px(15),
-                    lineHeight: px(20),
-                    marginTop: px(20),
-                  }}
+                  style={{ fontSize: px(15), lineHeight: px(20), marginTop: px(20) }}
                   className="font-normal text-[#0A84FE]"
                 >
                   Регистрация нового Объекта или Услуги
