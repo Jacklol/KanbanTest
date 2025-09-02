@@ -41,8 +41,8 @@ deploy:
     - echo "IMAGE_TAG=${IMAGE_TAG}"
     - echo "COMMIT_HASH=${COMMIT_HASH}"
     - kubectl get pods
-    - sed -i 's|IMAGE_TAG|'${COMMIT_HASH}'|g' px-client.yaml
-    - kubectl apply -f px-client.yaml
+    - sed -i 's|IMAGE_TAG|'${COMMIT_HASH}'|g' px-client-dev.yaml
+    - kubectl apply -f px-client-dev.yaml
     - kubectl get pods
   only:
     - mainDev
@@ -55,7 +55,7 @@ afterdeploy:
     entrypoint: [""]
   script:
     - >-
-      if kubectl rollout status deployment/px-client --timeout=60s; then
+      if kubectl rollout status deployment/px-client-dev --timeout=120s; then
         echo "Deployment successful!";
       else
         echo "Deployment failed!" && exit 1;

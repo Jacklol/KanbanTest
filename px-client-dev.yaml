@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: px-client-dev
+  namespace: dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: px-client-dev
+  template:
+    metadata:
+      labels:
+        app: px-client-dev
+    spec:
+      containers:
+        - name: px-client-dev
+          image: project-x.gitlab.yandexcloud.net:5050/project-x/project-x-frontend-mirror:IMAGE_TAG
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "500m"
+            limits:
+              memory: "3Gi"
+              cpu: "1"
+      imagePullSecrets:
+        - name: gitlab-registry-secret
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: px-client-dev
+  namespace: dev
+spec:
+  selector:
+    app: px-client-dev
+  ports:
+    - port: 3000
