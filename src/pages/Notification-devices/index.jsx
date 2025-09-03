@@ -28,8 +28,6 @@ const NotificationDevices = () => {
     days: 'everyday',
   });
 
-  useEffect(() => {}, []);
-
   useEffect(() => {
     const fetchDevice = async () => {
       try {

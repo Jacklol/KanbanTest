@@ -34,7 +34,7 @@ self.addEventListener('push', event => {
       body: data?.title || '',
       icon: '/android-chrome-192x192.png',
       badge: '/badge.png',
-      data: { url: data.url || '/' },
+      data: { url: data?.url || '/' },
     })
   );
 });
