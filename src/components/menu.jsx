@@ -4,29 +4,39 @@ import { authActiveType } from '@selectors/auth';
 import { eventObjectSelector } from '@selectors/get-event';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
+import { getAPToken } from '@/api/auth';
 import { getObjectBlock, getObjectPenalty, surchargeReservation } from '@/api/booking';
 import { profileTypes } from '@/constants/Component';
 import { CircleButton } from '@/new-architecture/shared/circle-button';
+import { profileByIdSelector, profileSelector } from '@/selectors/profile';
 
 import CustomAlert from './custom-alert';
-import { getAPToken } from '@/api/auth';
-import { profileByIdSelector, profileSelector } from '@/selectors/profile';
 
 export const Menu = ({ activeObjectId }) => {
   const [penaltyModalOptions, setPenaltyModalOptions] = useState(false);
   const [isCantReservModal, setIsCantReservModal] = useState(false);
+  const [apPressed, setApPressed] = useState(false);
+  const IPAD_AIR_MIN_WIDTH = 820; // CSS px (iPad Air portrait logical width)
+  const [isBelowIpadAir, setIsBelowIpadAir] = useState(false);
+
+  useEffect(() => {
+    const update = () => setIsBelowIpadAir(window.innerWidth < IPAD_AIR_MIN_WIDTH);
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
   const navigate = useNavigate();
   const activeType = useSelector(authActiveType);
   const object = useSelector(eventObjectSelector);
 
   const isBookingAvailable = checkBookingAvailability(object);
   const profile = useSelector(
-    activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
+    activeType === 'administeredProfile' ? profileByIdSelector : profileSelector
   );
 
   const APRedirect = async () => {
@@ -96,6 +106,12 @@ export const Menu = ({ activeObjectId }) => {
       });
     });
   };
+
+  const isDisabledConsole =
+    activeType !== 'object' &&
+    activeType !== 'guide' &&
+    activeType !== 'competition' &&
+    activeType !== 'administeredObject';
 
   const isActiveId = useMemo(
     () => activeObjectId === 100_000_000 || activeObjectId === undefined,
@@ -248,24 +264,49 @@ export const Menu = ({ activeObjectId }) => {
       </button>
       <CircleButton
         onClick={APRedirect}
-        disabled={activeType !== 'object' && activeType !== 'guide' && activeType !== 'competition'}
-        className="!group-active:[&_*]:fill-[#0A84FE] ![&_*]:!fill-[#0A84FE]"
+        onPointerDown={() => setApPressed(!(isDisabledConsole || isBelowIpadAir))}
+        onPointerUp={() => setApPressed(false)}
+        onPointerLeave={() => setApPressed(false)}
+        disabled={isDisabledConsole || isBelowIpadAir}
+        className="relative !bg-transparent hover:!bg-transparent active:!bg-transparent focus:!bg-transparent"
         style={{
+          backgroundColor: 'transparent',
           position: 'absolute',
           top: px(20),
           left: px(20),
           height: px(100),
           width: px(100),
           borderRadius: '50%',
-          background: COLORS.blueVivid,
+          overflow: 'hidden',
         }}
-        icon={{
-          type: TypesIcon.DIAGRAMS,
-          viewBox: '0 0 61.584 34.768',
-          width: px(61.584),
-          height: px(34.768),
-        }}
-      />
+      >
+        <span
+          aria-hidden
+          className="pointer-events-none transition-opacity"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            backgroundImage: 'url(/assets/images/button-bg.svg)',
+            backgroundRepeat: 'no-repeat',
+            backgroundPosition: 'center',
+            backgroundSize: '139% 139%',
+            opacity: apPressed ? 0.5 : 0.3,
+            pointerEvents: 'none',
+          }}
+        />
+        <span
+          style={{
+            position: 'relative',
+            zIndex: 1,
+            fontSize: px(16),
+            fontWeight: 500,
+            color: 'white',
+            opacity: isDisabledConsole ? 0.5 : 1,
+          }}
+        >
+          console
+        </span>
+      </CircleButton>
       <CircleButton
         disabled
         style={{
