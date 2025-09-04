@@ -25,6 +25,7 @@ const LocationButton = memo(function LocationButton({
   setProfile,
   locations,
   onVisibilityChange,
+  dragBlockUntilRef,
 }) {
   const inputRef = useRef(null);
   const [isEdit, setIsEdit] = useState(false);
@@ -59,6 +60,9 @@ const LocationButton = memo(function LocationButton({
     );
   };
 
+  const isClickBlocked = () =>
+    dragBlockUntilRef?.current && performance.now() < dragBlockUntilRef.current;
+
   return (
     <div
       className="location-button"
@@ -74,6 +78,10 @@ const LocationButton = memo(function LocationButton({
         fontWeight: 400,
         lineHeight: px(20),
         cursor: 'grab',
+        WebkitUserSelect: 'none',
+        userSelect: 'none',
+        WebkitTouchCallout: 'none',
+        WebkitTapHighlightColor: 'transparent',
       }}
     >
       <input
@@ -82,7 +90,12 @@ const LocationButton = memo(function LocationButton({
         style={{ all: 'unset', height: px(60), paddingLeft: px(18) }}
         value={inputValue}
         readOnly={!isEdit}
-        onClick={() => {
+        onClick={e => {
+          if (isClickBlocked()) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
           if (!isEdit) onClick();
         }}
         onBlur={() => {
@@ -98,6 +111,11 @@ const LocationButton = memo(function LocationButton({
           <button type="button" style={{ height: px(60) }} onPointerDown={e => e.stopPropagation()}>
             <Icon
               onClick={e => {
+                if (isClickBlocked()) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  return;
+                }
                 e.stopPropagation();
                 flushSync(() => setIsEdit(true));
                 setTimeout(() => inputRef.current?.focus(), 0);
@@ -112,6 +130,11 @@ const LocationButton = memo(function LocationButton({
           <button
             onPointerDown={e => e.stopPropagation()}
             onClick={e => {
+              if (isClickBlocked()) {
+                e.preventDefault();
+                e.stopPropagation();
+                return;
+              }
               e.stopPropagation();
               handleSubmitEdit(!item?.isVisible);
             }}
@@ -133,17 +156,47 @@ const LocationButton = memo(function LocationButton({
 });
 
 const ReorderLocationItem = memo(function ReorderLocationItem(props) {
-  const { item, onDragStart, onDragEnd } = props;
+  const { item, onDragStart, onDragEnd, dragBlockUntilRef } = props;
+
+  const draggingRef = useRef(false);
+  const BLOCK_MS = 350;
+
   return (
     <Reorder.Item
       value={item}
       id={item.id}
       as="div"
       drag="y"
-      onDragStart={onDragStart}
-      onDragEnd={onDragEnd}
+      onDragStart={e => {
+        draggingRef.current = true;
+        onDragStart?.(e);
+      }}
+      onDragEnd={e => {
+        draggingRef.current = false;
+
+        if (dragBlockUntilRef) dragBlockUntilRef.current = performance.now() + BLOCK_MS;
+        onDragEnd?.(e);
+      }}
       whileDrag={{ scale: 1.02 }}
-      style={{ touchAction: 'none' }}
+      style={{
+        touchAction: 'none',
+        WebkitUserSelect: 'none',
+        userSelect: 'none',
+        WebkitTouchCallout: 'none',
+        WebkitTapHighlightColor: 'transparent',
+      }}
+      onPointerUpCapture={e => {
+        if (draggingRef.current) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
+      onClickCapture={e => {
+        if (draggingRef.current) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
       dragElastic={0.08}
       dragMomentum={false}
       transition={{ type: 'spring', stiffness: 500, damping: 40, mass: 0.6 }}
@@ -166,6 +219,8 @@ export const AddLocation = ({ onClose }) => {
     updateFunction: updateProfile,
     setData: setProfile,
   } = useProfile();
+
+  const dragBlockUntilRef = useRef(0);
 
   const [reorderList, setReorderList] = useState([]);
 
@@ -309,18 +364,56 @@ export const AddLocation = ({ onClose }) => {
     [locations]
   );
 
+  useEffect(() => {
+    const setVh = () => {
+      const vh = window.visualViewport?.height || window.innerHeight;
+      document.documentElement.style.setProperty('--app-vh', `${vh}px`);
+    };
+    setVh();
+    window.addEventListener('resize', setVh);
+    window.visualViewport?.addEventListener('resize', setVh);
+    return () => {
+      window.removeEventListener('resize', setVh);
+      window.visualViewport?.removeEventListener('resize', setVh);
+    };
+  }, []);
+
   return (
     <>
       {(isLoading || isReordering) && <LoaderComponent />}
-      <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
+      <div
+        style={{
+          overflowY: 'auto',
+          height: 'var(--app-vh, 100dvh)',
+          paddingBottom: px(30),
+          position: 'relative',
+          WebkitOverflowScrolling: 'touch',
+        }}
+      >
+        <div
+          aria-hidden
+          style={{
+            position: 'absolute',
+            top: 0,
+            right: 0,
+            bottom: 0,
+            width: px(24),
+            pointerEvents: 'auto',
+            touchAction: 'pan-y',
+            WebkitTapHighlightColor: 'transparent',
+          }}
+        />
+
         <p className="mb-[20px] text-center" style={{ paddingTop: px(5), marginBottom: px(30) }}>
           Предложения
         </p>
+
         <div className="container">
           <p style={{ fontSize: px(32), lineHeight: px(43) }}>Создать локацию</p>
           <p style={{ fontSize: px(15), lineHeight: px(20), marginBottom: px(48) }}>
             Добавляйте водоемы, объекты, места отдыха и структуру для бронирования
           </p>
+
           <div style={{ marginBottom: px(10) }}>
             <StyledInput
               value={locationTitle}
@@ -343,6 +436,7 @@ export const AddLocation = ({ onClose }) => {
                   if (onClose) onClose();
                 }}
                 onVisibilityChange={handleVisibilityChange}
+                dragBlockUntilRef={dragBlockUntilRef}
               />
             </div>
           ))}
@@ -368,6 +462,7 @@ export const AddLocation = ({ onClose }) => {
                 onDragStart={onItemDragStart}
                 onDragEnd={onItemDragEnd}
                 onVisibilityChange={handleVisibilityChange}
+                dragBlockUntilRef={dragBlockUntilRef}
               />
             ))}
           </Reorder.Group>
