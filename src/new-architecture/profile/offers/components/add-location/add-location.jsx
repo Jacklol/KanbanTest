@@ -24,12 +24,11 @@ const LocationButton = memo(function LocationButton({
   dispatch,
   setProfile,
   locations,
-  dragBlockUntil,
+  onVisibilityChange,
 }) {
   const inputRef = useRef(null);
   const [isEdit, setIsEdit] = useState(false);
   const [inputValue, setInputValue] = useState(item.name);
-  const pressStartAtRef = useRef(0);
 
   useEffect(() => {
     if (isEdit) inputRef.current?.focus();
@@ -45,6 +44,11 @@ const LocationButton = memo(function LocationButton({
           : loc
       ),
     });
+
+    if (typeof isVisible === 'boolean' && onVisibilityChange) {
+      onVisibilityChange(item.id, isVisible);
+    }
+
     await dispatch(
       editLocation({
         name: inputValue,
@@ -53,18 +57,6 @@ const LocationButton = memo(function LocationButton({
         custmId: item.custmId,
       })
     );
-  };
-
-  const markPressStart = () => {
-    pressStartAtRef.current = Date.now();
-  };
-
-  const handleCardClick = () => {
-    const now = Date.now();
-    if (now < dragBlockUntil) return;
-    if (isEdit) return;
-    const duration = now - (pressStartAtRef.current || now);
-    if (duration <= 220) onClick();
   };
 
   return (
@@ -87,17 +79,12 @@ const LocationButton = memo(function LocationButton({
       <input
         ref={inputRef}
         autoFocus={isEdit}
-        style={{
-          all: 'unset',
-          height: px(60),
-          paddingLeft: px(18),
-        }}
+        style={{ all: 'unset', height: px(60), paddingLeft: px(18) }}
         value={inputValue}
         readOnly={!isEdit}
-        onPointerDown={markPressStart}
-        onMouseDown={markPressStart}
-        onTouchStart={markPressStart}
-        onClick={handleCardClick}
+        onClick={() => {
+          if (!isEdit) onClick();
+        }}
         onBlur={() => {
           setIsEdit(false);
           handleSubmitEdit();
@@ -173,8 +160,6 @@ export const AddLocation = ({ onClose }) => {
   const [isReordering, setIsReordering] = useState(false);
 
   const [locationTitle, setLocationTitle] = useState('');
-  const [dragBlockUntil, setDragBlockUntil] = useState(0);
-
   const dispatch = useDispatch();
   const {
     data: { locations, object },
@@ -183,6 +168,7 @@ export const AddLocation = ({ onClose }) => {
   } = useProfile();
 
   const [reorderList, setReorderList] = useState([]);
+
   const beforeDragOrderRef = useRef([]);
   const isDraggingRef = useRef(false);
   const prevAllLocationsRef = useRef([]);
@@ -216,21 +202,23 @@ export const AddLocation = ({ onClose }) => {
     return () => document.documentElement.classList.remove('lock');
   }, []);
 
-  const orderedLocations = useMemo(() => {
-    const base = (locations || []).some(l => !l.isVisible)
-      ? locations || []
-      : (locations || []).filter(item => item.isVisible);
-    return base.slice().sort((a, b) => a.custmId - b.custmId);
-  }, [locations]);
+  const visibleOrdered = useMemo(
+    () =>
+      (locations || [])
+        .filter(item => item.isVisible)
+        .slice()
+        .sort((a, b) => a.custmId - b.custmId),
+    [locations]
+  );
 
   const lockedItems = useMemo(
-    () => orderedLocations.filter(i => LOCKED_NAMES.includes(i.name)).slice(0, 2),
-    [orderedLocations]
+    () => visibleOrdered.filter(i => LOCKED_NAMES.includes(i.name)).slice(0, 2),
+    [visibleOrdered]
   );
 
   const reorderableOrdered = useMemo(
-    () => orderedLocations.filter(i => !LOCKED_NAMES.includes(i.name)),
-    [orderedLocations]
+    () => visibleOrdered.filter(i => !LOCKED_NAMES.includes(i.name)),
+    [visibleOrdered]
   );
 
   useEffect(() => {
@@ -303,15 +291,17 @@ export const AddLocation = ({ onClose }) => {
   const onItemDragStart = () => {
     isDraggingRef.current = true;
     beforeDragOrderRef.current = (reorderList || []).map(l => l.id);
-    setDragBlockUntil(Date.now() + 60 * 1000);
   };
 
   const onItemDragEnd = async () => {
     isDraggingRef.current = false;
     await persistNewOrder(reorderList);
-    const now = Date.now();
-    setDragBlockUntil(now + 350);
-    setTimeout(() => setDragBlockUntil(0), 400);
+  };
+
+  const handleVisibilityChange = (id, nextIsVisible) => {
+    if (!nextIsVisible) {
+      setReorderList(prev => prev.filter(l => l.id !== id));
+    }
   };
 
   const hiddenLocations = useMemo(
@@ -348,8 +338,11 @@ export const AddLocation = ({ onClose }) => {
                 locations={locations}
                 setProfile={setProfile}
                 dispatch={dispatch}
-                onClick={() => handleButtonClick(item)}
-                dragBlockUntil={dragBlockUntil}
+                onClick={() => {
+                  setProfile({ selectedLocationId: item?.id });
+                  if (onClose) onClose();
+                }}
+                onVisibilityChange={handleVisibilityChange}
               />
             </div>
           ))}
@@ -368,10 +361,13 @@ export const AddLocation = ({ onClose }) => {
                 locations={locations}
                 setProfile={setProfile}
                 dispatch={dispatch}
-                onClick={() => handleButtonClick(item)}
+                onClick={() => {
+                  setProfile({ selectedLocationId: item?.id });
+                  if (onClose) onClose();
+                }}
                 onDragStart={onItemDragStart}
                 onDragEnd={onItemDragEnd}
-                dragBlockUntil={dragBlockUntil}
+                onVisibilityChange={handleVisibilityChange}
               />
             ))}
           </Reorder.Group>
