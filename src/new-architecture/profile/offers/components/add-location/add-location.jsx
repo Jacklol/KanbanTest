@@ -24,10 +24,12 @@ const LocationButton = memo(function LocationButton({
   dispatch,
   setProfile,
   locations,
+  dragBlockUntil,
 }) {
   const inputRef = useRef(null);
   const [isEdit, setIsEdit] = useState(false);
   const [inputValue, setInputValue] = useState(item.name);
+  const pressStartAtRef = useRef(0);
 
   useEffect(() => {
     if (isEdit) inputRef.current?.focus();
@@ -51,6 +53,18 @@ const LocationButton = memo(function LocationButton({
         custmId: item.custmId,
       })
     );
+  };
+
+  const markPressStart = () => {
+    pressStartAtRef.current = Date.now();
+  };
+
+  const handleCardClick = () => {
+    const now = Date.now();
+    if (now < dragBlockUntil) return;
+    if (isEdit) return;
+    const duration = now - (pressStartAtRef.current || now);
+    if (duration <= 220) onClick();
   };
 
   return (
@@ -80,9 +94,10 @@ const LocationButton = memo(function LocationButton({
         }}
         value={inputValue}
         readOnly={!isEdit}
-        onClick={() => {
-          if (!isEdit) onClick();
-        }}
+        onPointerDown={markPressStart}
+        onMouseDown={markPressStart}
+        onTouchStart={markPressStart}
+        onClick={handleCardClick}
         onBlur={() => {
           setIsEdit(false);
           handleSubmitEdit();
@@ -158,6 +173,8 @@ export const AddLocation = ({ onClose }) => {
   const [isReordering, setIsReordering] = useState(false);
 
   const [locationTitle, setLocationTitle] = useState('');
+  const [dragBlockUntil, setDragBlockUntil] = useState(0);
+
   const dispatch = useDispatch();
   const {
     data: { locations, object },
@@ -166,7 +183,6 @@ export const AddLocation = ({ onClose }) => {
   } = useProfile();
 
   const [reorderList, setReorderList] = useState([]);
-
   const beforeDragOrderRef = useRef([]);
   const isDraggingRef = useRef(false);
   const prevAllLocationsRef = useRef([]);
@@ -287,11 +303,15 @@ export const AddLocation = ({ onClose }) => {
   const onItemDragStart = () => {
     isDraggingRef.current = true;
     beforeDragOrderRef.current = (reorderList || []).map(l => l.id);
+    setDragBlockUntil(Date.now() + 60 * 1000);
   };
 
   const onItemDragEnd = async () => {
     isDraggingRef.current = false;
     await persistNewOrder(reorderList);
+    const now = Date.now();
+    setDragBlockUntil(now + 350);
+    setTimeout(() => setDragBlockUntil(0), 400);
   };
 
   const hiddenLocations = useMemo(
@@ -329,6 +349,7 @@ export const AddLocation = ({ onClose }) => {
                 setProfile={setProfile}
                 dispatch={dispatch}
                 onClick={() => handleButtonClick(item)}
+                dragBlockUntil={dragBlockUntil}
               />
             </div>
           ))}
@@ -350,6 +371,7 @@ export const AddLocation = ({ onClose }) => {
                 onClick={() => handleButtonClick(item)}
                 onDragStart={onItemDragStart}
                 onDragEnd={onItemDragEnd}
+                dragBlockUntil={dragBlockUntil}
               />
             ))}
           </Reorder.Group>
