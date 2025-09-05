@@ -7,7 +7,6 @@ type ExpandableTextProps = {
   as?: keyof JSX.IntrinsicElements;
   className?: string;
   style?: React.CSSProperties;
-  buttonWrapperClassName?: string;
   buttonClassName?: string;
   moreLabel?: string;
   lessLabel?: string;
@@ -31,10 +30,10 @@ const ExpandableText: React.FC<ExpandableTextProps> = ({
   const ref = useRef<HTMLElement | null>(null);
   const [expanded, setExpanded] = useState(false);
   const [clamped, setClamped] = useState(false);
+  const wasClampedRef = useRef(false);
 
   const collapsedStyles = useMemo<React.CSSProperties>(() => {
     if (expanded) return {};
-
     return {
       display: '-webkit-box',
       WebkitBoxOrient: 'vertical' as any,
@@ -45,20 +44,15 @@ const ExpandableText: React.FC<ExpandableTextProps> = ({
 
   const measure = () => {
     const el = ref.current;
-    if (!el) return;
-    if (expanded) {
-      setClamped(true);
-      return;
-    }
-
-    setClamped(el.scrollHeight > el.clientHeight + 1);
+    if (!el || expanded) return;
+    const isClamped = el.scrollHeight > el.clientHeight + 1;
+    setClamped(isClamped);
+    wasClampedRef.current = isClamped;
   };
 
   useEffect(() => {
-    const id = setTimeout(() => {
-      measure();
-    }, 0);
-    return () => clearTimeout(id);
+    const id = requestAnimationFrame(measure);
+    return () => cancelAnimationFrame(id);
   }, [text, lines, expanded]);
 
   useEffect(() => {
@@ -66,7 +60,6 @@ const ExpandableText: React.FC<ExpandableTextProps> = ({
     if (!el) return;
     const onResize = () => measure();
     window.addEventListener('resize', onResize);
-
     let ro: ResizeObserver | null = null;
     if (typeof ResizeObserver !== 'undefined') {
       ro = new ResizeObserver(() => measure());
@@ -80,15 +73,31 @@ const ExpandableText: React.FC<ExpandableTextProps> = ({
 
   return (
     <div style={{ position: 'relative' }}>
-      <Element
-        ref={ref}
-        className={className}
-        style={{ fontWeight: weight, ...(style || {}), ...collapsedStyles }}
-      >
-        {text}
-      </Element>
+      {expanded ? (
+        <Element
+          key="expanded"
+          className={className}
+          style={{
+            fontWeight: weight,
+            ...(style || {}),
+            display: 'block',
+            overflow: 'visible',
+          }}
+        >
+          {text}
+        </Element>
+      ) : (
+        <Element
+          key="collapsed"
+          ref={ref}
+          className={className}
+          style={{ fontWeight: weight, ...(style || {}), ...collapsedStyles }}
+        >
+          {text}
+        </Element>
+      )}
 
-      {clamped && !expanded && (
+      {!expanded && clamped && (
         <button
           type="button"
           onClick={() => setExpanded(true)}
@@ -97,6 +106,7 @@ const ExpandableText: React.FC<ExpandableTextProps> = ({
             position: 'absolute',
             right: 0,
             bottom: 0,
+            zIndex: 1,
             background: overlayBg,
             padding: '0 6px',
             border: 'none',
@@ -116,7 +126,7 @@ const ExpandableText: React.FC<ExpandableTextProps> = ({
         </button>
       )}
 
-      {clamped && expanded && (
+      {expanded && (clamped || wasClampedRef.current) && (
         <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: px(-50) }}>
           <button
             type="button"
