@@ -88,11 +88,11 @@ const ExpandableText: React.FC<ExpandableTextProps> = ({
         {text}
       </Element>
 
-      {clamped && (
+      {clamped && !expanded && (
         <button
           type="button"
-          onClick={() => setExpanded(v => !v)}
-          className={buttonClassName || 'text-[#0A84FE] font-normal'}
+          onClick={() => setExpanded(true)}
+          className={buttonClassName || 'font-normal'}
           style={{
             position: 'absolute',
             right: 0,
@@ -103,21 +103,38 @@ const ExpandableText: React.FC<ExpandableTextProps> = ({
             borderRadius: 4,
             cursor: 'pointer',
             whiteSpace: 'nowrap',
-            transform: 'translateY(12%)',
-            fontSize: px(20),
+            fontSize: px(16),
             lineHeight: px(26),
-            marginBottom: px(3),
+            marginBottom: px(0),
             color: '#000',
           }}
+          aria-label={moreLabel}
         >
-          {expanded ? (
-            <span className="underline">{lessLabel}</span>
-          ) : (
-            <>
-              … <span className="underline">{moreLabel}</span>
-            </>
-          )}
+          <>
+            … <span className="underline">{moreLabel}</span>
+          </>
         </button>
+      )}
+
+      {clamped && expanded && (
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: px(-50) }}>
+          <button
+            type="button"
+            onClick={() => setExpanded(false)}
+            className={buttonClassName || 'font-normal'}
+            style={{
+              background: 'transparent',
+              border: 'none',
+              cursor: 'pointer',
+              color: '#000',
+              fontSize: px(16),
+              lineHeight: px(26),
+            }}
+            aria-label={lessLabel}
+          >
+            <span className="underline">{lessLabel}</span>
+          </button>
+        </div>
       )}
     </div>
   );
