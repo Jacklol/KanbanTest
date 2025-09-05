@@ -1,6 +1,6 @@
 import { getCompetitionCabinet } from '@actions/competition/thunks';
 import { addFavourites, deleteFavourites, getFavourites } from '@actions/favourites';
-import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
+import { ExpandableText, Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
 import { StateContext } from '@components/state-provider';
 import { px } from '@constants/Px';
 import { Map, YMaps } from '@pbe/react-yandex-maps';
@@ -234,21 +234,22 @@ export const CompetitionPage = () => {
                           Описание
                         </p>
                       )}
-                      {cabinet?.description && (
-                        <p
-                          className="break-words"
-                          style={{
-                            marginBottom: px(27),
-                            fontSize: px(20),
-                            lineHeight: px(26),
-                            fontWeight: 400,
-                            whiteSpace: 'pre-wrap',
-                          }}
-                          dangerouslySetInnerHTML={{
-                            __html: cabinet?.description.replace('\n', '&#10;'),
-                          }}
-                        />
-                      )}
+
+                      <ExpandableText
+                        lines={15}
+                        text={cabinet?.description || ''}
+                        style={{
+                          fontSize: px(20),
+                          lineHeight: px(26),
+                          whiteSpace: 'pre-wrap',
+                          marginBottom: px(27),
+                          fontWeight: 300,
+                        }}
+                        buttonWrapperClassName="flex justify-center"
+                        buttonClassName="text-black font-normal"
+                        moreLabel="Далее"
+                        lessLabel="Свернуть"
+                      />
                     </div>
                   ),
                 },
