@@ -404,6 +404,7 @@ export const ObjectPage = () => {
                               marginBottom: px(27),
                               fontWeight: 300,
                             }}
+                            overlayBg="#fff"
                             buttonWrapperClassName="flex justify-center"
                             buttonClassName="text-black font-normal"
                             moreLabel="Далее"

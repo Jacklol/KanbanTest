@@ -12,6 +12,8 @@ type ExpandableTextProps = {
   lessLabel?: string;
   weight?: React.CSSProperties['fontWeight'];
   overlayBg?: string;
+  overlayClassName?: string;
+  overlayStyle?: React.CSSProperties;
 };
 
 const ExpandableText: React.FC<ExpandableTextProps> = ({
@@ -24,7 +26,9 @@ const ExpandableText: React.FC<ExpandableTextProps> = ({
   moreLabel = 'Далее',
   lessLabel = 'Свернуть',
   weight = 300,
-  overlayBg = '#fff',
+  overlayBg,
+  overlayClassName,
+  overlayStyle,
 }) => {
   const Element = as as any;
   const ref = useRef<HTMLElement | null>(null);
@@ -77,12 +81,7 @@ const ExpandableText: React.FC<ExpandableTextProps> = ({
         <Element
           key="expanded"
           className={className}
-          style={{
-            fontWeight: weight,
-            ...(style || {}),
-            display: 'block',
-            overflow: 'visible',
-          }}
+          style={{ fontWeight: weight, ...(style || {}), display: 'block', overflow: 'visible' }}
         >
           {text}
         </Element>
@@ -101,13 +100,12 @@ const ExpandableText: React.FC<ExpandableTextProps> = ({
         <button
           type="button"
           onClick={() => setExpanded(true)}
-          className={buttonClassName || 'font-normal'}
+          className={`${overlayClassName ?? ''} ${buttonClassName || 'font-normal'}`}
           style={{
             position: 'absolute',
             right: 0,
             bottom: 0,
-            zIndex: 1,
-            background: overlayBg,
+            zIndex: 2,
             padding: '0 6px',
             border: 'none',
             borderRadius: 4,
@@ -116,7 +114,8 @@ const ExpandableText: React.FC<ExpandableTextProps> = ({
             fontSize: px(16),
             lineHeight: px(26),
             marginBottom: px(0),
-            color: '#000',
+            ...(overlayBg ? { background: overlayBg } : {}),
+            ...(overlayStyle || {}),
           }}
           aria-label={moreLabel}
         >
@@ -127,7 +126,7 @@ const ExpandableText: React.FC<ExpandableTextProps> = ({
       )}
 
       {expanded && (clamped || wasClampedRef.current) && (
-        <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: px(-50) }}>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: px(-30) }}>
           <button
             type="button"
             onClick={() => setExpanded(false)}
@@ -136,9 +135,10 @@ const ExpandableText: React.FC<ExpandableTextProps> = ({
               background: 'transparent',
               border: 'none',
               cursor: 'pointer',
-              color: '#000',
               fontSize: px(16),
               lineHeight: px(26),
+              ...(overlayBg ? { background: overlayBg } : {}),
+              ...(overlayStyle || {}),
             }}
             aria-label={lessLabel}
           >

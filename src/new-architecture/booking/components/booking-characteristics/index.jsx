@@ -1,5 +1,5 @@
 import { COLORS } from '@colors';
-import { Slider } from '@components';
+import { ExpandableText, Slider } from '@components';
 import { TypesIcon } from '@types/TypesIcon';
 import { px } from '@utils';
 import { useMemo, useState } from 'react';
@@ -537,17 +537,21 @@ const BookingCharacteristics = ({
                   >
                     Описание
                   </p>
-                  <p
-                    className="container text-white"
+
+                  <ExpandableText
+                    lines={15}
+                    text={characteristics?.objectDescription}
                     style={{
-                      padding: 0,
-                      fontSize: px(15),
-                      lineHeight: px(18),
-                      fontWeight: 400,
+                      fontSize: px(20),
+                      lineHeight: px(26),
+                      whiteSpace: 'pre-wrap',
+                      color: '#fff',
                     }}
-                  >
-                    {characteristics?.objectDescription}
-                  </p>
+                    overlayBg="#051218"
+                    buttonClassName="text-white"
+                    moreLabel="Далее"
+                    lessLabel="Свернуть"
+                  />
                 </div>
               ) : null}
             </div>
