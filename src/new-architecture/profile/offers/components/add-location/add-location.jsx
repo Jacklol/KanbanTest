@@ -109,10 +109,15 @@ const LocationButton = memo(function LocationButton({
             if (e.key === 'Enter' || e.key === ' ') onClick();
           }}
           style={{
+            all: 'unset',
             height: px(60),
+            paddingLeft: px(18),
+            fontFamily: 'inherit',
+            fontSize: px(20),
+            lineHeight: px(20),
+            fontWeight: 400,
             display: 'flex',
             alignItems: 'center',
-            paddingLeft: px(18),
             WebkitUserSelect: 'none',
             userSelect: 'none',
             WebkitTouchCallout: 'none',
@@ -213,12 +218,6 @@ const ReorderLocationItem = memo(function ReorderLocationItem(props) {
         unlockGlobalScroll?.();
         onDragEnd?.(e);
       }}
-      onPointerUpCapture={e => {
-        if (draggingRef.current) {
-          e.preventDefault();
-          e.stopPropagation();
-        }
-      }}
       onClickCapture={e => {
         const blocked =
           draggingRef.current ||
@@ -230,7 +229,7 @@ const ReorderLocationItem = memo(function ReorderLocationItem(props) {
       }}
       onContextMenu={e => e.preventDefault()}
     >
-      <LocationButton {...props} dragBlockUntilRef={dragBlockUntilRef} />
+      <LocationButton {...props} />
     </Reorder.Item>
   );
 });

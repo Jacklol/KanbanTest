@@ -26,28 +26,35 @@ export const Dropdown = ({
   const [selectedValue, setSelectedValue] = useState(defaultValue);
 
   const onOpenChange = openValue => {
-    if (setOpen) {
-      setOpen(openValue);
-    } else {
-      setInternalOpen(openValue);
-    }
+    if (setOpen) setOpen(openValue);
+    else setInternalOpen(openValue);
   };
 
+  const orderedItems = useMemo(() => {
+    if (!Array.isArray(items) || items.length === 0) return [];
+    const clone = [...items];
+    clone.sort((a, b) => {
+      const av = typeof a?.value === 'number' ? a.value : Number(a?.value);
+      const bv = typeof b?.value === 'number' ? b.value : Number(b?.value);
+      const aIsNum = Number.isFinite(av);
+      const bIsNum = Number.isFinite(bv);
+      if (aIsNum && bIsNum) return av - bv;
+
+      return String(a?.value ?? '').localeCompare(String(b?.value ?? ''));
+    });
+    return clone;
+  }, [items]);
+
   const selectedItem = useMemo(
-    () => items?.find(i => i?.value === selectedValue),
-    [selectedValue, items]
+    () => orderedItems.find(i => i?.value === selectedValue),
+    [selectedValue, orderedItems]
   );
 
-  const filteredItems = useMemo(
-    () =>
-      items?.length > 0
-        ? items.filter(
-            i => i?.label !== selectedItem?.label && (i?.isVisible || i?.isVisible === undefined)
-          )
-        : [],
-    [items, selectedItem?.isVisible, selectedItem?.label]
-  );
-  // console.log('hello');
+  const filteredItems = useMemo(() => {
+    const visible = orderedItems.filter(i => i?.isVisible === undefined || i?.isVisible === true);
+    if (!selectedItem) return visible;
+    return visible.filter(i => i?.value !== selectedItem?.value);
+  }, [orderedItems, selectedItem]);
 
   useEffect(() => {
     setSelectedValue(defaultValue);
@@ -78,6 +85,7 @@ export const Dropdown = ({
           </div>
         ) : null}
       </div>
+
       {isOpen === true && filteredItems.length > 0 ? (
         <div
           className={`w-full ${light ? 'backdrop-blur-md' : null}`}
@@ -93,7 +101,7 @@ export const Dropdown = ({
         >
           {filteredItems.map(item => (
             <div
-              key={item?.label}
+              key={item?.id ?? item?.value ?? item?.label}
               aria-hidden
               className={`${
                 light ? 'border-[#ffffff80]' : 'border-black'
