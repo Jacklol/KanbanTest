@@ -14,7 +14,7 @@ export const GetDirectionsModal = ({ show, onClose, title, directions, contacts 
           marginBottom: px(39),
           marginTop: px(20),
         }}
-        className="line-clamp-2 text-center"
+        className="line-clamp-5 text-center"
       >
         {`${contacts?.country ? `${contacts?.country}, ` : ''}${
           contacts?.region ? `${contacts?.region} регион, ` : ''
