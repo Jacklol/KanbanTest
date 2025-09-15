@@ -18,6 +18,7 @@ import { profileByIdSelector, profileSelector } from '@/selectors/profile';
 import CustomAlert from './custom-alert';
 
 export const Menu = ({ activeObjectId }) => {
+  const [ssoToken, setSsoToken] = useState();
   const [penaltyModalOptions, setPenaltyModalOptions] = useState(false);
   const [isCantReservModal, setIsCantReservModal] = useState(false);
   const [apPressed, setApPressed] = useState(false);
@@ -39,12 +40,21 @@ export const Menu = ({ activeObjectId }) => {
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector
   );
 
+  useEffect(() => {
+    const fetchToken = async () => {
+      const { data } = await getAPToken({ userId: profile?.id });
+      setSsoToken(data?.ssoToken);
+    };
+    fetchToken();
+  }, []);
+
   const APRedirect = async () => {
     try {
-      const { data } = await getAPToken({ userId: profile?.id });
+      if (ssoToken) {
+        // eslint-disable-next-line no-console
+        console.log(`?token=${encodeURIComponent(ssoToken)}&externalCabinetId=${activeObjectId}`);
 
-      if (data?.ssoToken) {
-        const url = `https://console.booking.fishing/?token=${encodeURIComponent(data.ssoToken)}`;
+        const url = `https://console.booking.fishing/?token=${encodeURIComponent(ssoToken)}&externalCabinetId=${activeObjectId}`;
 
         window.open(url, '_blank', 'noopener,noreferrer');
       } else {
@@ -108,10 +118,11 @@ export const Menu = ({ activeObjectId }) => {
   };
 
   const isDisabledConsole =
-    activeType !== 'object' &&
-    activeType !== 'guide' &&
-    activeType !== 'competition' &&
-    activeType !== 'administeredObject';
+    !ssoToken ||
+    (activeType !== 'object' &&
+      activeType !== 'guide' &&
+      activeType !== 'competition' &&
+      activeType !== 'administeredObject');
 
   const isActiveId = useMemo(
     () => activeObjectId === 100_000_000 || activeObjectId === undefined,
