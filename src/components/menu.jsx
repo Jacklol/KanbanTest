@@ -52,7 +52,7 @@ export const Menu = ({ activeObjectId }) => {
     try {
       if (ssoToken) {
         // eslint-disable-next-line no-console
-        console.log(`?token=${encodeURIComponent(ssoToken)}&externalCabinetId=${activeObjectId}`);
+        console.log(`/?token=${encodeURIComponent(ssoToken)}&externalCabinetId=${activeObjectId}`);
 
         const url = `https://console.booking.fishing/?token=${encodeURIComponent(ssoToken)}&externalCabinetId=${activeObjectId}`;
 
