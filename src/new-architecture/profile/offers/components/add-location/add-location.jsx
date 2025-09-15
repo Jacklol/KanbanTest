@@ -1,4 +1,4 @@
-import { Reorder } from 'framer-motion';
+import { Reorder, useDragControls } from 'framer-motion';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useDispatch, useSelector } from 'react-redux';
@@ -24,12 +24,12 @@ const LocationButton = memo(function LocationButton({
   dispatch,
   setProfile,
   locations,
-  dragBlockUntil,
+  onVisibilityChange,
+  dragBlockUntilRef,
 }) {
   const inputRef = useRef(null);
   const [isEdit, setIsEdit] = useState(false);
   const [inputValue, setInputValue] = useState(item.name);
-  const pressStartAtRef = useRef(0);
 
   useEffect(() => {
     if (isEdit) inputRef.current?.focus();
@@ -45,6 +45,11 @@ const LocationButton = memo(function LocationButton({
           : loc
       ),
     });
+
+    if (typeof isVisible === 'boolean' && onVisibilityChange) {
+      onVisibilityChange(item.id, isVisible);
+    }
+
     await dispatch(
       editLocation({
         name: inputValue,
@@ -55,17 +60,8 @@ const LocationButton = memo(function LocationButton({
     );
   };
 
-  const markPressStart = () => {
-    pressStartAtRef.current = Date.now();
-  };
-
-  const handleCardClick = () => {
-    const now = Date.now();
-    if (now < dragBlockUntil) return;
-    if (isEdit) return;
-    const duration = now - (pressStartAtRef.current || now);
-    if (duration <= 220) onClick();
-  };
+  const clickBlocked = () =>
+    dragBlockUntilRef?.current && performance.now() < dragBlockUntilRef.current;
 
   return (
     <div
@@ -84,33 +80,65 @@ const LocationButton = memo(function LocationButton({
         cursor: 'grab',
       }}
     >
-      <input
-        ref={inputRef}
-        autoFocus={isEdit}
-        style={{
-          all: 'unset',
-          height: px(60),
-          paddingLeft: px(18),
-        }}
-        value={inputValue}
-        readOnly={!isEdit}
-        onPointerDown={markPressStart}
-        onMouseDown={markPressStart}
-        onTouchStart={markPressStart}
-        onClick={handleCardClick}
-        onBlur={() => {
-          setIsEdit(false);
-          handleSubmitEdit();
-        }}
-        placeholder="Название водоёма (пруда)"
-        onChange={e => setInputValue(e.target.value)}
-      />
+      {isEdit ? (
+        <input
+          ref={inputRef}
+          autoFocus
+          style={{ all: 'unset', height: px(60), paddingLeft: px(18) }}
+          value={inputValue}
+          onBlur={() => {
+            setIsEdit(false);
+            handleSubmitEdit();
+          }}
+          placeholder="Название водоёма (пруда)"
+          onChange={e => setInputValue(e.target.value)}
+        />
+      ) : (
+        <div
+          role="button"
+          tabIndex={0}
+          onClick={e => {
+            if (clickBlocked()) {
+              e.preventDefault();
+              e.stopPropagation();
+              return;
+            }
+            onClick();
+          }}
+          onKeyDown={e => {
+            if (e.key === 'Enter' || e.key === ' ') onClick();
+          }}
+          style={{
+            all: 'unset',
+            height: px(60),
+            paddingLeft: px(18),
+            fontFamily: 'inherit',
+            fontSize: px(20),
+            lineHeight: px(20),
+            fontWeight: 400,
+            display: 'flex',
+            alignItems: 'center',
+            WebkitUserSelect: 'none',
+            userSelect: 'none',
+            WebkitTouchCallout: 'none',
+            WebkitTapHighlightColor: 'transparent',
+            outline: 'none',
+          }}
+        >
+          {inputValue}
+        </div>
+      )}
 
       {!nonEditableFields.includes(item?.name) && (
         <>
           <button type="button" style={{ height: px(60) }} onPointerDown={e => e.stopPropagation()}>
             <Icon
               onClick={e => {
+                if (clickBlocked()) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  return;
+                }
                 e.stopPropagation();
                 flushSync(() => setIsEdit(true));
                 setTimeout(() => inputRef.current?.focus(), 0);
@@ -125,6 +153,11 @@ const LocationButton = memo(function LocationButton({
           <button
             onPointerDown={e => e.stopPropagation()}
             onClick={e => {
+              if (clickBlocked()) {
+                e.preventDefault();
+                e.stopPropagation();
+                return;
+              }
               e.stopPropagation();
               handleSubmitEdit(!item?.isVisible);
             }}
@@ -146,20 +179,55 @@ const LocationButton = memo(function LocationButton({
 });
 
 const ReorderLocationItem = memo(function ReorderLocationItem(props) {
-  const { item, onDragStart, onDragEnd } = props;
+  const { item, onDragStart, onDragEnd, lockGlobalScroll, unlockGlobalScroll, dragBlockUntilRef } =
+    props;
+
+  const controls = useDragControls();
+  const draggingRef = useRef(false);
+
   return (
     <Reorder.Item
       value={item}
       id={item.id}
       as="div"
       drag="y"
-      onDragStart={onDragStart}
-      onDragEnd={onDragEnd}
-      whileDrag={{ scale: 1.02 }}
-      style={{ touchAction: 'none' }}
+      dragControls={controls}
+      whileDrag={{ scale: 1.02, cursor: 'grabbing' }}
+      style={{
+        touchAction: 'none',
+        WebkitUserSelect: 'none',
+        userSelect: 'none',
+        WebkitTouchCallout: 'none',
+        WebkitTapHighlightColor: 'transparent',
+      }}
       dragElastic={0.08}
       dragMomentum={false}
       transition={{ type: 'spring', stiffness: 500, damping: 40, mass: 0.6 }}
+      onDragStart={e => {
+        draggingRef.current = true;
+        lockGlobalScroll?.();
+        onDragStart?.(e);
+      }}
+      onDragEnd={e => {
+        draggingRef.current = false;
+
+        if (dragBlockUntilRef) {
+          dragBlockUntilRef.current = performance.now() + 400;
+        }
+
+        unlockGlobalScroll?.();
+        onDragEnd?.(e);
+      }}
+      onClickCapture={e => {
+        const blocked =
+          draggingRef.current ||
+          (dragBlockUntilRef?.current && performance.now() < dragBlockUntilRef.current);
+        if (blocked) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
+      onContextMenu={e => e.preventDefault()}
     >
       <LocationButton {...props} />
     </Reorder.Item>
@@ -167,14 +235,88 @@ const ReorderLocationItem = memo(function ReorderLocationItem(props) {
 });
 
 export const AddLocation = ({ onClose }) => {
+  const scrollLockRef = useRef({
+    locked: false,
+    y: 0,
+    preventDefault: null,
+    preventKeys: null,
+    prev: {},
+  });
+
+  const lockGlobalScroll = () => {
+    if (scrollLockRef.current.locked) return;
+
+    const y = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+
+    const preventDefault = e => e.preventDefault();
+    const preventKeys = e => {
+      if (
+        e.key === 'ArrowUp' ||
+        e.key === 'ArrowDown' ||
+        e.key === 'PageUp' ||
+        e.key === 'PageDown' ||
+        e.key === 'Home' ||
+        e.key === 'End' ||
+        e.key === ' '
+      ) {
+        e.preventDefault();
+      }
+    };
+
+    scrollLockRef.current.y = y;
+    scrollLockRef.current.preventDefault = preventDefault;
+    scrollLockRef.current.preventKeys = preventKeys;
+    scrollLockRef.current.prev = {
+      bodyOverflow: document.body.style.overflow,
+      bodyPosition: document.body.style.position,
+      bodyTop: document.body.style.top,
+      bodyWidth: document.body.style.width,
+      htmlOverscroll: document.documentElement.style.overscrollBehavior,
+      htmlTouchAction: document.documentElement.style.touchAction,
+    };
+
+    document.documentElement.style.overscrollBehavior = 'none';
+    document.documentElement.style.touchAction = 'none';
+
+    document.body.style.overflow = 'hidden';
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${y}px`;
+    document.body.style.width = '100%';
+
+    window.addEventListener('touchmove', preventDefault, { passive: false });
+    window.addEventListener('wheel', preventDefault, { passive: false });
+    window.addEventListener('keydown', preventKeys, { passive: false });
+
+    scrollLockRef.current.locked = true;
+  };
+
+  const unlockGlobalScroll = () => {
+    if (!scrollLockRef.current.locked) return;
+
+    const { y, preventDefault, preventKeys, prev } = scrollLockRef.current;
+
+    window.removeEventListener('touchmove', preventDefault);
+    window.removeEventListener('wheel', preventDefault);
+    window.removeEventListener('keydown', preventKeys);
+
+    document.body.style.overflow = prev.bodyOverflow || '';
+    document.body.style.position = prev.bodyPosition || '';
+    document.body.style.top = prev.bodyTop || '';
+    document.body.style.width = prev.bodyWidth || '';
+    document.documentElement.style.overscrollBehavior = prev.htmlOverscroll || '';
+    document.documentElement.style.touchAction = prev.htmlTouchAction || '';
+
+    scrollLockRef.current.locked = false;
+
+    window.scrollTo(0, y || 0);
+  };
+
   const navigate = useNavigate();
   const auth = useSelector(authSelector);
   const [isLoading, setIsLoading] = useState(false);
   const [isReordering, setIsReordering] = useState(false);
 
   const [locationTitle, setLocationTitle] = useState('');
-  const [dragBlockUntil, setDragBlockUntil] = useState(0);
-
   const dispatch = useDispatch();
   const {
     data: { locations, object },
@@ -182,7 +324,10 @@ export const AddLocation = ({ onClose }) => {
     setData: setProfile,
   } = useProfile();
 
+  const dragBlockUntilRef = useRef(0);
+
   const [reorderList, setReorderList] = useState([]);
+
   const beforeDragOrderRef = useRef([]);
   const isDraggingRef = useRef(false);
   const prevAllLocationsRef = useRef([]);
@@ -216,21 +361,23 @@ export const AddLocation = ({ onClose }) => {
     return () => document.documentElement.classList.remove('lock');
   }, []);
 
-  const orderedLocations = useMemo(() => {
-    const base = (locations || []).some(l => !l.isVisible)
-      ? locations || []
-      : (locations || []).filter(item => item.isVisible);
-    return base.slice().sort((a, b) => a.custmId - b.custmId);
-  }, [locations]);
+  const visibleOrdered = useMemo(
+    () =>
+      (locations || [])
+        .filter(item => item.isVisible)
+        .slice()
+        .sort((a, b) => a.custmId - b.custmId),
+    [locations]
+  );
 
   const lockedItems = useMemo(
-    () => orderedLocations.filter(i => LOCKED_NAMES.includes(i.name)).slice(0, 2),
-    [orderedLocations]
+    () => visibleOrdered.filter(i => LOCKED_NAMES.includes(i.name)).slice(0, 2),
+    [visibleOrdered]
   );
 
   const reorderableOrdered = useMemo(
-    () => orderedLocations.filter(i => !LOCKED_NAMES.includes(i.name)),
-    [orderedLocations]
+    () => visibleOrdered.filter(i => !LOCKED_NAMES.includes(i.name)),
+    [visibleOrdered]
   );
 
   useEffect(() => {
@@ -303,15 +450,17 @@ export const AddLocation = ({ onClose }) => {
   const onItemDragStart = () => {
     isDraggingRef.current = true;
     beforeDragOrderRef.current = (reorderList || []).map(l => l.id);
-    setDragBlockUntil(Date.now() + 60 * 1000);
   };
 
   const onItemDragEnd = async () => {
     isDraggingRef.current = false;
     await persistNewOrder(reorderList);
-    const now = Date.now();
-    setDragBlockUntil(now + 350);
-    setTimeout(() => setDragBlockUntil(0), 400);
+  };
+
+  const handleVisibilityChange = (id, nextIsVisible) => {
+    if (!nextIsVisible) {
+      setReorderList(prev => prev.filter(l => l.id !== id));
+    }
   };
 
   const hiddenLocations = useMemo(
@@ -322,7 +471,23 @@ export const AddLocation = ({ onClose }) => {
   return (
     <>
       {(isLoading || isReordering) && <LoaderComponent />}
-      <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
+      <div
+        style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30), position: 'relative' }}
+      >
+        <div
+          aria-hidden
+          style={{
+            position: 'absolute',
+            top: 0,
+            right: 0,
+            bottom: 0,
+            width: px(29),
+            paddingBottom: px(130),
+            pointerEvents: 'auto',
+            WebkitTapHighlightColor: 'transparent',
+          }}
+        />
+
         <p className="mb-[20px] text-center" style={{ paddingTop: px(5), marginBottom: px(30) }}>
           Предложения
         </p>
@@ -348,8 +513,12 @@ export const AddLocation = ({ onClose }) => {
                 locations={locations}
                 setProfile={setProfile}
                 dispatch={dispatch}
-                onClick={() => handleButtonClick(item)}
-                dragBlockUntil={dragBlockUntil}
+                onClick={() => {
+                  setProfile({ selectedLocationId: item?.id });
+                  if (onClose) onClose();
+                }}
+                onVisibilityChange={handleVisibilityChange}
+                dragBlockUntilRef={dragBlockUntilRef}
               />
             </div>
           ))}
@@ -368,10 +537,16 @@ export const AddLocation = ({ onClose }) => {
                 locations={locations}
                 setProfile={setProfile}
                 dispatch={dispatch}
-                onClick={() => handleButtonClick(item)}
+                onClick={() => {
+                  setProfile({ selectedLocationId: item?.id });
+                  if (onClose) onClose();
+                }}
                 onDragStart={onItemDragStart}
                 onDragEnd={onItemDragEnd}
-                dragBlockUntil={dragBlockUntil}
+                onVisibilityChange={handleVisibilityChange}
+                lockGlobalScroll={lockGlobalScroll}
+                unlockGlobalScroll={unlockGlobalScroll}
+                dragBlockUntilRef={dragBlockUntilRef}
               />
             ))}
           </Reorder.Group>

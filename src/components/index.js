@@ -15,6 +15,7 @@ export { CustomAlert } from './custom-alert';
 export { DateContainer } from './date-container';
 export { DatePicker } from './date-picker';
 export { DropdownList } from './dropdown-list';
+export { default as ExpandableText } from './expandable-text/index.tsx';
 export { FeedbackComponent } from './feedback-component';
 export { FeedbackStar } from './feedback-star';
 export { default as Footer } from './footer';

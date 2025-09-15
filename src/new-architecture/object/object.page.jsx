@@ -5,6 +5,7 @@ import { getObjectBlock, getObjectPenalty, surchargeReservation } from '@api/boo
 import { COLORS } from '@colors';
 import {
   CustomAlert,
+  ExpandableText,
   Header,
   LoaderComponent,
   Slider,
@@ -392,20 +393,23 @@ export const ObjectPage = () => {
                               Описание
                             </p>
                           )}
-                          {object?.description && (
-                            <p
-                              className="break-words"
-                              style={{
-                                marginBottom: px(27),
-                                fontSize: px(20),
-                                lineHeight: px(26),
-                                whiteSpace: 'pre-wrap',
-                              }}
-                              dangerouslySetInnerHTML={{
-                                __html: object?.description?.replace('\n', '&#10;'),
-                              }}
-                            />
-                          )}
+
+                          <ExpandableText
+                            lines={15}
+                            text={object?.description || ''}
+                            style={{
+                              fontSize: px(20),
+                              lineHeight: px(26),
+                              whiteSpace: 'pre-wrap',
+                              marginBottom: px(27),
+                              fontWeight: 300,
+                            }}
+                            overlayBg="#fff"
+                            buttonWrapperClassName="flex justify-center"
+                            buttonClassName="text-black font-normal"
+                            moreLabel="Далее"
+                            lessLabel="Свернуть"
+                          />
                         </div>
                       ),
                     },

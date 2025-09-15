@@ -7,7 +7,7 @@ build:
   stage: build
   image:
     name: gcr.io/kaniko-project/executor:debug
-    entrypoint: [""]
+    entrypoint: ['']
   before_script:
     - export COMMIT_HASH=$CI_COMMIT_SHA # Your current commit sha
   script:
@@ -25,9 +25,6 @@ build:
   # Пропускаем стадию, если не изменился Dockerfile или другие файлы
   only:
     - mainDev
-    
-    
-      
 
 # Блок для стадии deploy
 deploy:
@@ -36,7 +33,7 @@ deploy:
   stage: deploy
   image:
     name: bitnami/kubectl:latest
-    entrypoint: [""]
+    entrypoint: ['']
   script:
     - echo "IMAGE_TAG=${IMAGE_TAG}"
     - echo "COMMIT_HASH=${COMMIT_HASH}"
@@ -52,7 +49,7 @@ afterdeploy:
   stage: afterdeploy
   image:
     name: bitnami/kubectl:latest
-    entrypoint: [""]
+    entrypoint: ['']
   script:
     - >-
       if kubectl rollout status deployment/px-client-dev --timeout=120s; then
@@ -60,3 +57,6 @@ afterdeploy:
       else
         echo "Deployment failed!" && exit 1;
       fi
+  only:
+    - mainProd
+    - mainDev
