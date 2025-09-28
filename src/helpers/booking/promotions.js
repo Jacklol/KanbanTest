@@ -41,8 +41,8 @@ const getMaxPromotion = promotions => {
 
 const getMaxFromAllPromotions = locations => {
   const allPromotions = locations
-    ?.map(currentLocation => currentLocation.promotions)
-    .filter(currentPromotions => currentPromotions.length)
+    ?.map(currentLocation => currentLocation?.promotions)
+    .filter(currentPromotions => currentPromotions?.length)
     .map(currentPromotions => currentPromotions.flatMap(currentPromotion => currentPromotion.rates))
     .map(currentPromotionsData => getMaxPromotion(currentPromotionsData));
 

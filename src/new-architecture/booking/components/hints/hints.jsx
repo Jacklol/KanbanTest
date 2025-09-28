@@ -581,7 +581,12 @@ export const Hints = () => (
             }}
             className="flex items-start justify-start"
           >
-            <Icon type={TypesIcon.CALENDARTEN} viewBox="0 0 21 20" width={px(21)} height={px(20)} />
+            <Icon
+              type={TypesIcon.CALENDAR_TEN}
+              viewBox="0 0 21 20"
+              width={px(21)}
+              height={px(20)}
+            />
           </div>
           <p
             style={{

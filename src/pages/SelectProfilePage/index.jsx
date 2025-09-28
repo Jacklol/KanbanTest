@@ -77,7 +77,7 @@ const SelectProfile = () => {
         ?.concat(
           profile?.EventAdmin?.filter?.(item => item.eventAdminStatus === cabinetStatusTypes.ACTIVE)
             ?.filter(item => !events.map(ev => ev.id).includes(item.eventId))
-            ?.map(admin => ({ ...admin.event, type: profileTypes.ADMINISTERED_OBJECT }))
+            ?.map(admin => ({ ...admin, type: profileTypes.ADMINISTERED_OBJECT }))
         )
         ?.concat(events?.map(event => ({ ...event, type: profileTypes.OBJECT })))
         ?.concat(
