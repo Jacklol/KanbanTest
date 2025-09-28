@@ -54,7 +54,7 @@ const BlockTheAccountPage = () => {
         : eventObjectSelector
   );
 
-  const { timeZone, blockStartAt, blockEndsAt } = event;
+  const { timeZone, blockStartAt, blockEndsAt } = event || {};
 
   const date = toZonedTime(new Date(), timeZone);
   const hour = date?.getHours();
