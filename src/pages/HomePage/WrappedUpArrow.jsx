@@ -1,10 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { ScrollUpToTopArrow } from '@/components';
 
 const WrappedUpArrow = () => {
-  const prevScrollTop = useRef(0);
-
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
 
   const handleScrollToTop = () => {
@@ -16,19 +14,26 @@ const WrappedUpArrow = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const { scrollTop, scrollHeight } = document.documentElement;
-
-      prevScrollTop.current = scrollTop;
-
+      const el = document.scrollingElement || document.documentElement;
+      const { scrollTop, scrollHeight } = el;
       const scrollableHeight = scrollHeight - window.innerHeight;
-      setScrollActiveBottom(window.scrollY >= scrollableHeight - 800);
+      setScrollActiveBottom(scrollTop >= scrollableHeight - 800);
     };
-    window.addEventListener('scroll', handleScroll);
+
+    // run once on mount to set the initial state
+    handleScroll();
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
-    <ScrollUpToTopArrow scrollActive={scrollActiveBottom} handleScrollToTop={handleScrollToTop} />
+    <div
+      style={{ position: 'fixed', right: 16, bottom: 16, zIndex: 1000 }}
+      aria-hidden={!scrollActiveBottom}
+    >
+      <ScrollUpToTopArrow scrollActive={scrollActiveBottom} handleScrollToTop={handleScrollToTop} />
+    </div>
   );
 };
 

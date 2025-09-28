@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef, useState } from 'react';
+import { useContext, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
@@ -12,16 +12,15 @@ import { UserProfilePageMenuOptions, UserProfilePageOptions } from '../../consta
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { profileSelector } from '../../selectors/profile';
+import WrappedUpArrow from '../HomePage/WrappedUpArrow';
 
 const UserProfile = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const prevScrollTop = useRef(0);
 
   const profile = useSelector(profileSelector);
 
-  const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
   const { showSearch, setShowSearch, show, handleClose, handleShow } = useContext(StateContext);
 
   const handleScrollToTop = () => {
@@ -34,19 +33,6 @@ const UserProfile = () => {
   const navigateRoute = link => {
     navigate(`/${link}`, { state: { prevPath: pathname } });
   };
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const { scrollTop, scrollHeight } = document.documentElement;
-
-      prevScrollTop.current = scrollTop;
-
-      const scrollableHeight = scrollHeight - window.innerHeight;
-      setScrollActiveBottom(window.scrollY >= scrollableHeight - 800);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
