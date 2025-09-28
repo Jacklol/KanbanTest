@@ -1,5 +1,12 @@
 import { useEffect, useState } from 'react';
 
+// Ensure browser doesn't auto-restore scroll on SPA navigation (Safari/iOS may restore after first paint)
+if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
+  try {
+    window.history.scrollRestoration = 'manual';
+  } catch {}
+}
+
 import { ScrollUpToTopArrow } from '@/components';
 
 const WrappedUpArrow = () => {
@@ -13,18 +20,38 @@ const WrappedUpArrow = () => {
   };
 
   useEffect(() => {
-    const handleScroll = () => {
+    const onScroll = () => {
       const el = document.scrollingElement || document.documentElement;
       const { scrollTop, scrollHeight } = el;
       const scrollableHeight = scrollHeight - window.innerHeight;
+
       setScrollActiveBottom(scrollTop >= scrollableHeight - 800);
     };
 
-    // run once on mount to set the initial state
-    handleScroll();
+    const onResize = () => {
+      onScroll();
+    };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const update = () => {
+      onScroll();
+    };
+
+    onScroll();
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+    // When navigating with bfcache or after route change, Safari may adjust viewport after first paint
+    window.addEventListener('pageshow', update);
+    window.addEventListener('load', update, { once: true });
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('orientationchange', onResize);
+      window.removeEventListener('pageshow', update);
+      window.removeEventListener('load', update);
+    };
   }, []);
 
   return (

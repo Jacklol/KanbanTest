@@ -1,8 +1,9 @@
-import { useContext, useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { Icon, ImageLoaderModal, Modal } from '@/new-architecture/shared';
+import WrappedUpArrow from '@/pages/HomePage/WrappedUpArrow';
 
 import {
   deleteProfileAvatar,
@@ -10,13 +11,7 @@ import {
   getProfileById,
   profileAvatar,
 } from '../../actions/profile';
-import {
-  Footer,
-  Header,
-  LoaderComponent,
-  ScrollUpToTopArrow,
-  StyledAvatar,
-} from '../../components';
+import { Footer, Header, LoaderComponent, StyledAvatar } from '../../components';
 import { Banner } from '../../components/banner';
 import { StateContext } from '../../components/state-provider';
 import { addLeadingZeros } from '../../constants/Function';
@@ -218,7 +213,6 @@ export const ProfilePage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { pathname, hash } = useLocation();
-  const prevScrollTop = useRef(0);
   const activeType = useSelector(authActiveType);
   const activeId = useSelector(authActiveIdSelector);
   const [isLoading, setIsLoading] = useState(false);
@@ -226,30 +220,12 @@ export const ProfilePage = () => {
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector
   );
 
-  const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
   const { showSearch, setShowSearch, show, handleClose } = useContext(StateContext);
   const [showAvatarLoaderModal, setShowAvatarLoaderModal] = useState(false);
 
   const navigateRoute = link => {
     navigate(`/${link}`, { state: { prevPath: pathname } });
   };
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const { scrollTop, scrollHeight } = document.documentElement;
-      prevScrollTop.current = scrollTop;
-      const scrollableHeight = scrollHeight - window.innerHeight;
-
-      if (window.scrollY === 0) {
-        setScrollActiveBottom(false);
-        return;
-      }
-
-      setScrollActiveBottom(window.scrollY >= scrollableHeight - 800);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     if (hash.includes('#')) window.location.href = '#registration';
@@ -561,10 +537,7 @@ export const ProfilePage = () => {
             </div>
           )}
           <Footer />
-          <ScrollUpToTopArrow
-            scrollActive={scrollActiveBottom}
-            handleScrollToTop={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          />
+          <WrappedUpArrow />
         </main>
       </div>
     </>
