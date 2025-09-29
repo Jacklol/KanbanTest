@@ -9,50 +9,58 @@ build:
     name: gcr.io/kaniko-project/executor:debug
     entrypoint: ['']
   before_script:
-    - export COMMIT_HASH=$CI_COMMIT_SHA # Your current commit sha
+    - export COMMIT_HASH=$CI_COMMIT_SHA
   script:
     - echo "Building..."
     - mkdir -p /kaniko/.docker
-    - echo "{\"auths\":{\"${CI_REGISTRY}\":{\"auth\":\"$(printf "%s:%s" "${CI_REGISTRY_USER}" "${CI_REGISTRY_PASSWORD}" | base64 | tr -d '\n')\"}}}" > /kaniko/.docker/config.json
-    - >-
+    - echo "{\"auths\":{\"${CI_REGISTRY}\":{\"auth\":\"$(printf \"%s:%s\" \"${CI_REGISTRY_USER}\" \"${CI_REGISTRY_PASSWORD}\" | base64 | tr -d '\n')\"}}}" > /kaniko/.docker/config.json
+    - >
       /kaniko/executor
       --context "${CI_PROJECT_DIR}"
       --dockerfile "${CI_PROJECT_DIR}/dockerfile.prod"
       --destination "${CI_REGISTRY}/${CI_PROJECT_PATH}:${COMMIT_HASH}"
       --snapshot-mode=redo
       --single-snapshot
-
-  # Пропускаем стадию, если не изменился Dockerfile или другие файлы
   only:
-    - mainProd
+    - mainDev
 
-# Блок для стадии deploy
 deploy:
-  before_script:
-    - export COMMIT_HASH=$CI_COMMIT_SHA # Your current commit sha
   stage: deploy
   image:
-    name: bitnami/kubectl:latest
-    entrypoint: ['']
+    name: alpine:3.20
+    entrypoint: [ "" ]
+  variables:
+    NAMESPACE: default
+  before_script:
+    - export COMMIT_HASH=$CI_COMMIT_SHA
+    - apk add --no-cache curl ca-certificates
+    - curl -fsSL -o /usr/local/bin/kubectl "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl"
+    - chmod +x /usr/local/bin/kubectl
+    - kubectl version --client --output=yaml
   script:
     - echo "IMAGE_TAG=${IMAGE_TAG}"
     - echo "COMMIT_HASH=${COMMIT_HASH}"
-    - kubectl get pods -n dev
+    - kubectl get pods -n "${NAMESPACE}"
     - sed -i 's|IMAGE_TAG|'${COMMIT_HASH}'|g' px-client-prod.yaml
     - kubectl apply -f px-client-prod.yaml
-    - kubectl get pods
+    - kubectl get pods -n "${NAMESPACE}"
   only:
-    - mainProd
+    - mainDev
 
-# Блок для стадии afterdeploy
 afterdeploy:
   stage: afterdeploy
   image:
-    name: bitnami/kubectl:latest
-    entrypoint: ['']
+    name: alpine:3.20
+    entrypoint: [ "" ]
+  variables:
+    NAMESPACE: default
+  before_script:
+    - apk add --no-cache curl ca-certificates
+    - curl -fsSL -o /usr/local/bin/kubectl "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl"
+    - chmod +x /usr/local/bin/kubectl
   script:
-    - >-
-      if kubectl rollout status deployment/px-client --timeout=120s; then
+    - >
+      if kubectl rollout status deployment/px-client-dev -n "${NAMESPACE}" --timeout=120s; then
         echo "Deployment successful!";
       else
         echo "Deployment failed!" && exit 1;
