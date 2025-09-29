@@ -62,7 +62,7 @@ afterdeploy:
     - chmod +x /usr/local/bin/kubectl
   script:
     - >
-      if kubectl rollout status deployment/px-client-dev -n "${NAMESPACE}" --timeout=120s; then
+      if kubectl rollout status deployment/px-client -n "${NAMESPACE}" --timeout=120s; then
         echo "Deployment successful!";
       else
         echo "Deployment failed!" && exit 1;
