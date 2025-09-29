@@ -22,7 +22,7 @@ export const RulesAndConditionsModal = ({ onClose, isOpen }) => {
     fetch(
       `${
         import.meta.env.VITE_REACT_APP_API_ADMIN
-      }/api/content-pages?populate=deep&filters[title][$eq]=Terms and Сonditions of Use`
+      }/api/content-pages?populate=deep&filters[title][$eq]=Privacy`
     )
       .then(response => response.json())
       .then(d => {
