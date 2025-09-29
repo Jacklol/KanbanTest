@@ -74,11 +74,11 @@ const SelectProfile = () => {
             ?.filter(item => item.status === cabinetStatusTypes.ACTIVE)
             ?.map(admin => ({ ...admin.profile, type: profileTypes.ADMINISTERED_PROFILE }))
         )
-        ?.concat(
-          profile?.EventAdmin?.filter?.(item => item.eventAdminStatus === cabinetStatusTypes.ACTIVE)
-            ?.filter(item => !events.map(ev => ev.id).includes(item.eventId))
-            ?.map(admin => ({ ...admin, type: profileTypes.ADMINISTERED_OBJECT }))
-        )
+        // ?.concat(
+        //   profile?.EventAdmin?.filter?.(item => item.eventAdminStatus === cabinetStatusTypes.ACTIVE)
+        //     ?.filter(item => !events.map(ev => ev.id).includes(item.eventId))
+        //     ?.map(admin => ({ ...admin, type: profileTypes.ADMINISTERED_OBJECT }))
+        // )
         ?.concat(events?.map(event => ({ ...event, type: profileTypes.OBJECT })))
         ?.concat(
           competitions?.map(competition => ({ ...competition, type: profileTypes.COMPETITION }))
