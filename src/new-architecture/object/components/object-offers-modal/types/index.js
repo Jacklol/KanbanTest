@@ -187,7 +187,7 @@ export const typesOfAquaZones = [
   { label: AquaZoneLocalization.SEA_SPA, value: 'seaSpa' },
   { label: AquaZoneLocalization.WARM_POOL, value: 'wormPool' },
   { label: AquaZoneLocalization.USHAT, value: 'ushat' },
-  { label: AquaZoneLocalization.CHAN, value: 'chan' },
+  { label: AquaZoneLocalpization.CHAN, value: 'chan' },
 ];
 
 export const recreationalServices = [

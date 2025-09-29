@@ -17,14 +17,14 @@ build:
     - >-
       /kaniko/executor
       --context "${CI_PROJECT_DIR}"
-      --dockerfile "${CI_PROJECT_DIR}/dockerfile.dev"
+      --dockerfile "${CI_PROJECT_DIR}/dockerfile.prod"
       --destination "${CI_REGISTRY}/${CI_PROJECT_PATH}:${COMMIT_HASH}"
       --snapshot-mode=redo
       --single-snapshot
 
   # Пропускаем стадию, если не изменился Dockerfile или другие файлы
   only:
-    - mainDev
+    - mainProd
 
 # Блок для стадии deploy
 deploy:
@@ -38,11 +38,11 @@ deploy:
     - echo "IMAGE_TAG=${IMAGE_TAG}"
     - echo "COMMIT_HASH=${COMMIT_HASH}"
     - kubectl get pods -n dev
-    - sed -i 's|IMAGE_TAG|'${COMMIT_HASH}'|g' px-client-dev.yaml
-    - kubectl apply -f px-client-dev.yaml
+    - sed -i 's|IMAGE_TAG|'${COMMIT_HASH}'|g' px-client.yaml
+    - kubectl apply -f px-client.yaml
     - kubectl get pods -n dev
   only:
-    - mainDev
+    - mainProd
 
 # Блок для стадии afterdeploy
 afterdeploy:
