@@ -1,4 +1,4 @@
-import { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { useContext, useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
@@ -10,13 +10,7 @@ import {
   deleteGuideAttachment,
   getGuideCabinet as getGuideCabinetApi,
 } from '../../api/guide';
-import {
-  Footer,
-  Header,
-  LoaderComponent,
-  ScrollUpToTopArrow,
-  StyledAvatar,
-} from '../../components';
+import { Footer, Header, LoaderComponent, StyledAvatar } from '../../components';
 import { Banner } from '../../components/banner';
 import { DraggableModal } from '../../components/draggable-modal';
 import { StateContext } from '../../components/state-provider';
@@ -27,6 +21,7 @@ import { mapGuideToFields } from '../../new-architecture/profile/edit/components
 import { useProfile } from '../../new-architecture/profile/hooks';
 import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
+import WrappedUpArrow from '../HomePage/WrappedUpArrow';
 
 const removeAttachments = async (eventId, type) => {
   const {
@@ -45,8 +40,7 @@ const UserGuidePage = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const id = useSelector(authActiveIdSelector);
-  const prevScrollTop = useRef(0);
-  const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
+
   const { showSearch, setShowSearch, show, handleClose } = useContext(StateContext);
   const [showAvatarLoaderModal, setShowAvatarLoaderModal] = useState(false);
   const [showGalleryLoader, setShowGalleryLoader] = useState(false);
@@ -79,19 +73,6 @@ const UserGuidePage = () => {
   };
 
   const zeroId = addLeadingZeros(id);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const { scrollTop, scrollHeight } = document.documentElement;
-
-      prevScrollTop.current = scrollTop;
-
-      const scrollableHeight = scrollHeight - window.innerHeight;
-      setScrollActiveBottom(window.scrollY >= scrollableHeight - 800);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -351,10 +332,7 @@ const UserGuidePage = () => {
             <Banner />
           </div>
           <Footer />
-          <ScrollUpToTopArrow
-            scrollActive={scrollActiveBottom}
-            handleScrollToTop={handleScrollToTop}
-          />
+          <WrappedUpArrow />
         </main>
       </div>
     </>
