@@ -342,7 +342,7 @@ export const Access = ({ locationCategory }) => {
         </div>
 
         {locations &&
-          selectedLocation.allowanceSectionGroups
+          selectedLocation?.allowanceSectionGroups
             ?.slice()
             .sort((a, b) => a.id - b.id)
             .filter(item => item.sections.length > 0)

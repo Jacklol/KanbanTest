@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 
-// Ensure browser doesn't auto-restore scroll on SPA navigation (Safari/iOS may restore after first paint)
 if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
   try {
     window.history.scrollRestoration = 'manual';
@@ -21,9 +20,25 @@ const WrappedUpArrow = () => {
 
   useEffect(() => {
     const onScroll = () => {
-      const el = document.scrollingElement || document.documentElement;
-      const { scrollTop, scrollHeight } = el;
-      const scrollableHeight = scrollHeight - window.innerHeight;
+      const docEl = document.documentElement;
+      const body = document.body;
+
+      const scrollTop = window.pageYOffset || docEl.scrollTop || body.scrollTop || 0;
+
+      const viewportHeight = window.visualViewport
+        ? Math.round(window.visualViewport.height)
+        : window.innerHeight;
+
+      const scrollHeight = Math.max(
+        body.scrollHeight,
+        docEl.scrollHeight,
+        body.offsetHeight,
+        docEl.offsetHeight,
+        body.clientHeight,
+        docEl.clientHeight
+      );
+
+      const scrollableHeight = scrollHeight - viewportHeight;
 
       setScrollActiveBottom(scrollTop >= scrollableHeight - 800);
     };
@@ -41,24 +56,29 @@ const WrappedUpArrow = () => {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
     window.addEventListener('orientationchange', onResize);
-    // When navigating with bfcache or after route change, Safari may adjust viewport after first paint
     window.addEventListener('pageshow', update);
+    document.addEventListener('visibilitychange', update);
     window.addEventListener('load', update, { once: true });
+
+    let ro;
+    if ('ResizeObserver' in window) {
+      ro = new ResizeObserver(() => update());
+      ro.observe(document.documentElement);
+    }
 
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('orientationchange', onResize);
       window.removeEventListener('pageshow', update);
+      document.removeEventListener('visibilitychange', update);
       window.removeEventListener('load', update);
+      if (ro) ro.disconnect();
     };
   }, []);
 
   return (
-    <div
-      style={{ position: 'fixed', right: 16, bottom: 16, zIndex: 1000 }}
-      aria-hidden={!scrollActiveBottom}
-    >
+    <div aria-hidden={!scrollActiveBottom}>
       <ScrollUpToTopArrow scrollActive={scrollActiveBottom} handleScrollToTop={handleScrollToTop} />
     </div>
   );

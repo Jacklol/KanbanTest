@@ -1,5 +1,5 @@
 import { getObjectFeedback } from '@actions/event-review';
-import { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { useContext, useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
@@ -8,13 +8,7 @@ import { Icon, ImageLoaderModal, Modal } from '@/new-architecture/shared';
 import { getEvent } from '../../actions/event';
 import { addAttachment, deleteAttachment } from '../../api/attachment';
 import { getEvent as getEventApi } from '../../api/event';
-import {
-  Footer,
-  Header,
-  LoaderComponent,
-  ScrollUpToTopArrow,
-  StyledAvatar,
-} from '../../components';
+import { Footer, Header, LoaderComponent, StyledAvatar } from '../../components';
 import { Banner } from '../../components/banner';
 import { StateContext } from '../../components/state-provider';
 import { userObjectData } from '../../constants/Component/user-object';
@@ -23,6 +17,7 @@ import { mapObjectToFields } from '../../new-architecture/profile/edit/component
 import { useProfile } from '../../new-architecture/profile/hooks';
 import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveType } from '../../selectors/auth';
+import WrappedUpArrow from '../HomePage/WrappedUpArrow';
 
 const removeAttachments = async (eventId, type) => {
   const {
@@ -40,8 +35,7 @@ const UserObjectPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const prevScrollTop = useRef(0);
-  const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
+
   const { showSearch, setShowSearch, show, handleClose } = useContext(StateContext);
   const [showAvatarLoaderModal, setShowAvatarLoaderModal] = useState(false);
   const [showGalleryLoader, setShowGalleryLoader] = useState(false);
@@ -59,31 +53,11 @@ const UserObjectPage = () => {
     [JSON.stringify(fields?.attachments)]
   );
 
-  const handleScrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
-  };
-
   const navigateRoute = link => {
     navigate(`/${link}`, {
       state: { prevPath: pathname },
     });
   };
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const { scrollTop, scrollHeight } = document.documentElement;
-
-      prevScrollTop.current = scrollTop;
-
-      const scrollableHeight = scrollHeight - window.innerHeight;
-      setScrollActiveBottom(window.scrollY >= scrollableHeight - 800);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -98,7 +72,7 @@ const UserObjectPage = () => {
       {loading && <LoaderComponent />}
       {!show && <Header setShowSearch={setShowSearch} showSearch={showSearch} />}
 
-      <div>
+      <div style={{ minHeight: px(2000) }}>
         <Modal isOpen={show} onClose={handleClose}>
           <StyledAvatar index={1} data={object} />
         </Modal>
@@ -333,10 +307,7 @@ const UserObjectPage = () => {
             <Banner />
           </div>
           <Footer />
-          <ScrollUpToTopArrow
-            scrollActive={scrollActiveBottom}
-            handleScrollToTop={handleScrollToTop}
-          />
+          <WrappedUpArrow />
         </main>
       </div>
     </>

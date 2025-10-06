@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import { CircleButton, Icon, Modal } from '@/new-architecture/shared';
 
@@ -11,6 +11,8 @@ import { Access, AddLocation, FishingMenu, Price } from './components';
 
 export const OffersPage = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+
   const [showAddLocationModal, setShowAddLocationModal] = useState(false);
   const [showFishingMenuModal, setShowFishingMenuModal] = useState(false);
   const [showAccessMenuModal, setShowAccessMenuModal] = useState(false);
@@ -20,6 +22,14 @@ export const OffersPage = () => {
     data: { object },
     updateFunction: updateProfile,
   } = useProfile();
+
+  useEffect(() => {
+    const searchParams = new URLSearchParams(location.search);
+
+    if (searchParams.get('page') === 'access' && object) {
+      setShowAccessMenuModal(true);
+    }
+  }, [location.search, object]);
 
   return (
     <>
