@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 import { COLORS } from '@colors';
 import { checkBookingAvailability } from '@helpers/booking/checkBookingAvailability';
 import { authActiveType } from '@selectors/auth';
@@ -22,7 +23,7 @@ export const Menu = ({ activeObjectId }) => {
   const [penaltyModalOptions, setPenaltyModalOptions] = useState(false);
   const [isCantReservModal, setIsCantReservModal] = useState(false);
   const [apPressed, setApPressed] = useState(false);
-  const IPAD_AIR_MIN_WIDTH = 820; // CSS px (iPad Air portrait logical width)
+  const IPAD_AIR_MIN_WIDTH = 820;
   const [isBelowIpadAir, setIsBelowIpadAir] = useState(false);
 
   useEffect(() => {
@@ -41,17 +42,40 @@ export const Menu = ({ activeObjectId }) => {
   );
 
   useEffect(() => {
+    let isCancelled = false;
+    let intervalId;
+
     const fetchToken = async () => {
-      const { data } = await getAPToken({ userId: profile?.id });
-      setSsoToken(data?.ssoToken);
+      if (!profile?.id) return;
+      try {
+        const { data } = await getAPToken({ userId: profile.id });
+        if (!isCancelled) setSsoToken(data?.ssoToken);
+      } catch (err) {
+        console.error('Failed to refresh AP token', err);
+      }
     };
+
     fetchToken();
-  }, []);
+
+    intervalId = setInterval(fetchToken, 5 * 60 * 1000);
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        fetchToken();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    return () => {
+      isCancelled = true;
+      if (intervalId) clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, [profile?.id]);
 
   const APRedirect = async () => {
     try {
       if (ssoToken) {
-        // eslint-disable-next-line no-console
         console.log(`/?token=${encodeURIComponent(ssoToken)}&externalCabinetId=${activeObjectId}`);
 
         const url = `https://console.booking.fishing/?token=${encodeURIComponent(ssoToken)}&externalCabinetId=${activeObjectId}`;
