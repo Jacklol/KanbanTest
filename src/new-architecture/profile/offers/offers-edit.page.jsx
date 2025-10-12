@@ -424,7 +424,7 @@ export const OffersEditPage = () => {
           <CircleButton
             noFill
             icon={{
-              type: TypesIcon.PRICE,
+              type: TypesIcon.BLUE_PRICE,
               viewBox: '0 0 24 27',
               width: px(23.355),
               height: px(26.228),
