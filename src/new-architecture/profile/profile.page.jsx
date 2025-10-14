@@ -228,9 +228,15 @@ export const ProfilePage = () => {
   };
 
   useEffect(() => {
-    if (hash.includes('#')) window.location.href = '#registration';
-    else window.scrollTo(0, 0);
-  }, [pathname]);
+    if (hash === '#registration') {
+      const element = document.getElementById('registration');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [pathname, hash]);
 
   useEffect(() => {
     setIsLoading(true);

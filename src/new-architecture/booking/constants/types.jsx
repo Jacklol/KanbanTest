@@ -1232,13 +1232,24 @@ export const IconsTypes = [
     icon: (
       <div
         className="flex items-center justify-center"
-        style={{ width: px(30), height: px(30), borderRadius: px(15), backgroundColor: '#FE00FF' }}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          width: px(30),
+          paddingLeft: px(6),
+          paddingTop: px(5),
+          height: px(30),
+          borderRadius: px(15),
+          backgroundColor: '#FE00FF',
+          boxShadow: '0px 3px 6px rgba(0, 0, 0, 0.25)',
+        }}
       >
         <Icon
-          type={TypesIcon.INFO_CURSIVE}
-          width={px(12.672)}
-          height={px(19.136)}
-          viewBox="0 0 12.672 19.136"
+          type={TypesIcon.INFO_CURSIVE_WHITE}
+          viewBox="0 0 17 25"
+          width={px(17)}
+          height={px(25)}
         />
       </div>
     ),
