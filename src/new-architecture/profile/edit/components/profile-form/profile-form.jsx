@@ -25,6 +25,7 @@ import {
 
 export const ProfileForm = ({ profile }) => {
   const [fields, setFields] = useState();
+
   const [oldFields, setOldFields] = useState();
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
