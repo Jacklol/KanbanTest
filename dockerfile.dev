@@ -25,7 +25,7 @@ ENV VITE_REACT_APP_STATIC_URL=https://devapi.booking.fishing
 ENV VITE_REACT_APP_API_URL=https://devapi.booking.fishing/api
 ENV VITE_REACT_APP_SITE_URL=https://dev.booking.fishing
 ENV VITE_REACT_APP_API_ADMIN=https://devadmin.booking.fishing
-ENV VITE_REACT_APP_CONSOLE_URL=https://dev.console.booking.fishing
+ENV VITE_REACT_APP_CONSOLE_URL=https://devconsole.booking.fishing
 
 
 
