@@ -228,7 +228,7 @@ export const ProfilePage = () => {
   };
 
   useEffect(() => {
-    if (hash === '#registration') {
+    if (hash.includes('registration')) {
       const element = document.getElementById('registration');
       if (element) {
         element.scrollIntoView({ behavior: 'smooth', block: 'start', top: -20 });
