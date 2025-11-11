@@ -232,7 +232,7 @@ export const ProfilePage = () => {
     if (hash.includes('registration')) {
       const element = document.getElementById('registration');
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth', block: 'start', top: -20 });
+        element.scrollIntoView({ behavior: 'smooth', block: 'start', top: 0 });
       }
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
