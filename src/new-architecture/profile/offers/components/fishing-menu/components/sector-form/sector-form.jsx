@@ -4,7 +4,7 @@ import { Button } from '@components/button';
 import { alphabet, assistantData, sectorData } from '@constants/Component/date-picker';
 import { useEffect, useMemo, useState } from 'react';
 
-import { useDidMountEffect } from '../../../../../../hooks';
+// import { useDidMountEffect } from '../../../../../../hooks';
 import { Picker, Popup } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
 import { INITIAL_STATE } from '../../../../../constants';
@@ -54,10 +54,10 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
   }, [defaultSector]);
 
   // WARNING THIS FUNCTION IN DEV MODE RESET ALL FIELDS
-  useDidMountEffect(() => {
-    setCreation(true);
-    setSectorFields(INITIAL_STATE?.sectorFields);
-  }, [selectedLocationId]);
+  // useDidMountEffect(() => {
+  //   setCreation(true);
+  //   setSectorFields(INITIAL_STATE?.sectorFields);
+  // }, [selectedLocationId]);
 
   const numberArray = useMemo(() => numberStringToArray(number), [number]);
 

@@ -439,11 +439,18 @@ export const SectorSelection = () => {
             const { withNormValue, withoutNormValue, caughtValue, helpValue, cost } =
               parseTariffPrices(selectedPriceData);
 
-            const { sale: objectSale, isPromotion: isObjectPromotion } = getPromotionOrDiscount(
-              objectPromotion,
-              objectDiscount
-            );
-            setSaleData(prevState => ({ ...prevState, objectPromotion: isObjectPromotion }));
+            const {
+              sale: objectSale,
+              isPromotion: isObjectPromotion,
+              isDiscount: isObjectDiscount,
+            } = getPromotionOrDiscount(objectPromotion, objectDiscount);
+
+            setSaleData(prevState => ({
+              ...prevState,
+              objectPromotion: isObjectPromotion,
+              objectDiscount: isObjectDiscount,
+            }));
+
             const costWithSale = calculateResultTariffPrice(
               cost,
               counterDaysValue,

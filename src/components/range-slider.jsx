@@ -41,6 +41,13 @@ export const RangeSlider = ({
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  const getRelativeX = globalX => {
+    const rect = constraintsRef.current?.getBoundingClientRect?.();
+    if (!rect || !trackWidth) return 0;
+    const rx = globalX - rect.left;
+    return Math.max(0, Math.min(rx, trackWidth));
+  };
+
   return (
     <div className="range-slider__holder">
       <input type="hidden" name="slider" value={value} />
@@ -72,7 +79,8 @@ export const RangeSlider = ({
             animate={controls}
             dragMomentum={false}
             onDrag={(event, info) => {
-              const mapped = mapRange(info?.point?.x, 0, trackWidth, min, max);
+              const relativeX = getRelativeX(info?.point?.x ?? 0);
+              const mapped = mapRange(relativeX, 0, trackWidth, min, max);
               const newValue = Math.round(mapped < min ? min : mapped > max ? max : mapped);
               const returnedValue = free
                 ? newValue
@@ -85,7 +93,8 @@ export const RangeSlider = ({
               onChange?.(returnedValue);
             }}
             onDragEnd={(event, info) => {
-              const mapped = mapRange(info?.point?.x, 0, trackWidth, min, max);
+              const relativeX = getRelativeX(info?.point?.x ?? 0);
+              const mapped = mapRange(relativeX, 0, trackWidth, min, max);
               const newValue = Math.round(mapped < min ? min : mapped > max ? max : mapped);
 
               const closestMark = marks

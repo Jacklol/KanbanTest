@@ -37,10 +37,21 @@ const getTotalPrice = (
 };
 
 const getPromotionOrDiscount = (promotion, discount) => {
-  if (!promotion?.promotion) {
-    return { sale: discount, isPromotion: false };
+  if (!promotion?.promotion && !discount?.promotion) {
+    return { sale: discount, isPromotion: false, isDiscount: false };
   }
-  return { sale: promotion, isPromotion: true };
+  if (promotion?.promotion > 0)
+    return {
+      sale: promotion,
+      isPromotion: promotion?.promotion > 0,
+      isDiscount: discount?.promotion > 0,
+    };
+  if (discount?.promotion > 0)
+    return {
+      sale: discount,
+      isPromotion: promotion?.promotion > 0,
+      isDiscount: discount?.promotion > 0,
+    };
 };
 
 const getWeekendIntervals = (startDate, endDate, weekendDays) => {

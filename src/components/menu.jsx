@@ -78,7 +78,7 @@ export const Menu = ({ activeObjectId }) => {
       if (ssoToken) {
         console.log(`/?token=${encodeURIComponent(ssoToken)}&externalCabinetId=${activeObjectId}`);
 
-        const url = `https://console.booking.fishing/?token=${encodeURIComponent(ssoToken)}&externalCabinetId=${activeObjectId}`;
+        const url = `${import.meta.env.VITE_REACT_APP_CONSOLE_URL}/?token=${encodeURIComponent(ssoToken)}&externalCabinetId=${activeObjectId}`;
 
         window.open(url, '_blank', 'noopener,noreferrer');
       } else {
@@ -146,9 +146,7 @@ export const Menu = ({ activeObjectId }) => {
     (activeType !== 'object' &&
       activeType !== 'guide' &&
       activeType !== 'competition' &&
-      activeType !== 'administeredObject' &&
-      profile?.id !== 1);
-
+      activeType !== 'administeredObject');
   const isActiveId = useMemo(
     () => activeObjectId === 100_000_000 || activeObjectId === undefined,
     [activeObjectId]

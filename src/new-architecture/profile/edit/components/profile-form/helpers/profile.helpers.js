@@ -7,6 +7,9 @@ export const mapProfileToFields = profile => ({
   phone: profile?.phone ?? INITIAL_PROFILE_FIELDS?.phone,
   email: profile?.email ?? INITIAL_PROFILE_FIELDS?.email,
   country: profile?.country ?? INITIAL_PROFILE_FIELDS?.country,
+  district: profile?.district,
+  region: profile?.region,
+  birthDate: profile?.birthDate,
   town: profile?.town ?? INITIAL_PROFILE_FIELDS?.town,
   passportDetails: {
     passportNumber:
