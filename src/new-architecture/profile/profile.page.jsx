@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react';
+import { useCallback, useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
@@ -227,17 +227,55 @@ export const ProfilePage = () => {
     navigate(`/${link}`, { state: { prevPath: pathname } });
   };
 
+  const scrollToTop = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const scrollToRegistration = useCallback(() => {
+    let attempts = 0;
+    const step = () => {
+      const el = document.getElementById('registration');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
+        return;
+      }
+      if (attempts < 30) {
+        attempts += 1;
+        requestAnimationFrame(step);
+      }
+    };
+    requestAnimationFrame(step);
+  }, []);
+
   useEffect(() => {
     if (isLoading) return;
-    if (hash.includes('registration')) {
-      const element = document.getElementById('registration');
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth', block: 'start', top: 0 });
-      }
+    if (hash && hash.includes('registration')) {
+      scrollToRegistration();
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      scrollToTop();
     }
-  }, [pathname, hash, isLoading]);
+  }, [pathname, hash, isLoading, activeType, scrollToRegistration, scrollToTop]);
+
+  useEffect(() => {
+    const onClick = e => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      const href = a.getAttribute('href');
+      if (!href) return;
+      const url = new URL(href, window.location.href);
+      const samePath = url.pathname === window.location.pathname;
+      const toRegistration = url.hash && url.hash.includes('registration');
+      if (samePath && toRegistration) {
+        // Force scroll even if hash didn't change
+        // Don't prevent default: allow normal navigation history, but ensure scroll runs
+        setTimeout(() => {
+          if (!isLoading) scrollToRegistration();
+        }, 0);
+      }
+    };
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
+  }, [scrollToRegistration, isLoading]);
 
   useEffect(() => {
     setIsLoading(true);
