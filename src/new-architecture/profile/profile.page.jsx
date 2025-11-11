@@ -228,6 +228,7 @@ export const ProfilePage = () => {
   };
 
   useEffect(() => {
+    if (isLoading) return;
     if (hash.includes('registration')) {
       const element = document.getElementById('registration');
       if (element) {
@@ -236,7 +237,7 @@ export const ProfilePage = () => {
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  }, [pathname, hash]);
+  }, [pathname, hash, isLoading]);
 
   useEffect(() => {
     setIsLoading(true);
