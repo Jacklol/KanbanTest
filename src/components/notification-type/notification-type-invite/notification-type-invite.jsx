@@ -9,6 +9,7 @@ export const NotificationTypeInvite = ({ item }) => {
   const dispatch = useDispatch();
 
   const [showOkPopup, setShowOkPopup] = useState(false);
+  const [isAccepted, setIsAccepted] = useState(item?.isAccepted);
   const notificationMessage = useMemo(
     () => ({
       message: item?.body?.message || '',
@@ -37,11 +38,16 @@ export const NotificationTypeInvite = ({ item }) => {
         Для подтверждения нажмите на:
         <p
           aria-hidden
-          className={item?.isAccepted ? 'text-black' : 'cursor-pointer text-[#0A84FE] underline'}
+          className={
+            item?.isAccepted || isAccepted
+              ? 'text-black'
+              : 'cursor-pointer text-[#0A84FE] underline'
+          }
           onClick={async () => {
             // handleAcceptInvite(item?.additionalLink);
             await dispatch(acceptAdmins({ link: item?.additionalLink.slice(1) }));
             setShowOkPopup(true);
+            setIsAccepted(true);
           }}
           style={{ display: 'inline', marginLeft: px(5) }}
         >

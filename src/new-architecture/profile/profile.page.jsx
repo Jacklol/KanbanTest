@@ -231,7 +231,7 @@ export const ProfilePage = () => {
     if (hash === '#registration') {
       const element = document.getElementById('registration');
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        element.scrollIntoView({ behavior: 'smooth', block: 'start', top: -20 });
       }
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -465,7 +465,7 @@ export const ProfilePage = () => {
               className="relative flex flex-col items-start"
               style={{ paddingLeft: `${px(15)}`, paddingRight: `${px(15)}` }}
             >
-              <div id="registration" className="absolute" style={{ top: px(-60) }} />
+              <div id="registration" style={{ scrollMarginTop: px(60) }} />
               <div
                 className="w-full"
                 style={{

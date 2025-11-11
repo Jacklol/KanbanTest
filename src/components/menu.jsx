@@ -146,9 +146,7 @@ export const Menu = ({ activeObjectId }) => {
     (activeType !== 'object' &&
       activeType !== 'guide' &&
       activeType !== 'competition' &&
-      activeType !== 'administeredObject' &&
-      profile?.id !== 1);
-
+      activeType !== 'administeredObject');
   const isActiveId = useMemo(
     () => activeObjectId === 100_000_000 || activeObjectId === undefined,
     [activeObjectId]
