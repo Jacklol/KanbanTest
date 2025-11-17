@@ -31,9 +31,9 @@ ENV VITE_REACT_APP_SITE_URL=https://booking.fishing
 ENV VITE_REACT_APP_API_ADMIN=https://admin.booking.fishing
 ENV VITE_REACT_APP_CONSOLE_URL=https://console.booking.fishing
 ENV VITE_REACT_APP_PRODUCTION=true
-ENV VITE_APPLE_TOUCH_ICON=/apple-touch-icon.png
-ENV VITE_FAVICON_32=/favicon-32x32.png
-ENV VITE_FAVICON_16=/favicon-16x16.png
+ENV VITE_APPLE_TOUCH_ICON=/apple-touch-icon-prod.png
+ENV VITE_FAVICON_32=/favicon-32x32-prod.png
+ENV VITE_FAVICON_16=/favicon-16x16-prod.png
 
 
 ENV NODE_OPTIONS="--max_old_space_size=4096"
