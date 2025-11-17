@@ -93,10 +93,16 @@ export default defineConfig({
       manifest: {
         name: 'booking.fishing',
         short_name: 'booking.fishing',
-        icons: [
-          { src: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
-          { src: '/android-chrome-512x512.png', sizes: '512x512', type: 'image/png' },
-        ],
+        icons:
+          import.meta.env.VITE_REACT_APP_PRODUCTION === 'true'
+            ? [
+                { src: '/android-chrome-192x192-prod.png', sizes: '192x192', type: 'image/png' },
+                { src: '/android-chrome-512x512-prod.png', sizes: '512x512', type: 'image/png' },
+              ]
+            : [
+                { src: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
+                { src: '/android-chrome-512x512.png', sizes: '512x512', type: 'image/png' },
+              ],
         screenshots: [
           {
             src: '/mobile.png',
