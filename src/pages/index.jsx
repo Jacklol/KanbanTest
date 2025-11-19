@@ -40,7 +40,6 @@ const NotificationDevices = lazy(() => import('./Notification-devices'));
 const NotificationDevicesList = lazy(() => import('./NotificationDevicesList'));
 const NotificationPushCodes = lazy(() => import('./NotificationPushCodes'));
 const NotificationSendingTime = lazy(() => import('./NotificationSendingTime'));
-const NotificationsPage = lazy(() => import('./NotificationsPage'));
 const ObjectCreateFeedbackPage = lazy(() => import('./ObjectCreateFeedbackPage'));
 const ObjectNewsPage = lazy(() => import('./ObjectNewsPage'));
 const OfUsePage = lazy(() => import('./OfUsePage'));
@@ -54,7 +53,14 @@ const RssNewsPage = lazy(() => import('./RssNewsPage'));
 const RssProductsPage = lazy(() => import('./RssProductsPage'));
 const ScannerPage = lazy(() => import('./ScannerPage'));
 const SchemaPage = lazy(() => import('./SchemaPage'));
+import { BookingStack } from '@/new-architecture/booking';
+import { CompetitionStack } from '@/new-architecture/competition';
+import { GuideStack } from '@/new-architecture/guide';
+import { ObjectStack } from '@/new-architecture/object';
+import { ProfileStack } from '@/new-architecture/profile';
+
 import CookiesPage from './CookiesPage';
+import NotificationsPage from './NotificationsPage';
 import { PrivacyPage } from './PrivacyPage';
 import SelectProfile from './SelectProfilePage';
 import TermsAndConditionsPage from './TermsAndConditionsPage';
@@ -65,24 +71,6 @@ const StatisticPage = lazy(() => import('./StatisticPage'));
 const TransferPage = lazy(() => import('./TransferPage'));
 const UserAccount = lazy(() => import('./UserAccount'));
 const VerifyFaceIdPage = lazy(() => import('./VerifyFaceIdPage'));
-
-const BookingStack = lazy(() =>
-  import('../new-architecture/booking/booking.stack').then(module => ({
-    default: module.BookingStack,
-  }))
-);
-const CompetitionStack = lazy(() =>
-  import('../new-architecture/competition').then(module => ({ default: module.CompetitionStack }))
-);
-const GuideStack = lazy(() =>
-  import('../new-architecture/guide/guide.stack').then(module => ({ default: module.GuideStack }))
-);
-const ObjectStack = lazy(() =>
-  import('../new-architecture/object').then(module => ({ default: module.ObjectStack }))
-);
-const ProfileStack = lazy(() =>
-  import('../new-architecture/profile').then(module => ({ default: module.ProfileStack }))
-);
 
 export const Router = () => (
   <StateProvider>
