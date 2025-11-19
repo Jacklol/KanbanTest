@@ -239,7 +239,9 @@ export const ObjectPage = () => {
                         alt="heroImage"
                         className="h-full w-full object-cover"
                       />
-                    ) : null}
+                    ) : (
+                      <div style={{ height: px(183) }} />
+                    )}
                   </div>
                   <div
                     className="absolute z-10 overflow-hidden bg-white shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"

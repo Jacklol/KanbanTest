@@ -64,12 +64,12 @@ import NotificationsPage from './NotificationsPage';
 import { PrivacyPage } from './PrivacyPage';
 import SelectProfile from './SelectProfilePage';
 import TermsAndConditionsPage from './TermsAndConditionsPage';
+import UserAccount from './UserAccount';
 const SliderPage = lazy(() => import('./SliderPage'));
 const SMSPage = lazy(() => import('./SMSPage'));
 const SortPage = lazy(() => import('./SortPage'));
 const StatisticPage = lazy(() => import('./StatisticPage'));
 const TransferPage = lazy(() => import('./TransferPage'));
-const UserAccount = lazy(() => import('./UserAccount'));
 const VerifyFaceIdPage = lazy(() => import('./VerifyFaceIdPage'));
 
 export const Router = () => (
