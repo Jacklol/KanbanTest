@@ -87,7 +87,7 @@ const SelectProfile = () => {
               id: admin.eventId,
               adminId: admin.id,
               type: profileTypes.ADMINISTERED_OBJECT,
-              name: admin.admin?.name,
+              name: admin.event?.name,
             }))
         )
         ?.concat(events?.map(event => ({ ...event, type: profileTypes.OBJECT })))
@@ -100,7 +100,7 @@ const SelectProfile = () => {
             ?.filter(item => !competitions?.map(ev => ev.id).includes(item.cabinetId))
             ?.map(admin => ({
               ...admin?.cabinet,
-              name: admin.admin?.name,
+              name: admin.cabinet?.name,
               type: profileTypes.ADMINISTERED_COMPETITION,
             }))
         )
@@ -111,7 +111,7 @@ const SelectProfile = () => {
             ?.filter(item => !guides?.map(ev => ev.id).includes(item.cabinetId))
             ?.map(admin => ({
               ...admin?.cabinet,
-              name: admin.admin?.name,
+              name: admin.cabinet?.name,
               type: profileTypes.ADMINISTERED_GUIDE,
             }))
         )
