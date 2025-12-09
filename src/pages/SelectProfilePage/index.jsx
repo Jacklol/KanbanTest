@@ -98,14 +98,22 @@ const SelectProfile = () => {
           profile?.competitionAdmim
             ?.filter?.(item => item.eventAdminStatus === cabinetStatusTypes.ACTIVE)
             ?.filter(item => !competitions?.map(ev => ev.id).includes(item.cabinetId))
-            ?.map(admin => ({ ...admin?.cabinet, type: profileTypes.ADMINISTERED_COMPETITION }))
+            ?.map(admin => ({
+              ...admin?.cabinet,
+              name: admin.admin?.name,
+              type: profileTypes.ADMINISTERED_COMPETITION,
+            }))
         )
         ?.concat(guides?.map(guide => ({ ...guide, type: profileTypes.GUIDE })))
         ?.concat(
           profile?.guideAdmin
             ?.filter?.(item => item.eventAdminStatus === cabinetStatusTypes.ACTIVE)
             ?.filter(item => !guides?.map(ev => ev.id).includes(item.cabinetId))
-            ?.map(admin => ({ ...admin?.cabinet, type: profileTypes.ADMINISTERED_GUIDE }))
+            ?.map(admin => ({
+              ...admin?.cabinet,
+              name: admin.admin?.name,
+              type: profileTypes.ADMINISTERED_GUIDE,
+            }))
         )
     : [];
 
