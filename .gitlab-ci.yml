@@ -22,7 +22,7 @@ build:
       --snapshot-mode=redo
       --single-snapshot
   only:
-    - mainProd
+    - mainDev
 
 deploy:
   stage: deploy
@@ -46,7 +46,7 @@ deploy:
     - kubectl apply -f px-client-prod.yaml
     - kubectl get pods -n "${NAMESPACE}"
   only:
-    - mainProd
+    - mainDev
 
 afterdeploy:
   stage: afterdeploy
