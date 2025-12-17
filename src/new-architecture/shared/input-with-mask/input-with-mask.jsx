@@ -22,6 +22,9 @@ export const InputWithMask = ({
     setValue(defaultValue);
   }, [defaultValue]);
 
+  const isEmptyMaskedValue =
+    !value || value === '00.00.0000' || value === mask?.replace(/9|a|\*/g, '0');
+
   return (
     <div
       className={`flex-column flex min-w-full border-solid  border-black border-opacity-30 ${
@@ -47,32 +50,18 @@ export const InputWithMask = ({
       >
         {title}
       </p>
-      <input
-        className="w-[90%] font-normal outline-none disabled:bg-[transparent]"
-        style={{
-          fontSize: px(20),
-          lineHeight: px(26),
-          height: px(60),
-          background: 'transparent',
-          marginBottom: px(isFocus ? -24 : -26),
-        }}
-        placeholder={`${value}${
-          mask
-            ?.replaceAll?.('9', maskChar)
-            ?.replaceAll?.('a', maskChar)
-            ?.replaceAll?.('*', maskChar)
-            ?.slice?.(value?.length) ?? ''
-        }`}
-      />
       <InputMask
         mask={mask}
         alwaysShowMask
-        maskChar=""
-        className="w-[90%] font-normal outline-none disabled:bg-[transparent]"
+        maskChar={maskChar ?? '_'}
+        placeholder={title}
+        className="font-normal outline-none disabled:bg-[transparent]"
         style={{
           fontSize: px(20),
           lineHeight: px(26),
           height: px(60),
+          color: isEmptyMaskedValue ? 'rgba(0,0,0,0.5)' : '#000',
+
           background: 'transparent',
         }}
         onChange={e => {
