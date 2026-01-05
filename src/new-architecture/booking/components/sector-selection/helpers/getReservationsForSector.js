@@ -78,6 +78,7 @@ const getReservationsForSector = (
       );
     }
   }
+
   return currentReservations;
 };
 

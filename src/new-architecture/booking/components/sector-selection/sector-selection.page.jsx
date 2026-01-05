@@ -945,8 +945,8 @@ export const SectorSelection = () => {
         ...(item?.sector && { sector: item?.sector }),
         ...(item?.intersected && { intersected: item?.intersected }),
         ...(item?.isFreeZoneOrIsIce && { isFreeZoneOrIsIce: item?.isFreeZoneOrIsIce }),
-        startDate: new Date(item.startDate),
-        endDate: new Date(item.endDate),
+        startDate: parseDate(item.startDate),
+        endDate: parseDate(item.endDate),
         isSportOrPausePage:
           pauseSportPageType === LocationTypes.SPORT || pauseSportPageType === LocationTypes.PAUSE,
         isSportOrPause:
