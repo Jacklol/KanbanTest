@@ -198,7 +198,8 @@ const isDayDisabledForAnyTariffExceptHour = (
   periodStart,
   periodEnd,
   isNightTariff,
-  isTWHourTariff
+  isTWHourTariff,
+  selectedSector
 ) => {
   const selectedInterval = getIntervalForDate(
     date,
@@ -206,6 +207,7 @@ const isDayDisabledForAnyTariffExceptHour = (
     periodStart || '00:00',
     periodEnd || '00:00'
   );
+
   return currentEvents.some(
     ({
       canBookFirstDay,
@@ -222,14 +224,27 @@ const isDayDisabledForAnyTariffExceptHour = (
         start: canBookFirstDay ? startDate : noTime(startDate),
         end: canBookLastDay ? endDate : noTime(addDays(endDate, 1)),
       };
-      if (isFreeZoneOrIsIce) {
+
+      if (isFreeZoneOrIsIce || currentEvents.every(event => event?.isFreeZoneOrIsIce)) {
+        const currentIceEvents = currentEvents.filter(event => event.isFreeZoneOrIsIce);
+
         const selectedStartDateWithoutTime = removeTimeFromDate(selectedInterval.start);
         const selectedEndDateWithoutTime = removeTimeFromDate(selectedInterval.end);
+
         return (
-          areIntervalsOverlapping(
-            { start: selectedStartDateWithoutTime, end: selectedEndDateWithoutTime },
-            eventInterval
-          ) || isSameDay(selectedStartDateWithoutTime, eventInterval.start)
+          currentIceEvents.length >= currentEvents?.[0]?.allowanceFreeZoneNumber &&
+          currentIceEvents.every(event => {
+            const eventInterval = {
+              start: canBookFirstDay ? event?.startDate : noTime(event?.startDate),
+              end: canBookLastDay ? event?.endDate : noTime(addDays(event?.endDate, 1)),
+            };
+            return (
+              areIntervalsOverlapping(
+                { start: selectedStartDateWithoutTime, end: selectedEndDateWithoutTime },
+                eventInterval
+              ) || isSameDay(selectedStartDateWithoutTime, eventInterval.start)
+            );
+          })
         );
       }
       if (isSportOrPause) {
@@ -272,7 +287,8 @@ const isDayDisabledBecauseReservation = (
   startAndEndTariffPeriodsForSectors,
   isDateSearch,
   startTimeForHourTariff,
-  endTimeForHourTariff
+  endTimeForHourTariff,
+  selectedSector
 ) => {
   if (isValid(date)) {
     if (isDateSearch) {
@@ -314,7 +330,8 @@ const isDayDisabledBecauseReservation = (
       periodStart,
       periodEnd,
       isNightTariff,
-      isTWHourTariff
+      isTWHourTariff,
+      selectedSector
     );
   }
   return true;

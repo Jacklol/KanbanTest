@@ -67,8 +67,8 @@ const parseReservationsForCorrectTimezone = (reservations, timeZone) =>
   reservations?.map(reservation => {
     const { startDate, endDate } = reservation;
     if (startDate && endDate) {
-      const parsedStartDate = toZonedTime(startDate, timeZone).toISOString();
-      const parsedEndDate = toZonedTime(endDate, timeZone).toISOString();
+      const parsedStartDate = toZonedTime(startDate, timeZone);
+      const parsedEndDate = toZonedTime(endDate, timeZone);
 
       return {
         ...reservation,
@@ -185,13 +185,13 @@ const filterReservationsForFreezoneOrIce = (
   selectedTariffType,
   isFreeZoneOrIsIce
 ) => {
-  if (isFreeZoneOrIsIce) {
-    return currentReservations.filter(currentReservation => {
-      const currentReservationType = currentReservation?.priceRate?.type;
-      if (!currentReservationType) return currentReservation;
-      return !(currentReservationType === selectedTariffType);
-    });
-  }
+  // if (isFreeZoneOrIsIce) {
+  //   return currentReservations.filter(currentReservation => {
+  //     const currentReservationType = currentReservation?.priceRate?.type;
+  //     if (!currentReservationType) return currentReservation;
+  //     return !(currentReservationType === selectedTariffType);
+  //   });
+  // }
   return currentReservations;
 };
 
@@ -200,13 +200,16 @@ const addReservationForFreezoneOrIce = (
   freezoneAndIceReservations,
   sector
 ) => {
-  let freezoneAndIceReservationsForCurrentSector =
-    freezoneAndIceReservations?.find(reservations => reservations.sectionId === sector.id)?.dates ||
-    [];
-  freezoneAndIceReservationsForCurrentSector = freezoneAndIceReservationsForCurrentSector.map(
-    reservation => ({ ...reservation, isFreeZoneOrIsIce: true })
+  return currentReservations?.map(reservation =>
+    reservation.id === sector.id
+      ? {
+          ...reservation,
+          isFreeZoneOrIsIce: true,
+          freeZoneNumber: sector?.freeZoneNumber,
+          allowanceFreeZoneNumber: sector?.sectionAllowance?.placeNumber,
+        }
+      : reservation
   );
-  return [...currentReservations, ...freezoneAndIceReservationsForCurrentSector];
 };
 
 const addIntersectedReservationForFreezoneOrIce = (

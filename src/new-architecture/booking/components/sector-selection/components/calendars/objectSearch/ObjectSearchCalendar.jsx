@@ -83,6 +83,7 @@ const ObjectSearchCalendar = ({
             isHourTariff
           ).map(sector => sector.number)
         );
+
         if (selectedSectors.every(sector => availableSectors.has(sector))) {
           setIsBookingDisabledBecauseReservation(false);
         } else {

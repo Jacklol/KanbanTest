@@ -65,6 +65,7 @@ const getReservationsForSector = (
       selectedTariffType,
       isFreeZoneOrIsIce
     );
+
     currentReservations = addReservationForFreezoneOrIce(
       currentReservations,
       freezoneAndIceReservations,

@@ -811,27 +811,46 @@ export const SectorSelection = () => {
 
       if (reservationsForCurrentSector?.length) {
         const reservationForCurrentSector = reservationsForCurrentSector.find(reservation => {
-          const {
-            startDate: reservedStartDate,
-            endDate: reservedEndDate,
-            status: reservedStatus,
-          } = reservation;
+          const isFreeZoneOrIsIce =
+            reservation?.sections?.[0]?.place?.[0]?.name === 'free' ||
+            reservation?.sections?.[0]?.place?.[0]?.name === 'winterFromIce';
           if (
-            reservedStartDate &&
-            reservedEndDate &&
-            reservedStatus !== 'CANCELLED' &&
-            reservedStatus !== 'REJECTED'
+            reservation?.startDate &&
+            reservation?.endDate &&
+            reservation?.status !== 'CANCELLED' &&
+            reservation?.status !== 'REJECTED'
           ) {
-            const reservedStartDateParsed =
-              typeof reservedStartDate === 'string'
-                ? parseISO(reservedStartDate)
-                : reservedStartDate;
-            const reservedEndDateParsed =
-              typeof reservedEndDate === 'string' ? parseISO(reservedEndDate) : reservedEndDate;
-            return areIntervalsOverlapping(
-              { start: reservedStartDateParsed, end: reservedEndDateParsed },
-              { start: startDate, end: endDate }
-            );
+            const checkInterval = reservation => {
+              const { startDate: reservedStartDate, endDate: reservedEndDate } = reservation;
+              const reservedStartDateParsed =
+                typeof reservedStartDate === 'string'
+                  ? parseISO(reservedStartDate)
+                  : reservedStartDate;
+              const reservedEndDateParsed =
+                typeof reservedEndDate === 'string' ? parseISO(reservedEndDate) : reservedEndDate;
+
+              return areIntervalsOverlapping(
+                { start: reservedStartDateParsed, end: reservedEndDateParsed },
+                { start: startDate, end: endDate }
+              );
+            };
+
+            if (
+              isFreeZoneOrIsIce &&
+              reservationsForCurrentSector
+                .filter(res => checkInterval(res))
+                .every(
+                  res =>
+                    res?.sections?.[0]?.place?.[0]?.name === 'free' ||
+                    res?.sections?.[0]?.place?.[0]?.name === 'winterFromIce'
+                ) &&
+              reservationsForCurrentSector.filter(res => checkInterval(res)).length <
+                reservation?.sections?.[0]?.section_allowance?.placeNumber
+            ) {
+              return false;
+            }
+
+            return checkInterval(reservation);
           }
           return false;
         });
@@ -928,7 +947,7 @@ export const SectorSelection = () => {
   const getReservationItem = array =>
     array?.map(item => {
       // FORMAT_DATA for date-fns: 'eee MMM dd yyyy HH:mm:ss'
-      const FORMAT_DATA = 'eee MMM dd yyyy HH:mm:ss';
+
       const parseDate = d => {
         // If string and ends with Z, remove Z (to be compatible with local time)
         if (typeof d === 'string') {
@@ -944,9 +963,15 @@ export const SectorSelection = () => {
         ...(item?.sections?.length && { sector: item?.sections?.[0].number }),
         ...(item?.sector && { sector: item?.sector }),
         ...(item?.intersected && { intersected: item?.intersected }),
-        ...(item?.isFreeZoneOrIsIce && { isFreeZoneOrIsIce: item?.isFreeZoneOrIsIce }),
+        isFreeZoneOrIsIce:
+          item?.isFreeZoneOrIsIce || item?.sections?.[0]?.place?.[0].name === 'free',
         startDate: parseDate(item.startDate),
         endDate: parseDate(item.endDate),
+        timezone: item?.timeZone,
+        allowanceFreeZoneNumber:
+          item?.allowanceFreeZoneNumber || item?.sections?.[0]?.section_allowance?.placeNumber,
+        freeZoneNumber: item?.sections?.[0]?.place?.[0].number,
+
         isSportOrPausePage:
           pauseSportPageType === LocationTypes.SPORT || pauseSportPageType === LocationTypes.PAUSE,
         isSportOrPause:
@@ -1891,16 +1916,24 @@ export const SectorSelection = () => {
       startTime,
       endTime,
       selectedTariffType === PeriodType.HOUR,
-      selectedTariffType === PeriodType.NIGHT
+      selectedTariffType === PeriodType.NIGHT,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      selectedSector
     );
   }, [startTime, endTime, calendarData.startDate, reservations, selectedTariffType]);
-
+  const isBookingDisabledBecauseReservationWithFreeZone = isFreeZoneOrIsIce
+    ? true
+    : !isBookingDisabledBecauseReservation;
   const isDayBookable =
     selectedSector?.id &&
     !isPagePauseOrSport &&
     isTimeSelectedIfHourTariff &&
     !isSelectedDayDisabled &&
-    !isBookingDisabledBecauseReservation;
+    isBookingDisabledBecauseReservationWithFreeZone;
 
   useEffect(() => {
     setPresettedDate(null);

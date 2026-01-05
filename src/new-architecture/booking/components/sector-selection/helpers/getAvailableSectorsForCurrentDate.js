@@ -50,6 +50,7 @@ const getAvailableSectorsForSelectedDate = (
       isFreeZoneOrIsIce,
       freezoneAndIceReservations?.sectorsReservations
     );
+
     const { periodStart, periodEnd } = getSectorTariffPeriod(
       locationSelected,
       sector,
@@ -63,8 +64,10 @@ const getAvailableSectorsForSelectedDate = (
         isSportOrPause,
       } = reservation;
       const eventInterval = { start: reservationStart, end: reservationEnd };
+
       if (isObjectAvailabilityReservation(subType)) {
         let dateNotAvailableBecauseAvailability = null;
+
         if (isHourTariff) {
           const { startHours, startMinutes, endHours, endMinutes } = getStartTimeAndEndTimeParsed(
             periodStart,
