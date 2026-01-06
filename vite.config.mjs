@@ -28,7 +28,6 @@ const aliases = {
   '@types': path.resolve(__dirname, 'src/types'),
 };
 
-
 const isProduction = process.env.VITE_REACT_APP_PRODUCTION === 'true';
 
 export default defineConfig({
@@ -124,8 +123,8 @@ export default defineConfig({
         display: 'standalone',
       },
       injectManifest: {
-        globPatterns: ['**/*.{html,js,css,ico,woff2,png,svg,jpg,jpeg,webp,json,txt}'],
-        globIgnores: ['**/*.map', '**/api/**', 'sw.js'],
+        globPatterns: ['**/*.{css,ico,woff2,png,svg,jpg,jpeg,webp}'],
+        globIgnores: ['**/*.map', '**/api/**'],
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
       },
       injectRegister: 'auto',
