@@ -63,6 +63,15 @@ build_dev:
     - export IMAGE_TAG="${CI_COMMIT_SHORT_SHA}-dev"
   script:
     - echo "Building ${ENVIRONMENT} image with tag ${IMAGE_TAG}..."
+    - echo "=== Build Arguments (DEV) ==="
+    - echo "VITE_REACT_APP_STATIC_URL=${VITE_REACT_APP_STATIC_URL}"
+    - echo "VITE_REACT_APP_API_URL=${VITE_REACT_APP_API_URL}"
+    - echo "VITE_REACT_APP_SITE_URL=${VITE_REACT_APP_SITE_URL}"
+    - echo "VITE_REACT_APP_API_ADMIN=${VITE_REACT_APP_API_ADMIN}"
+    - echo "VITE_REACT_APP_CONSOLE_URL=${VITE_REACT_APP_CONSOLE_URL}"
+    - echo "VITE_REACT_APP_PRODUCTION=${VITE_REACT_APP_PRODUCTION}"
+    - echo "PORT=${PORT}"
+    - echo "=============================="
     - mkdir -p /kaniko/.docker
     - echo "{\"auths\":{\"${CI_REGISTRY}\":{\"auth\":\"$(printf "%s:%s" "${CI_REGISTRY_USER}" "${CI_REGISTRY_PASSWORD}" | base64 | tr -d '\n')\"}}}" > /kaniko/.docker/config.json
     - >-
@@ -93,6 +102,18 @@ build_prod:
     - export IMAGE_TAG="${CI_COMMIT_SHORT_SHA}-prod"
   script:
     - echo "Building ${ENVIRONMENT} image with tag ${IMAGE_TAG}..."
+    - echo "=== Build Arguments (PROD) ==="
+    - echo "VITE_REACT_APP_STATIC_URL=${VITE_REACT_APP_STATIC_URL}"
+    - echo "VITE_REACT_APP_API_URL=${VITE_REACT_APP_API_URL}"
+    - echo "VITE_REACT_APP_SITE_URL=${VITE_REACT_APP_SITE_URL}"
+    - echo "VITE_REACT_APP_API_ADMIN=${VITE_REACT_APP_API_ADMIN}"
+    - echo "VITE_REACT_APP_CONSOLE_URL=${VITE_REACT_APP_CONSOLE_URL}"
+    - echo "VITE_REACT_APP_PRODUCTION=${VITE_REACT_APP_PRODUCTION}"
+    - echo "VITE_APPLE_TOUCH_ICON=${VITE_APPLE_TOUCH_ICON}"
+    - echo "VITE_FAVICON_32=${VITE_FAVICON_32}"
+    - echo "VITE_FAVICON_16=${VITE_FAVICON_16}"
+    - echo "PORT=${PORT}"
+    - echo "=============================="
     - mkdir -p /kaniko/.docker
     - echo "{\"auths\":{\"${CI_REGISTRY}\":{\"auth\":\"$(printf "%s:%s" "${CI_REGISTRY_USER}" "${CI_REGISTRY_PASSWORD}" | base64 | tr -d '\n')\"}}}" > /kaniko/.docker/config.json
     - >-
