@@ -84,8 +84,14 @@ export const ObjectPage = () => {
   };
 
   const toggleLockClass = () => {
-    setIsLocked(!isLocked);
+    setIsLocked(prev => prev);
   };
+
+  useEffect(() => {
+    if (isLocked) document.documentElement.classList.add('lock');
+    else document.documentElement.classList.remove('lock');
+    return () => document.documentElement.classList.remove('lock');
+  }, [isLocked]);
 
   const handleFavourites = () => {
     if (auth) {
@@ -601,8 +607,6 @@ export const ObjectPage = () => {
                           className="relative cursor-pointer"
                           style={{
                             marginBottom: px(20),
-                            minHeight:
-                              activeTab === 'Клубные карты' ? `calc(100dvh - ${px(60)})` : '0',
                           }}
                         >
                           <p
@@ -625,10 +629,7 @@ export const ObjectPage = () => {
                               <CircleButton
                                 disabled={!auth}
                                 onClick={() => {
-                                  window.scrollTo(0, 0);
-                                  setTimeout(() => {
-                                    setShowClubCards(true);
-                                  }, 0);
+                                  setShowClubCards(true);
                                 }}
                                 icon={{
                                   type: TypesIcon.EYE_OPEN,
