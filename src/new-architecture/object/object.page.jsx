@@ -625,6 +625,7 @@ export const ObjectPage = () => {
                               <CircleButton
                                 disabled={!auth}
                                 onClick={() => {
+                                  window.scrollTo(0, 0);
                                   setShowClubCards(true);
                                 }}
                                 icon={{
