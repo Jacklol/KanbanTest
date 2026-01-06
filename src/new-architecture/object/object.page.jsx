@@ -626,7 +626,9 @@ export const ObjectPage = () => {
                                 disabled={!auth}
                                 onClick={() => {
                                   window.scrollTo(0, 0);
-                                  setShowClubCards(true);
+                                  setTimeout(() => {
+                                    setShowClubCards(true);
+                                  }, 0);
                                 }}
                                 icon={{
                                   type: TypesIcon.EYE_OPEN,
