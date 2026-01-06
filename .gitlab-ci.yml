@@ -137,7 +137,7 @@ deploy_dev:
     - kubectl get pods -n "${NAMESPACE}" || true
     # Генерируем манифест из шаблона
     - |
-      envsubst '${APP_NAME} ${NAMESPACE} ${IMAGE_TAG} ${PORT} ${MEMORY_REQUEST} ${CPU_REQUEST} ${MEMORY_LIMIT} ${CPU_LIMIT} ${REGISTRY_SECRET} ${REPLICAS} ${CI_REGISTRY} ${CI_PROJECT_PATH}' \
+      envsubst '${APP_NAME} ${NAMESPACE} ${IMAGE_TAG} ${PORT} ${MEMORY_REQUEST} ${CPU_REQUEST} ${MEMORY_LIMIT} ${CPU_LIMIT} ${REGISTRY_SECRET} ${REPLICAS} ${ENVIRONMENT} ${CI_REGISTRY} ${CI_PROJECT_PATH}' \
       < k8s-template.yaml > k8s-manifest.yaml
     - cat k8s-manifest.yaml
     - kubectl apply -f k8s-manifest.yaml
@@ -165,7 +165,7 @@ deploy_prod:
     - kubectl get pods -n "${NAMESPACE}" || true
     # Генерируем манифест из шаблона
     - |
-      envsubst '${APP_NAME} ${NAMESPACE} ${IMAGE_TAG} ${PORT} ${MEMORY_REQUEST} ${CPU_REQUEST} ${MEMORY_LIMIT} ${CPU_LIMIT} ${REGISTRY_SECRET} ${REPLICAS} ${CI_REGISTRY} ${CI_PROJECT_PATH}' \
+      envsubst '${APP_NAME} ${NAMESPACE} ${IMAGE_TAG} ${PORT} ${MEMORY_REQUEST} ${CPU_REQUEST} ${MEMORY_LIMIT} ${CPU_LIMIT} ${REGISTRY_SECRET} ${REPLICAS} ${ENVIRONMENT} ${CI_REGISTRY} ${CI_PROJECT_PATH}' \
       < k8s-template.yaml > k8s-manifest.yaml
     - cat k8s-manifest.yaml
     - kubectl apply -f k8s-manifest.yaml
