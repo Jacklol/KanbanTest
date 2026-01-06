@@ -112,8 +112,15 @@ export const ClubCardsModal = ({ show, onClose }) => {
       <div className="draggable-modal-container z-[101]">
         <div className="global-container">
           <BackButton onClick={onClose} />
-          <main>
-            <div style={{ paddingBottom: px(80) }} className="scrollable-container">
+          <main
+            style={{
+              height: '100dvh',
+            }}
+          >
+            <div
+              style={{ paddingBottom: px(80), maxHeight: '100%' }}
+              className="scrollable-container"
+            >
               <p
                 style={{
                   fontSize: px(32),
