@@ -19,7 +19,7 @@ ENV PATH=/app/node_modules/.bin:$PATH
 # Копируем весь проект
 COPY . .
 
-# Build arguments для переменных окружения
+# Build arguments для переменных окружения 11
 ARG VITE_REACT_APP_STATIC_URL
 ARG VITE_REACT_APP_API_URL
 ARG VITE_REACT_APP_SITE_URL
