@@ -95,7 +95,9 @@ export const PriceInfo = ({
     };
 
     dispatchCurrentPriceGroup(newPriceGroup);
+
     setProfile({ currentPriceGroup: newPriceGroup });
+    updateProfile();
   };
 
   const currentCustomRates = useMemo(
