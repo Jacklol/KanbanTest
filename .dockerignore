@@ -1,6 +1,56 @@
+# Git
 .git
 .gitignore
+.gitattributes
+
+# Dependencies
+node_modules
 **/node_modules
+npm-debug.log*
 **/npm-debug.log
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs
 build
 dist
+.vite
+*.local
+
+# Testing
+coverage
+.nyc_output
+
+# IDE
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+
+# CI/CD
+.gitlab-ci.yml
+.github
+k8s-template.yaml
+px-client-dev.yaml
+px-client-prod.yaml
+
+# Documentation
+CI-CD-README.md
+docs
+
+# Environment files
+.env*
+!.env.example
+
+# Other
+.editorconfig
+.prettierrc
+.eslintrc*
+stats.json

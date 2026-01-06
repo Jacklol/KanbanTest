@@ -1,72 +1,219 @@
+variables:
+  KUBECTL_VERSION: "v1.30.5"
+
 stages:
   - build
   - deploy
-  - afterdeploy
+  - verify
 
-build:
+# Определение переменных окружения для разных веток
+.env_dev:
+  variables:
+    ENVIRONMENT: dev
+    NAMESPACE: dev
+    DOCKERFILE: dockerfile
+    APP_NAME: px-client-dev
+    PORT: "3003"
+    MEMORY_REQUEST: "512Mi"
+    CPU_REQUEST: "500m"
+    MEMORY_LIMIT: "3Gi"
+    CPU_LIMIT: "1"
+    REGISTRY_SECRET: gitlab-registry-secret
+    REPLICAS: "1"
+    # Build args для DEV окружения
+    VITE_REACT_APP_STATIC_URL: "https://devapi.booking.fishing"
+    VITE_REACT_APP_API_URL: "https://devapi.booking.fishing/api"
+    VITE_REACT_APP_SITE_URL: "https://dev.booking.fishing"
+    VITE_REACT_APP_API_ADMIN: "https://devadmin.booking.fishing"
+    VITE_REACT_APP_CONSOLE_URL: "https://devconsole.booking.fishing"
+    VITE_REACT_APP_PRODUCTION: "false"
+
+.env_prod:
+  variables:
+    ENVIRONMENT: prod
+    NAMESPACE: default
+    DOCKERFILE: dockerfile
+    APP_NAME: px-client
+    PORT: "3000"
+    MEMORY_REQUEST: "1Gi"
+    CPU_REQUEST: "1"
+    MEMORY_LIMIT: "4Gi"
+    CPU_LIMIT: "2"
+    REGISTRY_SECRET: my-registry-secret
+    REPLICAS: "1"
+    # Build args для PROD окружения
+    VITE_REACT_APP_STATIC_URL: "https://api.booking.fishing"
+    VITE_REACT_APP_API_URL: "https://api.booking.fishing/api"
+    VITE_REACT_APP_SITE_URL: "https://booking.fishing"
+    VITE_REACT_APP_API_ADMIN: "https://admin.booking.fishing"
+    VITE_REACT_APP_CONSOLE_URL: "https://console.booking.fishing"
+    VITE_REACT_APP_PRODUCTION: "true"
+    VITE_APPLE_TOUCH_ICON: "/apple-touch-icon-prod.png"
+    VITE_FAVICON_32: "/favicon-32x32-prod.png"
+    VITE_FAVICON_16: "/favicon-16x16-prod.png"
+
+# Build stage
+build_dev:
   stage: build
+  extends: .env_dev
   image:
     name: gcr.io/kaniko-project/executor:debug
     entrypoint: ['']
   before_script:
-    - export COMMIT_HASH=$CI_COMMIT_SHA # Your current commit sha
+    - export IMAGE_TAG="${CI_COMMIT_SHORT_SHA}-dev"
   script:
-    - echo "Building..."
+    - echo "Building ${ENVIRONMENT} image with tag ${IMAGE_TAG}..."
     - mkdir -p /kaniko/.docker
     - echo "{\"auths\":{\"${CI_REGISTRY}\":{\"auth\":\"$(printf "%s:%s" "${CI_REGISTRY_USER}" "${CI_REGISTRY_PASSWORD}" | base64 | tr -d '\n')\"}}}" > /kaniko/.docker/config.json
     - >-
       /kaniko/executor
       --context "${CI_PROJECT_DIR}"
-      --dockerfile "${CI_PROJECT_DIR}/dockerfile.dev"
-      --destination "${CI_REGISTRY}/${CI_PROJECT_PATH}:${COMMIT_HASH}"
+      --dockerfile "${CI_PROJECT_DIR}/${DOCKERFILE}"
+      --destination "${CI_REGISTRY}/${CI_PROJECT_PATH}:${IMAGE_TAG}"
+      --destination "${CI_REGISTRY}/${CI_PROJECT_PATH}:latest-dev"
+      --build-arg VITE_REACT_APP_STATIC_URL="${VITE_REACT_APP_STATIC_URL}"
+      --build-arg VITE_REACT_APP_API_URL="${VITE_REACT_APP_API_URL}"
+      --build-arg VITE_REACT_APP_SITE_URL="${VITE_REACT_APP_SITE_URL}"
+      --build-arg VITE_REACT_APP_API_ADMIN="${VITE_REACT_APP_API_ADMIN}"
+      --build-arg VITE_REACT_APP_CONSOLE_URL="${VITE_REACT_APP_CONSOLE_URL}"
+      --build-arg VITE_REACT_APP_PRODUCTION="${VITE_REACT_APP_PRODUCTION}"
+      --build-arg APP_PORT="${PORT}"
       --snapshot-mode=redo
       --single-snapshot
   only:
     - mainDev
 
-deploy:
+build_prod:
+  stage: build
+  extends: .env_prod
+  image:
+    name: gcr.io/kaniko-project/executor:debug
+    entrypoint: ['']
+  before_script:
+    - export IMAGE_TAG="${CI_COMMIT_SHORT_SHA}-prod"
+  script:
+    - echo "Building ${ENVIRONMENT} image with tag ${IMAGE_TAG}..."
+    - mkdir -p /kaniko/.docker
+    - echo "{\"auths\":{\"${CI_REGISTRY}\":{\"auth\":\"$(printf "%s:%s" "${CI_REGISTRY_USER}" "${CI_REGISTRY_PASSWORD}" | base64 | tr -d '\n')\"}}}" > /kaniko/.docker/config.json
+    - >-
+      /kaniko/executor
+      --context "${CI_PROJECT_DIR}"
+      --dockerfile "${CI_PROJECT_DIR}/${DOCKERFILE}"
+      --destination "${CI_REGISTRY}/${CI_PROJECT_PATH}:${IMAGE_TAG}"
+      --destination "${CI_REGISTRY}/${CI_PROJECT_PATH}:latest-prod"
+      --build-arg VITE_REACT_APP_STATIC_URL="${VITE_REACT_APP_STATIC_URL}"
+      --build-arg VITE_REACT_APP_API_URL="${VITE_REACT_APP_API_URL}"
+      --build-arg VITE_REACT_APP_SITE_URL="${VITE_REACT_APP_SITE_URL}"
+      --build-arg VITE_REACT_APP_API_ADMIN="${VITE_REACT_APP_API_ADMIN}"
+      --build-arg VITE_REACT_APP_CONSOLE_URL="${VITE_REACT_APP_CONSOLE_URL}"
+      --build-arg VITE_REACT_APP_PRODUCTION="${VITE_REACT_APP_PRODUCTION}"
+      --build-arg VITE_APPLE_TOUCH_ICON="${VITE_APPLE_TOUCH_ICON}"
+      --build-arg VITE_FAVICON_32="${VITE_FAVICON_32}"
+      --build-arg VITE_FAVICON_16="${VITE_FAVICON_16}"
+      --build-arg APP_PORT="${PORT}"
+      --snapshot-mode=redo
+      --single-snapshot
+  only:
+    - mainProd
+
+# Deploy stage
+deploy_dev:
   stage: deploy
+  extends: .env_dev
   image:
     name: alpine:3.20
-    entrypoint: [ "" ]
-  variables:
-    NAMESPACE: dev
+    entrypoint: [""]
   before_script:
-    - export COMMIT_HASH=$CI_COMMIT_SHA
-    - apk add --no-cache curl ca-certificates
-    - KUBECTL_VERSION="v1.30.5"
+    - export IMAGE_TAG="${CI_COMMIT_SHORT_SHA}-dev"
+    - apk add --no-cache curl ca-certificates gettext
     - curl -fsSL -o /usr/local/bin/kubectl "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl"
     - chmod +x /usr/local/bin/kubectl
     - kubectl version --client --output=yaml
   script:
+    - echo "Deploying to ${ENVIRONMENT} environment..."
     - echo "IMAGE_TAG=${IMAGE_TAG}"
-    - echo "COMMIT_HASH=${COMMIT_HASH}"
-    - kubectl get pods -n "${NAMESPACE}"
-    - sed -i 's|IMAGE_TAG|'${COMMIT_HASH}'|g' px-client-dev.yaml
-    - kubectl apply -f px-client-dev.yaml
+    - echo "NAMESPACE=${NAMESPACE}"
+    - echo "APP_NAME=${APP_NAME}"
+    - kubectl get pods -n "${NAMESPACE}" || true
+    # Генерируем манифест из шаблона
+    - |
+      envsubst '${APP_NAME} ${NAMESPACE} ${IMAGE_TAG} ${PORT} ${MEMORY_REQUEST} ${CPU_REQUEST} ${MEMORY_LIMIT} ${CPU_LIMIT} ${REGISTRY_SECRET} ${REPLICAS} ${CI_REGISTRY} ${CI_PROJECT_PATH}' \
+      < k8s-template.yaml > k8s-manifest.yaml
+    - cat k8s-manifest.yaml
+    - kubectl apply -f k8s-manifest.yaml
     - kubectl get pods -n "${NAMESPACE}"
   only:
     - mainDev
 
-afterdeploy:
-  stage: afterdeploy
+deploy_prod:
+  stage: deploy
+  extends: .env_prod
   image:
     name: alpine:3.20
-    entrypoint: [ "" ]
-  variables:
-    NAMESPACE: dev
+    entrypoint: [""]
+  before_script:
+    - export IMAGE_TAG="${CI_COMMIT_SHORT_SHA}-prod"
+    - apk add --no-cache curl ca-certificates gettext
+    - curl -fsSL -o /usr/local/bin/kubectl "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl"
+    - chmod +x /usr/local/bin/kubectl
+    - kubectl version --client --output=yaml
+  script:
+    - echo "Deploying to ${ENVIRONMENT} environment..."
+    - echo "IMAGE_TAG=${IMAGE_TAG}"
+    - echo "NAMESPACE=${NAMESPACE}"
+    - echo "APP_NAME=${APP_NAME}"
+    - kubectl get pods -n "${NAMESPACE}" || true
+    # Генерируем манифест из шаблона
+    - |
+      envsubst '${APP_NAME} ${NAMESPACE} ${IMAGE_TAG} ${PORT} ${MEMORY_REQUEST} ${CPU_REQUEST} ${MEMORY_LIMIT} ${CPU_LIMIT} ${REGISTRY_SECRET} ${REPLICAS} ${CI_REGISTRY} ${CI_PROJECT_PATH}' \
+      < k8s-template.yaml > k8s-manifest.yaml
+    - cat k8s-manifest.yaml
+    - kubectl apply -f k8s-manifest.yaml
+    - kubectl get pods -n "${NAMESPACE}"
+  only:
+    - mainProd
+
+# Verify deployment stage
+verify_dev:
+  stage: verify
+  extends: .env_dev
+  image:
+    name: alpine:3.20
+    entrypoint: [""]
   before_script:
     - apk add --no-cache curl ca-certificates
-    - KUBECTL_VERSION="v1.30.5"
     - curl -fsSL -o /usr/local/bin/kubectl "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl"
     - chmod +x /usr/local/bin/kubectl
   script:
-    - >
-      if kubectl rollout status deployment/px-client -n "${NAMESPACE}" --timeout=120s; then
-        echo "Deployment successful!";
+    - echo "Verifying ${ENVIRONMENT} deployment..."
+    - |
+      if kubectl rollout status deployment/${APP_NAME} -n "${NAMESPACE}" --timeout=300s; then
+        echo "✓ Deployment ${APP_NAME} in ${NAMESPACE} namespace successful!";
       else
-        echo "Deployment failed!" && exit 1;
+        echo "✗ Deployment ${APP_NAME} in ${NAMESPACE} namespace failed!" && exit 1;
       fi
+    - kubectl get pods -n "${NAMESPACE}" -l app=${APP_NAME}
+  only:
+    - mainDev
+
+verify_prod:
+  stage: verify
+  extends: .env_prod
+  image:
+    name: alpine:3.20
+    entrypoint: [""]
+  before_script:
+    - apk add --no-cache curl ca-certificates
+    - curl -fsSL -o /usr/local/bin/kubectl "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl"
+    - chmod +x /usr/local/bin/kubectl
+  script:
+    - echo "Verifying ${ENVIRONMENT} deployment..."
+    - |
+      if kubectl rollout status deployment/${APP_NAME} -n "${NAMESPACE}" --timeout=300s; then
+        echo "✓ Deployment ${APP_NAME} in ${NAMESPACE} namespace successful!";
+      else
+        echo "✗ Deployment ${APP_NAME} in ${NAMESPACE} namespace failed!" && exit 1;
+      fi
+    - kubectl get pods -n "${NAMESPACE}" -l app=${APP_NAME}
   only:
     - mainProd
-    - mainDev
