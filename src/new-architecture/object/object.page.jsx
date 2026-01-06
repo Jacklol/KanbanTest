@@ -629,7 +629,7 @@ export const ObjectPage = () => {
                           {activeTab === 'Клубные карты' && (
                             <div className="absolute" style={{ top: px(307), left: px(135) }}>
                               <CircleButton
-                                // disabled={!auth}
+                                disabled={!auth}
                                 onClick={() => {
                                   window.scrollTo({
                                     top: document.documentElement.scrollHeight,

@@ -4,15 +4,24 @@ import { px } from '../constants/Px';
 import { numberPx } from '../new-architecture/utils';
 
 const scrollToTab = (ref, number) => {
-  setTimeout(() => {
-    const elementPosition = ref.current.getBoundingClientRect().top;
-    const scrollPosition = window.pageYOffset;
-    const distance = elementPosition - numberPx(number);
-    window.scrollTo({
-      top: scrollPosition + distance,
-      behavior: 'smooth',
-    });
-  }, 100);
+  requestAnimationFrame(() => {
+    if (!ref?.current) return;
+
+    const el = ref.current;
+    const top = el.getBoundingClientRect().top + window.scrollY - numberPx(number);
+
+    // IMPORTANT:
+    // `behavior: 'smooth'` can leave Safari/iOS in an in-between scroll state.
+    // If a `position: fixed; overflow: auto` modal mounts immediately after,
+    // its scroll area may render "cut" until the next user scroll triggers a repaint.
+    // Using instant scroll + forcing a reflow prevents that.
+    window.scrollTo({ top, behavior: 'auto' });
+
+    // Force layout/paint flush so fixed/overflow containers render correctly right after.
+    // (This is especially helpful on iOS Safari.)
+    void document.documentElement.offsetHeight;
+    window.dispatchEvent(new Event('scroll'));
+  });
 };
 
 const SCROLL_HEIGHT = 71;
