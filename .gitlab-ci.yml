@@ -17,7 +17,7 @@ build:
     - >-
       /kaniko/executor
       --context "${CI_PROJECT_DIR}"
-      --dockerfile "${CI_PROJECT_DIR}/dockerfile.prod"
+      --dockerfile "${CI_PROJECT_DIR}/dockerfile.dev"
       --destination "${CI_REGISTRY}/${CI_PROJECT_PATH}:${COMMIT_HASH}"
       --snapshot-mode=redo
       --single-snapshot
@@ -30,7 +30,7 @@ deploy:
     name: alpine:3.20
     entrypoint: [ "" ]
   variables:
-    NAMESPACE: default
+    NAMESPACE: dev
   before_script:
     - export COMMIT_HASH=$CI_COMMIT_SHA
     - apk add --no-cache curl ca-certificates
@@ -42,8 +42,8 @@ deploy:
     - echo "IMAGE_TAG=${IMAGE_TAG}"
     - echo "COMMIT_HASH=${COMMIT_HASH}"
     - kubectl get pods -n "${NAMESPACE}"
-    - sed -i 's|IMAGE_TAG|'${COMMIT_HASH}'|g' px-client-prod.yaml
-    - kubectl apply -f px-client-prod.yaml
+    - sed -i 's|IMAGE_TAG|'${COMMIT_HASH}'|g' px-client-dev.yaml
+    - kubectl apply -f px-client-dev.yaml
     - kubectl get pods -n "${NAMESPACE}"
   only:
     - mainDev
@@ -54,7 +54,7 @@ afterdeploy:
     name: alpine:3.20
     entrypoint: [ "" ]
   variables:
-    NAMESPACE: default
+    NAMESPACE: dev
   before_script:
     - apk add --no-cache curl ca-certificates
     - KUBECTL_VERSION="v1.30.5"
