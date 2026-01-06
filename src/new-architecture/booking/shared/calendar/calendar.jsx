@@ -467,7 +467,6 @@ export const Calendar = ({
       if (disableReservedDates) {
         if (differenceInDays(date, today) < 0 && disablePreviousDates) return true;
         const currentEvents = isNextDay ? [...dayEvents, ...nextDayEvents] : dayEvents;
-
         return isDayDisabledBecauseReservation(
           date,
           currentEvents,
@@ -672,6 +671,7 @@ export const Calendar = ({
                       <div className="grid grid-cols-7" style={{ gap: px(1.6) }}>
                         {week.map((day = {}) => {
                           const disabled = isDayDisabled(day);
+
                           const isWithSportOrPause = isDayWithSportOrPause(day.date);
                           return (
                             <Day

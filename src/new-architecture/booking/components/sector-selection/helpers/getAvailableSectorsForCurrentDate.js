@@ -39,6 +39,7 @@ const getAvailableSectorsForSelectedDate = (
   const datesInInterval = eachDayOfInterval({ start, end });
   return sectors.filter(sector => {
     const isSectorAvailable = getIsSectorAvailableInCurrentInterval(sector, datesInInterval);
+
     if (!isSectorAvailable) return false;
     const sectorReservations = getReservationsForSector(
       reservations,
@@ -65,7 +66,14 @@ const getAvailableSectorsForSelectedDate = (
       } = reservation;
       const eventInterval = { start: reservationStart, end: reservationEnd };
 
-      if (isObjectAvailabilityReservation(subType)) {
+      if (
+        isObjectAvailabilityReservation(subType) &&
+        !sectorReservations.some(
+          res =>
+            res?.sections?.[0]?.place?.[0]?.name === 'free' ||
+            res?.sections?.[0]?.place?.[0]?.name === 'iceFromWinter'
+        )
+      ) {
         let dateNotAvailableBecauseAvailability = null;
 
         if (isHourTariff) {
@@ -108,7 +116,15 @@ const getAvailableSectorsForSelectedDate = (
       } else {
         const selectedStartDateInObjectTime = toZonedTime(start, timeZone);
         const selectedEndDateInObjectTime = toZonedTime(end, timeZone);
-        if (reservation?.isFreeZoneOrIsIce) {
+        if (
+          sectorReservations.some(
+            res =>
+              res?.sections?.[0]?.place?.[0]?.name === 'free' ||
+              res?.sections?.[0]?.place?.[0]?.name === 'iceFromWinter'
+          )
+        ) {
+          return true;
+          // !! MAYBE
           const selectedStartDateWithoutTime = removeTimeFromDate(selectedStartDateInObjectTime);
           const selectedEndDateWithoutTime = removeTimeFromDate(selectedEndDateInObjectTime);
           const isReservationForCurrentIntervalExist =
