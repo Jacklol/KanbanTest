@@ -71,7 +71,7 @@ const getAvailableSectorsForSelectedDate = (
         !sectorReservations.some(
           res =>
             res?.sections?.[0]?.place?.[0]?.name === 'free' ||
-            res?.sections?.[0]?.place?.[0]?.name === 'iceFromWinter'
+            res?.sections?.[0]?.place?.[0]?.name === 'winterFromIce'
         )
       ) {
         let dateNotAvailableBecauseAvailability = null;
@@ -120,7 +120,7 @@ const getAvailableSectorsForSelectedDate = (
           sectorReservations.some(
             res =>
               res?.sections?.[0]?.place?.[0]?.name === 'free' ||
-              res?.sections?.[0]?.place?.[0]?.name === 'iceFromWinter'
+              res?.sections?.[0]?.place?.[0]?.name === 'winterFromIce'
           )
         ) {
           return true;

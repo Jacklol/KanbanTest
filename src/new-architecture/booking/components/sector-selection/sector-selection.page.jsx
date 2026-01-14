@@ -964,7 +964,9 @@ export const SectorSelection = () => {
         ...(item?.sector && { sector: item?.sector }),
         ...(item?.intersected && { intersected: item?.intersected }),
         isFreeZoneOrIsIce:
-          item?.isFreeZoneOrIsIce || item?.sections?.[0]?.place?.[0].name === 'free',
+          item?.isFreeZoneOrIsIce ||
+          item?.sections?.[0]?.place?.[0].name === 'free' ||
+          item?.sections?.[0]?.place?.[0].name === 'winterFromIce',
         startDate: parseDate(item.startDate),
         endDate: parseDate(item.endDate),
         timezone: item?.timeZone,
