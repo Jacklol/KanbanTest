@@ -64,7 +64,7 @@ export const SearchMenuItemPreferencesSelect = ({
           if (!disabled) setIsOpen(false);
         }}
       >
-        <div className="opened-options">
+        <div style={{ position: 'fixed', width: '100%' }} className="opened-options">
           <div
             className="start "
             onPointerDown={e => {
@@ -85,7 +85,10 @@ export const SearchMenuItemPreferencesSelect = ({
             </div>
           </div>
 
-          <div className="search-menu-item-preferences-options-overflow">
+          <div
+            style={{ paddingBottom: px(94) }}
+            className="search-menu-item-preferences-options-overflow"
+          >
             {options.map((option, index) => (
               <SearchMenuItemPreferencesOption
                 key={index}
