@@ -248,7 +248,10 @@ export const DiscountInfo = ({ locationType, setDiscount, priceInfo, isOpen }) =
             >
               {tariffForFirstGuest?.map(item => (
                 <div key={item.id} className="flex">
-                  <div className="flex w-full items-center justify-between">
+                  <div
+                    className="flex w-full  items-center justify-between "
+                    style={{ marginBottom: item.id === 2 ? px(40) : 0 }}
+                  >
                     <div
                       style={{
                         width: px(item?.isCheckbox && 169),
