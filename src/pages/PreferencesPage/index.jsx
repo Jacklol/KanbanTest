@@ -39,8 +39,10 @@ export const PreferencesPage = () => {
         <div className="search-menu-item-preferences-inputs ">
           <SearchMenuItemPreferencesSelect
             title="Страна"
-            options={countriesDataArray.map(country => country.countryName)}
+            // options={countriesDataArray.map(country => country.countryName)}
+            options={['Россия']}
             ARROW_DOWN
+            disabled
             selectedCountry={selectedCountry}
             onSelect={value => startTransition(() => setSelectedCountry(value))}
             showSelect={showSelect}

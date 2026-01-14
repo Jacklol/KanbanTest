@@ -65,7 +65,7 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
               columnGap: px(10),
               paddingRight: px(10),
             }}
-            onClick={() => setIsSelectOpen(!isSelectOpen)}
+            // onClick={() => setIsSelectOpen(!isSelectOpen)}
           >
             <Icon type={country.svg} viewBox="0 0 22 14.667" width={px(30)} height={px(24)} />
 
@@ -134,7 +134,7 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
                     viewBox="0 0 22 14.667"
                     width={px(30)}
                     height={px(24)}
-                    onClick={() => setIsSelectOpen(!isSelectOpen)}
+                    // onClick={() => setIsSelectOpen(!isSelectOpen)}
                   />
                 </div>
               </div>

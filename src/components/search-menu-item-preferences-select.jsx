@@ -18,6 +18,7 @@ export const SearchMenuItemPreferencesSelect = ({
   selectedRegion,
   selectedLanguage,
   selectedCurrency,
+  disabled,
 }) => {
   const { dragControls } = useContext(StateContext);
   const [isOpen, setIsOpen] = useState(false);
@@ -33,7 +34,12 @@ export const SearchMenuItemPreferencesSelect = ({
 
   return (
     <>
-      <Select className="search-menu-item-preferences-select" onClick={() => setIsOpen(!isOpen)}>
+      <Select
+        className="search-menu-item-preferences-select"
+        onClick={() => {
+          if (!disabled) setIsOpen(!isOpen);
+        }}
+      >
         <div className="search-menu-item-preferences-select-container">
           {title && <p>{title}</p>}
           {selectedCountry ? (
@@ -52,7 +58,12 @@ export const SearchMenuItemPreferencesSelect = ({
           )}
         </div>
       </Select>
-      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
+      <Modal
+        isOpen={isOpen}
+        onClose={() => {
+          if (!disabled) setIsOpen(false);
+        }}
+      >
         <div className="opened-options">
           <div
             className="start "
