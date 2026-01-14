@@ -166,7 +166,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
             Работа с сервисом будет еще удобнее, если Вы заполните все формы
           </p>
         </div>
-        <div style={{ marginBottom: px(10) }}>
+        <div style={{ marginBottom: px(10), maxWidth: px(290) }}>
           <StyledInput
             isBorder
             id={1}
@@ -199,7 +199,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
             }
           />
         </div>
-        <div style={{ marginBottom: px(10) }}>
+        <div style={{ marginBottom: px(10), maxWidth: px(290) }}>
           <StyledInput
             isBorder
             id={3}
