@@ -207,13 +207,11 @@ const HomePage = () => {
           </Suspense>
 
           <Suspense fallback={null}>
-            {isVideoModalOpen && (
-              <VideoModal
-                isVideoModalOpen={isVideoModalOpen}
-                onClose={() => setIsVideoModalOpen(false)}
-                onPlay={() => setShowVideo(true)}
-              />
-            )}
+            <VideoModal
+              isVideoModalOpen={isVideoModalOpen}
+              onClose={() => setIsVideoModalOpen(false)}
+              onPlay={() => setShowVideo(true)}
+            />
           </Suspense>
           <Suspense fallback={null}>
             {showAdPopup && (

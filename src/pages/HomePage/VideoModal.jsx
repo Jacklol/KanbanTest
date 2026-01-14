@@ -6,7 +6,7 @@ const LogoIcon = lazy(() => import('@/new-architecture/icons/logo'));
 
 const VideoModal = ({ isVideoModalOpen, onClose, onPlay }) => {
   return (
-    <Modal show={isVideoModalOpen} onClose={onClose}>
+    <Modal isOpen={isVideoModalOpen} onClose={onClose}>
       <div className="flex h-full flex-col items-center justify-center">
         <button
           type="button"
