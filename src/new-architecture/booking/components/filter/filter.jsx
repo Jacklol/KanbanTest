@@ -703,71 +703,73 @@ export const Filter = () => {
               </div>
             </div>
 
-            {isCaughtValue && (
-              <div
-                className="flex flex-row justify-between"
-                style={{ marginTop: px(28), marginBottom: px(16) }}
-              >
-                <div className="flex items-center">
-                  <p
-                    className="font-normal opacity-50"
-                    style={{ color: 'white', fontSize: px(15), lineHeight: px(18) }}
-                  >
-                    Помощников
-                  </p>
-                </div>
-                <div className="flex flex-row">
-                  <button
-                    className="font-light"
-                    type="button"
-                    style={{ color: 'white', fontSize: px(50), marginRight: px(10) }}
-                    onClick={() => {
-                      if (counterHelpers > 0) {
-                        setCounterHelpers(counterHelpers - 1);
-                      }
-                    }}
-                  >
-                    <Icon
-                      type={TypesIcon.MINUS_BUTTON}
-                      viewBox="0 0 31 31"
-                      width={px(31)}
-                      height={px(31)}
-                    />
-                  </button>
-                  <div className="flex items-center justify-center" style={{ height: px(31) }}>
-                    <span
-                      style={{
-                        color: '#0A84FE',
-                        fontSize: px(32),
-                        lineHeight: px(38),
-                        minWidth: px(36),
-                        textAlign: 'center',
-                        fontWeight: 400,
+            {isCaughtValue &&
+              selectedLocationsType === LocationTypes.FISHING &&
+              selectedTariff?.isHelp && (
+                <div
+                  className="flex flex-row justify-between"
+                  style={{ marginTop: px(28), marginBottom: px(16) }}
+                >
+                  <div className="flex items-center">
+                    <p
+                      className="font-normal opacity-50"
+                      style={{ color: 'white', fontSize: px(15), lineHeight: px(18) }}
+                    >
+                      Помощников
+                    </p>
+                  </div>
+                  <div className="flex flex-row">
+                    <button
+                      className="font-light"
+                      type="button"
+                      style={{ color: 'white', fontSize: px(50), marginRight: px(10) }}
+                      onClick={() => {
+                        if (counterHelpers > 0) {
+                          setCounterHelpers(counterHelpers - 1);
+                        }
                       }}
                     >
-                      {counterHelpers}
-                    </span>
+                      <Icon
+                        type={TypesIcon.MINUS_BUTTON}
+                        viewBox="0 0 31 31"
+                        width={px(31)}
+                        height={px(31)}
+                      />
+                    </button>
+                    <div className="flex items-center justify-center" style={{ height: px(31) }}>
+                      <span
+                        style={{
+                          color: '#0A84FE',
+                          fontSize: px(32),
+                          lineHeight: px(38),
+                          minWidth: px(36),
+                          textAlign: 'center',
+                          fontWeight: 400,
+                        }}
+                      >
+                        {counterHelpers}
+                      </span>
+                    </div>
+                    <button
+                      className="font-light"
+                      type="button"
+                      style={{ color: 'white', fontSize: px(32), marginLeft: px(10) }}
+                      onClick={() => {
+                        if (counterHelpers < 2) {
+                          setCounterHelpers(counterHelpers + 1);
+                        }
+                      }}
+                    >
+                      <Icon
+                        type={TypesIcon.PLUS_BUTTON}
+                        viewBox="0 0 31 31"
+                        width={px(31)}
+                        height={px(31)}
+                      />
+                    </button>
                   </div>
-                  <button
-                    className="font-light"
-                    type="button"
-                    style={{ color: 'white', fontSize: px(32), marginLeft: px(10) }}
-                    onClick={() => {
-                      if (counterHelpers < 2) {
-                        setCounterHelpers(counterHelpers + 1);
-                      }
-                    }}
-                  >
-                    <Icon
-                      type={TypesIcon.PLUS_BUTTON}
-                      viewBox="0 0 31 31"
-                      width={px(31)}
-                      height={px(31)}
-                    />
-                  </button>
                 </div>
-              </div>
-            )}
+              )}
             <div style={{ paddingTop: px(10) }}>
               {selectedLocationsType === LocationTypes.FISHING && selectedTariff?.isCaught && (
                 <div className="flex flex-row justify-between" style={{ marginBottom: px(11) }}>
