@@ -960,7 +960,7 @@ export const SectorSelection = () => {
       return {
         id: item?.id,
         ...(item?.subType && { subType: item?.subType }),
-        ...(item?.sections?.length && { sector: item?.sections?.[0].number }),
+        ...(item?.sections?.length && { sector: item?.sections?.[0]?.number }),
         ...(item?.sector && { sector: item?.sector }),
         ...(item?.intersected && { intersected: item?.intersected }),
         isFreeZoneOrIsIce:
@@ -972,7 +972,7 @@ export const SectorSelection = () => {
         timezone: item?.timeZone,
         allowanceFreeZoneNumber:
           item?.allowanceFreeZoneNumber || item?.sections?.[0]?.section_allowance?.placeNumber,
-        freeZoneNumber: item?.sections?.[0]?.place?.[0].number,
+        freeZoneNumber: item?.sections?.[0]?.place?.[0]?.number,
 
         isSportOrPausePage:
           pauseSportPageType === LocationTypes.SPORT || pauseSportPageType === LocationTypes.PAUSE,
