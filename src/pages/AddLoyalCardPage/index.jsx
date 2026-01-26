@@ -149,7 +149,7 @@ const AddLoyalCardPage = () => {
       formData.append('useTerms', values?.useTerms || '');
       formData.append('name', values?.name || 'Classic');
       formData.append('activeDate', values?.activeDate || 'Точная дата');
-      formData.append('people', values?.people || -1);
+      formData.append('people', values?.people === 'Неограничено' ? -1 : values?.people || -1);
       formData.append(
         'receiptConditions',
         values?.type === 'С оплатой' ? values?.receiptConditions : '0'
