@@ -190,7 +190,10 @@ export const Filter = () => {
 
     const getPeriod = (periodType, id) => {
       if (allRates === undefined) return;
-      const filteredRates = allRates.filter(item => item.type === periodType);
+
+      const filteredRates = allRates.filter(
+        item => item.type === periodType && item?.sectionsId > 0
+      );
       let customRatesFound = filteredRates
         .flatMap(({ customRates }) => customRates)
         .filter(el => el.value !== 0 && el.checked === true);
