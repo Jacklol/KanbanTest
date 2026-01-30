@@ -192,7 +192,7 @@ export const Filter = () => {
       if (allRates === undefined) return;
 
       const filteredRates = allRates.filter(
-        item => item.type === periodType && item?.sectionsId > 0
+        item => item.type === periodType && item?.sectionsId?.length > 0
       );
       let customRatesFound = filteredRates
         .flatMap(({ customRates }) => customRates)
