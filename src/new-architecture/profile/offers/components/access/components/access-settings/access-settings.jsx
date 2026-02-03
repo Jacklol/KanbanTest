@@ -80,6 +80,12 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
     return timeZone ? toZonedTime(d, timeZone) : new Date(d);
   };
 
+  const percentToNumber = v => {
+    if (v === null || v === undefined) return null;
+    const n = Number(String(v).replace('%', '').trim());
+    return Number.isFinite(n) ? n : null;
+  };
+
   const zonedStart = ISOToZonedTime(openStart);
 
   const zonedEnd = ISOToZonedTime(openEnd);
@@ -125,11 +131,13 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
   }, [JSON.stringify(subscriptions), JSON.stringify(object)]);
 
   useEffect(() => {
-    if (!prepayment || prepayment < minPrepayment)
-      updateAllowance({
-        prepayment: minPrepayment,
-      });
-  }, []);
+    const minN = percentToNumber(minPrepayment);
+    const curN = percentToNumber(prepayment);
+    if (minN === null) return;
+    if (curN === null || curN < minN) {
+      updateAllowance({ prepayment: `${minN}%` });
+    }
+  }, [minPrepayment, prepayment]);
 
   return (
     <div style={{ overflowX: 'hidden' }}>
