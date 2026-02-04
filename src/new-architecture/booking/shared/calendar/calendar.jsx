@@ -210,14 +210,15 @@ export const Calendar = ({
   );
 
   const monthsByWeeks = useMemo(() => {
-    const startingDate = addDays(
-      startOfWeek(startOfMonth(subMonths(todayInClientTimezone, monthsBackward))),
-      1
+    const startingDate = startOfWeek(
+      startOfMonth(subMonths(todayInClientTimezone, monthsBackward)),
+      {
+        weekStartsOn: 1,
+      }
     );
-    const endingDate = addDays(
-      endOfWeek(endOfMonth(addMonths(todayInClientTimezone, monthsUpForward))),
-      1
-    );
+    const endingDate = endOfWeek(endOfMonth(addMonths(todayInClientTimezone, monthsUpForward)), {
+      weekStartsOn: 1,
+    });
 
     const days = Array.from(
       { length: differenceInDays(endingDate, startingDate) + 1 },
