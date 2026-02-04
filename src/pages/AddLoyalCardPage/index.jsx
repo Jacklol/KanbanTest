@@ -390,12 +390,15 @@ const AddLoyalCardPage = () => {
             show={showCardPeoplePicker}
             onClose={() => setShowCardPeoplePicker(false)}
             data={createObjectDram(['people'], ['Неограничено', 1, 2, 3, 4, 5, 6, 7, 8, 9, 10])}
-            onChange={({ people }) => setValues({ ...values, people })}
-            value={values?.activeDate}
+            onChange={({ people }) =>
+              setValues({ ...values, people: people === 'Неограничено' ? -1 : people })
+            }
+            value={values?.people === -1 ? 'Неограничено' : values?.people}
             button
             isLine
             dontSetDefaultValue
           />
+
           <div
             style={{
               paddingTop: px(23),
