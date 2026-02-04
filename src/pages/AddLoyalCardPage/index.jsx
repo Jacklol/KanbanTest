@@ -376,7 +376,7 @@ const AddLoyalCardPage = () => {
             onClose={() => setShowCardActiveDatePicker(false)}
             data={createObjectDram(
               ['activeDate'],
-              ['2 года', '1 год', 'Точная дата', 'Бессрочно', '5 лет']
+              ['Бессрочно', '1 год', '2 года', '5 лет', 'Точная дата']
             )}
             onChange={({ activeDate }) => setValues({ ...values, activeDate })}
             value={values?.activeDate}
