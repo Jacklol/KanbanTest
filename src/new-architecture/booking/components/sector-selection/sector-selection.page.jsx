@@ -147,7 +147,7 @@ export const SectorSelection = () => {
     helperPromotion: null,
     tariffPromotion: null,
   });
-  const [sortSelectedValue, setSortSelectedValue] = useState(SORT_TYPES.DEFAULT);
+  const [sortSelectedValue, setSortSelectedValue] = useState(SORT_TYPES.DEFAULT.value);
   const [calendarData, setCalendarData] = useState({ startDate: null, endDate: null });
   const [presettedDate, setPresettedDate] = useState(null);
   const [isHorizontalSectorView, setIsHorizontalSectorView] = useState(true);
@@ -743,6 +743,69 @@ export const SectorSelection = () => {
         });
     }
 
+    const preFilteredSectors = sectors.filter(el => el.price > 0);
+
+    let filteredByReservation = preFilteredSectors;
+
+    if (filterData?.selectedTariff?.type !== PeriodType.HOUR) {
+      const { data: reservations } = objectReservations ?? {};
+      const { startDate, endDate } = calendarData;
+      filteredByReservation = preFilteredSectors.filter(sector => {
+        const reservationsForCurrentSector = reservations.filter(reservation =>
+          reservation.sections.find(reservationSector => reservationSector.id === sector.id)
+        );
+
+        if (reservationsForCurrentSector?.length) {
+          const reservationForCurrentSector = reservationsForCurrentSector.find(reservation => {
+            const isFreeZoneOrIsIce =
+              reservation?.sections?.[0]?.place?.[0]?.name === 'free' ||
+              reservation?.sections?.[0]?.place?.[0]?.name === 'winterFromIce';
+            if (
+              reservation?.startDate &&
+              reservation?.endDate &&
+              reservation?.status !== 'CANCELLED' &&
+              reservation?.status !== 'REJECTED'
+            ) {
+              const checkInterval = reservation => {
+                const { startDate: reservedStartDate, endDate: reservedEndDate } = reservation;
+                const reservedStartDateParsed =
+                  typeof reservedStartDate === 'string'
+                    ? parseISO(reservedStartDate)
+                    : reservedStartDate;
+                const reservedEndDateParsed =
+                  typeof reservedEndDate === 'string' ? parseISO(reservedEndDate) : reservedEndDate;
+
+                return areIntervalsOverlapping(
+                  { start: reservedStartDateParsed, end: reservedEndDateParsed },
+                  { start: startDate, end: endDate }
+                );
+              };
+
+              if (
+                isFreeZoneOrIsIce &&
+                reservationsForCurrentSector
+                  .filter(res => checkInterval(res))
+                  .every(
+                    res =>
+                      res?.sections?.[0]?.place?.[0]?.name === 'free' ||
+                      res?.sections?.[0]?.place?.[0]?.name === 'winterFromIce'
+                  ) &&
+                reservationsForCurrentSector.filter(res => checkInterval(res)).length <
+                  reservation?.sections?.[0]?.section_allowance?.placeNumber
+              ) {
+                return false;
+              }
+
+              return checkInterval(reservation);
+            }
+            return false;
+          });
+          return !reservationForCurrentSector;
+        }
+        return true;
+      });
+    }
+
     /**
      * SORT:
      * id
@@ -750,17 +813,18 @@ export const SectorSelection = () => {
      * number where place:['free'] first
      * discount
      */
+    const sortValue = sortSelectedValue?.value ?? sortSelectedValue;
 
-    if (sortSelectedValue === SORT_TYPES.DEFAULT.value) {
-      return sectors.sort((a, b) => a.id - b.id);
+    if (sortValue === SORT_TYPES.DEFAULT.value) {
+      return filteredByReservation.sort((a, b) => a.id - b.id);
     }
 
-    if (sortSelectedValue === SORT_TYPES.PRICE.value) {
-      return sectors.sort((a, b) => a.price - b.price);
+    if (sortValue === SORT_TYPES.PRICE.value) {
+      return filteredByReservation.sort((a, b) => a.price - b.price);
     }
 
-    if (sortSelectedValue === SORT_TYPES.CONSISTENTLY.value) {
-      return sectors.sort((a, b) => {
+    if (sortValue === SORT_TYPES.CONSISTENTLY.value) {
+      return filteredByReservation.sort((a, b) => {
         if (a.place.includes('free') && !b.place.includes('free')) {
           return -1;
         }
@@ -786,8 +850,8 @@ export const SectorSelection = () => {
       });
     }
 
-    if (sortSelectedValue === SORT_TYPES.DISCOUNTS.value) {
-      return sectors.sort((a, b) => {
+    if (sortValue === SORT_TYPES.DISCOUNTS.value) {
+      return filteredByReservation.sort((a, b) => {
         if (a.promotion === 0 && b.promotion !== 0) {
           return 1;
         }
@@ -799,65 +863,7 @@ export const SectorSelection = () => {
       });
     }
 
-    const preFilteredSectors = sectors.filter(el => el.price > 0);
-
-    if (filterData?.selectedTariff?.type === PeriodType.HOUR) return preFilteredSectors;
-    const { data: reservations } = objectReservations ?? {};
-    const { startDate, endDate } = calendarData;
-    return preFilteredSectors.filter(sector => {
-      const reservationsForCurrentSector = reservations.filter(reservation =>
-        reservation.sections.find(reservationSector => reservationSector.id === sector.id)
-      );
-
-      if (reservationsForCurrentSector?.length) {
-        const reservationForCurrentSector = reservationsForCurrentSector.find(reservation => {
-          const isFreeZoneOrIsIce =
-            reservation?.sections?.[0]?.place?.[0]?.name === 'free' ||
-            reservation?.sections?.[0]?.place?.[0]?.name === 'winterFromIce';
-          if (
-            reservation?.startDate &&
-            reservation?.endDate &&
-            reservation?.status !== 'CANCELLED' &&
-            reservation?.status !== 'REJECTED'
-          ) {
-            const checkInterval = reservation => {
-              const { startDate: reservedStartDate, endDate: reservedEndDate } = reservation;
-              const reservedStartDateParsed =
-                typeof reservedStartDate === 'string'
-                  ? parseISO(reservedStartDate)
-                  : reservedStartDate;
-              const reservedEndDateParsed =
-                typeof reservedEndDate === 'string' ? parseISO(reservedEndDate) : reservedEndDate;
-
-              return areIntervalsOverlapping(
-                { start: reservedStartDateParsed, end: reservedEndDateParsed },
-                { start: startDate, end: endDate }
-              );
-            };
-
-            if (
-              isFreeZoneOrIsIce &&
-              reservationsForCurrentSector
-                .filter(res => checkInterval(res))
-                .every(
-                  res =>
-                    res?.sections?.[0]?.place?.[0]?.name === 'free' ||
-                    res?.sections?.[0]?.place?.[0]?.name === 'winterFromIce'
-                ) &&
-              reservationsForCurrentSector.filter(res => checkInterval(res)).length <
-                reservation?.sections?.[0]?.section_allowance?.placeNumber
-            ) {
-              return false;
-            }
-
-            return checkInterval(reservation);
-          }
-          return false;
-        });
-        return !reservationForCurrentSector;
-      }
-      return true;
-    });
+    return filteredByReservation;
   }, [
     selectedSections,
     filterData,
@@ -1582,7 +1588,7 @@ export const SectorSelection = () => {
 
   const changeSectorView = () => {
     setIsHorizontalSectorView(prevIsHorizontalSectorView => !prevIsHorizontalSectorView);
-    setSortSelectedValue(SORT_TYPES.CONSISTENTLY.value);
+    /*    setSortSelectedValue(SORT_TYPES.CONSISTENTLY.value); */
   };
 
   const renderHeaderRightIcon = useMemo(() => {
@@ -2260,7 +2266,9 @@ export const SectorSelection = () => {
                   width: px(28),
                   height: px(8),
                 }}
-                onClick={changeSectorView}
+                onClick={() => {
+                  changeSectorView();
+                }}
               />
             )}
             {isDayBookable && (
