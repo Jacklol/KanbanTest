@@ -28,7 +28,18 @@ export const BookingPage = () => {
   } = useBooking();
 
   const [typePage, setTypePage] = useState(LocationTypes.FISHING);
+  const [isReady, setIsReady] = useState(false);
   const { pathname } = useLocation();
+
+  useEffect(() => {
+    setIsReady(false);
+  }, []);
+
+  useEffect(() => {
+    if (loading === false) {
+      setIsReady(true);
+    }
+  }, [loading]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -312,7 +323,7 @@ export const BookingPage = () => {
               sportHandler();
             }
           }}
-          className={`offerButton ${isButtonDisabled ? 'isButtonDisabled' : ''} ${el.type === LocationTypes.PAUSE ? 'pause' : ''} ${el.type === LocationTypes.SPORT ? 'sport' : ''}`}
+          className={`offerButton ${isButtonDisabled ? 'isButtonDisabled' : ''} ${el.type === LocationTypes.PAUSE ? 'pause' : ''} ${el.type === LocationTypes.SPORT ? 'sport' : ''} ${isReady && !isButtonDisabled ? 'offerButtonActive' : ''}`}
           type="button"
           style={{
             width: px(90),
@@ -322,7 +333,6 @@ export const BookingPage = () => {
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            opacity: isButtonDisabled ? '30%' : '100%',
           }}
         >
           <div
@@ -369,100 +379,101 @@ export const BookingPage = () => {
       );
     });
 
-  return loading === true ? (
-    <LoaderComponent />
-  ) : (
+  return (
     <main
       style={{
         background: 'none',
         position: 'relative',
       }}
     >
-      <div
-        style={{
-          position: 'fixed',
-          top: 0,
-          width: px(320),
-          zIndex: 20,
-          backgroundColor: '#FFFFFF',
-        }}
-      >
-        <Header
-          backHandler={() => {
-            if (typePage === PageTypes.OWNERFISHING || typePage === PageTypes.OWNERREST) {
-              setTypePage(LocationTypes.FISHING);
-              return;
-            }
-
-            navigate(`/object/${object?.id}`);
-          }}
-          showLeftBackButton={
-            typePage === PageTypes.OWNERFISHING || typePage === PageTypes.OWNERREST
-          }
-          showHeaderTitle
-        />
-      </div>
       <BlueBackground />
+      {loading && <LoaderComponent />}
       <div>
         <div
-          className="flex"
           style={{
-            paddingTop: px(87),
-            paddingRight: px(46),
-            paddingLeft: px(42),
+            position: 'fixed',
+            top: 0,
+            width: px(320),
+            zIndex: 20,
+            backgroundColor: '#FFFFFF',
           }}
         >
-          <div style={{ width: px(30), display: 'flex', alignItems: 'center' }}>
-            <Icon
-              style={{
-                opacity: '50%',
-              }}
-              type={TypesIcon.SETTINGS_BOOKING}
-              width={px(20)}
-              height={px(19)}
-              viewBox="0 0 20 19"
-            />
-          </div>
-          <h4
+          <Header
+            backHandler={() => {
+              if (typePage === PageTypes.OWNERFISHING || typePage === PageTypes.OWNERREST) {
+                setTypePage(LocationTypes.FISHING);
+                return;
+              }
+
+              navigate(`/object/${object?.id}`);
+            }}
+            showLeftBackButton={
+              typePage === PageTypes.OWNERFISHING || typePage === PageTypes.OWNERREST
+            }
+            showHeaderTitle
+          />
+        </div>
+        <div>
+          <div
+            className="flex"
             style={{
-              fontSize: px(32),
-              lineHeight: px(32),
-              color: 'white',
-              opacity: '50%',
-              paddingBottom: px(3),
+              paddingTop: px(87),
+              paddingRight: px(46),
+              paddingLeft: px(42),
             }}
           >
-            Предложения
-          </h4>
-        </div>
-        <div
-          style={{
-            paddingRight: px(15),
-            paddingLeft: px(15),
-          }}
-        >
+            <div style={{ width: px(30), display: 'flex', alignItems: 'center' }}>
+              <Icon
+                style={{
+                  opacity: '50%',
+                }}
+                type={TypesIcon.SETTINGS_BOOKING}
+                width={px(20)}
+                height={px(19)}
+                viewBox="0 0 20 19"
+              />
+            </div>
+            <h4
+              style={{
+                fontSize: px(32),
+                lineHeight: px(32),
+                color: 'white',
+                opacity: '50%',
+                paddingBottom: px(3),
+              }}
+            >
+              Предложения
+            </h4>
+          </div>
           <div
             style={{
-              marginBottom: px(20),
+              paddingRight: px(15),
+              paddingLeft: px(15),
             }}
           >
-            <Dropdown
-              light
-              opacity={50}
-              items={locations?.map(({ name: label, id: value, isVisible }) => ({
-                label,
-                value,
-                isVisible,
-              }))}
-              value={selectedLocationId}
-              onChange={val => {
-                setBooking({ selectedLocationId: val });
-                setTypePage(LocationTypes.FISHING);
+            <div
+              style={{
+                marginBottom: px(20),
               }}
-            />
-          </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-            {getButtonsOffers()}
+            >
+              <Dropdown
+                light
+                opacity={50}
+                items={locations?.map(({ name: label, id: value, isVisible }) => ({
+                  label,
+                  value,
+                  isVisible,
+                }))}
+                value={selectedLocationId}
+                onChange={val => {
+                  setBooking({ selectedLocationId: val });
+                  setTypePage(LocationTypes.FISHING);
+                }}
+              />
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              {getButtonsOffers()}
+            </div>
           </div>
         </div>
       </div>
