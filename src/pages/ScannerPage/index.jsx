@@ -136,7 +136,7 @@ const ScannerPage = () => {
       )}
       {permissionState === 'granted' && (
         <BarcodeScanner
-          onUpdate={(result, err) => handleResult(result, err)}
+          onUpdate={(err, result) => handleResult(result, err)}
           constraints={{ facingMode: 'environment' }}
           containerStyle={{ width: px(320), height: px(280), padding: 0, margin: 0 }}
           videoContainerStyle={{ width: px(320), height: px(280), padding: 0, margin: 0 }}
