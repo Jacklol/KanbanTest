@@ -147,7 +147,7 @@ export const SectorSelection = () => {
     helperPromotion: null,
     tariffPromotion: null,
   });
-  const [sortSelectedValue, setSortSelectedValue] = useState(SORT_TYPES.DEFAULT.value);
+  const [sortSelectedValue, setSortSelectedValue] = useState(SORT_TYPES.CONSISTENTLY.value);
   const [calendarData, setCalendarData] = useState({ startDate: null, endDate: null });
   const [presettedDate, setPresettedDate] = useState(null);
   const [isHorizontalSectorView, setIsHorizontalSectorView] = useState(true);
@@ -182,6 +182,7 @@ export const SectorSelection = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    setSortSelectedValue(SORT_TYPES.CONSISTENTLY.value);
   }, [pathname]);
 
   const toggleIsCantReserveModal = (
@@ -1588,7 +1589,6 @@ export const SectorSelection = () => {
 
   const changeSectorView = () => {
     setIsHorizontalSectorView(prevIsHorizontalSectorView => !prevIsHorizontalSectorView);
-    /*    setSortSelectedValue(SORT_TYPES.CONSISTENTLY.value); */
   };
 
   const renderHeaderRightIcon = useMemo(() => {
