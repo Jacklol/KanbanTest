@@ -28,18 +28,7 @@ export const BookingPage = () => {
   } = useBooking();
 
   const [typePage, setTypePage] = useState(LocationTypes.FISHING);
-  const [isReady, setIsReady] = useState(false);
   const { pathname } = useLocation();
-
-  useEffect(() => {
-    setIsReady(false);
-  }, []);
-
-  useEffect(() => {
-    if (loading === false) {
-      setIsReady(true);
-    }
-  }, [loading]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -323,7 +312,7 @@ export const BookingPage = () => {
               sportHandler();
             }
           }}
-          className={`offerButton ${isButtonDisabled ? 'isButtonDisabled' : ''} ${el.type === LocationTypes.PAUSE ? 'pause' : ''} ${el.type === LocationTypes.SPORT ? 'sport' : ''} ${isReady && !isButtonDisabled ? 'offerButtonActive' : ''}`}
+          className={`offerButton ${isButtonDisabled ? 'isButtonDisabled' : ''} ${el.type === LocationTypes.PAUSE ? 'pause' : ''} ${el.type === LocationTypes.SPORT ? 'sport' : ''}`}
           type="button"
           style={{
             width: px(90),
@@ -333,6 +322,7 @@ export const BookingPage = () => {
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
+            opacity: isButtonDisabled ? '30%' : '100%',
           }}
         >
           <div
@@ -380,15 +370,13 @@ export const BookingPage = () => {
     });
 
   return (
-    <main
-      style={{
-        background: 'none',
-        position: 'relative',
-      }}
-    >
-      <BlueBackground />
-      {loading && <LoaderComponent />}
-      <div>
+    <>
+      <main
+        style={{
+          background: 'none',
+          position: 'relative',
+        }}
+      >
         <div
           style={{
             position: 'fixed',
@@ -413,6 +401,7 @@ export const BookingPage = () => {
             showHeaderTitle
           />
         </div>
+        <BlueBackground />
         <div>
           <div
             className="flex"
@@ -476,8 +465,9 @@ export const BookingPage = () => {
             </div>
           </div>
         </div>
-      </div>
-    </main>
+      </main>
+      {loading && <LoaderComponent transparent />}
+    </>
   );
 };
 export default BookingPage;

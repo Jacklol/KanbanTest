@@ -207,516 +207,360 @@ export const ObjectPage = () => {
     return (
       <>
         {loading && <LoaderComponent />}
-        {!loading && (
-          <main>
-            <div
-              className="global-container"
-              style={{
-                paddingBottom: px(40),
-              }}
-            >
-              {showAdPopup === false && offersModalEventType === null ? (
-                <Header
-                  menuToggleOpen={menuToggleOpen}
-                  setMenuToggleOpen={setMenuToggleOpen}
-                  showFilter={showFilter}
-                  setShowFilter={setShowFilter}
-                  showSearch={showSearch}
-                  setShowSearch={setShowSearch}
-                  toggleLockClass={toggleLockClass}
-                  showAdd={showAdd}
-                  setShowAdd={setShowAdd}
-                />
-              ) : null}
+        <main>
+          <div
+            className="global-container"
+            style={{
+              paddingBottom: px(40),
+            }}
+          >
+            {showAdPopup === false && offersModalEventType === null ? (
+              <Header
+                menuToggleOpen={menuToggleOpen}
+                setMenuToggleOpen={setMenuToggleOpen}
+                showFilter={showFilter}
+                setShowFilter={setShowFilter}
+                showSearch={showSearch}
+                setShowSearch={setShowSearch}
+                toggleLockClass={toggleLockClass}
+                showAdd={showAdd}
+                setShowAdd={setShowAdd}
+              />
+            ) : null}
 
-              <main>
-                <div className="relative" style={{ marginBottom: px(66) }}>
-                  <div>
-                    {object?.EventAttachment &&
-                    object?.EventAttachment?.find(item => item.type === attachmentTypes.BANNER)
-                      ?.imageUrl ? (
-                      <img
-                        style={{ height: px(183) }}
-                        src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
-                          object?.EventAttachment?.find(
-                            item => item.type === attachmentTypes.BANNER
-                          )?.imageUrl
-                        }`}
-                        alt="heroImage"
-                        className="h-full w-full object-cover"
-                      />
-                    ) : (
-                      <div style={{ height: px(183) }} />
-                    )}
-                  </div>
-                  <div
-                    className="absolute z-10 overflow-hidden bg-white shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
-                    style={{
-                      left: `50%`,
-                      transform: 'translateX(-50%)',
-                      bottom: `${px(-55)}`,
-                      height: px(130),
-                      width: px(130),
-                      borderRadius: px(15),
-                      border: '1px solid rgba(0, 0, 0, 0.16)',
-                    }}
-                  >
-                    {object?.EventAttachment &&
-                    object?.EventAttachment?.find(item => item.type === attachmentTypes.LOGO)
-                      ?.imageUrl ? (
-                      <img
-                        src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
-                          object?.EventAttachment?.find(item => item.type === attachmentTypes.LOGO)
-                            ?.imageUrl
-                        }`}
-                        alt="heroImage"
-                        className="w-full"
-                      />
-                    ) : null}
-                  </div>
+            <main>
+              <div className="relative" style={{ marginBottom: px(66) }}>
+                <div>
+                  {object?.EventAttachment &&
+                  object?.EventAttachment?.find(item => item.type === attachmentTypes.BANNER)
+                    ?.imageUrl ? (
+                    <img
+                      style={{ height: px(183) }}
+                      src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
+                        object?.EventAttachment?.find(item => item.type === attachmentTypes.BANNER)
+                          ?.imageUrl
+                      }`}
+                      alt="heroImage"
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div style={{ height: px(183) }} />
+                  )}
                 </div>
                 <div
-                  className="w-full "
+                  className="absolute z-10 overflow-hidden bg-white shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
                   style={{
-                    padding: `${0} ${px(15)}`,
+                    left: `50%`,
+                    transform: 'translateX(-50%)',
+                    bottom: `${px(-55)}`,
+                    height: px(130),
+                    width: px(130),
+                    borderRadius: px(15),
+                    border: '1px solid rgba(0, 0, 0, 0.16)',
                   }}
                 >
-                  <p
-                    style={{
-                      fontSize: px(20),
-                      lineHeight: px(26),
-                    }}
-                    className="... overflow-hidden text-ellipsis whitespace-nowrap text-center font-normal"
-                  >
-                    {object?.name || ''}
-                  </p>
+                  {object?.EventAttachment &&
+                  object?.EventAttachment?.find(item => item.type === attachmentTypes.LOGO)
+                    ?.imageUrl ? (
+                    <img
+                      src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
+                        object?.EventAttachment?.find(item => item.type === attachmentTypes.LOGO)
+                          ?.imageUrl
+                      }`}
+                      alt="heroImage"
+                      className="w-full"
+                    />
+                  ) : null}
+                </div>
+              </div>
+              <div
+                className="w-full "
+                style={{
+                  padding: `${0} ${px(15)}`,
+                }}
+              >
+                <p
+                  style={{
+                    fontSize: px(20),
+                    lineHeight: px(26),
+                  }}
+                  className="... overflow-hidden text-ellipsis whitespace-nowrap text-center font-normal"
+                >
+                  {object?.name || ''}
+                </p>
+              </div>
+              <p
+                style={{
+                  marginBottom: px(9),
+                  gap: px(5),
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  minHeight: px(20),
+                  paddingLeft: px(15),
+                  paddingRight: px(15),
+                }}
+                className="... overflow-hidden text-ellipsis whitespace-nowrap text-center"
+              >
+                <span>{object?.EventContact?.country || ''}</span>
+                {object?.EventContact?.country && object?.EventContact?.district && (
+                  <span> / </span>
+                )}
+                <span>{object?.EventContact?.district || ''}</span>
+              </p>
+
+              <div
+                className="flex items-center justify-center font-normal text-[#39CA1C]"
+                style={{
+                  marginBottom: px(20),
+                  paddingTop: px(2),
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                  gap: px(11),
+                }}
+                onClick={navigateToFeedbackPage}
+                aria-hidden
+              >
+                <div className="flex flex-row" style={{ gap: px(4.7), marginTop: px(-4) }}>
+                  {[1, 2, 3, 4, 5].map(e => (
+                    <Icon
+                      key={e}
+                      type={
+                        rating >= e - 0.5
+                          ? TypesIcon.LITTLE_FEEDBACK_STAR_FILL
+                          : TypesIcon.LITTLE_FEEDBACK_STAR_BORDER
+                      }
+                      width={px(15)}
+                      height={px(15)}
+                      viewBox="0 0 15 15"
+                    />
+                  ))}
                 </div>
                 <p
                   style={{
-                    marginBottom: px(9),
-                    gap: px(5),
-                    fontSize: px(15),
-                    lineHeight: px(20),
-                    minHeight: px(20),
-                    paddingLeft: px(15),
-                    paddingRight: px(15),
+                    fontWeight: 400,
                   }}
-                  className="... overflow-hidden text-ellipsis whitespace-nowrap text-center"
                 >
-                  <span>{object?.EventContact?.country || ''}</span>
-                  {object?.EventContact?.country && object?.EventContact?.district && (
-                    <span> / </span>
-                  )}
-                  <span>{object?.EventContact?.district || ''}</span>
+                  {auth ? feedback?.length : feedbackNoAuth?.length}
                 </p>
-
-                <div
-                  className="flex items-center justify-center font-normal text-[#39CA1C]"
+                <p
                   style={{
-                    marginBottom: px(20),
-                    paddingTop: px(2),
-                    fontSize: px(20),
-                    lineHeight: px(26),
-                    gap: px(11),
+                    fontWeight: 400,
                   }}
-                  onClick={navigateToFeedbackPage}
-                  aria-hidden
                 >
-                  <div className="flex flex-row" style={{ gap: px(4.7), marginTop: px(-4) }}>
-                    {[1, 2, 3, 4, 5].map(e => (
-                      <Icon
-                        key={e}
-                        type={
-                          rating >= e - 0.5
-                            ? TypesIcon.LITTLE_FEEDBACK_STAR_FILL
-                            : TypesIcon.LITTLE_FEEDBACK_STAR_BORDER
-                        }
-                        width={px(15)}
-                        height={px(15)}
-                        viewBox="0 0 15 15"
-                      />
-                    ))}
-                  </div>
-                  <p
-                    style={{
-                      fontWeight: 400,
-                    }}
-                  >
-                    {auth ? feedback?.length : feedbackNoAuth?.length}
-                  </p>
-                  <p
-                    style={{
-                      fontWeight: 400,
-                    }}
-                  >
-                    Отзывов
-                  </p>
-                </div>
-                <div
-                  className="flex items-center justify-center"
-                  style={{ gap: px(10), marginBottom: px(19) }}
+                  Отзывов
+                </p>
+              </div>
+              <div
+                className="flex items-center justify-center"
+                style={{ gap: px(10), marginBottom: px(19) }}
+              >
+                <BookingButton
+                  onClick={openBooking}
+                  disabled={auth === false || isBookingAvailable === false}
                 >
-                  <BookingButton
-                    onClick={openBooking}
-                    disabled={auth === false || isBookingAvailable === false}
-                  >
-                    Бронировать
-                  </BookingButton>
-                  <div>
-                    <CircleButton
-                      onClick={handleFavourites}
-                      icon={{
-                        type: TypesIcon.STAR,
-                        viewBox: '0 0 27.5 26.233',
-                        width: px(27.5),
-                        height: px(26.233),
-                        fill: favouritesCards?.some(item => item?.eventId === object?.id)
-                          ? COLORS.white
-                          : COLORS.blueVivid,
-                      }}
-                      className={`${
-                        favouritesCards?.some(item => item?.eventId === object?.id)
-                          ? '!bg-[#39CA1C]'
-                          : ''
-                      }`}
-                    />
-                  </div>
+                  Бронировать
+                </BookingButton>
+                <div>
+                  <CircleButton
+                    onClick={handleFavourites}
+                    icon={{
+                      type: TypesIcon.STAR,
+                      viewBox: '0 0 27.5 26.233',
+                      width: px(27.5),
+                      height: px(26.233),
+                      fill: favouritesCards?.some(item => item?.eventId === object?.id)
+                        ? COLORS.white
+                        : COLORS.blueVivid,
+                    }}
+                    className={`${
+                      favouritesCards?.some(item => item?.eventId === object?.id)
+                        ? '!bg-[#39CA1C]'
+                        : ''
+                    }`}
+                  />
                 </div>
+              </div>
 
-                <Tabs
-                  setActiveTab={setActiveTab}
-                  tabsArray={[
-                    {
-                      title: 'Описание',
-                      body: (
-                        <div className="container">
-                          {object?.description && (
-                            <p
-                              style={{
-                                marginBottom: px(9),
-                                fontSize: px(32),
-                                lineHeight: px(43),
-                              }}
-                            >
-                              Описание
-                            </p>
-                          )}
-
-                          <ExpandableText
-                            lines={15}
-                            text={object?.description || ''}
+              <Tabs
+                setActiveTab={setActiveTab}
+                tabsArray={[
+                  {
+                    title: 'Описание',
+                    body: (
+                      <div className="container">
+                        {object?.description && (
+                          <p
                             style={{
-                              fontSize: px(20),
-                              lineHeight: px(26),
-                              whiteSpace: 'pre-wrap',
-                              marginBottom: px(27),
-                              fontWeight: 300,
-                            }}
-                            overlayBg="#fff"
-                            buttonWrapperClassName="flex justify-center"
-                            buttonClassName="text-black font-normal"
-                            moreLabel="Далее"
-                            lessLabel="Свернуть"
-                          />
-                        </div>
-                      ),
-                    },
-                    {
-                      title: 'Предложения',
-                      body: (
-                        <OffersComponent
-                          activeTab={activeTab}
-                          locations={locations}
-                          openOffersModal={openOffersModal}
-                          object={object}
-                          attachmentTypes={attachmentTypes}
-                        />
-                      ),
-                    },
-                    object?.EventAttachment &&
-                      object?.EventAttachment.some(
-                        image => image.type === attachmentTypes.GALLERY
-                      ) && {
-                        title: 'Галерея',
-                        body: (
-                          <div
-                            className="cursor-pointer"
-                            style={{
-                              marginBottom: px(20),
-                              minHeight: activeTab === 'Галерея' ? `calc(100dvh - ${px(60)})` : '0',
+                              marginBottom: px(9),
+                              fontSize: px(32),
+                              lineHeight: px(43),
                             }}
                           >
-                            <p
-                              className="container"
-                              style={{
-                                marginBottom: px(9),
-                                fontSize: px(32),
-                                lineHeight: px(43),
-                              }}
-                            >
-                              Галерея
-                            </p>
-                            <Slider
-                              images={object?.EventAttachment?.filter(
-                                item => item.type === attachmentTypes.GALLERY
-                              )
-                                ?.sort((a, b) => a.priority - b.priority)
-                                ?.map(image => ({
-                                  type: 'image',
-                                  src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${image?.imageUrl}`,
-                                }))}
-                              setShowSearch={setShowSearch}
-                              sliderInObjectCard
-                            />
-                          </div>
-                        ),
-                      },
-                    object?.EventNews?.length > 0 && {
-                      title: 'Новости',
+                            Описание
+                          </p>
+                        )}
+
+                        <ExpandableText
+                          lines={15}
+                          text={object?.description || ''}
+                          style={{
+                            fontSize: px(20),
+                            lineHeight: px(26),
+                            whiteSpace: 'pre-wrap',
+                            marginBottom: px(27),
+                            fontWeight: 300,
+                          }}
+                          overlayBg="#fff"
+                          buttonWrapperClassName="flex justify-center"
+                          buttonClassName="text-black font-normal"
+                          moreLabel="Далее"
+                          lessLabel="Свернуть"
+                        />
+                      </div>
+                    ),
+                  },
+                  {
+                    title: 'Предложения',
+                    body: (
+                      <OffersComponent
+                        activeTab={activeTab}
+                        locations={locations}
+                        openOffersModal={openOffersModal}
+                        object={object}
+                        attachmentTypes={attachmentTypes}
+                      />
+                    ),
+                  },
+                  object?.EventAttachment &&
+                    object?.EventAttachment.some(
+                      image => image.type === attachmentTypes.GALLERY
+                    ) && {
+                      title: 'Галерея',
                       body: (
                         <div
                           className="cursor-pointer"
                           style={{
                             marginBottom: px(20),
-                            minHeight: activeTab === 'Новости' ? `calc(100dvh - ${px(60)})` : '0',
+                            minHeight: activeTab === 'Галерея' ? `calc(100dvh - ${px(60)})` : '0',
                           }}
                         >
-                          {object?.EventNews?.filter?.(
+                          <p
+                            className="container"
+                            style={{
+                              marginBottom: px(9),
+                              fontSize: px(32),
+                              lineHeight: px(43),
+                            }}
+                          >
+                            Галерея
+                          </p>
+                          <Slider
+                            images={object?.EventAttachment?.filter(
+                              item => item.type === attachmentTypes.GALLERY
+                            )
+                              ?.sort((a, b) => a.priority - b.priority)
+                              ?.map(image => ({
+                                type: 'image',
+                                src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${image?.imageUrl}`,
+                              }))}
+                            setShowSearch={setShowSearch}
+                            sliderInObjectCard
+                          />
+                        </div>
+                      ),
+                    },
+                  object?.EventNews?.length > 0 && {
+                    title: 'Новости',
+                    body: (
+                      <div
+                        className="cursor-pointer"
+                        style={{
+                          marginBottom: px(20),
+                          minHeight: activeTab === 'Новости' ? `calc(100dvh - ${px(60)})` : '0',
+                        }}
+                      >
+                        {object?.EventNews?.filter?.(
+                          item => item.status === cabinetStatusTypes.ACTIVE
+                        )?.length > 0 && (
+                          <p
+                            className="container"
+                            style={{
+                              marginBottom: px(9),
+                              fontSize: px(32),
+                              lineHeight: px(43),
+                            }}
+                          >
+                            Новости
+                          </p>
+                        )}
+                        <SliderNews
+                          images={object?.EventNews?.filter?.(
                             item => item.status === cabinetStatusTypes.ACTIVE
-                          )?.length > 0 && (
-                            <p
-                              className="container"
-                              style={{
-                                marginBottom: px(9),
-                                fontSize: px(32),
-                                lineHeight: px(43),
-                              }}
-                            >
-                              Новости
-                            </p>
-                          )}
-                          <SliderNews
-                            images={object?.EventNews?.filter?.(
-                              item => item.status === cabinetStatusTypes.ACTIVE
-                            )?.map(image => ({
-                              type: 'image',
-                              title: image.title,
-                              subtitle: image.subtitle,
-                              body: image.body,
-                              src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${
-                                image.images[0].url
-                              }`,
-                            }))}
-                          />
-                        </div>
-                      ),
-                    },
-                    object?.EventContact?.termsAndRules && {
-                      title: 'Условия и правила',
-                      body: (
-                        <div
-                          className="container cursor-pointer"
+                          )?.map(image => ({
+                            type: 'image',
+                            title: image.title,
+                            subtitle: image.subtitle,
+                            body: image.body,
+                            src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${
+                              image.images[0].url
+                            }`,
+                          }))}
+                        />
+                      </div>
+                    ),
+                  },
+                  object?.EventContact?.termsAndRules && {
+                    title: 'Условия и правила',
+                    body: (
+                      <div
+                        className="container cursor-pointer"
+                        style={{
+                          marginBottom: px(20),
+                          minHeight:
+                            activeTab === 'Условия и правила' ? `calc(100dvh - ${px(60)})` : '0',
+                        }}
+                      >
+                        <p
+                          className="font-normal"
                           style={{
-                            marginBottom: px(20),
-                            minHeight:
-                              activeTab === 'Условия и правила' ? `calc(100dvh - ${px(60)})` : '0',
+                            marginBottom: px(10),
+                            fontSize: px(20),
+                            lineHeight: px(26),
                           }}
                         >
+                          Условия и правила:
+                        </p>
+                        <div style={{ paddingRight: px(2) }}>
                           <p
-                            className="font-normal"
+                            className="break-words"
                             style={{
-                              marginBottom: px(10),
-                              fontSize: px(20),
-                              lineHeight: px(26),
-                            }}
-                          >
-                            Условия и правила:
-                          </p>
-                          <div style={{ paddingRight: px(2) }}>
-                            <p
-                              className="break-words"
-                              style={{
-                                paddingRight: px(2),
-                                fontSize: px(15),
-                                lineHeight: px(20),
-                                whiteSpace: 'pre-wrap',
-                              }}
-                              dangerouslySetInnerHTML={{
-                                __html:
-                                  object?.EventContact?.termsAndRules?.replace('\n', '&#10;') || '',
-                              }}
-                            />
-                          </div>
-                        </div>
-                      ),
-                    },
-                    object?.EventAttachment &&
-                      object?.EventAttachment.some(
-                        image => image.type === attachmentTypes.SCHEMA
-                      ) && {
-                        title: 'Карты, Схемы',
-                        body: (
-                          <div
-                            className="container cursor-pointer"
-                            style={{
-                              paddingRight: px(10),
-                              marginBottom: px(20),
-                              minHeight:
-                                activeTab === 'Карты, Схемы' ? `calc(100dvh - ${px(60)})` : '0',
-                            }}
-                          >
-                            <p
-                              style={{
-                                marginBottom: px(9),
-                                fontSize: px(32),
-                                lineHeight: px(43),
-                              }}
-                            >
-                              Карты, Схемы
-                            </p>
-                            {object?.EventAttachment &&
-                              object?.EventAttachment.some(
-                                image => image.type === attachmentTypes.SCHEMA
-                              ) && (
-                                <SliderMaps
-                                  setVideo={setVideo}
-                                  setShowVideo={setShowVideo}
-                                  images={object?.EventAttachment?.filter(
-                                    item => item.type === attachmentTypes.SCHEMA
-                                  )
-                                    ?.sort((a, b) => a.priority - b.priority)
-                                    ?.map(item => ({
-                                      title: item.title,
-                                      src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${
-                                        item?.imageUrl
-                                      }`,
-                                      file: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${
-                                        item?.textFileUrl
-                                      }`,
-                                      name: item?.textFileName,
-                                    }))}
-                                />
-                              )}
-                          </div>
-                        ),
-                      },
-                    {
-                      title: 'Клубные карты',
-                      body: (
-                        <div
-                          className="relative cursor-pointer"
-                          style={{
-                            marginBottom: px(20),
-                            minHeight:
-                              activeTab === 'Клубные карты' ? `calc(100dvh - ${px(60)})` : '0',
-                          }}
-                        >
-                          <p
-                            style={{
-                              marginBottom: px(9),
-                              fontSize: px(32),
-                              lineHeight: px(43),
-                              paddingLeft: px(15),
-                            }}
-                          >
-                            Клубные карты
-                          </p>
-                          <img
-                            src={'/assets/images/object-club-cards.webp'}
-                            alt="club-cards-object"
-                            style={{ width: px(320), height: px(290) }}
-                          />
-                          {activeTab === 'Клубные карты' && (
-                            <div className="absolute" style={{ top: px(307), left: px(135) }}>
-                              <CircleButton
-                                disabled={!auth}
-                                onClick={() => {
-                                  window.scrollTo({
-                                    top: document.documentElement.scrollHeight,
-                                    behavior: 'smooth',
-                                  });
-                                  setShowClubCards(true);
-                                }}
-                                icon={{
-                                  type: TypesIcon.EYE_OPEN,
-                                  viewBox: '0 0 26 18',
-                                  width: px(26.47),
-                                  height: px(16.87),
-                                }}
-                                className="text-[#0A84FE]"
-                              />
-                            </div>
-                          )}
-                        </div>
-                      ),
-                    },
-                    {
-                      title: 'Статистика',
-                      body: (
-                        <div
-                          className="relative cursor-pointer"
-                          style={{
-                            marginBottom: px(20),
-                            minHeight:
-                              activeTab === 'Статистика' ? `calc(100dvh - ${px(60)})` : '0',
-                          }}
-                        >
-                          <p
-                            style={{
-                              marginBottom: px(9),
-                              fontSize: px(32),
-                              lineHeight: px(43),
-                              paddingLeft: px(15),
-                            }}
-                          >
-                            Статистика
-                          </p>
-                          <p
-                            className="relative text-center font-normal"
-                            style={{
-                              marginBottom: px(-20),
+                              paddingRight: px(2),
                               fontSize: px(15),
                               lineHeight: px(20),
+                              whiteSpace: 'pre-wrap',
                             }}
-                          >
-                            Аналитика. Опыт. Исследования
-                          </p>
-                          <img
-                            src={'/assets/images/object-statistics.webp'}
-                            alt="statistics"
-                            style={{ width: '100%' }}
+                            dangerouslySetInnerHTML={{
+                              __html:
+                                object?.EventContact?.termsAndRules?.replace('\n', '&#10;') || '',
+                            }}
                           />
-
-                          <p
-                            className="text-center font-normal text-[#0A84FE]"
-                            style={{ fontSize: px(15), lineHeight: px(20), marginTop: px(30) }}
-                          >
-                            Доступна по Подписке
-                          </p>
-                          {activeTab === 'Статистика' && (
-                            <div className="absolute" style={{ top: px(307), left: px(135) }}>
-                              <CircleButton
-                                icon={{
-                                  type: TypesIcon.RUB,
-                                  viewBox: '0 0 24 24',
-                                  width: px(24),
-                                  height: px(24),
-                                }}
-                                className="font-normal text-[#0A84FE]"
-                              />
-                            </div>
-                          )}
                         </div>
-                      ),
-                    },
-                    {
-                      title: 'Зал славы',
+                      </div>
+                    ),
+                  },
+                  object?.EventAttachment &&
+                    object?.EventAttachment.some(
+                      image => image.type === attachmentTypes.SCHEMA
+                    ) && {
+                      title: 'Карты, Схемы',
                       body: (
                         <div
                           className="container cursor-pointer"
                           style={{
+                            paddingRight: px(10),
                             marginBottom: px(20),
-                            minHeight: activeTab === 'Зал славы' ? `calc(100dvh - ${px(60)})` : '0',
+                            minHeight:
+                              activeTab === 'Карты, Схемы' ? `calc(100dvh - ${px(60)})` : '0',
                           }}
                         >
                           <p
@@ -726,55 +570,208 @@ export const ObjectPage = () => {
                               lineHeight: px(43),
                             }}
                           >
-                            Зал славы
+                            Карты, Схемы
                           </p>
-                          <img
-                            src={'/assets/images/glory.webp'}
-                            alt="glory"
-                            style={{ width: '100%' }}
-                          />
+                          {object?.EventAttachment &&
+                            object?.EventAttachment.some(
+                              image => image.type === attachmentTypes.SCHEMA
+                            ) && (
+                              <SliderMaps
+                                setVideo={setVideo}
+                                setShowVideo={setShowVideo}
+                                images={object?.EventAttachment?.filter(
+                                  item => item.type === attachmentTypes.SCHEMA
+                                )
+                                  ?.sort((a, b) => a.priority - b.priority)
+                                  ?.map(item => ({
+                                    title: item.title,
+                                    src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${
+                                      item?.imageUrl
+                                    }`,
+                                    file: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${
+                                      item?.textFileUrl
+                                    }`,
+                                    name: item?.textFileName,
+                                  }))}
+                              />
+                            )}
                         </div>
                       ),
                     },
-                    {
-                      title: 'Контакты',
-                      body: (
-                        <div style={{ marginBottom: px(20) }} className="relative w-full">
+                  {
+                    title: 'Клубные карты',
+                    body: (
+                      <div
+                        className="relative cursor-pointer"
+                        style={{
+                          marginBottom: px(20),
+                          minHeight:
+                            activeTab === 'Клубные карты' ? `calc(100dvh - ${px(60)})` : '0',
+                        }}
+                      >
+                        <p
+                          style={{
+                            marginBottom: px(9),
+                            fontSize: px(32),
+                            lineHeight: px(43),
+                            paddingLeft: px(15),
+                          }}
+                        >
+                          Клубные карты
+                        </p>
+                        <img
+                          src={'/assets/images/object-club-cards.webp'}
+                          alt="club-cards-object"
+                          style={{ width: px(320), height: px(290) }}
+                        />
+                        {activeTab === 'Клубные карты' && (
+                          <div className="absolute" style={{ top: px(307), left: px(135) }}>
+                            <CircleButton
+                              disabled={!auth}
+                              onClick={() => {
+                                window.scrollTo({
+                                  top: document.documentElement.scrollHeight,
+                                  behavior: 'smooth',
+                                });
+                                setShowClubCards(true);
+                              }}
+                              icon={{
+                                type: TypesIcon.EYE_OPEN,
+                                viewBox: '0 0 26 18',
+                                width: px(26.47),
+                                height: px(16.87),
+                              }}
+                              className="text-[#0A84FE]"
+                            />
+                          </div>
+                        )}
+                      </div>
+                    ),
+                  },
+                  {
+                    title: 'Статистика',
+                    body: (
+                      <div
+                        className="relative cursor-pointer"
+                        style={{
+                          marginBottom: px(20),
+                          minHeight: activeTab === 'Статистика' ? `calc(100dvh - ${px(60)})` : '0',
+                        }}
+                      >
+                        <p
+                          style={{
+                            marginBottom: px(9),
+                            fontSize: px(32),
+                            lineHeight: px(43),
+                            paddingLeft: px(15),
+                          }}
+                        >
+                          Статистика
+                        </p>
+                        <p
+                          className="relative text-center font-normal"
+                          style={{
+                            marginBottom: px(-20),
+                            fontSize: px(15),
+                            lineHeight: px(20),
+                          }}
+                        >
+                          Аналитика. Опыт. Исследования
+                        </p>
+                        <img
+                          src={'/assets/images/object-statistics.webp'}
+                          alt="statistics"
+                          style={{ width: '100%' }}
+                        />
+
+                        <p
+                          className="text-center font-normal text-[#0A84FE]"
+                          style={{ fontSize: px(15), lineHeight: px(20), marginTop: px(30) }}
+                        >
+                          Доступна по Подписке
+                        </p>
+                        {activeTab === 'Статистика' && (
+                          <div className="absolute" style={{ top: px(307), left: px(135) }}>
+                            <CircleButton
+                              icon={{
+                                type: TypesIcon.RUB,
+                                viewBox: '0 0 24 24',
+                                width: px(24),
+                                height: px(24),
+                              }}
+                              className="font-normal text-[#0A84FE]"
+                            />
+                          </div>
+                        )}
+                      </div>
+                    ),
+                  },
+                  {
+                    title: 'Зал славы',
+                    body: (
+                      <div
+                        className="container cursor-pointer"
+                        style={{
+                          marginBottom: px(20),
+                          minHeight: activeTab === 'Зал славы' ? `calc(100dvh - ${px(60)})` : '0',
+                        }}
+                      >
+                        <p
+                          style={{
+                            marginBottom: px(9),
+                            fontSize: px(32),
+                            lineHeight: px(43),
+                          }}
+                        >
+                          Зал славы
+                        </p>
+                        <img
+                          src={'/assets/images/glory.webp'}
+                          alt="glory"
+                          style={{ width: '100%' }}
+                        />
+                      </div>
+                    ),
+                  },
+                  {
+                    title: 'Контакты',
+                    body: (
+                      <div style={{ marginBottom: px(20) }} className="relative w-full">
+                        <p
+                          style={{
+                            marginBottom: px(9),
+                            fontSize: px(32),
+                            lineHeight: px(43),
+                            paddingLeft: px(15),
+                          }}
+                        >
+                          Контакты
+                        </p>
+                        {(object?.EventContact?.country ||
+                          object?.EventContact?.region ||
+                          object?.EventContact?.district ||
+                          object?.EventContact?.town ||
+                          object?.EventContact?.street) && (
                           <p
                             style={{
-                              marginBottom: px(9),
-                              fontSize: px(32),
-                              lineHeight: px(43),
+                              fontSize: px(20),
+                              lineHeight: px(26),
                               paddingLeft: px(15),
+                              paddingRight: px(15),
+                              fontWeight: 400,
+                              marginBottom: px(19),
                             }}
+                            className="line-clamp-3"
                           >
-                            Контакты
-                          </p>
-                          {(object?.EventContact?.country ||
-                            object?.EventContact?.region ||
-                            object?.EventContact?.district ||
-                            object?.EventContact?.town ||
-                            object?.EventContact?.street) && (
-                            <p
-                              style={{
-                                fontSize: px(20),
-                                lineHeight: px(26),
-                                paddingLeft: px(15),
-                                paddingRight: px(15),
-                                fontWeight: 400,
-                                marginBottom: px(19),
-                              }}
-                              className="line-clamp-3"
-                            >
-                              {`${
-                                object?.EventContact?.country
-                                  ? `${object?.EventContact?.country}, `
-                                  : ''
-                              }${
-                                object?.EventContact?.region
-                                  ? `${object?.EventContact?.region} регион, `
-                                  : ''
-                              }
+                            {`${
+                              object?.EventContact?.country
+                                ? `${object?.EventContact?.country}, `
+                                : ''
+                            }${
+                              object?.EventContact?.region
+                                ? `${object?.EventContact?.region} регион, `
+                                : ''
+                            }
                         ${
                           object?.EventContact?.district
                             ? `${object?.EventContact?.district}, `
@@ -783,211 +780,210 @@ export const ObjectPage = () => {
                         ${object?.EventContact?.town ? `${object?.EventContact?.town}, ` : ''}
                         ${object?.EventContact?.street || ''}
                         `}
-                            </p>
-                          )}
-                          <p
-                            style={{
-                              fontSize: px(20),
-                              lineHeight: px(26),
-                              paddingLeft: px(19),
-                              fontWeight: 400,
-                              marginBottom: px(10),
-                            }}
-                          >
-                            Карта местности
                           </p>
-                          <div className="relative">
-                            <div
-                              className="absolute flex w-full items-center justify-center"
-                              style={{ gap: px(10), top: px(116), zIndex: 5 }}
-                            >
-                              {isBookingAvailable ? (
-                                <CircleButton
-                                  onClick={openBooking}
-                                  icon={{
-                                    type: TypesIcon.CHAIR,
-                                    viewBox: '0 0 24.1 26.8',
-                                    width: px(24.1),
-                                    height: px(26.8),
-                                  }}
-                                  className="!bg-[#0A84FE]"
-                                />
-                              ) : null}
-
-                              <CircleButton
-                                onClick={() => setShowAdPopup(true)}
-                                icon={{
-                                  type: TypesIcon.DIRECTION,
-                                  viewBox: '0 0 23.4 23.4',
-                                  width: px(23.4),
-                                  height: px(23.4),
-                                  fill: '#0A84FE',
-                                }}
-                              />
-                              <CircleButton
-                                onClick={handleFavourites}
-                                icon={{
-                                  type: TypesIcon.STAR,
-                                  viewBox: '0 0 27.5 26.233',
-                                  width: px(27.5),
-                                  height: px(26.233),
-                                  fill: favouritesCards?.some(item => item?.eventId === object?.id)
-                                    ? 'white'
-                                    : '#0a84fe',
-                                }}
-                                className={`${
-                                  favouritesCards?.some(item => item?.eventId === object?.id)
-                                    ? '!bg-[#39CA1C]'
-                                    : ''
-                                }`}
-                              />
-                            </div>
-                          </div>
-                          <YMaps className="w-full" style={{ height: px(290) }}>
-                            <div style={{ height: px(290) }}>
-                              <Map
-                                style={{ height: px(290) }}
-                                defaultState={{
-                                  center: [
-                                    object?.EventContact?.coordinates?.[0],
-                                    object?.EventContact?.coordinates?.[1],
-                                  ],
-                                  zoom: 8,
-                                }}
-                                behaviors={{ disable: ['drag'] }}
-                              />
-                            </div>
-                          </YMaps>
+                        )}
+                        <p
+                          style={{
+                            fontSize: px(20),
+                            lineHeight: px(26),
+                            paddingLeft: px(19),
+                            fontWeight: 400,
+                            marginBottom: px(10),
+                          }}
+                        >
+                          Карта местности
+                        </p>
+                        <div className="relative">
                           <div
-                            className="flex flex-col"
-                            style={{
-                              paddingTop: px(19),
-                              paddingLeft: px(15),
-                              gap: px(18),
-                            }}
+                            className="absolute flex w-full items-center justify-center"
+                            style={{ gap: px(10), top: px(116), zIndex: 5 }}
                           >
-                            <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
-                              ID кабинета: {id}
-                            </p>
+                            {isBookingAvailable ? (
+                              <CircleButton
+                                onClick={openBooking}
+                                icon={{
+                                  type: TypesIcon.CHAIR,
+                                  viewBox: '0 0 24.1 26.8',
+                                  width: px(24.1),
+                                  height: px(26.8),
+                                }}
+                                className="!bg-[#0A84FE]"
+                              />
+                            ) : null}
+
+                            <CircleButton
+                              onClick={() => setShowAdPopup(true)}
+                              icon={{
+                                type: TypesIcon.DIRECTION,
+                                viewBox: '0 0 23.4 23.4',
+                                width: px(23.4),
+                                height: px(23.4),
+                                fill: '#0A84FE',
+                              }}
+                            />
+                            <CircleButton
+                              onClick={handleFavourites}
+                              icon={{
+                                type: TypesIcon.STAR,
+                                viewBox: '0 0 27.5 26.233',
+                                width: px(27.5),
+                                height: px(26.233),
+                                fill: favouritesCards?.some(item => item?.eventId === object?.id)
+                                  ? 'white'
+                                  : '#0a84fe',
+                              }}
+                              className={`${
+                                favouritesCards?.some(item => item?.eventId === object?.id)
+                                  ? '!bg-[#39CA1C]'
+                                  : ''
+                              }`}
+                            />
                           </div>
                         </div>
-                      ),
-                    },
-                  ]}
-                />
-              </main>
-            </div>
-            <GetDirectionsModal
-              show={showAdPopup}
-              contacts={object?.EventContact}
-              onClose={() => setShowAdPopup(false)}
-              title="Проложить маршрут"
-              directions={directions}
-            />
-            {showClubCards && (
-              <ClubCardsModal
-                show={showClubCards}
-                onClose={() => setShowClubCards(false)}
-                title="Запрос Клубной Карты"
+                        <YMaps className="w-full" style={{ height: px(290) }}>
+                          <div style={{ height: px(290) }}>
+                            <Map
+                              style={{ height: px(290) }}
+                              defaultState={{
+                                center: [
+                                  object?.EventContact?.coordinates?.[0],
+                                  object?.EventContact?.coordinates?.[1],
+                                ],
+                                zoom: 8,
+                              }}
+                              behaviors={{ disable: ['drag'] }}
+                            />
+                          </div>
+                        </YMaps>
+                        <div
+                          className="flex flex-col"
+                          style={{
+                            paddingTop: px(19),
+                            paddingLeft: px(15),
+                            gap: px(18),
+                          }}
+                        >
+                          <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
+                            ID кабинета: {id}
+                          </p>
+                        </div>
+                      </div>
+                    ),
+                  },
+                ]}
               />
-            )}
-            <ObjectOffersModal
-              show={offersModalEventType !== null}
-              onClose={() => {
-                closeOffersModal();
+            </main>
+          </div>
+          <GetDirectionsModal
+            show={showAdPopup}
+            contacts={object?.EventContact}
+            onClose={() => setShowAdPopup(false)}
+            title="Проложить маршрут"
+            directions={directions}
+          />
+          {showClubCards && (
+            <ClubCardsModal
+              show={showClubCards}
+              onClose={() => setShowClubCards(false)}
+              title="Запрос Клубной Карты"
+            />
+          )}
+          <ObjectOffersModal
+            show={offersModalEventType !== null}
+            onClose={() => {
+              closeOffersModal();
+            }}
+            title={`${
+              offersModalEventType === LocationTypes.FISHING
+                ? 'Рыбалка'
+                : offersModalEventType === LocationTypes.REST
+                  ? 'Отдых'
+                  : 'Услуги'
+            }`}
+            eventType={offersModalEventType}
+            icons={icons}
+            activeLocation={activeLocation}
+            setActiveLocation={setActiveLocation}
+            setShowSearch={setShowSearch}
+            event={object}
+            onBook={openBooking}
+          />
+          {showVideo && video && (
+            <video
+              ref={videoRef}
+              onEnded={() => {
+                videoRef?.current?.webkitExitFullScreen();
+                setShowVideo(false);
+                setVideo();
               }}
-              title={`${
-                offersModalEventType === LocationTypes.FISHING
-                  ? 'Рыбалка'
-                  : offersModalEventType === LocationTypes.REST
-                    ? 'Отдых'
-                    : 'Услуги'
-              }`}
-              eventType={offersModalEventType}
-              icons={icons}
-              activeLocation={activeLocation}
-              setActiveLocation={setActiveLocation}
-              setShowSearch={setShowSearch}
-              event={object}
-              onBook={openBooking}
+              autoPlay
+              playsInline
+              onLoadedData={e => {
+                if (e?.target?.webkitEnterFullScreen) e?.target?.webkitEnterFullScreen();
+                if (e?.target?.requestFullscreen) e?.target?.requestFullscreen();
+                if (!e.target.playing) e.target.play();
+
+                const handleFullscreen = () => {
+                  if (
+                    !document.fullscreen &&
+                    !document.mozFullScreen &&
+                    !document.webkitIsFullScreen
+                  ) {
+                    e.target.pause();
+                    e.target.currentTime = 0;
+                    setShowVideo(false);
+                    setVideo();
+                  }
+                };
+
+                e.target?.addEventListener?.('fullscreenchange', handleFullscreen);
+                e.target?.addEventListener?.('mozfullscreenchange', handleFullscreen);
+                e.target?.addEventListener?.('webkitfullscreenchange', handleFullscreen);
+                e.target?.addEventListener?.('webkitendfullscreen', handleFullscreen);
+              }}
+              controls
+            >
+              <source src={video} type="video/mp4" />
+            </video>
+          )}
+          {penaltyModalOptions?.show && (
+            <CustomAlert
+              onClickButtonSubmit={() => {
+                const options = { ...penaltyModalOptions };
+                options.show = !options.show;
+                surchargeReservation(options.ticketId)
+                  .then(response => {
+                    if (response?.data?.data?.paymentLink)
+                      window.location.href = response?.data?.data?.paymentLink;
+                  })
+                  .catch(error => console.error(error));
+                setPenaltyModalOptions(options);
+              }}
+              onClickButtonClose={() => {
+                const options = { ...penaltyModalOptions };
+                options.show = !options.show;
+                setPenaltyModalOptions(options);
+              }}
+              buttonLeftText="Нет"
+              buttonRightText="Оплатить"
+            >
+              {penaltyModalOptions.children}
+            </CustomAlert>
+          )}
+          {isCantReservModal && (
+            <CustomAlert
+              single
+              onClickButtonSubmit={() => {
+                setIsCantReservModal(!isCantReservModal);
+              }}
+              onClickButtonClose={() => {
+                setIsCantReservModal(!isCantReservModal);
+              }}
+              title="Вы не можете бронировать объекты и услуги на этом водоеме"
+              buttonRightText="Ок"
             />
-            {showVideo && video && (
-              <video
-                ref={videoRef}
-                onEnded={() => {
-                  videoRef?.current?.webkitExitFullScreen();
-                  setShowVideo(false);
-                  setVideo();
-                }}
-                autoPlay
-                playsInline
-                onLoadedData={e => {
-                  if (e?.target?.webkitEnterFullScreen) e?.target?.webkitEnterFullScreen();
-                  if (e?.target?.requestFullscreen) e?.target?.requestFullscreen();
-                  if (!e.target.playing) e.target.play();
-
-                  const handleFullscreen = () => {
-                    if (
-                      !document.fullscreen &&
-                      !document.mozFullScreen &&
-                      !document.webkitIsFullScreen
-                    ) {
-                      e.target.pause();
-                      e.target.currentTime = 0;
-                      setShowVideo(false);
-                      setVideo();
-                    }
-                  };
-
-                  e.target?.addEventListener?.('fullscreenchange', handleFullscreen);
-                  e.target?.addEventListener?.('mozfullscreenchange', handleFullscreen);
-                  e.target?.addEventListener?.('webkitfullscreenchange', handleFullscreen);
-                  e.target?.addEventListener?.('webkitendfullscreen', handleFullscreen);
-                }}
-                controls
-              >
-                <source src={video} type="video/mp4" />
-              </video>
-            )}
-            {penaltyModalOptions?.show && (
-              <CustomAlert
-                onClickButtonSubmit={() => {
-                  const options = { ...penaltyModalOptions };
-                  options.show = !options.show;
-                  surchargeReservation(options.ticketId)
-                    .then(response => {
-                      if (response?.data?.data?.paymentLink)
-                        window.location.href = response?.data?.data?.paymentLink;
-                    })
-                    .catch(error => console.error(error));
-                  setPenaltyModalOptions(options);
-                }}
-                onClickButtonClose={() => {
-                  const options = { ...penaltyModalOptions };
-                  options.show = !options.show;
-                  setPenaltyModalOptions(options);
-                }}
-                buttonLeftText="Нет"
-                buttonRightText="Оплатить"
-              >
-                {penaltyModalOptions.children}
-              </CustomAlert>
-            )}
-            {isCantReservModal && (
-              <CustomAlert
-                single
-                onClickButtonSubmit={() => {
-                  setIsCantReservModal(!isCantReservModal);
-                }}
-                onClickButtonClose={() => {
-                  setIsCantReservModal(!isCantReservModal);
-                }}
-                title="Вы не можете бронировать объекты и услуги на этом водоеме"
-                buttonRightText="Ок"
-              />
-            )}
-          </main>
-        )}
+          )}
+        </main>
       </>
     );
 };

@@ -1,12 +1,18 @@
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
 
-export const LoaderComponent = () => {
+export const LoaderComponent = ({ transparent = false, backgroundColor } = {}) => {
   useLockBodyScroll();
+  const overlayColor =
+    backgroundColor !== undefined
+      ? backgroundColor
+      : transparent
+        ? 'transparent'
+        : 'rgba(0, 0, 0, 0.1)';
   return (
     <div
       style={{
         height: `calc(100dvh)`,
-        backgroundColor: 'rgba(0, 0, 0, 0.1)',
+        backgroundColor: overlayColor,
         zIndex: 105,
       }}
       className="fixed bottom-0 left-0 right-0 top-0 flex items-center justify-center"

@@ -1,18 +1,5 @@
-.booking-content-loading {
-  opacity: 0.5;
-}
-
-.booking-content-loaded {
-  opacity: 1;
-}
-
 .offerButton {
   border-color: #444444;
-  opacity: 30%;
-
-  &.offerButtonActive {
-    opacity: 100%;
-  }
 
   &:not(.isButtonDisabled) {
     @media (hover: none) {
